@@ -54,7 +54,7 @@ public:
   virtual void prepareStaticConstraints(float, float, physx::PxsContactManagerOutputIterator&, _cg_ns_physx_Dy_ThreadContext&, float, float, float, float, float, physx::PxSolverBodyData*, physx::PxsConstraintBlockManager&, physx::Dy::ConstraintWriteback*);  // vt[36]
   virtual void prepareStaticConstraintsTGS(float, float, float, float, physx::PxsContactManagerOutputIterator&, _cg_ns_physx_Dy_ThreadContext&, float, float, float, physx::PxTGSSolverBodyData*, physx::PxTGSSolverBodyTxInertia*, physx::PxsConstraintBlockManager&, physx::Dy::ConstraintWriteback*, unsigned int, float);  // vt[37]
   virtual void pxcFsGetVelocities(unsigned int, unsigned int, physx::Cm::SpatialVectorV&, physx::Cm::SpatialVectorV&);  // vt[38]
-  virtual void pxcFsGetVelocity(unsigned int);  // vt[39]
+  virtual physx::Cm::SpatialVectorF pxcFsGetVelocity(unsigned int);  // vt[39] (原库 sret: 写 0x00..0x1f 共 32 字节)
   virtual void pxcFsGetVelocityTGS(unsigned int);  // vt[40]
   virtual int getCurrentTransform(unsigned int);  // vt[41]
   virtual int getDeltaQ(unsigned int);  // vt[42]
@@ -110,7 +110,7 @@ public:
   void enforcePrismaticLimits(float*, physx::Dy::ArticulationJointCore*);  // 0x012321ec
   void getDeltaV(bool, unsigned int, physx::Dy::ArticulationData const&, physx::Cm::SpatialVectorF*);  // 0x01216fa4
   void getDeltaV(physx::Cm::SpatialVectorF*, physx::Cm::SpatialVectorF*);  // 0x01212ba8
-  void getDeltaVWithDeltaJV(bool, unsigned int, physx::Dy::ArticulationData const&, physx::Cm::SpatialVectorF*, float*);  // 0x0121699c
+  physx::Cm::SpatialVectorF getDeltaVWithDeltaJV(bool, unsigned int, physx::Dy::ArticulationData const&, physx::Cm::SpatialVectorF*, float*);  // 0x0121699c (原库 sret: 返回缓冲区 32 字节, r0 由调用方给)
   int * getImpulseResponseInv(bool, unsigned int, physx::Cm::SpatialVectorF*, physx::Cm::SpatialVector const&, float*);  // 0x0123e70c
   void getImpulseResponseSlow(physx::Dy::ArticulationLink*, physx::Dy::ArticulationData const&, unsigned int, physx::Cm::SpatialVector const&, physx::Cm::SpatialVector&, unsigned int, physx::Cm::SpatialVector const&, physx::Cm::SpatialVector&, physx::Cm::SpatialVectorF*);  // 0x012179bc
   void getImpulseResponseSlowInv(physx::Dy::ArticulationLink*, physx::Dy::ArticulationData const&, unsigned int, physx::Cm::SpatialVector const&, physx::Cm::SpatialVector&, unsigned int, physx::Cm::SpatialVector const&, physx::Cm::SpatialVector&, float*);  // 0x0123d834

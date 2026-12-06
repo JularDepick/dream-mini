@@ -2,10 +2,6 @@
 // class: physx::Sc::ConstraintInteraction
 #include "gen/physics/physx_Sc_ConstraintInteraction.h"
 
-physx::Sc::ConstraintInteraction::ConstraintInteraction()
-{
-}
-
 physx::Sc::ConstraintInteraction::ConstraintInteraction(physx::Sc::ConstraintSim*, physx::Sc::RigidSim&, physx::Sc::RigidSim&)
 {
 }

@@ -13,7 +13,6 @@ namespace IG {
 class IslandSim
 {
 public:
-  IslandSim();
   IslandSim(_cg_tmpl_physx_shdfnd_Array_physx_PartitionEdge_physx_shdfnd_ReflectionAllocator_physx_PartitionEdge, _cg_tmpl_physx_Cm_BlockArray_physx_IG_NodeIndex, _cg_tmpl_physx_shdfnd_Array_physx_PartitionEdge_physx_shdfnd_ReflectionAllocator_physx_PartitionEdge, unsigned long long);
   ~IslandSim();
   // ---- non-virtual member functions ----

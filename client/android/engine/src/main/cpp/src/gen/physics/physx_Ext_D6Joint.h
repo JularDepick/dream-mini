@@ -53,7 +53,7 @@ public:
   virtual void setDistanceLimit(physx::PxJointLinearLimit const&);  // vt[35]
   virtual void getDistanceLimit();  // vt[36]
   virtual void setLinearLimit(physx::PxD6Axis::Enum, physx::PxJointLinearLimitPair const&);  // vt[37]
-  virtual void getLinearLimit(physx::PxD6Axis::Enum);  // vt[38]
+  virtual void getLinearLimit(physx::PxD6Axis::Enum) const;  // vt[38] (原库 _ZNK, 成员 const)
   virtual void setTwistLimit(physx::PxJointAngularLimitPair const&);  // vt[39]
   virtual void getTwistLimit();  // vt[40]
   virtual void setSwingLimit(physx::PxJointLimitCone const&);  // vt[41]
@@ -75,7 +75,7 @@ public:
   virtual void Joint(physx::pvdsdk::PvdDataStream&, physx::PxConstraint const*, physx::PxPvdUpdateType::Enum);  // vt[57] own=physx::Ext::Joint<physx::PxD6Joint, physx::PxD6JointGeneratedValues>::updatePvdProperties(physx::pvdsdk::PvdDataStream&, physx::PxConstraint const*, physx::PxPvdUpdateType::Enum) const
   virtual void Joint(unsigned int);  // vt[58] own=physx::Ext::Joint<physx::PxD6Joint, physx::PxD6JointGeneratedValues>::onComShift(unsigned int)
   virtual void Joint(physx::PxVec3 const&);  // vt[59] own=physx::Ext::Joint<physx::PxD6Joint, physx::PxD6JointGeneratedValues>::onOriginShift(physx::PxVec3 const&)
-  virtual void prepareData();  // vt[60]
+  virtual unsigned int prepareData();  // vt[60] (原库收尾 mov r0, [this+0x50], 返回值 = JointData 指针槽)
   virtual void Joint(unsigned int&);  // vt[61] own=physx::Ext::Joint<physx::PxD6Joint, physx::PxD6JointGeneratedValues>::getExternalReference(unsigned int&)
   virtual void Joint_vt62();  // vt[62] own=physx::Ext::Joint<physx::PxD6Joint, physx::PxD6JointGeneratedValues>::getSerializable()
   virtual void Joint_vt63();  // vt[63] own=physx::Ext::Joint<physx::PxD6Joint, physx::PxD6JointGeneratedValues>::onConstraintRelease()

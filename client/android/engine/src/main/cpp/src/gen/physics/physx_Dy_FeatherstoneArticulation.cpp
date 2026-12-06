@@ -6,6 +6,7 @@
 #include "gen/physics/physx_Dy_SpatialMatrix.h"
 
 #include "gen/physics/physx_Dy_ArticulationData.h"
+#include "gen/physics/physx_shdfnd_Array.h"
 #include "gen/physics/physx_ptr_slot.h"
 #include "gen/th_abi.h"
 #include "gen/physics/physx_fpu.h"
@@ -16,6 +17,62 @@
 #include "gen/render/Ogre_PhysXScene.h"
 
 static intptr_t uRam01229358 = 0;
+
+namespace {
+
+/* SolverConstraint1DExt 原库 0xa0 字节, types.h 只有前置声明; 按本函数与同族 createHardLimit
+ * 的写点取视图 (两函数写点完全同址, 互为旁证).
+ * +0x00/+0x10/+0x20/+0x30 是四个 PxVec3 段, 每段后面紧跟一个标量; +0x50 起是两组「上/下界形」
+ * 四字槽 (其中 +0x54 恒写最大正浮点 0x7f7fffff); +0x60/+0x80 是两个 16 字节空间向量.
+ * 全部按 32 位整字建模: 原库写的是 float 位型, 用整字才能逐位复现符号翻转与常量. */
+struct SolverConstraint1DExtView
+{
+  unsigned int mLin0[3];          // +0x00
+  unsigned int mConstant;         // +0x0c
+  unsigned int mLin1[3];          // +0x10
+  unsigned int mUnbiasedConstant; // +0x1c
+  unsigned int mAng0[3];          // +0x20
+  unsigned int mVelMultiplier;    // +0x2c
+  unsigned int mAng1[3];          // +0x30
+  unsigned int mImpulseScale;     // +0x3c
+  unsigned char _pad_0040[0x10];  // +0x40..+0x4f 本批无访问点
+  unsigned int f0050_u32;         // +0x50 与 +0x54 成对 (0 / 最大正浮点)
+  unsigned int f0054_u32;         // +0x54
+  unsigned int f0058_u32;         // +0x58 与 +0x5c 成对 (都清 0)
+  unsigned int f005c_u32;         // +0x5c
+  unsigned int mDeltaVA[8];       // +0x60 线性 xyz+w, 角 xyz+w
+  unsigned int mDeltaVB[8];       // +0x80
+};
+
+/* Cm::SpatialVectorV 原库 0x20 字节: 线性 xyz + 垫字, 角 xyz + 垫字. */
+struct SpatialVectorVView
+{
+  unsigned int mLinear[3];   // +0x00
+  unsigned int mPad0;        // +0x0c
+  unsigned int mAngular[3];  // +0x10
+  unsigned int mPad1;        // +0x1c
+};
+
+static_assert(sizeof(SolverConstraint1DExtView) == 0xa0, "SolverConstraint1DExt 0xa0 字节");
+static_assert(offsetof(SolverConstraint1DExtView, mConstant) == 0x0c, "SolverConstraint1DExt +0x0c");
+static_assert(offsetof(SolverConstraint1DExtView, mUnbiasedConstant) == 0x1c, "SolverConstraint1DExt +0x1c");
+static_assert(offsetof(SolverConstraint1DExtView, mVelMultiplier) == 0x2c, "SolverConstraint1DExt +0x2c");
+static_assert(offsetof(SolverConstraint1DExtView, mImpulseScale) == 0x3c, "SolverConstraint1DExt +0x3c");
+static_assert(offsetof(SolverConstraint1DExtView, f0050_u32) == 0x50, "SolverConstraint1DExt +0x50");
+static_assert(offsetof(SolverConstraint1DExtView, mDeltaVA) == 0x60, "SolverConstraint1DExt +0x60");
+static_assert(offsetof(SolverConstraint1DExtView, mDeltaVB) == 0x80, "SolverConstraint1DExt +0x80");
+static_assert(sizeof(SpatialVectorVView) == 0x20, "SpatialVectorV 0x20 字节");
+
+const unsigned int kConstMaxPosFloat = 0x7f7fffff;  // 最大正浮点
+const unsigned int kConstOne = 0x3f800000;          // 1.0f
+
+/* 原库的取负一律是 32 位整字加 -0x80000000, 即位型符号位翻转 (含 0 与 NaN 也逐位一致). */
+inline unsigned int signFlip(unsigned int bits)
+{
+  return bits ^ 0x80000000u;
+}
+
+}  // namespace
 
 physx::Dy::FeatherstoneArticulation::FeatherstoneArticulation()
 {
@@ -305,8 +362,9 @@ void physx::Dy::FeatherstoneArticulation::pxcFsGetVelocities(unsigned int, unsig
 {
 }
 
-void physx::Dy::FeatherstoneArticulation::pxcFsGetVelocity(unsigned int)
+physx::Cm::SpatialVectorF physx::Dy::FeatherstoneArticulation::pxcFsGetVelocity(unsigned int)
 {
+  return physx::Cm::SpatialVectorF();
 }
 
 void physx::Dy::FeatherstoneArticulation::pxcFsGetVelocityTGS(unsigned int)
@@ -544,8 +602,110 @@ void physx::Dy::FeatherstoneArticulation::createHardLimitTGS(physx::Dy::SolverCo
 {
 }
 
-void physx::Dy::FeatherstoneArticulation::createHardLimits(physx::Dy::SolverConstraint1DExt&, physx::Dy::SolverConstraint1DExt&, physx::PxVec3 const&, float, float, float, physx::Cm::SpatialVectorV const&, physx::Cm::SpatialVectorV const&, float)
+// ---- createHardLimits @ 0x012185bc
+// 原库把一对硬限位约束一次铺满: 下界侧用轴与空间向量原样, 上界侧把轴、线性量与角量全部取负且垫字清 0.
+// 两侧的标量段同构: 常量 = (-限位) * 松弛 * 关节偏置, 无偏常量只在限位 > 0 时保留该常量,
+// 速度乘子取 -松弛, 冲量缩放固定 1.0f. 参数名按同族 createHardLimit 的算术形态推断, 偏移由写点确定.
+void physx::Dy::FeatherstoneArticulation::createHardLimits(physx::Dy::SolverConstraint1DExt& con0, physx::Dy::SolverConstraint1DExt& con1, physx::PxVec3 const& axis, float loLimit, float hiLimit, float jointOffset, physx::Cm::SpatialVectorV const& lin, physx::Cm::SpatialVectorV const& ang, float slack)
 {
+  SolverConstraint1DExtView& lower = *reinterpret_cast<SolverConstraint1DExtView*>(&con0);
+  SolverConstraint1DExtView& upper = *reinterpret_cast<SolverConstraint1DExtView*>(&con1);
+  const unsigned int* const axisBits = reinterpret_cast<const unsigned int*>(&axis);
+  const SpatialVectorVView& linView = *reinterpret_cast<const SpatialVectorVView*>(&lin);
+  const SpatialVectorVView& angView = *reinterpret_cast<const SpatialVectorVView*>(&ang);
+
+  lower.mLin0[0] = 0u;
+  lower.mLin1[0] = 0u;
+  lower.mLin0[1] = 0u;
+  lower.mLin0[2] = 0u;
+  lower.mLin1[1] = 0u;
+  lower.mLin1[2] = 0u;
+  lower.mAng0[0] = axisBits[0];
+  lower.mAng0[1] = axisBits[1];
+  lower.mAng0[2] = axisBits[2];
+  lower.mAng1[0] = axisBits[0];
+  lower.mAng1[1] = axisBits[1];
+  lower.mAng1[2] = axisBits[2];
+  lower.f0050_u32 = 0u;
+  lower.f0058_u32 = 0u;
+  lower.f0054_u32 = kConstMaxPosFloat;
+  lower.f005c_u32 = 0u;
+
+  upper.mLin0[0] = 0u;
+  upper.mLin0[1] = 0u;
+  upper.mLin0[2] = 0u;
+  upper.mAng0[0] = signFlip(axisBits[0]);
+  upper.mAng0[1] = signFlip(axisBits[1]);
+  upper.mAng0[2] = signFlip(axisBits[2]);
+  upper.mAng1[0] = signFlip(axisBits[0]);
+  upper.mAng1[1] = signFlip(axisBits[1]);
+  upper.mAng1[2] = signFlip(axisBits[2]);
+  upper.mLin1[0] = 0u;
+  upper.mLin1[1] = 0u;
+  upper.mLin1[2] = 0u;
+  upper.f0050_u32 = 0u;
+  upper.f0054_u32 = kConstMaxPosFloat;
+  upper.f005c_u32 = 0u;
+  upper.f0058_u32 = 0u;
+
+  /* 下界侧整段照搬线性/角空间向量 (含两个垫字). */
+  lower.mDeltaVA[0] = linView.mLinear[0];
+  lower.mDeltaVA[1] = linView.mLinear[1];
+  lower.mDeltaVA[2] = linView.mLinear[2];
+  lower.mDeltaVA[3] = linView.mPad0;
+  lower.mDeltaVA[4] = linView.mAngular[0];
+  lower.mDeltaVA[5] = linView.mAngular[1];
+  lower.mDeltaVA[6] = linView.mAngular[2];
+  lower.mDeltaVA[7] = linView.mPad1;
+  lower.mDeltaVB[0] = angView.mLinear[0];
+  lower.mDeltaVB[1] = angView.mLinear[1];
+  lower.mDeltaVB[2] = angView.mLinear[2];
+  lower.mDeltaVB[3] = angView.mPad0;
+  lower.mDeltaVB[4] = angView.mAngular[0];
+  lower.mDeltaVB[5] = angView.mAngular[1];
+  lower.mDeltaVB[6] = angView.mAngular[2];
+  lower.mDeltaVB[7] = angView.mPad1;
+
+  /* 上界侧线性三量与角三量取负, 两个垫字清 0. */
+  upper.mDeltaVA[0] = signFlip(linView.mLinear[0]);
+  upper.mDeltaVA[1] = signFlip(linView.mLinear[1]);
+  upper.mDeltaVA[2] = signFlip(linView.mLinear[2]);
+  upper.mDeltaVA[3] = 0u;
+  upper.mDeltaVA[4] = signFlip(linView.mAngular[0]);
+  upper.mDeltaVA[5] = signFlip(linView.mAngular[1]);
+  upper.mDeltaVA[6] = signFlip(linView.mAngular[2]);
+  upper.mDeltaVA[7] = 0u;
+  upper.mDeltaVB[0] = signFlip(angView.mLinear[0]);
+  upper.mDeltaVB[1] = signFlip(angView.mLinear[1]);
+  upper.mDeltaVB[2] = signFlip(angView.mLinear[2]);
+  upper.mDeltaVB[3] = 0u;
+  upper.mDeltaVB[4] = signFlip(angView.mAngular[0]);
+  upper.mDeltaVB[5] = signFlip(angView.mAngular[1]);
+  upper.mDeltaVB[6] = signFlip(angView.mAngular[2]);
+  upper.mDeltaVB[7] = 0u;
+
+  const unsigned int slackBits = physx_fpu::fromFloat(slack);
+  unsigned int value = physx_fpu::fmul(signFlip(physx_fpu::fromFloat(loLimit)), slackBits);
+  value = physx_fpu::fmul(value, physx_fpu::fromFloat(jointOffset));
+  lower.mConstant = value;
+  if (!physx_fpu::fgt(physx_fpu::fromFloat(loLimit), 0u))
+  {
+    value = 0u;
+  }
+  lower.mImpulseScale = kConstOne;
+  lower.mUnbiasedConstant = value;
+  lower.mVelMultiplier = signFlip(slackBits);
+
+  value = physx_fpu::fmul(signFlip(physx_fpu::fromFloat(hiLimit)), slackBits);
+  value = physx_fpu::fmul(value, physx_fpu::fromFloat(jointOffset));
+  upper.mConstant = value;
+  if (!physx_fpu::fgt(physx_fpu::fromFloat(hiLimit), 0u))
+  {
+    value = 0u;
+  }
+  upper.mUnbiasedConstant = value;
+  upper.mVelMultiplier = signFlip(slackBits);
+  upper.mImpulseScale = kConstOne;
 }
 
 void physx::Dy::FeatherstoneArticulation::createTangentialSpring(physx::Dy::ArticulationLink*, bool, physx::Cm::SpatialVectorF*, physx::Dy::ArticulationData&, unsigned int, physx::Dy::SolverConstraint1DExt&, physx::PxVec3 const&, float, float, float)
@@ -572,8 +732,9 @@ void physx::Dy::FeatherstoneArticulation::getDeltaV(physx::Cm::SpatialVectorF*, 
 {
 }
 
-void physx::Dy::FeatherstoneArticulation::getDeltaVWithDeltaJV(bool, unsigned int, physx::Dy::ArticulationData const&, physx::Cm::SpatialVectorF*, float*)
+physx::Cm::SpatialVectorF physx::Dy::FeatherstoneArticulation::getDeltaVWithDeltaJV(bool, unsigned int, physx::Dy::ArticulationData const&, physx::Cm::SpatialVectorF*, float*)
 {
+  return physx::Cm::SpatialVectorF();
 }
 
 int * physx::Dy::FeatherstoneArticulation::getImpulseResponseInv(bool, unsigned int, physx::Cm::SpatialVectorF*, physx::Cm::SpatialVector const&, float*)

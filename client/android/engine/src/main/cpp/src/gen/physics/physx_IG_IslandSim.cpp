@@ -7,10 +7,6 @@
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
 #include "gen/render/Ogre_PhysXScene.h"
 
-physx::IG::IslandSim::IslandSim()
-{
-}
-
 physx::IG::IslandSim::IslandSim(_cg_tmpl_physx_shdfnd_Array_physx_PartitionEdge_physx_shdfnd_ReflectionAllocator_physx_PartitionEdge, _cg_tmpl_physx_Cm_BlockArray_physx_IG_NodeIndex, _cg_tmpl_physx_shdfnd_Array_physx_PartitionEdge_physx_shdfnd_ReflectionAllocator_physx_PartitionEdge, unsigned long long)
 {
 }

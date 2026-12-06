@@ -4,10 +4,6 @@
 #include "gen/physics/physx_ptr_slot.h"
 #include "gen/physics/physx_fpu.h"
 
-local::QuickHull::QuickHull()
-{
-}
-
 local::QuickHull::QuickHull(physx::PxCookingParams const&, physx::PxConvexMeshDesc const&)
 {
 }

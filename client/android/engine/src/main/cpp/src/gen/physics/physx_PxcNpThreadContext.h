@@ -12,7 +12,6 @@ namespace physx {
 class PxcNpThreadContext
 {
 public:
-  PxcNpThreadContext();
   PxcNpThreadContext(physx::PxcNpContext*);
   ~PxcNpThreadContext();
   // ---- non-virtual member functions ----

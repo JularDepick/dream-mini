@@ -15,7 +15,7 @@ public:
   PxMat44();
   PxMat44(physx::PxTransform const&);
   // ---- non-virtual member functions ----
-  void rotate(physx::PxVec4 const&);  // 0x0140af50
+  void rotate(physx::PxVec4 const&) const;  // 0x0140af50 (原库 _ZNK, 成员 const)
   undefined4 * transform(physx::PxVec4 const&);  // 0x0143fdb0
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];

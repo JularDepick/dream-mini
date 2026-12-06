@@ -8,10 +8,6 @@
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
 #include "gen/render/Ogre_PhysXScene.h"
 
-physx::Cct::SweepTest::SweepTest()
-{
-}
-
 physx::Cct::SweepTest::SweepTest(bool)
 {
 }

@@ -12,7 +12,6 @@ namespace physx {
 class PxVehicleDriveDynDataGeneratedValues
 {
 public:
-  PxVehicleDriveDynDataGeneratedValues();
   PxVehicleDriveDynDataGeneratedValues(physx::PxVehicleDriveDynData const*);
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x40];

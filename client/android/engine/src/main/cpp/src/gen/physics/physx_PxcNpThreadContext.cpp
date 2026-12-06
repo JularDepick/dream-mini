@@ -2,10 +2,6 @@
 // class: physx::PxcNpThreadContext
 #include "gen/physics/physx_PxcNpThreadContext.h"
 
-physx::PxcNpThreadContext::PxcNpThreadContext()
-{
-}
-
 physx::PxcNpThreadContext::PxcNpThreadContext(physx::PxcNpContext*)
 {
 }

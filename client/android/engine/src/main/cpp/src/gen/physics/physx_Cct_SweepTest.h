@@ -13,7 +13,6 @@ namespace Cct {
 class SweepTest
 {
 public:
-  SweepTest();
   SweepTest(bool);
   ~SweepTest();
   // ---- non-virtual member functions ----

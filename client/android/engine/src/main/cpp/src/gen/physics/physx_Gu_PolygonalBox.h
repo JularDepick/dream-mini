@@ -13,7 +13,6 @@ namespace Gu {
 class PolygonalBox
 {
 public:
-  PolygonalBox();
   PolygonalBox(physx::PxVec3 const&);
   // ---- non-virtual member functions ----
   void getPolygonalData(physx::Gu::PolygonalData*);  // 0x01506fa8

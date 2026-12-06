@@ -327,6 +327,92 @@ inline void storeVelocityTriplet(CcdBodyCoreView32* core, float* linear, float* 
   }
 }
 
+/* finalizeContactStreamAndCreateHeader 触及的未建模记录 (按原库 32 位布局, 取证见 0x012a051c). */
+struct PxContactPairHeaderView32
+{
+  unsigned int mActor0;                // +0x00 PxActor 4 字节指针槽
+  unsigned int mActor1;                // +0x04 PxActor 4 字节指针槽
+  unsigned int mExtraDataStream;       // +0x08 额外数据流 4 字节指针槽
+  unsigned short mExtraDataStreamSize; // +0x0c
+  unsigned short mFlags;               // +0x0e 两个形状的接触标志
+  unsigned int mPairs;                 // +0x10 配对数组 4 字节指针槽
+  unsigned int mNbPairs;               // +0x14
+};
+
+struct ContactStreamManagerView32
+{
+  unsigned int mStreamOffset;  // +0x00 流在目标块内的字节偏移
+  unsigned short _pad_0004;
+  unsigned short mNbPairs;     // +0x06
+  short mStreamSize;           // +0x08
+  unsigned short mFlags;       // +0x0a 位 3 = 带额外数据, 高位段作配对区偏移
+};
+
+struct ActorPairReportView32
+{
+  unsigned char _pad_0000[0x08];
+  unsigned int mBody0;  // +0x08 刚体 4 字节指针槽
+  unsigned int mBody1;  // +0x0c 关节链接刚体 4 字节指针槽
+  unsigned int mPair;   // +0x10 配对记录 4 字节指针槽
+};
+
+struct ActorPairRecordView32
+{
+  unsigned char _pad_0000[0x10];
+  unsigned int mShape0;  // +0x10 形状号
+  unsigned int mShape1;  // +0x14 形状号
+  unsigned int mActor0;  // +0x18 PxActor 4 字节指针槽
+  unsigned int mActor1;  // +0x1c PxActor 4 字节指针槽
+};
+
+/* 形状/代理位图集: +0x14 位图数组槽, +0x18 字数 (最高位另有含义, 取低 31 位). */
+struct ShapeBitmapView32
+{
+  unsigned char _pad_0000[0x14];
+  unsigned int mBits;     // +0x14
+  unsigned int mNbWords;  // +0x18
+};
+
+/* 流内配对记录 0x28 字节: +0x1c 标志 (位 0/1 = 两个形状各命中), +0x20/+0x24 形状引用. */
+struct ContactStreamPairView32
+{
+  unsigned char _pad_0000[0x1c];
+  unsigned short mFlags;    // +0x1c
+  unsigned short _pad_001e;
+  unsigned int mShapeRef0;  // +0x20
+  unsigned int mShapeRef1;  // +0x24
+};
+
+const unsigned int kContactStreamPairStride = 0x28;     // 流内配对记录步长
+const unsigned int kContactStreamPendingStride = 0x10;  // 标志高位段折算的区偏移步长
+const unsigned int kContactStreamFlagShift = 5;         // 标志高 27 位 -> 区偏移
+const unsigned int kContactStreamExtraDataBytes = 4;    // 额外数据流从流首 +4 起
+const unsigned short kContactStreamHasExtraData = 0x0008;
+const unsigned int kBitmapLiveMask = 0x7fffffffu;
+
+static_assert(sizeof(PxContactPairHeaderView32) == 0x18, "PxContactPairHeader 0x18 字节");
+static_assert(offsetof(PxContactPairHeaderView32, mExtraDataStream) == 0x08, "PxContactPairHeader +0x08");
+static_assert(offsetof(PxContactPairHeaderView32, mExtraDataStreamSize) == 0x0c, "PxContactPairHeader +0x0c");
+static_assert(offsetof(PxContactPairHeaderView32, mFlags) == 0x0e, "PxContactPairHeader +0x0e");
+static_assert(offsetof(PxContactPairHeaderView32, mPairs) == 0x10, "PxContactPairHeader +0x10");
+static_assert(offsetof(PxContactPairHeaderView32, mNbPairs) == 0x14, "PxContactPairHeader +0x14");
+static_assert(offsetof(ContactStreamManagerView32, mNbPairs) == 0x06, "ContactStreamManager +0x06");
+static_assert(offsetof(ContactStreamManagerView32, mStreamSize) == 0x08, "ContactStreamManager +0x08");
+static_assert(offsetof(ContactStreamManagerView32, mFlags) == 0x0a, "ContactStreamManager +0x0a");
+static_assert(offsetof(ActorPairReportView32, mBody0) == 0x08, "ActorPairReport +0x08");
+static_assert(offsetof(ActorPairReportView32, mBody1) == 0x0c, "ActorPairReport +0x0c");
+static_assert(offsetof(ActorPairReportView32, mPair) == 0x10, "ActorPairReport +0x10");
+static_assert(offsetof(ActorPairRecordView32, mShape0) == 0x10, "ActorPair +0x10");
+static_assert(offsetof(ActorPairRecordView32, mShape1) == 0x14, "ActorPair +0x14");
+static_assert(offsetof(ActorPairRecordView32, mActor0) == 0x18, "ActorPair +0x18");
+static_assert(offsetof(ActorPairRecordView32, mActor1) == 0x1c, "ActorPair +0x1c");
+static_assert(offsetof(ShapeBitmapView32, mBits) == 0x14, "形状位图集 +0x14");
+static_assert(offsetof(ShapeBitmapView32, mNbWords) == 0x18, "形状位图集 +0x18");
+static_assert(sizeof(ContactStreamPairView32) == 0x28, "流内配对记录 0x28 字节");
+static_assert(offsetof(ContactStreamPairView32, mFlags) == 0x1c, "流内配对记录 +0x1c");
+static_assert(offsetof(ContactStreamPairView32, mShapeRef0) == 0x20, "流内配对记录 +0x20");
+static_assert(offsetof(ContactStreamPairView32, mShapeRef1) == 0x24, "流内配对记录 +0x24");
+
 }  // namespace
 
 physx::Sc::Scene::Scene()
@@ -579,8 +665,99 @@ void physx::Sc::Scene::finalizationPhase(physx::PxBaseTask*)
 {
 }
 
-void physx::Sc::Scene::finalizeContactStreamAndCreateHeader(physx::PxContactPairHeader&, physx::Sc::ActorPairReport const&, physx::Sc::ContactStreamManager&, unsigned int)
+// ---- finalizeContactStreamAndCreateHeader @ 0x012a051c
+// 原库: 目标块基址取场景 +0x878 子对象的 +0x2c 槽, 加上流管理器 +0x00 的字节偏移得到流首;
+// 标志高 27 位 << 5 再乘 0x10 得到配对区起点. 按 (标志低位 & 形参) 非零时逐条把「形状是否命中」写进
+// 配对记录 +0x1c 的位 0/1. 随后按场景 +0x944 的位图给报文头算同样的两位标志, 把报文头四个字段铺满,
+// 流大小为 0 时提前收尾; 否则额外数据流从流首 +4 起, 并按标志位 3 决定是否搬两个刚体的速度三元组
+// (搬完把该位清掉).
+void physx::Sc::Scene::finalizeContactStreamAndCreateHeader(physx::PxContactPairHeader& header, physx::Sc::ActorPairReport const& pairReport, physx::Sc::ContactStreamManager& streamManager, unsigned int flagMask)
 {
+  ContactStreamManagerView32& stream = *reinterpret_cast<ContactStreamManagerView32*>(&streamManager);
+  PxContactPairHeaderView32& out = *reinterpret_cast<PxContactPairHeaderView32*>(&header);
+  const ActorPairReportView32& report = reinterpret_cast<const ActorPairReportView32&>(pairReport);
+
+  const CcdVelocityListView32* const list = ccdVelocityListOf(f0878_ptr);
+  unsigned char* const blockBase = static_cast<unsigned char*>(physx_rt::ptrSlotGet(list->mTargetBase));
+  unsigned char* const streamBase = blockBase + stream.mStreamOffset;
+  const unsigned int streamFlags = stream.mFlags;
+  unsigned char* const pairsBase =
+      streamBase + ((streamFlags >> kContactStreamFlagShift) * kContactStreamPendingStride);
+  const unsigned int nbPairs = stream.mNbPairs;
+
+  if (((streamFlags & 0x1fu) & flagMask) != 0u && nbPairs != 0u)
+  {
+    const ShapeBitmapView32* const shapeBitmap =
+        static_cast<const ShapeBitmapView32*>(physx_rt::ptrSlotGet(f0940_u32));
+    const unsigned int nbShapeWords = shapeBitmap->mNbWords & kBitmapLiveMask;
+    const unsigned int* const shapeBits =
+        static_cast<const unsigned int*>(physx_rt::ptrSlotGet(shapeBitmap->mBits));
+    unsigned char* record = pairsBase;
+    for (unsigned int i = 0; i < nbPairs; ++i, record += kContactStreamPairStride)
+    {
+      ContactStreamPairView32* const pair = reinterpret_cast<ContactStreamPairView32*>(record);
+      unsigned int flags = pair->mFlags;
+      const unsigned int word0 = pair->mShapeRef0 >> kContactStreamFlagShift;
+      const unsigned int word1 = pair->mShapeRef1 >> kContactStreamFlagShift;
+      if (word0 < nbShapeWords && (shapeBits[word0] & (1u << (pair->mShapeRef0 & 0x1fu))) != 0u)
+      {
+        flags |= 1u;
+      }
+      if (word1 < nbShapeWords && (shapeBits[word1] & (1u << (pair->mShapeRef1 & 0x1fu))) != 0u)
+      {
+        flags |= 2u;
+      }
+      pair->mFlags = static_cast<unsigned short>(flags);
+    }
+  }
+
+  const ShapeBitmapView32* const actorBitmap =
+      static_cast<const ShapeBitmapView32*>(physx_rt::ptrSlotGet(f0944_u32));
+  const unsigned int nbActorWords = actorBitmap->mNbWords & kBitmapLiveMask;
+  const unsigned int* const actorBits =
+      static_cast<const unsigned int*>(physx_rt::ptrSlotGet(actorBitmap->mBits));
+  const ActorPairRecordView32* const pairRecord =
+      static_cast<const ActorPairRecordView32*>(physx_rt::ptrSlotGet(report.mPair));
+
+  physx_rt::ptrSlotSet(out.mActor0, physx_rt::ptrSlotGet(pairRecord->mActor0));
+  physx_rt::ptrSlotSet(out.mActor1, physx_rt::ptrSlotGet(pairRecord->mActor1));
+
+  unsigned int touchFlags = 0u;
+  const unsigned int shapeWord0 = pairRecord->mShape0 >> kContactStreamFlagShift;
+  if (shapeWord0 < nbActorWords &&
+      (actorBits[shapeWord0] & (1u << (pairRecord->mShape0 & 0x1fu))) != 0u)
+  {
+    touchFlags = 1u;
+  }
+  const unsigned int shapeWord1 = pairRecord->mShape1 >> kContactStreamFlagShift;
+  if (shapeWord1 < nbActorWords &&
+      (actorBits[shapeWord1] & (1u << (pairRecord->mShape1 & 0x1fu))) != 0u)
+  {
+    touchFlags |= 2u;
+  }
+
+  short extraSize = stream.mStreamSize;
+  out.mFlags = static_cast<unsigned short>(touchFlags);
+  physx_rt::ptrSlotSet(out.mPairs, pairsBase);
+  if (extraSize == 0)
+  {
+    out.mExtraDataStream = 0u;
+  }
+  out.mNbPairs = nbPairs;
+  if (extraSize != 0)
+  {
+    extraSize = static_cast<short>(extraSize - kContactStreamExtraDataBytes);
+    physx_rt::ptrSlotSet(out.mExtraDataStream, streamBase + kContactStreamExtraDataBytes);
+    if ((streamFlags & kContactStreamHasExtraData) != 0u)
+    {
+      CcdSolverVelocityView32* const extra = reinterpret_cast<CcdSolverVelocityView32*>(streamBase);
+      storeVelocityTriplet(ccdCoreOf(report.mBody0), extra->mLinearVelocity, extra->mAngularVelocity);
+      storeVelocityTriplet(ccdCoreOf(report.mBody1), extra->mArticulationLinear,
+                           extra->mArticulationAngular);
+      stream.mFlags = static_cast<unsigned short>(streamFlags & 0xfff7u);
+    }
+  }
+  out.mExtraDataStreamSize = static_cast<unsigned short>(extraSize);
 }
 
 void physx::Sc::Scene::finishBatchInsertion(physx::Sc::BatchInsertionState&)

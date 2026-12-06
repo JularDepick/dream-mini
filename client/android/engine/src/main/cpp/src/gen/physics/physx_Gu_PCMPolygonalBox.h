@@ -13,7 +13,6 @@ namespace Gu {
 class PCMPolygonalBox
 {
 public:
-  PCMPolygonalBox();
   PCMPolygonalBox(physx::PxVec3 const&);
   // ---- non-virtual member functions ----
   void getPolygonalData(physx::Gu::PolygonalData*);  // 0x015c7884

@@ -17,7 +17,7 @@ public:
   BucketPrunerCore(bool);
   ~BucketPrunerCore();
   // ---- non-virtual member functions ----
-  void addObject(physx::Sq::PrunerPayload const&, physx::PxBounds3 const&, unsigned int);  // 0x01390b98
+  bool addObject(physx::Sq::PrunerPayload const&, physx::PxBounds3 const&, unsigned int);  // 0x01390b98 (原库两条返回路径均置 r0=1)
   void allocateSortedMemory(unsigned int);  // 0x0138e6f0
   void classifyBoxes();  // 0x01394674
   undefined4 overlap(physx::Gu::ShapeData const&, physx::Sq::PrunerCallback&);  // 0x0139451c

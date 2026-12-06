@@ -176,7 +176,7 @@ void physx::Ext::D6Joint::setLinearLimit(physx::PxD6Axis::Enum, physx::PxJointLi
 {
 }
 
-void physx::Ext::D6Joint::getLinearLimit(physx::PxD6Axis::Enum)
+void physx::Ext::D6Joint::getLinearLimit(physx::PxD6Axis::Enum) const
 {
 }
 
@@ -270,8 +270,9 @@ void physx::Ext::D6Joint::Joint(physx::PxVec3 const&)
 {
 }
 
-void physx::Ext::D6Joint::prepareData()
+unsigned int physx::Ext::D6Joint::prepareData()
 {
+  return 0;
 }
 
 void physx::Ext::D6Joint::Joint(unsigned int&)

@@ -17,7 +17,7 @@ public:
   // ---- non-virtual member functions ----
   void build(ozcollide::Monitor*);  // 0x0118ac08
   int buildFromPolys(ozcollide::Polygon const*, int, ozcollide::Vec3f const*, int, int, ozcollide::Monitor*);  // 0x0118c644
-  void calculAvgPoint(_cg_ns_ozcollide_AABBTreePolyBuilder_WorkingItem&, int);  // 0x0118b45c
+  float calculAvgPoint(_cg_ns_ozcollide_AABBTreePolyBuilder_WorkingItem&, int);  // 0x0118b45c (原库结果经 s0 返回, 调用方当 float 用)
   bool classifyPol(ozcollide::Polygon const&, int, float, float&, float&);  // 0x0118b30c
   void takeMinMax(ozcollide::Polygon const&, int, float&, float&);  // 0x0118af4c
   void workOnItem(_cg_ns_ozcollide_AABBTreePolyBuilder_WorkingItem&, int);  // 0x0118b6f8

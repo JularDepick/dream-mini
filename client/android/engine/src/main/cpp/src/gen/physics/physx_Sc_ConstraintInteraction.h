@@ -13,7 +13,6 @@ namespace Sc {
 class ConstraintInteraction
 {
 public:
-  ConstraintInteraction();
   ConstraintInteraction(physx::Sc::ConstraintSim*, physx::Sc::RigidSim&, physx::Sc::RigidSim&);
   ~ConstraintInteraction();
   // ---- non-virtual member functions ----

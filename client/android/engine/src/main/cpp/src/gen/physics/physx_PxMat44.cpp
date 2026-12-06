@@ -10,7 +10,7 @@ physx::PxMat44::PxMat44(physx::PxTransform const&)
 {
 }
 
-void physx::PxMat44::rotate(physx::PxVec4 const&)
+void physx::PxMat44::rotate(physx::PxVec4 const&) const
 {
 }
 

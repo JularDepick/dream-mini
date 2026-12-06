@@ -17,8 +17,9 @@ physx::Sq::BucketPrunerCore::~BucketPrunerCore()
 {
 }
 
-void physx::Sq::BucketPrunerCore::addObject(physx::Sq::PrunerPayload const&, physx::PxBounds3 const&, unsigned int)
+bool physx::Sq::BucketPrunerCore::addObject(physx::Sq::PrunerPayload const&, physx::PxBounds3 const&, unsigned int)
 {
+  return false;
 }
 
 void physx::Sq::BucketPrunerCore::allocateSortedMemory(unsigned int)

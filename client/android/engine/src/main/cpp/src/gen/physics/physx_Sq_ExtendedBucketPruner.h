@@ -32,7 +32,7 @@ public:
   void shiftOrigin(physx::PxVec3 const&);  // 0x01396bc4
   void swapIndex(unsigned int, physx::Sq::PrunerPayload const&, unsigned int, bool);  // 0x01396638
   void sweep(physx::Gu::ShapeData const&, physx::PxVec3 const&, float&, physx::Sq::PrunerCallback&);  // 0x01398290
-  void updateObject(physx::PxBounds3 const&, physx::Sq::PrunerPayload const&, unsigned int);  // 0x01395e9c
+  bool updateObject(physx::PxBounds3 const&, physx::Sq::PrunerPayload const&, unsigned int);  // 0x01395e9c (原库返回 1/0)
   void visualize(physx::Cm::RenderOutput&, unsigned int);  // 0x01396c18
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0xe0];

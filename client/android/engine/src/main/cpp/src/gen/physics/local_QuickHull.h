@@ -12,7 +12,6 @@ namespace local {
 class QuickHull
 {
 public:
-  QuickHull();
   QuickHull(physx::PxCookingParams const&, physx::PxConvexMeshDesc const&);
   ~QuickHull();
   // ---- non-virtual member functions ----

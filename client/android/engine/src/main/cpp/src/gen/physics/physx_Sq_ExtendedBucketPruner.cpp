@@ -90,8 +90,9 @@ void physx::Sq::ExtendedBucketPruner::sweep(physx::Gu::ShapeData const&, physx::
 {
 }
 
-void physx::Sq::ExtendedBucketPruner::updateObject(physx::PxBounds3 const&, physx::Sq::PrunerPayload const&, unsigned int)
+bool physx::Sq::ExtendedBucketPruner::updateObject(physx::PxBounds3 const&, physx::Sq::PrunerPayload const&, unsigned int)
 {
+  return false;
 }
 
 void physx::Sq::ExtendedBucketPruner::visualize(physx::Cm::RenderOutput&, unsigned int)
