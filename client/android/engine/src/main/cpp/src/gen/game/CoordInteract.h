@@ -27,8 +27,8 @@ public:
   void SetScene(Ogre::SimpleGameScene*);  // 0x00f7c36c
   void UnbindFromModel();  // 0x00f7c374
   undefined4 getCurTran();  // 0x00f7c584
-  void getPosition();  // 0x00f7c244
-  void getRotation();  // 0x00f7c254
+  Ogre::Vector3 getPosition();  // 0x00f7c244, sret 12B
+  Ogre::Quaternion getRotation();  // 0x00f7c254, sret 16B
   Ogre::Vector3 getScale();  // 0x00f7c264, sret 12B
   void resetScale();  // 0x00f7c564
   void setCoordScale(Ogre::Vector3);  // 0x00f7c348

@@ -94,7 +94,7 @@ public:
   undefined4 canStayOnPos(World*, WCoord const&);  // 0x006c1df4
   void clearBlockProtoMesh(int);  // 0x006c1b1c
   void doDropItem(World*, WCoord const&, int, int, int);  // 0x006c1e2c
-  void getBlockColor(int);  // 0x006c2230
+  unsigned int getBlockColor(int);  // 0x006c2230, 原库 sret 4B
   undefined4 getBlockIcing(WorldProxy*, WCoord const&, bool);  // 0x006c1c40
   int getBlockProtoMesh(int);  // 0x006c1af0
   undefined4 getBlockSettingAttState(int);  // 0x006c1b5c

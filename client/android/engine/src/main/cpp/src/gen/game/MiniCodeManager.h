@@ -52,7 +52,7 @@ public:
   undefined4 getPlayerInitInfoResult(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x00fc84e4
   undefined4 getPlayerPosInfo(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x00fc76d4
   undefined4 getPlayerShortcutInfo(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x00fc81cc
-  void getPosByBlockPos(WCoord&);  // 0x00fc5688
+  WCoord getPosByBlockPos(WCoord&);  // 0x00fc5688, sret 12B
   int getRoleByObjId(int);  // 0x00fc551c
   void getRoleSpawnBlockPos(int, WCoord&);  // 0x00fc9070
   undefined1 getRule(int);  // 0x00fc6e5c

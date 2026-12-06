@@ -4,6 +4,7 @@
 #include "game/ClientPlayer.h"
 #include <new>
 #include "gen/physics/CollisionDetect.h"
+#include "gen/game/WCoord.h"
 
 /* 原库常量池 0x00dc16a8 处的字面量 0xfffffd32: init 先给实参加上该值再判零. */
 static int32_t iRam00dc16a8 = (int32_t)0xfffffd32u;
@@ -43,6 +44,17 @@ int BlockHydarmBase::getGeomName()
 
 void BlockHydarmBase::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
 {
+  /* 原库以 1/100 格为单位构造碰撞盒: 底面取格点, 三轴各 1 格. */
+  WCoord wMin;
+  wMin.x = a3.x * 100;
+  wMin.y = a3.y * 100;
+  wMin.z = a3.z * 100;
+  WCoord wMax;
+  wMax.x = wMin.x + 100;
+  wMax.y = wMin.y + 100;
+  wMax.z = wMin.z + 100;
+  a1->addObstacle(wMin, wMax);
+  return;
 }
 
 // ---- onBlockAdded @ 00dc1270 ----

@@ -16,7 +16,7 @@ public:
   // ---- non-virtual member functions ----
   undefined4 fixByHistoryDir();  // 0x00fb6a20
   void fixByTweenPos(int);  // 0x00fb6ac8
-  void getPos();  // 0x00fb6ab8
+  Ogre::Vector3 getPos();  // 0x00fb6ab8, sret 12B
   void leastSquares(_cg_ns_ARBoneNode_SDKBonePos&);  // 0x00fb6874
   undefined1 needFixing();  // 0x00fb6bb8
   void reset();  // 0x00fb684c

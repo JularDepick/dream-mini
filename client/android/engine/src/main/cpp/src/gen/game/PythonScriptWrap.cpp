@@ -34,9 +34,14 @@ void PythonScriptWrap::trigger(char const* arg1, char const* arg2)
   return;
 }
 
-undefined4 PythonScriptWrap::CPy_CallScript(char const*)
+// ---- CPy_CallScript @ 0x00f8cd84 ----
+undefined4 PythonScriptWrap::CPy_CallScript(char const* arg1)
 {
-  return (undefined4)0;
+  uintptr_t cb = (uintptr_t)f0010_ptr;
+  if (arg1 == 0 || cb == 0) {
+    return 0;
+  }
+  return ((undefined4 (*)(char const *))cb)(arg1);
 }
 
 // ---- CPy_Start @ 00f8cd74

@@ -537,7 +537,7 @@ void BlockMaterial::doDropItem(World*, WCoord const&, int, int, int)
 {
 }
 
-void BlockMaterial::getBlockColor(int)
+unsigned int BlockMaterial::getBlockColor(int)
 {
 }
 

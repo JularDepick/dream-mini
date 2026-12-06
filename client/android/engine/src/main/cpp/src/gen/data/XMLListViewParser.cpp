@@ -156,5 +156,7 @@ LAB_00f80db0:
   return (undefined4)(1);
 }
 
-static_assert(sizeof(XMLListViewParser_layout32) == 4, "sizeof mismatch for XMLListViewParser");
+static_assert(sizeof(XMLListViewParser_layout32) == 16, "sizeof mismatch for XMLListViewParser");
 static_assert(offsetof(XMLListViewParser_layout32, f0000_vfptr) == 0, "offset mismatch");
+static_assert(offsetof(XMLListViewParser_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(XMLListViewParser_layout32, _pad_000c) == 12, "offset mismatch");

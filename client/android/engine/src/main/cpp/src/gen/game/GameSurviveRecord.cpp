@@ -29,8 +29,16 @@ undefined4 GameSurviveRecord::load(ClientManager*)
   return (undefined4)0;
 }
 
-void GameSurviveRecord::unload(GAME_RELOAD_TYPE)
+void GameSurviveRecord::unload(GAME_RELOAD_TYPE type)
 {
+  /* 原库先取录制包单例停录, 再直调基类 unload, 最后清 +0x110 的录制启用标记. */
+  RecordPkgManager* mgr = RecordPkgManager::getInstance();
+  if (mgr != 0) {
+    RecordPkgManager::getInstance()->recordStop();
+  }
+  MpGameSurvive::unload(static_cast<uintptr_t>(type));
+  *thAt<0x110, unsigned char>(this) = 0;
+  return;
 }
 
 undefined4 GameSurviveRecord::updateLoad()

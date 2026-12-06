@@ -192,11 +192,11 @@ void MapEditManager::ExcutePasteCmd(_cg_tmpl_std_vector_MapEdittPreBlocksData_st
 {
 }
 
-void MapEditManager::GetBeginPos()
+WCoord MapEditManager::GetBeginPos()
 {
 }
 
-void MapEditManager::GetCenterPos()
+WCoord MapEditManager::GetCenterPos()
 {
 }
 
@@ -227,7 +227,7 @@ undefined4 MapEditManager::GetCurEditParam()
   return (*(unsigned int *)((char *)thAt<0xc>(this)));
 }
 
-void MapEditManager::GetEndPos()
+WCoord MapEditManager::GetEndPos()
 {
 }
 

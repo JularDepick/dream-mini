@@ -80,8 +80,16 @@ void PlayerStateController::performMoveTransition(PlayerStateTransition arg1)
     return;
 }
 
-void PlayerStateController::update(float)
+// ---- update @ 0x00980d0c ----
+void PlayerStateController::update(float param_2)
 {
+  uintptr_t owner = (uintptr_t)f0008_u32;
+  uintptr_t hit = (**(uintptr_t (**)(uintptr_t))(*(uintptr_t *)owner + 0xb4u / 4u * sizeof(void *)))(owner);
+  if (hit == 0) {
+    reinterpret_cast<PlayerFSM *>((uintptr_t)f0000_ptr)->update(param_2);
+    reinterpret_cast<PlayerFSM *>((uintptr_t)f0004_u32)->update(param_2);
+  }
+  return;
 }
 
 static_assert(sizeof(PlayerStateController_layout32) == 124, "sizeof mismatch for PlayerStateController");

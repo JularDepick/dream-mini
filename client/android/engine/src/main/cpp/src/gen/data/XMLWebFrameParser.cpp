@@ -104,5 +104,6 @@ undefined4 XMLWebFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, 
   return (undefined4)(1);
 }
 
-static_assert(sizeof(XMLWebFrameParser_layout32) == 4, "sizeof mismatch for XMLWebFrameParser");
+static_assert(sizeof(XMLWebFrameParser_layout32) == 12, "sizeof mismatch for XMLWebFrameParser");
 static_assert(offsetof(XMLWebFrameParser_layout32, f0000_vfptr) == 0, "offset mismatch");
+static_assert(offsetof(XMLWebFrameParser_layout32, _pad_0004) == 4, "offset mismatch");

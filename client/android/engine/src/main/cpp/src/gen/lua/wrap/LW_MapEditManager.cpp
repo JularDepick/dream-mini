@@ -3,6 +3,7 @@
 #include "gen/lua/lua_wrap_rt.h"
 #include "gen/game/MAP_EDIT_CMD_DATA.h"
 #include "gen/game/MapEditManager.h"
+#include "gen/game/WCoord.h"
 #include "gen/types.h"
 #include "gen/lua/lua_wrap_decl.h"
 

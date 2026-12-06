@@ -31,8 +31,15 @@ ShootState::~ShootState()
 {
 }
 
+// ---- doBeforeEntering @ 0x009851b8 ----
 void ShootState::doBeforeEntering()
 {
+  f002c_f32 = 0.0f;
+  f0034_u32 = 0;
+  f0030_u32 = 1;
+  uintptr_t owner = (uintptr_t)f0008_ptr;
+  (**(void (**)(uintptr_t))(*(uintptr_t *)owner + 0x334u / 4u * sizeof(void *)))(owner);
+  return;
 }
 
 undefined4 ShootState::update(float)

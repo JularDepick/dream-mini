@@ -146,5 +146,7 @@ undefined4 XMLProgressBarParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v
   return (undefined4)(1);
 }
 
-static_assert(sizeof(XMLProgressBarParser_layout32) == 4, "sizeof mismatch for XMLProgressBarParser");
+static_assert(sizeof(XMLProgressBarParser_layout32) == 16, "sizeof mismatch for XMLProgressBarParser");
 static_assert(offsetof(XMLProgressBarParser_layout32, f0000_vfptr) == 0, "offset mismatch");
+static_assert(offsetof(XMLProgressBarParser_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(XMLProgressBarParser_layout32, _pad_000c) == 12, "offset mismatch");

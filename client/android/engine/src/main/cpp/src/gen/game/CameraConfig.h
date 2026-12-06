@@ -16,8 +16,8 @@ public:
   // ---- non-virtual member functions ----
   void GetDefaultValue(unsigned char, CameraConfig&);  // 0x0079e0bc
   void copyFrom(CameraConfig const*);  // 0x0079e268
-  void getCameraLookDir();  // 0x0079e178
-  void getCameraPosition();  // 0x0079e158
+  Ogre::Vector3 getCameraLookDir();  // 0x0079e178, sret 12B
+  Ogre::Vector3 getCameraPosition();  // 0x0079e158, sret 12B
   undefined4 getFov();  // 0x0079e150
   undefined1 getOption(unsigned char);  // 0x0079e140
   void init();  // 0x0079e128

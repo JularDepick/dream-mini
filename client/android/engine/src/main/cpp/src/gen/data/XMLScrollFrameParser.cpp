@@ -232,5 +232,7 @@ joined_r0x00f81d70:
   return (undefined4)(uVar7);
 }
 
-static_assert(sizeof(XMLScrollFrameParser_layout32) == 4, "sizeof mismatch for XMLScrollFrameParser");
+static_assert(sizeof(XMLScrollFrameParser_layout32) == 16, "sizeof mismatch for XMLScrollFrameParser");
 static_assert(offsetof(XMLScrollFrameParser_layout32, f0000_vfptr) == 0, "offset mismatch");
+static_assert(offsetof(XMLScrollFrameParser_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(XMLScrollFrameParser_layout32, _pad_000c) == 12, "offset mismatch");

@@ -37,14 +37,14 @@ public:
   void ExcuteCmdByClient(ClientPlayer*, MAP_EDIT_PARAM*, MAP_EDIT_POS*, bool);  // 0x007917d0
   void ExcuteCmdWithRBClicked();  // 0x00792530
   void ExcutePasteCmd(_cg_tmpl_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData);  // 0x00790ce4
-  void GetBeginPos();  // 0x0078d1a4
-  void GetCenterPos();  // 0x0078d194
+  WCoord GetBeginPos();  // 0x0078d1a4, sret 12B
+  WCoord GetCenterPos();  // 0x0078d194, sret 12B
   undefined4 GetCmd(MAP_EDIT_HANDLE_TYPE);  // 0x0078d934
   void GetCurAreaBlcokIds();  // 0x0078d6b8
   uint GetCurAreaBlockIdByIndex(int);  // 0x0078d8e8
   int GetCurAreaBlockNum();  // 0x0078d8c0
   undefined4 GetCurEditParam();  // 0x0078d4b0
-  void GetEndPos();  // 0x0078d1b4
+  WCoord GetEndPos();  // 0x0078d1b4, sret 12B
   bool GetIsCopyedArea();  // 0x0078d90c
   bool GetIsSelectArea();  // 0x0078d980
   undefined1 GetIsStartEdit();  // 0x0078d4ac

@@ -87,11 +87,11 @@ undefined4 CoordInteract::getCurTran()
   return (*(unsigned int *)((char *)thAt<0x30>(this)));
 }
 
-void CoordInteract::getPosition()
+Ogre::Vector3 CoordInteract::getPosition()
 {
 }
 
-void CoordInteract::getRotation()
+Ogre::Quaternion CoordInteract::getRotation()
 {
 }
 

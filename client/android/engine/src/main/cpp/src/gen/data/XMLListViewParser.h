@@ -26,6 +26,11 @@ public:
 struct XMLListViewParser_layout32
 {
   unsigned int f0000_vfptr;
+  unsigned char _pad_0004[8];  // +0x0004..+0x000b 基类段
+  unsigned char _pad_000c[4];  // +0x000c..+0x000f UIObject* 槽
 };
 #pragma pack(pop)
+
+// 布局下界由反编译的 param_1 偏移 + 字段宽度给出, 越界写在编译期失败.
+static_assert(sizeof(XMLListViewParser) >= 16, "layout below decompiled lower bound");
 #endif

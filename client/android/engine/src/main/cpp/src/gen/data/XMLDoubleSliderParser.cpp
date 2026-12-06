@@ -235,5 +235,7 @@ LAB_00f7f1aa:
   } while( true );
 }
 
-static_assert(sizeof(XMLDoubleSliderParser_layout32) == 4, "sizeof mismatch for XMLDoubleSliderParser");
+static_assert(sizeof(XMLDoubleSliderParser_layout32) == 16, "sizeof mismatch for XMLDoubleSliderParser");
 static_assert(offsetof(XMLDoubleSliderParser_layout32, f0000_vfptr) == 0, "offset mismatch");
+static_assert(offsetof(XMLDoubleSliderParser_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(XMLDoubleSliderParser_layout32, _pad_000c) == 12, "offset mismatch");
