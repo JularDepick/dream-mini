@@ -8,6 +8,7 @@
 #include "gen/game/ClientActor.h"
 #include "gen/game/FloatingTextMgr.h"
 #include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Sc_ShapeCore.h"
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
 #include "gen/render/Ogre_PhysXScene.h"
 
@@ -353,6 +354,20 @@ void* physx::NpShape::getScRigidObjectExclusive() const
 
 void physx::NpShape::importExtraData(physx::PxDeserializationContext& p1)
 {
+  reinterpret_cast<physx::Sc::ShapeCore*>(thAt<0x30, unsigned char>(this))->importExtraData(p1);
+  unsigned int* const cursor = reinterpret_cast<unsigned int*>(
+      reinterpret_cast<char*>(&p1) + 0x04);
+  const unsigned int size = *cursor;
+  unsigned char* const data = reinterpret_cast<unsigned char*>(cursor + 1);
+  unsigned char* name = 0;
+  if (size != 0u)
+  {
+    name = data;
+  }
+  *cursor = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(data));
+  physx_rt::ptrSlotSet(mNameSlot, name);
+  *cursor += size;
+  return;
 }
 
 // ---- incMeshRefCount @ 0x011dbbb8 ----

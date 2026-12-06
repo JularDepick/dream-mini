@@ -54,9 +54,32 @@ bool StatisticTempleScene::isPosInAABB(WCoord const& a1, CollideAABB const& a2, 
          (box[2] + a3 < a1.z) && (a1.z < box[2] + box[5] - a3 * 2);
 }
 
-uint StatisticTempleScene::findIndexByPosInAABBs(WCoord const&, int) const
+// ---- findIndexByPosInAABBs @ 00a368d8
+uint StatisticTempleScene::findIndexByPosInAABBs(WCoord const& arg1, int arg2) const
 {
-  return (uint)0;
+  /* 原库: +0x24/+0x28 是 24 字节元素 (CollideAABB) 区间; 元素个数按原库位型
+     ((end - begin) >> 3) * 0xAAAAAAAB 求 (差值恒为 24 的倍数, 该乘法的低 32 位恰等于元素数).
+     逐元素走自身虚槽 +0x30 (isPosInAABB) 判定, 命中返回下标, 否则 0xffffffff. */
+  uintptr_t const self = (uintptr_t)this;
+  uintptr_t const vt = *reinterpret_cast<uintptr_t *>(self);
+  uint32_t idx = 0;
+  uintptr_t begin = (uintptr_t)*thAt<0x24, uint32_t>(this);
+  uint32_t span = (uint32_t)((uintptr_t)*thAt<0x28, uint32_t>(this) - begin);
+  if (((span >> 3) * 0xAAAAAAABu) != 0) {
+    for (;;) {
+      uintptr_t const elem = begin + 0x18 * (uintptr_t)idx;
+      int32_t const hit = (*(int32_t (**)(uintptr_t, uintptr_t, uintptr_t, int32_t))(vt + 0x30))(
+          self, reinterpret_cast<uintptr_t>(&arg1), elem, arg2);
+      if (hit != 0)
+        return idx;
+      begin = (uintptr_t)*thAt<0x24, uint32_t>(this);
+      ++idx;
+      span = (uint32_t)((uintptr_t)*thAt<0x28, uint32_t>(this) - begin);
+      if (!(idx < (uint32_t)((span >> 3) * 0xAAAAAAABu)))
+        break;
+    }
+  }
+  return 0xffffffff;
 }
 
 // ---- isPosInSignedTrunks @ 00a369a4 ----

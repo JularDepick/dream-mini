@@ -92,53 +92,6 @@ public:
   void stopEffect(char const*, int);  // 0x00f2c720
   void unbindCoordInteract();  // 0x00f2b134
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned int f0004_u32;  // high
-  unsigned int f0008_u32;  // high
-  unsigned int f000c_u32;  // high
-  unsigned int f0010_u32;  // 真字段: 反编译体访问 0x10
-  unsigned int f0014_ptr;  // high
-  unsigned char _pad_0018[20];
-  unsigned int f002c_u32;  // guess
-  unsigned int f0030_u32;  // guess
-  unsigned int f0034_u32;  // high
-  unsigned int f0038_u32;  // high
-  unsigned char _pad_003c[39];
-  // f0063_unknown: width unknown (guess)
-  unsigned char _pad_0063[1];
-  unsigned char f0064_u8;  // certain
-  unsigned char _pad_0065[6];
-  unsigned char f006b_u8;  // certain
-  unsigned char _pad_006c[4];
-  unsigned char f0070_u8;  // certain
-  unsigned char _pad_0071[6];
-  unsigned char f0077_u8;  // certain
-  unsigned char _pad_0078[4];
-  unsigned char f007c_u8;  // certain
-  unsigned char _pad_007d[6];
-  unsigned char f0083_u8;  // certain
-  unsigned char _pad_0084[4];
-  unsigned char f0088_u8;  // certain
-  unsigned char _pad_0089[6];
-  unsigned char f008f_u8;  // certain
-  unsigned char _pad_0090[4];
-  unsigned char f0094_u8;  // certain
-  unsigned char _pad_0095[6];
-  unsigned char f009b_u8;  // certain
-  unsigned char _pad_009c[4];
-  unsigned char f00a0_u8;  // certain
-  unsigned char _pad_00a1[6];
-  unsigned char f00a7_u8;  // certain
-  unsigned char _pad_00a8[3];
-  // f00ab_unknown: width unknown (guess)
-  unsigned char _pad_00ab[2];
-  // f00ad_unknown: width unknown (guess)
-  unsigned char _pad_00ad[1];
-  // f00ae_unknown: width unknown (guess)
-  unsigned char _pad_00ae[8];
-  unsigned char f00b6_u8;  // certain
-  unsigned char _pad_00b7[6];
-  unsigned char f00bd_u8;  // certain
-  unsigned char _pad_00be[166];
   unsigned int f0164_ptr;  // certain
   unsigned int f0168_u32;  // certain
   unsigned int f016c_ptr;  // certain

@@ -43,10 +43,14 @@ undefined4 SolidBlockMaterial::isOpaqueCube()
   return 1;
 }
 
+// ---- getRenderType @ 006c08e4
 undefined4 SolidBlockMaterial::getRenderType()
 {
-
-  return (undefined4)0;
+  /* 原库走自身虚槽 +0x100 (SolidBlockMaterial 虚表第 64 槽, 槽位未定名),
+     返回值非 0 时渲染类型为 3, 为 0 时为 1. */
+  uintptr_t const self = (uintptr_t)this;
+  int32_t const flag = (*(int32_t (**)(uintptr_t))(*(uintptr_t *)self + 0x100))(self);
+  return (undefined4)(flag != 0 ? 3 : 1);
 }
 
 

@@ -6,6 +6,7 @@
 #include "gen/physics/physx_NpActor.h"
 #include "gen/physics/physx_NpShapeManager.h"
 #include "gen/physics/physx_Sc_BodyCore.h"
+#include "gen/physics/physx_Scb_Scene.h"
 
 #include "gen/physics/physx_ptr_slot.h"
 
@@ -394,8 +395,47 @@ unsigned char physx::NpRigidDynamic::getRigidDynamicLockFlags() const
   return *reinterpret_cast<const unsigned char*>(core + 0xb8);
 }
 
-void physx::NpRigidDynamic::setRigidDynamicLockFlag(physx::PxRigidDynamicLockFlag::Enum, bool)
+void physx::NpRigidDynamic::setRigidDynamicLockFlag(physx::PxRigidDynamicLockFlag::Enum flag, bool value)
 {
+  unsigned char lockFlags;
+  if ((mFlags & 0x4000u) == 0u)
+  {
+    lockFlags = *thAt<0xee, unsigned char>(this);
+  }
+  else
+  {
+    lockFlags = *reinterpret_cast<const unsigned char*>(
+        static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mCore)) + 0xb8);
+  }
+  if (value)
+  {
+    lockFlags = static_cast<unsigned char>(lockFlags | static_cast<unsigned char>(flag));
+  }
+  else
+  {
+    lockFlags = static_cast<unsigned char>(lockFlags & ~static_cast<unsigned char>(flag));
+  }
+  const unsigned int state = (*thAt<0x34, unsigned int>(this)) >> 30;
+  if (state != 3u && (state != 2u || *thAt<0x12b1, const unsigned char>(
+      static_cast<physx::Scb::Scene*>(physx_rt::ptrSlotGet(*thAt<0x30, unsigned int>(this)))) == 0))
+  {
+    *thAt<0xee, unsigned char>(this) = lockFlags;
+    return;
+  }
+  physx::Scb::Scene* const scene = static_cast<physx::Scb::Scene*>(
+      physx_rt::ptrSlotGet(*thAt<0x30, unsigned int>(this)));
+  unsigned char* stream = static_cast<unsigned char*>(
+      physx_rt::ptrSlotGet(*thAt<0x38, unsigned int>(this)));
+  if (stream == 0)
+  {
+    stream = reinterpret_cast<unsigned char*>(scene->getStream(
+        static_cast<physx::ScbType::Enum>(((*thAt<0x34, unsigned int>(this)) & 0x0f000000u) >> 24)));
+    physx_rt::ptrSlotSet(*thAt<0x38, unsigned int>(this), stream);
+  }
+  *reinterpret_cast<unsigned char*>(stream + 0xb8) = lockFlags;
+  scene->scheduleForUpdate(*thAt<0x30, physx::Scb::Base>(this));
+  mFlags |= 0x4000u;
+  return;
 }
 
 void physx::NpRigidDynamic::setRigidDynamicLockFlags(_cg_tmpl_physx_PxFlags_physx_PxRigidDynamicLockFlag_Enum_unsigned_char)

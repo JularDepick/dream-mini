@@ -4,6 +4,8 @@
 #define CODEGEN_BLOCKGEOMTEMPLATE_H
 #include "gen/prelude.h"
 #include "gen/types.h"
+// 形参写 BlockGeomTemplate::MeshConfig&: 需要嵌套类完整声明(原先由 types.h 的前向声明块提供).
+#include "gen/game/BlockGeomTemplate_MeshConfig.h"
 
 namespace BlockGeomTemplate {
 void genGeom(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, _cg_tmpl_std_vector_unsigned_int_std_allocator_unsigned_int&, Ogre::FixedString const&);  // 0x007832b0

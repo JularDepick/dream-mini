@@ -49,41 +49,6 @@ public:
   void setTipsTex(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00f3b3d4
   void setWheelDeal(bool);  // 0x00f3b578
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[1];
-  unsigned char f0005_u8;  // high
-  unsigned char _pad_0006[14];
-  unsigned int f0014_ptr;  // high
-  unsigned char _pad_0018[17];
-  unsigned char f0029_u8;  // guess
-  unsigned char _pad_002a[2];
-  unsigned int f002c_u32;  // high
-  unsigned int f0030_u32;  // high
-  unsigned int f0034_u32;  // high
-  unsigned int f0038_u32;  // high
-  unsigned char _pad_003c[30];
-  unsigned char f005a_u8;  // certain
-  unsigned char _pad_005b[3];
-  unsigned char f005e_u8;  // certain
-  unsigned char _pad_005f[14];
-  unsigned char f006d_u8;  // certain
-  unsigned char _pad_006e[5];
-  unsigned char f0073_u8;  // certain
-  // f0074_unknown: width unknown (guess)
-  unsigned char _pad_0074[1];
-  unsigned char f0075_u8;  // certain
-  unsigned char _pad_0076[1];
-  // f0077_unknown: width unknown (guess)
-  unsigned char _pad_0077[1];
-  // f0078_unknown: width unknown (guess)
-  unsigned char _pad_0078[1];
-  unsigned char f0079_u8;  // certain
-  unsigned char _pad_007a[98];
-  unsigned int f00dc_u32;  // high
-  unsigned char _pad_00e0[8];
-  unsigned int f00e8_u32;  // certain
-  unsigned int f00ec_u32;  // high
-  unsigned int f00f0_u32;  // high
-  unsigned char _pad_00f4[112];
   unsigned int f0164_u32;  // certain
   unsigned char _pad_0168[1];
   unsigned char f0169_u8;  // certain

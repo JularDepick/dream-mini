@@ -25,18 +25,6 @@ public:
   void DrawLine();  // 0x00f267a8
   void clearLine();  // 0x00f26798
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[1];
-  unsigned char f0005_u8;  // high
-  unsigned char _pad_0006[14];
-  unsigned int f0014_ptr;  // high
-  unsigned char _pad_0018[20];
-  unsigned int f002c_u32;  // guess
-  unsigned int f0030_u32;  // guess
-  unsigned char _pad_0034[8];
-  // f003c_unknown: width unknown (guess)
-  unsigned char _pad_003c[160];
-  unsigned int f00dc_u32;  // high
-  unsigned char _pad_00e0[132];
   unsigned int f0164_u32;  // certain
   unsigned int f0168_ptr;  // certain
   unsigned int f016c_ptr;  // certain

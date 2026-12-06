@@ -272,10 +272,12 @@ bool MiniCodeManager::isMiniCodeRTStart()
 }
 
 // ---- jimuLuaReflectToJs @ 0x00fc7c9c
-void MiniCodeManager::jimuLuaReflectToJs(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void MiniCodeManager::jimuLuaReflectToJs(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char arg1)
 {
-  if (*thAt<0x1C, uint32_t>(this)) {
-    uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(this) + 0x1C))((void *)(uintptr_t)(this));
+  /* 原库 0x00fc7c9c: ldr r3,[r0,0x1c]; cmp; r0 = -21; r1 = 实参串对象首字; blx r3. */
+  uintptr_t cb = (uintptr_t)*thAt<0x1C, uint32_t>(this);
+  if (cb != 0) {
+    ((void (*)(int32_t, uintptr_t))cb)(-21, *(uintptr_t *)&arg1);
   }
   return;
 }

@@ -127,8 +127,21 @@ int AccountData::getAccountItem(int p1)
   return (int)((uintptr_t)*(uint32_t *)((uintptr_t)this) + ((uintptr_t)p1 << 3));
 }
 
-int * AccountData::getAccountItemById(int)
+// ---- getAccountItemById @ 009f99f4 ----
+int * AccountData::getAccountItemById(int arg1)
 {
+  /* 原库物品区 [this+0, this+4), 元素 8 字节, 首字为物品 ID; 未命中返回空. */
+  uint32_t const begin = *(uint32_t const *)(const void *)this;
+  uint32_t const end = ((uint32_t const *)(const void *)this)[1];
+  int *entry = reinterpret_cast<int *>(static_cast<uintptr_t>(begin));
+  int *const stop = reinterpret_cast<int *>(static_cast<uintptr_t>(end));
+  for (; entry != stop; entry += 2)
+  {
+    if (*entry == arg1)
+    {
+      return entry;
+    }
+  }
   return 0;
 }
 

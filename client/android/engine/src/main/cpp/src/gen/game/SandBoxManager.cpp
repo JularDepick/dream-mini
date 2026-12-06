@@ -36,10 +36,12 @@ void SandBoxManager::doAction(int, char const*)
 }
 
 // ---- doActionRet @ 0x009f305c
-void SandBoxManager::doActionRet(int, char const*)
+void SandBoxManager::doActionRet(int a, char const *b)
 {
-  if (*thAt<0x4, uint32_t>(this)) {
-    uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(this) + 0x4))((void *)(uintptr_t)(this));
+  /* 原库 0x009f305c: ldr r3,[r0,4]; cmp; blx r3, 实参 r0 = a, r1 = b. */
+  uintptr_t cb = (uintptr_t)f0004_u32;
+  if (cb != 0) {
+    ((void (*)(uintptr_t, uintptr_t))cb)((uintptr_t)a, (uintptr_t)b);
   }
   return;
 }

@@ -1344,16 +1344,9 @@ class profile_struct;
 class tagRect_ToLua;
 
 // ---- external types (namespaced, forward declared) ----
-namespace AbsARSkeletonTree {
-  class VRBone;
-}
-namespace ActorTrader {
-  class SellItem;
-}
-namespace BlockGeomTemplate {
-  class MeshConfig;
-  class ModelConfig;
-}
+// AbsARSkeletonTree 原库为 class: 嵌套类 VRBone 由 gen/game/AbsARSkeletonTree_VRBone.h 展开命名空间
+// ActorTrader 原库为 class: 嵌套类 SellItem 由 gen/game/ActorTrader_SellItem.h 展开命名空间
+// BlockGeomTemplate 原库为 class: 嵌套类 MeshConfig/ModelConfig 由 gen/game/BlockGeomTemplate_Mesh*.h 展开命名空间
 namespace DataStructures {
   class ByteQueue;
 }
@@ -1468,9 +1461,7 @@ namespace FMOD {
   class Sound;
   class System;
 }
-namespace MainMenuStage {
-  class SelectActor;
-}
+// MainMenuStage 原库为 class: 嵌套类 SelectActor 由 gen/game/MainMenuStage_SelectActor.h 展开命名空间
 namespace Mini {
   class HttpReportMgr;
   class HttpReportThread;
@@ -1923,9 +1914,7 @@ namespace ScriptRPC {
   class MiniCodeScriptRPCHandler;
   class ScriptRPCHandler;
 }
-namespace ScriptSupportMgr {
-  class D2GCallData;
-}
+// ScriptSupportMgr 原库为 class: 嵌套类 D2GCallData 由 gen/lua/ScriptSupportMgr_D2GCallData.h 展开命名空间
 namespace android {
   class systeminfo;
 }

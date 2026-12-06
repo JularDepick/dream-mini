@@ -37,20 +37,6 @@ public:
   void SetValue1(float);  // 0x00f7ce74
   void SetValue2(float);  // 0x00f7ceb4
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[1];
-  unsigned char f0005_u8;  // 真字段: 反编译体访问 0x5
-  unsigned char _pad_0006[10];
-  unsigned int f0010_u32;  // guess
-  unsigned char _pad_0014[21];
-  unsigned char f0029_u8;  // 真字段: 反编译体访问 0x29
-  unsigned char _pad_002a[18];
-  // f003c_unknown: width unknown (guess)
-  unsigned char _pad_003c[100];
-  unsigned int f00a0_u32;  // high
-  unsigned int f00a4_u32;  // high
-  unsigned char _pad_00a8[52];
-  unsigned int f00dc_u32;  // high
-  unsigned char _pad_00e0[132];
   unsigned int f0164_ptr;  // certain
   unsigned int f0168_ptr;  // certain
   unsigned int f016c_u32;  // certain

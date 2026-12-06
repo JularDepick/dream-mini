@@ -71,34 +71,6 @@ public:
   void setMaxChar(int);  // 0x00f08094
   void setSelBegin(int);  // 0x00f080d0
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[1];
-  unsigned char f0005_u8;  // high
-  unsigned char _pad_0006[14];
-  unsigned int f0014_ptr;  // high
-  unsigned char _pad_0018[17];
-  unsigned char f0029_u8;  // guess
-  unsigned char _pad_002a[2];
-  unsigned int f002c_u32;  // 真字段: 反编译体访问 0x2c
-  unsigned int f0030_u32;  // 真字段: 反编译体访问 0x30
-  unsigned int f0034_u32;  // 真字段: 反编译体访问 0x34
-  unsigned int f0038_u32;  // 真字段: 反编译体访问 0x38
-  unsigned char _pad_003c[24];
-  unsigned int f0054_u32;  // 真字段: 反编译体访问 0x54
-  unsigned char _pad_0058[4];
-  unsigned char f005c_u8;  // certain
-  unsigned char _pad_005d[2];
-  // f005f_unknown: width unknown (guess)
-  unsigned char _pad_005f[1];
-  unsigned char f0060_u8;  // certain
-  unsigned char _pad_0061[16];
-  // f0071_unknown: width unknown (guess)
-  unsigned char _pad_0071[5];
-  unsigned char f0076_u8;  // certain
-  unsigned char _pad_0077[101];
-  unsigned int f00dc_u32;  // certain
-  unsigned char _pad_00e0[8];
-  unsigned int f00e8_u32;  // certain
-  unsigned char _pad_00ec[120];
   unsigned int f0164_ptr;  // certain
   unsigned int f0168_ptr;  // certain
   unsigned int f016c_u32;  // certain

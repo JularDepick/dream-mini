@@ -15,8 +15,20 @@ undefined4 AchievementManager::getAchievementArryNum(int)
   return (undefined4)0;
 }
 
-int * AchievementManager::getAchievementDef(int)
+// ---- getAchievementDef @ 009fdce0 ----
+int * AchievementManager::getAchievementDef(int arg1)
 {
+  /* 原库成就定义区在 +0xc/+0x10, 元素 16 字节, 元素首字为定义指针; 未命中返回空. */
+  uint32_t const *entry = reinterpret_cast<uint32_t const *>(static_cast<uintptr_t>(f000c_ptr));
+  uint32_t const *const stop = reinterpret_cast<uint32_t const *>(static_cast<uintptr_t>(f0010_ptr));
+  for (; entry != stop; entry += 4)
+  {
+    int *const def = reinterpret_cast<int *>(static_cast<uintptr_t>(entry[0]));
+    if (*def == arg1)
+    {
+      return def;
+    }
+  }
   return 0;
 }
 

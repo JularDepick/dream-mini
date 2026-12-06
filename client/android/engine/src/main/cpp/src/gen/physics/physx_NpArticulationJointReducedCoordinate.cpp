@@ -141,8 +141,29 @@ void physx::NpArticulationJointReducedCoordinate::setDrive(physx::PxArticulation
 {
 }
 
-void physx::NpArticulationJointReducedCoordinate::getDrive(physx::PxArticulationAxis::Enum, float&, float&, float&, physx::PxArticulationDriveType::Enum&)
+void physx::NpArticulationJointReducedCoordinate::getDrive(physx::PxArticulationAxis::Enum axis,
+    float& stiffness, float& damping, float& maxForce,
+    physx::PxArticulationDriveType::Enum& driveType)
 {
+  if ((mFlags & 0x200000u) == 0)
+  {
+    const unsigned char* const data = thAt<0x80, unsigned char>(this)
+        + static_cast<unsigned int>(axis) * 0x10u;
+    stiffness = *reinterpret_cast<const float*>(data + 0x00);
+    damping = *reinterpret_cast<const float*>(data + 0x04);
+    maxForce = *reinterpret_cast<const float*>(data + 0x08);
+    driveType = static_cast<physx::PxArticulationDriveType::Enum>(
+        *reinterpret_cast<const unsigned int*>(data + 0x0c));
+    return;
+  }
+  const unsigned char* const core = static_cast<const unsigned char*>(
+      physx_rt::ptrSlotGet(mCore)) + static_cast<unsigned int>(axis) * 0x10u;
+  stiffness = *reinterpret_cast<const float*>(core + 0xcc);
+  damping = *reinterpret_cast<const float*>(core + 0xd0);
+  maxForce = *reinterpret_cast<const float*>(core + 0xd4);
+  driveType = static_cast<physx::PxArticulationDriveType::Enum>(
+      *reinterpret_cast<const unsigned int*>(core + 0xd8));
+  return;
 }
 
 void physx::NpArticulationJointReducedCoordinate::setDriveTarget(physx::PxArticulationAxis::Enum, float)

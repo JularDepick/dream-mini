@@ -34,19 +34,6 @@ public:
   void ToggleGroupOpen(int);  // 0x00f27bf8
   void updatePos();  // 0x00f27a18
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[1];
-  unsigned char f0005_u8;  // high
-  unsigned char _pad_0006[10];
-  unsigned int f0010_u32;  // guess
-  unsigned int f0014_ptr;  // high
-  // f0018_unknown: width unknown (guess)
-  unsigned char _pad_0018[67];
-  // f005b_unknown: width unknown (guess)
-  unsigned char _pad_005b[1];
-  // f005c_unknown: width unknown (guess)
-  unsigned char _pad_005c[4];
-  // f0060_unknown: width unknown (guess)
-  unsigned char _pad_0060[260];
   unsigned int f0164_u32;  // certain
   unsigned int f0168_u32;  // certain
   unsigned int f016c_u32;  // certain

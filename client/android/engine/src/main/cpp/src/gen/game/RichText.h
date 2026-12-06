@@ -100,58 +100,6 @@ public:
   // ---- static data members ----
   static unsigned int m_nInstanceCount;
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[1];
-  unsigned char f0005_u8;  // 真字段: 反编译体访问 0x5
-  unsigned char _pad_0006[14];
-  unsigned int f0014_u32;  // 真字段: 反编译体访问 0x14
-  unsigned char _pad_0018[8];
-  // f0020_unknown: width unknown (guess)
-  unsigned char _pad_0020[9];
-  unsigned char f0029_u8;  // guess
-  unsigned char f002a_u8;  // high
-  unsigned char _pad_002b[1];
-  unsigned int f002c_u32;  // high
-  unsigned int f0030_u32;  // high
-  unsigned int f0034_u32;  // high
-  unsigned int f0038_u32;  // high
-  unsigned int f003c_u32;  // guess
-  unsigned int f0040_u32;  // guess
-  unsigned int f0044_u32;  // guess
-  unsigned int f0048_u32;  // high
-  unsigned char _pad_004c[8];
-  unsigned int f0054_u32;  // guess
-  unsigned char _pad_0058[1];
-  unsigned short f0059_u16;  // high
-  unsigned char _pad_005b[1];
-  unsigned char f005c_u8;  // certain
-  unsigned char _pad_005d[1];
-  unsigned char f005e_u8;  // certain
-  unsigned char _pad_005f[1];
-  // f0060_unknown: width unknown (guess)
-  unsigned char _pad_0060[2];
-  // f0062_unknown: width unknown (guess)
-  unsigned char _pad_0062[6];
-  unsigned char f0068_u8;  // certain
-  unsigned char _pad_0069[2];
-  unsigned char f006b_u8;  // certain
-  unsigned char _pad_006c[1];
-  // f006d_unknown: width unknown (guess)
-  unsigned char _pad_006d[11];
-  // f0078_unknown: width unknown (guess)
-  unsigned char _pad_0078[4];
-  unsigned char f007c_u8;  // certain
-  unsigned char _pad_007d[1];
-  unsigned char f007e_u8;  // high
-  // f007f_unknown: width unknown (guess)
-  unsigned char _pad_007f[12];
-  // f008b_unknown: width unknown (guess)
-  unsigned char _pad_008b[1];
-  // f008c_unknown: width unknown (guess)
-  unsigned char _pad_008c[43];
-  unsigned char f00b7_u8;  // guess
-  unsigned char _pad_00b8[36];
-  unsigned int f00dc_u32;  // guess
-  unsigned char _pad_00e0[132];
   unsigned short f0164_u16;  // high
   unsigned short f0166_u16;  // certain
   unsigned int f0168_u32;  // certain

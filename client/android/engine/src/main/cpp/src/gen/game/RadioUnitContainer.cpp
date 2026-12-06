@@ -114,9 +114,27 @@ undefined4 RadioUnitContainer::getStateValueInt()
   return (*(unsigned int *)((char *)thAt<0x58>(this)));
 }
 
-undefined4 RadioUnitContainer::connectTo(RadioUnitContainer*, int)
+// ---- connectTo @ 00ddceec
+undefined4 RadioUnitContainer::connectTo(RadioUnitContainer *arg1, int arg2)
 {
-  return (undefined4)0;
+  /* 原库: 先取对方虚槽 +0x16c (getEmptySlot) 的空槽位, 负值返回 -1;
+     再取自身同槽位, 负值返回 1; 两侧互走虚槽 +0x170 (setConnectSlot),
+     各把对方 +0x28 处的 WCoord 槽位登记到自己这边, 成功返回 0. */
+  uintptr_t const self = (uintptr_t)this;
+  uintptr_t const other = (uintptr_t)arg1;
+  int32_t const slotOther =
+      (*(int32_t (**)(uintptr_t, int))(*(uintptr_t *)other + 0x16c))(other, arg2);
+  if (slotOther < 0)
+    return 0xffffffff;
+  int32_t const slotSelf =
+      (*(int32_t (**)(uintptr_t, int))(*(uintptr_t *)self + 0x16c))(self, arg2);
+  if (slotSelf < 0)
+    return 1;
+  (*(void (**)(uintptr_t, int32_t, uintptr_t, int))(*(uintptr_t *)self + 0x170))(
+      self, slotSelf, reinterpret_cast<uintptr_t>(thAtU<0x28, uint32_t>(other)), arg2);
+  (*(void (**)(uintptr_t, int32_t, uintptr_t, int))(*(uintptr_t *)other + 0x170))(
+      other, slotOther, reinterpret_cast<uintptr_t>(thAtU<0x28, uint32_t>(self)), arg2);
+  return 0;
 }
 
 uint RadioUnitContainer::getEmptySlot(int)

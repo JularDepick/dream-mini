@@ -78,35 +78,6 @@ public:
   void setDrawOtherColor(bool, int, int, int, int);  // 0x00f2f658
   void setSelBegin(int);  // 0x00f2f564
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned int f0004_u32;  // high
-  unsigned char _pad_0008[12];
-  unsigned int f0014_u32;  // 真字段: 反编译体访问 0x14
-  unsigned char _pad_0018[20];
-  unsigned int f002c_u32;  // high
-  unsigned int f0030_u32;  // high
-  unsigned int f0034_u32;  // high
-  unsigned int f0038_u32;  // high
-  // f003c_unknown: width unknown (guess)
-  unsigned char _pad_003c[29];
-  // f0059_unknown: width unknown (guess)
-  unsigned char _pad_0059[3];
-  unsigned char f005c_u8;  // certain
-  unsigned char f005d_u8;  // certain
-  unsigned char f005e_u8;  // certain
-  unsigned char _pad_005f[4];
-  unsigned char f0063_u8;  // certain
-  // f0064_unknown: width unknown (guess)
-  unsigned char _pad_0064[2];
-  unsigned char f0066_u8;  // certain
-  unsigned char f0067_u8;  // certain
-  unsigned char _pad_0068[10];
-  unsigned char f0072_u8;  // certain
-  unsigned char _pad_0073[5];
-  unsigned char _pad_0078[1];
-  // f0079_unknown: width unknown (guess)
-  unsigned char _pad_0079[99];
-  unsigned int f00dc_u32;  // certain
-  unsigned char _pad_00e0[132];
   unsigned int f0164_u32;  // certain
   unsigned int f0168_u32;  // certain
   unsigned int f016c_u32;  // certain

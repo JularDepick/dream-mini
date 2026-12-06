@@ -99,17 +99,8 @@ public:
   undefined4 toScreenX(int);  // 0x00f232b8
   undefined4 toScreenY(int);  // 0x00f232d0
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char f0004_u8;  // high
-  unsigned char f0005_u8;  // certain
-  unsigned char f0006_u8;  // certain
-  unsigned char f0007_u8;  // certain
-  unsigned int f0008_u32;  // high
-  unsigned char f000c_u8;  // high
-  unsigned char f000d_u8;  // certain
-  unsigned char f000e_u8;  // certain
-  unsigned char f000f_u8;  // certain
-  unsigned int f0010_ptr;  // certain
-  unsigned int f0014_ptr;  // certain
+  // 派生块只登记原库偏移 >= 基类 sizeof(UIObject = 0x18) 的字段;
+  // 原库 0x04..0x17 属于基类, 已由 UIObject 的 _pad_0004[12]/f0010_u32/f0014_u32 覆盖.
   unsigned int f0018_u32;  // certain
   unsigned int f001c_u32;  // certain
   unsigned int f0020_u32;  // high

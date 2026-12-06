@@ -36,7 +36,6 @@ public:
   void SetText(char const*);  // 0x00f4a9c0
   void ShowBrowserPanel(bool);  // 0x00f4a930
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[352];
   unsigned int f0164_u32;  // certain
 };
 

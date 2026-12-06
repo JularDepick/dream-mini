@@ -32,8 +32,31 @@ void PackingFullyCustomModelMgr::addResPackingFcm(FullyCustomModel *fcm)
   v->push_back(fcm);
 }
 
+// ---- clearReviewMesh @ 00771004
 void PackingFullyCustomModelMgr::clearReviewMesh()
 {
+  /* 原库: +0x38/+0x3c 是 4 字节步长的对象指针区间 (begin/finish), 逐元素回收审查网格.
+     元素先走自身虚槽 +0x38; 复核非空后走虚槽 +0x18 (删除析构槽) 并把槽清 0;
+     begin 每轮从 +0x38 重取 (回收过程可能改动容器), 收尾把 finish 收敛到当前 begin. */
+  uintptr_t begin = (uintptr_t)f0038_u32;
+  if (3 < (uint32_t)((uintptr_t)f003c_ptr - begin)) {
+    uint32_t i = 0;
+    for (;;) {
+      uintptr_t mesh = (uintptr_t)*reinterpret_cast<uint32_t *>(begin + i * 4);
+      (*(void (**)(uintptr_t))(*reinterpret_cast<uintptr_t *>(mesh) + 0x38))(mesh);
+      begin = (uintptr_t)f0038_u32;
+      mesh = (uintptr_t)*reinterpret_cast<uint32_t *>(begin + i * 4);
+      if (mesh != 0) {
+        (*(void (**)(uintptr_t))(*reinterpret_cast<uintptr_t *>(mesh) + 0x18))(mesh);
+        *reinterpret_cast<uint32_t *>(begin + i * 4) = 0;
+        begin = (uintptr_t)f0038_u32;
+      }
+      ++i;
+      if (!(i < (uint32_t)(((uintptr_t)f003c_ptr - begin) >> 2)))
+        break;
+    }
+  }
+  f003c_ptr = (uint32_t)begin;
 }
 
 // ---- converRelativePosByPlaceDir @ 00771180

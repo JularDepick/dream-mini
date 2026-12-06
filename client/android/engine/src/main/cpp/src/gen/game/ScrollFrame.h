@@ -47,30 +47,6 @@ public:
   void SetVerticalScrollRange(int);  // 0x00f384b4
   void reCalChildrenAbs();  // 0x00f38998
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[37];
-  unsigned char f0029_u8;  // high
-  unsigned char _pad_002a[2];
-  unsigned int f002c_u32;  // high
-  unsigned int f0030_u32;  // high
-  unsigned int f0034_u32;  // guess
-  unsigned int f0038_u32;  // guess
-  unsigned char _pad_003c[20];
-  unsigned int f0050_ptr;  // high
-  unsigned char _pad_0054[19];
-  unsigned char f0067_u8;  // certain
-  unsigned char _pad_0068[1];
-  unsigned char f0069_u8;  // certain
-  unsigned char _pad_006a[42];
-  unsigned int f0094_u32;  // high
-  unsigned int f0098_ptr;  // high
-  unsigned int f009c_ptr;  // high
-  unsigned char _pad_00a0[60];
-  unsigned int f00dc_u32;  // high
-  unsigned int f00e0_u32;  // high
-  unsigned char _pad_00e4[8];
-  unsigned int f00ec_u32;  // high
-  unsigned int f00f0_u32;  // high
-  unsigned char _pad_00f4[112];
   unsigned int f0164_u32;  // certain
   unsigned int f0168_ptr;  // certain
   unsigned int f016c_u32;  // certain

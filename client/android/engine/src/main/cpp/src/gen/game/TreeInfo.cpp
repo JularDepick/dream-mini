@@ -73,8 +73,26 @@ void TreeInfo::Normalize(float, float, float, float, TreeInfo*)
 {
 }
 
-void TreeInfo::SetNodeFrame(Frame*)
+// ---- SetNodeFrame @ 00f4910c
+void TreeInfo::SetNodeFrame(Frame *arg1)
 {
+  /* 原库: +0x24 是 Frame* 槽; 同指针直接返回. 否则旧值的引用计数 (+0x18) 减一,
+     归零时走其虚槽 +0x10 (Frame 的删除析构槽) 并清槽; 新值计数加一后落槽. */
+  uintptr_t const next = (uintptr_t)arg1;
+  uintptr_t const cur = (uintptr_t)f0024_ptr;
+  if (cur != next) {
+    if (cur != 0) {
+      int32_t const cnt = *(int32_t *)(cur + 0x18) - 1;
+      *reinterpret_cast<int32_t *>(cur + 0x18) = cnt;
+      if (cnt == 0)
+        (*(void (**)(uintptr_t))(*(uintptr_t *)cur + 0x10))(cur);
+      f0024_ptr = 0;
+    }
+    if (next != 0) {
+      *reinterpret_cast<int32_t *>(next + 0x18) = *(int32_t *)(next + 0x18) + 1;
+      f0024_ptr = (uint32_t)next;
+    }
+  }
 }
 
 static_assert(sizeof(TreeInfo_layout32) == 40, "sizeof mismatch for TreeInfo");

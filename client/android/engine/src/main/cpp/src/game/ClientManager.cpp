@@ -5679,11 +5679,12 @@ LAB_00673db8:
     stub_func_0x00a379c4(iVar3);
   }
 LAB_00673e70:
-  stub_LockSection_LockSection(((uintptr_t)this) + 4);
+  /* 原库 0x00673e72: adds r0,#0x10 -> bl 0xea747c; 0x00673e88: cmp (this+8); 0x00673ee8: adds r0,r3,#4. */
+  stub_LockSection_LockSection(((uintptr_t)this) + 0x10);
   piVar7 = (int *)fld_0x8_u32();
   do {
-    if ((int *)((uintptr_t)this + 2) == (int *)(uintptr_t)piVar7) {
-      stub_LockSection_LockSection(((uintptr_t)this) + 1);
+    if ((int *)((uintptr_t)this + 8) == (int *)(uintptr_t)piVar7) {
+      stub_LockSection_LockSection(((uintptr_t)this) + 4);
       **(uint32_t **)(iVar4 + iRam00673f78) = 0;
       return;
     }
@@ -9886,11 +9887,12 @@ ClientManager::ClientManager() {
   iVar5 = iRam0067c7cc + 0x67c44c;
   piVar6 = *(int **)(iVar5 + iRam0067c7d0);
   *piVar6 = (int)(uintptr_t)this;
-  stub_LockSection_LockSection(((uintptr_t)this) + 1);
-  piVar15 = (int *)((uintptr_t)this + 2);
+  /* 原库 0x0067c474: r0 = this+4 -> bl 0xea746c; 0x0067c482/0x0067c484 自指 this+8; 0x0067c492: r0 = this+0x10. */
+  stub_LockSection_LockSection(((uintptr_t)this) + 4);
+  piVar15 = (int *)((uintptr_t)this + 8);
   fld_0x8_u32() = (int)(uintptr_t)piVar15;
   fld_0xc_u32() = (int)(uintptr_t)piVar15;
-  stub_LockSection_LockSection(((uintptr_t)this) + 4);
+  stub_LockSection_LockSection(((uintptr_t)this) + 0x10);
   fld_0x14_u32() = 0;
   fld_0x18_u32() = 0;
   fld_0x1c_u32() = 0;
@@ -10091,7 +10093,8 @@ LAB_0067c626:
       stub_func_0x00a379c4(piVar11);
       piVar11 = (int *)iVar16;
     }
-    stub_LockSection_LockSection(((uintptr_t)this) + 1);
+    /* 原库 0x0067c8f2: r0 = sb = this+4 -> bl 0xea747c. */
+    stub_LockSection_LockSection(((uintptr_t)this) + 4);
     *piVar6 = 0;
     stub_func_0x00a37984();
     if (piVar11[0x78] + -0xc != iVar3) {
@@ -10141,7 +10144,8 @@ LAB_0067c626:
       stub_func_0x00a379c4(piVar12);
       piVar12 = piVar13;
     }
-    stub_LockSection_LockSection(((uintptr_t)this) + 4);
+    /* 原库 0x0067c898: r0 = [sp+0x14] = this+0x10 -> bl 0xea747c. */
+    stub_LockSection_LockSection(((uintptr_t)this) + 0x10);
     piVar12 = piVar9;
   } while( true );
 }

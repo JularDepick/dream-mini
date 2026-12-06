@@ -66,34 +66,6 @@ public:
   void SwapCooldownMembers(Button*);  // 0x00f74eb0
   void setTipFrame();  // 0x00f77c78
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[1];
-  unsigned char f0005_u8;  // 真字段: 反编译体访问 0x5
-  unsigned char _pad_0006[35];
-  unsigned char f0029_u8;  // guess
-  unsigned char _pad_002a[2];
-  unsigned int f002c_u32;  // certain
-  unsigned int f0030_u32;  // certain
-  unsigned int f0034_u32;  // certain
-  unsigned int f0038_u32;  // certain
-  unsigned char _pad_003c[29];
-  unsigned char f0059_u8;  // certain
-  unsigned char f005a_u8;  // certain
-  unsigned char _pad_005b[4];
-  // f005f_unknown: width unknown (guess)
-  unsigned char _pad_005f[8];
-  unsigned char f0067_u8;  // certain
-  unsigned char _pad_0068[9];
-  // f0071_unknown: width unknown (guess)
-  unsigned char _pad_0071[2];
-  // f0073_unknown: width unknown (guess)
-  unsigned char _pad_0073[45];
-  unsigned int f00a0_ptr;  // high
-  unsigned int f00a4_ptr;  // high
-  unsigned char _pad_00a8[56];
-  unsigned int f00e0_u32;  // certain
-  unsigned char _pad_00e4[4];
-  unsigned int f00e8_u32;  // certain
-  unsigned char _pad_00ec[120];
   unsigned int f0164_u32;  // high
   unsigned char _pad_0168[1];
   unsigned char f0169_u8;  // certain

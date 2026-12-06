@@ -48,8 +48,10 @@ undefined4 PythonScriptWrap::CPy_Start()
 // ---- CPy_Stop @ 0x00f8cd78
 void PythonScriptWrap::CPy_Stop()
 {
-  if (*thAt<0xC, uint32_t>(this)) {
-    uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(this) + 0xC))((void *)(uintptr_t)(this));
+  /* 原库 0x00f8cd78: ldr r3,[r0,0xc]; cmp; blx r3, 无实参. */
+  uintptr_t cb = (uintptr_t)f000c_ptr;
+  if (cb != 0) {
+    ((void (*)())cb)();
   }
   return;
 }

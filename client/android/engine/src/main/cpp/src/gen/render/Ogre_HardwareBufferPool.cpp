@@ -5,12 +5,14 @@
 // ---- HardwareBufferPool @ 0x01036e94 ----
 Ogre::HardwareBufferPool::HardwareBufferPool()
 {
-  // 原库: vptr + 两组链表哨兵(+0x4..0x18) + 尾部 LockSection(+0x1c); vptr 区 0x0 跳过.
-  f0004_ptr = (unsigned int)(uintptr_t)(this + 1);
-  f0008_u32 = (unsigned int)(uintptr_t)(this + 1);
+  /* 原库 0x01036ea2..0x01036eb8: 两组链表哨兵自指 this+4 / this+0x10, +0xc 与 +0x18 清零,
+     尾部落 LockSection(this+0x1c). 自指值取字段自身地址, 随 vptr 宽度自动落在逻辑槽上;
+     原先写 this+1 / this+4 是对指针做加法(= +0x30 / +0xc0 字节), 不是字段地址. */
+  f0004_ptr = (unsigned int)(uintptr_t)&f0004_ptr;
+  f0008_u32 = (unsigned int)(uintptr_t)&f0004_ptr;
   f000c_u32 = 0;
-  f0010_ptr = (unsigned int)(uintptr_t)(this + 4);
-  f0014_u32 = (unsigned int)(uintptr_t)(this + 4);
+  f0010_ptr = (unsigned int)(uintptr_t)&f0010_ptr;
+  f0014_u32 = (unsigned int)(uintptr_t)&f0010_ptr;
   f0018_u32 = 0;
 }
 
@@ -27,6 +29,7 @@ Ogre::HardwareBuffer* Ogre::HardwareBufferPool::allocBuffer(unsigned int)
 void Ogre::HardwareBufferPool::freeBuffer(Ogre::HardwareBuffer*)
 {
 }
+
 
 // ---- garbageCollect @ 0x010371ac
 void Ogre::HardwareBufferPool::garbageCollect()

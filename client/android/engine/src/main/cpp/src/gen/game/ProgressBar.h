@@ -27,19 +27,6 @@ public:
   void SetTexture(char const*);  // 0x00f31900
   void SetValue(float);  // 0x00f3189c
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[1];
-  unsigned char f0005_u8;  // high
-  unsigned char _pad_0006[14];
-  unsigned int f0014_ptr;  // high
-  unsigned char _pad_0018[17];
-  unsigned char f0029_u8;  // 真字段: 反编译体访问 0x29
-  unsigned char _pad_002a[34];
-  unsigned int f004c_u32;  // guess
-  unsigned char _pad_0050[12];
-  // f005c_unknown: width unknown (guess)
-  unsigned char _pad_005c[4];
-  // f0060_unknown: width unknown (guess)
-  unsigned char _pad_0060[260];
   unsigned int f0164_ptr;  // certain
   float f0168_f32;  // certain
   unsigned int f016c_u32;  // certain

@@ -37,22 +37,6 @@ public:
   void SetNode(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int);  // 0x00f49eb8
   void SetOffsetTree(int, int);  // 0x00f49ecc
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[40];
-  unsigned int f002c_u32;  // high
-  unsigned int f0030_u32;  // high
-  unsigned char _pad_0034[4];
-  unsigned int f0038_u32;  // high
-  // f003c_unknown: width unknown (guess)
-  unsigned char _pad_003c[37];
-  unsigned char _pad_0061[1];
-  unsigned char _pad_0062[1];
-  unsigned char _pad_0063[1];
-  // f0064_unknown: width unknown (guess)
-  unsigned char _pad_0064[8];
-  unsigned char _pad_006c[1];
-  unsigned char _pad_006d[111];
-  unsigned int f00dc_u32;  // high
-  unsigned char _pad_00e0[132];
   unsigned int f0164_u32;  // certain
   unsigned int f0168_u32;  // certain
   unsigned int f016c_u32;  // certain

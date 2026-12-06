@@ -15,8 +15,28 @@ void CTriggerAreaToolManager::AddPoint(TriggerAreaToolData&)
 {
 }
 
+// ---- ClearEffect @ 00e2ef28 ----
 void CTriggerAreaToolManager::ClearEffect()
 {
+  /* 原库元素 0x38 字节, 元素 +0x34 为特效粒子指针: 非空时置粒子 +0x4 字节标志并清空该槽. */
+  uint32_t const begin = f0000_u32;
+  uint32_t const end = f0004_ptr;
+  if (begin == end)
+  {
+    return;
+  }
+  char *p = reinterpret_cast<char *>(static_cast<uintptr_t>(begin));
+  char *const stop = reinterpret_cast<char *>(static_cast<uintptr_t>(end));
+  for (; p != stop; p += 0x38)
+  {
+    uint32_t const effect = *(uint32_t const *)(const void *)(p + 0x34);
+    if (effect != 0)
+    {
+      *(uint8_t *)(uintptr_t)(effect + 4) = 1;
+      *(uint32_t *)(void *)(p + 0x34) = 0;
+    }
+  }
+  return;
 }
 
 void CTriggerAreaToolManager::CreateEffect(World*)

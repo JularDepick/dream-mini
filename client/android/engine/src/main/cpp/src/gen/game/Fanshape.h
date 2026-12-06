@@ -27,17 +27,6 @@ public:
   void SetFanShape(int, int, int);  // 0x00f7e35c
   void SetRadius(int);  // 0x00f7e320
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[40];
-  unsigned int f002c_u32;  // guess
-  unsigned int f0030_u32;  // guess
-  unsigned int f0034_u32;  // guess
-  unsigned int f0038_u32;  // guess
-  // f003c_unknown: width unknown (guess)
-  unsigned char _pad_003c[32];
-  unsigned char f005c_u8;  // certain
-  unsigned char _pad_005d[127];
-  unsigned int f00dc_u32;  // high
-  unsigned char _pad_00e0[132];
   unsigned int f0164_u32;  // certain
   float f0168_f32;  // certain
   float f016c_f32;  // certain

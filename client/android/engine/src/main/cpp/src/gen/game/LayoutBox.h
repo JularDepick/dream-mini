@@ -37,19 +37,6 @@ public:
   void setSpaceY(int);  // 0x00f21bd0
   void setStyle(char const*);  // 0x00f21bb8
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[38];
-  unsigned char f002a_u8;  // certain
-  unsigned char _pad_002b[47];
-  unsigned char f005a_u8;  // certain
-  unsigned char _pad_005b[2];
-  unsigned char f005d_u8;  // certain
-  unsigned char _pad_005e[130];
-  unsigned int f00e0_u32;  // certain
-  unsigned char _pad_00e4[4];
-  unsigned int f00e8_u32;  // certain
-  unsigned int f00ec_ptr;  // high
-  unsigned int f00f0_u32;  // high
-  unsigned char _pad_00f4[112];
   unsigned int f0164_u32;  // certain
   unsigned char f0168_u8;  // high
   unsigned char f0169_u8;  // certain

@@ -7,6 +7,7 @@
 
 #include <stddef.h>
 #include "gen/th_abi.h"
+#include "gen/physics/physx_shdfnd.h"
 #include "gen/game/ClientActor.h"
 #include "gen/game/FloatingTextMgr.h"
 #include "gen/physics/physx_BigConvexData.h"
@@ -101,6 +102,20 @@ physx::PxBatchQueryDesc const* physx::NpBatchQuery::getDesc() const
 // 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
 void physx::NpBatchQuery::finalizeExecute()
 {
+  *thAt<0x18, unsigned int>(this) = 0u;
+  *thAt<0x6c, unsigned int>(this) = 0xfffffff0u;
+  *thAt<0x24, unsigned int>(this) = 0u;
+  *thAt<0x20, unsigned int>(this) = 0u;
+  *thAt<0x1c, unsigned int>(this) = 0u;
+  *thAt<0x70, unsigned char>(this) = 0;
+  int volatile* const word = thAt<0x28, int>(this);
+  int old;
+  do
+  {
+    old = *word;
+  }
+  while (physx::shdfnd::atomicCompareExchange(word, 0, old) != old);
+  return;
 }
 
 void physx::NpBatchQuery::resetResultBuffers()

@@ -2,6 +2,7 @@
 // class: BlockHardwire
 #include "gen/game/BlockHardwire.h"
 #include "gen/physics/CollisionDetect.h"
+#include "gen/game/WCoord.h"
 
 // ---- BlockHardwire @ 00dbb6e4 ----
 BlockHardwire::BlockHardwire()
@@ -41,8 +42,20 @@ void BlockHardwire::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
 {
 }
 
-void BlockHardwire::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
+// ---- createCollideData @ 00dba44c ----
+void BlockHardwire::createCollideData(CollisionDetect* a1, World*, WCoord const& a3)
 {
+  /* 原库以 1/100 格为单位构造碰撞盒: 三轴各内缩 0x19, 边长 0x32 (0x19..0x4b). */
+  WCoord wMin;
+  wMin.x = a3.x * 100 + 0x19;
+  wMin.y = a3.y * 100 + 0x19;
+  wMin.z = a3.z * 100 + 0x19;
+  WCoord wMax;
+  wMax.x = a3.x * 100 + 0x4b;
+  wMax.y = a3.y * 100 + 0x4b;
+  wMax.z = a3.z * 100 + 0x4b;
+  a1->addObstacle(wMin, wMax);
+  return;
 }
 
 undefined4 BlockHardwire::canProvidePower()

@@ -31,32 +31,6 @@ public:
   void drawIcon(int, int, float, OFFSET_DIRECTION);  // 0x00f1f170
   void setIconNumber(int);  // 0x00f2017c
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[1];
-  unsigned char f0005_u8;  // 真字段: 反编译体访问 0x5
-  unsigned char _pad_0006[38];
-  unsigned int f002c_u32;  // guess
-  unsigned int f0030_u32;  // guess
-  unsigned int f0034_u32;  // guess
-  unsigned int f0038_u32;  // guess
-  // f003c_unknown: width unknown (guess)
-  unsigned char _pad_003c[30];
-  // f005a_unknown: width unknown (guess)
-  unsigned char _pad_005a[3];
-  // f005d_unknown: width unknown (guess)
-  unsigned char _pad_005d[3];
-  // f0060_unknown: width unknown (guess)
-  unsigned char _pad_0060[3];
-  // f0063_unknown: width unknown (guess)
-  unsigned char _pad_0063[7];
-  // f006a_unknown: width unknown (guess)
-  unsigned char _pad_006a[9];
-  unsigned char f0073_u8;  // certain
-  // f0074_unknown: width unknown (guess)
-  unsigned char _pad_0074[1];
-  // f0075_unknown: width unknown (guess)
-  unsigned char _pad_0075[103];
-  unsigned int f00dc_u32;  // high
-  unsigned char _pad_00e0[132];
   unsigned int f0164_u32;  // certain
   unsigned int f0168_u32;  // certain
   unsigned int f016c_u32;  // certain

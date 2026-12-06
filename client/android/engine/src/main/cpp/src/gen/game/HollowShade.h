@@ -23,17 +23,6 @@ public:
   void CopyMembers(HollowShade*);  // 0x00f1e524
   void SetShadeRect(int, int, int, int, int);  // 0x00f1e58c
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[1];
-  unsigned char f0005_u8;  // high
-  unsigned char _pad_0006[14];
-  unsigned int f0014_ptr;  // high
-  unsigned char _pad_0018[65];
-  // f0059_unknown: width unknown (guess)
-  unsigned char _pad_0059[1];
-  // f005a_unknown: width unknown (guess)
-  unsigned char _pad_005a[1];
-  // f005b_unknown: width unknown (guess)
-  unsigned char _pad_005b[265];
   unsigned int f0164_u32;  // certain
   unsigned int f0168_u32;  // certain
   unsigned int f016c_ptr;  // certain

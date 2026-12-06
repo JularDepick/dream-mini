@@ -31,9 +31,7 @@ public:
   static unsigned int m_TotalBufferBytes;
   static unsigned int m_TotalBufferNum;
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[1];
-  // f0001_unknown: width unknown (guess)
-  unsigned char _pad_0001[3];
+  // 原库 +0x00 是 4 字节 vptr 槽, 由编译器按宿主宽度生成, 此处不重复声明垫付字段.
   unsigned int f0004_ptr;  // certain
   unsigned int f0008_u32;  // certain
   unsigned int f000c_u32;  // certain
@@ -51,8 +49,7 @@ public:
 #pragma pack(push, 1)
 struct Ogre_HardwareBufferPool_layout32
 {
-  unsigned char _pad_0000[1];
-  unsigned char _pad_0001[3];
+  unsigned int f0000_vfptr;
   unsigned int f0004_ptr;
   unsigned int f0008_u32;
   unsigned int f000c_u32;

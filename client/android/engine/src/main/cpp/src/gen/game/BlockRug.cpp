@@ -2,6 +2,7 @@
 // class: BlockRug
 #include "gen/game/BlockRug.h"
 #include "gen/physics/CollisionDetect.h"
+#include "gen/game/WCoord.h"
 
 BlockRug::BlockRug()
 {
@@ -21,8 +22,20 @@ void BlockRug::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
 {
 }
 
-void BlockRug::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
+// ---- createCollideData @ 00db0af4 ----
+void BlockRug::createCollideData(CollisionDetect* a1, World*, WCoord const& a3)
 {
+  /* 原库以 1/100 格为单位构造碰撞盒: x/z 各占 1 格, y 向高 1. */
+  WCoord wMin;
+  wMin.x = a3.x * 100;
+  wMin.y = a3.y * 100;
+  wMin.z = a3.z * 100;
+  WCoord wMax;
+  wMax.x = wMin.x + 100;
+  wMax.y = wMin.y + 1;
+  wMax.z = wMin.z + 100;
+  a1->addObstacle(wMin, wMax);
+  return;
 }
 
 void BlockRug::onBlockRemoved(World*, WCoord const&, int, int)
