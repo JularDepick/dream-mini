@@ -3,6 +3,7 @@
 #include "gen/game/BlockPressurePlate.h"
 #include "gen/game/BaseSection.h"
 #include "gen/game/BlockMaterial.h"
+#include "gen/game/WCoord.h"
 #include "gen/physics/CollisionDetect.h"
 #include "game/World.h"
 
@@ -40,6 +41,25 @@ void BlockPressurePlate::createBlockMesh(BaseSection*, WCoord const&, SectionMes
 
 void BlockPressurePlate::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
 {
+  /* 0x006d43c8: getBlockData(a2,a3) -> getSensitiveAABB -> addObstacle(min,min+size). */
+  uint32_t dir = static_cast<uint32_t>(a2->getBlockData((uintptr_t)&a3));
+  CollideAABB aabb;
+  int32_t *const box = reinterpret_cast<int32_t *>(&aabb);
+  for (int i = 0; i < 6; ++i) {
+    box[i] = 0;
+  }
+  getSensitiveAABB(aabb, a3, static_cast<int32_t>(dir));
+  WCoord wMin;
+  WCoord wMax;
+  int32_t *const mn = reinterpret_cast<int32_t *>(&wMin);
+  int32_t *const mx = reinterpret_cast<int32_t *>(&wMax);
+  mn[0] = box[0];
+  mn[1] = box[1];
+  mn[2] = box[2];
+  mx[0] = box[0] + box[3];
+  mx[1] = box[1] + box[4];
+  mx[2] = box[2] + box[5];
+  a1->addObstacle(wMin, wMax);
 }
 
 // ---- canProvidePower @ 006d3f7c

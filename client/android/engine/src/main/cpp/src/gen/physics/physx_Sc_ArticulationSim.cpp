@@ -11,6 +11,11 @@
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
 #include "gen/render/Ogre_PhysXScene.h"
 
+namespace {
+// 原库 HintPreloadData 只做预取, 不改变读写结果; 本地空实现保留调用点形态且不引入外部符号.
+inline void HintPreloadData(const void*) {}
+}
+
 physx::Sc::ArticulationSim::ArticulationSim()
 {
 }
@@ -300,6 +305,33 @@ void physx::Sc::ArticulationSim::removeLoopConstraint(physx::Sc::ConstraintSim* 
 
 void physx::Sc::ArticulationSim::saveLastCCDTransform()
 {
+  // ---- saveLastCCDTransform @ 0x01286d34
+  // +0x1c 是 link 元素数, +0x18 是 link 指针数组; 两者与 findBodyIndex/getCCDLinks 同一布局证据.
+  const unsigned int count = *reinterpret_cast<unsigned int*>((char*)this + 0x1c);
+  if (count == 0u)
+  {
+    return;
+  }
+  void* const* const links = *reinterpret_cast<void* const* const*>((char*)this + 0x18);
+  for (unsigned int i = 0u; i != count; ++i)
+  {
+    if (i + 1u < count)
+    {
+      HintPreloadData((const char*)links[i + 1u] + 0x80);
+      HintPreloadData((const char*)links[i + 1u] + 0x100);
+    }
+    void* const body = links[i];
+    const unsigned int* const source =
+        *reinterpret_cast<const unsigned int* const*>((char*)body + 100);
+    unsigned int* const target = reinterpret_cast<unsigned int*>((char*)body + 0x40);
+    target[0] = source[0];
+    target[1] = source[1];
+    target[2] = source[2];
+    target[3] = source[3];
+    target[4] = source[4];
+    target[5] = source[5];
+    target[6] = source[6];
+  }
 }
 
 void physx::Sc::ArticulationSim::setActive(bool, unsigned int)

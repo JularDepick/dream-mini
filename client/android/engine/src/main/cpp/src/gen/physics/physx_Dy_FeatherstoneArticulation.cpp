@@ -3,6 +3,9 @@
 #include "gen/physics/physx_Dy_FeatherstoneArticulation.h"
 
 #include "gen/physics/physx_ptr_slot.h"
+#include "gen/physics/physx_shdfnd_MutexImpl.h"
+#include "gen/physics/physx_shdfnd_Foundation.h"
+#include "gen/physics/physx_PxcScratchAllocator.h"
 #include "gen/physics/physx_Dy_SpatialMatrix.h"
 
 #include "gen/physics/physx_Dy_ArticulationData.h"
@@ -142,26 +145,7 @@ void physx::Dy::FeatherstoneArticulation::packJointData(float const*, float*)
 {
 }
 
-void physx::Dy::FeatherstoneArticulation::unpackJointData(float const*, float*)
-{
-}
-
-// 原库: 以 +0x70 的内嵌 ArticulationData 逐项初始化后, 把 +0x1e8 的 1 字节标志清零.
-// 四处调用的第二参都是 this+0x70 的同一个地址; jcalc 的末两参在原库同为 param_4 (无信息),
-// 按重建侧的具名签名取 bool false.
-void physx::Dy::FeatherstoneArticulation::initializeCommonData()
-{
-  physx::Dy::ArticulationData& data = *thAt<0x70, physx::Dy::ArticulationData>(this);
-  jcalc(data, false);
-  computeRelativeTransformC2P(data);
-  computeRelativeTransformC2B(data);
-  computeSpatialInertia(data);
-  f01e8_flag = 0u;
-}
-
-// ---- getGeneralizedGravityForce @ 0123b79c ----
-// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
-void physx::Dy::FeatherstoneArticulation::getGeneralizedGravityForce(physx::PxVec3 const& p1, physx::PxArticulationCache& p2)
+void physx::Dy::FeatherstoneArticulation::unpackJointData(float const* p1, float* p2)
 {
   int iVar1;
   int iVar2;
@@ -180,10 +164,10 @@ void physx::Dy::FeatherstoneArticulation::getGeneralizedGravityForce(physx::PxVe
   if (*thAt<0x1c0, uint32_t>(this) < 2) {
     return;
   }
-  iVar6 = *thAt<0x1bc, int32_t>(this);
-  iVar7 = *thAt<0x1c8, int32_t>(this);
+  iVar6 = (int32_t)(uintptr_t)physx_rt::ptrSlotGet(f01bc_links);
+  iVar7 = (int32_t)(uintptr_t)physx_rt::ptrSlotGet(*thAt<0x1c8, unsigned int>(this));
   iVar9 = iVar6 + (*thAt<0x1c0, uint32_t>(this) + 0x7ffffff) * 0x20;
-  puVar13 = (uint32_t *)((unsigned char *)((&p2)) + 0x14);
+  puVar13 = (uint32_t *)((unsigned char *)(p2) + 0x14);
   do {
     iVar4 = *(int32_t *)((unsigned char *)(iVar6) + 0x34);
     iVar1 = *(int32_t *)((unsigned char *)(iVar7) + 0x98) * 4;
@@ -196,7 +180,7 @@ void physx::Dy::FeatherstoneArticulation::getGeneralizedGravityForce(physx::PxVe
       iVar5 = 0;
     }
     else {
-      uVar10 = *(uint32_t *)((unsigned char *)((&p1)) + (*(int *)(iVar7 + 0x98) * 4));
+      uVar10 = *(uint32_t *)((unsigned char const *)(p1) + (*(int *)(iVar7 + 0x98) * 4));
       iVar11 = 0x14;
       iVar8 = 0x10;
       iVar12 = 0xc;
@@ -212,7 +196,7 @@ void physx::Dy::FeatherstoneArticulation::getGeneralizedGravityForce(physx::PxVe
       iVar8 = iVar12;
     }
     else {
-      uVar10 = *(uint32_t *)((unsigned char *)((&p1)) + (iVar1 + iVar5));
+      uVar10 = *(uint32_t *)((unsigned char const *)(p1) + (iVar1 + iVar5));
       iVar2 = iVar12;
     }
     puVar13[-4] = uVar10;
@@ -223,7 +207,7 @@ void physx::Dy::FeatherstoneArticulation::getGeneralizedGravityForce(physx::PxVe
       uVar10 = 0;
     }
     else {
-      uVar10 = *(uint32_t *)((unsigned char *)((&p1)) + (iVar1 + iVar3));
+      uVar10 = *(uint32_t *)((unsigned char const *)(p1) + (iVar1 + iVar3));
       iVar3 = iVar2;
     }
     puVar13[-3] = uVar10;
@@ -237,7 +221,7 @@ void physx::Dy::FeatherstoneArticulation::getGeneralizedGravityForce(physx::PxVe
       uVar10 = 0;
     }
     else {
-      uVar10 = *(uint32_t *)((unsigned char *)((&p1)) + (iVar1 + iVar3));
+      uVar10 = *(uint32_t *)((unsigned char const *)(p1) + (iVar1 + iVar3));
       iVar3 = iVar2;
     }
     puVar13[-2] = uVar10;
@@ -249,14 +233,14 @@ void physx::Dy::FeatherstoneArticulation::getGeneralizedGravityForce(physx::PxVe
       iVar2 = iVar3;
     }
     else {
-      uVar10 = *(uint32_t *)((unsigned char *)((&p1)) + (iVar1 + iVar3));
+      uVar10 = *(uint32_t *)((unsigned char const *)(p1) + (iVar1 + iVar3));
     }
     puVar13[-1] = uVar10;
     if (*(int8_t *)((unsigned char *)(iVar4) + 0x107) == '\0') {
       uVar10 = 0;
     }
     else {
-      uVar10 = *(uint32_t *)((unsigned char *)((&p1)) + (iVar1 + iVar2));
+      uVar10 = *(uint32_t *)((unsigned char const *)(p1) + (iVar1 + iVar2));
     }
     *puVar13 = uVar10;
     puVar13 = puVar13 + 6;
@@ -264,6 +248,91 @@ void physx::Dy::FeatherstoneArticulation::getGeneralizedGravityForce(physx::PxVe
   return;
 }
 
+// 原库: 以 +0x70 的内嵌 ArticulationData 逐项初始化后, 把 +0x1e8 的 1 字节标志清零.
+// 四处调用的第二参都是 this+0x70 的同一个地址; jcalc 的末两参在原库同为 param_4 (无信息),
+// 按重建侧的具名签名取 bool false.
+void physx::Dy::FeatherstoneArticulation::initializeCommonData()
+{
+  physx::Dy::ArticulationData& data = *thAt<0x70, physx::Dy::ArticulationData>(this);
+  jcalc(data, false);
+  computeRelativeTransformC2P(data);
+  computeRelativeTransformC2B(data);
+  computeSpatialInertia(data);
+  f01e8_flag = 0u;
+}
+
+// ---- getGeneralizedGravityForce @ 01241428 ----
+// 原库 0x01241428 (672 字节). 真正实现走 scratch 空间: 把重力向量转成标量,
+// 经 inverseDynamicFloatingBase 或 computeGeneralizedForceInv 落到缓存.
+// 反解体 param_2 是 PxVec3 const*, param_3 是 PxArticulationCache*, +0x1dc 是 4 字节指针槽.
+// func_0x011cd2b8 是 scratch arena 的环形出队, 取回一条 0x20 字节记录.
+namespace {
+static void dyFsScratchDequePop(void* arena, void** out)
+{
+  unsigned char* const a = static_cast<unsigned char*>(arena);
+  const uint32_t head = *reinterpret_cast<uint32_t*>(a + 4);
+  unsigned char* const base = *reinterpret_cast<unsigned char**>(a + 8);
+  // 原库 iVar9 + (head + 0x3fffffff) * 4, 32 位回绕后即 base + head * 4 - 4.
+  const int32_t delta = static_cast<int32_t>((head + 0x3fffffffu) * 4u);
+  unsigned char* const readAt = base + delta;
+  const uint32_t value = *reinterpret_cast<uint32_t*>(readAt);
+  *reinterpret_cast<uint32_t*>(readAt + 4u) = value;
+  *reinterpret_cast<uint32_t*>(a + 4) = head + 1u;
+  *out = reinterpret_cast<void*>(static_cast<uintptr_t>(value));
+}
+}
+
+void physx::Dy::FeatherstoneArticulation::getGeneralizedGravityForce(physx::PxVec3 const& p1, physx::PxArticulationCache& p2)
+{
+  if (f01e8_flag != 0u)
+  {
+    physx::shdfnd::Foundation::getInstance().error(8u, __FILE__, 0x1a4, "getGeneralizedGravityForce: articulation data not initialized");
+    return;
+  }
+  // 原库对三分量减 0x80000000 (按 32 位回绕) 转有符号槽, 再按 inv-mass 参与乘法.
+  const uint32_t gx = physx_fpu::fromFloat(p1.x) + 0x80000000u;
+  const uint32_t gy = physx_fpu::fromFloat(p1.y) + 0x80000000u;
+  const uint32_t gz = physx_fpu::fromFloat(p1.z) + 0x80000000u;
+  const uint32_t numJoints = *thAt<0x1c0, uint32_t>(this);
+  const uint32_t simd = (reinterpret_cast<uintptr_t>(physx_rt::ptrSlotGet(*thAt<0x1dc, unsigned int>(this))) & 1u) != 0u ? 1u : 0u;
+  void* const arena = *reinterpret_cast<void**>(reinterpret_cast<unsigned char*>(&p2) + 0x34);
+  void* scratch = nullptr;
+  physx::PxcScratchAllocator* const allocator = static_cast<physx::PxcScratchAllocator*>(arena);
+  const int alloc = allocateScratchSpatialData(allocator, numJoints,
+                                               *reinterpret_cast<physx::Dy::ScratchData*>(&scratch), simd != 0u);
+  (void)alloc;
+  if (simd == 0u)
+  {
+    inverseDynamicFloatingBase(*thAt<0x70, physx::Dy::ArticulationData>(this), p1,
+                               *reinterpret_cast<physx::Dy::ScratchData*>(&scratch), false);
+    allocator->free(scratch);
+    return;
+  }
+  physx::shdfnd::MutexImpl* const mutex = *reinterpret_cast<physx::shdfnd::MutexImpl**>(arena);
+  if (mutex != nullptr) { mutex->lock(); }
+  void* popped = nullptr;
+  dyFsScratchDequePop(arena, &popped);
+  if (mutex != nullptr) { mutex->unlock(); }
+  if (numJoints != 0u)
+  {
+    unsigned char* const links = static_cast<unsigned char*>(physx_rt::ptrSlotGet(f01bc_links));
+    uint32_t* out = static_cast<uint32_t*>(popped);
+    for (uint32_t i = 0; i < numJoints; ++i)
+    {
+      // 原库 *(undefined4 *)(*(int *)(link + 0x10) + 0x7c): link+0x10 先取对象指针, 再读 +0x7c 的 inv-mass.
+      const uint32_t* const bodyPtr = *reinterpret_cast<uint32_t const**>(links + i * 0x20u + 0x10u);
+      const uint32_t inv = physx_fpu::fdiv(0x3f800000u, bodyPtr[0x7cu]);
+      out[0] = physx_fpu::fmul(inv, gx);
+      out[1] = physx_fpu::fmul(inv, gy);
+      out[2] = physx_fpu::fmul(inv, gz);
+      out[4] = 0; out[5] = 0; out[6] = 0;
+      out += 8;
+    }
+  }
+  computeGeneralizedForceInv(*thAt<0x70, physx::Dy::ArticulationData>(this),
+                             *reinterpret_cast<physx::Dy::ScratchData*>(&scratch));
+  allocator->free(popped);
+}
 void physx::Dy::FeatherstoneArticulation::getCoriolisAndCentrifugalForce(physx::PxArticulationCache&)
 {
 }

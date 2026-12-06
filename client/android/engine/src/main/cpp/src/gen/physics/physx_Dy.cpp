@@ -8,6 +8,64 @@
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
 #include "gen/render/Ogre_PhysXScene.h"
 
+#include "gen/physics/physx_fpu.h"
+#include "gen/physics/physx_ptr_slot.h"
+
+// ---- PxSolverConstraintDesc 局部视图 (r91-desc) ----
+// 原库记录至少 0x80 字节: +0x02 u16, +0x08 索引, +0x16 回传项数, +0x18 回传区基址,
+// +0x1c/+0x3c/+0x5c/+0x7c 四条 4 字节子块指针槽 (步长 0x20). 本 TU 不改 types.h,
+// 只按字节偏移访问, 指针字段统一经 physx_rt 侧表解码.
+namespace dy_desc_view {
+
+inline unsigned char* base(void* p) { return static_cast<unsigned char*>(p); }
+inline const unsigned char* base(const void* p) { return static_cast<const unsigned char*>(p); }
+
+inline uint32_t rd32(const void* p, unsigned off)
+{
+  uint32_t v;
+  __builtin_memcpy(&v, base(p) + off, 4);
+  return v;
+}
+inline uint16_t rd16(const void* p, unsigned off)
+{
+  uint16_t v;
+  __builtin_memcpy(&v, base(p) + off, 2);
+  return v;
+}
+inline uint8_t rd8(const void* p, unsigned off) { return base(p)[off]; }
+inline void wr32(void* p, unsigned off, uint32_t v)
+{
+  __builtin_memcpy(base(p) + off, &v, 4);
+}
+inline float rdf(const void* p, unsigned off) { return physx_fpu::toFloat(rd32(p, off)); }
+inline void wrf(void* p, unsigned off, float f) { wr32(p, off, physx_fpu::fromFloat(f)); }
+
+inline void* slotPtr(const void* p, unsigned off)
+{
+  return physx_rt::ptrSlotGet(rd32(p, off));
+}
+inline void* descBase(const void* desc) { return slotPtr(desc, 0x18); }
+
+// 阈值流追加一条 0x20 字节记录. 反解体 01264b2c 尾段:
+//   iVar7 = *(int *)(ctx + 8); iVar6 = *(int *)(ctx + 4) + iVar7 * 0x20;
+//   *(int *)(ctx + 8) = iVar7 + 1;
+// 故 +0x04 是数组基址(4 字节指针槽), +0x08 是当前计数.
+inline void emitThreshold(void* ctx, uint32_t row0, uint32_t force,
+                          uint32_t maxImpulse, uint32_t lo, uint32_t hi)
+{
+  const uint32_t n = rd32(ctx, 0x08);
+  unsigned char* const arrayBase = static_cast<unsigned char*>(physx_rt::ptrSlotGet(rd32(ctx, 0x04)));
+  unsigned char* const dst = arrayBase + static_cast<size_t>(n) * 0x20u;
+  wr32(dst, 0x00, row0);
+  wr32(dst, 0x04, force);
+  wr32(dst, 0x08, maxImpulse);
+  wr32(dst, 0x0c, lo);
+  wr32(dst, 0x10, hi);
+  wr32(ctx, 0x08, n + 1);
+}
+
+}  // namespace dy_desc_view
+
 void physx::Dy::PxcFsApplyJointDrives(physx::Dy::FsData&, physx::shdfnd::aos::Vec3V const*)
 {
 }
@@ -122,8 +180,33 @@ void physx::Dy::conclude1DStep(physx::PxSolverConstraintDesc const&)
 {
 }
 
-void physx::Dy::conclude1DStep4(physx::PxSolverConstraintDesc const*)
+// ---- conclude1DStep4 @ 0x0136501c ----
+// 原库: desc+0x18 回传基址非空且 base+4 计数非零时, 以 0x170 步长遍历 count 个 1D 块,
+// 把 +0x70/+0x74/+0x78/+0x7c 四个槽按 +0x160..+0x16c 的位 2 清零.
+// HintPreloadData 为纯预取提示, 省略不影响可观察状态.
+void physx::Dy::conclude1DStep4(physx::PxSolverConstraintDesc const* desc)
 {
+  using namespace dy_desc_view;
+  void* const b = descBase(desc);
+  if (b == 0) return;
+  const uint32_t count = rd32(b, 0x04);
+  if (count == 0) return;
+  unsigned char* block = static_cast<unsigned char*>(b) + 0x280;
+  for (uint32_t i = 0; i < count; ++i) {
+    uint32_t v0 = rd32(block, 0x70);
+    uint32_t v1 = rd32(block, 0x74);
+    uint32_t v2 = rd32(block, 0x78);
+    uint32_t v3 = rd32(block, 0x7c);
+    if ((rd32(block, 0x160) & 4u) == 0) v0 = 0;
+    if ((rd32(block, 0x164) & 4u) != 4u) v1 = 0;
+    if ((rd32(block, 0x168) & 4u) != 4u) v2 = 0;
+    if ((rd32(block, 0x16c) & 4u) != 4u) v3 = 0;
+    wr32(block, 0x70, v0);
+    wr32(block, 0x74, v1);
+    wr32(block, 0x78, v2);
+    wr32(block, 0x7c, v3);
+    block += 0x170;
+  }
 }
 
 // 原库该函数体就是一条 bx lr (符号尺寸 4 字节): 无参数检查、无读写、无调用,
@@ -955,8 +1038,66 @@ void physx::Dy::writeBackContact(physx::PxConstraintBatchHeader const&, physx::P
 {
 }
 
-void physx::Dy::writeBackContact(physx::PxSolverConstraintDesc const&, physx::Dy::SolverContext&, physx::PxSolverBodyData&, physx::PxSolverBodyData&)
+// ---- writeBackContact @ 0x01264b2c ----
+// 原库: 遍历 desc+0x18 回传区, 按头字节 3 选择 0x70/0x30 步长, 逐点把力写到 +0x1c 子块槽,
+// 尾段在静止 (desc+8==-1) 且标志位 0 置位时向 SolverContext 阈值流追加一条 0x20 记录.
+void physx::Dy::writeBackContact(physx::PxSolverConstraintDesc const& desc,
+                                 physx::Dy::SolverContext& ctx,
+                                 physx::PxSolverBodyData& bodyA,
+                                 physx::PxSolverBodyData& bodyB)
 {
+  using namespace dy_desc_view;
+  const void* const pDesc = &desc;
+  unsigned char* const outBase = static_cast<unsigned char*>(descBase(pDesc));
+  if (outBase == 0) return;
+  const uint32_t itemCount = static_cast<uint32_t>(rd16(pDesc, 0x16));
+  unsigned char* const end = outBase + itemCount * 0x10u;
+  unsigned char* cur = outBase;
+  void* const outSlot = physx_rt::ptrSlotGet(rd32(pDesc, 0x1c));
+  uint32_t sum = 0;
+  bool any = false;
+  uint8_t lastB2 = 0;
+  while (cur < end) {
+    const uint8_t flag = rd8(cur, 0x00);
+    const uint8_t b2 = rd8(cur, 0x01);
+    const uint32_t n = static_cast<uint32_t>(rd8(cur, 0x02));
+    const uint8_t b4 = rd8(cur, 0x03);
+    const bool ext = (flag == 3);
+    const unsigned stride = ext ? 0x70 : 0x30;
+    unsigned char* const src = cur + n * stride + 0x40;
+    const uint32_t rounded = (n + 3u) & 0xfffffffcu;
+    if (outSlot != 0 && n != 0) {
+      uint32_t* const dst = static_cast<uint32_t*>(outSlot);
+      for (uint32_t k = 0; k < n; ++k) {
+        const uint32_t f = rd32(src, k * 4u);
+        dst[k] = f;
+        sum = physx_fpu::fadd(sum, f);
+      }
+      any = true;
+    }
+    if (rd32(cur, 0x34) != 0) {
+      void* const flagPtr = physx_rt::ptrSlotGet(rd32(cur, 0x38));
+      if (flagPtr != 0) *static_cast<unsigned char*>(flagPtr) = 1;
+    }
+    const unsigned step = ext ? 0x80 : 0x40;
+    cur = src + static_cast<unsigned>(b4) * step + rounded * 4u;
+    lastB2 = b2;
+  }
+  if (itemCount == 0 || !any) return;
+  if ((lastB2 & 1u) == 0) return;
+  if (rd32(pDesc, 0x08) != 0xffffffffu) return;
+  if (physx_fpu::feq(sum, 0)) return;
+  const void* const pA = &bodyA;
+  const void* const pB = &bodyB;
+  const uint32_t a = rd32(pA, 0x1c);
+  const uint32_t b = rd32(pB, 0x1c);
+  if (!physx_fpu::flt(a, 0x7f7fffffu) && !physx_fpu::flt(b, 0x7f7fffffu)) return;
+  const uint32_t minImp = physx_fpu::flt(a, b) ? a : b;
+  uint32_t lo = rd32(pA, 0x48) << 7;
+  uint32_t hi = rd32(pB, 0x48) << 7;
+  if (lo >= hi) { const uint32_t t = lo; lo = hi; hi = t; }
+  const uint32_t row0 = rd32(outBase, 0x3c);
+  dy_desc_view::emitThreshold(&ctx, row0, sum, minImp, lo, hi);
 }
 
 void physx::Dy::writeBackContact(physx::PxSolverConstraintDesc const&, physx::Dy::SolverContext*)
@@ -975,8 +1116,59 @@ void physx::Dy::writeBackContact4_Block(physx::PxSolverConstraintDesc const*, ph
 {
 }
 
-void physx::Dy::writeBackContactCoulomb(physx::PxSolverConstraintDesc const&, physx::Dy::SolverContext&, physx::PxSolverBodyData&, physx::PxSolverBodyData&)
+// ---- writeBackContactCoulomb @ 0x0126c328 ----
+// 原库: 库仑变体, 回传块步长 0x70/0x30, 力累加槽从 +0x1c 起, 标志在 +0x24,
+// 阈值记录主块取 desc+0x18 回传区的 +0x20.
+void physx::Dy::writeBackContactCoulomb(physx::PxSolverConstraintDesc const& desc,
+                                        physx::Dy::SolverContext& ctx,
+                                        physx::PxSolverBodyData& bodyA,
+                                        physx::PxSolverBodyData& bodyB)
 {
+  using namespace dy_desc_view;
+  const void* const pDesc = &desc;
+  unsigned char* const outBase = static_cast<unsigned char*>(descBase(pDesc));
+  if (outBase == 0) return;
+  const uint32_t n = static_cast<uint32_t>(rd16(outBase, 0x02));
+  unsigned char* const end = outBase + n;
+  const bool ext = (rd8(outBase, 0x00) == 3);
+  const unsigned stride = ext ? 0x70 : 0x30;
+  void* const outSlot = physx_rt::ptrSlotGet(rd32(pDesc, 0x1c));
+  uint32_t sum = 0;
+  bool any = false;
+  uint8_t lastFlag = 0;
+  unsigned char* cur = outBase;
+  while (cur < end) {
+    const uint8_t blockFlag = rd8(cur, 0x24);
+    const uint32_t cnt = static_cast<uint32_t>(rd8(cur, 0x01));
+    if (outSlot != 0 && cnt != 0) {
+      uint32_t* const dst = static_cast<uint32_t*>(outSlot);
+      unsigned char* const src = cur + cnt + 0x20;
+      for (uint32_t k = 0; k < cnt; ++k) {
+        const uint32_t f = rd32(src, k * 4u);
+        dst[k] = f;
+        sum = physx_fpu::fadd(sum, f);
+      }
+      any = true;
+    }
+    unsigned char* const next = cur + cnt * stride + 0x30;
+    if (next >= end || next == cur) break;
+    cur = next;
+    lastFlag = blockFlag;
+  }
+  if ((lastFlag & 1u) == 0 || !any) return;
+  if (rd32(pDesc, 0x08) != 0xffffffffu) return;
+  if (physx_fpu::feq(sum, 0)) return;
+  const void* const pA = &bodyA;
+  const void* const pB = &bodyB;
+  const uint32_t a = rd32(pA, 0x1c);
+  const uint32_t b = rd32(pB, 0x1c);
+  if (!physx_fpu::flt(a, 0x7f7fffffu) && !physx_fpu::flt(b, 0x7f7fffffu)) return;
+  const uint32_t minImp = physx_fpu::flt(a, b) ? a : b;
+  uint32_t lo = rd32(pA, 0x48) << 7;
+  uint32_t hi = rd32(pB, 0x48) << 7;
+  if (lo >= hi) { const uint32_t t = lo; lo = hi; hi = t; }
+  const uint32_t row0 = rd32(outBase, 0x20);
+  dy_desc_view::emitThreshold(&ctx, row0, sum, minImp, lo, hi);
 }
 
 void physx::Dy::writeBackContactCoulomb4(physx::PxSolverConstraintDesc const*, physx::Dy::SolverContext&, physx::PxSolverBodyData const**, physx::PxSolverBodyData const**)
