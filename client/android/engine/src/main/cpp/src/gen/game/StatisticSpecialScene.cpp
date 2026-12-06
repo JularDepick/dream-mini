@@ -33,11 +33,11 @@ void StatisticSpecialScene::clear()
 // ---- onGameExit @ 0x00a36844
 void StatisticSpecialScene::onGameExit(int)
 {
-  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)) + 0x18))((void *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)));
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)) + thVSlot<0x18>())))((void *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)));
   if (_t0) {
-    uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)((uintptr_t)this)) + 0x14))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)((uintptr_t)this)));
+    uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)((uintptr_t)this)) + thVSlot<0x14>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)((uintptr_t)this)));
   }
-  uintptr_t _t2 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)((uintptr_t)this)) + 0x4))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)((uintptr_t)this)));
+  uintptr_t _t2 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)((uintptr_t)this)) + thVSlot<0x4>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)((uintptr_t)this)));
   return;
 }
 

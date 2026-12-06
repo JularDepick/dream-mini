@@ -293,13 +293,13 @@ void DoubleSlider::Draw()
 {
   stub_stub_Frame_Draw();
   if ((*(int32_t *)((char *)thAt<0xdc>(this))) << 0x1c < 0) {
-    ((ui01_Fn)(*(void **)(*(int *)**(uint32_t **)(iRam00f7d064 + 0xf7d052) + 0xa4)))
+    ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f7d064 + 0xf7d052) + thVSlot<0xa4>()))))
               ((int *)**(uint32_t **)(iRam00f7d064 + 0xf7d052),((uintptr_t)this) + 0x3c);
   }
   this->CalSliderTexturePos((*(uint32_t *)((char *)thAt<0x174>(this))), (Texture *)(uintptr_t)((*(uint32_t *)((char *)thAt<0x164>(this)))));
   this->CalSliderTexturePos((*(uint32_t *)((char *)thAt<0x178>(this))), (Texture *)(uintptr_t)((*(uint32_t *)((char *)thAt<0x168>(this)))));
   if ((*(int32_t *)((char *)thAt<0xdc>(this))) << 0x1c < 0) {
-    ((ui01_Fn)(*(void **)(*(int *)**(uint32_t **)(iRam00f7d060 + 0xf7d03e) + 0xac)))();
+    ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f7d060 + 0xf7d03e) + thVSlot<0xac>()))))();
   }
   return;
 }

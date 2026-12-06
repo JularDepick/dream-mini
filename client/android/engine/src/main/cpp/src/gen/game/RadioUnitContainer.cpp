@@ -75,10 +75,10 @@ void RadioUnitContainer::onDetachFromMech()
 {
   alignas(8) unsigned char _lcl[0x400];
   RadioUnitContainer::connectAll();
-  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x20))) + 0x1C))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x20))));
-  uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x20))) + 0x3C))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x20))));
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x20))) + thVSlot<0x1c>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x20))));
+  uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x20))) + thVSlot<0x3c>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x20))));
   *(uint32_t *)(_lcl + 0x3F8) = 0;
-  uintptr_t _t2 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(_t0)) + 0xC))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(_t0)));
+  uintptr_t _t2 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(_t0)) + thVSlot<0xc>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(_t0)));
   return;
 }
 
@@ -123,16 +123,16 @@ undefined4 RadioUnitContainer::connectTo(RadioUnitContainer *arg1, int arg2)
   uintptr_t const self = (uintptr_t)this;
   uintptr_t const other = (uintptr_t)arg1;
   int32_t const slotOther =
-      (*(int32_t (**)(uintptr_t, int))(*(uintptr_t *)other + 0x16c))(other, arg2);
+      (*(int32_t (**)(uintptr_t, int))(*(uintptr_t *)other + thVSlot<0x16c>()))(other, arg2);
   if (slotOther < 0)
     return 0xffffffff;
   int32_t const slotSelf =
-      (*(int32_t (**)(uintptr_t, int))(*(uintptr_t *)self + 0x16c))(self, arg2);
+      (*(int32_t (**)(uintptr_t, int))(*(uintptr_t *)self + thVSlot<0x16c>()))(self, arg2);
   if (slotSelf < 0)
     return 1;
-  (*(void (**)(uintptr_t, int32_t, uintptr_t, int))(*(uintptr_t *)self + 0x170))(
+  (*(void (**)(uintptr_t, int32_t, uintptr_t, int))(*(uintptr_t *)self + thVSlot<0x170>()))(
       self, slotSelf, reinterpret_cast<uintptr_t>(thAtU<0x28, uint32_t>(other)), arg2);
-  (*(void (**)(uintptr_t, int32_t, uintptr_t, int))(*(uintptr_t *)other + 0x170))(
+  (*(void (**)(uintptr_t, int32_t, uintptr_t, int))(*(uintptr_t *)other + thVSlot<0x170>()))(
       other, slotOther, reinterpret_cast<uintptr_t>(thAtU<0x28, uint32_t>(self)), arg2);
   return 0;
 }

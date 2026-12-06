@@ -171,7 +171,7 @@ undefined4 UIObject::isFrame()
 undefined4 UIObject::AssignHUIRes(void* p1)
 {
   uintptr_t __b_p1 = (uintptr_t)p1;
-  ((ui01_Fn)(*(void **)(*(int *)**(uint32_t **)(iRam00f06ad0 + 0xf06ac2) + 0x68)))();
+  ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f06ad0 + 0xf06ac2) + thVSlot<0x68>()))))();
   return (undefined4)(__b_p1);
 }
 

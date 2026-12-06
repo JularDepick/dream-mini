@@ -20,6 +20,7 @@
 #include "gen/render/Ogre_ShaderContext.h"
 #include "gen/render/Ogre_ShaderEnvData.h"
 #include "gen/render/Ogre_VertexFormat.h"
+#include "gen/render/ogre_ptr_slot.h"
 #include "gen/render/render_enum_arg.h"
 #include "ogre/core/OgreFixedString.h"
 
@@ -257,10 +258,11 @@ void Billboard::fillBillboardVert2(Ogre::BillboardVerts* verts, unsigned short* 
   {
     const Ogre::MovableObject* chain[11];
     int depth = 0;
-    const Ogre::MovableObject* node = mpTransparentFather;
+    const Ogre::MovableObject* node =
+        static_cast<const Ogre::MovableObject*>(ogre_rt::ptrSlotGet(mpTransparentFather));
     while (node != 0 && depth < 11) {
       chain[depth++] = node;
-      node = node->mpTransparentFather;
+      node = static_cast<const Ogre::MovableObject*>(ogre_rt::ptrSlotGet(node->mpTransparentFather));
     }
     for (int i = depth - 1; i >= 0; --i) {
       alpha = alpha * chain[i]->mTransparent;
@@ -587,7 +589,7 @@ void Billboard::render(Ogre::SceneRenderer* renderer, Ogre::ShaderEnvData const&
 Ogre::RuntimeClass Ogre::Billboard::m_RTTI("Billboard", &Ogre::RenderableObject::m_RTTI, 100, &Ogre::Billboard::newObject);
 
 static_assert(sizeof(Ogre::Ogre_Billboard_layout32) == 0x1c4, "sizeof mismatch for Ogre::Billboard");
-static_assert(sizeof(void*) == 8 ? sizeof(Ogre::Billboard) == 488 : sizeof(Ogre::Billboard) == 452,
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::Billboard) == 464 : sizeof(Ogre::Billboard) == 452,
               "Billboard 原库 new 尺寸 452 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_Billboard_layout32, mDebugVptr) == 0xe0, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_Billboard_layout32, mUnkF8) == 0xf8, "offset mismatch");

@@ -60,13 +60,10 @@ uint FlatPieceMaterial::getPlacedFace(int arg1)
 }
 
 // ---- getRenderColor @ 0x006cf340
-void FlatPieceMaterial::getRenderColor()
+unsigned int FlatPieceMaterial::getRenderColor()
 {
-  // 原库此处写 vptr 区(+0x0..0x3), 按口径跳过.
-  // 原库此处写 vptr 区(+0x0..0x3), 按口径跳过.
-  // 原库此处写 vptr 区(+0x0..0x3), 按口径跳过.
-  // 原库此处写 vptr 区(+0x0..0x3), 按口径跳过.
-  return;
+  // 原库 sret 4 字节: R=0xff G=0xff B=0xff A=0xff, 小端打包.
+  return 0xffffffffu;
 }
 
 // ---- isDoubleSide @ 006d26b4

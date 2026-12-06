@@ -70,6 +70,9 @@ void BlockTombTone::onBlockAdded(World* arg1, WCoord const& arg2)
 
 void BlockTombTone::onBlockRemoved(World* a1, WCoord const& a2, int a3, int a4)
 {
+  /* 原库仅做带限定的基类转调, this 与四个实参原样传递. */
+  BlockMaterial::onBlockRemoved(a1, a2, a3, a4);
+  return;
 }
 
 undefined4 BlockTombTone::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)

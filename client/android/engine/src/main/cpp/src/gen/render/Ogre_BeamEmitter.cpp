@@ -103,7 +103,7 @@ unsigned int Ogre::BeamEmitter::m_Rand = 0;
 unsigned int Ogre::BeamEmitter::m_VertDecl = 0;
 
 static_assert(sizeof(Ogre::Ogre_BeamEmitter_layout32) == 400, "sizeof mismatch for Ogre::BeamEmitter");
-static_assert(sizeof(void*) == 8 ? sizeof(Ogre::BeamEmitter) == 432 : sizeof(Ogre::BeamEmitter) == 400,
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::BeamEmitter) == 408 : sizeof(Ogre::BeamEmitter) == 400,
               "BeamEmitter 原库 new 尺寸 400 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_BeamEmitter_layout32, f003e_u8) == 62, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_BeamEmitter_layout32, f0044_u8) == 68, "offset mismatch");

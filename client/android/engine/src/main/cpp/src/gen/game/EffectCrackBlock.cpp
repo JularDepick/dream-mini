@@ -18,7 +18,7 @@ EffectCrackBlock::~EffectCrackBlock()
 // ---- tick @ 0x00e1ab60
 void EffectCrackBlock::tick()
 {
-  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x8, uint32_t>(this))) + 0x3C))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x8, uint32_t>(this))));
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x8, uint32_t>(this))) + thVSlot<0x3c>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x8, uint32_t>(this))));
   if (_t0 != *(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x1C)) {
     *(uint8_t *)((uintptr_t)((uintptr_t)this) + 0x4) = 1;
   }

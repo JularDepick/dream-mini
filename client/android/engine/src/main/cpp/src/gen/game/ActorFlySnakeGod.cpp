@@ -122,7 +122,7 @@ int * ActorFlySnakeGod::getAtkActor()
 // ---- getSkillCollideBox @ 0x00cf40a0
 void ActorFlySnakeGod::getSkillCollideBox(CollideAABB& a1)
 {
-  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0xA8, uint32_t>(this))) + 0x18))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0xA8, uint32_t>(this))));
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0xA8, uint32_t>(this))) + thVSlot<0x18>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0xA8, uint32_t>(this))));
   *(uint32_t *)(uintptr_t)((uintptr_t)&(a1)) = (*(uint32_t *)(uintptr_t)((uintptr_t)&(a1)) - 0x64);
   *(uint32_t *)((uintptr_t)((uintptr_t)&(a1)) + 0xC) = (*(uint32_t *)((uintptr_t)((uintptr_t)&(a1)) + 0xC) + 0xC8);
   return;

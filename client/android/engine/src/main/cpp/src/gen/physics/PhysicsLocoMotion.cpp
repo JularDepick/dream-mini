@@ -12,6 +12,8 @@
 // 依赖状态 (跨类调用) 见文件末尾 "依赖缺口登记".
 #include "gen/physics/PhysicsLocoMotion.h"
 
+#include "gen/physics/physx_ptr_slot.h"
+
 #include "gen/game/BlockMaterial.h"
 #include "gen/game/BlockMaterialMgr.h"
 #include "gen/game/ClientActor.h"
@@ -74,6 +76,20 @@ static_assert(offsetof(PhysicsLocoMotion, mExtentZ) == 0x1a0, "offset mismatch")
 #endif
 
 namespace {
+
+// ---- 0x0f4 的 4 字节指针槽解码 ----
+// 原库该字段是 32 位指针, 本类槽内只放 4 字节令牌, 真指针进 physx_rt 侧表
+// (gen/physics/physx_ptr_slot.h 的既定口径). 两个函数只在本文件可见, 不新增对外符号;
+// 32 位目标上侧表为空, 槽内直接就是指针本身, 行为与原库一致.
+inline Ogre::RigidBaseActor *physActorOf(unsigned int const &slot)
+{
+  return static_cast<Ogre::RigidBaseActor *>(physx_rt::ptrSlotGet(slot));
+}
+
+inline void storePhysActor(unsigned int &slot, Ogre::RigidBaseActor *actor)
+{
+  physx_rt::ptrSlotSet(slot, actor);
+}
 
 // ---- 依赖体镜像: DefManager 返回的物理定义 ----
 // 原库这两个定义类型没有单独还原; 这里只按本类访问点具名, 偏移与原库一致.
@@ -531,10 +547,11 @@ bool PhysicsLocoMotion::isPhysicsEnable()
 // ---- detachPhysActor @ 00d7b2ac
 void PhysicsLocoMotion::detachPhysActor()
 {
-  if (mPhysActor != 0) {
+  Ogre::RigidBaseActor *actor = physActorOf(mPhysActor);
+  if (actor != 0) {
     // 原库: r0 = *(World + 0x5c) (World 持有的 PhysXScene), r1 = 刚体.
-    physScene(physWorld(this))->DeleteRigidActor(mPhysActor);
-    mPhysActor = 0;
+    physScene(physWorld(this))->DeleteRigidActor(actor);
+    storePhysActor(mPhysActor, 0);
   }
 }
 
@@ -589,7 +606,8 @@ void PhysicsLocoMotion::attachPhysActor(int n1)
 // ---- setRotation @ 00d7bb34
 void PhysicsLocoMotion::setRotation(Ogre::Quaternion &q)
 {
-  if (mPhysActor == 0) {
+  Ogre::RigidBaseActor *actor = physActorOf(mPhysActor);
+  if (actor == 0) {
     return;
   }
   PhysQuat *dst = targetRotation(this);  // 0x0d4..0x0e0
@@ -597,7 +615,7 @@ void PhysicsLocoMotion::setRotation(Ogre::Quaternion &q)
   Ogre::Vector3 pos(static_cast<float>(static_cast<int>(this->fld_0x3c_u32())),
                     static_cast<float>(static_cast<int>(this->fld_0x40_u32())),
                     static_cast<float>(static_cast<int>(this->fld_0x44_u32())));
-  mPhysActor->SetPos(pos, q);
+  actor->SetPos(pos, q);
 }
 
 // ---- getRotation @ 00d7cc20
@@ -620,13 +638,14 @@ void PhysicsLocoMotion::prepareTick()
 // ---- gotoPosition @ 00d7cc48
 void PhysicsLocoMotion::gotoPosition(WCoord const &pos, float f2, float f3)
 {
-  if (mPhysActor != 0) {
+  Ogre::RigidBaseActor *actor = physActorOf(mPhysActor);
+  if (actor != 0) {
     Ogre::Vector3 curPos;
     PhysQuat rot = identityQuat();  // 原库先铺单位四元数再交 GetPos 填
-    mPhysActor->GetPos(curPos, *reinterpret_cast<Ogre::Quaternion *>(&rot));
+    actor->GetPos(curPos, *reinterpret_cast<Ogre::Quaternion *>(&rot));
     int const *c = reinterpret_cast<int const *>(static_cast<void const *>(&pos));
     Ogre::Vector3 dst(static_cast<float>(c[0]), static_cast<float>(c[1]), static_cast<float>(c[2]));
-    mPhysActor->SetPos(dst, *reinterpret_cast<Ogre::Quaternion const *>(&rot));
+    actor->SetPos(dst, *reinterpret_cast<Ogre::Quaternion const *>(&rot));
   }
   ActorLocoMotion::gotoPosition(pos, f2, f3);
 }
@@ -734,14 +753,15 @@ void PhysicsLocoMotion::updateBindActor()
     }
   }
 
-  if (mPhysActor != 0) {
+  Ogre::RigidBaseActor *actor = physActorOf(mPhysActor);
+  if (actor != 0) {
     Ogre::Vector3 curPos;
     PhysQuat rot = identityQuat();
-    mPhysActor->GetPos(curPos, *reinterpret_cast<Ogre::Quaternion *>(&rot));
+    actor->GetPos(curPos, *reinterpret_cast<Ogre::Quaternion *>(&rot));
     rot = identityQuat();
     reinterpret_cast<Ogre::Quaternion *>(&rot)->setEulerAngle(pitch, 0.0f, 0.0f);
     Ogre::Vector3 dst(static_cast<float>(x), static_cast<float>(y), static_cast<float>(z));
-    mPhysActor->SetPos(dst, *reinterpret_cast<Ogre::Quaternion const *>(&rot));
+    actor->SetPos(dst, *reinterpret_cast<Ogre::Quaternion const *>(&rot));
   }
 }
 
@@ -774,10 +794,11 @@ void PhysicsLocoMotion::tick()
       Ogre::Quaternion *q = reinterpret_cast<Ogre::Quaternion *>(targetRotation(this));
       q->slerp(*q, *reinterpret_cast<Ogre::Quaternion const *>(&mFromRotation), inv);
 
-      if (mPhysActor != 0) {
+      Ogre::RigidBaseActor *actor = physActorOf(mPhysActor);
+      if (actor != 0) {
         Ogre::Vector3 dst(static_cast<float>(pos.mX), static_cast<float>(pos.mY),
                           static_cast<float>(pos.mZ));
-        mPhysActor->SetPos(dst, *reinterpret_cast<Ogre::Quaternion const *>(&mFromRotation));
+        actor->SetPos(dst, *reinterpret_cast<Ogre::Quaternion const *>(&mFromRotation));
       }
       mInterpSteps = mInterpSteps - 1;
     }
@@ -785,12 +806,13 @@ void PhysicsLocoMotion::tick()
     return;
   }
 
-  if (mPhysActor == 0) {
+  Ogre::RigidBaseActor *actor = physActorOf(mPhysActor);
+  if (actor == 0) {
     return;
   }
 
   PhysActorPose pose;
-  physReadActorPose(mPhysActor, pose);  // 受控桩, 见依赖缺口 D2
+  physReadActorPose(actor, pose);  // 受控桩, 见依赖缺口 D2
 
   // 位移 = 物理位姿 - 上一步位置 (原库逐轴 __aeabi_fsub), 过大的跳变整体丢弃.
   const float mx = pose.mPos[0] - static_cast<float>(static_cast<int>(this->fld_0x6c_u32()));
@@ -1250,13 +1272,14 @@ void PhysicsLocoMotion::createPhysActor(int itemId)
         break;
     }
   }
-  mPhysActor = reinterpret_cast<Ogre::RigidBaseActor *>(created);
+  storePhysActor(mPhysActor, reinterpret_cast<Ogre::RigidBaseActor *>(created));
 
-  if (mPhysActor != 0) {
+  Ogre::RigidBaseActor *actor = physActorOf(mPhysActor);
+  if (actor != 0) {
     // 原库 0x00d7bd34 段: 阻尼 = 材质质量 * 定义阻尼 (均走 __aeabi_i2f/__aeabi_fmul)
     const float mass = static_cast<float>(mat->mMass);
-    mPhysActor->SetLinearDamping(mass * def->mLinearDamping);
-    mPhysActor->SetAngularDamping(mass * def->mAngularDamping);
+    actor->SetLinearDamping(mass * def->mLinearDamping);
+    actor->SetAngularDamping(mass * def->mAngularDamping);
   }
 }
 
@@ -1342,7 +1365,8 @@ void PhysicsLocoMotion::checkPhysWorld()
   if (!this->findPhysicBottomBlock(0x84)) {
     return;
   }
-  if (mPhysActor == 0) {
+  Ogre::RigidBaseActor *actor = physActorOf(mPhysActor);
+  if (actor == 0) {
     return;
   }
   DefManager *dm = Ogre::Singleton<DefManager>::ms_Singleton;
@@ -1356,7 +1380,7 @@ void PhysicsLocoMotion::checkPhysWorld()
     vel = (*reinterpret_cast<float *>(params + 0x21c)) /
           static_cast<float>(def->mFrictionFactor0c);
   }
-  mPhysActor->SetLinearVelocity(Ogre::Vector3(0.0f, vel, 0.0f));
+  actor->SetLinearVelocity(Ogre::Vector3(0.0f, vel, 0.0f));
 }
 
 // ---------------------------------------------------------------------------

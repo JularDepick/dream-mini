@@ -300,7 +300,7 @@ void HonorFrameContainer::updateDisplay(float f)
   uint32_t uVar1 = (*(uint32_t *)((char *)thAt<0x54>(this)));
 
   if (uVar1 != 0) {
-    ((ui01_Fn)(*(void **)(*(uint32_t *)(uintptr_t)uVar1 + 0x2c)))((void *)(uintptr_t)uVar1,
+    ((ui01_Fn)(*(void **)(*(uint32_t *)(uintptr_t)uVar1 + thVSlot<0x2c>())))((void *)(uintptr_t)uVar1,
                                                                    (uint32_t)f);
   }
   return;

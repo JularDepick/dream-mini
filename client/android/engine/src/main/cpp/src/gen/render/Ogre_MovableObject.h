@@ -10,6 +10,9 @@
 //   +0xbc 透明度父链  +0xc0 世界脏标  +0xc1 更新脏标  +0xc2 在场景标
 //   +0xc3 字节  +0xc4 更新标  +0xc8 透明度(float)  +0xcc 场景锚点
 //   +0xd0 未知3字  +0xdc/+0xdd 字节
+// 3 个指针成员在 32 位布局上是 4 字节槽, 重建侧声明为 unsigned int 槽位 + 侧表解码
+// (gen/render/ogre_ptr_slot.h): 64 位宿主上不再把后续字段整体后移, aarch64 布局回到
+// 原库偏移 +4(vptr 宽度差). 读写点见 Ogre_MovableObject.cpp 的 anchorOf/fatherOf.
 #ifndef CODEGEN_OGRE_MOVABLEOBJECT_H
 #define CODEGEN_OGRE_MOVABLEOBJECT_H
 #include "gen/prelude.h"
@@ -64,9 +67,9 @@ public:
   unsigned char _pad_0095[3];  // 原库 +0x95..0x97 无已知字段
   Ogre::Vector3 mCachedPos;          // 原库 +0x98 世界缓存位置
   unsigned int mCachedExtra[4];      // 原库 +0xa4..0xb3, Light 缓存 range
-  Ogre::MovableObject* mpSRTFather;  // 原库 +0xb4
+  unsigned int mpSRTFather;          // 原库 +0xb4 父对象, 4 字节指针槽
   int mFatherMode;                   // 原库 +0xb8
-  Ogre::MovableObject* mpTransparentFather;  // 原库 +0xbc
+  unsigned int mpTransparentFather;  // 原库 +0xbc 透明度父链, 4 字节指针槽
   unsigned char mWorldDirty;         // 原库 +0xc0, 构造置 1
   unsigned char mUpdateDirty;        // 原库 +0xc1, 构造置 1
   unsigned char mInScene;            // 原库 +0xc2
@@ -74,7 +77,7 @@ public:
   unsigned char mUpdateFlag;         // 原库 +0xc4
   unsigned char _pad_00c5[3];  // 原库 +0xc5..0xc7 无已知字段
   float mTransparent;                // 原库 +0xc8, 构造 1.0f
-  Ogre::GameScene* mpAnchor;         // 原库 +0xcc
+  unsigned int mpAnchor;             // 原库 +0xcc 场景锚点, 4 字节指针槽
   unsigned int mUnkD0[3];            // 原库 +0xd0..0xdb
   unsigned char mUnkDC;              // 原库 +0xdc
   unsigned char mUnkDD;              // 原库 +0xdd, Light 构造清零并随档序列化

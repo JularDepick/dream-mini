@@ -83,7 +83,7 @@ DrawLineFrame::~DrawLineFrame()
   *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xa1>(this))) = 0xff;
   (*(uint8_t *)((char *)thAt<0xa0>(this))) = 0xff;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xa3>(this))) = 0xff;
-  ((ui01_Fn)(*(void **)(*(int *)**(uint32_t **)(iRam00f7deec + 0xf7deac) + 0x6c)))
+  ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f7deec + 0xf7deac) + thVSlot<0x6c>()))))
             ((int *)**(uint32_t **)(iRam00f7deec + 0xf7deac),(*(uint32_t *)((char *)thAt<0xa4>(this))));
   puVar3 = (uint32_t *)(*(uint32_t *)((char *)thAt<0xd0>(this)));
   iVar4 = (*(uint32_t *)((char *)thAt<0xe0>(this)));
@@ -190,7 +190,7 @@ void DrawLineFrame::Draw()
     iVar6 = (*(int32_t *)((char *)thAt<0x2c>(this)));
     iVar7 = (*(int32_t *)((char *)thAt<0x30>(this)));
     puVar8 = *(uint32_t **)(iRam00f7e060 + 0xf7df32);
-    ((ui01_Fn)(*(void **)(*(int *)*puVar8 + 0x70)))((int *)*puVar8,(*(uint32_t *)((char *)thAt<0xa4>(this))),2,0,0,0,0);
+    ((ui01_Fn)(*(void **)(*(int *)*puVar8 + thVSlot<0x70>())))((int *)*puVar8,(*(uint32_t *)((char *)thAt<0xa4>(this))),2,0,0,0,0);
     puStack_38 = ui01_ptr<uint32_t *>((*(uint32_t *)((char *)thAt<0xcc>(this))));
     puStack_2c = ui01_ptr<uint32_t *>((*(uint32_t *)((char *)thAt<0xd0>(this))));
     puVar9 = ui01_ptr<uint32_t *>((*(uint32_t *)((char *)thAt<0xd4>(this))));
@@ -223,7 +223,7 @@ void DrawLineFrame::Draw()
         puStack_38 = puVar13 + 0x80;
       }
     }
-    ((ui01_Fn)(*(void **)(*(int *)*puVar8 + 0x74)))();
+    ((ui01_Fn)(*(void **)(*(int *)*puVar8 + thVSlot<0x74>())))();
   }
   return;
 }
@@ -282,7 +282,7 @@ void DrawLineFrame::CopyMembers(DrawLineFrame* p1)
     *(uint32_t *)(__b_p1 + 0xa0) = uVar1;
     stub_stub_func_0x00f743cc(__b_p1 + 0xbc,((uintptr_t)this) + 0xbc,uVar1,0xa0,v3);
     *(uint32_t *)(__b_p1 + 0xa4) = (*(uint32_t *)((char *)thAt<0xa4>(this)));
-    ((ui01_Fn)(*(void **)(*(int *)**(uint32_t **)(iRam00f7e140 + 0xf7e11c) + 0x68)))();
+    ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f7e140 + 0xf7e11c) + thVSlot<0x68>()))))();
     *(uint32_t *)(__b_p1 + 0xa8) = (*(uint32_t *)((char *)thAt<0xa8>(this)));
     *(uint32_t *)(__b_p1 + 0xac) = (*(uint32_t *)((char *)thAt<0xac>(this)));
     *(uint32_t *)(__b_p1 + 0xb0) = (*(uint32_t *)((char *)thAt<0xb0>(this)));

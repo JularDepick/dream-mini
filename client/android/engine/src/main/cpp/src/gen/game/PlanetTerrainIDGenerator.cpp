@@ -18,7 +18,7 @@ void PlanetTerrainIDGenerator::getGenIDs(_cg_tmpl_std_vector_int_std_allocator_i
   /* 重写后的虚槽 vt[0] 只做转发: +0x4 的宿主生成器存在时走其虚槽 vt[4] (+0x10). */
   uintptr_t host2 = rbGetPtrSlot(f0004_ptr);
   if (host2 != 0) {
-    (*(void (**)(uintptr_t, uintptr_t, int, int, int, int))(*(uintptr_t *)host2 + 0x10))(
+    (*(void (**)(uintptr_t, uintptr_t, int, int, int, int))(*(uintptr_t *)host2 + thVSlot<0x10>()))(
         host2, (uintptr_t)&out, a, b, c, d);
   }
 }

@@ -201,12 +201,12 @@ void TreeFrame::Draw()
   stub_stub_Frame_Draw();
   this->Normalize();
   if ((*thAt<0xdc, int32_t>(this)) << 0x1c < 0) {
-    ((ui01_Fn)(*(void **)(*(int *)**(uint32_t **)(iRam00f4a888 + 0xf4a876) + 0xa4)))
+    ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f4a888 + 0xf4a876) + thVSlot<0xa4>()))))
               ((int *)**(uint32_t **)(iRam00f4a888 + 0xf4a876),(uintptr_t)thAt<0x3c>(this));
   }
   this->DrawTree();
   if ((*thAt<0xdc, int32_t>(this)) << 0x1c < 0) {
-    ((ui01_Fn)(*(void **)(*(int *)**(uint32_t **)(iRam00f4a884 + 0xf4a862) + 0xac)))();
+    ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f4a884 + 0xf4a862) + thVSlot<0xac>()))))();
   }
   return;
 }

@@ -49,7 +49,7 @@ void RangeDigState::doBeforeLeaving()
   if (f002c_u8 != 0) {
     f002c_u8 = 0;
     uintptr_t owner = (uintptr_t)f0008_ptr;
-    (**(void (**)(uintptr_t, void *, uintptr_t, uintptr_t, uintptr_t))(*(uintptr_t *)owner + 0x30cu / 4u * sizeof(void *)))(owner, thAtU<0x25c>(owner), 0, 2, 0);
+    (**(void (**)(uintptr_t, void *, uintptr_t, uintptr_t, uintptr_t))(*(uintptr_t *)owner + thVSlot<0x30c>()))(owner, thAtU<0x25c>(owner), 0, 2, 0);
   }
   f0030_u32 = 0xffffffffu;
   return;

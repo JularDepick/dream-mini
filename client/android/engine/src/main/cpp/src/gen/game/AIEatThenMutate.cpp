@@ -37,7 +37,7 @@ int AIEatThenMutate::continueRun()
       }
       else {
         uint32_t sec = *(uint32_t *)((uintptr_t)f0008_ptr + 0x90);
-        uintptr_t vt = *(uintptr_t *)(*(uintptr_t *)(uintptr_t)sec + 0x3c);
+        uintptr_t vt = *(uintptr_t *)(*(uintptr_t *)(uintptr_t)sec + thVSlot<0x3c>());
         int32_t iVar2 = ((int32_t (*)(void *, void *))vt)((void *)(uintptr_t)sec, (void *)&f0030_u32);
         if (iVar2 != (int32_t)f0010_u32) {
           bVar3 = false;

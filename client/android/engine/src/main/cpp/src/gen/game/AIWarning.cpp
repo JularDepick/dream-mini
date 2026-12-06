@@ -55,7 +55,7 @@ void AIWarning::reset()
   uintptr_t uVar1 = (uintptr_t)f0008_ptr;
 
   (*(uint32_t *)(uVar1 + 0x230)) = 0xc80U;
-  WarnUiFn pfnVtable128 = (WarnUiFn)(*(uintptr_t *)(*(uintptr_t *)uVar1 + 0x128));
+  WarnUiFn pfnVtable128 = (WarnUiFn)(*(uintptr_t *)(*(uintptr_t *)uVar1 + thVSlot<0x128>()));
   pfnVtable128(uVar1, 0, 1, (uintptr_t)pfnVtable128, 0);
   pfnVtable128(uVar1, 0, 1, 0, 0);
   pfnVtable128(uVar1, 0, 1, 0, 0);

@@ -20,7 +20,7 @@ ActorBomb::~ActorBomb()
   if (f01c8_ptr != 0) {
     typedef void (*ReleaseFn)(uintptr_t);
     uintptr_t uVar1 = (uintptr_t)f01c8_ptr;
-    ReleaseFn pfn = (ReleaseFn)(*(uintptr_t *)(*(uintptr_t *)uVar1 + 4));
+    ReleaseFn pfn = (ReleaseFn)(*(uintptr_t *)(*(uintptr_t *)uVar1 + thVSlot<0x4>()));
     pfn(uVar1);
     f01c8_ptr = 0;
   }

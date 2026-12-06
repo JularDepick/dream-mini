@@ -51,10 +51,10 @@ void ContainerImportModel::leaveWorld()
   WorldContainer::leaveWorld();
   uintptr_t holder = *thAt<0x50, uintptr_t>(this);
   if (holder != 0) {
-    (*(void (**)(uintptr_t))(*(uintptr_t *)holder + 0x38))(holder);
+    (*(void (**)(uintptr_t))(*(uintptr_t *)holder + thVSlot<0x38>()))(holder);
     holder = *thAt<0x50, uintptr_t>(this);
     if (holder != 0) {
-      (*(void (**)(uintptr_t))(*(uintptr_t *)holder + 4))(holder);
+      (*(void (**)(uintptr_t))(*(uintptr_t *)holder + thVSlot<0x4>()))(holder);
       *thAt<0x50, uintptr_t>(this) = 0;
     }
   }
@@ -101,8 +101,8 @@ void ContainerImportModel::updateTick()
 {
   if (*thAt<0x5C, uint8_t>(this)) {
     if (*thAt<0x20, uint32_t>(this)) {
-      uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x20, uint32_t>(this))) + 0xA4))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x20, uint32_t>(this))));
-      uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(_t0)) + 0xC))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(_t0)));
+      uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x20, uint32_t>(this))) + thVSlot<0xa4>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x20, uint32_t>(this))));
+      uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(_t0)) + thVSlot<0xc>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(_t0)));
     }
   }
   return;

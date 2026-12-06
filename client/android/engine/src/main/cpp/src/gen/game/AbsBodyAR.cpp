@@ -413,7 +413,7 @@ void AbsBodyAR::setGuideMotionVisibility(bool a1)
     if (!(a1)) {
       if ((int)(*thAt<0x6C, uint32_t>(this)) >= (int)(0)) {
         if ((unsigned)(*thAt<0x6C, uint32_t>(this)) < (unsigned)(((int)((*thAt<0x5C, uint32_t>(this) - *thAt<0x58, uint32_t>(this))) >> 2))) {
-          uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((*thAt<0x6C, uint32_t>(this) << 2)) + 0x0 + (uintptr_t)(*thAt<0x58, uint32_t>(this))))) + 0x3C))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((*thAt<0x6C, uint32_t>(this) << 2)) + 0x0 + (uintptr_t)(*thAt<0x58, uint32_t>(this))))));
+          uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((*thAt<0x6C, uint32_t>(this) << 2)) + 0x0 + (uintptr_t)(*thAt<0x58, uint32_t>(this))))) + thVSlot<0x3c>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((*thAt<0x6C, uint32_t>(this) << 2)) + 0x0 + (uintptr_t)(*thAt<0x58, uint32_t>(this))))));
         }
       }
     }

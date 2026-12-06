@@ -1135,7 +1135,7 @@ void Frame::Draw()
 
   iVar8 = iRam00f12180 + 0xf11f22;
   if ((*(int32_t *)((char *)thAt<0xdc>(this))) << 0x1c < 0) {
-    ((ui01_Fn)(*(void **)(*(int *)**(uint32_t **)(iVar8 + iRam00f12184) + 0xa4)))
+    ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iVar8 + iRam00f12184) + thVSlot<0xa4>()))))
               ((int *)**(uint32_t **)(iVar8 + iRam00f12184),((uintptr_t)this) + 0x3c);
   }
   if ((*(int8_t *)((char *)thAt<0xb7>(this))) != '\0') {
@@ -1194,7 +1194,7 @@ LAB_00f1200c:
         }
         if (((*(uint32_t *)((char *)thAt<0xdc>(this))) & 8) != 0) {
           puVar6 = (uint32_t *)
-                   ((ui01_Fn)(*(void **)(*(int *)**(uint32_t **)(iVar8 + iRam00f12184) + 0xa8)))();
+                   ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iVar8 + iRam00f12184) + thVSlot<0xa8>()))))();
           uVar11 = ui01_fb((float)(int32_t)ui01_w32(piVar10[0xe]));
           iVar7 = (ui01_asf(uVar11) <= ui01_asf(puVar6[1]));
           if (iVar7 == 0) {
@@ -1225,7 +1225,7 @@ LAB_00f12056:
     iVar1 = iVar1 + 1;
     if (iVar1 == 5) {
       if ((*(int32_t *)((char *)thAt<0xdc>(this))) << 0x1c < 0) {
-        ((ui01_Fn)(*(void **)(*(int *)**(uint32_t **)(iVar8 + iRam00f12184) + 0xac)))();
+        ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iVar8 + iRam00f12184) + thVSlot<0xac>()))))();
       }
       return;
     }
@@ -2036,13 +2036,13 @@ void Frame::SetSelfScale(float f1)
   (*(uint32_t *)((char *)thAt<0x54>(this))) = __v_f1;
   puVar5 = (uint32_t *)(*(uint32_t *)((char *)thAt<0xa4>(this)));
   for (puVar4 = (uint32_t *)(*(uint32_t *)((char *)thAt<0xa0>(this))); puVar5 != puVar4; puVar4 = puVar4 + 2) {
-    pcVar3 = *(ui01_Fn *)(*(int *)*puVar4 + 0x48);
+    pcVar3 = *(ui01_Fn *)(*(int *)*puVar4 + thVSlot<0x48>());
     (*pcVar3)((int *)*puVar4,__v_f1,v2,pcVar3,v3);
     v2 = extraout_r2;
   }
   puVar5 = (uint32_t *)(*(uint32_t *)((char *)thAt<0xf0>(this)));
   for (puVar4 = (uint32_t *)(*(uint32_t *)((char *)thAt<0xec>(this))); puVar5 != puVar4; puVar4 = puVar4 + 1) {
-    ((ui01_Fn)(*(void **)(*(int *)*puVar4 + 0x48)))((int *)*puVar4,__v_f1);
+    ((ui01_Fn)(*(void **)(*(int *)*puVar4 + thVSlot<0x48>())))((int *)*puVar4,__v_f1);
   }
   return;
 }

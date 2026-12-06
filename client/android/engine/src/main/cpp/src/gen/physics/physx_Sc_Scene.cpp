@@ -190,6 +190,16 @@ inline ContactReportStreamView32* contactReportStreamOf(const unsigned int& slot
   return static_cast<ContactReportStreamView32*>(physx_rt::ptrSlotGet(slot));
 }
 
+// ConstraintSim 生成侧是 0x50 不透明占位; 可破约束集合的两个同族函数只触及 +0x44 的一个位字节.
+// 证据: 0x012b37a4 addActiveBreakableConstraint 对同一字节做 |4, 0x0129ebb8 本函数做 &~4.
+struct ConstraintSimFlagsView32
+{
+  unsigned char _pad_0000[0x44];
+  unsigned char mFlags;  // +0x44 活动可破约束标记 (0x04)
+};
+
+static_assert(offsetof(ConstraintSimFlagsView32, mFlags) == 0x44, "ConstraintSimFlagsView32 +0x44");
+
 }  // namespace
 
 physx::Sc::Scene::Scene()
@@ -870,8 +880,73 @@ void physx::Sc::Scene::releaseConstraints(bool)
 {
 }
 
-void physx::Sc::Scene::removeActiveBreakableConstraint(physx::Sc::ConstraintSim*)
+// ---- removeActiveBreakableConstraint @ 0x0129ebb8
+// 与同族 addActiveBreakableConstraint (0x012b37a4) 共用同一个 PxHashSet 布局, 两侧逐字段对齐:
+//   +0x4e8 条目数组 (4 字节指针槽, 存 ConstraintSim*) / +0x4ec 链数组 / +0x4f0 桶数组
+//   +0x4f4 容量 / +0x4f8 掩码 / +0x500 已用条目 / +0x504 高水位 / +0x508 条目数
+// 哈希函数逐项照抄原库: h = id * -0x7fff - 1; (h ^ h>>10) * 9; (h ^ h>>6) * -0x800; h ^= h>>16.
+// 删除后按原库做法把末条目搬进空位并重建链尾 (链以"条目号 == 条目数"为终止哨兵).
+void physx::Sc::Scene::removeActiveBreakableConstraint(physx::Sc::ConstraintSim* sim)
 {
+  ConstraintSimFlagsView32* const view = reinterpret_cast<ConstraintSimFlagsView32*>(sim);
+  if (f0508_u32 == 0)
+  {
+    view->mFlags &= 0xfb;
+    return;
+  }
+
+  uintptr_t const key = reinterpret_cast<uintptr_t>(sim);
+  unsigned int h = static_cast<unsigned int>(key) * 0xffff8001u - 1u;
+  h ^= h >> 10;
+  h *= 9u;
+  h ^= h >> 6;
+  h *= 0xfffff800u;
+  h ^= h >> 16;
+
+  unsigned int* const buckets = static_cast<unsigned int*>(physx_rt::ptrSlotGet(f04f0_u32));
+  unsigned int* link = &buckets[h & (f04f8_u32 - 1u)];
+  unsigned int i = *link;
+  if (i != 0xffffffffu)
+  {
+    unsigned int* const entries = static_cast<unsigned int*>(physx_rt::ptrSlotGet(f04e8_u32));
+    unsigned int* const next = static_cast<unsigned int*>(physx_rt::ptrSlotGet(f04ec_u32));
+    while (physx_rt::ptrSlotGet(entries[i]) != reinterpret_cast<void*>(key))
+    {
+      link = &next[i];
+      i = next[i];
+      if (i == 0xffffffffu)
+      {
+        view->mFlags &= 0xfb;
+        return;
+      }
+    }
+    *link = next[i];
+    unsigned int const last = f0508_u32 - 1u;
+    f0508_u32 = last;
+    f0504_u32 += 1u;
+    if (last != i)
+    {
+      void* const moved = physx_rt::ptrSlotGet(entries[last]);
+      physx_rt::ptrSlotSet(entries[i], moved);
+      next[i] = next[last];
+      unsigned int h2 = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(moved)) * 0xffff8001u - 1u;
+      h2 ^= h2 >> 10;
+      h2 *= 9u;
+      h2 ^= h2 >> 6;
+      h2 *= 0xfffff800u;
+      h2 ^= h2 >> 16;
+      unsigned int* p = &buckets[h2 & (f04f8_u32 - 1u)];
+      unsigned int entry = *p;
+      while (entry != f0508_u32)
+      {
+        p = &next[entry];
+        entry = next[entry];
+      }
+      *p = i;
+    }
+    f0500_u32 -= 1u;
+  }
+  view->mFlags &= 0xfb;
 }
 
 void physx::Sc::Scene::removeArticulation(physx::Sc::ArticulationCore&)

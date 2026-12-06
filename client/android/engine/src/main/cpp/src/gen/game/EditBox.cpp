@@ -1505,7 +1505,7 @@ void EditBox::GetTextExtentWidth(char const* p1)
   uint32_t uStack_18;
   uint8_t auStack_14 [4];
 
-  ((ui01_Fn)(*(void **)(*(int *)**(uint32_t **)(iRam00f0808c + 0xf08048) + 0x38)))
+  ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f0808c + 0xf08048) + thVSlot<0x38>()))))
             ((int *)**(uint32_t **)(iRam00f0808c + 0xf08048),
              *(uint32_t *)
               (*(int *)(**(int **)(iRam00f08090 + 0xf08054) + 0xd0) +

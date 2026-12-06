@@ -126,7 +126,7 @@ Ogre::RuntimeClass Ogre::ParticleEmitter::m_RTTI("ParticleEmitter", &Ogre::Rende
 unsigned int Ogre::ParticleEmitter::m_VertDecl = 0;
 
 static_assert(sizeof(Ogre::Ogre_ParticleEmitter_layout32) == 720, "sizeof mismatch for Ogre::ParticleEmitter");
-static_assert(sizeof(void*) == 8 ? sizeof(Ogre::ParticleEmitter) == 752 : sizeof(Ogre::ParticleEmitter) == 720,
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::ParticleEmitter) == 728 : sizeof(Ogre::ParticleEmitter) == 720,
               "ParticleEmitter 原库 new 尺寸 720 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_ParticleEmitter_layout32, f0014_u32) == 20, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_ParticleEmitter_layout32, f0018_u32) == 24, "offset mismatch");

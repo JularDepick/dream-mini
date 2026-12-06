@@ -35,7 +35,7 @@ void BTNodeSimpleParallel::Reset()
   uintptr_t pChild = rbGetPtrSlot(f0048_ptr);
   if (pChild != 0)
   {
-    (**(void (**)(uintptr_t))(*(uintptr_t *)pChild + 0x24))(pChild);
+    (**(void (**)(uintptr_t))(*(uintptr_t *)pChild + thVSlot<0x24>()))(pChild);
   }
   BTNodeLogic::Reset();
 }

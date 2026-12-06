@@ -30,7 +30,7 @@ int AIBananaFanTamed::continueRun()
     uVar2 = 0;
   }
   else {
-    uintptr_t vt = *(uintptr_t *)(*(uintptr_t *)(uintptr_t)f0008_ptr + 0xb4);
+    uintptr_t vt = *(uintptr_t *)(*(uintptr_t *)(uintptr_t)f0008_ptr + thVSlot<0xb4>());
     int32_t iVar1 = ((int32_t (*)())vt)();
     if (iVar1 != 0) {
       uVar2 = 0;

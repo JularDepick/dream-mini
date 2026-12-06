@@ -22,7 +22,7 @@ void HorseLocomotion::tick()
   /* +0xa4 处的骑乘对象走其虚槽 vt[20] (+0x50); 返回 1 表示坐骑仍在背上,
      此时把 +0x11c 的剩余步数递减到 0 为止, 最后转交 LivingLocoMotion::tick. */
   uintptr_t rider = *thAt<0xa4, uintptr_t>(this);
-  uint32_t onBack = (reinterpret_cast<uint32_t (*)(uintptr_t)>(*(uintptr_t *)(*(uintptr_t *)rider + 0x50)))(rider);
+  uint32_t onBack = (reinterpret_cast<uint32_t (*)(uintptr_t)>(*(uintptr_t *)(*(uintptr_t *)rider + thVSlot<0x50>())))(rider);
   if (onBack == 1 && *thAt<0x11c, int32_t>(this) > 0) {
     *thAt<0x11c, int32_t>(this) = *thAt<0x11c, int32_t>(this) - 1;
   }

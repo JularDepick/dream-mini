@@ -27,10 +27,10 @@ void ClientWorldContainer::preVehicleBlock()
 {
   if (*thAt<0x18, uint32_t>(this)) {
     if (*(uint32_t *)((uintptr_t)(*thAt<0x18, uint32_t>(this)) + 0x90)) {
-      uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)(*thAt<0x18, uint32_t>(this)) + 0x90))) + 0xA4))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)(*thAt<0x18, uint32_t>(this)) + 0x90))));
-      uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(_t0)) + 0x14))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(_t0)));
+      uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)(*thAt<0x18, uint32_t>(this)) + 0x90))) + thVSlot<0xa4>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)(*thAt<0x18, uint32_t>(this)) + 0x90))));
+      uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(_t0)) + thVSlot<0x14>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(_t0)));
       if (_t1) {
-        uintptr_t _t2 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(_t1)) + 0xDC))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(_t1)));
+        uintptr_t _t2 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(_t1)) + thVSlot<0xdc>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(_t1)));
       }
     }
   }
@@ -42,10 +42,10 @@ void ClientWorldContainer::buildVehicleBlock()
 {
   if (*thAt<0x18, uint32_t>(this)) {
     if (*(uint32_t *)((uintptr_t)(*thAt<0x18, uint32_t>(this)) + 0x90)) {
-      uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)(*thAt<0x18, uint32_t>(this)) + 0x90))) + 0xA4))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)(*thAt<0x18, uint32_t>(this)) + 0x90))));
-      uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(_t0)) + 0x14))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(_t0)));
+      uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)(*thAt<0x18, uint32_t>(this)) + 0x90))) + thVSlot<0xa4>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)(*thAt<0x18, uint32_t>(this)) + 0x90))));
+      uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(_t0)) + thVSlot<0x14>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(_t0)));
       if (_t1) {
-        uintptr_t _t2 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(_t1)) + 0xE0))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(_t1)));
+        uintptr_t _t2 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(_t1)) + thVSlot<0xe0>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(_t1)));
       }
     }
   }

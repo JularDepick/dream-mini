@@ -21,7 +21,7 @@ public:
   virtual void onBlockPlacedBy(World*, WCoord const&, ClientPlayer*);  // vt[40]
   virtual undefined4 onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&);  // vt[42] aligned-to-base:FlatPieceMaterial
   virtual bool canPutOntoFace(WorldProxy*, WCoord const&, int);  // vt[50]
-  virtual void getRenderColor();  // vt[78]
+  virtual unsigned int getRenderColor();  // vt[78], 原库 sret 4B
   // ---- non-virtual member functions ----
   undefined4 newObject();  // 0x006c534c
   // ---- fields (offset / type / confidence), from struct-extract ----

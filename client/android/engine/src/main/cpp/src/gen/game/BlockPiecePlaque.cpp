@@ -52,8 +52,11 @@ bool BlockPiecePlaque::canPutOntoFace(WorldProxy*, WCoord const&, int)
   return (bool)0;
 }
 
-void BlockPiecePlaque::getRenderColor()
+// ---- getRenderColor @ 0x006d26cc
+unsigned int BlockPiecePlaque::getRenderColor()
 {
+  // 原库 sret 4 字节: R=0xff G=0xff B=0xff A=0xff, 小端打包.
+  return 0xffffffffu;
 }
 
 undefined4 BlockPiecePlaque::newObject()

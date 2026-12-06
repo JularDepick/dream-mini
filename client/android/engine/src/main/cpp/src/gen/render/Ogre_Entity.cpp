@@ -11,6 +11,7 @@
 #include "gen/render/Ogre_TextureData.h"
 #include "gen/render/Ogre_Material.h"
 #include "gen/render/Ogre_ModelMotion.h"
+#include "gen/render/ogre_ptr_slot.h"
 #include "gen/render/render_ptr_slot.h"
 #include "gen/th_abi.h"
 
@@ -648,8 +649,10 @@ void Ogre::Entity::registerEvent(Ogre::FixedString, Ogre::MotionEventHandler*)
 void Ogre::Entity::releaseChildObject(Ogre::MovableObject* child)
 {
   child->setSRTFather((Ogre::MovableObject*)0, 0);
-  *thAt<0xbc, unsigned int>(child) = 0u;
-  if (*thAt<0xcc, unsigned int>(this) != 0u) {
+  // 原库按 32 位偏移 +0xbc 清透明度父链、按 +0xcc 读场景锚点; 两个槽在 64 位宿主上已后移
+  // 4 字节, 裸偏移会写坏相邻字段, 这里改用具名成员并归还侧表条目.
+  ogre_rt::ptrSlotRelease(child->mpTransparentFather);
+  if (this->mpAnchor != 0u) {
     child->detachFromScene();
   }
   child->release();
@@ -888,7 +891,7 @@ Ogre::RuntimeClass Ogre::Entity::m_RTTI("Entity", &Ogre::RenderableObject::m_RTT
 unsigned char Ogre::Entity::ms_bShowBindObject = 0;
 
 static_assert(sizeof(Ogre::Ogre_Entity_layout32) == 608, "sizeof mismatch for Ogre::Entity");
-static_assert(sizeof(void*) == 8 ? sizeof(Ogre::Entity) == 640 : sizeof(Ogre::Entity) == 608,
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::Entity) == 616 : sizeof(Ogre::Entity) == 608,
               "Entity 原库 new 尺寸 608 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_Entity_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_Entity_layout32, f0008_u32) == 8, "offset mismatch");

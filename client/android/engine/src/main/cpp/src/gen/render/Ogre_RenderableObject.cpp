@@ -127,11 +127,17 @@ RenderableObject::~RenderableObject()
 Ogre::RuntimeClass Ogre::RenderableObject::m_RTTI("RenderableObject", &Ogre::MovableObject::m_RTTI, 100, 0);
 
 static_assert(sizeof(Ogre::Ogre_RenderableObject_layout32) == 0x114, "sizeof mismatch for Ogre::RenderableObject");
-static_assert(sizeof(void*) == 8 ? sizeof(Ogre::RenderableObject) == 304 : sizeof(Ogre::RenderableObject) == 276,
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::RenderableObject) == 280 : sizeof(Ogre::RenderableObject) == 276,
               "RenderableObject 原库 new 尺寸 276 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_RenderableObject_layout32, mDebugVptr) == 0xe0, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_RenderableObject_layout32, mLayer) == 0x104, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_RenderableObject_layout32, mRenderUsageBits) == 0x10c, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_RenderableObject_layout32, mCanSel) == 0x110, "offset mismatch");
+
+// 宿主类偏移: 槽位是 4 字节, 两种 ABI 下只允许 vptr 宽度差(原库 +4).
+static_assert(offsetof(Ogre::RenderableObject, mDebugVptr) == (sizeof(void*) == 8 ? 0xe4 : 0xe0),
+              "mDebugVptr 槽位偏移不符");
+static_assert(offsetof(Ogre::RenderableObject, mLayer) == (sizeof(void*) == 8 ? 0x108 : 0x104),
+              "mLayer 偏移不符");
 
 }  // namespace Ogre

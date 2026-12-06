@@ -24,7 +24,7 @@ void ActorAttrib::revive()
 // ---- tick @ 0x00cc08bc
 void ActorAttrib::tick()
 {
-  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x4, uint32_t>(this))) + 0xB4))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x4, uint32_t>(this))));
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x4, uint32_t>(this))) + thVSlot<0xb4>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x4, uint32_t>(this))));
   if (!(_t0)) {
     if ((int)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x18)) > (int)(0)) {
       *(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x18) = (*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x18) - 1);
@@ -119,7 +119,7 @@ void ActorAttrib::setSpeedAtt(int p1, float p2)
     if (f0004_ptr != 0) {
       typedef void (*RefreshFn)(uintptr_t);
       uintptr_t uVar1 = rbGetPtrSlot(f0004_ptr);
-      RefreshFn pfn = (RefreshFn)(*(uintptr_t *)(*(uintptr_t *)uVar1 + 0xd0));
+      RefreshFn pfn = (RefreshFn)(*(uintptr_t *)(*(uintptr_t *)uVar1 + thVSlot<0xd0>()));
       pfn(uVar1);
     }
   }

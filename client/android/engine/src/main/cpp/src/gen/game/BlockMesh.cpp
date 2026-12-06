@@ -69,7 +69,7 @@ void BlockMesh_subvt1::_vt4()
 }
 
 static_assert(sizeof(BlockMesh_layout32) == 352, "sizeof mismatch for BlockMesh");
-static_assert(sizeof(void*) == 8 ? sizeof(BlockMesh) == 384 : sizeof(BlockMesh) == 352,
+static_assert(sizeof(void*) == 8 ? sizeof(BlockMesh) == 360 : sizeof(BlockMesh) == 352,
               "sizeof mismatch for BlockMesh (a64/v7)");
 static_assert(offsetof(BlockMesh_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(BlockMesh_layout32, f003c_u32) == 60, "offset mismatch");

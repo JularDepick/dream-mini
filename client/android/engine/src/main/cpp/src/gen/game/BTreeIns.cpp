@@ -97,7 +97,7 @@ void BTreeIns::Reset()
   if ((IsTargetValid() != 0) && (rbGetPtrSlot(f0030_u32) != 0)) {
     uintptr_t node = rbGetPtrSlot(f0034_ptr);
     uintptr_t fn = *(uintptr_t*)node;
-    (reinterpret_cast<void (*)(uintptr_t)>(*(uintptr_t*)(fn + 0x24)))(node);
+    (reinterpret_cast<void (*)(uintptr_t)>(*(uintptr_t*)(fn + thVSlot<0x24>())))(node);
   }
 }
 

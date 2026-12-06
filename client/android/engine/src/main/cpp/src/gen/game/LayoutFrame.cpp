@@ -1266,7 +1266,7 @@ void LayoutFrame::DeleteRelFrame(LayoutFrame* p1)
   uint32_t uVar5 = (*(uint32_t *)((char *)p1 + 0x18)) - 1;
   (*(uint32_t *)((char *)p1 + 0x18)) = uVar5;
   if (uVar5 == 0) {
-    ((ui01_Fn)(*(void **)(*(uint32_t *)(uintptr_t)p1 + 0x10)))(p1);
+    ((ui01_Fn)(*(void **)(*(uint32_t *)(uintptr_t)p1 + thVSlot<0x10>())))(p1);
   }
   return;
 }
@@ -1508,7 +1508,7 @@ void LayoutFrame::GetTextExtentHeight(char const* p1)
   uint8_t auStack_10 [4];
   uint32_t uStack_c;
 
-  ((ui01_Fn)(*(void **)(*(int *)**(uint32_t **)(iRam00f22bf0 + 0xf22bc0) + 0x38)))
+  ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f22bf0 + 0xf22bc0) + thVSlot<0x38>()))))
             ((int *)**(uint32_t **)(iRam00f22bf0 + 0xf22bc0),
              *(uint32_t *)(*(int *)(**(int **)(iRam00f22bf4 + 0xf22bce) + 0xd0) + 0x38),__b_p1,
              auStack_10,&uStack_c,0);
@@ -1523,7 +1523,7 @@ void LayoutFrame::GetTextExtentWidth(char const* p1)
   uint32_t uStack_10;
   uint8_t auStack_c [4];
 
-  ((ui01_Fn)(*(void **)(*(int *)**(uint32_t **)(iRam00f22bb0 + 0xf22b80) + 0x38)))
+  ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f22bb0 + 0xf22b80) + thVSlot<0x38>()))))
             ((int *)**(uint32_t **)(iRam00f22bb0 + 0xf22b80),
              *(uint32_t *)(*(int *)(**(int **)(iRam00f22bb4 + 0xf22b8e) + 0xd0) + 0x38),__b_p1,
              &uStack_10,auStack_c,0);

@@ -41,7 +41,7 @@ void WorldSignsContainer::enterWorld(World*)
 void WorldSignsContainer::leaveWorld()
 {
   if (*thAt<0x50, uint32_t>(this)) {
-    uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x50, uint32_t>(this))) + 0x38))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x50, uint32_t>(this))));
+    uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x50, uint32_t>(this))) + thVSlot<0x38>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x50, uint32_t>(this))));
   }
   ((WorldContainer *)(uintptr_t)((uintptr_t)this))->leaveWorld();
   return;
@@ -117,12 +117,12 @@ unsigned char _lcl[0x440];
     *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x50)) + 0x18) = *(uint32_t *)((uintptr_t)(((_lcl + 0x400) + 0x18)) + 0x4);
     *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x50)) + 0x1C) = *(uint32_t *)((uintptr_t)(((_lcl + 0x400) + 0x18)) + 0x8);
     *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x50)) + 0x20) = *(uint32_t *)((uintptr_t)(((_lcl + 0x400) + 0x18)) + 0xC);
-    uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x50))) + 0x44))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x50))));
+    uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x50))) + thVSlot<0x44>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x50))));
     *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x50)) + 0x8) = *(uint32_t *)(_lcl + 0x3E4);
     *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x50)) + 0xC) = *(uint32_t *)((uintptr_t)(((_lcl + 0x400) + 0xC)) + 0x4);
     *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x50)) + 0x10) = *(uint32_t *)((uintptr_t)(((_lcl + 0x400) + 0xC)) + 0x8);
-    uintptr_t _t2 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x50))) + 0x44))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x50))));
-    uintptr_t _t3 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x50))) + 0x2C))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x50))));
+    uintptr_t _t2 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x50))) + thVSlot<0x44>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x50))));
+    uintptr_t _t3 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x50))) + thVSlot<0x2c>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x50))));
   }
   return;
 }

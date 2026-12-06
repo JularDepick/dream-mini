@@ -108,7 +108,7 @@ undefined4 Ogre::DecalNode::shouldRebuild()
 Ogre::RuntimeClass Ogre::DecalNode::m_RTTI("DecalNode", &Ogre::RenderableObject::m_RTTI, 100, &Ogre::DecalNode::newObject);
 
 static_assert(sizeof(Ogre::Ogre_DecalNode_layout32) == 348, "sizeof mismatch for Ogre::DecalNode");
-static_assert(sizeof(void*) == 8 ? sizeof(Ogre::DecalNode) == 384 : sizeof(Ogre::DecalNode) == 352,
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::DecalNode) == 360 : sizeof(Ogre::DecalNode) == 352,
               "DecalNode 原库 new 尺寸 352 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_DecalNode_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_DecalNode_layout32, f0008_u32) == 8, "offset mismatch");

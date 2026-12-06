@@ -17,7 +17,7 @@ GrassTopMaterial::~GrassTopMaterial()
   /* +0x3c 持有可释放对象: 非空时先走其虚槽 +0x4 (析构) 再清槽, 最后转交基类析构. */
   uintptr_t p = *thAt<0x3c, uintptr_t>(this);
   if (p != 0) {
-    (*(void (**)(uintptr_t))(*(uintptr_t *)p + 4))(p);
+    (*(void (**)(uintptr_t))(*(uintptr_t *)p + thVSlot<0x4>()))(p);
     *thAt<0x3c, uintptr_t>(this) = 0;
   }
   RenderBlockMaterial::~RenderBlockMaterial();

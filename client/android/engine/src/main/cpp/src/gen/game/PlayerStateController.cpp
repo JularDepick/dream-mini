@@ -33,7 +33,7 @@ void PlayerStateController::constructMovementFSM()
 // ---- getActionState @ 00980d00 ----
 undefined4 PlayerStateController::getActionState()
 {
-  uintptr_t fsm = *thAt<0x04, uintptr_t>(this);
+  uintptr_t fsm = (uintptr_t)f0004_u32;
   uintptr_t state = ((PlayerFSM *)fsm)->getCurrentState();
   return *(undefined4 *)(state + 4);
 }
@@ -41,7 +41,7 @@ undefined4 PlayerStateController::getActionState()
 // ---- getMovementState @ 00980cf4 ----
 undefined4 PlayerStateController::getMovementState()
 {
-  uintptr_t fsm = *(uintptr_t *)(const void *)this;
+  uintptr_t fsm = (uintptr_t)f0000_ptr;
   uintptr_t state = ((PlayerFSM *)fsm)->getCurrentState();
   return *(undefined4 *)(state + 4);
 }
@@ -84,7 +84,7 @@ void PlayerStateController::performMoveTransition(PlayerStateTransition arg1)
 void PlayerStateController::update(float param_2)
 {
   uintptr_t owner = (uintptr_t)f0008_u32;
-  uintptr_t hit = (**(uintptr_t (**)(uintptr_t))(*(uintptr_t *)owner + 0xb4u / 4u * sizeof(void *)))(owner);
+  uintptr_t hit = (**(uintptr_t (**)(uintptr_t))(*(uintptr_t *)owner + thVSlot<0xb4>()))(owner);
   if (hit == 0) {
     reinterpret_cast<PlayerFSM *>((uintptr_t)f0000_ptr)->update(param_2);
     reinterpret_cast<PlayerFSM *>((uintptr_t)f0004_u32)->update(param_2);

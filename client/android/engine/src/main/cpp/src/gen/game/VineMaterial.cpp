@@ -174,13 +174,10 @@ LAB_006f2a4e:
 }
 
 // ---- getRenderColor @ 0x006f2978
-void VineMaterial::getRenderColor()
+unsigned int VineMaterial::getRenderColor()
 {
-  *(uint8_t *)((uintptr_t)this + 0x0) = 0xFF;
-  *(uint8_t *)((uintptr_t)this + 0x1) = 0xFF;
-  *(uint8_t *)((uintptr_t)this + 0x2) = 0xFF;
-  *(uint8_t *)((uintptr_t)this + 0x3) = 0xFF;
-  return;
+  // 原库 sret 4 字节: R=0xff G=0xff B=0xff A=0xff, 小端打包.
+  return 0xffffffffu;
 }
 
 // ---- isDoubleSide @ 006f2974

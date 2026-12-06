@@ -525,7 +525,7 @@ void BlockMaterial::clearBlockProtoMesh(int a1)
   if (((uintptr_t)thAt<0x18>(this))) {
     if ((unsigned)(a1) <= (unsigned)(0xF)) {
       if (*(uint32_t *)((uintptr_t)(((uintptr_t)this + (a1 << 2))) + 0x18)) {
-        uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)(((uintptr_t)this + (a1 << 2))) + 0x18))) + 0x4))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)(((uintptr_t)this + (a1 << 2))) + 0x18))));
+        uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)(((uintptr_t)this + (a1 << 2))) + 0x18))) + thVSlot<0x4>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)(((uintptr_t)this + (a1 << 2))) + 0x18))));
         *(uint32_t *)((uintptr_t)(((uintptr_t)this + (a1 << 2))) + 0x18) = 0;
       }
     }

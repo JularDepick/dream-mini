@@ -35,7 +35,7 @@ void ObstructState::doBeforeEntering()
   /* 进入阻挡状态时通知 +0x8 的状态机宿主: 走其虚槽 +0x344, 实参 (0x10, 0).
      该槽在已恢复的 ClientActor 虚表映射之外, 按原库偏移直接调用. */
   uintptr_t host = *thAt<8, uintptr_t>(this);
-  uintptr_t fn = *(uintptr_t *)(*(uintptr_t *)host + 0x344);
+  uintptr_t fn = *(uintptr_t *)(*(uintptr_t *)host + thVSlot<0x344>());
   (reinterpret_cast<void (*)(uintptr_t, int, int)>(fn))(host, 0x10, 0);
 }
 
@@ -49,7 +49,7 @@ void ObstructState::doBeforeLeaving()
 {
   /* 退出阻挡状态时同一宿主虚槽 +0x348, 实参 (0x11, 0). */
   uintptr_t host = *thAt<8, uintptr_t>(this);
-  uintptr_t fn = *(uintptr_t *)(*(uintptr_t *)host + 0x348);
+  uintptr_t fn = *(uintptr_t *)(*(uintptr_t *)host + thVSlot<0x348>());
   (reinterpret_cast<void (*)(uintptr_t, int, int)>(fn))(host, 0x11, 0);
 }
 

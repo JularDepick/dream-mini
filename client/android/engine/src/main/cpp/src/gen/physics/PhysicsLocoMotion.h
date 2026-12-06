@@ -54,7 +54,11 @@ public:
   void setRotation(Ogre::Quaternion&);  // 0x00d7bb34
 
   // ---- 派生字段 (基类之后, 偏移为原库 32 位偏移) ----
-  Ogre::RigidBaseActor *mPhysActor;  // 0x0f4 物理刚体, 0 表示未挂接
+  // 0x0f4 物理刚体 4 字节指针槽, 0 表示未挂接.
+  // 原库该字段是 32 位指针; 用宿主真指针会在 aarch64 上占 8 字节, 把其后 25 个字段整体后移,
+  // 并使 sizeof 漂移 12 字节. 槽内放 4 字节令牌, 真指针经 physx_rt 侧表解码
+  // (gen/physics/physx_ptr_slot.h), 读写点见 PhysicsLocoMotion.cpp 的 physActorOf/storePhysActor.
+  unsigned int mPhysActor;
   int mInterpX;  // 0x0f8 update 插值位置 x (1/10 单位)
   int mInterpY;  // 0x0fc
   int mInterpZ;  // 0x100

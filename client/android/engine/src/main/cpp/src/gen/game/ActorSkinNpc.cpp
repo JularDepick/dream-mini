@@ -51,7 +51,7 @@ void ActorSkinNpc::load(uintptr_t p1, int n2)
   }
   ((int *)param_1)[0x70] = (int)iVar3;
   {
-    FnPtr_t __fnp = (FnPtr_t)(*(uintptr_t *)((char *)__vptr((void *)(intptr_t)param_1) + 0x27c));
+    FnPtr_t __fnp = (FnPtr_t)(*(uintptr_t *)((char *)__vptr((void *)(intptr_t)param_1) + thVSlot<0x27c>()));
     __fnp((void *)(intptr_t)param_1);
   }
   return;

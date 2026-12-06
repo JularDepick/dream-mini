@@ -564,7 +564,7 @@ bool ScrollFrame::CanDraw(_cg_tmpl_Ogre_TRect_int_const p1)
   bool bVar4;
 
   bVar4 = false;
-  puVar1 = (uint32_t *)((ui01_Fn)(*(void **)(*(int *)**(uint32_t **)(iRam00f38278 + 0xf3821c) + 0xa8)))();
+  puVar1 = (uint32_t *)((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f38278 + 0xf3821c) + thVSlot<0xa8>()))))();
   uVar2 = ui01_fb((float)(int32_t)ui01_w32(ui01_fldd((uintptr_t)__b_p1, (3) * 4)));
   iVar3 = (ui01_asf(uVar2) <= ui01_asf(puVar1[1]));
   if (iVar3 == 0) {

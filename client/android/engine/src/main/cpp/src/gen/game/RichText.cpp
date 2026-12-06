@@ -1688,7 +1688,7 @@ void RichText::FinishDrawNormalText(RichTextText const* p1, RFPoint const& p2, _
     ((ui01_Fn)(*(void **)(iVar7 + 0x2c)))(piVar10,uVar2,(int)sVar1,uVar3);
   }
   if (iVar6 < 0) {
-    ((ui01_Fn)(*(void **)(*(int *)*puVar8 + 0xac)))();
+    ((ui01_Fn)(*(void **)(*(int *)*puVar8 + thVSlot<0xac>())))();
   }
   return;
 }
@@ -1903,7 +1903,7 @@ void RichText::GetTextExtentHeight(char const* p1)
   uint32_t auStack_14 [2];
 
   iVar1 = reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f3386c + 0xf33832))->getUIFontByIndex((*(uint32_t *)((char *)thAt<0x168>(this))));
-  ((ui01_Fn)(*(void **)(*(int *)**(uint32_t **)(iRam00f33870 + 0xf3384c) + 0x38)))
+  ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f33870 + 0xf3384c) + thVSlot<0x38>()))))
             ((int *)**(uint32_t **)(iRam00f33870 + 0xf3384c),*(uint32_t *)(iVar1 + 0x14),__b_p1
              ,auStack_18,auStack_14,0);
   stub_FloatToInt(auStack_14[0]);
@@ -1919,7 +1919,7 @@ void RichText::GetTextExtentWidth(char const* p1)
   uint8_t auStack_14 [8];
 
   iVar1 = reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f33820 + 0xf337e6))->getUIFontByIndex((*(uint32_t *)((char *)thAt<0x168>(this))));
-  ((ui01_Fn)(*(void **)(*(int *)**(uint32_t **)(iRam00f33824 + 0xf33800) + 0x38)))
+  ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f33824 + 0xf33800) + thVSlot<0x38>()))))
             ((int *)**(uint32_t **)(iRam00f33824 + 0xf33800),*(uint32_t *)(iVar1 + 0x14),__b_p1
              ,&uStack_18,auStack_14,0);
   stub_FloatToInt(uStack_18);
@@ -2219,7 +2219,7 @@ void RichText::RenderFaces(Ogre::DrawRect* p1, int n2)
 
   puVar6 = *(uint32_t **)(iRam00f32640 + 0xf3252a);
   piVar7 = *(int **)(iRam00f32644 + 0xf32540);
-  ((ui01_Fn)(*(void **)(*(int *)*puVar6 + 0x70)))((int *)*puVar6,*(uint32_t *)(*piVar7 + 0x140),2,0,0,0,0);
+  ((ui01_Fn)(*(void **)(*(int *)*puVar6 + thVSlot<0x70>())))((int *)*puVar6,*(uint32_t *)(*piVar7 + 0x140),2,0,0,0,0);
   if (0 < n2) {
     iVar12 = 0;
     do {
@@ -2245,7 +2245,7 @@ void RichText::RenderFaces(Ogre::DrawRect* p1, int n2)
       __b_p1 = (uintptr_t) __b_p1 + 0x24;
     } while (iVar12 != n2);
   }
-  ((ui01_Fn)(*(void **)(*(int *)*puVar6 + 0x74)))();
+  ((ui01_Fn)(*(void **)(*(int *)*puVar6 + thVSlot<0x74>())))();
   return;
 }
 
@@ -2264,7 +2264,7 @@ void RichText::RenderPictures(Ogre::DrawRect* p1, int n2)
   uint32_t uVar9;
 
   puVar2 = *(uint32_t **)(iRam00f32734 + 0xf3265a);
-  ((ui01_Fn)(*(void **)(*(int *)*puVar2 + 0x70)))
+  ((ui01_Fn)(*(void **)(*(int *)*puVar2 + thVSlot<0x70>())))
             ((int *)*puVar2,
              *(uint32_t *)(*(int *)(**(int **)(iRam00f32738 + 0xf3266c) + 0x170) + 8),2,0,0,0,0);
   if (0 < n2) {
@@ -2287,7 +2287,7 @@ void RichText::RenderPictures(Ogre::DrawRect* p1, int n2)
       __b_p1 = (uintptr_t) __b_p1 + 0x24;
     } while (iVar7 != n2);
   }
-  ((ui01_Fn)(*(void **)(*(int *)*puVar2 + 0x74)))();
+  ((ui01_Fn)(*(void **)(*(int *)*puVar2 + thVSlot<0x74>())))();
   return;
 }
 

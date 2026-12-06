@@ -655,7 +655,7 @@ void Ogre::Model::stopAnim(int param_2)
 Ogre::RuntimeClass Ogre::Model::m_RTTI("Model", &Ogre::RenderableObject::m_RTTI, 100, &Ogre::Model::newObject);
 
 static_assert(sizeof(Ogre::Ogre_Model_layout32) == 580, "sizeof mismatch for Ogre::Model");
-static_assert(sizeof(void*) == 8 ? sizeof(Ogre::Model) == 608 : sizeof(Ogre::Model) == 580,
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::Model) == 584 : sizeof(Ogre::Model) == 580,
               "Model 原库 new 尺寸 580 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_Model_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_Model_layout32, f0008_u32) == 8, "offset mismatch");

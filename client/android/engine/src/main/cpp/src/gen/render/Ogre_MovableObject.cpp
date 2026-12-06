@@ -4,6 +4,7 @@
 //   缩放哨兵 0x7f7fffff (FLT_MAX), DPI 除数 10.0 (double 0x4024000000000000).
 #include "gen/render/Ogre_MovableObject.h"
 #include "gen/render/Ogre_RuntimeClass.h"
+#include "gen/render/ogre_ptr_slot.h"
 
 #include <cmath>
 #include <cstring>
@@ -14,6 +15,29 @@
 #include "gen/render/Ogre_Quaternion.h"
 #include "gen/render/Ogre_Ray.h"
 #include "ogre/core/OgreVector3.h"
+
+namespace {
+
+// ---- 4 字节指针槽解码 ----
+// 原库 mpSRTFather / mpTransparentFather / mpAnchor 都是 32 位指针字段; 重建侧槽内只放
+// 4 字节令牌, 真指针进侧表 (gen/render/ogre_ptr_slot.h). 32 位目标上侧表为空,
+// 槽内就是指针本身, 行为与原库一致; 设置点统一走 ogre_rt::ptrSlotSet, 释放走 ptrSlotRelease.
+inline Ogre::MovableObject* fatherOf(unsigned int const& slot)
+{
+  return static_cast<Ogre::MovableObject*>(ogre_rt::ptrSlotGet(slot));
+}
+
+inline Ogre::GameScene* anchorOf(unsigned int const& slot)
+{
+  return static_cast<Ogre::GameScene*>(ogre_rt::ptrSlotGet(slot));
+}
+
+inline Ogre::MovableObject const* transparentFatherOf(unsigned int const& slot)
+{
+  return static_cast<Ogre::MovableObject const*>(ogre_rt::ptrSlotGet(slot));
+}
+
+}  // namespace
 
 namespace Ogre {
 
@@ -52,7 +76,7 @@ MovableObject::MovableObject()
   mInScene = 0;
   mUnkC3 = 1;
   mUpdateFlag = 0;
-  mpAnchor = 0;
+  mpAnchor = 0;  // 新对象槽内无令牌, 直接清零即可
   std::memset(mUnkD0, 0, sizeof(mUnkD0));
   mCachedPos = Ogre::Vector3(0.0f, 0.0f, 0.0f);
   std::memset(mCachedExtra, 0, sizeof(mCachedExtra));
@@ -92,7 +116,7 @@ void MovableObject::resetUpdate(bool flag, unsigned int)
 void MovableObject::update(unsigned int)
 {
   if (mpAnchor != 0 && mInScene != 0 && mUpdateDirty != 0) {
-    mpAnchor->onObjectPosChange(this);
+    anchorOf(mpAnchor)->onObjectPosChange(this);
     mUpdateDirty = 0;
   }
 }
@@ -103,7 +127,7 @@ void MovableObject::attachToScene(Ogre::GameScene* scene, bool flag)
   if (scene == 0) {
     return;
   }
-  mpAnchor = scene;
+  ogre_rt::ptrSlotSet(mpAnchor, scene);
   if (flag == false) {
     scene->onAttachObject(this);
     mInScene = 1;
@@ -114,11 +138,12 @@ void MovableObject::attachToScene(Ogre::GameScene* scene, bool flag)
 void MovableObject::detachFromScene()
 {
   if (mpAnchor != 0) {
+    Ogre::GameScene* const anchor = anchorOf(mpAnchor);
     if (mInScene != 0) {
-      mpAnchor->onDetachObject(this);
+      anchor->onDetachObject(this);
       mInScene = 0;
     }
-    mpAnchor = 0;
+    ogre_rt::ptrSlotRelease(mpAnchor);
   }
 }
 
@@ -156,7 +181,8 @@ undefined4 MovableObject::getAnchorWorldMatrix(int outMatrix)
 // ---- updateWorldCache @ 00e979d8
 void MovableObject::updateWorldCache()
 {
-  Ogre::MovableObject* father = mpSRTFather;
+  Ogre::MovableObject* father = fatherOf(mpSRTFather);
+  // 递归回来后重新读槽: 父对象可能已把本对象的父链清除, 原库同样在虚调用后重读字段.
   if (father == 0 || (father->mWorldDirty != 0 &&
                       (father->updateWorldCache(), mpSRTFather == 0))) {
     this->buildLocalMatrix();
@@ -201,7 +227,7 @@ void MovableObject::prepareFrame()
 // ---- setSRTFather @ 00e97c38
 void MovableObject::setSRTFather(Ogre::MovableObject* father, int mode)
 {
-  mpSRTFather = father;
+  ogre_rt::ptrSlotSet(mpSRTFather, father);
   mFatherMode = mode;
   // 原库比对虚表槽 17 是否精确基类实现, 精确则内联写标志, 否则虚调用; 等价.
   this->invalidWorldCache();
@@ -227,10 +253,10 @@ float MovableObject::getTransparent()
   // 原库递归展开 5 层: 结果 = (最深父透明度) * ... * (最近父透明度) * this 透明度.
   const Ogre::MovableObject* chain[5];
   int depth = 0;
-  const Ogre::MovableObject* node = mpTransparentFather;
+  const Ogre::MovableObject* node = transparentFatherOf(mpTransparentFather);
   while (node != 0 && depth < 5) {
     chain[depth++] = node;
-    node = node->mpTransparentFather;
+    node = transparentFatherOf(node->mpTransparentFather);
   }
   float result = 1.0f;
   for (int i = depth - 1; i >= 0; --i) {
@@ -247,15 +273,16 @@ void MovableObject::getParentScale(Ogre::Vector3& out)
     out = Ogre::Vector3(1.0f, 1.0f, 1.0f);
     return;
   }
+  Ogre::MovableObject* const father = fatherOf(mpSRTFather);
   Ogre::Matrix4 fatherMat;
   if (mFatherMode == 0) {
-    if (mpSRTFather->mWorldDirty != 0) {
-      mpSRTFather->updateWorldCache();
+    if (father->mWorldDirty != 0) {
+      father->updateWorldCache();
     }
-    fatherMat = mpSRTFather->mMatrix;
+    fatherMat = father->mMatrix;
   } else {
     // 同 updateWorldCache: 精确类型检查后等价于虚调用取父锚点矩阵.
-    mpSRTFather->getAnchorWorldMatrix(static_cast<int>(reinterpret_cast<uintptr_t>(&fatherMat)));
+    father->getAnchorWorldMatrix(static_cast<int>(reinterpret_cast<uintptr_t>(&fatherMat)));
   }
   Ogre::Matrix4 scaleMat;
   fatherMat.getScale(scaleMat);
@@ -265,7 +292,7 @@ void MovableObject::getParentScale(Ogre::Vector3& out)
 Ogre::RuntimeClass Ogre::MovableObject::m_RTTI("MovableObject", &Ogre::BaseObject::m_RTTI, 100, 0);
 
 static_assert(sizeof(Ogre::Ogre_MovableObject_layout32) == 0xe0, "sizeof mismatch for Ogre::MovableObject");
-static_assert(sizeof(void*) == 8 ? sizeof(Ogre::MovableObject) == 248 : sizeof(Ogre::MovableObject) == 224,
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::MovableObject) == 232 : sizeof(Ogre::MovableObject) == 224,
               "MovableObject 原库 new 尺寸 224 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_MovableObject_layout32, mSize) == 0x08, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_MovableObject_layout32, mQuat) == 0x14, "offset mismatch");
@@ -283,6 +310,18 @@ static_assert(offsetof(Ogre::Ogre_MovableObject_layout32, mTransparent) == 0xc8,
 static_assert(offsetof(Ogre::Ogre_MovableObject_layout32, mpAnchor) == 0xcc, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_MovableObject_layout32, mUnkDC) == 0xdc, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_MovableObject_layout32, mUnkDD) == 0xdd, "offset mismatch");
+
+// 宿主类偏移: 3 个 4 字节槽位在两种 ABI 下都只允许 vptr 宽度差(原库 +4).
+// 只断言 sizeof 不足以发现单个槽被改回真指针: 尾部填充会吸收那 4 字节, 尺寸仍是 232,
+// 因此这里连同槽后的具名标量一起钉住.
+static_assert(offsetof(Ogre::MovableObject, mpSRTFather) == (sizeof(void*) == 8 ? 0xb8 : 0xb4),
+              "mpSRTFather 槽位偏移不符");
+static_assert(offsetof(Ogre::MovableObject, mFatherMode) == (sizeof(void*) == 8 ? 0xbc : 0xb8),
+              "mFatherMode 偏移不符");
+static_assert(offsetof(Ogre::MovableObject, mpTransparentFather) == (sizeof(void*) == 8 ? 0xc0 : 0xbc),
+              "mpTransparentFather 槽位偏移不符");
+static_assert(offsetof(Ogre::MovableObject, mpAnchor) == (sizeof(void*) == 8 ? 0xd0 : 0xcc),
+              "mpAnchor 槽位偏移不符");
 
 }  // namespace Ogre
 

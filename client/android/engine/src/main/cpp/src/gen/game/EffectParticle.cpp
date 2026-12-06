@@ -74,7 +74,7 @@ void EffectParticle::setRotation(Ogre::Quaternion const& a1)
     *(uint32_t *)((uintptr_t)(*thAt<0x20, uint32_t>(this)) + 0x18) = *(uint32_t *)((uintptr_t)(const void *)&a1 + 0x4);
     *(uint32_t *)((uintptr_t)(*thAt<0x20, uint32_t>(this)) + 0x1C) = *(uint32_t *)((uintptr_t)(const void *)&a1 + 0x8);
     *(uint32_t *)((uintptr_t)(*thAt<0x20, uint32_t>(this)) + 0x20) = *(uint32_t *)((uintptr_t)(const void *)&a1 + 0xC);
-    uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x20, uint32_t>(this))) + 0x44))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x20, uint32_t>(this))));
+    uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x20, uint32_t>(this))) + thVSlot<0x44>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x20, uint32_t>(this))));
   }
   return;
 }
@@ -86,7 +86,7 @@ void EffectParticle::setScale(float a1)
     *(float *)((uintptr_t)(*thAt<0x20, uint32_t>(this)) + 0x24) = a1;
     *(float *)((uintptr_t)(*thAt<0x20, uint32_t>(this)) + 0x28) = a1;
     *(float *)((uintptr_t)(*thAt<0x20, uint32_t>(this)) + 0x2C) = a1;
-    uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x20, uint32_t>(this))) + 0x44))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x20, uint32_t>(this))));
+    uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x20, uint32_t>(this))) + thVSlot<0x44>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x20, uint32_t>(this))));
   }
   return;
 }

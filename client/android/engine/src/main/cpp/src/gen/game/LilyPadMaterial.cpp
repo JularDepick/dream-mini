@@ -65,8 +65,11 @@ void LilyPadMaterial::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYP
 {
 }
 
-void LilyPadMaterial::getRenderColor()
+// ---- getRenderColor @ 0x00dc72a8
+unsigned int LilyPadMaterial::getRenderColor()
 {
+  // 原库 sret 4 字节: R=0x20 G=0x80 B=0x30 A=0xff, 小端打包.
+  return 0xff308020u;
 }
 
 // ---- isDoubleSide @ 00dc72a4

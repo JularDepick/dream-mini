@@ -14,7 +14,7 @@ VehicleDynamic::~VehicleDynamic()
   /* +0x8 挂着的运动体非空时走其虚槽 +0x4 释放; vptr 区按口径跳过. */
   uintptr_t motion = rbGetPtrSlot(f0008_ptr);
   if (motion != 0) {
-    (*(void (**)(uintptr_t))(*(uintptr_t *)motion + 4))(motion);
+    (*(void (**)(uintptr_t))(*(uintptr_t *)motion + thVSlot<0x4>()))(motion);
   }
 }
 
@@ -24,7 +24,7 @@ void VehicleDynamic::tick()
   /* tick 转交给 +0x8 运动体的虚槽 vt[2] (+0x8). */
   uintptr_t motion = rbGetPtrSlot(f0008_ptr);
   if (motion != 0) {
-    (*(void (**)(uintptr_t))(*(uintptr_t *)motion + 8))(motion);
+    (*(void (**)(uintptr_t))(*(uintptr_t *)motion + thVSlot<0x8>()))(motion);
   }
 }
 
@@ -34,7 +34,7 @@ void VehicleDynamic::update(float dt)
   /* update 转交给 +0x8 运动体的虚槽 vt[3] (+0xc), 帧间隔原样透传. */
   uintptr_t motion = rbGetPtrSlot(f0008_ptr);
   if (motion != 0) {
-    (*(void (**)(uintptr_t, float))(*(uintptr_t *)motion + 0xc))(motion, dt);
+    (*(void (**)(uintptr_t, float))(*(uintptr_t *)motion + thVSlot<0xc>()))(motion, dt);
   }
 }
 

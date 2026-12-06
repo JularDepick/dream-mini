@@ -2121,7 +2121,7 @@ bool TouchControl::onInputEvent(Ogre::InputEvent const &ev)
       return (bool)cMode;
     }
     // 其它类型: 交给模式对象的虚表槽 0xbc
-    int nRet = ((FnPtr_t)(*(void **)(*(uintptr_t *)(uintptr_t)(*puMode) + 0xbc)))();
+    int nRet = ((FnPtr_t)(*(void **)(*(uintptr_t *)(uintptr_t)(*puMode) + thVSlot<0xbc>())))();
     if (nRet == 0) {
       return false;
     }
@@ -2230,7 +2230,7 @@ bool TouchControl::onInputEvent(Ogre::InputEvent const &ev)
   if ((uType & 0xfffffffd) != 0x14) {
     if (uType != 0x15) {
       // 其它类型: 走同一套 UI 模式分派
-      int nRet = ((FnPtr_t)(*(void **)(*(uintptr_t *)(uintptr_t)(*puMode) + 0xbc)))();
+      int nRet = ((FnPtr_t)(*(void **)(*(uintptr_t *)(uintptr_t)(*puMode) + thVSlot<0xbc>())))();
       if (nRet == 0) {
         return false;
       }
@@ -2393,7 +2393,7 @@ void TouchControl::renderDigProgress(float fDt)
     if (!(fProg >= 0.0f) || (int)__m<uint32_t>(&this->f0148_u32) < 0) {
       pRenderer->BeginDraw((void *)(uintptr_t)__m<uint32_t>(&this->f00f0_u32), (Ogre::BlendModeType)2,
                            (void *)0, 0.0f, 0, 0);
-      ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + 0x74)))();
+      ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + thVSlot<0x74>())))();
       return;
     }
     nCx = (int)((float)(int)stub_TouchControl_free_GetScreenWidth() * 0.5f);
@@ -2404,7 +2404,7 @@ void TouchControl::renderDigProgress(float fDt)
     if ((uState & 0xfffffffd) != 0) {
       pRenderer->BeginDraw((void *)(uintptr_t)__m<uint32_t>(&this->f00f0_u32), (Ogre::BlendModeType)2,
                            (void *)0, 0.0f, 0, 0);
-      ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + 0x74)))();
+      ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + thVSlot<0x74>())))();
       return;
     }
     bDraw = (fProg >= 0.0f) && uState == 2;
@@ -2431,7 +2431,7 @@ void TouchControl::renderDigProgress(float fDt)
                (float)nSize, (float)nSize, 0xffffffff, 0, 0.0f);
   }
   if (!bDraw) {
-    ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + 0x74)))();
+    ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + thVSlot<0x74>())))();
     return;
   }
   uintptr_t uPlayer = (uintptr_t)__m<uint32_t>(&this->f00dc_ptr);
@@ -2560,7 +2560,7 @@ void TouchControl::renderDigProgress(float fDt)
     char szText[64];
     stub_TouchControl_func_0x00642448(szText, (uintptr_t)("%d%%"), nPct);
     uint32_t uColor = 0xffffffff;
-    ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + 0x2c)))(
+    ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + thVSlot<0x2c>())))(
         pRenderer, *(uint32_t *)((uintptr_t)nFont + 0x14), 0, szText, fRect, 0, 0, 0, &uColor,
         0x3f800000, 0, (uintptr_t)("quat"));  /* 真公式数据槽: quat -> T=0x020c27d0, 原文 ,&uStack_7c,0x3f800000,0,iRam00a4d18c + 0xa4d126); */
   } else {
@@ -2647,7 +2647,7 @@ void TouchControl::renderDigProgress(float fDt)
     char szText[64];
     stub_TouchControl_func_0x00642448(szText, (uintptr_t)("%d%%"), nPct);
     uint32_t uColor = 0xffffffff;
-    ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + 0x2c)))(
+    ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + thVSlot<0x2c>())))(
         pRenderer, *(uint32_t *)((uintptr_t)nFont + 0x14), 0, szText, fRect, 0, 0, 0, &uColor,
         0x3f800000, 0, (uintptr_t)("ITEM_MOD"));  /* 真公式数据槽: ITEM_MOD -> T=0x020c27d0, 原文 ,&uStack_7c,0x3f800000,0,iRam00a4ce68 + 0xa4cbe4); */
   }
@@ -2671,13 +2671,13 @@ void TouchControl::renderDigProgress(float fDt)
     uint32_t uU3 = 0;
     int nTex = (int)stub_TouchControl_ClientManager_getItemIcon(*puGp, uItemId, &uU0, &uU1, &uU2, &uU3);
     if (nTex != 0) {
-      ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + 0x74)))();
+      ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + thVSlot<0x74>())))();
       pRenderer->BeginDraw((void *)(uintptr_t)nTex, (Ogre::BlendModeType)2, (void *)0, 0.0f, 0, 0);
       pRenderer->StretchRect((float)nIconX, (float)nIconY, __asf(uRam00a4ce70), __asf(uRam00a4ce70),
                              0xffffffff, (int)uU0, (int)uU1, (int)uU2, (int)uU3, (Ogre::UiUvType)0, 0.0f);
     }
   }
-  ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + 0x74)))();
+  ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + thVSlot<0x74>())))();
   return;
 }
 
@@ -2852,10 +2852,10 @@ void TouchControl::renderOverheatProgress(float fDelta)
     uint32_t uColor = 0xffffffff;
     char szText[64];
     stub_TouchControl_func_0x00642448(szText, (uintptr_t)("%d%%"), nPctText);
-    ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + 0x2c)))(
+    ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + thVSlot<0x2c>())))(
         pRenderer, *(uint32_t *)((uintptr_t)nFont + 0x14), 0, szText, &fRectX, 0, 0, 0, &uColor,
         0x3f800000, 0, (uintptr_t)("data/http/thumbs_room/"));  /* 真公式数据槽: data/http/thumbs_room/ -> T=0x020c27d0, 原文 ,&piStack_90,0,0,0,&piStack_94,0x3f800000,0,iRam00a538ec + 0xa5387c); */
-    ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + 0x74)))();
+    ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + thVSlot<0x74>())))();
   }
   return;
 }
@@ -2923,7 +2923,7 @@ void TouchControl::renderUI(bool bSkipAim, void *pTexture)
         pRenderer->StretchRect((float)(nHalfW - nFocus), (float)((nHalfH - nLen) - nArm),
                                (float)(nFocus << 1), (float)nArm, (unsigned long)uColor, 0, 0, 0, 0,
                                (Ogre::UiUvType)0, 0.0f);
-        ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + 0x74)))();
+        ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + thVSlot<0x74>())))();
       }
       uint32_t uTool = (uint32_t)__obj<ClientPlayer *>((void *)uPlayer)->getCurToolID();
       bool bSkipTip = uTool == (uint32_t)iRam00a4d7a4;
@@ -2947,7 +2947,7 @@ void TouchControl::renderUI(bool bSkipAim, void *pTexture)
                                  (unsigned long)((uAlpha << 0x10) | (uAlpha << 0x18) | uAlpha |
                                                  (uAlpha << 8)),
                                  0, 0, 0, 0, (Ogre::UiUvType)0, 0.0f);
-          ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + 0x74)))();
+          ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + thVSlot<0x74>())))();
         }
       }
     }
@@ -2988,7 +2988,7 @@ void TouchControl::renderUI(bool bSkipAim, void *pTexture)
         int nElem = (int)__obj<XMLManager *>((void *)(uintptr_t)(*puXmlH))
                         ->requestPackElement((char const *)(uintptr_t)(("ui/mobile/texture2/operate.xml")),
                                              (char const *)(uintptr_t)(("SAVE_CLOSE_FCM_UI_SUCCESS")));
-        int nIsVehCtl = ((FnPtr_t)(*(void **)(*(uintptr_t *)(uintptr_t)uPlayer + 0x330)))((void *)(uintptr_t)uPlayer);
+        int nIsVehCtl = ((FnPtr_t)(*(void **)(*(uintptr_t *)(uintptr_t)uPlayer + thVSlot<0x330>())))((void *)(uintptr_t)uPlayer);
         if (nIsVehCtl != 0) {
           nElem = (int)__obj<XMLManager *>((void *)(uintptr_t)(*puXmlH))
                       ->requestPackElement((char const *)(uintptr_t)(("ui/mobile/texture2/operate.xml")),
@@ -3086,7 +3086,7 @@ void TouchControl::renderUI(bool bSkipAim, void *pTexture)
       }
     }
   }
-  ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + 0x74)))();
+  ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + thVSlot<0x74>())))();
   // 坐骑/气囊计时: 0x114 与 0xdc+0x638 两个槽非负时清理提示
   if (__m<uint32_t>(&this->f00dc_ptr) == 0 ||
       (int)stub_TouchControl_PlayerControl_getMountType((uintptr_t)uPlayer) != 4) {
@@ -3114,7 +3114,7 @@ void TouchControl::renderUI(bool bSkipAim, void *pTexture)
     pRenderer->StretchRect((float)nOffY, (float)nOffX, (float)nSize, (float)nSize, 0xffffffff,
                            (nIdx % 4) << 7, ((int)((nIdx + ((uint32_t)(nIdx >> 0x1f) >> 0x1e)) >> 2)) << 7,
                            0x80, 0x80, (Ogre::UiUvType)(int)uSlot, 0.0f);
-    ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + 0x74)))();
+    ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + thVSlot<0x74>())))();
     __m<uint32_t>(&this->f015c_u32) = (__m<uint32_t>(&this->f015c_u32) + 1) % 0x50;
   }
   this->renderDigProgress(__asf(uScale));
@@ -3244,7 +3244,7 @@ void TouchControl::setVehicleControlUI()
     if (__m<uint8_t>(&this->f018e_u8) == 0) {
       return;
     }
-    ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + 0x74)))();  // EndDraw
+    ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + thVSlot<0x74>())))();  // EndDraw
     pRenderer->BeginDraw((void *)(uintptr_t)__m<uint32_t>(&this->f00f0_u32), (Ogre::BlendModeType)2,
                          (void *)0, 0.0f, 0, 0);
     int nElem = (int)__obj<XMLManager *>((void *)(uintptr_t)uXmlMgr)
@@ -3438,7 +3438,7 @@ void TouchControl::setVehicleControlUI()
         }
       }
     }
-    ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + 0x74)))();
+    ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + thVSlot<0x74>())))();
     if (uArrBegin != 0) {
       ::operator delete((void *)(uintptr_t)uArrBegin);
     }
@@ -3487,7 +3487,7 @@ void TouchControl::setVehicleControlUI()
                    (float)nKnob, (float)nKnob, uColor, 0, 0.0f);
       }
     }
-    ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + 0x74)))();
+    ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + thVSlot<0x74>())))();
   }
   return;
 }

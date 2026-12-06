@@ -1023,7 +1023,7 @@ undefined4 FontString::GetTextExtentHeight(char const* p1)
   uint32_t auStack_14 [2];
 
   iVar1 = reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f0cc48 + 0xf0cc0c))->getUIFontByIndex((*(uint32_t *)((char *)thAt<0xa4>(this))));
-  ((ui01_Fn)(*(void **)(*(int *)**(uint32_t **)(iRam00f0cc4c + 0xf0cc26) + 0x38)))
+  ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f0cc4c + 0xf0cc26) + thVSlot<0x38>()))))
             ((int *)**(uint32_t **)(iRam00f0cc4c + 0xf0cc26),*(uint32_t *)(iVar1 + 0x14),__b_p1
              ,auStack_18,auStack_14,(*(uint32_t *)((char *)thAt<0xa2>(this))));
   stub_FloatToInt(auStack_14[0]);
@@ -1039,7 +1039,7 @@ undefined4 FontString::GetTextExtentWidth(char const* p1)
   uint8_t auStack_14 [8];
 
   iVar1 = reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f0cbfc + 0xf0cbc0))->getUIFontByIndex((*(uint32_t *)((char *)thAt<0xa4>(this))));
-  ((ui01_Fn)(*(void **)(*(int *)**(uint32_t **)(iRam00f0cc00 + 0xf0cbda) + 0x38)))
+  ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f0cc00 + 0xf0cbda) + thVSlot<0x38>()))))
             ((int *)**(uint32_t **)(iRam00f0cc00 + 0xf0cbda),*(uint32_t *)(iVar1 + 0x14),__b_p1
              ,&uStack_18,auStack_14,(*(uint32_t *)((char *)thAt<0xa2>(this))));
   stub_FloatToInt(uStack_18);

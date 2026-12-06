@@ -22,6 +22,30 @@ constexpr std::size_t thOffset()
   return thSlotBias + LOG;
 }
 
+// 原库虚表 32 位字节偏移 -> 宿主虚表字节偏移. 虚表槽宽随指针宽度变化, 按槽序 (LOG / 4) 换算;
+// armv7 上恒等. 用法: *(uintptr_t *)(*(uintptr_t *)pObj + 0x24)
+//                         -> *(uintptr_t *)(*(uintptr_t *)pObj + thVSlot<0x24>())
+template <unsigned int LOG>
+constexpr std::size_t thVSlot()
+{
+  static_assert(LOG % 4u == 0, "原库虚表偏移必须是 4 的倍数 (原库槽宽 4 字节)");
+  static_assert(LOG <= 0x100000u, "虚表偏移超出地址空间");
+  return (LOG / 4u) * sizeof(void *);
+}
+
+// 非多态类没有 vptr, 原库逻辑偏移即宿主偏移, 不做虚表槽补偿.
+template <unsigned int LOG, typename T = void>
+inline T *thAtRaw(void *pObj)
+{
+  return reinterpret_cast<T *>(static_cast<char *>(pObj) + LOG);
+}
+
+template <unsigned int LOG, typename T = void>
+inline T const *thAtRaw(void const *pObj)
+{
+  return reinterpret_cast<T const *>(static_cast<char const *>(pObj) + LOG);
+}
+
 // 取宿主对象内第 LOG 个逻辑偏移上的成员地址.
 template <unsigned int LOG, typename T = void>
 inline T *thAt(void *pObj)

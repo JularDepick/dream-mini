@@ -163,7 +163,7 @@ GameUI::~GameUI()
   }
   stub_stub_ScriptVM_setUserTypePointer(**(uint32_t **)(iVar2 + iRam00f1d1a4), iRam00f1d1a8 + 0xf1d080, iRam00f1d1ac + 0xf1d084, 0);
   if ((int *)**(int **)(iVar2 + iRam00f1d1b0) != 0) {
-    ((ui01_Fn)(*(void **)(*(int *)**(int **)(iVar2 + iRam00f1d1b0) + 4)))();
+    ((ui01_Fn)(*(void **)(*(int *)(**(int **)(iVar2 + iRam00f1d1b0) + thVSlot<0x4>()))))();
   }
   piVar4 = *(int **)(iVar2 + iRam00f1d1b4);
   iVar3 = *piVar4;

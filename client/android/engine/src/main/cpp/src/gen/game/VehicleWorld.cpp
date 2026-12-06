@@ -36,7 +36,7 @@ uint32_t VehicleWorld::onServer()
 // ---- resetPortalPoint @ 0x00d8e8ec
 void VehicleWorld::resetPortalPoint(WCoord const&)
 {
-  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)thAt<0x610>(this)))) + 0x14))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)thAt<0x610>(this)))));
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)thAt<0x610>(this)))) + thVSlot<0x14>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)thAt<0x610>(this)))));
   return;
 }
 
@@ -107,7 +107,7 @@ void VehicleWorld::setBlockAir(WCoord const& a1, int a2)
 
   *(uint32_t *)(_lcl + 0x3F8) = a2;
   *(uint32_t *)(_lcl + 0x3FC) = 0;
-  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)) + 0x44))((void *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)));
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)) + thVSlot<0x44>())))((void *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)));
   return;
 }
 
@@ -144,7 +144,7 @@ void VehicleWorld::createExplosion(ClientActor*, WCoord const&, int, bool, bool,
   *(uint32_t *)(_lcl + 0x3F4) = *(uint8_t *)(uintptr_t)(((_lcl + 0x400) + 0x24));
   *(uint32_t *)(_lcl + 0x3F0) = *(uint8_t *)(uintptr_t)(((_lcl + 0x400) + 0x20));
   *(uint32_t *)(_lcl + 0x3F8) = *(uint32_t *)(_lcl + 0x418);
-  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)thAt<0x610>(this)))) + 0x64))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)thAt<0x610>(this)))));
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)thAt<0x610>(this)))) + thVSlot<0x64>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)thAt<0x610>(this)))));
   return;
 }
 
@@ -262,8 +262,8 @@ void VehicleWorld::isBlockSolid(int a1, int a2, int a3)
   *(uint32_t *)(_lcl + 0x3F4) = a1;
   *(uint32_t *)((uintptr_t)(((_lcl + 0x400) + 4)) + 0x8) = a3;
   *(uint32_t *)((uintptr_t)(((_lcl + 0x400) + 4)) + 0x4) = a2;
-  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)) + 0x30))((void *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)));
-  uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(_t0)) + 0x44))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(_t0)));
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)) + thVSlot<0x30>())))((void *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)));
+  uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(_t0)) + thVSlot<0x44>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(_t0)));
   return;
 }
 

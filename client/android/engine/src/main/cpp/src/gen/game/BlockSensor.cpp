@@ -66,7 +66,7 @@ void BlockSensor::blockTick(World*, WCoord const&)
 void BlockSensor::onBlockPlacedBy(World* a1, WCoord const& a2, ClientPlayer* a3)
 {
   uintptr_t _t0 = ((ClientActor *)(uintptr_t)(a3))->getCurPlaceDir();
-  uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)) + 0x50))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)));
+  uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(a1)) + thVSlot<0x50>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)));
   return;
 }
 

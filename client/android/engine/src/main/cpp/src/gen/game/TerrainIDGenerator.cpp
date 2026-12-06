@@ -17,7 +17,7 @@ void TerrainIDGenerator::getGenIDs(_cg_tmpl_std_vector_int_std_allocator_int&, i
 unsigned char _lcl[0x454];
   *(uint32_t *)(_lcl + 0x3F4) = *(uint32_t *)(_lcl + 0x40C);
   *(uint32_t *)(_lcl + 0x3F8) = *(uint32_t *)(_lcl + 0x410);
-  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x4, uint32_t>(this))) + 0x10))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x4, uint32_t>(this))));
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x4, uint32_t>(this))) + thVSlot<0x10>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x4, uint32_t>(this))));
   return;
 }
 
@@ -27,7 +27,7 @@ void TerrainIDGenerator::getGenIndices(_cg_tmpl_std_vector_int_std_allocator_int
 unsigned char _lcl[0x454];
   *(uint32_t *)(_lcl + 0x3F4) = *(uint32_t *)(_lcl + 0x40C);
   *(uint32_t *)(_lcl + 0x3F8) = *(uint32_t *)(_lcl + 0x410);
-  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x8, uint32_t>(this))) + 0x10))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x8, uint32_t>(this))));
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x8, uint32_t>(this))) + thVSlot<0x10>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x8, uint32_t>(this))));
   return;
 }
 

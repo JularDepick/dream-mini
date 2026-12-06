@@ -103,7 +103,7 @@ void Ogre::OnlyText3D::setVisible(bool visible)
 Ogre::RuntimeClass Ogre::OnlyText3D::m_RTTI("OnlyText3D", &Ogre::RenderableObject::m_RTTI, 100, &Ogre::OnlyText3D::newObject);
 
 static_assert(sizeof(Ogre::Ogre_OnlyText3D_layout32) == 300, "sizeof mismatch for Ogre::OnlyText3D");
-static_assert(sizeof(void*) == 8 ? sizeof(Ogre::OnlyText3D) == 328 : sizeof(Ogre::OnlyText3D) == 300,
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::OnlyText3D) == 304 : sizeof(Ogre::OnlyText3D) == 300,
               "OnlyText3D 原库 new 尺寸 300 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_OnlyText3D_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_OnlyText3D_layout32, f000c_u32) == 12, "offset mismatch");

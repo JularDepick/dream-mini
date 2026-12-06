@@ -23,7 +23,7 @@ public:
   virtual bool canPutOntoFace(WorldProxy*, WCoord const&, int);  // vt[50] aligned-to-base:FlatPieceMaterial
   virtual undefined4 canAttachedToMecha(int, DirectionType, int, int);  // vt[57]
   virtual void dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float);  // vt[60]
-  virtual void getRenderColor();  // vt[78]
+  virtual unsigned int getRenderColor();  // vt[78], 原库 sret 4B
   virtual undefined4 isDoubleSide();  // vt[79]
   // ---- non-virtual member functions ----
   undefined4 blockdata2Item(int);  // 0x00dc7464

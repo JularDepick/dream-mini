@@ -119,7 +119,7 @@ unsigned char _lcl[0x440];
   *(uint32_t *)(_lcl + 0x3F4) = a1;
   *(uint32_t *)((uintptr_t)(((_lcl + 0x400) + 4)) + 0x4) = a2;
   *(uint32_t *)((uintptr_t)(((_lcl + 0x400) + 4)) + 0x8) = a3;
-  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)) + 0x14))((void *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)));
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)) + thVSlot<0x14>())))((void *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)));
   return;
 }
 
@@ -130,7 +130,7 @@ unsigned char _lcl[0x440];
   *(uint32_t *)(_lcl + 0x3F4) = a1;
   *(uint32_t *)((uintptr_t)(((_lcl + 0x400) + 4)) + 0x4) = a2;
   *(uint32_t *)((uintptr_t)(((_lcl + 0x400) + 4)) + 0x8) = a3;
-  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)) + 0xC))((void *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)));
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)) + thVSlot<0xc>())))((void *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)));
   return;
 }
 
@@ -145,7 +145,7 @@ unsigned char _lcl[0x440];
   *(uint32_t *)(_lcl + 0x3F4) = a1;
   *(uint32_t *)((uintptr_t)(((_lcl + 0x400) + 4)) + 0x4) = a2;
   *(uint32_t *)((uintptr_t)(((_lcl + 0x400) + 4)) + 0x8) = a3;
-  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)) + 0xC))((void *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)));
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)) + thVSlot<0xc>())))((void *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)));
   return;
 }
 
@@ -156,7 +156,7 @@ unsigned char _lcl[0x440];
   *(uint32_t *)(_lcl + 0x3F4) = a1;
   *(uint32_t *)((uintptr_t)(((_lcl + 0x400) + 4)) + 0x4) = a2;
   *(uint32_t *)((uintptr_t)(((_lcl + 0x400) + 4)) + 0x8) = a3;
-  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)) + 0xC))((void *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)));
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)) + thVSlot<0xc>())))((void *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)));
   return;
 }
 

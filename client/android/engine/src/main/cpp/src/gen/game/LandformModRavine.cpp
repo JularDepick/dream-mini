@@ -13,7 +13,7 @@ LandformModRavine::~LandformModRavine()
   /* +0x30 持有地形修饰对象; 非空时走其虚槽 +0x4 释放 (vptr 区按口径跳过). */
   uintptr_t prev = *thAt<0x30, uintptr_t>(this);
   if (prev != 0) {
-    (*(void (**)(uintptr_t))(*(uintptr_t *)prev + 4))(prev);
+    (*(void (**)(uintptr_t))(*(uintptr_t *)prev + thVSlot<0x4>()))(prev);
   }
 }
 

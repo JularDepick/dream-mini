@@ -126,7 +126,7 @@ void BlockRangeHydarm::getIndirectlyPowered(World*, WCoord const&, int)
 void BlockRangeHydarm::getMaxIndirectPowerOutput(World* a1, WCoord const& a2, int a3, int& a4)
 {
   unsigned char _lcl[0x454];
-  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)) + 0x8C))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)));
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(a1)) + thVSlot<0x8c>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)));
   if ((int)(_t0) > (int)(*(uint32_t *)(uintptr_t)(*(uint32_t *)(_lcl + 0x410)))) {
     *(uint32_t *)(uintptr_t)(*(uint32_t *)(_lcl + 0x410)) = _t0;
   }

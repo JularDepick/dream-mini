@@ -15,7 +15,7 @@ ActorBoat::~ActorBoat()
   if (f01d8_ptr != 0) {
     typedef void (*ReleaseFn)(uintptr_t);
     uintptr_t uVar1 = (uintptr_t)f01d8_ptr;
-    ReleaseFn pfn = (ReleaseFn)(*(uintptr_t *)(*(uintptr_t *)uVar1 + 4));
+    ReleaseFn pfn = (ReleaseFn)(*(uintptr_t *)(*(uintptr_t *)uVar1 + thVSlot<0x4>()));
     pfn(uVar1);
     f01d8_ptr = 0;
   }

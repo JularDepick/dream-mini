@@ -46,7 +46,7 @@ void GrabState::doBeforeLeaving()
   /* 退出抓取状态时通知 +0x8 的状态机宿主: 走其虚槽 +0x348, 实参 (0x13, 0).
      该槽在已恢复的 ClientActor 虚表映射之外, 按原库偏移直接调用. */
   uintptr_t host = *thAt<8, uintptr_t>(this);
-  uintptr_t fn = *(uintptr_t *)(*(uintptr_t *)host + 0x348);
+  uintptr_t fn = *(uintptr_t *)(*(uintptr_t *)host + thVSlot<0x348>());
   (reinterpret_cast<void (*)(uintptr_t, int, int)>(fn))(host, 0x13, 0);
 }
 

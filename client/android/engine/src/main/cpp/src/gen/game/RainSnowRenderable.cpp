@@ -65,7 +65,7 @@ void RainSnowRenderable_subvt1::_vt4()
 }
 
 static_assert(sizeof(RainSnowRenderable_layout32) == 332, "sizeof mismatch for RainSnowRenderable");
-static_assert(sizeof(void*) == 8 ? sizeof(RainSnowRenderable) == 360 : sizeof(RainSnowRenderable) == 332,
+static_assert(sizeof(void*) == 8 ? sizeof(RainSnowRenderable) == 336 : sizeof(RainSnowRenderable) == 332,
               "sizeof mismatch for RainSnowRenderable (a64/v7)");
 static_assert(offsetof(RainSnowRenderable_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(RainSnowRenderable_layout32, f0098_u32) == 152, "offset mismatch");

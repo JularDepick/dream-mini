@@ -20,7 +20,7 @@ void PackingFullyCustomModelMgr::addPackingFcmBySync(FullyCustomModel *fcm)
   /* 原库内联了 vector<FullyCustomModel*>::push_back 的快路径:
      +0x44 begin / +0x48 finish / +0x4c end_of_storage; 满时走 0x0075d53c (_M_emplace_back_aux). */
   std::vector<FullyCustomModel *> *const v =
-      reinterpret_cast<std::vector<FullyCustomModel *> *>(thAt<0x44, uint32_t>(this));
+      reinterpret_cast<std::vector<FullyCustomModel *> *>(thAtRaw<0x44, uint32_t>(this));
   v->push_back(fcm);
 }
 
@@ -28,7 +28,7 @@ void PackingFullyCustomModelMgr::addResPackingFcm(FullyCustomModel *fcm)
 {
   /* +0x50 begin / +0x54 finish / +0x58 end_of_storage, 与 addPackingFcmBySync 同构. */
   std::vector<FullyCustomModel *> *const v =
-      reinterpret_cast<std::vector<FullyCustomModel *> *>(thAt<0x50, uint32_t>(this));
+      reinterpret_cast<std::vector<FullyCustomModel *> *>(thAtRaw<0x50, uint32_t>(this));
   v->push_back(fcm);
 }
 
@@ -218,7 +218,7 @@ void PackingFullyCustomModelMgr::syncPackingFcm(int, int)
 // ---- syncPackingFcmByCreateNew @ 0x007744e8
 void PackingFullyCustomModelMgr::syncPackingFcmByCreateNew()
 {
-  PackingFullyCustomModelMgr::syncPackingFcm((int)(0), (int)((((int)((*thAt<0x48, uint32_t>(this) - *thAt<0x44, uint32_t>(this))) >> 2) - 1)));
+  PackingFullyCustomModelMgr::syncPackingFcm((int)(0), (int)((((int)((*thAtRaw<0x48, uint32_t>(this) - *thAtRaw<0x44, uint32_t>(this))) >> 2) - 1)));
   return;
 }
 

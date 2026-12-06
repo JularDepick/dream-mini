@@ -50,10 +50,10 @@ void ContainerActorModel::leaveWorld()
   WorldContainer::leaveWorld();
   uintptr_t holder = *thAt<0x50, uintptr_t>(this);
   if (holder != 0) {
-    (*(void (**)(uintptr_t))(*(uintptr_t *)holder + 0x38))(holder);
+    (*(void (**)(uintptr_t))(*(uintptr_t *)holder + thVSlot<0x38>()))(holder);
     holder = *thAt<0x50, uintptr_t>(this);
     if (holder != 0) {
-      (*(void (**)(uintptr_t))(*(uintptr_t *)holder + 4))(holder);
+      (*(void (**)(uintptr_t))(*(uintptr_t *)holder + thVSlot<0x4>()))(holder);
       *thAt<0x50, uintptr_t>(this) = 0;
     }
   }

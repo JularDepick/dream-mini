@@ -28,7 +28,7 @@ void HomlandPlantContainer::leaveWorld()
   WorldContainer *base2 = this;
   if (*thAt<0x20, uintptr_t>(base2) != 0 && *thAt<0x50, uintptr_t>(base2) != 0) {
     uintptr_t eff = *thAt<0x50, uintptr_t>(base2);
-    (*(void (**)(uintptr_t))(*(uintptr_t *)eff + 0x38))(eff);
+    (*(void (**)(uintptr_t))(*(uintptr_t *)eff + thVSlot<0x38>()))(eff);
   }
   WorldContainer::leaveWorld();
 }

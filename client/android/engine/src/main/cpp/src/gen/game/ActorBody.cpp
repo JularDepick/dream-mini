@@ -176,7 +176,7 @@ void ActorBody::detachUIModelView(ModelView* arg1, int arg2)
     uVar2 = rbGetPtrSlot(f0060_ptr);
     if (uVar2 != 0)
     {
-      ((ui01_Fn)(*(uintptr_t *)(*(uintptr_t *)uVar2 + 0x38)))();
+      ((ui01_Fn)(*(uintptr_t *)(*(uintptr_t *)uVar2 + thVSlot<0x38>())))();
     }
     f01cc_u32 = 0;
   }
@@ -302,7 +302,7 @@ int * ActorBody::getWorldMatrix()
 
   if ((*(char *)(puVar1 + 0x30)) != '\0')
   {
-    ((ui01_Fn)(*(uintptr_t *)(*(uintptr_t *)puVar1 + 0x48)))(puVar1);
+    ((ui01_Fn)(*(uintptr_t *)(*(uintptr_t *)puVar1 + thVSlot<0x48>())))(puVar1);
   }
   return (int *)((char *)puVar1 + 0x3c);
 }
@@ -789,13 +789,13 @@ void ActorBody::setPosition(Ogre::WorldPos const& a1)
     *(uint32_t *)((uintptr_t)(*thAt<0x60, uint32_t>(this)) + 0x8) = *(uint32_t *)(uintptr_t)((uintptr_t)&(a1));
     *(uint32_t *)((uintptr_t)(*thAt<0x60, uint32_t>(this)) + 0xC) = *(uint32_t *)((uintptr_t)((uintptr_t)&(a1)) + 0x4);
     *(uint32_t *)((uintptr_t)(*thAt<0x60, uint32_t>(this)) + 0x10) = *(uint32_t *)((uintptr_t)((uintptr_t)&(a1)) + 0x8);
-    uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x60, uint32_t>(this))) + 0x44))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x60, uint32_t>(this))));
+    uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x60, uint32_t>(this))) + thVSlot<0x44>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x60, uint32_t>(this))));
   }
   if (*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x0 + (uintptr_t)((0xC4 << 2)))) {
     *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x0 + (uintptr_t)((0xC4 << 2)))) + 0x8) = *(uint32_t *)(uintptr_t)((uintptr_t)&(a1));
     *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x0 + (uintptr_t)((0xC4 << 2)))) + 0xC) = *(uint32_t *)((uintptr_t)((uintptr_t)&(a1)) + 0x4);
     *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x0 + (uintptr_t)((0xC4 << 2)))) + 0x10) = *(uint32_t *)((uintptr_t)((uintptr_t)&(a1)) + 0x8);
-    uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x0 + (uintptr_t)((0xC4 << 2))))) + 0x44))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x0 + (uintptr_t)((0xC4 << 2))))));
+    uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x0 + (uintptr_t)((0xC4 << 2))))) + thVSlot<0x44>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x0 + (uintptr_t)((0xC4 << 2))))));
   }
   return;
 }
@@ -808,7 +808,7 @@ void ActorBody::setRealScale(float a1)
     *(float *)((uintptr_t)(*thAt<0x60, uint32_t>(this)) + 0x24) = a1;
     *(float *)((uintptr_t)(*thAt<0x60, uint32_t>(this)) + 0x28) = a1;
     *(float *)((uintptr_t)(*thAt<0x60, uint32_t>(this)) + 0x2C) = a1;
-    uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x60, uint32_t>(this))) + 0x44))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x60, uint32_t>(this))));
+    uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x60, uint32_t>(this))) + thVSlot<0x44>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x60, uint32_t>(this))));
   }
   return;
 }

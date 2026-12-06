@@ -110,7 +110,7 @@ void MapEditManager::ClearBlocks()
   if (info != 0 && *(uint32_t *)info == 2 && *(uint32_t *)(info + 8) == 7) {
     uintptr_t const obj = (uintptr_t)*thAt<0x74, uint32_t>(this);
     if (obj != 0) {
-      reinterpret_cast<void (*)()>(*(uint32_t *)(*(uint32_t *)obj + 0x24))();
+      reinterpret_cast<void (*)()>(*(uint32_t *)(*(uint32_t *)obj + thVSlot<0x24>()))();
     }
   }
   return;
@@ -130,7 +130,7 @@ void MapEditManager::ClearCopyBlocks()
   /* +0x6c 的拷贝缓冲对象非空时走其虚槽 vt[9] (+0x24) 清空. */
   uintptr_t buf = *thAt<0x6c, uintptr_t>(this);
   if (buf != 0) {
-    (*(void (**)(uintptr_t))(*(uintptr_t *)buf + 0x24))(buf);
+    (*(void (**)(uintptr_t))(*(uintptr_t *)buf + thVSlot<0x24>()))(buf);
   }
 }
 

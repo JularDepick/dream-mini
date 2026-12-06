@@ -696,8 +696,8 @@ void Button::DrawCooldown()
   pcVar11 = *(ui01_Fn *)(*piVar10 + 0x70);
   uVar1 = ((ui01_Fn)(*(void **)(*piVar10 + 100)))(piVar10);
   (*pcVar11)(piVar10,uVar1,2,0,0,0,0);
-  ((ui01_Fn)(*(void **)(*(int *)*puVar8 + 0x94)))((int *)*puVar8,uVar4,iVar7,0x96000000);
-  ((ui01_Fn)(*(void **)(*(int *)*puVar8 + 0x74)))();
+  ((ui01_Fn)(*(void **)(*(int *)*puVar8 + thVSlot<0x94>())))((int *)*puVar8,uVar4,iVar7,0x96000000);
+  ((ui01_Fn)(*(void **)(*(int *)*puVar8 + thVSlot<0x74>())))();
   stub_delete__(uVar4);
   return;
 }
@@ -888,8 +888,8 @@ void Button::DrawFade()
     pcVar10 = *(ui01_Fn *)(*piVar9 + 0x70);
     uVar1 = ((ui01_Fn)(*(void **)(*piVar9 + 100)))(piVar9);
     (*pcVar10)(piVar9,uVar1,2,0,0,0,0);
-    ((ui01_Fn)(*(void **)(*(int *)*puVar7 + 0x94)))((int *)*puVar7,uVar3,iVar2,0x96000000);
-    ((ui01_Fn)(*(void **)(*(int *)*puVar7 + 0x74)))();
+    ((ui01_Fn)(*(void **)(*(int *)*puVar7 + thVSlot<0x94>())))((int *)*puVar7,uVar3,iVar2,0x96000000);
+    ((ui01_Fn)(*(void **)(*(int *)*puVar7 + thVSlot<0x74>())))();
     stub_delete__(uVar3);
   }
   return;

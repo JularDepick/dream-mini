@@ -31,7 +31,7 @@ void SouvenirMotion::attachPhysActor()
 // ---- detachPhysActor @ 0x006a0fa8
 void SouvenirMotion::detachPhysActor()
 {
-  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0xA0, uint32_t>(this))) + 0x8))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0xA0, uint32_t>(this))));
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0xA0, uint32_t>(this))) + thVSlot<0x8>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0xA0, uint32_t>(this))));
   if (!(_t0)) {
     if (*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x0 + (uintptr_t)((0x8E << 1)))) {
       ((Ogre::PhysXScene *)(uintptr_t)(*(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0xA0)) + 0x5C)))->DeleteRigidActor((Ogre::RigidBaseActor*)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x0 + (uintptr_t)((0x8E << 1)))));

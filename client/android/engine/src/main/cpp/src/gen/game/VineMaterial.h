@@ -22,7 +22,7 @@ public:
   virtual void onNotify(World*, WCoord const&, int);  // vt[47]
   virtual bool canPutOntoFace(WorldProxy*, WCoord const&, int);  // vt[50]
   virtual undefined4 convertDataByRotate(int, int);  // vt[58] aligned-to-base:FlatPieceMaterial
-  virtual void getRenderColor();  // vt[78]
+  virtual unsigned int getRenderColor();  // vt[78], 原库 sret 4B
   virtual undefined4 isDoubleSide();  // vt[79]
   virtual undefined4 isFarHide();  // vt[80]
   // ---- non-virtual member functions ----

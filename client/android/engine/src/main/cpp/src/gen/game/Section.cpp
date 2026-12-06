@@ -88,11 +88,11 @@ void Section::getMemStat(MemStat& a1)
   }
   ((MemStat *)(uintptr_t)&a1)->addSize((unsigned int)((*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x4C) - *(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x44))));
   if (*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x70)) {
-    uintptr_t _t5 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x70))) + 0x50))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x70))));
+    uintptr_t _t5 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x70))) + thVSlot<0x50>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x70))));
     ((MemStat *)(uintptr_t)&a1)->addSize((unsigned int)(_t5));
   }
   if (*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x74)) {
-    uintptr_t _t7 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x74))) + 0x50))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x74))));
+    uintptr_t _t7 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x74))) + thVSlot<0x50>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x74))));
     ((MemStat *)(uintptr_t)&a1)->addSize((unsigned int)(_t7));
   }
   uintptr_t _t9 = ((MemStat *)(uintptr_t)&a1)->end();
@@ -116,7 +116,7 @@ void Section::calNoneEmptyBlocks()
 // ---- calVertexLights @ 0x009db30c
 void Section::calVertexLights(Block*, WCoord const&, DirectionType, int, float*, bool)
 {
-  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)) + 0x24))((void *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)));
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)) + thVSlot<0x24>())))((void *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)));
   return;
 }
 
@@ -150,7 +150,7 @@ void Section::clearMinimapMesh()
   /* +0x74 的小地图网格对象非空时走其虚槽 +0x4 释放并清槽, 再把 +0x30 的脏位立起. */
   uintptr_t mesh = *thAt<0x74, uintptr_t>(this);
   if (mesh != 0) {
-    (*(void (**)(uintptr_t))(*(uintptr_t *)mesh + 4))(mesh);
+    (*(void (**)(uintptr_t))(*(uintptr_t *)mesh + thVSlot<0x4>()))(mesh);
     *thAt<0x74, uintptr_t>(this) = 0;
   }
   *thAt<0x30, unsigned char>(this) = 1;

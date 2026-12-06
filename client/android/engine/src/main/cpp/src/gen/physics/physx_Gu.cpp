@@ -2,6 +2,32 @@
 // namespace: physx::Gu
 #include "gen/physics/physx_Gu.h"
 
+#include <string.h>
+#include <stdint.h>
+
+#include "gen/physics/physx_PxBounds3.h"
+
+namespace {
+
+/* 原库 PxVec3 是三个 float (12 字节); 生成侧 PxVec3 只有 0x40 不透明占位,
+ * 故按原库的 12 字节步进自建紧凑视图, 逐点读写顶点数组. */
+struct GuVertex3
+{
+  float x;
+  float y;
+  float z;
+};
+static_assert(sizeof(GuVertex3) == 0x0c, "GuVertex3 sizeof");
+
+inline float guFloatFromBits(unsigned int bits)
+{
+  float f;
+  memcpy(&f, &bits, sizeof(f));
+  return f;
+}
+
+}  // namespace
+
 int physx::Gu::BuildBV32Ex(physx::Gu::BV32Tree&, physx::Gu::SourceMesh&, float, unsigned int)
 {
   return (int)0;
@@ -149,8 +175,47 @@ void physx::Gu::computeBounds(physx::PxBounds3&, physx::PxGeometry const&, physx
 {
 }
 
-void physx::Gu::computeBoundsAroundVertices(physx::PxBounds3&, unsigned int, physx::PxVec3 const*)
+// ---- computeBoundsAroundVertices @ 0x01448c60
+// 原库两段式: 空输入直接写 PX_MAX_REAL / -PX_MAX_REAL 位型 (0x7e7fffff / 0xfe7fffff);
+// 非空时以末顶点为初值, 再从第 0 个顶点起逐点对 6 个分量取 min/max,
+// 输出依次为 minimum.xyz (+0x00..+0x08) 与 maximum.xyz (+0x0c..+0x14).
+void physx::Gu::computeBoundsAroundVertices(physx::PxBounds3& bounds, unsigned int nbVertices, physx::PxVec3 const* vertices)
 {
+  if (nbVertices == 0)
+  {
+    bounds.mMinimum[0] = guFloatFromBits(0x7e7fffffu);
+    bounds.mMinimum[1] = guFloatFromBits(0x7e7fffffu);
+    bounds.mMinimum[2] = guFloatFromBits(0x7e7fffffu);
+    bounds.mMaximum[0] = guFloatFromBits(0xfe7fffffu);
+    bounds.mMaximum[1] = guFloatFromBits(0xfe7fffffu);
+    bounds.mMaximum[2] = guFloatFromBits(0xfe7fffffu);
+    return;
+  }
+
+  GuVertex3 const* const verts = reinterpret_cast<GuVertex3 const*>(vertices);
+  GuVertex3 const& last = verts[nbVertices - 1];
+  float minX = last.x;
+  float minY = last.y;
+  float minZ = last.z;
+  float maxX = last.x;
+  float maxY = last.y;
+  float maxZ = last.z;
+  for (unsigned int i = 0; i + 1 < nbVertices; ++i)
+  {
+    GuVertex3 const& p = verts[i];
+    if (p.x < minX) minX = p.x;
+    if (p.y < minY) minY = p.y;
+    if (p.z < minZ) minZ = p.z;
+    if (p.x > maxX) maxX = p.x;
+    if (p.y > maxY) maxY = p.y;
+    if (p.z > maxZ) maxZ = p.z;
+  }
+  bounds.mMinimum[0] = minX;
+  bounds.mMinimum[1] = minY;
+  bounds.mMinimum[2] = minZ;
+  bounds.mMaximum[0] = maxX;
+  bounds.mMaximum[1] = maxY;
+  bounds.mMaximum[2] = maxZ;
 }
 
 void physx::Gu::computeBoundsWithCCDThreshold(physx::Gu::Vec3p&, physx::Gu::Vec3p&, physx::PxGeometry const&, physx::PxTransform const&, physx::Gu::CenterExtentsPadded const*)
@@ -526,8 +591,41 @@ undefined4 physx::Gu::getRaycastFuncTable()
   return (undefined4)0;
 }
 
-void physx::Gu::getScaledConvex(physx::PxVec3*&, unsigned char*&, physx::PxVec3*, unsigned char*, bool, physx::PxVec3 const*, unsigned char const*, unsigned int, physx::Cm::FastVertex2ShapeScaling const&)
+// ---- getScaledConvex @ 0x0150155c
+// 原库语义: useSource 时直接把入参第 6/7 参当结果 (已按缩放源就绪), 否则把 src 顶点/索引
+// 原样转出, 再按 perm 把源顶点乘 3x3 缩放矩阵写回, 索引同时改写成 0..n-1 顺序号.
+// 缩放矩阵在 Cm::FastVertex2ShapeScaling 的 +0x00..+0x20 共 9 个 float (该头只有不透明占位,
+// 故按原库偏移读取); 顶点按原库 12 字节步进 (见 GuVertex3).
+void physx::Gu::getScaledConvex(physx::PxVec3*& dstVertices, unsigned char*& dstIndices,
+                                physx::PxVec3* srcVertices, unsigned char* srcIndices, bool useSource,
+                                physx::PxVec3 const* sourceVertices, unsigned char const* sourceToTarget,
+                                unsigned int nbVertices, physx::Cm::FastVertex2ShapeScaling const& scaling)
 {
+  if (useSource)
+  {
+    dstVertices = const_cast<physx::PxVec3*>(sourceVertices);
+    dstIndices = const_cast<unsigned char*>(sourceToTarget);
+    return;
+  }
+
+  dstIndices = srcIndices;
+  dstVertices = srcVertices;
+  if (nbVertices == 0)
+  {
+    return;
+  }
+
+  float const* const m = reinterpret_cast<float const*>(&scaling);
+  GuVertex3* const out = reinterpret_cast<GuVertex3*>(dstVertices);
+  GuVertex3 const* const src = reinterpret_cast<GuVertex3 const*>(sourceVertices);
+  for (unsigned int i = 0; i < nbVertices; ++i)
+  {
+    GuVertex3 const& p = src[sourceToTarget[i]];
+    dstIndices[i] = static_cast<unsigned char>(i);
+    out[i].x = p.x * m[0] + p.y * m[3] + p.z * m[6];
+    out[i].y = p.x * m[1] + p.y * m[4] + p.z * m[7];
+    out[i].z = p.x * m[2] + p.y * m[5] + p.z * m[8];
+  }
 }
 
 undefined4 physx::Gu::getSweepFuncTable()

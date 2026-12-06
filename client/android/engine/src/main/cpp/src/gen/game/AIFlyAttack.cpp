@@ -34,7 +34,7 @@ int AIFlyAttack::continueRun()
     int *piVar2 = (int *)reinterpret_cast<ClientActor *>((uintptr_t)f0008_ptr)->getToAttackTarget();
     uVar3 = 0;
     if (piVar2 != 0) {
-      uintptr_t vt = *(uintptr_t *)(*(uintptr_t *)piVar2 + 0xb4);
+      uintptr_t vt = *(uintptr_t *)(*(uintptr_t *)piVar2 + thVSlot<0xb4>());
       iVar1 = ((int32_t (*)())vt)();
       if ((iVar1 == 0) && (reinterpret_cast<ClientActor *>((uintptr_t)piVar2)->isInWater() == 0)) {
         uVar3 = reinterpret_cast<ActorVision *>((uintptr_t)(*(uint32_t *)((uintptr_t)f0008_ptr + 0xac)))->canSee(reinterpret_cast<ClientActor *>((uintptr_t)piVar2));

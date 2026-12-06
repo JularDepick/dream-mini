@@ -217,7 +217,7 @@ void SkyPlane_subvt1::_vt7()
 }
 
 static_assert(sizeof(SkyPlane_layout32) == 932, "sizeof mismatch for SkyPlane");
-static_assert(sizeof(void*) == 8 ? sizeof(SkyPlane) == 960 : sizeof(SkyPlane) == 932,
+static_assert(sizeof(void*) == 8 ? sizeof(SkyPlane) == 936 : sizeof(SkyPlane) == 932,
               "sizeof mismatch for SkyPlane (a64/v7)");
 static_assert(offsetof(SkyPlane_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(SkyPlane_layout32, f0004_u32) == 4, "offset mismatch");

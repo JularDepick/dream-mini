@@ -5,7 +5,7 @@
 //   +0x104 层级(RenderLayer)  +0x10c 渲染用途位集  +0x110 可选中字节
 // 二级基类证见 _ZTVN4Ogre16RenderableObjectE +0x7c 起的 offset_to_top=-224 与
 // _ZThn224 thunk; 重建不引入真实二级基类(game/DebugObject.h 在范围外且其虚表
-// 与原库不一致), 用 void* 锚点占位并注释 64 位覆盖风险.
+// 与原库不一致), 用 4 字节指针槽占位: 槽宽与原库一致, aarch64 上不再撑宽派生类.
 #ifndef CODEGEN_OGRE_RENDERABLEOBJECT_H
 #define CODEGEN_OGRE_RENDERABLEOBJECT_H
 #include "gen/prelude.h"
@@ -40,7 +40,7 @@ public:
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (具名成员, 原库 32 位偏移以注释为准) ----
-  void* mDebugVptr;              // 原库 +0xe0: DebugObject 二级基类虚指针锚点.
+  unsigned int mDebugVptr;       // 原库 +0xe0: DebugObject 二级基类虚指针锚点, 4 字节指针槽.
   unsigned char _pad_00e4[20];   // 原库 +0xe4..0xf7
   unsigned char mUnkF8;          // 原库 +0xf8
   unsigned char mUnkF9;          // 原库 +0xf9

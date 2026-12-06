@@ -46,8 +46,11 @@ undefined4 BlockSticker::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-void BlockSticker::getRenderColor()
+// ---- getRenderColor @ 0x006eabcc
+unsigned int BlockSticker::getRenderColor()
 {
+  // 原库 sret 4 字节: R=0xff G=0xff B=0xff A=0xff, 小端打包.
+  return 0xffffffffu;
 }
 
 undefined4 BlockSticker::canPlacedOn(int)

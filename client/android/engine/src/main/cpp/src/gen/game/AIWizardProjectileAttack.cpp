@@ -33,7 +33,7 @@ int AIWizardProjectileAttack::continueRun()
     uVar3 = 0;
   }
   else {
-    uintptr_t vt = *(uintptr_t *)(*(uintptr_t *)piVar1 + 0xb4);
+    uintptr_t vt = *(uintptr_t *)(*(uintptr_t *)piVar1 + thVSlot<0xb4>());
     int32_t iVar2 = ((int32_t (*)())vt)();
     if ((iVar2 != 0) || (piVar1[6] >= 0)) {
       uVar3 = 0;

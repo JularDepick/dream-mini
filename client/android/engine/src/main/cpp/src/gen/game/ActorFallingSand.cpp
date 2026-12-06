@@ -89,7 +89,7 @@ void ActorFallingSand::tick()
   }
   uintptr_t uVar1 = rbGetPtrSlot(f00a8_ptr);
   if (uVar1 != 0) {
-    ((ui01_Fn)(*(uintptr_t *)(*(uintptr_t *)uVar1 + 0xc)))();
+    ((ui01_Fn)(*(uintptr_t *)(*(uintptr_t *)uVar1 + thVSlot<0xc>())))();
   }
   return;
 }

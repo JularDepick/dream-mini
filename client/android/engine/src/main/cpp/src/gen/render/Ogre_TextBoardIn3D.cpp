@@ -131,7 +131,7 @@ void Ogre::TextBoardIn3D::setVisible(bool visible)
 Ogre::RuntimeClass Ogre::TextBoardIn3D::m_RTTI("TextBoardIn3D", &Ogre::RenderableObject::m_RTTI, 100, &Ogre::TextBoardIn3D::newObject);
 
 static_assert(sizeof(Ogre::Ogre_TextBoardIn3D_layout32) == 432, "sizeof mismatch for Ogre::TextBoardIn3D");
-static_assert(sizeof(void*) == 8 ? sizeof(Ogre::TextBoardIn3D) == 464 : sizeof(Ogre::TextBoardIn3D) == 432,
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::TextBoardIn3D) == 440 : sizeof(Ogre::TextBoardIn3D) == 432,
               "TextBoardIn3D 原库 new 尺寸 432 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_TextBoardIn3D_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_TextBoardIn3D_layout32, f000c_u32) == 12, "offset mismatch");

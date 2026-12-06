@@ -89,7 +89,7 @@ void NavigationPath::clearParticleEffect()
 // ---- clearPathEntity @ 0099543c ----
 void NavigationPath::clearPathEntity()
 {
-  (*thAt<0x10, uint8_t>(this)) = 0;
+  (*thAtRaw<0x10, uint8_t>(this)) = 0;
   clearParticleEffect();
   return;
 }
@@ -115,7 +115,7 @@ int NavigationPath::getPathLeft()
   if (noPath() != 0) {
     return 0;
   }
-  uint32_t const path = *thAt<0xc, uint32_t>(this);
+  uint32_t const path = *thAtRaw<0xc, uint32_t>(this);
   if (path == 0) {
     return 0;
   }
@@ -155,8 +155,8 @@ int NavigationPath::isSafeToStandAt(WCoord const&, WCoord const&, WCoord const&,
 uint NavigationPath::noPath()
 {
   uint result = 1;
-  if (*thAt<0x10, uint8_t>(this) != 0) {
-    uintptr_t path = *thAt<0x0c, uintptr_t>(this);
+  if (*thAtRaw<0x10, uint8_t>(this) != 0) {
+    uintptr_t path = (uintptr_t)f000c_ptr;
     if (path == 0) {
       result = 0;
     }

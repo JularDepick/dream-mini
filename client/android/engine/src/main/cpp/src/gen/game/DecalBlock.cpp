@@ -65,7 +65,7 @@ void DecalBlock_subvt1::_vt7()
 }
 
 static_assert(sizeof(DecalBlock_layout32) == 356, "sizeof mismatch for DecalBlock");
-static_assert(sizeof(void*) == 8 ? sizeof(DecalBlock) == 384 : sizeof(DecalBlock) == 356,
+static_assert(sizeof(void*) == 8 ? sizeof(DecalBlock) == 360 : sizeof(DecalBlock) == 356,
               "sizeof mismatch for DecalBlock (a64/v7)");
 static_assert(offsetof(DecalBlock_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(DecalBlock_layout32, f0098_u32) == 152, "offset mismatch");

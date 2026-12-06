@@ -83,7 +83,7 @@ void WorldRenderer::removeRenderLines(long)
 void WorldRenderer::setCloudDensity(int arg1)
 {
   // +0x30 处持有天空平面, 有实例才改云层浓度.
-  uintptr_t sky = *thAt<0x30, uintptr_t>(this);
+  uintptr_t sky = (uintptr_t)f0030_ptr;
   if (sky != 0) {
     reinterpret_cast<SkyPlane *>(sky)->setCloudDensity(arg1);
   }

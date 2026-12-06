@@ -53,7 +53,7 @@ void ShadowFaceRender_subvt1::_vt2()
 }
 
 static_assert(sizeof(ShadowFaceRender_layout32) == 320, "sizeof mismatch for ShadowFaceRender");
-static_assert(sizeof(void*) == 8 ? sizeof(ShadowFaceRender) == 352 : sizeof(ShadowFaceRender) == 320,
+static_assert(sizeof(void*) == 8 ? sizeof(ShadowFaceRender) == 328 : sizeof(ShadowFaceRender) == 320,
               "sizeof mismatch for ShadowFaceRender (a64/v7)");
 static_assert(offsetof(ShadowFaceRender_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(ShadowFaceRender_layout32, f003e_u8) == 62, "offset mismatch");

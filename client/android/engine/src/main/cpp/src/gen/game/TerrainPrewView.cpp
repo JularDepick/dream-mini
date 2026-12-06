@@ -15,7 +15,7 @@ TerrainPrewView::~TerrainPrewView()
      +0xac 标志非空时拆掉临时世界; 最后转交 CustomView 析构. */
   uintptr_t holder = *thAt<0xa0, uintptr_t>(this);
   if (holder != 0) {
-    (*(void (**)(uintptr_t))(*(uintptr_t *)holder + 4))(holder);
+    (*(void (**)(uintptr_t))(*(uintptr_t *)holder + thVSlot<0x4>()))(holder);
     *thAt<0xa0, uintptr_t>(this) = 0;
   }
   if (*thAt<0xac, uint32_t>(this) != 0) {

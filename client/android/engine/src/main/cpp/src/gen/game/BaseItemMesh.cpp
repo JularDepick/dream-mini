@@ -109,7 +109,7 @@ void BaseItemMesh_subvt1::_vt4()
 }
 
 static_assert(sizeof(BaseItemMesh_layout32) == 316, "sizeof mismatch for BaseItemMesh");
-static_assert(sizeof(void*) == 8 ? sizeof(BaseItemMesh) == 344 : sizeof(BaseItemMesh) == 316,
+static_assert(sizeof(void*) == 8 ? sizeof(BaseItemMesh) == 320 : sizeof(BaseItemMesh) == 316,
               "sizeof mismatch for BaseItemMesh (a64/v7)");
 static_assert(offsetof(BaseItemMesh_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(BaseItemMesh_layout32, f0138_u8) == 312, "offset mismatch");

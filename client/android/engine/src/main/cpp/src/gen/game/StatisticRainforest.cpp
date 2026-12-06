@@ -43,7 +43,7 @@ void StatisticRainforest::load(WorldMapData*)
 // ---- onCondition_AddBlock @ 00a38a4c ----
   void StatisticRainforest::onCondition_AddBlock(int blockId, int meta)
 {
-  thAt<0xec, StatisticBlockUsedNum>(this)->onAddBlock(blockId, meta);
+  thAtRaw<0xec, StatisticBlockUsedNum>(this)->onAddBlock(blockId, meta);
   return;
 }
 
@@ -74,7 +74,7 @@ void StatisticRainforest::onCondition_PlayerMove(World*, int, WCoord const&)
 // ---- onCondition_RemoveBlock @ 00a38bd0 ----
   void StatisticRainforest::onCondition_RemoveBlock(int blockId, int meta)
 {
-  thAt<0xec, StatisticBlockUsedNum>(this)->onRemoveBlock(blockId, meta);
+  thAtRaw<0xec, StatisticBlockUsedNum>(this)->onRemoveBlock(blockId, meta);
   return;
 }
 

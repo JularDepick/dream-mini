@@ -131,12 +131,12 @@ void LineFrame::Draw()
 {
   stub_stub_Frame_Draw();
   if ((*thAt<0xdc, int32_t>(this)) << 0x1c < 0) {
-    ((ui01_Fn)(*(void **)(*(int *)**(uint32_t **)(iRam00f26bfc + 0xf26be8) + 0xa4)))
+    ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f26bfc + 0xf26be8) + thVSlot<0xa4>()))))
               ((int *)**(uint32_t **)(iRam00f26bfc + 0xf26be8),(uintptr_t)thAt<0x3c>(this));
   }
   this->DrawLine();
   if ((*thAt<0xdc, int32_t>(this)) << 0x1c < 0) {
-    ((ui01_Fn)(*(void **)(*(int *)**(uint32_t **)(iRam00f26bf8 + 0xf26bd4) + 0xac)))();
+    ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f26bf8 + 0xf26bd4) + thVSlot<0xac>()))))();
   }
   return;
 }
@@ -281,7 +281,7 @@ void LineFrame::DrawLine()
   int iVar19;
 
   piVar10 = *(int **)(iRam00f26a60 + 0xf267ba);
-  ((ui01_Fn)(*(void **)(*(int *)*piVar10 + 0x70)))((int *)*piVar10,0,2,0,0,0,0);
+  ((ui01_Fn)(*(void **)(*(int *)*piVar10 + thVSlot<0x70>())))((int *)*piVar10,0,2,0,0,0,0);
   puVar15 = (uint32_t *)**(int **)(iRam00f26a64 + 0xf267e0);
   uVar17 = *puVar15;
   uVar1 = ui01_fb(ui01_asf(uVar17) * ui01_asf(puVar15[4]));

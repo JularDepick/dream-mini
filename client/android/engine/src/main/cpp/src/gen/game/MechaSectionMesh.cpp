@@ -36,7 +36,7 @@ void MechaSectionMesh_subvt1::_vt1()
 }
 
 static_assert(sizeof(MechaSectionMesh_layout32) == 352, "sizeof mismatch for MechaSectionMesh");
-static_assert(sizeof(void*) == 8 ? sizeof(MechaSectionMesh) == 384 : sizeof(MechaSectionMesh) == 352,
+static_assert(sizeof(void*) == 8 ? sizeof(MechaSectionMesh) == 360 : sizeof(MechaSectionMesh) == 352,
               "sizeof mismatch for MechaSectionMesh (a64/v7)");
 static_assert(offsetof(MechaSectionMesh_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(MechaSectionMesh_layout32, f003c_u32) == 60, "offset mismatch");

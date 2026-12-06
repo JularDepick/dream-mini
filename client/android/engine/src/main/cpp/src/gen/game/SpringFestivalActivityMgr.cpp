@@ -18,7 +18,7 @@ void SpringFestivalActivityMgr::clearSpringFestivalActivityFBS(int, int)
 // ---- enterWorld @ 00fa61e4 ----
   void SpringFestivalActivityMgr::enterWorld(int arg1, int arg2)
 {
-  (*thAt<0x14, uint32_t>(this)) = (uint32_t)arg2;
+  (*thAtRaw<0x14, uint32_t>(this)) = (uint32_t)arg2;
   if (getSFActivityState() != 0) {
     loadSpringFestivalActivityFBS(arg1, arg2);
   }
@@ -28,8 +28,8 @@ void SpringFestivalActivityMgr::clearSpringFestivalActivityFBS(int, int)
 // ---- getSFActivityInfoListData @ 00fa4acc
 int SpringFestivalActivityMgr::getSFActivityInfoListData(int index)
 {
-  uintptr_t const begin = (uintptr_t)*thAt<0x14, uint32_t>(this);
-  uintptr_t const end = (uintptr_t)*thAt<0x18, uint32_t>(this);
+  uintptr_t const begin = (uintptr_t)*thAtRaw<0x14, uint32_t>(this);
+  uintptr_t const end = (uintptr_t)*thAtRaw<0x18, uint32_t>(this);
   if (index < 0 || (int)((end - begin) >> 4) <= index) {
     return 0;
   }
@@ -39,7 +39,7 @@ int SpringFestivalActivityMgr::getSFActivityInfoListData(int index)
 // ---- getSFActivityInfoListNum @ 00fa4ac0 ----
 int SpringFestivalActivityMgr::getSFActivityInfoListNum()
 {
-  return (int)((*thAt<0x18, uint32_t>(this) - *thAt<0x14, uint32_t>(this)) >> 4);
+  return (int)((*thAtRaw<0x18, uint32_t>(this) - *thAtRaw<0x14, uint32_t>(this)) >> 4);
 }
 
 // ---- getSFActivityState @ 00fa4aec

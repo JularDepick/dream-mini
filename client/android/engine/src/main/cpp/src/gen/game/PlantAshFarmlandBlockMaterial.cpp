@@ -52,7 +52,7 @@ undefined4 PlantAshFarmlandBlockMaterial::getRenderType()
 void PlantAshFarmlandBlockMaterial::onBlockAdded(World* a1, WCoord const& a2)
 {
   BlockMaterial::onBlockAdded((World*)(uintptr_t)(a1), a2);
-  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)) + 0x50))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)));
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(a1)) + thVSlot<0x50>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)));
   return;
 }
 

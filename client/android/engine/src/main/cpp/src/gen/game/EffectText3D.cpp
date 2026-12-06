@@ -217,8 +217,8 @@ EffectText3D::EffectText3D(World* p1, char const* p2, WCoord const& p3, int n4, 
 EffectText3D::~EffectText3D()
 {
   if ((int *)(*(uint32_t *)((char *)thAt<0x8>(this))) != 0) {
-    ((ui01_Fn)(*(void **)(*(int *)(*(uint32_t *)((char *)thAt<0x8>(this))) + 0x38)))();
-    ((ui01_Fn)(*(void **)(*(int *)(*(uint32_t *)((char *)thAt<0x8>(this))) + 4)))();
+    ((ui01_Fn)(*(void **)(*(int *)((*(uint32_t *)((char *)thAt<0x8>(this))) + thVSlot<0x38>()))))();
+    ((ui01_Fn)(*(void **)(*(int *)((*(uint32_t *)((char *)thAt<0x8>(this))) + thVSlot<0x4>()))))();
   }
   return;
 }

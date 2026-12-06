@@ -38,7 +38,7 @@ void ShootState::doBeforeEntering()
   f0034_u32 = 0;
   f0030_u32 = 1;
   uintptr_t owner = (uintptr_t)f0008_ptr;
-  (**(void (**)(uintptr_t))(*(uintptr_t *)owner + 0x334u / 4u * sizeof(void *)))(owner);
+  (**(void (**)(uintptr_t))(*(uintptr_t *)owner + thVSlot<0x334>()))(owner);
   return;
 }
 

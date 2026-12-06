@@ -1286,7 +1286,7 @@ int * MultiEditBox::GetCharPos(int n1)
       uStack_30 = 0;
       auStack_2c[0] = 0;
       iVar6 = iVar6 + iVar8 * 0x1c;
-      ((ui01_Fn)(*(void **)(*(int *)*puVar7 + 0x38)))
+      ((ui01_Fn)(*(void **)(*(int *)*puVar7 + thVSlot<0x38>())))
                 ((int *)*puVar7,*(uint32_t *)(iVar3 + 0x14),iVar6 + 0x11,&uStack_30,auStack_2c,0);
       uVar2 = uStack_30;
       if (iVar8 == v2) break;
@@ -1348,7 +1348,7 @@ int MultiEditBox::GetCharsInLine(int n1)
   piVar6 = *(int **)(iRam00f2eb1c + 0xf2ea36);
   do {
     iVar11 = iVar8 * 0x1c + -0x1c;
-    ((ui01_Fn)(*(void **)(*(int *)*puVar5 + 0x38)))
+    ((ui01_Fn)(*(void **)(*(int *)*puVar5 + thVSlot<0x38>())))
               ((int *)*puVar5,
                *(uint32_t *)(*(int *)(*piVar6 + 0xd0) + (*(int32_t *)((char *)thAt<0x17c>(this))) * 0x24 + 0x14),
                iVar7 + iVar11 + 0x11,&uStack_30,auStack_2c,0);
@@ -1415,7 +1415,7 @@ int MultiEditBox::GetPosChar(int n1, int n2)
     piVar6 = *(int **)(iRam00f2e5f4 + 0xf2e4f2);
     iVar9 = 0;
     do {
-      ((ui01_Fn)(*(void **)(*(int *)*puVar5 + 0x38)))
+      ((ui01_Fn)(*(void **)(*(int *)*puVar5 + thVSlot<0x38>())))
                 ((int *)*puVar5,
                  *(uint32_t *)(*(int *)(*piVar6 + 0xd0) + (*(int32_t *)((char *)thAt<0x17c>(this))) * 0x24 + 0x14)
                  ,iVar4 + iVar7 * 0x1c + 0x11,&uStack_30,auStack_2c,0);
@@ -1945,7 +1945,7 @@ int MultiEditBox::getCurLineHeight()
     iVar2 = 0;
   }
   else {
-    iVar1 = ((ui01_Fn)(*(void **)(*(int *)**(uint32_t **)(iRam00f2f650 + 0xf2f5ec) + 0x24)))
+    iVar1 = ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f2f650 + 0xf2f5ec) + thVSlot<0x24>()))))
                       ((int *)**(uint32_t **)(iRam00f2f650 + 0xf2f5ec),
                        *(uint32_t *)
                         (*(int *)(**(int **)(iRam00f2f654 + 0xf2f5fa) + 0xd0) +

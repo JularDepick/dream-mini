@@ -34,7 +34,7 @@ void PatchManager::mergePatch()
   void PatchManager::patchProcessFinish(bool succeed)
 {
   if (succeed) {
-    uintptr_t dir = *thAt<0x10, uintptr_t>(this);
+    uintptr_t dir = (uintptr_t)f0010_u32;
     if (gFunc_isStdioDirExist(dir) != 0) {
       gFunc_deleteStdioDir(dir);
     }

@@ -24,7 +24,7 @@ VehicleMgr::~VehicleMgr()
 void VehicleMgr::VehicleCentroidDisplay(bool)
 {
   if (((int)((*thAt<0x2C, uint32_t>(this) - *thAt<0x28, uint32_t>(this))) >> 2)) {
-    uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x28, uint32_t>(this)))) + 0xE8))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x28, uint32_t>(this)))));
+    uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x28, uint32_t>(this)))) + thVSlot<0xe8>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x28, uint32_t>(this)))));
   }
   return;
 }
@@ -212,7 +212,7 @@ void VehicleMgr::getItemModel(_cg_tmpl_std_basic_string_char_std_char_traits_cha
 void VehicleMgr::getMachineAttribute(int, bool)
 {
   if (((int)((*thAt<0x2C, uint32_t>(this) - *thAt<0x28, uint32_t>(this))) >> 2)) {
-    uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x28, uint32_t>(this)))) + 0xD4))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x28, uint32_t>(this)))));
+    uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x28, uint32_t>(this)))) + thVSlot<0xd4>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x28, uint32_t>(this)))));
   }
   return;
 }

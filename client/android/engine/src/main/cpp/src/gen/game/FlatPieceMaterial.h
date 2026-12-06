@@ -21,7 +21,7 @@ public:
   virtual void createCollideData(CollisionDetect*, World*, WCoord const&);  // vt[14]
   virtual undefined4 canAttachedToMecha(int, DirectionType, int, int);  // vt[57] aligned-to-base:BlockMaterial
   virtual uint getPlacedFace(int);  // vt[77]
-  virtual void getRenderColor();  // vt[78]
+  virtual unsigned int getRenderColor();  // vt[78], 原库 sret 4B
   virtual undefined4 isDoubleSide();  // vt[79]
   virtual undefined4 isFarHide();  // vt[80]
   virtual undefined4 getPieceDir(int);  // vt[81]

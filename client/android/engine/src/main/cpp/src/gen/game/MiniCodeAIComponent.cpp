@@ -43,7 +43,7 @@ void MiniCodeAIComponent::start()
   MiniCodeAIComponent::generateNodeList();
   if (((int)((*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x10) - *(uint32_t *)((uintptr_t)((uintptr_t)this) + 0xC))) >> 2)) {
     *(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x1C) = *(uint32_t *)((uintptr_t)((*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x18) << 2)) + 0x0 + (uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0xC)));
-    uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x18) << 2)) + 0x0 + (uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0xC))))) + 0x14))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x18) << 2)) + 0x0 + (uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0xC))))));
+    uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x18) << 2)) + 0x0 + (uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0xC))))) + thVSlot<0x14>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x18) << 2)) + 0x0 + (uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0xC))))));
   }
   return;
 }
@@ -54,7 +54,7 @@ void MiniCodeAIComponent::tick()
   /* +0x4 的启用位非零且 +0x1c 的执行器存在时, 每帧走执行器虚槽 vt[7] (+0x1c) 推进一步. */
   if (f0004_u8 != 0 && rbGetPtrSlot(f001c_ptr) != 0) {
     uintptr_t runner = rbGetPtrSlot(f001c_ptr);
-    (*(void (**)(uintptr_t))(*(uintptr_t *)runner + 0x1c))(runner);
+    (*(void (**)(uintptr_t))(*(uintptr_t *)runner + thVSlot<0x1c>()))(runner);
   }
 }
 
