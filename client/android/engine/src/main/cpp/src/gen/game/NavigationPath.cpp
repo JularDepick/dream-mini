@@ -2,6 +2,7 @@
 // class: NavigationPath
 #include "gen/game/NavigationPath.h"
 #include "gen/game/LivingLocoMotion.h"
+#include "gen/game/ClientActor.h"
 #include "gen/th_abi.h"
 
 NavigationPath::NavigationPath()
@@ -20,9 +21,49 @@ void NavigationPath::ChangelinePathTips(int)
 {
 }
 
+// ---- canNavigate @ 00994660 ----
 char NavigationPath::canNavigate()
 {
-  return (char)0;
+  /* +0x00 是 Actor 的 32 位指针槽; +0x38/+0x3c 是两台坐骑槽, 有坐骑时改用坐骑判定.
+   * 判据链与原库一致: 移动组件 +0xa8 及其 +0xa8 标志 -> +0xa2 -> 水中/岩浆 -> +0xcc, 兜底 +0x8b. */
+  ClientActor *const actor = reinterpret_cast<ClientActor *>((uintptr_t)f0000_ptr);
+  if (actor == 0) {
+    return 0;
+  }
+  if ((*thAt<0x38, uint32_t>(actor) != 0) || (*thAt<0x3c, uint32_t>(actor) != 0)) {
+    ClientActor *const rider = reinterpret_cast<ClientActor *>((uintptr_t)actor->getRidingActor());
+    if (rider == 0) {
+      return 0;
+    }
+    uint32_t const rideMotion = *thAt<0xa8, uint32_t>(rider);
+    if ((rideMotion == 0) || (*thAt<0xa8, uint8_t>((void *)(uintptr_t)rideMotion) == 0)) {
+      if (*thAt<0xa2, uint8_t>(rider) == 0) {
+        return 0;
+      }
+      uint32_t const wet = rider->isInWater();
+      if ((wet == 0) && (rider->handleLavaMovement() == 0)) {
+        return 0;
+      }
+    }
+    return static_cast<char>(*thAt<0xcc, uint8_t>(rider));
+  }
+  uint32_t const selfMotion = *thAt<0xa8, uint32_t>(actor);
+  if ((selfMotion == 0) || (*thAt<0xa8, uint8_t>((void *)(uintptr_t)selfMotion) == 0)) {
+    if (*thAt<0xa2, uint8_t>(actor) == 0) {
+      goto LAB_00994688;
+    }
+    if (actor->isInWater() == 0) {
+      /* 原库此处重新取一次 +0x00 的 Actor 槽再判岩浆; 槽在本函数内未被改写, 仍是同一对象. */
+      if (actor->handleLavaMovement() == 0) {
+        goto LAB_00994688;
+      }
+    }
+  }
+  if (*thAt<0xcc, uint8_t>(actor) != 0) {
+    return static_cast<char>(*thAt<0xcc, uint8_t>(actor));
+  }
+LAB_00994688:
+  return static_cast<char>(*thAt<0x8b, uint8_t>(actor));
 }
 
 void NavigationPath::clearMoveForward()

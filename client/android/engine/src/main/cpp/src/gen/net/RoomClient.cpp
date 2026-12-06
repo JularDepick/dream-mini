@@ -176,7 +176,7 @@ RoomClient::RoomClient()
   // 未还原: *(undefined4 *)((int)param_1 + iRam00851b20) = 0;
   __nf<uint32_t>(this, 0x5a0) = 0;
   __unres((uintptr_t)((uintptr_t)this) + __unres(),0);
-  memset((void *)((uintptr_t)this + 4),0,0x578);
+  memset((void *)((uintptr_t)thAt<0x10>(this)),0,0x578);
   __nf<uint32_t>(this, 0x5d8) = 0;
   // 未还原: *(undefined4 *)((int)param_1 + iRam00851b24) = 0xffffffff;
   __nf<uint32_t>(this, 0x5e0) = -1;
@@ -266,7 +266,7 @@ RoomClient::~RoomClient()
   iVar2 = iVar3;
   if (iVar3 != 0) {
   do {
-  rbEraseGameNetCfgNode((uint32_t)(uintptr_t)((uintptr_t)this + 0x668), __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar2, 0xc));
+  rbEraseGameNetCfgNode((uint32_t)(uintptr_t)((uintptr_t)thAt<0x668>(this)), __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar2, 0xc));
   iVar3 = ((uint32_t)__unres());
   iVar4 = ((uint32_t)__unres()) + -0xc;
   if ((iVar4 == iVar5) || (iVar1 = __unres(((uint32_t)__unres()) + -4,0xffffffff), 0 < iVar1)) {
@@ -324,7 +324,7 @@ RoomClient::~RoomClient()
   iVar3 = __nf<uint32_t>(this, 0x620);
   while (iVar2 = iVar3, iVar3 != 0) {
   while( true ) {
-  gnustl_abi::rb_erase_str_key((uint32_t)(uintptr_t)((uintptr_t)this + 0x618), __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar2, 0xc));
+  gnustl_abi::rb_erase_str_key((uint32_t)(uintptr_t)((uintptr_t)thAt<0x618>(this)), __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar2, 0xc));
   iVar3 = ((uint32_t)__unres());
   iVar4 = ((uint32_t)__unres()) + -0xc;
   if ((iVar4 == iVar5) || (iVar1 = __unres(((uint32_t)__unres()) + -4,0xffffffff), 0 < iVar1)) break;
@@ -338,7 +338,7 @@ RoomClient::~RoomClient()
   LAB_00851dd0:
   iVar3 = __nf<uint32_t>(this, 0x608);
   while (iVar3 != 0) {
-  gnustl_abi::rb_erase_trivial((uint32_t)(uintptr_t)((uintptr_t)this + 0x600), __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar3, 0xc));
+  gnustl_abi::rb_erase_trivial((uint32_t)(uintptr_t)((uintptr_t)thAt<0x600>(this)), __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar3, 0xc));
   iVar2 = __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar3, 8);
   ::operator delete((void *)(uintptr_t)(uint32_t)iVar3);
   iVar3 = iVar2;
@@ -347,7 +347,7 @@ RoomClient::~RoomClient()
   iVar3 = __nf<uint32_t>(this, 0x5c8);
   while (iVar2 = iVar3, iVar3 != 0) {
   while( true ) {
-  gnustl_abi::rb_erase_str_key((uint32_t)(uintptr_t)((uintptr_t)this + 0x5c0), __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar2, 0xc));
+  gnustl_abi::rb_erase_str_key((uint32_t)(uintptr_t)((uintptr_t)thAt<0x5c0>(this)), __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar2, 0xc));
   iVar3 = ((uint32_t)__unres());
   iVar4 = ((uint32_t)__unres()) + -0xc;
   if ((iVar4 == iVar5) || (iVar1 = __unres(((uint32_t)__unres()) + -4,0xffffffff), 0 < iVar1)) break;
@@ -361,7 +361,7 @@ RoomClient::~RoomClient()
   LAB_00851e5c:
   iVar3 = __nf<uint32_t>(this, 0x5b0);
   while (iVar3 != 0) {
-  gnustl_abi::rb_erase_trivial((uint32_t)(uintptr_t)((uintptr_t)this + 0x5a8), __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar3, 0xc));
+  gnustl_abi::rb_erase_trivial((uint32_t)(uintptr_t)((uintptr_t)thAt<0x5a8>(this)), __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar3, 0xc));
   iVar5 = __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar3, 8);
   ::operator delete((void *)(uintptr_t)(uint32_t)iVar3);
   iVar3 = iVar5;
@@ -600,7 +600,7 @@ undefined4 RoomClient::createRoom(int n1, tagRoomInfo const& p2, int n3, _cg_tmp
   __nf<uint8_t>(this, 0x64d) = 0;
   iVar4 = __nf<int32_t>(this, 0x608);
   while (iVar4 != 0) {
-  gnustl_abi::rb_erase_trivial((uint32_t)(uintptr_t)((uintptr_t)this + 0x600), __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar4, 0xc));
+  gnustl_abi::rb_erase_trivial((uint32_t)(uintptr_t)((uintptr_t)thAt<0x600>(this)), __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar4, 0xc));
   iVar6 = __nf<int32_t>((void *)(uintptr_t)(uint32_t)iVar4, 0x8);
   ::operator delete((void *)(uintptr_t)(uint32_t)iVar4);
   iVar4 = iVar6;
@@ -653,7 +653,7 @@ void RoomClient::deleteRoom(int n1)
 undefined4 RoomClient::disconnect()
 {
   if (__nf<int32_t>(this, 0x4) != 0) {
-    uintptr_t lockAt = (uintptr_t)this + 0x10;
+    uintptr_t lockAt = (uintptr_t)thAt<0x10>(this);
     ((Ogre::LockSection *)lockAt)->Lock();
     RakNet::RakPeerInterface::DestroyInstance((RakNet::RakPeerInterface *)(uintptr_t)__nf<uint32_t>(this, 0x4));
     __nf<uint32_t>(this, 0x4) = 0;
@@ -706,7 +706,7 @@ int RoomClient::findHostAddrByUin(int n1)
   if (iVar2 == 0) break;
   }
   LAB_00850afe:
-  if ((int32_t)((uintptr_t)this + 0x5ac) != iVar4) {
+  if ((int32_t)((uintptr_t)thAt<0x5ac>(this)) != iVar4) {
   if (n1 < __nf<int32_t>((void *)(uintptr_t)iVar4, 0x10)) {
   return 0;
   }
@@ -857,7 +857,7 @@ int RoomClient::getRoomServerByUin(int n1)
   if (iVar2 == 0) break;
   }
   LAB_00850cb6:
-  if ((int32_t)((uintptr_t)this + 0x66c) != iVar4) {
+  if ((int32_t)((uintptr_t)thAt<0x66c>(this)) != iVar4) {
   if (n1 < __nf<int32_t>((void *)(uintptr_t)iVar4, 0x10)) {
   return 0;
   }
@@ -8362,7 +8362,7 @@ uint RoomClient::updateRoomDecPlayer(int n1, int n2)
   uint32_t uStack_14 = 0;
   if (__nf<int32_t>(this, 0x10) != 0) {
   uStack_14 = n2;
-  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)this + 0x600), (uint32_t)(uintptr_t)&uStack_14);
+  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)thAt<0x600>(this)), (uint32_t)(uintptr_t)&uStack_14);
   if (((uintptr_t)this) + __unres() == iVar1) {
   if (__nf<uint8_t>(this, 0xc) == 0) {
   __unres(((uintptr_t)this),n1,0);

@@ -18,7 +18,7 @@ AltarContainer::~AltarContainer()
 // ---- index2Grid @ 00dcddc8
 undefined4 AltarContainer::index2Grid(int arg1)
 {
-  return ((uint32_t)(uintptr_t)this + 0x50);
+  return ((uint32_t)(uintptr_t)thAt<0x50>(this));
 }
 
 void AltarContainer::afterChangeGrid(int)

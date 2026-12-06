@@ -247,10 +247,10 @@ Slider::Slider()
   (*(uint32_t *)((char *)thAt<0x180>(this))) = 1;
   (*(uint32_t *)((char *)thAt<0x17c>(this))) = 6;
   (*(uint8_t *)((char *)thAt<0x178>(this))) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x179) = 1;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x179>(this))) = 1;
   (*(uint32_t *)((char *)thAt<0x184>(this))) = iRam00f38e2c;
   (*(uint8_t *)((char *)thAt<0x18c>(this))) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x18d) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x18d>(this))) = 0;
   return;
 }
 
@@ -274,12 +274,12 @@ Slider::Slider(Slider const& p1)
   (*(uint32_t *)((char *)thAt<0x170>(this))) = *(int *)(__b_p1 + 0x170);
   (*(uint32_t *)((char *)thAt<0x174>(this))) = *(int *)(__b_p1 + 0x174);
   (*(uint8_t *)((char *)thAt<0x178>(this))) = *(uint8_t *)(__b_p1 + 0x178);
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x179) = *(uint8_t *)(__b_p1 + 0x179);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x179>(this))) = *(uint8_t *)(__b_p1 + 0x179);
   (*(uint32_t *)((char *)thAt<0x180>(this))) = *(int *)(__b_p1 + 0x180);
   (*(uint32_t *)((char *)thAt<0x17c>(this))) = *(int *)(__b_p1 + 0x17c);
   (*(uint32_t *)((char *)thAt<0x184>(this))) = *(int *)(__b_p1 + 0x184);
   (*(uint32_t *)((char *)thAt<0x188>(this))) = *(int *)(__b_p1 + 0x188);
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x18d) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x18d>(this))) = 0;
   return;
 }
 

@@ -187,13 +187,13 @@ void physx::NpArticulationJointReducedCoordinate::setFrictionCoefficient(float v
           physx_rt::ptrSlotGet(*thAt<0x08, unsigned int>(this)));
       if (*thAt<0x12b1, const unsigned char>(scene) == 0)
       {
-        *thAt<0x110, unsigned int>(this) = value;
+        *thAt<0x110, float>(this) = value;
         return;
       }
     }
     else
     {
-      *thAt<0x110, unsigned int>(this) = value;
+      *thAt<0x110, float>(this) = value;
       return;
     }
   }
@@ -238,13 +238,13 @@ void physx::NpArticulationJointReducedCoordinate::setMaxJointVelocity(float valu
           physx_rt::ptrSlotGet(*thAt<0x08, unsigned int>(this)));
       if (*thAt<0x12b1, const unsigned char>(scene) == 0)
       {
-        *thAt<0x120, unsigned int>(this) = value;
+        *thAt<0x120, float>(this) = value;
         return;
       }
     }
     else
     {
-      *thAt<0x120, unsigned int>(this) = value;
+      *thAt<0x120, float>(this) = value;
       return;
     }
   }

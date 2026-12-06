@@ -79,10 +79,10 @@ DrawLineFrame::~DrawLineFrame()
   uint32_t *puVar3;
   int iVar4;
 
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xa2) = 0xff;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xa1) = 0xff;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xa2>(this))) = 0xff;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xa1>(this))) = 0xff;
   (*(uint8_t *)((char *)thAt<0xa0>(this))) = 0xff;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xa3) = 0xff;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xa3>(this))) = 0xff;
   ((ui01_Fn)(*(void **)(*(int *)**(uint32_t **)(iRam00f7deec + 0xf7deac) + 0x6c)))
             ((int *)**(uint32_t **)(iRam00f7deec + 0xf7deac),(*(uint32_t *)((char *)thAt<0xa4>(this))));
   puVar3 = (uint32_t *)(*(uint32_t *)((char *)thAt<0xd0>(this)));

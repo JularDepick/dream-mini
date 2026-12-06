@@ -26,13 +26,13 @@ void local::QuickHull::addPointToFace(local::QuickHullFace& p1, local::QuickHull
   int iVar1;
   int iVar2;
   iVar2 = *(int32_t *)((unsigned char *)((&p1)) + 0x8);
-  *(uint32_t *)((unsigned char *)(p2) + 0x10) = ((uint32_t)(uintptr_t)p3);
+  *(uint32_t *)((unsigned char *)(p2) + 0x10) = physx_fpu::fromFloat(p3);
   if (iVar2 == 0) {
     *(int32_t *)((unsigned char *)((&p1)) + 0x8) = ((uint32_t)(uintptr_t)p2);
     *(uint32_t *)((unsigned char *)(p2) + 0x14) = 0;
     return;
   }
-  iVar1 = physx_fpu::flt(((uint32_t)(p3)), ((uint32_t)(*(uint32_t *)(iVar2 + 0x10))));
+  iVar1 = physx_fpu::flt(physx_fpu::fromFloat(p3), ((uint32_t)(*(uint32_t *)(iVar2 + 0x10))));
   if (iVar1 == 0) {
     *(int32_t *)((unsigned char *)(p2) + 0x14) = iVar2;
     *(int32_t *)((unsigned char *)((&p1)) + 0x8) = ((uint32_t)(uintptr_t)p2);
@@ -221,8 +221,8 @@ void local::QuickHull::setPrecomputedMinMax(local::QuickHullVertex const* p1, lo
   *(uint32_t *)((unsigned char *)this + 0xf0) = *((uint32_t *)((unsigned char *)(p2) + 4 * (0xf)));
   *(uint32_t *)((unsigned char *)this + 0xf4) = *((uint32_t *)((unsigned char *)(p2) + 4 * (0x10)));
   uVar1 = *((uint32_t *)((unsigned char *)(p2) + 4 * (0x11)));
-  *(uint32_t *)((unsigned char *)this + 0xfc) = ((uint32_t)(uintptr_t)p3);
-  *(uint32_t *)((unsigned char *)this + 0x100) = ((uint32_t)(uintptr_t)p4);
+  *(uint32_t *)((unsigned char *)this + 0xfc) = physx_fpu::fromFloat(p3);
+  *(uint32_t *)((unsigned char *)this + 0x100) = physx_fpu::fromFloat(p4);
   *(uint32_t *)((unsigned char *)this + 0xf8) = uVar1;
   *(uint8_t *)((unsigned char *)this + 0x68) = 1;
   return;

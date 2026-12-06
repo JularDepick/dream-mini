@@ -5,6 +5,7 @@
 #include "gen/gnustl_abi.h"
 #include "gen/audio/audio_rt.h"
 #include "gen/render/Ogre_OSEvent.h"
+#include "gen/th_abi.h"
 
 // ---- HttpFileUpDownMgr @ 0084d06c
 HttpFileUpDownMgr::HttpFileUpDownMgr()
@@ -61,7 +62,7 @@ HttpFileUpDownMgr::HttpFileUpDownMgr()
   __nf<uint32_t>(this, 0x60) = 0;
   __nf<uint32_t>(this, 0x64) = 0;
   __nf<uint32_t>(this, 0x68) = 0;
-  audio_rt::deque_init(*(audio_rt::Deque *)((uintptr_t)this + 0x44),4);
+  audio_rt::deque_init(*(audio_rt::Deque *)((uintptr_t)thAt<0x44>(this)),4);
   if (iStack_50 != 0) {
   iVar1 = __nf<uint32_t>(this, 0x4c);
   puVar9 = (uintptr_t)__nf<uint32_t>(this, 0x58);

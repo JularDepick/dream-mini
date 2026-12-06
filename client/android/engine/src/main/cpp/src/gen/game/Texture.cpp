@@ -353,8 +353,28 @@ void Texture::SetBlendMode(Ogre::BlendModeType arg1)
   return;
 }
 
+// ---- SetCentral @ 00f3efe8 ----
 void Texture::SetCentral()
 {
+  /* 图像尺寸 (+0xb8/+0xbc) 与控件尺寸 (GetWidth/GetHeight) 的比值比较;
+   * 两条分支分别按宽高比换算另一维, 再把四元 UV 交给 SetTexUV. */
+  int32_t const imageW = static_cast<int32_t>(f00b8_u32);
+  int32_t const imageH = static_cast<int32_t>(f00bc_u32);
+  int32_t const frameW = static_cast<int32_t>(GetWidth());
+  int32_t const frameH = static_cast<int32_t>(GetHeight());
+  if (!((0 < imageW) && (0 < imageH) && (0 < frameW) && (0 < frameH))) {
+    return;
+  }
+  double const imageWd = static_cast<double>(imageW);
+  double const imageHd = static_cast<double>(imageH);
+  double const frameRatio = static_cast<double>(frameW) / static_cast<double>(frameH);
+  if (!((imageWd / imageHd) > frameRatio)) {
+    int32_t const fitH = static_cast<int32_t>(imageWd / frameRatio);
+    SetTexUV(0, (imageH - fitH) / 2, 0, fitH);
+  } else {
+    int32_t const fitW = static_cast<int32_t>(imageHd * frameRatio);
+    SetTexUV((imageW - fitW) / 2, 0, fitW, 0);
+  }
 }
 
 // ---- SetColor @ 0x00f3ec34 ----

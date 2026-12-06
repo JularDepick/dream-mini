@@ -4,6 +4,7 @@
 #include "gen/audio/audio_rt.h"
 #include "gen/net/netrt.h"
 #include "gen/net/netrt_string_cow.h"
+#include "gen/th_abi.h"
 
 // ---- HttpPriThread @ 0084e908
 HttpPriThread::HttpPriThread()
@@ -52,7 +53,7 @@ HttpPriThread::HttpPriThread()
   __nf<uint32_t>(this, 0x3c) = 0;
   __nf<uint32_t>(this, 0x40) = 0;
   __nf<uint32_t>(this, 0x44) = 0;
-  audio_rt::deque_init(*(audio_rt::Deque *)((uintptr_t)this + 0x20),4);
+  audio_rt::deque_init(*(audio_rt::Deque *)((uintptr_t)thAt<0x20>(this)),4);
   if (iStack_50 != 0) {
   iVar2 = __nf<uint32_t>(this, 0x28);
   puVar10 = (uintptr_t)__nf<uint32_t>(this, 0x34);

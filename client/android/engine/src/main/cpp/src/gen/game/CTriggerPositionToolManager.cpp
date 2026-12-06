@@ -68,9 +68,29 @@ int CTriggerPositionToolManager::GetBackPoint()
   return p[0] + (n - 1) * 0x20;
 }
 
-int * CTriggerPositionToolManager::GetDataByUUID(unsigned int)
+// ---- GetDataByUUID ----
+int * CTriggerPositionToolManager::GetDataByUUID(unsigned int arg1)
 {
-  return 0;
+  /* 原库元素区 [this+0, this+4), 元素 0x20 字节, 首字为 UUID; 未命中返回空. */
+  uint32_t const begin = *(uint32_t const *)(const void *)this;
+  uint32_t const end = ((uint32_t const *)(const void *)this)[1];
+  int *entry = reinterpret_cast<int *>(static_cast<uintptr_t>(begin));
+  if (static_cast<int32_t>(end) - static_cast<int32_t>(begin) < 0x20)
+  {
+    return 0;
+  }
+  if (*entry != static_cast<int>(arg1))
+  {
+    do
+    {
+      entry += 8;
+      if (entry == reinterpret_cast<int *>(static_cast<uintptr_t>(end)))
+      {
+        return 0;
+      }
+    } while (*entry != static_cast<int>(arg1));
+  }
+  return entry;
 }
 
 // ---- Init @ 00b18994

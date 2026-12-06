@@ -22,13 +22,13 @@ void BTreeIns::AttachObj(ClientActor* arg1)
   if ((current != 0) && (rbGetPtrSlot(f0028_u32) != 0)) {
     uintptr_t cb = rbGetPtrSlot(f002c_ptr);
     (reinterpret_cast<void (*)(uintptr_t, uintptr_t, uintptr_t, uintptr_t)>(cb))(
-      reinterpret_cast<uintptr_t>(this) + 0x20, current, 0, cb);
+      reinterpret_cast<uintptr_t>(thAt<0x20>(this)), current, 0, cb);
   }
   rbSetPtrSlot(f0038_ptr, reinterpret_cast<uintptr_t>(arg1));
   if ((arg1 != nullptr) && (rbGetPtrSlot(f0028_u32) != 0)) {
     uintptr_t cb = rbGetPtrSlot(f002c_ptr);
     (reinterpret_cast<void (*)(uintptr_t, uintptr_t, uintptr_t)>(cb))(
-      reinterpret_cast<uintptr_t>(this) + 0x20, reinterpret_cast<uintptr_t>(arg1), 0);
+      reinterpret_cast<uintptr_t>(thAt<0x20>(this)), reinterpret_cast<uintptr_t>(arg1), 0);
   }
 }
 

@@ -137,7 +137,7 @@ undefined4 FluidBlockMaterial::coverNeighbor(int, SolidBlockMaterial*, int, Dire
 
 uint FluidBlockMaterial::getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&)
 {
-  return (uint)*(uint32_t *)((uintptr_t)this + 0xa8);
+  return (uint)*(uint32_t *)((uintptr_t)thAt<0xa8>(this));
 }
 
 

@@ -46,7 +46,7 @@ int BTreeCreator::LockNodeData()
 {
   if (*thAt<0x1f8, uint8_t>(this) != 0) return 0;
   *thAt<0x1f8, uint8_t>(this) = 1;
-  return (int)((uintptr_t)this + 0x80);
+  return (int)((uintptr_t)thAt<0x80>(this));
 }
 
 // ---- Release @ 0x00fbb81c ----

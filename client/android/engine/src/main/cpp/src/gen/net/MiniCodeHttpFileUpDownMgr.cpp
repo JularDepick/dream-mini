@@ -7,6 +7,7 @@
 #include "gen/render/Ogre_OSEvent.h"
 #include "ogre/utils/OgreLockSection.h"
 #include "gen/net/MiniCodeHttpFileTask.h"
+#include "gen/th_abi.h"
 
 // ---- MiniCodeHttpFileUpDownMgr @ 0100f854
 MiniCodeHttpFileUpDownMgr::MiniCodeHttpFileUpDownMgr()
@@ -63,7 +64,7 @@ MiniCodeHttpFileUpDownMgr::MiniCodeHttpFileUpDownMgr()
   __nf<uint32_t>(this, 0x60) = 0;
   __nf<uint32_t>(this, 0x64) = 0;
   __nf<uint32_t>(this, 0x68) = 0;
-  audio_rt::deque_init(*(audio_rt::Deque *)((uintptr_t)this + 0x44),4);
+  audio_rt::deque_init(*(audio_rt::Deque *)((uintptr_t)thAt<0x44>(this)),4);
   if (iStack_50 != 0) {
   iVar1 = __nf<uint32_t>(this, 0x4c);
   puVar9 = (uintptr_t)__nf<uint32_t>(this, 0x58);

@@ -40,9 +40,136 @@ undefined4 VehicleContainerMecha::save(flatbuffers::FlatBufferBuilder&)
   return (undefined4)0;
 }
 
-undefined4 VehicleContainerMecha::load(void const*)
+// ---- load @ 00d8c694 ----
+undefined4 VehicleContainerMecha::load(void const *arg1)
 {
-  return (undefined4)0;
+  /* 存档表: arg1 首字是回退位移, (arg1 - 首字) 处是 u16 槽偏移表, 表[0] 是槽数;
+   * 每槽偏移非 0 才取值, 槽位下标与写点偏移一一对应. 每写一槽原库会重取一次槽数, 这里保持一致. */
+  unsigned char const *const data = static_cast<unsigned char const *>(arg1);
+  uint16_t const *const slot = reinterpret_cast<uint16_t const *>(
+      reinterpret_cast<intptr_t>(data) - static_cast<intptr_t>(*reinterpret_cast<int32_t const *>(data)));
+
+  FBSave::ContainerCommon const *common = 0;
+  if (4 < slot[0]) {
+    uint16_t const off = slot[2];
+    if (off != 0) {
+      unsigned char const *const sub = data + off;
+      common = reinterpret_cast<FBSave::ContainerCommon const *>(
+          reinterpret_cast<intptr_t>(sub) + static_cast<intptr_t>(*reinterpret_cast<int32_t const *>(sub)));
+    }
+  }
+  loadContainerCommon(common);
+
+  uint8_t u8 = 0;
+  if ((8 < slot[0]) && (slot[4] != 0)) {
+    u8 = *reinterpret_cast<uint8_t const *>(data + slot[4]);
+  }
+  f0054_u8 = u8;
+
+  uint32_t u32 = 0;
+  if ((0xa < slot[0]) && (slot[5] != 0)) {
+    u32 = *reinterpret_cast<uint32_t const *>(data + slot[5]);
+  }
+  f0058_u32 = u32;
+
+  u32 = 0;
+  if ((0xc < slot[0]) && (slot[6] != 0)) {
+    u32 = *reinterpret_cast<uint32_t const *>(data + slot[6]);
+  }
+  f005c_u32 = u32;
+
+  int32_t mode = 1;
+  if ((0x12 < slot[0]) && (slot[9] != 0)) {
+    mode = *reinterpret_cast<int32_t const *>(data + slot[9]);
+    if (mode == 0) {
+      mode = 1;
+    }
+  }
+  f006c_u32 = static_cast<uint32_t>(mode);
+
+  u32 = 0;
+  if ((0x14 < slot[0]) && (slot[10] != 0)) {
+    u32 = *reinterpret_cast<uint32_t const *>(data + slot[10]);
+  }
+  f0070_u32 = u32;
+
+  bool flag;
+  uint16_t count = slot[0];
+  if (count < 0x17) {
+LAB_00d8c770:
+    if (0xe < count) {
+      goto LAB_00d8c774;
+    }
+  } else {
+    if (slot[0xb] != 0) {
+      uint32_t const *const triple = reinterpret_cast<uint32_t const *>(data + slot[0xb]);
+      f0074_u32 = triple[0];
+      f0078_u32 = triple[1];
+      f007c_u32 = triple[2];
+      count = slot[0];
+    }
+    if (count < 0x19) {
+      goto LAB_00d8c770;
+    }
+    if (slot[0xc] != 0) {
+      mode = *reinterpret_cast<int32_t const *>(data + slot[0xc]);
+      if (mode != 0) {
+        f0080_u32 = static_cast<uint32_t>(mode);
+        count = slot[0];
+        goto LAB_00d8c770;
+      }
+    }
+LAB_00d8c774:
+    if ((slot[7] != 0) && (*reinterpret_cast<int32_t const *>(data + slot[7]) != 0)) {
+      SetActionMode(*reinterpret_cast<int32_t const *>(data + slot[7]));
+      count = slot[0];
+    }
+    if (0x1a < count) {
+      if (slot[0xd] != 0) {
+        mode = *reinterpret_cast<int32_t const *>(data + slot[0xd]);
+        if (mode != 0) {
+          f0084_u32 = static_cast<uint32_t>(mode);
+          count = slot[0];
+        }
+      }
+      if (0x1c < count) {
+        if (slot[0xe] != 0) {
+          float const level = *reinterpret_cast<float const *>(data + slot[0xe]);
+          if (level != 0.0f) {
+            f0064_u32 = *reinterpret_cast<uint32_t const *>(data + slot[0xe]);
+            count = slot[0];
+          }
+        }
+        flag = false;
+        if ((0x1e < count) && (slot[0xf] != 0)) {
+          flag = *reinterpret_cast<int8_t const *>(data + slot[0xf]) != 0;
+        }
+        goto LAB_00d8c7dc;
+      }
+    }
+  }
+  flag = false;
+LAB_00d8c7dc:
+  f0088_u8 = static_cast<uint8_t>(flag);
+
+  u32 = 0;
+  if ((0x20 < slot[0]) && (slot[0x10] != 0)) {
+    u32 = *reinterpret_cast<uint32_t const *>(data + slot[0x10]);
+  }
+  f008c_u32 = u32;
+
+  u8 = 0;
+  if ((0x22 < slot[0]) && (slot[0x11] != 0)) {
+    u8 = *reinterpret_cast<uint8_t const *>(data + slot[0x11]);
+  }
+  f0055_u8 = u8;
+
+  u32 = 0;
+  if ((0x24 < slot[0]) && (slot[0x12] != 0)) {
+    u32 = *reinterpret_cast<uint32_t const *>(data + slot[0x12]);
+  }
+  f0090_u32 = u32;
+  return 1;
 }
 
 // ---- SetActionMode @ 00d8c680 ----

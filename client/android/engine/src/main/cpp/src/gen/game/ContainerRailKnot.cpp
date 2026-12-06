@@ -59,7 +59,7 @@ void ContainerRailKnot::connectTo(ContainerRailKnot* param_2)
   int32_t iVar2 = 0;
   if (((p1 != (uintptr_t)this) && ((iVar1 = this->hasOutKnot(*reinterpret_cast<WCoord const *>((uintptr_t)(p1 + 0x28)))), (iVar1 == 0x0))))
   {
-    iVar2 = ((uintptr_t)this + 0x28);
+    iVar2 = ((uintptr_t)thAt<0x28>(this));
     iVar1 = reinterpret_cast<ContainerRailKnot *>((uintptr_t)p1)->hasOutKnot(*reinterpret_cast<WCoord const *>((uintptr_t)iVar2));
     if ((iVar1 != 0x0))
     {

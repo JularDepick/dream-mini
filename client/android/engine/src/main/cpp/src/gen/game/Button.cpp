@@ -183,7 +183,7 @@ Button::Button()
   iVar2 = iRam00f7493c;
   (*(uint32_t *)((char *)thAt<0x184>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x188>(this))) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x19e) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x19e>(this))) = 0;
   iVar2 = *(int *)(iVar2 + 0xf74846);
   (*(uint32_t *)((char *)thAt<0x1bc>(this))) = iVar1;
   iVar2 = iVar2 + 0xc;
@@ -191,7 +191,7 @@ Button::Button()
   (*(uint32_t *)((char *)thAt<0x1cc>(this))) = iVar2;
   (*(uint32_t *)((char *)thAt<0xe8>(this))) = 3;
   (*(uint8_t *)((char *)thAt<0x19c>(this))) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x19d) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x19d>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x1a0>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x1a4>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x18c>(this))) = (*(uint32_t *)((char *)thAt<0x2c>(this)));
@@ -204,17 +204,17 @@ Button::Button()
   (*(uint32_t *)((char *)thAt<0x1b4>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x1b0>(this))) = 0;
   (*(uint8_t *)((char *)thAt<0x164>(this))) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x165) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x166) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x167) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x165>(this))) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x166>(this))) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x167>(this))) = 0;
   (*(uint8_t *)((char *)thAt<0x168>(this))) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x169) = 0;
-  r52_memset(reinterpret_cast<uintptr_t>(this) + 0x164,0,0x18);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x169>(this))) = 0;
+  r52_memset(reinterpret_cast<uintptr_t>(thAt<0x164>(this)),0,0x18);
   (*(uint32_t *)((char *)thAt<0x1c8>(this))) = 0;
   iVar2 = iRam00f74944;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x19f) = 0;
-  stub_stub_func_0x0187157c(reinterpret_cast<uintptr_t>(this) + 0x1c4,iVar2 + 0xf748e2,0);
-  stub_stub_func_0x0187157c(reinterpret_cast<uintptr_t>(this) + 0x1cc,iRam00f74948 + 0xf748f2,0);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x19f>(this))) = 0;
+  stub_stub_func_0x0187157c(reinterpret_cast<uintptr_t>(thAt<0x1c4>(this)),iVar2 + 0xf748e2,0);
+  stub_stub_func_0x0187157c(reinterpret_cast<uintptr_t>(thAt<0x1cc>(this)),iRam00f74948 + 0xf748f2,0);
   (*(uint32_t *)((char *)thAt<0x1d4>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x1d0>(this))) = 0;
   return;
@@ -320,8 +320,8 @@ Button::Button(Button const& p1)
   (*(uint32_t *)((char *)thAt<0x194>(this))) = (*(uint32_t *)(__b_p1 + 0x194));
   (*(uint32_t *)((char *)thAt<0x198>(this))) = (*(uint32_t *)(__b_p1 + 0x198));
   (*(uint8_t *)((char *)thAt<0x19c>(this))) = (*(uint8_t *)(__b_p1 + 0x19c));
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x19d) = *(uint8_t *)(__b_p1 + 0x19d);
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x19e) = *(uint8_t *)(__b_p1 + 0x19e);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x19d>(this))) = *(uint8_t *)(__b_p1 + 0x19d);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x19e>(this))) = *(uint8_t *)(__b_p1 + 0x19e);
   (*(uint32_t *)((char *)thAt<0x1a0>(this))) = (*(uint32_t *)(__b_p1 + 0x1a0));
   (*(uint32_t *)((char *)thAt<0x1a4>(this))) = (*(uint32_t *)(__b_p1 + 0x1a4));
   (*(uint32_t *)((char *)thAt<0x1a8>(this))) = (*(uint32_t *)(__b_p1 + 0x1a8));
@@ -331,7 +331,7 @@ Button::Button(Button const& p1)
   (*(uint32_t *)((char *)thAt<0x1b8>(this))) = (*(uint32_t *)(__b_p1 + 0x1b8));
   (*(uint32_t *)((char *)thAt<0x1bc>(this))) = (*(uint32_t *)(__b_p1 + 0x1bc));
   (*(uint32_t *)((char *)thAt<0x1c0>(this))) = (*(uint32_t *)(__b_p1 + 0x1c0));
-  stub_stub_func_0x0187157c(reinterpret_cast<uintptr_t>(this) + 0x1c4, __b_p1 + 0x1c4);
+  stub_stub_func_0x0187157c(reinterpret_cast<uintptr_t>(thAt<0x1c4>(this)), __b_p1 + 0x1c4);
   if ((*(uint32_t *)(__b_p1 + 0x1c8)) == 0) {
     (*(uint32_t *)((char *)thAt<0x1c8>(this))) = 0;
   }
@@ -340,7 +340,7 @@ Button::Button(Button const& p1)
     (::new ((void *)(pFrame)) Frame(*(Frame const *)(uintptr_t)(*(uint32_t *)(__b_p1 + 0x1c8))));
     (*(uint32_t *)((char *)thAt<0x1c8>(this))) = (uint32_t)(uintptr_t)pFrame;
   }
-  stub_stub_func_0x0187157c(reinterpret_cast<uintptr_t>(this) + 0x1cc, __b_p1 + 0x1cc);
+  stub_stub_func_0x0187157c(reinterpret_cast<uintptr_t>(thAt<0x1cc>(this)), __b_p1 + 0x1cc);
   (*(uint8_t *)((char *)thAt<0x19f>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x1d4>(this))) = (*(uint32_t *)(__b_p1 + 0x1d4));
   (*(uint32_t *)((char *)thAt<0x1d0>(this))) = (*(uint32_t *)(__b_p1 + 0x1d0));

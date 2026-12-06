@@ -3,6 +3,7 @@
 #include "gen/game/BlockSensor.h"
 #include "game/ClientActor.h"
 #include "gen/game/RenderBlockMaterial.h"
+#include "gen/th_abi.h"
 
 // ---- BlockSensor @ 006e0114 ----
 BlockSensor::BlockSensor()
@@ -103,10 +104,10 @@ uint BlockSensor::getFaceMtl(BiomeDef const*, DirectionType p2, int p3, BlockVec
 {
   uint32_t uVar1;
   if (((uint32_t)p3 & 3) == (uint32_t)p2) {
-    uVar1 = *(uint32_t *)((uintptr_t)this + 0xac);
+    uVar1 = *(uint32_t *)((uintptr_t)thAt<0xac>(this));
   }
   else {
-    uVar1 = *(uint32_t *)((uintptr_t)this + 0xa8);
+    uVar1 = *(uint32_t *)((uintptr_t)thAt<0xa8>(this));
   }
   return (uint)uVar1;
 }

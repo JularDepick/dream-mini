@@ -249,9 +249,9 @@ static inline intptr_t stub_Ogre_LogMessage(...) { return 0; }
 FontString::FontString()
 {
   ((void)0);
-  (::new ((void *)(reinterpret_cast<uintptr_t>(this) + 0xa0)) FontInstance());
-  (*(uint32_t *)((char *)thAt<0x12c>(this))) = (int)(reinterpret_cast<uintptr_t>(this) + 0x124);
-  (*(uint32_t *)((char *)thAt<0x130>(this))) = (int)(reinterpret_cast<uintptr_t>(this) + 0x124);
+  (::new ((void *)(reinterpret_cast<uintptr_t>(thAt<0xa0>(this)))) FontInstance());
+  (*(uint32_t *)((char *)thAt<0x12c>(this))) = (int)(reinterpret_cast<uintptr_t>(thAt<0x124>(this)));
+  (*(uint32_t *)((char *)thAt<0x130>(this))) = (int)(reinterpret_cast<uintptr_t>(thAt<0x124>(this)));
   (*(uint32_t *)((char *)thAt<0x124>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x128>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x134>(this))) = 0;
@@ -261,11 +261,11 @@ FontString::FontString()
   (*(uint8_t *)((char *)thAt<0xe0>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0xec>(this))) = 0x3f800000;
   (*(uint32_t *)((char *)thAt<0x10c>(this))) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xdd) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xdd>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0xf4>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0xf0>(this))) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xde) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xdf) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xde>(this))) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xdf>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x100>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x104>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x108>(this))) = 0;
@@ -281,17 +281,17 @@ FontString::FontString(FontString const& p1)
 {
   uintptr_t __b_p1 = (uintptr_t)&p1;
   stub_stub_LayoutFrame_LayoutFrame_2();
-  stub_stub_FontInstance_FontInstance_2(reinterpret_cast<uintptr_t>(this) + 0xa0, __b_p1 + 0xa0);
+  stub_stub_FontInstance_FontInstance_2(reinterpret_cast<uintptr_t>(thAt<0xa0>(this)), __b_p1 + 0xa0);
   (*(uint32_t *)((char *)thAt<0x124>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x128>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x134>(this))) = 0;
-  (*(uint32_t *)((char *)thAt<0x12c>(this))) = (int)(reinterpret_cast<uintptr_t>(this) + 0x124);
-  (*(uint32_t *)((char *)thAt<0x130>(this))) = (int)(reinterpret_cast<uintptr_t>(this) + 0x124);
+  (*(uint32_t *)((char *)thAt<0x12c>(this))) = (int)(reinterpret_cast<uintptr_t>(thAt<0x124>(this)));
+  (*(uint32_t *)((char *)thAt<0x130>(this))) = (int)(reinterpret_cast<uintptr_t>(thAt<0x124>(this)));
   (*(uint8_t *)((char *)thAt<0xdc>(this))) = *(uint8_t *)(__b_p1 + 0xdc);
   (*(uint8_t *)((char *)thAt<0xe0>(this))) = *(uint8_t *)(__b_p1 + 0xe0);
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xdd) = *(uint8_t *)(__b_p1 + 0xdd);
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xde) = *(uint8_t *)(__b_p1 + 0xde);
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xdf) = *(uint8_t *)(__b_p1 + 0xdf);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xdd>(this))) = *(uint8_t *)(__b_p1 + 0xdd);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xde>(this))) = *(uint8_t *)(__b_p1 + 0xde);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xdf>(this))) = *(uint8_t *)(__b_p1 + 0xdf);
   (*(uint32_t *)((char *)thAt<0x10c>(this))) = *(int *)(__b_p1 + 0x10c);
   (*(uint32_t *)((char *)thAt<0xe4>(this))) = *(int *)(__b_p1 + 0xe4);
   (*(uint32_t *)((char *)thAt<0xe8>(this))) = *(int *)(__b_p1 + 0xe8);
@@ -1196,11 +1196,11 @@ void FontString::SetText(char const* p1)
   ui01_Fn pcVar7;
 
   if (__b_p1 == 0) {
-    stub_stub_func_0x0187157c(reinterpret_cast<uintptr_t>(this) + 0xb4,iRam00f0d390 + 0xf0d380,0);
+    stub_stub_func_0x0187157c(reinterpret_cast<uintptr_t>(thAt<0xb4>(this)),iRam00f0d390 + 0xf0d380,0);
   }
   else {
     uVar1 = r52_strlen(__b_p1);
-    stub_stub_func_0x0187157c(reinterpret_cast<uintptr_t>(this) + 0xb4,__b_p1,uVar1);
+    stub_stub_func_0x0187157c(reinterpret_cast<uintptr_t>(thAt<0xb4>(this)),__b_p1,uVar1);
     (*(uint32_t *)((char *)thAt<0xd0>(this))) = 0;
     iVar2 = reinterpret_cast<LayoutFrame *>(this)->GetParent();
     if ((iVar2 != 0) && (piVar3 = (int *)reinterpret_cast<LayoutFrame *>(this)->GetParentFrame(), piVar3 != 0)
@@ -1235,7 +1235,7 @@ LAB_00f0d348:
           if (iVar2 != 0) goto LAB_00f0d324;
         }
         if (*(ui01_Fn *)((*(uint32_t *)((char *)this + 0x0)) + 0x34) == pcVar7) {
-          uVar5 = (uint)*(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x91);
+          uVar5 = (uint)*(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x91>(this)));
         }
         else {
           uVar5 = this->isAutoTextLangScale();

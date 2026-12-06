@@ -19,7 +19,7 @@ ContainerWorkshop::~ContainerWorkshop()
 // ---- index2Grid @ 0070eff8
 undefined4 ContainerWorkshop::index2Grid(int arg1)
 {
-  return ((uint32_t)(uintptr_t)this + 0x60);
+  return ((uint32_t)(uintptr_t)thAt<0x60>(this));
 }
 
 undefined4 ContainerWorkshop::canPutItem(int itemID)

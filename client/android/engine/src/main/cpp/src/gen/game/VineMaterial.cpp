@@ -66,9 +66,111 @@ bool VineMaterial::canPutOntoFace(WorldProxy*, WCoord const&, int)
   return (bool)0;
 }
 
-undefined4 VineMaterial::convertDataByRotate(int, int)
+// ---- convertDataByRotate @ 006f29f0 ----
+undefined4 VineMaterial::convertDataByRotate(int arg1, int arg2)
 {
-  return (undefined4)0;
+  /* 与 Repeater 同族的旋转档状态机, 但 param_2 参与改写且返回值形式不同;
+   * 标号与原库控制流一一对应, 判据全为整数比较. */
+  uint32_t param_2 = static_cast<uint32_t>(arg1);
+  uint32_t const param_3 = static_cast<uint32_t>(arg2);
+  uint32_t uVar1;
+  uint32_t uVar2;
+  uint32_t uVar3;
+  bool bVar4;
+  bool bVar5;
+
+  bVar4 = param_3 == 6;
+  uVar3 = static_cast<uint32_t>((param_3 == 1) || bVar4);
+  if (uVar3 == 0) {
+    if ((param_3 == 5) || (param_3 == 2)) {
+      if ((param_2 & 1) == 0) {
+        param_2 = param_2 + 1;
+        uVar3 = (~param_2) >> 0x1f;
+        bVar5 = (param_3 == 4) && (param_2 < 2);
+      } else {
+        param_2 = param_2 - 1;
+        uVar3 = (~param_2) >> 0x1f;
+        bVar5 = (param_2 < 2) && (param_3 == 4);
+      }
+    } else if ((param_3 & 0xfffffffb) == 3) {
+      bVar5 = false;
+      if (param_2 == 0) {
+        param_2 = 3;
+        uVar3 = 1;
+      } else if (param_2 == 1) {
+        param_2 = 2;
+        uVar3 = 1;
+      } else if (param_2 == 2) {
+        bVar5 = param_3 == 4;
+        param_2 = 0;
+        uVar3 = 1;
+      } else if (param_2 == 3) {
+        bVar5 = param_3 == 4;
+        param_2 = 1;
+        uVar3 = 1;
+      } else if ((param_2 & 1) == 0) {
+        param_2 = param_2 + 1;
+        uVar3 = (~param_2) >> 0x1f;
+        bVar5 = (param_3 == 4) && (param_2 < 2);
+      } else {
+        param_2 = param_2 - 1;
+        uVar3 = (~param_2) >> 0x1f;
+        bVar5 = (param_2 < 2) && (param_3 == 4);
+      }
+    } else {
+LAB_006f2a5e:
+      uVar3 = (~param_2) >> 0x1f;
+      bVar5 = (param_3 == 4) && (param_2 < 2);
+    }
+    if (bVar5) {
+      goto LAB_006f2a4e;
+    }
+    bVar5 = (param_2 - 2) < 2;
+    bVar4 = bVar4 && bVar5;
+    uVar1 = static_cast<uint32_t>(bVar5);
+    uVar2 = param_2;
+joined_r0x006f2a12:
+    if (bVar4 || ((uVar1 != 0) && (param_3 == 7))) {
+      if (static_cast<int32_t>(uVar2 << 0x1f) < 0) {
+        return static_cast<undefined4>(param_2 - 1);
+      }
+      return static_cast<undefined4>(param_2 + 1);
+    }
+  } else {
+    uVar1 = uVar3;
+    if (param_2 == 0) {
+      uVar2 = 0;
+      param_2 = 2;
+      goto joined_r0x006f2a12;
+    }
+    if (param_2 == 1) {
+      uVar2 = 3;
+      param_2 = 3;
+      goto joined_r0x006f2a12;
+    }
+    if (param_2 == 2) {
+      if (param_3 == 4) {
+        return 0;
+      }
+      param_2 = 1;
+    } else {
+      if (param_2 != 3) {
+        goto LAB_006f2a5e;
+      }
+      if (param_3 == 4) {
+        return 1;
+      }
+      param_2 = 0;
+    }
+  }
+  if (!((param_3 == 5) && (uVar3 != 0))) {
+    return static_cast<undefined4>(param_2);
+  }
+  if (static_cast<uint32_t>(param_2 < 2) == (static_cast<int32_t>(param_2) >> 0x1f)) {
+    return static_cast<undefined4>(param_2);
+  }
+LAB_006f2a4e:
+  return static_cast<undefined4>(param_2 == 0);
 }
 
 // ---- getRenderColor @ 0x006f2978

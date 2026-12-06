@@ -265,26 +265,26 @@ MultiEditBox::MultiEditBox()
   (*(uint32_t *)((char *)thAt<0x17c>(this))) = 10;
   (*(uint32_t *)((char *)thAt<0x1d4>(this))) = 700;
   (*(uint32_t *)((char *)thAt<0x1d8>(this))) = 400;
-  stub_stub_func_0x0187157c(reinterpret_cast<uintptr_t>(this) + 0x164,iRam00f2da9c + 0xf2d926,0);
+  stub_stub_func_0x0187157c(reinterpret_cast<uintptr_t>(thAt<0x164>(this)),iRam00f2da9c + 0xf2d926,0);
   (*(uint32_t *)((char *)thAt<0x184>(this))) = -1;
   (*(uint8_t *)((char *)thAt<0x18c>(this))) = 1;
   (*(uint32_t *)((char *)thAt<0x188>(this))) = 0;
   (*(uint8_t *)((char *)thAt<0x1c8>(this))) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x1c9) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x1ca) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x1cb) = 0xff;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x1c9>(this))) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x1ca>(this))) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x1cb>(this))) = 0xff;
   (*(uint8_t *)((char *)thAt<0x178>(this))) = 0xff;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x179) = 0xff;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x17a) = 0xff;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x17b) = 0xff;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x179>(this))) = 0xff;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x17a>(this))) = 0xff;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x17b>(this))) = 0xff;
   (*(uint8_t *)((char *)thAt<0x170>(this))) = 0xff;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x171) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x172) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x173) = 0x80;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x171>(this))) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x172>(this))) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x173>(this))) = 0x80;
   (*(uint8_t *)((char *)thAt<0x174>(this))) = 0x46;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x175) = 0x45;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x176) = 0x3d;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x177) = 0xff;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x175>(this))) = 0x45;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x176>(this))) = 0x3d;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x177>(this))) = 0xff;
   piVar1 = (int *)**(int **)(iRam00f2daa0 + 0xf2d9b4);
   if ((piVar1 != 0) && (iVar2 = **(int **)(iRam00f2daa4 + 0xf2d9c0), iVar2 != 0)) {
     if ((uint)(*(uint32_t *)((char *)thAt<0x17c>(this))) <
@@ -302,9 +302,9 @@ LAB_00f2da10:
   (*(uint8_t *)((char *)thAt<0x19c>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x194>(this))) = 0;
   (*(uint8_t *)((char *)thAt<0x198>(this))) = 0xff;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x199) = 0xff;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x19a) = 0xff;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x19b) = 0xff;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x199>(this))) = 0xff;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x19a>(this))) = 0xff;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x19b>(this))) = 0xff;
   return;
 }
 
@@ -327,7 +327,7 @@ MultiEditBox::MultiEditBox(MultiEditBox const& p1)
   (*(uint32_t *)((char *)thAt<0x1a8>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x1ac>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x1e4>(this))) = (uint32_t)iVar2;
-  stub_stub_func_0x01871e84(reinterpret_cast<uintptr_t>(this) + 0x164, __b_p1 + 0x164);
+  stub_stub_func_0x01871e84(reinterpret_cast<uintptr_t>(thAt<0x164>(this)), __b_p1 + 0x164);
   (*(uint32_t *)((char *)thAt<0x168>(this))) = (*(uint32_t *)(__b_p1 + 0x168));
   (*(uint32_t *)((char *)thAt<0x16c>(this))) = (*(uint32_t *)(__b_p1 + 0x16c));
   (*(uint32_t *)((char *)thAt<0x170>(this))) = (*(uint32_t *)(__b_p1 + 0x170));
@@ -337,7 +337,7 @@ MultiEditBox::MultiEditBox(MultiEditBox const& p1)
   (*(uint32_t *)((char *)thAt<0x180>(this))) = (*(uint32_t *)(__b_p1 + 0x180));
   (*(uint32_t *)((char *)thAt<0x184>(this))) = (*(uint32_t *)(__b_p1 + 0x184));
   (*(uint8_t *)((char *)thAt<0x18c>(this))) = 1;
-  stub_stub_func_0x01871e84(reinterpret_cast<uintptr_t>(this) + 0x190, __b_p1 + 0x190);
+  stub_stub_func_0x01871e84(reinterpret_cast<uintptr_t>(thAt<0x190>(this)), __b_p1 + 0x190);
   if ((*(uint32_t *)((char *)thAt<0x1a0>(this))) != 0) {
     pSliding = (SlidingFrame *)::operator new(sizeof(SlidingFrame));
     (::new ((void *)(pSliding)) SlidingFrame(*(SlidingFrame const *)(uintptr_t)(*(uint32_t *)(__b_p1 + 0x1a0))));
@@ -371,7 +371,7 @@ MultiEditBox::MultiEditBox(MultiEditBox const& p1)
   (*(uint32_t *)((char *)thAt<0x1d8>(this))) = (*(uint32_t *)(__b_p1 + 0x1d8));
   (*(uint32_t *)((char *)thAt<0x1dc>(this))) = (*(uint32_t *)(__b_p1 + 0x1dc));
   (*(uint8_t *)((char *)thAt<0x1e0>(this))) = (*(uint8_t *)(__b_p1 + 0x1e0));
-  stub_stub_func_0x01871e84(reinterpret_cast<uintptr_t>(this) + 0x1e4, __b_p1 + 0x1e4);
+  stub_stub_func_0x01871e84(reinterpret_cast<uintptr_t>(thAt<0x1e4>(this)), __b_p1 + 0x1e4);
   (*(uint8_t *)((char *)thAt<0x19c>(this))) = (*(uint8_t *)(__b_p1 + 0x19c));
   (*(uint32_t *)((char *)thAt<0x194>(this))) = (*(uint32_t *)(__b_p1 + 0x194));
   (*(uint32_t *)((char *)thAt<0x198>(this))) = (*(uint32_t *)(__b_p1 + 0x198));

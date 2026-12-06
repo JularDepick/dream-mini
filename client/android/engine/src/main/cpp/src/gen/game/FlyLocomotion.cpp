@@ -30,8 +30,31 @@ float FlyLocomotion::GetSpeedInAir()
   return 0.0f;
 }
 
-void FlyLocomotion::SetBehaviorTypeWeight(_cg_ns_FlyLocomotion_BehaviorType, float)
+// ---- SetBehaviorTypeWeight ----
+void FlyLocomotion::SetBehaviorTypeWeight(_cg_ns_FlyLocomotion_BehaviorType arg1, float arg2)
 {
+  /* 原库按行为类型把权重落到四个固定槽位; 类型值取参数对象首字 (枚举在宿主侧仍是占位类). */
+  uint32_t const type = *(uint32_t const *)&arg1;
+  if (type == 0x100)
+  {
+    *thAt<0x168, float>(this) = arg2;
+  }
+  else if (type < 0x101)
+  {
+    if (type == 4)
+    {
+      *thAt<0x170, float>(this) = arg2;
+    }
+  }
+  else if (type == 0x200)
+  {
+    *thAt<0x16c, float>(this) = arg2;
+  }
+  else if (type == 0x800)
+  {
+    *thAt<0x178, float>(this) = arg2;
+  }
+  return;
 }
 
 void FlyLocomotion::SetSmoothRotation(bool arg1)

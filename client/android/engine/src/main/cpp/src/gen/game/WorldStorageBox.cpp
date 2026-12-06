@@ -181,14 +181,14 @@ void WorldStorageBox::append(WorldStorageBox*)
 // ---- checkEmptyGrid @ 007219e8 ----
 undefined4 WorldStorageBox::checkEmptyGrid(int arg1)
 {
-  uintptr_t grid = (uintptr_t)this + 0x50;
+  uintptr_t grid = (uintptr_t)thAt<0x50>(this);
   do {
     BackPackGrid *g = reinterpret_cast<BackPackGrid *>(grid);
     if (g->isEmpty() || (int)g->getItemID() == arg1) {
       return (undefined4)1;
     }
     grid += 0x3c;
-  } while (grid != (uintptr_t)this + 0x758);
+  } while (grid != (uintptr_t)thAt<0x758>(this));
   uintptr_t extra = (uintptr_t)f0758_ptr;
   if (extra == 0) {
     return (undefined4)0;

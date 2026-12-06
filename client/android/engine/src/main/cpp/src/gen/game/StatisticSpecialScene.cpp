@@ -61,7 +61,7 @@ void StatisticSpecialScene::change2Exit(int)
 // ---- isPlayerIn @ 00a36968 ----
 uint StatisticSpecialScene::isPlayerIn(int arg1) const
 {
-  uintptr_t sentinel = (uintptr_t)this + 0x8;
+  uintptr_t sentinel = (uintptr_t)thAt<0x8>(this);
   uintptr_t root = (uintptr_t)*thAt<0xc, uint32_t>(this);
   if (root != 0) {
     uintptr_t iVar3 = sentinel;

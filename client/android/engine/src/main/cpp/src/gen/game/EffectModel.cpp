@@ -59,15 +59,15 @@ void EffectModel::playAnim(int)
 void EffectModel::setScale(float a1)
 {
   if (*thAt<0x8, uint32_t>(this)) {
-    *(uint32_t *)((uintptr_t)(*thAt<0x8, uint32_t>(this)) + 0x24) = a1;
-    *(uint32_t *)((uintptr_t)(*thAt<0x8, uint32_t>(this)) + 0x28) = a1;
-    *(uint32_t *)((uintptr_t)(*thAt<0x8, uint32_t>(this)) + 0x2C) = a1;
+    *(float *)((uintptr_t)(*thAt<0x8, uint32_t>(this)) + 0x24) = a1;
+    *(float *)((uintptr_t)(*thAt<0x8, uint32_t>(this)) + 0x28) = a1;
+    *(float *)((uintptr_t)(*thAt<0x8, uint32_t>(this)) + 0x2C) = a1;
     uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x8, uint32_t>(this))) + 0x44))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x8, uint32_t>(this))));
   }
   if (*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x24)) {
-    *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x24)) + 0x24) = a1;
-    *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x24)) + 0x28) = a1;
-    *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x24)) + 0x2C) = a1;
+    *(float *)((uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x24)) + 0x24) = a1;
+    *(float *)((uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x24)) + 0x28) = a1;
+    *(float *)((uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x24)) + 0x2C) = a1;
     uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x24))) + 0x44))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x24))));
   }
   return;

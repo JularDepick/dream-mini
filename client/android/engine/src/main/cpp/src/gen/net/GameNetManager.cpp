@@ -17,6 +17,7 @@
 #include <utility>
 #include <cstdlib>
 #include <cstring>
+#include "gen/th_abi.h"
 
 static intptr_t iRam00847154 = 0;
 static intptr_t iRam00847158 = 0;
@@ -811,21 +812,21 @@ GameNetManager::~GameNetManager()
   __unres(((uintptr_t)((uintptr_t)this) + 0x58));
   iVar3 = __nf<uint32_t>(this, 0x44);
   while (iVar3 != 0) {
-  gnustl_abi::rb_erase_trivial((uint32_t)(uintptr_t)((uintptr_t)this + 0x3c), __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar3, 0xc));
+  gnustl_abi::rb_erase_trivial((uint32_t)(uintptr_t)((uintptr_t)thAt<0x3c>(this)), __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar3, 0xc));
   iVar4 = __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar3, 8);
   ::operator delete((void *)(uintptr_t)(uint32_t)iVar3);
   iVar3 = iVar4;
   }
   iVar3 = __nf<uint32_t>(this, 0x28);
   while (iVar3 != 0) {
-  gnustl_abi::rb_erase_trivial((uint32_t)(uintptr_t)((uintptr_t)this + 0x20), __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar3, 0xc));
+  gnustl_abi::rb_erase_trivial((uint32_t)(uintptr_t)((uintptr_t)thAt<0x20>(this)), __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar3, 0xc));
   iVar4 = __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar3, 8);
   ::operator delete((void *)(uintptr_t)(uint32_t)iVar3);
   iVar3 = iVar4;
   }
   iVar3 = __nf<uint32_t>(this, 0x10);
   while (iVar3 != 0) {
-  gnustl_abi::rb_erase_trivial((uint32_t)(uintptr_t)((uintptr_t)this + 2), __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar3, 0xc));
+  gnustl_abi::rb_erase_trivial((uint32_t)(uintptr_t)((uintptr_t)thAt<0x8>(this)), __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar3, 0xc));
   iVar4 = __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar3, 8);
   ::operator delete((void *)(uintptr_t)(uint32_t)iVar3);
   iVar3 = iVar4;

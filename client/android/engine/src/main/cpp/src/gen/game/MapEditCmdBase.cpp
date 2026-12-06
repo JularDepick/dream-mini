@@ -12,8 +12,8 @@ MapEditCmdBase::MapEditCmdBase()
   *thAt<0x14, uint32_t>(this) = 0;
   *thAt<0x18, uint32_t>(this) = 0;
   *thAt<0x24, uint32_t>(this) = 0;
-  *thAt<0x1C, uint32_t>(this) = ((uintptr_t)this + 0x14);
-  *thAt<0x20, uint32_t>(this) = ((uintptr_t)this + 0x14);
+  *thAt<0x1C, uint32_t>(this) = ((uintptr_t)thAt<0x14>(this));
+  *thAt<0x20, uint32_t>(this) = ((uintptr_t)thAt<0x14>(this));
 }
 
 MapEditCmdBase::~MapEditCmdBase()

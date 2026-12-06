@@ -3627,8 +3627,8 @@ int ClientPlayer::storeItem(int param_1, int param_2)
     iVar2 = -1;
   }
   else {
-    iVar2 = stub_BackPack_addStorageItem(iVar1,param_1,param_2,*(undefined4 *)((uintptr_t)this + 0x240));
-    if ((0 < iVar2) && (iVar3 = (**(code **)(intptr_t)(**(int **)((uintptr_t)this + 0x90) + 0x6c))(), iVar3 == 0)) {
+    iVar2 = stub_BackPack_addStorageItem(iVar1,param_1,param_2,*(undefined4 *)((uintptr_t)thAt<0x240>(this)));
+    if ((0 < iVar2) && (iVar3 = (**(code **)(intptr_t)(**(int **)((uintptr_t)thAt<0x90>(this)) + 0x6c))(), iVar3 == 0)) {
       stub_BackPack_removeItem(iVar1,param_1,iVar2);
     }
   }

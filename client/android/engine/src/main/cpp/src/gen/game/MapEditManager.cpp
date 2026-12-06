@@ -369,16 +369,16 @@ void MapEditManager::Tick()
       CopyEditParam();
       UpdatePreview();
     }
-    if (**reinterpret_cast<uint32_t **>((uintptr_t)this + 0xc) == 2) {
+    if (**reinterpret_cast<uint32_t **>((uintptr_t)thAt<0xc>(this)) == 2) {
       SetAreaSize();
     }
   }
-  uintptr_t p = (uintptr_t)this + 0x5c;
+  uintptr_t p = (uintptr_t)thAt<0x5c>(this);
   do {
     uintptr_t const obj = (uintptr_t)*reinterpret_cast<uint32_t *>(p);
     p = p + 4;
     reinterpret_cast<void (*)()>(*reinterpret_cast<uint32_t *>(*reinterpret_cast<uint32_t *>(obj) + 0x1c))();
-  } while (p != (uintptr_t)this + 0x7c);
+  } while (p != (uintptr_t)thAt<0x7c>(this));
   return;
 }
 

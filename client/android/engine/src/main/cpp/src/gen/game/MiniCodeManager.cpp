@@ -312,7 +312,7 @@ void MiniCodeManager::onLeaveWorldBefore()
 // ---- onLostFocus @ 0x00FC7E20 ----
 void MiniCodeManager::onLostFocus()
 {
-  if (!(*(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0x88 << 1))))) {
+  if (!(*(uint32_t *)((uintptr_t)thAt<0x110>(this)))) {
     undefined4 _t0 = (*(code *)(uintptr_t)(*(uint32_t *)(uintptr_t)((uintptr_t)this) + 0x1C))((uintptr_t)((uintptr_t)this));
     undefined4 _t1 = (*(code *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)(*thAt<0x58, uint32_t>(this)) + 0x6F4))) + 0x1C))((uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)(*thAt<0x58, uint32_t>(this)) + 0x6F4))));
   }

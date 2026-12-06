@@ -76,17 +76,17 @@ BlockRepairTable::BlockRepairTable()
 {
   ((void)0);
   (*(uint8_t *)((char *)thAt<0xa8>(this))) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xa9) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xaa) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xab) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xa9>(this))) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xaa>(this))) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xab>(this))) = 0;
   (*(uint8_t *)((char *)thAt<0xac>(this))) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xad) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xae) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xaf) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xad>(this))) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xae>(this))) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xaf>(this))) = 0;
   (*(uint8_t *)((char *)thAt<0xb0>(this))) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xb1) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xb2) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xb3) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xb1>(this))) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xb2>(this))) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xb3>(this))) = 0;
   return;
 }
 

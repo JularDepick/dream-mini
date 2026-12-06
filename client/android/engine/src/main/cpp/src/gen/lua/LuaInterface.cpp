@@ -26,6 +26,7 @@ extern "C" {
 #include "gen/prelude.h"
 #include "gen/render/Ogre_ScriptVM.h"
 #include "gen/types.h"
+#include "gen/th_abi.h"
 
 namespace {
 
@@ -760,7 +761,7 @@ uint LuaInterface::bor(int a, int b)
 // 返回值须按 32 位截断, 不能保留 64 位指针.
 int LuaInterface::get_lua_const()
 {
-  return (int)((uint32_t)(uintptr_t)this + 0x424u);
+  return (int)((uint32_t)(uintptr_t)thAt<0x424>(this));
 }
 
 // ---- lshift @ 00a3b24c ----

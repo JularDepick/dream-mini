@@ -358,7 +358,7 @@ Frame::Frame()
   (*(uint32_t *)((char *)thAt<0xa0>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0xa4>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0xa8>(this))) = 0;
-  (::new ((void *)(reinterpret_cast<uintptr_t>(this) + 0xc8)) LayoutDim());
+  (::new ((void *)(reinterpret_cast<uintptr_t>(thAt<0xc8>(this)))) LayoutDim());
   (*(uint32_t *)((char *)thAt<0xec>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0xf0>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0xf4>(this))) = 0;
@@ -368,28 +368,28 @@ Frame::Frame()
   (*(uint32_t *)((char *)thAt<0xa4>(this))) = (*(uint32_t *)((char *)thAt<0xa0>(this)));
   (*(uint32_t *)((char *)thAt<0xac>(this))) = 0x3f800000;
   (*(uint8_t *)((char *)thAt<0xb0>(this))) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xb1) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xb2) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xb3) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xb1>(this))) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xb2>(this))) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xb3>(this))) = 0;
   (*(uint8_t *)((char *)thAt<0xb4>(this))) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xb5) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xb5>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0xe0>(this))) = 0x80;
   (*(uint32_t *)((char *)thAt<0xdc>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x130>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x12c>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0xe4>(this))) = -1;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xb6) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xb6>(this))) = 0;
   (*(uint16_t *)((char *)thAt<0xbc>(this))) = 0;
-  *(uint16_t *)(reinterpret_cast<uintptr_t>(this) + 0xbe) = 0;
+  *(uint16_t *)(reinterpret_cast<uintptr_t>(thAt<0xbe>(this))) = 0;
   (*(uint8_t *)((char *)thAt<0xf8>(this))) = 0xff;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xf9) = 0xff;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xfa) = 0xff;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xfb) = 0xff;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xf9>(this))) = 0xff;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xfa>(this))) = 0xff;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xfb>(this))) = 0xff;
   (*(uint8_t *)((char *)thAt<0xfc>(this))) = 0xff;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xfd) = 0xff;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xfe) = 0xff;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xff) = 0xff;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xb7) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xfd>(this))) = 0xff;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xfe>(this))) = 0xff;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xff>(this))) = 0xff;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xb7>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x100>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x104>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x108>(this))) = 0;
@@ -401,20 +401,20 @@ Frame::Frame()
   (*(uint32_t *)((char *)thAt<0x11c>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x120>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x124>(this))) = 0;
-  *(uint16_t *)(reinterpret_cast<uintptr_t>(this) + 0xba) = 0;
+  *(uint16_t *)(reinterpret_cast<uintptr_t>(thAt<0xba>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0xc0>(this))) = 0;
   iVar1 = iRam00f0fbbc;
   (*(uint32_t *)((char *)thAt<0xc4>(this))) = 0;
-  stub_stub_operator_FixedString_assign(reinterpret_cast<uintptr_t>(this) + 0x128,iVar1 + 0xf0fb30);
+  stub_stub_operator_FixedString_assign(reinterpret_cast<uintptr_t>(thAt<0x128>(this)),iVar1 + 0xf0fb30);
   (*(uint32_t *)((char *)thAt<0x134>(this))) = 0;
-  r52_memset(reinterpret_cast<uintptr_t>(this) + 0x138,0,0x18);
+  r52_memset(reinterpret_cast<uintptr_t>(thAt<0x138>(this)),0,0x18);
   (*(uint32_t *)((char *)thAt<0x15c>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x150>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x154>(this))) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xb9) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xb9>(this))) = 0;
   (*(uint8_t *)((char *)thAt<0x160>(this))) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x161) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x162) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x161>(this))) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x162>(this))) = 0;
   return;
 }
 
@@ -441,7 +441,7 @@ Frame::Frame(Frame const& p1)
   (*(uint32_t *)((char *)thAt<0xa0>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0xa4>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0xa8>(this))) = 0;
-  (::new ((void *)(reinterpret_cast<uintptr_t>(this) + 0xc8)) LayoutDim());
+  (::new ((void *)(reinterpret_cast<uintptr_t>(thAt<0xc8>(this)))) LayoutDim());
   (*(uint32_t *)((char *)thAt<0xec>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0xf0>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0xf4>(this))) = 0;
@@ -497,7 +497,7 @@ Frame::Frame(Frame const& p1)
           piStack_30 = piVar2;
           if (piVar10 == (int *)(*(uint32_t *)((char *)thAt<0xa8>(this)))) {
 LAB_00f1442c:
-            stub_stub_func_0x00f12620(reinterpret_cast<uintptr_t>(this) + 0xa0,&piStack_30);
+            stub_stub_func_0x00f12620(reinterpret_cast<uintptr_t>(thAt<0xa0>(this)),&piStack_30);
             goto LAB_00f143b8;
           }
         }
@@ -556,26 +556,26 @@ LAB_00f143b8:
   uVar12 = 0;
   (*(uint32_t *)((char *)thAt<0xac>(this))) = *(int *)(__b_p1 + 0xac);
   (*(uint8_t *)((char *)thAt<0xb0>(this))) = *(uint8_t *)(__b_p1 + 0xb0);
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xb1) = *(uint8_t *)(__b_p1 + 0xb1);
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xb2) = *(uint8_t *)(__b_p1 + 0xb2);
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xb3) = *(uint8_t *)(__b_p1 + 0xb3);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xb1>(this))) = *(uint8_t *)(__b_p1 + 0xb1);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xb2>(this))) = *(uint8_t *)(__b_p1 + 0xb2);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xb3>(this))) = *(uint8_t *)(__b_p1 + 0xb3);
   (*(uint8_t *)((char *)thAt<0xb4>(this))) = *(uint8_t *)(__b_p1 + 0xb4);
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xb5) = *(uint8_t *)(__b_p1 + 0xb5);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xb5>(this))) = *(uint8_t *)(__b_p1 + 0xb5);
   (*(uint32_t *)((char *)thAt<0xc0>(this))) = *(int *)(__b_p1 + 0xc0);
   (*(uint32_t *)((char *)thAt<0xc4>(this))) = *(int *)(__b_p1 + 0xc4);
   (*(uint8_t *)((char *)thAt<0xc8>(this))) = *(uint8_t *)(__b_p1 + 200);
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xc9) = *(uint8_t *)(__b_p1 + 0xc9);
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xca) = *(uint8_t *)(__b_p1 + 0xca);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xc9>(this))) = *(uint8_t *)(__b_p1 + 0xc9);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xca>(this))) = *(uint8_t *)(__b_p1 + 0xca);
   (*(uint32_t *)((char *)thAt<0xcc>(this))) = *(int *)(__b_p1 + 0xcc);
   iVar7 = *(int *)(__b_p1 + 0xd0);
   (*(uint32_t *)((char *)thAt<0xd0>(this))) = iVar7;
   (*(uint32_t *)((char *)thAt<0xd4>(this))) = *(int *)(__b_p1 + 0xd4);
   (*(uint32_t *)((char *)thAt<0xd8>(this))) = *(int *)(__b_p1 + 0xd8);
-  *(uint16_t *)(reinterpret_cast<uintptr_t>(this) + 0xba) = *(uint16_t *)(__b_p1 + 0xba);
+  *(uint16_t *)(reinterpret_cast<uintptr_t>(thAt<0xba>(this))) = *(uint16_t *)(__b_p1 + 0xba);
   (*(uint32_t *)((char *)thAt<0xdc>(this))) = *(int *)(__b_p1 + 0xdc);
   (*(uint32_t *)((char *)thAt<0xe0>(this))) = *(int *)(__b_p1 + 0xe0);
   (*(uint32_t *)((char *)thAt<0xe4>(this))) = *(int *)(__b_p1 + 0xe4);
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xb6) = *(uint8_t *)(__b_p1 + 0xb6);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xb6>(this))) = *(uint8_t *)(__b_p1 + 0xb6);
   (*(uint32_t *)((char *)thAt<0xe8>(this))) = *(int *)(__b_p1 + 0xe8);
   iVar5 = *(int *)(__b_p1 + 0xec);
   if (*(int *)(__b_p1 + 0xf0) - iVar5 >> 2 != 0) {
@@ -732,7 +732,7 @@ LAB_00f14570:
                                           if ((*(uint32_t *)((char *)thAt<0xec>(this))) != 0) {
                                             ::operator delete((void *)0);
                                           }
-                                          (::new ((void *)(reinterpret_cast<uintptr_t>(this) + 0xc8)) LayoutDim());
+                                          (::new ((void *)(reinterpret_cast<uintptr_t>(thAt<0xc8>(this)))) LayoutDim());
                                           if ((*(uint32_t *)((char *)thAt<0xa0>(this))) != 0) {
                                             ::operator delete((void *)0);
                                           }
@@ -795,18 +795,18 @@ LAB_00f14570:
         piStack_30 = piVar2;
         if (piVar10 != (int *)(*(uint32_t *)((char *)thAt<0xf4>(this)))) goto LAB_00f14570;
 LAB_00f145da:
-        stub_stub_func_0x00f14140(reinterpret_cast<uintptr_t>(this) + 0xec,&piStack_30);
+        stub_stub_func_0x00f14140(reinterpret_cast<uintptr_t>(thAt<0xec>(this)),&piStack_30);
       }
       iVar5 = *(int *)(__b_p1 + 0xec);
       uVar12 = uVar12 + 1;
     } while (uVar12 < (uint)(*(int *)(__b_p1 + 0xf0) - iVar5 >> 2));
   }
   (*(uint16_t *)((char *)thAt<0xbc>(this))) = *(uint16_t *)(__b_p1 + 0xbc);
-  *(uint16_t *)(reinterpret_cast<uintptr_t>(this) + 0xbe) = *(uint16_t *)(__b_p1 + 0xbe);
+  *(uint16_t *)(reinterpret_cast<uintptr_t>(thAt<0xbe>(this))) = *(uint16_t *)(__b_p1 + 0xbe);
   (*(uint32_t *)((char *)thAt<0xf8>(this))) = *(int *)(__b_p1 + 0xf8);
   (*(uint32_t *)((char *)thAt<0xfc>(this))) = *(int *)(__b_p1 + 0xfc);
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xb7) = *(uint8_t *)(__b_p1 + 0xb7);
-  r52_memcpy(reinterpret_cast<uintptr_t>(this) + 0x100,__b_p1 + 0x100,0x10);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xb7>(this))) = *(uint8_t *)(__b_p1 + 0xb7);
+  r52_memcpy(reinterpret_cast<uintptr_t>(thAt<0x100>(this)),__b_p1 + 0x100,0x10);
   (*(uint8_t *)((char *)thAt<0xb8>(this))) = *(uint8_t *)(__b_p1 + 0xb8);
   (*(uint32_t *)((char *)thAt<0x110>(this))) = *(int *)(__b_p1 + 0x110);
   (*(uint32_t *)((char *)thAt<0x114>(this))) = *(int *)(__b_p1 + 0x114);
@@ -814,8 +814,8 @@ LAB_00f145da:
   (*(uint32_t *)((char *)thAt<0x11c>(this))) = *(int *)(__b_p1 + 0x11c);
   (*(uint32_t *)((char *)thAt<0x120>(this))) = *(int *)(__b_p1 + 0x120);
   (*(uint32_t *)((char *)thAt<0x124>(this))) = *(int *)(__b_p1 + 0x124);
-  stub_stub_FixedString_operator_assign(reinterpret_cast<uintptr_t>(this) + 0x128,__b_p1 + 0x128);
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xb9) = *(uint8_t *)(__b_p1 + 0xb9);
+  stub_stub_FixedString_operator_assign(reinterpret_cast<uintptr_t>(thAt<0x128>(this)),__b_p1 + 0x128);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xb9>(this))) = *(uint8_t *)(__b_p1 + 0xb9);
   (*(uint32_t *)((char *)thAt<0x12c>(this))) = *(int *)(__b_p1 + 300);
   (*(uint32_t *)((char *)thAt<0x130>(this))) = *(int *)(__b_p1 + 0x130);
   (*(uint32_t *)((char *)thAt<0x134>(this))) = *(int *)(__b_p1 + 0x134);
@@ -825,7 +825,7 @@ LAB_00f145da:
   (*(uint32_t *)((char *)thAt<0x144>(this))) = *(int *)(__b_p1 + 0x144);
   (*(uint32_t *)((char *)thAt<0x150>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x154>(this))) = 0;
-  stub_stub_FixedString_operator_assign(reinterpret_cast<uintptr_t>(this) + 0x158,__b_p1 + 0x158);
+  stub_stub_FixedString_operator_assign(reinterpret_cast<uintptr_t>(thAt<0x158>(this)),__b_p1 + 0x158);
   if (*(int *)(__b_p1 + 0x15c) == 0) {
     (*(uint32_t *)((char *)thAt<0x15c>(this))) = 0;
   }
@@ -835,8 +835,8 @@ LAB_00f145da:
     (*(uint32_t *)((char *)thAt<0x15c>(this))) = iVar5;
   }
   (*(uint8_t *)((char *)thAt<0x160>(this))) = *(uint8_t *)(__b_p1 + 0x160);
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x161) = *(uint8_t *)(__b_p1 + 0x161);
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x162) = *(uint8_t *)(__b_p1 + 0x162);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x161>(this))) = *(uint8_t *)(__b_p1 + 0x161);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x162>(this))) = *(uint8_t *)(__b_p1 + 0x162);
   return;
 }
 
@@ -2339,7 +2339,7 @@ void Frame::AddCustomView(DRAWLAYER_T v1, CustomView *p2)
     ((ui01_Fn)(*(void **)(uintptr_t)((*(uint32_t *)((char *)p2 + 0x0)) + 0x48)))(p2,(*(uint32_t *)((char *)thAt<0x54>(this))));
     puVar1 = (uint32_t *)(uintptr_t)(*(uint32_t *)((char *)thAt<0xa4>(this)));
     if (puVar1 == (uint32_t *)(uintptr_t)(*(uint32_t *)((char *)thAt<0xa8>(this)))) {
-      stub_stub_func_0x00f12620(reinterpret_cast<uintptr_t>(this) + 0xa0,auStack_18);
+      stub_stub_func_0x00f12620(reinterpret_cast<uintptr_t>(thAt<0xa0>(this)),auStack_18);
     }
     else {
       iVar2 = 0;
@@ -2369,7 +2369,7 @@ void Frame::AddFontString(DRAWLAYER_T v1, FontString *p2)
     ((ui01_Fn)(*(void **)(uintptr_t)((*(uint32_t *)((char *)p2 + 0x0)) + 0x48)))(p2,(*(uint32_t *)((char *)thAt<0x54>(this))));
     puVar1 = (uint32_t *)(uintptr_t)(*(uint32_t *)((char *)thAt<0xa4>(this)));
     if (puVar1 == (uint32_t *)(uintptr_t)(*(uint32_t *)((char *)thAt<0xa8>(this)))) {
-      stub_stub_func_0x00f12620(reinterpret_cast<uintptr_t>(this) + 0xa0,auStack_18);
+      stub_stub_func_0x00f12620(reinterpret_cast<uintptr_t>(thAt<0xa0>(this)),auStack_18);
     }
     else {
       iVar2 = 0;
@@ -2417,7 +2417,7 @@ void Frame::AddLineFrame(DRAWLAYER_T v1, DrawLineFrame *p2)
     ((ui01_Fn)(*(void **)(uintptr_t)((*(uint32_t *)((char *)p2 + 0x0)) + 0x48)))(p2,(*(uint32_t *)((char *)thAt<0x54>(this))));
     puVar1 = (uint32_t *)(uintptr_t)(*(uint32_t *)((char *)thAt<0xa4>(this)));
     if (puVar1 == (uint32_t *)(uintptr_t)(*(uint32_t *)((char *)thAt<0xa8>(this)))) {
-      stub_stub_func_0x00f12620(reinterpret_cast<uintptr_t>(this) + 0xa0,auStack_18);
+      stub_stub_func_0x00f12620(reinterpret_cast<uintptr_t>(thAt<0xa0>(this)),auStack_18);
     }
     else {
       iVar2 = 0;
@@ -2447,7 +2447,7 @@ void Frame::AddLineShape(DRAWLAYER_T v1, LineShape *p2)
     ((ui01_Fn)(*(void **)(uintptr_t)((*(uint32_t *)((char *)p2 + 0x0)) + 0x48)))(p2,(*(uint32_t *)((char *)thAt<0x54>(this))));
     puVar1 = (uint32_t *)(uintptr_t)(*(uint32_t *)((char *)thAt<0xa4>(this)));
     if (puVar1 == (uint32_t *)(uintptr_t)(*(uint32_t *)((char *)thAt<0xa8>(this)))) {
-      stub_stub_func_0x00f12620(reinterpret_cast<uintptr_t>(this) + 0xa0,auStack_18);
+      stub_stub_func_0x00f12620(reinterpret_cast<uintptr_t>(thAt<0xa0>(this)),auStack_18);
     }
     else {
       iVar2 = 0;
@@ -2477,7 +2477,7 @@ void Frame::AddModelView(DRAWLAYER_T v1, ModelView *p2)
     ((ui01_Fn)(*(void **)(uintptr_t)((*(uint32_t *)((char *)p2 + 0x0)) + 0x48)))(p2,(*(uint32_t *)((char *)thAt<0x54>(this))));
     puVar1 = (uint32_t *)(uintptr_t)(*(uint32_t *)((char *)thAt<0xa4>(this)));
     if (puVar1 == (uint32_t *)(uintptr_t)(*(uint32_t *)((char *)thAt<0xa8>(this)))) {
-      stub_stub_func_0x00f12620(reinterpret_cast<uintptr_t>(this) + 0xa0,auStack_18);
+      stub_stub_func_0x00f12620(reinterpret_cast<uintptr_t>(thAt<0xa0>(this)),auStack_18);
     }
     else {
       iVar2 = 0;
@@ -2507,7 +2507,7 @@ void Frame::AddTexture(DRAWLAYER_T v1, Texture *p2)
     ((ui01_Fn)(*(void **)(uintptr_t)((*(uint32_t *)((char *)p2 + 0x0)) + 0x48)))(p2,(*(uint32_t *)((char *)thAt<0x54>(this))));
     puVar1 = (uint32_t *)(uintptr_t)(*(uint32_t *)((char *)thAt<0xa4>(this)));
     if (puVar1 == (uint32_t *)(uintptr_t)(*(uint32_t *)((char *)thAt<0xa8>(this)))) {
-      stub_stub_func_0x00f12620(reinterpret_cast<uintptr_t>(this) + 0xa0,auStack_18);
+      stub_stub_func_0x00f12620(reinterpret_cast<uintptr_t>(thAt<0xa0>(this)),auStack_18);
     }
     else {
       iVar2 = 0;

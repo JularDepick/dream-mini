@@ -33,7 +33,7 @@ int AILeapAtTarget::continueRun()
 // ---- start @ 0x006b1db4 ----
 void AILeapAtTarget::start()
 {
-  reinterpret_cast<ClientActor *>((uintptr_t)(*thAt<0x8, uint32_t>(this)))->leapTarget(((uintptr_t)this + 0x10), *thAt<0xC, uint32_t>(this));
+  reinterpret_cast<ClientActor *>((uintptr_t)(*thAt<0x8, uint32_t>(this)))->leapTarget(((uintptr_t)thAt<0x10>(this)), *thAt<0xC, uint32_t>(this));
 }
 
 // ---- canInterruptInteract @ 006b1d00

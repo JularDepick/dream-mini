@@ -41,7 +41,7 @@ uint ActorAttrib::attackedFrom(OneAttackData&, ClientActor*)
 // ---- onDie @ 0x00cc0538 ----
 void ActorAttrib::onDie()
 {
-  *thAt<0x8, uint32_t>(this) = (-1.0f);
+  *thAt<0x8, uint32_t>(this) = 0xbf800000u;
   *thAt<0x18, uint32_t>(this) = 0x0;
   *thAt<0x1C, uint32_t>(this) = 0x0;
   return;

@@ -64,9 +64,26 @@ int ClientBuddyMgr::getBuddyDetail(int a1)
   return (int)(*(uint32_t *)(const void *)this + (uint32_t)a1 * 0x28);
 }
 
-int * ClientBuddyMgr::getBuddyDetailByUin(int)
+// ---- getBuddyDetailByUin ----
+int * ClientBuddyMgr::getBuddyDetailByUin(int arg1)
 {
-  return 0;
+  /* 原库元素区基址在首字, 元素 0x28 字节, 首字为 uin; 计数由 getBuddyNum 提供, 未命中返回空. */
+  int offset = 0;
+  int index = 0;
+  for (;;)
+  {
+    if (getBuddyNum() <= index)
+    {
+      return 0;
+    }
+    int *const entry = reinterpret_cast<int *>(static_cast<uintptr_t>(*(uint32_t const *)(const void *)this) + static_cast<uintptr_t>(offset));
+    offset += 0x28;
+    if (*entry == arg1)
+    {
+      return entry;
+    }
+    index += 1;
+  }
 }
 
 int ClientBuddyMgr::getBuddyDetailByYvID(int)

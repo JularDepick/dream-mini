@@ -77,10 +77,10 @@ LayoutBox::LayoutBox()
   ((void)0);
   (*(uint32_t *)((char *)thAt<0xe8>(this))) = 0x10;
   (*(uint32_t *)((char *)thAt<0xe0>(this))) = 0x80;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x2a) = 1;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x2a>(this))) = 1;
   (*(uint32_t *)((char *)thAt<0x164>(this))) = 0;
   (*(uint8_t *)((char *)thAt<0x168>(this))) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x169) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x169>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x16c>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x170>(this))) = 0;
   (*(uint8_t *)((char *)thAt<0x174>(this))) = 1;
@@ -99,7 +99,7 @@ LayoutBox::LayoutBox(LayoutBox const& p1)
   stub_stub_Frame_Frame_2();
   (*(uint32_t *)((char *)thAt<0x164>(this))) = *(int *)(__b_p1 + 0x164);
   (*(uint8_t *)((char *)thAt<0x168>(this))) = *(uint8_t *)(__b_p1 + 0x168);
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x169) = *(uint8_t *)(__b_p1 + 0x169);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x169>(this))) = *(uint8_t *)(__b_p1 + 0x169);
   (*(uint32_t *)((char *)thAt<0x16c>(this))) = *(int *)(__b_p1 + 0x16c);
   (*(uint32_t *)((char *)thAt<0x170>(this))) = *(int *)(__b_p1 + 0x170);
   return;

@@ -48,9 +48,9 @@ void LineShape::CopyMembers(LineShape* a1)
 {
   if (a1) {
     *(uint32_t *)((uintptr_t)(a1) + 0xB4) = *thAt<0xB4, uint32_t>(this);
-    *(uint32_t *)((uintptr_t)((a1 + 0xB4)) + 0x4) = *(uint32_t *)((uintptr_t)(((uintptr_t)this + 0xB4)) + 0x4);
+    *(uint32_t *)((uintptr_t)((a1 + 0xB4)) + 0x4) = *(uint32_t *)((uintptr_t)(((uintptr_t)thAt<0xb4>(this))) + 0x4);
     *(uint32_t *)((uintptr_t)(a1) + 0xBC) = *thAt<0xBC, uint32_t>(this);
-    *(uint32_t *)((uintptr_t)((a1 + 0xBC)) + 0x4) = *(uint32_t *)((uintptr_t)(((uintptr_t)this + 0xBC)) + 0x4);
+    *(uint32_t *)((uintptr_t)((a1 + 0xBC)) + 0x4) = *(uint32_t *)((uintptr_t)(((uintptr_t)thAt<0xbc>(this))) + 0x4);
     *(uint32_t *)((uintptr_t)(a1) + 0xA0) = *thAt<0xA0, uint32_t>(this);
     *(uint32_t *)((uintptr_t)(a1) + 0xA4) = *thAt<0xA4, uint32_t>(this);
     *(uint8_t *)((uintptr_t)(a1) + 0xA8) = *thAt<0xA8, uint8_t>(this);

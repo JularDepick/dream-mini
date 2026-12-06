@@ -95,8 +95,8 @@ bool LivingLocoMotion::canDoJump()
 void LivingLocoMotion::clearTarget()
 {
   uint32_t uVar1 = 0;
-  uVar1 = (-1.0f);
-  *thAt<0x118, uint32_t>(this) = (-1.0f);
+  uVar1 = 0xbf800000u;
+  *thAt<0x118, uint32_t>(this) = 0xbf800000u;
   *thAt<0x1C, uint32_t>(this) = uVar1;
   *thAt<0x20, uint32_t>(this) = uVar1;
   return;

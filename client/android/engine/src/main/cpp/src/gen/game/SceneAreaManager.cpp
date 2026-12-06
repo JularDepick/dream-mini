@@ -22,8 +22,8 @@ SceneAreaManager::SceneAreaManager(World* param_2)
   *thAt<0x28, uint32_t>(this) = 0x0;
   *thAt<0x14, uint32_t>(this) = ((int32_t)((uintptr_t)this + 0x3));
   *thAt<0x18, uint32_t>(this) = ((int32_t)((uintptr_t)this + 0x3));
-  *thAt<0x2C, uint32_t>(this) = ((int32_t)((uintptr_t)this + 0xB));
-  *thAt<0x30, uint32_t>(this) = ((int32_t)((uintptr_t)this + 0xB));
+  *thAt<0x2C, uint32_t>(this) = ((int32_t)((uintptr_t)thAt<0xb>(this)));
+  *thAt<0x30, uint32_t>(this) = ((int32_t)((uintptr_t)thAt<0xb>(this)));
   return;
 }
 

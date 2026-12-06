@@ -130,7 +130,7 @@ HonorFrameContainer::HonorFrameContainer()
   (*(uint32_t *)((char *)thAt<0x2c>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x30>(this))) = 0;
   (*(uint8_t *)((char *)thAt<0x40>(this))) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x41) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x41>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x1c>(this))) = -1;
   iVar1 = iRam00dd8784;
   (*(uint32_t *)((char *)thAt<0x44>(this))) = 0;
@@ -139,7 +139,7 @@ HonorFrameContainer::HonorFrameContainer()
   (*(uint32_t *)((char *)thAt<0x4c>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x18>(this))) = 0;
   (*(uint16_t *)((char *)thAt<0x50>(this))) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x52) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x52>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x54>(this))) = 0;
   return;
 }
@@ -163,7 +163,7 @@ HonorFrameContainer::HonorFrameContainer(int n1, int n2, WCoord const& p3)
   (*(uint32_t *)((char *)thAt<0x2c>(this))) = ui01_fldd((uintptr_t)__b_p3, (1) * 4);
   (*(uint32_t *)((char *)thAt<0x30>(this))) = ui01_fldd((uintptr_t)__b_p3, (2) * 4);
   (*(uint32_t *)((char *)thAt<0x10>(this))) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x41) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x41>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x1c>(this))) = -1;
   iVar1 = iRam00dd87e0;
   (*(uint32_t *)((char *)thAt<0x44>(this))) = 0;
@@ -172,7 +172,7 @@ HonorFrameContainer::HonorFrameContainer(int n1, int n2, WCoord const& p3)
   (*(uint32_t *)((char *)thAt<0x4c>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x18>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x14>(this))) = n1;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x52) = n2;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x52>(this))) = n2;
   (*(uint32_t *)((char *)thAt<0x54>(this))) = 0;
   return;
 }

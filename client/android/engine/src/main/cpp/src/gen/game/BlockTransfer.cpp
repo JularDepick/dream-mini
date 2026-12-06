@@ -101,13 +101,13 @@ uint BlockTransfer::getFaceMtl(BiomeDef const*, DirectionType, int p3, BlockVect
 {
   uint32_t uVar1;
   if (p3 == 0) {
-    uVar1 = *(uint32_t *)((uintptr_t)this + 0xe8);
+    uVar1 = *(uint32_t *)((uintptr_t)thAt<0xe8>(this));
   }
   else if (p3 == 1) {
-    uVar1 = *(uint32_t *)((uintptr_t)this + 0xe4);
+    uVar1 = *(uint32_t *)((uintptr_t)thAt<0xe4>(this));
   }
   else {
-    uVar1 = *(uint32_t *)((uintptr_t)this + 0xe0);
+    uVar1 = *(uint32_t *)((uintptr_t)thAt<0xe0>(this));
   }
   return (uint)uVar1;
 }

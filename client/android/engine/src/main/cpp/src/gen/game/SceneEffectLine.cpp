@@ -56,12 +56,12 @@ void SceneEffectLine::Draw(World* param_2)
   int32_t iVar3 = 0;
   if (((*thAt<0x30, int32_t>(this) != *thAt<0x34, int32_t>(this)) && ((iVar1 = *thAtU<0x10, int32_t>(*thAtU<0x5C0, int32_t>(p1))), (iVar1 != 0x0))))
   {
-    iVar3 = ((uintptr_t)this + 0x60);
-    iVar2 = ((uintptr_t)this + 0x24);
-    reinterpret_cast<CurveFaceRender *>((uintptr_t)((uintptr_t)iVar1))->addRect(*thAt<0x20, uint32_t>(this), *reinterpret_cast<WCoord const *>((uintptr_t)iVar2), *( _cg_tmpl_std_vector_BlockGeomVert_std_allocator_BlockGeomVert *)(uintptr_t)((uintptr_t)this + 0x30), *( _cg_tmpl_std_vector_unsigned_short_std_allocator_unsigned_short *)(uintptr_t)&iVar3);
-    reinterpret_cast<CurveFaceRender *>((uintptr_t)((uintptr_t)iVar1))->addRect(*thAt<0x20, uint32_t>(this), *reinterpret_cast<WCoord const *>((uintptr_t)iVar2), *( _cg_tmpl_std_vector_BlockGeomVert_std_allocator_BlockGeomVert *)(uintptr_t)((uintptr_t)this + 0x3C), *( _cg_tmpl_std_vector_unsigned_short_std_allocator_unsigned_short *)(uintptr_t)&iVar3);
-    reinterpret_cast<CurveFaceRender *>((uintptr_t)((uintptr_t)iVar1))->addRect(*thAt<0x20, uint32_t>(this), *reinterpret_cast<WCoord const *>((uintptr_t)iVar2), *( _cg_tmpl_std_vector_BlockGeomVert_std_allocator_BlockGeomVert *)(uintptr_t)((uintptr_t)this + 0x48), *( _cg_tmpl_std_vector_unsigned_short_std_allocator_unsigned_short *)(uintptr_t)&iVar3);
-    reinterpret_cast<CurveFaceRender *>((uintptr_t)((uintptr_t)iVar1))->addRect(*thAt<0x20, uint32_t>(this), *reinterpret_cast<WCoord const *>((uintptr_t)iVar2), *( _cg_tmpl_std_vector_BlockGeomVert_std_allocator_BlockGeomVert *)(uintptr_t)((uintptr_t)this + 0x54), *( _cg_tmpl_std_vector_unsigned_short_std_allocator_unsigned_short *)(uintptr_t)&iVar3);
+    iVar3 = ((uintptr_t)thAt<0x60>(this));
+    iVar2 = ((uintptr_t)thAt<0x24>(this));
+    reinterpret_cast<CurveFaceRender *>((uintptr_t)((uintptr_t)iVar1))->addRect(*thAt<0x20, uint32_t>(this), *reinterpret_cast<WCoord const *>((uintptr_t)iVar2), *( _cg_tmpl_std_vector_BlockGeomVert_std_allocator_BlockGeomVert *)(uintptr_t)((uintptr_t)thAt<0x30>(this)), *( _cg_tmpl_std_vector_unsigned_short_std_allocator_unsigned_short *)(uintptr_t)&iVar3);
+    reinterpret_cast<CurveFaceRender *>((uintptr_t)((uintptr_t)iVar1))->addRect(*thAt<0x20, uint32_t>(this), *reinterpret_cast<WCoord const *>((uintptr_t)iVar2), *( _cg_tmpl_std_vector_BlockGeomVert_std_allocator_BlockGeomVert *)(uintptr_t)((uintptr_t)thAt<0x3c>(this)), *( _cg_tmpl_std_vector_unsigned_short_std_allocator_unsigned_short *)(uintptr_t)&iVar3);
+    reinterpret_cast<CurveFaceRender *>((uintptr_t)((uintptr_t)iVar1))->addRect(*thAt<0x20, uint32_t>(this), *reinterpret_cast<WCoord const *>((uintptr_t)iVar2), *( _cg_tmpl_std_vector_BlockGeomVert_std_allocator_BlockGeomVert *)(uintptr_t)((uintptr_t)thAt<0x48>(this)), *( _cg_tmpl_std_vector_unsigned_short_std_allocator_unsigned_short *)(uintptr_t)&iVar3);
+    reinterpret_cast<CurveFaceRender *>((uintptr_t)((uintptr_t)iVar1))->addRect(*thAt<0x20, uint32_t>(this), *reinterpret_cast<WCoord const *>((uintptr_t)iVar2), *( _cg_tmpl_std_vector_BlockGeomVert_std_allocator_BlockGeomVert *)(uintptr_t)((uintptr_t)thAt<0x54>(this)), *( _cg_tmpl_std_vector_unsigned_short_std_allocator_unsigned_short *)(uintptr_t)&iVar3);
   }
   return;
 }

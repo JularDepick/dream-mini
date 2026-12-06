@@ -190,11 +190,11 @@ void ActorBall::init()
 bool ActorBall::isPhysics()
 {
   bool uVar1;
-  if (*(uint32_t *)((uintptr_t)this + 0xa8) == 0) {
+  if (*(uint32_t *)((uintptr_t)thAt<0xa8>(this)) == 0) {
     uVar1 = false;
   }
   else {
-    void *const obj = (void *)(uintptr_t)*(uint32_t *)((uintptr_t)this + 0xa8);
+    void *const obj = (void *)(uintptr_t)*(uint32_t *)((uintptr_t)thAt<0xa8>(this));
     void *const p = __dsh_dynamic_cast(obj,
                                    (void const *)(uintptr_t)*(uint32_t *)(iRam00eeb034 + 0xccb9cc),
                                    (void const *)(uintptr_t)*(uint32_t *)(iRam00eed5aa + 0xccb9ce),

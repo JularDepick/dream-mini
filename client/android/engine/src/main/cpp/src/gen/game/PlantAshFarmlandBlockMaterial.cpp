@@ -2,6 +2,7 @@
 // class: PlantAshFarmlandBlockMaterial
 #include "gen/game/PlantAshFarmlandBlockMaterial.h"
 #include "gen/game/RenderBlockMaterial.h"
+#include "gen/th_abi.h"
 
 // ---- PlantAshFarmlandBlockMaterial @ 006d2920 ----
 PlantAshFarmlandBlockMaterial::PlantAshFarmlandBlockMaterial()
@@ -59,10 +60,10 @@ uint PlantAshFarmlandBlockMaterial::getFaceMtl(BiomeDef const*, DirectionType p2
 {
   uint32_t uVar1;
   if ((uint32_t)p2 == 5) {
-    uVar1 = *(uint32_t *)((uintptr_t)this + 0xa8);
+    uVar1 = *(uint32_t *)((uintptr_t)thAt<0xa8>(this));
   }
   else {
-    uVar1 = *(uint32_t *)((uintptr_t)this + 0xac);
+    uVar1 = *(uint32_t *)((uintptr_t)thAt<0xac>(this));
   }
   return (uint)uVar1;
 }

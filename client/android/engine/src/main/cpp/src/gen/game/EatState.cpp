@@ -13,8 +13,8 @@ EatState::EatState(PlayerControl* param_2)
 {
   uintptr_t p1 = (uintptr_t)param_2;
   int32_t iVar1 = 0;
-  *thAt<0x20, uint32_t>(this) = ((int32_t)((uintptr_t)this + 0x6));
-  *thAt<0x24, uint32_t>(this) = ((int32_t)((uintptr_t)this + 0x6));
+  *thAt<0x20, uint32_t>(this) = ((int32_t)((uintptr_t)thAt<0x6>(this)));
+  *thAt<0x24, uint32_t>(this) = ((int32_t)((uintptr_t)thAt<0x6>(this)));
   *thAt<0xC, uint32_t>(this) = 0x0;
   *thAt<0x10, uint32_t>(this) = 0x0;
   *thAt<0x18, uint32_t>(this) = 0x0;

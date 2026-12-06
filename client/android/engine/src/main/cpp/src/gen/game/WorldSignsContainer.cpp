@@ -111,7 +111,7 @@ unsigned char _lcl[0x440];
     *(uint32_t *)(_lcl + 0x3F4) = 0;
     *(uint32_t *)(_lcl + 0x3F8) = 0;
     *(uint32_t *)(_lcl + 0x3FC) = (0xFE << 0x16);
-    *(uint32_t *)(_lcl + 0x3D8) = ((uintptr_t)this + 0x28);
+    *(uint32_t *)(_lcl + 0x3D8) = ((uintptr_t)thAt<0x28>(this));
     ((BlockSigns *)(uintptr_t)(((_lcl + 0x400) + 0xC)))->computeTextXform(*(Ogre::WorldPos *)(uintptr_t)(((_lcl + 0x400) + 0x18)), *(Ogre::Quaternion *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x20)), (World*)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x24)), (VehicleWorld*)(uintptr_t)((uintptr_t)this), *(WCoord const *)(uintptr_t)(((_lcl + 0x400) + 0x18)));
     *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x50)) + 0x14) = *(uint32_t *)(_lcl + 0x3F0);
     *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x50)) + 0x18) = *(uint32_t *)((uintptr_t)(((_lcl + 0x400) + 0x18)) + 0x4);

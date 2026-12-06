@@ -256,7 +256,7 @@ SlidingFrame::SlidingFrame()
   iVar1 = iVar1 + 0xc;
   (*(uint32_t *)((char *)thAt<0x1dc>(this))) = iVar1;
   (*(uint32_t *)((char *)thAt<0x1e0>(this))) = iVar1;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x179) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x179>(this))) = 0;
   (*(uint8_t *)((char *)thAt<0x178>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x17c>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x180>(this))) = 0;
@@ -276,8 +276,8 @@ SlidingFrame::SlidingFrame()
   (*(uint32_t *)((char *)thAt<0x1b8>(this))) = 0;
   iVar1 = iRam00f3aaa4;
   (*(uint8_t *)((char *)thAt<0x1b4>(this))) = 0;
-  stub_stub_func_0x0187157c(reinterpret_cast<uintptr_t>(this) + 0x1dc,iVar1 + 0xf3a9f8,0);
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x17a) = 1;
+  stub_stub_func_0x0187157c(reinterpret_cast<uintptr_t>(thAt<0x1dc>(this)),iVar1 + 0xf3a9f8,0);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x17a>(this))) = 1;
   (*(uint32_t *)((char *)thAt<0x164>(this))) = -1;
   (*(uint32_t *)((char *)thAt<0x16c>(this))) = -1;
   (*(uint32_t *)((char *)thAt<0x1bc>(this))) = 0;
@@ -285,14 +285,14 @@ SlidingFrame::SlidingFrame()
   (*(uint32_t *)((char *)thAt<0x1c4>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x1c8>(this))) = 0;
   (*(uint8_t *)((char *)thAt<0x1cc>(this))) = 1;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x17b) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x17b>(this))) = 0;
   (*(uint8_t *)((char *)thAt<0x1d4>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x1d8>(this))) = 0;
   (*(uint8_t *)((char *)thAt<0x1e4>(this))) = 0;
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x169) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x169>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0xe8>(this))) = 0xf;
   reinterpret_cast<Frame *>(this)->SetClipState(1);
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x1e5) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x1e5>(this))) = 0;
   return;
 }
 
@@ -313,9 +313,9 @@ SlidingFrame::SlidingFrame(SlidingFrame const& p1)
   (*(uint32_t *)((char *)thAt<0x170>(this))) = *(int *)(__b_p1 + 0x170);
   (*(uint32_t *)((char *)thAt<0x174>(this))) = *(int *)(__b_p1 + 0x174);
   (*(uint8_t *)((char *)thAt<0x178>(this))) = *(uint8_t *)(__b_p1 + 0x178);
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x179) = *(uint8_t *)(__b_p1 + 0x179);
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x17a) = *(uint8_t *)(__b_p1 + 0x17a);
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x17b) = *(uint8_t *)(__b_p1 + 0x17b);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x179>(this))) = *(uint8_t *)(__b_p1 + 0x179);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x17a>(this))) = *(uint8_t *)(__b_p1 + 0x17a);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x17b>(this))) = *(uint8_t *)(__b_p1 + 0x17b);
   (*(uint32_t *)((char *)thAt<0x17c>(this))) = *(int *)(__b_p1 + 0x17c);
   (*(uint32_t *)((char *)thAt<0x180>(this))) = *(int *)(__b_p1 + 0x180);
   (*(uint32_t *)((char *)thAt<0x184>(this))) = *(int *)(__b_p1 + 0x184);
@@ -354,11 +354,11 @@ SlidingFrame::SlidingFrame(SlidingFrame const& p1)
   (*(uint32_t *)((char *)thAt<0x1c8>(this))) = *(int *)(__b_p1 + 0x1c8);
   (*(uint8_t *)((char *)thAt<0x1cc>(this))) = *(uint8_t *)(__b_p1 + 0x1cc);
   (*(uint32_t *)((char *)thAt<0x1d0>(this))) = *(int *)(__b_p1 + 0x1d0);
-  stub_stub_func_0x01871e84(reinterpret_cast<uintptr_t>(this) + 0x1dc,__b_p1 + 0x1dc);
-  stub_stub_func_0x01871e84(reinterpret_cast<uintptr_t>(this) + 0x1e0,__b_p1 + 0x1e0);
+  stub_stub_func_0x01871e84(reinterpret_cast<uintptr_t>(thAt<0x1dc>(this)),__b_p1 + 0x1dc);
+  stub_stub_func_0x01871e84(reinterpret_cast<uintptr_t>(thAt<0x1e0>(this)),__b_p1 + 0x1e0);
   (*(uint8_t *)((char *)thAt<0x1d4>(this))) = *(uint8_t *)(__b_p1 + 0x1d4);
   (*(uint32_t *)((char *)thAt<0x1d8>(this))) = *(int *)(__b_p1 + 0x1d8);
-  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x1e5) = *(uint8_t *)(__b_p1 + 0x1e5);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x1e5>(this))) = *(uint8_t *)(__b_p1 + 0x1e5);
   return;
 }
 

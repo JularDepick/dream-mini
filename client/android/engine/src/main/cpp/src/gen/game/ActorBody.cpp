@@ -751,9 +751,9 @@ void ActorBody::setLookAt(float a1, float a2, float a3, float a4)
 {
   unsigned char _lcl[0x450];
   *(uint8_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0x44 + 0xFF))) = 1;
-  *thAt<0x20, uint32_t>(this) = a2;
-  *thAt<0x1C, uint32_t>(this) = a1;
-  *thAt<0x24, uint32_t>(this) = a3;
+  *thAt<0x20, float>(this) = a2;
+  *thAt<0x1C, float>(this) = a1;
+  *thAt<0x24, float>(this) = a3;
   *thAt<0x28, uint32_t>(this) = *(uint32_t *)(_lcl + 0x40C);
   return;
 }
@@ -803,11 +803,11 @@ void ActorBody::setPosition(Ogre::WorldPos const& a1)
 // ---- setRealScale @ 0x00cd5d04
 void ActorBody::setRealScale(float a1)
 {
-  *(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0xDA << 1))) = a1;
+  *(float *)((uintptr_t)thAt<0x1b4>(this)) = a1;
   if (*thAt<0x60, uint32_t>(this)) {
-    *(uint32_t *)((uintptr_t)(*thAt<0x60, uint32_t>(this)) + 0x24) = a1;
-    *(uint32_t *)((uintptr_t)(*thAt<0x60, uint32_t>(this)) + 0x28) = a1;
-    *(uint32_t *)((uintptr_t)(*thAt<0x60, uint32_t>(this)) + 0x2C) = a1;
+    *(float *)((uintptr_t)(*thAt<0x60, uint32_t>(this)) + 0x24) = a1;
+    *(float *)((uintptr_t)(*thAt<0x60, uint32_t>(this)) + 0x28) = a1;
+    *(float *)((uintptr_t)(*thAt<0x60, uint32_t>(this)) + 0x2C) = a1;
     uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x60, uint32_t>(this))) + 0x44))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x60, uint32_t>(this))));
   }
   return;

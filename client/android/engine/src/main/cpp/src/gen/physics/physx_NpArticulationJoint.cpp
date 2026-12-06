@@ -114,8 +114,44 @@ void physx::NpArticulationJoint::getTargetVelocity()
 {
 }
 
-void physx::NpArticulationJoint::setDriveType(physx::PxArticulationJointDriveType::Enum)
+void physx::NpArticulationJoint::setDriveType(physx::PxArticulationJointDriveType::Enum value)
 {
+  const unsigned int state = (mFlags >> 30) & 3u;
+  physx::Scb::Scene* scene = 0;
+  if (state != 3u)
+  {
+    if (state == 2u)
+    {
+      scene = static_cast<physx::Scb::Scene*>(
+          physx_rt::ptrSlotGet(*thAt<0x08, unsigned int>(this)));
+      if (*thAt<0x12b1, const unsigned char>(scene) == 0)
+      {
+        *thAt<0x162, unsigned char>(this) = static_cast<unsigned char>(value);
+        return;
+      }
+    }
+    else
+    {
+      *thAt<0x162, unsigned char>(this) = static_cast<unsigned char>(value);
+      return;
+    }
+  }
+  else
+  {
+    scene = static_cast<physx::Scb::Scene*>(
+        physx_rt::ptrSlotGet(*thAt<0x08, unsigned int>(this)));
+  }
+  unsigned char* stream = static_cast<unsigned char*>(
+      physx_rt::ptrSlotGet(*thAt<0x10, unsigned int>(this)));
+  if (stream == 0)
+  {
+    stream = reinterpret_cast<unsigned char*>(scene->getStream(
+        static_cast<physx::ScbType::Enum>((mFlags & 0x0f000000u) >> 24)));
+    physx_rt::ptrSlotSet(*thAt<0x10, unsigned int>(this), stream);
+  }
+  *reinterpret_cast<unsigned int*>(stream + 0x84) = static_cast<unsigned int>(value);
+  scene->scheduleForUpdate(*thAt<0x08, physx::Scb::Base>(this));
+  mFlags |= 0x10000u;
 }
 
 
@@ -141,13 +177,13 @@ void physx::NpArticulationJoint::setStiffness(float value)
           physx_rt::ptrSlotGet(*thAt<0x08, unsigned int>(this)));
       if (*thAt<0x12b1, const unsigned char>(scene) == 0)
       {
-        *thAt<0x144, unsigned int>(this) = value;
+        *thAt<0x144, float>(this) = value;
         return;
       }
     }
     else
     {
-      *thAt<0x144, unsigned int>(this) = value;
+      *thAt<0x144, float>(this) = value;
       return;
     }
   }
@@ -191,13 +227,13 @@ void physx::NpArticulationJoint::setDamping(float value)
           physx_rt::ptrSlotGet(*thAt<0x08, unsigned int>(this)));
       if (*thAt<0x12b1, const unsigned char>(scene) == 0)
       {
-        *thAt<0x148, unsigned int>(this) = value;
+        *thAt<0x148, float>(this) = value;
         return;
       }
     }
     else
     {
-      *thAt<0x148, unsigned int>(this) = value;
+      *thAt<0x148, float>(this) = value;
       return;
     }
   }
@@ -241,13 +277,13 @@ void physx::NpArticulationJoint::setInternalCompliance(float value)
           physx_rt::ptrSlotGet(*thAt<0x08, unsigned int>(this)));
       if (*thAt<0x12b1, const unsigned char>(scene) == 0)
       {
-        *thAt<0x14c, unsigned int>(this) = value;
+        *thAt<0x14c, float>(this) = value;
         return;
       }
     }
     else
     {
-      *thAt<0x14c, unsigned int>(this) = value;
+      *thAt<0x14c, float>(this) = value;
       return;
     }
   }
@@ -291,13 +327,13 @@ void physx::NpArticulationJoint::setExternalCompliance(float value)
           physx_rt::ptrSlotGet(*thAt<0x08, unsigned int>(this)));
       if (*thAt<0x12b1, const unsigned char>(scene) == 0)
       {
-        *thAt<0x150, unsigned int>(this) = value;
+        *thAt<0x150, float>(this) = value;
         return;
       }
     }
     else
     {
-      *thAt<0x150, unsigned int>(this) = value;
+      *thAt<0x150, float>(this) = value;
       return;
     }
   }
@@ -347,8 +383,44 @@ void physx::NpArticulationJoint::getSwingLimit(float& low, float& high) const
   high = *reinterpret_cast<const float*>(core + 0x90);
 }
 
-void physx::NpArticulationJoint::setTangentialStiffness(float)
+void physx::NpArticulationJoint::setTangentialStiffness(float value)
 {
+  const unsigned int state = (mFlags >> 30) & 3u;
+  physx::Scb::Scene* scene = 0;
+  if (state != 3u)
+  {
+    if (state == 2u)
+    {
+      scene = static_cast<physx::Scb::Scene*>(
+          physx_rt::ptrSlotGet(*thAt<0x08, unsigned int>(this)));
+      if (*thAt<0x12b1, const unsigned char>(scene) == 0)
+      {
+        *thAt<0x158, unsigned int>(this) = reinterpret_cast<const unsigned int&>(value);
+        return;
+      }
+    }
+    else
+    {
+      *thAt<0x158, unsigned int>(this) = reinterpret_cast<const unsigned int&>(value);
+      return;
+    }
+  }
+  else
+  {
+    scene = static_cast<physx::Scb::Scene*>(
+        physx_rt::ptrSlotGet(*thAt<0x08, unsigned int>(this)));
+  }
+  unsigned char* stream = static_cast<unsigned char*>(
+      physx_rt::ptrSlotGet(*thAt<0x10, unsigned int>(this)));
+  if (stream == 0)
+  {
+    stream = reinterpret_cast<unsigned char*>(scene->getStream(
+        static_cast<physx::ScbType::Enum>((mFlags & 0x0f000000u) >> 24)));
+    physx_rt::ptrSlotSet(*thAt<0x10, unsigned int>(this), stream);
+  }
+  *reinterpret_cast<unsigned int*>(stream + 0x74) = reinterpret_cast<const unsigned int&>(value);
+  scene->scheduleForUpdate(*thAt<0x08, physx::Scb::Base>(this));
+  mFlags |= 0x1000u;
 }
 
 // ---- getTangentialStiffness @ 0x012c595c ----
@@ -389,8 +461,44 @@ undefined4 physx::NpArticulationJoint::getSwingLimitContactDistance() const
   return *reinterpret_cast<const unsigned int*>(jointCore(mCore) + 0x6c);
 }
 
-void physx::NpArticulationJoint::setSwingLimitEnabled(bool)
+void physx::NpArticulationJoint::setSwingLimitEnabled(bool value)
 {
+  const unsigned int state = (mFlags >> 30) & 3u;
+  physx::Scb::Scene* scene = 0;
+  if (state != 3u)
+  {
+    if (state == 2u)
+    {
+      scene = static_cast<physx::Scb::Scene*>(
+          physx_rt::ptrSlotGet(*thAt<0x08, unsigned int>(this)));
+      if (*thAt<0x12b1, const unsigned char>(scene) == 0)
+      {
+        *thAt<0x160, unsigned char>(this) = static_cast<unsigned char>(value);
+        return;
+      }
+    }
+    else
+    {
+      *thAt<0x160, unsigned char>(this) = static_cast<unsigned char>(value);
+      return;
+    }
+  }
+  else
+  {
+    scene = static_cast<physx::Scb::Scene*>(
+        physx_rt::ptrSlotGet(*thAt<0x08, unsigned int>(this)));
+  }
+  unsigned char* stream = static_cast<unsigned char*>(
+      physx_rt::ptrSlotGet(*thAt<0x10, unsigned int>(this)));
+  if (stream == 0)
+  {
+    stream = reinterpret_cast<unsigned char*>(scene->getStream(
+        static_cast<physx::ScbType::Enum>((mFlags & 0x0f000000u) >> 24)));
+    physx_rt::ptrSlotSet(*thAt<0x10, unsigned int>(this), stream);
+  }
+  *reinterpret_cast<unsigned char*>(stream + 0x70) = static_cast<unsigned char>(value);
+  scene->scheduleForUpdate(*thAt<0x08, physx::Scb::Base>(this));
+  mFlags |= 0x800u;
 }
 
 // ---- getSwingLimitEnabled @ 0x012c598c ----
@@ -421,8 +529,44 @@ void physx::NpArticulationJoint::getTwistLimit(float& low, float& high) const
   high = *reinterpret_cast<const float*>(core + 0x98);
 }
 
-void physx::NpArticulationJoint::setTwistLimitEnabled(bool)
+void physx::NpArticulationJoint::setTwistLimitEnabled(bool value)
 {
+  const unsigned int state = (mFlags >> 30) & 3u;
+  physx::Scb::Scene* scene = 0;
+  if (state != 3u)
+  {
+    if (state == 2u)
+    {
+      scene = static_cast<physx::Scb::Scene*>(
+          physx_rt::ptrSlotGet(*thAt<0x08, unsigned int>(this)));
+      if (*thAt<0x12b1, const unsigned char>(scene) == 0)
+      {
+        *thAt<0x161, unsigned char>(this) = static_cast<unsigned char>(value);
+        return;
+      }
+    }
+    else
+    {
+      *thAt<0x161, unsigned char>(this) = static_cast<unsigned char>(value);
+      return;
+    }
+  }
+  else
+  {
+    scene = static_cast<physx::Scb::Scene*>(
+        physx_rt::ptrSlotGet(*thAt<0x08, unsigned int>(this)));
+  }
+  unsigned char* stream = static_cast<unsigned char*>(
+      physx_rt::ptrSlotGet(*thAt<0x10, unsigned int>(this)));
+  if (stream == 0)
+  {
+    stream = reinterpret_cast<unsigned char*>(scene->getStream(
+        static_cast<physx::ScbType::Enum>((mFlags & 0x0f000000u) >> 24)));
+    physx_rt::ptrSlotSet(*thAt<0x10, unsigned int>(this), stream);
+  }
+  *reinterpret_cast<unsigned char*>(stream + 0x80) = static_cast<unsigned char>(value);
+  scene->scheduleForUpdate(*thAt<0x08, physx::Scb::Base>(this));
+  mFlags |= 0x8000u;
 }
 
 // ---- getTwistLimitEnabled @ 0x012c59dc ----
@@ -494,8 +638,44 @@ uint physx::NpArticulationJoint::getMotion(physx::PxArticulationAxis::Enum axis)
   return *reinterpret_cast<const unsigned int*>(jointCore(mCore) + (unsigned int)axis * 4u + 0x15cu);
 }
 
-void physx::NpArticulationJoint::setFrictionCoefficient(float)
+void physx::NpArticulationJoint::setFrictionCoefficient(float value)
 {
+  const unsigned int state = (mFlags >> 30) & 3u;
+  physx::Scb::Scene* scene = 0;
+  if (state != 3u)
+  {
+    if (state == 2u)
+    {
+      scene = static_cast<physx::Scb::Scene*>(
+          physx_rt::ptrSlotGet(*thAt<0x08, unsigned int>(this)));
+      if (*thAt<0x12b1, const unsigned char>(scene) == 0)
+      {
+        *thAt<0x110, unsigned int>(this) = reinterpret_cast<const unsigned int&>(value);
+        return;
+      }
+    }
+    else
+    {
+      *thAt<0x110, unsigned int>(this) = reinterpret_cast<const unsigned int&>(value);
+      return;
+    }
+  }
+  else
+  {
+    scene = static_cast<physx::Scb::Scene*>(
+        physx_rt::ptrSlotGet(*thAt<0x08, unsigned int>(this)));
+  }
+  unsigned char* stream = static_cast<unsigned char*>(
+      physx_rt::ptrSlotGet(*thAt<0x10, unsigned int>(this)));
+  if (stream == 0)
+  {
+    stream = reinterpret_cast<unsigned char*>(scene->getStream(
+        static_cast<physx::ScbType::Enum>((mFlags & 0x0f000000u) >> 24)));
+    physx_rt::ptrSlotSet(*thAt<0x10, unsigned int>(this), stream);
+  }
+  *reinterpret_cast<unsigned int*>(stream + 0x5c) = reinterpret_cast<const unsigned int&>(value);
+  scene->scheduleForUpdate(*thAt<0x08, physx::Scb::Base>(this));
+  mFlags |= 0x40u;
 }
 
 

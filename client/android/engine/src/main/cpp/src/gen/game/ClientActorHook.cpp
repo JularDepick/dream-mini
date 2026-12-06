@@ -142,12 +142,12 @@ int ClientActorHook::getObjType()
 // ---- getViewBox @ 0x00d5f87c
 void ClientActorHook::getViewBox(CollideAABB& a1)
 {
-  *(uint32_t *)((uintptr_t)((uintptr_t)&(a1)) + 0x10) = (*(uint32_t *)((uintptr_t)(*thAt<0xA8, uint32_t>(this)) + 0x40) - *(uint32_t *)((uintptr_t)(((uintptr_t)this + (0xE0 << 1))) + 0x4));
-  *(uint32_t *)((uintptr_t)((uintptr_t)&(a1)) + 0x14) = (*(uint32_t *)((uintptr_t)(*thAt<0xA8, uint32_t>(this)) + 0x44) - *(uint32_t *)((uintptr_t)(((uintptr_t)this + (0xE0 << 1))) + 0x8));
-  *(uint32_t *)((uintptr_t)((uintptr_t)&(a1)) + 0xC) = (*(uint32_t *)((uintptr_t)(*thAt<0xA8, uint32_t>(this)) + 0x3C) - *(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0xE0 << 1))));
-  *(uint32_t *)(uintptr_t)((uintptr_t)&(a1)) = *(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0xE0 << 1)));
-  *(uint32_t *)((uintptr_t)((uintptr_t)&(a1)) + 0x4) = *(uint32_t *)((uintptr_t)(((uintptr_t)this + (0xE0 << 1))) + 0x4);
-  *(uint32_t *)((uintptr_t)((uintptr_t)&(a1)) + 0x8) = *(uint32_t *)((uintptr_t)(((uintptr_t)this + (0xE0 << 1))) + 0x8);
+  *(uint32_t *)((uintptr_t)((uintptr_t)&(a1)) + 0x10) = (*(uint32_t *)((uintptr_t)(*thAt<0xA8, uint32_t>(this)) + 0x40) - *(uint32_t *)((uintptr_t)(((uintptr_t)thAt<0x1c0>(this))) + 0x4));
+  *(uint32_t *)((uintptr_t)((uintptr_t)&(a1)) + 0x14) = (*(uint32_t *)((uintptr_t)(*thAt<0xA8, uint32_t>(this)) + 0x44) - *(uint32_t *)((uintptr_t)(((uintptr_t)thAt<0x1c0>(this))) + 0x8));
+  *(uint32_t *)((uintptr_t)((uintptr_t)&(a1)) + 0xC) = (*(uint32_t *)((uintptr_t)(*thAt<0xA8, uint32_t>(this)) + 0x3C) - *(uint32_t *)((uintptr_t)thAt<0x1c0>(this)));
+  *(uint32_t *)(uintptr_t)((uintptr_t)&(a1)) = *(uint32_t *)((uintptr_t)thAt<0x1c0>(this));
+  *(uint32_t *)((uintptr_t)((uintptr_t)&(a1)) + 0x4) = *(uint32_t *)((uintptr_t)(((uintptr_t)thAt<0x1c0>(this))) + 0x4);
+  *(uint32_t *)((uintptr_t)((uintptr_t)&(a1)) + 0x8) = *(uint32_t *)((uintptr_t)(((uintptr_t)thAt<0x1c0>(this))) + 0x8);
   return;
 }
 

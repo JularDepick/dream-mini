@@ -52,9 +52,95 @@ undefined4 RepeaterMaterial::onTrigger(World*, WCoord const&, DirectionType, Cli
   return (undefined4)0;
 }
 
-undefined4 RepeaterMaterial::convertDataByRotate(int, int)
+// ---- convertDataByRotate @ 00da6458 ----
+undefined4 RepeaterMaterial::convertDataByRotate(int arg1, int arg2)
 {
-  return (undefined4)0;
+  /* 旋转档 (1..7 与其它) 与 param_2 & 3 的组合状态机, 全为整数比较与加减;
+   * 标号与原库控制流一一对应, 末尾返回 (param_2 & 0xc) + 高两位变换值. */
+  uint32_t const param_2 = static_cast<uint32_t>(arg1);
+  uint32_t const param_3 = static_cast<uint32_t>(arg2);
+  uint32_t uVar1;
+  uint32_t uVar2;
+  bool bVar3;
+  bool bVar4;
+
+  bVar3 = param_3 == 6;
+  uVar1 = param_2 & 3;
+  bVar4 = (param_3 == 1) || bVar3;
+  if ((param_3 == 1) || bVar3) {
+    if (uVar1 == 0) {
+      uVar1 = 2;
+LAB_00da64c2:
+      if (bVar4 && (bVar3 || (param_3 == 7))) {
+        if (static_cast<int32_t>(uVar1 << 0x1f) < 0) {
+          uVar1 = uVar1 - 1;
+        } else {
+          uVar1 = uVar1 + 1;
+        }
+        goto LAB_00da64d0;
+      }
+    } else {
+      if (uVar1 == 1) {
+        uVar1 = 3;
+        goto LAB_00da64c2;
+      }
+      uVar1 = static_cast<uint32_t>(uVar1 == 2);
+      if (param_3 == 4) {
+        goto LAB_00da6482;
+      }
+    }
+    if ((static_cast<uint32_t>(uVar1 < 2) == (static_cast<int32_t>(uVar1) >> 0x1f)) || (param_3 != 5)) {
+      goto LAB_00da64d0;
+    }
+  } else {
+    if ((param_3 != 5) && (param_3 != 2)) {
+      if ((param_3 & 0xfffffffb) != 3) {
+        uVar2 = static_cast<uint32_t>((uVar1 < 2) && (param_3 == 4));
+        goto LAB_00da64b0;
+      }
+      if (uVar1 != 0) {
+        if (uVar1 == 1) {
+          uVar1 = 2;
+          uVar2 = 0;
+        } else {
+          if (uVar1 != 2) {
+            bVar4 = param_3 == 4;
+            uVar1 = 1;
+            goto LAB_00da653e;
+          }
+          uVar2 = static_cast<uint32_t>(param_3 == 4);
+          uVar1 = 0;
+        }
+        goto LAB_00da64b0;
+      }
+      uVar1 = 3;
+      bVar4 = false;
+LAB_00da653e:
+      if (bVar4) {
+        uVar1 = 0;
+        goto LAB_00da64d0;
+      }
+LAB_00da64b4:
+      bVar4 = (1 < static_cast<int32_t>(uVar1)) && (uVar1 != 4);
+      goto LAB_00da64c2;
+    }
+    if ((param_2 & 1) == 0) {
+      uVar1 = uVar1 + 1;
+      bVar4 = (uVar1 < 2) && (param_3 == 4);
+      goto LAB_00da653e;
+    }
+    uVar1 = uVar1 - 1;
+    uVar2 = static_cast<uint32_t>(param_3 == 4) &
+            static_cast<uint32_t>((uVar1 < 2) - (static_cast<int32_t>(uVar1) >> 0x1f));
+LAB_00da64b0:
+    if (uVar2 == 0) {
+      goto LAB_00da64b4;
+    }
+  }
+LAB_00da6482:
+  uVar1 = static_cast<uint32_t>(uVar1 == 0);
+LAB_00da64d0:
+  return static_cast<undefined4>((param_2 & 0xc) + uVar1);
 }
 
 // ---- getTickRate @ 00da63a0
