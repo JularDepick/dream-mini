@@ -2632,7 +2632,7 @@ void ActorVillager::statisticEvent(int n1, int n2) {
     stub_func_0x0064240c(auStack_68, 0, 0x40);
     stub_func_0x00642448(auStack_68, iRam00d4b088 + 0xd4b004, fld_0xe0_u32(), fld_0xe4_u32());
     uStack_d4 = 0;
-    if (n1 != iRam00d4b08c) {
+    if (n1 != 31000u) {
       stub_func_0x00642448(&uStack_d4, iRam00d4b090 + 0xd4b022, (int)fld_0x2f0_i16());
     }
     stub_PlayerControl_statisticToWorld(*piVar3, n2, n1, iRam00d4b094 + 0xd4b034, puVar1[4], iRam00d4b098 + 0xd4b038, &uStack_c8, &uStack_d0, auStack_a8, auStack_68, &uStack_d4, iRam00d4b094 + 0xd4b034);
@@ -2857,7 +2857,7 @@ LAB_00d4b4f6:
       goto LAB_00d4b47e;
     }
   }
-  else if (iVar10 == iRam00d4b6f0) {
+  else if (iVar10 == 3201u) {
     if (piVar3 != (int *)(uintptr_t)0x0) {
       if (piVar3[0x11] == 4) {
         fld_0x2f0_u16() = 3;

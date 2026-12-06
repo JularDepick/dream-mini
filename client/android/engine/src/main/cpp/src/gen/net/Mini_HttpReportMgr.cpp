@@ -1835,7 +1835,7 @@ int Mini::HttpReportMgr::getTaskFromMmkv()
   __unres(__nf<uint32_t>(this, 0x124),((uint32_t)__unres()),iVar11,((uint32_t)__unres()),1 );
   if ((__nf<int8_t>(this, 0x140) != '\0') && (iVar2 = __unres(((uintptr_t)this),((uint32_t)__unres()), ((uint32_t)__unres()),auStack_34), iVar2 != 0 )) {
   __unres(iVar11,iVar2,auStack_34[0]);
-  __unres(iVar2);
+  free((void *)(uintptr_t)iVar2);
   }
   iVar2 = iVar1 + 0x18;
   puVar7 = ((uint32_t)__unres());
@@ -1881,7 +1881,7 @@ int Mini::HttpReportMgr::getTaskFromMmkv()
 // 编译降级: iVar11 = __unres(iVar11,*((uint32_t)__unres()));
   if (iVar11 == 0) {
 // 编译降级: uVar9 = *((uint32_t)__unres());
-  uVar6 = __unres(uVar9);
+  uVar6 = (uint32_t)strlen((char const *)uVar9);
   __unres(iVar1 + 0x20,uVar9,uVar6);
   // 未还原: *(undefined1 *)(iVar1 + 0xd) = 1;
   }

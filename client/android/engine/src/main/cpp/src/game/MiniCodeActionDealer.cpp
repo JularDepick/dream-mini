@@ -15889,7 +15889,7 @@ LAB_00ffd348:
       *(uint32_t *)(uintptr_t)(&v7 + iVar5) = 4;
     }
   }
-  else if (iRam00ffdbb8 < *(int *)(uintptr_t)(&v7 + iVar5)) {
+  else if (3399u < *(int *)(uintptr_t)(&v7 + iVar5)) {
     uVar13 = *(uint32_t *)(uintptr_t)(iRam00ffdbbc + 0xffdad0);
     uVar9 = *(uint32_t *)(uintptr_t)(iRam00ffdbbc + 0xffdad4);
     *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x210) =

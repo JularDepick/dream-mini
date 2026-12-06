@@ -97,6 +97,12 @@ void physx::PxcNpMemBlockPool::releaseConstraintMemory()
 
 void physx::PxcNpMemBlockPool::releaseContacts()
 {
+  unsigned char* const self = reinterpret_cast<unsigned char*>(this);
+  const _cg_tmpl_physx_shdfnd_Array_physx_PxcNpMemBlock_physx_shdfnd_ReflectionAllocator_physx_PxcNpMemBlock* const stream =
+      reinterpret_cast<const _cg_tmpl_physx_shdfnd_Array_physx_PxcNpMemBlock_physx_shdfnd_ReflectionAllocator_physx_PxcNpMemBlock*>(
+          self + (1 - *reinterpret_cast<int*>(self + 0x88)) * 0xc + 0x10);
+  release(*const_cast<_cg_tmpl_physx_shdfnd_Array_physx_PxcNpMemBlock_physx_shdfnd_ReflectionAllocator_physx_PxcNpMemBlock*>(stream), nullptr);
+  *reinterpret_cast<int*>(self + 0x88) = 1 - *reinterpret_cast<int*>(self + 0x88);
 }
 
 void physx::PxcNpMemBlockPool::releaseUnusedBlocks()

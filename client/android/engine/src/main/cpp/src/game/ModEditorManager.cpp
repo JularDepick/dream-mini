@@ -9610,7 +9610,7 @@ LAB_007fd7ca:
                 }
                 if (iVar16 != 0) {
                   iVar16 = piVar9[7];
-                  if (iVar16 == iRam007fd980) {
+                  if (iVar16 == 40000u) {
                     stub_func_0x00a37990(&iStack_10c, piVar9 + 6);
                     copyResToMod(1, (uintptr_t)(&iStack_10c), iVar1);
                     iVar16 = iStack_10c + -0xc;

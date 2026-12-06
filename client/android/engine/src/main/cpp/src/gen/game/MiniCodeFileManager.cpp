@@ -59,9 +59,13 @@ bool MiniCodeFileManager::isEmptyString(char const *arg1)
   return (*arg1 == '\0');
 }
 
-undefined4 MiniCodeFileManager::isExist(char const*)
+undefined4 MiniCodeFileManager::isExist(char const *path)
 {
-  return (undefined4)0;
+  undefined4 uVar2 = 0;
+  if (isEmptyString(path) == 0) {
+    uVar2 = (undefined4)Ogre::DirVisitor::isExist(path);
+  }
+  return uVar2;
 }
 
 void MiniCodeFileManager::readFromFile(char const*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)

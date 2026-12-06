@@ -48,9 +48,23 @@ void PerfSampler::_writeStringTable(PerfContext_t*)
 {
 }
 
+// ---- alloc @ 00eaeab4 ----
 int PerfSampler::alloc()
 {
-  return (int)0;
+  uintptr_t ctx = (uintptr_t)context();
+  if (ctx != 0 && *(uint32_t *)(ctx + 0x34) == 1 && *(uintptr_t *)(ctx + 0x14) != 0) {
+    uint32_t base = *(uint32_t *)ctx;
+    if (base != 0 && 0 < *(int32_t *)(ctx + 4)) {
+      int32_t idx = *(int32_t *)(ctx + 0x10);
+      if (*(int32_t *)(ctx + 4) <= idx) {
+        flushContext(reinterpret_cast<PerfContext_t *>(ctx));
+        idx = *(int32_t *)(ctx + 0x10);
+      }
+      *(int32_t *)(ctx + 0x10) = idx + 1;
+      return (int)(base + (uint32_t)idx * 0x18);
+    }
+  }
+  return 0;
 }
 
 // ---- close @ 00eae4f8

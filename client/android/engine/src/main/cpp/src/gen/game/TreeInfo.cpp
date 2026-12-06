@@ -39,9 +39,25 @@ bool TreeInfo::CheckNodeFrameRange(float, float)
   return (bool)0;
 }
 
-bool TreeInfo::CheckRange(float, float)
+// ---- CheckRange @ 00f49234 ----
+bool TreeInfo::CheckRange(float arg1, float arg2)
 {
-  return (bool)0;
+  uint32_t uVar3 = f0010_u32;
+  int iVar1 = __aeabi_fcmple(uVar3, *reinterpret_cast<uint32_t *>(&arg1));
+  if (iVar1 != 0) {
+    uint32_t uVar2 = f0014_u32;
+    iVar1 = __aeabi_fcmple(uVar2, *reinterpret_cast<uint32_t *>(&arg2));
+    if (iVar1 != 0) {
+      uVar3 = (uint32_t)__aeabi_fadd(uVar3, f0018_u32);
+      iVar1 = __aeabi_fcmplt(*reinterpret_cast<uint32_t *>(&arg1), uVar3);
+      if (iVar1 != 0) {
+        uVar3 = (uint32_t)__aeabi_fadd(uVar2, f001c_u32);
+        iVar1 = __aeabi_fcmplt(*reinterpret_cast<uint32_t *>(&arg2), uVar3);
+        return iVar1 != 0;
+      }
+    }
+  }
+  return false;
 }
 
 void TreeInfo::Clear()

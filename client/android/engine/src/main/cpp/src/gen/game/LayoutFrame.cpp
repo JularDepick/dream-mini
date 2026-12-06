@@ -1470,7 +1470,7 @@ int LayoutFrame::GetRealWidth()
 // ---- GetRealWidth2 @ 00f22e64
 int LayoutFrame::GetRealWidth2()
 {
-  return (int)0;
+  return this->GetRealRight() - this->GetRealLeft();
 }
 
 // ---- GetRelativePoint @ 00f23100

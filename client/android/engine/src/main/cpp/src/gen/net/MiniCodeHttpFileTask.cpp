@@ -225,7 +225,7 @@ void MiniCodeHttpFileTask::upload()
   __unres(((uintptr_t)this));
   __unres(__unres() + 0x101078e,0xa6,2);
   __unres(__unres() + 0x101079a,__nf<uint32_t>(this, 0x14));
-  __unres(iVar2);
+  fclose((FILE *)iVar2);
   return;
   }
   __unres(&iStack_bc,((uintptr_t)((uintptr_t)this) + 20),0);
@@ -234,7 +234,7 @@ void MiniCodeHttpFileTask::upload()
   __unres(__unres() + 0x101072e);
   __nf<uint32_t>(this, 0x30) = 0xfffffff7;
   __unres(((uintptr_t)this));
-  __unres(iVar2);
+  fclose((FILE *)iVar2);
   iStack_e8 = ((uint32_t)__unres());
   }
   else {
@@ -415,7 +415,7 @@ void MiniCodeHttpFileTask::upload()
   __unres(iVar3,&iStack_a4);
   }
   }
-  __unres(iVar2);
+  fclose((FILE *)iVar2);
   __unres(uVar4);
   __unres(__unres() + 0x1010d72,0x153,2);
   __unres(__unres() + 0x1010d7a);

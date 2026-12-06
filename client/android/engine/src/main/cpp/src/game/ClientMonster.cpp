@@ -904,7 +904,7 @@ joined_r0x0069e41a:
       fld_0x230_u32() = 1000;
     }
   }
-  if (*(int *)(uintptr_t)fld_0x210_u32() == iRam0069e698) {
+  if (*(int *)(uintptr_t)fld_0x210_u32() == 3121u) {
     iVar1 = __fldd((uintptr_t)__b_p1, 0);
     if (iVar1 != 3) {
       __fldd((uintptr_t)__b_p1, (5) * 4) = 0;
@@ -912,7 +912,7 @@ joined_r0x0069e41a:
     }
   }
   else {
-    if (((*(int *)(uintptr_t)fld_0x210_u32() == iRam0069e69c) && (piVar7 != (int *)0x0)) &&
+    if (((*(int *)(uintptr_t)fld_0x210_u32() == 3017u) && (piVar7 != (int *)0x0)) &&
        ((iVar1 = stub_func_0x00a37b90(piVar7,*(uint32_t *)(iVar8 + iRam0069e688),
                                  *(uint32_t *)(iVar8 + iRam0069e68c),0), iVar1 != 0 &&
         (iVar2 = stub_LivingAttrib_hasBuff(*(uint32_t *)(iVar1 + 0xb0), 0x3f0, 0xffffffff), iVar2 == 0))
@@ -1284,7 +1284,7 @@ uint32_t ClientMonster::interact(uintptr_t p1, bool b2, bool b3) {
   iVar2 = stub_ClientPlayer_getCurToolID(__b_p1);
   bVar1 = checkIfSavageSleeping();
   bVar1 = __b_p1 != 0 & bVar1;
-  if ((((bVar1 != 0) && (iVar2 == iRam0069f284)) && (fld_0x18_u32() < 0)) &&
+  if ((((bVar1 != 0) && (iVar2 == 12599u)) && (fld_0x18_u32() < 0)) &&
      ((iVar3 = fld_0x70_u32(), iVar3 != 0 &&
       (iVar4 = *(int *)(iVar3 + 0x158), iVar3 = stub_ActorBody_seqType2ID(iVar3, 0xd), iVar4 == iVar3))))
   {

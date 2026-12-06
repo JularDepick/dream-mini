@@ -123,7 +123,7 @@ void HttpFileTask::downloadByStep()
   __unres(((uintptr_t)this));
   __unres(iVar6,0x22c,2);
   __unres(__unres() + 0x84c912,__nf<uint32_t>(this, 0x10));
-  __unres(iVar3);
+  fclose((FILE *)iVar3);
   return;
   }
   if ((0 < iStack_4c) || ((iStack_4c == 0 && (iStack_50 != 0)))) {
@@ -131,7 +131,7 @@ void HttpFileTask::downloadByStep()
   __unres(iVar2 + 0x84c71e,__unres(),2);
   __unres(__unres() + 0x84c72a,__nf<uint32_t>(this, 0x14));
   }
-  __unres(iVar3);
+  fclose((FILE *)iVar3);
   }
   iVar3 = __unres(__nf<uint32_t>(this, 0x10),__unres() + 0x84c73a);
   if (iVar3 == 0) {
@@ -185,7 +185,7 @@ void HttpFileTask::downloadByStep()
   __unres(__unres() + 0x84c89c,0x280,2);
   __unres(__unres() + 0x84c8a8,extraout_r1,__nf<uint32_t>(this, 0x38), __nf<uint32_t>(this, 0x3c));
   __unres(uVar5);
-  __unres(iVar3);
+  fclose((FILE *)iVar3);
   __nf<uint32_t>(this, 0x50) = 0;
   if (__nf<int32_t>(this, 0x20) == 100) {
   __unres(((uintptr_t)this),100);

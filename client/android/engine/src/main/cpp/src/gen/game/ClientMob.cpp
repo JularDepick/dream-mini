@@ -214,7 +214,7 @@ undefined4 ClientMob::getMass()
 
 undefined4 ClientMob::getBags()
 {
-  return (undefined4)0;
+  return (undefined4)reinterpret_cast<MobAttrib *>((uintptr_t)*(uint32_t *)((char *)(const void *)this + 0xb0))->getBags();
 }
 
 void ClientMob::setRiddenByActor(ClientActor*, int)

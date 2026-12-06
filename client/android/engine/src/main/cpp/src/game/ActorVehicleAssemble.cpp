@@ -9789,7 +9789,7 @@ uint ActorVehicleAssemble::checkifOverheatPartTryWorking(uintptr_t v1) {
   uStack_14 = v3;
   iVar1 = getBlockID((uintptr_t)(&uStack_1c));
   uVar2 = 0;
-  if (iVar1 == iRam00d25cf8) {
+  if (iVar1 == 1093u) {
     uVar2 = ((FnPtr_t)(*(void **)(uintptr_t)(**(int **)(uintptr_t)(((uintptr_t)this) + iRam00d25cfc) + 0x40)))
                       (*(int **)(uintptr_t)(((uintptr_t)this) + iRam00d25cfc),&uStack_1c);
     uVar2 = (uVar2 & 0xf) >> 3;
@@ -10799,7 +10799,7 @@ LAB_00d26f3c:
 
 // ---- UpdateStaticDate @ 00d26f50  (_ZN20ActorVehicleAssemble16UpdateStaticDateEi)
 void ActorVehicleAssemble::UpdateStaticDate(int n1) {
-  if (n1 == iRam00d27198) {
+  if (n1 == 1010u) {
     if (-1 <(( *(int *)(uintptr_t)(((uintptr_t)this) + iRam00d271ec) )<< 0x1e)) {
       *(int *)(uintptr_t)(((uintptr_t)this) + iRam00d271ec) = *(int *)(uintptr_t)(((uintptr_t)this) + iRam00d271ec) + 2;
     }
@@ -10811,7 +10811,7 @@ void ActorVehicleAssemble::UpdateStaticDate(int n1) {
     if (n1 == 0x2d4) {
       *(uint *)(uintptr_t)(((uintptr_t)this) + iRam00d271ec) = *(uint *)(uintptr_t)(((uintptr_t)this) + iRam00d271ec) | 8;
     }
-    if (n1 == iRam00d2719c) {
+    if (n1 == 1092u) {
       *(uint *)(uintptr_t)(((uintptr_t)this) + iRam00d271ec) = *(uint *)(uintptr_t)(((uintptr_t)this) + iRam00d271ec) | 0x10;
     }
     if (n1 == iRam00d271a0) {

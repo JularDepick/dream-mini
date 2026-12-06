@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/time.h>
+#include <sys/socket.h>
 
 static intptr_t iRam0101be58 = 0;
 static intptr_t iRam0101be5c = 0;
@@ -1082,7 +1083,7 @@ if (0) {
 } while (0);
   }
   LAB_0102eba6:
-  iVar12 = __unres(uStack_1fc + 1,((uintptr_t)auStack_1a8),((uintptr_t)auStack_a8),((uintptr_t)auStack_128),&iStack_1c0);
+  iVar12 = ::select(uStack_1fc + 1,(fd_set *)auStack_1a8,(fd_set *)auStack_a8,(fd_set *)auStack_128,(struct timeval *)&iStack_1c0);
   if (0 < iVar12) {
 // 编译降级: uVar13 = __nf<uint32_t>(this, 0x28);
   if ((uVar13 == 0) || ((auStack_1a8[(int)uVar13 >> 5] & 1 << (uVar13 & 0x1f)) == 0)) {
@@ -1090,7 +1091,7 @@ if (0) {
 // 编译降级: uVar13 = __nf<uint32_t>(this, 0x50);
   }
   else {
-  iVar12 = __unres(uVar13,((uintptr_t)auStack_1b8),&uStack_1d8);
+  iVar12 = ::accept(uVar13,(struct sockaddr *)auStack_1b8,(socklen_t *)&uStack_1d8);
 // 编译降级: uVar13 = __nf<uint32_t>(this, 0x50);
   if ((iVar12 != 0) && (0 < (int)uVar13)) {
   iVar4 = 0;

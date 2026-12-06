@@ -15,6 +15,13 @@ AIMilking::~AIMilking()
 
 undefined4 AIMilking::willRun()
 {
+  if (0 < *(int32_t *)((uintptr_t)*thAt<8, uint32_t>(this) + 0x23c)) {
+    int32_t iVar2 = *(int32_t *)((uintptr_t)*thAt<8, uint32_t>(this) + 0xa8);
+    int32_t iVar1 = (int32_t)reinterpret_cast<ClientActor *>((uintptr_t)*thAt<8, uint32_t>(this))->isInWater();
+    if (iVar1 == 0) {
+      return (undefined4)*(undefined1 *)((uintptr_t)iVar2 + 0xa8);
+    }
+  }
   return (undefined4)0;
 }
 

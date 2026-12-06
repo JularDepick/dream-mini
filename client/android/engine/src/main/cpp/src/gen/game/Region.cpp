@@ -62,13 +62,42 @@ void Region::resizeObjects()
 {
 }
 
-uint Region::retrieveBounds(physx::Bp::IAABB&, unsigned short)
+// ---- retrieveBounds @ 01315fc4 ----
+uint Region::retrieveBounds(physx::Bp::IAABB& a1, unsigned short index)
 {
-  return (uint)0;
+  uintptr_t table = (uintptr_t)f004c_u32;
+  uint flags = *(uint *)(table + (uintptr_t)index * 8 + 4);
+  uintptr_t base = (flags & 1) == 0 ? (uintptr_t)f0064_u32 : (uintptr_t)f0060_ptr;
+  uint32_t *src = (uint32_t *)(base + *(uint *)(table + (uintptr_t)index * 8) * 0x18);
+  uint32_t *dst = (uint32_t *)&a1;
+  uint32_t v1 = src[1], v2 = src[2], v3 = src[3];
+  dst[0] = src[0];
+  dst[1] = v1;
+  dst[2] = v2;
+  dst[3] = v3;
+  v1 = src[5];
+  dst[4] = src[4];
+  dst[5] = v1;
+  return flags;
 }
 
-void Region::setBounds(unsigned short, physx::Bp::IAABB const&)
+// ---- setBounds @ 01316010 ----
+void Region::setBounds(unsigned short index, physx::Bp::IAABB const& a1)
 {
+  uintptr_t table = (uintptr_t)f004c_u32;
+  uintptr_t base = (*(uint *)(table + (uintptr_t)index * 8 + 4) & 1) == 0
+                       ? (uintptr_t)f0064_u32
+                       : (uintptr_t)f0060_ptr;
+  uint32_t *dst = (uint32_t *)(base + *(uint *)(table + (uintptr_t)index * 8) * 0x18);
+  const uint32_t *src = (const uint32_t *)&a1;
+  uint32_t v1 = src[1], v2 = src[2], v3 = src[3];
+  dst[0] = src[0];
+  dst[1] = v1;
+  dst[2] = v2;
+  dst[3] = v3;
+  v1 = src[5];
+  dst[4] = src[4];
+  dst[5] = v1;
 }
 
 void Region::staticSort()
