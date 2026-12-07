@@ -9,14 +9,13 @@
 #include "gen/prelude.h"
 #include "gen/types.h"
 #include "gen/data/google_protobuf_io_CopyingOutputStream.h"
+#include "gen/data/google_protobuf_io_OstreamOutputStream.h"
 #include <ostream>
 
 namespace google {
 namespace protobuf {
 namespace io {
-namespace OstreamOutputStream {
-
-class CopyingOstreamOutputStream : public google::protobuf::io::CopyingOutputStream
+class OstreamOutputStream::CopyingOstreamOutputStream : public google::protobuf::io::CopyingOutputStream
 {
 public:
   explicit CopyingOstreamOutputStream(std::ostream &output);
@@ -25,7 +24,6 @@ public:
   virtual bool Write(void const*, int);  // vt[2] aligned-to-base:google::protobuf::io::CopyingOutputStream
   std::ostream *output_;  // +0x04
 };
-}
 
 }
 

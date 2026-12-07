@@ -46,7 +46,7 @@ public:
   int getActionDealer();  // 0x00fc4bd8
   undefined1 getAutoSaveFlag();  // 0x00fc7e50
   int getBlockDirByBlockData(int, int);  // 0x00fc80e0
-  int getInstance();  // 0x00fc8c0c
+  static int getInstance();  // 0x00fc8c0c
   void getIntPos(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, int&, int&, int&);  // 0x00fc5fe8
   void getNewMapPathOfUin(int, long long*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*);  // 0x00fc7594
   undefined4 getPlayerInitInfoResult(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x00fc84e4

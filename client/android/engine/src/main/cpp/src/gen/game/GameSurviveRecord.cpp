@@ -24,9 +24,12 @@ int GameSurviveRecord::getTypeName()
   return (int)(uintptr_t)"GameSurviveRecord";
 }
 
-undefined4 GameSurviveRecord::load(ClientManager*)
+// ---- load @ 0x00a2cf6c ----
+// 原库: 透传 ClientManager 给 MpGameSurvive::load, 固定返回 1.
+undefined4 GameSurviveRecord::load(ClientManager* arg1)
 {
-  return (undefined4)0;
+  MpGameSurvive::load(reinterpret_cast<uintptr_t>(arg1));
+  return (undefined4)1;
 }
 
 void GameSurviveRecord::unload(GAME_RELOAD_TYPE type)

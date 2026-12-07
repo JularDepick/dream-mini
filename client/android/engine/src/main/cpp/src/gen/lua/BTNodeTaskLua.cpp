@@ -36,12 +36,6 @@ Ogre::ScriptVM *Vm(uint32_t raw)
 
 }  // namespace
 
-// 供 lua 层注入脚本参数键 (原库该键串由静态初始化写入全局 std::string).
-extern "C" void BTNodeTaskLua_set_paramkey_script(char const *key)
-{
-  g_paramkeyScript = (key == 0) ? "" : key;
-}
-
 // ---- BTNodeTaskLua @ 0x00fbf880
 BTNodeTaskLua::BTNodeTaskLua()
 {

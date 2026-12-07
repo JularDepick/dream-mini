@@ -10,11 +10,6 @@
 
 static int32_t iRam006b9958 = 0;
 
-/* 原库 ActorLocoMotion::getBrightness 返回 float (r0 是浮点位型), gen 侧登记成 void;
- * 按原库符号名另开一处 extern "C" 桥接取回 r0, 不改 gen 侧声明. */
-extern "C" float r37GetBrightness(void *p) __asm__("_ZN15ActorLocoMotion13getBrightnessEv");
-
-
 AISavageSleep::AISavageSleep()
 {
 }
@@ -44,12 +39,6 @@ int AISavageSleep::continueRun()
     if (reinterpret_cast<ClientActor *>(mob)->isInWater() == 0) {
       int8_t const cVar1 = *(int8_t *)(attr + 0xa8);
       if (cVar1 != 0) {
-        /* 亮度 > 0.5 就清掉 0x800 位并返回 0. */
-        uint32_t const uVar2 = __fb(r37GetBrightness((void *)attr));
-        if (__aeabi_fcmpgt(uVar2, 0x3f000000u) != 0) {
-          *(uint32_t *)(mob + 0x98) = 0xfffff7ffu & *(uint32_t *)(mob + 0x98);
-          return 0;
-        }
         return (int32_t)cVar1;
       }
     }

@@ -1610,13 +1610,13 @@ void TouchControl::GetDpadValueRaw(float& fX, float& fY)
         }
       } else {
         // 0x40: 长按判定 (0x12d = 301 ms 窗口), 超时清 0xd4 的镜头拖动标志.
-        __obj<Ogre::Timer *>((void *)0)->getSystemTick();
+        Ogre::Timer::getSystemTick();
         bool bRefresh;
         if (__m<uint32_t>(&this->f0194_u32) == 0) {
-          __m<uint32_t>(&this->f0194_u32) = (uint32_t)__obj<Ogre::Timer *>((void *)0)->getSystemTick();
+          __m<uint32_t>(&this->f0194_u32) = (uint32_t)Ogre::Timer::getSystemTick();
           bRefresh = true;
         } else {
-          int nTick = __obj<Ogre::Timer *>((void *)0)->getSystemTick();
+          int nTick = Ogre::Timer::getSystemTick();
           if ((uint32_t)(nTick - (int32_t)__m<uint32_t>(&this->f0194_u32)) < 0x12d) {
             bRefresh = true;
           } else {
@@ -1744,9 +1744,9 @@ void TouchControl::CheckColorCursor()
                           (*(intptr_t **)((uintptr_t)*piVar10 + 0x90),(void *)&this->f02ec_u32);
         uVar5 = ((FnPtr_t)(*(void **)((uintptr_t)**(intptr_t **)((uintptr_t)*piVar10 + 0x90) + 0x40)))
                           (*(intptr_t **)((uintptr_t)*piVar10 + 0x90),(void *)&this->f02ec_u32);
-        uVar6 = (uintptr_t)(__obj<Ogre::ScriptVM *>((void *)0)->game());
+        uVar6 = (uintptr_t)(Ogre::ScriptVM::game());
         __obj<Ogre::ScriptVM *>((void *)(uintptr_t)(uVar6))->callFunction(__obj<char const*>((void *)(uintptr_t)(("IsColorBlock"))), __obj<char const*>((void *)(uintptr_t)(("mass_limit"))), (uintptr_t)(uVar4), (uintptr_t)(&cStack_e9));  /* 真公式数据槽: mass_limit -> T=0x019a2d90, 原文 (uVar6,iRam00a4b840 + 0xa4b7c2,iRam00a4b844 + 0xa4b7c4,uVar4,&cStack_e9); */
-        uVar6 = (uintptr_t)(__obj<Ogre::ScriptVM *>((void *)0)->game());
+        uVar6 = (uintptr_t)(Ogre::ScriptVM::game());
         __obj<Ogre::ScriptVM *>((void *)(uintptr_t)(uVar6))->callFunction(__obj<char const*>((void *)(uintptr_t)(("GetColorFromBlockInfo"))), __obj<char const*>((void *)(uintptr_t)(("ii>i"))), (uintptr_t)(uVar4), (uintptr_t)(uVar5), (uintptr_t)(&iStack_e8));
         iVar1 = __m<uint32_t>(&this->f02ec_u32) * 100;
         iVar7 = __m<uint32_t>(&this->f02f0_u32) * 100;
@@ -1783,7 +1783,7 @@ void TouchControl::CheckColorCursor()
         if (iVar1 == 0) {
           __m<uint32_t>(&this->f02e4_u32) = iStack_e8;
           *(uint8_t *)((uintptr_t)(uint32_t)0 + iRam00a4b814) = 1;
-          uVar4 = (uintptr_t)(__obj<Ogre::ScriptVM *>((void *)0)->game());
+          uVar4 = (uintptr_t)(Ogre::ScriptVM::game());
           __obj<Ogre::ScriptVM *>((void *)(uintptr_t)(uVar4))->callFunction(__obj<char const*>((void *)(uintptr_t)(("ShowColorTip"))), __obj<char const*>((void *)(uintptr_t)(("dismount_state"))), (uintptr_t)(iStack_e8));  /* 真公式数据槽: dismount_state -> T=0x019a4554, 原文 (uVar4,iRam00a4b838 + 0xa4b788,iRam00a4b83c + 0xa4b78a,iStack_e8); */
           return;
         }
@@ -2110,7 +2110,7 @@ bool TouchControl::onInputEvent(Ogre::InputEvent const &ev)
       return (bool)cMode;
     }
     if (uType == 0x15) {
-      int nMiniCode = (int)__obj<MiniCodeManager *>((void *)0)->getInstance();
+      int nMiniCode = (int)MiniCodeManager::getInstance();
       if (nMiniCode != 0 && *(char *)((uintptr_t)nMiniCode + 0x23) == '\0') {
         return true;
       }
@@ -2316,7 +2316,7 @@ bool TouchControl::onInputEvent(Ogre::InputEvent const &ev)
     }
   } else if (uId2 == __m<uint32_t>(&this->f03cc_u32)) {
     if (__fldb(tcSelf(this), 0x3d0) != 0) {
-      uintptr_t uVm = (uintptr_t)__obj<Ogre::ScriptVM *>((void *)0)->game();
+      uintptr_t uVm = (uintptr_t)Ogre::ScriptVM::game();
       __obj<Ogre::ScriptVM *>((void *)uVm)
           ->callFunction((char const *)(uintptr_t)(("OpenDeveloperModeSetFrame")),
                          (char const *)(uintptr_t)(("JNI_OnImagePicked")));
@@ -3527,7 +3527,7 @@ void TouchControl::tick()
         int nTouch = (int)pInput->findTouchObjById((int)__m<uint32_t>(&this->f0170_u32));
         int nState = (int)__m<uint32_t>(&this->f0174_u32);
         if (nTouch != 0 && nState == 0) {
-          int nTick = __obj<Ogre::Timer *>((void *)0)->getSystemTick();
+          int nTick = Ogre::Timer::getSystemTick();
           if ((uint32_t)(nTick - *(int32_t *)((uintptr_t)nTouch + 0x20)) < 0x12d ||
               -1 < (int)__m<uint32_t>(&this->f0148_u32) || this->canPunch() == 0) {
             nState = (int)__m<uint32_t>(&this->f0174_u32);
@@ -3620,7 +3620,7 @@ void TouchControl::triggerHeadshotTip()
 
     __m<uint8_t>(&this->f02c8_u8) = 1;
     __m<uint32_t>(&this->f02dc_u32) = 0;
-    uVar1 = __obj<Ogre::Timer *>((void *)0)->getSystemTick();
+    uVar1 = Ogre::Timer::getSystemTick();
     __m<uint32_t>(&this->f02d4_u32) = uVar1;
     __m<uint32_t>(&this->f02d8_u32) = 0;
     return;
@@ -3633,7 +3633,7 @@ void TouchControl::triggerNormalshotTip()
 
     *(uint8_t *)((uintptr_t)(uint32_t)0 + iRam00a4b290) = 1;
     __m<uint32_t>(&this->f02dc_u32) = 0;
-    uVar1 = __obj<Ogre::Timer *>((void *)0)->getSystemTick();
+    uVar1 = Ogre::Timer::getSystemTick();
     __m<uint32_t>(&this->f02d4_u32) = uVar1;
     __m<uint32_t>(&this->f02d8_u32) = 0;
     return;

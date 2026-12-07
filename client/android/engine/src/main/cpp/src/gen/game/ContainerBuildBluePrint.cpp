@@ -136,9 +136,13 @@ void ContainerBuildBluePrint::getDim()
 {
 }
 
+// ---- getRenderIdByHomeLand @ 0x00dd1040 ----
+// 原库经虚槽 +0xd0 取渲染 id, 为 0 时返回全 1, 否则返回 10.
 uint ContainerBuildBluePrint::getRenderIdByHomeLand()
 {
-  return (uint)0;
+  uintptr_t const self = reinterpret_cast<uintptr_t>(this);
+  int32_t const id = (*(int32_t (**)(uintptr_t))(*(uintptr_t *)self + thVSlot<0xd0>()))(self);
+  return static_cast<uint>(-(static_cast<uint>(id == 0)) | 10u);
 }
 
 int ContainerBuildBluePrint::getReplaceGrid(int)

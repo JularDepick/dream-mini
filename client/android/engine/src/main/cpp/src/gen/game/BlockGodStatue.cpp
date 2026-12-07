@@ -41,9 +41,15 @@ undefined4 BlockGodStatue::onTrigger(World*, WCoord const&, DirectionType, Clien
   return (undefined4)0;
 }
 
-undefined4 BlockGodStatue::convertDataByRotate(int, int)
+// ---- convertDataByRotate @ 0x00db694c ----
+// 原库: 低 2 位交基类换算, 第 3 位原样保留.
+undefined4 BlockGodStatue::convertDataByRotate(int arg1, int arg2)
 {
-  return (undefined4)0;
+  /* 原库 r0=this, r1=arg1, r2=arg2: r1&3 作基类第一参, r2 原样透传, 结果或 (arg1&4). */
+  uint32_t const p1 = static_cast<uint32_t>(arg1);
+  uint32_t const ret = static_cast<uint32_t>(
+      ModelBlockMaterial::convertDataByRotate(static_cast<int>(p1 & 3u), arg2));
+  return static_cast<undefined4>(ret | (p1 & 4u));
 }
 
 int BlockGodStatue::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)

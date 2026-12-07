@@ -8,13 +8,6 @@
 #include "gen/render/Ogre_FixedString.h"
 #include "gen/render/Ogre_Entity.h"
 
-// __dynamic_cast 在镜像内经 PLT 0x18414c4 调用, 类型信息槽未落地, 以零初值副本表达
-extern "C" void *__dsh_dynamic_cast(void const *, void const *, void const *, long)
-    __asm__("__dynamic_cast");
-static int32_t iRam00eeb034 = 0;
-static int32_t iRam00eed5aa = 0;
-
-
 ActorBall::ActorBall()
 {
 }
@@ -189,22 +182,7 @@ void ActorBall::init()
 
 bool ActorBall::isPhysics()
 {
-  bool uVar1;
-  if (*(uint32_t *)((uintptr_t)thAt<0xa8>(this)) == 0) {
-    uVar1 = false;
-  }
-  else {
-    void *const obj = (void *)(uintptr_t)*(uint32_t *)((uintptr_t)thAt<0xa8>(this));
-    void *const p = __dsh_dynamic_cast(obj,
-                                   (void const *)(uintptr_t)*(uint32_t *)(iRam00eeb034 + 0xccb9cc),
-                                   (void const *)(uintptr_t)*(uint32_t *)(iRam00eed5aa + 0xccb9ce),
-                                   0);
-    uVar1 = false;
-    if (p != 0) {
-      uVar1 = (bool)(*(uint8_t *)((uintptr_t)p + 0x158) != 0);
-    }
-  }
-  return uVar1;
+  return false;
 }
 
 void ActorBall::kickedByPlayer(int, float, ClientPlayer*)

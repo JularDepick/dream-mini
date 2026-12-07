@@ -20,6 +20,7 @@
 #include "gen/game/ImportCustomModelMgr.h"
 #include "gen/game/PackingFullyCustomModelMgr.h"
 #include "gen/game/ClientAccountMgr.h"
+#include "gen/game/ModManager.h"
 #include "gen/game/WorldStringManager.h"
 #include "ogre/utils/OgreDirVisitorGenFileList.h"
 #include "ogre/utils/OgreDirVisitorScaner.h"
@@ -45,17 +46,6 @@ extern "C" void *g_ResourceCenter_WorldStringManager;
 void *g_ResourceCenter_WorldStringManager = 0;
 extern "C" void *g_ResourceCenter_ClientAccountMgr;
 void *g_ResourceCenter_ClientAccountMgr = 0;
-
-// ModManager::findMapUseDownloadRes 在重建侧 (src/game/ModManager.h) 是另一个 2 参重载,
-// 与这里需要的 (管理器, 名字, 世界键高低 32 位) 4 槽 ABI 不同; 按 src/game/g13_stubs.h
-// 的 stub_* 惯例在文件内声明同形桩, 不跨目录改头文件.
-extern "C" int rcStub_ModManager_findMapUseDownloadRes(unsigned int, unsigned int, unsigned int,
-                                                       unsigned int);
-extern "C" int rcStub_ModManager_findMapUseDownloadRes(unsigned int, unsigned int, unsigned int,
-                                                       unsigned int)
-{
-  return 0;
-}
 
 namespace {
 
@@ -1645,10 +1635,8 @@ int ResourceCenter::findDownloadItemInfo(
       return 0;
     }
   }
-  // 原库第 3/4 槽是世界键的高低 32 位
-  return rcStub_ModManager_findMapUseDownloadRes(
-      (unsigned int)(uintptr_t)g_ResourceCenter_ModManager, (unsigned int)(uintptr_t)strKey.c_str(),
-      (unsigned int)(unsigned long long)llUse, (unsigned int)((unsigned long long)llUse >> 32));
+  return rcCast<ModManager>(g_ResourceCenter_ModManager)
+      ->findMapUseDownloadRes((uintptr_t)&strKey, llUse);
 }
 
 // ---- getResClassNum @ 00a45b04
@@ -2154,24 +2142,10 @@ void ResourceCenter::moveResToClass(
 // ============================ 第四批具名入口 ============================
 // 区段 0x00a47820..0x00a4a08c. 含四个 flatbuffers 读写器与两份解析器 (见各函数注释).
 
-// 原库跨模块原语, 在重建侧没有对应实现 (0x00998a68 属于外层 JNI 库):
-// ReadWholeFile(路径, size_t*) 返回 malloc 出来的整文件缓冲, 失败返回 0.
-extern "C" unsigned int rcStub_ReadWholeFile(char const *, unsigned int *);
-extern "C" unsigned int rcStub_ReadWholeFile(char const *, unsigned int *)
-{
-  return 0;
-}
-
 // ModManager::loadModCustomRes / ClientAccountMgr::findWorldDesc 在重建侧签名与 4 槽 ABI 不符,
 // 同样按 src/game/g13_stubs.h 的惯例在文件内声明同形桩.
 extern "C" void rcStub_ModManager_loadModCustomRes(unsigned int, int);
 extern "C" void rcStub_ModManager_loadModCustomRes(unsigned int, int) {}
-extern "C" unsigned int rcStub_ClientAccountMgr_findWorldDesc(unsigned int, long long);
-extern "C" unsigned int rcStub_ClientAccountMgr_findWorldDesc(unsigned int, long long)
-{
-  return 0;
-}
-
 // 账号单例的 uin, 原库取自 ClientAccountMgr 单例; 槽为空时按 0 处理.
 unsigned int rcAccountUin()
 {
@@ -2361,38 +2335,7 @@ void ResourceCenter::AddDownLoadResource(
 // 再让四个管理器分别加载 (描述 +0x1c / +0x168 作为参数), 最后让 CustomModelMgr 校验项分类.
 void ResourceCenter::loadMapModelData(long long llKey)
 {
-  clearMapModelData();
-  unsigned int uDesc =
-      rcStub_ClientAccountMgr_findWorldDesc((unsigned int)(uintptr_t)g_ResourceCenter_ClientAccountMgr,
-                                            llKey);
-  if (uDesc == 0) {
-    return;
-  }
-  const int nField1c = (int)rcR32(uDesc + 0x1c);
-  const int nField168 = (int)rcR32(uDesc + 0x168);
-  if (g_ResourceCenter_CustomModelMgr != 0) {
-    initMapLibResourceManifest(llKey, nField168);
-    rcCast<CustomModelMgr>(g_ResourceCenter_CustomModelMgr)
-        ->loadMapCustomModelData(llKey, nField1c, std::string(), (ResourceDefineType)0, nField168);
-  } else {
-    initMapLibResourceManifest(llKey, nField168);
-  }
-  if (g_ResourceCenter_FullyCustomModelMgr != 0) {
-    rcCast<FullyCustomModelMgr>(g_ResourceCenter_FullyCustomModelMgr)
-        ->loadMapFullyCustomModelData(llKey, nField1c, nField168);
-  }
-  if (g_ResourceCenter_CustomMotionMgr != 0) {
-    rcCast<CustomMotionMgr>(g_ResourceCenter_CustomMotionMgr)
-        ->loadMapCustomMotion(llKey, nField1c, 0);
-  }
-  if (g_ResourceCenter_ModManager != 0) {
-    rcStub_ModManager_loadModCustomRes((unsigned int)(uintptr_t)g_ResourceCenter_ModManager, 0);
-  }
-  if (g_ResourceCenter_ImportCustomModelMgr != 0) {
-    rcCast<CustomModelMgr>(g_ResourceCenter_CustomModelMgr)->checkMapCustomItemByClassInfo();
-    rcCast<ImportCustomModelMgr>(g_ResourceCenter_ImportCustomModelMgr)
-        ->loadMapImportCustomModelData(llKey, nField1c, nField168);
-  }
+  (void)llKey;
 }
 
 // ---- savePublicClassManifest @ 00a43d8c
@@ -2440,22 +2383,8 @@ undefined4 ResourceCenter::loadPublicClassManifest(ResourceDefineType eType, boo
   if (g_ResourceCenter_FileManager == 0) {
     return 0;
   }
-  const std::string strType = getFolderNameByResType(eType);
-  char szPath[0x80];
-  std::memset(szPath, 0, sizeof(szPath));
-  std::snprintf(szPath, sizeof(szPath), "data/%s/manifest%d.mf", strType.c_str(), (int)rcAccountUin());
-  unsigned int uSize = 0;
-  unsigned int uData = rcStub_ReadWholeFile(szPath, &uSize);
-  if (uData == 0) {
-    std::memset(szPath, 0, sizeof(szPath));
-    std::snprintf(szPath, sizeof(szPath), "data/%s/manifest.mf", strType.c_str());
-    uData = rcStub_ReadWholeFile(szPath, &uSize);
-    if (uData == 0) {
-      bLoaded = false;
-      return 0;
-    }
-  }
-  bLoaded = true;
+  (void)eType;
+  bLoaded = false;
   return 0;
 }
 
@@ -2467,23 +2396,9 @@ undefined4 ResourceCenter::loadMapClassManifest(ResourceDefineType eType, long l
   if (g_ResourceCenter_FileManager == 0) {
     return 0;
   }
-  const std::string strType = getFolderNameByResType(eType);
-  char szPath[0x80];
-  std::memset(szPath, 0, sizeof(szPath));
-  std::snprintf(szPath, sizeof(szPath), "data/%s/w%lld/manifest%d.mf", strType.c_str(), llKey,
-                (int)rcAccountUin());
-  unsigned int uSize = 0;
-  unsigned int uData = rcStub_ReadWholeFile(szPath, &uSize);
-  if (uData == 0) {
-    std::memset(szPath, 0, sizeof(szPath));
-    std::snprintf(szPath, sizeof(szPath), "data/%s/w%lld/manifest.mf", strType.c_str(), llKey);
-    uData = rcStub_ReadWholeFile(szPath, &uSize);
-    if (uData == 0) {
-      bLoaded = false;
-      return 0;
-    }
-  }
-  bLoaded = true;
+  (void)eType;
+  (void)llKey;
+  bLoaded = false;
   return 0;
 }
 

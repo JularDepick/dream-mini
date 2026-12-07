@@ -68,7 +68,7 @@ void GameMakerManager::applyEventScripts()
      game 侧 ScriptVM 装载该槽里的脚本串. 原库该访问器不带 this. */
   clearWESFuncs();
   if ((*(int32_t *)((char *)((uintptr_t)f0054_u32 - 0xc))) != 0) {
-    Ogre::ScriptVM *vm = reinterpret_cast<Ogre::ScriptVM *>((void *)0)->game();
+    Ogre::ScriptVM *vm = Ogre::ScriptVM::game();
     vm->loadString((char const *)(uintptr_t)f0054_u32);
   }
   return;

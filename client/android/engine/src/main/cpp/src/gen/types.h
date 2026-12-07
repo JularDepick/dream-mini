@@ -2520,9 +2520,6 @@ namespace google::protobuf::io::FileOutputStream {
 namespace google::protobuf::io::IstreamInputStream {
   class CopyingIstreamInputStream;
 }
-namespace google::protobuf::io::OstreamOutputStream {
-  class CopyingOstreamOutputStream;
-}
 namespace google::protobuf::strings::internal {
   class SubstituteArg;
 }

@@ -40,9 +40,13 @@ undefined4 BasicBlockMaterial::createBlockProtoMesh(int)
   return (undefined4)0;
 }
 
+// ---- getDrawType @ 0x00d93910 ----
+// 原库经自身虚槽 +0x100 取标志, 非 0 得 9, 0 得 0.
 undefined4 BasicBlockMaterial::getDrawType()
 {
-  return (undefined4)0;
+  uintptr_t const self = reinterpret_cast<uintptr_t>(this);
+  int32_t const flag = (*(int32_t (**)(uintptr_t))(*(uintptr_t *)self + thVSlot<0x100>()))(self);
+  return static_cast<undefined4>(-(flag != 0) & 9);
 }
 
 uint BasicBlockMaterial::getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&)

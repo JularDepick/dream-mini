@@ -951,9 +951,13 @@ bool ClientMob::getIsHomeLandPet()
   return (bool)0;
 }
 
+// ---- getIsPet @ 0x00682114 ----
+// 原库经虚槽 +0x140 取类型码, 等于 0x4c 为真.
 bool ClientMob::getIsPet()
 {
-  return (bool)0;
+  uintptr_t const self = reinterpret_cast<uintptr_t>(this);
+  int32_t const code = (*(int32_t (**)(uintptr_t))(*(uintptr_t *)self + thVSlot<0x140>()))(self);
+  return code == 0x4c;
 }
 
 // ---- getMonsterDef @ 00683d1c

@@ -19,14 +19,6 @@ extern "C" {
 void* ReadWholeFile(char const* path, int* sizeOut);
 /* orig: 0x00998850 旁的 WriteWholeFile(char const*, void const*, int, bool) */
 int WriteWholeFile(char const* path, void const* data, int size, bool flush);
-/* orig: 0x006424a8 free */
-void fsin_free(void* p);
-}
-
-/* orig: 0x006424a8: 原库只是 libc free 的改名入口(r0 直落 free), 直接转发. */
-extern "C" void fsin_free(void* p)
-{
-  free(p);
 }
 
 namespace Ogre {
@@ -57,5 +49,5 @@ void DirVisitorEncrypt::handleFile(char const* path)
     Ogre::LogSetCurParam("F:/trunk/env2/client/miniGame/iworld/mod/ModManager.cpp", 2027, 8);
     Ogre::LogMessage("encrypt mod file error: %s", path);
   }
-  fsin_free(data);
+  free(data);
 }

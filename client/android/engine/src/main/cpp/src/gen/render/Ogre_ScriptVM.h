@@ -27,7 +27,7 @@ public:
   void clearUserTypePointer(char const*);  // 0x00ee6b10
   void destroy();  // 0x00ee6ba4
   Ogre::ScriptVM* developer();  // 0x00ee6bf8
-  Ogre::ScriptVM* game();  // 0x00ee6be8
+  static Ogre::ScriptVM* game();  // 0x00ee6be8
   void getLuaMemCount();  // 0x00ee5c40
   undefined4 getLuaState();  // 0x00ee6b54
   undefined4 loadPackage(char const*);  // 0x00ee64ec
