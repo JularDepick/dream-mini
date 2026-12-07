@@ -6,15 +6,14 @@
 #define CODEGEN_GOOGLE_PROTOBUF_TEXTFORMAT_PARSER_PARSERIMPL_PARSERERRORCOLLECTOR_H
 #include "gen/prelude.h"
 #include "gen/types.h"
+#include "gen/data/google_protobuf_TextFormat_Parser_ParserImpl.h"
 #include "gen/data/google_protobuf_io_ErrorCollector.h"
 
 namespace google {
 namespace protobuf {
 namespace TextFormat {
-namespace Parser {
-namespace ParserImpl {
 
-class ParserErrorCollector : public google::protobuf::io::ErrorCollector
+class Parser::ParserImpl::ParserErrorCollector : public google::protobuf::io::ErrorCollector
 {
 public:
   ParserErrorCollector();
@@ -25,9 +24,7 @@ public:
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };
-}
 
-}
 
 }
 

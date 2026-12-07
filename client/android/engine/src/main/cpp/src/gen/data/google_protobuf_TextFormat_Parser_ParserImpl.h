@@ -4,32 +4,34 @@
 #define CODEGEN_GOOGLE_PROTOBUF_TEXTFORMAT_PARSER_PARSERIMPL_H
 #include "gen/prelude.h"
 #include "gen/types.h"
+#include "gen/data/google_protobuf_TextFormat_Parser.h"
 
 namespace google {
 namespace protobuf {
 namespace TextFormat {
-namespace Parser {
-namespace ParserImpl {
-int Consume(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x01666eb8
-int ConsumeDouble(double*);  // 0x01666688, 返回槽在 r0
-undefined4 ConsumeField(google::protobuf::Message*);  // 0x016681cc
-void ConsumeFieldMessage(google::protobuf::Message*, google::protobuf::Reflection const*, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x016680dc
-void ConsumeFieldValue(google::protobuf::Message*, google::protobuf::Reflection const*, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x01666938
-undefined4 ConsumeIdentifier(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*);  // 0x01665f5c, 返回槽在 r0
-undefined4 ConsumeMessage(google::protobuf::Message*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x01668be0, 返回槽在 r0
-undefined4 ConsumeSignedInteger(long long*, unsigned long long);  // 0x016667e8, 返回槽在 r0
-int ConsumeUnsignedDecimalInteger(unsigned long long*, unsigned long long);  // 0x0166602c
-int ConsumeUnsignedInteger(unsigned long long*, unsigned long long);  // 0x01665fbc
-void ReportError(int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x01665d98
-void ReportError(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x01665f3e
-void ReportWarning(int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x01665e70
-void ReportWarning(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x01665f4c
-undefined4 SkipField();  // 0x01667044
-undefined4 SkipFieldMessage();  // 0x01666f48
-undefined4 SkipFieldValue();  // 0x01666860
-bool TryConsume(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x01666666
-}
-}
+class Parser::ParserImpl
+{
+public:
+  class ParserErrorCollector;
+  static int Consume(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x01666eb8
+  static int ConsumeDouble(double*);  // 0x01666688, 返回槽在 r0
+  static undefined4 ConsumeField(google::protobuf::Message*);  // 0x016681cc
+  static void ConsumeFieldMessage(google::protobuf::Message*, google::protobuf::Reflection const*, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x016680dc
+  static void ConsumeFieldValue(google::protobuf::Message*, google::protobuf::Reflection const*, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x01666938
+  static undefined4 ConsumeIdentifier(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*);  // 0x01665f5c, 返回槽在 r0
+  static undefined4 ConsumeMessage(google::protobuf::Message*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x01668be0, 返回槽在 r0
+  static undefined4 ConsumeSignedInteger(long long*, unsigned long long);  // 0x016667e8, 返回槽在 r0
+  static int ConsumeUnsignedDecimalInteger(unsigned long long*, unsigned long long);  // 0x0166602c
+  static int ConsumeUnsignedInteger(unsigned long long*, unsigned long long);  // 0x01665fbc
+  static void ReportError(int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x01665d98
+  static void ReportError(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x01665f3e
+  static void ReportWarning(int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x01665e70
+  static void ReportWarning(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x01665f4c
+  static undefined4 SkipField();  // 0x01667044
+  static undefined4 SkipFieldMessage();  // 0x01666f48
+  static undefined4 SkipFieldValue();  // 0x01666860
+  static bool TryConsume(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x01666666
+};
 }
 }
 }

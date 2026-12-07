@@ -63,9 +63,25 @@ int physx::Cct::ObstacleContext::getNbObstacles() const
   return mNbObstacles1 + mNbObstacles0;
 }
 
-int physx::Cct::ObstacleContext::getObstacle(unsigned int)
+// ---- getObstacle @ 0x013fede0
+// 原库: 双缓冲两表. +0x08 计数之内的句柄直接查 +0x04 的表 (步长 0x48); 超界者先减去该计数,
+//   再用 +0x14 计数查 +0x10 的表 (步长 0x40); 两条路径都在表基址上加 8 字节记录头, 都不命中返回 0.
+int physx::Cct::ObstacleContext::getObstacle(unsigned int handle)
 {
-  return (int)0;
+  if (handle < static_cast<unsigned int>(mNbObstacles0))
+  {
+    unsigned char* const table0 = static_cast<unsigned char*>(
+        physx_rt::ptrSlotGet(*reinterpret_cast<unsigned int*>(mUnk0004)));
+    return static_cast<int>(reinterpret_cast<uintptr_t>(table0 + handle * 0x48u + 8u));
+  }
+  const unsigned int rest = handle - static_cast<unsigned int>(mNbObstacles0);
+  if (rest < static_cast<unsigned int>(mNbObstacles1))
+  {
+    unsigned char* const table1 = static_cast<unsigned char*>(
+        physx_rt::ptrSlotGet(*reinterpret_cast<unsigned int*>(mUnk000c + 4)));
+    return static_cast<int>(reinterpret_cast<uintptr_t>(table1 + rest * 0x40u + 8u));
+  }
+  return 0;
 }
 
 int physx::Cct::ObstacleContext::getObstacleByHandle(unsigned int)

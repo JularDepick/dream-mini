@@ -6,11 +6,11 @@
 #define CODEGEN_CV_SPARSEMAT_HDR_H
 #include "gen/prelude.h"
 #include "gen/types.h"
+#include "gen/render/cv_SparseMat.h"
 
 namespace cv {
-namespace SparseMat {
 
-class Hdr
+class SparseMat::Hdr
 {
 public:
   Hdr();
@@ -34,7 +34,7 @@ public:
 // pack(1) so that the compiler does not insert padding of its own: the
 // recovered offsets are the ground truth, not the host ABI.
 #pragma pack(push, 1)
-struct cv_SparseMat_Hdr_layout32
+struct SparseMat::cv_SparseMat_Hdr_layout32
 {
   unsigned char _pad_0000[12];
   unsigned int f000c_u32;
@@ -48,7 +48,6 @@ struct cv_SparseMat_Hdr_layout32
   unsigned int f002c_ptr;
 };
 #pragma pack(pop)
-}
 
 }
 

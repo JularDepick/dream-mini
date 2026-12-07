@@ -8,14 +8,17 @@
 namespace google {
 namespace protobuf {
 namespace TextFormat {
-namespace Parser {
-undefined4 Merge(google::protobuf::io::ZeroCopyInputStream*, google::protobuf::Message*);  // 0x01668b08, 返回槽在 r0
-undefined4 MergeFromString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, google::protobuf::Message*);  // 0x01668cb6, 返回槽在 r0
-undefined4 MergeUsingImpl(google::protobuf::io::ZeroCopyInputStream*, google::protobuf::Message*, _cg_ns_google_protobuf_TextFormat_Parser_ParserImpl*);  // 0x0166891c, 返回槽在 r0
-undefined4 Parse(google::protobuf::io::ZeroCopyInputStream*, google::protobuf::Message*);  // 0x01668a1c, 返回槽在 r0
-bool ParseFieldValueFromString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_ns_google_protobuf_FieldDescriptor*, google::protobuf::Message*);  // 0x01668d10
-undefined4 ParseFromString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, google::protobuf::Message*);  // 0x01668c5c, 返回槽在 r0
-}
+class Parser
+{
+public:
+  class ParserImpl;
+  static undefined4 Merge(google::protobuf::io::ZeroCopyInputStream*, google::protobuf::Message*);  // 0x01668b08, 返回槽在 r0
+  static undefined4 MergeFromString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, google::protobuf::Message*);  // 0x01668cb6, 返回槽在 r0
+  static undefined4 MergeUsingImpl(google::protobuf::io::ZeroCopyInputStream*, google::protobuf::Message*, _cg_ns_google_protobuf_TextFormat_Parser_ParserImpl*);  // 0x0166891c, 返回槽在 r0
+  static undefined4 Parse(google::protobuf::io::ZeroCopyInputStream*, google::protobuf::Message*);  // 0x01668a1c, 返回槽在 r0
+  static bool ParseFieldValueFromString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_ns_google_protobuf_FieldDescriptor*, google::protobuf::Message*);  // 0x01668d10
+  static undefined4 ParseFromString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, google::protobuf::Message*);  // 0x01668c5c, 返回槽在 r0
+};
 }
 }
 }

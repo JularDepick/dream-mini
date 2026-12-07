@@ -1306,15 +1306,13 @@ void LayoutFrame::GetAbsRect(_cg_tmpl_Ogre_TRect_int&)
 // ---- GetAnchorOffsetX @ 00f22ff4
 float LayoutFrame::GetAnchorOffsetX()
 {
-  reinterpret_cast<LayoutDim *>(((uintptr_t)this) + 0x6c)->GetX();
-  return 0.0f;
+  return ui01_asf(reinterpret_cast<LayoutDim *>(((uintptr_t)this) + 0x6c)->GetX());
 }
 
 // ---- GetAnchorOffsetY @ 00f23000
 float LayoutFrame::GetAnchorOffsetY()
 {
-  reinterpret_cast<LayoutDim *>(((uintptr_t)this) + 0x6c)->GetY();
-  return 0.0f;
+  return ui01_asf(reinterpret_cast<LayoutDim *>(((uintptr_t)this) + 0x6c)->GetY());
 }
 
 // ---- GetBottom @ 00f22df8
@@ -1572,8 +1570,18 @@ void LayoutFrame::MoveFrameAbsrect(int n1, int n2)
 }
 
 // ---- MoveUp @ 00f22d70
-void LayoutFrame::MoveUp(float)
+void LayoutFrame::MoveUp(float a1)
 {
+  uint32_t uVar1;
+  int32_t uVar2;
+
+  uVar1 = ui01_fb(ui01_asf(reinterpret_cast<LayoutDim *>(((uintptr_t)this) + 0x6c)->GetY()) + a1);
+  uVar2 = ui01_aeabi_f2iz(reinterpret_cast<LayoutDim *>(((uintptr_t)this) + 0x6c)->GetX());
+  reinterpret_cast<LayoutDim *>(((uintptr_t)this) + 0x6c)->SetAbsDim(uVar2, ui01_aeabi_f2iz(uVar1));
+  uVar1 = ui01_fb(ui01_asf(reinterpret_cast<LayoutDim *>(((uintptr_t)this) + 0x80)->GetY()) + a1);
+  uVar2 = ui01_aeabi_f2iz(reinterpret_cast<LayoutDim *>(((uintptr_t)this) + 0x80)->GetX());
+  reinterpret_cast<LayoutDim *>(((uintptr_t)this) + 0x80)->SetAbsDim(uVar2, ui01_aeabi_f2iz(uVar1));
+  return;
 }
 
 // ---- Name2FP @ 00f229a4
@@ -1908,15 +1916,14 @@ float LayoutFrame::getFrameSizeX()
   uint32_t uVar2;
 
   if (((*(int8_t *)((char *)thAt<0x58>(this))) == '\0') || ((*(int32_t *)((char *)thAt<0x50>(this))) == 0)) {
-    reinterpret_cast<LayoutDim *>(((uintptr_t)this) + 0x58)->GetX();
+    return ui01_asf(reinterpret_cast<LayoutDim *>(((uintptr_t)this) + 0x58)->GetX());
   }
   else {
     uVar1 = reinterpret_cast<LayoutDim *>(((uintptr_t)this) + 0x58)->GetX();
     uVar2 = ui01_fb((float)(int32_t)ui01_w32(*(int *)((*(int32_t *)((char *)thAt<0x50>(this))) + 0x34) -
                         *(int *)((*(int32_t *)((char *)thAt<0x50>(this))) + 0x2c)));
-    ui01_fb(ui01_asf(uVar1) * ui01_asf(uVar2));
+    return ui01_asf(ui01_asf(uVar1) * ui01_asf(uVar2));
   }
-  return 0.0f;
 }
 
 // ---- getFrameSizeY @ 00f23804
@@ -1926,15 +1933,14 @@ float LayoutFrame::getFrameSizeY()
   uint32_t uVar2;
 
   if (((*(int8_t *)((char *)thAt<0x59>(this))) == '\0') || ((*(int32_t *)((char *)thAt<0x50>(this))) == 0)) {
-    reinterpret_cast<LayoutDim *>(((uintptr_t)this) + 0x58)->GetY();
+    return ui01_asf(reinterpret_cast<LayoutDim *>(((uintptr_t)this) + 0x58)->GetY());
   }
   else {
     uVar1 = reinterpret_cast<LayoutDim *>(((uintptr_t)this) + 0x58)->GetY();
     uVar2 = ui01_fb((float)(int32_t)ui01_w32(*(int *)((*(int32_t *)((char *)thAt<0x50>(this))) + 0x38) -
                         *(int *)((*(int32_t *)((char *)thAt<0x50>(this))) + 0x30)));
-    ui01_fb(ui01_asf(uVar1) * ui01_asf(uVar2));
+    return ui01_asf(ui01_asf(uVar1) * ui01_asf(uVar2));
   }
-  return 0.0f;
 }
 
 // ---- getRootFrame @ 00f22f44

@@ -3674,12 +3674,13 @@ void FrameManager::updateHeadBindingFrame(char const* p1, int n2, int n3, int n4
   return;
 }
 
-// ---- updatePopWinPos @ 00f18ce0
-void FrameManager::updatePopWinPos(char const*, float, float, float)
+// ---- updatePopWinPos @ 00f19308
+void FrameManager::updatePopWinPos(char const* a1, float a2, float a3, float a4)
 {
+  updatePopWinPos(a1, (int)a2, (int)a3, a4);
 }
 
-// ---- updatePopWinPos @ 00f19308
+// ---- updatePopWinPos @ 00f18ce0
 void FrameManager::updatePopWinPos(char const*, int, int, float)
 {
 }

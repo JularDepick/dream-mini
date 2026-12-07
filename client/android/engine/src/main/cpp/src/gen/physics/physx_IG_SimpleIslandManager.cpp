@@ -171,9 +171,33 @@ void physx::IG::SimpleIslandManager::thirdPassIslandGen(physx::PxBaseTask*)
 {
 }
 
+// ---- validateDeactivations @ 0x01303b60
+// 原库: +0x388 为待删节点个数, 个数为 0 直接返回 1; 否则按 +0x384 的索引表逐个取 NodeIndex,
+//   右移 7 位乘 0x18 定位节点记录, 比较 +0xb8 表与 +0x290 表记录里 +0x04 的标志位 2:
+//   前者置位而后者未置位即返回 0 (取后者该字节 & 2), 扫完返回 1.
 byte physx::IG::SimpleIslandManager::validateDeactivations()
 {
-  return (byte)0;
+  const unsigned int count = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x388);
+  if (count == 0u)
+  {
+    return 1;
+  }
+  unsigned int* const deleted = static_cast<unsigned int*>(
+      physx_rt::ptrSlotGet(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x384)));
+  unsigned char* const nodesA = static_cast<unsigned char*>(
+      physx_rt::ptrSlotGet(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0xb8)));
+  unsigned char* const nodesB = static_cast<unsigned char*>(
+      physx_rt::ptrSlotGet(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x290)));
+
+  for (unsigned int i = 0; i < count; ++i)
+  {
+    const unsigned int record = (deleted[i] >> 7) * 0x18u;
+    if (((nodesA[record + 4u] & 2u) != 0u) && ((nodesB[record + 4u] & 2u) == 0u))
+    {
+      return static_cast<byte>(nodesB[record + 4u] & 2u);
+    }
+  }
+  return 1;
 }
 
 static_assert(sizeof(physx::IG::physx_IG_SimpleIslandManager_layout32) == 0x4d0, "sizeof mismatch");

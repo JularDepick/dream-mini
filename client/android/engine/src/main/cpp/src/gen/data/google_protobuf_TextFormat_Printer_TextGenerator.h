@@ -6,13 +6,13 @@
 #define CODEGEN_GOOGLE_PROTOBUF_TEXTFORMAT_PRINTER_TEXTGENERATOR_H
 #include "gen/prelude.h"
 #include "gen/types.h"
+#include "gen/data/google_protobuf_TextFormat_Printer.h"
 
 namespace google {
 namespace protobuf {
 namespace TextFormat {
-namespace Printer {
 
-class TextGenerator
+class Printer::TextGenerator
 {
 public:
   TextGenerator(google::protobuf::io::ZeroCopyOutputStream*, int);
@@ -33,14 +33,13 @@ public:
 // pack(1) so that the compiler does not insert padding of its own: the
 // recovered offsets are the ground truth, not the host ABI.
 #pragma pack(push, 1)
-struct google_protobuf_TextFormat_Printer_TextGenerator_layout32
+struct Printer::google_protobuf_TextFormat_Printer_TextGenerator_layout32
 {
   unsigned char _pad_0000[16];
   unsigned int f0010_u32;
   unsigned int f0014_u32;
 };
 #pragma pack(pop)
-}
 
 }
 

@@ -7,6 +7,9 @@
 #include "gen/game/Ogre.h"
 #include "gen/render/Ogre_Entity.h"
 
+// 原库把 GetTrans 的返回值按 float 位型直接透传 (返回槽在 r0).
+static inline float cc_asf(uint32_t bits) { float f; __builtin_memcpy(&f, &bits, 4); return f; }
+
 // ---- CCoord @ 0x00f78d7c ----
 CCoord::CCoord()
 {
@@ -71,24 +74,21 @@ undefined4 CCoord::GetTrans(float, float, COOR_ARROW)
 float CCoord::GetXTrans(float arg1, float arg2)
 {
   /* 原库把第三实参固定为坐标轴枚举的 X 值(1)再尾调 GetTrans. */
-  GetTrans(arg1, arg2, (COOR_ARROW)1);
-  return 0.0f;
+  return cc_asf(GetTrans(arg1, arg2, (COOR_ARROW)1));
 }
 
 // ---- GetYTrans @ 00f7a690 ----
 float CCoord::GetYTrans(float arg1, float arg2)
 {
   /* 原库把第三实参固定为坐标轴枚举的 Y 值(2)再尾调 GetTrans. */
-  GetTrans(arg1, arg2, (COOR_ARROW)2);
-  return 0.0f;
+  return cc_asf(GetTrans(arg1, arg2, (COOR_ARROW)2));
 }
 
 // ---- GetZTrans @ 00f7a69c ----
 float CCoord::GetZTrans(float arg1, float arg2)
 {
   /* 原库把第三实参固定为坐标轴枚举的 Z 值(3)再尾调 GetTrans. */
-  GetTrans(arg1, arg2, (COOR_ARROW)3);
-  return 0.0f;
+  return cc_asf(GetTrans(arg1, arg2, (COOR_ARROW)3));
 }
 
 void CCoord::ResetHighLight()

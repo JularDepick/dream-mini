@@ -37,9 +37,50 @@ void physx::Sc::ConstraintGroupNode::clearProjectionData()
   *reinterpret_cast<unsigned int*>((char*)this + 0x28) = 0;
 }
 
+// ---- getRoot @ 0x0128d904
+// 原库: +0x04 是父指针, 自环即根. 先走两跳判断是否已是短链, 否则按跳数数出深度,
+//   再从自身沿父指针逐级改写父指针到根 (两段路径压缩), 返回根地址.
+// 父指针与同文件构造/initProjectionData 一样按裸指针读写, 不引入 ptrSlot 混用.
 int physx::Sc::ConstraintGroupNode::getRoot()
 {
-  return (int)0;
+  typedef physx::Sc::ConstraintGroupNode Node;
+  Node* const self = this;
+  Node* const firstParent = *reinterpret_cast<Node**>(reinterpret_cast<char*>(self) + 0x04);
+  Node* const firstGrand = *reinterpret_cast<Node**>(reinterpret_cast<char*>(firstParent) + 0x04);
+  if (firstGrand == firstParent)
+  {
+    return static_cast<int>(reinterpret_cast<uintptr_t>(firstGrand));
+  }
+
+  Node* root = *reinterpret_cast<Node**>(reinterpret_cast<char*>(firstGrand) + 0x04);
+  int hops = 1;
+  if (firstGrand != root)
+  {
+    while (true)
+    {
+      ++hops;
+      if (*reinterpret_cast<Node**>(reinterpret_cast<char*>(root) + 0x04) == root)
+      {
+        break;
+      }
+      root = *reinterpret_cast<Node**>(reinterpret_cast<char*>(root) + 0x04);
+    }
+  }
+
+  Node* cursor = self;
+  Node* parent = firstParent;
+  while (true)
+  {
+    --hops;
+    *reinterpret_cast<Node**>(reinterpret_cast<char*>(cursor) + 0x04) = root;
+    if (hops == 0)
+    {
+      break;
+    }
+    cursor = parent;
+    parent = *reinterpret_cast<Node**>(reinterpret_cast<char*>(parent) + 0x04);
+  }
+  return static_cast<int>(reinterpret_cast<uintptr_t>(root));
 }
 
 // ---- initProjectionData @ 0x0128d99c

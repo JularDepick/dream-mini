@@ -31,9 +31,49 @@ int physx::Bp::SapPairManager::AddPair(unsigned int, unsigned int, unsigned char
   return (int)0;
 }
 
-int physx::Bp::SapPairManager::FindPair(unsigned int, unsigned int)
+// ---- FindPair @ 0x0131e920
+// 原库: +0x08 为 0 直接返回. 两个句柄排序后压成 32 位键 (小者低位), 六步位混合求桶号并 & +0x24 掩码;
+//   桶链头 +0x00 走 0x3fffffff 哨兵, 记录数组 +0x14 每项 8 字节 (两句柄), next 链 +0x04 每项 4 字节.
+int physx::Bp::SapPairManager::FindPair(unsigned int word0, unsigned int word1)
 {
-  return (int)0;
+  unsigned int* const slots = reinterpret_cast<unsigned int*>(this);
+  if (slots[2] == 0u)
+  {
+    return 0;
+  }
+  unsigned int low = word0;
+  unsigned int high = word1;
+  if (high < low)
+  {
+    const unsigned int swap = low;
+    low = high;
+    high = swap;
+  }
+  unsigned int key = low | (high << 0x10);
+  key = key + ~(key << 0x0f);
+  key = (key ^ static_cast<unsigned int>(static_cast<int>(key) >> 10)) * 9u;
+  key = key ^ static_cast<unsigned int>(static_cast<int>(key) >> 6);
+  key = key + ~(key << 0x0b);
+  const unsigned int bucket =
+      (key ^ static_cast<unsigned int>(static_cast<int>(key) >> 0x10)) & slots[9];
+
+  unsigned int* const buckets = static_cast<unsigned int*>(physx_rt::ptrSlotGet(slots[0]));
+  unsigned int* const nexts = static_cast<unsigned int*>(physx_rt::ptrSlotGet(slots[1]));
+  unsigned char* const pairs = static_cast<unsigned char*>(physx_rt::ptrSlotGet(slots[5]));
+  const unsigned int kInvalidIndex = 0x3fffffffu;
+
+  unsigned int cursor = buckets[bucket];
+  while (cursor != kInvalidIndex)
+  {
+    unsigned char* const record = pairs + cursor * 8u;
+    if ((*reinterpret_cast<const unsigned int*>(record) == low) &&
+        (*reinterpret_cast<const unsigned int*>(record + 4u) == high))
+    {
+      return static_cast<int>(reinterpret_cast<uintptr_t>(record));
+    }
+    cursor = nexts[cursor];
+  }
+  return 0;
 }
 
 void physx::Bp::SapPairManager::RemovePair(unsigned int, unsigned int)

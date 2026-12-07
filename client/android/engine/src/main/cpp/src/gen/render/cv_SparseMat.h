@@ -6,25 +6,29 @@
 #include "gen/types.h"
 
 namespace cv {
-namespace SparseMat {
-void clear();  // 0x016a93ac
-void convertTo(cv::Mat&, int, double, double);  // 0x016c0d90
-void convertTo(_cg_ns_cv_SparseMat&, int, double);  // 0x016b5b50
-void copyTo(cv::Mat&);  // 0x016c0b38
-void copyTo(_cg_ns_cv_SparseMat&);  // 0x016b57e4
-void create(int, int const*, int);  // 0x016b52b8
-void erase(int, int, int, unsigned int*);  // 0x016b687c
-void erase(int, int, unsigned int*);  // 0x016b66b4
-void erase(int const*, unsigned int*);  // 0x016b6a48
-undefined4 * newNode(int const*, unsigned int);  // 0x016a95f8
-int ptr(int, bool, unsigned int*);  // 0x016b5f40
-int ptr(int, int, bool, unsigned int*);  // 0x016b6100
-int ptr(int, int, int, bool, unsigned int*);  // 0x016b62cc
-int ptr(int const*, bool, unsigned int*);  // 0x016b64b0
-void release();  // 0x017e32c8
-void removeNode(unsigned int, unsigned int, unsigned int);  // 0x016a9758
-void resizeHashTab(unsigned int);  // 0x016a93c0
-}
+class SparseMat
+{
+public:
+  class Hdr;
+  struct cv_SparseMat_Hdr_layout32;
+  static void clear();  // 0x016a93ac
+  static void convertTo(cv::Mat&, int, double, double);  // 0x016c0d90
+  static void convertTo(_cg_ns_cv_SparseMat&, int, double);  // 0x016b5b50
+  static void copyTo(cv::Mat&);  // 0x016c0b38
+  static void copyTo(_cg_ns_cv_SparseMat&);  // 0x016b57e4
+  static void create(int, int const*, int);  // 0x016b52b8
+  static void erase(int, int, int, unsigned int*);  // 0x016b687c
+  static void erase(int, int, unsigned int*);  // 0x016b66b4
+  static void erase(int const*, unsigned int*);  // 0x016b6a48
+  static undefined4 * newNode(int const*, unsigned int);  // 0x016a95f8
+  static int ptr(int, bool, unsigned int*);  // 0x016b5f40
+  static int ptr(int, int, bool, unsigned int*);  // 0x016b6100
+  static int ptr(int, int, int, bool, unsigned int*);  // 0x016b62cc
+  static int ptr(int const*, bool, unsigned int*);  // 0x016b64b0
+  static void release();  // 0x017e32c8
+  static void removeNode(unsigned int, unsigned int, unsigned int);  // 0x016a9758
+  static void resizeHashTab(unsigned int);  // 0x016a93c0
+};
 }
 
 #endif
