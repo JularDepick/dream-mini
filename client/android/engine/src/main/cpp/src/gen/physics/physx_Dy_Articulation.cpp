@@ -4,6 +4,7 @@
 #include "gen/physics/physx_Dy_ArticulationData.h"
 
 #include "gen/physics/physx_ptr_slot.h"
+#include "gen/physics/physx_shdfnd_Array.h"
 
 #include <stddef.h>
 #include "gen/physics/physx_fpu.h"
@@ -195,9 +196,9 @@ void physx::Dy::Articulation::pxcFsGetVelocities(unsigned int, unsigned int, phy
 {
 }
 
-undefined4 * physx::Dy::Articulation::pxcFsGetVelocity(unsigned int)
+physx::Cm::SpatialVectorF physx::Dy::Articulation::pxcFsGetVelocity(unsigned int)
 {
-  return 0;
+  return physx::Cm::SpatialVectorF();
 }
 
 undefined4 physx::Dy::Articulation::pxcFsGetVelocityTGS(unsigned int)

@@ -54,7 +54,7 @@ public:
   virtual void prepareStaticConstraints(float, float, physx::PxsContactManagerOutputIterator&, _cg_ns_physx_Dy_ThreadContext&, float, float, float, float, float, physx::PxSolverBodyData*, physx::PxsConstraintBlockManager&, physx::Dy::ConstraintWriteback*);  // vt[36]
   virtual void prepareStaticConstraintsTGS(float, float, float, float, physx::PxsContactManagerOutputIterator&, _cg_ns_physx_Dy_ThreadContext&, float, float, float, physx::PxTGSSolverBodyData*, physx::PxTGSSolverBodyTxInertia*, physx::PxsConstraintBlockManager&, physx::Dy::ConstraintWriteback*, unsigned int, float);  // vt[37]
   virtual void pxcFsGetVelocities(unsigned int, unsigned int, physx::Cm::SpatialVectorV&, physx::Cm::SpatialVectorV&);  // vt[38]
-  virtual undefined4 * pxcFsGetVelocity(unsigned int);  // vt[39]
+  virtual physx::Cm::SpatialVectorF pxcFsGetVelocity(unsigned int);  // vt[39] (原库 sret: 写 0x00..0x1f 共 32 字节)
   virtual undefined4 pxcFsGetVelocityTGS(unsigned int);  // vt[40]
   virtual int getCurrentTransform(unsigned int);  // vt[41]
   virtual int getDeltaQ(unsigned int);  // vt[42]

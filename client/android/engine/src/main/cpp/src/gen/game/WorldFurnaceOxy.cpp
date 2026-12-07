@@ -84,14 +84,40 @@ void WorldFurnaceOxy::updateTick()
 {
 }
 
-undefined4 WorldFurnaceOxy::getAttrib(int)
+undefined4 WorldFurnaceOxy::getAttrib(int attr)
 {
-  return (undefined4)0;
+  uint32_t result;
+  if (attr == 0) {
+    result = __builtin_bit_cast(uint32_t, getHeatPercent());
+  }
+  else if (attr == 1) {
+    result = __builtin_bit_cast(uint32_t, getMeltTicksPercent());
+  }
+  else if (attr == 2) {
+    result = __builtin_bit_cast(uint32_t, GetOxygenValue());
+  }
+  else if (attr == 3) {
+    result = GetDegree();
+  }
+  else {
+    float fallback = static_cast<float>(*thAt<0x11c, int32_t>(this));
+    result = __builtin_bit_cast(uint32_t, fallback);
+  }
+  return (undefined4)result;
 }
 
 undefined4 WorldFurnaceOxy::GetDegree()
 {
-  return (undefined4)0;
+  float value = static_cast<float>(*thAt<0x118, int32_t>(this));
+  float denominator = static_cast<float>(*thAt<0x12c, int32_t>(this));
+  float ratio = value / denominator;
+  if (ratio < 0.0f) {
+    return (undefined4)__builtin_bit_cast(uint32_t, 0.0f);
+  }
+  if (ratio > 1.0f) {
+    return (undefined4)__builtin_bit_cast(uint32_t, 1.0f);
+  }
+  return (undefined4)__builtin_bit_cast(uint32_t, ratio);
 }
 
 float WorldFurnaceOxy::GetOxygenValue()

@@ -2,6 +2,20 @@
 // class: physx::Ext::D6Joint
 #include "gen/physics/physx_Ext_D6Joint.h"
 
+// 全局 types.h 仅前置声明 PxJointLinearLimitPair; 本 TU 按原库 set/getLinearLimit
+// 成组读写 0x00..0x18 共 28 字节补出同布局定义, 使按值返回契约可编译.
+// 反解证据: 0x0140f1f0 逐轴写 [r0+0x00..0x18] 共 28 字节; 0x0140f15c setLinearLimit
+// 以 ldm/stm 4+3 字读写同一结构, 确认 sizeof=28.
+namespace physx
+{
+class PxJointLinearLimitPair
+{
+public:
+  unsigned char mBytes[28];
+};
+}
+static_assert(sizeof(physx::PxJointLinearLimitPair) == 28, "PxJointLinearLimitPair sizeof");
+
 #include "gen/physics/physx_ptr_slot.h"
 #include "gen/physics/physx_PxSerializationContext.h"
 #include "gen/th_abi.h"
@@ -176,8 +190,11 @@ void physx::Ext::D6Joint::setLinearLimit(physx::PxD6Axis::Enum, physx::PxJointLi
 {
 }
 
-void physx::Ext::D6Joint::getLinearLimit(physx::PxD6Axis::Enum) const
+// 原库 0x0140f1f0: r0 是 28 字节 sret, r1=this, r2=axis.
+// 本批只闭合返回契约 (void -> PxJointLinearLimitPair); 函数体语义留待函数体批.
+physx::PxJointLinearLimitPair physx::Ext::D6Joint::getLinearLimit(physx::PxD6Axis::Enum) const
 {
+  return physx::PxJointLinearLimitPair();
 }
 
 void physx::Ext::D6Joint::setTwistLimit(physx::PxJointAngularLimitPair const&)

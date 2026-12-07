@@ -53,7 +53,7 @@ public:
   virtual void setDistanceLimit(physx::PxJointLinearLimit const&);  // vt[35]
   virtual void getDistanceLimit();  // vt[36]
   virtual void setLinearLimit(physx::PxD6Axis::Enum, physx::PxJointLinearLimitPair const&);  // vt[37]
-  virtual void getLinearLimit(physx::PxD6Axis::Enum) const;  // vt[38] (原库 _ZNK, 成员 const)
+  virtual physx::PxJointLinearLimitPair getLinearLimit(physx::PxD6Axis::Enum) const;  // vt[38] (原库 _ZNK, 28 字节 sret)
   virtual void setTwistLimit(physx::PxJointAngularLimitPair const&);  // vt[39]
   virtual void getTwistLimit();  // vt[40]
   virtual void setSwingLimit(physx::PxJointLimitCone const&);  // vt[41]

@@ -91,9 +91,15 @@ void WorldBlueprint::updateTick()
 {
 }
 
-undefined4 WorldBlueprint::getAttrib(int)
+undefined4 WorldBlueprint::getAttrib(int attr)
 {
-  return (undefined4)0;
+  if (attr != 0) {
+    return (undefined4)0;
+  }
+  float numerator = static_cast<float>(*thAt<0x104, int32_t>(this));
+  float denominator = static_cast<float>(*thAt<0x100, int32_t>(this));
+  float result = numerator / denominator;
+  return (undefined4)__builtin_bit_cast(uint32_t, result);
 }
 
 void WorldBlueprint::StartWorking(char const*, char const*)

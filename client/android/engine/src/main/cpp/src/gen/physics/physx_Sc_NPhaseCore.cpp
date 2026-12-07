@@ -465,8 +465,99 @@ void physx::Sc::NPhaseCore::runOverlapFilters(unsigned int, physx::Bp::AABBOverl
 {
 }
 
-void physx::Sc::NPhaseCore::unregisterInteraction(physx::Sc::ElementSimInteraction*)
+// ---- unregisterInteraction @ 0x01293750
+// 原库: 以交互对象 +0x1c/+0x20 的两个 32 位键查 +0x7a8..+0x7c8 元素交互表,
+// 命中后从桶链摘除, 用末位条目回填, 并修正回填项在桶链中的位置。
+void physx::Sc::NPhaseCore::unregisterInteraction(physx::Sc::ElementSimInteraction* interaction)
 {
+  struct ElementInteractionKeyView32
+  {
+    unsigned char _pad_0000[0x1c];
+    unsigned int mKeyLo;                 // +0x1c
+    unsigned int mKeyHi;                 // +0x20
+  };
+  static_assert(offsetof(ElementInteractionKeyView32, mKeyLo) == 0x1c, "interaction key +0x1c");
+  static_assert(offsetof(ElementInteractionKeyView32, mKeyHi) == 0x20, "interaction key +0x20");
+
+  char* const self = reinterpret_cast<char*>(this);
+  const int count = *reinterpret_cast<int*>(self + 0x7c8);
+  if (count == 0)
+  {
+    return;
+  }
+  const ElementInteractionKeyView32& key = *reinterpret_cast<const ElementInteractionKeyView32*>(interaction);
+  unsigned int lo = key.mKeyLo;
+  unsigned int hi = key.mKeyHi;
+  if (hi < lo)
+  {
+    const unsigned int tmp = lo;
+    lo = hi;
+    hi = tmp;
+  }
+
+  unsigned int h = ((((lo & 0x3ffffu) >> 2) | ((hi >> 2) << 0x10)) * 0xffff8001u) - 1u;
+  h = (h ^ (h >> 10)) * 9u;
+  h = ((h ^ (h >> 6)) * 0xfffff801u) - 1u;
+  const unsigned int mask = *reinterpret_cast<unsigned int*>(self + 0x7b8) - 1u;
+  int* const buckets = *reinterpret_cast<int* const*>(self + 0x7b0);
+  int* const next = *reinterpret_cast<int* const*>(self + 0x7ac);
+  unsigned int* const entries = *reinterpret_cast<unsigned int* const*>(self + 0x7a8);
+  if (buckets == nullptr || next == nullptr || entries == nullptr)
+  {
+    return;
+  }
+
+  const unsigned int index = (h ^ (h >> 0x10)) & mask;
+  int* const bucket = buckets + index;
+  int idx = *bucket;
+  if (idx == -1)
+  {
+    return;
+  }
+  do
+  {
+    unsigned int* const entry = entries + static_cast<unsigned int>(idx) * 3u;
+    if (lo == entry[0] && hi == entry[1])
+    {
+      *bucket = next[idx];
+      *reinterpret_cast<int*>(self + 0x7c8) = count - 1;
+      *reinterpret_cast<int*>(self + 0x7c4) = *reinterpret_cast<int*>(self + 0x7c4) + 1;
+      if (count - 1 != idx)
+      {
+        const int last = count - 1;
+        const unsigned int* const moved = entries + static_cast<unsigned int>(last) * 3u;
+        entry[0] = moved[0];
+        entry[1] = moved[1];
+        entry[2] = moved[2];
+        next[idx] = next[last];
+        const unsigned int* const movedEntry = entries + static_cast<unsigned int>(idx) * 3u;
+        unsigned int mh = ((((movedEntry[0] & 0x3ffffu) >> 2) | ((movedEntry[1] >> 2) << 0x10)) * 0xffff8001u) - 1u;
+        mh = (mh ^ (mh >> 10)) * 9u;
+        mh = ((mh ^ (mh >> 6)) * 0xfffff801u) - 1u;
+        const unsigned int movedIndex = (mh ^ (mh >> 0x10)) & mask;
+        int* const movedBucket = buckets + movedIndex;
+        if (*movedBucket == last)
+        {
+          *movedBucket = idx;
+        }
+        else
+        {
+          int j = *movedBucket;
+          while (j != -1 && next[j] != last)
+          {
+            j = next[j];
+          }
+          if (j != -1)
+          {
+            next[j] = idx;
+          }
+        }
+      }
+      *reinterpret_cast<int*>(self + 0x7c0) = *reinterpret_cast<int*>(self + 0x7c0) - 1;
+      return;
+    }
+    idx = next[idx];
+  } while (idx != -1);
 }
 
 void physx::Sc::NPhaseCore::updateDirtyInteractions(physx::PxsContactManagerOutputIterator&, bool)

@@ -342,8 +342,53 @@ undefined4 physx::Dy::createContactPatches(physx::Dy::CorrelationBuffer&, physx:
   return (undefined4)0;
 }
 
-void physx::Dy::createDriveOrLimit(physx::Dy::SolverConstraint1DExt&, float, float, float, bool, bool, physx::Cm::SpatialVectorV const&, physx::Cm::SpatialVectorV const&, float)
+// ---- createDriveOrLimit @ 0x01218acc
+// 原库把两个 Cm::SpatialVectorV 的 8 个 32 位槽写入描述符 +0x60..+0x9c,
+// 再写驱动参数与 1.0f 位型; 浮点乘积按 32 位位型计算.
+void physx::Dy::createDriveOrLimit(physx::Dy::SolverConstraint1DExt& c, float a2, float a3,
+                                   float a4, bool a5, bool a6,
+                                   physx::Cm::SpatialVectorV const& v1,
+                                   physx::Cm::SpatialVectorV const& v2, float a9)
 {
+  using namespace dy_desc_view;
+  void* const d = &c;
+  const void* const p1 = &v1;
+  const void* const p2 = &v2;
+  wr32(d, 0x60, rd32(p1, 0x00));
+  wr32(d, 0x64, rd32(p1, 0x04));
+  wr32(d, 0x68, rd32(p1, 0x08));
+  wr32(d, 0x6c, rd32(p1, 0x0c));
+  wr32(d, 0x70, rd32(p1, 0x10));
+  wr32(d, 0x74, rd32(p1, 0x14));
+  wr32(d, 0x78, rd32(p1, 0x18));
+  wr32(d, 0x7c, rd32(p1, 0x1c));
+  wr32(d, 0x80, rd32(p2, 0x00));
+  wr32(d, 0x84, rd32(p2, 0x04));
+  wr32(d, 0x88, rd32(p2, 0x08));
+  wr32(d, 0x8c, rd32(p2, 0x0c));
+  wr32(d, 0x90, rd32(p2, 0x10));
+  wr32(d, 0x94, rd32(p2, 0x14));
+  wr32(d, 0x98, rd32(p2, 0x18));
+  wr32(d, 0x9c, rd32(p2, 0x1c));
+  wr32(d, 0x50, physx_fpu::fromFloat(a3));
+  wr32(d, 0x54, physx_fpu::fromFloat(a4));
+  const uint32_t signedA2 = physx_fpu::fromFloat(a2) + 0x80000000u;
+  const uint32_t signedA9 = physx_fpu::fromFloat(a9) + 0x80000000u;
+  wr32(d, 0x2c, signedA9);
+  wr32(d, 0x3c, 0x3f800000u);
+  const uint32_t product = physx_fpu::fmul(signedA9, signedA2);
+  wr32(d, 0x0c, product);
+  uint32_t gate = product;
+  if (!a5 && (!a6 || physx_fpu::flt(physx_fpu::fromFloat(a2), 0x00000000u)))
+  {
+    gate = 0u;
+  }
+  wr32(d, 0x1c, gate);
+  wr32(d, 0x58, 0u);
+  wr32(d, 0x5c, 0u);
+  wr32(d, 0x40, rd32(d, 0x20));
+  wr32(d, 0x44, rd32(d, 0x24));
+  wr32(d, 0x48, rd32(d, 0x28));
 }
 
 void physx::Dy::createDriveOrLimit(physx::Dy::SolverConstraint1DExtStep&, float, float, float, bool, float, float, float, bool, physx::Cm::SpatialVectorV const&, physx::Cm::SpatialVectorV const&, float)
