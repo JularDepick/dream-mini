@@ -2,6 +2,12 @@
 // class: BlockBonfire
 #include "gen/game/BlockBonfire.h"
 #include "gen/th_abi.h"
+#include "gen/game/BlockGeomTemplate.h"
+#include "gen/game/WCoord.h"
+#include "gen/physics/CollisionDetect.h"
+#include <cstdint>
+
+typedef uintptr_t (*r94UiFn)(...);
 
 // ---- BlockBonfire @ 0x00d95ec0 ----
 BlockBonfire::BlockBonfire() : ModelBlockMaterial()
@@ -37,8 +43,70 @@ int BlockBonfire::getGeomName()
   return (int)(uintptr_t)"bonfire";
 }
 
-void BlockBonfire::createCollideData(CollisionDetect*, World*, WCoord const&)
+void BlockBonfire::createCollideData(CollisionDetect* aDetect, World* aWorld, WCoord const& aCoord)
 {
+  const uint32_t geomHandle = *thAt<0x14, uint32_t>(this);
+  if (aDetect == nullptr || aWorld == nullptr || geomHandle == 0u)
+  {
+    return;
+  }
+
+  const uintptr_t worldVt = static_cast<uintptr_t>(*reinterpret_cast<const uint32_t*>(aWorld));
+  const uintptr_t section = ((r94UiFn)(*(uintptr_t*)(worldVt + thVSlot<0x2c>())))(aWorld, &aCoord);
+  if (section == 0u)
+  {
+    return;
+  }
+
+  const uint8_t* const secBytes = reinterpret_cast<const uint8_t*>(section);
+  int32_t rel[3];
+  rel[0] = aCoord.x - *reinterpret_cast<const int32_t*>(secBytes + 0xc);
+  rel[1] = aCoord.y - *reinterpret_cast<const int32_t*>(secBytes + 0x10);
+  rel[2] = aCoord.z - *reinterpret_cast<const int32_t*>(secBytes + 0x14);
+  uint32_t meshIds[8] = {0};
+  uint32_t faces[16] = {0};
+  const uintptr_t thisVt = static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(this));
+  typedef uintptr_t (*GeomIdFn)(void*, uint32_t*, uint32_t*, uintptr_t, int32_t*);
+  const uintptr_t count = ((GeomIdFn)(*(uintptr_t*)(thisVt + thVSlot<0x140>())))(this, meshIds, faces, section, rel);
+
+  const int32_t baseX = aCoord.x * 100;
+  const int32_t baseY = aCoord.y * 100;
+  const int32_t baseZ = aCoord.z * 100;
+  WCoord wMin;
+  WCoord wMax;
+  int32_t* const mn = reinterpret_cast<int32_t*>(&wMin);
+  int32_t* const mx = reinterpret_cast<int32_t*>(&wMax);
+  BlockGeomTemplate* const geom = reinterpret_cast<BlockGeomTemplate*>(static_cast<uintptr_t>(geomHandle));
+
+  if (count == 1u)
+  {
+    geom->getBoundBox(wMin, wMax, meshIds[0], 1.0f, static_cast<int32_t>(faces[0]), false);
+    const int32_t lo[3] = {mn[0], mn[1], mn[2]};
+    const int32_t hi[3] = {mx[0], mx[1], mx[2]};
+    mn[0] = baseX + lo[0];
+    mn[1] = baseY + lo[1];
+    mn[2] = baseZ + lo[2];
+    mx[0] = baseX + hi[0];
+    mx[1] = baseY + hi[1];
+    mx[2] = baseZ + hi[2];
+    aDetect->addObstacle(wMin, wMax);
+    return;
+  }
+
+  if (count == 3u)
+  {
+    geom->getBoundBox(wMin, wMax, meshIds[0], 1.0f, static_cast<int32_t>(faces[1]), false);
+    const int32_t lo[3] = {mn[0], mn[1], mn[2]};
+    const int32_t hi[3] = {mx[0], mx[1], mx[2]};
+    const uintptr_t extra = ((r94UiFn)(*(uintptr_t*)(thisVt + thVSlot<0x148>())))(this);
+    mn[0] = baseX + lo[0];
+    mn[1] = baseY + lo[1];
+    mn[2] = baseZ + lo[2];
+    mx[0] = baseX + hi[0];
+    mx[1] = baseY + hi[1] + static_cast<int32_t>(extra);
+    mx[2] = baseZ + hi[2];
+    aDetect->addObstacle(wMin, wMax);
+  }
 }
 
 // ---- hasContainer @ 00d95898

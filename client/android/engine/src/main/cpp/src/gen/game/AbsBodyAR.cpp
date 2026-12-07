@@ -176,14 +176,33 @@ undefined4 AbsBodyAR::getSDKPointsFittingMaxRMSE()
   return uVar1;
 }
 
-undefined4 AbsBodyAR::getSequenceIdByIndex(int)
+undefined4 AbsBodyAR::getSequenceIdByIndex(int arg2)
 {
-  return (undefined4)0;
+  uintptr_t body = (uintptr_t)*thAt<0x178, uint32_t>(this);
+  if (body == 0) {
+    return (undefined4)0;
+  }
+  Ogre::ModelData *model = reinterpret_cast<Ogre::ModelData *>(
+    (uintptr_t)reinterpret_cast<ActorBody *>(body)->getModelData());
+  if (model == nullptr) {
+    return (undefined4)0;
+  }
+  return model->getSequenceIdByIndex(arg2);
 }
 
 int AbsBodyAR::getSequenceIdCount()
 {
-  return (int)0;
+  uintptr_t body = (uintptr_t)*thAt<0x178, uint32_t>(this);
+  if (body == 0) {
+    return 0;
+  }
+  Ogre::ModelData *model = reinterpret_cast<Ogre::ModelData *>(
+    (uintptr_t)reinterpret_cast<ActorBody *>(body)->getModelData());
+  if (model == nullptr) {
+    return 0;
+  }
+  model->getSequenceIdList();
+  return (int)((*thAt<0x60, int32_t>(model) - *thAt<0x5c, int32_t>(model)) >> 2);
 }
 
 int AbsBodyAR::getSkinActorBody(int)

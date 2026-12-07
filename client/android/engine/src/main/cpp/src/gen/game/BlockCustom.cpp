@@ -2,6 +2,13 @@
 // class: BlockCustom
 #include "gen/game/BlockCustom.h"
 #include "gen/game/BlockMaterial.h"
+#include "gen/th_abi.h"
+#include "gen/game/BlockGeomTemplate.h"
+#include "gen/game/WCoord.h"
+#include "gen/physics/CollisionDetect.h"
+#include <cstdint>
+
+typedef uintptr_t (*r94UiFn)(...);
 
 BlockCustom::BlockCustom()
 {
@@ -30,8 +37,47 @@ undefined4 BlockCustom::getDefaultGeomName()
   return (undefined4)0;
 }
 
-void BlockCustom::createCollideData(CollisionDetect*, World*, WCoord const&)
+void BlockCustom::createCollideData(CollisionDetect* aDetect, World* aWorld, WCoord const& aCoord)
 {
+  if (aDetect == nullptr || aWorld == nullptr)
+  {
+    return;
+  }
+
+  const uintptr_t worldVt = static_cast<uintptr_t>(*reinterpret_cast<const uint32_t*>(aWorld));
+  const int32_t dir = static_cast<int32_t>(((r94UiFn)(*(uintptr_t*)(worldVt + thVSlot<0x40>())))(aWorld, &aCoord));
+  const int32_t baseX = aCoord.x * 100;
+  const int32_t baseY = aCoord.y * 100;
+  const int32_t baseZ = aCoord.z * 100;
+  WCoord wMin;
+  WCoord wMax;
+  int32_t* const mn = reinterpret_cast<int32_t*>(&wMin);
+  int32_t* const mx = reinterpret_cast<int32_t*>(&wMax);
+  mn[0] = baseX;
+  mn[1] = baseY;
+  mn[2] = baseZ;
+  mx[0] = baseX + 100;
+  mx[1] = baseY + 100;
+  mx[2] = baseZ + 100;
+
+  const uint32_t geomHandle = *thAt<0x14, uint32_t>(this);
+  if (geomHandle == 0u)
+  {
+    aDetect->addObstacle(wMin, wMax);
+    return;
+  }
+
+  BlockGeomTemplate* const geom = reinterpret_cast<BlockGeomTemplate*>(static_cast<uintptr_t>(geomHandle));
+  geom->getBoundBox(wMin, wMax, 0u, 1.0f, dir % 4, false);
+  const int32_t lo[3] = {mn[0], mn[1], mn[2]};
+  const int32_t hi[3] = {mx[0], mx[1], mx[2]};
+  mn[0] = baseX + lo[0];
+  mn[1] = baseY + lo[1];
+  mn[2] = baseZ + lo[2];
+  mx[0] = baseX + hi[0];
+  mx[1] = baseY + hi[1];
+  mx[2] = baseZ + hi[2];
+  aDetect->addObstacle(wMin, wMax);
 }
 
 // ---- isOpaqueCube @ 00da1018

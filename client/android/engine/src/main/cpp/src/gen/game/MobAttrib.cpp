@@ -102,7 +102,13 @@ undefined4 MobAttrib::getFoodReduce()
 
 undefined4 MobAttrib::getMaxFood()
 {
-  return (undefined4)0;
+  uint32_t handle = *thAt<0xa8, uint32_t>(this);
+  if (handle == 0) {
+    return (undefined4)0;
+  }
+  int32_t raw = *thAtRaw<0x440, int32_t>((void *)(uintptr_t)handle);
+  float value = static_cast<float>(raw);
+  return (undefined4)__builtin_bit_cast(uint32_t, value);
 }
 
 void MobAttrib::onCurToolUsed(int)

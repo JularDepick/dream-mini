@@ -37,6 +37,15 @@ undefined1 ARBoneNode::needFixing()
 
 void ARBoneNode::reset()
 {
+  *thAt<0xe9, uint8_t>(this) = 0;
+  uint32_t head = *thAt<0x8, uint32_t>(this);
+  while (head != 0 && head != (uintptr_t)thAt<0x8>(this)) {
+    uint32_t next = *thAtRaw<0x0, uint32_t>((void *)(uintptr_t)head);
+    delete reinterpret_cast<char *>((uintptr_t)head);
+    head = next;
+  }
+  *thAt<0x8, uint32_t>(this) = (uint32_t)(uintptr_t)thAt<0x8>(this);
+  *thAt<0xc, uint32_t>(this) = (uint32_t)(uintptr_t)thAt<0x8>(this);
 }
 
 undefined4 ARBoneNode::updateBonePos(_cg_ns_ARBoneNode_SDKBonePos&)

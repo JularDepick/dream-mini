@@ -3,6 +3,12 @@
 #include "gen/game/TorchMaterial.h"
 #include "gen/game/BaseSection.h"
 #include "gen/game/WCoord.h"
+#include "gen/th_abi.h"
+#include "gen/game/BlockGeomTemplate.h"
+#include "gen/physics/CollisionDetect.h"
+#include <cstdint>
+
+typedef uintptr_t (*r94UiFn)(...);
 
 TorchMaterial::TorchMaterial()
 {
@@ -30,8 +36,37 @@ int TorchMaterial::getGeomName()
   return (int)(intptr_t)"torch";
 }
 
-void TorchMaterial::createCollideData(CollisionDetect*, World*, WCoord const&)
+void TorchMaterial::createCollideData(CollisionDetect* aDetect, World* aWorld, WCoord const& aCoord)
 {
+  const uint32_t geomHandle = *thAt<0x14, uint32_t>(this);
+  if (aDetect == nullptr || aWorld == nullptr || geomHandle == 0u)
+  {
+    return;
+  }
+
+  const uintptr_t worldVt = static_cast<uintptr_t>(*reinterpret_cast<const uint32_t*>(aWorld));
+  const int32_t dir = static_cast<int32_t>(((r94UiFn)(*(uintptr_t*)(worldVt + thVSlot<0x40>())))(aWorld, &aCoord));
+  const uint32_t meshIndex = (dir == 4) ? 1u : 0u;
+  const int32_t face = dir & 3;
+
+  const int32_t baseX = aCoord.x * 100;
+  const int32_t baseY = aCoord.y * 100;
+  const int32_t baseZ = aCoord.z * 100;
+  WCoord wMin;
+  WCoord wMax;
+  BlockGeomTemplate* const geom = reinterpret_cast<BlockGeomTemplate*>(static_cast<uintptr_t>(geomHandle));
+  geom->getBoundBox(wMin, wMax, meshIndex, 1.0f, face, false);
+  int32_t* const mn = reinterpret_cast<int32_t*>(&wMin);
+  int32_t* const mx = reinterpret_cast<int32_t*>(&wMax);
+  const int32_t lo[3] = {mn[0], mn[1], mn[2]};
+  const int32_t hi[3] = {mx[0], mx[1], mx[2]};
+  mn[0] = baseX + lo[0];
+  mn[1] = baseY + lo[1];
+  mn[2] = baseZ + lo[2];
+  mx[0] = baseX + hi[0];
+  mx[1] = baseY + hi[1];
+  mx[2] = baseZ + hi[2];
+  aDetect->addObstacle(wMin, wMax);
 }
 
 void TorchMaterial::onPlayRandEffect(World*, WCoord const&)
