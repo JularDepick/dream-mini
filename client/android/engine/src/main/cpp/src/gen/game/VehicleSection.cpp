@@ -54,7 +54,6 @@ int VehicleSection::getNeighborBlock(WCoord const&, WCoord const&)
 
 undefined4 VehicleSection::getLight2(WCoord const&, bool)
 {
-
   return (undefined4)0;
 }
 

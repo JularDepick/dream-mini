@@ -328,10 +328,12 @@ undefined4 Ogre::GetMobilePhoneInfo()
   return (undefined4)0;
 }
 
+// ---- GetNetworkSignal @ 00ee00ec ----
 void Ogre::GetNetworkSignal()
 {
 }
 
+// ---- GetNetworkState @ 00ee00e4 ----
 void Ogre::GetNetworkState()
 {
 }
@@ -457,8 +459,20 @@ void Ogre::IsAppInstall(char const* p0)
   IsShareAppInstalledJNI(p0);
 }
 
-undefined4 Ogre::IsCharInSet(wchar_t const*, int, wchar_t)
+// ---- IsCharInSet @ 00e72840 ----
+undefined4 Ogre::IsCharInSet(wchar_t const* set, int count, wchar_t value)
 {
+  // 原库 wchar_t 是 2 字节; 宿主是 4 字节, 按 16 位序列比较避免宽度漂移.
+  uint16_t const* words = reinterpret_cast<uint16_t const*>(set);
+  uint16_t wanted = static_cast<uint16_t>(value);
+  if (count < 1) {
+    return (undefined4)0;
+  }
+  for (int i = 0; i < count; ++i) {
+    if (words[i] == wanted) {
+      return (undefined4)1;
+    }
+  }
   return (undefined4)0;
 }
 

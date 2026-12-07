@@ -141,8 +141,70 @@ void physx::Dy::FeatherstoneArticulation::copyInternalStateToCache(physx::PxArti
 {
 }
 
-void physx::Dy::FeatherstoneArticulation::packJointData(float const*, float*)
+void physx::Dy::FeatherstoneArticulation::packJointData(float const* p1, float* p2)
 {
+  if (*thAt<0x1c0, uint32_t>(this) < 2u)
+  {
+    return;
+  }
+  int links = static_cast<int>(reinterpret_cast<uintptr_t>(physx_rt::ptrSlotGet(f01bc_links)));
+  int joints = static_cast<int>(reinterpret_cast<uintptr_t>(physx_rt::ptrSlotGet(*thAt<0x1c8, unsigned int>(this))));
+  const uint32_t* src = reinterpret_cast<const uint32_t*>(reinterpret_cast<const unsigned char*>(p1) + 0x14);
+  unsigned char* const dst = reinterpret_cast<unsigned char*>(p2);
+  const int linksEnd = links + (static_cast<int>(*thAt<0x1c0, uint32_t>(this)) + 0x7ffffff) * 0x20;
+  do
+  {
+    const int core = *reinterpret_cast<int*>(reinterpret_cast<unsigned char*>(links) + 0x34);
+    const int jointOff = *reinterpret_cast<int*>(reinterpret_cast<unsigned char*>(joints) + 0x98) * 4;
+    int r11, r9, r12, r3, r5, r2, r8;
+    if (*reinterpret_cast<int8_t*>(reinterpret_cast<unsigned char*>(core) + 0x102) == 0)
+    {
+      r11 = 0x10; r9 = 0xc; r12 = 8; r3 = 4; r5 = 0;
+    }
+    else
+    {
+      r11 = 0x14;
+      *reinterpret_cast<uint32_t*>(dst + jointOff) = src[-5];
+      r9 = 0x10; r12 = 0xc; r3 = 8; r5 = 4;
+    }
+    r2 = r3;
+    r8 = r9;
+    if (*reinterpret_cast<int8_t*>(reinterpret_cast<unsigned char*>(core) + 0x103) != 0)
+    {
+      *reinterpret_cast<uint32_t*>(dst + jointOff + r5) = src[-4];
+      r2 = r12;
+      r5 = r3;
+      r8 = r11;
+      r12 = r9;
+    }
+    r3 = r2;
+    if (*reinterpret_cast<int8_t*>(reinterpret_cast<unsigned char*>(core) + 0x104) != 0)
+    {
+      *reinterpret_cast<uint32_t*>(dst + jointOff + r5) = src[-3];
+      r3 = r12;
+      r5 = r2;
+      r12 = r8;
+    }
+    r9 = r3;
+    if (*reinterpret_cast<int8_t*>(reinterpret_cast<unsigned char*>(core) + 0x105) != 0)
+    {
+      *reinterpret_cast<uint32_t*>(dst + jointOff + r5) = src[-2];
+      r9 = r12;
+      r5 = r3;
+    }
+    if (*reinterpret_cast<int8_t*>(reinterpret_cast<unsigned char*>(core) + 0x106) != 0)
+    {
+      *reinterpret_cast<uint32_t*>(dst + jointOff + r5) = src[-1];
+      r5 = r9;
+    }
+    links += 0x20;
+    joints += 0x50;
+    if (*reinterpret_cast<int8_t*>(reinterpret_cast<unsigned char*>(core) + 0x107) != 0)
+    {
+      *reinterpret_cast<uint32_t*>(dst + jointOff + r5) = *src;
+    }
+    src += 6;
+  } while (links != linksEnd);
 }
 
 void physx::Dy::FeatherstoneArticulation::unpackJointData(float const* p1, float* p2)

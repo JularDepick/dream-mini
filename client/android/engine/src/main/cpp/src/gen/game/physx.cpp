@@ -13,9 +13,14 @@ undefined4 physx::GetMFrictionVsSlipGraph(physx::PxVehicleTireData const* data, 
   return *(undefined4 *)((char const*)data + (index + axis * 2 + 4) * 4);
 }
 
-byte physx::GetMaterialIndex(physx::Gu::HeightFieldData const*, unsigned int)
+// ---- GetMaterialIndex @ 013a5f08 ----
+byte physx::GetMaterialIndex(physx::Gu::HeightFieldData const* data, unsigned int index)
 {
-  return (byte)0;
+  // HeightFieldData 在 types.h 只有前置声明; 原库 +0x2c 起按 4 字节槽交错存奇偶 material,
+  // 这里按字节基址读取, 不把不透明对象当 uintptr_t 指针.
+  unsigned char const* base = reinterpret_cast<unsigned char const*>(data) + 0x2c;
+  unsigned char const* slot = base + (index >> 1) * 4 + ((index & 1u) != 0 ? 3 : 2);
+  return (byte)(*slot & 0x7f);
 }
 
 // ---- GetNbTorqueCurvePair @ 013f92f0 ----

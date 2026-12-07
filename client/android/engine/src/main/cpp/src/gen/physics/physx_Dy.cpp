@@ -132,6 +132,36 @@ inline void writeVec7(void* out, uint32_t x, uint32_t y, uint32_t z,
 
 }  // namespace dy_dyn_view
 
+// ---- r97-dyn shared 1D writeback helper ----
+namespace dy_dyn_view {
+inline void finishWriteBack1D(const unsigned char* base, void* out)
+{
+  using namespace dy_desc_view;
+  const unsigned stride = rd8(base, 0x00) == 4u ? 0xa0u : 0x60u;
+  const uint32_t count = rd8(base, 0x01);
+  uint32_t sx = 0, sy = 0, sz = 0, ax = 0, ay = 0, az = 0;
+  const unsigned char* cur = base;
+  for (uint32_t k = 0; k < count; ++k, cur += stride) {
+    if ((rd32(cur, 0x8c) & 2u) == 0) continue;
+    const uint32_t imp = rd32(cur, 0x88);
+    sx = physx_fpu::fadd(sx, fmul(imp, rd32(cur, 0x30)));
+    sy = physx_fpu::fadd(sy, fmul(imp, rd32(cur, 0x34)));
+    sz = physx_fpu::fadd(sz, fmul(imp, rd32(cur, 0x38)));
+    ax = physx_fpu::fadd(ax, fmul(imp, rd32(cur, 0x70)));
+    ay = physx_fpu::fadd(ay, fmul(imp, rd32(cur, 0x74)));
+    az = physx_fpu::fadd(az, fmul(imp, rd32(cur, 0x78)));
+  }
+  const uint32_t a = rd32(base, 0x10);
+  const uint32_t b = rd32(base, 0x14);
+  const uint32_t c = rd32(base, 0x18);
+  const uint32_t ax2 = fsub(ax, fsub(fmul(b, sz), fmul(c, sy)));
+  const uint32_t ay2 = fsub(ay, fsub(fmul(c, sx), fmul(a, sz)));
+  const uint32_t az2 = fsub(az, fsub(fmul(a, sy), fmul(b, sx)));
+  const uint32_t flag = finishFlag(sx, sy, sz, ax2, ay2, az2, rd32(base, 0x04), rd32(base, 0x08));
+  writeVec7(out, sx, sy, sz, flag, ax2, ay2, az2);
+}
+}  // namespace dy_dyn_view
+
 
 void physx::Dy::PxcFsApplyJointDrives(physx::Dy::FsData&, physx::shdfnd::aos::Vec3V const*)
 {
@@ -240,8 +270,16 @@ void physx::Dy::chainTasks(physx::PxLightCpuTask*, physx::PxLightCpuTask*)
 {
 }
 
-void physx::Dy::clearExt1D(physx::PxSolverConstraintDesc const&, physx::Dy::SolverContext&)
+void physx::Dy::clearExt1D(physx::PxSolverConstraintDesc const& desc, physx::Dy::SolverContext&)
 {
+  using namespace dy_desc_view;
+  unsigned char* const base = static_cast<unsigned char*>(slotPtr(&desc, 0x18));
+  if (base == 0) return;
+  const uint32_t count = rd8(base, 0x01);
+  unsigned char* row = base + 0x30;
+  for (uint32_t k = 0; k < count; ++k, row += 0xa0) {
+    wr32(row, 0x58, 0);
+  }
 }
 
 void physx::Dy::computeBlockStreamByteSizes4(physx::PxSolverContactDesc*, unsigned int&, unsigned int*, physx::Dy::CorrelationBuffer const&)
@@ -265,8 +303,17 @@ void physx::Dy::computeSphericalJointPositions(physx::PxQuat, physx::PxQuat, phy
 {
 }
 
-void physx::Dy::conclude1D(physx::PxSolverConstraintDesc const&, physx::Dy::SolverContext&)
+void physx::Dy::conclude1D(physx::PxSolverConstraintDesc const& desc, physx::Dy::SolverContext&)
 {
+  using namespace dy_desc_view;
+  unsigned char* const base = static_cast<unsigned char*>(slotPtr(&desc, 0x18));
+  if (base == 0) return;
+  const unsigned stride = rd8(base, 0x00) == 4u ? 0xa0u : 0x60u;
+  const uint32_t count = rd8(base, 0x01);
+  unsigned char* row = base + 0x30;
+  for (uint32_t k = 0; k < count; ++k, row += stride) {
+    wr32(row, 0x0c, rd32(row, 0x1c));
+  }
 }
 
 void physx::Dy::conclude1DStep(physx::PxSolverConstraintDesc const&)
@@ -308,8 +355,31 @@ void physx::Dy::concludeContact(physx::PxSolverConstraintDesc const&)
 {
 }
 
-void physx::Dy::concludeContact(physx::PxSolverConstraintDesc const&, physx::Dy::SolverContext&)
+void physx::Dy::concludeContact(physx::PxSolverConstraintDesc const& desc, physx::Dy::SolverContext&)
 {
+  using namespace dy_desc_view;
+  unsigned char* const base = static_cast<unsigned char*>(slotPtr(&desc, 0x18));
+  if (base == 0) return;
+  unsigned char* const end = base + static_cast<size_t>(rd16(&desc, 0x16)) * 0x10u;
+  unsigned char* cur = base;
+  while (cur < end) {
+    const uint32_t nContacts = rd8(cur, 0x02);
+    const uint32_t nFrictions = rd8(cur, 0x03);
+    unsigned contactStride;
+    if (rd8(cur, 0x00) == 3u) contactStride = nContacts != 0 ? 0x70u : 0x80u;
+    else contactStride = nContacts != 0 ? 0x30u : 0x40u;
+    unsigned char* point = cur + 0x40;
+    for (uint32_t k = 0; k < nContacts; ++k, point += contactStride) {
+      wr32(point, 0x24, rd32(point, 0x28));
+    }
+    if (rd8(cur, 0x00) == 3u) point += ((nContacts + 3u) & ~3u) * 4u;
+    else point = cur + 0x40 + nContacts * contactStride;
+    const unsigned frictionStride = rd8(cur, 0x00) == 3u ? 0x80u : 0x40u;
+    for (uint32_t k = 0; k < nFrictions; ++k, point += frictionStride) {
+      wr32(point, 0x2c, 0);
+    }
+    cur = point;
+  }
 }
 
 void physx::Dy::concludeContact4_Block(physx::PxSolverConstraintDesc const*)
@@ -1255,8 +1325,15 @@ void physx::Dy::writeBack1D(physx::PxSolverConstraintDesc const& d)
   writeVec7(out, sx, sy, sz, flag, ax2, ay2, az2);
 }
 
-void physx::Dy::writeBack1D(physx::PxSolverConstraintDesc const&, physx::Dy::SolverContext&, physx::PxSolverBodyData&, physx::PxSolverBodyData&)
+void physx::Dy::writeBack1D(physx::PxSolverConstraintDesc const& desc, physx::Dy::SolverContext&, physx::PxSolverBodyData&, physx::PxSolverBodyData&)
 {
+  using namespace dy_desc_view;
+  using namespace dy_dyn_view;
+  void* const out = slotPtr(&desc, 0x1c);
+  if (out == 0) return;
+  unsigned char const* const base = static_cast<unsigned char const*>(slotPtr(&desc, 0x18));
+  if (base == 0) return;
+  finishWriteBack1D(base, out);
 }
 
 void physx::Dy::writeBack1D4(physx::PxConstraintBatchHeader const&, physx::PxSolverConstraintDesc const*, physx::Dy::SolverContext*)

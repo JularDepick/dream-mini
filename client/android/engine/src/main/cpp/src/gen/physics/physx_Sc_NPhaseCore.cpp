@@ -447,8 +447,61 @@ void physx::Sc::NPhaseCore::removeFromForceThresholdContactEventPairs(physx::Sc:
   }
 }
 
-void physx::Sc::NPhaseCore::removeFromPersistentContactEventPairs(physx::Sc::ShapeInteraction*)
+// ---- removeFromPersistentContactEventPairs @ 0x01293bac
+// 原库: si+0x34 是持久事件对数组下标, si+0x2c 第 22 位是在表标志;
+//   this+0x10 是数组槽, this+0x14 / +0x1c 是两个计数, 删除用末位回填.
+void physx::Sc::NPhaseCore::removeFromPersistentContactEventPairs(physx::Sc::ShapeInteraction* si)
 {
+  char* const self = reinterpret_cast<char*>(this);
+  const unsigned int count1c = *reinterpret_cast<unsigned int*>(self + 0x1c);
+  unsigned int index = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(si) + 0x34);
+  unsigned int* const list = *reinterpret_cast<unsigned int* const*>(self + 0x10);
+  unsigned int slotByte;
+
+  if (index < count1c)
+  {
+    const unsigned int last = count1c - 1u;
+    bool needMove;
+    if (index == last)
+    {
+      needMove = false;
+    }
+    else
+    {
+      const unsigned int count14 = *reinterpret_cast<unsigned int*>(self + 0x14);
+      needMove = (count14 > count1c);
+    }
+    if (!needMove)
+    {
+      slotByte = index << 2;
+    }
+    else
+    {
+      slotByte = last * 4u;
+      const unsigned int moved = list[last];
+      list[index] = moved;
+      *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(static_cast<uintptr_t>(moved)) + 0x34) = index;
+      index = last;
+    }
+    *reinterpret_cast<unsigned int*>(self + 0x1c) = last;
+  }
+  else
+  {
+    slotByte = index << 2;
+  }
+
+  *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(si) + 0x34) = 0xffffffffu;
+  *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(si) + 0x2c) &= 0xffdfffffu;
+
+  const unsigned int count14 = *reinterpret_cast<unsigned int*>(self + 0x14);
+  const unsigned int finalIndex = count14 - 1u;
+  const unsigned int moved = list[finalIndex];
+  *reinterpret_cast<unsigned int*>(self + 0x14) = finalIndex;
+  *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(list) + slotByte) = moved;
+  if (index < finalIndex)
+  {
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(static_cast<uintptr_t>(moved)) + 0x34) = index;
+  }
 }
 
 int physx::Sc::NPhaseCore::reserveContactReportPairData(unsigned int, unsigned int, unsigned int&, physx::Sc::ContactReportAllocationManager*)

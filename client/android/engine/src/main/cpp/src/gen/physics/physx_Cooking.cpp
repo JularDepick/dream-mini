@@ -15,8 +15,35 @@ void physx::Cooking::release()
 {
 }
 
-void physx::Cooking::setParams(physx::PxCookingParams const&)
+// ---- setParams @ 0x011925a4
+// 原库: 源 PxCookingParams 按定长字/字节读, 逐项搬到 Cooking 的固定槽位;
+//   +0x10/+0x11/+0x12 与目的 +0x10/+0x11/+0x12 是三个独立的字节槽.
+void physx::Cooking::setParams(physx::PxCookingParams const& params)
 {
+  unsigned char const* const src = reinterpret_cast<unsigned char const*>(&params);
+  unsigned char* const dst = reinterpret_cast<unsigned char*>(this);
+  auto const w = [src](unsigned int off) -> unsigned int
+  {
+    return *reinterpret_cast<unsigned int const*>(src + off);
+  };
+  auto const b = [src](unsigned int off) -> unsigned char
+  {
+    return src[off];
+  };
+  *reinterpret_cast<unsigned int*>(dst + 0x04) = w(0x00);
+  *reinterpret_cast<unsigned int*>(dst + 0x08) = w(0x04);
+  *reinterpret_cast<unsigned int*>(dst + 0x0c) = w(0x08);
+  dst[0x10] = b(0x0c);
+  dst[0x11] = b(0x0d);
+  dst[0x12] = b(0x0e);
+  *reinterpret_cast<unsigned int*>(dst + 0x14) = w(0x10);
+  *reinterpret_cast<unsigned int*>(dst + 0x18) = w(0x14);
+  *reinterpret_cast<unsigned int*>(dst + 0x1c) = w(0x18);
+  *reinterpret_cast<unsigned int*>(dst + 0x20) = w(0x1c);
+  *reinterpret_cast<unsigned int*>(dst + 0x24) = w(0x20);
+  *reinterpret_cast<unsigned int*>(dst + 0x28) = w(0x24);
+  *reinterpret_cast<unsigned int*>(dst + 0x2c) = w(0x28);
+  *reinterpret_cast<unsigned int*>(dst + 0x30) = w(0x2c);
 }
 
 int physx::Cooking::getParams()

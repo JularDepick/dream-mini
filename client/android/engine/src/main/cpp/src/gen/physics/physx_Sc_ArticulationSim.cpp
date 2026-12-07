@@ -245,8 +245,14 @@ void physx::Sc::ArticulationSim::markShapesUpdated(_cg_tmpl_physx_Cm_BitMapBase_
 {
 }
 
-void physx::Sc::ArticulationSim::packJointData(float const*, float*) const
+// ---- packJointData @ 0x012874a8
+// 原库 16 字节: 经 vptr+0x2c 的虚槽转发两个显式形参.
+void physx::Sc::ArticulationSim::packJointData(float const* p1, float* p2) const
 {
+  using Fn = void (*)(float const*, float*);
+  const unsigned char* const vptr = *reinterpret_cast<const unsigned char* const*>(this);
+  const Fn fn = *reinterpret_cast<Fn const*>(vptr + thVSlot<0x2c>());
+  fn(p1, p2);
 }
 
 void physx::Sc::ArticulationSim::releaseCache(physx::PxArticulationCache&) const
@@ -366,8 +372,14 @@ void physx::Sc::ArticulationSim::sleepCheck(float)
 {
 }
 
-void physx::Sc::ArticulationSim::unpackJointData(float const*, float*) const
+// ---- unpackJointData @ 0x012874b8
+// 原库 16 字节: 经 vptr+0x30 的虚槽转发两个显式形参.
+void physx::Sc::ArticulationSim::unpackJointData(float const* p1, float* p2) const
 {
+  using Fn = void (*)(float const*, float*);
+  const unsigned char* const vptr = *reinterpret_cast<const unsigned char* const*>(this);
+  const Fn fn = *reinterpret_cast<Fn const*>(vptr + thVSlot<0x30>());
+  fn(p1, p2);
 }
 
 // ---- updateCached @ 0x012864a4

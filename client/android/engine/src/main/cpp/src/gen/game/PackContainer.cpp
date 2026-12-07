@@ -83,9 +83,23 @@ void PackContainer::clear()
 {
 }
 
-undefined4 PackContainer::findItem(int)
+// ---- findItem @ 006fa6c8 ----
+undefined4 PackContainer::findItem(int itemId)
 {
-  return (undefined4)0;
+  // getGridByItemID 的返回槽在原库是 32 位地址; 宿主 64 位下不能把截断值还原成指针.
+  // 先用它判定命中, 再用同一容器的有效基址重走一遍取真正的 BackPackGrid*.
+  if (getGridByItemID(itemId) == 0) {
+    return (undefined4)0xffffffffu;
+  }
+  char* base = rbPtrCast<char>(*thAt<0x0c, uint32_t>(this));
+  int32_t count = ((*thAt<0x10, int32_t>(this)) - (*thAt<0x0c, int32_t>(this)) >> 2) * -0x11111111;
+  for (int32_t i = 0; i < count; ++i) {
+    BackPackGrid* grid = reinterpret_cast<BackPackGrid*>(base + i * 0x3c);
+    if ((int32_t)grid->getItemID() == itemId) {
+      return (undefined4)grid->getIndex();
+    }
+  }
+  return (undefined4)0xffffffffu;
 }
 
 // ---- getGridByItemID @ 006fa670 ----

@@ -52,9 +52,15 @@ undefined4 SlabMaterial::getPlaceBlockData(World*, WCoord const&, DirectionType,
   return (undefined4)0;
 }
 
-undefined4 SlabMaterial::canAttachedToMecha(int, DirectionType, int, int)
+undefined4 SlabMaterial::canAttachedToMecha(int, DirectionType face, int meta, int)
 {
-  return (undefined4)0;
+  if (face == (DirectionType)4) {
+    return (undefined4)(meta != 1);
+  }
+  if (face == (DirectionType)5) {
+    return (undefined4)(meta != 0);
+  }
+  return (undefined4)1;
 }
 
 void SlabMaterial::dropBlockAsItem(World *a1, WCoord const &a2, int a3, BLOCK_MINE_TYPE a4, float a5)

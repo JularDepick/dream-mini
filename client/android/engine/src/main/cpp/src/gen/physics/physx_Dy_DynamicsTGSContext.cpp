@@ -113,8 +113,59 @@ void physx::Dy::DynamicsTGSContext::resetThreadContexts()
 {
 }
 
-void physx::Dy::DynamicsTGSContext::setDescFromIndices(physx::PxSolverConstraintDesc&, physx::PxsIndexedInteraction const&, unsigned int, physx::PxTGSSolverBodyVel*)
+// ---- setDescFromIndices @ 0x01342d14
+// 原库按 PxsIndexedInteraction 的 +0x2/+0x9 类型字节压缩写 PxSolverConstraintDesc 的
+// +0x00/+0x04/+0x08(2B)/+0x0c/+0x10; 两个记录类型都只有前向声明, 本处用局部视图.
+void physx::Dy::DynamicsTGSContext::setDescFromIndices(physx::PxSolverConstraintDesc& desc, physx::PxsIndexedInteraction const& idx, unsigned int param4, physx::PxTGSSolverBodyVel* bodies)
 {
+  struct IdxView
+  {
+    unsigned char mBytes[0x0a];
+  };
+  struct DescView
+  {
+    unsigned char mBytes[0x14];
+  };
+  static_assert(sizeof(IdxView) == 0x0a, "idx view 10 bytes");
+  static_assert(sizeof(DescView) == 0x14, "desc view 20 bytes");
+
+  const IdxView& in = *reinterpret_cast<const IdxView*>(&idx);
+  DescView& out = *reinterpret_cast<DescView*>(&desc);
+  unsigned int* const dst = reinterpret_cast<unsigned int*>(out.mBytes);
+  const unsigned int* const src = reinterpret_cast<const unsigned int*>(in.mBytes);
+  const unsigned int adj[2] = {param4, 0u};
+  const unsigned int selfAddr = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(this));
+  const unsigned int bodiesAddr = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(bodies));
+  unsigned int type0 = static_cast<unsigned int>(in.mBytes[0x08]);
+  unsigned int raw0 = src[0];
+
+  if (type0 == 2u)
+  {
+    dst[0] = raw0 & 0xffffffc0u;
+    dst[3] = 0u;
+    *reinterpret_cast<unsigned short*>(out.mBytes + 0x08) =
+        static_cast<unsigned short>(raw0) & 0x003fu;
+  }
+  else
+  {
+    dst[0] = (type0 == 3u) ? selfAddr + 0xc0u : bodiesAddr + (raw0 + 1u + adj[type0]) * 0x40u;
+    dst[3] = (type0 == 3u) ? 0u : raw0 + 1u + adj[type0];
+    *reinterpret_cast<unsigned short*>(out.mBytes + 0x08) = 0xffffu;
+  }
+
+  const unsigned int type1 = static_cast<unsigned int>(in.mBytes[0x09]);
+  const unsigned int raw1 = src[1];
+  if (type1 == 2u)
+  {
+    dst[1] = raw1 & 0xffffffc0u;
+    dst[4] = 0u;
+    *reinterpret_cast<unsigned short*>(out.mBytes + 0x0a) =
+        static_cast<unsigned short>(raw1) & 0x003fu;
+    return;
+  }
+  dst[1] = (type1 == 3u) ? selfAddr + 0xc0u : bodiesAddr + (raw1 + 1u + adj[type1]) * 0x40u;
+  dst[4] = (type1 == 3u) ? 0u : raw1 + 1u + adj[type1];
+  *reinterpret_cast<unsigned short*>(out.mBytes + 0x0a) = 0xffffu;
 }
 
 void physx::Dy::DynamicsTGSContext::setDescFromIndices(physx::PxSolverConstraintDesc&, unsigned int, physx::IG::SimpleIslandManager const&, unsigned int*, unsigned int, physx::PxTGSSolverBodyVel*)
