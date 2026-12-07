@@ -8,15 +8,14 @@
 #define CODEGEN_GOOGLE_PROTOBUF_IO_ISTREAMINPUTSTREAM_COPYINGISTREAMINPUTSTREAM_H
 #include "gen/prelude.h"
 #include "gen/types.h"
+#include "gen/data/google_protobuf_io_IstreamInputStream.h"
 #include "gen/data/google_protobuf_io_CopyingInputStream.h"
 #include <istream>
 
 namespace google {
 namespace protobuf {
 namespace io {
-namespace IstreamInputStream {
-
-class CopyingIstreamInputStream : public google::protobuf::io::CopyingInputStream
+class IstreamInputStream::CopyingIstreamInputStream : public google::protobuf::io::CopyingInputStream
 {
 public:
   explicit CopyingIstreamInputStream(std::istream &input);
@@ -24,10 +23,8 @@ public:
   // vt[3] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   virtual ~CopyingIstreamInputStream();  // vt[0..1]
   virtual int Read(void*, int);  // vt[2]
-  std::istream *input_;  // +0x04
+  std::istream *input_;  // 0x04
 };
-}
-
 }
 
 }

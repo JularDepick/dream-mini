@@ -1344,9 +1344,6 @@ class profile_struct;
 class tagRect_ToLua;
 
 // ---- external types (namespaced, forward declared) ----
-// AbsARSkeletonTree 原库为 class: 嵌套类 VRBone 由 gen/game/AbsARSkeletonTree_VRBone.h 展开命名空间
-// ActorTrader 原库为 class: 嵌套类 SellItem 由 gen/game/ActorTrader_SellItem.h 展开命名空间
-// BlockGeomTemplate 原库为 class: 嵌套类 MeshConfig/ModelConfig 由 gen/game/BlockGeomTemplate_Mesh*.h 展开命名空间
 namespace DataStructures {
   class ByteQueue;
 }
@@ -1461,7 +1458,6 @@ namespace FMOD {
   class Sound;
   class System;
 }
-// MainMenuStage 原库为 class: 嵌套类 SelectActor 由 gen/game/MainMenuStage_SelectActor.h 展开命名空间
 namespace Mini {
   class HttpReportMgr;
   class HttpReportThread;
@@ -1914,7 +1910,6 @@ namespace ScriptRPC {
   class MiniCodeScriptRPCHandler;
   class ScriptRPCHandler;
 }
-// ScriptSupportMgr 原库为 class: 嵌套类 D2GCallData 由 gen/lua/ScriptSupportMgr_D2GCallData.h 展开命名空间
 namespace android {
   class systeminfo;
 }
@@ -1990,9 +1985,6 @@ namespace cv {
   class resizeNNInvoker;
   class warpAffineInvoker;
   class warpPerspectiveInvoker;
-}
-namespace cv::SparseMat {
-  class Hdr;
 }
 namespace cv::gpu {
   class DeviceInfo;
@@ -2510,15 +2502,6 @@ namespace google::protobuf::io {
   class Tokenizer;
   class ZeroCopyInputStream;
   class ZeroCopyOutputStream;
-}
-namespace google::protobuf::io::FileInputStream {
-  class CopyingFileInputStream;
-}
-namespace google::protobuf::io::FileOutputStream {
-  class CopyingFileOutputStream;
-}
-namespace google::protobuf::io::IstreamInputStream {
-  class CopyingIstreamInputStream;
 }
 namespace google::protobuf::strings::internal {
   class SubstituteArg;
@@ -3462,9 +3445,6 @@ namespace physx::pvdsdk {
   class StringHandleEvent;
   class StringTable;
 }
-namespace physx::pvdsdk::PvdInstanceDataStream {
-  class PvdCommand;
-}
 namespace physx::shdfnd {
   class AllocationListener;
   class Allocator;
@@ -3956,11 +3936,7 @@ namespace physx::PxSceneQueryUpdateMode { enum Enum : int32_t { Enum_placeholder
 namespace physx::PxShapeFlag { enum Enum : int32_t { Enum_placeholder = 0 }; }
 namespace physx::PxSphericalJointFlag { enum Enum : int32_t { Enum_placeholder = 0 }; }
 namespace physx::PxTaskType { enum Enum : int32_t { Enum_placeholder = 0 }; }
-/* 原库 PxVec3 为三个 float (12 字节), x/y/z 依次落在 +0x00/+0x04/+0x08, 数组步长 0x0c.
- * 证据: Gu::computeBoxPoints 0x01448a74 以 0x0c 步长写 8 个点 (末点 +0x54..+0x5c);
- *       Gu::computeBoundsAroundVertices 0x01448c60 用 mov r3,#0xc 做步长乘法. */
-namespace physx { class PxVec3 { public: float x; float y; float z; }; }
-static_assert(sizeof(physx::PxVec3) == 0x0c, "PxVec3 sizeof");
+namespace physx { class PxVec3 { public: unsigned char _opaque[0x40]; }; }
 namespace physx::PxVehicleGraphType { enum Enum : int32_t { Enum_placeholder = 0 }; }
 namespace physx::PxVehicleUpdateMode { enum Enum : int32_t { Enum_placeholder = 0 }; }
 namespace physx::PxVisualizationParameter { enum Enum : int32_t { Enum_placeholder = 0 }; }

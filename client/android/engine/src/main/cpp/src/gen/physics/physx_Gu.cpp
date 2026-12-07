@@ -6,6 +6,7 @@
 #include <stdint.h>
 
 #include "gen/physics/physx_PxBounds3.h"
+#include "gen/physics/physx_fpu.h"
 
 namespace {
 
@@ -570,9 +571,95 @@ undefined4 physx::Gu::getOverlapFuncTable()
   return (undefined4)0;
 }
 
-void physx::Gu::getPCMConvexData(physx::Gu::ConvexHullV const&, bool, physx::Gu::PolygonalData&)
+// ---- PolygonalData& data) @ 0x015c78ec ----
+// 反解体原文逐句迁移; param_2 是 bool; __aeabi_fmul/fadd 按 physx_fpu 位型复现; +0x24 是含 0x8000 标志的 ushort.
+void physx::Gu::getPCMConvexData(physx::Gu::ConvexHullV const& hull, bool keep, physx::Gu::PolygonalData& data)
 {
+  uintptr_t const param_1 = reinterpret_cast<uintptr_t>(&hull);
+  uintptr_t const param_2 = static_cast<uintptr_t>(keep?1u:0u);
+  uintptr_t const param_3 = reinterpret_cast<uintptr_t>(&data);
+  int iVar1;
+  uint uVar2;
+  byte bVar3;
+  byte bVar4;
+  ushort uVar5;
+  undefined4 uVar6;
+  undefined4 uVar7;
+  undefined4 uVar8;
+  uint uVar9;
+  int iVar10;
+  uint uVar11;
+  int iVar12;
+  int iVar13;
+  undefined4 uVar14;
+  undefined4 uVar15;
+  undefined4 uVar16;
+  bool bVar17;
+  
+  iVar12 = *(int *)(param_1 + 0x90);
+  uVar16 = *(undefined4 *)(iVar12 + 0x18);
+  uVar6 = physx_fpu::fmul(uVar16,*(undefined4 *)(param_1 + 0x34));
+  uVar15 = *(undefined4 *)(iVar12 + 0x1c);
+  uVar7 = physx_fpu::fmul(uVar15,*(undefined4 *)(param_1 + 0x44));
+  uVar6 = physx_fpu::fadd(uVar6,uVar7);
+  uVar14 = *(undefined4 *)(iVar12 + 0x20);
+  uVar7 = physx_fpu::fmul(uVar14,*(undefined4 *)(param_1 + 0x54));
+  uVar6 = physx_fpu::fadd(uVar6,uVar7);
+  uVar7 = physx_fpu::fmul(uVar16,*(undefined4 *)(param_1 + 0x38));
+  uVar8 = physx_fpu::fmul(uVar15,*(undefined4 *)(param_1 + 0x48));
+  uVar7 = physx_fpu::fadd(uVar7,uVar8);
+  uVar8 = physx_fpu::fmul(uVar14,*(undefined4 *)(param_1 + 0x58));
+  uVar7 = physx_fpu::fadd(uVar7,uVar8);
+  uVar8 = physx_fpu::fmul(uVar16,*(undefined4 *)(param_1 + 0x30));
+  uVar15 = physx_fpu::fmul(uVar15,*(undefined4 *)(param_1 + 0x40));
+  uVar8 = physx_fpu::fadd(uVar8,uVar15);
+  uVar15 = physx_fpu::fmul(uVar14,*(undefined4 *)(param_1 + 0x50));
+  uVar8 = physx_fpu::fadd(uVar8,uVar15);
+  bVar3 = *(byte *)(iVar12 + 0x26);
+  *reinterpret_cast<int*>(param_3) = uVar8;
+  *reinterpret_cast<int*>(param_3 + 4*(2)) = uVar7;
+  *reinterpret_cast<int*>(param_3 + 4*(1)) = uVar6;
+  *reinterpret_cast<int*>(param_3 + 4*(3)) = (uint)bVar3;
+  bVar4 = *(byte *)(iVar12 + 0x27);
+  uVar5 = *(ushort *)(iVar12 + 0x24);
+  iVar10 = *(int *)(iVar12 + 0x28);
+  iVar1 = (uint)bVar4 * 0x14;
+  iVar13 = (short)(ushort)bVar3 * 0xc + iVar1;
+  uVar2 = uVar5 & 0x7fff;
+  bVar17 = (uVar5 & 0x8000) != 0;
+  uVar11 = iVar10 + (short)(ushort)bVar3 * 3 + iVar13 + uVar2 * 2;
+  uVar9 = uVar5 & 0x8000;
+  if (bVar17) {
+    uVar9 = uVar11;
+  }
+  uVar6 = *(undefined4 *)(iVar12 + 0x2c);
+  *reinterpret_cast<int*>(param_3 + 4*(6)) = iVar10;
+  if (bVar17) {
+    uVar11 = uVar11 + uVar2 * 4;
+  }
+  *reinterpret_cast<int*>(param_3 + 4*(7)) = iVar10 + iVar1;
+  *reinterpret_cast<int*>(param_3 + 4*(9)) = iVar10 + iVar13;
+  *reinterpret_cast<int*>(param_3 + 4*(8)) = uVar11;
+  *reinterpret_cast<int*>(param_3 + 4*(10)) = uVar9;
+  *reinterpret_cast<int*>(param_3 + 4*(0xf)) = uVar6;
+  *reinterpret_cast<int*>(param_3 + 4*(4)) = (uint)bVar4;
+  *reinterpret_cast<int*>(param_3 + 4*(5)) = uVar2;
+  uVar6 = *(undefined4 *)(iVar12 + 0x34);
+  uVar7 = *(undefined4 *)(iVar12 + 0x38);
+  uVar8 = *(undefined4 *)(iVar12 + 0x3c);
+  *reinterpret_cast<int*>(param_3 + 4*(0xb)) = *(undefined4 *)(iVar12 + 0x30);
+  *reinterpret_cast<int*>(param_3 + 4*(0xc)) = uVar6;
+  *reinterpret_cast<int*>(param_3 + 4*(0xd)) = uVar7;
+  *reinterpret_cast<int*>(param_3 + 4*(0xe)) = uVar8;
+  if (param_2 == 0) {
+    *reinterpret_cast<int*>(param_3 + 4*(0xb)) = 0;
+    *reinterpret_cast<int*>(param_3 + 4*(0xc)) = 0;
+    *reinterpret_cast<int*>(param_3 + 4*(0xd)) = 0;
+    *reinterpret_cast<int*>(param_3 + 4*(0xe)) = 0;
+  }
+  return;
 }
+
 
 void physx::Gu::getPCMConvexData(physx::Gu::GeometryUnion const&, physx::Cm::FastVertex2ShapeScaling&, physx::PxBounds3&, physx::Gu::PolygonalData&)
 {

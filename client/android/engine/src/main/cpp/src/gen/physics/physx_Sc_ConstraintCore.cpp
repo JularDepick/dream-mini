@@ -79,12 +79,12 @@ void physx::Sc::ConstraintCore::getForce(physx::PxVec3& linear, physx::PxVec3& a
       static_cast<physx::Sc::ConstraintSim*>(physx_rt::ptrSlotGet(mConstraintSim));
   if (sim == nullptr)
   {
-    linear.x = 0.0f;
-    linear.y = 0.0f;
-    linear.z = 0.0f;
-    angular.x = 0.0f;
-    angular.y = 0.0f;
-    angular.z = 0.0f;
+    float* const linearOut = reinterpret_cast<float*>(&linear);
+    float* const angularOut = reinterpret_cast<float*>(&angular);
+    for (int i = 0; i < 3; ++i) {
+      linearOut[i] = 0.0f;
+      angularOut[i] = 0.0f;
+    }
     return;
   }
   unsigned char const* const simBytes = reinterpret_cast<unsigned char const*>(sim);
@@ -96,12 +96,12 @@ void physx::Sc::ConstraintCore::getForce(physx::PxVec3& linear, physx::PxVec3& a
   ConstraintImpulseRow32 const* const row =
       static_cast<ConstraintImpulseRow32 const*>(physx_rt::ptrSlotGet(rows->mRows)) + rowIndex;
   const float factor = physx_fpu::toFloat(scene->f043c_u32);
-  linear.x = row->mLinear[0] * factor;
-  linear.y = row->mLinear[1] * factor;
-  linear.z = row->mLinear[2] * factor;
-  angular.x = row->mAngular[0] * factor;
-  angular.y = row->mAngular[1] * factor;
-  angular.z = row->mAngular[2] * factor;
+  float* const linearOut = reinterpret_cast<float*>(&linear);
+  float* const angularOut = reinterpret_cast<float*>(&angular);
+  for (int i = 0; i < 3; ++i) {
+    linearOut[i] = row->mLinear[i] * factor;
+    angularOut[i] = row->mAngular[i] * factor;
+  }
 }
 
 int physx::Sc::ConstraintCore::getPxConstraint()

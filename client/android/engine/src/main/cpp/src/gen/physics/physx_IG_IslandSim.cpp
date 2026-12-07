@@ -120,9 +120,129 @@ uint physx::IG::IslandSim::mergeIslands(unsigned int, unsigned int, physx::IG::N
   return (uint)0;
 }
 
-void physx::IG::IslandSim::mergeIslandsInternal(physx::IG::Island&, physx::IG::Island&, unsigned int, unsigned int, physx::IG::NodeIndex, physx::IG::NodeIndex)
+// ---- NodeIndex p7) @ 0x0139ec0c ----
+// 反解体原文逐句迁移; param_6/param_7 为 NodeIndex; __aeabi_uidiv/uidivmod 用 C++ 的 / 与 % 表达.
+void physx::IG::IslandSim::mergeIslandsInternal(physx::IG::Island& a, physx::IG::Island& b, unsigned int p4, unsigned int p5, physx::IG::NodeIndex p6, physx::IG::NodeIndex p7)
 {
+  uintptr_t const param_1 = reinterpret_cast<uintptr_t>(this);
+  uintptr_t const param_2 = reinterpret_cast<uintptr_t>(&a);
+  uintptr_t const param_3 = reinterpret_cast<uintptr_t>(&b);
+  uintptr_t const param_4 = static_cast<uintptr_t>(p4);
+  uintptr_t const param_5 = static_cast<uintptr_t>(p5);
+  uintptr_t const param_6 = reinterpret_cast<uintptr_t>(&p6);
+  uintptr_t const param_7 = reinterpret_cast<uintptr_t>(&p7);
+  undefined4 uVar1;
+  int extraout_r1;
+  int extraout_r1_00;
+  int extraout_r1_01;
+  int extraout_r1_02;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  uint uVar6;
+  int iVar7;
+  uint uVar8;
+  
+  iVar3 = *(int *)(param_1 + 0xb4);
+  iVar7 = *(int *)(iVar3 + (param_7 >> 7) * 4);
+  iVar2 = *(int *)(iVar3 + (param_6 >> 7) * 4);
+  uVar6 = *reinterpret_cast<int*>(param_3) >> 7;
+  if (uVar6 == 0x1ffffff) {
+    iVar4 = *(int *)(param_1 + 0x10);
+  }
+  else {
+    iVar5 = *(int *)(param_1 + 0xcc);
+    iVar4 = *(int *)(param_1 + 0x10);
+    do {
+      *(int *)(iVar3 + uVar6 * 4) = *(int *)(iVar3 + uVar6 * 4) + iVar2 + iVar7 + 1;
+      *(int *)(iVar5 + uVar6 * 4) = param_4;
+      uVar6 = *(uint *)(uVar6 * 0x18 + iVar4 + 8) >> 7;
+    } while (uVar6 != 0x1ffffff);
+    iVar2 = *(int *)(iVar3 + (param_6 >> 7) * 4);
+  }
+  *(int *)(iVar3 + (param_7 >> 7) * 4) = iVar2 + 1;
+  uVar6 = *reinterpret_cast<int*>(param_3);
+  iVar2 = *(int *)(param_2 + 8);
+  uVar8 = *reinterpret_cast<int*>(param_3 + 4*(2));
+  uVar1 = *(undefined4 *)(param_2 + 4);
+  *(uint *)((*(uint *)(param_2 + 4) >> 7) * 0x18 + iVar4 + 8) = uVar6;
+  *(undefined4 *)((uVar6 >> 7) * 0x18 + iVar4 + 0xc) = uVar1;
+  uVar6 = *reinterpret_cast<int*>(param_3 + 4*(1));
+  *(uint *)(param_2 + 8) = iVar2 + uVar8;
+  uVar8 = *reinterpret_cast<int*>(param_3 + 4*(3));
+  iVar2 = *(int *)(param_1 + 100);
+  *(uint *)(param_2 + 4) = uVar6;
+  *(uint *)(param_2 + 0xc) = *(int *)(param_2 + 0xc) + uVar8;
+  *(int *)(iVar2 + param_4 * 4) = *(int *)(iVar2 + param_4 * 4) + *(int *)(iVar2 + param_5 * 4);
+  iVar3 = *(int *)(param_2 + 0x1c);
+  if (iVar3 == -1) {
+    *(uint *)(param_2 + 0x14) = *reinterpret_cast<int*>(param_3 + 4*(5));
+    uVar6 = *reinterpret_cast<int*>(param_3 + 4*(5));
+  }
+  else {
+    uVar1 = *(undefined4 *)(param_1 + 0x3c);
+    iVar7 = ((iVar3)/(uVar1));
+    extraout_r1 = (iVar3) % (uVar1);
+    uVar6 = *reinterpret_cast<int*>(param_3 + 4*(5));
+    *(uint *)(*(int *)(*(int *)(param_1 + 0x28) + iVar7 * 4) + extraout_r1 * 0x10 + 8) = uVar6;
+  }
+  if (uVar6 != 0xffffffff) {
+    uVar1 = *(undefined4 *)(param_1 + 0x3c);
+    iVar7 = ((uVar6)/(uVar1));
+    extraout_r1_00 = (uVar6) % (uVar1);
+    uVar6 = *reinterpret_cast<int*>(param_3 + 4*(7));
+    *(int *)(*(int *)(*(int *)(param_1 + 0x28) + iVar7 * 4) + extraout_r1_00 * 0x10 + 0xc) = iVar3;
+    *(uint *)(param_2 + 0x1c) = uVar6;
+  }
+  *(uint *)(param_2 + 0x24) = *(int *)(param_2 + 0x24) + *reinterpret_cast<int*>(param_3 + 4*(9));
+  *reinterpret_cast<int*>(param_3 + 4*(5)) = 0xffffffff;
+  *reinterpret_cast<int*>(param_3 + 4*(7)) = 0xffffffff;
+  *reinterpret_cast<int*>(param_3 + 4*(9)) = 0;
+  iVar3 = *(int *)(param_2 + 0x20);
+  if (iVar3 == -1) {
+    *(uint *)(param_2 + 0x18) = *reinterpret_cast<int*>(param_3 + 4*(6));
+    uVar6 = *reinterpret_cast<int*>(param_3 + 4*(6));
+  }
+  else {
+    uVar1 = *(undefined4 *)(param_1 + 0x3c);
+    iVar7 = ((iVar3)/(uVar1));
+    extraout_r1_01 = (iVar3) % (uVar1);
+    uVar6 = *reinterpret_cast<int*>(param_3 + 4*(6));
+    *(uint *)(*(int *)(*(int *)(param_1 + 0x28) + iVar7 * 4) + extraout_r1_01 * 0x10 + 8) = uVar6;
+  }
+  if (uVar6 != 0xffffffff) {
+    uVar1 = *(undefined4 *)(param_1 + 0x3c);
+    iVar7 = ((uVar6)/(uVar1));
+    extraout_r1_02 = (uVar6) % (uVar1);
+    uVar6 = *reinterpret_cast<int*>(param_3 + 4*(8));
+    *(int *)(*(int *)(*(int *)(param_1 + 0x28) + iVar7 * 4) + extraout_r1_02 * 0x10 + 0xc) = iVar3;
+    *(uint *)(param_2 + 0x20) = uVar6;
+  }
+  *(uint *)(param_2 + 0x28) = *(int *)(param_2 + 0x28) + *reinterpret_cast<int*>(param_3 + 4*(10));
+  *reinterpret_cast<int*>(param_3 + 4*(10)) = 0;
+  *reinterpret_cast<int*>(param_3 + 4*(2)) = 0;
+  *reinterpret_cast<int*>(param_3 + 4*(3)) = 0;
+  *reinterpret_cast<int*>(param_3 + 4*(6)) = 0xffffffff;
+  *reinterpret_cast<int*>(param_3 + 4*(8)) = 0xffffffff;
+  *reinterpret_cast<int*>(param_3 + 4*(1)) = 0xffffff80;
+  *reinterpret_cast<int*>(param_3) = 0xffffff80;
+  *(undefined4 *)(iVar2 + param_5 * 4) = 0;
+  if (*reinterpret_cast<int*>(param_3 + 4*(4)) != 0xffffffff) {
+    iVar3 = *(int *)(param_1 + 0xf0);
+    iVar7 = *(int *)(iVar3 + (*(int *)(param_1 + 0xf4) + -1) * 4);
+    iVar4 = *(int *)(param_1 + 0xd8);
+    iVar2 = param_5 * 0x2c + *(int *)(param_1 + 0x58);
+    *(undefined4 *)(iVar7 * 0x2c + *(int *)(param_1 + 0x58) + 0x10) = *(undefined4 *)(iVar2 + 0x10);
+    *(int *)(iVar3 + *(int *)(iVar2 + 0x10) * 4) = iVar7;
+    *(int *)(param_1 + 0xf4) = *(int *)(param_1 + 0xf4) + -1;
+    *(undefined4 *)(iVar2 + 0x10) = 0xffffffff;
+    *(uint *)(iVar4 + (param_5 >> 5) * 4) =
+         *(uint *)(iVar4 + (param_5 >> 5) * 4) & ~(1 << (param_5 & 0x1f));
+  }
+  return;
 }
+
 
 void physx::IG::IslandSim::processLostEdges(_cg_tmpl_physx_shdfnd_Array_physx_IG_NodeIndex_physx_shdfnd_ReflectionAllocator_physx_IG_NodeIndex, bool, bool, unsigned int)
 {

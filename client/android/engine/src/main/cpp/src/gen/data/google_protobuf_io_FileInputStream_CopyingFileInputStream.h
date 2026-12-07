@@ -13,14 +13,13 @@
 #define CODEGEN_GOOGLE_PROTOBUF_IO_FILEINPUTSTREAM_COPYINGFILEINPUTSTREAM_H
 #include "gen/prelude.h"
 #include "gen/types.h"
+#include "gen/data/google_protobuf_io_FileInputStream.h"
 #include "gen/data/google_protobuf_io_CopyingInputStream.h"
 
 namespace google {
 namespace protobuf {
 namespace io {
-namespace FileInputStream {
-
-class CopyingFileInputStream : public google::protobuf::io::CopyingInputStream
+class FileInputStream::CopyingFileInputStream : public google::protobuf::io::CopyingInputStream
 {
 public:
   explicit CopyingFileInputStream(int file_descriptor);
@@ -33,18 +32,18 @@ public:
   void SetCloseOnDelete(bool value) { close_on_delete_ = value; }
   int file_descriptor() const { return file_; }
   // ---- fields (offset / type), 反编译体逐个锁定 ----
-  int file_;               // +0x04
-  bool close_on_delete_;   // +0x08
-  bool is_closed_;         // +0x09
-  int errno_;              // +0x0c
-  bool skip_failed_;       // +0x10
+  int file_;               // 0x04
+  bool close_on_delete_;   // 0x08
+  bool is_closed_;         // 0x09
+  int errno_;              // 0x0c
+  bool skip_failed_;       // 0x10
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
 // pack(1) so that the compiler does not insert padding of its own: the
 // recovered offsets are the ground truth, not the host ABI.
 #pragma pack(push, 1)
-struct google_protobuf_io_FileInputStream_CopyingFileInputStream_layout32
+struct FileInputStream::google_protobuf_io_FileInputStream_CopyingFileInputStream_layout32
 {
   unsigned char _pad_0000[4];
   unsigned int f0004_u32;
@@ -55,8 +54,6 @@ struct google_protobuf_io_FileInputStream_CopyingFileInputStream_layout32
   unsigned char f0010_u8;
 };
 #pragma pack(pop)
-}
-
 }
 
 }

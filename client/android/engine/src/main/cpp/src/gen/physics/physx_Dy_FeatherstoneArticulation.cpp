@@ -352,9 +352,10 @@ void physx::Dy::FeatherstoneArticulation::getGeneralizedGravityForce(physx::PxVe
     return;
   }
   // 原库对三分量减 0x80000000 (按 32 位回绕) 转有符号槽, 再按 inv-mass 参与乘法.
-  const uint32_t gx = physx_fpu::fromFloat(p1.x) + 0x80000000u;
-  const uint32_t gy = physx_fpu::fromFloat(p1.y) + 0x80000000u;
-  const uint32_t gz = physx_fpu::fromFloat(p1.z) + 0x80000000u;
+  const uint32_t* const gv = reinterpret_cast<const uint32_t*>(&p1);
+  const uint32_t gx = gv[0] + 0x80000000u;
+  const uint32_t gy = gv[1] + 0x80000000u;
+  const uint32_t gz = gv[2] + 0x80000000u;
   const uint32_t numJoints = *thAt<0x1c0, uint32_t>(this);
   const uint32_t simd = (reinterpret_cast<uintptr_t>(physx_rt::ptrSlotGet(*thAt<0x1dc, unsigned int>(this))) & 1u) != 0u ? 1u : 0u;
   void* const arena = *reinterpret_cast<void**>(reinterpret_cast<unsigned char*>(&p2) + 0x34);
@@ -618,9 +619,140 @@ void physx::Dy::FeatherstoneArticulation::computeGeneralizedForceInv(physx::Dy::
 {
 }
 
-void physx::Dy::FeatherstoneArticulation::computeIs(physx::Dy::ArticulationLinkData&, physx::Dy::ArticulationJointCoreData&, unsigned int)
+// ---- ArticulationJointCoreData& jd, unsigned int ix) @ 0x0122bb04 ----
+// 反解体原文逐句迁移; param_1=this 的 +0x15c/+0x180 为数组基址槽; param_3+0x4c 为 byte 门控; 浮点乘加走 physx_fpu.
+void physx::Dy::FeatherstoneArticulation::computeIs(physx::Dy::ArticulationLinkData& ld, physx::Dy::ArticulationJointCoreData& jd, unsigned int ix)
 {
+  uintptr_t const param_1 = reinterpret_cast<uintptr_t>(this);
+  uintptr_t const param_2 = reinterpret_cast<uintptr_t>(&ld);
+  uintptr_t const param_3 = reinterpret_cast<uintptr_t>(&jd);
+  uintptr_t const param_4 = static_cast<uintptr_t>(ix);
+  undefined4 uVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  int iVar5;
+  undefined4 uVar6;
+  undefined4 uVar7;
+  undefined4 uVar8;
+  undefined4 uVar9;
+  undefined4 uVar10;
+  undefined4 uVar11;
+  undefined4 uVar12;
+  undefined4 uVar13;
+  undefined4 uVar14;
+  undefined4 uVar15;
+  undefined4 uVar16;
+  undefined4 uVar17;
+  undefined4 *puVar18;
+  uint uVar19;
+  undefined4 uVar20;
+  undefined4 uVar21;
+  undefined4 uVar22;
+  undefined4 *puStack_6c;
+  
+  if (*(char *)(param_3 + 0x50) == '\0') {
+    return;
+  }
+  puVar18 = (undefined4 *)(param_4 * 0x70 + *(int *)(param_1 + 0x15c));
+  puStack_6c = (undefined4 *)(param_4 * 0x4c + *(int *)(param_1 + 0x180));
+  uVar19 = 0;
+  iVar5 = param_2;
+  do {
+    uVar6 = puVar18[1];
+    uVar16 = *puStack_6c;
+    uVar7 = puVar18[4];
+    uVar1 = physx_fpu::fmul(uVar16,uVar6);
+    uVar15 = puStack_6c[1];
+    uVar2 = physx_fpu::fmul(uVar15,uVar7);
+    uVar8 = puVar18[7];
+    uVar1 = physx_fpu::fadd(uVar1,uVar2);
+    uVar14 = puStack_6c[2];
+    uVar2 = physx_fpu::fmul(uVar14,uVar8);
+    uVar1 = physx_fpu::fadd(uVar1,uVar2);
+    uVar13 = puStack_6c[3];
+    uVar2 = physx_fpu::fmul(uVar13,puVar18[10]);
+    uVar12 = puStack_6c[4];
+    uVar3 = physx_fpu::fmul(uVar12,puVar18[0xd]);
+    uVar11 = puStack_6c[5];
+    uVar2 = physx_fpu::fadd(uVar2,uVar3);
+    uVar3 = physx_fpu::fmul(uVar11,puVar18[0x10]);
+    uVar2 = physx_fpu::fadd(uVar2,uVar3);
+    uVar1 = physx_fpu::fadd(uVar1,uVar2);
+    uVar17 = puVar18[2];
+    uVar9 = puVar18[5];
+    uVar2 = physx_fpu::fmul(uVar16,uVar17);
+    uVar3 = physx_fpu::fmul(uVar15,uVar9);
+    uVar20 = puVar18[8];
+    uVar2 = physx_fpu::fadd(uVar2,uVar3);
+    uVar3 = physx_fpu::fmul(uVar14,uVar20);
+    uVar22 = *puVar18;
+    uVar21 = puVar18[6];
+    uVar10 = puVar18[3];
+    uVar2 = physx_fpu::fadd(uVar2,uVar3);
+    uVar3 = physx_fpu::fmul(uVar13,puVar18[0xb]);
+    uVar4 = physx_fpu::fmul(uVar12,puVar18[0xe]);
+    uVar3 = physx_fpu::fadd(uVar3,uVar4);
+    uVar4 = physx_fpu::fmul(uVar11,puVar18[0x11]);
+    uVar3 = physx_fpu::fadd(uVar3,uVar4);
+    uVar2 = physx_fpu::fadd(uVar2,uVar3);
+    uVar3 = physx_fpu::fmul(uVar16,puVar18[0x12]);
+    uVar4 = physx_fpu::fmul(uVar15,puVar18[0x15]);
+    uVar3 = physx_fpu::fadd(uVar3,uVar4);
+    uVar4 = physx_fpu::fmul(uVar14,puVar18[0x18]);
+    uVar3 = physx_fpu::fadd(uVar3,uVar4);
+    uVar4 = physx_fpu::fmul(uVar13,uVar22);
+    uVar6 = physx_fpu::fmul(uVar6,uVar12);
+    uVar4 = physx_fpu::fadd(uVar4,uVar6);
+    uVar6 = physx_fpu::fmul(uVar17,uVar11);
+    uVar4 = physx_fpu::fadd(uVar4,uVar6);
+    uVar3 = physx_fpu::fadd(uVar3,uVar4);
+    puStack_6c = puStack_6c + 6;
+    uVar4 = physx_fpu::fmul(uVar16,puVar18[0x13]);
+    uVar6 = physx_fpu::fmul(uVar15,puVar18[0x16]);
+    uVar4 = physx_fpu::fadd(uVar4,uVar6);
+    uVar6 = physx_fpu::fmul(uVar14,puVar18[0x19]);
+    uVar4 = physx_fpu::fadd(uVar4,uVar6);
+    uVar6 = physx_fpu::fmul(uVar13,uVar10);
+    uVar7 = physx_fpu::fmul(uVar7,uVar12);
+    uVar6 = physx_fpu::fadd(uVar6,uVar7);
+    uVar7 = physx_fpu::fmul(uVar9,uVar11);
+    uVar6 = physx_fpu::fadd(uVar6,uVar7);
+    uVar4 = physx_fpu::fadd(uVar4,uVar6);
+    uVar6 = physx_fpu::fmul(uVar16,puVar18[0x14]);
+    uVar7 = physx_fpu::fmul(uVar15,puVar18[0x17]);
+    uVar6 = physx_fpu::fadd(uVar6,uVar7);
+    uVar7 = physx_fpu::fmul(uVar14,puVar18[0x1a]);
+    uVar6 = physx_fpu::fadd(uVar6,uVar7);
+    uVar7 = physx_fpu::fmul(uVar13,uVar21);
+    uVar8 = physx_fpu::fmul(uVar8,uVar12);
+    uVar7 = physx_fpu::fadd(uVar7,uVar8);
+    uVar8 = physx_fpu::fmul(uVar20,uVar11);
+    uVar7 = physx_fpu::fadd(uVar7,uVar8);
+    uVar6 = physx_fpu::fadd(uVar6,uVar7);
+    uVar7 = physx_fpu::fmul(uVar16,uVar22);
+    uVar8 = physx_fpu::fmul(uVar15,uVar10);
+    uVar7 = physx_fpu::fadd(uVar7,uVar8);
+    uVar8 = physx_fpu::fmul(uVar14,uVar21);
+    uVar7 = physx_fpu::fadd(uVar7,uVar8);
+    uVar8 = physx_fpu::fmul(uVar13,puVar18[9]);
+    uVar9 = physx_fpu::fmul(uVar12,puVar18[0xc]);
+    uVar8 = physx_fpu::fadd(uVar8,uVar9);
+    uVar9 = physx_fpu::fmul(uVar11,puVar18[0xf]);
+    uVar8 = physx_fpu::fadd(uVar8,uVar9);
+    uVar7 = physx_fpu::fadd(uVar7,uVar8);
+    *(undefined4 *)(param_2 + uVar19 * 0x20) = uVar7;
+    *(undefined4 *)(iVar5 + 0x14) = uVar4;
+    uVar19 = uVar19 + 1;
+    *(undefined4 *)(iVar5 + 4) = uVar1;
+    *(undefined4 *)(iVar5 + 8) = uVar2;
+    *(undefined4 *)(iVar5 + 0x10) = uVar3;
+    *(undefined4 *)(iVar5 + 0x18) = uVar6;
+    iVar5 = iVar5 + 0x20;
+  } while (uVar19 < *(byte *)(param_3 + 0x4c));
+  return;
 }
+
 
 void physx::Dy::FeatherstoneArticulation::computeJointAccelerationW(physx::Dy::ArticulationLinkData&, physx::Dy::ArticulationJointCoreData&, physx::Cm::SpatialVectorF const&, float*, unsigned int)
 {

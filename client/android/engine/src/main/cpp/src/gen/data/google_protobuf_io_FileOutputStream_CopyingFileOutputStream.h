@@ -9,14 +9,13 @@
 #define CODEGEN_GOOGLE_PROTOBUF_IO_FILEOUTPUTSTREAM_COPYINGFILEOUTPUTSTREAM_H
 #include "gen/prelude.h"
 #include "gen/types.h"
+#include "gen/data/google_protobuf_io_FileOutputStream.h"
 #include "gen/data/google_protobuf_io_CopyingOutputStream.h"
 
 namespace google {
 namespace protobuf {
 namespace io {
-namespace FileOutputStream {
-
-class CopyingFileOutputStream : public google::protobuf::io::CopyingOutputStream
+class FileOutputStream::CopyingFileOutputStream : public google::protobuf::io::CopyingOutputStream
 {
 public:
   explicit CopyingFileOutputStream(int file_descriptor);
@@ -28,15 +27,15 @@ public:
   void SetCloseOnDelete(bool value) { close_on_delete_ = value; }
   int file_descriptor() const { return file_; }
   // ---- fields (offset / type), 反编译体逐个锁定 ----
-  int file_;               // +0x04
-  bool close_on_delete_;   // +0x08
-  bool is_closed_;         // +0x09
-  int errno_;              // +0x0c
+  int file_;               // 0x04
+  bool close_on_delete_;   // 0x08
+  bool is_closed_;         // 0x09
+  int errno_;              // 0x0c
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
 #pragma pack(push, 1)
-struct google_protobuf_io_FileOutputStream_CopyingFileOutputStream_layout32
+struct FileOutputStream::google_protobuf_io_FileOutputStream_CopyingFileOutputStream_layout32
 {
   unsigned char _pad_0000[4];
   unsigned int f0004_u32;
@@ -46,8 +45,6 @@ struct google_protobuf_io_FileOutputStream_CopyingFileOutputStream_layout32
   unsigned int f000c_u32;
 };
 #pragma pack(pop)
-}
-
 }
 
 }

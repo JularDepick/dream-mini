@@ -8,13 +8,16 @@
 namespace google {
 namespace protobuf {
 namespace io {
-namespace FileOutputStream {
-void BackUp(int);  // 0x0166d7e2
-void ByteCount();  // 0x0166d7f6
-undefined4 Close();  // 0x0166d510
-void Flush();  // 0x0166d462
-void Next(void**, int*);  // 0x0166d7ce
-}
+class FileOutputStream {
+public:
+  static void BackUp(int);  // 0x0166d7e2
+  static void ByteCount();  // 0x0166d7f6
+  static undefined4 Close();  // 0x0166d510
+  static void Flush();  // 0x0166d462
+  static void Next(void**, int*);  // 0x0166d7ce
+  class CopyingFileOutputStream;
+  struct google_protobuf_io_FileOutputStream_CopyingFileOutputStream_layout32;
+};
 }
 }
 }
