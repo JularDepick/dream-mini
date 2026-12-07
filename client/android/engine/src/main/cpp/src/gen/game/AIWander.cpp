@@ -7,6 +7,8 @@
 #include "gen/game/ClientActor.h"
 #include "gen/game/ClientMob.h"
 #include "gen/game/ClientActorMgr.h"
+#include "gen/th_abi.h"
+#include "game/mps_stubs.h"
 
 
 static int32_t iRam006be14c = 0;
@@ -25,7 +27,14 @@ AIWander::~AIWander()
 
 undefined4 AIWander::willRun()
 {
-  return (undefined4)0;
+  undefined4 result = 0;
+  if (GenRandomInt((int)*thAt<0x1c, uint32_t>(this)) == 0) {
+    ClientActor *actor = reinterpret_cast<ClientActor *>((uintptr_t)*thAt<0x8, uint32_t>(this));
+    result = (undefined4)reinterpret_cast<NavigationPath *>((uintptr_t)*thAt<0xbc, uint32_t>(actor))->tryMoveTo(
+      (int)*thAt<0xc, uint32_t>(this), (int)*thAt<0x10, uint32_t>(this), (int)*thAt<0x14, uint32_t>(this),
+      10, 7, 0, 10);
+  }
+  return result;
 }
 
 // ---- continueRun @ 006be204

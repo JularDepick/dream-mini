@@ -24,7 +24,11 @@ AIWarning::~AIWarning()
 
 undefined4 AIWarning::willRun()
 {
-  return (undefined4)0;
+  ActorLiving *actor = reinterpret_cast<ActorLiving *>((uintptr_t)*thAt<0x8, uint32_t>(this));
+  if (actor->getAtkingTarget() != 0) {
+    return (undefined4)0;
+  }
+  return (undefined4)((*thAt<0x98, uint32_t>(actor) & 0x3fffffffu) >> 0x1d);
 }
 
 

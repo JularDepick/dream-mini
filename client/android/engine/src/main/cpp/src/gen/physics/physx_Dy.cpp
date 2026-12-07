@@ -90,6 +90,43 @@ inline void emitThreshold4(void* ctx, unsigned char const* flags,
 }
 
 }  // namespace dy_desc_view
+namespace dy_dyn_view {
+
+inline uint32_t fmul(uint32_t a, uint32_t b) { return physx_fpu::fmul(a, b); }
+inline uint32_t fsub(uint32_t a, uint32_t b) { return physx_fpu::fsub(a, b); }
+inline uint32_t fsqrt(uint32_t a) { return physx_fpu::fsqrt(a); }
+
+inline uint32_t vecMag(uint32_t x, uint32_t y, uint32_t z)
+{
+  const uint32_t x2 = physx_fpu::fmul(x, x);
+  const uint32_t y2 = physx_fpu::fmul(y, y);
+  const uint32_t z2 = physx_fpu::fmul(z, z);
+  return fsqrt(physx_fpu::fadd(physx_fpu::fadd(x2, y2), z2));
+}
+
+inline uint32_t finishFlag(uint32_t x, uint32_t y, uint32_t z,
+                           uint32_t ax, uint32_t ay, uint32_t az,
+                           uint32_t limit0, uint32_t limit1)
+{
+  if (physx_fpu::flt(limit0, vecMag(x, y, z))) return 1u;
+  return physx_fpu::flt(limit1, vecMag(ax, ay, az)) ? 1u : 0u;
+}
+
+inline void writeVec7(void* out, uint32_t x, uint32_t y, uint32_t z,
+                      uint32_t flag, uint32_t ax, uint32_t ay, uint32_t az)
+{
+  using namespace dy_desc_view;
+  wr32(out, 0x00, x);
+  wr32(out, 0x04, y);
+  wr32(out, 0x08, z);
+  wr32(out, 0x0c, flag);
+  wr32(out, 0x10, ax);
+  wr32(out, 0x14, ay);
+  wr32(out, 0x18, az);
+}
+
+}  // namespace dy_dyn_view
+
 
 void physx::Dy::PxcFsApplyJointDrives(physx::Dy::FsData&, physx::shdfnd::aos::Vec3V const*)
 {
@@ -1031,12 +1068,70 @@ void physx::Dy::solveVBlock(physx::Dy::SolverCore*, physx::Dy::SolverIslandParam
 {
 }
 
-void physx::Dy::writeBack1D(physx::PxConstraintBatchHeader const&, physx::PxSolverConstraintDesc const*, physx::Dy::SolverContext*)
+void physx::Dy::writeBack1D(physx::PxConstraintBatchHeader const&,
+                            physx::PxSolverConstraintDesc const* d,
+                            physx::Dy::SolverContext*)
 {
+  using namespace dy_desc_view;
+  using namespace dy_dyn_view;
+  void* const out = slotPtr(d, 0x1c);
+  if (out == 0) return;
+  unsigned char const* const base = static_cast<unsigned char const*>(slotPtr(d, 0x18));
+  if (base == 0) return;
+  const uint32_t count = rd8(base, 0x01);
+  const uint32_t stride = (rd8(base, 0x00) == 4u) ? 0xa0u : 0x60u;
+  uint32_t sx = 0, sy = 0, sz = 0, ax = 0, ay = 0, az = 0;
+  unsigned char const* cur = base;
+  for (uint32_t k = 0; k < count; ++k, cur += stride) {
+    if ((rd32(cur, 0x8c) & 2u) == 0) continue;
+    const uint32_t imp = rd32(cur, 0x88);
+    sx = physx_fpu::fadd(sx, fmul(imp, rd32(cur, 0x30)));
+    sy = physx_fpu::fadd(sy, fmul(imp, rd32(cur, 0x34)));
+    sz = physx_fpu::fadd(sz, fmul(imp, rd32(cur, 0x38)));
+    ax = physx_fpu::fadd(ax, fmul(imp, rd32(cur, 0x70)));
+    ay = physx_fpu::fadd(ay, fmul(imp, rd32(cur, 0x74)));
+    az = physx_fpu::fadd(az, fmul(imp, rd32(cur, 0x78)));
+  }
+  const uint32_t a = rd32(base, 0x10);
+  const uint32_t b = rd32(base, 0x14);
+  const uint32_t c = rd32(base, 0x18);
+  const uint32_t ax2 = fsub(ax, fsub(fmul(b, sz), fmul(c, sy)));
+  const uint32_t ay2 = fsub(ay, fsub(fmul(c, sx), fmul(a, sz)));
+  const uint32_t az2 = fsub(az, fsub(fmul(a, sy), fmul(b, sx)));
+  const uint32_t flag = finishFlag(sx, sy, sz, ax2, ay2, az2, rd32(base, 0x04), rd32(base, 0x08));
+  writeVec7(out, sx, sy, sz, flag, ax2, ay2, az2);
 }
 
-void physx::Dy::writeBack1D(physx::PxSolverConstraintDesc const&)
+void physx::Dy::writeBack1D(physx::PxSolverConstraintDesc const& d)
 {
+  using namespace dy_desc_view;
+  using namespace dy_dyn_view;
+  void* const out = slotPtr(&d, 0x1c);
+  if (out == 0) return;
+  unsigned char const* const base = static_cast<unsigned char const*>(slotPtr(&d, 0x18));
+  if (base == 0) return;
+  const uint32_t count = rd8(base, 0x01);
+  const uint32_t stride = (rd8(base, 0x00) == 4u) ? 0xa0u : 0x60u;
+  uint32_t sx = 0, sy = 0, sz = 0, ax = 0, ay = 0, az = 0;
+  unsigned char const* cur = base;
+  for (uint32_t k = 0; k < count; ++k, cur += stride) {
+    if ((rd32(cur, 0x104) & 2u) == 0) continue;
+    const uint32_t imp = rd32(cur, 0xfc);
+    sx = physx_fpu::fadd(sx, fmul(imp, rd32(cur, 0xb0)));
+    sy = physx_fpu::fadd(sy, fmul(imp, rd32(cur, 0xb4)));
+    sz = physx_fpu::fadd(sz, fmul(imp, rd32(cur, 0xb8)));
+    ax = physx_fpu::fadd(ax, fmul(imp, rd32(cur, 0xd0)));
+    ay = physx_fpu::fadd(ay, fmul(imp, rd32(cur, 0xd4)));
+    az = physx_fpu::fadd(az, fmul(imp, rd32(cur, 0xd8)));
+  }
+  const uint32_t a = rd32(base, 0x10);
+  const uint32_t b = rd32(base, 0x14);
+  const uint32_t c = rd32(base, 0x18);
+  const uint32_t ax2 = fsub(ax, fsub(fmul(b, sz), fmul(c, sy)));
+  const uint32_t ay2 = fsub(ay, fsub(fmul(c, sx), fmul(a, sz)));
+  const uint32_t az2 = fsub(az, fsub(fmul(a, sy), fmul(b, sx)));
+  const uint32_t flag = finishFlag(sx, sy, sz, ax2, ay2, az2, rd32(base, 0x04), rd32(base, 0x08));
+  writeVec7(out, sx, sy, sz, flag, ax2, ay2, az2);
 }
 
 void physx::Dy::writeBack1D(physx::PxSolverConstraintDesc const&, physx::Dy::SolverContext&, physx::PxSolverBodyData&, physx::PxSolverBodyData&)

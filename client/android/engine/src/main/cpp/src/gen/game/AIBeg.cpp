@@ -4,6 +4,8 @@
 #include "gen/game/NavigationPath.h"
 #include "gen/game/ClientActor.h"
 #include "gen/game/ClientMob.h"
+#include "game/ClientPlayer.h"
+#include "gen/th_abi.h"
 #include "common/stubs.h"
 #include <cmath>
 
@@ -42,9 +44,20 @@ void AIBeg::update()
 {
 }
 
-uint AIBeg::targetPlayerHasBegItem(ClientPlayer*)
+uint AIBeg::targetPlayerHasBegItem(ClientPlayer *player)
 {
-  return (uint)0;
+  uint ok = 0;
+  ClientActor *actor = reinterpret_cast<ClientActor *>((uintptr_t)*thAt<0x8, uint32_t>(this));
+  int tool = player->getCurToolID();
+  if (*thAt<0x240, int32_t>(actor) == 0 && tool == (int)*thAt<0x18, uint32_t>(this)) {
+    ok = 1;
+  } else if (*thAt<0xc, uint32_t>(this) == 0) {
+    ok = 0;
+  } else {
+    int breed = reinterpret_cast<ClientMob *>((uintptr_t)*thAt<0xc, uint32_t>(this))->isBreedItem(tool);
+    ok = (uint)(((breed >> 0x1f) - breed) >> 0x1f);
+  }
+  return ok;
 }
 
 static_assert(sizeof(AIBeg_layout32) == 40, "sizeof mismatch for AIBeg");

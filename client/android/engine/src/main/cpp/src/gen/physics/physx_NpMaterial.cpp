@@ -101,7 +101,7 @@ unsigned short physx::NpMaterial::getFlags() const
   return mFlags;
 }
 
-// ---- setFrictionCombineMode @ 0x012e3640 ----
+// ---- setFrictionCombineMode @ 0x012e370c ----
 void physx::NpMaterial::setFrictionCombineMode(physx::PxCombineMode::Enum p1)
 {
   *(uint32_t *)((unsigned char *)this + 0x0) = *(uint16_t *)((unsigned char *)(((void *)(uintptr_t)p1)) + 0x2c);

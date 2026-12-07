@@ -5,6 +5,8 @@
 #include "gen/game/ClientActor.h"
 #include "gen/game/ClientMob.h"
 #include "gen/game/ClientActorMgr.h"
+#include "gen/game/ActorVision.h"
+#include "gen/th_abi.h"
 
 AIBoom::AIBoom()
 {
@@ -18,7 +20,16 @@ AIBoom::~AIBoom()
 
 undefined4 AIBoom::willRun()
 {
-  return (undefined4)0;
+  ClientActor *actor = reinterpret_cast<ClientActor *>((uintptr_t)*thAt<0x8, uint32_t>(this));
+  undefined4 result = 0;
+  if (*thAt<0x38, uint32_t>(actor) == 0 && *thAt<0x3c, uint32_t>(actor) == 0 &&
+      *thAt<0xcc, uint8_t>(actor) != 0 && actor->getToAttackTarget() != 0) {
+    int shifted = (int)(*thAt<0x98, uint32_t>(actor) << 0x1b);
+    if (-1 < shifted) {
+      result = (undefined4)reinterpret_cast<ActorVision *>((uintptr_t)*thAt<0xac, uint32_t>(actor))->canSeeInAICache(reinterpret_cast<ClientActor *>((uintptr_t)*thAt<0xac, uint32_t>(actor)));
+    }
+  }
+  return result;
 }
 
 // ---- start @ 0x006a4f3c ----

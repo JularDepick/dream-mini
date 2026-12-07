@@ -48,7 +48,7 @@ void physx::pvdsdk::PvdImpl::release()
 {
 }
 
-// ---- addClient @ 0160f838 ----
+// ---- addClient @ 01611680 ----
 void physx::pvdsdk::PvdImpl::addClient(physx::pvdsdk::PvdClient* p1)
 {
   *(uint32_t *)((unsigned char *)this + 0x0) = *(uint8_t *)((unsigned char *)(p1) + 0x50);

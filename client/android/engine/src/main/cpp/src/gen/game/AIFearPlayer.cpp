@@ -23,7 +23,16 @@ AIFearPlayer::~AIFearPlayer()
 
 undefined4 AIFearPlayer::willRun()
 {
-  return (undefined4)0;
+  ClientActor *actor = reinterpret_cast<ClientActor *>((uintptr_t)*thAt<0x8, uint32_t>(this));
+  ClientActorMgr *mgr = reinterpret_cast<ClientActorMgr *>((uintptr_t)actor->getActorMgr());
+  ClientActor *near = reinterpret_cast<ClientActor *>((uintptr_t)mgr->selectNearPlayer(
+    (uintptr_t)(*thAt<0xa8, uint32_t>(actor) + 0x3c), (int)*thAt<0x14, uint32_t>(this), 0, 0));
+  if (near != 0) {
+    uintptr_t target = (uintptr_t)*thAt<0xc, uint32_t>(this);
+    *thAtU<0x128, uint32_t>(target) = *thAt<0xe0, uint32_t>(near);
+    *thAtU<0x12c, uint32_t>(target) = *thAt<0xe4, uint32_t>(near);
+  }
+  return (undefined4)(near != 0);
 }
 
 int AIFearPlayer::continueRun()
