@@ -177,9 +177,15 @@ int ActorBoat::getObjType()
   return 0x15;
 }
 
-uint64_t ActorBoat::getRiddenByActorID(int)
+uint64_t ActorBoat::getRiddenByActorID(int idx)
 {
-  return (undefined8)0;
+  if (idx == 0)
+  {
+    return (uint64_t)(uint32_t)*thAt<0x44, uint32_t>(this) << 32 |
+           (uint32_t)*thAt<0x40, uint32_t>(this);
+  }
+  uint32_t* slot = thAt<0x38, uint32_t>(this) + (uint32_t)idx * 2u;
+  return (uint64_t)slot[1] << 32 | (uint64_t)slot[0];
 }
 
 void ActorBoat::setRiddenByActor(ClientActor*, int)

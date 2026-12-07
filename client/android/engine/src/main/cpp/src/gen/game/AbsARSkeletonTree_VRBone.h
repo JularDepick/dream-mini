@@ -6,10 +6,9 @@
 #define CODEGEN_ABSARSKELETONTREE_VRBONE_H
 #include "gen/prelude.h"
 #include "gen/types.h"
+#include "gen/game/AbsARSkeletonTree.h"
 
-namespace AbsARSkeletonTree {
-
-class VRBone
+class AbsARSkeletonTree::VRBone
 {
 public:
   VRBone();
@@ -38,11 +37,13 @@ public:
   unsigned int f00c8_u32;  // certain
 };
 
+
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
 // pack(1) so that the compiler does not insert padding of its own: the
 // recovered offsets are the ground truth, not the host ABI.
+
 #pragma pack(push, 1)
-struct AbsARSkeletonTree_VRBone_layout32
+struct AbsARSkeletonTree::AbsARSkeletonTree_VRBone_layout32
 {
   unsigned int f0000_u32;
   unsigned int f0004_u32;
@@ -68,6 +69,5 @@ struct AbsARSkeletonTree_VRBone_layout32
   unsigned int f00c8_u32;
 };
 #pragma pack(pop)
-}
 
 #endif

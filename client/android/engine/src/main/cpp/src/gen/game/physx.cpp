@@ -84,9 +84,22 @@ undefined4 physx::NpShapeGetScPtrOffset()
   return 0x30;
 }
 
-int physx::NpShapeGetScRigidObjectFromScbSLOW(physx::Scb::Shape const&)
+// ---- NpShapeGetScRigidObjectFromScbSLOW @ 0x011db088 ----
+int physx::NpShapeGetScRigidObjectFromScbSLOW(physx::Scb::Shape const &shape)
 {
-  return (int)0;
+  /* 头是 Scb::Shape*, 原库把该指针当 NpShape 内嵌对象使用: -0x20 处取 NpShape this,
+     先经 NpShape::getActor 判空; 非空时返回 Scb 共享对象 +0x40 的模拟对象. */
+  struct ScbShapeView {
+    unsigned char pad[0xc];
+    int simObject;
+  };
+  uintptr_t p = reinterpret_cast<uintptr_t>(&shape);
+  /* 内联 NpShape::getActor: 原库 8B 体只读 +0x10 的 actor 槽, 空则返回 0. */
+  uintptr_t const actor = *(uintptr_t *)((uintptr_t)(p - 0x20) + 0x10);
+  if (actor == 0) {
+    return 0;
+  }
+  return reinterpret_cast<ScbShapeView const *>(p)->simObject + 0x40;
 }
 
 void physx::NpShapeIncRefCount(physx::Scb::Shape&)
@@ -232,9 +245,37 @@ void physx::PxVehicleDriveTankSmoothDigitalRawInputsAndSetAnalogInputs(physx::Px
 {
 }
 
-char physx::PxVehicleIsInAir(physx::PxVehicleWheelQueryResult const&)
+// ---- PxVehicleIsInAir @ 0x013cf970 ----
+char physx::PxVehicleIsInAir(physx::PxVehicleWheelQueryResult const &result)
 {
-  return (char)0;
+  /* 原库读取 4 字节轮查询结构: +0x00 是命中数组, +0x04 是数量; 命中对象 +0x1c 是在地标记,
+     下一项基址按 0x94 步进; 循环每步读当前命中对象 +0x1c 的在地标记. */
+  struct WheelQueryView {
+    unsigned int hits;
+    unsigned int count;
+    unsigned char pad[0x8c];
+  };
+  struct HitView {
+    unsigned char pad[0x1c];
+    unsigned char inAir;
+  };
+  WheelQueryView const *q = reinterpret_cast<WheelQueryView const *>(&result);
+  unsigned int const base = q->hits;
+  unsigned int const count = q->count;
+  if (base == 0 || count == 0) {
+    return 1;
+  }
+  HitView const *hit = reinterpret_cast<HitView const *>((uintptr_t)base);
+  if (hit->inAir == 0) {
+    return 0;
+  }
+  for (unsigned int i = 1; i < count; ++i) {
+    hit = reinterpret_cast<HitView const *>((uintptr_t)base + i * 0x94);
+    if (hit->inAir == 0) {
+      return 0;
+    }
+  }
+  return static_cast<char>(hit->inAir);
 }
 
 int physx::PxVehicleModifyWheelContacts(physx::PxVehicleWheels const&, unsigned int, float, float, physx::PxContactModifyPair&)
@@ -356,9 +397,15 @@ int * physx::angularProject(unsigned int, physx::PxQuat const&, float, bool&)
   return 0;
 }
 
-bool physx::areEqual(physx::PxQuat const&, physx::PxQuat const&)
+// ---- areEqual @ 0x013f4164 ----
+bool physx::areEqual(physx::PxQuat const &a, physx::PxQuat const &b)
 {
-  return (bool)0;
+  float const *pa = reinterpret_cast<float const *>(&a);
+  float const *pb = reinterpret_cast<float const *>(&b);
+  if (pa[0] != pb[0] || pa[1] != pb[1] || pa[2] != pb[2]) {
+    return false;
+  }
+  return pa[3] == pb[3];
 }
 
 void physx::clearTorqueCurvePair(physx::PxVehicleEngineData*)
@@ -373,9 +420,16 @@ void physx::computeIsAccelApplied(float const*, bool*)
 {
 }
 
-uint physx::computeMaxIndex(unsigned int const*, unsigned int)
+// ---- computeMaxIndex @ 0x014705dc ----
+uint physx::computeMaxIndex(unsigned int const *data, unsigned int count)
 {
-  return (uint)0;
+  uint best = 0;
+  for (uint i = 0; i < count; ++i) {
+    if (best < data[i]) {
+      best = data[i];
+    }
+  }
+  return best;
 }
 
 ushort physx::computeMaxIndex(unsigned short const*, unsigned int)
@@ -664,8 +718,12 @@ void physx::updateJounces(float const*, float*)
 {
 }
 
-void physx::updateLowSpeedTimers(float const*, float*)
+// ---- updateLowSpeedTimers @ 0x013d8b4c ----
+void physx::updateLowSpeedTimers(float const *input, float *output)
 {
+  for (int i = 0; i < 4; ++i) {
+    output[i] = (input[i] == output[i]) ? 0.0f : input[i];
+  }
 }
 
 byte * physx::writeCompressedContact(physx::Gu::ContactPoint const*, unsigned int, physx::PxcNpThreadContext*, unsigned char&, unsigned char*&, unsigned char*&, unsigned short&, float*&, unsigned int, physx::PxsMaterialManager const*, bool, bool, physx::PxsMaterialInfo*, unsigned char&, unsigned int, physx::PxsConstraintBlockManager*, physx::PxcConstraintBlockStream*, bool, physx::PxcDataStreamPool*, physx::PxcDataStreamPool*, physx::PxcDataStreamPool*, bool)

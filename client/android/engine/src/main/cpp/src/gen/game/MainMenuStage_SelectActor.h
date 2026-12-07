@@ -6,10 +6,9 @@
 #define CODEGEN_MAINMENUSTAGE_SELECTACTOR_H
 #include "gen/prelude.h"
 #include "gen/types.h"
+#include "gen/game/MainMenuStage.h"
 
-namespace MainMenuStage {
-
-class SelectActor
+class MainMenuStage::SelectActor
 {
 public:
   SelectActor();
@@ -18,16 +17,17 @@ public:
   unsigned int f0004_u32;  // certain
 };
 
+
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
 // pack(1) so that the compiler does not insert padding of its own: the
 // recovered offsets are the ground truth, not the host ABI.
+
 #pragma pack(push, 1)
-struct MainMenuStage_SelectActor_layout32
+struct MainMenuStage::MainMenuStage_SelectActor_layout32
 {
   unsigned int f0000_u32;
   unsigned int f0004_u32;
 };
 #pragma pack(pop)
-}
 
 #endif
