@@ -5,6 +5,7 @@
 #include "gen/fs/MemStat.h"
 #include "gen/th_abi.h"
 #include "gen/game/WCoord.h"
+#include "gen/game/Block.h"
 #include "gen/game/ClientActor.h"
 #include "gen/game/FloatingTextMgr.h"
 #include "gen/physics/physx_BigConvexData.h"
@@ -107,6 +108,28 @@ void Section::addActor(ClientActor*)
 
 void Section::allocBlocks()
 {
+  if (*thAt<0x18, uint32_t>(this) != 0) {
+    return;
+  }
+  void *block_buf = ::operator new[](0x2000);
+  uint16_t *blocks = static_cast<uint16_t *>(block_buf);
+  for (uint32_t i = 0; i < 0x1000; ++i) {
+    blocks[i] = 0;
+  }
+  *thAt<0x18, uint32_t>(this) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(block_buf));
+  uint32_t data = *thAt<0x94, uint16_t>(this);
+  if ((data << 0x14) != 0) {
+    for (uint32_t i = 0; i < 0x1000; ++i) {
+      reinterpret_cast<Block *>(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(blocks + i)))->setAllData(static_cast<int>(data));
+    }
+  }
+  void *light_buf = ::operator new[](0x1000);
+  uint8_t *lights = static_cast<uint8_t *>(light_buf);
+  for (uint32_t i = 0; i < 0x1000; ++i) {
+    lights[i] = 0;
+  }
+  *thAt<0x1c, uint32_t>(this) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(light_buf));
+  ::memset(light_buf, 0, 0x1000);
 }
 
 void Section::calNoneEmptyBlocks()

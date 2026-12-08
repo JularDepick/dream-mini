@@ -10,6 +10,10 @@ static int32_t iRam0099f6a8 = 0;
 
 ChunkViewerList::ChunkViewerList()
 {
+  // 原库把 0x0/0x4/0x8/0xc/0x90/0x94 六个槽清零.
+  for (uintptr_t off : {0x0u, 0x4u, 0x8u, 0xcu, 0x90u, 0x94u}) {
+    *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(this) + off) = 0;
+  }
 }
 
 ChunkViewerList::~ChunkViewerList()

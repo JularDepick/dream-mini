@@ -89,7 +89,13 @@ bool BaseSettingManager::getNeedShowIntroFrame()
 
 bool BaseSettingManager::getNeedShowSelTeamFrame()
 {
-  return (bool)0;
+  // 原库: 先取 getEnabledTeamsNum, <=1 返回 0; 否则 subs #3 + rsbs + adcs,
+  // 末条 rsbs 覆盖进位, 结果是 this+0x440 == 3 时才为真.
+  const int mode = getEnabledTeamsNum();
+  if (mode <= 1) {
+    return false;
+  }
+  return *thAt<0x440, uint32_t>(this) == 3u;
 }
 
 // ---- getPermitStatesValue @ 0x0079ed18 ----

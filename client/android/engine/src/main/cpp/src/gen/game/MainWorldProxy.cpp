@@ -134,7 +134,11 @@ void MainWorldProxy::getPrecipitationHeight(int arg1, int arg2)
 
 undefined8 MainWorldProxy::getRandomSeed()
 {
-  return (undefined8)0;
+  // 原库: 世界 +0x8c 左移 12 后与 +0x88 异或, 32 位回绕.
+  World *world = reinterpret_cast<World *>(gameSlotOf(*thAt<0x4, unsigned int>(this)));
+  const uint32_t a = *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(world) + 0x8c);
+  const uint32_t b = *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(world) + 0x88);
+  return (undefined8)(uint32_t)((a << 12) ^ b);
 }
 
 // ---- getCurMapID @ 009c1474 ----

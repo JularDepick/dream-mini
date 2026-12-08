@@ -33,7 +33,17 @@ void EffectCrackBlock::update(float arg1)
 
 int EffectCrackBlock::getCrackProcess()
 {
-  return (int)0;
+  // 原库在 [this+0x20, this+0x24) 上按 16 字节步长扫描 32 位槽, 返回最大值.
+  const char *begin = *thAt<0x20, const char *>(this);
+  const char *end = *thAt<0x24, const char *>(this);
+  int best = 0;
+  for (const char *p = begin + 8; p < end; p += 16) {
+    const int v = *reinterpret_cast<const int *>(p);
+    if (v > best) {
+      best = v;
+    }
+  }
+  return best;
 }
 
 void EffectCrackBlock::setCrackProcess(int, long long)

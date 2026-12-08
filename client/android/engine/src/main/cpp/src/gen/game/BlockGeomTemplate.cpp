@@ -198,7 +198,11 @@ undefined4 BlockGeomTemplate::getMesh(int)
 
 int BlockGeomTemplate::getMeshCount()
 {
-  return (int)0;
+  // 原库: 先 loadMeshSync, 再按 (end - begin) / 4 计算已加载网格数.
+  loadMeshSync();
+  const uint32_t begin = *thAt<0x10, uint32_t>(this);
+  const uint32_t end = *thAt<0x14, uint32_t>(this);
+  return static_cast<int>((end - begin) >> 2);
 }
 
 bool BlockGeomTemplate::getMeshVerts(GeomRawVertex*&, unsigned short*&, unsigned int&, unsigned int&, unsigned int)
