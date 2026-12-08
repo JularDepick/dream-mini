@@ -168,7 +168,7 @@ int ActorRocket::getObjType()
 
 undefined4 ActorRocket::getMass()
 {
-  return (undefined4)0;
+  return (undefined4)0x000f423fU;
 }
 
 undefined4 ActorRocket::canClearRidden(ClientActor*, bool)

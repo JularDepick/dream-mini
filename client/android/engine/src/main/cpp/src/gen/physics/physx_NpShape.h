@@ -39,7 +39,7 @@ public:
   virtual void setSimulationFilterData(physx::PxFilterData const&);  // vt[21]
   virtual void getSimulationFilterData();  // vt[22]
   virtual void setQueryFilterData(physx::PxFilterData const&);  // vt[23]
-  virtual void getQueryFilterData();  // vt[24]
+  virtual physx::PxFilterData getQueryFilterData() const;  // vt[24] (原库 _ZNK, 16 字节 sret)
   virtual void setMaterials(physx::PxMaterial* const*, unsigned short);  // vt[25]
   virtual undefined2 getNbMaterials();  // vt[26]
   virtual void getMaterials(physx::PxMaterial**, unsigned int, unsigned int);  // vt[27]

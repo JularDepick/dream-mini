@@ -110,16 +110,26 @@ void physx::NpArticulationJoint::setTargetVelocity(physx::PxVec3 const&)
 {
 }
 
-void physx::NpArticulationJoint::getTargetVelocity()
+// ---- getTargetVelocity @ 0x012c5864 ----
+// 原库 r0 为 12 字节返回缓冲 (PxVec3 sret), r1=this.
+// mFlags(+0x0c) bit3 置位取 core 槽(+0x10) + 0x48, 否则取本对象 +0x138 的内联缓存; 两条路径均搬 3 字.
+physx::PxVec3 physx::NpArticulationJoint::getTargetVelocity() const
 {
-  uint32_t* const out = reinterpret_cast<uint32_t*>(this);
-  const void* const source = (*thAt<0x0c, unsigned int>(this) & 8u) != 0u
-      ? physx_rt::ptrSlotGet(*thAt<0x10, unsigned int>(this))
-      : static_cast<const void*>(reinterpret_cast<const unsigned char*>(this) + 0x138);
-  const uint32_t* const words = reinterpret_cast<const uint32_t*>(source);
-  out[0] = words[0];
-  out[1] = words[1];
-  out[2] = words[2];
+  const unsigned char* source;
+  if ((mFlags & 8u) != 0u)
+  {
+    source = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mCore)) + 0x48u;
+  }
+  else
+  {
+    source = reinterpret_cast<const unsigned char*>(this) + thOffset<0x138>();
+  }
+  const float* const values = reinterpret_cast<const float*>(source);
+  physx::PxVec3 velocity;
+  velocity.x = values[0];
+  velocity.y = values[1];
+  velocity.z = values[2];
+  return velocity;
 }
 
 void physx::NpArticulationJoint::setDriveType(physx::PxArticulationJointDriveType::Enum value)

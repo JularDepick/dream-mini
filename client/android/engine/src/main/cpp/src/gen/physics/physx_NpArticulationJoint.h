@@ -31,7 +31,7 @@ public:
   virtual void setTargetOrientation(physx::PxQuat const&);  // vt[14]
   virtual void getTargetOrientation();  // vt[15]
   virtual void setTargetVelocity(physx::PxVec3 const&);  // vt[16]
-  virtual void getTargetVelocity();  // vt[17]
+  virtual physx::PxVec3 getTargetVelocity() const;  // vt[17] (原库 _ZNK, 12 字节 sret)
   virtual void setDriveType(physx::PxArticulationJointDriveType::Enum);  // vt[18]
   virtual uint getDriveType() const;  // vt[19]
   virtual void setStiffness(float);  // vt[20]

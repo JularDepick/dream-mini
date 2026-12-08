@@ -175,7 +175,19 @@ undefined4 CTriggerObjLibManager::getActorCount()
 
 int CTriggerObjLibManager::getAreaCount()
 {
-  return (int)0;
+  uintptr_t const manager = (uintptr_t)getAreaToolMgr();
+  if (manager == 0) {
+    return 0;
+  }
+  uintptr_t const begin = (uintptr_t)(*(uint32_t *)(manager + 0x00));
+  uintptr_t const end = (uintptr_t)(*(uint32_t *)(manager + 0x04));
+  int count = 0;
+  for (uintptr_t record = begin; record != end; record = record + 0x38) {
+    if (*(int16_t *)(record) == 2) {
+      count = count + 1;
+    }
+  }
+  return count;
 }
 
 short * CTriggerObjLibManager::getAreaDataByIndex(int)
@@ -190,12 +202,20 @@ int CTriggerObjLibManager::getAreaDataByUUID(int)
 
 undefined4 CTriggerObjLibManager::getAreaNameIndex()
 {
-  return (undefined4)0;
+  uintptr_t const manager = (uintptr_t)getAreaToolMgr();
+  if (manager == 0) {
+    return (undefined4)1;
+  }
+  return (undefined4)(*(uint32_t *)(manager + 0x14));
 }
 
 undefined4 CTriggerObjLibManager::getAreaState()
 {
-  return (undefined4)0;
+  uintptr_t const manager = (uintptr_t)getAreaToolMgr();
+  if (manager == 0) {
+    return (undefined4)8;
+  }
+  return (undefined4)(reinterpret_cast<CTriggerAreaToolManager *>(manager)->GetState());
 }
 
 undefined4 CTriggerObjLibManager::getAreaToolManagerByMapID(int, bool)

@@ -67,9 +67,11 @@ undefined4 BlockArithmatic::getTickRate(int arg1)
   return 2;
 }
 
-uint BlockArithmatic::isGettingInput(World*, WCoord const&, int)
+uint BlockArithmatic::isGettingInput(World* p1, WCoord const& p2, int p3)
 {
-  return (uint)0;
+  int32_t const output = (int32_t)calculateOutput(p1, p2, p3);
+  int32_t const sign = output >> 31;
+  return (uint)((uint32_t)(sign - output) >> 31);
 }
 
 int BlockArithmatic::getInputStrength(World*, WCoord const&, int)

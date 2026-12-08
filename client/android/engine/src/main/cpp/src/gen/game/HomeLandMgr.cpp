@@ -257,7 +257,7 @@ int * HomeLandMgr::getSpawnBlockPos(HomeLandSpawnPosType)
 
 undefined4 HomeLandMgr::getSpawnRotateRaw()
 {
-  return (undefined4)0;
+  return (undefined4)0x43340000U;
 }
 
 undefined4 HomeLandMgr::getSpecialBlockNumber(int, int)

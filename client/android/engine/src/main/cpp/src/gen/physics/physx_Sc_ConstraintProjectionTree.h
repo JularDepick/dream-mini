@@ -16,7 +16,7 @@ public:
   ConstraintProjectionTree();
   // ---- non-virtual member functions ----
   void buildProjectionTrees(physx::Sc::ConstraintGroupNode&);  // 0x0128fc20
-  void getConstraintStatus(physx::Sc::ConstraintSim const&, physx::Sc::BodySim const*, physx::Sc::BodySim*&, unsigned int&, unsigned int&);  // 0x0128efc0
+  static unsigned int getConstraintStatus(physx::Sc::ConstraintSim const&, physx::Sc::BodySim const*, physx::Sc::BodySim*&, unsigned int&, unsigned int&);  // 0x0128efc0
   void projectPose(physx::Sc::ConstraintGroupNode&, _cg_tmpl_physx_shdfnd_Array_physx_Sc_BodySim_physx_shdfnd_ReflectionAllocator_physx_Sc_BodySim);  // 0x0128f404
   void projectPoseForTree(physx::Sc::ConstraintGroupNode&, _cg_tmpl_physx_shdfnd_Array_physx_Sc_BodySim_physx_shdfnd_ReflectionAllocator_physx_Sc_BodySim);  // 0x0128f350
   int projectionTreeBuildStep(physx::Sc::ConstraintGroupNode&, physx::Sc::ConstraintSim*, physx::Sc::ConstraintGroupNode**);  // 0x0128f1c4

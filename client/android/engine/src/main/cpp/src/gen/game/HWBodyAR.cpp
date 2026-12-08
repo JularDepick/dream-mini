@@ -2,6 +2,7 @@
 // class: HWBodyAR
 #include "gen/game/HWBodyAR.h"
 #include "gen/th_abi.h"
+#include "gen/game/HWBodyARDemo.h"
 
 HWBodyAR::HWBodyAR()
 {
@@ -55,7 +56,7 @@ void HWBodyAR::switchDataShowingPositionFlag()
 
 undefined4 HWBodyAR::createDemo()
 {
-  return (undefined4)0;
+  return (undefined4)(uintptr_t)new HWBodyARDemo();
 }
 
 void HWBodyAR::setSkeletonData(IBodyARSDKData*)

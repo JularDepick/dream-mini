@@ -6,6 +6,7 @@
 #include "gen/game/Ogre.h"
 #include "game/gp8_rt.h"
 #include "gen/physics/physx_ptr_slot.h"
+#include "gen/render/Ogre_Quaternion.h"
 
 namespace {
 
@@ -46,6 +47,12 @@ void ComponentLocoMotion::detachPhysActor()
 
 void ComponentLocoMotion::attachPhysJoint(Ogre::RigidDynamicActor*)
 {
+  uint32_t identity[4];
+  identity[0] = 0;
+  identity[1] = 0;
+  identity[2] = 0;
+  identity[3] = 0x3f800000u;
+  reinterpret_cast<Ogre::Quaternion *>(identity)->setEulerAngle(0.0f, 0.0f, 0.0f);
 }
 
 // ---- detachPhysJoint @ 0x00d797d4 ----

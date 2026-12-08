@@ -8,6 +8,19 @@
 
 #include <stdint.h>
 #include "gen/game/ClientActor.h"
+
+// 全局 types.h 仅前置声明 PxJointLimitCone; 本 TU 按原库 getLimitCone 的 28 字节 sret
+// 写出给出同布局定义 (PxJointLimitParameters 5 项 + yAngle/zAngle 各 1 项).
+// 反解证据: 0x014361f8 从 core+0x50 起逐字搬 7 个 float 到 [r0+0x00..0x18].
+namespace physx
+{
+class PxJointLimitCone
+{
+public:
+  float mParams[7];
+};
+}
+static_assert(sizeof(physx::PxJointLimitCone) == 28, "PxJointLimitCone sizeof");
 #include "gen/game/FloatingTextMgr.h"
 #include "gen/physics/physx_BigConvexData.h"
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
@@ -136,15 +149,18 @@ void physx::Ext::SphericalJoint::Joint_vt29()
 {
 }
 
-void physx::Ext::SphericalJoint::getLimitCone()
+// ---- getLimitCone @ 0x014361f8 ----
+// 原库 r0 为 28 字节返回缓冲 (PxJointLimitCone sret), r1=this; core 槽(+0x50) 的 +0x50..+0x6b 七字搬出.
+physx::PxJointLimitCone physx::Ext::SphericalJoint::getLimitCone() const
 {
-  uint32_t* const out = reinterpret_cast<uint32_t*>(this);
   const unsigned char* const core =
       static_cast<const unsigned char*>(physx_rt::ptrSlotGet(*thAt<0x50, unsigned int>(this)));
+  physx::PxJointLimitCone cone;
   for (unsigned int i = 0u; i < 7u; ++i)
   {
-    out[i] = *reinterpret_cast<const uint32_t*>(core + 0x50u + i * 4u);
+    cone.mParams[i] = *reinterpret_cast<const float*>(core + 0x50u + i * 4u);
   }
+  return cone;
 }
 
 void physx::Ext::SphericalJoint::setLimitCone(physx::PxJointLimitCone const&)

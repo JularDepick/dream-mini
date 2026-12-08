@@ -3909,7 +3909,11 @@ namespace physx::PxD6Motion { enum Enum : int32_t { Enum_placeholder = 0 }; }
 namespace physx::PxDeletionEventFlag { enum Enum : int32_t { Enum_placeholder = 0 }; }
 namespace physx { class PxEMPTY { public: unsigned char _opaque[0x40]; }; }
 namespace physx::PxErrorCode { enum Enum : int32_t { Enum_placeholder = 0 }; }
-namespace physx { class PxFilterData { public: unsigned char _opaque[0x40]; }; }
+/* 原库 PxFilterData 为 4 个 32 位字 (16 字节), word0..word3 依次落在 +0x00/+0x04/+0x08/+0x0c.
+ * 证据: NpShape::getQueryFilterData 0x011da3e4 把 this+0x30..+0x3f 四字写入调用方的 16 字节 sret 缓冲;
+ *       Scb::Shape 布局 +0x1c 起 16 字节即 PxFilterData, Scb::Scene::mSimulationFilterData 亦为 4 字. */
+namespace physx { class PxFilterData { public: unsigned int word0; unsigned int word1; unsigned int word2; unsigned int word3; }; }
+static_assert(sizeof(physx::PxFilterData) == 0x10, "PxFilterData sizeof");
 namespace physx::PxForceMode { enum Enum : int32_t { Enum_placeholder = 0 }; }
 namespace physx::PxFrictionType { enum Enum : int32_t { Enum_placeholder = 0 }; }
 namespace physx::PxGeometryType { enum Enum : int32_t { Enum_placeholder = 0 }; }

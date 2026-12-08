@@ -16,6 +16,19 @@ public:
 }
 static_assert(sizeof(physx::PxJointLinearLimitPair) == 28, "PxJointLinearLimitPair sizeof");
 
+// 全局 types.h 仅前置声明 PxJointLinearLimit; 本 TU 按原库 getDistanceLimit 的 24 字节 sret
+// 写出给出同布局定义 (PxJointLimitParameters 5 项 + 限值 1 项).
+// 反解证据: 0x0140f120 从 core+0x68 起逐字搬 6 个 float 到 [r0+0x00..0x14].
+namespace physx
+{
+class PxJointLinearLimit
+{
+public:
+  float mParams[6];
+};
+}
+static_assert(sizeof(physx::PxJointLinearLimit) == 24, "PxJointLinearLimit sizeof");
+
 #include "gen/physics/physx_ptr_slot.h"
 #include "gen/physics/physx_PxSerializationContext.h"
 #include "gen/th_abi.h"
@@ -182,15 +195,18 @@ void physx::Ext::D6Joint::setDistanceLimit(physx::PxJointLinearLimit const&)
 {
 }
 
-void physx::Ext::D6Joint::getDistanceLimit()
+// ---- getDistanceLimit @ 0x0140f120 ----
+// 原库 r0 为 24 字节返回缓冲 (PxJointLinearLimit sret), r1=this; core 槽(+0x50) 的 +0x68..+0x7f 六字搬出.
+physx::PxJointLinearLimit physx::Ext::D6Joint::getDistanceLimit() const
 {
-  uint32_t* const out = reinterpret_cast<uint32_t*>(this);
   const unsigned char* const core =
       static_cast<const unsigned char*>(physx_rt::ptrSlotGet(*thAt<0x50, unsigned int>(this)));
+  physx::PxJointLinearLimit limit;
   for (unsigned int i = 0u; i < 6u; ++i)
   {
-    out[i] = *reinterpret_cast<const uint32_t*>(core + 0x68u + i * 4u);
+    limit.mParams[i] = *reinterpret_cast<const float*>(core + 0x68u + i * 4u);
   }
+  return limit;
 }
 
 void physx::Ext::D6Joint::setLinearLimit(physx::PxD6Axis::Enum, physx::PxJointLinearLimitPair const&)

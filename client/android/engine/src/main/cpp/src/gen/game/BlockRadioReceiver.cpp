@@ -40,9 +40,9 @@ undefined1 BlockRadioReceiver::canOutputPower(int arg1)
   return ((uint32_t)((arg1 & 0xf)) >> (uint32_t)(3));
 }
 
-undefined4 BlockRadioReceiver::getOutputPowerStrength(World*, WCoord const&, int)
+undefined4 BlockRadioReceiver::getOutputPowerStrength(World* p1, WCoord const& p2, int)
 {
-  return (undefined4)0;
+  return (undefined4)(readOldPower(p1, p2) & 0xfu);
 }
 
 // ---- notifyOutputBlocks @ 0x00da5b44

@@ -39,7 +39,7 @@ int HWBodyARDemo::getKeyframeCount()
 
 undefined4 HWBodyARDemo::getUpdateInterval()
 {
-  return (undefined4)0;
+  return (undefined4)0x3e99999aU;
 }
 
 unsigned int HWBodyARDemo::SKELETON_POINTS_MAX_INTERVAL = 0;

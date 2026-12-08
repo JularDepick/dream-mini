@@ -196,7 +196,7 @@ void ActorLiving::playClimbStepSound()
 
 undefined4 ActorLiving::getSoundVolume()
 {
-  return (undefined4)0;
+  return (undefined4)0x3f4ccccdU;
 }
 
 // ---- getSoundPitch @ 00d634ec

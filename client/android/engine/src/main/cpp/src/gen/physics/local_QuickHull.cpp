@@ -4,8 +4,32 @@
 #include "gen/physics/physx_ptr_slot.h"
 #include "gen/physics/physx_fpu.h"
 
-local::QuickHull::QuickHull(physx::PxCookingParams const&, physx::PxConvexMeshDesc const&)
+// ---- QuickHull @ 0x011a0c6c (C1/C2 同址) ----
+// 原库为纯常量写: 两个入参指针落 +0x00/+0x04; +0x20 置全 1; +0x24..+0x64 十七字清零;
+// +0x68 单字节清零; +0x104..+0x124 九字清零; +0xfc/+0x100 写 -1.0f 位型; +0x128..+0x13c 六字清零.
+local::QuickHull::QuickHull(physx::PxCookingParams const& params, physx::PxConvexMeshDesc const& desc)
 {
+  unsigned char* const self = reinterpret_cast<unsigned char*>(this);
+  const uint32_t negOne = physx_fpu::fromFloat(-1.0f);
+  *reinterpret_cast<unsigned int*>(self + 0x00) = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(&params));
+  *reinterpret_cast<unsigned int*>(self + 0x04) = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(&desc));
+  *reinterpret_cast<unsigned int*>(self + 0x20) = 0xffffffffu;
+  *reinterpret_cast<unsigned int*>(self + 0x1c) = 0u;
+  for (unsigned int off = 0x24u; off <= 0x64u; off += 4u)
+  {
+    *reinterpret_cast<unsigned int*>(self + off) = 0u;
+  }
+  *reinterpret_cast<unsigned char*>(self + 0x68) = 0u;
+  for (unsigned int off = 0x104u; off <= 0x124u; off += 4u)
+  {
+    *reinterpret_cast<unsigned int*>(self + off) = 0u;
+  }
+  *reinterpret_cast<uint32_t*>(self + 0xfc) = negOne;
+  *reinterpret_cast<uint32_t*>(self + 0x100) = negOne;
+  for (unsigned int off = 0x128u; off <= 0x13cu; off += 4u)
+  {
+    *reinterpret_cast<unsigned int*>(self + off) = 0u;
+  }
 }
 
 local::QuickHull::~QuickHull()

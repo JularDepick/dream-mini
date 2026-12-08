@@ -156,13 +156,16 @@ void physx::NpShape::setQueryFilterData(physx::PxFilterData const&)
 {
 }
 
-void physx::NpShape::getQueryFilterData()
+// ---- getQueryFilterData @ 0x011da3e4 ----
+// 原库 r0 为 16 字节返回缓冲 (PxFilterData sret), r1=this; 逐字搬运 +0x30..+0x3f 四字.
+physx::PxFilterData physx::NpShape::getQueryFilterData() const
 {
-  uint32_t* const out = reinterpret_cast<uint32_t*>(this);
-  out[0] = *thAt<0x30, uint32_t>(this);
-  out[1] = *thAt<0x34, uint32_t>(this);
-  out[2] = *thAt<0x38, uint32_t>(this);
-  out[3] = *thAt<0x3c, uint32_t>(this);
+  physx::PxFilterData data;
+  data.word0 = *thAt<0x30, unsigned int>(this);
+  data.word1 = *thAt<0x34, unsigned int>(this);
+  data.word2 = *thAt<0x38, unsigned int>(this);
+  data.word3 = *thAt<0x3c, unsigned int>(this);
+  return data;
 }
 
 void physx::NpShape::setMaterials(physx::PxMaterial* const*, unsigned short)

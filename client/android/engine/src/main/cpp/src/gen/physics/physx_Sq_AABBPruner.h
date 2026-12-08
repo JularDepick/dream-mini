@@ -37,7 +37,7 @@ public:
   virtual char prepareBuild();  // vt[19]
   // ---- non-virtual member functions ----
   void fullRebuildAABBTree();  // 0x01367238
-  void getAABB(unsigned int);  // 0x01367418
+  physx::PxBounds3 getAABB(unsigned int);  // 0x01367418 (原库 sret 24 字节)
   void refitUpdatedAndRemoved();  // 0x01367468
   void release();  // 0x01368b60
   void updateBucketPruner();  // 0x01367414

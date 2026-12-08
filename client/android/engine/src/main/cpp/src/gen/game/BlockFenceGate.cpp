@@ -57,9 +57,10 @@ undefined4 BlockFenceGate::hasActorCollidedWithBlockLogic()
   return 1;
 }
 
-undefined4 BlockFenceGate::onActorCollidedWithBlock(World*, WCoord const&, ClientActor*)
+undefined4 BlockFenceGate::onActorCollidedWithBlock(World* p1, WCoord const& p2, ClientActor*)
 {
-  return (undefined4)0;
+  actorCollide(p1, p2);
+  return (undefined4)1;
 }
 
 void BlockFenceGate::onNotify(World*, WCoord const&, int)

@@ -54,7 +54,7 @@ undefined4 LivingAttrib::getSpeedInAir()
 
 undefined4 LivingAttrib::getFlySpeed()
 {
-  return (undefined4)0;
+  return (undefined4)0x40a00000U;
 }
 
 // ---- clearrevive @ 00cc9604 ----

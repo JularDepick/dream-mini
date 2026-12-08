@@ -208,14 +208,25 @@ int BackPack::getEmptyShortcutIndex()
   return (int)0;
 }
 
-undefined4 BackPack::getGridCount(int)
+undefined4 BackPack::getGridCount(int arg1)
 {
-  return (undefined4)0;
+  BaseContainer* const container = reinterpret_cast<BaseContainer*>((uintptr_t)(uint32_t)getContainer(arg1));
+  if (container == 0) {
+    return (undefined4)0;
+  }
+  return container->getGridCount();
 }
 
-undefined4 BackPack::getGridDuration(int)
+undefined4 BackPack::getGridDuration(int arg1)
 {
-  return (undefined4)0;
+  BackPackGrid* const grid = reinterpret_cast<BackPackGrid*>((uintptr_t)(uint32_t)index2Grid(arg1));
+  if (grid == 0) {
+    return (undefined4)0;
+  }
+  if (grid->isEmpty()) {
+    return (undefined4)0;
+  }
+  return grid->getDuration();
 }
 
 undefined4 BackPack::getGridEnchantColor(int)
@@ -228,9 +239,16 @@ undefined4 BackPack::getGridEnchantId(int, int)
   return (undefined4)0;
 }
 
-undefined4 BackPack::getGridEnchantNum(int)
+undefined4 BackPack::getGridEnchantNum(int arg1)
 {
-  return (undefined4)0;
+  BackPackGrid* const grid = reinterpret_cast<BackPackGrid*>((uintptr_t)(uint32_t)index2Grid(arg1));
+  if (grid == 0) {
+    return (undefined4)0;
+  }
+  if (grid->isEmpty()) {
+    return (undefined4)0;
+  }
+  return grid->getNumEnchant();
 }
 
 undefined4 BackPack::getGridEnough(int arg1)
@@ -243,9 +261,13 @@ undefined4 BackPack::getGridEnough(int arg1)
   return (undefined4)value;
 }
 
-undefined4 BackPack::getGridItem(int)
+undefined4 BackPack::getGridItem(int arg1)
 {
-  return (undefined4)0;
+  BackPackGrid* const grid = reinterpret_cast<BackPackGrid*>((uintptr_t)(uint32_t)index2Grid(arg1));
+  if (grid == 0) {
+    return (undefined4)0;
+  }
+  return grid->getItemID();
 }
 
 int BackPack::getGridItemName(int)
@@ -253,19 +275,37 @@ int BackPack::getGridItemName(int)
   return (int)0;
 }
 
-undefined4 BackPack::getGridMaxDuration(int)
+undefined4 BackPack::getGridMaxDuration(int arg1)
 {
-  return (undefined4)0;
+  BackPackGrid* const grid = reinterpret_cast<BackPackGrid*>((uintptr_t)(uint32_t)index2Grid(arg1));
+  if (grid == 0) {
+    return (undefined4)0xffffffffu;
+  }
+  return grid->getMaxDuration();
 }
 
-undefined4 BackPack::getGridMaxStack(int)
+undefined4 BackPack::getGridMaxStack(int arg1)
 {
-  return (undefined4)0;
+  BackPackGrid* const grid = reinterpret_cast<BackPackGrid*>((uintptr_t)(uint32_t)index2Grid(arg1));
+  if (grid == 0) {
+    return (undefined4)1;
+  }
+  if (grid->f0024_ptr == 0) {
+    return (undefined4)1;
+  }
+  return grid->getMaxStack();
 }
 
-undefined4 BackPack::getGridNum(int)
+undefined4 BackPack::getGridNum(int arg1)
 {
-  return (undefined4)0;
+  BackPackGrid* const grid = reinterpret_cast<BackPackGrid*>((uintptr_t)(uint32_t)index2Grid(arg1));
+  if (grid == 0) {
+    return (undefined4)0;
+  }
+  if (grid->isEmpty()) {
+    return (undefined4)0;
+  }
+  return grid->getNum();
 }
 
 int BackPack::getGridSidStr(int)

@@ -69,7 +69,7 @@ int MechaSection::getNeighborBlock(WCoord const&, WCoord const&)
 
 undefined4 MechaSection::getLight2(WCoord const&, bool)
 {
-  return (undefined4)0;
+  return (undefined4)0x00f000f0U;
 }
 
 // ---- getFaceVertexLight @ 00d07498 ----

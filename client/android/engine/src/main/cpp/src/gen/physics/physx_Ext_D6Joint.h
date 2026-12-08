@@ -51,7 +51,7 @@ public:
   virtual void getSwingYAngle();  // vt[33]
   virtual void getSwingZAngle();  // vt[34]
   virtual void setDistanceLimit(physx::PxJointLinearLimit const&);  // vt[35]
-  virtual void getDistanceLimit();  // vt[36]
+  virtual physx::PxJointLinearLimit getDistanceLimit() const;  // vt[36] (原库 _ZNK, 24 字节 sret)
   virtual void setLinearLimit(physx::PxD6Axis::Enum, physx::PxJointLinearLimitPair const&);  // vt[37]
   virtual physx::PxJointLinearLimitPair getLinearLimit(physx::PxD6Axis::Enum) const;  // vt[38] (原库 _ZNK, 28 字节 sret)
   virtual void setTwistLimit(physx::PxJointAngularLimitPair const&);  // vt[39]

@@ -44,7 +44,7 @@ public:
   virtual void Joint(char const*);  // vt[27] own=physx::Ext::Joint<physx::PxSphericalJoint, physx::PxSphericalJointGeneratedValues>::setName(char const*)
   virtual void Joint_vt28();  // vt[28] own=physx::Ext::Joint<physx::PxSphericalJoint, physx::PxSphericalJointGeneratedValues>::getName() const
   virtual void Joint_vt29();  // vt[29] own=physx::Ext::Joint<physx::PxSphericalJoint, physx::PxSphericalJointGeneratedValues>::getScene() const
-  virtual void getLimitCone();  // vt[30]
+  virtual physx::PxJointLimitCone getLimitCone() const;  // vt[30] (原库 _ZNK, 28 字节 sret)
   virtual void setLimitCone(physx::PxJointLimitCone const&);  // vt[31]
   virtual void getSwingYAngle();  // vt[32]
   virtual void getSwingZAngle();  // vt[33]

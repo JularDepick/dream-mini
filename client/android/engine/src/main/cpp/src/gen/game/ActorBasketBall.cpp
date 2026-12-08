@@ -152,7 +152,7 @@ int ActorBasketBall::getObjType()
 
 undefined4 ActorBasketBall::GetItemId()
 {
-  return (undefined4)0;
+  return (undefined4)0x3471;
 }
 
 void ActorBasketBall::setMotionChange(Ogre::Vector3 const&, bool, bool)

@@ -311,8 +311,18 @@ void physx::Sc::ArticulationCore::releaseDriveCache(physx::Dy::FsData& a0) const
   static_cast<physx::Sc::ArticulationSim*>(physx_rt::ptrSlotGet(mArticulation))->releaseDriveCache(a0);
 }
 
-void physx::Sc::ArticulationCore::setArticulationFlags(_cg_tmpl_physx_PxFlags_physx_PxArticulationFlag_Enum_unsigned_char)
+// ---- setArticulationFlags @ 0x012858a8 ----
+// 原库: flags 首字节先落到 +0x24 (写槽在判空之前); +0x00 的 articulation 为空即返回,
+// 否则以该指针作 this 尾调 Sc::ArticulationSim::setKinematicLink, 只透传 FIX_BASE 位 (&1).
+void physx::Sc::ArticulationCore::setArticulationFlags(_cg_tmpl_physx_PxFlags_physx_PxArticulationFlag_Enum_unsigned_char flags)
 {
+  const unsigned char bits = *reinterpret_cast<unsigned char*>(&flags);
+  *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(this) + 0x24) = bits;
+  if (mArticulation == 0u)
+  {
+    return;
+  }
+  static_cast<physx::Sc::ArticulationSim*>(physx_rt::ptrSlotGet(mArticulation))->setKinematicLink((bits & 1u) != 0u);
 }
 
 // ---- setDirty @ 0x01285b44

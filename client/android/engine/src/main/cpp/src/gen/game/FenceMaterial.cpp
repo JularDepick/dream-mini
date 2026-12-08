@@ -44,9 +44,10 @@ undefined4 FenceMaterial::hasActorCollidedWithBlockLogic()
   return 1;
 }
 
-undefined4 FenceMaterial::onActorCollidedWithBlock(World*, WCoord const&, ClientActor*)
+undefined4 FenceMaterial::onActorCollidedWithBlock(World* p1, WCoord const& p2, ClientActor*)
 {
-  return (undefined4)0;
+  actorCollide(p1, p2);
+  return (undefined4)1;
 }
 
 void FenceMaterial::hasActorCollided(World*, WCoord const&, bool)

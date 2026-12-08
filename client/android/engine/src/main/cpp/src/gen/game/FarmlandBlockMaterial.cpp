@@ -89,7 +89,7 @@ uint FarmlandBlockMaterial::getFaceMtl(BiomeDef const*, DirectionType p2, int p3
 
 undefined4 FarmlandBlockMaterial::getBlockHeight(int)
 {
-  return (undefined4)0;
+  return (undefined4)0x3f700000U;
 }
 
 undefined1 FarmlandBlockMaterial::isCropsNearby(World*, WCoord const&)

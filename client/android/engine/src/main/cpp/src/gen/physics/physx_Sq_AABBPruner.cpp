@@ -5,6 +5,7 @@
 #include <stddef.h>
 
 #include "gen/th_abi.h"
+#include "gen/physics/physx_PxBounds3.h"
 #include "gen/physics/physx_ptr_slot.h"
 
 physx::Sq::AABBPruner::AABBPruner()
@@ -110,8 +111,24 @@ void physx::Sq::AABBPruner::fullRebuildAABBTree()
 {
 }
 
-void physx::Sq::AABBPruner::getAABB(unsigned int)
+// ---- getAABB @ 0x01367418 ----
+// 原库: 下标先进 +0x12c 的映射表, 再乘 24 步长定位 +0x124 池记录, 逐字搬 24 字节到 sret.
+physx::PxBounds3 physx::Sq::AABBPruner::getAABB(unsigned int index)
 {
+  const unsigned int* const mapping =
+      static_cast<const unsigned int*>(physx_rt::ptrSlotGet(*thAt<0x12c, unsigned int>(this)));
+  const unsigned char* const pool =
+      static_cast<const unsigned char*>(physx_rt::ptrSlotGet(*thAt<0x124, unsigned int>(this)));
+  const unsigned char* const entry = pool + static_cast<size_t>(mapping[index]) * 24u;
+  physx::PxBounds3 result;
+  uint32_t* const out = reinterpret_cast<uint32_t*>(&result);
+  out[0] = *reinterpret_cast<const uint32_t*>(entry + 0x00);
+  out[1] = *reinterpret_cast<const uint32_t*>(entry + 0x04);
+  out[2] = *reinterpret_cast<const uint32_t*>(entry + 0x08);
+  out[3] = *reinterpret_cast<const uint32_t*>(entry + 0x0c);
+  out[4] = *reinterpret_cast<const uint32_t*>(entry + 0x10);
+  out[5] = *reinterpret_cast<const uint32_t*>(entry + 0x14);
+  return result;
 }
 
 void physx::Sq::AABBPruner::refitUpdatedAndRemoved()
