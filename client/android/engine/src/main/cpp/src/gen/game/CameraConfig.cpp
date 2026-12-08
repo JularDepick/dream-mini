@@ -3,6 +3,7 @@
 #include "gen/game/CameraConfig.h"
 #include "gen/render/Ogre_Vector3.h"
 #include "gen/game/_rebuild32.h"
+#include <cstring>
 
 CameraConfig::CameraConfig()
 {
@@ -35,6 +36,14 @@ Ogre::Vector3 CameraConfig::getCameraLookDir()
 
 Ogre::Vector3 CameraConfig::getCameraPosition()
 {
+  // 原库: 12 字节 sret 自拷贝, 把 this+0x1c/0x20/0x24 三个整字原样写进返回缓冲.
+  uint32_t w[3];
+  w[0] = f001c_u32;
+  w[1] = f0020_u32;
+  w[2] = f0024_u32;
+  Ogre::Vector3 out;
+  std::memcpy(&out, w, sizeof(w));
+  return out;
 }
 
 // ---- getFov @ 0079e150

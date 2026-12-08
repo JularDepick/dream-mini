@@ -282,9 +282,10 @@ void ListViewFrame::UpdateSelf(float dt)
 }
 
 // ---- Save @ 00f2aab0
-int ListViewFrame::Save(tinyxml2::XMLElement*, bool)
+int ListViewFrame::Save(tinyxml2::XMLElement* p1, bool b2)
 {
-  return (int)0;
+  // 原库: 原样透传调基类 SlidingFrame::Save, 返回值直接回传.
+  return SlidingFrame::Save(p1, b2);
 }
 
 // ---- Tick @ 00f2aae0
@@ -478,19 +479,19 @@ void ListViewFrame::_moveCellOutOfSight(Frame* p1, int n2)
 
   uStack_24 = __b_p1;
   this->tableCellWillRecycle(0);
-  puVar4 = ui01_ptr<uint32_t *>((*(uint32_t *)((char *)thAt<0x230>(this))));
-  if (puVar4 == ui01_ptr<uint32_t *>((*(uint32_t *)((char *)thAt<0x234>(this))))) {
+  puVar4 = ui01_ptr<uint32_t *>((*(uint32_t *)((char *)this + 0x230)));
+  if (puVar4 == ui01_ptr<uint32_t *>((*(uint32_t *)((char *)this + 0x234)))) {
     stub_stub_func_0x00f1a108(((uintptr_t)this) + 0x22c,&uStack_24);
   }
   else {
     iVar8 = 0;
     if (puVar4 != 0) {
       *puVar4 = uStack_24;
-      iVar8 = (*(int32_t *)((char *)thAt<0x230>(this)));
+      iVar8 = (*(int32_t *)((char *)this + 0x230));
     }
-    (*(int32_t *)((char *)thAt<0x230>(this))) = iVar8 + 4;
+    (*(int32_t *)((char *)this + 0x230)) = iVar8 + 4;
   }
-  iVar8 = (*(int32_t *)((char *)thAt<0x21c>(this)));
+  iVar8 = (*(int32_t *)((char *)this + 0x21c));
   iVar9 = ((uintptr_t)this) + 0x218;
   if (iVar8 != 0) {
     iVar3 = iVar8;
@@ -520,12 +521,12 @@ joined_r0x00f29a52:
             iVar2 = *(int *)(iVar3 + 0xc);
           }
         }
-        if ((iVar9 == iVar7) && (iVar5 == (*(int32_t *)((char *)thAt<0x220>(this))))) goto LAB_00f29b16;
+        if ((iVar9 == iVar7) && (iVar5 == (*(int32_t *)((char *)this + 0x220)))) goto LAB_00f29b16;
         while (iVar7 != iVar5) {
           iVar8 = stub_stub_func_0x0185eb44(iVar5);
           stub_stub_func_0x0185eda4(iVar5,iVar9);
           ::operator delete((void *)0);
-          (*(int32_t *)((char *)thAt<0x228>(this))) = (*(int32_t *)((char *)thAt<0x228>(this))) + -1;
+          (*(int32_t *)((char *)this + 0x228)) = (*(int32_t *)((char *)this + 0x228)) + -1;
           iVar5 = iVar8;
         }
         goto LAB_00f299e0;
@@ -534,9 +535,9 @@ joined_r0x00f29a52:
     } while (*(int *)(iVar6 + 0xc) != 0);
     goto LAB_00f299d0;
   }
-  if (iVar9 == (*(int32_t *)((char *)thAt<0x220>(this)))) goto LAB_00f29b32;
+  if (iVar9 == (*(int32_t *)((char *)this + 0x220))) goto LAB_00f29b32;
 LAB_00f299e0:
-  iVar8 = (*(int32_t *)((char *)thAt<0x1f8>(this)));
+  iVar8 = (*(int32_t *)((char *)this + 0x1f8));
   iVar9 = ((uintptr_t)this) + 500;
   if (iVar8 != 0) {
     iVar3 = iVar8;
@@ -566,12 +567,12 @@ joined_r0x00f29ac4:
             iVar2 = *(int *)(iVar3 + 0xc);
           }
         }
-        if ((iVar7 != iVar9) || (iVar5 != (*(int32_t *)((char *)thAt<0x1fc>(this))))) {
+        if ((iVar7 != iVar9) || (iVar5 != (*(int32_t *)((char *)this + 0x1fc)))) {
           while (iVar7 != iVar5) {
             iVar8 = stub_stub_func_0x0185eb44(iVar5);
             stub_stub_func_0x0185eda4(iVar5,iVar9);
             ::operator delete((void *)0);
-            (*(int32_t *)((char *)thAt<0x204>(this))) = (*(int32_t *)((char *)thAt<0x204>(this))) + -1;
+            (*(int32_t *)((char *)this + 0x204)) = (*(int32_t *)((char *)this + 0x204)) + -1;
             iVar5 = iVar8;
           }
           goto LAB_00f29a20;
@@ -582,12 +583,12 @@ joined_r0x00f29ac4:
     } while (*(int *)(iVar6 + 0xc) != 0);
     goto LAB_00f29a10;
   }
-  if (iVar9 == (*(int32_t *)((char *)thAt<0x1fc>(this)))) {
+  if (iVar9 == (*(int32_t *)((char *)this + 0x1fc))) {
 LAB_00f29b6a:
-    (*(int32_t *)((char *)thAt<0x1fc>(this))) = iVar9;
-    (*(uint32_t *)((char *)thAt<0x1f8>(this))) = 0;
-    (*(int32_t *)((char *)thAt<0x200>(this))) = iVar9;
-    (*(uint32_t *)((char *)thAt<0x204>(this))) = 0;
+    (*(int32_t *)((char *)this + 0x1fc)) = iVar9;
+    (*(uint32_t *)((char *)this + 0x1f8)) = 0;
+    (*(int32_t *)((char *)this + 0x200)) = iVar9;
+    (*(uint32_t *)((char *)this + 0x204)) = 0;
   }
 LAB_00f29a20:
   this->_setIndexForCell(0xffffffff, (Frame *)(uintptr_t)(uStack_24));
@@ -598,7 +599,7 @@ code_r0x00f299c8:
   if (*(int *)(iVar6 + 8) == 0) goto LAB_00f299d0;
   goto LAB_00f299c0;
 LAB_00f299d0:
-  if ((iVar9 == iVar7) && (iVar7 == (*(int32_t *)((char *)thAt<0x220>(this))))) {
+  if ((iVar9 == iVar7) && (iVar7 == (*(int32_t *)((char *)this + 0x220)))) {
 LAB_00f29b16:
     do {
       stub_stub_func_0x00f29530(((uintptr_t)this) + 0x214,*(uint32_t *)(iVar8 + 0xc));
@@ -607,10 +608,10 @@ LAB_00f29b16:
       iVar8 = iVar7;
     } while (iVar7 != 0);
 LAB_00f29b32:
-    (*(int32_t *)((char *)thAt<0x220>(this))) = iVar9;
-    (*(uint32_t *)((char *)thAt<0x21c>(this))) = 0;
-    (*(int32_t *)((char *)thAt<0x224>(this))) = iVar9;
-    (*(uint32_t *)((char *)thAt<0x228>(this))) = 0;
+    (*(int32_t *)((char *)this + 0x220)) = iVar9;
+    (*(uint32_t *)((char *)this + 0x21c)) = 0;
+    (*(int32_t *)((char *)this + 0x224)) = iVar9;
+    (*(uint32_t *)((char *)this + 0x228)) = 0;
   }
   goto LAB_00f299e0;
 code_r0x00f29a08:
@@ -619,7 +620,7 @@ code_r0x00f29a08:
   if (*(int *)(iVar6 + 8) == 0) goto LAB_00f29a10;
   goto LAB_00f29a00;
 LAB_00f29a10:
-  if ((iVar7 != (*(int32_t *)((char *)thAt<0x1fc>(this)))) || (iVar7 != iVar9)) goto LAB_00f29a20;
+  if ((iVar7 != (*(int32_t *)((char *)this + 0x1fc))) || (iVar7 != iVar9)) goto LAB_00f29a20;
 LAB_00f29b50:
   do {
     stub_stub_func_0x006bb0d0(((uintptr_t)this) + 0x1f0,*(uint32_t *)(iVar8 + 0xc));
@@ -631,9 +632,11 @@ LAB_00f29b50:
 }
 
 // ---- _offsetFromIndex @ 00f291d0
-undefined4 ListViewFrame::_offsetFromIndex(int)
+undefined4 ListViewFrame::_offsetFromIndex(int n1)
 {
-  return (undefined4)0;
+  // 原库: 调 __offsetFromIndex(arg) 后返回 this(其返回值不参与结果).
+  __offsetFromIndex(n1);
+  return (undefined4)(uintptr_t)this;
 }
 
 // ---- _setIndexForCell @ 00f291dc

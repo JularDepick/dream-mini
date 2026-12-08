@@ -4,6 +4,8 @@
 #include "gen/game/Graphicsdata.h"
 #include "gen/game/_rebuild32.h"
 #include "gen/render/Ogre_Vector3.h"
+#include "gen/render/Ogre_MoveByTextMgr.h"
+#include "gen/game/FloatingTextMgr.h"
 
 GraphicsMgr::GraphicsMgr()
 {
@@ -13,8 +15,10 @@ GraphicsMgr::~GraphicsMgr()
 {
 }
 
-void GraphicsMgr::update(float)
+void GraphicsMgr::update(float f)
 {
+  // 原库: 取 f0008 上的成员指针当 this, 把 float 实参原样转给 MoveByTextMgr::update.
+  reinterpret_cast<Ogre::MoveByTextMgr*>(static_cast<uintptr_t>(f0008_u32))->update(f);
 }
 
 void GraphicsMgr::update(float, ClientActor*, Ogre::Vector3 const&)
@@ -111,8 +115,10 @@ void GraphicsMgr::snycRemoveGraphics(_cg_tmpl_std_vector_int_std_allocator_int_c
 {
 }
 
-void GraphicsMgr::updateFloatingTextById(int, char const*)
+void GraphicsMgr::updateFloatingTextById(int n1, char const* p2)
 {
+  // 原库: 取 f0008 上的成员指针当 this, 两个实参原样转给 FloatingTextMgr::updateById.
+  reinterpret_cast<FloatingTextMgr*>(static_cast<uintptr_t>(f0008_u32))->updateById(n1, p2);
 }
 
 void GraphicsMgr::updateGraphicsById(int, int, int, int)

@@ -176,7 +176,14 @@ void PerfSampler::start()
 
 undefined4 PerfSampler::startFrame()
 {
-  return (undefined4)0;
+  // 原库: 取 context(); 非空时在其 +0x83c 写 1; 返回值就是 context() 的返回.
+  const int ctx = context();
+  if (ctx == 0)
+  {
+    return 0;
+  }
+  *reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ctx) + 0x83c) = 1;
+  return (undefined4)ctx;
 }
 
 unsigned int PerfSampler::_Instance = 0;

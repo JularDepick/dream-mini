@@ -1,6 +1,7 @@
 // class: ChunkIOMgr
 // ChunkIOMgr: 逐函数对照 temp/trials/decompile-all/out/ChunkIOMgr.c.
 #include "gen/fs/ChunkIOMgr.h"
+#include "gen/render/Ogre_OSEvent.h"
 
 #include <cstring>
 
@@ -146,7 +147,13 @@ void ChunkIOMgr::RemoveChunkSavedCallback(void (*callback)(void*, ChunkIOCmd&))
 
 // ---- activateIOThread @ 009cf8e4
 // orig: 0x009cf8e4
-void ChunkIOMgr::activateIOThread() {}
+void ChunkIOMgr::activateIOThread()
+{
+  // 原库: 取 mThread, 其 +0x8 处是 OSEvent, 直接调 trigger().
+  Ogre::OSEvent* const ev =
+      reinterpret_cast<Ogre::OSEvent*>(reinterpret_cast<char*>(mThread) + 8);
+  ev->trigger();
+}
 
 // ---- flushAllFiles @ 009cf8f0
 // orig: 0x009cf8f0

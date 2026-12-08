@@ -256,9 +256,21 @@ undefined4 Chunk::getBiomeGen(int, int)
   return (undefined4)0;
 }
 
-uint16_t *Chunk::getBlock(int, int, int)
+uint16_t *Chunk::getBlock(int x, int y, int z)
 {
-  return nullptr;
+  // 原库 0x9cb3ec (50B): y>0xff 或 section 空 或 section+0x2a==0 时返回 this+0x590
+  // (adds/adds/lsls 组合 0xb2<<3=0x590); 否则转调 section vt[5] getBlock(x, y&0xf, z).
+  if ((unsigned)y > 0xffu) {
+    return reinterpret_cast<uint16_t *>(reinterpret_cast<char *>(this) + 0x590);
+  }
+  Section *const section = thAt<0x170, Section *>(this)[y >> 4];
+  if (section == nullptr) {
+    return reinterpret_cast<uint16_t *>(reinterpret_cast<char *>(this) + 0x590);
+  }
+  if (*reinterpret_cast<uint16_t *>(reinterpret_cast<char *>(section) + 0x2a) == 0) {
+    return reinterpret_cast<uint16_t *>(reinterpret_cast<char *>(this) + 0x590);
+  }
+  return section->getBlock(x, y & 0xf, z);
 }
 
 int Chunk::getPrecipitationHeight(int, int)
@@ -273,7 +285,16 @@ int * Chunk::getSearchBlocks(int)
 
 int Chunk::getTopFilledSegment()
 {
-  return (int)0;
+  // 原库 0x9cb06c (300B): 从 y=15 逐段向下检查 section+0x2a 非空, 命中返回该段序号(15..1), 全空返回 0.
+  for (int y = 0xf; y >= 1; --y)
+  {
+    Section *const section = thAt<0x170, Section *>(this)[y];
+    if (*reinterpret_cast<uint16_t *>(reinterpret_cast<char *>(section) + 0x2a) != 0)
+    {
+      return y;
+    }
+  }
+  return 0;
 }
 
 undefined4 Chunk::loadFromBuffer(char const*, unsigned int, unsigned int, World*, bool, int)

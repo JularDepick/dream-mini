@@ -74,8 +74,11 @@ void CustomModelMgr::addWaitDelCustomItem(_cg_tmpl_std_basic_string_char_std_cha
 {
 }
 
-void CustomModelMgr::afterLoadMapCustomModelData(long long, int)
+void CustomModelMgr::afterLoadMapCustomModelData(long long n1, int n2)
 {
+  // 原库: 首实参丢弃(改置 0), 第二实参原样转给 loadCustomActor.
+  (void)n1;
+  loadCustomActor(0, n2);
 }
 
 int CustomModelMgr::allocationDefId(int)

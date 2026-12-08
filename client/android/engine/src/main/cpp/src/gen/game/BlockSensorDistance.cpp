@@ -29,9 +29,11 @@ int BlockSensorDistance::getClassName() const
   return (int)(uintptr_t)"BlockSensorDistance";
 }
 
-undefined4 BlockSensorDistance::createBlockProtoMesh(int)
+undefined4 BlockSensorDistance::createBlockProtoMesh(int a1)
 {
-  return (undefined4)0;
+  // 原库: this 不动, 实参改写为常量 2 后调基类实现, 返回值直接回传.
+  (void)a1;
+  return SolidBlockMaterial::createBlockProtoMesh(2);
 }
 
 undefined4 BlockSensorDistance::getDestroyTexture(Block* a1, BlockTexDesc& a2)

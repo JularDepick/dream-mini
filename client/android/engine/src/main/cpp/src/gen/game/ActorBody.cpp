@@ -8,6 +8,7 @@
 #include "gen/game/_rebuild32.h"
 #include "gen/game/ModelView.h"
 #include "gen/render/Ogre_Model.h"
+#include "gen/render/Ogre_Entity.h"
 #include "gen/render/Ogre_FixedString.h"
 #include "gen/render/Ogre_ProgressBarIn3D.h"
 #include "gen/render/Ogre_Vector3.h"
@@ -256,9 +257,15 @@ undefined4 ActorBody::getMotionCount()
   return (undefined4)reinterpret_cast<Ogre::Entity *>(rbGetPtrSlot(e))->getMotionCount();
 }
 
-undefined4 ActorBody::getMotionNameByIndex(int, int)
+undefined4 ActorBody::getMotionNameByIndex(int a1, int a2)
 {
-  return (undefined4)0;
+  // 原库: f0060 为空返回 0, 否则把两个实参原样转给 Ogre::Entity::getMotionNameByIndex.
+  if (f0060_ptr == 0)
+  {
+    return 0;
+  }
+  Ogre::Entity* const ent = (Ogre::Entity*)(uintptr_t)f0060_ptr;
+  return ent->getMotionNameByIndex(a1, a2);
 }
 
 undefined4 ActorBody::getMotionScale(char const*)

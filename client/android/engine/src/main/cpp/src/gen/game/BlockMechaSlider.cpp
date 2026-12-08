@@ -227,9 +227,14 @@ void BlockMechaSlider::onBlockRemoved(World* p1, WCoord const& p2, int n3, int n
 }
 
 // ---- getPlaceBlockData @ 006cb500
-undefined4 BlockMechaSlider::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)
+undefined4 BlockMechaSlider::getPlaceBlockData(World* p1, WCoord const& p2, DirectionType dir,
+                                                float, float, float, int)
 {
-  return (undefined4)0;
+  // 原库: lsls #0x1f 测 arg3 最低位; 奇数返回 arg3-1, 偶数返回 arg3+1.
+  (void)p1;
+  (void)p2;
+  const uint32_t d = (uint32_t)dir;
+  return (undefined4)((d & 1u) ? (d - 1u) : (d + 1u));
 }
 
 // ---- onNotify @ 006cd714

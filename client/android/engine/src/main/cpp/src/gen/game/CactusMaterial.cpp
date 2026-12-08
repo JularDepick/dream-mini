@@ -74,9 +74,10 @@ uint CactusMaterial::canPutOntoPos(WorldProxy*, WCoord const&)
   return (uint)0;
 }
 
-undefined4 CactusMaterial::canStayOnPos(WorldProxy*, WCoord const&)
+undefined4 CactusMaterial::canStayOnPos(WorldProxy* p1, WCoord const& p2)
 {
-  return (undefined4)0;
+  // 原库: 原样透传 this 与两个实参调基类实现, 返回值直接回传.
+  return BlockMaterial::canStayOnPos(p1, p2);
 }
 
 // ---- getBlockGeomID @ 0x00d99b98

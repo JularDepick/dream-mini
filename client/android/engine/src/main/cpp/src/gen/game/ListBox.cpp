@@ -36,9 +36,10 @@ int ListBox::Save(tinyxml2::XMLElement*, bool)
   return (int)0;
 }
 
-undefined4 ListBox::OnInputMessage(Ogre::InputEvent const&)
+undefined4 ListBox::OnInputMessage(Ogre::InputEvent const& p1)
 {
-  return (undefined4)0;
+  // 原库: 原样透传调基类 Frame::OnInputMessage, 返回值直接回传.
+  return Frame::OnInputMessage(p1);
 }
 
 void ListBox::AddGroup(Frame*)

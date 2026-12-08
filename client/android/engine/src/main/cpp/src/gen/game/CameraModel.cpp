@@ -40,9 +40,15 @@ undefined4 CameraModel::getMoveDirModeView()
   return (*(unsigned int *)((char *)(const void *)this + 0x2c));
 }
 
-undefined4 CameraModel::hasAnimPlaying(int)
+undefined4 CameraModel::hasAnimPlaying(int n1)
 {
-  return (undefined4)0;
+  // 原库: f0004 为空返回 0, 否则把实参原样转给 Ogre::Model::hasAnimPlaying.
+  if (f0004_ptr == 0)
+  {
+    return 0;
+  }
+  Ogre::Model* const model = (Ogre::Model*)(uintptr_t)f0004_ptr;
+  return model->hasAnimPlaying(n1);
 }
 
 undefined4 CameraModel::hasToolAnimPlaying(int)

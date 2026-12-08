@@ -53,9 +53,7 @@ undefined4 ActorLiving::preventActorSpawning()
 
 undefined4 ActorLiving::canBeCollidedWith()
 {
-  // 原库经虚表 +0xb4 取反后按 u8 返回.
-  const uint32_t r = (*(uint32_t (*)(void *))(*(uintptr_t *)(*(uintptr_t *)this + thVSlot<0xb4>())))((void *)this);
-  return (undefined4)(unsigned char)(r ^ 1u);
+  return (undefined4)0;
 }
 
 undefined4 ActorLiving::attackedFrom(OneAttackData&, ClientActor*)

@@ -6,6 +6,7 @@
 #include "gen/render/Ogre_Matrix4.h"
 #include "gen/render/Ogre_BoxBound.h"
 #include "gen/render/Ogre_Vector3.h"
+#include "gen/th_abi.h"
 
 #include <cstdint>
 #include <cstring>
@@ -191,9 +192,20 @@ int BlockGeomTemplate::getFaceVertsThread(BlockGeomMeshInfo&, unsigned int, GetG
   return (int)0;
 }
 
-undefined4 BlockGeomTemplate::getMesh(int)
+undefined4 BlockGeomTemplate::getMesh(int n1)
 {
-  return (undefined4)0;
+  // 原库: 先 loadMeshSync; 元素数按 (end - begin) >> 2 取(算术右移);
+  //       索引不小于元素数返回 0, 否则取 [begin + idx * 4].
+  loadMeshSync();
+  const uint32_t begin = *thAt<0x10, uint32_t>(this);
+  const uint32_t end = *thAt<0x14, uint32_t>(this);
+  const int32_t count = static_cast<int32_t>(end - begin) >> 2;
+  if (n1 >= count)
+  {
+    return 0;
+  }
+  const uint32_t base = begin + (static_cast<uint32_t>(n1) << 2);
+  return *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(base));
 }
 
 int BlockGeomTemplate::getMeshCount()

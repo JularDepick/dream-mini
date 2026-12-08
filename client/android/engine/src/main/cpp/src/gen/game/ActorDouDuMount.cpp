@@ -91,9 +91,14 @@ undefined4 ActorDouDuMount::getSetZoomTime()
   return (undefined4)0;
 }
 
-undefined4 ActorDouDuMount::getSkillCD(int)
+undefined4 ActorDouDuMount::getSkillCD(int n1)
 {
-  return (undefined4)0;
+  // 原库: 实参非 0 返回 0; 否则读 this+0x41c(字面池整字偏移 0x41c).
+  if (n1 != 0)
+  {
+    return 0;
+  }
+  return *thAt<0x41c, uint32_t>(this);
 }
 
 // ---- initRotateYaw @ 00ce7d34

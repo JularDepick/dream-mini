@@ -18,8 +18,14 @@ void DecalBlock::updateWorldCache()
 {
 }
 
-void DecalBlock::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
+void DecalBlock::render(Ogre::SceneRenderer* p1, Ogre::ShaderEnvData const& p2)
 {
+  // 原库: f0154 等于 0x7fffffff 时直接返回, 否则原样转给 SectionMesh::render.
+  if (f0154_u32 == 0x7fffffffu)
+  {
+    return;
+  }
+  SectionMesh::render(p1, p2);
 }
 
 // ---- getSubMesh @ 00dc8b3c

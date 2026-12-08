@@ -112,9 +112,14 @@ void ActorDragonMount::doSpitFireSkillInner(int)
 {
 }
 
-undefined4 ActorDragonMount::getSkillCD(int)
+undefined4 ActorDragonMount::getSkillCD(int n1)
 {
-  return (undefined4)0;
+  // 原库: 实参非 0 返回 0; 否则读 this+0x41c(字面池整字偏移 0x41c).
+  if (n1 != 0)
+  {
+    return 0;
+  }
+  return *thAt<0x41c, uint32_t>(this);
 }
 
 // ---- playAttackSound @ 0x00cebe94 ----

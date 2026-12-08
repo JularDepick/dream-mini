@@ -276,7 +276,12 @@ undefined4 ClientMob::newActorBody()
 
 undefined4 ClientMob::getOxygenUseRate()
 {
-  return (undefined4)0;
+  // 原库: 读 this+0x249 字节(字面池整字偏移 0x249); 为 0 返回 0, 否则 0xfe << 22.
+  if (*thAt<0x249, uint8_t>(this) == 0)
+  {
+    return 0;
+  }
+  return (undefined4)(0xfeu << 22);
 }
 
 
