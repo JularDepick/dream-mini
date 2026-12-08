@@ -700,8 +700,7 @@ uint32_t ClientLiving::isBurning() {
   uintptr_t v1 = 0;
   uintptr_t v2 = 0;
   uintptr_t v3 = 0;
-  stub_LivingAttrib_hasBuffByNature(fld_0xb0_u32(), 1, v2, 0xb0, v3);
-  return 0;
+  return (uint32_t)stub_LivingAttrib_hasBuffByNature(fld_0xb0_u32(), 1, v2, 0xb0, v3);
 }
 
 // ---- setFire @ 00d63524  (_ZN11ActorLiving7setFireEiii)

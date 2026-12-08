@@ -1264,8 +1264,7 @@ uint32_t ClientMonster::getRunWalkFactor() {
 
   uVar1 = stub_ClientActor_getAIMoveSpeed();
   uVar2 = stub_MobAttrib_defSpeed2MoveSpeed(*(uint32_t *)(fld_0x210_i32() + 0x148));
-  stub_func_0x00a37cd0(uVar1,uVar2);
-  return 0;
+  return stub_func_0x00a37cd0(uVar1,uVar2);
 }
 
 // ---- interact @ 0069f050  (_ZN9ClientMob8interactEP12ClientPlayerbb)

@@ -7,6 +7,8 @@
 
 namespace physx {
 namespace Gu {
+/* 原库 BoolV 为 16 字节值返回; 仅在本文件局部声明, 不改 types.h. */
+struct GuBoolV16 { unsigned int v[4]; };
 int BuildBV32Ex(physx::Gu::BV32Tree&, physx::Gu::SourceMesh&, float, unsigned int);  // 0x0156a860
 uint BuildBV4Ex(physx::Gu::BV4Tree&, physx::Gu::SourceMesh&, float, unsigned int);  // 0x015444d8
 void PCMContactConvexHeightfield(physx::Gu::PolygonalData const&, physx::Gu::SupportLocal*, physx::shdfnd::aos::FloatV const&, physx::PxBounds3 const&, physx::PxHeightFieldGeometry const&, physx::PxTransform const&, physx::PxTransform const&, float, physx::Gu::ContactBuffer&, physx::Cm::FastVertex2ShapeScaling const&, bool, physx::Gu::MultiplePersistentContactManifold&, physx::Cm::RenderOutput*);  // 0x015a522c
@@ -187,8 +189,8 @@ uint intersectSphereVsMesh_RTREE(physx::Gu::Sphere const&, physx::Gu::TriangleMe
 int intersectTriangleBox(physx::Gu::BoxPadded const&, physx::PxVec3 const&, physx::PxVec3 const&, physx::PxVec3 const&);  // 0x0153c940
 void intersectTriangleBox_ReferenceCode(physx::PxVec3 const&, physx::PxVec3 const&, physx::PxVec3 const&, physx::PxVec3 const&, physx::PxVec3 const&);  // 0x0153a804
 void intersectTriangleBox_Unsafe(physx::PxVec3 const&, physx::PxVec3 const&, physx::PxVec3 const&, physx::PxVec3 const&, physx::PxVec3 const&);  // 0x0153b578
-int * isValidTriangleBarycentricCoord(physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::FloatV const&);  // 0x0150cd64
-int * isValidTriangleBarycentricCoord2(physx::shdfnd::aos::Vec4V const&);  // 0x0158b6c0
+physx::Gu::GuBoolV16 isValidTriangleBarycentricCoord(physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::FloatV const&);  // 0x0150cd64
+physx::Gu::GuBoolV16 isValidTriangleBarycentricCoord2(physx::shdfnd::aos::Vec4V const&);  // 0x0158b6c0
 void pcmContactBoxBox(physx::Gu::GeometryUnion const&, physx::Gu::GeometryUnion const&, physx::PxTransform const&, physx::PxTransform const&, physx::Gu::NarrowPhaseParams const&, physx::Gu::Cache&, physx::Gu::ContactBuffer&, physx::Cm::RenderOutput*);  // 0x0156af10
 void pcmContactBoxConvex(physx::Gu::GeometryUnion const&, physx::Gu::GeometryUnion const&, physx::PxTransform const&, physx::PxTransform const&, physx::Gu::NarrowPhaseParams const&, physx::Gu::Cache&, physx::Gu::ContactBuffer&, physx::Cm::RenderOutput*);  // 0x01576ad0
 void pcmContactBoxHeightField(physx::Gu::GeometryUnion const&, physx::Gu::GeometryUnion const&, physx::PxTransform const&, physx::PxTransform const&, physx::Gu::NarrowPhaseParams const&, physx::Gu::Cache&, physx::Gu::ContactBuffer&, physx::Cm::RenderOutput*);  // 0x015a83d8

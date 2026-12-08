@@ -588,8 +588,7 @@ void ClientActor::release() {
 
 // ---- get_lua_const @ 00d4ef74  (_ZN11ClientActor13get_lua_constEv)
 uint32_t ClientActor::get_lua_const() {
-  stub_LuaInterface_get_lua_const(**(uint32_t **)(iRam00d4ef84 + 0xd4ef7c));
-  return 0;
+  return stub_LuaInterface_get_lua_const(**(uint32_t **)(iRam00d4ef84 + 0xd4ef7c));
 }
 
 // ---- addRef @ 00d4ef88  (_ZN11ClientActor6addRefEv)

@@ -1554,7 +1554,7 @@ int lw_00c25e70(lua_State *L) {
   uintptr_t a2 = (uintptr_t)::LuaWrap::Num(L, 2);
   uintptr_t a3 = (uintptr_t)::LuaWrap::Num(L, 3);
   uintptr_t a4 = (uintptr_t)::LuaWrap::Num(L, 4);
-  int r = self->clientVersion(a2, a3, a4);
+  int r = self->clientVersion();
   return ::LuaWrap::PushNum(L, (double)r);
 }
 

@@ -1047,14 +1047,14 @@ void physx::Gu::intersectTriangleBox_Unsafe(physx::PxVec3 const&, physx::PxVec3 
 {
 }
 
-int * physx::Gu::isValidTriangleBarycentricCoord(physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::FloatV const&)
+physx::Gu::GuBoolV16 physx::Gu::isValidTriangleBarycentricCoord(physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::FloatV const&)
 {
-  return 0;
+  return physx::Gu::GuBoolV16();
 }
 
-int * physx::Gu::isValidTriangleBarycentricCoord2(physx::shdfnd::aos::Vec4V const&)
+physx::Gu::GuBoolV16 physx::Gu::isValidTriangleBarycentricCoord2(physx::shdfnd::aos::Vec4V const&)
 {
-  return 0;
+  return physx::Gu::GuBoolV16();
 }
 // ---- pcmContactBoxBox @ 0x0156af10 ----
 

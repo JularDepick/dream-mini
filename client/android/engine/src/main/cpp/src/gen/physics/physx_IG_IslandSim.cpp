@@ -293,8 +293,42 @@ int physx::IG::IslandSim::tryFastPath(physx::IG::NodeIndex, physx::IG::NodeIndex
   return 0;
 }
 
-void physx::IG::IslandSim::unwindRoute(unsigned int, physx::IG::NodeIndex p2, unsigned int_2, unsigned int_3)
+// ---- unwindRoute @ 0x0139eae0 ----
+// 原始 ARMv7 指令流逐句迁移 (寄存器 r0=this, r1=p1, r2=NodeIndex 值, r3=p3, [sp+0x1c]=p4):
+//   mvn r7,#-33554432 -> 0x01ffffff 终止值; 四张表基址从 this+0x174/+0xb4/+0xcc/+0xc0 裸读;
+//   路由项 0x10 字节步进 (uint32_t 下标 node*4), 索引为 route>>7, 三张目标表 4 字节写.
+// 精确 mangled _ZN5physx2IG9IslandSim11unwindRouteEjNS0_9NodeIndexEjj
+// 解码为 (uint, NodeIndex, uint, uint) 四显式形参, 与头声明一致;
+// Ghidra 的 param_5 是第 4 显式形参 (栈上传参), 不是缺失声明. NodeIndex 占位类前 4 字节
+// 即原库 4 字节索引值, 与 addRigidBody/addArticulation 同族; 表基址按 mergeIslandsInternal
+// 的裸 32 位读法, 不用 ptrSlotGet.
+void physx::IG::IslandSim::unwindRoute(unsigned int p1, physx::IG::NodeIndex p2, unsigned int p3, unsigned int p4)
 {
+  unsigned char* const base = reinterpret_cast<unsigned char*>(this);
+  uint32_t* const routeTable = reinterpret_cast<uint32_t*>(*reinterpret_cast<uint32_t*>(base + 0x174));
+  uint32_t* const stampTable = reinterpret_cast<uint32_t*>(*reinterpret_cast<uint32_t*>(base + 0xb4));
+  uint32_t* const tableCC = reinterpret_cast<uint32_t*>(*reinterpret_cast<uint32_t*>(base + 0xcc));
+  uint32_t* const tableC0 = reinterpret_cast<uint32_t*>(*reinterpret_cast<uint32_t*>(base + 0xc0));
+  uint32_t node = p1;
+  uint32_t val = *reinterpret_cast<const uint32_t*>(&p2);
+  uint32_t counter = p3;
+  for (;;)
+  {
+    counter = counter + 1u;
+    const uint32_t route = routeTable[node * 4u];
+    const uint32_t slot = route >> 7;
+    stampTable[slot] = counter;
+    counter = counter + 1u;
+    tableCC[slot] = p4;
+    const uint32_t next = routeTable[node * 4u + 2u];
+    tableC0[slot] = val;
+    node = next;
+    if (node == 0x01ffffffu)
+    {
+      break;
+    }
+    val = route;
+  }
 }
 
 void physx::IG::IslandSim::wakeIslands()

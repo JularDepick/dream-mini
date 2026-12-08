@@ -8,6 +8,7 @@
 #include "World.h"
 #include "wm_globals.h"
 #include "gen/game/BlockMaterial.h"
+#include "gen/render/Ogre_WorldRay.h"
 
 // ---- getEffectMgr @ 006a521c  (_ZN5World12getEffectMgrEv)
 uint32_t World::getEffectMgr() {
@@ -4174,10 +4175,10 @@ uint32_t World::getBlockIcing(uintptr_t p1, bool b2) {
 }
 
 // ---- pickGround @ 009e2118  (_ZN5World10pickGroundERKN4Ogre8WorldRayEP15IntersectResult11PICK_METHOD)
-uint32_t World::pickGround(uintptr_t p1, uintptr_t p2, uintptr_t v3) {
-  uintptr_t __b_p1 = (uintptr_t)p1;
+uint32_t World::pickGround(Ogre::WorldRay const& p1, IntersectResult* p2, PICK_METHOD p3) {
+  uintptr_t __b_p1 = (uintptr_t)&p1;
   uintptr_t __b_p2 = (uintptr_t)p2;
-  uintptr_t __b_v3 = (uintptr_t)v3;
+  uintptr_t __b_v3 = (uintptr_t)p3;
   uint32_t uVar1;
   uint32_t uVar2;
   uint32_t uVar3;
@@ -4572,7 +4573,7 @@ void World::getHeight(uintptr_t p1) {
   uStack_24 = 0;
   uStack_20 = 0;
   uStack_1c = 0;
-  iVar1 = pickGround((uintptr_t)(this),(uintptr_t)(&iStack_a4),(uintptr_t)(&uStack_88));
+  iVar1 = pickGround(*(Ogre::WorldRay const*)(uintptr_t)(&iStack_a4),(IntersectResult*)(uintptr_t)(&uStack_88),(PICK_METHOD)0);
   iVar2 = 0;
   if (iVar1 != 0) {
     iVar2 = (iStack_80 + 1) * 100;
@@ -8645,7 +8646,7 @@ uint32_t World::pickAll(uintptr_t p1, uintptr_t p2, uintptr_t p3, uintptr_t v4, 
   if (iVar2 != 0) {
     iStack_28 = iRam009e7bf8;
   }
-  cVar1 = pickGround((uintptr_t)(&iStack_3c), __b_p2, __b_v4);
+  cVar1 = pickGround(*(Ogre::WorldRay const*)(uintptr_t)(&iStack_3c),(IntersectResult*)(uintptr_t)__b_p2,(PICK_METHOD)(uintptr_t)__b_v4);
   __fldd((uintptr_t)__b_p2, 0) = cVar1;
   if (__b_v4 == 1) {
     iVar2 =(int)(uintptr_t)(pickAttackedActor((uintptr_t)(&iStack_3c), __b_p3,(uintptr_t)(&uStack_40), n5));

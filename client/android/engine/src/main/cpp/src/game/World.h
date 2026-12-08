@@ -2,6 +2,8 @@
 #define ENGINE_GAME_WORLD_H
 #include "prelude.h"
 #include "cm_rt.h"
+#include "gen/types.h"
+#include "gen/render/Ogre_WorldRay.h"
 class ActorExcludes;
 class ActorMechaUnit;
 class BlockMaterial;
@@ -188,7 +190,7 @@ public:
   int getTopSolidOrLiquidBlock(int n1, int n2);
   int getMiddleSolidOrLiquidBlock(int n1, int n2);
   uint32_t getBlockIcing(uintptr_t p1, bool b2);
-  uint32_t pickGround(uintptr_t p1, uintptr_t p2, uintptr_t v3);
+  uint32_t pickGround(Ogre::WorldRay const& p1, IntersectResult* p2, PICK_METHOD p3);
   uint32_t pickMapBlocks(uintptr_t p1, uintptr_t p2, int n3, uintptr_t p4);
   uint32_t clip(uintptr_t p1, uintptr_t p2);
   void getHeight(uintptr_t p1);

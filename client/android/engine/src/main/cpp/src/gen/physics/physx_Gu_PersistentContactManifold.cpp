@@ -2,6 +2,8 @@
 // class: physx::Gu::PersistentContactManifold
 #include "gen/physics/physx_Gu_PersistentContactManifold.h"
 #include "gen/physics/physx_fpu.h"
+#include "gen/physics/physx_ptr_slot.h"
+#include <cfloat>
 #include "gen/game/ClientActor.h"
 #include "gen/game/FloatingTextMgr.h"
 #include "gen/physics/physx_BigConvexData.h"
@@ -12,8 +14,35 @@ physx::Gu::PersistentContactManifold::PersistentContactManifold()
 {
 }
 
-physx::Gu::PersistentContactManifold::PersistentContactManifold(physx::Gu::PersistentContact*, unsigned char)
+// ---- PersistentContactManifold(contacts, inside) @ 0x012fcebc ----
+// 原始 ARMv7 指令流给出逐字节偏移; Ghidra 的 undefined4* 打印缩放不成立.
+// contacts 落 +0x4c 的 4 字节指针槽 (ptrSlotSet); 其余为裸字节/字数值写,
+// 浮点常量按位用 physx_fpu 复现 (FLT_MAX=0x7f7fffff, 1.0f=0x3f800000).
+physx::Gu::PersistentContactManifold::PersistentContactManifold(physx::Gu::PersistentContact* contacts, unsigned char inside)
 {
+  unsigned char* const base = reinterpret_cast<unsigned char*>(this);
+  *reinterpret_cast<unsigned char*>(base + 0x41) = inside;
+  physx_rt::ptrSlotSet(*reinterpret_cast<uint32_t*>(base + 0x4c), contacts);
+  *reinterpret_cast<unsigned char*>(base + 0x40) = 0u;
+  *reinterpret_cast<unsigned char*>(base + 0x42) = 0u;
+  const uint32_t fltMax = physx_fpu::fromFloat(FLT_MAX);
+  const uint32_t one = physx_fpu::fromFloat(1.0f);
+  *reinterpret_cast<uint32_t*>(base + 0x10) = fltMax;
+  *reinterpret_cast<uint32_t*>(base + 0x14) = fltMax;
+  *reinterpret_cast<uint32_t*>(base + 0x18) = fltMax;
+  *reinterpret_cast<uint32_t*>(base + 0x1c) = 0u;
+  *reinterpret_cast<uint32_t*>(base + 0x00) = 0u;
+  *reinterpret_cast<uint32_t*>(base + 0x04) = 0u;
+  *reinterpret_cast<uint32_t*>(base + 0x08) = 0u;
+  *reinterpret_cast<uint32_t*>(base + 0x20) = 0u;
+  *reinterpret_cast<uint32_t*>(base + 0x24) = 0u;
+  *reinterpret_cast<uint32_t*>(base + 0x28) = 0u;
+  *reinterpret_cast<uint32_t*>(base + 0x30) = 0u;
+  *reinterpret_cast<uint32_t*>(base + 0x34) = 0u;
+  *reinterpret_cast<uint32_t*>(base + 0x38) = 0u;
+  *reinterpret_cast<uint32_t*>(base + 0x0c) = one;
+  *reinterpret_cast<uint32_t*>(base + 0x2c) = one;
+  *reinterpret_cast<uint32_t*>(base + 0x3c) = one;
 }
 
 void physx::Gu::PersistentContactManifold::addBatchManifoldContacts(physx::Gu::PersistentContact const*, unsigned int, float)

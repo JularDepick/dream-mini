@@ -178,7 +178,7 @@ public:
   void changeNetState(int n1);
   uint32_t isSharingOWorld();
   void clientLog(uintptr_t p1);
-  int clientVersion(uintptr_t p1 = 0, uintptr_t p2 = 0, uintptr_t p3 = 0);
+  int clientVersion();
   int clientVersionStr();
   int clientVersionToStr(int n1);
   void clientVersionFromStr(uintptr_t p1);

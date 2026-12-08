@@ -6,6 +6,7 @@
 #include "gen/physics/physx_Gu_SourceMesh.h"
 #include "gen/physics/physx_Gu_TriangleMeshData.h"
 #include "gen/physics/physx_TriangleMeshBuilder.h"
+#include "gen/physics/physx_ptr_slot.h"
 #include "gen/th_abi.h"
 
 physx::BV4TriangleMeshBuilder::BV4TriangleMeshBuilder()
@@ -43,8 +44,20 @@ void physx::BV4TriangleMeshBuilder::saveMidPhaseStructure(physx::PxOutputStream&
 {
 }
 
+// ---- onMeshIndexFormatChange @ 0x01194858 ----
+// 原始 ARMv7 指令流: ldr r2,[r0,#0xc] 读宿主 4 字节指针槽 (ptrSlotGet), 内层按裸字节偏移访问,
+// 避免依赖内层对象的具体类型; +0x08 的 bit2 决定 +0x48 的值写入宿主 +0x7c 还是 +0x78.
+// 宿主为多态类, 成员偏移用 thAt<> 补偿虚表槽宽, 与 ~BV4TriangleMeshBuilder 同族.
 void physx::BV4TriangleMeshBuilder::onMeshIndexFormatChange()
 {
+  unsigned char* const inner = static_cast<unsigned char*>(
+      physx_rt::ptrSlotGet(*thAt<0xc, uint32_t>(this)));
+  const uint32_t v48 = *reinterpret_cast<const uint32_t*>(inner + 0x48);
+  const uint32_t v10 = *reinterpret_cast<const uint32_t*>(inner + 0x10);
+  const bool narrow = (*reinterpret_cast<const unsigned char*>(inner + 8) & 2u) != 0u;
+  *thAt<0x7c, uint32_t>(this) = narrow ? v48 : 0u;
+  *thAt<0x78, uint32_t>(this) = narrow ? 0u : v48;
+  *thAt<0x6c, uint32_t>(this) = v10;
 }
 
 static_assert(sizeof(physx::physx_BV4TriangleMeshBuilder_layout32) == 128, "sizeof mismatch for physx::BV4TriangleMeshBuilder");

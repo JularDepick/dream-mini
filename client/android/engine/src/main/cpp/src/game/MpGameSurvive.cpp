@@ -454,8 +454,7 @@ MpGameSurvive::~MpGameSurvive() {
 
 // ---- getName @ 00a929a4  (_ZN13MpGameSurvive7getNameEv)
 int MpGameSurvive::getName() {
-stub_SurviveGame_getName();
-  return 0;
+return (uint32_t)stub_SurviveGame_getName();
 }
 
 // ---- getDebugInfo @ 00a929ac  (_ZN13MpGameSurvive12getDebugInfoEPci) [占位] 真实实现待第 2/3 批

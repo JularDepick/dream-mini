@@ -2851,7 +2851,7 @@ void ClientManager::clientLog(uintptr_t p1) {
 }
 
 // ---- clientVersion @ 0066f45c  (_ZN13ClientManager13clientVersionEv)
-int ClientManager::clientVersion(uintptr_t p1, uintptr_t p2, uintptr_t p3) {
+int ClientManager::clientVersion() {
   return GetGameVersionInt();
 }
 
@@ -4682,9 +4682,7 @@ int ClientManager::isEducationLiteGame(uintptr_t p1) {
   uint32_t *puVar1;
 
   puVar1 = (uint32_t *)stub_MiniCodeManager_getInstance();
-  (**(FnPtr_t *)*puVar1)();
-  return 0;
-  return 0;
+  return (uint32_t)((**(FnPtr_t *)*puVar1)());
 }
 
 // ---- event_trigger @ 0067266c  (_ZN13ClientManager13event_triggerEPKcS1_PK13ObserverEvent)
@@ -6016,7 +6014,7 @@ LAB_006747a2:
         }
         goto LAB_006747de;
       }
-      iVar1 = clientVersion(__b_p1);
+      iVar1 = clientVersion();
       iVar4 = getVersionParamIntNoCheck(__b_p1, (uintptr_t)&iStack_40, 0);
       if (iVar1 <= iVar4) {
         stub_func_0x00a37978(&iStack_30,iRam00674a04 + 0x674824,&iStack_34);
@@ -6028,7 +6026,7 @@ LAB_006747a2:
     iVar1 = *(int *)(iVar3 + iRam00674a00);
   }
   else {
-    iVar1 = clientVersion(__b_p1);
+    iVar1 = clientVersion();
     iVar2 = getVersionParamIntNoCheck(__b_p1, (uintptr_t)&iStack_38, 0);
     if (iVar1 != iVar2) goto LAB_006747a2;
     stub_func_0x00a37978(&iStack_34,iRam00674a08 + 0x674866,&iStack_30);
