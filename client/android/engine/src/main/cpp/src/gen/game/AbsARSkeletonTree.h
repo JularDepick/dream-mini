@@ -11,9 +11,9 @@ public:
   class VRBone;
   struct AbsARSkeletonTree_VRBone_layout32;
   static undefined4 checkBoneNamesMatch();  // 0x00fb1c38
-  static void clearTPose();  // 0x00fb1b80
+  void clearTPose();  // 0x00fb1b80
   static void createARBoneNodes(int);  // 0x00fb4c6c
-  static undefined4 getBoneCount();  // 0x00fb1b88
+  undefined4 getBoneCount();  // 0x00fb1b88
   static void getCustomKeyFrameByArData(_cg_tmpl_std_vector_Ogre_FixedString_std_allocator_Ogre_FixedString&, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3&, _cg_tmpl_std_vector_Ogre_Quaternion_std_allocator_Ogre_Quaternion&, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3&);  // 0x00fb3f0c
   static void getLocalVectors();  // 0x00fb2870
   static undefined4 getRealAngle(Ogre::Vector3 const&, Ogre::Vector3 const&);  // 0x00fb1d2c
@@ -22,11 +22,11 @@ public:
   static undefined4 getVRWorldTranslation(int const&);  // 0x00fb1b90
   static void initBoneIdReturnMap();  // 0x00fb2c68
   static byte isParallel(Ogre::Vector3 const&, Ogre::Vector3 const&);  // 0x00fb1ccc
-  static undefined1 isTPoseInitialized();  // 0x00fb1cc4
+  undefined1 isTPoseInitialized();  // 0x00fb1cc4
   static void resetVRBoneMatrix4();  // 0x00fb273c
   static void rotateBody();  // 0x00fb315c
   static void rotateHead();  // 0x00fb3a80
-  static void setDebugFrameIndex(int);  // 0x00fb1c30
+  void setDebugFrameIndex(int);  // 0x00fb1c30
   static void setModelData(Ogre::ModelData*);  // 0x00fb2d40
 };
 

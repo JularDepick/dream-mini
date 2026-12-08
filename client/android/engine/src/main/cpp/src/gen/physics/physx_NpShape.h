@@ -35,9 +35,9 @@ public:
   virtual undefined4 getHeightFieldGeometry(physx::PxHeightFieldGeometry&);  // vt[17]
   virtual void* getActor() const;  // vt[18]
   virtual void setLocalPose(physx::PxTransform const&);  // vt[19]
-  virtual void getLocalPose();  // vt[20]
+  virtual physx::PxTransform getLocalPose() const;  // vt[20] (原库 _ZNK, 28 字节 sret)
   virtual void setSimulationFilterData(physx::PxFilterData const&);  // vt[21]
-  virtual void getSimulationFilterData();  // vt[22]
+  virtual physx::PxFilterData getSimulationFilterData() const;  // vt[22] (原库 _ZNK, 16 字节 sret)
   virtual void setQueryFilterData(physx::PxFilterData const&);  // vt[23]
   virtual physx::PxFilterData getQueryFilterData() const;  // vt[24] (原库 _ZNK, 16 字节 sret)
   virtual void setMaterials(physx::PxMaterial* const*, unsigned short);  // vt[25]

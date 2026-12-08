@@ -4,6 +4,8 @@
 
 internalABP::BitArray::BitArray()
 {
+  f0000_u32 = 0u;
+  f0004_u32 = 0u;
 }
 
 // ---- ~BitArray @ 0x01310c38 ----

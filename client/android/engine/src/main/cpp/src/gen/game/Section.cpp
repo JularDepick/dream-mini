@@ -239,7 +239,7 @@ void Section::setMeshInvalid(bool)
 // ---- setPhyInvalid @ 009db1c0
 void Section::setPhyInvalid()
 {
-  f0032_u8 = 1;
+  *thAt<0x32, uint8_t>(this) = 1;
   return;
 }
 

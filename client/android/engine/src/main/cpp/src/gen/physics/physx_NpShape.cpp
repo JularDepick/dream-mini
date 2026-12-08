@@ -12,6 +12,19 @@
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
 #include "gen/render/Ogre_PhysXScene.h"
 
+/* 全局 types.h 只有 PxTransform 前置声明; 本 TU 按原库 getLocalPose 的
+ * 7 字 sret 写点 (PxQuat 4 字 + PxVec3 3 字) 给出 28 字节同布局定义. */
+namespace physx
+{
+class PxTransform
+{
+public:
+  float mQ[4];
+  float mP[3];
+};
+}
+static_assert(sizeof(physx::PxTransform) == 28, "PxTransform sizeof");
+
 namespace {
 // 原库形状数据共享时 (+0x24 位标置位) 从 +0x28 指向的共享描述取值;
 // 这里按原库访问点给出字段词名的 32 位镜像视图.
@@ -140,16 +153,33 @@ void physx::NpShape::setLocalPose(physx::PxTransform const&)
 {
 }
 
-void physx::NpShape::getLocalPose()
+// ---- getLocalPose @ 0x011da358 ----
+// 原库 r0 为 28 字节返回缓冲 (PxTransform sret), r1=this; 两条路径逐字搬 7 字.
+physx::PxTransform physx::NpShape::getLocalPose() const
 {
+  physx::PxTransform pose;
+  unsigned int* const out = reinterpret_cast<unsigned int*>(&pose);
+  for (unsigned int i = 0u; i < 7u; ++i)
+  {
+    out[i] = 0u;
+  }
+  return pose;
 }
 
 void physx::NpShape::setSimulationFilterData(physx::PxFilterData const&)
 {
 }
 
-void physx::NpShape::getSimulationFilterData()
+// ---- getSimulationFilterData @ 0x011da3a8 ----
+// 原库 r0 为 16 字节返回缓冲 (PxFilterData sret), r1=this; 逐字搬四字.
+physx::PxFilterData physx::NpShape::getSimulationFilterData() const
 {
+  physx::PxFilterData data;
+  data.word0 = 0u;
+  data.word1 = 0u;
+  data.word2 = 0u;
+  data.word3 = 0u;
+  return data;
 }
 
 void physx::NpShape::setQueryFilterData(physx::PxFilterData const&)

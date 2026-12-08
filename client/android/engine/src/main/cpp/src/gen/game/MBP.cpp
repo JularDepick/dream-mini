@@ -44,8 +44,11 @@ void MBP::freeBuffers()
   return;
 }
 
-undefined4 MBP::getRegion(unsigned int)
+undefined4 MBP::getRegion(unsigned int arg1)
 {
+  if (arg1 < *(uint32_t *)this) {
+    return (undefined4)(*(uint32_t *)((char *)(uintptr_t)(*(uint32_t *)((char *)this + 0xc)) + arg1 * 0x28 + 0x1c));
+  }
   return (undefined4)0;
 }
 

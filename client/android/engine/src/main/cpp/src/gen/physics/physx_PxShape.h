@@ -33,9 +33,9 @@ public:
   virtual undefined4 getHeightFieldGeometry(physx::PxHeightFieldGeometry&) const = 0;  // vt[17] 原库 physx::NpShape::getHeightFieldGeometry() -> 0x01bab6bc (返回 undefined4)
   virtual void* getActor() const = 0;  // vt[18] 原库 physx::NpShape::getActor() -> 0x01bab6c0 (返回 void*)
   virtual void setLocalPose(physx::PxTransform const&) = 0;  // vt[19] 原库 physx::NpShape::setLocalPose() -> 0x01bab6c4 (返回 void)
-  virtual physx::PxTransform const& getLocalPose() const = 0;  // vt[20] 原库 physx::NpShape::getLocalPose() -> 0x01bab6c8 (返回 physx::PxTransform const&, 实现类签名丢失, 按接口语义还原)
+  virtual physx::PxTransform getLocalPose() const = 0;  // vt[20] 原库 _ZNK, 28 字节 sret 按值返回
   virtual void setSimulationFilterData(physx::PxFilterData const&) = 0;  // vt[21] 原库 physx::NpShape::setSimulationFilterData() -> 0x01bab6cc (返回 void)
-  virtual physx::PxFilterData const& getSimulationFilterData() const = 0;  // vt[22] 原库 physx::NpShape::getSimulationFilterData() -> 0x01bab6d0 (返回 physx::PxFilterData const&, 实现类签名丢失, 按接口语义还原)
+  virtual physx::PxFilterData getSimulationFilterData() const = 0;  // vt[22] 原库 _ZNK, 16 字节 sret 按值返回
   virtual void setQueryFilterData(physx::PxFilterData const&) = 0;  // vt[23] 原库 physx::NpShape::setQueryFilterData() -> 0x01bab6d4 (返回 void)
   virtual physx::PxFilterData getQueryFilterData() const = 0;  // vt[24] 原库 physx::NpShape::getQueryFilterData() -> 0x01bab6d8 (16 字节 sret 按值返回)
   virtual void setMaterials(physx::PxMaterial* const*, unsigned short) = 0;  // vt[25] 原库 physx::NpShape::setMaterials() -> 0x01bab6dc (返回 void)

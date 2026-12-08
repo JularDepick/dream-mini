@@ -2,8 +2,14 @@
 // class: ChunkRandGen
 #include "gen/game/ChunkRandGen.h"
 
+// ---- ChunkRandGen @ 0x009d364c
 ChunkRandGen::ChunkRandGen()
 {
+  uint16_t *p = (uint16_t *)(void *)this;
+  p[0] = 0x330e;
+  p[1] = 0xabcd;
+  p[2] = 0x1234;
+  return;
 }
 
 // ---- ChunkRandGen @ 009d3774 ----

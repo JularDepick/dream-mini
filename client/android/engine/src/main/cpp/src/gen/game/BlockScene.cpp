@@ -80,8 +80,13 @@ undefined4 BlockScene::pickGround(Ogre::WorldRay const&, float*)
   return 0;
 }
 
-void BlockScene::updateFocusArea(Ogre::WorldPos, float)
+void BlockScene::updateFocusArea(Ogre::WorldPos arg1, float arg2)
 {
+  *thAt<0x30, uint32_t>(this) = 0u;
+  *thAt<0x34, uint32_t>(this) = 0u;
+  *thAt<0x38, uint32_t>(this) = 0u;
+  (void)arg1;
+  (void)arg2;
 }
 
 // ---- getShadowLight @ 00de4f84
