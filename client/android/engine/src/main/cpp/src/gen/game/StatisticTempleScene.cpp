@@ -21,8 +21,9 @@ void StatisticTempleScene::clear()
   return;
 }
 
-void StatisticTempleScene::isPlayerInNowWhenBeforeOut(WCoord const& a1, World* a2)
+bool StatisticTempleScene::isPlayerInNowWhenBeforeOut(WCoord const& a1, World* a2)
 {
+  return (bool)0;
 }
 
 bool StatisticTempleScene::isPlayerInNowWhenBeforeIn(WCoord const&, World*)

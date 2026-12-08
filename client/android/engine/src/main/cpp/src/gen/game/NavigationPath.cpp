@@ -94,9 +94,10 @@ void NavigationPath::clearPathEntity()
   return;
 }
 
-undefined4 * NavigationPath::getActorPosition()
+NavigationPath_PosV12 NavigationPath::getActorPosition()
 {
-  return 0;
+  NavigationPath_PosV12 ret = {};
+  return ret;
 }
 
 // ---- getPath @ 00994d34 ----

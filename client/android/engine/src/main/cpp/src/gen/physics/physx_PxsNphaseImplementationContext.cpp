@@ -103,6 +103,8 @@ int physx::PxsNphaseImplementationContext::getNewContactManagerOutput(unsigned i
 
 void physx::PxsNphaseImplementationContext::getContactManagerOutputs()
 {
+  *reinterpret_cast<uint32_t*>(reinterpret_cast<unsigned char*>(this)) = 0u;
+  *thAt<0x20, uint32_t>(this) = *reinterpret_cast<const uint32_t*>(reinterpret_cast<const unsigned char*>(this) + 0x1c);
 }
 
 // 原库: str r1,[r0,#0x68] —— +0x68 是 4 字节指针槽.

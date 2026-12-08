@@ -13,7 +13,7 @@ class StatisticRainforestScene : public StatisticSpecialScene
 public:
   StatisticRainforestScene();
   // ---- virtual functions, in vtable slot order ----
-  virtual void isPlayerInNowWhenBeforeOut(WCoord const&, World*);  // vt[7]
+  virtual bool isPlayerInNowWhenBeforeOut(WCoord const&, World*);  // vt[7]
   virtual bool isPlayerInNowWhenBeforeIn(WCoord const&, World*);  // vt[8]
   virtual void statisticEnter() const;  // vt[9]
   virtual void statisticExit() const;  // vt[10]

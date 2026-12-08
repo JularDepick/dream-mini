@@ -19,7 +19,7 @@ public:
   virtual void change2Enter(int);  // vt[4]
   virtual void change2Exit(int);  // vt[5]
   virtual uint isPlayerIn(int) const;  // vt[6]
-  virtual void isPlayerInNowWhenBeforeOut(WCoord const&, World*) = 0;  // vt[7] descendant own=__cxa_pure_virtual
+  virtual bool isPlayerInNowWhenBeforeOut(WCoord const&, World*) = 0;  // vt[7] descendant own=__cxa_pure_virtual
   virtual bool isPlayerInNowWhenBeforeIn(WCoord const&, World*) = 0;  // vt[8] descendant own=__cxa_pure_virtual
   virtual void statisticEnter() const;  // vt[9]
   virtual void statisticExit() const;  // vt[10]

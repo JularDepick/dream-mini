@@ -9,6 +9,7 @@
 #include "gen/physics/physx_NpShapeManager.h"
 #include "gen/physics/physx_NpArticulationLink.h"
 #include "gen/physics/physx_PxBounds3.h"
+#include "gen/physics/physx_fpu.h"
 
 physx::NpScene::NpScene(physx::PxSceneDesc const&)
 {
@@ -410,7 +411,14 @@ void physx::NpScene::setBounceThresholdVelocity(float threshold)
 // ---- vt[63] ----
 float physx::NpScene::getBounceThresholdVelocity() const
 {
-
+  if ((*thAt<0x15cc, unsigned int>(this) & 2u) == 0u)
+  {
+    const void* const scScene = physx_rt::ptrSlotGet(*thAt<0x40c, unsigned int>(this));
+    const void* const core = physx_rt::ptrSlotGet(*reinterpret_cast<const uint32_t*>(static_cast<const unsigned char*>(scScene) + 0x3ec));
+    const uint32_t bits = *reinterpret_cast<const uint32_t*>(static_cast<const unsigned char*>(core) + 0x54);
+    return physx_fpu::toFloat(bits ^ 0x80000000u);
+  }
+  return *thAt<0x15b8, float>(this);
 }
 
 // ---- vt[64] ----

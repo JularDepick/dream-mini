@@ -48,13 +48,16 @@ void WorldRenderer::doBlockRandomEffects(WCoord const&)
 {
 }
 
-void WorldRenderer::getCurAmbient()
+WorldRenderer_RgbaV16 WorldRenderer::getCurAmbient()
 {
+  WorldRenderer_RgbaV16 ret = {};
+  return ret;
 }
 
-undefined4 * WorldRenderer::getCurSkyLight()
+WorldRenderer_RgbaV16 WorldRenderer::getCurSkyLight()
 {
-  return 0;
+  WorldRenderer_RgbaV16 ret = {};
+  return ret;
 }
 
 void WorldRenderer::getCurTorchLight()

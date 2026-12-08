@@ -21,9 +21,14 @@ int BTNodeInversion::GetType() const
   return (int)(uintptr_t)"BTNodeInversion";
 }
 
-undefined4 BTNodeInversion::RunActive(BTNodeRunData const&)
+undefined4 BTNodeInversion::RunActive(BTNodeRunData const& p1)
 {
-  return (undefined4)0;
+  int const v = (int)BTNodeSingle::RunActive(p1);
+  if (v == 0)
+    return 1;
+  if (v == 1)
+    return 0;
+  return (undefined4)v;
 }
 
 static_assert(sizeof(BTNodeInversion_layout32) == 56, "sizeof mismatch for BTNodeInversion");

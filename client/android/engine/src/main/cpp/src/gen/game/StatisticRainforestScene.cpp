@@ -6,8 +6,9 @@ StatisticRainforestScene::StatisticRainforestScene()
 {
 }
 
-void StatisticRainforestScene::isPlayerInNowWhenBeforeOut(WCoord const&, World*)
+bool StatisticRainforestScene::isPlayerInNowWhenBeforeOut(WCoord const&, World*)
 {
+  return (bool)0;
 }
 
 bool StatisticRainforestScene::isPlayerInNowWhenBeforeIn(WCoord const&, World*)

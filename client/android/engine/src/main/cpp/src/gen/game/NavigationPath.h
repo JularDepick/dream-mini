@@ -7,6 +7,12 @@
 #include "gen/prelude.h"
 #include "gen/types.h"
 
+// 原库返回 12 字节 WCoord 值; 只在本头暴露为局部值类型, mangled 不含返回类型.
+struct NavigationPath_PosV12
+{
+  undefined4 v[3];
+};
+
 class NavigationPath
 {
 public:
@@ -19,7 +25,7 @@ public:
   void clearMoveForward();  // 0x00994d44
   void clearParticleEffect();  // 0x00995364
   void clearPathEntity();  // 0x0099543c
-  undefined4 * getActorPosition();  // 0x00994a04
+  NavigationPath_PosV12 getActorPosition();  // 0x00994a04
   undefined4 getPath();  // 0x00994d34
   int getPathLeft();  // 0x00995448
   undefined4 getPathSearchRange();  // 0x00994638

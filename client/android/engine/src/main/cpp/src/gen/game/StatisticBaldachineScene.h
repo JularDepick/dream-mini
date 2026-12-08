@@ -15,7 +15,7 @@ public:
   StatisticBaldachineScene(_cg_tmpl_std_set_ChunkIndex_std_less_ChunkIndex_std_allocator_ChunkIndex);
   // ---- virtual functions, in vtable slot order ----
   virtual void clear();  // vt[1]
-  virtual void isPlayerInNowWhenBeforeOut(WCoord const&, World*);  // vt[7] aligned-to-base:StatisticTempleScene
+  virtual bool isPlayerInNowWhenBeforeOut(WCoord const&, World*);  // vt[7] aligned-to-base:StatisticTempleScene
   virtual void statisticEnter() const;  // vt[9]
   virtual void statisticExit() const;  // vt[10]
   virtual void onAddAABB(WCoord const&, WCoord const&);  // vt[11]

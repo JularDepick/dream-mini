@@ -23,9 +23,34 @@ void physx::NpActor::exportExtraData(physx::PxSerializationContext&)
 {
 }
 
-int physx::NpActor::findConnector(physx::NpConnectorType::Enum, physx::PxBase*)
+int physx::NpActor::findConnector(physx::NpConnectorType::Enum type, physx::PxBase* base)
 {
-  return (int)0;
+  const void* const owner = physx_rt::ptrSlotGet(*reinterpret_cast<const uint32_t*>(reinterpret_cast<const unsigned char*>(this) + 0x04));
+  if (owner == nullptr)
+  {
+    return -1;
+  }
+  const unsigned char* const ownerBytes = static_cast<const unsigned char*>(owner);
+  const uint32_t count = *reinterpret_cast<const uint32_t*>(ownerBytes + 0x28);
+  if (count == 0u)
+  {
+    return -1;
+  }
+  const void* const table = physx_rt::ptrSlotGet(*reinterpret_cast<const uint32_t*>(ownerBytes + 0x24));
+  const unsigned char* const entries = static_cast<const unsigned char*>(table);
+  for (uint32_t i = 0; i < count; ++i)
+  {
+    const unsigned char* const entry = entries + i * 8u;
+    if (*entry == static_cast<unsigned char>(type))
+    {
+      const uint32_t candidate = *reinterpret_cast<const uint32_t*>(entry + 4);
+      if (candidate == reinterpret_cast<uintptr_t>(base))
+      {
+        return static_cast<int>(i);
+      }
+    }
+  }
+  return -1;
 }
 
 int physx::NpActor::getAPIScene(physx::PxActor const&)

@@ -233,9 +233,14 @@ undefined4 BackPack::getGridEnchantNum(int)
   return (undefined4)0;
 }
 
-undefined4 BackPack::getGridEnough(int)
+undefined4 BackPack::getGridEnough(int arg1)
 {
-  return (undefined4)0;
+  uintptr_t const grid = (uintptr_t)index2Grid(arg1);
+  if (grid == 0)
+    return (undefined4)0;
+  uint32_t value;
+  __builtin_memcpy(&value, (void const*)((char const*)grid + 0x2c), 4);
+  return (undefined4)value;
 }
 
 undefined4 BackPack::getGridItem(int)
@@ -268,9 +273,14 @@ int BackPack::getGridSidStr(int)
   return (int)0;
 }
 
-undefined4 BackPack::getGridSortId(int)
+undefined4 BackPack::getGridSortId(int arg1)
 {
-  return (undefined4)0;
+  uintptr_t const grid = (uintptr_t)index2Grid(arg1);
+  if (grid == 0)
+    return (undefined4)0;
+  uint32_t value;
+  __builtin_memcpy(&value, (void const*)((char const*)grid + 0x30), 4);
+  return (undefined4)value;
 }
 
 undefined4 BackPack::getGridToolType(int)
@@ -278,9 +288,14 @@ undefined4 BackPack::getGridToolType(int)
   return (undefined4)0;
 }
 
-undefined4 BackPack::getGridUserdata(int)
+undefined4 BackPack::getGridUserdata(int arg1)
 {
-  return (undefined4)0;
+  uintptr_t const grid = (uintptr_t)index2Grid(arg1);
+  if (grid == 0)
+    return (undefined4)0xffffffffu;
+  uint32_t value;
+  __builtin_memcpy(&value, (void const*)((char const*)grid + 0x28), 4);
+  return (undefined4)value;
 }
 
 int BackPack::getGridUserdataStr(int)

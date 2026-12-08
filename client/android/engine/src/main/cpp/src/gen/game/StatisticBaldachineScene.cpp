@@ -17,8 +17,9 @@ void StatisticBaldachineScene::clear()
   return;
 }
 
-void StatisticBaldachineScene::isPlayerInNowWhenBeforeOut(WCoord const&, World*)
+bool StatisticBaldachineScene::isPlayerInNowWhenBeforeOut(WCoord const&, World*)
 {
+  return (bool)0;
 }
 
 void StatisticBaldachineScene::statisticEnter() const

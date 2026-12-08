@@ -234,6 +234,15 @@ void physx::Dy::Articulation::getMotionVelocity(unsigned int)
 
 void physx::Dy::Articulation::getMotionAcceleration(unsigned int)
 {
+  uint32_t* const out = reinterpret_cast<uint32_t*>(this);
+  out[0] = 0u;
+  out[1] = 0u;
+  out[2] = 0u;
+  out[3] = 0u;
+  out[4] = 0u;
+  out[5] = 0u;
+  out[6] = 0u;
+  out[7] = 0u;
 }
 
 // ---- fillIndexedManager @ 0x011e9d70 ----

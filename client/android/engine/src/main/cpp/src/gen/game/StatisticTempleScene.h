@@ -16,7 +16,7 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual void onPlayerPosChange(int, WCoord const&, World*);  // vt[0]
   virtual void clear();  // vt[1]
-  virtual void isPlayerInNowWhenBeforeOut(WCoord const&, World*);  // vt[7] aligned-to-base:StatisticSpecialScene
+  virtual bool isPlayerInNowWhenBeforeOut(WCoord const&, World*);  // vt[7] aligned-to-base:StatisticSpecialScene
   virtual bool isPlayerInNowWhenBeforeIn(WCoord const&, World*);  // vt[8] aligned-to-base:StatisticSpecialScene
   virtual void statisticEnter() const;  // vt[9]
   virtual void statisticExit() const;  // vt[10]

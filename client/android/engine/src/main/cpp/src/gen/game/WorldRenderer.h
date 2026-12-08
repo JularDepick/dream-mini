@@ -7,6 +7,12 @@
 #include "gen/prelude.h"
 #include "gen/types.h"
 
+// 原库写 4 个 32 位字到隐藏返回缓冲; 只在头内暴露为局部值类型.
+struct WorldRenderer_RgbaV16
+{
+  undefined4 v[4];
+};
+
 class WorldRenderer
 {
 public:
@@ -18,8 +24,8 @@ public:
   void addShadow(WCoord const&, int, float);  // 0x009efddc
   void clearWireBlock();  // 0x009efdcc
   void doBlockRandomEffects(WCoord const&);  // 0x009efc3c
-  void getCurAmbient();  // 0x009ef1dc
-  undefined4 * getCurSkyLight();  // 0x009eefcc
+  WorldRenderer_RgbaV16 getCurAmbient();  // 0x009ef1dc
+  WorldRenderer_RgbaV16 getCurSkyLight();  // 0x009eefcc
   void getCurTorchLight();  // 0x009ef020
   undefined4 * getLighting(WCoord const&);  // 0x009ef038
   int * getRenderLines(long, WCoord const&);  // 0x009f058c
