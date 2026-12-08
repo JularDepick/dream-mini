@@ -43,8 +43,29 @@ physx::Sc::ConstraintCore::ConstraintCore()
 {
 }
 
-physx::Sc::ConstraintCore::ConstraintCore(physx::PxConstraintConnector&, physx::PxConstraintShaderTable const&, unsigned int)
+// ---- ConstraintCore @ 0128d710 ----
+// 反解体 param_1 为 undefined2*: +N 的打印偏移按字节 2N 解释.
+// 头字段注记 mConnector(+0x1c)=ctor param_2, 与打印 +0xe 吻合, 证实 2 倍缩放.
+physx::Sc::ConstraintCore::ConstraintCore(physx::PxConstraintConnector& connector, physx::PxConstraintShaderTable const& shader, unsigned int flags)
 {
+  unsigned char* const p = reinterpret_cast<unsigned char*>(this);
+  unsigned char const* const s = reinterpret_cast<unsigned char const*>(&shader);
+  *reinterpret_cast<unsigned short*>(p + 0x00) = 0x20u;
+  *reinterpret_cast<unsigned int*>(p + 0x04) = 0u;
+  *reinterpret_cast<unsigned int*>(p + 0x08) = 0u;
+  *reinterpret_cast<unsigned int*>(p + 0x0c) = 0u;
+  *reinterpret_cast<unsigned int*>(p + 0x10) = 0u;
+  *reinterpret_cast<unsigned int*>(p + 0x14) = 0u;
+  *reinterpret_cast<unsigned int*>(p + 0x18) = 0u;
+  *reinterpret_cast<unsigned int*>(p + 0x20) = *reinterpret_cast<unsigned int const*>(s + 0x04);
+  *reinterpret_cast<unsigned int*>(p + 0x24) = *reinterpret_cast<unsigned int const*>(s + 0x00);
+  *reinterpret_cast<unsigned int*>(p + 0x28) = *reinterpret_cast<unsigned int const*>(s + 0x08);
+  *reinterpret_cast<unsigned int*>(p + 0x2c) = flags;
+  *reinterpret_cast<unsigned int*>(p + 0x30) = physx_fpu::fromFloat(FLT_MAX);
+  *reinterpret_cast<unsigned int*>(p + 0x34) = physx_fpu::fromFloat(FLT_MAX);
+  *reinterpret_cast<unsigned int*>(p + 0x38) = 0u;
+  *reinterpret_cast<unsigned int*>(p + 0x3c) = 0u;
+  physx_rt::ptrSlotSet(mConnector, &connector);
 }
 
 // ---- ~ConstraintCore @ 0x0128d778 ----

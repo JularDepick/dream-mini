@@ -54,8 +54,7 @@ int BTManager::CreateBTreeForTarget(char const* name, ClientActor* target)
 // ---- CreateBlackboard @ 0x00fb73c4 ----
 undefined4 BTManager::CreateBlackboard(char const* name)
 {
-  reinterpret_cast<BTreeCreator *>((char *)thAt<0x10>(this))->LoadBlackboard(name);
-  return (undefined4)0;
+  return (undefined4)(uintptr_t)reinterpret_cast<BTreeCreator *>((char *)thAt<0x10>(this))->LoadBlackboard(name);
 }
 
 // ---- DestoryBlackboard @ 0x00fb73d0 ----

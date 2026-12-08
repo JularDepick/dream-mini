@@ -326,9 +326,14 @@ void physx::Dy::conclude1DStep(physx::PxSolverConstraintDesc const& desc)
   const uint8_t count = rd8(base, 0x01);
   if (count == 0) return;
   const uint8_t stride = (rd8(base, 0x00) == 2u) ? 0x60u : 0xa0u;
-  unsigned char* block = base + 0x110;
-  for (uint8_t k = 0; k < count; ++k, block += stride) {
-    if ((rd32(block, 0x104) & 4u) == 0) wr32(block, 0xbc, 0u);
+  // 原库: pcVar3 = base+0x110; 门控读 pcVar3-0xc, 清零点 pcVar3-0x44 (Ghidra 打印为
+  // -0xffffffff00000044, 低 32 位 0xffffffbc = -0x44). 换算到 base 正偏移: 0x104 / 0xcc.
+  unsigned char* gate = base + 0x104;
+  unsigned char* flag = base + 0xcc;
+  for (uint8_t k = 0; k < count; ++k) {
+    if ((rd32(gate, 0) & 4u) == 0) wr32(flag, 0, 0u);
+    gate += stride;
+    flag += stride;
   }
 }
 
@@ -560,24 +565,104 @@ void physx::Dy::createFinalizeSolverContactsStep(physx::PxTGSSolverContactDesc&,
 {
 }
 
-physx::Cm::SpatialVectorF physx::Dy::createImpulseResponseVector(physx::PxVec3 const&, physx::PxVec3 const&, physx::Dy::SolverExtBody const&)
+physx::Cm::SpatialVectorF physx::Dy::createImpulseResponseVector(physx::PxVec3 const& p0, physx::PxVec3 const& p1, physx::Dy::SolverExtBody const& p2)
 {
-  return physx::Cm::SpatialVectorF();
+  physx::Cm::SpatialVectorF out;
+  uint32_t* const w = reinterpret_cast<uint32_t*>(&out);
+  const uint32_t* const a = reinterpret_cast<const uint32_t*>(&p0);
+  const uint32_t* const b = reinterpret_cast<const uint32_t*>(&p1);
+  const uint32_t* const base = reinterpret_cast<const uint32_t*>(physx_rt::ptrSlotGet(dy_desc_view::rd32(&p2, 0x04)));
+  const bool dynamic = (dy_desc_view::rd16(&p2, 0x08) == 0xffffu);
+  uint32_t r0 = 0, r1 = 0, r2 = 0;
+  if (dynamic) {
+    r0 = physx_fpu::fadd(physx_fpu::fadd(physx_fpu::fmul(b[0], base[0x20 / 4]), physx_fpu::fmul(b[1], base[0x2c / 4])), physx_fpu::fmul(b[2], base[0x38 / 4]));
+    r1 = physx_fpu::fadd(physx_fpu::fadd(physx_fpu::fmul(b[0], base[0x24 / 4]), physx_fpu::fmul(b[1], base[0x30 / 4])), physx_fpu::fmul(b[2], base[0x3c / 4]));
+    r2 = physx_fpu::fadd(physx_fpu::fadd(physx_fpu::fmul(b[0], base[0x28 / 4]), physx_fpu::fmul(b[1], base[0x34 / 4])), physx_fpu::fmul(b[2], base[0x40 / 4]));
+  }
+  w[0] = a[0];
+  w[1] = a[1];
+  w[2] = a[2];
+  w[3] = 0u;
+  w[4] = dynamic ? r0 : b[0];
+  w[5] = dynamic ? r1 : b[1];
+  w[6] = dynamic ? r2 : b[2];
+  w[7] = 0u;
+  return out;
 }
 
-physx::Cm::SpatialVectorF physx::Dy::createImpulseResponseVector(physx::PxVec3 const&, physx::PxVec3 const&, physx::Dy::SolverExtBodyStep const&)
+physx::Cm::SpatialVectorF physx::Dy::createImpulseResponseVector(physx::PxVec3 const& p0, physx::PxVec3 const& p1, physx::Dy::SolverExtBodyStep const& p2)
 {
-  return physx::Cm::SpatialVectorF();
+  physx::Cm::SpatialVectorF out;
+  uint32_t* const w = reinterpret_cast<uint32_t*>(&out);
+  const uint32_t* const a = reinterpret_cast<const uint32_t*>(&p0);
+  const uint32_t* const b = reinterpret_cast<const uint32_t*>(&p1);
+  const uint32_t* const base = reinterpret_cast<const uint32_t*>(physx_rt::ptrSlotGet(dy_desc_view::rd32(&p2, 0x04)));
+  const bool dynamic = (dy_desc_view::rd16(&p2, 0x0c) == 0xffffu);
+  uint32_t r0 = 0, r1 = 0, r2 = 0;
+  if (dynamic) {
+    r0 = physx_fpu::fadd(physx_fpu::fadd(physx_fpu::fmul(b[0], base[0x1c / 4]), physx_fpu::fmul(b[1], base[0x28 / 4])), physx_fpu::fmul(b[2], base[0x34 / 4]));
+    r1 = physx_fpu::fadd(physx_fpu::fadd(physx_fpu::fmul(b[0], base[0x20 / 4]), physx_fpu::fmul(b[1], base[0x2c / 4])), physx_fpu::fmul(b[2], base[0x38 / 4]));
+    r2 = physx_fpu::fadd(physx_fpu::fadd(physx_fpu::fmul(b[0], base[0x24 / 4]), physx_fpu::fmul(b[1], base[0x30 / 4])), physx_fpu::fmul(b[2], base[0x3c / 4]));
+  }
+  w[0] = a[0];
+  w[1] = a[1];
+  w[2] = a[2];
+  w[3] = 0u;
+  w[4] = dynamic ? r0 : b[0];
+  w[5] = dynamic ? r1 : b[1];
+  w[6] = dynamic ? r2 : b[2];
+  w[7] = 0u;
+  return out;
 }
 
-physx::Cm::SpatialVectorF physx::Dy::createImpulseResponseVector(physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::Dy::SolverExtBody const&)
+physx::Cm::SpatialVectorF physx::Dy::createImpulseResponseVector(physx::shdfnd::aos::Vec3V const& p0, physx::shdfnd::aos::Vec3V const& p1, physx::Dy::SolverExtBody const& p2)
 {
-  return physx::Cm::SpatialVectorF();
+  physx::Cm::SpatialVectorF out;
+  uint32_t* const w = reinterpret_cast<uint32_t*>(&out);
+  const uint32_t* const a = reinterpret_cast<const uint32_t*>(&p0);
+  const uint32_t* const b = reinterpret_cast<const uint32_t*>(&p1);
+  const uint32_t* const base = reinterpret_cast<const uint32_t*>(physx_rt::ptrSlotGet(dy_desc_view::rd32(&p2, 0x04)));
+  const bool dynamic = (dy_desc_view::rd16(&p2, 0x08) == 0xffffu);
+  uint32_t r0 = 0, r1 = 0, r2 = 0;
+  if (dynamic) {
+    r0 = physx_fpu::fadd(physx_fpu::fadd(physx_fpu::fmul(b[0], base[0x20 / 4]), physx_fpu::fmul(b[1], base[0x2c / 4])), physx_fpu::fmul(b[2], base[0x38 / 4]));
+    r1 = physx_fpu::fadd(physx_fpu::fadd(physx_fpu::fmul(b[0], base[0x24 / 4]), physx_fpu::fmul(b[1], base[0x30 / 4])), physx_fpu::fmul(b[2], base[0x3c / 4]));
+    r2 = physx_fpu::fadd(physx_fpu::fadd(physx_fpu::fmul(b[0], base[0x28 / 4]), physx_fpu::fmul(b[1], base[0x34 / 4])), physx_fpu::fmul(b[2], base[0x40 / 4]));
+  }
+  w[0] = a[0];
+  w[1] = a[1];
+  w[2] = a[2];
+  w[3] = a[3];
+  w[4] = dynamic ? r0 : b[0];
+  w[5] = dynamic ? r1 : b[1];
+  w[6] = dynamic ? r2 : b[2];
+  w[7] = dynamic ? 0u : b[3];
+  return out;
 }
 
-physx::Cm::SpatialVectorF physx::Dy::createImpulseResponseVector(physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::Dy::SolverExtBodyStep const&)
+physx::Cm::SpatialVectorF physx::Dy::createImpulseResponseVector(physx::shdfnd::aos::Vec3V const& p0, physx::shdfnd::aos::Vec3V const& p1, physx::Dy::SolverExtBodyStep const& p2)
 {
-  return physx::Cm::SpatialVectorF();
+  physx::Cm::SpatialVectorF out;
+  uint32_t* const w = reinterpret_cast<uint32_t*>(&out);
+  const uint32_t* const a = reinterpret_cast<const uint32_t*>(&p0);
+  const uint32_t* const b = reinterpret_cast<const uint32_t*>(&p1);
+  const uint32_t* const base = reinterpret_cast<const uint32_t*>(physx_rt::ptrSlotGet(dy_desc_view::rd32(&p2, 0x04)));
+  const bool dynamic = (dy_desc_view::rd16(&p2, 0x0c) == 0xffffu);
+  uint32_t r0 = 0, r1 = 0, r2 = 0;
+  if (dynamic) {
+    r0 = physx_fpu::fadd(physx_fpu::fadd(physx_fpu::fmul(b[0], base[0x1c / 4]), physx_fpu::fmul(b[1], base[0x28 / 4])), physx_fpu::fmul(b[2], base[0x34 / 4]));
+    r1 = physx_fpu::fadd(physx_fpu::fadd(physx_fpu::fmul(b[0], base[0x20 / 4]), physx_fpu::fmul(b[1], base[0x2c / 4])), physx_fpu::fmul(b[2], base[0x38 / 4]));
+    r2 = physx_fpu::fadd(physx_fpu::fadd(physx_fpu::fmul(b[0], base[0x24 / 4]), physx_fpu::fmul(b[1], base[0x30 / 4])), physx_fpu::fmul(b[2], base[0x3c / 4]));
+  }
+  w[0] = a[0];
+  w[1] = a[1];
+  w[2] = a[2];
+  w[3] = a[3];
+  w[4] = dynamic ? r0 : b[0];
+  w[5] = dynamic ? r1 : b[1];
+  w[6] = dynamic ? r2 : b[2];
+  w[7] = dynamic ? 0u : b[3];
+  return out;
 }
 
 int * physx::Dy::createSolverTaskChain(physx::Dy::DynamicsContext&, physx::Dy::SolverIslandObjects const&, physx::PxsIslandIndices const&, unsigned int, physx::IG::SimpleIslandManager&, unsigned int*, physx::PxsMaterialManager*, physx::PxBaseTask*, physx::PxsContactManagerOutputIterator&, bool)

@@ -5118,8 +5118,7 @@ uint32_t ClientActor::localYawToGlobalYaw(float f1) {
 
   uVar1 = getFaceYaw();
   uVar1 = __fb(__asf(uVar1) + __asf(__v_f1));
-  __fb(__asf(uVar1) + __asf(uRam00d53c58));
-  return 0;
+  return (uint32_t)__fb(__asf(uVar1) + __asf(uRam00d53c58));
 }
 
 // ---- localPitchToGlobalPitch @ 00d53c5c  (_ZN11ClientActor23localPitchToGlobalPitchEf)
@@ -5128,8 +5127,7 @@ uint32_t ClientActor::localPitchToGlobalPitch(float f1) {
   uint32_t uVar1;
 
   uVar1 = getFacePitch();
-  __fb(__asf(uVar1) - __asf(__v_f1));
-  return 0;
+  return (uint32_t)__fb(__asf(uVar1) - __asf(__v_f1));
 }
 
 // ---- getWorldDirectionByDir @ 00d53c6c  (_ZN11ClientActor22getWorldDirectionByDirERfS0_S0_)

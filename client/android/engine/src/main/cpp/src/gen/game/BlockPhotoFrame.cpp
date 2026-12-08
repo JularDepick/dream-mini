@@ -192,8 +192,7 @@ bool BlockPhotoFrame::canPutOntoFace(WorldProxy* p1, WCoord const& p2, int n3)
   iStack_1c = ui01_fldd((uintptr_t)__b_p2, 0) + *(int *)(n3 * 0xc + *(int *)(iRam006d1ba8 + 0x6d1b68));
   iStack_14 = *(int *)(iVar1 + 8) + ui01_fldd((uintptr_t)__b_p2, (2) * 4);
   puVar2 = (uint16_t *)((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x14)))(__b_p1,&iStack_1c);
-  reinterpret_cast<BlockMaterial *>(*puVar2 & 0xfff)->isNormalCube(0);
-  return (bool)0;
+  return (bool)reinterpret_cast<BlockMaterial *>(*puVar2 & 0xfff)->isNormalCube(0);
 }
 
 // ---- getBlockGeomID @ 006d1b34

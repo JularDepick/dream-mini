@@ -181,10 +181,9 @@ undefined4 BlockMaterial::canProvidePower()
 // ---- hasSolidTopSurface @ 0x006c09e4
 bool BlockMaterial::hasSolidTopSurface(int p1)
 {
-  uintptr_t const vt = *(uint32_t *)((char *)(const void *)this);
+  uintptr_t const vt = *(uintptr_t *)((char const *)(void const *)this);
 
-  ((void (*)(uintptr_t, int))(*(uint32_t *)(vt + 0x5c)))((uintptr_t)this, p1);
-  return (bool)0;
+  return ((bool (*)(uintptr_t, int))(*(uintptr_t *)(vt + thVSlot<0x5c>())))((uintptr_t)this, p1);
 }
 
 // ---- isBuddyBlockID @ 006c09f0
@@ -504,10 +503,9 @@ undefined1 BlockMaterial::getBlockLightSrc(int)
 // ---- canPutOntoFace @ 0x006c0a4c
 bool BlockMaterial::canPutOntoFace(World* p1, WCoord const& p2, int p3)
 {
-  uintptr_t const vt = *(uint32_t *)((char *)(const void *)this);
+  uintptr_t const vt = *(uintptr_t *)((char const *)(void const *)this);
 
-  ((void (*)(uintptr_t, World *, WCoord const &, int))(*(uint32_t *)(vt + 0xc4)))((uintptr_t)this, p1, p2, p3);
-  return (bool)0;
+  return ((bool (*)(uintptr_t, World *, WCoord const &, int))(*(uintptr_t *)(vt + thVSlot<0xc4>())))((uintptr_t)this, p1, p2, p3);
 }
 
 void BlockMaterial::canPutOntoPos(World*, WCoord const&)

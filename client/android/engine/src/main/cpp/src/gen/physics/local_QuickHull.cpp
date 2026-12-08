@@ -91,9 +91,34 @@ undefined4 local::QuickHull::findSimplex()
   return (undefined4)0;
 }
 
+// ---- maxNumVertsPerFace @ 011a0f00 ----
 ushort local::QuickHull::maxNumVertsPerFace()
 {
-  return (ushort)0;
+  if (f005c_u32 == 0u)
+  {
+    return 0;
+  }
+  unsigned int* const table = static_cast<unsigned int*>(physx_rt::ptrSlotGet(f0058_ptr));
+  if (table == 0)
+  {
+    return 0;
+  }
+  ushort best = 0;
+  unsigned int* const end = table + f005c_u32;
+  for (unsigned int* entry = table; entry != end; ++entry)
+  {
+    unsigned char const* const face =
+        static_cast<unsigned char const*>(physx_rt::ptrSlotGet(*entry));
+    if (face != 0 && *reinterpret_cast<unsigned int const*>(face + 0x30) == 0u)
+    {
+      const ushort candidate = *reinterpret_cast<ushort const*>(face + 0x04);
+      if (best < candidate)
+      {
+        best = candidate;
+      }
+    }
+  }
+  return best;
 }
 
 int local::QuickHull::nextPointToAdd(local::QuickHullFace*&)

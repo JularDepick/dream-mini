@@ -37,8 +37,7 @@ undefined4 BaseSettingManager::getCustomFuncState(int arg1, int arg2)
   else {
     setter = (PlayerSetter *)(uintptr_t)f0004_u32;
   }
-  setter->getCustomFuncState(0);
-  return (undefined4)0;
+  return (undefined4)setter->getCustomFuncState(arg1);
 }
 
 undefined4 BaseSettingManager::getEnabledTeamIdByIndex(int)

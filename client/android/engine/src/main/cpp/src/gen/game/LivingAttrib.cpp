@@ -382,6 +382,14 @@ static inline uint32_t la_f2u(float f)
   return x.u;
 }
 
+static inline int32_t la_f2iz(float f)
+{
+  if (f != f) return 0;
+  if (!(f >= -2147483648.0f)) return (int32_t)0x80000000;
+  if (!(f < 2147483648.0f)) return (int32_t)0x7fffffff;
+  return (int32_t)f;
+}
+
 undefined4 LivingAttrib::getEnchantAttackPoint(ATTACK_TYPE arg1, ATTACK_TARGET_TYPE arg2)
 {
   return (undefined4)la_f2u(getEquipEnchantValue((EQUIP_SLOT_TYPE)5, (ENCHANT_TYPE)1, arg1, arg2, 0));
@@ -403,6 +411,7 @@ int LivingAttrib::getFireAspect(int &arg1)
   float out = 0.0f;
   getEquipEnchantValue((EQUIP_SLOT_TYPE)5, (ENCHANT_TYPE)5, (ATTACK_TYPE)-1, (ATTACK_TARGET_TYPE)-1, &out);
   arg1 = (int)out;
+  (void)la_f2iz(out);
   return (int)0;
 }
 
