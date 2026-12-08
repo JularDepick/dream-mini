@@ -62,10 +62,10 @@ void createFinalizeSolverContactsCoulomb1D(physx::PxSolverContactDesc&, physx::P
 void createFinalizeSolverContactsCoulomb2D(physx::PxSolverContactDesc&, physx::PxsContactManagerOutput&, _cg_ns_physx_Dy_ThreadContext&, float, float, float, float, float, physx::PxConstraintAllocator&, physx::Cm::SpatialVectorF*);  // 0x012511f8
 void createFinalizeSolverContactsStep(physx::PxTGSSolverContactDesc&, physx::Dy::CorrelationBuffer&, float, float, float, float, float, physx::PxConstraintAllocator&);  // 0x0127956c
 void createFinalizeSolverContactsStep(physx::PxTGSSolverContactDesc&, physx::PxsContactManagerOutput&, _cg_ns_physx_Dy_ThreadContext&, float, float, float, float, float, physx::PxConstraintAllocator&);  // 0x01279d54
-void createImpulseResponseVector(physx::PxVec3 const&, physx::PxVec3 const&, physx::Dy::SolverExtBody const&);  // 0x01320f68
-void createImpulseResponseVector(physx::PxVec3 const&, physx::PxVec3 const&, physx::Dy::SolverExtBodyStep const&);  // 0x01275ba4
-void createImpulseResponseVector(physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::Dy::SolverExtBody const&);  // 0x013210e4
-void createImpulseResponseVector(physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::Dy::SolverExtBodyStep const&);  // 0x01275d20
+physx::Cm::SpatialVectorF createImpulseResponseVector(physx::PxVec3 const&, physx::PxVec3 const&, physx::Dy::SolverExtBody const&);  // 0x01320f68; 32B sret
+physx::Cm::SpatialVectorF createImpulseResponseVector(physx::PxVec3 const&, physx::PxVec3 const&, physx::Dy::SolverExtBodyStep const&);  // 0x01275ba4; 32B sret
+physx::Cm::SpatialVectorF createImpulseResponseVector(physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::Dy::SolverExtBody const&);  // 0x013210e4; 32B sret
+physx::Cm::SpatialVectorF createImpulseResponseVector(physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::Dy::SolverExtBodyStep const&);  // 0x01275d20; 32B sret
 int * createSolverTaskChain(physx::Dy::DynamicsContext&, physx::Dy::SolverIslandObjects const&, physx::PxsIslandIndices const&, unsigned int, physx::IG::SimpleIslandManager&, unsigned int*, physx::PxsMaterialManager*, physx::PxBaseTask*, physx::PxsContactManagerOutputIterator&, bool);  // 0x01255e98
 void createSpringDrive(physx::Dy::SolverConstraint1DExt&, float, float, float, float, float, float, physx::Cm::SpatialVectorV const&, physx::Cm::SpatialVectorV const&, float);  // 0x01218bb4
 void createSpringDrive(physx::Dy::SolverConstraint1DExtStep&, float, float, float, float, float, float, float, physx::Cm::SpatialVectorV const&, physx::Cm::SpatialVectorV const&, float);  // 0x01218cfc

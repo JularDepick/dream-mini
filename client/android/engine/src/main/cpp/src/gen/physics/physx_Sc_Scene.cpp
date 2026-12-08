@@ -1550,6 +1550,11 @@ void physx::Sc::Scene::setVisualizationCullingBox(physx::PxBounds3 const& bounds
 
 void physx::Sc::Scene::setVisualizationParameter(physx::PxVisualizationParameter::Enum p1, float p2)
 {
+  f0a64_u8 = 1;
+  reinterpret_cast<physx::PxsContext*>(contextOf(f03d0_ptr))->setVisualizationParameter(p1, p2);
+  if (p1 == physx::PxVisualizationParameter::Enum(0)) {
+    f0a60_f32 = p2;
+  }
 }
 
 void physx::Sc::Scene::shiftOrigin(physx::PxVec3 const&)

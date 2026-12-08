@@ -11,6 +11,7 @@
 #include "gen/physics/physx_fpu.h"
 #include "gen/physics/physx_ptr_slot.h"
 #include "gen/physics/physx_shdfnd.h"
+#include "gen/physics/physx_shdfnd_Array.h"
 
 // ---- PxSolverConstraintDesc 局部视图 (r91-desc) ----
 // 原库记录至少 0x80 字节: +0x02 u16, +0x08 索引, +0x16 回传项数, +0x18 回传区基址,
@@ -316,8 +317,19 @@ void physx::Dy::conclude1D(physx::PxSolverConstraintDesc const& desc, physx::Dy:
   }
 }
 
-void physx::Dy::conclude1DStep(physx::PxSolverConstraintDesc const&)
+void physx::Dy::conclude1DStep(physx::PxSolverConstraintDesc const& desc)
 {
+  using namespace dy_desc_view;
+  const void* const pDesc = &desc;
+  unsigned char* const base = static_cast<unsigned char*>(descBase(pDesc));
+  if (base == 0) return;
+  const uint8_t count = rd8(base, 0x01);
+  if (count == 0) return;
+  const uint8_t stride = (rd8(base, 0x00) == 2u) ? 0x60u : 0xa0u;
+  unsigned char* block = base + 0x110;
+  for (uint8_t k = 0; k < count; ++k, block += stride) {
+    if ((rd32(block, 0x104) & 4u) == 0) wr32(block, 0xbc, 0u);
+  }
 }
 
 // ---- conclude1DStep4 @ 0x0136501c ----
@@ -386,8 +398,25 @@ void physx::Dy::concludeContact4_Block(physx::PxSolverConstraintDesc const*)
 {
 }
 
-void physx::Dy::concludeContactCoulomb(physx::PxSolverConstraintDesc const&, physx::Dy::SolverContext&)
+void physx::Dy::concludeContactCoulomb(physx::PxSolverConstraintDesc const& desc, physx::Dy::SolverContext&)
 {
+  using namespace dy_desc_view;
+  const void* const pDesc = &desc;
+  unsigned char* const base = static_cast<unsigned char*>(descBase(pDesc));
+  const uint16_t count = rd16(base, 0x02);
+  unsigned char* cur = base;
+  while (cur < base + count) {
+    const uint8_t n = rd8(cur, 0x01);
+    const uint8_t stride = (rd8(cur, 0x00) == 3u) ? 0x70u : 0x30u;
+    unsigned char* item = cur + 0x30;
+    if (n != 0) {
+      for (uint8_t k = 0; k < n; ++k) {
+        wr32(item, 0x24, rd32(item, 0x28));
+        item += stride;
+      }
+    }
+    cur = item;
+  }
 }
 
 void physx::Dy::copyToSolverBodyData(physx::PxVec3 const&, physx::PxVec3 const&, float, physx::PxVec3 const&, physx::PxTransform const&, float, float, unsigned int, float, physx::PxSolverBodyData&, unsigned int)
@@ -531,20 +560,24 @@ void physx::Dy::createFinalizeSolverContactsStep(physx::PxTGSSolverContactDesc&,
 {
 }
 
-void physx::Dy::createImpulseResponseVector(physx::PxVec3 const&, physx::PxVec3 const&, physx::Dy::SolverExtBody const&)
+physx::Cm::SpatialVectorF physx::Dy::createImpulseResponseVector(physx::PxVec3 const&, physx::PxVec3 const&, physx::Dy::SolverExtBody const&)
 {
+  return physx::Cm::SpatialVectorF();
 }
 
-void physx::Dy::createImpulseResponseVector(physx::PxVec3 const&, physx::PxVec3 const&, physx::Dy::SolverExtBodyStep const&)
+physx::Cm::SpatialVectorF physx::Dy::createImpulseResponseVector(physx::PxVec3 const&, physx::PxVec3 const&, physx::Dy::SolverExtBodyStep const&)
 {
+  return physx::Cm::SpatialVectorF();
 }
 
-void physx::Dy::createImpulseResponseVector(physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::Dy::SolverExtBody const&)
+physx::Cm::SpatialVectorF physx::Dy::createImpulseResponseVector(physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::Dy::SolverExtBody const&)
 {
+  return physx::Cm::SpatialVectorF();
 }
 
-void physx::Dy::createImpulseResponseVector(physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::Dy::SolverExtBodyStep const&)
+physx::Cm::SpatialVectorF physx::Dy::createImpulseResponseVector(physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::Dy::SolverExtBodyStep const&)
 {
+  return physx::Cm::SpatialVectorF();
 }
 
 int * physx::Dy::createSolverTaskChain(physx::Dy::DynamicsContext&, physx::Dy::SolverIslandObjects const&, physx::PxsIslandIndices const&, unsigned int, physx::IG::SimpleIslandManager&, unsigned int*, physx::PxsMaterialManager*, physx::PxBaseTask*, physx::PxsContactManagerOutputIterator&, bool)
@@ -565,8 +598,24 @@ int physx::Dy::createTGSDynamicsContext(physx::PxcNpMemBlockPool*, physx::PxcScr
   return (int)0;
 }
 
-void physx::Dy::ext1DBlockWriteBack(physx::PxSolverConstraintDesc const*, unsigned int, physx::Dy::SolverContext&)
+void physx::Dy::ext1DBlockWriteBack(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
 {
+  using namespace dy_desc_view;
+  if (count == 0) return;
+  const unsigned char* cur = reinterpret_cast<const unsigned char*>(desc);
+  const void* const pCtx = &ctx;
+  const uint32_t bodyBase = rd32(pCtx, 0x10);
+  for (unsigned int i = 0; i < count; ++i, cur += 0x20) {
+    const int16_t a = static_cast<int16_t>(rd16(cur, 0x08));
+    const int16_t b = static_cast<int16_t>(rd16(cur, 0x0a));
+    const uint32_t offA = (a == -1) ? rd32(cur, 0x0c) * 0x70u : 0u;
+    const uint32_t offB = (b != -1) ? 0u : rd32(cur, 0x10) * 0x70u;
+    physx::PxSolverBodyData& bodyA =
+        *reinterpret_cast<physx::PxSolverBodyData*>(static_cast<uintptr_t>(bodyBase + offA));
+    physx::PxSolverBodyData& bodyB =
+        *reinterpret_cast<physx::PxSolverBodyData*>(static_cast<uintptr_t>(bodyBase + offB));
+    physx::Dy::writeBack1D(*reinterpret_cast<physx::PxSolverConstraintDesc const*>(cur), ctx, bodyA, bodyB);
+  }
 }
 
 undefined1 physx::Dy::getContactManagerConstraintDesc(physx::PxsContactManagerOutput const& output,
@@ -1464,8 +1513,66 @@ void physx::Dy::writeBackContact(physx::PxSolverConstraintDesc const& desc, phys
   } while (cur < end);
 }
 
-void physx::Dy::writeBackContact4(physx::PxConstraintBatchHeader const&, physx::PxSolverConstraintDesc const*, physx::Dy::SolverContext*)
+void physx::Dy::writeBackContact4(physx::PxConstraintBatchHeader const& header, physx::PxSolverConstraintDesc const* desc, physx::Dy::SolverContext*)
 {
+  using namespace dy_desc_view;
+  const void* const pHeader = &header;
+  const uint32_t start = rd32(pHeader, 0x00);
+  unsigned char* const base = reinterpret_cast<unsigned char*>(const_cast<physx::PxSolverConstraintDesc*>(desc)) + start * 0x20u;
+  const void* const pB = base;
+  const uint16_t count = rd16(pB, 0x16);
+  uint32_t* slots[4];
+  slots[0] = static_cast<uint32_t*>(slotPtr(pB, 0x1c));
+  slots[1] = static_cast<uint32_t*>(slotPtr(pB, 0x3c));
+  slots[2] = static_cast<uint32_t*>(slotPtr(pB, 0x5c));
+  slots[3] = static_cast<uint32_t*>(slotPtr(pB, 0x7c));
+  const unsigned char gate[4] = {0x08u, 0x09u, 0x0au, 0x0bu};
+  unsigned char* cur = static_cast<unsigned char*>(slotPtr(pB, 0x18));
+  unsigned char* const end = cur + count * 0x10u;
+  while (cur < end) {
+    const uint8_t b1 = rd8(cur, 0x01);
+    const uint8_t b2 = rd8(cur, 0x02);
+    unsigned char* point = cur + static_cast<int16_t>(b1) * 0xa0u + b1 * 0x10u + 0xf0u;
+    if ((rd8(cur, 0x03) & 1u) != 0) point += b1 * 0x10u;
+    unsigned char* const next = point + b2 * 0xe0u;
+    if (b1 != 0) {
+      unsigned char* src = cur;
+      for (uint8_t k = 0; k < b1; ++k, src += 0x10) {
+        const uint32_t w0 = rd32(src, 0xf0);
+        const uint32_t w1 = rd32(src, 0xf4);
+        const uint32_t w2 = rd32(src, 0xf8);
+        const uint32_t w3 = rd32(src, 0xfc);
+        if (slots[0] != 0 && k < rd8(cur, gate[0])) { *slots[0] = w0; ++slots[0]; }
+        if (slots[1] != 0 && k < rd8(cur, gate[1])) { *slots[1] = w1; ++slots[1]; }
+        if (slots[2] != 0 && k < rd8(cur, gate[2])) { *slots[2] = w2; ++slots[2]; }
+        if (slots[3] != 0 && k < rd8(cur, gate[3])) { *slots[3] = w3; ++slots[3]; }
+      }
+    }
+    if (b2 != 0) {
+      unsigned char* const flag = reinterpret_cast<unsigned char*>(uintptr_t(rd8(cur, 0x08)));
+      const uint32_t f0 = rd32(cur, 0xd0);
+      const uint32_t f1 = rd32(cur, 0xd4);
+      const uint32_t f2 = rd32(cur, 0xd8);
+      const uint32_t f3 = rd32(cur, 0xdc);
+      if (flag != 0 && f0 != 0) {
+        unsigned char* const dst = static_cast<unsigned char*>(slotPtr(cur, 0xe0));
+        if (dst != 0) *dst = 1;
+      }
+      if (rd8(cur, 0x09) != 0 && f1 != 0) {
+        unsigned char* const dst = static_cast<unsigned char*>(slotPtr(cur, 0xe4));
+        if (dst != 0) *dst = 1;
+      }
+      if (rd8(cur, 0x0a) != 0 && f2 != 0) {
+        unsigned char* const dst = static_cast<unsigned char*>(slotPtr(cur, 0xe8));
+        if (dst != 0) *dst = 1;
+      }
+      if (rd8(cur, 0x0b) != 0 && f3 != 0) {
+        unsigned char* const dst = static_cast<unsigned char*>(slotPtr(cur, 0xec));
+        if (dst != 0) *dst = 1;
+      }
+    }
+    cur = next;
+  }
 }
 
 void physx::Dy::writeBackContact4_Block(physx::PxSolverConstraintDesc const* desc,

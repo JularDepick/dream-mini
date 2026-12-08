@@ -167,6 +167,13 @@ static inline uint64_t ui01_lmul(uint64_t a, uint64_t b) { return a * b; }
 static inline uint64_t ui01_llsl(uint64_t a, uint32_t b) { return a << (b & 63); }
 static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (a > b ? 1 : 0); }
 // ---- ARM EABI 软浮点转换/比较/运算的真实现: 实参按 ARM 寄存器字宽传递 (float 为 32 位位型, double 为 低字/高字 两个 32 位字) ----
+static inline int32_t ui01_aeabi_f2iz(uint32_t fb) {
+  float f = ui01_asf(fb);
+  if (f != f) return 0;
+  if (!(f >= -2147483648.0f)) return (int32_t)0x80000000;
+  if (!(f < 2147483648.0f)) return (int32_t)0x7fffffff;
+  return (int32_t)f;
+}
 static inline double ui01_asd2(uint32_t lo, uint32_t hi) { return ui01_asd(((uint64_t)hi << 32) | (uint64_t)lo); }
 static inline int32_t ui01_aeabi_dcmple(uint32_t alo, uint32_t ahi, uint32_t blo, uint32_t bhi) { return (ui01_asd2(alo, ahi) <= ui01_asd2(blo, bhi)) ? 1 : 0; }
 static inline int32_t ui01_aeabi_dcmpge(uint32_t alo, uint32_t ahi, uint32_t blo, uint32_t bhi) { return (ui01_asd2(alo, ahi) >= ui01_asd2(blo, bhi)) ? 1 : 0; }
@@ -1026,8 +1033,7 @@ undefined4 FontString::GetTextExtentHeight(char const* p1)
   ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f0cc4c + 0xf0cc26) + thVSlot<0x38>()))))
             ((int *)**(uint32_t **)(iRam00f0cc4c + 0xf0cc26),*(uint32_t *)(iVar1 + 0x14),__b_p1
              ,auStack_18,auStack_14,(*(uint32_t *)((char *)thAt<0xa2>(this))));
-  stub_FloatToInt(auStack_14[0]);
-  return (undefined4)0;
+  return (undefined4)ui01_aeabi_f2iz(auStack_14[0]);
 }
 
 // ---- GetTextExtentWidth @ 00f0cbb8
@@ -1042,8 +1048,7 @@ undefined4 FontString::GetTextExtentWidth(char const* p1)
   ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f0cc00 + 0xf0cbda) + thVSlot<0x38>()))))
             ((int *)**(uint32_t **)(iRam00f0cc00 + 0xf0cbda),*(uint32_t *)(iVar1 + 0x14),__b_p1
              ,&uStack_18,auStack_14,(*(uint32_t *)((char *)thAt<0xa2>(this))));
-  stub_FloatToInt(uStack_18);
-  return (undefined4)0;
+  return (undefined4)ui01_aeabi_f2iz(uStack_18);
 }
 
 // ---- SetAngle @ 00f0d5b8
