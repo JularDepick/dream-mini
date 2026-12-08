@@ -391,8 +391,7 @@ int *piVar1;
 
 // ---- getPlayerByUin @ 00a91e90  (_ZN13MpGameSurvive14getPlayerByUinEi)
 uint32_t MpGameSurvive::getPlayerByUin(int n1) {
-uin2Player(0);
-  return 0;
+  return uin2Player(n1);
 }
 
 // ---- objId2ActorOnClient @ 00a91e98  (_ZN13MpGameSurvive19objId2ActorOnClientEx)

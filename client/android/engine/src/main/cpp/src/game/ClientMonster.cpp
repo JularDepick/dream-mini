@@ -1667,8 +1667,7 @@ uint32_t ClientMonster::getMass() {
 
 // ---- getBags @ 00680238  (_ZN9ClientMob7getBagsEv)
 uint32_t ClientMonster::getBags() {
-  ((MobAttrib*)(uintptr_t)(fld_0xb0_u32()))->getBags();
-  return 0;
+  return (uint32_t)((MobAttrib*)(uintptr_t)(fld_0xb0_u32()))->getBags();
 }
 
 // ---- setRiddenByActor @ 0069cb38  (_ZN9ClientMob16setRiddenByActorEP11ClientActori)

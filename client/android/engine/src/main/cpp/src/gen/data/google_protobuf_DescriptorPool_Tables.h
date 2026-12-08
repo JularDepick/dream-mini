@@ -6,12 +6,11 @@
 #define CODEGEN_GOOGLE_PROTOBUF_DESCRIPTORPOOL_TABLES_H
 #include "gen/prelude.h"
 #include "gen/types.h"
+#include "gen/data/google_protobuf_DescriptorPool.h"
 
 namespace google {
 namespace protobuf {
-namespace DescriptorPool {
-
-class Tables
+class DescriptorPool::Tables
 {
 public:
   Tables();
@@ -82,7 +81,7 @@ public:
 // pack(1) so that the compiler does not insert padding of its own: the
 // recovered offsets are the ground truth, not the host ABI.
 #pragma pack(push, 1)
-struct google_protobuf_DescriptorPool_Tables_layout32
+struct DescriptorPool::google_protobuf_DescriptorPool_Tables_layout32
 {
   unsigned char _pad_0000[84];
   unsigned int f0054_u32;
@@ -129,8 +128,6 @@ struct google_protobuf_DescriptorPool_Tables_layout32
   unsigned int f00f8_ptr;
 };
 #pragma pack(pop)
-}
-
 }
 
 }

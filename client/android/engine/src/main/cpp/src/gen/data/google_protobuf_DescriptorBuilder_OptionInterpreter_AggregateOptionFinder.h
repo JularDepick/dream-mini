@@ -7,13 +7,11 @@
 #include "gen/prelude.h"
 #include "gen/types.h"
 #include "gen/data/google_protobuf_TextFormat_Finder.h"
+#include "gen/data/google_protobuf_DescriptorBuilder_OptionInterpreter.h"
 
 namespace google {
 namespace protobuf {
-namespace DescriptorBuilder {
-namespace OptionInterpreter {
-
-class AggregateOptionFinder : public google::protobuf::TextFormat::Finder
+class DescriptorBuilder::OptionInterpreter::AggregateOptionFinder : public google::protobuf::TextFormat::Finder
 {
 public:
   AggregateOptionFinder();
@@ -23,10 +21,6 @@ public:
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };
-}
-
-}
-
 }
 
 }

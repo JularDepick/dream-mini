@@ -6,12 +6,11 @@
 #define CODEGEN_GOOGLE_PROTOBUF_DESCRIPTORPOOL_ERRORCOLLECTOR_H
 #include "gen/prelude.h"
 #include "gen/types.h"
+#include "gen/data/google_protobuf_DescriptorPool.h"
 
 namespace google {
 namespace protobuf {
-namespace DescriptorPool {
-
-class ErrorCollector
+class DescriptorPool::ErrorCollector
 {
 public:
   ErrorCollector();
@@ -22,8 +21,6 @@ public:
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };
-}
-
 }
 
 }

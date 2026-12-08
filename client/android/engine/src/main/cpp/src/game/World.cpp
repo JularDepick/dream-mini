@@ -4203,8 +4203,7 @@ uint32_t World::pickGround(uintptr_t p1, uintptr_t p2, uintptr_t v3) {
   uStack_28 = uVar1;
   uStack_24 = uVar2;
   uVar1 = __fb(__asf(__fldd((uintptr_t)__b_p1, (6) * 4)) * __asf(uRam009e21d4));
-  intersect((uintptr_t)(&uStack_2c), __b_p1 + 3, uVar1, __b_p2, __b_v3);
-  return 0;
+  return intersect((uintptr_t)(&uStack_2c), __b_p1 + 0xc, uVar1, __b_p2, __b_v3);
 }
 
 // ---- pickMapBlocks @ 009e21d8  (_ZN5World13pickMapBlocksERK6WCoordRKN4Ogre7Vector3EiRSt6vectorIS0_SaIS0_EE)

@@ -32,7 +32,7 @@
 namespace google {
 namespace protobuf {
 
-// 注意: types.h 把 DescriptorPool 声明成 namespace, 这里不能重复声明成 class.
+// 注意: types.h 现在把 DescriptorPool 声明成 class, 这里不必重复声明.
 class EnumDescriptor;
 class EnumValueDescriptor;
 class FieldDescriptor;

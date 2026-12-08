@@ -2852,9 +2852,7 @@ void ClientManager::clientLog(uintptr_t p1) {
 
 // ---- clientVersion @ 0066f45c  (_ZN13ClientManager13clientVersionEv)
 int ClientManager::clientVersion(uintptr_t p1, uintptr_t p2, uintptr_t p3) {
-  GetGameVersionInt();
-  return 0;
-  return 0;
+  return GetGameVersionInt();
 }
 
 // ---- clientVersionStr @ 0066f868  (_ZN13ClientManager16clientVersionStrEv)

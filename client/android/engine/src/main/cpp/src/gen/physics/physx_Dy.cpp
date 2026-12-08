@@ -1352,8 +1352,22 @@ void physx::Dy::writeBack1DBlock(physx::PxSolverConstraintDesc const*, unsigned 
 {
 }
 
-void physx::Dy::writeBackContact(physx::PxConstraintBatchHeader const&, physx::PxSolverConstraintDesc const*, physx::Dy::SolverContext*)
+// ---- writeBackContact @ 0x01281fb8 ----
+// 原库: 批头 +0x00 是起始序号, +0x04 半字是数量; 对 [start, start+count) 内每个描述符
+// (步长 0x20) 转调 0x0127affc 的 2 参重载, 其余分支只有槽自增.
+void physx::Dy::writeBackContact(physx::PxConstraintBatchHeader const& header, physx::PxSolverConstraintDesc const* desc, physx::Dy::SolverContext* ctx)
 {
+  using namespace dy_desc_view;
+  const void* const pHeader = &header;
+  unsigned int start = rd32(pHeader, 0x00);
+  const unsigned int end = static_cast<unsigned int>(rd16(pHeader, 0x04)) + start;
+  if (start >= end) return;
+  unsigned char const* cur = reinterpret_cast<unsigned char const*>(desc) + static_cast<size_t>(start) * 0x20u;
+  do {
+    ++start;
+    physx::Dy::writeBackContact(*reinterpret_cast<physx::PxSolverConstraintDesc const*>(cur), ctx);
+    cur += 0x20;
+  } while (start < end);
 }
 
 // ---- writeBackContact @ 0x01264b2c ----
@@ -1418,8 +1432,36 @@ void physx::Dy::writeBackContact(physx::PxSolverConstraintDesc const& desc,
   dy_desc_view::emitThreshold(&ctx, row0, sum, minImp, lo, hi);
 }
 
-void physx::Dy::writeBackContact(physx::PxSolverConstraintDesc const&, physx::Dy::SolverContext*)
+// ---- writeBackContact @ 0x0127affc ----
+// 原库: 遍历 desc+0x18 回传区 (项数 desc+0x16, 项步长 0x10), 每项按首字节是否 3 选点区基址
+// (n*0x70 或 n*0x30 再加 0x50), 把 n 个 4 字节力写到 desc+0x1c 的子块槽; 项+0x38 非空时
+// 经项+0x3c 的指针槽把标志字节置 1; 项尾按 b3*0x80|0x40 与 ((n+3)&~3)*4 前移.
+void physx::Dy::writeBackContact(physx::PxSolverConstraintDesc const& desc, physx::Dy::SolverContext* ctx)
 {
+  using namespace dy_desc_view;
+  (void)ctx;
+  const void* const pDesc = &desc;
+  unsigned char* cur = static_cast<unsigned char*>(descBase(pDesc));
+  unsigned char const* const end = cur + static_cast<size_t>(rd16(pDesc, 0x16)) * 0x10u;
+  if (end <= cur) return;
+  unsigned int* const out = static_cast<unsigned int*>(physx_rt::ptrSlotGet(rd32(pDesc, 0x1c)));
+  do {
+    const unsigned int n = rd8(cur, 0x02);
+    const unsigned int b3 = rd8(cur, 0x03);
+    const bool ext = rd8(cur, 0x00) == 3u;
+    unsigned char* const points = cur + n * (ext ? 0x70u : 0x30u) + 0x50u;
+    const unsigned int rounded = ((n + 3u) & 0xfffffffcu) << 2;
+    if (out != 0 && n != 0) {
+      for (unsigned int k = 0; k < n; ++k) {
+        out[k] = rd32(points - 4u, k * 4u);
+      }
+    }
+    if (rd32(cur, 0x38) != 0) {
+      void* const flagPtr = physx_rt::ptrSlotGet(rd32(cur, 0x3c));
+      if (flagPtr != 0) *static_cast<unsigned char*>(flagPtr) = 1;
+    }
+    cur = points + b3 * (ext ? 0x80u : 0x40u) + rounded;
+  } while (cur < end);
 }
 
 void physx::Dy::writeBackContact4(physx::PxConstraintBatchHeader const&, physx::PxSolverConstraintDesc const*, physx::Dy::SolverContext*)

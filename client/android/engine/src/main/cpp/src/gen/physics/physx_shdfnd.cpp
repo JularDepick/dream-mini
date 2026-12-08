@@ -413,9 +413,65 @@ int physx::shdfnd::strlcat(char*, unsigned int, char const*)
   return (int)0;
 }
 
-uint physx::shdfnd::strlcpy(char*, unsigned int, char const*)
+// ---- strlcpy @ 0x01631f74
+// 原库: BSD strlcpy 语义. dst 为空或 size 为 0 时不写内存, 返回值仍是 src 全长;
+//   size 为 1 时只写结尾 NUL; 否则最多复制 size-1 个字符再补 NUL, 返回值始终是 src 长度.
+uint physx::shdfnd::strlcpy(char* dst, unsigned int size, char const* src)
 {
-  return (uint)0;
+  char const* tail = src;
+  unsigned int copied;
+  if ((dst == nullptr) || (size == 0u))
+  {
+    copied = 0u;
+  }
+  else
+  {
+    if (size < 2u)
+    {
+      copied = 0u;
+    }
+    else
+    {
+      char current = *src;
+      if (current == '\0')
+      {
+        copied = 0u;
+      }
+      else
+      {
+        char* out = dst;
+        copied = 1u;
+        for (;;)
+        {
+          ++tail;
+          *out = current;
+          ++out;
+          if (copied + 1u == size)
+          {
+            tail = src + copied;
+            break;
+          }
+          current = *tail;
+          if (current == '\0')
+          {
+            break;
+          }
+          ++copied;
+        }
+      }
+    }
+    dst[copied] = '\0';
+  }
+  if (*tail != '\0')
+  {
+    char const* scan = src + copied;
+    do
+    {
+      ++scan;
+      ++copied;
+    } while (*scan != '\0');
+  }
+  return copied;
 }
 
 // ---- strlwr @ 0x01632100

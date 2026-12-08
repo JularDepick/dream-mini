@@ -372,10 +372,19 @@ void LivingAttrib::getEnchantAttackPercent(ATTACK_TYPE)
 }
 
 // ---- getEnchantAttackPoint @ 00cc1650 ----
+/*
+原库在 r0 返回 getEquipEnchantValue 的 float 位型, 宿主体按位型透传而不做数值转换
+*/
+static inline uint32_t la_f2u(float f)
+{
+  union { uint32_t u; float f; } x;
+  x.f = f;
+  return x.u;
+}
+
 undefined4 LivingAttrib::getEnchantAttackPoint(ATTACK_TYPE arg1, ATTACK_TARGET_TYPE arg2)
 {
-  getEquipEnchantValue((EQUIP_SLOT_TYPE)5, (ENCHANT_TYPE)1, arg1, arg2, 0);
-  return (undefined4)0;
+  return (undefined4)la_f2u(getEquipEnchantValue((EQUIP_SLOT_TYPE)5, (ENCHANT_TYPE)1, arg1, arg2, 0));
 }
 
 int LivingAttrib::getEquipEnchant(EQUIP_SLOT_TYPE, ENCHANT_TYPE, ATTACK_TYPE, ATTACK_TARGET_TYPE)

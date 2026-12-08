@@ -1388,8 +1388,24 @@ void physx::Sc::Scene::removeFromActiveBodyList(physx::Sc::BodySim& body)
   f001c_u32 = lastBodyIndex;
 }
 
-void physx::Sc::Scene::removeFromActiveCompoundBodyList(physx::Sc::BodySim&)
+/* ---- removeFromActiveCompoundBodyList @ 0x0129dbf8 ----
+ * 原库: BodySim+0x9c 是它在复合体活动数组 (+0x28 基址 / +0x2c 计数) 里的下标.
+ *   先把 +0x9c 作废为 0xfffffffe, 再按"末位元素搬进洞 + 改写被搬元素的 +0x98 + 计数减一"补洞;
+ *   下标本来就是末位时只递减计数. 与 removeFromActiveBodyList 的复合体段同构. */
+void physx::Sc::Scene::removeFromActiveCompoundBodyList(physx::Sc::BodySim& body)
 {
+  unsigned int* const compoundSlots =
+      static_cast<unsigned int*>(physx_rt::ptrSlotGet(f0028_u32));
+  unsigned int* const compoundIndex = thAt<0x9c, unsigned int>(&body);
+  const unsigned int compoundSlot = *compoundIndex;
+  *compoundIndex = 0xfffffffeu;
+  const unsigned int lastCompoundIndex = f002c_u32 - 1u;
+  if (compoundSlot != lastCompoundIndex) {
+    const unsigned int moved = compoundSlots[lastCompoundIndex];
+    physx_rt::ptrSlotSet(compoundSlots[compoundSlot], physx_rt::ptrSlotGet(moved));
+    *thAt<0x98, unsigned int>(bodySimOfCoreSlot(moved)) = compoundSlot;
+  }
+  f002c_u32 = lastCompoundIndex;
 }
 
 void physx::Sc::Scene::removeShape(physx::Sc::ShapeSim&, bool)
@@ -1492,8 +1508,21 @@ void physx::Sc::Scene::setScratchBlock(void*, unsigned int)
 {
 }
 
-void physx::Sc::Scene::setSimulationEventCallback(physx::PxSimulationEventCallback*)
+/* ---- setSimulationEventCallback @ 0x0129e300 ----
+ * 原库: 仅当"当前回调为空 + 新回调非空 + 体数组计数非零"时, 遍历体数组 (+0x89c 槽 / +0x8bc 计数),
+ *   对每个体经 getSim 落到 BodySim 后把 +0x94 的 0x40 位置 1; 末尾无条件把新回调写进 +0x928 槽. */
+void physx::Sc::Scene::setSimulationEventCallback(physx::PxSimulationEventCallback* callback)
 {
+  if (f0928_ptr == 0 && callback != 0 && f08bc_u32 != 0) {
+    unsigned int const* const cores =
+        static_cast<unsigned int const*>(physx_rt::ptrSlotGet(f089c_u32));
+    for (unsigned int i = 0; i < f08bc_u32; ++i) {
+      physx::Sc::BodySim* const sim = bodySimOfCoreSlot(cores[i]);
+      *thAt<0x94, unsigned short>(sim) =
+          static_cast<unsigned short>(*thAt<0x94, unsigned short>(sim) | 0x40u);
+    }
+  }
+  physx_rt::ptrSlotSet(f0928_ptr, callback);
 }
 
 // 原库: ldr r3,[r0,#0x3ec]; str r1,[r3,#0x6c]; bx lr.

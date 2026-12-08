@@ -1903,8 +1903,8 @@ namespace RakNet {
   class UDPProxyClient;
   class UDPProxyClientResultHandler;
 }
-namespace RakNet::BPSTracker {
-  class TimeAndValue2;
+namespace RakNet {
+  class BPSTracker;
 }
 namespace ScriptRPC {
   class MiniCodeScriptRPCHandler;
@@ -2396,7 +2396,9 @@ namespace game::room {
 namespace google::protobuf {
   class Closure;
   class Descriptor;
+  class DescriptorBuilder;
   class DescriptorDatabase;
+  class DescriptorPool;
   class DescriptorPoolDatabase;
   class DescriptorProto;
   class DescriptorProto_ExtensionRange;
@@ -2439,13 +2441,6 @@ namespace google::protobuf {
   class UninterpretedOption_NamePart;
   class UnknownField;
   class UnknownFieldSet;
-}
-namespace google::protobuf::DescriptorBuilder::OptionInterpreter {
-  class AggregateOptionFinder;
-}
-namespace google::protobuf::DescriptorPool {
-  class ErrorCollector;
-  class Tables;
 }
 namespace google::protobuf::TextFormat {
   class FieldValuePrinter;

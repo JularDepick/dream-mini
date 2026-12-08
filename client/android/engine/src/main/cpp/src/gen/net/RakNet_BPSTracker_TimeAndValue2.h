@@ -6,11 +6,11 @@
 #define CODEGEN_RAKNET_BPSTRACKER_TIMEANDVALUE2_H
 #include "gen/prelude.h"
 #include "gen/types.h"
+#include "gen/net/RakNet_BPSTracker.h"
 
 namespace RakNet {
-namespace BPSTracker {
 
-class TimeAndValue2
+class BPSTracker::TimeAndValue2
 {
 public:
   TimeAndValue2();
@@ -19,8 +19,6 @@ public:
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };
-}
-
 }
 
 #endif

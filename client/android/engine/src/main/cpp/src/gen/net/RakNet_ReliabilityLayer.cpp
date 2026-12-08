@@ -2554,7 +2554,7 @@ void RakNet::ReliabilityLayer::InitializeVariables()
   __nf<uint32_t>(this, 0x96c) = 0;
   __nf<uint64_t>(this, 0x988) = 0;
   for (uint32_t off = 0xf90; off != 0x1070; off += 0x20) {
-    RakNet::BPSTracker::Reset((char *)this + off, kSourceFile, 0x1ce);
+    reinterpret_cast<RakNet::BPSTracker *>((char *)this + off)->Reset(kSourceFile, 0x1ce);
   }
 }
 

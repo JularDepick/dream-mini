@@ -105,8 +105,8 @@ public:
   int total_bytes_warning_threshold_;                 // +0x28
   int recursion_depth_;                               // +0x2c
   int recursion_limit_;                               // +0x30
-  // 原库此处是 const DescriptorPool* / MessageFactory*. 树内 types.h 把 DescriptorPool
-  // 声明成 namespace (第 2465 行), 无法当类型用, 故 0x34 暂按等宽 void const* 具名;
+  // 原库此处是 const DescriptorPool* / MessageFactory*. types.h 现以 class 声明 DescriptorPool,
+  // 可以当类型用; 0x34 仍按等宽 void const* 具名, 改为真实类型属后续批次(只改包含关系, 不改符号);
   // 0x38 的 MessageFactory* 按原类型保留. SetExtensionRegistry / GetExtensionPool /
   // GetExtensionFactory 三个内联访问器原库无独立符号, 等类型可用后再补.
   void const *extension_pool_;                        // +0x34

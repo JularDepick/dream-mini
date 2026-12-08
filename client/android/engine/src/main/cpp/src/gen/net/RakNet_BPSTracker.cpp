@@ -5,7 +5,7 @@
 #include "gen/net/netrt.h"
 
 // ---- ClearExpired1 @ 01024c20
-void RakNet::BPSTracker::ClearExpired1(void* self, unsigned long long n1)
+void RakNet::BPSTracker::ClearExpired1(unsigned long long n1)
 {
   uintptr_t x2 = 0;
   uintptr_t x3 = 0;
@@ -55,27 +55,27 @@ if (0) {
 }
 
 // ---- GetTotal1 @ 01024c18
-undefined8 RakNet::BPSTracker::GetTotal1(void* self)
+undefined8 RakNet::BPSTracker::GetTotal1() const
 {
   // 原库: ldr r0,[r0] —— 直接读 BPSTracker 的 64 位总计字段.
   // Reset 在同一偏移 +0x0 写 0, 与本处读形成自洽的字段对.
-  return __nf<uint64_t>(self, 0x0);
+  return __nf<uint64_t>(this, 0x0);
 }
 
 // ---- Reset @ 01024bb8
-void RakNet::BPSTracker::Reset(void* self, char const*, unsigned int)
+void RakNet::BPSTracker::Reset(char const*, unsigned int)
 {
-  __nf<uint32_t>(self, 0x8) = 0;
-  __nf<uint32_t>(self, 0xc) = 0;
-  __nf<uint64_t>(self, 0x0) = 0;
-  uint32_t count = __nf<uint32_t>(self, 0x1c);
+  __nf<uint32_t>(this, 0x8) = 0;
+  __nf<uint32_t>(this, 0xc) = 0;
+  __nf<uint64_t>(this, 0x0) = 0;
+  uint32_t count = __nf<uint32_t>(this, 0x1c);
   if (count != 0) {
     if (count > 0x20) {
-      ClearExpired1(self, __nf<uint32_t>(self, 0x10));
-      __nf<uint32_t>(self, 0x1c) = 0;
+      ClearExpired1(__nf<uint32_t>(this, 0x10));
+      __nf<uint32_t>(this, 0x1c) = 0;
     }
-    __nf<uint32_t>(self, 0x14) = 0;
-    __nf<uint32_t>(self, 0x18) = 0;
+    __nf<uint32_t>(this, 0x14) = 0;
+    __nf<uint32_t>(this, 0x18) = 0;
   }
   return;
 }
