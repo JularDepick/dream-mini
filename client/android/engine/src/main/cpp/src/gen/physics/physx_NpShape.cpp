@@ -158,6 +158,11 @@ void physx::NpShape::setQueryFilterData(physx::PxFilterData const&)
 
 void physx::NpShape::getQueryFilterData()
 {
+  uint32_t* const out = reinterpret_cast<uint32_t*>(this);
+  out[0] = *thAt<0x30, uint32_t>(this);
+  out[1] = *thAt<0x34, uint32_t>(this);
+  out[2] = *thAt<0x38, uint32_t>(this);
+  out[3] = *thAt<0x3c, uint32_t>(this);
 }
 
 void physx::NpShape::setMaterials(physx::PxMaterial* const*, unsigned short)

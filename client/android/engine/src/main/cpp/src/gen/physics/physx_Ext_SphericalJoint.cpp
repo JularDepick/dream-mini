@@ -138,6 +138,13 @@ void physx::Ext::SphericalJoint::Joint_vt29()
 
 void physx::Ext::SphericalJoint::getLimitCone()
 {
+  uint32_t* const out = reinterpret_cast<uint32_t*>(this);
+  const unsigned char* const core =
+      static_cast<const unsigned char*>(physx_rt::ptrSlotGet(*thAt<0x50, unsigned int>(this)));
+  for (unsigned int i = 0u; i < 7u; ++i)
+  {
+    out[i] = *reinterpret_cast<const uint32_t*>(core + 0x50u + i * 4u);
+  }
 }
 
 void physx::Ext::SphericalJoint::setLimitCone(physx::PxJointLimitCone const&)

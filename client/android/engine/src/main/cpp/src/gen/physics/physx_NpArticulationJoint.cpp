@@ -112,6 +112,14 @@ void physx::NpArticulationJoint::setTargetVelocity(physx::PxVec3 const&)
 
 void physx::NpArticulationJoint::getTargetVelocity()
 {
+  uint32_t* const out = reinterpret_cast<uint32_t*>(this);
+  const void* const source = (*thAt<0x0c, unsigned int>(this) & 8u) != 0u
+      ? physx_rt::ptrSlotGet(*thAt<0x10, unsigned int>(this))
+      : static_cast<const void*>(reinterpret_cast<const unsigned char*>(this) + 0x138);
+  const uint32_t* const words = reinterpret_cast<const uint32_t*>(source);
+  out[0] = words[0];
+  out[1] = words[1];
+  out[2] = words[2];
 }
 
 void physx::NpArticulationJoint::setDriveType(physx::PxArticulationJointDriveType::Enum value)

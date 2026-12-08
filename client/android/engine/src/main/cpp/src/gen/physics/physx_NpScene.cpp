@@ -391,7 +391,21 @@ void physx::NpScene::setGravity(physx::PxVec3 const&)
 // ---- vt[61] ----
 physx::PxVec3 physx::NpScene::getGravity() const
 {
-
+  physx::PxVec3 result;
+  uint32_t* const out = reinterpret_cast<uint32_t*>(&result);
+  if ((*thAt<0x15cc, unsigned int>(this) & 1u) != 0u)
+  {
+    out[0] = *thAt<0x15ac, uint32_t>(this);
+    out[1] = *thAt<0x15b0, uint32_t>(this);
+    out[2] = *thAt<0x15b4, uint32_t>(this);
+  }
+  else
+  {
+    out[0] = *thAt<0x43c, uint32_t>(this);
+    out[1] = *thAt<0x440, uint32_t>(this);
+    out[2] = *thAt<0x444, uint32_t>(this);
+  }
+  return result;
 }
 
 // ---- vt[62] ---- @ 0x011c6674

@@ -184,6 +184,13 @@ void physx::Ext::D6Joint::setDistanceLimit(physx::PxJointLinearLimit const&)
 
 void physx::Ext::D6Joint::getDistanceLimit()
 {
+  uint32_t* const out = reinterpret_cast<uint32_t*>(this);
+  const unsigned char* const core =
+      static_cast<const unsigned char*>(physx_rt::ptrSlotGet(*thAt<0x50, unsigned int>(this)));
+  for (unsigned int i = 0u; i < 6u; ++i)
+  {
+    out[i] = *reinterpret_cast<const uint32_t*>(core + 0x68u + i * 4u);
+  }
 }
 
 void physx::Ext::D6Joint::setLinearLimit(physx::PxD6Axis::Enum, physx::PxJointLinearLimitPair const&)
