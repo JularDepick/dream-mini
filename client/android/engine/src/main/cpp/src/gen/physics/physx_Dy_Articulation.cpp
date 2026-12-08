@@ -232,9 +232,12 @@ void physx::Dy::Articulation::getMotionVelocity(unsigned int)
 {
 }
 
-void physx::Dy::Articulation::getMotionAcceleration(unsigned int)
+// ---- getMotionAcceleration @ 0x011e9d48 ----
+// 原库 mov r2,#0; str r2,[r0+0..0x1c]; bx lr。const 成员 this 在 r1, r0 是 32 字节 sret 返回缓冲。
+physx::Cm::SpatialVectorF physx::Dy::Articulation::getMotionAcceleration(unsigned int) const
 {
-  uint32_t* const out = reinterpret_cast<uint32_t*>(this);
+  physx::Cm::SpatialVectorF acceleration;
+  uint32_t* const out = reinterpret_cast<uint32_t*>(&acceleration);
   out[0] = 0u;
   out[1] = 0u;
   out[2] = 0u;
@@ -243,6 +246,7 @@ void physx::Dy::Articulation::getMotionAcceleration(unsigned int)
   out[5] = 0u;
   out[6] = 0u;
   out[7] = 0u;
+  return acceleration;
 }
 
 // ---- fillIndexedManager @ 0x011e9d70 ----

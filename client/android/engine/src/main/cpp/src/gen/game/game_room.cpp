@@ -2,9 +2,9 @@
 // namespace: game::room
 #include "gen/game/game_room.h"
 
-bool game::room::ePBJoinRoomResCode_IsValid(int)
+bool game::room::ePBJoinRoomResCode_IsValid(int value)
 {
-  return (bool)0;
+  return (uint32_t)value <= 3u;
 }
 
 undefined4 game::room::ePBJoinRoomResCode_descriptor()

@@ -61,7 +61,7 @@ public:
   virtual undefined4 storeStaticConstraint(physx::PxSolverConstraintDesc const&);  // vt[43]
   virtual undefined4 willStoreStaticConstraint();  // vt[44]
   virtual void getMotionVelocity(unsigned int);  // vt[45]
-  virtual void getMotionAcceleration(unsigned int);  // vt[46]
+  virtual physx::Cm::SpatialVectorF getMotionAcceleration(unsigned int) const;  // vt[46] (原库 _ZNK, 32 字节 sret)
   virtual void fillIndexedManager(unsigned int, unsigned int&, unsigned char&);  // vt[47]
   // ---- non-virtual member functions ----
   void applyImpulses(physx::Dy::FsData const&, physx::Cm::SpatialVectorV*, physx::Cm::SpatialVectorV*);  // 0x0120061c

@@ -2,9 +2,9 @@
 // namespace: game::common
 #include "gen/game/game_common.h"
 
-bool game::common::ePBActorTypes_IsValid(int)
+bool game::common::ePBActorTypes_IsValid(int value)
 {
-  return (bool)0;
+  return (uint32_t)value <= 5u;
 }
 
 undefined4 game::common::ePBActorTypes_descriptor()
@@ -12,9 +12,9 @@ undefined4 game::common::ePBActorTypes_descriptor()
   return (undefined4)0;
 }
 
-bool game::common::ePBEffectType_IsValid(int)
+bool game::common::ePBEffectType_IsValid(int value)
 {
-  return (bool)0;
+  return (uint32_t)value <= 0xbu;
 }
 
 undefined4 game::common::ePBEffectType_descriptor()
@@ -42,9 +42,10 @@ undefined4 game::common::ePBMsgCode_descriptor()
   return (undefined4)0;
 }
 
-bool game::common::ePBStanceType_IsValid(int)
+bool game::common::ePBStanceType_IsValid(int value)
 {
-  return (bool)0;
+  uint32_t d = (uint32_t)value - 1u;
+  return d <= 6u;
 }
 
 undefined4 game::common::ePBStanceType_descriptor()
