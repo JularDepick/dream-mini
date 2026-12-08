@@ -89,8 +89,10 @@ void BlockPressurePlate::onBlockRemoved(World* a1, WCoord const& a2, int a3, int
 }
 
 
-undefined4 BlockPressurePlate::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)
+undefined4 BlockPressurePlate::getPlaceBlockData(World*, WCoord const&, DirectionType arg3, float, float, float, int)
 {
+  // 原库只认 dir == 5, 该情形给 2, 其余 0.
+  return (undefined4)(((uint32_t)arg3 == 5u) ? 2u : 0u);
 }
 
 // ---- hasActorCollidedWithBlockLogic @ 006d3f78

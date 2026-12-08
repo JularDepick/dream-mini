@@ -77,9 +77,10 @@ void BlockRope::onBlockRemoved(World*, WCoord const&, int, int)
 {
 }
 
-undefined4 BlockRope::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)
+undefined4 BlockRope::getPlaceBlockData(World*, WCoord const&, DirectionType arg3, float, float, float, int)
 {
-  return (undefined4)0;
+  // 原库此覆写把方向实参原样作为放置数据返回.
+  return (undefined4)arg3;
 }
 
 // ---- onBlockPlacedBy @ 006da9b4

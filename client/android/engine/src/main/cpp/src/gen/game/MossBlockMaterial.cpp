@@ -34,9 +34,10 @@ undefined4 MossBlockMaterial::getDestroyTexture(Block* a1, BlockTexDesc& a2)
   return (undefined4)rm->f0024_u32;
 }
 
-undefined4 MossBlockMaterial::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)
+undefined4 MossBlockMaterial::getPlaceBlockData(World*, WCoord const&, DirectionType arg3, float, float, float, int)
 {
-  return (undefined4)0;
+  // 原库此覆写把方向实参原样作为放置数据返回.
+  return (undefined4)arg3;
 }
 
 void MossBlockMaterial::onNotify(World*, WCoord const&, int)

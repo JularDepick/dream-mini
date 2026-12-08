@@ -267,9 +267,10 @@ void BlockMaterial::onBlockRemoved(World* arg1, WCoord const& arg2, int arg3, in
   return;
 }
 
-undefined4 BlockMaterial::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)
+undefined4 BlockMaterial::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int arg7)
 {
-  return (undefined4)0;
+  // 原库此覆写把末位整型实参原样作为放置数据返回.
+  return (undefined4)arg7;
 }
 
 void BlockMaterial::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)

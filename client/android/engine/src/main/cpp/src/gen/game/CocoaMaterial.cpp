@@ -68,9 +68,11 @@ void CocoaMaterial::blockTick(World*, WCoord const&)
 {
 }
 
-undefined4 CocoaMaterial::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)
+undefined4 CocoaMaterial::getPlaceBlockData(World*, WCoord const&, DirectionType arg3, float, float, float, int)
 {
-  return (undefined4)0;
+  // 原库按奇偶取相邻值: 偶数取 dir+1, 奇数取 dir-1.
+  uint32_t d = (uint32_t)arg3;
+  return (undefined4)(((d & 1u) != 0) ? d - 1u : d + 1u);
 }
 
 void CocoaMaterial::onNotify(World*, WCoord const&, int)

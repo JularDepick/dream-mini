@@ -56,9 +56,11 @@ void HomelandLogMaterial::onBlockRemoved(World*, WCoord const&, int, int)
 {
 }
 
-undefined4 HomelandLogMaterial::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)
+undefined4 HomelandLogMaterial::getPlaceBlockData(World*, WCoord const&, DirectionType arg3, float, float, float, int)
 {
-  return (undefined4)0;
+  // 原库把方向 0..3 依次映射成 1..4, 其余归零.
+  uint32_t d = (uint32_t)arg3;
+  return (undefined4)((d < 4u) ? d + 1u : 0u);
 }
 
 undefined4 HomelandLogMaterial::convertDataByRotate(int, int)

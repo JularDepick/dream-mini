@@ -47,7 +47,7 @@ public:
   virtual void invalidWorldCache();  // vt[17] orig 0x00e97910
   virtual void updateWorldCache();  // vt[18] orig 0x00e979d8
   // ---- non-virtual member functions ----
-  void getParentScale(Ogre::Vector3&);  // 0x00e97c64
+  Ogre::Vector3 getParentScale();  // 0x00e97c64
   float getTransparent();  // 0x00e60920
   void prepareFrame();  // 0x00e97b78
   void setRotation(bool, float, float, float);  // 0x00e97d08

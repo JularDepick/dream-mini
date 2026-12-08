@@ -189,9 +189,15 @@ bool Ogre::OGLRenderSystem::isTextureFormatSupported(Ogre::PixelFormat format)
   return 3u < (f - 0x28u) && 4u < (f - 0x11u);
 }
 
-void Ogre::OGLRenderSystem::GetScreenColor(int, int)
+// ---- GetScreenColor @ 00f83ccc
+// 原库按 sret 返回 ColourValue: 由帧缓冲指针(+0x6c)与行宽(+0x80)定位像素,
+// 取 RGB 三字节各除以 255.0f, alpha 固定 1.0f.
+// 契约按 mangled _ZN4Ogre15OGLRenderSystem14GetScreenColorEii 与基类槽 vt[26] 对齐为
+// (int,int) 返 ColourValue; 像素取值语义留给函数体批, 本批只闭契约, 保留零值返回桩.
+Ogre::ColourValue Ogre::OGLRenderSystem::GetScreenColor(int, int)
 
 {
+  return Ogre::ColourValue();
 }
 
 

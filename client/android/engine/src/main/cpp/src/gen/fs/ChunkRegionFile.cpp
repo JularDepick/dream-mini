@@ -317,7 +317,7 @@ undefined4 ChunkRegionFile::loadChunk(int chunkX, int chunkZ, void*& data, int& 
 // 单区块文件模式: 恒写到文件 0 偏移. 原库把两个坐标参数丢掉不用.
 // 返回 0 成功, 2 写盘失败, 3 文件句柄为空.
 // orig: 0x009cef08
-int ChunkRegionFile::saveSingleChunk(void const* chunkObj)
+int ChunkRegionFile::saveSingleChunk(int, int, void const* chunkObj, int)
 {
   mLastTick = Ogre::GetTimeStamp();
   if (chunkObj == 0 || static_cast<ChunkRegionChunkHeader const*>(chunkObj)->dataLen == 0) {

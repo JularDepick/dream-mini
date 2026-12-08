@@ -33,9 +33,11 @@ undefined4 BlockPiecePlaque::createContainer(World*, WCoord const&)
   return (undefined4)0;
 }
 
-undefined4 BlockPiecePlaque::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)
+undefined4 BlockPiecePlaque::getPlaceBlockData(World*, WCoord const&, DirectionType arg3, float, float, float, int)
 {
-  return (undefined4)0;
+  // 原库把方向 4 与 5 归零, 其余原样返回.
+  uint32_t d = (uint32_t)arg3;
+  return (undefined4)(((d - 4u) <= 1u) ? 0u : d);
 }
 
 void BlockPiecePlaque::onBlockPlacedBy(World* a1, WCoord const& a2, ClientPlayer* a3)

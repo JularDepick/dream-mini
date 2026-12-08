@@ -49,7 +49,7 @@ public:
   int saveChunk(int chunkX, int chunkZ, void const* chunkObj, int size, bool useTmpFile, char const* ext);  // 0x009d141c
   undefined4 saveChunkAndClearRegion(int index, int oldSector, int oldLen, int newSectors,
                                      int fileSectors, void const* chunkObj, char const* ext);  // 0x009d0f74
-  int saveSingleChunk(void const* chunkObj);                  // 0x009cef08
+  int saveSingleChunk(int chunkX, int chunkZ, void const* chunkObj, int size);  // 0x009cef08
   void setChunkLen(int index, int len);                       // 0x009cf21c
   void setChunkOffset(int index, int offset);                 // 0x009cefcc
   void setChunkOffsetLen(int index, int offset, int len);     // 0x009cefdc

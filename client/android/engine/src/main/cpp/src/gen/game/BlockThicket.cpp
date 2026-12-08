@@ -32,9 +32,11 @@ undefined4 BlockThicket::getTickInterval()
   return 0x14;
 }
 
-undefined4 BlockThicket::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)
+undefined4 BlockThicket::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int arg7)
 {
-  return (undefined4)0;
+  // 原库把 0..2 的末位整型实参原样返回, 其余归零.
+  uint32_t p = (uint32_t)arg7;
+  return (undefined4)((p <= 2u) ? p : 0u);
 }
 
 undefined4 BlockThicket::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

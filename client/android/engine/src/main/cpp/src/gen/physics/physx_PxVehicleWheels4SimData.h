@@ -35,7 +35,7 @@ public:
   PxVehicleWheels4SimData();
   // ---- non-virtual member functions ----
   void getBinaryMetaData(physx::PxOutputStream&);  // 0x013a8e04
-  undefined4 isValid();  // 0x013f99e8
+  undefined4 isValid(unsigned int) const;  // 0x013f99e8
   void setSceneQueryFilterData(unsigned int, physx::PxFilterData const&);  // 0x013f9c60
   void setSuspForceAppPointOffset(unsigned int, physx::PxVec3 const&);  // 0x013f9bdc
   void setSuspTravelDirection(unsigned int, physx::PxVec3 const&);  // 0x013f9bb8

@@ -74,9 +74,11 @@ void BlockClaw::onBlockRemoved(World* arg1, WCoord const& arg2, int arg3, int ar
   return;
 }
 
-undefined4 BlockClaw::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)
+undefined4 BlockClaw::getPlaceBlockData(World*, WCoord const&, DirectionType arg3, float, float, float, int)
 {
-  return (undefined4)0;
+  // 原库按奇偶取相邻值: 偶数取 dir+1, 奇数取 dir-1.
+  uint32_t d = (uint32_t)arg3;
+  return (undefined4)(((d & 1u) != 0) ? d - 1u : d + 1u);
 }
 
 undefined4 BlockClaw::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

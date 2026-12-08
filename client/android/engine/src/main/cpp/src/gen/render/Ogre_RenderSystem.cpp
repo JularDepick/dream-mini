@@ -23,9 +23,10 @@ RenderSystem::~RenderSystem()
 
 // ---- GetScreenColor @ 00a78368
 // 反汇编(14 字节): movs r3,#0xfe; lsls r3,#0x16(=0x3f800000); str r3,[r0]/[r0+4]/[r0+8]/[r0+0xc].
-// r0 是 sret 返回缓冲, r1 全程未读 -> 原型是"按值返回四个 1.0f 的 ColourValue"。
-// 据此把声明从 (int,int)/void 订正为 ColourValue GetScreenColor(), 槽位 vt[26] 不变.
-Ogre::ColourValue RenderSystem::GetScreenColor()
+// 原库 mangled _ZN4Ogre12RenderSystem14GetScreenColorEii 证明有两个 int 形参, 不是零参;
+// ARM 下 ColourValue(16B) 按 sret 返回, r0 = 返回缓冲, this 在 r1, 两个 int 在 r2/r3 且未被读.
+// 原型为 ColourValue GetScreenColor(int, int), 槽位 vt[26] 不变; 默认实现返回 (1,1,1,1).
+Ogre::ColourValue RenderSystem::GetScreenColor(int, int)
 {
   Ogre::ColourValue colour;
   colour.mR = 1.0f;

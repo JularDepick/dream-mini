@@ -223,7 +223,7 @@ bool physx::PxVehicleWheelsSimData::isValid() const
         reinterpret_cast<physx::PxVehicleWheels4SimData*>(base + i * kStride4);
     for (unsigned int lane = 0; lane < 4; ++lane)
     {
-      (void)w4->isValid();
+      (void)w4->isValid(lane);
     }
   }
   const unsigned int nbLast = mNbActiveWheels + 4u - 4u * mNbWheels4;
@@ -231,7 +231,7 @@ bool physx::PxVehicleWheelsSimData::isValid() const
       reinterpret_cast<physx::PxVehicleWheels4SimData*>(base + (mNbWheels4 - 1u) * kStride4);
   for (unsigned int lane = 0; lane != nbLast; ++lane)
   {
-    (void)last->isValid();
+    (void)last->isValid(lane);
   }
   return true;
 }

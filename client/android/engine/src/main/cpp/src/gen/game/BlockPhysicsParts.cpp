@@ -139,9 +139,15 @@ undefined4 BlockPhysicsParts::createContainer(World* p1, WCoord const& p2)
     return (undefined4)(uVar2);
 }
 
-undefined4 BlockPhysicsParts::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)
+undefined4 BlockPhysicsParts::getPlaceBlockData(World*, WCoord const&, DirectionType arg3, float, float, float, int)
 {
-  return (undefined4)0;
+  // 原库先看自身 0xa8 处的开关字节, 关闭时返回 0.
+  uint32_t d = (uint32_t)arg3;
+  if ((*thAt<0xA8, uint8_t>(this)) == 0)
+  {
+    return (undefined4)0;
+  }
+  return (undefined4)(((d - 4u) <= 1u) ? 0u : d);
 }
 
 // ---- onBlockPlacedBy @ 006d2238

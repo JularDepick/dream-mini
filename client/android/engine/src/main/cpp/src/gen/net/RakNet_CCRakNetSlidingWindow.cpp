@@ -107,18 +107,17 @@ undefined4 RakNet::CCRakNetSlidingWindow::GetTransmissionBandwidth(unsigned long
 }
 
 // ---- GetNextDatagramSequenceNumber @ 0102f434
-void RakNet::CCRakNetSlidingWindow::GetNextDatagramSequenceNumber(RakNet::uint24_t& n1)
+RakNet::uint24_t RakNet::CCRakNetSlidingWindow::GetNextDatagramSequenceNumber()
 {
-  __setu24(&n1, __nf<uint32_t>(this, 0x20));
-  return;
+  return (RakNet::uint24_t)__nf<uint32_t>(this, 0x20);
 }
 
 // ---- GetAndIncrementNextDatagramSequenceNumber @ 0102f43c
-void RakNet::CCRakNetSlidingWindow::GetAndIncrementNextDatagramSequenceNumber(RakNet::uint24_t& n1)
+RakNet::uint24_t RakNet::CCRakNetSlidingWindow::GetAndIncrementNextDatagramSequenceNumber()
 {
-  __setu24(&n1, __nf<uint32_t>(this, 0x20));
+  const RakNet::uint24_t current = (RakNet::uint24_t)__nf<uint32_t>(this, 0x20);
   __nf<uint32_t>(this, 0x20) = (__nf<uint32_t>(this, 0x20) + 1) & 0xffffffu;
-  return;
+  return current;
 }
 
 // ---- OnSendBytes @ 0102f44c

@@ -52,10 +52,11 @@ public:
   virtual void draw(Ogre::PrimitiveType, unsigned int, unsigned int) = 0;  // vt[23]
   virtual void draw(Ogre::PrimitiveType, unsigned int, unsigned int, Ogre::HardwareBuffer*, unsigned int, unsigned int) = 0;  // vt[24]
   virtual bool isTextureFormatSupported(Ogre::PixelFormat) = 0;  // vt[25]
-  // vt[26] 0x00a78368 反汇编: 只把 r0 起的四个字写成 0x3f800000 后返回, r1 未被读 ——
-  // 这是"按值返回 ColourValue"的 sret 口径(r0 = 返回缓冲), 不是 (int,int) 入参;
-  // 原型据此订正, 槽位不变.
-  virtual Ogre::ColourValue GetScreenColor();
+  // vt[26] 0x00a78368 反汇编(14 字节): 把 r0 起的四个字写成 0x3f800000 后返回, 其余寄存器未读.
+  // 原库 mangled _ZN4Ogre12RenderSystem14GetScreenColorEii 证明有两个 int 形参, 不是零参;
+  // ARM 下 16 字节 ColourValue 走 sret(r0 = 返回缓冲, this 在 r1, 两个 int 在 r2/r3 且未被读).
+  // 原型按 mangled 订正为 (int,int) 返 ColourValue, 槽位 vt[26] 不变.
+  virtual Ogre::ColourValue GetScreenColor(int, int);
   virtual undefined4 getD3DDevice();  // vt[27] 0x00e7c054
   virtual void setCurRenderTarget(Ogre::RenderTarget*);  // vt[28] 0x00e7c058
   // ---- non-virtual member functions ----

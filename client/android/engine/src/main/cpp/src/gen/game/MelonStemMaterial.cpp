@@ -61,9 +61,10 @@ void MelonStemMaterial::blockTick(World*, WCoord const&)
 {
 }
 
-undefined4 MelonStemMaterial::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)
+undefined4 MelonStemMaterial::getPlaceBlockData(World*, WCoord const&, DirectionType arg3, float, float, float, int)
 {
-  return (undefined4)0;
+  // 原库此覆写把方向实参原样作为放置数据返回.
+  return (undefined4)arg3;
 }
 
 undefined4 MelonStemMaterial::onFertilized(World*, WCoord const&, int)

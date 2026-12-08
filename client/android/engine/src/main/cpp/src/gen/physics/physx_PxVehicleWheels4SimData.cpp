@@ -41,7 +41,7 @@ void physx::PxVehicleWheels4SimData::getBinaryMetaData(physx::PxOutputStream&)
 
 // ---- isValid @ 0x013f99e8
 // 原库固定返回 1.
-undefined4 physx::PxVehicleWheels4SimData::isValid()
+undefined4 physx::PxVehicleWheels4SimData::isValid(unsigned int) const
 {
   return 1;
 }

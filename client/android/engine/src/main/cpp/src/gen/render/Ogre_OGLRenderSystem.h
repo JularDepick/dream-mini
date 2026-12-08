@@ -43,7 +43,7 @@ public:
   virtual void draw(Ogre::PrimitiveType, unsigned int, unsigned int);  // vt[23]
   virtual void draw(Ogre::PrimitiveType, unsigned int, unsigned int, Ogre::HardwareBuffer*, unsigned int, unsigned int);  // vt[24]
   virtual bool isTextureFormatSupported(Ogre::PixelFormat);  // vt[25]
-  virtual void GetScreenColor(int, int);  // vt[26]
+  virtual Ogre::ColourValue GetScreenColor(int, int);  // vt[26]
   // ---- non-virtual member functions ----
   void DestroyOpenGLDevice();  // 0x00f84ba0
   undefined4 InitOpenGLDevice();  // 0x00f84b9c

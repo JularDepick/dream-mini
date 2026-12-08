@@ -52,9 +52,10 @@ void VineMaterial::blockTick(World* arg1, WCoord const& arg2)
   return;
 }
 
-undefined4 VineMaterial::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)
+undefined4 VineMaterial::getPlaceBlockData(World*, WCoord const&, DirectionType arg3, float, float, float, int)
 {
-  return (undefined4)0;
+  // 原库此覆写把方向实参原样作为放置数据返回.
+  return (undefined4)arg3;
 }
 
 void VineMaterial::onNotify(World*, WCoord const&, int)

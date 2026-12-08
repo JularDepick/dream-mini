@@ -267,11 +267,12 @@ float MovableObject::getTransparent()
 }
 
 // ---- getParentScale @ 00e97c64
-void MovableObject::getParentScale(Ogre::Vector3& out)
+Ogre::Vector3 MovableObject::getParentScale()
 {
+  Ogre::Vector3 out;
   if (mpSRTFather == 0) {
     out = Ogre::Vector3(1.0f, 1.0f, 1.0f);
-    return;
+    return out;
   }
   Ogre::MovableObject* const father = fatherOf(mpSRTFather);
   Ogre::Matrix4 fatherMat;
@@ -287,6 +288,7 @@ void MovableObject::getParentScale(Ogre::Vector3& out)
   Ogre::Matrix4 scaleMat;
   fatherMat.getScale(scaleMat);
   out = *reinterpret_cast<const Ogre::Vector3*>(&scaleMat);
+  return out;
 }
 
 Ogre::RuntimeClass Ogre::MovableObject::m_RTTI("MovableObject", &Ogre::BaseObject::m_RTTI, 100, 0);

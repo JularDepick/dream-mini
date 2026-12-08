@@ -15,11 +15,11 @@ public:
   CCRakNetSlidingWindow();
   ~CCRakNetSlidingWindow();
   // ---- non-virtual member functions ----
-  void GetAndIncrementNextDatagramSequenceNumber(RakNet::uint24_t&);  // 0x0102f43c
+  RakNet::uint24_t GetAndIncrementNextDatagramSequenceNumber();  // 0x0102f43c
   undefined8 GetBytesPerSecondLimitByCongestionControl();  // 0x0102f6c0
   undefined8 GetLocalReceiveRate(unsigned long long);  // 0x0102f5c0
   undefined4 GetMTU();  // 0x0102f5bc
-  void GetNextDatagramSequenceNumber(RakNet::uint24_t&);  // 0x0102f434
+  RakNet::uint24_t GetNextDatagramSequenceNumber();  // 0x0102f434
   undefined8 GetRTOForRetransmission(unsigned char);  // 0x0102f530
   double GetRTT();  // 0x0102f5d0
   undefined4 GetRetransmissionBandwidth(unsigned long long, unsigned long long, unsigned int, bool);  // 0x0102f3f4

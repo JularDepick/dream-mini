@@ -58,9 +58,10 @@ undefined4 BlockBookCabinet::createContainer(World*, WCoord const& arg2)
   return static_cast<undefined4>(reinterpret_cast<uintptr_t>(container));
 }
 
-undefined4 BlockBookCabinet::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)
+undefined4 BlockBookCabinet::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int arg7)
 {
-  return (undefined4)0;
+  // 原库此覆写把末位整型实参原样作为放置数据返回.
+  return (undefined4)arg7;
 }
 
 // ---- onBlockPlacedBy @ 0x00d9670c

@@ -120,9 +120,10 @@ undefined4 BlockPhotoFrame::createContainer(World* p1, WCoord const& p2)
 }
 
 // ---- getPlaceBlockData @ 006d1b30
-undefined4 BlockPhotoFrame::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)
+undefined4 BlockPhotoFrame::getPlaceBlockData(World*, WCoord const&, DirectionType arg3, float, float, float, int)
 {
-  return (undefined4)0;
+  // 原库此覆写把方向实参原样作为放置数据返回.
+  return (undefined4)arg3;
 }
 
 // ---- onTrigger @ 006d1c08
