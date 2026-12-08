@@ -291,41 +291,43 @@ ushort ShaderContext::isTransparent()
 // 原库: 值为空直接返回; 否则转发 pool->addValueParam(usage, value, type, size),
 // 首个参数登记首索引(+0x70), 计数 +0x6c 自增.
 // ---- addValueParam_2 @ 0x00e7f3ac
-void ShaderContext::addValueParam(Ogre::ShaderParamUsage usage, void const* value,
-                                  Ogre::ShaderParamType type, unsigned int size)
+int ShaderContext::addValueParam(Ogre::ShaderParamUsage usage, void const* value,
+                                 Ogre::ShaderParamType type, unsigned int size)
 {
   if (value == 0) {
-    return;
+    return 0;
   }
   Ogre::ShaderContextPool* pool =
       Ogre::RenderSlot::Ptr<Ogre::ShaderContextPool>(this, 0x10, mPoolSlot);
   if (pool == 0) {
-    return;
+    return 0;
   }
   const int index = pool->addValueParam(usage, value, type, size);
   if (mValueParamCount == 0) {
     mValueParamFirst = static_cast<unsigned int>(index);
   }
   mValueParamCount++;
+  return index;
 }
 
 // ---- addTextureParam @ 00e7f580
 // 原库: 池为空直接返回; 否则转发 pool->addTextureParam(usage, texture, int),
 // 首个参数登记首索引(+0x74), 计数 +0x78 自增.
 // ---- addTextureParam_2 @ 0x00e7f580
-void ShaderContext::addTextureParam(Ogre::ShaderParamUsage usage, Ogre::Texture* texture,
-                                   int param)
+int ShaderContext::addTextureParam(Ogre::ShaderParamUsage usage, Ogre::Texture* texture,
+                                  int param)
 {
   Ogre::ShaderContextPool* pool =
       Ogre::RenderSlot::Ptr<Ogre::ShaderContextPool>(this, 0x10, mPoolSlot);
   if (pool == 0) {
-    return;
+    return 0;
   }
   const int index = pool->addTextureParam(usage, texture, param);
   if (mTextureParamCount == 0) {
     mTextureParamFirst = static_cast<unsigned int>(index);
   }
   mTextureParamCount++;
+  return index;
 }
 
 // ---- applyShaderParam @ 00e801d0
@@ -523,25 +525,166 @@ bool ShaderContext::isStateEqual(Ogre::ShaderContext& other)
   return std::memcmp(a + 0xb8, b + 0xb8, 0x0c) == 0;
 }
 
-// ---- handleEnvParam @ 00e7f5a0 (3002 字节)
-// 原库先构造两张栈上 Matrix4(sp+0x18 与 sp+0x58), 再按 usage 值 0..0x21 做 __gnu_thumb1_case_uhi
-// 34 路跳转表(BASE 0x00e7f5d4, 每项 2 字节), 每个分支把 ShaderEnvData 或第三实参矩阵里的
-// 某个成员交给 addValueParam / addTextureParam.
-// 本批未逐支转写: 跳转表与全部目标地址已经解出(见 REPORT.md 的表), 但其中 0x02 号分支
-// 是一段 1168 字节的浮点链(16 个 (a+b)*(c+d) 累乘构造 4x4), 转录风险高, 留作后续.
-// 目前只保留与原库一致的前置动作与越界返回, 不产生参数.
-// ---- handleEnvParam_2 @ 0x00e7f5a0
-int ShaderContext::handleEnvParam(Ogre::ShaderParamUsage usage, Ogre::ShaderEnvData const&,
-                                  Ogre::Matrix4 const*)
+namespace {
+
+// 原库 Matrix4::operator* 是头文件内联展开(无独立符号), 行主序 16 元素逐元素
+// ((a0*b0 + a1*b1) + a2*b2) + a3*b3; 构建带 -ffp-contract=off, 每次乘/加各自单精度舍入,
+// 这里用同序表达式即可逐位一致.
+Ogre::Matrix4 MulMatrix4(Ogre::Matrix4 const& a, Ogre::Matrix4 const& b)
 {
-  Ogre::Matrix4 scratch0;
-  Ogre::Matrix4 scratch1;
-  (void)scratch0;
-  (void)scratch1;
-  if (static_cast<unsigned int>(usage) > 0x21) {
+  const float* p = reinterpret_cast<float const*>(&a);
+  const float* q = reinterpret_cast<float const*>(&b);
+  Ogre::Matrix4 out;
+  float* o = reinterpret_cast<float*>(&out);
+  for (int i = 0; i < 4; i++) {
+    for (int j = 0; j < 4; j++) {
+      o[i * 4 + j] = ((p[i * 4 + 0] * q[0 * 4 + j] + p[i * 4 + 1] * q[1 * 4 + j]) +
+                      p[i * 4 + 2] * q[2 * 4 + j]) +
+                     p[i * 4 + 3] * q[3 * 4 + j];
+    }
+  }
+  return out;
+}
+
+inline unsigned char const* EnvBytes(Ogre::ShaderEnvData const& env)
+{
+  return reinterpret_cast<unsigned char const*>(&env);
+}
+
+inline Ogre::Matrix4 const& EnvMatrix(Ogre::ShaderEnvData const& env, unsigned int off)
+{
+  return *reinterpret_cast<Ogre::Matrix4 const*>(EnvBytes(env) + off);
+}
+
+// ShaderParamType 原库取值按"拷贝的 4 字节个数"区分: 0 = 1 个, 2 = 3 个, 3 = 4 个, 7 = 16 个.
+const Ogre::ShaderParamType kParam1 = static_cast<Ogre::ShaderParamType>(0);
+const Ogre::ShaderParamType kParam3 = static_cast<Ogre::ShaderParamType>(2);
+const Ogre::ShaderParamType kParam4 = static_cast<Ogre::ShaderParamType>(3);
+const Ogre::ShaderParamType kParamM4 = static_cast<Ogre::ShaderParamType>(7);
+
+}  // namespace
+
+// ---- handleEnvParam @ 00e7f5a0 (3002 字节)
+// 原库先构造两张栈上 Matrix4(sp+0x18 记作 value, sp+0x58 记作 tmp), 再按 usage 0..0x21 走
+// __gnu_thumb1_case_uhi 的 34 路跳转表. 表基址 0xe7f5d4(= 0xe7f5d0 处 bl 的返回地址),
+// 每项 2 字节半字, target = 基址 + 2 * 表项(与 FBSave::VerifyContainerUnion 的 54 路同口径).
+// 逐支 target: 0:00e80146 1:00e7fcb2 2:00e7f820 3:00e7f7d8 4:00e7f7c2 5:00e7f7a4 6:00e7f786
+//   7:00e7f632 8:00e7f772 9:00e7f75e 10:00e7f74a 11:00e7f734 12:00e7f70a 13:00e7f6f6
+//   14:00e7f6dc 15:00e7f6ca 16:00e7f6b4 17:00e7f6a2 18:00e7f690 19..28:00e7f632
+//   29:00e7f618 30:00e7f67c 31:00e7f668 32:00e7f654 33:00e7f640.
+// 每个分支把 ShaderEnvData 内偏移、对象内偏移或本函数算出的临时矩阵/向量交给
+// addValueParam(usage, 值指针, 参数类型, 1) / addTextureParam(usage, 纹理, 0).
+// 参数类型(原库按拷贝字节数): 0 = 1 个 4 字节, 2 = 3 个, 3 = 4 个, 7 = 16 个(4x4).
+// 返回值口径: 有调用时 r0 就是被调的返回值(池内参数索引); 无调用时原库 r0 仍停在 usage;
+// usage > 0x21 时原库 r0 是栈地址残值, 不可复现, 这里取 0.
+// ---- handleEnvParam_2 @ 0x00e7f5a0
+int ShaderContext::handleEnvParam(Ogre::ShaderParamUsage usage, Ogre::ShaderEnvData const& env,
+                                  Ogre::Matrix4 const* matrix)
+{
+  Ogre::Matrix4 value;
+  Ogre::Matrix4 tmp;
+  const unsigned int u = static_cast<unsigned int>(usage);
+  if (u > 0x21u) {
     return 0;
   }
-  return 0;
+  switch (u) {
+    case 0:  // 0x00e80146: 第三实参矩阵原样送出
+      return addValueParam(usage, matrix, kParamM4, 1);
+    case 1:  // 0x00e7fcb2: (*matrix) * (env + 0x358)
+      value = MulMatrix4(*matrix, EnvMatrix(env, 0x358));
+      return addValueParam(usage, &value, kParamM4, 1);
+    case 2:  // 0x00e7f820: (*matrix) * (env + 0x3d8)
+      value = MulMatrix4(*matrix, EnvMatrix(env, 0x3d8));
+      return addValueParam(usage, &value, kParamM4, 1);
+    case 3: {  // 0x00e7f7d8: 对象环境色 + (env + 0x38), 四分量
+      float color[4];
+      const float* envColor = reinterpret_cast<float const*>(EnvBytes(env) + 0x38);
+      for (int i = 0; i < 4; i++) {
+        color[i] = mEnvColor[i] + envColor[i];
+      }
+      return addValueParam(usage, color, kParam4, 1);
+    }
+    case 4:  // 0x00e7f7c2: env + 0x398
+      return addValueParam(usage, &EnvMatrix(env, 0x398), kParamM4, 1);
+    case 5:  // 0x00e7f7a4: env 首字节 bit0
+      if ((EnvBytes(env)[0] & 1u) != 0u) {
+        return addValueParam(usage, EnvBytes(env) + 0x08, kParam4, 1);
+      }
+      break;
+    case 6:  // 0x00e7f786: env 首字节 bit2
+      if (((EnvBytes(env)[0] >> 2) & 1u) != 0u) {
+        return addValueParam(usage, EnvBytes(env) + 0x28, kParam4, 1);
+      }
+      break;
+    case 8:  // 0x00e7f772: env + 0x48
+      return addValueParam(usage, EnvBytes(env) + 0x48, kParam4, 1);
+    case 9:  // 0x00e7f75e: env + 0x58
+      return addValueParam(usage, EnvBytes(env) + 0x58, kParam4, 1);
+    case 10:  // 0x00e7f74a: env + 0x68
+      return addValueParam(usage, EnvBytes(env) + 0x68, kParam4, 1);
+    case 11:  // 0x00e7f734: env + 0x418, 三分量
+      return addValueParam(usage, EnvBytes(env) + 0x418, kParam3, 1);
+    case 12: {  // 0x00e7f70a: (*matrix).inverse(tmp) 后按齐次坐标变换 env + 0x418 的三分量
+      matrix->inverse(tmp);
+      Ogre::Vector3 out;
+      tmp.apply4x4(out, *reinterpret_cast<Ogre::Vector3 const*>(EnvBytes(env) + 0x418));
+      return addValueParam(usage, &out, kParam3, 1);
+    }
+    case 13:  // 0x00e7f6f6: env + 0x424
+      return addValueParam(usage, EnvBytes(env) + 0x424, kParam4, 1);
+    case 14:  // 0x00e7f6dc: env + 0x78 非空时送 env + 0x94
+      if (*reinterpret_cast<unsigned int const*>(EnvBytes(env) + 0x78) != 0u) {
+        return addValueParam(usage, &EnvMatrix(env, 0x94), kParamM4, 1);
+      }
+      break;
+    case 15: {  // 0x00e7f6ca: env + 0x78 是 4 字节纹理指针槽
+      Ogre::Texture* texture = reinterpret_cast<Ogre::Texture*>(
+          static_cast<uintptr_t>(*reinterpret_cast<unsigned int const*>(EnvBytes(env) + 0x78)));
+      if (texture != 0) {
+        return addTextureParam(usage, texture, 0);
+      }
+      break;
+    }
+    case 16:  // 0x00e7f6b4: env + 0x154, 单个 4 字节
+      return addValueParam(usage, EnvBytes(env) + 0x154, kParam1, 1);
+    case 17:  // 0x00e7f6a2: 池指针槽(+0x10)指向的对象, 单个 4 字节
+      return addValueParam(usage, Ogre::RenderSlot::Get(this, 0x10, mPoolSlot), kParam1, 1);
+    case 18: {  // 0x00e7f690: env + 0x7c 是 4 字节纹理指针槽
+      Ogre::Texture* texture = reinterpret_cast<Ogre::Texture*>(
+          static_cast<uintptr_t>(*reinterpret_cast<unsigned int const*>(EnvBytes(env) + 0x7c)));
+      if (texture != 0) {
+        return addTextureParam(usage, texture, 0);
+      }
+      break;
+    }
+    case 29:  // 0x00e7f618: env 首字节 bit0 时送 env + 0x18
+      if ((EnvBytes(env)[0] & 1u) != 0u) {
+        return addValueParam(usage, EnvBytes(env) + 0x18, kParam4, 1);
+      }
+      break;
+    case 30:  // 0x00e7f67c: env + 0x48c, 四分量
+      return addValueParam(usage, EnvBytes(env) + 0x48c, kParam4, 1);
+    case 31:  // 0x00e7f668: env + 0x49c, 四分量
+      return addValueParam(usage, EnvBytes(env) + 0x49c, kParam4, 1);
+    case 32:  // 0x00e7f654: this + 0x48
+      return addValueParam(usage, &mUnk48[0], kParam4, 1);
+    case 33:  // 0x00e7f640: this + 0x58, 三分量
+      return addValueParam(usage, &mUnk48[0x10], kParam3, 1);
+    case 7:   // 0x00e7f632: 空分支
+    case 19:
+    case 20:
+    case 21:
+    case 22:
+    case 23:
+    case 24:
+    case 25:
+    case 26:
+    case 27:
+    case 28:
+    default:
+      break;
+  }
+  return static_cast<int>(u);
 }
 
 // ---- GetBlendMode @ 00e80504

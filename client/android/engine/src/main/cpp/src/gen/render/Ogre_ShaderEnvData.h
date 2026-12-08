@@ -85,6 +85,12 @@ public:
   unsigned int f0480_u32;  // certain
   unsigned int f0484_u32;  // certain
   unsigned int f0488_u32;  // certain
+  // usage 30/31 分别从 env + 0x48c 与 env + 0x49c 各读四个 float(两个 16 字节槽, 正好抵到 0x4ac);
+  // 构造 0x00e7ebaa 的 memset 长度是 0x4ac, 所以真实 sizeof = 0x4ac(1196), 旧模型停在 0x48c 少了 32 字节.
+  unsigned char _pad_048c[12];
+  unsigned char _pad_0498[4];
+  unsigned char _pad_049c[12];
+  unsigned char _pad_04a8[4];
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
@@ -151,6 +157,10 @@ struct Ogre_ShaderEnvData_layout32
   unsigned int f0480_u32;
   unsigned int f0484_u32;
   unsigned int f0488_u32;
+  unsigned char _pad_048c[12];
+  unsigned char _pad_0498[4];
+  unsigned char _pad_049c[12];
+  unsigned char _pad_04a8[4];
 };
 #pragma pack(pop)
 }

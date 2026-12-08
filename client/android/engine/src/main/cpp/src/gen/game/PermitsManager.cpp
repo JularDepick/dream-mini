@@ -184,9 +184,9 @@ bool PermitsManager::getSpamPreventionMode()
   return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x8))) != 0);
 }
 
-uint PermitsManager::isGuest(int)
+uint PermitsManager::isGuest(int arg1)
 {
-  return (uint)0;
+  return (uint)(getPlayerPermits(arg1)) & 1u;
 }
 
 bool PermitsManager::isHost(int)

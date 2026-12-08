@@ -44,8 +44,8 @@ public:
   virtual void getImpulseResponse(unsigned int, physx::Cm::SpatialVectorF*, physx::Cm::SpatialVector const&, physx::Cm::SpatialVector&);  // vt[26]
   virtual void getImpulseResponse(unsigned int, physx::Cm::SpatialVectorV*, physx::Cm::SpatialVectorV const&, physx::Cm::SpatialVectorV&);  // vt[27]
   virtual void getImpulseSelfResponse(unsigned int, unsigned int, physx::Cm::SpatialVectorF*, physx::Cm::SpatialVector const&, physx::Cm::SpatialVector const&, physx::Cm::SpatialVector&, physx::Cm::SpatialVector&);  // vt[28]
-  virtual void getLinkVelocity(unsigned int);  // vt[29]
-  virtual void getLinkMotionVector(unsigned int);  // vt[30]
+  virtual physx::Cm::SpatialVectorV getLinkVelocity(unsigned int) const;  // vt[29] (原库 _ZNK, 32 字节 sret)
+  virtual physx::Cm::SpatialVectorV getLinkMotionVector(unsigned int) const;  // vt[30] (原库 _ZNK, 32 字节 sret)
   virtual undefined4 getLinkMaxPenBias(unsigned int);  // vt[31]
   virtual void pxcFsApplyImpulse(unsigned int, physx::shdfnd::aos::Vec3V, physx::shdfnd::aos::Vec3V, physx::Cm::SpatialVectorF*, physx::Cm::SpatialVectorF*);  // vt[32]
   virtual void pxcFsApplyImpulses(unsigned int, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, unsigned int, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::Cm::SpatialVectorF*, physx::Cm::SpatialVectorF*);  // vt[33]
@@ -60,7 +60,7 @@ public:
   virtual int getDeltaQ(unsigned int);  // vt[42]
   virtual void storeStaticConstraint(physx::PxSolverConstraintDesc const&);  // vt[43]
   virtual undefined4 willStoreStaticConstraint();  // vt[44]
-  virtual void getMotionVelocity(unsigned int);  // vt[45]
+  virtual physx::Cm::SpatialVectorV getMotionVelocity(unsigned int) const;  // vt[45] (原库 _ZNK, 32 字节 sret)
   virtual undefined4 getMotionAcceleration(unsigned int);  // vt[46]
   virtual void fillIndexedManager(unsigned int, unsigned int&, unsigned char&);  // vt[47]
   virtual void pxcFsApplyImpulses(physx::Cm::SpatialVectorF*);  // vt[48]

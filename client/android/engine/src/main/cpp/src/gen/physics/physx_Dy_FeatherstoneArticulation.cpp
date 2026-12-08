@@ -453,12 +453,46 @@ void physx::Dy::FeatherstoneArticulation::getImpulseSelfResponse(unsigned int, u
 {
 }
 
-void physx::Dy::FeatherstoneArticulation::getLinkVelocity(unsigned int)
+// ---- getLinkVelocity @ 0x1209a80 ----
+// 原库 r0 为 32 字节返回缓冲 (Cm::SpatialVectorV sret), r1=this, r2=index.
+// 数据基址取 this 的 +0xe4 槽 (per-link 数组指针), 每元素 0x20 字节; 线性段取元素 +0x10..0x18, 角向段取元素 +0x00..0x08,
+// 两段末位 w 写 0.
+physx::Cm::SpatialVectorV physx::Dy::FeatherstoneArticulation::getLinkVelocity(unsigned int index) const
 {
+  const unsigned char* const base = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(*thAt<0xe4, unsigned int>(this)));
+  const unsigned int* const entry = reinterpret_cast<const unsigned int*>(base + index * 0x20u);
+  physx::Cm::SpatialVectorV velocity;
+  unsigned int* const out = reinterpret_cast<unsigned int*>(&velocity);
+  out[0] = entry[4];
+  out[1] = entry[5];
+  out[2] = entry[6];
+  out[3] = 0u;
+  out[4] = entry[0];
+  out[5] = entry[1];
+  out[6] = entry[2];
+  out[7] = 0u;
+  return velocity;
 }
 
-void physx::Dy::FeatherstoneArticulation::getLinkMotionVector(unsigned int)
+// ---- getLinkMotionVector @ 0x1209acc ----
+// 原库 r0 为 32 字节返回缓冲 (Cm::SpatialVectorV sret), r1=this, r2=index.
+// 数据基址取 this 的 +0x138 槽 (motion 向量数组指针), 每元素 0x20 字节; 线性段取元素 +0x10..0x18, 角向段取元素 +0x00..0x08,
+// 两段末位 w 写 0.
+physx::Cm::SpatialVectorV physx::Dy::FeatherstoneArticulation::getLinkMotionVector(unsigned int index) const
 {
+  const unsigned char* const base = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(*thAt<0x138, unsigned int>(this)));
+  const unsigned int* const entry = reinterpret_cast<const unsigned int*>(base + index * 0x20u);
+  physx::Cm::SpatialVectorV velocity;
+  unsigned int* const out = reinterpret_cast<unsigned int*>(&velocity);
+  out[0] = entry[4];
+  out[1] = entry[5];
+  out[2] = entry[6];
+  out[3] = 0u;
+  out[4] = entry[0];
+  out[5] = entry[1];
+  out[6] = entry[2];
+  out[7] = 0u;
+  return velocity;
 }
 
 undefined4 physx::Dy::FeatherstoneArticulation::getLinkMaxPenBias(unsigned int)
@@ -522,8 +556,25 @@ undefined4 physx::Dy::FeatherstoneArticulation::willStoreStaticConstraint()
   return (undefined4)1;
 }
 
-void physx::Dy::FeatherstoneArticulation::getMotionVelocity(unsigned int)
+// ---- getMotionVelocity @ 0x12097b8 ----
+// 原库 r0 为 32 字节返回缓冲 (Cm::SpatialVectorV sret), r1=this, r2=index.
+// 数据基址取 this 的 +0xe4 槽 (per-link 数组指针), 每元素 0x20 字节; 线性段取元素 +0x10..0x18, 角向段取元素 +0x00..0x08,
+// 两段末位 w 写 0.
+physx::Cm::SpatialVectorV physx::Dy::FeatherstoneArticulation::getMotionVelocity(unsigned int index) const
 {
+  const unsigned char* const base = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(*thAt<0xe4, unsigned int>(this)));
+  const unsigned int* const entry = reinterpret_cast<const unsigned int*>(base + index * 0x20u);
+  physx::Cm::SpatialVectorV velocity;
+  unsigned int* const out = reinterpret_cast<unsigned int*>(&velocity);
+  out[0] = entry[4];
+  out[1] = entry[5];
+  out[2] = entry[6];
+  out[3] = 0u;
+  out[4] = entry[0];
+  out[5] = entry[1];
+  out[6] = entry[2];
+  out[7] = 0u;
+  return velocity;
 }
 
 undefined4 physx::Dy::FeatherstoneArticulation::getMotionAcceleration(unsigned int)

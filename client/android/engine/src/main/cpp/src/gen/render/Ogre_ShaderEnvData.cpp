@@ -20,7 +20,8 @@ void Ogre::ShaderEnvData::clearFlags()
   return;
 }
 
-static_assert(sizeof(Ogre::Ogre_ShaderEnvData_layout32) == 1164, "sizeof mismatch for Ogre::ShaderEnvData");
+// 0x4ac: 原库构造 0x00e7ebaa 处 memset(this, 0, 0x4ac) 的长度即真实 sizeof.
+static_assert(sizeof(Ogre::Ogre_ShaderEnvData_layout32) == 1196, "sizeof mismatch for Ogre::ShaderEnvData");
 static_assert(offsetof(Ogre::Ogre_ShaderEnvData_layout32, f0001_u8) == 1, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_ShaderEnvData_layout32, f0002_u8) == 2, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_ShaderEnvData_layout32, f0003_u8) == 3, "offset mismatch");
@@ -67,3 +68,6 @@ static_assert(offsetof(Ogre::Ogre_ShaderEnvData_layout32, f0420_u32) == 1056, "o
 static_assert(offsetof(Ogre::Ogre_ShaderEnvData_layout32, f0480_u32) == 1152, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_ShaderEnvData_layout32, f0484_u32) == 1156, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_ShaderEnvData_layout32, f0488_u32) == 1160, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ShaderEnvData_layout32, _pad_048c) == 1164, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ShaderEnvData_layout32, _pad_049c) == 1180, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ShaderEnvData_layout32, _pad_04a8) == 1192, "offset mismatch");

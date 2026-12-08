@@ -59,8 +59,10 @@ public:
   Ogre::GfxRasterState* GetGfxRasterState();  // 0x00e80508 (this+0xa8)
   Ogre::GfxDepthState* GetGfxDepthState();  // 0x00e8050c (this+0xb4)
   Ogre::GfxStencilState* GetGfxStencilState();  // 0x00e80510 (this+0xb8)
-  void addTextureParam(Ogre::ShaderParamUsage, Ogre::Texture*, int);  // 0x00e7f580
-  void addValueParam(Ogre::ShaderParamUsage, void const*, Ogre::ShaderParamType, unsigned int);  // 0x00e7f3ac
+  // 两个登记口在原库都把 pool 调用返回的"池内参数索引"留在 r0(0x00e7f58c / 0x00e7f3bc),
+  // 调用方 ShaderContext::handleEnvParam 的返回值就是它, 故返回类型是 int 而不是 void.
+  int addTextureParam(Ogre::ShaderParamUsage, Ogre::Texture*, int);  // 0x00e7f580
+  int addValueParam(Ogre::ShaderParamUsage, void const*, Ogre::ShaderParamType, unsigned int);  // 0x00e7f3ac
   void applyShaderParam(int);  // 0x00e801d0
   void draw(Ogre::ShaderTechImpl*);  // 0x00e802ac
   Ogre::ContextMacro* getContextMacro();  // 0x00e803ec (this+0x80)

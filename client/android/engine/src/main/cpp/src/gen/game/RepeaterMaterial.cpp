@@ -149,9 +149,10 @@ undefined4 RepeaterMaterial::getTickRate(int arg1)
   return ((((int32_t)(arg1) >> (int32_t)(2)) + 1) * 2);
 }
 
-undefined4 RepeaterMaterial::isPowerStateLocked(World*, WCoord const&, int)
+undefined4 RepeaterMaterial::isPowerStateLocked(World* arg1, WCoord const& arg2, int arg3)
 {
-  return (undefined4)0;
+  int32_t iVar1 = getMaxSidePower(arg1, arg2, arg3);
+  return (undefined4)((uint32_t)((iVar1 >> 0x1f) - iVar1) >> 0x1f);
 }
 
 void RepeaterMaterial::updateOnNeighborChange(World*, WCoord const&, int)

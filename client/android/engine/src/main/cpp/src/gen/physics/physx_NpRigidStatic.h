@@ -33,7 +33,7 @@ public:
   virtual void NpActorTemplate_vt16(unsigned char);  // vt[16] own=physx::NpActorTemplate<physx::PxRigidStatic>::setOwnerClient(unsigned char)
   virtual undefined1 NpActorTemplate_vt17();  // vt[17] own=physx::NpActorTemplate<physx::PxRigidStatic>::getOwnerClient() const
   virtual void NpActorTemplate_vt18();  // vt[18] own=physx::NpActorTemplate<physx::PxRigidStatic>::getAggregate() const
-  virtual void getGlobalPose();  // vt[19]
+  virtual physx::PxTransform getGlobalPose() const;  // vt[19] (原库 _ZNK, 28 字节 sret)
   virtual void setGlobalPose(physx::PxTransform const&, bool);  // vt[20]
   virtual void NpRigidActorTemplate(physx::PxShape&);  // vt[21] own=physx::NpRigidActorTemplate<physx::PxRigidStatic>::attachShape(physx::PxShape&)
   virtual void NpRigidActorTemplate(physx::PxShape&, bool);  // vt[22] own=physx::NpRigidActorTemplate<physx::PxRigidStatic>::detachShape(physx::PxShape&, bool)

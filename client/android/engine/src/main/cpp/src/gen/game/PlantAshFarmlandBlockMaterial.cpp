@@ -70,7 +70,7 @@ uint PlantAshFarmlandBlockMaterial::getFaceMtl(BiomeDef const*, DirectionType p2
 
 undefined4 PlantAshFarmlandBlockMaterial::getBlockHeight(int)
 {
-  return (undefined4)0;
+  return (undefined4)0x3f700000U;
 }
 
 // ---- newObject @ 006c45f4 ----

@@ -6,6 +6,21 @@
 #include "gen/physics/physx_NpActor.h"
 #include "gen/physics/physx_NpShapeManager.h"
 #include "gen/physics/physx_Sc_RigidCore.h"
+#include "gen/physics/physx_ptr_slot.h"
+
+/* 全局 types.h 只有 PxTransform 前置声明; 本 TU 按原库 getGlobalPose/getLocalPose 的
+ * 7 字 sret 写点 (PxQuat 4 字 + PxVec3 3 字) 给出 28 字节同布局定义.
+ * 反解证据: 0x012eae94 与 0x011da358 均从源指针逐字搬 [0x00..0x18] 共 28 字节. */
+namespace physx
+{
+class PxTransform
+{
+public:
+  float mQ[4];  // +0x00 PxQuat
+  float mP[3];  // +0x10 PxVec3
+};
+}
+static_assert(sizeof(physx::PxTransform) == 28, "PxTransform sizeof");
 
 physx::NpRigidStatic::NpRigidStatic()
 {
@@ -109,8 +124,29 @@ void physx::NpRigidStatic::NpActorTemplate_vt18()
 {
 }
 
-void physx::NpRigidStatic::getGlobalPose()
+// ---- getGlobalPose @ 0x012eae94 ----
+// 原库 r0 为 28 字节返回缓冲 (PxTransform sret), r1=this.
+// 共享描述标志字 +0x34 的 bit6 置位取共享描述槽(+0x38)+0x60 的姿态, 否则取本对象 +0x50 的内联姿态;
+// 两条路径均逐字搬 7 字.
+physx::PxTransform physx::NpRigidStatic::getGlobalPose() const
 {
+  const unsigned char* source;
+  if ((*thAt<0x34, unsigned int>(this) & 0x40u) != 0u)
+  {
+    source = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(*thAt<0x38, unsigned int>(this))) + 0x60u;
+  }
+  else
+  {
+    source = reinterpret_cast<const unsigned char*>(this) + thOffset<0x50>();
+  }
+  physx::PxTransform pose;
+  unsigned int* const out = reinterpret_cast<unsigned int*>(&pose);
+  const unsigned int* const words = reinterpret_cast<const unsigned int*>(source);
+  for (unsigned int i = 0u; i < 7u; ++i)
+  {
+    out[i] = words[i];
+  }
+  return pose;
 }
 
 void physx::NpRigidStatic::setGlobalPose(physx::PxTransform const&, bool)
