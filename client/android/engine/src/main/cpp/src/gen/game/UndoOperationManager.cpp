@@ -52,7 +52,13 @@ uint UndoOperationManager::curInxIsVaild(bool arg1)
 
 int UndoOperationManager::getInstance()
 {
-  return (int)0;
+  // 具名 GOT 对象 UndoOperationManager::m_instance: 原库按 0x4c 字节 new 后构造.
+  if (m_instance == 0) {
+    UndoOperationManager *p = new UndoOperationManager();
+    m_instance = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(p));
+    return static_cast<int>(reinterpret_cast<uintptr_t>(p));
+  }
+  return static_cast<int>(m_instance);
 }
 
 void UndoOperationManager::getUndoRedoUseful(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, int, int)

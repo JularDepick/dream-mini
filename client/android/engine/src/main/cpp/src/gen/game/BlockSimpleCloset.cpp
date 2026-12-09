@@ -6,6 +6,7 @@
 #include <new>
 #include "gen/game/BaseSection.h"
 #include "gen/physics/CollisionDetect.h"
+#include "game/ClientPlayer.h"
 
 BlockSimpleCloset::BlockSimpleCloset()
 {
@@ -55,9 +56,11 @@ void BlockSimpleCloset::onBlockRemoved(World*, WCoord const&, int, int)
 {
 }
 
-undefined4 BlockSimpleCloset::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
+undefined4 BlockSimpleCloset::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer* p4, Ogre::Vector3 const&)
 {
-  return (undefined4)0;
+  // 0x006e2e40: [sp,#8]=ClientPlayer* (5th ABI slot incl. this); tail-call OpenClosetUI, then return 1.
+  p4->OpenClosetUI();
+  return (undefined4)1;
 }
 
 // ---- onNotify @ 006e2e34

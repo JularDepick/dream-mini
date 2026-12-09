@@ -8,7 +8,10 @@ PlayerStateTrigger::PlayerStateTrigger()
 
 undefined4 PlayerStateTrigger::makeInsid()
 {
-  return (undefined4)0;
+  // 具名 GOT 对象 PlayerStateTrigger::m_insidMaker: 先取后增, 返回旧值.
+  unsigned int old = m_insidMaker;
+  m_insidMaker = old + 1;
+  return static_cast<undefined4>(old);
 }
 
 undefined4 PlayerStateTrigger::regListen(_cg_tmpl_std_function_void_const const&)

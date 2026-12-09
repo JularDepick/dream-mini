@@ -87,7 +87,13 @@ int SetBlockChunkCache::SyncLoadChunk(int, int)
 
 int SetBlockChunkCache::getInstance()
 {
-  return (int)0;
+  // 具名 GOT 对象 SetBlockChunkCache::m_instance: 空则 new 28 字节对象后构造.
+  if (m_instance == 0) {
+    SetBlockChunkCache *p = new SetBlockChunkCache();
+    m_instance = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(p));
+    return static_cast<int>(reinterpret_cast<uintptr_t>(p));
+  }
+  return static_cast<int>(m_instance);
 }
 
 unsigned int SetBlockChunkCache::m_instance = 0;

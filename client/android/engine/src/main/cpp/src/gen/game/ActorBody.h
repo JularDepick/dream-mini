@@ -40,7 +40,7 @@ public:
   void checkSeqMustPlayAnim();  // 0x00cd8b80
   void clearAction();  // 0x00cdef30
   void clearEquipItems();  // 0x00cd5778
-  void clearEquipItems(_cg_ns_Ogre_Model*);  // 0x00cd56cc
+  void clearEquipItems(Ogre::Model*);  // 0x00cd56cc
   void clearEquipSlot(EQUIP_SLOT_TYPE);  // 0x00cd79fc
   void clearMove();  // 0x00cd6814
   int convertExtremisAnim(int);  // 0x00cd5d50

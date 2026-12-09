@@ -71,7 +71,13 @@ void StatisticsTools::gameEvent(char const*, char const*, char const*, char cons
 
 int StatisticsTools::getInstance()
 {
-  return (int)0;
+  // 具名 GOT 对象 StatisticsTools::s_pInstance: 空则 new 20 字节对象后构造.
+  if (s_pInstance == 0) {
+    StatisticsTools *p = new StatisticsTools();
+    s_pInstance = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(p));
+    return static_cast<int>(reinterpret_cast<uintptr_t>(p));
+  }
+  return static_cast<int>(s_pInstance);
 }
 
 void StatisticsTools::joinRoom(bool, int, int, char const*, char const*, char const*)

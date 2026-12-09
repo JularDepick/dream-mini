@@ -125,7 +125,8 @@ void PerfSampler::init(char const*, int)
 
 undefined4 PerfSampler::instance()
 {
-  return (undefined4)0;
+  // 具名 GOT 对象 PerfSampler::_Instance: 直接返回槽值.
+  return static_cast<undefined4>(_Instance);
 }
 
 // ---- isOn @ 00eae400

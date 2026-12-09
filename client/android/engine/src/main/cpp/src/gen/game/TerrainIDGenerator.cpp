@@ -31,9 +31,16 @@ unsigned char _lcl[0x454];
   return;
 }
 
-bool TerrainIDGenerator::isBiomeAllowed(BIOME_TYPE)
+bool TerrainIDGenerator::isBiomeAllowed(BIOME_TYPE p1)
 {
-  return (bool)0;
+  // 具名 GOT 对象 TerrainIDGenerator::m_BiomeBits: 0..31 用低半字, 其余用高半字.
+  int id = static_cast<int>(p1);
+  if (id < 0) {
+    id = 32 - id;
+  }
+  unsigned long long low = 1ull << static_cast<unsigned int>(id);
+  unsigned long long high = 1ull << static_cast<unsigned int>(p1);
+  return ((low & m_BiomeBits) | (high & (m_BiomeBits >> 32))) != 0;
 }
 
 unsigned long long TerrainIDGenerator::m_BiomeBits = 0;

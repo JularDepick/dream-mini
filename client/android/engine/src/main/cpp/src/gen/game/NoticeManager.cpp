@@ -32,7 +32,13 @@ undefined4 NoticeManager::getGameContent()
 
 int NoticeManager::getInstance()
 {
-  return (int)0;
+  // 具名 GOT 对象 NoticeManager::s_pInstance: 空则构造后写回, 非空直接返回.
+  if (s_pInstance == 0) {
+    NoticeManager *p = new NoticeManager();
+    s_pInstance = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(p));
+    return static_cast<int>(reinterpret_cast<uintptr_t>(p));
+  }
+  return static_cast<int>(s_pInstance);
 }
 
 // ---- getInterval @ 00b01b44

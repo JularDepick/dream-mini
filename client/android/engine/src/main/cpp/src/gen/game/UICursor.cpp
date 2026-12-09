@@ -281,7 +281,8 @@ undefined1 UICursor::IsInDragState()
 // ---- IsShown @ 00f7c9ac
 undefined1 UICursor::IsShown()
 {
-  return (undefined1)0;
+  // 具名 GOT 对象 UICursor::m_bShow: 原库按字节读取.
+  return static_cast<undefined1>(m_bShow);
 }
 
 // ---- addCursor @ 00f7c658

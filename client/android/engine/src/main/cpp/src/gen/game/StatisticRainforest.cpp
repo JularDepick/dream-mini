@@ -12,7 +12,13 @@ StatisticRainforest::StatisticRainforest()
 
 int StatisticRainforest::getInstance()
 {
-  return (int)0;
+  // 具名 GOT 对象 StatisticRainforest::instance: 原库按 0x92<<1 字节 new 后调用构造函数.
+  if (instance == 0) {
+    StatisticRainforest *p = new StatisticRainforest();
+    instance = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(p));
+    return static_cast<int>(reinterpret_cast<uintptr_t>(p));
+  }
+  return static_cast<int>(instance);
 }
 
 undefined4 StatisticRainforest::getIsOwnMap()
