@@ -68,9 +68,19 @@ undefined4 BaseSettingManager::getLevelModelAttr(LEVEL_MODE_ATTR_TYPE a1)
   return *(uint32_t *)((uintptr_t)this + ((uintptr_t)a1 + 0xc6) * 4);
 }
 
-undefined4 BaseSettingManager::getMapIntro(int)
+undefined4 BaseSettingManager::getMapIntro(int idx)
 {
-  return (undefined4)0;
+
+  // 原库: 池 0x79f0dc 整字 0x434; vector [this+0x434, this+0x438) 的第 idx 项, -1 为末项.
+  uintptr_t const b = (uintptr_t)*thAt<0x434, uint32_t>(this);
+  uintptr_t const e = (uintptr_t)*thAt<0x438, uint32_t>(this);
+  if (b == e) return (undefined4)0;
+  int32_t n = (int32_t)((e - b) >> 2);
+  int32_t k = idx;
+  if (k < 0) { if (k != -1) return (undefined4)0; k = n - 1; }
+  else if (k >= n) return (undefined4)0;
+  return *reinterpret_cast<undefined4 *>(b + (uint32_t)k * 4u);
+
 }
 
 // ---- getMaxLevel @ 0079f9b4 ----

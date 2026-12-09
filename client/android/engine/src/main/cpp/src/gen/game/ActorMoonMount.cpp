@@ -48,7 +48,11 @@ int ActorMoonMount::getObjType()
 
 undefined4 ActorMoonMount::getFallHurtRate()
 {
-  return (undefined4)0;
+
+  // 原库: 池 0xd0f758 整字 0x3e4ccccd (0.2f 位型); skill 0x24 非零返回位型.
+  if (ActorHorse::getHorseSkill(0x24, 0) != 0) return 0x3E4CCCCDu;
+  return ActorHorse::getFallHurtRate();
+
 }
 
 undefined4 ActorMoonMount::init(int n1)

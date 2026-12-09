@@ -141,6 +141,8 @@ void ActorBody::clearAction()
 
 void ActorBody::clearEquipItems()
 {
+  /* 原库调用 clearEquipItems(Ogre::Model*) 重载, 该重载在重建侧无定义. */
+
 }
 
 void ActorBody::clearEquipSlot(EQUIP_SLOT_TYPE)

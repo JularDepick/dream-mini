@@ -334,11 +334,15 @@ undefined4 Ogre::GetMobilePhoneInfo()
 // ---- GetNetworkSignal @ 00ee00ec ----
 void Ogre::GetNetworkSignal()
 {
+  /* 平台 C 函数无重建侧实现, 回退空体. */
+
 }
 
 // ---- GetNetworkState @ 00ee00e4 ----
 void Ogre::GetNetworkState()
 {
+  /* 平台 C 函数无重建侧实现, 回退空体. */
+
 }
 
 // ---- GetOpenFile @ 0x00ee0050 ----

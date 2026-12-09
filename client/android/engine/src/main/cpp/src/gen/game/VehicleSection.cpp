@@ -33,10 +33,13 @@ undefined4 VehicleSection::getBiomeGen(WCoord const& arg1)
   return (*(unsigned int *)((char *)thAt<0xb0>(this)));
 }
 
-uint16_t *VehicleSection::getBlock(int, int, int)
+uint16_t* VehicleSection::getBlock(int p1, int p2, int p3)
 {
-
-  return nullptr;
+  /* 原库: obj=[this+0xa8]; 栈补 3 int; vt[0x34] blx. */
+  uintptr_t const obj = (uintptr_t)*thAt<0xa8, uint32_t>(this);
+  uintptr_t const vt = *(uintptr_t*)obj;
+  uint32_t stk[3]; stk[0]=(uint32_t)p1; stk[1]=(uint32_t)p2; stk[2]=(uint32_t)p3;
+  return ((uint16_t* (*)(uintptr_t, uint32_t*))(*(uintptr_t*)(vt + thVSlot<0x34>())))(obj, stk);
 }
 
 

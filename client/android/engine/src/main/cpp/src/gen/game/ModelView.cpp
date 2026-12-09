@@ -292,8 +292,14 @@ void ModelView::moveSide(float)
 {
 }
 
-void ModelView::moveUp(float)
+void ModelView::moveUp(float a1)
 {
+
+  // 原库: 池 0xf2ba64 整字 0x41200000 (10.0f); Camera::moveCamera(this+0x16c, a1*10.0f, 0, 0).
+  float const scaled = a1 * 10.0f;
+  uintptr_t const cam = (uintptr_t)*thAt<0x16c, uint32_t>(this);
+  if (cam != 0) this->moveCamera(scaled, 0.0f, 0.0f);
+
 }
 
 void ModelView::playActorAnim(int, int)

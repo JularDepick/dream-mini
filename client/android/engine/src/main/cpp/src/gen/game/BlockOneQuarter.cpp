@@ -63,8 +63,11 @@ void BlockOneQuarter::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYP
 {
 }
 
-int BlockOneQuarter::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockOneQuarter::getBlockGeomID(int* a1, int* a2, BaseSection* a3, WCoord const& a4)
 {
+  /* 原库: 尾转 getBlockGeomIDWithContainer, 栈补 0; r0-r3 原样. */
+  getBlockGeomIDWithContainer(a1, a2, a3, a4, (WorldContainer*)0);
+  return 0;
 }
 
 void BlockOneQuarter::getBlockGeomIDWithContainer(int*, int*, BaseSection*, WCoord const&, WorldContainer*)

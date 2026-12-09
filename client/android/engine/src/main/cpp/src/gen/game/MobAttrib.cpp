@@ -36,6 +36,17 @@ undefined4 MobAttrib::damageEquipItem(EQUIP_SLOT_TYPE, int)
 
 void MobAttrib::dropEquipItems()
 {
+
+  // 原库: 池 0xcc255c 整字 0x2e22 (11810); 6 槽, 不等于该 id 的 dropOneEquipItem.
+  uintptr_t const owner = (uintptr_t)*thAt<0xac, uint32_t>(this);
+  if (owner == 0) return;
+  uintptr_t const vt = *(uintptr_t *)owner;
+  for (int i = 0; i < 6; ++i)
+  {
+    uint32_t const id = reinterpret_cast<uint32_t (*)(uintptr_t, int)>(*(uintptr_t *)(vt + thVSlot<0x38>()))(owner, i);
+    if (id != 0x2E22u) this->dropOneEquipItem((EQUIP_SLOT_TYPE)i);
+  }
+
 }
 
 undefined4 MobAttrib::getEquipGrid(EQUIP_SLOT_TYPE)

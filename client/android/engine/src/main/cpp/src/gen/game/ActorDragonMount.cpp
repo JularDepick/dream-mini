@@ -41,7 +41,14 @@ int ActorDragonMount::getObjType()
 
 undefined4 ActorDragonMount::getFallHurtRate()
 {
-  return (undefined4)0;
+
+  // 原库: 池 0xced488 整字 0x3e4ccccd; skill 0x1e 或 0x1f 非零返回位型.
+  if (ActorHorse::getHorseSkill(0x1e, 0) != 0 || ActorHorse::getHorseSkill(0x1f, 0) != 0)
+  {
+    return 0x3E4CCCCDu;
+  }
+  return ActorHorse::getFallHurtRate();
+
 }
 
 undefined4 ActorDragonMount::init(int n1)

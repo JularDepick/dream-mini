@@ -136,9 +136,15 @@ void BlockEmitter::emitOneItem(World*, WCoord const&, Ogre::Vector3 const&, Back
 {
 }
 
-bool BlockEmitter::isThrower(World*, WCoord const&)
+bool BlockEmitter::isThrower(World* w, WCoord const& pos)
 {
-  return (bool)0;
+
+  // 原库: 池 0xda7870 整字 0xfffffd30 (-720); vt 0x3c 调用结果 + -720 == 0.
+  uintptr_t const wp = reinterpret_cast<uintptr_t>(w);
+  uintptr_t const vt = *(uintptr_t *)wp;
+  uint32_t const r = reinterpret_cast<uint32_t (*)(uintptr_t, WCoord const &, WCoord const &, uintptr_t, uint32_t)>(*(uintptr_t *)(vt + thVSlot<0x3c>()))(wp, pos, pos, *(uintptr_t *)(vt + thVSlot<0x3c>()), 0);
+  return (uint32_t)(r + 0xFFFFFD30u) == 0;
+
 }
 
 // ---- newObject @ 006c3320

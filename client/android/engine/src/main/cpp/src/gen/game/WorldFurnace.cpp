@@ -51,7 +51,15 @@ undefined4 WorldFurnace::onInsertItem(BackPackGrid const&, int, int)
 
 undefined4 WorldFurnace::onExtractItem(int)
 {
-  return (undefined4)0;
+
+  // 原库: 池 0x71de7c 整字 0xffffd4d6 (-10802); this+0xc8 为空返回 idx+0xc8, 否则按 id 判定.
+  uintptr_t const grid = (uintptr_t)*thAt<0xc8, uint32_t>(this);
+  uint32_t const base = (uint32_t)((uintptr_t)this + 0xc8u);
+  if (grid == 0) return base;
+  uint32_t const id = (uint32_t)(reinterpret_cast<uintptr_t>(this) + 0x8cu);
+  uint32_t const r = (uint32_t)(id + 0xFFFFD4D6u);
+  return (uint32_t)(grid + 0x8cu) & (uint32_t)(0u - (uint32_t)(r == 0));
+
 }
 
 // ---- getObjType @ 0071c868

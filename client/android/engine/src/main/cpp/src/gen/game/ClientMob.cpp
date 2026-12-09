@@ -999,9 +999,12 @@ undefined4 ClientMob::getDisplayName()
   return (undefined4)0;
 }
 
-undefined4 ClientMob::getEquipItem(int)
+undefined4 ClientMob::getEquipItem(int p1)
 {
-  return (undefined4)0;
+  /* 原库: r0=[this+0xb0]; vt=[r0]; ldr vt[0x38]; blx. */
+  uintptr_t const obj = (uintptr_t)*thAt<0xb0, uint32_t>(this);
+  uintptr_t const vt = *(uintptr_t*)obj;
+  return ((undefined4 (*)(uintptr_t, int))(*(uintptr_t*)(vt + thVSlot<0x38>())))(obj, p1);
 }
 
 undefined4 ClientMob::getInteractData(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_IntertactData*)

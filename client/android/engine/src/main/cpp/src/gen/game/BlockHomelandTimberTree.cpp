@@ -85,7 +85,12 @@ undefined4 BlockHomelandTimberTree::getDrawType()
 
 undefined4 BlockHomelandTimberTree::getGeomMtl(BaseSection*, WCoord const&)
 {
-  return (undefined4)0;
+
+  // 原库: 池 0xdc02b0 整字 0xfffffa40 (-1472); (uint)([this+8]-1472)<0x24 -> 跳表, 否则 [this+0xa8].
+  uint32_t const d = (uint32_t)((int32_t)*thAt<0x8, uint32_t>(this) + (int32_t)0xFFFFFA40u);
+  if (d < 0x24u) return (undefined4)0;
+  return *thAt<0xa8, uint32_t>(this);
+
 }
 
 undefined4 BlockHomelandTimberTree::newObject()

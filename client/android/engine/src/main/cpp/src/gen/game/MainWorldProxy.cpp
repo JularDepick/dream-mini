@@ -193,8 +193,19 @@ void MainWorldProxy::spawnMob(WCoord const&, int, bool, bool)
 {
 }
 
-void MainWorldProxy::setChunkDungeonPos(WCoord const&, WCoord const&)
+void MainWorldProxy::setChunkDungeonPos(WCoord const& a, WCoord const& b)
 {
+
+  // 原库: 池 0x9c14a8 整字 0x584; vt 0x28 取 chunk, 写 chunk+0x584 三连.
+  uintptr_t const world = (uintptr_t)*thAt<0x4, uint32_t>(this);
+  uintptr_t const vt = *(uintptr_t *)world;
+  uintptr_t const chunk = reinterpret_cast<uintptr_t (*)(uintptr_t)>(*(uintptr_t *)(vt + thVSlot<0x28>()))(world);
+  if (chunk == 0) return;
+  uint32_t const *src = reinterpret_cast<uint32_t const *>(&b);
+  *thAtU<0x584, uint32_t>(chunk) = src[0];
+  *thAtU<0x588, uint32_t>(chunk) = src[1];
+  *thAtU<0x58c, uint32_t>(chunk) = src[2];
+
 }
 
 undefined4 MainWorldProxy::getChunkActualHeight()

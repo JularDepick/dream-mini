@@ -127,10 +127,11 @@ undefined4 BlockSensorValue::outputStrongEnergy(World*, WCoord const&, WCoord co
 {
   return (undefined4)0;
 }
-
-undefined4 BlockSensorValue::outputWeakEnergy(World*, WCoord const&, DirectionType)
+undefined4 BlockSensorValue::outputWeakEnergy(World* world, WCoord const& pos, DirectionType dir)
 {
-  return (undefined4)0;
+  // 原库虚槽 World vt[16] +0x40 -> int getBlockData(WCoord const&); 多余实参为 arginfo 缺失假象, 按头签名二实参写.
+  int32_t const data = ((int32_t (*)(void *, void const *))(*(uintptr_t *)(*(uintptr_t *)world + thVSlot<0x40>())))((void *)world, &pos);
+  return (undefined4)((data & 8) != 0 ? 0xf : 0);
 }
 
 undefined4 BlockSensorValue::convertDataByRotate(int, int)

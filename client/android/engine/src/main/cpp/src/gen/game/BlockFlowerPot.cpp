@@ -15,8 +15,16 @@ BlockFlowerPot::~BlockFlowerPot()
   /* 原库体只有 vptr 改写与基类析构转调, 宿主编译器在析构入口自行布置 vptr 并串接基类析构, 故空体即等价. */
 }
 
-void BlockFlowerPot::init(int)
+void BlockFlowerPot::init(int n)
 {
+
+  // 原库: 两槽 0xfffffc4e(-946), 0xfffffc60(-928); b = (uint)(v-946)<2 || v-928==0.
+  ModelBlockMaterial::init(n);
+  uint32_t const v = *thAt<0x8, uint32_t>(this);
+  uint32_t const d1 = (uint32_t)((int32_t)v + (int32_t)0xFFFFFC4Eu);
+  uint32_t const d2 = (uint32_t)((int32_t)v + (int32_t)0xFFFFFC60u);
+  *thAt<0xa8, uint8_t>(this) = (uint8_t)((d1 < 2u) || (d2 == 0u));
+
 }
 
 // ---- getClassName @ 0x00dac584

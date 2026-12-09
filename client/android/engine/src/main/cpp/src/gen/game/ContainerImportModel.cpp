@@ -124,8 +124,17 @@ void ContainerImportModel::updateTick()
   return;
 }
 
-void ContainerImportModel::updateDisplay(float)
+void ContainerImportModel::updateDisplay(float a1)
 {
+
+  // 原库: 池 0xdd9678 整字 0x447a0000; 同族 vt 0x2c 派发.
+  uintptr_t const obj = (uintptr_t)*thAt<0x50, uint32_t>(this);
+  if (obj == 0) return;
+  float const f = a1 * 1000.0f;
+  uint32_t const scaled = (uint32_t)f;
+  uintptr_t const vt = *(uintptr_t *)obj;
+  reinterpret_cast<void (*)(uintptr_t, uint32_t)>(*(uintptr_t *)(vt + thVSlot<0x2c>()))(obj, scaled);
+
 }
 
 // ---- getAttrib @ 00dd9648

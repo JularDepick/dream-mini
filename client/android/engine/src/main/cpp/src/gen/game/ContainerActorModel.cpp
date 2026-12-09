@@ -123,8 +123,16 @@ void ContainerActorModel::updateTick()
 {
 }
 
-void ContainerActorModel::updateDisplay(float)
+void ContainerActorModel::updateDisplay(float a1)
 {
+
+  // 原库: 池 0xdcb5a4 整字 0x447a0000 (1000.0f); vt 0x2c(fmul(a1,1000.0f) -> uint).
+  uintptr_t const obj = (uintptr_t)*thAt<0x50, uint32_t>(this);
+  if (obj == 0) return;
+  uint32_t const scaled = (uint32_t)(a1 * 1000.0f);
+  uintptr_t const vt = *(uintptr_t *)obj;
+  reinterpret_cast<void (*)(uintptr_t, uint32_t)>(*(uintptr_t *)(vt + thVSlot<0x2c>()))(obj, scaled);
+
 }
 
 // ---- getAttrib @ 00dcb56c

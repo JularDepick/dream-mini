@@ -15,9 +15,17 @@ ContainerBuildBluePrint::~ContainerBuildBluePrint()
 {
 }
 
-undefined4 ContainerBuildBluePrint::index2Grid(int)
+undefined4 ContainerBuildBluePrint::index2Grid(int idx)
 {
+
+  // 原库: 池 0xdd03b8 整字 0xffff9688 (-26992); (idx-26992)<300 -> this+(idx-26992)*60+0x50.
+  uint32_t const off = (uint32_t)((int32_t)idx + (int32_t)0xffff9688u);
+  if (off < 300u)
+  {
+    return (undefined4)((uintptr_t)this + off * 0x3cu + 0x50u);
+  }
   return (undefined4)0;
+
 }
 
 void ContainerBuildBluePrint::afterChangeGrid(int)

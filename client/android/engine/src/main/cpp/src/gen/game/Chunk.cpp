@@ -278,9 +278,20 @@ int Chunk::getPrecipitationHeight(int, int)
   return (int)0;
 }
 
-int * Chunk::getSearchBlocks(int)
+int * Chunk::getSearchBlocks(int target)
 {
+
+  // 原库: 池 0x9cc250 整字 0x5ac; 指针数组 [this+0x5ac, this+0x5b0) 线性查找 target.
+  uintptr_t b = (uintptr_t)*thAt<0x5ac, uint32_t>(this);
+  uintptr_t const e = (uintptr_t)*thAt<0x5b0, uint32_t>(this);
+  int32_t const n = (int32_t)((e - b) >> 2);
+  for (int32_t i = 0; i < n; ++i)
+  {
+    int *p = *reinterpret_cast<int **>(b + (uint32_t)i * 4u);
+    if (*p == target) return p;
+  }
   return 0;
+
 }
 
 int Chunk::getTopFilledSegment()

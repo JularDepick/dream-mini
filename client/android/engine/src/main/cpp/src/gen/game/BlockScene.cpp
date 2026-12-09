@@ -151,8 +151,16 @@ void BlockScene::setFogColor(Ogre::ColourValue const& arg1)
   return;
 }
 
-void BlockScene::setFogRange(float, float)
+void BlockScene::setFogRange(float a1, float a2)
 {
+
+  // 原库: 两处池 0xde55c0 整字 0x42c80000 (100.0f); *thAt<0xf8>=a1*100, *thAt<0xfc>=a2*100.
+  uintptr_t const scene = (uintptr_t)*thAt<0x58, uint32_t>(this);
+  float f1 = a1 * 100.0f;
+  float f2 = a2 * 100.0f;
+  *thAtU<0xf8, uint32_t>(scene) = *reinterpret_cast<uint32_t *>(&f1);
+  *thAtU<0xfc, uint32_t>(scene) = *reinterpret_cast<uint32_t *>(&f2);
+
 }
 
 // ---- setSkyLightColor @ 00de573c

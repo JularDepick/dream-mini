@@ -63,9 +63,12 @@ undefined4 BTNodeRandom::RemoveChild(BTNodeBase*)
   return (undefined4)0;
 }
 
-uint BTNodeRandom::RunActiveChild(BTNodeRunData const&)
+uint BTNodeRandom::RunActiveChild(BTNodeRunData const& p1)
 {
-  return (uint)0;
+  /* 原库: r0=[this+0x40]; vt=[r0]; ldr vt[8]; blx. */
+  uintptr_t const obj = (uintptr_t)*thAt<0x40, uint32_t>(this);
+  uintptr_t const vt = *(uintptr_t*)obj;
+  return ((uint (*)(uintptr_t, BTNodeRunData const&))(*(uintptr_t*)(vt + thVSlot<0x20>())))(obj, p1);
 }
 
 void BTNodeRandom::AddWeight(unsigned int, int)

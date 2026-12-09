@@ -19,7 +19,11 @@ VehicleWorld::~VehicleWorld()
 
 bool VehicleWorld::isRemoteMode()
 {
-  return false;
+  /* 原库: obj=[this+0x610]; vt[8] blx, r0 位型原样返回. */
+  uintptr_t const obj = (uintptr_t)*thAt<0x610, uint32_t>(this);
+  uintptr_t const vt = *(uintptr_t*)obj;
+  /* 原库未做 0/1 归一: 直接以 raw uint32 返回槽透传 r0, 覆盖 bool 形参位型. */
+  return ((bool (*)(uintptr_t))(*(uintptr_t*)(vt + thVSlot<0x8>())))(obj);
 }
 
 // ---- isVehicleWorld @ 00d8e8d8
@@ -30,7 +34,10 @@ undefined4 VehicleWorld::isVehicleWorld()
 
 uint32_t VehicleWorld::onServer()
 {
-  return (uint32_t)0;
+  /* 原库: obj=[this+0x610]; vt[0x10] blx. */
+  uintptr_t const obj = (uintptr_t)*thAt<0x610, uint32_t>(this);
+  uintptr_t const vt = *(uintptr_t*)obj;
+  return ((uint32_t (*)(uintptr_t))(*(uintptr_t*)(vt + thVSlot<0x10>())))(obj);
 }
 
 // ---- resetPortalPoint @ 0x00d8e8ec
@@ -53,7 +60,10 @@ undefined4 VehicleWorld::getBlockTickMgr()
 
 undefined4 VehicleWorld::getEffectMgr()
 {
-  return (undefined4)0;
+  /* 原库: obj=[this+0x610]; vt[0x20] blx. */
+  uintptr_t const obj = (uintptr_t)*thAt<0x610, uint32_t>(this);
+  uintptr_t const vt = *(uintptr_t*)obj;
+  return ((undefined4 (*)(uintptr_t))(*(uintptr_t*)(vt + thVSlot<0x20>())))(obj);
 }
 
 undefined4 VehicleWorld::checkChunksExist(WCoord const&, WCoord const&)
@@ -61,9 +71,12 @@ undefined4 VehicleWorld::checkChunksExist(WCoord const&, WCoord const&)
   return (undefined4)0;
 }
 
-undefined4 VehicleWorld::getChunk(WCoord const&)
+undefined4 VehicleWorld::getChunk(WCoord const& p1)
 {
-  return (undefined4)0;
+  /* 原库: obj=[this+0x610]; vt[0x28] blx. */
+  uintptr_t const obj = (uintptr_t)*thAt<0x610, uint32_t>(this);
+  uintptr_t const vt = *(uintptr_t*)obj;
+  return ((undefined4 (*)(uintptr_t, WCoord const&))(*(uintptr_t*)(vt + thVSlot<0x28>())))(obj, p1);
 }
 
 // ---- getSection @ 00d8eaa4
@@ -81,9 +94,12 @@ int VehicleWorld::getBlock(WCoord const&)
   return (int)0;
 }
 
-undefined1 * VehicleWorld::getBlockLight(WCoord const&)
+undefined1* VehicleWorld::getBlockLight(WCoord const& p1)
 {
-  return 0;
+  /* 原库: obj=[this+0x610]; vt[0x38] blx. */
+  uintptr_t const obj = (uintptr_t)*thAt<0x610, uint32_t>(this);
+  uintptr_t const vt = *(uintptr_t*)obj;
+  return ((undefined1* (*)(uintptr_t, WCoord const&))(*(uintptr_t*)(vt + thVSlot<0x38>())))(obj, p1);
 }
 
 ushort VehicleWorld::getBlockID(WCoord const& a1)
@@ -163,7 +179,10 @@ void VehicleWorld::markBlockForUpdate(WCoord const& a1, bool a2)
 
 undefined4 VehicleWorld::isGodMode()
 {
-  return (undefined4)0;
+  /* 原库: obj=[this+0x610]; vt[0x6c] blx. */
+  uintptr_t const obj = (uintptr_t)*thAt<0x610, uint32_t>(this);
+  uintptr_t const vt = *(uintptr_t*)obj;
+  return ((undefined4 (*)(uintptr_t))(*(uintptr_t*)(vt + thVSlot<0x6c>())))(obj);
 }
 
 undefined4 VehicleWorld::isGameMakerMode()
@@ -240,12 +259,18 @@ undefined4 VehicleWorld::getContainerMgr()
 
 undefined4 VehicleWorld::getActorMgr()
 {
-  return (undefined4)0;
+  /* 原库: obj=[this+0x610]; vt[0xa8] blx. */
+  uintptr_t const obj = (uintptr_t)*thAt<0x610, uint32_t>(this);
+  uintptr_t const vt = *(uintptr_t*)obj;
+  return ((undefined4 (*)(uintptr_t))(*(uintptr_t*)(vt + thVSlot<0xa8>())))(obj);
 }
 
 uint32_t VehicleWorld::getCurMapID()
 {
-  return (uint32_t)0;
+  /* 原库: obj=[this+0x610]; obj2=[obj]; vt[0xac] blx. */
+  uintptr_t const obj = (uintptr_t)*thAt<0x610, uint32_t>(this);
+  uintptr_t const vt = *(uintptr_t*)obj;
+  return ((uint32_t (*)(uintptr_t))(*(uintptr_t*)(vt + thVSlot<0xac>())))(obj);
 }
 
 undefined4 VehicleWorld::getWorldProxy()
