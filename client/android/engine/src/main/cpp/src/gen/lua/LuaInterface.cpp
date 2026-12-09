@@ -14,6 +14,7 @@
 // 闭包目标属于其它批次的静态闭包), 析构函数, aes_encryption / aes_decryption,
 // hash_sha512, setRoleInfoForEducationMap (反编译产物含 register0x00000054 与越界栈引用).
 #include "gen/lua/LuaInterface.h"
+#include "ogre/core/OgreSingleton.h"
 
 extern "C" {
 #include "lua.h"
@@ -173,6 +174,10 @@ LuaInterface::LuaInterface(Ogre::ScriptVM *vm, ClientManager *manager)
   // 注册 40 余个闭包 (lua_getfield "g_funcs" 起, 逐个 pushstring + pushcclosure +
   // settable). 闭包目标属于本仓其它批次的静态闭包, 注册序列见反编译 0xa39f28..
   // 0xa3a8cc; 这里只保留可确定的状态初始化, 注册序列不重建 (缺目标符号).
+  // 原库 0x00a39f50: 单例槽 = this. 调用点 (BlockAlienCloud 等) 读的是
+  // Ogre::Singleton<LuaInterface>::ms_Singleton, 重建侧类不继承该模板, 故在此显式登记.
+  g_luaInterfaceSingleton = (uint32_t)(uintptr_t)this;
+  Ogre::Singleton<LuaInterface>::ms_Singleton = this;
   f0004_u32 = 0;
   f0008_u32 = 0;
   f000c_u32 = (uint32_t)(uintptr_t)vm;
@@ -194,6 +199,9 @@ LuaInterface::~LuaInterface()
   // 则回收 rep 头前的 12 字节), 再把全局单例槽清 0. 重建侧 std::string 由 libc++
   // 自行析构, 故只需清槽.
   g_luaInterfaceSingleton = 0;
+  if (Ogre::Singleton<LuaInterface>::ms_Singleton == this) {
+    Ogre::Singleton<LuaInterface>::ms_Singleton = 0;
+  }
 }
 
 // ---- is_get_ok @ 00a3a8d0 ----

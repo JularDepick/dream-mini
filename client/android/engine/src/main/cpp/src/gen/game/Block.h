@@ -24,7 +24,11 @@ public:
   void setAll(int, int);  // 0x009c7a50
   void setAllData(int);  // 0x009c7a58
   void setData(int);  // 0x009c7a40
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x100];
+  // ---- fields: 2 字节整体, 低 12 位块 id + 高 4 位附加数据 ----
+  // 证据: setAllData/clear 用 strh 整对象一次 16 位写; setAll 拼 (p1 | p2<<12);
+  //       setData 只改高 4 位; hasSolidTopSurface 取低 12 位查定义后再取高 4 位.
+  unsigned short id : 12;
+  unsigned short data : 4;
 };
+static_assert(sizeof(Block) == 2, "Block sizeof");
 #endif

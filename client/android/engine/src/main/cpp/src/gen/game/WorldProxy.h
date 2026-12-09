@@ -38,7 +38,7 @@ public:
   virtual undefined4 getChunkActualHeight() = 0;  // vt[23] descendant own=__cxa_pure_virtual
   virtual undefined4 getWorld() = 0;  // vt[24] descendant own=__cxa_pure_virtual
   // ---- non-virtual member functions ----
-  void doesBlockHaveSolidTopSurface(WCoord const&);  // 0x009c1694
+  undefined4 doesBlockHaveSolidTopSurface(WCoord const&);  // 0x009c1694
   void getBlockMaterial(WCoord const&);  // 0x009c1670
   // ---- fields (offset / type / confidence), from struct-extract ----
 };

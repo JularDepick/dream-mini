@@ -20,7 +20,7 @@ public:
   int getSFActivityInfoListNum();  // 0x00fa4ac0
   undefined1 getSFActivityState();  // 0x00fa4aec
   void leaveWorld();  // 0x00fa5e78
-  void loadSpringFestivalActivityFBS(int, int);  // 0x00fa61bc
+  undefined4 loadSpringFestivalActivityFBS(int, int);  // 0x00fa61bc
   void reset();  // 0x00fa5a88
   undefined4 saveSpringFestivalActivityFBS();  // 0x00fa52fc
   void setActivityState(bool);  // 0x00fa4ae8

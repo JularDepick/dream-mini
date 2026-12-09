@@ -14,7 +14,7 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~ObjectEventManager();  // vt[0..1]
   // ---- non-virtual member functions ----
-  void Init();  // 0x00d900d0
+  undefined4 Init();  // 0x00d900d0
   void Release();  // 0x00d90134
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // certain

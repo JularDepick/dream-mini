@@ -18,8 +18,8 @@ public:
   virtual void tick();  // vt[2]
   // ---- non-virtual member functions ----
   void endAction();  // 0x00e44638
-  void getCurExtendPos();  // 0x00e44ac0
-  void getCurExtendSize();  // 0x00e449b8
+  undefined4 getCurExtendPos();  // 0x00e44ac0
+  undefined4 getCurExtendSize();  // 0x00e449b8
   undefined4 getExtendAxis();  // 0x00e44a00
   void initExtendSize(int);  // 0x00e44894
   void setCurExtendPos(float);  // 0x00e44a04

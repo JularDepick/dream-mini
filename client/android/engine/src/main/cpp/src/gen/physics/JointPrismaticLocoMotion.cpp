@@ -34,8 +34,9 @@ void JointPrismaticLocoMotion::endSlide(bool)
 {
 }
 
-void JointPrismaticLocoMotion::getCurSlidePos()
+undefined4 JointPrismaticLocoMotion::getCurSlidePos()
 {
+  return (undefined4)0;
 }
 
 // ---- getSlideAxis @ 0x00e44ce8

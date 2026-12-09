@@ -26,7 +26,7 @@ public:
   virtual undefined4 isDoubleSide();  // vt[79]
   virtual undefined4 isFarHide();  // vt[80]
   // ---- non-virtual member functions ----
-  void canPlacedOn(int);  // 0x006f2b60
+  undefined4 canPlacedOn(int);  // 0x006f2b60
   int canVineStay(World*, WCoord const&);  // 0x006f2c3c
   int * newObject();  // 0x006c463c
   // ---- fields (offset / type / confidence), from struct-extract ----

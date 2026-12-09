@@ -23,12 +23,14 @@ void JointArmPrismaticLocoMotion::endAction()
   return;
 }
 
-void JointArmPrismaticLocoMotion::getCurExtendPos()
+undefined4 JointArmPrismaticLocoMotion::getCurExtendPos()
 {
+  return (undefined4)0;
 }
 
-void JointArmPrismaticLocoMotion::getCurExtendSize()
+undefined4 JointArmPrismaticLocoMotion::getCurExtendSize()
 {
+  return (undefined4)0;
 }
 
 // ---- getExtendAxis @ 0x00e44a00

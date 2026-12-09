@@ -14,7 +14,9 @@ public:
   // ---- static data members ----
   static unsigned char s_EmptyBlockLightAboveGround;
   static unsigned char s_EmptyBlockLightUnderGround;
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x100];
+  // ---- fields: 1 字节光照值 ----
+  // 证据: MechaSection::addBlock 里对该形参只做 ldrb/strb 单字节读写, 且按值独占一个寄存器.
+  unsigned char light;
 };
+static_assert(sizeof(BlockLight) == 1, "BlockLight sizeof");
 #endif

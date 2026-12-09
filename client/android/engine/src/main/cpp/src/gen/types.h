@@ -307,6 +307,7 @@ class BlockFuelTank;
 class BlockFullyCustom;
 class BlockFunnel;
 class BlockFurniture;
+class BlockGeomTemplate;
 class BlockGiantBattleTotem;
 class BlockGiantStone;
 class BlockGiantTotem;
@@ -3588,7 +3589,7 @@ class _cg_ns_ActorHalfGiant_AIState { public: unsigned char _opaque[0x40]; };
 class _cg_ns_ActorHalfGiant_BeatGroundPhase { public: unsigned char _opaque[0x40]; };
 class _cg_ns_ActorHalfGiant_TransformState { public: unsigned char _opaque[0x40]; };
 class _cg_ns_ArchiveManager_ArchinfoOpType { public: unsigned char _opaque[0x40]; };
-class _cg_ns_BlockGeomTemplate { public: unsigned char _opaque[0x40]; };
+using _cg_ns_BlockGeomTemplate = BlockGeomTemplate;  // 真类别名 (r130contract: 原库 17BlockGeomTemplate)
 class _cg_ns_CSHA1_REPORT_TYPE { public: unsigned char _opaque[0x40]; };
 class _cg_ns_CTriggerAreaToolManager_SYNCAREAMODE { public: unsigned char _opaque[0x40]; };
 class _cg_ns_EcosysFunctor_MinableGen { public: unsigned char _opaque[0x40]; };
@@ -3598,14 +3599,14 @@ class _cg_ns_EcosysUnitArborTree_GenerateInfo { public: unsigned char _opaque[0x
 class _cg_ns_FlyLocomotion_BehaviorType { public: unsigned char _opaque[0x40]; };
 class _cg_ns_MiniCodeRule_MiniCodeRuleEnum { public: unsigned char _opaque[0x40]; };
 class _cg_ns_Ogre_DownloadManager_LoadRequest { public: unsigned char _opaque[0x40]; };
-class _cg_ns_Ogre_Entity { public: unsigned char _opaque[0x40]; };
+using _cg_ns_Ogre_Entity = Ogre::Entity;  // 真类别名 (r130contract: 原库 N4Ogre6EntityE)
 class _cg_ns_Ogre_Entity_BindObj { public: unsigned char _opaque[0x40]; };
 class _cg_ns_Ogre_FmodSoundSystem_SoundType { public: unsigned char _opaque[0x40]; };
 using _cg_ns_Ogre_MaterialTemplate = Ogre::MaterialTemplate;  // 真类别名 (types-class-fix)
-class _cg_ns_Ogre_Model { public: unsigned char _opaque[0x40]; };
+using _cg_ns_Ogre_Model = Ogre::Model;  // 真类别名 (r130contract: 原库 N4Ogre5ModelE)
 using _cg_ns_Ogre_ModelMotion = Ogre::ModelMotion;  // 真类别名 (types-class-fix)
 class _cg_ns_Ogre_Model_Avatar_Parts { public: unsigned char _opaque[0x40]; };
-class _cg_ns_Ogre_OGLTextureRenderTarget { public: unsigned char _opaque[0x40]; };
+using _cg_ns_Ogre_OGLTextureRenderTarget = Ogre::OGLTextureRenderTarget;  // 真类别名 (r130contract: 原库 N4Ogre22OGLTextureRenderTargetE)
 class _cg_ns_Ogre_OGLTextureRenderTarget_RenderTargetType { public: unsigned char _opaque[0x40]; };
 class _cg_ns_Ogre_RenderSystem_InitDesc { public: unsigned char _opaque[0x40]; };
 class _cg_ns_Ogre_ShaderContextPool { public: unsigned char _opaque[0x40]; };
@@ -3630,13 +3631,13 @@ class _cg_ns_cv_ogl_Buffer_Access { public: unsigned char _opaque[0x40]; };
 class _cg_ns_cv_ogl_Buffer_Target { public: unsigned char _opaque[0x40]; };
 class _cg_ns_cv_ogl_Texture2D { public: unsigned char _opaque[0x40]; };
 class _cg_ns_cv_ogl_Texture2D_Format { public: unsigned char _opaque[0x40]; };
-class _cg_ns_google_protobuf_Descriptor { public: unsigned char _opaque[0x40]; };
+using _cg_ns_google_protobuf_Descriptor = google::protobuf::Descriptor;  // 真类别名 (r130contract: 原库 N6google8protobuf10DescriptorE)
 class _cg_ns_google_protobuf_DescriptorPool { public: unsigned char _opaque[0x40]; };
 class _cg_ns_google_protobuf_DescriptorPool_ErrorCollector { public: unsigned char _opaque[0x40]; };
 class _cg_ns_google_protobuf_DescriptorPool_ErrorCollector_ErrorLocation { public: unsigned char _opaque[0x40]; };
 class _cg_ns_google_protobuf_Descriptor_ExtensionRange { public: unsigned char _opaque[0x40]; };
 class _cg_ns_google_protobuf_DynamicMessage_TypeInfo { public: unsigned char _opaque[0x40]; };
-class _cg_ns_google_protobuf_FieldDescriptor { public: unsigned char _opaque[0x40]; };
+using _cg_ns_google_protobuf_FieldDescriptor = google::protobuf::FieldDescriptor;  // 真类别名 (r130contract: 原库 N6google8protobuf15FieldDescriptorE)
 class _cg_ns_google_protobuf_FieldDescriptor_CppType { public: unsigned char _opaque[0x40]; };
 class _cg_ns_google_protobuf_FieldDescriptor_PrintLabelFlag { public: unsigned char _opaque[0x40]; };
 class _cg_ns_google_protobuf_FieldDescriptor_Type { public: unsigned char _opaque[0x40]; };

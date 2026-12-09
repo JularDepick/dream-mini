@@ -197,11 +197,12 @@ void MapEditManager::ExcuteCmdByClient(ClientPlayer*, MAP_EDIT_PARAM*, MAP_EDIT_
 }
 
 // ---- ExcuteCmdWithRBClicked @ 0x00792530 ----
-void MapEditManager::ExcuteCmdWithRBClicked()
+undefined4 MapEditManager::ExcuteCmdWithRBClicked()
 {
   if (*(uint32_t *)((uintptr_t)(*thAt<0xC, uint32_t>(this)) + 0x8) != 7) {
     ((MapEditManager *)(uintptr_t)((uintptr_t)this))->ExcuteCmd((bool)(1));
   }
+  return (undefined4)0;
 }
 
 void MapEditManager::ExcutePasteCmd(_cg_tmpl_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData)

@@ -6,8 +6,9 @@ WorldProxy::WorldProxy()
 {
 }
 
-void WorldProxy::doesBlockHaveSolidTopSurface(WCoord const&)
+undefined4 WorldProxy::doesBlockHaveSolidTopSurface(WCoord const&)
 {
+  return (undefined4)0;
 }
 
 void WorldProxy::getBlockMaterial(WCoord const&)

@@ -172,8 +172,9 @@ void SceneAreaManager::ReloadAreaRect(unsigned int, int, int, int, int, int, int
 {
 }
 
-void SceneAreaManager::ResizeSceneAreaRect(unsigned int, WCoord const&, WCoord const&)
+undefined4 SceneAreaManager::ResizeSceneAreaRect(unsigned int, WCoord const&, WCoord const&)
 {
+  return (undefined4)0;
 }
 
 // ---- SetAreaPositionOffest @ 0x00e1ef80 ----

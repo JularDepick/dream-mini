@@ -18,7 +18,7 @@ public:
   virtual void tick();  // vt[2]
   // ---- non-virtual member functions ----
   void endSlide(bool);  // 0x00e44e0c
-  void getCurSlidePos();  // 0x00e44fd8
+  undefined4 getCurSlidePos();  // 0x00e44fd8
   undefined4 getSlideAxis();  // 0x00e44ce8
   undefined4 getSlideLen();  // 0x00e44d6c
   void setSlideAxis(Ogre::JointAxis);  // 0x00e44cc0

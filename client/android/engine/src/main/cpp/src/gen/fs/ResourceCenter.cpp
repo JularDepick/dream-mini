@@ -6,6 +6,7 @@
 // 反编译丢实参的 32 处已回读反汇编寄存器, 证据写在对应函数注释里.
 // 本批 (20 个函数 + ctor): 0x00a41244..0x00a4353c 区段.
 #include "gen/fs/ResourceCenter.h"
+#include "ogre/core/OgreSingleton.h"
 
 #include <cstddef>
 #include <cstdio>
@@ -701,6 +702,9 @@ void rcRbForEachNode(RcRbTree32 &t, TFunc &fnVisit)
 // param_1[0xc]/[0xd] = param_1+10 (map@0x24 头结点), 0x00a49844 段两处 hashtable 桶初始化.
 ResourceCenter::ResourceCenter()
 {
+  // 原库 0x00a497f4: 单例槽 = this. 调用点 (CustomModelMgr::saveMapManifest 等) 读的是
+  // Ogre::Singleton<ResourceCenter>::ms_Singleton, 与下面登记的宿主全局是两个变量.
+  Ogre::Singleton<ResourceCenter>::ms_Singleton = this;
   mResFileNames.mSlot[0] = 0;
   mResFileNames.mSlot[1] = 0;
   mResFileNames.mSlot[2] = 0;
@@ -747,6 +751,9 @@ ResourceCenter::~ResourceCenter()
   mResFileNames.mSlot[1] = 0;
   mResFileNames.mSlot[2] = 0;
   g_ResourceCenter_singleton = 0;
+  if (Ogre::Singleton<ResourceCenter>::ms_Singleton == this) {
+    Ogre::Singleton<ResourceCenter>::ms_Singleton = 0;
+  }
 }
 
 // ---- getFolderNameByResType @ 00a41244

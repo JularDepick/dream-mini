@@ -35,7 +35,7 @@ public:
   undefined4 EditParamIsChanged();  // 0x0078d2d0
   void ExcuteCmd(bool);  // 0x00791c58
   void ExcuteCmdByClient(ClientPlayer*, MAP_EDIT_PARAM*, MAP_EDIT_POS*, bool);  // 0x007917d0
-  void ExcuteCmdWithRBClicked();  // 0x00792530
+  undefined4 ExcuteCmdWithRBClicked();  // 0x00792530
   void ExcutePasteCmd(_cg_tmpl_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData);  // 0x00790ce4
   WCoord GetBeginPos();  // 0x0078d1a4, sret 12B
   WCoord GetCenterPos();  // 0x0078d194, sret 12B

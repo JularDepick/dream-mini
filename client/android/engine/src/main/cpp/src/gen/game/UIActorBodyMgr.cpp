@@ -803,7 +803,7 @@ void UIActorBodyMgr::alterAvatarPartColorEx(int n1, float f2, float f3, float f4
 }
 
 // ---- alterAvatarPartEx @ 00a7b634
-void UIActorBodyMgr::alterAvatarPartEx(int n1, int n2, int n3, int n4)
+undefined4 UIActorBodyMgr::alterAvatarPartEx(int n1, int n2, int n3, int n4)
 {
   int iVar1;
 
@@ -816,7 +816,7 @@ void UIActorBodyMgr::alterAvatarPartEx(int n1, int n2, int n3, int n4)
       reinterpret_cast<ActorBody *>(iVar1)->addAvatarPartModel(n2, n4);
     }
   }
-  return;
+  return (undefined4)1;
 }
 
 // ---- alterSeatBodyTexStyleEx @ 00a7b5c8
@@ -1805,7 +1805,7 @@ undefined4 UIActorBodyMgr::getMonsterBodyByDef(MonsterDef const* p1, bool v2)
 }
 
 // ---- getMonsterBodyForOriDef @ 00a7c128
-void UIActorBodyMgr::getMonsterBodyForOriDef(int n1, bool b2)
+undefined4 UIActorBodyMgr::getMonsterBodyForOriDef(int n1, bool b2)
 {
   int iVar1;
   uint32_t uVar2;
@@ -1817,7 +1817,7 @@ void UIActorBodyMgr::getMonsterBodyForOriDef(int n1, bool b2)
   else {
     uVar2 = this->getMonsterBodyByDef((MonsterDef const *)(uintptr_t)(iVar1), b2);
   }
-  return;
+  return uVar2;
 }
 
 // ---- getPlantBody @ 00a7abe8

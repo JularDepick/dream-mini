@@ -41,7 +41,7 @@ public:
   void RandomAreaPos(unsigned int, int&, int&, int&);  // 0x00e1f0dc
   void ReleaseSceneAreas();  // 0x00e1f42c
   void ReloadAreaRect(unsigned int, int, int, int, int, int, int);  // 0x00e1f58c
-  void ResizeSceneAreaRect(unsigned int, WCoord const&, WCoord const&);  // 0x00e1ef44
+  undefined4 ResizeSceneAreaRect(unsigned int, WCoord const&, WCoord const&);  // 0x00e1ef44
   void SetAreaPositionOffest(unsigned int, int, int, int);  // 0x00e1ef80
   bool SyncLua();  // 0x00e1ed90
   void UnlockAllObj();  // 0x00e1e608

@@ -13,8 +13,9 @@ ObjectEventManager::~ObjectEventManager()
   Release();
 }
 
-void ObjectEventManager::Init()
+undefined4 ObjectEventManager::Init()
 {
+  return (undefined4)1;
 }
 
 void ObjectEventManager::Release()

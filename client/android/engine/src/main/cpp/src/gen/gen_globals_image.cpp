@@ -106,3 +106,7 @@ uint32_t iRam01bba12c = 0;
 // 0x01bba174: ReportTask 全局默认进度回调槽 (OnProgress 比较用, .bss 初值 0)
 uint32_t iRam01bba174 = 0;
 }
+
+// 0x020e2900: 全局单例指针槽. Frame::~Frame 按 vtable 槽 27 释放 this+0x124 / this+0x120 两个
+// HUIRes 槽, UIObject::AssignHUIRes 按槽 26 取同一单例; 槽在 .bss, 镜像读到的是加载期清零值.
+uint32_t iRam020e2900 = 0;

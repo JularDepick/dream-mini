@@ -31,17 +31,17 @@ public:
   void attachPhysVehicleArticulations(_cg_tmpl_std_vector_Ogre_VehicleCreateMesh_std_allocator_Ogre_VehicleCreateMesh_const const&, _cg_tmpl_std_vector_Ogre_VehicleCreateParam_std_allocator_Ogre_VehicleCreateParam&, _cg_tmpl_std_vector_Ogre_JointCreateParam_std_allocator_Ogre_JointCreateParam&, _cg_tmpl_std_vector_Ogre_DynamicCreateParam_std_allocator_Ogre_DynamicCreateParam&, _cg_tmpl_std_vector_VehicleRopeNode_std_allocator_VehicleRopeNode&, Ogre::RigidDynamicActor*, Ogre::VehicleArticulation*);  // 0x00d83b24
   void calculateCarPos();  // 0x00d7f6a8
   void forceGearChange(unsigned int);  // 0x00d7efb0
-  void getAccelAnalog();  // 0x00d7efd8
+  undefined4 getAccelAnalog();  // 0x00d7efd8
   int getActualSpeed();  // 0x00d7f0c0
-  void getBrakeAnalog();  // 0x00d7eff4
+  undefined4 getBrakeAnalog();  // 0x00d7eff4
   undefined4 getCurrentGear();  // 0x00d7efc4
   undefined4 getEngineRotationSpeed();  // 0x00d7f310
   undefined4 getGroupIdWithPhysIndex(int);  // 0x00d8118c
   undefined4 getIsInAir();  // 0x00d7f324
   undefined4 getPhysIndexWithGroupId(int);  // 0x00d81168
   uint getSpeed();  // 0x00d7f304
-  void getSteerLeftAnalog();  // 0x00d7f010
-  void getSteerRightAnalog();  // 0x00d7f02c
+  undefined4 getSteerLeftAnalog();  // 0x00d7f010
+  undefined4 getSteerRightAnalog();  // 0x00d7f02c
   void reset();  // 0x00d86208
   void resetRiddenBindPos();  // 0x00d7ecc4
   void rotate(float, float, float);  // 0x00d7eea0

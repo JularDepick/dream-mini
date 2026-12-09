@@ -20,7 +20,7 @@ public:
   void SaveAvatarIcon(int, int, int);  // 0x00a7b6b0
   void addAvtPartLoadRes(int);  // 0x00a78c5c
   void alterAvatarPartColorEx(int, float, float, float, int, int, int);  // 0x00a7b674
-  void alterAvatarPartEx(int, int, int, int);  // 0x00a7b634
+  undefined4 alterAvatarPartEx(int, int, int, int);  // 0x00a7b634
   void alterSeatBodyTexStyleEx(int, int, int, float, float, float, float, float, float, float, bool);  // 0x00a7b5c8
   void changeHSBToRGB(float, float, float);  // 0x00a78800
   undefined4 checkAvtPartResIsLoaded(int);  // 0x00a78d48
@@ -42,7 +42,7 @@ public:
   void getItemsBody(int, bool);  // 0x00a7c194
   undefined4 getMonsterBody(int, bool);  // 0x00a7c150
   undefined4 getMonsterBodyByDef(MonsterDef const*, bool);  // 0x00a7bed4
-  void getMonsterBodyForOriDef(int, bool);  // 0x00a7c128
+  undefined4 getMonsterBodyForOriDef(int, bool);  // 0x00a7c128
   undefined4 getPlantBody(int, bool);  // 0x00a7abe8
   void getPlayerBody(int, int, int, bool, bool, char const*);  // 0x00a7ad10
   int getPointBody(int, bool);  // 0x00a7b2a4

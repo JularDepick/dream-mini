@@ -130,14 +130,13 @@ void VehicleAssembleLocoMotion::forceGearChange(unsigned int arg1)
 }
 
 // ---- getAccelAnalog @ 00d7efd8 ----
-void VehicleAssembleLocoMotion::getAccelAnalog()
+undefined4 VehicleAssembleLocoMotion::getAccelAnalog()
 {
   uintptr_t vehicle = reinterpret_cast<uintptr_t>(vehicleSlotOf(*thAt<0x1a4, unsigned int>(this)));
   if (vehicle == 0) {
-    return;
+    return (undefined4)0;
   }
-  reinterpret_cast<physx::PxVehicleDriveDynData *>(vehicle + 0xa0)->getAnalogInput(0);
-  return;
+  return reinterpret_cast<physx::PxVehicleDriveDynData *>(vehicle + 0xa0)->getAnalogInput(0);
 }
 
 int VehicleAssembleLocoMotion::getActualSpeed()
@@ -146,14 +145,13 @@ int VehicleAssembleLocoMotion::getActualSpeed()
 }
 
 // ---- getBrakeAnalog @ 00d7eff4 ----
-void VehicleAssembleLocoMotion::getBrakeAnalog()
+undefined4 VehicleAssembleLocoMotion::getBrakeAnalog()
 {
   uintptr_t vehicle = reinterpret_cast<uintptr_t>(vehicleSlotOf(*thAt<0x1a4, unsigned int>(this)));
   if (vehicle == 0) {
-    return;
+    return (undefined4)0;
   }
-  reinterpret_cast<physx::PxVehicleDriveDynData *>(vehicle + 0xa0)->getAnalogInput(1);
-  return;
+  return reinterpret_cast<physx::PxVehicleDriveDynData *>(vehicle + 0xa0)->getAnalogInput(1);
 }
 
 // ---- getCurrentGear @ 00d7efc4
@@ -224,25 +222,23 @@ uint VehicleAssembleLocoMotion::getSpeed()
 }
 
 // ---- getSteerLeftAnalog @ 00d7f010 ----
-void VehicleAssembleLocoMotion::getSteerLeftAnalog()
+undefined4 VehicleAssembleLocoMotion::getSteerLeftAnalog()
 {
   uintptr_t vehicle = reinterpret_cast<uintptr_t>(vehicleSlotOf(*thAt<0x1a4, unsigned int>(this)));
   if (vehicle == 0) {
-    return;
+    return (undefined4)0;
   }
-  reinterpret_cast<physx::PxVehicleDriveDynData *>(vehicle + 0xa0)->getAnalogInput(3);
-  return;
+  return reinterpret_cast<physx::PxVehicleDriveDynData *>(vehicle + 0xa0)->getAnalogInput(3);
 }
 
 // ---- getSteerRightAnalog @ 00d7f02c ----
-void VehicleAssembleLocoMotion::getSteerRightAnalog()
+undefined4 VehicleAssembleLocoMotion::getSteerRightAnalog()
 {
   uintptr_t vehicle = reinterpret_cast<uintptr_t>(vehicleSlotOf(*thAt<0x1a4, unsigned int>(this)));
   if (vehicle == 0) {
-    return;
+    return (undefined4)0;
   }
-  reinterpret_cast<physx::PxVehicleDriveDynData *>(vehicle + 0xa0)->getAnalogInput(4);
-  return;
+  return reinterpret_cast<physx::PxVehicleDriveDynData *>(vehicle + 0xa0)->getAnalogInput(4);
 }
 
 void VehicleAssembleLocoMotion::reset()

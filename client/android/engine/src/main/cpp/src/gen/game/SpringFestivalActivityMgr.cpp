@@ -58,8 +58,9 @@ void SpringFestivalActivityMgr::leaveWorld()
   }
 }
 
-void SpringFestivalActivityMgr::loadSpringFestivalActivityFBS(int, int)
+undefined4 SpringFestivalActivityMgr::loadSpringFestivalActivityFBS(int, int)
 {
+  return (undefined4)0;
 }
 
 void SpringFestivalActivityMgr::reset()

@@ -193,8 +193,9 @@ undefined4 VineMaterial::isFarHide()
   return 1;
 }
 
-void VineMaterial::canPlacedOn(int)
+undefined4 VineMaterial::canPlacedOn(int)
 {
+  return (undefined4)0;
 }
 
 int VineMaterial::canVineStay(World*, WCoord const&)

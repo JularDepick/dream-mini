@@ -5,6 +5,7 @@
 #include <strings.h>
 #include "gen/types.h"
 #include "gen/th_abi.h"
+#include "gen/render/Ogre_FixedString.h"
 #include "gen/game/Button.h"
 #include "gen/game/DoubleSlider.h"
 #include "gen/game/EditBox.h"
@@ -35,6 +36,10 @@ static int32_t iRam00f10e5c = 0;
 static int32_t iRam00f0f594 = 0;
 static int32_t iRam00f0f598 = 0;
 static int32_t iRam00f0f790 = 0;
+// 原库 0x020e2900: 全局单例指针槽, 定义在 gen_globals_image.cpp(.bss 初值 0).
+// 必须走外部定义: 若在本 TU 里给 static 初值 0, 编译器会把槽折叠成空指针, 判后续解引用为 UB,
+// 进而把析构体后半段整段删掉(实测 armv7 只剩 0x74 字节).
+extern uint32_t iRam020e2900;
 static int32_t iRam00f0fbb8 = 0;
 static int32_t iRam00f0fbbc = 0;
 static int32_t iRam00f1065c = 0;
@@ -841,71 +846,64 @@ LAB_00f145da:
 }
 
 // ---- ~Frame @ 00f0f684
+// 原库体顺序: 重置 vptr(编译器布置) -> 两处引用计数向量的元素逐个减计数 -> 单例虚调两次
+//   -> 拆 0x15c 起的三字链表 -> FixedString::release 两处 -> 释放两处向量缓冲
+//   -> 内嵌 LayoutDim 析构 -> 基类 LayoutFrame 析构(编译器隐式转调, 位于函数最末尾).
+// 元素与链表节点都是 4 字节镜像指针, 节点内部按镜像坐标取; 对象自身的成员按 thAt 补偿.
 Frame::~Frame()
 {
-  uint32_t v1 = 0;
-  uint32_t v2 = 0;
-  uint32_t v3 = 0;
-  int *piVar1;
-  int iVar2;
-  ui01_Fn pcVar3;
-  uint uVar4;
-  uint32_t *puVar5;
-  int iVar6;
-
-  uVar4 = 0;
-  iVar2 = (*(uint32_t *)((char *)thAt<0xec>(this)));
-  if ((*(uint32_t *)((char *)thAt<0xf0>(this))) - iVar2 >> 2 != 0) {
-    do {
-      piVar1 = *(int **)(uVar4 * 4 + iVar2);
-      iVar2 = piVar1[6];
-      piVar1[6] = iVar2 + -1;
-      if ((iVar2 + -1 == 0) && (piVar1 != 0)) {
-        ((ui01_Fn)(*(void **)(*piVar1 + 0x10)))();
-      }
-      iVar2 = (*(uint32_t *)((char *)thAt<0xec>(this)));
-      uVar4 = uVar4 + 1;
-    } while (uVar4 < (uint)((*(uint32_t *)((char *)thAt<0xf0>(this))) - iVar2 >> 2));
+  // 0xf0f694..0xf0f6cc: [0xec,0xf0) 步长 4; 计数减一归零且对象非空时走 vtable 槽 4.
+  // 上下界按原库形态每次重读. 循环只写成 for(初值; 上界; 自增): 同一函数里若改用
+  // for(;;)+break 或 do-while, armv7 Thumb 会把第二个循环的边界判定丢掉, 后续代码整段判成
+  // 不可达(实测 armv7 体 0x78 字节 vs arm64 0x188 字节, 见 REPORT 第六节).
+  for (uint32_t i = 0; i < ((*thAt<0xf0, uint32_t>(this) - *thAt<0xec, uint32_t>(this)) >> 2); i++) {
+    uint32_t begin = *thAt<0xec, uint32_t>(this);
+    uint32_t obj = *(uint32_t *)(uintptr_t)(begin + i * 4u);
+    uint32_t *pObj = (uint32_t *)(uintptr_t)obj;
+    uint32_t refs = *thAt<0x18, uint32_t>(static_cast<void *>(pObj)) - 1;
+    *thAt<0x18, uint32_t>(static_cast<void *>(pObj)) = refs;
+    if (refs == 0 && obj != 0) {
+      ((ui01_Fn)(*(uintptr_t *)(*(uintptr_t *)pObj + thVSlot<0x10>())))((void *)(uintptr_t)obj);
+    }
   }
-  iVar2 = (*(uint32_t *)((char *)thAt<0xa0>(this)));
-  uVar4 = 0;
-  if ((*(uint32_t *)((char *)thAt<0xa4>(this))) - iVar2 >> 3 != 0) {
-    do {
-      piVar1 = *(int **)(uVar4 * 8 + iVar2);
-      iVar2 = piVar1[6];
-      piVar1[6] = iVar2 + -1;
-      if ((iVar2 + -1 == 0) && (piVar1 != 0)) {
-        ((ui01_Fn)(*(void **)(*piVar1 + 0x10)))();
-      }
-      iVar2 = (*(uint32_t *)((char *)thAt<0xa0>(this)));
-      uVar4 = uVar4 + 1;
-    } while (uVar4 < (uint)((*(uint32_t *)((char *)thAt<0xa4>(this))) - iVar2 >> 3));
+  // 0xf0f6ce..0xf0f708: [0xa0,0xa4) 步长 8, 同上.
+  for (uint32_t i = 0; i < ((*thAt<0xa4, uint32_t>(this) - *thAt<0xa0, uint32_t>(this)) >> 3); i++) {
+    uint32_t begin = *thAt<0xa0, uint32_t>(this);
+    uint32_t obj = *(uint32_t *)(uintptr_t)(begin + i * 8u);
+    uint32_t *pObj = (uint32_t *)(uintptr_t)obj;
+    uint32_t refs = *thAt<0x18, uint32_t>(static_cast<void *>(pObj)) - 1;
+    *thAt<0x18, uint32_t>(static_cast<void *>(pObj)) = refs;
+    if (refs == 0 && obj != 0) {
+      ((ui01_Fn)(*(uintptr_t *)(*(uintptr_t *)pObj + thVSlot<0x10>())))((void *)(uintptr_t)obj);
+    }
   }
-  puVar5 = *(uint32_t **)(iRam00f0f790 + 0xf0f716);
-  piVar1 = (int *)*puVar5;
-  pcVar3 = *(ui01_Fn *)(*piVar1 + 0x6c);
-  (*pcVar3)(piVar1,(*(uint32_t *)((char *)thAt<0x124>(this))),0x124,pcVar3,v3);
-  piVar1 = (int *)*puVar5;
-  ((ui01_Fn)(*(void **)(*piVar1 + 0x6c)))(piVar1,(*(uint32_t *)((char *)thAt<0x120>(this))));
-  iVar2 = (*(uint32_t *)((char *)thAt<0x15c>(this)));
-  while (iVar2 != 0) {
-    iVar6 = *(int *)(iVar2 + 8);
-    stub_stub_FixedString_release(*(uint32_t *)(iVar2 + 0xc));
-    stub_stub_FixedString_release(*(uint32_t *)(iVar2 + 4));
-    ::operator delete((void *)iVar2);
-    iVar2 = iVar6;
+  // 0xf0f70a..0xf0f72a: 全局单例指针槽 -> 对象 -> vptr -> vtable 槽 27, 先 0x124 后 0x120.
+  {
+    uintptr_t obj = (uintptr_t)iRam020e2900;
+    uintptr_t vt = (uintptr_t)(*(uint32_t *)obj);
+    ((ui01_Fn)(*(uintptr_t *)(vt + thVSlot<0x6c>())))((void *)obj,
+        (void *)(uintptr_t)*thAt<0x124, uint32_t>(this));
+    ((ui01_Fn)(*(uintptr_t *)(vt + thVSlot<0x6c>())))((void *)obj,
+        (void *)(uintptr_t)*thAt<0x120, uint32_t>(this));
   }
-  stub_stub_FixedString_release((*(uint32_t *)((char *)thAt<0x158>(this))));
-  stub_stub_FixedString_release((*(uint32_t *)((char *)thAt<0x128>(this))));
-  if ((*(uint32_t *)((char *)thAt<0xec>(this))) != 0) {
-    ::operator delete((void *)0);
+  // 0xf0f72c..0xf0f74c: 节点 {next@+8, 串a@+0xc, 串b@+4}, 先放 a 再放 b, 再删节点.
+  uint32_t node = *thAt<0x15c, uint32_t>(this);
+  while (node != 0) {
+    uint32_t next = *(uint32_t *)(uintptr_t)(node + 8u);
+    Ogre::FixedString::release((char *)(uintptr_t)(*(uint32_t *)(uintptr_t)(node + 0xcu)));
+    Ogre::FixedString::release((char *)(uintptr_t)(*(uint32_t *)(uintptr_t)(node + 4u)));
+    ::operator delete((void *)(uintptr_t)node);
+    node = next;
   }
-  (::new ((void *)(((uintptr_t)this) + 0xc8)) LayoutDim());
-  if ((*(uint32_t *)((char *)thAt<0xa0>(this))) != 0) {
-    ::operator delete((void *)0);
+  Ogre::FixedString::release((char *)(uintptr_t)*thAt<0x158, uint32_t>(this));
+  Ogre::FixedString::release((char *)(uintptr_t)*thAt<0x128, uint32_t>(this));
+  if (*thAt<0xec, uint32_t>(this) != 0) {
+    ::operator delete((void *)(uintptr_t)*thAt<0xec, uint32_t>(this));
   }
-  ((void)0);
-  return;
+  reinterpret_cast<LayoutDim *>(thAt<0xc8>(this))->~LayoutDim();
+  if (*thAt<0xa0, uint32_t>(this) != 0) {
+    ::operator delete((void *)(uintptr_t)*thAt<0xa0, uint32_t>(this));
+  }
 }
 
 // ---- CreateClone @ 00f11774
