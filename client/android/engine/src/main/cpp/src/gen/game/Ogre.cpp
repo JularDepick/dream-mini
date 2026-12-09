@@ -26,6 +26,12 @@ void StartUpdateJNI();
 void VibrateJNI(int);
 int GetMobileLangJNI();
 std::string GetPackageNameJNI();
+std::string GetCountryJNI();
+std::string GetSchemeJsonJNI();
+std::string GetDeviceModelJNI();
+std::string GetMobilePhoneInfoJNI();
+std::string GetQQUserInfoJNI();
+MobileRotate getMobileRotateJNI();
 bool hasBuiltWithARM64JNI();
 bool HotfixCopyFileJNI(const char*, const char*);
 bool IsAppExistJNI(const char*);
@@ -288,9 +294,10 @@ int * Ogre::GetContactPerson(int)
   return 0;
 }
 
-undefined4 Ogre::GetCountry()
+std::string Ogre::GetCountry()
 {
-  return (undefined4)0;
+  // ---- JNI forwarding: 原库 sret 转发, r0 返回槽原样交给被调. ----
+  return GetCountryJNI();
 }
 
 undefined4 Ogre::GetDeviceId()
@@ -298,9 +305,10 @@ undefined4 Ogre::GetDeviceId()
   return (undefined4)0;
 }
 
-undefined4 Ogre::GetDeviceModel()
+std::string Ogre::GetDeviceModel()
 {
-  return (undefined4)0;
+  // ---- JNI forwarding: 原库 sret 转发, r0 返回槽原样交给被调. ----
+  return GetDeviceModelJNI();
 }
 
 undefined4 Ogre::GetDeviceToken()
@@ -329,23 +337,26 @@ void Ogre::GetMobileLang()
   GetMobileLangJNI();
 }
 
-undefined4 Ogre::GetMobilePhoneInfo()
+std::string Ogre::GetMobilePhoneInfo()
 {
-  return (undefined4)0;
+  // ---- JNI forwarding: 原库 sret 转发, r0 返回槽原样交给被调. ----
+  return GetMobilePhoneInfoJNI();
 }
 
 // ---- GetNetworkSignal @ 00ee00ec ----
-void Ogre::GetNetworkSignal()
+undefined4 Ogre::GetNetworkSignal()
 {
-  /* 平台 C 函数无重建侧实现, 回退空体. */
-
+  // 原库是纯尾调用 GetMobileNetworkSignal(标量返回), 该平台函数在重建侧无定义,
+  // 且引入 extern 声明会重复触发链接事故; 此处只闭返回契约, 保留零返回桩.
+  return 0;
 }
 
 // ---- GetNetworkState @ 00ee00e4 ----
-void Ogre::GetNetworkState()
+undefined4 Ogre::GetNetworkState()
 {
-  /* 平台 C 函数无重建侧实现, 回退空体. */
-
+  // 原库是纯尾调用 GetMobileNetworkState(标量返回), 该平台函数在重建侧无定义,
+  // 且引入 extern 声明会重复触发链接事故; 此处只闭返回契约, 保留零返回桩.
+  return 0;
 }
 
 // ---- GetOpenFile @ 0x00ee0050 ----
@@ -381,9 +392,10 @@ undefined4 Ogre::GetProcessUsedMemory()
   return 0;
 }
 
-undefined4 Ogre::GetQQUserInfo()
+std::string Ogre::GetQQUserInfo()
 {
-  return (undefined4)0;
+  // ---- JNI forwarding: 原库 sret 转发, r0 返回槽原样交给被调. ----
+  return GetQQUserInfoJNI();
 }
 
 undefined4 Ogre::GetSHA512String(char const*)
@@ -391,9 +403,10 @@ undefined4 Ogre::GetSHA512String(char const*)
   return (undefined4)0;
 }
 
-undefined4 Ogre::GetSchemeJson()
+std::string Ogre::GetSchemeJson()
 {
-  return (undefined4)0;
+  // ---- JNI forwarding: 原库 sret 转发, r0 返回槽原样交给被调. ----
+  return GetSchemeJsonJNI();
 }
 
 void Ogre::GetScreenDpi()
@@ -1204,9 +1217,10 @@ float Ogre::fastSin(float)
 }
 
 
-undefined4 Ogre::getMobileRotate()
+MobileRotate Ogre::getMobileRotate()
 {
-  return (undefined4)0;
+  // ---- JNI forwarding: 原库 sret 转发, 按值返回 16 字节结构体. ----
+  return getMobileRotateJNI();
 }
 
 undefined4 Ogre::getOGLState()

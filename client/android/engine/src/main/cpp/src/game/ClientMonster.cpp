@@ -999,7 +999,7 @@ LAB_00680536:
       }
     }
     else {
-      iVar2 = GenRandomInt();
+      iVar2 = GenRandomInt(fld_0x2c_i32());
       if (iVar2 != 0) goto LAB_00680536;
     }
     uVar3 = 1;

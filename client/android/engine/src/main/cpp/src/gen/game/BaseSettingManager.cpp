@@ -179,14 +179,31 @@ undefined4 BaseSettingManager::getPlayerBaseModelData(int, bool)
   return (undefined4)0;
 }
 
-undefined4 BaseSettingManager::getPlayerBaseModelID(int)
+// ---- getPlayerBaseModelID @ 0079e578 ----
+// 原库: idx 无符号 < 7 时取 this+8+idx*0x70 处 PlayerSetter 条目, getCustomFuncState(1) 非 0
+//       则返回条目 +4; 否则回落到 *(*(this+4)+4).
+undefined4 BaseSettingManager::getPlayerBaseModelID(int arg1)
 {
-  return (undefined4)0;
+  if ((unsigned int)arg1 < 7u) {
+    uintptr_t entry = (uintptr_t)this + (uintptr_t)(unsigned int)arg1 * 0x70u + 8u;
+    if (reinterpret_cast<PlayerSetter *>(entry)->getCustomFuncState(1) != 0) {
+      return *(undefined4 *)(entry + 4);
+    }
+  }
+  return *(undefined4 *)(*(uintptr_t *)((uintptr_t)this + 4) + 4);
 }
 
-undefined4 BaseSettingManager::getPlayerBaseModelScale(int)
+// ---- getPlayerBaseModelScale @ 0079e608 ----
+// 原库: 与 getPlayerBaseModelID 同形, 条目内取 +0xc 处的浮点位型; 回落 *(*(this+4)+0xc).
+undefined4 BaseSettingManager::getPlayerBaseModelScale(int arg1)
 {
-  return (undefined4)0;
+  if ((unsigned int)arg1 < 7u) {
+    uintptr_t entry = (uintptr_t)this + (uintptr_t)(unsigned int)arg1 * 0x70u + 8u;
+    if (reinterpret_cast<PlayerSetter *>(entry)->getCustomFuncState(1) != 0) {
+      return *(undefined4 *)(entry + 0xc);
+    }
+  }
+  return *(undefined4 *)(*(uintptr_t *)((uintptr_t)this + 4) + 0xc);
 }
 
 uint BaseSettingManager::getPlayerPermit(int, int)

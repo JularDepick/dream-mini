@@ -15,8 +15,8 @@ static intptr_t uRam00f9713c = 0;
 // 原型在 src/gen/game/Ogre.h (0x00ee0908), 该头不在本批范围.
 namespace Ogre { undefined4 GetTimeStamp(); }
 
-// 0x00ee00e4 是 Ogre 命名空间下的自由函数, 原型在 src/gen/game/Ogre.h (不在本批范围).
-namespace Ogre { void GetNetworkState(); }
+// 0x00ee00e4 是 Ogre 命名空间下的自由函数, 原型在 src/gen/game/Ogre.h.
+namespace Ogre { undefined4 GetNetworkState(); }
 
 // ---- HttpReportMgr @ 00f945e8
 Mini::HttpReportMgr::HttpReportMgr()
@@ -1675,8 +1675,7 @@ if (0) {
 undefined4 Mini::HttpReportMgr::getNetWorkState()
 {
   // 0x00f91198: 纯尾调用 Ogre::GetNetworkState() (0x00ee00e4), 返回值就是它的 r0.
-  // 该自由函数在 src/gen/game/Ogre.h 声明为 void, 不在本批范围, 这里按实际返回 int 取用.
-  return (undefined4)((int (*)())(void (*)())Ogre::GetNetworkState)();
+  return Ogre::GetNetworkState();
 }
 
 // ---- getTask @ 00f9a6a8

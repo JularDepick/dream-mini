@@ -1433,7 +1433,7 @@ extern "C" int stub_m_defeatActorOnTrigger(...) { return (int)0; }
 extern "C" int stub_m_notifyGameInfo2Self(...) { return (int)0; }
 extern "C" unsigned int iRam00953a20 = 0;
 extern "C" unsigned int iRam00953a24 = 0;
-extern "C" int GenRandomInt(...) { return (int)0; }
+/* GenRandomInt 已按原库两个真实重载落地 (src/gen/game/GenRandomInt.cpp), 不再设桩. */
 extern "C" int stub_DefManager_getStringDef(...) { return (int)0; }
 extern "C" int func_0x0093f8e4(...) { return (int)0; }
 extern "C" unsigned int iRam00953a28 = 0;

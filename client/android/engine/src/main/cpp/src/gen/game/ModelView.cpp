@@ -209,9 +209,15 @@ undefined4 ModelView::getCameraYaw()
   return (*(unsigned int *)((char *)thAt<0x2dc>(this)));
 }
 
+// ---- getCurTran @ 00f2b598 ----
+// 原库: +0x2e8 指针槽为空返回 0, 否则尾转 CoordInteract::getCurTran.
 undefined4 ModelView::getCurTran()
 {
-  return (undefined4)0;
+  CoordInteract *p = *thAt<0x2e8, CoordInteract *>(this);
+  if (p == 0) {
+    return 0;
+  }
+  return p->getCurTran();
 }
 
 void ModelView::getModelAngle(int)

@@ -15,6 +15,7 @@
 
 #include <cstring>
 #include <string>
+#include "gen/game/OgrePlatformTypes.h"
 
 #include "platform/JniHelper.h"
 
@@ -79,12 +80,7 @@ jmethodID CachedStaticMethod(JNIEnv* env, jmethodID& slot, jclass cls, const cha
 }  // namespace
 
 // 原库 getMobileRotateJNI 的出参: Java 侧返回的 float[4], 分量依次为 X/Y/Z/W.
-struct MobileRotate {
-    float x;
-    float y;
-    float z;
-    float w;
-};
+// 结构体本体见 gen/game/OgrePlatformTypes.h, 与 Ogre.h 共用同一份定义.
 
 // 原库这一族的符号未修饰(C 链接), 其中一批转发返回 std::string(原库按 sret 传回).
 // 这里保持 C 链接以对齐符号面, 同时显式关掉 clang 对 "C 链接 + 非 POD 返回" 的告警,

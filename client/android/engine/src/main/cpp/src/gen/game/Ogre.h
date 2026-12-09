@@ -4,6 +4,7 @@
 #define CODEGEN_OGRE_H
 #include "gen/prelude.h"
 #include "gen/types.h"
+#include "gen/game/OgrePlatformTypes.h"
 
 namespace Ogre {
 void AddQQFriend(char const*, char const*, char const*);  // 0x00ee06cc
@@ -49,25 +50,25 @@ undefined4 GetApplicaiton();  // 0x00672dc4
 undefined4 GetClientEnv();  // 0x00edffe4
 undefined4 GetClientVersion();  // 0x00ee08f0
 int * GetContactPerson(int);  // 0x00ee07b4
-undefined4 GetCountry();  // 0x00ee03d8
+std::string GetCountry();  // 0x00ee03d8
 undefined4 GetDeviceId();  // 0x00ee044c
-undefined4 GetDeviceModel();  // 0x00ee051c
+std::string GetDeviceModel();  // 0x00ee051c
 undefined4 GetDeviceToken();  // 0x00ee0430
 undefined4 GetEnvParamName(int);  // 0x00e7c204
 void GetMachineLocation(double&, double&);  // 0x00ee00cc
 int GetMaterialProperName(Ogre::ENV_ParamEnum);  // 0x00e7e8f4
 void GetMobileLang();  // 0x00ee0388
-undefined4 GetMobilePhoneInfo();  // 0x00ee0528
-void GetNetworkSignal();  // 0x00ee00ec
-void GetNetworkState();  // 0x00ee00e4
+std::string GetMobilePhoneInfo();  // 0x00ee0528
+undefined4 GetNetworkSignal();  // 0x00ee00ec
+undefined4 GetNetworkState();  // 0x00ee00e4
 void GetOpenFile(char const*, char const*, char const*, char*);  // 0x00ee0050
 undefined4 GetOperatorAndNetworkType();  // 0x00ee03e4
 void GetPackageName();  // 0x00ee06c4
 void GetPerpendicular(Ogre::Vector3&, Ogre::Vector3&, Ogre::Vector3 const&);  // 0x00e5de28
 undefined4 GetProcessUsedMemory();  // 0x00ee0054
-undefined4 GetQQUserInfo();  // 0x00ee06b8
+std::string GetQQUserInfo();  // 0x00ee06b8
 undefined4 GetSHA512String(char const*);  // 0x00ee04e4
-undefined4 GetSchemeJson();  // 0x00ee03b0
+std::string GetSchemeJson();  // 0x00ee03b0
 void GetScreenDpi();  // 0x00ee06ec
 undefined4 GetShouQParams();  // 0x00ee0500
 undefined4 GetSpecialReviewMode();  // 0x00ee08dc
@@ -232,7 +233,7 @@ undefined4 fastACos(float);  // 0x00eb0b64
 float fastCos(float);  // 0x00eb0c68, 返回槽在 r0
 float fastSin(float);  // 0x00eb0bcc, 返回槽在 r0
 undefined4 getLogFileSaveState();  // 0x00ed079c
-undefined4 getMobileRotate();  // 0x00ee0564
+MobileRotate getMobileRotate();  // 0x00ee0564
 undefined4 getOGLState();  // 0x00f84834
 undefined4 getPthreadSelf();  // 0x00ee0918
 undefined4 getStatisticsJson();  // 0x00ee0004

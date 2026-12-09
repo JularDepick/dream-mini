@@ -11,7 +11,10 @@ extern "C" uintptr_t __aeabi_f2iz(uintptr_t = 0, ...);
 extern "C" uintptr_t __aeabi_i2f(uintptr_t = 0, ...);
 extern "C" uintptr_t __aeabi_idiv(uintptr_t = 0, ...);
 
-extern "C" intptr_t GenRandomInt(...);
+/* 原库为两个真实 C++ 重载 (_Z12GenRandomInti / _Z12GenRandomIntii), 非变参桩;
+   实现在 src/gen/game/GenRandomInt.cpp. */
+int GenRandomInt(int);
+int GenRandomInt(int, int);
 extern "C" intptr_t GetScreenUIScale(...);
 extern "C" intptr_t MeasureDistance_ShowText(...);
 extern "C" intptr_t MyStringCpy(...);

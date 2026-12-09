@@ -2939,8 +2939,7 @@ uint32_t ActorVillager::beTamed(uintptr_t p1) {
     uStack_38 = uStack_38 | 2;
     stub_MpActorManager_sendMsgToTrackingPlayers(*(uint32_t *)(uintptr_t)(fld_0x90_i32() + 0x5b8), uRam00d4cdbc, auStack_40, this, 0, 3);
     puVar6 = (decltype(puVar6))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar7 + iRam00d4cdc0));
-    stub_DefManager_getWildmanNameDefNum(*puVar6);
-    iVar4 = GenRandomInt();
+    iVar4 = GenRandomInt((int)stub_DefManager_getWildmanNameDefNum(*puVar6));
     pcVar5 = (char *)(uintptr_t)stub_DefManager_getWildmanNameDef(*puVar6, iVar4 + 1);
     if (*pcVar5 != '\0') {
       stub_func_0x018722e4(&iStack_44, pcVar5, auStack_4c);

@@ -104,9 +104,21 @@ void CTriggerObjLibManager::ModifyPositionNameByUUID(int arg1, char *arg2)
   return;
 }
 
+// ---- NeedSave @ 00b165c4 ----
+// 原库: +0xc 的工具管理器非空且 IsNeedSave() 为真则置 1; 再按 +0x0 的字节标志置 1.
 undefined4 CTriggerObjLibManager::NeedSave()
 {
-  return (undefined4)0;
+  uint32_t r = 0;
+  CTriggerPositionToolManager *p = *(CTriggerPositionToolManager **)((char *)this + 0xc);
+  if (p != 0) {
+    if (p->IsNeedSave() != 0) {
+      r = 1;
+    }
+  }
+  if (*(unsigned char *)this != 0) {
+    r = 1;
+  }
+  return r;
 }
 
 // ---- RefreshAreaLib @ 00b173d8 ----

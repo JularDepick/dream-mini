@@ -4,6 +4,8 @@
 // 'Ogre::MaterialTemplate::函数(self, ...)' 旧调用形态, 仅做类型转换后转调成员.
 #include "gen/render/Ogre_MaterialTemplate.h"
 #include "gen/render/Ogre_MaterialTemplate_TechCache.h"
+#include "gen/render/Ogre_MaterialManager.h"
+#include "ogre/core/OgreSingleton.h"
 
 #include <cstring>
 
@@ -179,7 +181,13 @@ void MaterialTemplate::cloneMaterial(Ogre::Material* mat, TechCache* tech)
 // 这四个函数依赖 XMLNode 文档树解析、ContextMacro 哈希与 ShaderTechImpl 编译链,
 // 其依赖类(ShaderConfigMgr/CompiledShaderGroup/ShaderTechImpl)不在本批范围, 仍为空桩.
 undefined4 MaterialTemplate::init(Ogre::XMLNode) { return 0; }
-void MaterialTemplate::getCompiledVSPS(Ogre::COMPILED_TYPE, Ogre::ContextMacro&) { }
+// ---- getCompiledVSPS @ 00e75a5c ----
+// 原库: GOT 槽 0x01bb9950 -> Ogre::Singleton<Ogre::MaterialManager>::ms_Singleton;
+//       实参顺序 (type, this, macro) 原样转发.
+void MaterialTemplate::getCompiledVSPS(Ogre::COMPILED_TYPE type, Ogre::ContextMacro& macro)
+{
+  Ogre::Singleton<Ogre::MaterialManager>::ms_Singleton->getCompiledVSPS(type, this, macro);
+}
 void MaterialTemplate::getShaderTechnique(Ogre::ContextMacro&, unsigned int, Ogre::RenderUsage) { }
 void MaterialTemplate::getRequiredParams(Ogre::ShaderParamUsage**, Ogre::ContextMacro&, unsigned int, Ogre::RenderUsage) { }
 

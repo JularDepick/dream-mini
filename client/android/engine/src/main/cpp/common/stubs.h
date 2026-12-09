@@ -1434,7 +1434,10 @@ extern "C" int stub_m_defeatActorOnTrigger(...);
 extern "C" int stub_m_notifyGameInfo2Self(...);
 extern "C" unsigned int iRam00953a20;
 extern "C" unsigned int iRam00953a24;
-extern "C" int GenRandomInt(...);
+/* 原库为两个真实 C++ 重载 (_Z12GenRandomInti / _Z12GenRandomIntii), 非变参桩;
+   实现在 src/gen/game/GenRandomInt.cpp. */
+int GenRandomInt(int);
+int GenRandomInt(int, int);
 extern "C" int stub_DefManager_getStringDef(...);
 extern "C" int func_0x0093f8e4(...);
 extern "C" unsigned int iRam00953a28;

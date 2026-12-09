@@ -2,6 +2,8 @@
 // class: StatisticsTools
 #include "gen/game/StatisticsTools.h"
 #include "gen/game/Ogre.h"
+#include "gen/net/Mini_HttpReportMgr.h"
+#include "ogre/core/OgreSingleton.h"
 
 StatisticsTools::StatisticsTools()
 {
@@ -110,8 +112,12 @@ void StatisticsTools::onChargeSuccess(char const *arg1)
   return;
 }
 
-void StatisticsTools::post(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
+// ---- post @ 00ab7edc ----
+// 原库: ldr/add pc 取 GOT 槽 0x01bb8d14 -> ldr 得 Ogre::Singleton<Mini::HttpReportMgr>::ms_Singleton
+//       -> ldr r0,[r3] 再取一次实例 -> bl reportPost(string const&). 无空判.
+void StatisticsTools::post(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const arg1)
 {
+  Ogre::Singleton<Mini::HttpReportMgr>::ms_Singleton->reportPost(arg1);
 }
 
 void StatisticsTools::resetJoinRoomExParam()
@@ -125,8 +131,13 @@ void StatisticsTools::resetJoinRoomExParam()
   return;
 }
 
-void StatisticsTools::send(bool, bool)
+// ---- send @ 00ab7ef0 ----
+// 原库: cmp r2,#0 / beq 尾 -> 仅第 2 个 bool 为真时取同一单例槽并 bl sendStatistics.
+void StatisticsTools::send(bool, bool arg2)
 {
+  if (arg2) {
+    Ogre::Singleton<Mini::HttpReportMgr>::ms_Singleton->sendStatistics();
+  }
 }
 
 void StatisticsTools::setJoinRoomExParam(bool, int, char const*, char const*, char const*)

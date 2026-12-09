@@ -21,9 +21,14 @@ int Ogre::GraphicsCapsOGL::GetDriverString(gl::DriverQuery)
   return (int)0;
 }
 
+// ---- GetMaxColorAttachments @ 00f85730 ----
+// 原库: 先调 IsGfxLevelES2(); 为真返回 1, 否则返回 getV(0x8cdf).
 undefined4 Ogre::GraphicsCapsOGL::GetMaxColorAttachments()
 {
-  return (undefined4)0;
+  if (IsGfxLevelES2()) {
+    return 1;
+  }
+  return getV(0x8cdfu);
 }
 
 int Ogre::GraphicsCapsOGL::GetMaxVertexUniforms()
@@ -32,9 +37,14 @@ int Ogre::GraphicsCapsOGL::GetMaxVertexUniforms()
 }
 
 // ---- Has2DArrayTexture @ 0x00f85710
+// ---- Has2DArrayTexture @ 00f85710 ----
+// 原库: ldrb [this+0x217]; 非 0 返回 0, 否则返回 1^IsGfxLevelES2() 的低 8 位.
 byte Ogre::GraphicsCapsOGL::Has2DArrayTexture()
 {
-  return (byte)0;
+  if (*(unsigned char *)((char *)this + 0x217) != 0) {
+    return 0;
+  }
+  return (byte)(1u ^ (unsigned int)IsGfxLevelES2());
 }
 
 // ---- HasBlendSeparateMRT @ 0x00f858ec
