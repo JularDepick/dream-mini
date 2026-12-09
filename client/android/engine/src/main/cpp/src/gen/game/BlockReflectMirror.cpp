@@ -108,8 +108,9 @@ int * BlockReflectMirror::newObject()
   return (int *)new BlockReflectMirror();
 }
 
-void BlockReflectMirror::reflectLaser(World*, WCoord const&, int, ClientActorBlockLaser*)
+undefined4 BlockReflectMirror::reflectLaser(World*, WCoord const&, int, ClientActorBlockLaser*)
 {
+  return (undefined4)0;
 }
 
 static_assert(sizeof(BlockReflectMirror_layout32) == 12, "sizeof mismatch for BlockReflectMirror");

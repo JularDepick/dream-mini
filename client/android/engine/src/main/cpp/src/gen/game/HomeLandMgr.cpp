@@ -342,8 +342,9 @@ void HomeLandMgr::leaveHomeland()
 {
 }
 
-void HomeLandMgr::leftClickHomeBlock(WCoord)
+undefined4 HomeLandMgr::leftClickHomeBlock(WCoord)
 {
+  return (undefined4)0;
 }
 
 void HomeLandMgr::loadHomeLandFBS()

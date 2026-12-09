@@ -163,8 +163,9 @@ undefined4 Mini::ReportTask::OnProgress(double f1, double f2, double f3, double 
 // ---- OnWrite @ 00f9b628
 undefined4 Mini::ReportTask::OnWrite(void* p1, unsigned int n2)
 {
-if (0) {
-  // 未还原: (**(code **)*param_1)(param_1,param_3);
+void** vt = *(void***)p1;
+  if (vt && vt[0] != 0) {
+    ((void (*)(void*, unsigned int))vt[0])(p1, n2);
   }
   return n2;
 }

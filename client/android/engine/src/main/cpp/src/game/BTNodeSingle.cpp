@@ -78,13 +78,14 @@ void BTNodeSingle::CleanChildren()
 }
 
 // ---- SetChild @ 00fbb570  (_ZN12BTNodeSingle8SetChildEP10BTNodeBase)
-void BTNodeSingle::SetChild(BTNodeBase *p1)
+undefined4 BTNodeSingle::SetChild(BTNodeBase *p1)
 {
   /* 空指针表示清空; 否则让子节点把父指针指向自己. */
   if (p1 == 0)
   {
     CleanChildren();
-    return;
+    return (undefined4)0;
   }
   p1->SetParent(this);
+  return (undefined4)(uintptr_t)p1;
 }

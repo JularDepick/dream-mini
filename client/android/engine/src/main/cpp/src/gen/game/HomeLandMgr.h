@@ -81,7 +81,7 @@ public:
   bool isTimberTree(int);  // 0x00b082a0
   bool judgePetByUin(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int);  // 0x00b083b8
   void leaveHomeland();  // 0x00b0f2e4
-  void leftClickHomeBlock(WCoord);  // 0x00b0e948
+  undefined4 leftClickHomeBlock(WCoord);  // 0x00b0e948
   void loadHomeLandFBS();  // 0x00b0ade8
   void makeFlower(WCoord const&, int, FarmLandData&);  // 0x00b07f80
   void makeReed(WCoord const&, int, int, FarmLandData&);  // 0x00b08140

@@ -6,6 +6,7 @@
 #include <strings.h>
 #include "gen/gnustl_abi.h"
 #include "gen/render/Ogre_Timer.h"
+#include "gen/render/Ogre_FixedString.h"
 #include "gen/types.h"
 #include "gen/game/Button.h"
 #include "gen/game/DoubleSlider.h"
@@ -992,7 +993,7 @@ undefined4 FrameManager::FindLayoutFrame(Ogre::FixedString const& p1)
   int iVar1;
   uint32_t uVar2;
 
-  iVar1 = stub_stub_func_0x00f08558(reinterpret_cast<uintptr_t>(this) + 0x20);
+  iVar1 = (int32_t)(uintptr_t)gnustl_abi::rb_find_str((uint32_t)(uintptr_t)(reinterpret_cast<uintptr_t>(this) + 0x20), (uint32_t)(uintptr_t)&p1);
   if (iVar1 == reinterpret_cast<uintptr_t>(this) + 0x24) {
     uVar2 = 0;
   }
@@ -2185,11 +2186,12 @@ void FrameManager::SetEditFrame(char const* p1)
   uint32_t uVar1;
 
   if (__b_p1 == 0) {
-    stub_stub_func_0x018711d4(((uintptr_t)this) + 0x178,0,*(uint32_t *)((*(int32_t *)((char *)this + 0x178)) + -0xc),0,v3);
+    gnustl_abi::assign_cstr(*(uint32_t *)(((uintptr_t)this) + 0x178), 0);
+    (void)v3;
   }
   else {
     uVar1 = r52_strlen(__b_p1);
-    stub_stub_func_0x0187157c(((uintptr_t)this) + 0x178,__b_p1,uVar1);
+    gnustl_abi::assign_range(*(uint32_t *)(((uintptr_t)this) + 0x178), (char const *)(uintptr_t)__b_p1, uVar1);
   }
   return;
 }
@@ -3034,7 +3036,7 @@ undefined4 FrameManager::getMouseIDBindFrame(int n1, bool& b2)
   else {
     iVar3 = (*(uint32_t *)(uintptr_t)(iVar1 + 0x14));
     while (iVar3 != (uint32_t)n1) {
-      iVar1 = (uint32_t)(uintptr_t)stub_stub_func_0x0185ead8();
+      iVar1 = (uint32_t)gnustl_abi::rb_next(iVar1);
       if (iVar1 == uThis + 0xa0) {
         return (undefined4)0;
       }
@@ -3062,15 +3064,15 @@ undefined4 FrameManager::getTemplateObject(char const* p1)
   uint32_t uVar2;
   uint32_t uStack_c;
 
-  uStack_c = stub_stub_FixedString_insert(__b_p1, 0xffffffff);
-  iVar1 = stub_stub_func_0x00f08558(reinterpret_cast<uintptr_t>(this) + 0x38,&uStack_c);
+  uStack_c = (uint32_t)(uintptr_t)Ogre::FixedString::insert((char const *)(uintptr_t)__b_p1, -1);
+  iVar1 = (int32_t)(uintptr_t)gnustl_abi::rb_find_str((uint32_t)(uintptr_t)(reinterpret_cast<uintptr_t>(this) + 0x38), (uint32_t)(uintptr_t)&uStack_c);
   if (iVar1 == reinterpret_cast<uintptr_t>(this) + 0x3c) {
     uVar2 = 0;
   }
   else {
     uVar2 = *(uint32_t *)(iVar1 + 0x14);
   }
-  stub_stub_FixedString_release(uStack_c);
+  Ogre::FixedString::release((void *)(uintptr_t)uStack_c);
   return (undefined4)(uVar2);
 }
 
@@ -3241,8 +3243,8 @@ bool FrameManager::isInAccelKeyState(int n1)
   uint32_t auStack_14 [2];
 
   auStack_14[0] = n1;
-  uVar1 = stub_stub_Timer_getSystemTick();
-  iVar2 = stub_stub_func_0x00a6f250(reinterpret_cast<uintptr_t>(this) + 0x18c,auStack_14);
+  uVar1 = (uint32_t)Ogre::Timer::getSystemTick();
+  iVar2 = (int32_t)(uintptr_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)(reinterpret_cast<uintptr_t>(this) + 0x18c), (uint32_t)(uintptr_t)auStack_14);
   if (iVar2 == reinterpret_cast<uintptr_t>(this) + 400) {
     bVar3 = false;
   }
@@ -3447,7 +3449,7 @@ void FrameManager::setBindFrameCapture(Frame* p1, int n2, bool b3)
   uint32_t uStack_14;
 
   uStack_14 = __b_p1;
-  iVar1 = stub_stub_func_0x00f1a2d4(reinterpret_cast<uintptr_t>(this) + 0x9c,&uStack_14);
+  iVar1 = (int32_t)(uintptr_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)(reinterpret_cast<uintptr_t>(this) + 0x9c), (uint32_t)(uintptr_t)&uStack_14);
   if ((iVar1 != reinterpret_cast<uintptr_t>(this) + 0xa0) && (*(int *)(iVar1 + 0x14) == n2)) {
     *(char *)(iVar1 + 0x18) = (char)b3;
   }

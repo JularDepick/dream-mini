@@ -21,7 +21,7 @@ public:
   virtual void reset();  // vt[6]
   virtual void update();  // vt[7]
   // ---- non-virtual member functions ----
-  void canStoreItem(ClientActor*, WCoord&, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x006baec4
+  undefined4 canStoreItem(ClientActor*, WCoord&, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x006baec4
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4
   unsigned int f0008_ptr;  // high

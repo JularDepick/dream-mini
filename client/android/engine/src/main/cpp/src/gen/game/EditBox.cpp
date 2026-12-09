@@ -1879,7 +1879,7 @@ void EditBox::ValueToCaption()
   uVar1 = ui01_aeabi_d2iz((*(uint32_t *)((char *)thAt<0x1a8>(this))), (*(uint32_t *)((char *)thAt<0x1ac>(this))));
   r53_sprintf(auStack_90,iRam00f07360 + 0xf07324,uVar1);
   uVar1 = r52_strlen(auStack_90);
-  stub_stub_func_0x0187157c((*(int32_t *)((char *)thAt<0x164>(this))) + 0xb4,auStack_90,uVar1);
+  gnustl_abi::assign_range(*(uint32_t *)((*(int32_t *)((char *)thAt<0x164>(this))) + 0xb4), (char const *)auStack_90, uVar1);
   uVar1 = *(uint32_t *)(*(int *)((*(int32_t *)((char *)thAt<0x164>(this))) + 0xb4) + -0xc);
   (*(uint32_t *)((char *)thAt<0x188>(this))) = uVar1;
   (*(uint32_t *)((char *)thAt<0x18c>(this))) = 0;

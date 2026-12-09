@@ -27,7 +27,7 @@ public:
   void FillAreaRangeByBlock(int, int, int, int, int, int, int, int);  // 0x00e1e610
   undefined4 FindBlock(unsigned int, int);  // 0x00e1f198
   undefined4 GetAllPlayerNum(unsigned int);  // 0x00e1e5e0
-  void GetAreaByPosition(int, int, int);  // 0x00e1e594
+  undefined4 GetAreaByPosition(int, int, int);  // 0x00e1e594
   void GetAreaCenterPos(unsigned int, int&, int&, int&);  // 0x00e1efb8
   void GetAreaRectLength(unsigned int, int&, int&, int&);  // 0x00e1f024
   void GetAreaRectRange(unsigned int, int&, int&, int&, int&, int&, int&);  // 0x00e1f07c

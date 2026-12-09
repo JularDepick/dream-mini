@@ -931,8 +931,9 @@ void ClientMob::applyDisplayName()
 {
 }
 
-void ClientMob::attackActorRanged(ClientActor*)
+undefined4 ClientMob::attackActorRanged(ClientActor*)
 {
+  return (undefined4)1;
 }
 
 void ClientMob::calUnmountPos(ClientActor*)

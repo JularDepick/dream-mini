@@ -536,7 +536,7 @@ int RakNet::ReliabilityLayer::BuildPacketFromSplitPacketList(RakNet::SplitPacket
   iVar8 = 0;
   LAB_01027380:
   uVar6 = uVar6 + 1;
-  __unres((iVar5 + 7U >> 3) + ((uint32_t)__unres()),((uint32_t)__unres()), ((uint32_t)__unres()) + 7U >> 3);
+  memcpy((void *)((uintptr_t)((iVar5 + 7U >> 3) + ((uint32_t)__unres()))), (void const *)((uintptr_t)((uint32_t)__unres())), (size_t)(((uint32_t)__unres()) + 7U >> 3));
   piVar4 = ((uint32_t)__unres());
   iVar5 = iVar5 + ((uint32_t)__unres());
   uVar2 = __nf<uint32_t>(p1, 0xc);

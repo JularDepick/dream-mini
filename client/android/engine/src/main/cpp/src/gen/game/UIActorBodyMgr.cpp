@@ -4111,7 +4111,7 @@ LAB_00a78ad0:
       piVar1 = piVar2;
       goto LAB_00a78ad0;
     }
-    stub_stub_func_0x006424e4(piVar3);
+    memmove((void *)piVar3, (void const *)(piVar3 + 1), (size_t)((int)(uintptr_t)piVar2 - (int)(uintptr_t)piVar1));
     piVar2 = (int *)((*(int32_t *)((char *)this + 0x150)) + -4);
     ui01_pfldw<int *>((*(uint32_t *)((char *)this + 0x150))) = piVar2;
   } while( true );

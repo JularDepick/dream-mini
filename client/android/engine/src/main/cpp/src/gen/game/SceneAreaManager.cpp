@@ -91,8 +91,9 @@ undefined4 SceneAreaManager::GetAllPlayerNum(unsigned int arg1)
   return 0;
 }
 
-void SceneAreaManager::GetAreaByPosition(int, int, int)
+undefined4 SceneAreaManager::GetAreaByPosition(int, int, int)
 {
+  return (undefined4)0;
 }
 
 void SceneAreaManager::GetAreaCenterPos(unsigned int, int&, int&, int&)

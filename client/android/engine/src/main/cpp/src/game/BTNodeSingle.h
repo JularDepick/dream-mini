@@ -23,7 +23,7 @@ public:
 
   /* ---- 非虚函数 ---- */
   void CleanChildren();              // 0x00fbb524
-  void SetChild(BTNodeBase *p1);     // 0x00fbb570
+  undefined4 SetChild(BTNodeBase *p1);     // 0x00fbb570
 
   /* ---- 字段访问器 (原库 32 位偏移) ---- */
   /* 0x34: 唯一子节点 4 字节指针槽. */

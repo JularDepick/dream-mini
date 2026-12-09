@@ -74,11 +74,12 @@ void BTreeCreator::ReleaseBlackboard(BTBlackboard*)
 }
 
 // ---- RmoveBTreeNode @ 0x00fbb72c ----
-void BTreeCreator::RmoveBTreeNode(BTreeIns* arg1)
+undefined4 BTreeCreator::RmoveBTreeNode(BTreeIns* arg1)
 {
   if (arg1 != nullptr) {
     arg1->SetNode(nullptr);
   }
+  return (undefined4)(uintptr_t)arg1;
 }
 
 // ---- SetBTreeNode @ 0x00fbb710 ----

@@ -192,7 +192,7 @@ public:
   void addInitEquip(int, int, int);  // 0x0068345c
   void addOpenDialogueUIN(int);  // 0x0069c678
   void applyDisplayName();  // 0x00683f28
-  void attackActorRanged(ClientActor*);  // 0x00683314
+  undefined4 attackActorRanged(ClientActor*);  // 0x00683314
   void calUnmountPos(ClientActor*);  // 0x00683618
   void checkActorDisplayName(int, bool);  // 0x0069ea58
   undefined4 checkIfActorCanAttack();  // 0x006872b0, 返回槽在 r0

@@ -3,6 +3,7 @@
 #include "gen/game/BackPackGrid.h"
 #include <cstring>
 #include "gen/types.h"
+#include "gen/gnustl_abi.h"
 #include "gen/game/DefManager.h"
 
 static int32_t iRam006f7fa4 = 0;
@@ -847,8 +848,8 @@ void BackPackGrid::setSidStr(char const* p1)
   uintptr_t __b_p1 = (uintptr_t)p1;
   uint32_t uVar1;
 
-  uVar1 = r52_strlen(__b_p1);
-  stub_stub_func_0x00a37b14(((uintptr_t)this) + 0x38,__b_p1,uVar1);
+  (void)uVar1;
+  gnustl_abi::assign_cstr(*(uint32_t *)(((uintptr_t)this) + 0x38), (char const *)(uintptr_t)__b_p1);
   return;
 }
 

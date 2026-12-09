@@ -336,7 +336,7 @@ void RakNet::PacketLogger::OnPushBackPacket(char const* p1, unsigned int n2, Rak
   // 未还原: *(undefined1 **)(auStack_6 + iVar4 + -0xe) = &param_7 + iVar4;
   // 未还原: *(undefined4 *)((int)auStack_7ffffffc + iVar4 + 0x7fffffe0) = 0;
   // 未还原: *(undefined1 **)((int)auStack_7ffffffc + iVar4 + 0x7fffffe4) = &uStack00000048 + iVar4;
-  __unres(((uintptr_t)&uStack00000108 + iVar4),__unres() + 0x1015342,((uintptr_t)&uStack00000088 + iVar4),uVar5);
+  ::sprintf((char *)((uintptr_t)&uStack00000108 + iVar4), (char const *)(__unres() + 0x1015342), (char const *)((uintptr_t)&uStack00000088 + iVar4), uVar5);
   uVar9 = __unres();
   // 未还原: /* WARNING: Could not recover jumptable at 0x01015362. Too many branches */
   // 未还原: /* WARNING: Treating indirect jump as call */
@@ -359,13 +359,9 @@ void RakNet::PacketLogger::FormatLine(char* p1, char const* p2, char const* p3, 
   if (puVar1 != 0) goto LAB_010150ea;
   }
   puVar1 = ((uintptr_t)auStack_30);
-  __unres(puVar1,__unres() + 0x10150e4,n6);
+  ::sprintf((char *)(uintptr_t)puVar1, (char const *)(__unres() + 0x10150e4), n6);
   LAB_010150ea:
-  {
-    char line[20];
-    ::sprintf(line, "%s", (char const *)puVar1);
-    AddToLog(line);
-  }
+  AddToLog((char const *)puVar1);
   return;
 }
 

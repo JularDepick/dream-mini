@@ -55,8 +55,9 @@ void AIStoreItem::update()
 {
 }
 
-void AIStoreItem::canStoreItem(ClientActor*, WCoord&, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+undefined4 AIStoreItem::canStoreItem(ClientActor*, WCoord&, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
 {
+  return (undefined4)0;
 }
 
 static_assert(sizeof(AIStoreItem_layout32) == 72, "sizeof mismatch for AIStoreItem");

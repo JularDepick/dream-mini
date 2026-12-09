@@ -30,7 +30,7 @@ public:
   // ---- non-virtual member functions ----
   int * createContainer(World*, WCoord const&, int, ClientActorBlockLaser*);  // 0x006d884c
   int * newObject();  // 0x006c3968
-  void reflectLaser(World*, WCoord const&, int, ClientActorBlockLaser*);  // 0x006d8918
+  undefined4 reflectLaser(World*, WCoord const&, int, ClientActorBlockLaser*);  // 0x006d8918
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[4];
   unsigned int f0008_u32;  // guess
