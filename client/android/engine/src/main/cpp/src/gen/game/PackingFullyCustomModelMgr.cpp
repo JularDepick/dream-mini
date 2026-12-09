@@ -11,8 +11,19 @@ PackingFullyCustomModelMgr::~PackingFullyCustomModelMgr()
 {
 }
 
-void PackingFullyCustomModelMgr::addPackingFcm(int, FullyCustomModel*)
+void PackingFullyCustomModelMgr::addPackingFcm(int mode, FullyCustomModel *fcm)
 {
+  // ---- addPackingFcm @ 00772d70 ----
+  // mode 0 -> +0x44 向量, mode 1 -> +0x50 向量, 其它值不动.
+  if (mode == 0) {
+    std::vector<FullyCustomModel *> *const v =
+        reinterpret_cast<std::vector<FullyCustomModel *> *>(thAtRaw<0x44, uint32_t>(this));
+    v->push_back(fcm);
+  } else if (mode == 1) {
+    std::vector<FullyCustomModel *> *const v =
+        reinterpret_cast<std::vector<FullyCustomModel *> *>(thAtRaw<0x50, uint32_t>(this));
+    v->push_back(fcm);
+  }
 }
 
 void PackingFullyCustomModelMgr::addPackingFcmBySync(FullyCustomModel *fcm)

@@ -2,6 +2,8 @@
 // class: PlayerSetter
 #include "gen/game/PlayerSetter.h"
 #include "gen/th_abi.h"
+#include "gen/gnustl_abi.h"
+#include "gen/th_abi.h"
 
 PlayerSetter::PlayerSetter()
 {
@@ -26,9 +28,15 @@ float PlayerSetter::getBaseAttr(PRIME_ATTR_TYPE attr)
   return (float)(int16_t)*(uint16_t *)((char *)thAt<0x14>(this) + (int)attr * 2);
 }
 
-undefined4 PlayerSetter::getBaseItem(int)
+undefined4 PlayerSetter::getBaseItem(int itemId)
 {
-  return (undefined4)0;
+  // ---- getBaseItem @ 007a2d6c ----
+  int32_t key = itemId;
+  uintptr_t const node = gnustl_abi::rb_find_int((uintptr_t)thAt<0x3c, void>(this), (uintptr_t)&key);
+  if (node == (uintptr_t)thAt<0x3c, void>(this) + 4) {
+    return (undefined4)0;
+  }
+  return (undefined4)*reinterpret_cast<uint32_t *>(node + 0x14);
 }
 
 // ---- getCustomFuncState @ 0079e3c4

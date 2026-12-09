@@ -2,6 +2,7 @@
 // class: PlayerTaskManager
 #include "gen/game/PlayerTaskManager.h"
 #include "gen/th_abi.h"
+#include "gen/gnustl_abi.h"
 
 PlayerTaskManager::PlayerTaskManager()
 {
@@ -40,14 +41,37 @@ char * PlayerTaskManager::convertDialogueStr(char const*)
   return 0;
 }
 
-int PlayerTaskManager::getTaskInfo(int)
+int PlayerTaskManager::getTaskInfo(int taskId)
 {
-  return (int)0;
+  // ---- getTaskInfo @ 0098374c ----
+  // 原库: rb_find_int(this,&key), 未命中返回 this+4 哨兵, 命中取 node+0x14.
+  int32_t key = taskId;
+  uintptr_t const node = gnustl_abi::rb_find_int((uintptr_t)this, (uintptr_t)&key);
+  if (node == (uintptr_t)this + 4) {
+    return (int)0;
+  }
+  return (int)*reinterpret_cast<uint32_t *>(node + 0x14);
 }
 
-int PlayerTaskManager::getTaskInfoByIndex(int, int&)
+int PlayerTaskManager::getTaskInfoByIndex(int index, int &outInfo)
 {
-  return (int)0;
+  // ---- getTaskInfoByIndex @ 0098376c ----
+  outInfo = 0;
+  if (index < 0) {
+    return (int)0;
+  }
+  uint32_t const count = (uint32_t)getTaskNum();
+  if ((uint32_t)index >= count) {
+    return (int)0;
+  }
+  uintptr_t const keys = *reinterpret_cast<uintptr_t *>(thAt<0x18, void>(this));
+  int32_t key = *reinterpret_cast<int32_t *>(keys + ((uint32_t)index << 2));
+  uintptr_t const node = gnustl_abi::rb_find_int((uintptr_t)this, (uintptr_t)&key);
+  if (node == (uintptr_t)this + 4) {
+    return (int)0;
+  }
+  outInfo = *reinterpret_cast<int32_t *>(node + 0x10);
+  return (int)*reinterpret_cast<uint32_t *>(node + 0x14);
 }
 
 int PlayerTaskManager::getTaskInfoByPlot(int, int&)
@@ -65,14 +89,24 @@ void PlayerTaskManager::getTaskReward(int)
 {
 }
 
-undefined4 PlayerTaskManager::getTaskState(int)
+undefined4 PlayerTaskManager::getTaskState(int taskId)
 {
-  return (undefined4)0;
+  // ---- getTaskState @ 0098372c ----
+  int32_t key = taskId;
+  uintptr_t const node = gnustl_abi::rb_find_int((uintptr_t)this, (uintptr_t)&key);
+  if (node == (uintptr_t)this + 4) {
+    return (undefined4)0;
+  }
+  return (undefined4)*reinterpret_cast<uint32_t *>(node + 0x14);
 }
 
-bool PlayerTaskManager::hasTask(int)
+bool PlayerTaskManager::hasTask(int taskId)
 {
-  return (bool)0;
+  // ---- hasTask @ 00983710 ----
+  // 原库尾部 subs/sbcs 等价于 node != this+4.
+  int32_t key = taskId;
+  uintptr_t const node = gnustl_abi::rb_find_int((uintptr_t)this, (uintptr_t)&key);
+  return (bool)(node != (uintptr_t)this + 4 ? 1u : 0u);
 }
 
 void PlayerTaskManager::load(FBSave::ActorPlayer const*)

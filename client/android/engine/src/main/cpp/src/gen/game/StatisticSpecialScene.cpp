@@ -2,11 +2,13 @@
 // class: StatisticSpecialScene
 #include "gen/game/StatisticSpecialScene.h"
 #include "gen/th_abi.h"
+#include "gen/gnustl_abi.h"
 #include "gen/game/ClientActor.h"
 #include "gen/game/FloatingTextMgr.h"
 #include "gen/physics/physx_BigConvexData.h"
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
 #include "gen/render/Ogre_PhysXScene.h"
+#include <cstring>
 
 // ---- StatisticSpecialScene @ 0x00a37400 ----
 StatisticSpecialScene::StatisticSpecialScene()
@@ -28,6 +30,20 @@ void StatisticSpecialScene::onPlayerPosChange(int, WCoord const&, World*)
 
 void StatisticSpecialScene::clear()
 {
+  // ---- clear @ 00a37514 ----
+  *thAt<0x1c, uint8_t>(this) = 0;
+  *thAt<0x20, uint32_t>(this) = 0;
+  uintptr_t const tree = *thAt<0xc, uintptr_t>(this);
+  if (tree != 0) {
+    uintptr_t const root = *(uintptr_t *)(tree + 8);
+    gnustl_abi::rb_erase_trivial((uint32_t)tree, (uint32_t)root);
+    ::operator delete((void *)tree);
+  }
+  uintptr_t const self = (uintptr_t)this + 4;
+  *thAt<0x10, uintptr_t>(this) = self;
+  *thAt<0x14, uintptr_t>(this) = self;
+  *thAt<0xc, uintptr_t>(this) = 0;
+  *thAt<0x18, uintptr_t>(this) = 0;
 }
 
 // ---- onGameExit @ 0x00a36844

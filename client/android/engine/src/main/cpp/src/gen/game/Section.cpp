@@ -11,6 +11,7 @@
 #include "gen/physics/physx_BigConvexData.h"
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
 #include "gen/render/Ogre_PhysXScene.h"
+#include <cstring>
 
 Section::Section()
 {
@@ -251,8 +252,29 @@ undefined4 Section::getNeighbourSection(int a, int b, int c)
   return 0;
 }
 
-void Section::removeActor(ClientActor*)
+void Section::removeActor(ClientActor *actor)
 {
+  // ---- removeActor @ 009d9738 ----
+  uintptr_t *begin = (uintptr_t *)*thAt<0x38, uintptr_t>(this);
+  uintptr_t *end = (uintptr_t *)*thAt<0x3c, uintptr_t>(this);
+  uintptr_t *found = end;
+  for (uintptr_t *it = begin; it != end; ++it) {
+    if (*it == (uintptr_t)actor) {
+      found = it;
+      break;
+    }
+  }
+  if (found == end) {
+    return;
+  }
+  actor->release();
+  uintptr_t *const tail = (uintptr_t *)*thAt<0x3c, uintptr_t>(this);
+  uintptr_t *const dst = found;
+  size_t const count = (size_t)(tail - (found + 1));
+  if (count != 0) {
+    memmove(dst, found + 1, count * sizeof(uintptr_t));
+  }
+  *thAt<0x3c, uintptr_t>(this) = (uintptr_t)(tail - 1);
 }
 
 void Section::setMeshInvalid(bool)

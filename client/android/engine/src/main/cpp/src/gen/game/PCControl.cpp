@@ -4,6 +4,7 @@
 #include "gen/game/_rebuild32.h"
 #include "gen/render/Ogre_Timer.h"
 #include "gen/th_abi.h"
+#include "gen/gnustl_abi.h"
 
 PCControl::PCControl()
 {
@@ -37,9 +38,26 @@ undefined1 PCControl::GetKey(int)
   return (undefined1)0;
 }
 
-undefined1 PCControl::GetKeyDown(int)
+undefined1 PCControl::GetKeyDown(int keyCode)
 {
-  return (undefined1)0;
+  // ---- GetKeyDown @ 00a3f56c ----
+  // 原库 std::_Rb_tree<char, pair<char const,bool>>::find: 哨兵=tree+4, 根=tree+8, 键槽=node+0x10, 值=node+0x11.
+  char key = static_cast<char>(keyCode);
+  uintptr_t const tree = (uintptr_t)thAt<0x4c, void>(this);
+  uintptr_t const end = tree + 4;
+  uintptr_t x = *(uintptr_t *)(end + 4);
+  uintptr_t y = end;
+  while (x != 0) {
+    int8_t const nk = *(int8_t *)(x + 0x10);
+    if (nk < (int8_t)key) x = *(uintptr_t *)(x + 0xc);
+    else { y = x; x = *(uintptr_t *)(x + 8); }
+  }
+  uintptr_t node = end;
+  if (y != end && !((int8_t)key < *(int8_t *)(y + 0x10))) node = y;
+  if (node == end) {
+    return (undefined1)0;
+  }
+  return (undefined1)*reinterpret_cast<uint8_t *>(node + 0x11);
 }
 
 undefined1 PCControl::GetKeyUp(int)

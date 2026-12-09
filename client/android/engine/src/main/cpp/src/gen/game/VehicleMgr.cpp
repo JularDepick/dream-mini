@@ -29,8 +29,22 @@ void VehicleMgr::VehicleCentroidDisplay(bool)
   return;
 }
 
-void VehicleMgr::addOneItem(int, bool)
+void VehicleMgr::addOneItem(int item, bool sync)
 {
+  // ---- addOneItem @ 00a89f34 ----
+  // +0x34/+0x38/+0x3c 是 std::vector<int> 的 begin/finish/end_of_storage.
+  std::vector<int> *const v = reinterpret_cast<std::vector<int> *>(thAtRaw<0x34, uint32_t>(this));
+  for (auto it = v->begin(); it != v->end(); ++it) {
+    if (*it == item) {
+      syncPlayerOneVehicleItemid(item);
+      return;
+    }
+  }
+  v->push_back(item);
+  saveVehicleItemidFile();
+  if (sync) {
+    syncPlayerOneVehicleItemid(item);
+  }
 }
 
 void VehicleMgr::buildVehicleAllBlock(World*, WCoord, WCoord, ContainerWorkshop*, int, _cg_tmpl_std_vector_BlockData_std_allocator_BlockData&, _cg_tmpl_std_map_WCoord_char_std_less_WCoord_std_allocator_std_pair_WCoord_const_char const&)

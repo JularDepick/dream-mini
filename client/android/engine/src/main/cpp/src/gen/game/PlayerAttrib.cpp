@@ -7,6 +7,9 @@
 #include "gen/game/PlayerLevelMode.h"
 
 #include "gen/game/GameEventQue.h"
+#include "gen/gnustl_abi.h"
+#include "gen/fullrt.h"
+#include "stubs.h"
 PlayerAttrib::PlayerAttrib()
 {
 }
@@ -178,9 +181,18 @@ void PlayerAttrib::autoAddCurShortcutItem(int arg1)
   return;
 }
 
-uint PlayerAttrib::checkIfItemHasAttAction(int, int)
+uint PlayerAttrib::checkIfItemHasAttAction(int itemId, int actionMask)
 {
-  return (uint)0;
+  // ---- checkIfItemHasAttAction @ 00cc64b0 ----
+  int32_t key = itemId;
+  uintptr_t const tree = (uintptr_t)thAt<0xd0, void>(this);
+  uintptr_t const node = gnustl_abi::rb_find_int(tree, (uintptr_t)&key);
+  if (node == tree + 4) {
+    return (uint)0;
+  }
+  int32_t const v = (int32_t)(*reinterpret_cast<uint32_t *>(node + 0x14) & (uint32_t)actionMask);
+  int32_t const s = v >> 31;
+  return (uint)((uint32_t)(s - v) >> 31);
 }
 
 void PlayerAttrib::eatFood(int, bool)
@@ -250,8 +262,9 @@ int PlayerAttrib::getFoodMaxLevel()
 
 int32_t PlayerAttrib::getFoodSatLevel()
 {
-
-  return (int32_t)*thAt<0xa8, float>(this);
+  // ---- getFoodSatLevel @ 00cc31f4 ----
+  // 原库 ldr float + __fixsfsi, 按 saturating i2f 的逆操作取 int.
+  return (int32_t)__aeabi_f2iz((int32_t)*thAt<0xa8, float>(this));
 }
 
 
