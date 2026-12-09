@@ -42,9 +42,9 @@ public:
     /* orig: 0x00ea7038 length < 0 表示按 NUL 结尾; 失败返回 0 */
     static char* insert(const char* text, int32_t length);
     // orig: 0x00ea7150
-    static void addRef(char* data);
+    static void addRef(void* data);
     /* orig: 0x00ea7180 原库是空函数 */
-    static void release(char* data);
+    static void release(void* data);
 
 private:
     char* mData;

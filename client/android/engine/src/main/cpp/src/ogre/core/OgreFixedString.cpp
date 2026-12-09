@@ -154,16 +154,17 @@ char* FixedString::insert(const char* text, int32_t length)
 }
 
 /* orig: 0x00ea7150 */
-void FixedString::addRef(char* data)
+void FixedString::addRef(void* data)
 {
     if (data != 0) {
-        PoolNode* node = (PoolNode*)(data - offsetof(PoolNode, data));
+        char* bytes = (char*)data;
+        PoolNode* node = (PoolNode*)(bytes - offsetof(PoolNode, data));
         node->refCount = node->refCount + 1;
     }
 }
 
 /* orig: 0x00ea7180 原库函数体只有 bx lr, 引用计数只增不减. */
-void FixedString::release(char* data)
+void FixedString::release(void* data)
 {
     (void)data;
 }

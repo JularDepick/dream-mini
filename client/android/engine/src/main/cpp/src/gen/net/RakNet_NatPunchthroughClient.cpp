@@ -1887,7 +1887,12 @@ void RakNet::NatPunchthroughClient::SendQueuedOpenNAT()
   }
   else if (iVar1 == 0) goto LAB_0101327a;
   memcpy(&uStack_48,(void *)(iVar1 * 0x28 + __nf<int32_t>(this, 0x180) + -0x28),0x28);
-  __unres(((uintptr_t)this),extraout_r1,uStack_48,uStack_44,uStack_40,uStack_3c,auStack_38);
+  RakNet::RakNetGUID guid;
+  guid.guid = uStack_48;
+  guid.systemIndex = (unsigned short)uStack_44;
+  RakNet::SystemAddress target;
+  memcpy(&target, auStack_38, sizeof(target));
+  SendPunchthrough(guid, target);
   iVar1 = __nf<int32_t>(this, 0x184);
   } while (iVar1 != __nf<int32_t>(this, 0x188));
   }

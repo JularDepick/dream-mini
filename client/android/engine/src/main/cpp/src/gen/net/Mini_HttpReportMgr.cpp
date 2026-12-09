@@ -1344,9 +1344,9 @@ int Mini::HttpReportMgr::encrypt(char const* p1, unsigned int* p2)
   uint32_t uVar2 = 0;
   uintptr_t puVar3 = 0;
   int32_t iVar4 = 0;
-  uVar1 = __unres(p1);
+  uVar1 = (uint32_t)strlen(p1);
   uVar2 = __unres(((uintptr_t)this),uVar1);
-  puVar3 = (uintptr_t)__unres();
+  puVar3 = (uintptr_t)malloc(uVar2);
   if (puVar3 == 0) {
   iVar4 = 0;
   }
@@ -1360,7 +1360,7 @@ int Mini::HttpReportMgr::encrypt(char const* p1, unsigned int* p2)
   uVar1 = __unres();
   __nf<uint32_t>(p2, 0x0) = (uint32_t)(uVar1);
   }
-  __unres(puVar3);
+  free((void *)puVar3);
   }
   return iVar4;
 }

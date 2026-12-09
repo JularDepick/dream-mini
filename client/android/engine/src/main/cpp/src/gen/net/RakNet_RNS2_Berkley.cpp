@@ -33,8 +33,8 @@ RakNet::RNS2_Berkley::RNS2_Berkley()
 RakNet::RNS2_Berkley::~RNS2_Berkley()
 {
   __nf<uint32_t>(this, 0x0) = (uint32_t)(((uint32_t)__unres()) + 8);
-  if (__nf<uint32_t>(this, 0x24) != -1) {
-  __unres();
+  if ((int)__nf<uint32_t>(this, 0x24) != -1) {
+  ::close((int)__nf<uint32_t>(this, 0x24));
   }
   __unres(((uintptr_t)((uintptr_t)this) + 88));
   __nf<uint32_t>(this, 0x0) = (uint32_t)(((uint32_t)__unres()) + 8);

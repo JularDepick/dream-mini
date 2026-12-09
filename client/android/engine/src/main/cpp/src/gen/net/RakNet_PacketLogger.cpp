@@ -361,7 +361,11 @@ void RakNet::PacketLogger::FormatLine(char* p1, char const* p2, char const* p3, 
   puVar1 = ((uintptr_t)auStack_30);
   __unres(puVar1,__unres() + 0x10150e4,n6);
   LAB_010150ea:
-  __unres();
+  {
+    char line[20];
+    ::sprintf(line, "%s", (char const *)puVar1);
+    AddToLog(line);
+  }
   return;
 }
 
