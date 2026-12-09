@@ -4,6 +4,7 @@
 #include <cstring>
 #include "gen/types.h"
 #include "gen/th_abi.h"
+#include "gen/gnustl_abi.h"
 #include "gen/game/FontString.h"
 #include "gen/game/Frame.h"
 #include "gen/game/FrameManager.h"
@@ -1414,7 +1415,8 @@ void EditBox::Decrypt()
   iVar2 = *(int *)(*(int *)((*(int32_t *)((char *)thAt<0x164>(this))) + 0xb4) + -0xc);
   if (iVar2 != 0) {
     iVar1 = (*(int32_t *)((char *)thAt<0x164>(this))) + 0xb4;
-    stub_stub_func_0x01871e84(iVar1,((uintptr_t)this) + 0x17c,iVar1,iVar2,v3);
+    // 原库 0x1871e84 = std::string 拷贝赋值: dst 为子对象 +0xb4 的串槽, src 为 this+0x17c 的串槽.
+    gnustl_abi::assign_share(*(uint32_t *)(uintptr_t)iVar1, (*(uint32_t *)((char *)thAt<0x17c>(this))));
   }
   return;
 }
@@ -1787,7 +1789,8 @@ void EditBox::SetDefaultText(char const* p1)
 
   uVar1 = r52_strlen(__b_p1);
   iVar2 = (*(int32_t *)((char *)thAt<0x168>(this))) + 0xb4;
-  stub_stub_func_0x0187157c(iVar2,__b_p1,uVar1,iVar2,v3);
+  // 原库 0x187157c = std::string::assign(char const*, size_type), 落在子对象 +0xb4 的串槽.
+  gnustl_abi::assign_range(*(uint32_t *)(uintptr_t)iVar2, (char const *)(uintptr_t)__b_p1, uVar1);
   return;
 }
 

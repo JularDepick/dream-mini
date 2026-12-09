@@ -4,6 +4,8 @@
 // 原库反编译里 param_1 是 int*, 故 param_1+1=+0x04, param_1+0x16=+0x58.
 #include "gen/lua/lua_batch_stubs.h"
 #include "gen/lua/ScriptSupportEvent.h"
+#include "gen/th_abi.h"
+#include "gen/game/SSEventDefault.h"
 
 // 原库按绝对地址直读的常量; 静态零初始化, 与其它批次同口径.
 static int32_t iRam00f8d594 = 0;
@@ -30,7 +32,8 @@ ScriptSupportEvent::~ScriptSupportEvent()
 void ScriptSupportEvent::InitEvents()
 {
   // ---- InitEvents @ 00f8d5a4
-  lua_stub_SSEventDefault_LoadEvents(((uintptr_t)this) + 0x58);
+  // 原库: adds r0,#0x58; bl SSEventDefault::LoadEvents(). 0x58 是内嵌 SSEventDefault 子对象的逻辑偏移.
+  reinterpret_cast<SSEventDefault *>(thAt<0x58>(this))->LoadEvents();
   return;
 }
 

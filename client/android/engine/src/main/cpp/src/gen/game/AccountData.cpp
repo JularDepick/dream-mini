@@ -198,9 +198,19 @@ undefined4 AccountData::getFirstSeventDayTimeGift()
   return (*(unsigned int *)((char *)(const void *)this + 0x84));
 }
 
-undefined4 AccountData::getGenuisLv(char)
+undefined4 AccountData::getGenuisLv(char p1)
 {
-  return (undefined4)0;
+  // 0x009f9a88 (Thumb 直读): this+0x0c/+0x10 是 {begin,end} 的向量, 元素 8 字节.
+  // 逐元素取 +0 的 int8 等级与形参比较, 命中返回该元素 +4 的整数值; 扫完返回 -1.
+  // 原库首轮用 ldrsb(r3+0), 后续轮用 ldrb+lsls#24+asrs#24 的等价符号扩展.
+  uint32_t begin = *(uint32_t *)((char *)this + 0xc);
+  uint32_t n = (*(uint32_t *)((char *)this + 0x10) - begin) >> 3;
+  for (uint32_t i = 0; i < n; i++) {
+    if (*(int8_t *)(uintptr_t)(begin + i * 8u) == p1) {
+      return (undefined4)(*(uint32_t *)(uintptr_t)(begin + i * 8u + 4u));
+    }
+  }
+  return (undefined4)0xffffffffu;
 }
 
 // ---- getHorse @ 009f9b0c

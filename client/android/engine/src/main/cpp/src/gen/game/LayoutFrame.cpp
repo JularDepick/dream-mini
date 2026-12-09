@@ -3,6 +3,7 @@
 #include "gen/game/LayoutFrame.h"
 #include <cstring>
 #include <strings.h>
+#include <algorithm>
 #include "gen/game/LayoutDim.h"
 #include "gen/types.h"
 #include "gen/th_abi.h"
@@ -1293,8 +1294,10 @@ bool LayoutFrame::FindRelFrame(LayoutFrame* p1)
   uint32_t auStack_14 [2];
 
   auStack_14[0] = __b_p1;
-  iVar1 = stub_stub_func_0x00f23840((*(uint32_t *)((char *)thAt<0x94>(this))),(*(uint32_t *)((char *)thAt<0x98>(this))),auStack_14
-                          ,0);
+  // 原库 0xf23840 = std::__find_if<..., _Iter_equals_val<LayoutFrame* const>>, 即 std::find 的展开.
+  iVar1 = (int32_t)(uintptr_t)std::find(
+      (LayoutFrame **)(uintptr_t)(*(uint32_t *)((char *)thAt<0x94>(this))),
+      (LayoutFrame **)(uintptr_t)(*(uint32_t *)((char *)thAt<0x98>(this))), p1);
   return (bool)((*(int32_t *)((char *)thAt<0x98>(this))) != iVar1);
 }
 

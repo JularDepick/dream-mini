@@ -5,6 +5,7 @@
 #include <cstring>
 #include <strings.h>
 #include "gen/gnustl_abi.h"
+#include "gen/render/Ogre_Timer.h"
 #include "gen/types.h"
 #include "gen/game/Button.h"
 #include "gen/game/DoubleSlider.h"
@@ -3005,7 +3006,8 @@ undefined4 FrameManager::getFrameBindMouseID(Frame* p1)
   uint32_t uStack_c;
 
   uStack_c = __b_p1;
-  iVar1 = stub_stub_func_0x00f1a2d4(reinterpret_cast<uintptr_t>(this) + 0x9c,&uStack_c);
+  // 原库 0xf1a2d4 = _Rb_tree<Frame*, pair<Frame* const, CaptureInfo>>::find; 哨兵 = tree + 4 = this+0xa0.
+  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)(((uintptr_t)this) + 0x9c), (uint32_t)(uintptr_t)&uStack_c);
   if (iVar1 == reinterpret_cast<uintptr_t>(this) + 0xa0) {
     uVar2 = 0xffffffff;
   }
@@ -3047,7 +3049,8 @@ undefined4 FrameManager::getMouseIDBindFrame(int n1, bool& b2)
 // ---- getSystemTick @ 00f17220
 void FrameManager::getSystemTick()
 {
-  stub_stub_Timer_getSystemTick();
+  // 原库: push {r3,lr}; bl Ogre::Timer::getSystemTick(); pop {r3,pc} —— 纯尾转发, 丢弃返回值.
+  Ogre::Timer::getSystemTick();
   return;
 }
 
@@ -3091,7 +3094,8 @@ int FrameManager::getUIFontByName(char const* p1)
     if (iVar3 == iVar2) {
       return 0;
     }
-    iVar1 = stub_stub_func_0x01870f5c(iVar2,__b_p1);
+    // 原库 0x1870f5c = std::string::compare(char const*): 取槽值 + strlen + rep 长度 + memcmp.
+    iVar1 = gnustl_abi::compare_cstr((*(uint32_t *)(uintptr_t)iVar2), (char const *)(uintptr_t)__b_p1);
     if (iVar1 == 0) break;
     iVar2 = iVar2 + 0x24;
   }

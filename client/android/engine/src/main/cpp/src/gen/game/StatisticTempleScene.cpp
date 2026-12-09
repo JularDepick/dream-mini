@@ -23,7 +23,10 @@ void StatisticTempleScene::clear()
 
 bool StatisticTempleScene::isPlayerInNowWhenBeforeOut(WCoord const& a1, World* a2)
 {
-  return (bool)0;
+  // 原库: ldr r3,[r0]; movs r2,#3; ldr r3,[r3,#0x34]; blx r3; mvns r0,r0; lsrs r0,r0,#0x1f.
+  // 槽序 13 = findIndexByPosInAABBs(WCoord const&, int) const; a2 在原库体里不参与运算.
+  (void)a2;
+  return this->findIndexByPosInAABBs(a1, 3) == 0;
 }
 
 bool StatisticTempleScene::isPlayerInNowWhenBeforeIn(WCoord const&, World*)

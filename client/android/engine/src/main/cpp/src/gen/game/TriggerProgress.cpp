@@ -94,19 +94,14 @@ TriggerProgress::~TriggerProgress()
 // ---- setVale @ 00e47aa0
 void TriggerProgress::setVale(int n1, int n2)
 {
-  uint32_t v3 = 0;
-  uint32_t uVar1;
-
-  uVar1 = v3;
+  // 原库: 负数则回落到成员默认值 (+0x114 / +0x118), 再限定名直调基类实现 (bl 0xee8790, 非虚调).
   if (n1 < 0) {
-    uVar1 = 0x114;
     n1 = (*(int32_t *)((char *)this + 0x114));
   }
   if (n2 < 0) {
-    uVar1 = 0x118;
     n2 = (*(int32_t *)((char *)this + 0x118));
   }
-  stub_stub_ProgressBarIn3D_setVale(this, n1, n2, uVar1, v3);
+  Ogre::ProgressBarIn3D::setVale(n1, n2);
   return;
 }
 

@@ -4,6 +4,7 @@
 #include "gen/render/Ogre_FixedString.h"
 #include "gen/types.h"
 #include "gen/th_abi.h"
+#include "gen/gnustl_abi.h"
 #include "gen/game/Frame.h"
 #include "gen/game/FrameManager.h"
 #include "gen/game/LayoutDim.h"
@@ -1306,7 +1307,8 @@ void SlidingFrame::setSlidingY(bool b1)
 void SlidingFrame::setTipsTex(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char o1)
 {
   uintptr_t __b_o1 = (uintptr_t)&o1;
-  stub_stub_func_0x01871e84(((uintptr_t)this) + 0x1dc);
+  // 原库 0x1871e84 = std::string 拷贝赋值: dst = this+0x1dc 的串槽, src = 按值形参的串槽.
+  gnustl_abi::assign_share(*(uint32_t *)((char *)thAt<0x1dc>(this)), (*(uint32_t *)(uintptr_t)__b_o1));
   return;
 }
 

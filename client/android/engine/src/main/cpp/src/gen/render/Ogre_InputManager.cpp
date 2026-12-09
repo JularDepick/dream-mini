@@ -2,6 +2,7 @@
 // class: Ogre::InputManager
 #include "gen/render/Ogre_InputManager.h"
 #include "gen/render/render_ptr_slot.h"
+#include "gen/gnustl_abi.h"
 #include <cstring>
 #include <strings.h>
 #include <cstdio>
@@ -47,9 +48,30 @@ void Ogre::InputManager::enableIME(bool, int, int)
 {
 }
 
-undefined4 Ogre::InputManager::findTouchObjById(int)
+undefined4 Ogre::InputManager::findTouchObjById(int p1)
 {
-  return (undefined4)0;
+  // 0x00ecfc84 (Thumb 直读): 非多态类, this+0x6c 是红黑树头, 根 = 头 + 4.
+  // 标准 lower_bound 下降: 节点键槽 +0x10 与形参比较, 键 < 形参走右(+0xc), 否则记 y 走左(+8).
+  // 落定后 y 若仍是树头返回 0; 再比较一次键, 键 > 形参返回 0, 否则返回节点 +0x14 的值.
+  uint32_t header = (uint32_t)(uintptr_t)this + 0x6cu;
+  uint32_t x = *(uint32_t *)(uintptr_t)(header + 4u);
+  uint32_t y = header;
+  while (x != 0) {
+    if (*(int32_t *)(uintptr_t)(x + 0x10u) < p1) {
+      x = *(uint32_t *)(uintptr_t)(x + 0xcu);
+    }
+    else {
+      y = x;
+      x = *(uint32_t *)(uintptr_t)(x + 8u);
+    }
+  }
+  if (y == header) {
+    return (undefined4)0;
+  }
+  if (*(int32_t *)(uintptr_t)(y + 0x10u) > p1) {
+    return (undefined4)0;
+  }
+  return (undefined4)(*(uint32_t *)(uintptr_t)(y + 0x14u));
 }
 
 // ---- getCursorPos @ 0x00ecfa68
@@ -166,7 +188,8 @@ void Ogre::InputManager::setInitialInput(char const* input)
   // 原库: uVar1 = func_0x00642430(input); func_0x0187157c(this+0x80,input,uVar1).
   uintptr_t in = (uintptr_t)input;
   uintptr_t uVar1 = r53_strlen(in);
-  stub_stub_func_0x0187157c(((uintptr_t)this) + 0x80, in, uVar1);
+  // 原库 0x187157c = std::string::assign(char const*, size_type); InputManager 非多态, 裸偏移即宿主偏移.
+  gnustl_abi::assign_range(*(uint32_t *)((char *)this + 0x80), (char const *)(uintptr_t)in, uVar1);
 }
 
 void Ogre::InputManager::touchEventDeal(int, int, int*, float*, float*)

@@ -2,6 +2,7 @@
 // class: WebFrame
 #include "gen/net/WebFrame.h"
 #include "gen/net/netrt.h"
+#include "gen/gnustl_abi.h"
 
 #include "gen/types.h"
 #include "gen/th_abi.h"
@@ -170,7 +171,7 @@ void WebFrame::Hide()
 {
   Frame::Hide();
   this->ShowBrowserPanel(0);
-  stub_stub_Ogre_CloseMobileWebView();
+  Ogre::CloseMobileWebView();
   return;
 }
 
@@ -211,7 +212,8 @@ void WebFrame::LoadUrl(char const* p1)
   uint32_t uVar1;
 
   uVar1 = r53_strlen(__b_p1);
-  stub_stub_func_0x0187157c(((uintptr_t)this) + 0x164,__b_p1,uVar1);
+  // 原库 0x187157c = std::string::assign(char const*, size_type).
+  gnustl_abi::assign_range(*(uint32_t *)((char *)thAt<0x164>(this)), (char const *)(uintptr_t)__b_p1, uVar1);
   this->ResetBrowserPosition();
   this->ShowBrowserPanel(1);
   return;

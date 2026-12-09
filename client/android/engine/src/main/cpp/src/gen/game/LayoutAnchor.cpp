@@ -3,6 +3,7 @@
 #include "gen/game/LayoutAnchor.h"
 #include "gen/types.h"
 #include "gen/game/LayoutDim.h"
+#include "gen/render/Ogre_FixedString.h"
 
 static int32_t iRam00f218a4 = 0;
 
@@ -76,8 +77,12 @@ LayoutAnchor::LayoutAnchor()
 // ---- ~LayoutAnchor @ 00f218a8
 LayoutAnchor::~LayoutAnchor()
 {
-  (::new ((void *)(((uintptr_t)this) + 8)) LayoutDim());
-  stub_stub_FixedString_release((*(uint32_t *)((char *)this + 0x4)));
+  // 原库: adds r0,#8; bl LayoutDim::~LayoutDim(); ldr r0,[r4,#4]; bl Ogre::FixedString::release; 返回 this.
+  // LayoutAnchor 非多态, 逻辑偏移即宿主偏移.
+  LayoutDim *dim = reinterpret_cast<LayoutDim *>(((uintptr_t)this) + 8);
+  dim->~LayoutDim();
+  Ogre::FixedString::release(
+      reinterpret_cast<char *>(static_cast<uintptr_t>((*(uint32_t *)((char *)this + 0x4)))));
   return;
 }
 
