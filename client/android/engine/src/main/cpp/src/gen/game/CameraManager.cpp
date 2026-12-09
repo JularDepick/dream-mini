@@ -19,6 +19,14 @@ void CameraManager::LerpBackToTPSBackCamera()
 
 void CameraManager::deleteGameCamera()
 {
+  // ---- deleteGameCamera @ 0x0072ad44 ----
+  // 原库: +0x14 的 GameCamera 非空则先析构再 operator delete, 然后清槽.
+  uint32_t const cam = f0014_ptr;
+  if (cam == 0)
+    return;
+  reinterpret_cast<GameCamera *>((uintptr_t)cam)->~GameCamera();
+  ::operator delete(reinterpret_cast<void *>((uintptr_t)cam));
+  f0014_ptr = 0;
 }
 
 // ---- getCameraFov @ 0072ac84

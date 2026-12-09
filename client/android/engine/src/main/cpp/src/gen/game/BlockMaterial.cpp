@@ -332,9 +332,12 @@ uint BlockMaterial::canPutOntoPos(WorldProxy*, WCoord const&)
   return (uint)0;
 }
 
-bool BlockMaterial::canPutOntoFace(WorldProxy*, WCoord const&, int)
+bool BlockMaterial::canPutOntoFace(WorldProxy* p1, WCoord const& p2, int p3)
 {
-  return (bool)0;
+  /* 原库经本对象 vt[49] (类内即 canPutOntoPos) 派发; 第 3 实参所在 r3 被槽地址覆盖, 原库并不传递. */
+  (void)p3;
+  uintptr_t const vt = *(uintptr_t *)((char const *)(void const *)this);
+  return ((bool (*)(uintptr_t, WorldProxy *, WCoord const &))(*(uintptr_t *)(vt + thVSlot<0xc4>())))((uintptr_t)this, p1, p2);
 }
 
 

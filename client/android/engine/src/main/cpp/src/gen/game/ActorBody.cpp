@@ -96,9 +96,10 @@ void ActorBody::alterAvatarPartColor(Ogre::ColourValue, int, int, int)
 {
 }
 
-undefined4 ActorBody::alterBodyStyle(float, float, float, float, bool)
+undefined4 ActorBody::alterBodyStyle(float f1, float f2, float f3, float f4, bool b5)
 {
-  alterBodyStyleInnel(0.0f, 0.0f, 0.0f, 0.0f, false);
+  /* 原库把 4 个 float 与 1 个 bool 原样转给 alterBodyStyleInnel, 固定返回 1. */
+  alterBodyStyleInnel(f1, f2, f3, f4, b5);
   return (undefined4)1;
 }
 
@@ -424,9 +425,21 @@ bool ActorBody::isLoaded()
   return (((int32_t)(*(unsigned int *)((char *)thAt<0x48>(this)))) != 0);
 }
 
-bool ActorBody::isNormalEquip(int)
+bool ActorBody::isNormalEquip(int itemID)
 {
-  return (bool)0;
+  // 原库四个字面池槽(0xcd8ef8 / 0xcd8efc / 0xcd8f00 / 0xcd8f04)整字分别是
+  // 0xffffd057 / 0xffffd039 / 0xffffd022 / 0xffffd053; 前两段区间命中即真,
+  // 否则返回后两段区间(=0x10 / =5 的无符号比较)的逻辑或.
+  const uint32_t id = (uint32_t)itemID;
+  if ((uint32_t)(id + 0xFFFFD057u) <= 0x18u)
+  {
+    return true;
+  }
+  if ((uint32_t)(id + 0xFFFFD039u) <= 4u)
+  {
+    return true;
+  }
+  return ((uint32_t)(id + 0xFFFFD022u) <= 0x10u) || ((uint32_t)(id + 0xFFFFD053u) <= 5u);
 }
 
 // ---- lerpRotateTo @ 00cd6798

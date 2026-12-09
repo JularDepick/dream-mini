@@ -2,6 +2,7 @@
 // class: BlockFuelTank
 #include "gen/game/BlockFuelTank.h"
 #include "game/World.h"
+#include "game/ClientActor.h"
 #include "gen/th_abi.h"
 #include "gen/game/WCoord.h"
 #include "gen/physics/CollisionDetect.h"
@@ -79,8 +80,11 @@ void BlockFuelTank::onBlockRemoved(World* arg1, WCoord const& arg2, int arg3, in
   BlockMaterial::onBlockRemoved(arg1, arg2, arg3, arg4);
 }
 
-void BlockFuelTank::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+void BlockFuelTank::onBlockPlacedBy(World* world, WCoord const& pos, ClientPlayer* player)
 {
+  // 原库虚槽 World vt[20] +0x50 -> void setBlockData(WCoord const&, int, int).
+  int32_t const dir = (int32_t)((ClientActor *)(uintptr_t)player)->getCurPlaceDir();
+  ((void (*)(void *, void const *, int32_t, int32_t))(*(uintptr_t *)(*(uintptr_t *)world + thVSlot<0x50>())))((void *)world, &pos, dir, 3);
 }
 
 undefined4 BlockFuelTank::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

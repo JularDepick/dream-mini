@@ -79,9 +79,11 @@ void BlockSensor::onNotify(World*, WCoord const&, int)
 {
 }
 
-undefined4 BlockSensor::outputStrongEnergy(World*, WCoord const&, DirectionType)
+undefined4 BlockSensor::outputStrongEnergy(World* p1, WCoord const& p2, DirectionType p3)
 {
-  return (undefined4)0;
+  /* 原库经本对象 vt[54] (类内即 outputWeakEnergy) 派发, 三个实参原样传递. */
+  uintptr_t const vt = *(uintptr_t *)((char const *)(void const *)this);
+  return ((undefined4 (*)(uintptr_t, World *, WCoord const &, DirectionType))(*(uintptr_t *)(vt + thVSlot<0xd8>())))((uintptr_t)this, p1, p2, p3);
 }
 
 undefined4 BlockSensor::outputWeakEnergy(World*, WCoord const&, DirectionType)
@@ -114,7 +116,9 @@ uint BlockSensor::getFaceMtl(BiomeDef const*, DirectionType p2, int p3, BlockVec
 
 undefined4 BlockSensor::newObject()
 {
-  return (undefined4)0;
+  // ---- newObject @ 0x0x006c5288 ----
+  // 原库: 0xb0 字节裸分配后跑本类构造链, 返回内存首址; 与本类 32 位布局 sizeof 一致.
+  return (undefined4)(uintptr_t)new BlockSensor();
 }
 
 void BlockSensor::playSensorEffect(World*, WCoord const&)

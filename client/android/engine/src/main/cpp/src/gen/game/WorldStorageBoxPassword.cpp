@@ -50,7 +50,8 @@ void WorldStorageBoxPassword::setPassword(int arg1)
 
 undefined4 WorldStorageBoxPassword::getPassword()
 {
-  return (undefined4)0;
+  // 原库: ldr r3,[pc,#4](字面池 0x71c8d8 整字 0x764); ldr r0,[r0,r3]; bx lr.
+  return *thAt<0x764, uint32_t>(this);
 }
 
 static_assert(sizeof(WorldStorageBoxPassword_layout32) == 1892, "sizeof mismatch for WorldStorageBoxPassword");

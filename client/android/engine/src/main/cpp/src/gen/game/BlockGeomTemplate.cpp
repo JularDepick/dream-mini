@@ -289,8 +289,34 @@ void BlockGeomTemplate::setMesh(int, BlockGeomMesh*)
 {
 }
 
-void BlockGeomTemplate::transform4Height(unsigned int, GeomRawVertex*, GeomRawVertex const*, unsigned int, GetGeomDesc const*)
+void BlockGeomTemplate::transform4Height(unsigned int arg1, GeomRawVertex *arg2, GeomRawVertex const *arg3, unsigned int arg4, GetGeomDesc const *arg5)
 {
+  // ---- transform4Height @ 0x0077be6c ----
+  // 原库: 逐 9 字顶点把 x/z 各加 0.5 截断成整数, 合成 (z*2+x)*4+0x1c 的表内偏移取倍率,
+  // 乘到 y 上写进目标 +4 处; 模式非 5 时再按 1-(1-v)*k 回填目标 +0x20 处.
+  if (arg1 == 4 || arg4 == 0)
+    return;
+  uint32_t *d = reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(arg2) + 4);
+  uint32_t const *s = reinterpret_cast<uint32_t const *>(arg3);
+  uint32_t const *const send = s + arg4 * 9u;
+  uintptr_t const tab = reinterpret_cast<uintptr_t>(arg5);
+  do {
+    float const fz = *reinterpret_cast<float const *>(&s[2]);
+    float const fx = *reinterpret_cast<float const *>(&s[0]);
+    int32_t const iz = (int32_t)(fz + 0.5f);
+    int32_t const ix = (int32_t)(fx + 0.5f);
+    float const k = *reinterpret_cast<float const *>(tab + (uintptr_t)((iz * 2 + ix) * 4) + 0x1c);
+    float const fy = *reinterpret_cast<float const *>(&s[1]);
+    float const out = fy * k;
+    __builtin_memcpy(&d[0], &out, 4);
+    if (arg1 != 5) {
+      float const f8 = *reinterpret_cast<float const *>(&s[8]);
+      float const out2 = 1.0f - (1.0f - f8) * k;
+      __builtin_memcpy(&d[7], &out2, 4);
+    }
+    s += 9;
+    d += 9;
+  } while (s != send);
 }
 
 void BlockGeomTemplate::transformClipXZ(unsigned int, GeomRawVertex*, GeomRawVertex const*, unsigned int, GetGeomDesc const*)

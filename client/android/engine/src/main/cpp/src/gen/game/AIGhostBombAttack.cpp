@@ -21,6 +21,15 @@ AIGhostBombAttack::AIGhostBombAttack() : AIWizardProjectileAttack()
   return;
 }
 
+// ---- AIGhostBombAttack C1 @ 0x006afb54 (56B) ----
+// 反编译: 调基类带参构造, 重设 vptr; 无自有字段写入.
+AIGhostBombAttack::AIGhostBombAttack(ClientMob* mob, float fArg, int iReg, int iStack,
+             float fUnused, int iA, float fB, int iC, int iD)
+  : AIWizardProjectileAttack(mob, fArg, iReg, iStack, fUnused, iA, fB, iC, iD)
+{
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(int32_t)(iRam006afb88 + 0x6afb80) + 8U;
+}
+
 // ---- ~AIGhostBombAttack @ 006afb18
 AIGhostBombAttack::~AIGhostBombAttack()
 {

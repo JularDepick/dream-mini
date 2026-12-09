@@ -51,9 +51,10 @@ undefined4 ActorMoonMount::getFallHurtRate()
   return (undefined4)0;
 }
 
-undefined4 ActorMoonMount::init(int)
+undefined4 ActorMoonMount::init(int n1)
 {
-  return (undefined4)0;
+  /* 原库仅一处尾调用 ActorHorse::init(int), this 与实参原样传递, 返回值直接回传. */
+  return ActorHorse::init(n1);
 }
 
 // ---- startCharge @ 00d0fa48
@@ -126,9 +127,13 @@ void ActorMoonMount::playAttackSound()
 }
 
 // ---- setSkillCD @ 00d0e6cc
-void ActorMoonMount::setSkillCD(int, float)
+void ActorMoonMount::setSkillCD(int n1, float f)
 {
-  // 原库写 this + iRam00d0e6d8 (未解析 GOT 偏移), 该全局未定名, 跳过整个函数.
+  // 原库: cmp r1,#0; bne; ldr r3,[pc,#4](字面池 0xd0e6d8 整字 0x41c); str r2,[r0,r3].
+  if (n1 == 0)
+  {
+    *thAt<0x41c, float>(this) = f;
+  }
 }
 
 void ActorMoonMount_subvt1::index2Grid(int)

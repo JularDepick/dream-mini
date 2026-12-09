@@ -133,7 +133,9 @@ int BlockBed::getNearestEmptyChunkCoordinates(WCoord&, World*, WCoord const&, in
 
 undefined4 BlockBed::newObject()
 {
-  return (undefined4)0;
+  // ---- newObject @ 0x0x006c53c0 ----
+  // 原库: 0xac 字节裸分配后跑本类构造链, 返回内存首址; 与本类 32 位布局 sizeof 一致.
+  return (undefined4)(uintptr_t)new BlockBed();
 }
 
 void BlockBed::setBedOccupied(World*, WCoord const&, bool)

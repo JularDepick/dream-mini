@@ -82,7 +82,9 @@ undefined4 BlockTotem::getGeomMtl(BaseSection*, WCoord const&)
 
 undefined4 BlockTotem::newObject()
 {
-  return (undefined4)0;
+  // ---- newObject @ 0x0x006c51ec ----
+  // 原库: 0xb0 字节裸分配后跑本类构造链, 返回内存首址; 与本类 32 位布局 sizeof 一致.
+  return (undefined4)(uintptr_t)new BlockTotem();
 }
 
 static_assert(sizeof(BlockTotem_layout32) == 176, "sizeof mismatch for BlockTotem");

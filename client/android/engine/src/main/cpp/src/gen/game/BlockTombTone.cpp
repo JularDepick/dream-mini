@@ -97,9 +97,10 @@ void BlockTombTone::onNotify(World* arg1, WCoord const& arg2, int arg3)
   return;
 }
 
-uint BlockTombTone::canPutOntoPos(WorldProxy*, WCoord const&)
+uint BlockTombTone::canPutOntoPos(WorldProxy* p1, WCoord const& p2)
 {
-  return (uint)0;
+  /* 原库仅一处尾调用基类 BlockMaterial::canPutOntoPos(WorldProxy*, WCoord const&). */
+  return BlockMaterial::canPutOntoPos(p1, p2);
 }
 
 

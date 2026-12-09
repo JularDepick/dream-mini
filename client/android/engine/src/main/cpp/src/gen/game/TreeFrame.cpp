@@ -212,9 +212,10 @@ void TreeFrame::Draw()
 }
 
 // ---- Save @ 00f4a830
-int TreeFrame::Save(tinyxml2::XMLElement*, bool)
+int TreeFrame::Save(tinyxml2::XMLElement* p1, bool b2)
 {
-  return (int)0;
+  // 原库: 原样透传调基类 Frame::Save, 返回值直接回传.
+  return Frame::Save(p1, b2);
 }
 
 // ---- OnInputMessage @ 00f49ff4

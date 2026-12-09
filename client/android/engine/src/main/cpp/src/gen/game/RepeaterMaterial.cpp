@@ -38,9 +38,11 @@ undefined4 RepeaterMaterial::createBlockProtoMesh(int)
   return (undefined4)0;
 }
 
-bool RepeaterMaterial::isBuddyBlockID(int)
+bool RepeaterMaterial::isBuddyBlockID(int blockID)
 {
-  return (bool)0;
+  // 原库: 字面池 0xda639c 整字 0xfffffd42(= -702); add r1,ip 后 cmp r3(#1),r1; adcs
+  // → 返回 (uint)(blockID - 702) <= 1, 再按 8 位量截断.
+  return ((uint32_t)((uint32_t)blockID + 0xFFFFFD42u) < 2u);
 }
 
 void RepeaterMaterial::blockTick(World*, WCoord const&)

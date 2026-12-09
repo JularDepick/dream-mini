@@ -44,9 +44,10 @@ undefined4 ActorDragonMount::getFallHurtRate()
   return (undefined4)0;
 }
 
-undefined4 ActorDragonMount::init(int)
+undefined4 ActorDragonMount::init(int n1)
 {
-  return (undefined4)0;
+  /* 原库仅一处尾调用 ActorHorse::init(int), this 与实参原样传递, 返回值直接回传. */
+  return ActorHorse::init(n1);
 }
 
 // ---- startCharge @ 0x00ced48c ----

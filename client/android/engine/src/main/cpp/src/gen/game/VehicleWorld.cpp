@@ -47,7 +47,8 @@ undefined4 VehicleWorld::getChunkProvider()
 
 undefined4 VehicleWorld::getBlockTickMgr()
 {
-  return (undefined4)0;
+  // 原库: ldr r3,[pc,#4](字面池 0xd8e914 整字 0x634); ldr r0,[r0,r3]; bx lr.
+  return *thAt<0x634, uint32_t>(this);
 }
 
 undefined4 VehicleWorld::getEffectMgr()
@@ -85,14 +86,19 @@ undefined1 * VehicleWorld::getBlockLight(WCoord const&)
   return 0;
 }
 
-ushort VehicleWorld::getBlockID(WCoord const&)
+ushort VehicleWorld::getBlockID(WCoord const& a1)
 {
-  return (ushort)0;
+  // 原库: 字面池 0xd8edac 整字 0x614; 取该槽指针当 this 转发 getBlockID, 返回值原样(16 位).
+  return (ushort)((ActorVehicleAssemble *)(uintptr_t)(*thAt<0x614, uint32_t>(this)))
+      ->getBlockID((uintptr_t)(const void *)&a1);
 }
 
-int VehicleWorld::getBlockData(WCoord const&)
+int VehicleWorld::getBlockData(WCoord const& a1)
 {
-  return (int)0;
+  // 原库: ldr r3,[pc,#8](字面池 0xd8edbc 整字 0x614); ldr r0,[r0,r3];
+  // bl ActorVehicleAssemble::getBlockData; 实参 r1 原样透传.
+  return ((ActorVehicleAssemble *)(uintptr_t)(*thAt<0x614, uint32_t>(this)))
+      ->getBlockData((uintptr_t)(const void *)&a1);
 }
 
 int VehicleWorld::setBlockAll(WCoord const&, int, int, int, bool)
@@ -244,7 +250,8 @@ uint32_t VehicleWorld::getCurMapID()
 
 undefined4 VehicleWorld::getWorldProxy()
 {
-  return (undefined4)0;
+  // 原库: ldr r3,[pc,#4](字面池 0xd8e9b0 整字 0x61c); ldr r0,[r0,r3]; bx lr.
+  return *thAt<0x61c, uint32_t>(this);
 }
 
 void VehicleWorld::getBlockID(int a1, int a2, int a3)

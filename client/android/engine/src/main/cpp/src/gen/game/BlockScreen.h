@@ -31,7 +31,7 @@ public:
   virtual undefined4 baseTexNeed4BitAlpha();  // vt[78]
   // ---- non-virtual member functions ----
   uint ParseDoorData(BaseSection*, WCoord const&, bool&, bool&, bool&);  // 0x006dec54
-  void ParseDoorData(World*, WCoord const&, bool&, bool&, bool&);  // 0x006def8c
+  uint ParseDoorData(World*, WCoord const&, bool&, bool&, bool&);  // 0x006def8c
   uint ParseDoorDataInVehicle(VehicleWorld*, WCoord const&, bool&, bool&, bool&);  // 0x006def24
   uint isOpen(int);  // 0x006df0a8
   undefined4 newObject();  // 0x006c4e04

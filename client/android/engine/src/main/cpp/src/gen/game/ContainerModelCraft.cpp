@@ -118,9 +118,17 @@ void ContainerModelCraft::updateDisplay(float)
 {
 }
 
-undefined4 ContainerModelCraft::getAttrib(int)
+undefined4 ContainerModelCraft::getAttrib(int arg1)
 {
-  return (undefined4)0;
+  // ---- getAttrib @ 0x00703e04 ----
+  // 原库: 槽 0 才给值, 取 +0x100/+0xfc 的浮点比; 返回槽在 r0, 故按位返回.
+  if (arg1 != 0)
+    return (undefined4)0;
+  float const r = *reinterpret_cast<float const *>(&f0100_u32)
+                  / *reinterpret_cast<float const *>(&f00fc_u32);
+  uint32_t bits;
+  __builtin_memcpy(&bits, &r, 4);
+  return (undefined4)bits;
 }
 
 void ContainerModelCraft::MakeCustoModel(int, char const*, char const*, int)

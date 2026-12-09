@@ -123,9 +123,11 @@ undefined4 ActorBasketBall::leftClickInteract(ClientPlayer*)
   return (undefined4)0;
 }
 
-undefined4 ActorBasketBall::interact(ClientPlayer*, bool, bool)
+undefined4 ActorBasketBall::interact(ClientPlayer* p1, bool, bool)
 {
-  return (undefined4)0;
+  /* 原库经本对象 vt[42] (类内即 leftClickInteract) 派发, 只把第 1 实参传下去. */
+  uintptr_t const vt = *(uintptr_t *)((char const *)(void const *)this);
+  return ((undefined4 (*)(uintptr_t, ClientPlayer *))(*(uintptr_t *)(vt + thVSlot<0xa8>())))((uintptr_t)this, p1);
 }
 
 void ActorBasketBall::playBodyEffect(char const*, bool)

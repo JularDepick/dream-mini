@@ -107,9 +107,20 @@ void BlockSigns::computeTextXform(Ogre::WorldPos&, Ogre::Quaternion&, World*, Ve
 {
 }
 
-uint BlockSigns::isFreestand(int)
+uint BlockSigns::isFreestand(int blockID)
 {
-  return (uint)0;
+  // 原库两个字面池: 0x6e2318 整字 0x32f, 0x6e231c 整字 0xfffffc8a(= -886).
+  // id 等于 0x32f 直接返 1; 否则 (uint)(id-886) <= 5 时返 (id&1)^1, 其余返 0.
+  const uint32_t v = (uint32_t)blockID;
+  if (v == 0x32Fu)
+  {
+    return 1u;
+  }
+  if ((uint32_t)(v + 0xFFFFFC8Au) <= 5u)
+  {
+    return (~v) & 1u;
+  }
+  return 0u;
 }
 
 // ---- newObject @ 006c3270 ----

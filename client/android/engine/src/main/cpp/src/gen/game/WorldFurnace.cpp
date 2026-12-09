@@ -3,6 +3,7 @@
 #include "gen/game/WorldFurnace.h"
 #include "gen/game/World.h"
 #include "gen/th_abi.h"
+#include "gen/game/BackPackGrid.h"
 
 WorldFurnace::WorldFurnace()
 {

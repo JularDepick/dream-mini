@@ -68,6 +68,8 @@ bool OpenQQBuLuoJNI();
 void OnAppsFlyerStatisticsGameEventJNI(const char*, const char*, const char*, const char*, const char*, const char*, const char*);
 bool OnOpenMiniProgramJNI();
 bool OnOpenMiniProgramWithTypeJNI(int);
+int GameHasTPPayJNI();
+void OnSetGameEnvJNI();
 }
 
 // ---- AddQQFriend @ 0x00ee06cc ----
@@ -219,7 +221,8 @@ void Ogre::GameExit(bool p0)
 
 undefined4 Ogre::GameHasTPPay()
 {
-  return (undefined4)0;
+  /* 原库直接尾调用平台层 GameHasTPPayJNI(), r0 原样回传. */
+  return (undefined4)GameHasTPPayJNI();
 }
 
 // ---- GameMoreGame @ 0x00ee0544 ----
@@ -673,6 +676,8 @@ void Ogre::OnSdkSwitch()
 
 undefined4 Ogre::OnSetGameEnv()
 {
+  /* 原库调用平台层 OnSetGameEnvJNI() 后把 r0 置 0 返回, 忽略 JNI 的返回值. */
+  OnSetGameEnvJNI();
   return (undefined4)0;
 }
 
@@ -1085,13 +1090,16 @@ void Ogre::crashlyticsLog(char const* param_2)
   return;
 }
 
-undefined4 Ogre::createChassisConvexMesh(physx::PxVec3 const*, unsigned int, physx::PxPhysics&, physx::PxCooking&)
+undefined4 Ogre::createChassisConvexMesh(physx::PxVec3 const* a1, unsigned int a2, physx::PxPhysics& a3, physx::PxCooking& a4)
 {
-  return (undefined4)0;
+  /* 原库仅一处尾调用同形参的 createConvexMesh, 四个实参原样传递. */
+  return createConvexMesh(a1, a2, a3, a4);
 }
 
-void Ogre::createChassisTriangleMesh(physx::PxVec3 const* a1, unsigned int a2, unsigned int const* a3, unsigned int, physx::PxPhysics& a5, physx::PxCooking& a6)
+void Ogre::createChassisTriangleMesh(physx::PxVec3 const* a1, unsigned int a2, unsigned int const* a3, unsigned int a4, physx::PxPhysics& a5, physx::PxCooking& a6)
 {
+  /* 原库把第 5/6 实参搬到栈上后尾调用 createTriangleMesh, 六个实参顺序不变. */
+  createTriangleMesh(a1, a2, a3, a4, a5, a6);
 }
 
 undefined4 Ogre::createConvexMesh(physx::PxVec3 const*, unsigned int, physx::PxPhysics&, physx::PxCooking&)
@@ -1125,8 +1133,10 @@ void Ogre::decompressBlockETC2c(unsigned int, unsigned int, unsigned char*, int,
 {
 }
 
-void Ogre::decompressBlockPlanar57(unsigned int, unsigned int, unsigned char*, int, int, int, int)
+void Ogre::decompressBlockPlanar57(unsigned int a1, unsigned int a2, unsigned char* a3, int a4, int a5, int a6, int a7)
 {
+  /* 原库把第 5/6/7 实参搬到栈上, 第 8 实参固定为 3, 然后尾调用 decompressBlockPlanar57c. */
+  decompressBlockPlanar57c(a1, a2, a3, a4, a5, a6, a7, 3);
 }
 
 void Ogre::decompressBlockPlanar57c(unsigned int, unsigned int, unsigned char*, int, int, int, int, int)

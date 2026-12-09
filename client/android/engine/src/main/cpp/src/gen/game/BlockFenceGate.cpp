@@ -33,9 +33,11 @@ void BlockFenceGate::createPickData(CollisionDetect* collide, World* world, WCoo
   ModelBlockMaterial::createCollideData(collide, world, pos);
 }
 
-uint BlockFenceGate::canBlocksMovement(World*, WCoord const&)
+uint BlockFenceGate::canBlocksMovement(World* world, WCoord const& pos)
 {
-  return (uint)0;
+  // 原库虚槽 World vt[16] +0x40 -> int getBlockData(WCoord const&).
+  int32_t const data = ((int32_t (*)(void *, void const *))(*(uintptr_t *)(*(uintptr_t *)world + thVSlot<0x40>())))((void *)world, &pos);
+  return (uint)((data >> 2) == 0);
 }
 
 // ---- onBlockPlacedBy @ 0x00da9eb8

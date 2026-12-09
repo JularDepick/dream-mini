@@ -20,6 +20,15 @@ AIGhostIceAttack::AIGhostIceAttack() : AIWizardProjectileAttack()
   return;
 }
 
+// ---- AIGhostIceAttack C1 @ 0x006afd2c (56B) ----
+// 反编译: 调基类带参构造, 重设 vptr; 无自有字段写入.
+AIGhostIceAttack::AIGhostIceAttack(ClientMob* mob, float fArg, int iReg, int iStack,
+             float fUnused, int iA, float fB, int iC, int iD)
+  : AIWizardProjectileAttack(mob, fArg, iReg, iStack, fUnused, iA, fB, iC, iD)
+{
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(int32_t)(iRam006afd60 + 0x6afd58) + 8U;
+}
+
 // ---- ~AIGhostIceAttack @ 006afcf0
 AIGhostIceAttack::~AIGhostIceAttack()
 {

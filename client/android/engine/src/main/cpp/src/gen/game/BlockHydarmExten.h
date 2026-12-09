@@ -33,6 +33,10 @@ public:
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
 // pack(1) so that the compiler does not insert padding of its own: the
 // recovered offsets are the ground truth, not the host ABI.
+
+// ---- 自由函数声明: 活塞伸缩判定. canAttachedToMecha 以第 4 实参调用. ----
+int CanPistonExtenExist(int);
+
 #pragma pack(push, 1)
 struct BlockHydarmExten_layout32
 {

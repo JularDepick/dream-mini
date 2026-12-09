@@ -33,7 +33,7 @@ public:
   virtual void getBaseTexName(char*, BlockDef const*, int&);  // vt[77]
   // ---- non-virtual member functions ----
   uint ParseDoorData(BaseSection*, WCoord const&, bool&, bool&, bool&);  // 0x00da1ce0
-  void ParseDoorData(World*, WCoord const&, bool&, bool&, bool&);  // 0x00da1f84
+  uint ParseDoorData(World*, WCoord const&, bool&, bool&, bool&);  // 0x00da1f84
   uint ParseDoorDataInVehicle(VehicleWorld*, WCoord const&, bool&, bool&, bool&);  // 0x00da1ef8
   uint isOpen(int);  // 0x00da2318
   undefined4 newObject();  // 0x006c5548

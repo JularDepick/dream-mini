@@ -138,9 +138,15 @@ void LivingAttrib::addBuffTimeExtended(int, int, float)
 {
 }
 
-undefined4 LivingAttrib::addEnchant(int, int, int)
+undefined4 LivingAttrib::addEnchant(int slot, int enchantId, int level)
 {
-  return (undefined4)0;
+  // 原库虚槽 ActorAttrib vt[18] +0x48 -> undefined4 getEquipGrid(EQUIP_SLOT_TYPE); 反解体丢了枚举实参, 按头形参补回.
+  BackPackGrid *grid = reinterpret_cast<BackPackGrid *>((uintptr_t)((undefined4 (*)(void *, int))(*(uintptr_t *)(*(uintptr_t *)this + thVSlot<0x48>())))((void *)this, slot));
+  if (grid == 0)
+  {
+    return 0;
+  }
+  return grid->addEnchant(enchantId * 100 + level, true);
 }
 
 void LivingAttrib::addEquipBuff(int)

@@ -92,9 +92,17 @@ void ContainerWorkshop::updateDisplay(float)
 {
 }
 
-undefined4 ContainerWorkshop::getAttrib(int)
+undefined4 ContainerWorkshop::getAttrib(int arg1)
 {
-  return (undefined4)0;
+  // ---- getAttrib @ 0x0070efc8 ----
+  // 原库: 槽 0 才给值, 取 +0xd4/+0xd0 的浮点比; 返回槽在 r0, 故按位返回.
+  if (arg1 != 0)
+    return (undefined4)0;
+  float const r = *reinterpret_cast<float const *>(&f00d4_u32)
+                  / *reinterpret_cast<float const *>(&f00d0_u32);
+  uint32_t bits;
+  __builtin_memcpy(&bits, &r, 4);
+  return (undefined4)bits;
 }
 
 void ContainerWorkshop::MakeCustoModel(int, char const*, char const*, int)

@@ -25,9 +25,20 @@ undefined8 StatisticRainforest::getMapId()
   return (undefined8)0;
 }
 
-bool StatisticRainforest::hasRainForestBiome(Chunk*)
+bool StatisticRainforest::hasRainForestBiome(Chunk* pChunk)
 {
-  return (bool)0;
+  // 原库: 四个字节偏移 0x420 / 字面池 0xa37254(整字 0x42f) / 字面池 0xa37258(整字 0x51f)
+  // / 0x510, 任一等于 0x27 即命中.
+  if (pChunk == 0)
+  {
+    return false;
+  }
+  if ((*thAt<0x420, uint8_t>(pChunk) == 0x27) || (*thAt<0x42F, uint8_t>(pChunk) == 0x27) ||
+      (*thAt<0x51F, uint8_t>(pChunk) == 0x27))
+  {
+    return true;
+  }
+  return *thAt<0x510, uint8_t>(pChunk) == 0x27;
 }
 
 bool StatisticRainforest::isNeedReportMonsterId(int monsterId)

@@ -76,7 +76,14 @@ undefined1 BTreeIns::Init(char const*)
 
 uint BTreeIns::IsTargetValid()
 {
-  return (uint)0;
+  // 原库虚槽 ClientActor vt[45] +0xb4 -> bool isDead().
+  ClientActor *target = reinterpret_cast<ClientActor *>((uintptr_t)f0038_ptr);
+  if ((target == 0) ||
+      (((uint8_t (*)(void *))(*(uintptr_t *)(*(uintptr_t *)target + thVSlot<0xb4>())))((void *)target) != 0))
+  {
+    return 0;
+  }
+  return (*thAt<0x18, uint32_t>(target)) >> 0x1f;
 }
 
 // ---- Release @ 0x00fb6e30 ----

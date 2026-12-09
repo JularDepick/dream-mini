@@ -122,9 +122,14 @@ void ActorDouDuMount::playAttackSound()
 }
 
 // ---- setSkillCD @ 0x00ce7bf4 ----
-void ActorDouDuMount::setSkillCD(int, float)
+void ActorDouDuMount::setSkillCD(int n1, float f)
 {
-  // 原库写偏移取未定义全局 iRam00ce7c00, 无具名常量, 跳过整个函数.
+  // 原库: cmp r1,#0; bne; ldr r3,[pc,#4](字面池 0xce7c00 整字 0x41c); str r2,[r0,r3].
+  // 首形参为 0 时把浮点实参的位型写到 this+0x41c.
+  if (n1 == 0)
+  {
+    *thAt<0x41c, float>(this) = f;
+  }
 }
 
 void ActorDouDuMount::setZoomByUseSkill()

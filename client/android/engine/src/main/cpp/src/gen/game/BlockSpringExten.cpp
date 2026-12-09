@@ -40,9 +40,17 @@ bool BlockSpringExten::canPutOntoFace(WorldProxy*, WCoord const&, int)
   return (bool)0;
 }
 
-undefined4 BlockSpringExten::canAttachedToMecha(int, DirectionType, int, int)
+undefined4 BlockSpringExten::canAttachedToMecha(int a1, DirectionType a2, int a3, int)
 {
-  return (undefined4)0;
+  // 原库: ldr r0,[pc,#0x24](字面池 0x6e9bd0 整字 0xfffffcb6 = -842); add r3,ip;
+  // bics r3,#2; 非 0 返回 0; 否则 (a1&7) 与朝向 a2 的相邻方向 (偶数 +1 / 奇数 -1) 比.
+  if ((((uint32_t)a3 + 0xFFFFFCB6u) & 0xFFFFFFFDu) != 0u)
+  {
+    return 0;
+  }
+  const uint32_t dir = (uint32_t)a2;
+  const uint32_t neighbour = ((dir & 1u) != 0u) ? (dir - 1u) : (dir + 1u);
+  return ((((uint32_t)a1) & 7u) == neighbour) ? 1u : 0u;
 }
 
 // ---- newObject @ 006c5100 ----

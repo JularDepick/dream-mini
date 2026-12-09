@@ -2,6 +2,7 @@
 // class: BlockLockedChest
 #include "gen/game/BlockLockedChest.h"
 #include "gen/th_abi.h"
+#include "game/ClientPlayer.h"
 #include "game/ClientActor.h"
 
 BlockLockedChest::BlockLockedChest()
@@ -46,9 +47,15 @@ undefined4 BlockLockedChest::onTrigger(World*, WCoord const&, DirectionType, Cli
   return (undefined4)0;
 }
 
-undefined4 BlockLockedChest::getDestroyHardness(int, ClientPlayer*)
+undefined4 BlockLockedChest::getDestroyHardness(int, ClientPlayer* a2)
 {
-  return (undefined4)0;
+  // 原库: cmp r2,#0 为空则返回字面池 0xd9c918 整字 0xbf800000(float -1.0f);
+  // 否则 bl ClientPlayer::isHost, 非 0 时读块材质的 0x2c 字, 为 0 同样返回 -1.0f.
+  if ((a2 != 0) && (a2->isHost() != 0))
+  {
+    return *thAtRaw<0x2c, uint32_t>((void *)(uintptr_t)(*thAt<0xc, uint32_t>(this)));
+  }
+  return 0xBF800000u;
 }
 
 // ---- getDrawType @ 00d9c7fc

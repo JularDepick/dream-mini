@@ -208,6 +208,10 @@ public:
   // f0100_unknown: width unknown (guess)
 };
 
+// ---- 自由函数声明: 比较器信号. BlockArithmatic/ComparatorMaterial 的
+// getOutputPowerStrength 以 (World*, WCoord const&) 调用, 返回值取低 4 位. ----
+int GetComparatorSignal(World*, WCoord const&);
+
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
 // pack(1) so that the compiler does not insert padding of its own: the
 // recovered offsets are the ground truth, not the host ABI.

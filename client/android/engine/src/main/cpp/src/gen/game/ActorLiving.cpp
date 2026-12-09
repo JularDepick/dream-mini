@@ -53,7 +53,9 @@ undefined4 ActorLiving::preventActorSpawning()
 
 undefined4 ActorLiving::canBeCollidedWith()
 {
-  return (undefined4)0;
+  // 原库虚槽 ClientActor vt[45] +0xb4 -> bool isDead(); 原库取反即"可碰撞".
+  uint8_t const dead = ((uint8_t (*)(void *))(*(uintptr_t *)(*(uintptr_t *)this + thVSlot<0xb4>())))((void *)this);
+  return (undefined4)(dead ^ 1u);
 }
 
 undefined4 ActorLiving::attackedFrom(OneAttackData&, ClientActor*)

@@ -45,7 +45,9 @@ void BlockGoal::onNotify(World*, WCoord const&, int)
 
 undefined4 BlockGoal::newObject()
 {
-  return (undefined4)0;
+  // ---- newObject @ 0x0x006c51d0 ----
+  // 原库: 0xc4 字节裸分配后跑本类构造链, 返回内存首址; 与本类 32 位布局 sizeof 一致.
+  return (undefined4)(uintptr_t)new BlockGoal();
 }
 
 static_assert(sizeof(BlockGoal_layout32) == 196, "sizeof mismatch for BlockGoal");

@@ -56,7 +56,22 @@ void WorldStorageBox::onSubtractItem(BackPackGrid*, int)
 
 undefined4 WorldStorageBox::getGridCount()
 {
-  return (undefined4)0;
+  // 原库: 先读 this+0x760, 为正直接返回; 否则字面池 0x71dde8 整字 0x75c 与 0x758
+  // 任一非零返回 60, 都为 0 返回 30.
+  const int32_t size = (int32_t)(*thAt<0x760, uint32_t>(this));
+  if (size > 0)
+  {
+    return (undefined4)size;
+  }
+  if (*thAt<0x75c, uint32_t>(this) != 0u)
+  {
+    return 0x3Cu;
+  }
+  if (*thAt<0x758, uint32_t>(this) != 0u)
+  {
+    return 0x3Cu;
+  }
+  return 0x1Eu;
 }
 
 undefined4 WorldStorageBox::addItem(int, int, int, int, int const*, void*, char const*)

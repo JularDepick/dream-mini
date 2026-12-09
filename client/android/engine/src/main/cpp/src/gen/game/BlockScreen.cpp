@@ -47,9 +47,11 @@ void BlockScreen::createCollideData(CollisionDetect*, World*, WCoord const&)
 {
 }
 
-uint BlockScreen::canBlocksMovement(World*, WCoord const&)
+uint BlockScreen::canBlocksMovement(World* world, WCoord const& pos)
 {
-  return (uint)0;
+  // 原库虚槽 World vt[16] +0x40 -> int getBlockData(WCoord const&).
+  uint32_t const data = ((uint32_t (*)(void *, void const *))(*(uintptr_t *)(*(uintptr_t *)world + thVSlot<0x40>())))((void *)world, &pos);
+  return (~(data >> 3)) & 1u;
 }
 
 void BlockScreen::onNotify(World*, WCoord const&, int)
@@ -98,8 +100,9 @@ uint BlockScreen::ParseDoorData(BaseSection*, WCoord const&, bool&, bool&, bool&
   return (uint)0;
 }
 
-void BlockScreen::ParseDoorData(World*, WCoord const&, bool&, bool&, bool&)
+uint BlockScreen::ParseDoorData(World*, WCoord const&, bool&, bool&, bool&)
 {
+  return (uint)0;
 }
 
 uint BlockScreen::ParseDoorDataInVehicle(VehicleWorld*, WCoord const&, bool&, bool&, bool&)

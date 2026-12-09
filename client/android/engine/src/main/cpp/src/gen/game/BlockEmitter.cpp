@@ -3,6 +3,7 @@
 #include "gen/game/BlockEmitter.h"
 #include <new>
 #include "gen/game/BaseSection.h"
+#include "gen/th_abi.h"
 #include "game/World.h"
 #include "game/ClientPlayer.h"
 
@@ -69,6 +70,9 @@ undefined4 BlockEmitter::getTickInterval()
 
 void BlockEmitter::onBlockPlacedBy(World* a1, WCoord const& a2, ClientPlayer* a3)
 {
+  // 原库虚槽 World vt[20] +0x50 -> void setBlockData(WCoord const&, int, int).
+  int32_t const dir = (int32_t)a3->getPlaceDirToBlock((int *)&a2);
+  ((void (*)(void *, void const *, int32_t, int32_t))(*(uintptr_t *)(*(uintptr_t *)a1 + thVSlot<0x50>())))((void *)a1, &a2, dir, 3);
 }
 
 undefined4 BlockEmitter::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

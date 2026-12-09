@@ -28,9 +28,10 @@ int BTNodeRoot::GetType() const
   return (int)(uintptr_t)"BTNodeRoot";
 }
 
-undefined4 BTNodeRoot::RunActive(BTNodeRunData const&)
+undefined4 BTNodeRoot::RunActive(BTNodeRunData const& p1)
 {
-  return (undefined4)0;
+  /* 原库仅一处尾调用 BTNodeSingle::RunActive(BTNodeRunData const&), 32 位返回值原样回传. */
+  return (undefined4)BTNodeSingle::RunActive(p1);
 }
 
 static_assert(sizeof(BTNodeRoot_layout32) == 60, "sizeof mismatch for BTNodeRoot");

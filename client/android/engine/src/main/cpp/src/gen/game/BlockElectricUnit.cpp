@@ -60,9 +60,11 @@ void BlockElectricUnit::onNotify(World*, WCoord const&, int)
 {
 }
 
-undefined4 BlockElectricUnit::outputStrongEnergy(World*, WCoord const&, DirectionType)
+undefined4 BlockElectricUnit::outputStrongEnergy(World* p1, WCoord const& p2, DirectionType p3)
 {
-  return (undefined4)0;
+  /* 原库经本对象 vt[54] (类内即 outputWeakEnergy) 派发, 三个实参原样传递. */
+  uintptr_t const vt = *(uintptr_t *)((char const *)(void const *)this);
+  return ((undefined4 (*)(uintptr_t, World *, WCoord const &, DirectionType))(*(uintptr_t *)(vt + thVSlot<0xd8>())))((uintptr_t)this, p1, p2, p3);
 }
 
 undefined4 BlockElectricUnit::outputWeakEnergy(World*, WCoord const&, DirectionType)

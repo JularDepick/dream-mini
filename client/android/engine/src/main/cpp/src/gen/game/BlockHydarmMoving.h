@@ -31,6 +31,10 @@ public:
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
 // pack(1) so that the compiler does not insert padding of its own: the
 // recovered offsets are the ground truth, not the host ABI.
+
+// ---- 自由函数声明: 活塞世界对象. dropBlockAsItem 以 (World*, WCoord const&) 调用. ----
+void GetWorldPiston(World*, WCoord const&);
+
 #pragma pack(push, 1)
 struct BlockHydarmMoving_layout32
 {

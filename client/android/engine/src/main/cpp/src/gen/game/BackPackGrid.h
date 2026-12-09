@@ -69,6 +69,14 @@ public:
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
 // pack(1) so that the compiler does not insert padding of its own: the
 // recovered offsets are the ground truth, not the host ABI.
+
+// ---- 容器格子批量操作自由函数: 五个 World*Container 族的 addItem/onInsertItem
+// 与 calComparatorInputOverride 只差这三个名字; 首参为宿主容器, 格子步长 0x3c. ----
+class BaseContainer;
+int InsertItemIntoArray(BaseContainer*, BackPackGrid*, int, int, int, int, int, int const*, void*, char const*);
+int InsertItemIntoArray(BaseContainer*, BackPackGrid*, int, BackPackGrid const&, int);
+int CalculateItemsComparatorInput(BackPackGrid const*, int);
+
 #pragma pack(push, 1)
 struct BackPackGrid_layout32
 {

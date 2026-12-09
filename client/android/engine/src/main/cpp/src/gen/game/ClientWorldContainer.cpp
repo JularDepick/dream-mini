@@ -129,7 +129,10 @@ undefined4 * ClientWorldContainer::getBrushMonsterAttr()
 
 bool ClientWorldContainer::getEditFlag()
 {
-  return (bool)0;
+  // ---- getEditFlag @ 0x006fa9a0 ----
+  // 原库: +0x38 指向对象的 +4 处浮点 > 0 即编辑态.
+  uint32_t const p = f0038_u32;
+  return *reinterpret_cast<float const *>((uintptr_t)p + 4) > 0.0f;
 }
 
 void ClientWorldContainer::getMachineAttribute(int, bool)

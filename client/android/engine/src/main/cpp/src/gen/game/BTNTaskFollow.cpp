@@ -39,9 +39,10 @@ void BTNTaskFollow::OnEnd()
   BTNodeTask::OnEnd();
 }
 
-bool BTNTaskFollow::ActivateCondition(BTNodeRunData const&)
+bool BTNTaskFollow::ActivateCondition(BTNodeRunData const& p1)
 {
-  return (bool)0;
+  /* 原库仅一处尾调用 BTNodeBase::ActivateCondition(BTNodeRunData const&), 返回值直接回传. */
+  return BTNodeBase::ActivateCondition(p1);
 }
 
 bool BTNTaskFollow::RunBefore(BTNodeRunData const&)

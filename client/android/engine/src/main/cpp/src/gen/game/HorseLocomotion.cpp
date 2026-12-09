@@ -42,9 +42,32 @@ void HorseLocomotion::doJump()
 {
 }
 
-undefined4 HorseLocomotion::getGravityFactor(bool)
+undefined4 HorseLocomotion::getGravityFactor(bool a1)
 {
-  return (undefined4)0;
+  // 原库: 0x124 字节非 0 走第一支, 否则看 0xa4 子对象 +0x98 的 bit3;
+  // 字面池 0xcfdec4 整字 0x3dcccccd(0.1f), 另有立即数 0x3f800000(1.0f).
+  if (*thAt<0x124, uint8_t>(this) != 0)
+  {
+    if (a1)
+    {
+      return *thAt<0x128, uint32_t>(this);
+    }
+    if (*thAt<0xa8, uint8_t>(this) == 0)
+    {
+      return *thAt<0x12c, uint32_t>(this);
+    }
+    return 0x3F800000u;
+  }
+  if (a1)
+  {
+    return 0x3F800000u;
+  }
+  const uint32_t res = *thAt<0xa4, uint32_t>(this);
+  if (((*thAtRaw<0x98, uint32_t>((void *)(uintptr_t)res) << 0x1C) & 0x80000000u) != 0u)
+  {
+    return 0x3DCCCCCDu;
+  }
+  return 0x3F800000u;
 }
 
 void HorseLocomotion::moveEntityWithHeading(float, float)

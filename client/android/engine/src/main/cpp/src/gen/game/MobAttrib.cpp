@@ -97,7 +97,14 @@ undefined4 MobAttrib::getBags()
 
 undefined4 MobAttrib::getFoodReduce()
 {
-  return (undefined4)0;
+  // 原库: 句柄 0xa8 为 0 时 movs r0,#1; rsbs 得 -1; 否则 ldr r2,[pc,#8]
+  // (字面池 0xcc26d4 整字 0x444) 后读 句柄+0x444.
+  const uint32_t handle = *thAt<0xa8, uint32_t>(this);
+  if (handle == 0u)
+  {
+    return 0xFFFFFFFFu;
+  }
+  return *thAtRaw<0x444, uint32_t>((void *)(uintptr_t)handle);
 }
 
 undefined4 MobAttrib::getMaxFood()

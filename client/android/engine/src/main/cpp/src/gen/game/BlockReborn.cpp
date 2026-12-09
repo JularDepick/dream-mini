@@ -44,9 +44,15 @@ undefined4 BlockReborn::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-undefined4 BlockReborn::getDestroyHardness(int, ClientPlayer*)
+undefined4 BlockReborn::getDestroyHardness(int a1, ClientPlayer*)
 {
-  return (undefined4)0;
+  // 原库: lsls r3,r1,#0x1d 取形参 bit2; 置位返回字面池 0x6d7e68 整字 0xbf800000
+  // (字节序 00 00 80 bf, 即 float -1.0f 的位型); 否则读块材质的 0x2c 字.
+  if ((a1 & 4) != 0)
+  {
+    return 0xBF800000u;
+  }
+  return *thAtRaw<0x2c, uint32_t>((void *)(uintptr_t)(*thAt<0xc, uint32_t>(this)));
 }
 
 // ---- getBlockGeomID @ 0x006d80b0
