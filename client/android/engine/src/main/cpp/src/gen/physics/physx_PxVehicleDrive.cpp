@@ -33,8 +33,9 @@ bool physx::PxVehicleDrive::isKindOf(char const* name)
   return strcmp(name, "PxVehicleDrive") == 0 || strcmp(name, "PxBase") == 0;
 }
 
-void physx::PxVehicleDrive::init(unsigned int)
+void physx::PxVehicleDrive::init(unsigned int p0)
 {
+  reinterpret_cast<physx::PxVehicleWheels*>(this)->init(p0);
 }
 
 void physx::PxVehicleDrive::requiresObjects(physx::PxProcessPxBaseCallback&)
@@ -56,6 +57,7 @@ int physx::PxVehicleDrive::computeByteSize(unsigned int)
 
 void physx::PxVehicleDrive::free()
 {
+  reinterpret_cast<physx::PxVehicleWheels*>(this)->free();
 }
 
 void physx::PxVehicleDrive::getBinaryMetaData(physx::PxOutputStream&)
@@ -90,6 +92,7 @@ void physx::PxVehicleDrive::setToRestState()
   *thAt<0xec, unsigned int>(this) = 0u;
 }
 
-void physx::PxVehicleDrive::setup(physx::PxPhysics*, physx::PxRigidBody*, physx::PxVehicleWheelsSimData const&, unsigned int, unsigned int)
+void physx::PxVehicleDrive::setup(physx::PxPhysics* p0, physx::PxRigidBody* p1, physx::PxVehicleWheelsSimData const& p2, unsigned int p3, unsigned int p4)
 {
+  reinterpret_cast<physx::PxVehicleWheels*>(this)->setup(p0,p1,p2,p3,p4);
 }

@@ -36,7 +36,24 @@ AITargetOwnerHurtee::~AITargetOwnerHurtee()
 
 undefined4 AITargetOwnerHurtee::willRun()
 {
-  return (undefined4)0;
+  uintptr_t actor = *thAt<0x8, uintptr_t>(this);
+  uintptr_t ownerField = *thAtU<0x240, uintptr_t>(actor);
+  if (ownerField == 0) {
+    return (undefined4)0;
+  }
+  uintptr_t owner = (uintptr_t)reinterpret_cast<ClientMob *>(ownerField)->getTamedOwner();
+  if (owner == 0) {
+    return (undefined4)0;
+  }
+  uint32_t myType = *thAt<0x14, uint32_t>(this);
+  uint32_t ownerType = *thAtU<0xb4, uint32_t>(owner);
+  if (myType == ownerType) {
+    return (undefined4)0;
+  }
+  if (!AITarget::isSuitableTarget(reinterpret_cast<ClientActor *>(owner))) {
+    return (undefined4)0;
+  }
+  return (undefined4)reinterpret_cast<ClientMob *>(actor)->followOwnerAttack(reinterpret_cast<ClientActor *>(owner), nullptr);
 }
 
 // ---- start @ 0x006bcc48 ----

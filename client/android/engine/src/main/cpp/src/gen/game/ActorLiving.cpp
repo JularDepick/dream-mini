@@ -126,7 +126,11 @@ undefined4 ActorLiving::getCustomScale()
 
 undefined4 ActorLiving::isBurning()
 {
-  return (undefined4)0;
+  uintptr_t attrib = *thAt<0xb0, uintptr_t>(this);
+  if (attrib == 0) {
+    return (undefined4)0;
+  }
+  return reinterpret_cast<LivingAttrib *>(attrib)->hasBuffByNature(1);
 }
 
 // ---- setFire @ 00d63524

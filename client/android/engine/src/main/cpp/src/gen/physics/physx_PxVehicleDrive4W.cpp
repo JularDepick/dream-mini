@@ -61,6 +61,7 @@ int * physx::PxVehicleDrive4W::createObject(unsigned char*&, physx::PxDeserializ
 
 void physx::PxVehicleDrive4W::free()
 {
+  reinterpret_cast<physx::PxVehicleDrive*>(this)->free();
 }
 
 void physx::PxVehicleDrive4W::getBinaryMetaData(physx::PxOutputStream&)

@@ -24,8 +24,12 @@ void UndoOperationJimu::redo()
   return;
 }
 
-void UndoOperationJimu::getSetBlockObj(UndoOperation*)
+undefined4 UndoOperationJimu::getSetBlockObj(UndoOperation* op)
 {
+  if (op == 0) {
+    return 0;
+  }
+  return (undefined4)(uintptr_t)op;
 }
 
 void UndoOperationJimu::saveSubOperation(UndoOperation*)

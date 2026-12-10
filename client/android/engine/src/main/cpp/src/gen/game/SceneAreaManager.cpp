@@ -96,12 +96,30 @@ undefined4 SceneAreaManager::GetAreaByPosition(int, int, int)
   return (undefined4)0;
 }
 
-void SceneAreaManager::GetAreaCenterPos(unsigned int, int&, int&, int&)
+undefined4 SceneAreaManager::GetAreaCenterPos(unsigned int areaId, int& outX, int& outY, int& outZ)
 {
+  uintptr_t area = (uintptr_t)GetSceneArea(areaId);
+  if (area == 0) {
+    return 0;
+  }
+  uintptr_t rect = area;
+  outX = (int)(*(uint32_t *)(rect + 0x70) + *(uint32_t *)(rect + 0x7c)) / 2;
+  outY = (int)(*(uint32_t *)(rect + 0x74) + *(uint32_t *)(rect + 0x80)) / 2;
+  outZ = (int)(*(uint32_t *)(rect + 0x78) + *(uint32_t *)(rect + 0x84)) / 2;
+  return 1;
 }
 
-void SceneAreaManager::GetAreaRectLength(unsigned int, int&, int&, int&)
+undefined4 SceneAreaManager::GetAreaRectLength(unsigned int areaId, int& outX, int& outY, int& outZ)
 {
+  uintptr_t area = (uintptr_t)GetSceneArea(areaId);
+  if (area == 0) {
+    return 0;
+  }
+  uintptr_t rect = area;
+  outX = (int)*(uint32_t *)(rect + 0x7c) - (int)*(uint32_t *)(rect + 0x70);
+  outY = (int)*(uint32_t *)(rect + 0x80) - (int)*(uint32_t *)(rect + 0x74);
+  outZ = (int)*(uint32_t *)(rect + 0x84) - (int)*(uint32_t *)(rect + 0x78);
+  return 1;
 }
 
 void SceneAreaManager::GetAreaRectRange(unsigned int, int&, int&, int&, int&, int&, int&)

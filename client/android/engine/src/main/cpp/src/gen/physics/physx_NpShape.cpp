@@ -63,6 +63,7 @@ physx::NpShape::~NpShape()
 
 void physx::NpShape::release()
 {
+  releaseInternal();
 }
 
 int physx::NpShape::getConcreteTypeName()

@@ -111,10 +111,9 @@ undefined4 LayoutAnchor::SetPoint(FRAMEPOINT_T v1, FRAMEPOINT_T v2, LayoutDim co
 // ---- SetRelFrame @ 00f21918
 void LayoutAnchor::SetRelFrame(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char o1)
 {
-  uint32_t v2 = 0;
-  uint32_t v3 = 0;
-  uintptr_t __b_o1 = (uintptr_t)&o1;
-  stub_stub_operator_FixedString_assign(((uintptr_t)this) + 4,ui01_fldd((uintptr_t)__b_o1, 0),v2,v3,v3);
+  char const *s = *reinterpret_cast<char const **>(&o1);
+  Ogre::FixedString &slot = *reinterpret_cast<Ogre::FixedString *>((char *)this + 4);
+  slot = s;
   return;
 }
 

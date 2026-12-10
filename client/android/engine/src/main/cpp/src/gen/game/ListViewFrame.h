@@ -45,7 +45,7 @@ public:
   void insertCellAtIndex(int);  // 0x00f2a70c
   undefined4 numberOfCellsInTableView();  // 0x00f28a20
   void removeCellAtIndex(int);  // 0x00f2a8f4
-  void reset();  // 0x00f29728
+  undefined4 reset();  // 0x00f29728
   void scrollTo(int);  // 0x00f294bc
   void scrollToBottom();  // 0x00f29450
   void scrollToTop();  // 0x00f293f8

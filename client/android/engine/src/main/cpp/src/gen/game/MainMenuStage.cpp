@@ -79,7 +79,15 @@ undefined4 MainMenuStage::getGameStage()
 // ---- getLoadStep @ 00a2b818
 int MainMenuStage::getLoadStep()
 {
-  return (int)0;
+  int count = iRam00a2b804;
+  int base = iRam00a2b810;
+  int result;
+  if (count > 0) {
+    result = base + base * base / count;
+  } else {
+    result = base + base;
+  }
+  return result <= 100 ? result : 100;
 }
 
 // ---- getMaxFPS @ 00a2b814

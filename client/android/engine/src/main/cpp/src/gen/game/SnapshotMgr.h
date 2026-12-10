@@ -16,7 +16,7 @@ public:
   // ---- non-virtual member functions ----
   int calculateAndSavePicSizeFB(char const*, char const*);  // 0x009f7270
   void cutPic(char const*, char const*, int, int);  // 0x009f76d4
-  void cutPicMaxSize(char const*, char const*, int, int);  // 0x009f7a28
+  undefined4 cutPicMaxSize(char const*, char const*, int, int);  // 0x009f7a28
   void getSnapshotTexture(long long, int);  // 0x009f8578
   bool hasSnapshot(long long);  // 0x009f7f24
   bool isModifyThumbLocalFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x009f6f0c

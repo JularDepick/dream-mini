@@ -83,8 +83,16 @@ void ModelItemMesh::stopAnim(int arg1)
   return;
 }
 
-undefined4 ModelItemMesh::hasAnimPlaying(int)
+undefined4 ModelItemMesh::hasAnimPlaying(int animId)
 {
+  uintptr_t entity = *thAt<0x140, uintptr_t>(this);
+  if (entity != 0) {
+    return (undefined4)reinterpret_cast<Ogre::Entity *>(entity)->hasAnimPlaying(animId);
+  }
+  uintptr_t model = *thAt<0x13c, uintptr_t>(this);
+  if (model != 0 && reinterpret_cast<Ogre::Model *>(model)->hasAnim(animId)) {
+    return (undefined4)reinterpret_cast<Ogre::Model *>(model)->hasAnimPlaying(animId);
+  }
   return (undefined4)0;
 }
 

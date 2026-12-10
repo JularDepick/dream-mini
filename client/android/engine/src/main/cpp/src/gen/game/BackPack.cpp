@@ -235,9 +235,13 @@ undefined4 BackPack::getGridEnchantColor(int)
   return (undefined4)0;
 }
 
-undefined4 BackPack::getGridEnchantId(int, int)
+undefined4 BackPack::getGridEnchantId(int p2, int p3)
 {
-  return (undefined4)0;
+  uintptr_t grid = (uintptr_t)this->index2Grid(p2);
+  if (grid == 0) {
+    return (undefined4)0;
+  }
+  return reinterpret_cast<BackPackGrid *>(grid)->getIthEnchant(p3);
 }
 
 undefined4 BackPack::getGridEnchantNum(int arg1)
@@ -383,7 +387,11 @@ int BackPack::index2Grid(int)
 
 undefined4 BackPack::isHomeLandGameMakerMode()
 {
-  return (undefined4)0;
+  uintptr_t player = *(uintptr_t *)((char *)this + 0x0);
+  if (player == 0) {
+    return (undefined4)0;
+  }
+  return (undefined4)(reinterpret_cast<ClientPlayer *>(player)->isHomeLandGameMakerMode() ? 1 : 0);
 }
 
 int BackPack::lootItem(int, int)

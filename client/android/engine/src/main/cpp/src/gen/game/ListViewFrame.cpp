@@ -941,40 +941,33 @@ void ListViewFrame::removeCellAtIndex(int)
 }
 
 // ---- reset @ 00f29728
-void ListViewFrame::reset()
+undefined4 ListViewFrame::reset()
 {
-  uint32_t v1 = 0;
-  uint32_t v2 = 0;
-  uint32_t v3 = 0;
-  int iVar1;
-  int iVar2;
-
-  iVar1 = (*(int32_t *)((char *)thAt<0x21c>(this)));
-  while (iVar1 != 0) {
-    stub_stub_func_0x00f29530(((uintptr_t)this) + 0x214,*(uint32_t *)(iVar1 + 0xc));
-    iVar2 = *(int *)(iVar1 + 8);
-    ::operator delete((void *)iVar1);
-    iVar1 = iVar2;
+  uintptr_t base = (uintptr_t)this;
+  uintptr_t node = *(uintptr_t *)(base + 0x21c);
+  while (node != 0) {
+    uintptr_t next = *(uintptr_t *)(node + 8);
+    ::operator delete((void *)node);
+    node = next;
   }
-  (*(int32_t *)((char *)thAt<0x220>(this))) = ((uintptr_t)this) + 0x218;
-  (*(uint32_t *)((char *)thAt<0x21c>(this))) = 0;
-  (*(int32_t *)((char *)thAt<0x224>(this))) = ((uintptr_t)this) + 0x218;
-  (*(uint32_t *)((char *)thAt<0x228>(this))) = 0;
-  (*(uint32_t *)((char *)thAt<0x230>(this))) = (*(uint32_t *)((char *)thAt<0x22c>(this)));
-  iVar1 = (*(int32_t *)((char *)thAt<0x1f8>(this)));
-  while (iVar1 != 0) {
-    stub_stub_func_0x006bb0d0(((uintptr_t)this) + 0x1f0,*(uint32_t *)(iVar1 + 0xc));
-    iVar2 = *(int *)(iVar1 + 8);
-    ::operator delete((void *)iVar1);
-    iVar1 = iVar2;
+  *(uintptr_t *)(base + 0x220) = base + 0x218;
+  *(uintptr_t *)(base + 0x21c) = 0;
+  *(uintptr_t *)(base + 0x224) = base + 0x218;
+  *(uintptr_t *)(base + 0x228) = 0;
+  *(uint32_t *)(base + 0x230) = *(uint32_t *)(base + 0x22c);
+  node = *(uintptr_t *)(base + 0x1f8);
+  while (node != 0) {
+    uintptr_t next = *(uintptr_t *)(node + 8);
+    ::operator delete((void *)node);
+    node = next;
   }
-  (*(int32_t *)((char *)thAt<0x1fc>(this))) = ((uintptr_t)this) + 500;
-  (*(uint32_t *)((char *)thAt<0x1f8>(this))) = 0;
-  (*(int32_t *)((char *)thAt<0x200>(this))) = ((uintptr_t)this) + 500;
-  (*(uint32_t *)((char *)thAt<0x204>(this))) = 0;
-  (*(uint32_t *)((char *)thAt<0x20c>(this))) = (*(uint32_t *)((char *)thAt<0x208>(this)));
-  this->setDirection((*(CCScrollViewDirection *)(uintptr_t)(1)));
-  return;
+  *(uintptr_t *)(base + 0x1fc) = base + 0x1f0;
+  *(uintptr_t *)(base + 0x1f8) = 0;
+  *(uintptr_t *)(base + 0x200) = base + 0x1f0;
+  *(uint32_t *)(base + 0x204) = 0;
+  *(uint32_t *)(base + 0x20c) = *(uint32_t *)(base + 0x208);
+  setDirection((CCScrollViewDirection)(uintptr_t)1);
+  return 1;
 }
 
 // ---- scrollTo @ 00f294bc

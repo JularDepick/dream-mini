@@ -8,6 +8,7 @@
 #include "gen/fs/MemStat.h"
 #include "gen/game/_rebuild32.h"
 #include "gen/th_abi.h"
+#include "game/World.h"
 #include <new>
 
 Chunk::Chunk()
@@ -411,7 +412,16 @@ void Chunk::updateRelightChecks()
 
 byte Chunk::updateSkylight()
 {
-  return (byte)0;
+  uint8_t flag = *thAt<0x4, uint8_t>(this);
+  if (flag == 0) {
+    return (byte)0;
+  }
+  uintptr_t world = *thAt<0x600, uintptr_t>(this);
+  if (world == 0 || !reinterpret_cast<World *>(world)->hasSky()) {
+    return (byte)0;
+  }
+  this->updateSkylight_do();
+  return (byte)(*thAt<0x4, uint8_t>(this) ^ 1);
 }
 
 void Chunk::updateSkylightNeighborHeight(int, int, int, int)

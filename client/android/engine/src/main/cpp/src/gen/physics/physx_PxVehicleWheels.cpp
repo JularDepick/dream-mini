@@ -12,6 +12,7 @@ physx::PxVehicleWheels::~PxVehicleWheels()
 
 void physx::PxVehicleWheels::release()
 {
+  free();
 }
 
 int physx::PxVehicleWheels::getConcreteTypeName()

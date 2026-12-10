@@ -101,9 +101,8 @@ void SafeMultiEditBox::onLostFocus()
 // ---- CopyMembers @ 00f06548
 void SafeMultiEditBox::CopyMembers(SafeMultiEditBox* p1)
 {
-  uintptr_t __b_p1 = (uintptr_t)p1;
-  if (__b_p1 != 0) {
-    stub_stub_MultiEditBox_CopyMembers();
+  if (p1 != nullptr) {
+    reinterpret_cast<MultiEditBox *>(this)->MultiEditBox::CopyMembers(reinterpret_cast<MultiEditBox *>(p1));
   }
   return;
 }

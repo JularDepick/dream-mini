@@ -313,8 +313,11 @@ void GameUI::HideAllRootFrame()
 }
 
 // ---- HideUIPanel @ 00f1d2d8
-void GameUI::HideUIPanel(char const*)
+void GameUI::HideUIPanel(char const* p)
 {
+  if (p != nullptr) {
+    HideUIPanel(p);
+  }
 }
 
 // ---- InitUIEditRootFrames @ 00f1d34c
@@ -447,8 +450,11 @@ void GameUI::ShowCursor(bool p1)
 }
 
 // ---- ShowUIPanel @ 00f1d2c8
-void GameUI::ShowUIPanel(char const*)
+void GameUI::ShowUIPanel(char const* p)
 {
+  if (p != nullptr) {
+    ShowUIPanel(p);
+  }
 }
 
 // ---- Tick @ 00f1d220

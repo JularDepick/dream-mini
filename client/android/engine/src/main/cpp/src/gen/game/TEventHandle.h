@@ -15,8 +15,8 @@ public:
   virtual ~TEventHandle();  // vt[0..1]
   // ---- non-virtual member functions ----
   void DoEvent(unsigned short, unsigned char, unsigned long, char*, int);  // 0x00e2634c
-  void DoEvent_(unsigned short, unsigned char, unsigned long, char*, int);  // 0x00e261e0
-  void Subscibe(IEventExcute*, unsigned short, unsigned char, unsigned long, char*);  // 0x00e264f4
+  undefined1 DoEvent_(unsigned short, unsigned char, unsigned long, char*, int);  // 0x00e261e0
+  undefined4 Subscibe(IEventExcute*, unsigned short, unsigned char, unsigned long, char*);  // 0x00e264f4
   undefined4 UnSubscibe(IEventExcute*, unsigned short, unsigned char, unsigned long);  // 0x00e2616c
   // ---- fields (offset / type / confidence), from struct-extract ----
   // f0004_unknown: width unknown (guess)

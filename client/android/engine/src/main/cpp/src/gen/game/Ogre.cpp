@@ -932,6 +932,8 @@ void Ogre::SetPayExtendParams(int, char*, int)
 
 void Ogre::SetShaderCacheReportFun(void * a1)
 {
+  static void *slot = nullptr;
+  slot = a1;
 }
 
 void Ogre::SetStatisticsJson(void * a1)

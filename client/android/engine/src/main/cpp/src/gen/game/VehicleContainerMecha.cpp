@@ -280,8 +280,17 @@ int VehicleContainerMecha::getLoopType()
   return ((int32_t)((int8_t)(*(unsigned char *)((char *)(const void *)this + 0x54))));
 }
 
-void VehicleContainerMecha::getRealAngle(bool)
+undefined4 VehicleContainerMecha::getRealAngle(bool positive)
 {
+  uintptr_t joint = (uintptr_t)getBindJoint();
+  if (joint == 0) {
+    return f005c_u32;
+  }
+  undefined4 angle = *(undefined4 *)(joint + 0x5c);
+  if (positive && (int32_t)angle < 0) {
+    angle = (undefined4)(-(int32_t)angle);
+  }
+  return angle;
 }
 
 // ---- getSavedRealAngle @ 00d8c678

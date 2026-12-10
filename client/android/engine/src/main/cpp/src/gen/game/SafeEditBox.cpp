@@ -109,9 +109,8 @@ void SafeEditBox::GetPassWord()
 // ---- CopyMembers @ 00f06334
 void SafeEditBox::CopyMembers(SafeEditBox* p1)
 {
-  uintptr_t __b_p1 = (uintptr_t)p1;
-  if (__b_p1 != 0) {
-    stub_stub_EditBox_CopyMembers();
+  if (p1 != nullptr) {
+    reinterpret_cast<EditBox *>(this)->EditBox::CopyMembers(reinterpret_cast<EditBox *>(p1));
   }
   return;
 }

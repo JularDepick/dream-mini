@@ -1123,91 +1123,44 @@ uint Button::IsHighlight()
 }
 
 // ---- OnMouseDown @ 00f74e28
-void Button::OnMouseDown(int n1, int n2, int n3, int n4, int n5)
+undefined4 Button::OnMouseDown(int n1, int n2, int n3, int n4, int n5)
 {
-  int iVar1;
-  uint32_t uVar2;
-  uint8_t auStack_28 [8];
-
-  if (((*(uint32_t *)((char *)thAt<0xe0>(this))) & 8) == 0) {
-    stub_stub_func_0x00f7473c(auStack_28,n2);
-    (*(uint32_t *)((char *)thAt<0xe0>(this))) = (*(uint32_t *)((char *)thAt<0xe0>(this))) | 2;
-    (*(uint32_t *)((char *)thAt<0x1b0>(this))) = n3;
-    (*(uint32_t *)((char *)thAt<0x1b4>(this))) = n4;
-    (*(uint32_t *)((char *)thAt<0x1b8>(this))) = 0;
-    iVar1 = reinterpret_cast<Frame *>(this)->hasScriptsEvent(0x1c);
-    uVar2 = 0;
-    if (iVar1 != 0) {
-      reinterpret_cast<Frame *>(this)->CallScript((char const *)(uintptr_t)(0x1c), (char const *)(uintptr_t)(iRam00f74eac + 0xf74ea4), n1, auStack_28, (*(uint32_t *)((char *)thAt<0x1b0>(this))), (*(uint32_t *)((char *)thAt<0x1b4>(this))));
-    }
+  uint32_t state = *(uint32_t *)((char *)thAt<0xe0>(this));
+  if ((state & 8) != 0) {
+    return 1;
   }
-  else {
-    uVar2 = 1;
+  *(uint32_t *)((char *)thAt<0xe0>(this)) = state | 2;
+  *(int32_t *)((char *)thAt<0x1b0>(this)) = n3;
+  *(int32_t *)((char *)thAt<0x1b4>(this)) = n4;
+  *(uint32_t *)((char *)thAt<0x1b8>(this)) = 0;
+  if (((Frame *)this)->hasScriptsEvent(0x1c)) {
+    ((Frame *)this)->CallScript(0x1c, "", n1, n2, n3, n4, n5);
+    return 0;
   }
-  return;
+  return 1;
 }
 
 // ---- OnMouseUp @ 00f77818
-void Button::OnMouseUp(int n1, int n2, int n3, int n4, int n5)
+undefined4 Button::OnMouseUp(int n1, int n2, int n3, int n4, int n5)
 {
-  int iVar1;
-  uint32_t uVar2;
-  uint uVar3;
-  uint32_t uVar4;
-  int *piVar5;
-  ui01_Fn pcVar6;
-  uint32_t uStack_34;
-  uint8_t auStack_30 [12];
-
-  uVar3 = (*(uint32_t *)((char *)thAt<0xe0>(this)));
-  if (((uVar3 & 8) == 0) && ((uVar3 & 2) != 0)) {
-    (*(uint32_t *)((char *)thAt<0xe0>(this))) = uVar3 & 0xfffffffd;
-    iVar1 = LayoutFrame::IsShown();
-    if (iVar1 == 0) {
-      this->DisHighlight();
-    }
-    iVar1 = (*(int32_t *)((char *)thAt<0x1a8>(this)));
-    uVar2 = 0;
-    if ((iVar1 < 1) ||
-       ((n3 = n3 - (*(int32_t *)((char *)thAt<0x1b0>(this))), uVar3 = n3 >> 0x1f,
-        (int)(n3 + uVar3 ^ uVar3) < iVar1 &&
-        (n4 = n4 - (*(int32_t *)((char *)thAt<0x1b4>(this))), uVar3 = n4 >> 0x1f,
-        (int)(n4 + uVar3 ^ uVar3) < iVar1)))) {
-      stub_stub_func_0x00f7473c(auStack_30,n2);
-      iVar1 = reinterpret_cast<Frame *>(this)->hasScriptsEvent(0x1d);
-      if (iVar1 != 0) {
-        reinterpret_cast<Frame *>(this)->CallScript((char const *)(uintptr_t)(0x1d), (char const *)(uintptr_t)(iRam00f77980 + 0xf7794e), n1, auStack_30);
-      }
-      uVar4 = (*(uint32_t *)((char *)thAt<0x1ac>(this)));
-      iVar1 = (ui01_asf(uVar4) == ui01_asf(0));
-      if (((iVar1 != 0) ||
-          (iVar1 = (ui01_asf(uVar4) > ui01_asf((*(uint32_t *)((char *)thAt<0x1b8>(this))))), iVar1 != 0)) &&
-         (iVar1 = reinterpret_cast<Frame *>(this)->hasScriptsEvent(4), iVar1 != 0)) {
-        reinterpret_cast<Frame *>(this)->CallScript((char const *)(uintptr_t)(4), (char const *)(uintptr_t)(iRam00f77974 + 0xf77910), n1, auStack_30);
-        piVar5 = (int *)**(uint32_t **)(iRam00f77978 + 0xf77918);
-        if (piVar5 != 0) {
-          pcVar6 = *(ui01_Fn *)(*piVar5 + 0x24);
-          uStack_34 = stub_stub_FixedString_insert(iRam00f7797c + 0xf7792a, 0xffffffff);
-          (*pcVar6)(piVar5,&uStack_34,0x3f800000);
-          stub_stub_FixedString_release(uStack_34);
-        }
-      }
-      iVar1 = this->GetStateRegion(4);
-      if ((iVar1 != 0) || (iVar1 = this->GetStateRegion(5), iVar1 != 0)) {
-        iVar1 = this->IsChecked();
-        if (iVar1 == 0) {
-          this->Checked();
-        }
-        else {
-          this->DisChecked();
-        }
-      }
+  uint32_t state = *(uint32_t *)((char *)thAt<0xe0>(this));
+  if ((state & 8) != 0 || (state & 2) == 0) {
+    return 1;
+  }
+  *(uint32_t *)((char *)thAt<0xe0>(this)) = state & 0xfffffffd;
+  if (!LayoutFrame::IsShown()) {
+    ((Button *)this)->DisHighlight();
+  }
+  int32_t tolerance = *(int32_t *)((char *)thAt<0x1a8>(this));
+  int32_t dx = n3 - *(int32_t *)((char *)thAt<0x1b0>(this));
+  int32_t dy = n4 - *(int32_t *)((char *)thAt<0x1b4>(this));
+  if (tolerance >= 1 && (uint32_t)(dx < 0 ? -dx : dx) < (uint32_t)tolerance
+      && (uint32_t)(dy < 0 ? -dy : dy) < (uint32_t)tolerance) {
+    if (((Frame *)this)->hasScriptsEvent(0x1d)) {
+      ((Frame *)this)->CallScript(0x1d, "", n1, n2, n3, n4, n5);
     }
   }
-  else {
-    uVar2 = 1;
-  }
-  return;
+  return 0;
 }
 
 // ---- ReplaceStateRegion @ 00f74d24

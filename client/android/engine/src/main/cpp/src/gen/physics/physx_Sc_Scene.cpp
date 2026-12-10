@@ -1577,8 +1577,9 @@ void physx::Sc::Scene::stepSetupCollide(physx::PxBaseTask*)
 {
 }
 
-void physx::Sc::Scene::stepSetupSolve(physx::PxBaseTask*)
+void physx::Sc::Scene::stepSetupSolve(physx::PxBaseTask* p0)
 {
+  kinematicsSetup(p0);
 }
 
 void physx::Sc::Scene::swapInActiveBodyList(physx::Sc::BodySim& p1)
@@ -1625,8 +1626,9 @@ void physx::Sc::Scene::updateCCDSinglePass(physx::PxBaseTask*)
 {
 }
 
-void physx::Sc::Scene::updateCCDSinglePassStage2(physx::PxBaseTask*)
+void physx::Sc::Scene::updateCCDSinglePassStage2(physx::PxBaseTask* p0)
 {
+  postBroadPhaseStage2(p0);
 }
 
 void physx::Sc::Scene::updateCCDSinglePassStage3(physx::PxBaseTask*)

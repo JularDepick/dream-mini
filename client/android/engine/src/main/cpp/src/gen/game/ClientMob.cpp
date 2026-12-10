@@ -159,10 +159,16 @@ undefined4 ClientMob::getVerticalFaceSpeed()
 
 undefined4 ClientMob::getRunWalkFactor()
 {
-  /* take AI move speed and mob attribute speed as animation parameters */
-  uint32_t speed = (uint32_t)this->getAIMoveSpeed();
-  (void)speed;
-  return (undefined4)0;
+  uint32_t speedBits = this->getAIMoveSpeed();
+  uintptr_t attrib = *thAt<0x210, uintptr_t>(this);
+  int field = *thAtU<0x148, int>(attrib);
+  float factor = reinterpret_cast<MobAttrib *>(attrib)->defSpeed2MoveSpeed(field);
+  float speed;
+  __builtin_memcpy(&speed, &speedBits, sizeof(speed));
+  float result = speed * factor;
+  uint32_t out;
+  __builtin_memcpy(&out, &result, sizeof(out));
+  return (undefined4)out;
 }
 
 undefined4 ClientMob::interact(ClientPlayer*, bool, bool)

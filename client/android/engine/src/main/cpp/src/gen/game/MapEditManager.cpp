@@ -255,7 +255,25 @@ bool MapEditManager::GetIsCopyedArea()
 
 bool MapEditManager::GetIsSelectArea()
 {
-  return (bool)0;
+  uintptr_t sel = *thAt<0x10, uintptr_t>(this);
+  if (sel == 0) {
+    return false;
+  }
+  uint32_t c = *thAt<0x0c, uint32_t>(reinterpret_cast<void*>(sel));
+  uint32_t d = *thAt<0x10, uint32_t>(reinterpret_cast<void*>(sel));
+  uint32_t e = *thAt<0x14, uint32_t>(reinterpret_cast<void*>(sel));
+  if (c != 0 || d != 0 || e != 0) {
+    uint32_t f = *thAt<0x18, uint32_t>(reinterpret_cast<void*>(sel));
+    if (f == 0) {
+      uint32_t g = *thAt<0x1c, uint32_t>(reinterpret_cast<void*>(sel));
+      if (g == 0) {
+        uint32_t h = *thAt<0x20, uint32_t>(reinterpret_cast<void*>(sel));
+        return (h - 1u) <= h;
+      }
+    }
+    return true;
+  }
+  return false;
 }
 
 // ---- GetIsStartEdit @ 0078d4ac

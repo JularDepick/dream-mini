@@ -18,7 +18,7 @@ public:
   virtual void undo();  // vt[2]
   virtual void redo();  // vt[3]
   // ---- non-virtual member functions ----
-  void getSetBlockObj(UndoOperation*);  // 0x00fce6e4
+  undefined4 getSetBlockObj(UndoOperation*);  // 0x00fce6e4
   void saveSubOperation(UndoOperation*);  // 0x00fcf28c
   void undoredo(bool);  // 0x00fce70c
   // ---- fields (offset / type / confidence), from struct-extract ----

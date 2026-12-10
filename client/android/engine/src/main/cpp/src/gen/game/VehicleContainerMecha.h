@@ -33,7 +33,7 @@ public:
   undefined4 getFuel();  // 0x00d8c914
   undefined1 getJointState();  // 0x00d8c8f4
   int getLoopType();  // 0x00d8c628
-  void getRealAngle(bool);  // 0x00d8c640
+  undefined4 getRealAngle(bool);  // 0x00d8c640
   undefined4 getSavedRealAngle();  // 0x00d8c678
   undefined4 getSavedSlidePos();  // 0x00d8c86c
   undefined4 getSuspensionLevel();  // 0x00d8c904

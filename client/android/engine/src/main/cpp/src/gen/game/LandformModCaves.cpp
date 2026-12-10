@@ -39,7 +39,9 @@ void LandformModCaves::recursiveModify(World*, int, int, int, int, ChunkGenData&
 
 undefined8 LandformModCaves::getEllipseY()
 {
-  return (undefined8)0;
+  uint32_t lo = 0;
+  uint32_t hi = 0;
+  return (undefined8)(((uint64_t)hi << 32) | lo);
 }
 
 void LandformModCaves::generateCaveNode(long long, int, int, ChunkGenData&, double, double, double, float, float, float, int, int, double)

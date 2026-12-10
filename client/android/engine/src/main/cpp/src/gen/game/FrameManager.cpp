@@ -1353,51 +1353,13 @@ undefined4 FrameManager::GetCalAbsRectFrame()
 // ---- GetFrameByIndex @ 00f17188
 undefined4 FrameManager::GetFrameByIndex(int n1)
 {
-  char cVar1;
-  int iVar2;
-  int *extraout_r1;
-  int iVar3;
-  int extraout_r2;
-  int *extraout_r3;
-  int *piVar4;
-  int iVar5;
-  int unaff_r5;
-  int unaff_r6;
-
-  if (n1 < (uint)((*(int32_t *)((char *)this + 0x6c)) - (*(int32_t *)((char *)this + 0x68)) >> 2)) {
-    return (undefined4)(*(uint32_t *)(n1 * 4 + (*(int32_t *)((char *)this + 0x68))));
+  uintptr_t begin = *thAt<0x68, uintptr_t>(this);
+  uintptr_t end = *thAt<0x6c, uintptr_t>(this);
+  uint32_t count = (uint32_t)((end - begin) >> 2);
+  if ((uint32_t)n1 >= count) {
+    return (undefined4)0;
   }
-  stub_stub_func_0x018702cc(iRam00f171a4 + 0xf171a2);
-  *extraout_r3 = (int)(uintptr_t)extraout_r1;
-  extraout_r3[1] = extraout_r2;
-  extraout_r3[2] = unaff_r5;
-  extraout_r3[3] = unaff_r6;
-  iVar2 = unaff_r5 * 4;
-  piVar4 = *(int **)(iVar2 + 0xe0);
-  iVar3 = (*(int *)(iVar2 + 0xe4) - (int)(uintptr_t)piVar4 >> 3) * 0x3e0f83e1;
-  if (iVar3 != 0) {
-    iVar5 = 0;
-    do {
-      if ((*piVar4 == *extraout_r1) && (extraout_r1[1] * 0x100 == piVar4[1] * 0x100)) {
-        if (extraout_r2 == 0) {
-          cVar1 = *(char *)((int)(uintptr_t)piVar4 + 0x87);
-          iVar3 = (int)(uintptr_t)piVar4 + 0x87;
-        }
-        else {
-          iVar3 = (int)(uintptr_t)piVar4 + 7;
-          cVar1 = *(char *)((int)(uintptr_t)piVar4 + 7);
-        }
-        if (cVar1 == '\0') {
-          return 0;
-        }
-        stub_stub_Frame_CallScript_2(*(uint32_t *)(iVar2 + 0x8c), iVar3, iRam00f1721c + 0xf1720c, 0x8c, extraout_r3 + 4);
-        return 0;
-      }
-      iVar5 = iVar5 + 1;
-      piVar4 = piVar4 + 0x42;
-    } while (iVar5 != iVar3);
-  }
-  return (undefined4)(1);
+  return (undefined4)(*(uint32_t *)(begin + (uint32_t)n1 * 4));
 }
 
 // ---- GetFrameCount @ 00f1717c

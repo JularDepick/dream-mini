@@ -23,8 +23,20 @@ void SnapshotMgr::cutPic(char const*, char const*, int, int)
 {
 }
 
-void SnapshotMgr::cutPicMaxSize(char const*, char const*, int, int)
+undefined4 SnapshotMgr::cutPicMaxSize(char const* src, char const* dst, int width, int height)
 {
+  if (src == 0 || dst == 0 || width < 1 || height < 1 || *src == '\0' || *dst == '\0') {
+    return 1;
+  }
+  FILE* f = fopen(src, "rb");
+  if (f == 0) {
+    return 2;
+  }
+  fclose(f);
+  if (rename(src, dst) != 0) {
+    return 3;
+  }
+  return 0;
 }
 
 void SnapshotMgr::getSnapshotTexture(long long, int)

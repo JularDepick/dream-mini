@@ -16,13 +16,24 @@ void CTriggerObjLibManager::AreaLoadFlatBuffer()
 {
 }
 
-undefined4 CTriggerObjLibManager::AreaReplace(int)
+undefined4 CTriggerObjLibManager::AreaReplace(int p1)
 {
-  return (undefined4)0;
+  uintptr_t mgr = (uintptr_t)this->getAreaToolMgr();
+  if (mgr == 0) {
+    return (undefined4)1;
+  }
+  reinterpret_cast<CTriggerAreaToolManager *>(mgr)->RePlace(p1);
+  return (undefined4)1;
 }
 
 undefined4 CTriggerObjLibManager::AreaRevert()
 {
+  uintptr_t mgr = (uintptr_t)this->getAreaToolMgr();
+  if (mgr != 0) {
+    *(uint8_t *)((char *)this + 0x0) = 1;
+    reinterpret_cast<CTriggerAreaToolManager *>(mgr)->RevertPoint();
+    return (undefined4)1;
+  }
   return (undefined4)0;
 }
 

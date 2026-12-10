@@ -77,7 +77,8 @@ void Ecosystem::getGrassColor()
 
 undefined4 Ecosystem::getLeafColor()
 {
-  return (undefined4)0;
+  getGrassColor();
+  return (undefined4)(uintptr_t)this;
 }
 
 int Ecosystem::getSpawnMobs(MOB_TYPE, int)

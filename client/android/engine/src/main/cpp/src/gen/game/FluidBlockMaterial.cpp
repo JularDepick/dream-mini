@@ -103,6 +103,16 @@ void FluidBlockMaterial::onPlayRandEffect(World*, WCoord const&)
 
 undefined4 FluidBlockMaterial::getTickInterval()
 {
+  int id = *thAt<0x8, int>(this);
+  if (this->isWater(id)) {
+    return (undefined4)5;
+  }
+  if (this->isLava(id)) {
+    return (undefined4)30;
+  }
+  if (this->isHoney(id)) {
+    return (undefined4)10;
+  }
   return (undefined4)0;
 }
 

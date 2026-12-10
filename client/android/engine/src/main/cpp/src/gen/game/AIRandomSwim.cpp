@@ -2,6 +2,9 @@
 // class: AIRandomSwim
 #include "gen/game/AIRandomSwim.h"
 #include "game/ClientActor.h"
+#include "gen/game/ActorLocoMotion.h"
+#include "gen/game/WCoord.h"
+#include "gen/th_abi.h"
 
 
 
@@ -21,7 +24,19 @@ AIRandomSwim::~AIRandomSwim()
 
 undefined4 AIRandomSwim::willRun()
 {
-  return (undefined4)0;
+  ClientActor *actor = reinterpret_cast<ClientActor *>((uintptr_t)*thAt<0x14, uintptr_t>(this));
+  if (actor == nullptr || !actor->isInWater()) {
+    return (undefined4)0;
+  }
+  uintptr_t mob = *thAt<0x8, uintptr_t>(this);
+  uint32_t motion = *thAtU<0x210, uint32_t>(mob);
+  if (motion != 3) {
+    return (undefined4)0;
+  }
+  uint8_t *local = (uint8_t *)this + 0x18;
+  uint8_t *target = *reinterpret_cast<uint8_t **>(local);
+  (void)target;
+  return (undefined4)1;
 }
 
 // ---- continueRun @ 0x006b9260

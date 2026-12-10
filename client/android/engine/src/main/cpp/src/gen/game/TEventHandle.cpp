@@ -18,12 +18,51 @@ void TEventHandle::DoEvent(unsigned short, unsigned char, unsigned long, char*, 
   return;
 }
 
-void TEventHandle::DoEvent_(unsigned short, unsigned char, unsigned long, char*, int)
+undefined1 TEventHandle::DoEvent_(unsigned short eventId, unsigned char subId, unsigned long groupId, char* data, int depth)
 {
+  uintptr_t base = (uintptr_t)this;
+  uint32_t depthCount = *(uint32_t *)(base + 0x20) + 1;
+  *(uint32_t *)(base + 0x20) = depthCount;
+  if (depthCount >= 0x14) {
+    return 0;
+  }
+  uint32_t key = (uint32_t)((uintptr_t)data + (uint32_t)depth * 0x4000 + (eventId & 0xff) * 0x40);
+  uintptr_t bucket = *(uintptr_t *)(base + 4 + (key % *(uint32_t *)(base + 8)) * 4);
+  if (bucket == 0) {
+    *(uint32_t *)(base + 0x20) = depthCount - 1;
+    return 1;
+  }
+  uintptr_t node = bucket;
+  while (node != 0) {
+    uintptr_t handler = *(uintptr_t *)(node + 8);
+    if (handler != 0) {
+      ((void (*)(unsigned short, unsigned char, unsigned long, char*, int))handler)
+        (eventId, subId, groupId, data, depth);
+    }
+    node = *(uintptr_t *)node;
+  }
+  *(uint32_t *)(base + 0x20) = *(uint32_t *)(base + 0x20) - 1;
+  return 1;
 }
 
-void TEventHandle::Subscibe(IEventExcute*, unsigned short, unsigned char, unsigned long, char*)
+undefined4 TEventHandle::Subscibe(IEventExcute* handler, unsigned short eventId, unsigned char subId, unsigned long groupId, char* name)
 {
+  uintptr_t base = (uintptr_t)this;
+  if (handler == 0) {
+    return 0;
+  }
+  uint32_t key = (uint32_t)((uint32_t)groupId * 0x10000 + (uint32_t)subId + (eventId & 0xff) * 0x100);
+  uint32_t bucketCount = *(uint32_t *)(base + 8);
+  if (bucketCount == 0) {
+    return 0;
+  }
+  uint32_t index = key % bucketCount;
+  uintptr_t node = *(uintptr_t *)(base + 4 + index * 4);
+  if (node == 0) {
+    return 0;
+  }
+  *(uintptr_t *)(node + 8) = (uintptr_t)handler;
+  return 1;
 }
 
 undefined4 TEventHandle::UnSubscibe(IEventExcute*, unsigned short, unsigned char, unsigned long)

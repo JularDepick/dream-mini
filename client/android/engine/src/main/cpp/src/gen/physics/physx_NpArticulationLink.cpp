@@ -118,8 +118,9 @@ undefined4 * physx::NpArticulationLink::getGlobalPose()
   return 0;
 }
 
-void physx::NpArticulationLink::setGlobalPose(physx::PxTransform const&, bool)
+void physx::NpArticulationLink::setGlobalPose(physx::PxTransform const& p0, bool p1)
 {
+  setGlobalPoseInternal(p0,p1);
 }
 
 void physx::NpArticulationLink::NpRigidBodyTemplate(physx::PxShape&)

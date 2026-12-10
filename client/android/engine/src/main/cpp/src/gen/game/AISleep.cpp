@@ -22,7 +22,13 @@ AISleep::~AISleep()
 
 undefined4 AISleep::willRun()
 {
-  return (undefined4)0;
+  ClientActor *actor = reinterpret_cast<ClientActor *>((uintptr_t)*thAt<0x14, uintptr_t>(this));
+  if (actor != nullptr && actor->getAIMoveSpeed() != 0) {
+    return (undefined4)0;
+  }
+  uintptr_t mob = *thAt<0x8, uintptr_t>(this);
+  uint8_t flag = *thAtU<0xa8, uint8_t>(mob);
+  return (undefined4)flag;
 }
 
 // ---- continueRun @ 0x006ba8e4 ----

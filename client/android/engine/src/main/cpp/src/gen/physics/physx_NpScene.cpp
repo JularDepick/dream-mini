@@ -5,6 +5,7 @@
 #include "gen/th_abi.h"
 #include "gen/physics/physx_ptr_slot.h"
 #include "gen/physics/physx_Scb_Scene.h"
+#include "gen/physics/physx_Sc_Scene.h"
 #include "gen/physics/physx_Scb_Body.h"
 #include "gen/physics/physx_NpShapeManager.h"
 #include "gen/physics/physx_NpArticulationLink.h"
@@ -80,9 +81,9 @@ void physx::NpScene::addActor(physx::PxActor&, physx::PxBVHStructure const*)
 }
 
 // ---- vt[12] ----
-void physx::NpScene::addActors(physx::PxActor* const*, unsigned int)
+void physx::NpScene::addActors(physx::PxActor* const* p0, unsigned int p1)
 {
-
+  addActorsInternal(p0,p1,nullptr);
 }
 
 // ---- vt[13] ----
@@ -630,9 +631,9 @@ void physx::NpScene::addBroadPhaseRegion(physx::PxBroadPhaseRegion const&, bool)
 }
 
 // ---- vt[96] ----
-void physx::NpScene::removeBroadPhaseRegion(unsigned int)
+void physx::NpScene::removeBroadPhaseRegion(unsigned int p0)
 {
-
+  reinterpret_cast<physx::Scb::Scene*>(thAt<0x10>(this))->removeBroadPhaseRegion(p0);
 }
 
 // ---- vt[97] ----
@@ -666,9 +667,9 @@ void physx::NpScene::unlockWrite()
 }
 
 // ---- vt[102] ----
-void physx::NpScene::setNbContactDataBlocks(unsigned int)
+void physx::NpScene::setNbContactDataBlocks(unsigned int p0)
 {
-
+  reinterpret_cast<physx::Sc::Scene*>(thAt<0x20>(this))->setNbContactDataBlocks(p0);
 }
 
 // ---- vt[103] ----
@@ -770,9 +771,9 @@ physx::PxsSimulationController* physx::NpScene::getSimulationController()
 }
 
 // ---- vt[114] ----
-void physx::NpScene::setActiveActors(physx::PxActor**, unsigned int)
+void physx::NpScene::setActiveActors(physx::PxActor** p0, unsigned int p1)
 {
-
+  reinterpret_cast<physx::Sc::Scene*>(thAt<0x20>(this))->setActiveActors(p0,p1);
 }
 
 // ---- vt[115] ----

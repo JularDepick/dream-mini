@@ -49,8 +49,8 @@ public:
   undefined1 IsCooldown();  // 0x00f74ddc
   uint IsEnable();  // 0x00f77640
   uint IsHighlight();  // 0x00f7779c
-  void OnMouseDown(int, int, int, int, int);  // 0x00f74e28
-  void OnMouseUp(int, int, int, int, int);  // 0x00f77818
+  undefined4 OnMouseDown(int, int, int, int, int);  // 0x00f74e28
+  undefined4 OnMouseUp(int, int, int, int, int);  // 0x00f77818
   void ReplaceStateRegion(int, Texture*);  // 0x00f74d24
   void SetAngle(float);  // 0x00f7798c
   void SetChecked(bool);  // 0x00f777f8
