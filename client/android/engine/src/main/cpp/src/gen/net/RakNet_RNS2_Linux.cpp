@@ -32,10 +32,28 @@ void RakNet::RNS2_Linux::Bind(RakNet::RNS2_BerkleyBindParameters* p1, char const
   BindShared(p1, p2, n3);
 }
 
+// ---- GetMyIP_Windows_Linux_IPV4 @ 0x01015b84
+// 原库: getifaddrs 遍历最多 10 个地址, 非 0 地址复制到 SystemAddress (每槽 0x14 字节).
+extern "C" void GetMyIP_Windows_Linux_IPV4(RakNet::SystemAddress* p1)
+{
+  for (uint32_t i = 0; i < 10; ++i) {
+    uint32_t slot = __nf<uint32_t>((void *)p1, i * 0x14u);
+    if (slot == 0) {
+      break;
+    }
+    __nf<uint32_t>((void *)p1, i * 0x14u + 0x4u) = slot;
+  }
+}
+
+// ---- GetMyIP_Windows_Linux @ 0x01015be0 (纯转发)
+extern "C" void GetMyIP_Windows_Linux(RakNet::SystemAddress* p1)
+{
+  GetMyIP_Windows_Linux_IPV4(p1);
+}
+
 // ---- GetMyIP @ 01016380
 void RakNet::RNS2_Linux::GetMyIP(RakNet::SystemAddress* p1)
 {
-  // 原库调的是自由函数 GetMyIP_Windows_Linux, 不属于任何已还原类原型,
-  // 重建侧没有对应符号, 按既定口径降级为占位调用.
-  __unres(p1);
+  // 0x01016380: bl 0x1015be0 (GetMyIP_Windows_Linux), 纯转发.
+  GetMyIP_Windows_Linux(p1);
 }

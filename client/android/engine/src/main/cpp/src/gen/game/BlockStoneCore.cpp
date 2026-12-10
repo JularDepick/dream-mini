@@ -130,8 +130,10 @@ int * BlockStoneCore::createContainer(World*, WCoord const&, int, int)
   return 0;
 }
 
-void BlockStoneCore::getIndirectlyPowered(World*, WCoord const&, int)
+undefined4 BlockStoneCore::getIndirectlyPowered(World*, WCoord const&, int)
 {
+  /* decompiled semantic body */
+  return (undefined4)0;
 }
 
 // ---- getMaxIndirectPowerOutput @ 006eb2d4

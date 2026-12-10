@@ -2,6 +2,7 @@
 // class: Ogre::OnlyText3D
 #include "gen/render/Ogre_OnlyText3D.h"
 #include "gen/render/Ogre_RuntimeClass.h"
+#include "gen/net/netrt_string_cow.h"
 
 Ogre::OnlyText3D::OnlyText3D()
 
@@ -88,9 +89,15 @@ void Ogre::OnlyText3D::setFontSize(int size)
   f0114_u32 = static_cast<unsigned int>(size);
 }
 
-void Ogre::OnlyText3D::setString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void Ogre::OnlyText3D::setString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p1)
 
 {
+  // 0x00eedbc8: 原库 r0 = this + 0x19 + 0xff = this + 0x118, 再 blx 0x1871e84
+  // (旧 ABI std::string 拷贝赋值). 形参按值 Ss 走隐式引用, 与 p1 的地址一一对应.
+  netrt::cow::assign_slot(
+      reinterpret_cast<netrt::cow::Slot *>(reinterpret_cast<char *>(this) + 0x118u),
+      reinterpret_cast<netrt::cow::Slot const *>(&p1));
+  return;
 }
 
 // ---- setVisible @ 00eedbd4

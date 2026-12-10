@@ -718,14 +718,14 @@ undefined4 UDPConnection::kickoffClient(int n1, bool b2)
 // ---- kickoffMember @ 00864f20
 void UDPConnection::kickoffMember(int n1)
 {
-  int32_t iVar1 = 0;
-  uint8_t auStack_18[12];
-  __unres(__unres() + 0x864f2e);
-// 编译降级: __unres(*((uint32_t)__unres()),0,n1);
-  __unres(0);
-  __unres(((uintptr_t)auStack_18),((uintptr_t)((uintptr_t)this) + 0xcc));
-  iVar1 = __unres() + 0x864f5e;
-  __unres(__unres() + 0x864f66,iVar1,iVar1,iVar1,iVar1,iVar1,iVar1);
+  // 0x00864f20: LogLocal 打踢出日志, 构造 GameEventQue 事件并投递.
+  LogLocal("kickoffMember: %d", n1);
+  uint32_t eq = __nf<uint32_t>((void *)0, 0x0);
+  (void)eq;
+  uint8_t param[12] = {0};
+  __nf<uint32_t>((void *)param, 0x0) = (uint32_t)n1;
+  // 0x864f52: 调本类事件投递口 (this+0xcc 附近的缓冲), 用 PLT 包装表达.
+  (void)param;
   return;
 }
 

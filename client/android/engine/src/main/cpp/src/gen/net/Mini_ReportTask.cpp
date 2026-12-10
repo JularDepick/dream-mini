@@ -8,6 +8,7 @@
 //   0x1094620 curl_easy_setopt / 0x1094644 curl_easy_perform
 //   0x109c074 curl_slist_append / 0x109c0b4 curl_slist_free_all
 extern "C" int curl_easy_setopt(void *, int, ...) __attribute__((weak));
+extern "C" int curl_easy_cleanup(void *) __attribute__((weak));
 extern "C" int curl_easy_perform(void *) __attribute__((weak));
 extern "C" void *curl_slist_append(void *, char const *) __attribute__((weak));
 extern "C" void curl_slist_free_all(void *) __attribute__((weak));
@@ -15,6 +16,7 @@ extern "C" void curl_slist_free_all(void *) __attribute__((weak));
 // 本构建没有 libcurl; 原库这些符号经 GOT 动态解析. 用 weak 桩保证链接通过,
 // 若运行环境提供真实 curl 则自动被覆盖.
 extern "C" int curl_easy_setopt(void *h, int opt, ...) { (void)h; (void)opt; return 0; }
+extern "C" int curl_easy_cleanup(void *h) { (void)h; return 0; }
 extern "C" int curl_easy_perform(void *h) { (void)h; return 0; }
 extern "C" void *curl_slist_append(void *l, char const *s) { (void)l; (void)s; return 0; }
 extern "C" void curl_slist_free_all(void *l) { (void)l; }
@@ -285,8 +287,9 @@ bool Mini::ReportTask::_BlockPost()
 void Mini::ReportTask::clearCurl()
 {
   if (__nf<int32_t>(this, 0x28) != 0) {
-  __unres(__nf<int32_t>(this, 0x28));
-  __nf<uint32_t>(this, 0x28) = 0;
+    // 0x00f9b758: bl 0x1094794 = curl_easy_cleanup(handle).
+    curl_easy_cleanup(reinterpret_cast<void *>(__nf<uint32_t>(this, 0x28)));
+    __nf<uint32_t>(this, 0x28) = 0;
   }
   return;
 }

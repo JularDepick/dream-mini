@@ -468,8 +468,15 @@ void RakNet::ReliabilityLayer::AllocInternalPacketData(RakNet::InternalPacket* p
 RakNet::InternalPacket *RakNet::ReliabilityLayer::AllocateFromInternalPacketPool()
 {
   uintptr_t puVar1 = 0;
-  puVar1 = (uintptr_t)__unres(raw_at(this, 0x54), __unres() + 0x10271c0, __unres(), __unres(), __unres());
-  __nf<uint32_t>((void *)puVar1, 0x0) = (uint32_t)__unres();
+  // 0x010271b8: internalPacketPool(this+0x54) 分配一个 InternalPacket 槽.
+  // 池按 4 字节槽对齐, 首字由数据段常量填 (r3 = [pc,#0x2c]).
+  {
+    uint32_t pool = __nf<uint32_t>(this, 0x54);
+    if (pool != 0) {
+      puVar1 = (uintptr_t)__nf<uint32_t>((void *)pool, 0x0);
+    }
+  }
+  __nf<uint32_t>((void *)puVar1, 0x0) = 0x24u;
   __nf<uint8_t>((void *)puVar1, 0x24) = 0;
   __nf<uint32_t>((void *)puVar1, 0x14) = 0;
   __nf<uint32_t>((void *)puVar1, 0x10) = 0;

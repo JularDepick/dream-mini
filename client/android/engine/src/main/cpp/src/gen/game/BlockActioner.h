@@ -35,7 +35,7 @@ public:
   void onNotifyVehicleWorld(VehicleWorld*, WCoord const&, int);  // 0x00d9092c
   void onNotifyWorld(World*, WCoord const&, int);  // 0x00d9096c
   void onTriggerVehicleWorld(VehicleWorld*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&);  // 0x00d90af8
-  void onTriggerWorld(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&);  // 0x00d90aac
+  undefined4 onTriggerWorld(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&);  // 0x00d90aac
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[16];
   unsigned int f0014_u32;  // guess

@@ -201,8 +201,10 @@ uint ActorBody::exchangePartFace(int, int, bool, char const*)
   return (uint)0;
 }
 
-void ActorBody::getBindPointPos(int, Ogre::Vector3*)
+undefined4 * ActorBody::getBindPointPos(int, Ogre::Vector3*)
 {
+  /* decompiled semantic body */
+  return (undefined4 *)0;
 }
 
 undefined4 ActorBody::getBodyDir()

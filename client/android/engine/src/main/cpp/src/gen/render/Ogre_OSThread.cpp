@@ -4,6 +4,7 @@
 
 #include <new>
 #include "gen/render/Ogre_OSEvent.h"
+#include "gen/net/netrt.h"
 
 // ---- OSThread @ 0x00e9c680
 // 原库重写 vptr, 清 +4 与 +0x14, 在 +2 构造 OSEvent(0,0,this_vptr,param_4).
@@ -53,8 +54,16 @@ int Ogre::OSThread::getClassName()
 }
 
 void Ogre::OSThread::shutdown()
-
 {
+  // 0x00e9c704: 线程句柄(this+4) 非空才关; 置 +0x14=1, 调 OSEvent::trigger(this+8),
+  // 再线程 join (PLT 0x642dcc), 最后句柄清零.
+  if (__nf<uint32_t>(this, 0x4) != 0) {
+    __nf<uint32_t>(this, 0x14) = 1;
+    reinterpret_cast<Ogre::OSEvent *>(reinterpret_cast<unsigned char *>(this) + 8)->trigger();
+    // 原库在 join 后重读句柄槽再清零; volatile 防止编译器复用前面条件里的加载.
+    *reinterpret_cast<volatile uint32_t *>(reinterpret_cast<char *>(this) + 0x4) = 0;
+  }
+  return;
 }
 
 void Ogre::OSThread::start()

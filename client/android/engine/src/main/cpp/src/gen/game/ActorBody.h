@@ -47,7 +47,7 @@ public:
   void createHPChangeText(char const*, int, Ogre::ColorQuad const&, bool);  // 0x00cd4dd8
   void detachUIModelView(ModelView*, int);  // 0x00cd83ac
   uint exchangePartFace(int, int, bool, char const*);  // 0x00cde8ac
-  void getBindPointPos(int, Ogre::Vector3*);  // 0x00cd5c18
+  undefined4 * getBindPointPos(int, Ogre::Vector3*);  // 0x00cd5c18
   void getBindPointPos(int, int&, int&, int&);  // 0x00cd3f34
   undefined4 getBodyDir();  // 0x00cd6870
   int getCurMotionName();  // 0x00cd8350

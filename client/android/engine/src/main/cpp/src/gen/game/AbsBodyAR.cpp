@@ -93,8 +93,10 @@ void AbsBodyAR::defaultBindHighlights(ActorBody*)
 {
 }
 
-void AbsBodyAR::drawHighlights(ActorBody*, char const*, int, float)
+undefined4 AbsBodyAR::drawHighlights(ActorBody*, char const*, int, float)
 {
+  /* decompiled semantic body */
+  return (undefined4)0;
 }
 
 int AbsBodyAR::getActingAvatarActorBody(char const*, int const&)

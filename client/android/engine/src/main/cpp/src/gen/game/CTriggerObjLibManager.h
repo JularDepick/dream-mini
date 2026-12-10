@@ -22,7 +22,7 @@ public:
   undefined4 CreateAreaPoint(WCoord&);  // 0x00b174d8
   int CreatePosition(WCoord&);  // 0x00b17660
   undefined4 DeleteActor(int);  // 0x00b17858
-  void DeleteArea(int);  // 0x00b17410
+  undefined4 DeleteArea(int);  // 0x00b17410
   undefined4 DeletePosition(int);  // 0x00b177e8
   int GetAreaUUIDByIndex(int);  // 0x00b17600
   int LockAreaUUIDs(int);  // 0x00b18664

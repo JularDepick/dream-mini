@@ -31,7 +31,7 @@ public:
   virtual undefined4 getGeomMtl(BaseSection*, WCoord const&);  // vt[83]
   // ---- non-virtual member functions ----
   int * createContainer(World*, WCoord const&, int, int);  // 0x006eb220
-  void getIndirectlyPowered(World*, WCoord const&, int);  // 0x006eb2f0
+  undefined4 getIndirectlyPowered(World*, WCoord const&, int);  // 0x006eb2f0
   void getMaxIndirectPowerOutput(World*, WCoord const&, int, int&);  // 0x006eb2d4
   undefined4 newObject();  // 0x006c4ec8
   void updateState(World*, WCoord const&);  // 0x006eb5d0

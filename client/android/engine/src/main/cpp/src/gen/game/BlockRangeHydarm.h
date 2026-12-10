@@ -29,7 +29,7 @@ public:
   virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80] aligned-to-base:ModelBlockMaterial
   virtual int getProtoBlockGeomID(int*, int*);  // vt[81]
   // ---- non-virtual member functions ----
-  void getIndirectlyPowered(World*, WCoord const&, int);  // 0x006d76d8
+  undefined4 getIndirectlyPowered(World*, WCoord const&, int);  // 0x006d76d8
   void getMaxIndirectPowerOutput(World*, WCoord const&, int, int&);  // 0x006d76bc
   int * newObject();  // 0x006c372c
   undefined4 tryExtend(World*, WCoord const&, int, int);  // 0x006d70dc, 返回槽在 r0

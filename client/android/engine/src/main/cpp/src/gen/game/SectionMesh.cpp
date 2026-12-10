@@ -27,6 +27,32 @@ SectionMesh::SectionMesh()
 {
 }
 
+SectionMesh::SectionMesh(bool p1)
+{
+  // 0x009a814c: 基类构造后按原库逻辑偏移逐槽初始化; 多态类偏移统一走 thAt.
+  *thAt<0x104, uint32_t>(this) = 2;
+  *thAt<0x108, uint32_t>(this) = 0;
+  *thAt<0x110, uint8_t>(this) = 0;
+  *thAt<0xe4, uint32_t>(this) = 0;
+  *thAt<0x10c, uint32_t>(this) = 3;
+  *thAt<0xf8, uint8_t>(this) = 0;
+  *thAt<0xf9, uint8_t>(this) = 0;
+  *thAt<0x100, uint32_t>(this) = 0;
+  *thAt<0xfc, uint32_t>(this) = 0;
+  *thAt<0x111, uint8_t>(this) = 0;
+  *thAt<0x118, uint32_t>(this) = 0;
+  *thAt<0x120, uint32_t>(this) = 0;
+  *thAt<0x112, uint8_t>(this) = p1 ? 1 : 0;
+  *thAt<0x114, uint8_t>(this) = 1;
+  *thAt<0x11c, uint32_t>(this) = 0;
+  *thAt<0x11c + 4, uint32_t>(this) = 0;
+  *thAt<0x12c, uint8_t>(this) = 0;
+  *thAt<0x13c, uint32_t>(this) = 0;
+  *thAt<0x140, uint32_t>(this) = 0;
+  *thAt<0x144, uint8_t>(this) = 0;
+  return;
+}
+
 SectionMesh::~SectionMesh()
 {
 }

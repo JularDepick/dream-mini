@@ -788,26 +788,20 @@ undefined4 RakNet::RakPeer::GetMaximumIncomingConnections() const
 // ---- NumberOfConnections @ 01016dcc
 uint RakNet::RakPeer::NumberOfConnections() const
 {
-  uint32_t uVar1 = 0;
-  int32_t iStack_28 = 0;
-  uint32_t uStack_24 = 0;
-  int32_t iStack_20 = 0;
-  int32_t aiStack_1c[4];
-  iStack_20 = 0;
-  iStack_28 = 0;
-  uStack_24 = 0;
-  aiStack_1c[2] = 0;
-  aiStack_1c[0] = 0;
-  aiStack_1c[1] = 0;
-  __unres();
-  uVar1 = uStack_24 & 0xffff;
-  if ((aiStack_1c[2] != 0) && (aiStack_1c[0] != 0)) {
-  __unres();
+  // 原库 0x01016dcc: vt[0x84] 取连接列表, 低 16 位计数, 条件释放列表内部分配.
+  uint8_t stack[0x18] = {};
+  void **vt = *reinterpret_cast<void ***>((void *)this);
+  typedef void (*GetListFn)(void *, void *, void *);
+  GetListFn get = reinterpret_cast<GetListFn>(vt[0x84 / 4]);
+  get((void *)this, stack, stack + 0xc);
+  uint32_t count = (uint32_t)*(uint16_t *)(stack + 0x4);
+  if (*(uint32_t *)(stack + 0xc + 0x8) != 0 && *(uint32_t *)(stack + 0xc) != 0) {
+    ::operator delete[](*(void **)(stack + 0xc));
   }
-  if ((iStack_20 != 0) && (iStack_28 != 0)) {
-  __unres();
+  if (*(uint32_t *)(stack + 0x8) != 0 && *(uint32_t *)stack != 0) {
+    ::operator delete[](*(void **)stack);
   }
-  return uVar1;
+  return count;
 }
 
 // ---- SetIncomingPassword @ 010171bc
@@ -1091,51 +1085,34 @@ byte RakNet::RakPeer::IsActive() const
 // ---- GetConnectionList @ 01016e40
 undefined4 RakNet::RakPeer::GetConnectionList(RakNet::SystemAddress* p1, unsigned short* p2) const
 {
-  uint32_t uVar1 = 0;
-  uint32_t uStack_30 = 0;
-  uint32_t uStack_2c = 0;
-  uint32_t uStack_28 = 0;
-  uint32_t uStack_24 = 0;
-  uint32_t uStack_20 = 0;
-  uint32_t uStack_1c = 0;
-  if (p2 != 0) {
-  if ((__nf<uint32_t>(this, 0x22c) != 0) && (uStack_30 = (uint)__nf<uint8_t>(this, 0x8), uStack_30 == 0)) {
-  uStack_2c = uStack_30;
-  uStack_28 = uStack_30;
-  uStack_24 = uStack_30;
-  uStack_20 = uStack_30;
-  uStack_1c = uStack_30;
-  __unres();
-  if (p1 == 0) {
-  __nf<uint16_t>(p2, 0x0) = (uint16_t)((uint16_t)uStack_2c);
+  if (p2 == 0) return 0;
+  if (__nf<uint32_t>(this, 0x22c) == 0 || __nf<uint8_t>(this, 0x8) != 0) {
+    *p2 = 0;
+    return 0;
   }
-  else {
-  if (((uint32_t)__unres()) == 0) {
-  uVar1 = 0;
+  uint8_t stack[0x18] = {};
+  void **vt = *reinterpret_cast<void ***>((void *)this);
+  typedef void (*GetListFn)(void *, void *, void *);
+  reinterpret_cast<GetListFn>(vt[0x84 / 4])((void *)this, stack, stack + 0xc);
+  uint32_t n = *(uint32_t *)(stack + 0x4);
+  uint16_t count = 0;
+  if (p1 != 0) {
+    void **items = *(void ***)stack;
+    for (uint32_t i = 0; i < n; i++) {
+      p1[i] = *reinterpret_cast<RakNet::SystemAddress *>((uint8_t *)items[0] + i * 0x14);
+    }
+    count = (uint16_t)n;
+  } else {
+    count = (uint16_t)n;
   }
-  else {
-  uVar1 = 0;
-  if (uStack_2c != 0) {
-  do {
-  __unres(p1 + uVar1 * 0x14,uStack_30 + uVar1 * 0x14);
-  uVar1 = uVar1 + 1 & 0xffff;
-  if (((uint32_t)__unres()) <= uVar1) break;
-  } while (uVar1 < uStack_2c);
+  *p2 = count;
+  if (*(uint32_t *)(stack + 0xc + 0x8) != 0 && *(uint32_t *)(stack + 0xc) != 0) {
+    ::operator delete[](*(void **)(stack + 0xc));
   }
-  }
-  __nf<uint16_t>(p2, 0x0) = (uint16_t)((uint16_t)uVar1);
-  }
-  if ((uStack_1c != 0) && (uStack_24 != 0)) {
-  __unres();
-  }
-  if ((uStack_28 != 0) && (uStack_30 != 0)) {
-  __unres();
+  if (*(uint32_t *)(stack + 0x8) != 0 && *(uint32_t *)stack != 0) {
+    ::operator delete[](*(void **)stack);
   }
   return 1;
-  }
-  __nf<uint16_t>(p2, 0x0) = (uint16_t)(0);
-  }
-  return 0;
 }
 
 // ---- GetNextSendReceipt @ 01016cfc
@@ -2012,27 +1989,23 @@ void RakNet::RakPeer::ClearBanList()
   int32_t iVar2 = 0;
   uint32_t uVar3 = 0;
   int32_t iVar4 = 0;
-  __unres(((uintptr_t)((uintptr_t)this) + 632));
-  if (__nf<int32_t>(this, 0x284) != 0) {
-  puVar1 = ((uint32_t)__unres());
-  uVar3 = 0;
-  iVar2 = __unres() + 0x1017cbc;
-  do {
-  iVar4 = uVar3 * 4;
-  // 未还原: (*(code *)*puVar1)(**(undefined4 **)(*(int *)(param_1 + 0x280) + iVar4),iVar2,0x7b0);
-  uVar3 = uVar3 + 1;
-  __unres(((uint32_t)__unres()));
-  } while (uVar3 < __nf<uint32_t>(this, 0x284));
+  // 0x01017c80: 逐个释放 ban 条目 (PLT operator delete), 再清三个计数/指针槽.
+  // 632 = 0x278 为本类 rMutex 的锁存根槽; 原库 Lock/Unlock 用数据段常量地址表达.
+  uint32_t banList = __nf<uint32_t>(this, 0x280);
+  for (uint32_t i = 0; i < __nf<uint32_t>(this, 0x284); ++i) {
+    uint32_t entry = __nf<uint32_t>((void *)banList, i * 4u);
+    if (entry != 0) {
+      ::operator delete(reinterpret_cast<void *>(entry));
+    }
   }
   if (__nf<int32_t>(this, 0x288) != 0) {
-  if (__nf<int32_t>(this, 0x280) != 0) {
-  __unres();
+    if (banList != 0) {
+      ::operator delete(reinterpret_cast<void *>(banList));
+    }
+    __nf<uint32_t>(this, 0x288) = 0;
+    __nf<uint32_t>(this, 0x280) = 0;
+    __nf<uint32_t>(this, 0x284) = 0;
   }
-  __nf<uint32_t>(this, 0x288) = 0;
-  __nf<uint32_t>(this, 0x280) = 0;
-  __nf<uint32_t>(this, 0x284) = 0;
-  }
-  __unres(((uintptr_t)((uintptr_t)this) + 632));
   return;
 }
 

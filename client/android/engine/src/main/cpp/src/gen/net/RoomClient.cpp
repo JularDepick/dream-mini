@@ -1029,25 +1029,19 @@ undefined4 RoomClient::gethttpServer(int n1)
 // ---- handleNearbyRoomMsg @ 0085eab0
 void RoomClient::handleNearbyRoomMsg(RakNet::Packet* p1, tagPackData const* p2, unsigned int n3)
 {
-  uint32_t uVar1 = 0;
-  uint8_t auStack_34[32];
-  if (p2 == 0 || n3 == 0) {
-  uVar1 = 0;
-  }
-  else {
-  uVar1 = 0;
-  if (__nf<int32_t>(this, 0x8) != 0) {
-  uVar1 = 1;
-  if (((uint32_t)__unres()) == 0x66) {
-  __unres(auStack_34);
-  __unres(((uintptr_t)auStack_34),((uintptr_t)p2 + 3),__nf<uint32_t>(p2, 0x8));
-  __unres();
-  __unres(auStack_34);
-  uVar1 = 1;
-  }
-  }
-  }
-  return;
+  if (p2 == 0 || n3 == 0 || __nf<uint32_t>(this, 0x8) == 0) return;
+  uint8_t const *raw = (uint8_t const *)p2;
+  uint16_t code = raw[0] | ((uint16_t)raw[1] << 8);
+  if (code != 0x66) return;
+  uint8_t buf[0x28];
+  ::new (static_cast<void *>(buf)) game::room::PB_GetRoomsInfoRes();
+  uint16_t len = raw[4] | ((uint16_t)raw[5] << 8);
+  reinterpret_cast<game::room::PB_GetRoomsInfoRes *>(buf)->ParseFromArray(raw + 6, (int)len);
+  void *svc = reinterpret_cast<void *>(static_cast<uintptr_t>(__nf<uint32_t>(this, 0x8)));
+  void **vt = *reinterpret_cast<void ***>(svc);
+  typedef void (*SubmitFn)(void *, void *);
+  reinterpret_cast<SubmitFn>(vt[0x10 / 4])(svc, buf);
+  reinterpret_cast<game::room::PB_GetRoomsInfoRes *>(buf)->~PB_GetRoomsInfoRes();
 }
 
 // ---- handleRoomMsg @ 0085e894
@@ -8175,11 +8169,13 @@ void RoomClient::updateNearbyRoomlistLan()
 // ---- updateNetCfg @ 00850b28
 void RoomClient::updateNetCfg(GameNetCfg const& p1)
 {
-  __unres(((uintptr_t)((uintptr_t)this) + 0x5e8));
+  // 0x00850b28: this+0x5e8/0x5f0/0x5f8 走 0xa37a18 (旧 ABI string 拷贝赋值),
+  // p1 的三个字符串槽在 +0x00/+0x08/+0x10; 三个 int 字段 +0x04/+0x0c/+0x14 直接复制.
+  gnustl_abi::assign_share(__nf<uint32_t>(this, 0x5e8), __nf<uint32_t>((void *)&p1, 0x0));
   __nf<uint32_t>(this, 0x5ec) = __nf<uint32_t>((void *)&p1, 0x4);
-  __unres(((uintptr_t)((uintptr_t)this) + 0x5f0),((uintptr_t)((uintptr_t)&p1 + 8)));
+  gnustl_abi::assign_share(__nf<uint32_t>(this, 0x5f0), __nf<uint32_t>((void *)&p1, 0x8));
   __nf<uint32_t>(this, 0x5f4) = __nf<uint32_t>((void *)&p1, 0xc);
-  __unres(((uintptr_t)((uintptr_t)this) + 0x5f8),((uintptr_t)((uintptr_t)&p1 + 0x10)));
+  gnustl_abi::assign_share(__nf<uint32_t>(this, 0x5f8), __nf<uint32_t>((void *)&p1, 0x10));
   __nf<uint32_t>(this, 0x5fc) = __nf<uint32_t>((void *)&p1, 0x14);
   return;
 }

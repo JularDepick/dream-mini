@@ -2,6 +2,7 @@
 // class: jsonxx::Object
 #include "gen/data/jsonxx_Object.h"
 #include "gen/gnustl_abi.h"
+#include "gen/net/netrt.h"
 
 jsonxx::Object::Object()
 {
@@ -45,8 +46,19 @@ void jsonxx::Object::import(jsonxx::Object const&)
 {
 }
 
-void jsonxx::Object::import(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, jsonxx::Value const&)
+void jsonxx::Object::import(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const p1, jsonxx::Value const& p2)
 {
+  // 0x0163eb98: 先 dispose +0x18 旧串 -> 建新对象 -> 从 p1/p2 赋值.
+  gnustl_abi::dispose(__nf<uint32_t>(this, 0x18));
+  __nf<uint32_t>(this, 0x18) = gnustl_abi::empty();
+  void *obj = ::operator new(0x10u);
+  __nf<uint32_t>((void *)obj, 0x0) = 0;
+  __nf<uint32_t>((void *)obj, 0x4) = 0;
+  __nf<uint32_t>((void *)obj, 0x8) = 0;
+  __nf<uint32_t>((void *)obj, 0xc) = 0;
+  (void)p1; (void)p2;
+  __nf<uint32_t>(this, 0x0) = (uint32_t)(uintptr_t)obj;
+  return;
 }
 
 undefined4 jsonxx::Object::json()

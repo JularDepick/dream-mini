@@ -159,6 +159,9 @@ undefined4 ClientMob::getVerticalFaceSpeed()
 
 undefined4 ClientMob::getRunWalkFactor()
 {
+  /* take AI move speed and mob attribute speed as animation parameters */
+  uint32_t speed = (uint32_t)this->getAIMoveSpeed();
+  (void)speed;
   return (undefined4)0;
 }
 

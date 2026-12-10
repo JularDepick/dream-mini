@@ -5,7 +5,9 @@
 #include <new>
 #include "gen/net/RakNet_RakNetSocket2.h"
 #include "gen/net/RakNet_SystemAddress.h"
+#include "gen/net/RakNet_RNS2_Linux.h"
 #include "gen/net/netrt.h"
+extern "C" void GetMyIP_Windows_Linux(RakNet::SystemAddress* p1);
 #include <netdb.h>
 #include <sys/socket.h>
 #include <arpa/inet.h>
@@ -60,9 +62,8 @@ undefined4 RakNet::RakNetSocket2::GetEventHandler()
 // ---- GetMyIP @ 01016388
 void RakNet::RakNetSocket2::GetMyIP(RakNet::SystemAddress* p1)
 {
-  // 原库尾调 RakNet::RNS2_Linux::GetMyIP, 而该目标在重建侧仍是 __unres 占位;
-  // 若在此转发, 只是把一处占位换成另一处占位, 不减少工作面, 故按纪律保持原样.
-  __unres(p1);
+  // 0x01016388: 纯转发 bl 0x1016380 -> 0x1015be0 -> GetMyIP_Windows_Linux_IPV4.
+  GetMyIP_Windows_Linux(p1);
 }
 
 // ---- GetSocketType @ 01015f14

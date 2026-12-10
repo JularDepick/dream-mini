@@ -2,14 +2,46 @@
 // class: ContainerMecha
 #include "gen/game/ContainerMecha.h"
 #include "gen/th_abi.h"
+#include "gen/net/netrt.h"
 #include "gen/game/ActorMechaUnit.h"
 
 ContainerMecha::ContainerMecha()
 {
 }
 
-ContainerMecha::ContainerMecha(WCoord const&)
+ContainerMecha::ContainerMecha(WCoord const& p1)
 {
+  // 0x00702d48: 逐槽清零 + WCoord 三字段 (p1+0/+4/+8) 落到 this+0x28/+0x2c/+0x30.
+  __nf<uint32_t>(this, 0x4) = 0;
+  __nf<uint8_t>(this, 0x8) = 0;
+  __nf<uint32_t>(this, 0xc) = 0;
+  __nf<uint32_t>(this, 0x10) = 0;
+  __nf<uint32_t>(this, 0x14) = 0;
+  __nf<uint32_t>(this, 0x20) = 0;
+  __nf<uint32_t>(this, 0x24) = 0;
+  __nf<uint32_t>(this, 0x28) = __nf<uint32_t>((void const *)&p1, 0x0);
+  __nf<uint32_t>(this, 0x2c) = __nf<uint32_t>((void const *)&p1, 0x4);
+  __nf<uint32_t>(this, 0x30) = __nf<uint32_t>((void const *)&p1, 0x8);
+  __nf<uint8_t>(this, 0x40) = 0;
+  __nf<uint8_t>(this, 0x41) = 0;
+  __nf<uint32_t>(this, 0x1c) = 0xffffffffu;
+  __nf<uint32_t>(this, 0x50) = 0;
+  __nf<uint32_t>(this, 0x54) = 0;
+  __nf<uint32_t>(this, 0x44) = 0;
+  __nf<uint32_t>(this, 0x48) = 0;
+  __nf<uint32_t>(this, 0x4c) = 0;
+  __nf<uint32_t>(this, 0x18) = 0;
+  __nf<uint8_t>(this, 0x58) = 0;
+  __nf<uint32_t>(this, 0x5c) = 0;
+  __nf<uint32_t>(this, 0x60) = 0;
+  __nf<uint8_t>(this, 0x64) = 0;
+  __nf<uint32_t>(this, 0x68) = 1;
+  __nf<uint32_t>(this, 0x74) = 0;
+  __nf<uint8_t>(this, 0x6c) = 0;
+  __nf<uint8_t>(this, 0x78) = 0;
+  __nf<uint32_t>(this, 0x70) = 0;
+  __nf<uint32_t>(this, 0x7c) = 0;
+  return;
 }
 
 // ---- ~ContainerMecha @ 00702bcc ----

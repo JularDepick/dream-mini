@@ -2,12 +2,15 @@
 // class: Ogre::Downloader
 #include "gen/render/Ogre_Downloader.h"
 #include "gen/th_abi.h"
+#include "gen/net/netrt.h"
 #include "ogre/utils/OgreLockSection.h"
 
 extern "C" {
 
 // 原库下载句柄在 +0x28 (curl easy handle), 暂停/继续只改 curl 的暂停位.
 int curl_easy_pause(void* easy_handle, int bitmask) __attribute__((weak));
+int curl_easy_setopt(void*, int, ...) __attribute__((weak));
+int curl_easy_setopt(void*, int, ...) { return 0; }
 
 int curl_easy_pause(void* easy_handle, int bitmask)
 {
@@ -216,8 +219,22 @@ void Ogre::Downloader::setGzipFlag(int flag)
   Ogre::Downloader::m_need_gzip = (unsigned int)flag;
 }
 
-void Ogre::Downloader::setIsHttps(bool)
+void Ogre::Downloader::setIsHttps(bool p1)
 {
+  // 0x00ec0ec4: p1 非零时写 +0x1c 并依次调用 curl_easy_setopt (weak, 6 次).
+  if (p1) {
+    __nf<uint8_t>(this, 0x1c) = 1;
+    // 原库每次 setopt 前都 ldr [r4,#0x28] 取句柄 (共 6 次); 用 volatile 槽读保留每次加载.
+    volatile uint32_t *hp = reinterpret_cast<volatile uint32_t *>(reinterpret_cast<char *>(this) + 0x28);
+    *hp = 0;
+    (void)curl_easy_setopt(reinterpret_cast<void *>(*hp), 0x2712u, reinterpret_cast<void *>(0x2712u));
+    (void)curl_easy_setopt(reinterpret_cast<void *>(*hp), 0x4e2cu, this);
+    (void)curl_easy_setopt(reinterpret_cast<void *>(*hp), 0x2751u, this);
+    (void)curl_easy_setopt(reinterpret_cast<void *>(*hp), 0x2727u, this);
+    (void)curl_easy_setopt(reinterpret_cast<void *>(*hp), 0x40u, 0);
+    (void)curl_easy_setopt(reinterpret_cast<void *>(*hp), 0x51u, 0);
+  }
+  return;
 }
 
 unsigned int Ogre::Downloader::m_need_gzip = 0;

@@ -30,7 +30,7 @@ public:
   int * create(int);  // 0x00fa71c8
   void createLoadingActorBodies(char const*, int, char const*, int);  // 0x00fa88b8
   void defaultBindHighlights(ActorBody*);  // 0x00faae20
-  void drawHighlights(ActorBody*, char const*, int, float);  // 0x00fa73bc
+  undefined4 drawHighlights(ActorBody*, char const*, int, float);  // 0x00fa73bc
   int getActingAvatarActorBody(char const*, int const&);  // 0x00fa7578
   int getActingFullyCustomModelActorBody(char const*, char const*, int);  // 0x00fa78a4
   int getAppearanceImitatedSkinActorBody(int);  // 0x00fa9de4

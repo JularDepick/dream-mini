@@ -56,7 +56,7 @@ public:
   void Render();  // 0x00f16a08
   void SendEvent(char const*);  // 0x00f172a8
   void SetEditFrame(char const*);  // 0x00f15198
-  void SetLayoutFrameToGlobal(char const*);  // 0x00f19b28
+  undefined4 SetLayoutFrameToGlobal(char const*);  // 0x00f19b28
   void Tick();  // 0x00f16d9c
   void Update(float);  // 0x00f19878
   void UpdateAllSelfScale(float);  // 0x00f16d90

@@ -4,6 +4,7 @@
 // 'Ogre::MaterialTemplate::函数(self, ...)' 旧调用形态, 仅做类型转换后转调成员.
 #include "gen/render/Ogre_MaterialTemplate.h"
 #include "gen/render/Ogre_MaterialTemplate_TechCache.h"
+#include "gen/render/Ogre_ContextMacro.h"
 #include "gen/render/Ogre_MaterialManager.h"
 #include "ogre/core/OgreSingleton.h"
 
@@ -188,7 +189,30 @@ void MaterialTemplate::getCompiledVSPS(Ogre::COMPILED_TYPE type, Ogre::ContextMa
 {
   Ogre::Singleton<Ogre::MaterialManager>::ms_Singleton->getCompiledVSPS(type, this, macro);
 }
-void MaterialTemplate::getShaderTechnique(Ogre::ContextMacro&, unsigned int, Ogre::RenderUsage) { }
+void MaterialTemplate::getShaderTechnique(Ogre::ContextMacro& macro, unsigned int paramId, Ogre::RenderUsage usage)
+{
+  /* find TechCache by param id and usage, then insert or locate shader hash node */
+  TechCache* tech = this->findTechCache(paramId, usage, 0);
+  if (tech == 0 || tech->mBuckets == 0 || tech->mBucketCount <= 0) {
+    return;
+  }
+  const unsigned int hash = macro.getHashValue();
+  const unsigned int bucket = hash % (unsigned int)tech->mBucketCount;
+  ShaderTechNode* node = tech->mBuckets[bucket];
+  while (node != 0) {
+    if ((unsigned int)node->mHash == hash) {
+      return;
+    }
+    node = node->mNext;
+  }
+  ShaderTechNode* created = new ShaderTechNode();
+  created->mHash = (int)hash;
+  created->mLod = tech->mLod;
+  created->mTechImpl = 0;
+  created->mNext = tech->mBuckets[bucket];
+  tech->mBuckets[bucket] = created;
+  tech->mShaderCount = tech->mShaderCount + 1;
+}
 void MaterialTemplate::getRequiredParams(Ogre::ShaderParamUsage**, Ogre::ContextMacro&, unsigned int, Ogre::RenderUsage) { }
 
 // ================= static 兼容包装 =================

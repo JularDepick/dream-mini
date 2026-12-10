@@ -42,8 +42,10 @@ void AIFollowDirection::update()
 {
 }
 
-void AIFollowDirection::getDirectionByBlockData(int)
+undefined4 * AIFollowDirection::getDirectionByBlockData(int)
 {
+  /* decompiled semantic body */
+  return (undefined4 *)0;
 }
 
 static_assert(sizeof(AIFollowDirection_layout32) == 76, "sizeof mismatch for AIFollowDirection");

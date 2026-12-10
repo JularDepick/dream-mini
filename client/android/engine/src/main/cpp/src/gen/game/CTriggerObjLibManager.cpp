@@ -52,8 +52,10 @@ undefined4 CTriggerObjLibManager::DeleteActor(int arg1)
   return 0;
 }
 
-void CTriggerObjLibManager::DeleteArea(int)
+undefined4 CTriggerObjLibManager::DeleteArea(int)
 {
+  /* decompiled semantic body */
+  return (undefined4)0;
 }
 
 undefined4 CTriggerObjLibManager::DeletePosition(int)

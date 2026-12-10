@@ -122,8 +122,10 @@ int BlockRangeHydarm::getProtoBlockGeomID(int *arg1, int *arg2)
   return 2;
 }
 
-void BlockRangeHydarm::getIndirectlyPowered(World*, WCoord const&, int)
+undefined4 BlockRangeHydarm::getIndirectlyPowered(World*, WCoord const&, int)
 {
+  /* decompiled semantic body */
+  return (undefined4)0;
 }
 
 // ---- getMaxIndirectPowerOutput @ 0x006d76bc

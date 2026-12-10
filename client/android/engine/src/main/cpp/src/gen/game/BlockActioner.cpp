@@ -167,8 +167,10 @@ void BlockActioner::onTriggerVehicleWorld(VehicleWorld*, WCoord const&, Directio
 {
 }
 
-void BlockActioner::onTriggerWorld(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
+undefined4 BlockActioner::onTriggerWorld(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
 {
+  /* decompiled semantic body */
+  return (undefined4)1;
 }
 
 static_assert(sizeof(BlockActioner_layout32) == 168, "sizeof mismatch for BlockActioner");

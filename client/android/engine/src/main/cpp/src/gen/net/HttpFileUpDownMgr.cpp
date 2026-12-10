@@ -152,49 +152,41 @@ HttpFileUpDownMgr::~HttpFileUpDownMgr()
 }
 
 // ---- _run @ 0084ca38
-undefined4 HttpFileUpDownMgr::_run()
-{
-  uintptr_t piVar1 = 0;
-  int32_t iVar2 = 0;
-  uint32_t uVar3 = 0;
-  int32_t iVar4 = 0;
-  int32_t iVar5 = 0;
-  uVar3 = 0;
-  if (__nf<int32_t>(this, 0x14) == 0) {
-  iVar4 = ((uintptr_t)((uintptr_t)this) + 28);
-  __unres(iVar4);
-  piVar1 = (uintptr_t)__nf<uint32_t>(this, 0x4c);
-  if ((uintptr_t)__nf<uint32_t>(this, 0x5c) == piVar1) {
-  __unres(iVar4);
-  uVar3 = 1;
+undefined4 HttpFileUpDownMgr::_run() {
+  if (__nf<uint32_t>(this, 0x14) == 0) {
+    Ogre::LockSection *lock = (Ogre::LockSection *)((uintptr_t)this + 0x1c);
+    Ogre::lockIf(lock);
+    uint32_t head = *(uint32_t *)((uintptr_t)this + 0x4c);
+    uint32_t tail = *(uint32_t *)((uintptr_t)this + 0x5c);
+    if (head == tail) {
+      Ogre::unlockIf(lock);
+      return 1;
+    }
+    uint32_t task = *(uint32_t *)head;
+    uint32_t next = *(uint32_t *)((uintptr_t)this + 0x54);
+    if (head + 4 == next) {
+      Ogre::lockIf(lock);
+      // consume the single queued task, refill ring buffer of 0x80 entries
+      uint32_t base = *(uint32_t *)((uintptr_t)this + 0x50);
+      ::operator delete((void *)base);
+      uint32_t cursor = *(uint32_t *)((uintptr_t)this + 0x58);
+      uint32_t nextBase = *(uint32_t *)(cursor + 4);
+      *(uint32_t *)((uintptr_t)this + 0x50) = nextBase;
+      *(uint32_t *)((uintptr_t)this + 0x5c) = nextBase;
+      *(uint32_t *)((uintptr_t)this + 0x54) = nextBase + 0x200;
+      *(uint32_t *)((uintptr_t)this + 0x4c) = nextBase;
+      Ogre::unlockIf(lock);
+    } else {
+      *(uint32_t *)((uintptr_t)this + 0x4c) = head + 4;
+    }
+    Ogre::unlockIf(lock);
+    if (task != 0 && *(uint8_t *)((uintptr_t)task + 8) == 0) {
+      ((HttpFileTask *)(uintptr_t)task)->task_begin();
+      return 2;
+    }
+    return 2;
   }
-  else {
-  iVar5 = ((uint32_t)__unres());
-  if (piVar1 == (uintptr_t)(__nf<int32_t>(this, 0x54) + -4)) {
-  __unres(__nf<uint32_t>(this, 0x50));
-  iVar2 = __nf<int32_t>(this, 0x58);
-  __nf<int32_t>(this, 0x58) = iVar2 + 4;
-  iVar2 = ((uint32_t)__unres());
-  __nf<int32_t>(this, 0x50) = iVar2;
-  __nf<int32_t>(this, 0x54) = iVar2 + 0x200;
-  __nf<int32_t>(this, 0x4c) = iVar2;
-  }
-  else {
-// 编译降级: (uintptr_t)__nf<uint32_t>(this, 0x4c) = piVar1 + 1;
-  }
-  __unres(iVar4);
-  if (iVar5 == 0) {
-  uVar3 = 2;
-  }
-  else {
-  uVar3 = 2;
-  if (((uint32_t)__unres()) == '\0') {
-  __unres(iVar5);
-  }
-  }
-  }
-  }
-  return uVar3;
+  return 0;
 }
 
 // ---- getClassName @ 0084ca2c
@@ -576,69 +568,49 @@ undefined4 HttpFileUpDownMgr::getTaskRespCode(int n1) {
 }
 
 // ---- getTaskRespData @ 0084cd78
-void HttpFileUpDownMgr::getTaskRespData(int n1, int& p2, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char& p3)
-{
-  int32_t iVar1 = 0;
-  uint32_t uVar2 = 0;
-  uint32_t uVar3 = 0;
-  int32_t iVar4 = 0;
-  uint32_t auStack_1c[4];
-  iVar4 = ((uintptr_t)((uintptr_t)this) + 28);
-  auStack_1c[0] = n1;
-  if (iVar4 == 0) {
-  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_1c);
-  if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) {
-  return;
+void HttpFileUpDownMgr::getTaskRespData(int n1, int& p2, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char& p3) {
+  uint32_t key = (uint32_t)n1;
+  Ogre::LockSection *lock = (Ogre::LockSection *)((uintptr_t)this + 0x1c);
+  Ogre::lockIf(lock);
+  uint32_t node = gnustl_abi::rb_find_int((uint32_t)((uintptr_t)this + 0x20), (uint32_t)(uintptr_t)&key);
+  if (node == (uint32_t)((uintptr_t)this + 0x24)) {
+    Ogre::unlockIf(lock);
+    p2 = -2;
+    return;
   }
+  uint32_t task = *(uint32_t *)(uintptr_t)(node + 0x14);
+  if (task == 0) {
+    Ogre::unlockIf(lock);
+    p2 = -2;
+    return;
   }
-  else {
-  __unres(iVar4);
-  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_1c);
-  if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) {
-  uVar2 = 0xfffffffe;
-  goto LAB_0084cdc0;
-  }
-  }
-  uVar3 = ((uint32_t)__unres());
-  uVar2 = __unres(uVar3);
-  __unres(p3,uVar2);
-  uVar2 = __unres(uVar3);
-// 编译降级: __nf<uint32_t>(p2, 0x0) = (uint32_t)(uVar2);
-  uVar2 = 0;
-  if (iVar4 == 0) {
-  return;
-  }
-  LAB_0084cdc0:
-  __unres(iVar4);
-  return;
+  uint32_t resp = (uint32_t)(uintptr_t)((HttpFileTask *)(uintptr_t)task)->getRespData();
+  gnustl_abi::assign_share(*(uint32_t *)(uintptr_t)&p3, resp);
+  p2 = ((HttpFileTask *)(uintptr_t)task)->getHttpCode();
+  Ogre::unlockIf(lock);
 }
 
 // ---- getTaskRespString @ 0084ce5c
-undefined4 HttpFileUpDownMgr::getTaskRespString(int n1)
-{
-  uintptr_t x2 = 0;
-  int32_t iVar1 = 0;
-  uint32_t uVar2 = 0;
-  int32_t iVar3 = 0;
-  uint32_t auStack_1c[4];
-  uint8_t auStack_14[4];
-  iVar3 = n1 + 0x1c;
-  auStack_1c[0] = x2;
-  if (iVar3 != 0) {
-  __unres(iVar3);
+undefined4 HttpFileUpDownMgr::getTaskRespString(int n1) {
+  uint32_t key = (uint32_t)n1;
+  Ogre::LockSection *lock = (Ogre::LockSection *)((uintptr_t)this + 0x1c);
+  Ogre::lockIf(lock);
+  uint32_t node = gnustl_abi::rb_find_int((uint32_t)((uintptr_t)this + 0x20), (uint32_t)(uintptr_t)&key);
+  if (node == (uint32_t)((uintptr_t)this + 0x24)) {
+    gnustl_abi::assign_cstr(*(uint32_t *)(uintptr_t)this, "");
+    Ogre::unlockIf(lock);
+    return 0;
   }
-  iVar1 = gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)n1 + 0x20), (uint32_t)(uintptr_t)auStack_1c);
-  if (iVar1 == n1 + 0x24) {
-  __unres(((uintptr_t)this),__unres() + 0x84ceaa,auStack_14);
+  uint32_t task = *(uint32_t *)(uintptr_t)(node + 0x14);
+  if (task == 0) {
+    gnustl_abi::assign_cstr(*(uint32_t *)(uintptr_t)this, "");
+    Ogre::unlockIf(lock);
+    return 0;
   }
-  else {
-  uVar2 = __unres(((uint32_t)__unres()));
-  __unres(((uintptr_t)this),uVar2);
-  }
-  if (iVar3 != 0) {
-  __unres(iVar3);
-  }
-  return (undefined4)0;
+  uint32_t resp = (uint32_t)(uintptr_t)((HttpFileTask *)(uintptr_t)task)->getRespData();
+  gnustl_abi::assign_share(*(uint32_t *)(uintptr_t)this, resp);
+  Ogre::unlockIf(lock);
+  return 0;
 }
 
 // ---- release @ 0084cae4

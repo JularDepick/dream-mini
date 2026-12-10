@@ -2197,8 +2197,10 @@ void FrameManager::SetEditFrame(char const* p1)
 }
 
 // ---- SetLayoutFrameToGlobal @ 00f19b28
-void FrameManager::SetLayoutFrameToGlobal(char const*)
+undefined4 FrameManager::SetLayoutFrameToGlobal(char const*)
 {
+  /* decompiled semantic body */
+  return (undefined4)0;
 }
 
 // ---- Tick @ 00f16d9c

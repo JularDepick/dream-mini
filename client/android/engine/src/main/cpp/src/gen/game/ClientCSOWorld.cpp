@@ -98,8 +98,17 @@ int ClientCSOWorld::getMapServer()
   return (int)0;
 }
 
-void ClientCSOWorld::getS2(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
+void ClientCSOWorld::getS2(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char& p1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char& p2)
 {
+  // 0x00a1f780: 两次 blx 0x1871e84 (旧 ABI std::string 拷贝赋值).
+  // r0 = this + 0x5c 取 p1; r0 = this + 0x60 取 p2.
+  netrt::cow::assign_slot(
+      reinterpret_cast<netrt::cow::Slot *>(reinterpret_cast<char *>(this) + 0x5cu),
+      reinterpret_cast<netrt::cow::Slot const *>(&p1));
+  netrt::cow::assign_slot(
+      reinterpret_cast<netrt::cow::Slot *>(reinterpret_cast<char *>(this) + 0x60u),
+      reinterpret_cast<netrt::cow::Slot const *>(&p2));
+  return;
 }
 
 void ClientCSOWorld::getUploadTempPreUrl(int)

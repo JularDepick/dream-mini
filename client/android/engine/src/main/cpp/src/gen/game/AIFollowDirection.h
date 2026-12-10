@@ -21,7 +21,7 @@ public:
   virtual void reset();  // vt[6]
   virtual void update();  // vt[7]
   // ---- non-virtual member functions ----
-  void getDirectionByBlockData(int);  // 0x006aed44
+  undefined4 * getDirectionByBlockData(int);  // 0x006aed44
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // certain
   unsigned int f0008_u32;  // certain
