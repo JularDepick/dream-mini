@@ -79,7 +79,7 @@ public:
   void initFullyCustomActor(int, FullyCustomModel*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool, float);  // 0x00cdd338
   void initMonster(_cg_ns_Ogre_Model*, float, bool, char const*, char const*);  // 0x00cdd214
   void initMonster(char const*, float, bool, char const*, char const*, bool);  // 0x00cdd01c
-  void initOffcialModel(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, float, int);  // 0x00cd85ac
+  undefined4 initOffcialModel(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, float, int);  // 0x00cd85ac
   undefined4 initPlayer(int, int, char const*, int);  // 0x00ce2794
   void initWildmanMob();  // 0x00cdab84
   undefined4 insertMotionToModel(int);  // 0x00cdabf4

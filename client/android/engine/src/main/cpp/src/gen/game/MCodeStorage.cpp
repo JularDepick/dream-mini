@@ -76,8 +76,9 @@ int * MCodeStorage::getBackupMcodePath(_cg_tmpl_std_basic_string_char_std_char_t
   return 0;
 }
 
-void MCodeStorage::getBackupPathForUin(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
+undefined4 * MCodeStorage::getBackupPathForUin(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
 {
+  return (undefined4 *)0;
 }
 
 undefined4 * MCodeStorage::getBaseBackupPath()

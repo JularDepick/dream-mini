@@ -27,6 +27,7 @@ undefined4 AIBreakDoor::willRun()
 
 int AIBreakDoor::continueRun()
 {
+  return (int)0;
 }
 
 // ---- start @ 0x006a52b8

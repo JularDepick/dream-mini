@@ -135,8 +135,9 @@ bool ClientWorldContainer::getEditFlag()
   return *reinterpret_cast<float const *>((uintptr_t)p + 4) > 0.0f;
 }
 
-void ClientWorldContainer::getMachineAttribute(int, bool)
+undefined4 ClientWorldContainer::getMachineAttribute(int, bool)
 {
+  return (undefined4)0;
 }
 
 undefined4 ClientWorldContainer::getTombStoneContent()

@@ -27,6 +27,7 @@ undefined4 AIEatFeedBlock::willRun()
 
 int AIEatFeedBlock::continueRun()
 {
+  return (int)0;
 }
 
 // ---- start @ 0x006aacf4 ----

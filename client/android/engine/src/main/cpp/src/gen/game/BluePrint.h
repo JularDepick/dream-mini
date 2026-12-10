@@ -26,7 +26,7 @@ public:
   int getMaterialsNum();  // 0x00e1fb40
   void getPreBlocks(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, _cg_tmpl_std_vector_unsigned_int_std_allocator_unsigned_int&);  // 0x00e20f4c
   void load(long long, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int);  // 0x00e22464
-  void load(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00e2253c
+  undefined4 load(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00e2253c
   int loadData(void*, int);  // 0x00e21e5c
   void playBuildSound(World*, int, WCoord);  // 0x00e1faac
   void preBuildBluePrint(World*, WCoord, _cg_tmpl_std_vector_PreBlocksData_std_allocator_PreBlocksData&, int);  // 0x00e20c80

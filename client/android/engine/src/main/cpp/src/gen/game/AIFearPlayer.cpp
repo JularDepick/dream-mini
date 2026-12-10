@@ -37,6 +37,7 @@ undefined4 AIFearPlayer::willRun()
 
 int AIFearPlayer::continueRun()
 {
+  return (int)0;
 }
 
 // ---- start @ 006ad234

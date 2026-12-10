@@ -16,6 +16,7 @@ physx::PxVehicleDrive::~PxVehicleDrive()
 
 void physx::PxVehicleDrive::release()
 {
+  free();
 }
 
 int physx::PxVehicleDrive::getConcreteTypeName()

@@ -1296,7 +1296,7 @@ LAB_00f15ea8:
 }
 
 // ---- FindUISlidingObjectOnPoint @ 00f15db4
-void FrameManager::FindUISlidingObjectOnPoint(int n1, int n2)
+undefined4 * FrameManager::FindUISlidingObjectOnPoint(int n1, int n2)
 {
   uint32_t v3 = 0;
   int *piVar1;
@@ -1333,7 +1333,7 @@ LAB_00f15e14:
     uVar2 = (*(uint32_t *)((char *)this + 0x0));
   }
   stub_stub_func_0x00f15d30(uVar2,uVar3,iRam00f15e44 + 0xf15e20);
-  return;
+  return (undefined4 *)this;
 }
 
 // ---- GetAllSelfScale @ 00f16d8c

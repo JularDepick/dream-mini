@@ -20,6 +20,7 @@ undefined4 AIBumpAttack::willRun()
 
 int AIBumpAttack::continueRun()
 {
+  return (int)0;
 }
 
 void AIBumpAttack::start()

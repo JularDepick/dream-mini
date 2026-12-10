@@ -21,7 +21,7 @@ public:
   void getGridUserdataStr(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x00a68690
   undefined4 getHomeLandBPAuthName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00a67840
   void getHomeLandBPDim(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int&, int&, int&);  // 0x00a67810
-  void getMaterialInfoByBP(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int);  // 0x00a68378
+  undefined4 getMaterialInfoByBP(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int);  // 0x00a68378
   undefined4 getMaterialNumByBP(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00a682fc
   undefined4 getUIActorBody(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00a68614
   void leaveWorld();  // 0x00a6731c

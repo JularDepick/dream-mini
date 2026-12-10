@@ -55,7 +55,7 @@ public:
   undefined4 tableCellAtIndex(int);  // 0x00f28abc
   undefined1 tableCellDifferentMixingAll(int);  // 0x00f28c3c
   void tableCellHighlight(Frame*);  // 0x00f28dac
-  void tableCellSizeForIndex(int);  // 0x00f28b7c
+  undefined4 * tableCellSizeForIndex(int);  // 0x00f28b7c
   void tableCellTouched(Frame*);  // 0x00f28cec
   void tableCellUnhighlight(Frame*);  // 0x00f28eb0
   void tableCellWillRecycle(Frame*);  // 0x00f28f44

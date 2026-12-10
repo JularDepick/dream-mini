@@ -27,7 +27,7 @@ public:
   undefined4 encryptMCodeU(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00fd48b0
   undefined4 encryptSb3(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00fd5244, 返回槽在 r0
   int * getBackupMcodePath(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00fd5718
-  void getBackupPathForUin(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00fd5620
+  undefined4 * getBackupPathForUin(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00fd5620
   undefined4 * getBaseBackupPath();  // 0x00fd55d0
   undefined4 * getBaseCourseHWPath();  // 0x00fd6318
   undefined4 getCourseHWList(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x00fdee38

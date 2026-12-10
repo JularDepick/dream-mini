@@ -25,6 +25,7 @@ undefined4 AIEvade::willRun()
 
 int AIEvade::continueRun()
 {
+  return (int)0;
 }
 
 void AIEvade::start()

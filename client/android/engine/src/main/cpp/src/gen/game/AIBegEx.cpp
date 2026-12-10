@@ -29,6 +29,7 @@ undefined4 AIBegEx::willRun()
 
 int AIBegEx::continueRun()
 {
+  return (int)0;
 }
 
 // ---- start @ 0x006a4ab8 ----

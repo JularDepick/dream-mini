@@ -116,8 +116,8 @@ public:
   void setCurEditActorSkinDisplay(bool);  // 0x0073cdd0
   void syncCustomActorModelData(int, int);  // 0x007446c8
   void syncCustomItemIDs(int, bool, int);  // 0x0073c01c
-  void syncCustomModelData(ClientPlayer*, int, ResourceDefineType, bool);  // 0x0072ec6c
-  void syncCustomModelDataPre(ClientPlayer*, int, ResourceDefineType);  // 0x0072eb04
+  undefined4 syncCustomModelData(ClientPlayer*, int, ResourceDefineType, bool);  // 0x0072ec6c
+  undefined4 syncCustomModelDataPre(ClientPlayer*, int, ResourceDefineType);  // 0x0072eb04
   void tick();  // 0x0072e5cc
   void update(float);  // 0x0072e5b8
   void updateSyncModelData(_cg_ns_Ogre_Entity*, _cg_tmpl_std_map_std_basic_string_char_std_char_traits_char_std_allocator_char_std_vector_CustomAvatarModelData_std_allocator_CustomAvatarModelData_std_less_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_const_std_vector_CustomAvatarModelData_std_allocator_CustomAvatarModelData const&, bool);  // 0x00736968

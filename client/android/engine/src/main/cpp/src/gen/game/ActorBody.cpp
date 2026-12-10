@@ -388,8 +388,9 @@ void ActorBody::initMonster(char const*, float, bool, char const*, char const*, 
 {
 }
 
-void ActorBody::initOffcialModel(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, float, int)
+undefined4 ActorBody::initOffcialModel(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, float, int)
 {
+  return (undefined4)0;
 }
 
 undefined4 ActorBody::initPlayer(int, int, char const*, int)

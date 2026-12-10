@@ -80,8 +80,9 @@ int ActorMechaUnit::getObjType()
   return 0x1d;
 }
 
-void ActorMechaUnit::addBlockRecursive(World*, WCoord const&, Block*, BlockLight const*, _cg_tmpl_std_set_WCoord_std_less_WCoord_std_allocator_WCoord&)
+undefined4 ActorMechaUnit::addBlockRecursive(World*, WCoord const&, Block*, BlockLight const*, _cg_tmpl_std_set_WCoord_std_less_WCoord_std_allocator_WCoord&)
 {
+  return (undefined4)0;
 }
 
 void ActorMechaUnit::addCollisionDetect(CollisionDetect&, CollideAABB const&)

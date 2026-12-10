@@ -27,6 +27,7 @@ undefined4 AIEatLeaf::willRun()
 
 int AIEatLeaf::continueRun()
 {
+  return (int)0;
 }
 
 // ---- start @ 0x006abdf8 ----

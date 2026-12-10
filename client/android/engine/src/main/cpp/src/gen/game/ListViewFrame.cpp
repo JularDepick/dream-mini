@@ -1136,7 +1136,7 @@ void ListViewFrame::tableCellHighlight(Frame* p1)
 }
 
 // ---- tableCellSizeForIndex @ 00f28b7c
-void ListViewFrame::tableCellSizeForIndex(int n1)
+undefined4 * ListViewFrame::tableCellSizeForIndex(int n1)
 {
   uint32_t v2 = 0;
   int iVar1;
@@ -1161,7 +1161,7 @@ void ListViewFrame::tableCellSizeForIndex(int n1)
      (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_1c + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     stub_stub_func_0x01871148(iStack_1c + -0xc,auStack_30);
   }
-  return;
+  return (undefined4 *)this;
 }
 
 // ---- tableCellTouched @ 00f28cec

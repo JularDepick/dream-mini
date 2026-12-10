@@ -26,6 +26,7 @@ undefined4 AIAttractBlock::willRun()
 
 int AIAttractBlock::continueRun()
 {
+  return (int)0;
 }
 
 void AIAttractBlock::start()

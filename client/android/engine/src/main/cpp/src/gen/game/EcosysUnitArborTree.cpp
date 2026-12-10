@@ -47,8 +47,9 @@ undefined4 EcosysUnitArborTree::generateBranchBig(_cg_ns_EcosysUnitArborTree_Gen
   return 1;
 }
 
-void EcosysUnitArborTree::generateBranchInfo(_cg_ns_EcosysUnitArborTree_GenerateInfo&, _cg_ns_EcosysUnitArborTree_BranchData&, WCoord*, WCoord*)
+undefined4 EcosysUnitArborTree::generateBranchInfo(_cg_ns_EcosysUnitArborTree_GenerateInfo&, _cg_ns_EcosysUnitArborTree_BranchData&, WCoord*, WCoord*)
 {
+  return (undefined4)0;
 }
 
 void EcosysUnitArborTree::generateBranchLeafBucket(_cg_ns_EcosysUnitArborTree_GenerateInfo&, WCoord const&)
@@ -64,7 +65,7 @@ void EcosysUnitArborTree::generateBranchLeafLarge(_cg_ns_EcosysUnitArborTree_Gen
 {
 }
 
-void EcosysUnitArborTree::generateBranchLeafSmall(_cg_ns_EcosysUnitArborTree_GenerateInfo& info, WCoord const& center)
+undefined4 EcosysUnitArborTree::generateBranchLeafSmall(_cg_ns_EcosysUnitArborTree_GenerateInfo& info, WCoord const& center)
 {
   _cg_ns_EcosysUnitArborTree_ARBORBLOCKTYPE blockType;
   for (int layer = 0; layer < 2; ++layer) {
@@ -79,6 +80,7 @@ void EcosysUnitArborTree::generateBranchLeafSmall(_cg_ns_EcosysUnitArborTree_Gen
       }
     }
   }
+  return (undefined4)1;
 }
 
 void EcosysUnitArborTree::generateBranchLeafUmbrella(_cg_ns_EcosysUnitArborTree_GenerateInfo&, WCoord const&)

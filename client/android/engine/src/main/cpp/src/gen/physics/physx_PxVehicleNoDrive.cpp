@@ -23,6 +23,7 @@ physx::PxVehicleNoDrive::~PxVehicleNoDrive()
 
 void physx::PxVehicleNoDrive::release()
 {
+  free();
 }
 
 int physx::PxVehicleNoDrive::getConcreteTypeName()
@@ -40,8 +41,9 @@ bool physx::PxVehicleNoDrive::isKindOf(char const* name)
   return strcmp(name, "PxVehicleNoDrive") == 0 || strcmp(name, "PxBase") == 0;
 }
 
-void physx::PxVehicleNoDrive::init(unsigned int)
+void physx::PxVehicleNoDrive::init(unsigned int p0)
 {
+  reinterpret_cast<physx::PxVehicleWheels*>(this)->init(p0);
 }
 
 void physx::PxVehicleNoDrive::requiresObjects(physx::PxProcessPxBaseCallback&)
@@ -129,6 +131,7 @@ void physx::PxVehicleNoDrive::setSteerAngle(unsigned int id, float angle)
 
 void physx::PxVehicleNoDrive::setToRestState()
 {
+  reinterpret_cast<physx::PxVehicleWheels*>(this)->setToRestState();
 }
 
 void physx::PxVehicleNoDrive::setup(physx::PxPhysics*, physx::PxRigidDynamic*, physx::PxVehicleWheelsSimData const&)

@@ -20,6 +20,7 @@ undefined4 AICombine::willRun()
 
 int AICombine::continueRun()
 {
+  return (int)0;
 }
 
 // ---- start @ 006a80e0

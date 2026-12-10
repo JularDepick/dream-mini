@@ -909,9 +909,9 @@ void physx::NpScene::executeAdvance(physx::PxBaseTask*)
 }
 
 // ---- 0x011ccb24 ----
-void physx::NpScene::executeCollide(physx::PxBaseTask*)
+void physx::NpScene::executeCollide(physx::PxBaseTask* p0)
 {
-
+  reinterpret_cast<physx::Sc::Scene*>(thAt<0x20, physx::Sc::Scene>(this))->stepSetupCollide(p0);
 }
 
 // ---- 0x011ccb00 ----

@@ -529,12 +529,14 @@ void CustomModelMgr::syncCustomItemIDs(int, bool, int)
 {
 }
 
-void CustomModelMgr::syncCustomModelData(ClientPlayer*, int, ResourceDefineType, bool)
+undefined4 CustomModelMgr::syncCustomModelData(ClientPlayer*, int, ResourceDefineType, bool)
 {
+  return (undefined4)0;
 }
 
-void CustomModelMgr::syncCustomModelDataPre(ClientPlayer*, int, ResourceDefineType)
+undefined4 CustomModelMgr::syncCustomModelDataPre(ClientPlayer*, int, ResourceDefineType)
 {
+  return (undefined4)0;
 }
 
 // ---- tick @ 0072e5cc ----

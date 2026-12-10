@@ -25,6 +25,7 @@ undefined4 AICeilingAtk::willRun()
 
 int AICeilingAtk::continueRun()
 {
+  return (int)0;
 }
 
 // ---- start @ 0x006a5e34 ----

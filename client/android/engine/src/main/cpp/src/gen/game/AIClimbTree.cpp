@@ -27,6 +27,7 @@ undefined4 AIClimbTree::willRun()
 
 int AIClimbTree::continueRun()
 {
+  return (int)0;
 }
 
 // ---- isInterruptible @ 006a6408

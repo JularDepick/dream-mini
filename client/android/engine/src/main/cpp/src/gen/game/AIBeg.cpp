@@ -26,6 +26,7 @@ undefined4 AIBeg::willRun()
 
 int AIBeg::continueRun()
 {
+  return (int)0;
 }
 
 // ---- start @ 0x006a4890 ----

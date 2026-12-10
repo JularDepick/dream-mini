@@ -35,7 +35,7 @@ public:
   undefined4 getAttrib(int);  // 0x006fa8bc
   undefined4 * getBrushMonsterAttr();  // 0x006fa8d8
   bool getEditFlag();  // 0x006fa9a0
-  void getMachineAttribute(int, bool);  // 0x006fa928
+  undefined4 getMachineAttribute(int, bool);  // 0x006fa928
   undefined4 getTombStoneContent();  // 0x006faae4
   undefined4 getTombStoneTitle();  // 0x006fa9b4
   void reset(int, int, _cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData_const const*, int, _cg_tmpl_google_protobuf_RepeatedField_float_const const*, int, char const*);  // 0x006faeb0

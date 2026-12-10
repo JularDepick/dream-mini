@@ -26,6 +26,7 @@ undefined4 AIDigBlock::willRun()
 
 int AIDigBlock::continueRun()
 {
+  return (int)0;
 }
 
 // ---- start @ 0x006a98b8 ----

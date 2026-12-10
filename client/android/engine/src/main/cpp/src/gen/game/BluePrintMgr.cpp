@@ -45,8 +45,9 @@ void BluePrintMgr::getHomeLandBPDim(_cg_tmpl_std_basic_string_char_std_char_trai
 {
 }
 
-void BluePrintMgr::getMaterialInfoByBP(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int)
+undefined4 BluePrintMgr::getMaterialInfoByBP(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int)
 {
+  return (undefined4)0;
 }
 
 undefined4 BluePrintMgr::getMaterialNumByBP(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
