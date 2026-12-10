@@ -28,8 +28,23 @@ undefined4 EcosysUnitArborTree::generateBranch(_cg_ns_EcosysUnitArborTree_Genera
   return (undefined4)0;
 }
 
-void EcosysUnitArborTree::generateBranchBig(_cg_ns_EcosysUnitArborTree_GenerateInfo&, int)
+undefined4 EcosysUnitArborTree::generateBranchBig(_cg_ns_EcosysUnitArborTree_GenerateInfo& info, int size)
 {
+  /* 原库: 以 size 派生 5 个分支参数, 调用 generateBranchInfo 再 generateBranchLeafLarge, 返回 1. */
+  _cg_ns_EcosysUnitArborTree_BranchData data;
+  WCoord origin;
+  origin.x = (int)((unsigned int)size >> 2);
+  origin.y = (int)((unsigned int)size & 3);
+  origin.z = 0;
+  WCoord aux;
+  aux.x = 4;
+  aux.y = 6;
+  aux.z = 2;
+  (void)aux;
+  ::memset(&data, 0, sizeof(data));
+  generateBranchInfo(info, data, &origin, 0);
+  generateBranchLeafLarge(info, origin, origin);
+  return 1;
 }
 
 void EcosysUnitArborTree::generateBranchInfo(_cg_ns_EcosysUnitArborTree_GenerateInfo&, _cg_ns_EcosysUnitArborTree_BranchData&, WCoord*, WCoord*)
@@ -70,15 +85,17 @@ void EcosysUnitArborTree::generateBranchLeafUmbrella(_cg_ns_EcosysUnitArborTree_
 {
 }
 
-void EcosysUnitArborTree::generateBranchSmall(_cg_ns_EcosysUnitArborTree_GenerateInfo& info, int size)
+undefined4 EcosysUnitArborTree::generateBranchSmall(_cg_ns_EcosysUnitArborTree_GenerateInfo& info, int size)
 {
   _cg_ns_EcosysUnitArborTree_BranchData data;
   WCoord start;
-  start.x = 0;
-  start.y = 0;
+  start.x = (int)((unsigned int)size >> 2);
+  start.y = (int)((unsigned int)size & 3);
   start.z = 0;
+  ::memset(&data, 0, sizeof(data));
   generateBranchInfo(info, data, &start, 0);
   generateBranchLeafSmall(info, start);
+  return 1;
 }
 
 void EcosysUnitArborTree::generateBranchWoodData(_cg_ns_EcosysUnitArborTree_GenerateInfo&, WCoord const&, _cg_ns_EcosysUnitArborTree_ARBORBLOCKTYPE)

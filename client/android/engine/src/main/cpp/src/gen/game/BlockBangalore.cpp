@@ -31,10 +31,15 @@ void BlockBangalore::onBlockRemoved(World*, WCoord const&, int, int)
 }
 
 // ---- onBlockDestroyedBy @ 006ecadc ----
-void BlockBangalore::onBlockDestroyedBy(World*, WCoord const&, int, BLOCK_DESTROY_REASON_T, ClientActor*)
+void BlockBangalore::onBlockDestroyedBy(World* p1, WCoord const& p2, int n3, BLOCK_DESTROY_REASON_T v4, ClientActor* p5)
 {
-  // 原库只有一处尾调用 checkExplode(), 但本类 checkExplode(World*, WCoord const&, int,
-  // ClientActor*, bool) 是 5 形参, 尾调用透传的实参个数/类型无法从反编译复原, 按口径整处跳过.
+  int32_t reason = (int32_t)v4 - 1;
+  bool flag = (uint32_t)reason <= 1;
+  if (flag) {
+    reason = 0;
+  }
+  this->checkExplode(p1, p2, n3, p5, flag);
+  return;
 }
 
 undefined4 BlockBangalore::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

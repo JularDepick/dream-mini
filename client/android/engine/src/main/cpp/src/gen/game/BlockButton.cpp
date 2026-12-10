@@ -139,12 +139,12 @@ void BlockButton::init(int n1)
   uint32_t uVar2;
   uint8_t auStack_110 [260];
 
-  stub_stub_ModelBlockMaterial_init();
+  reinterpret_cast<ModelBlockMaterial *>(this)->ModelBlockMaterial::init(n1);
   iVar1 = iRam00d99a4c;
-  (*(int8_t *)((char *)thAt<0xa8>(this))) = '\x01' - (n1 + iRam00d99a48 == 0);
+  *(int8_t *)((char *)thAt<0xa8>(this)) = '' - (n1 + iRam00d99a48 == 0);
   r53_sprintf(auStack_110,iVar1 + 0xd99a1e,*(uint32_t *)((*(int32_t *)((char *)thAt<0xc>(this))) + 0xb0));
   uVar2 = reinterpret_cast<BlockMaterialMgr *>(**(uint32_t **)(iRam00d99a50 + 0xd99a2a))->createRenderMaterial((char const *)(uintptr_t)(auStack_110), (GameMod *)(uintptr_t)(*(uint32_t *)((*(int32_t *)((char *)thAt<0xc>(this))) + 0x1c4)), 1, (*(BlockDrawType *)(void *)ui01_zero), 0, 0);
-  (*(uint32_t *)((char *)thAt<0xac>(this))) = uVar2;
+  *(uint32_t *)((char *)thAt<0xac>(this)) = uVar2;
   return;
 }
 

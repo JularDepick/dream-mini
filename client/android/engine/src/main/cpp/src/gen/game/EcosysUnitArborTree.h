@@ -18,14 +18,14 @@ public:
   // ---- non-virtual member functions ----
   void calcSpecialBlock(_cg_ns_EcosysUnitArborTree_GenerateInfo&);  // 0x00985e94
   undefined4 generateBranch(_cg_ns_EcosysUnitArborTree_GenerateInfo&);  // 0x00987d6c
-  void generateBranchBig(_cg_ns_EcosysUnitArborTree_GenerateInfo&, int);  // 0x00987c38
+  undefined4 generateBranchBig(_cg_ns_EcosysUnitArborTree_GenerateInfo&, int);  // 0x00987c38
   void generateBranchInfo(_cg_ns_EcosysUnitArborTree_GenerateInfo&, _cg_ns_EcosysUnitArborTree_BranchData&, WCoord*, WCoord*);  // 0x00986e88
   void generateBranchLeafBucket(_cg_ns_EcosysUnitArborTree_GenerateInfo&, WCoord const&);  // 0x00987b58
   bool generateBranchLeafData(_cg_ns_EcosysUnitArborTree_GenerateInfo&, WCoord const&, _cg_ns_EcosysUnitArborTree_ARBORBLOCKTYPE);  // 0x00987654
   void generateBranchLeafLarge(_cg_ns_EcosysUnitArborTree_GenerateInfo&, WCoord const&, WCoord const&);  // 0x00987c00
   void generateBranchLeafSmall(_cg_ns_EcosysUnitArborTree_GenerateInfo&, WCoord const&);  // 0x00987c94
   void generateBranchLeafUmbrella(_cg_ns_EcosysUnitArborTree_GenerateInfo&, WCoord const&);  // 0x00987ab0
-  void generateBranchSmall(_cg_ns_EcosysUnitArborTree_GenerateInfo&, int);  // 0x00987d20
+  undefined4 generateBranchSmall(_cg_ns_EcosysUnitArborTree_GenerateInfo&, int);  // 0x00987d20
   void generateBranchWoodData(_cg_ns_EcosysUnitArborTree_GenerateInfo&, WCoord const&, _cg_ns_EcosysUnitArborTree_ARBORBLOCKTYPE);  // 0x00986db4
   undefined4 generateCrown(_cg_ns_EcosysUnitArborTree_GenerateInfo&);  // 0x00987eac, 返回槽在 r0
   undefined4 generateFruit(_cg_ns_EcosysUnitArborTree_GenerateInfo&);  // 0x00986254

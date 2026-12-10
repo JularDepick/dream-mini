@@ -34,7 +34,7 @@ public:
   undefined4 newObject();  // 0x006c489c
   void onNotifyVehicleWorld(VehicleWorld*, WCoord const&, int);  // 0x00d9092c
   void onNotifyWorld(World*, WCoord const&, int);  // 0x00d9096c
-  void onTriggerVehicleWorld(VehicleWorld*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&);  // 0x00d90af8
+  undefined4 onTriggerVehicleWorld(VehicleWorld*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&);  // 0x00d90af8
   undefined4 onTriggerWorld(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&);  // 0x00d90aac
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[16];

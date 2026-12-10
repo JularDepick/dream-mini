@@ -3,6 +3,7 @@
 #include "gen/physics/physx_NpArticulationLink.h"
 
 #include "gen/physics/physx_ptr_slot.h"
+#include "gen/physics/physx_Sc_BodyCore.h"
 
 #include <stddef.h>
 #include <string.h>
@@ -397,8 +398,9 @@ void physx::NpArticulationLink::setGlobalPoseInternal(physx::PxTransform const&,
 
 // 跳过: 写入目标是 getSim() 返回的不透明槽索引解出的 BodySim 对象偏移,
 // 非本类具名字段, 且写入基址无具名访问器, 按规则整函数跳过.
-void physx::NpArticulationLink::setKinematicLink(bool)
+void physx::NpArticulationLink::setKinematicLink(bool p0)
 {
+  thAt<0x40, physx::Sc::BodyCore>(this)->setKinematicLink(p0);
 }
 
 void physx::NpArticulationLink::visualize(physx::Cm::RenderOutput&, _cg_ns_physx_NpScene*)

@@ -1472,8 +1472,9 @@ void physx::Sc::Scene::setContactModifyCallback(physx::PxContactModifyCallback*)
 {
 }
 
-void physx::Sc::Scene::setCreateContactReports(bool)
+void physx::Sc::Scene::setCreateContactReports(bool p0)
 {
+  reinterpret_cast<physx::PxsContext*>(physx_rt::ptrSlotGet(f03d0_ptr))->setCreateContactStream(p0);
 }
 
 void physx::Sc::Scene::setDominanceGroupPair(unsigned char, unsigned char, physx::PxDominanceGroupPair const&)
@@ -1565,8 +1566,9 @@ void physx::Sc::Scene::simulate(float, physx::PxBaseTask*)
 {
 }
 
-void physx::Sc::Scene::solver(physx::PxBaseTask*)
+void physx::Sc::Scene::solver(physx::PxBaseTask* p0)
 {
+  reinterpret_cast<physx::PxsContext*>(physx_rt::ptrSlotGet(f03d0_ptr))->swapStreams();
 }
 
 void physx::Sc::Scene::startBatchInsertion(physx::Sc::BatchInsertionState&)

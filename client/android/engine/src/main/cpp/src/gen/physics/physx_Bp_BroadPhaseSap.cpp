@@ -1,6 +1,10 @@
 // class: physx::Bp::BroadPhaseSap
 // 依据: temp/trials/decompile-all/out/physx__Bp__BroadPhaseSap.c (0x0131a8d4..0x0131a900).
 #include "gen/physics/physx_Bp_BroadPhaseSap.h"
+#include "gen/th_abi.h"
+#include "gen/physics/physx_ptr_slot.h"
+#include "gen/physics/physx_Bp.h"
+#include "gen/physics/physx_Bp_SapPairManager.h"
 
 physx::Bp::BroadPhaseSap::BroadPhaseSap()
 {
@@ -108,6 +112,10 @@ undefined4 physx::Bp::BroadPhaseSap::getBroadPhasePairs() const
 
 void physx::Bp::BroadPhaseSap::deletePairs()
 {
+  physx::Bp::SapPairManager& mgr = thAt<0x10c, physx::Bp::SapPairManager>(this)[0];
+  physx::Bp::BroadPhasePair* pairs = static_cast<physx::Bp::BroadPhasePair*>(physx_rt::ptrSlotGet(*thAt<0x118, unsigned int>(this)));
+  physx::Bp::DeletePairsLists(0, pairs, mgr);
+  (void)mgr;
 }
 
 void physx::Bp::BroadPhaseSap::singleThreadedUpdate(physx::PxcScratchAllocator*, physx::Bp::BroadPhaseUpdateData const&)

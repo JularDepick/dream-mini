@@ -591,7 +591,7 @@ void ProgressBar::CopyMembers(ProgressBar* p1)
 {
   uintptr_t __b_p1 = (uintptr_t)p1;
   if (__b_p1 != 0) {
-    stub_stub_Frame_CopyMembers();
+    reinterpret_cast<Frame *>(this)->Frame::CopyMembers(reinterpret_cast<Frame *>(p1));
     *(uint32_t *)(__b_p1 + 0x168) = (*(uint32_t *)((char *)thAt<0x168>(this)));
   }
   return;

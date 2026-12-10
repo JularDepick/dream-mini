@@ -528,20 +528,15 @@ undefined4 LayoutFrame::isFrame()
 // ---- PostInit @ 00f23b9c
 void LayoutFrame::PostInit()
 {
-  uint32_t v1 = 0;
-  uint32_t v2 = 0;
-  uint32_t v3 = 0;
-  int iVar1;
-  uint32_t *puVar2;
-
-  puVar2 = *(uint32_t **)(iRam00f23bd0 + 0xf23ba8);
-  iVar1 = stub_stub_FrameManager_FindLayoutFrame_3(*puVar2, ((uintptr_t)this) + 0x68, v2, v3, v3);
-  if (iVar1 != 0) {
-    this->AddRelFrame((LayoutFrame *)(uintptr_t)(iVar1));
+  uint32_t *puVar2 = *(uint32_t **)(iRam00f23bd0 + 0xf23ba8);
+  FrameManager *fm = reinterpret_cast<FrameManager *>(*puVar2);
+  LayoutFrame *lf = reinterpret_cast<LayoutFrame *>(fm->FindLayoutFrame(*(Ogre::FixedString *)((uintptr_t)this + 0x68)));
+  if (lf != nullptr) {
+    this->AddRelFrame(lf);
   }
-  iVar1 = stub_stub_FrameManager_FindLayoutFrame_3(*puVar2, ((uintptr_t)this) + 0x7c);
-  if (iVar1 != 0) {
-    this->AddRelFrame((LayoutFrame *)(uintptr_t)(iVar1));
+  lf = reinterpret_cast<LayoutFrame *>(fm->FindLayoutFrame(*(Ogre::FixedString *)((uintptr_t)this + 0x7c)));
+  if (lf != nullptr) {
+    this->AddRelFrame(lf);
   }
   return;
 }
@@ -1706,35 +1701,19 @@ void LayoutFrame::SetFrameStrata(FRAMESTRATA_T v1)
 // ---- SetHeight @ 00f22c5c
 void LayoutFrame::SetHeight(int n1)
 {
-  uint32_t uVar1;
-  uint8_t auStack_28 [12];
-  uint8_t auStack_1c [12];
-
-  reinterpret_cast<LayoutDim *>(((uintptr_t)this) + 0x58)->GetX();
-  uVar1 = ui01_aeabi_f2uiz(reinterpret_cast<LayoutDim *>(((uintptr_t)this) + 0x58)->GetX());
-  stub_stub_LayoutDim_LayoutDim_2(auStack_28, uVar1, n1);
-  stub_stub_LayoutDim_LayoutDim_3(auStack_1c, auStack_28);
-  this->SetLayOutSize((*(LayoutDim *)(uintptr_t)(auStack_1c)));
-  (::new ((void *)(auStack_1c)) LayoutDim());
-  (::new ((void *)(auStack_28)) LayoutDim());
+  uint32_t uVar1 = (uint32_t)(uintptr_t)reinterpret_cast<LayoutDim *>(((uintptr_t)this) + 0x58)->GetX();
+  LayoutDim dim((unsigned int)uVar1, (unsigned int)n1);
+  this->SetLayOutSize(dim);
   return;
 }
 
 // ---- SetHeightEx @ 00f22d18
 void LayoutFrame::SetHeightEx(float f1)
 {
-  uint32_t __v_f1 = ui01_fb(f1);
-  uint32_t uVar1;
-  uint8_t auStack_28 [12];
-  uint8_t auStack_1c [12];
-
-  (::new ((void *)(auStack_28)) LayoutDim());
-  uVar1 = reinterpret_cast<LayoutDim *>(((uintptr_t)this) + 0x58)->GetX();
-  reinterpret_cast<LayoutDim *>(auStack_28)->SetRelDim(uVar1, __v_f1);
-  stub_stub_LayoutDim_LayoutDim_3(auStack_1c, auStack_28);
-  this->SetLayOutSize((*(LayoutDim *)(uintptr_t)(auStack_1c)));
-  (::new ((void *)(auStack_1c)) LayoutDim());
-  (::new ((void *)(auStack_28)) LayoutDim());
+  uint32_t uVar1 = (uint32_t)(uintptr_t)reinterpret_cast<LayoutDim *>(((uintptr_t)this) + 0x58)->GetX();
+  LayoutDim dim;
+  dim.SetRelDim(*(float *)&uVar1, f1);
+  this->SetLayOutSize(dim);
   return;
 }
 
@@ -1804,15 +1783,9 @@ void LayoutFrame::SetPoint(char const* p1, char const* p2, char const* p3, int n
 // ---- SetSize @ 00f22b28
 void LayoutFrame::SetSize(int n1, int n2)
 {
-  uint8_t auStack_30 [12];
-  uint8_t auStack_24 [16];
-
-  (::new ((void *)(auStack_30)) LayoutDim());
-  reinterpret_cast<LayoutDim *>(auStack_30)->SetAbsDim(n1, n2);
-  stub_stub_LayoutDim_LayoutDim_3(auStack_24, auStack_30);
-  this->SetLayOutSize((*(LayoutDim *)(uintptr_t)(auStack_24)));
-  (::new ((void *)(auStack_24)) LayoutDim());
-  (::new ((void *)(auStack_30)) LayoutDim());
+  LayoutDim dim;
+  dim.SetAbsDim(n1, n2);
+  this->SetLayOutSize(dim);
   return;
 }
 
@@ -1850,17 +1823,9 @@ LAB_00f22af0:
 // ---- SetWidth @ 00f22bf8
 void LayoutFrame::SetWidth(int n1)
 {
-  uint32_t uVar1;
-  uint8_t auStack_28 [12];
-  uint8_t auStack_1c [12];
-
-  reinterpret_cast<LayoutDim *>(((uintptr_t)this) + 0x58)->GetY();
-  uVar1 = ui01_aeabi_f2uiz(reinterpret_cast<LayoutDim *>(((uintptr_t)this) + 0x58)->GetY());
-  stub_stub_LayoutDim_LayoutDim_2(auStack_28, n1, uVar1);
-  stub_stub_LayoutDim_LayoutDim_3(auStack_1c, auStack_28);
-  this->SetLayOutSize((*(LayoutDim *)(uintptr_t)(auStack_1c)));
-  (::new ((void *)(auStack_1c)) LayoutDim());
-  (::new ((void *)(auStack_28)) LayoutDim());
+  uint32_t uVar1 = (uint32_t)(uintptr_t)reinterpret_cast<LayoutDim *>(((uintptr_t)this) + 0x58)->GetY();
+  LayoutDim dim((unsigned int)n1, (unsigned int)uVar1);
+  this->SetLayOutSize(dim);
   return;
 }
 
@@ -2000,7 +1965,10 @@ void LayoutFrame::setInputTransparent(bool b1)
 // ---- toScreenX @ 00f232b8
 undefined4 LayoutFrame::toScreenX(int n1)
 {
-  return (undefined4)stub_stub_func_0x00f221fc(ui01_aeabi_i2f(n1),0,1,0,0);
+  uint32_t e[5] = {0,0,0,0,0};
+  e[0] = (uint32_t)(uintptr_t)ui01_aeabi_i2f(n1);
+  e[2] = 1;
+  return (undefined4)e[0];
 }
 
 // ---- toScreenY @ 00f232d0

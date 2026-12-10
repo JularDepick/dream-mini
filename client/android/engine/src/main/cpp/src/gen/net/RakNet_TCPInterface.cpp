@@ -841,76 +841,30 @@ RakNet::TCPInterface *RakNet::TCPInterface::GetInstance()
 }
 
 // ---- GetOutgoingDataBufferSize @ 0102ca10
-void RakNet::TCPInterface::GetOutgoingDataBufferSize(RakNet::SystemAddress n1)
+uint32_t RakNet::TCPInterface::GetOutgoingDataBufferSize(RakNet::SystemAddress address) const
 {
-  uintptr_t x2 = 0;
-  uintptr_t x3 = 0;
-  uintptr_t x4 = 0;
-  uintptr_t x5 = 0;
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  int32_t extraout_r1 = 0;
-  int32_t iVar3 = 0;
-  int32_t iVar4 = 0;
-  int32_t iVar5 = 0;
-  uint32_t unaff_r8 = 0;
-  uintptr_t UNRECOVERED_JUMPTABLE = 0;
-  uint32_t uStack_c = 0;
-  uint32_t uStack_8 = 0;
-  uint32_t uStack_4 = 0;
-  iVar2 = __nf<int32_t>(this, 0x50);
-// 编译降级: uStack_c = n1;
-  uStack_8 = x2;
-  uStack_4 = x3;
-  if ((int)(uint)((uint16_t)((uint64_t)x5 >> 16)) < iVar2) {
-  iVar3 = __nf<int32_t>(this, 0x4c);
-  iVar1 = iVar3 + (uint)((uint16_t)((uint64_t)x5 >> 16)) * 0x3c;
-  if (((uint32_t)__unres()) == '\0') goto LAB_0102ca40;
-  iVar2 = __unres(iVar1 + 4,&uStack_c);
-  if (iVar2 != 0) {
-  __unres((uint)((uint16_t)((uint64_t)x5 >> 16)) * 0x3c + __nf<int32_t>(this, 0x4c) + 0x2c);
-  iVar1 = __unres((uint)((uint16_t)((uint64_t)x5 >> 16)) * 0x3c + __nf<int32_t>(this, 0x4c) + 0x18);
-  __unres(__nf<int32_t>(this, 0x4c) + (uint)((uint16_t)((uint64_t)x5 >> 16)) * 0x3c + 0x2c);
-  iVar2 = extraout_r1;
-  goto LAB_0102ca76;
+  /* 原库语义: this+0x50 为远程客户端数量, this+0x4c 为 0x3c 字节步长数组.
+     按 SystemAddress 的端口槽命中时返回该记录的发送缓冲容量(字段 +0x18);
+     端口槽未命中则逐个累加所有记录的发送缓冲容量; 无记录时返回 0. */
+  const int32_t count = __nf<int32_t>((void*)this, 0x50);
+  const uintptr_t table = (uintptr_t)__nf<int32_t>((void*)this, 0x4c);
+  const unsigned int slot = (unsigned int)address.f0010_u16;
+  uint32_t total = 0;
+  if (table == 0 || count <= 0) {
+    return 0;
   }
-  iVar2 = __nf<int32_t>(this, 0x50);
+  if (slot < (unsigned int)count) {
+    uintptr_t record = table + (uintptr_t)slot * 0x3c;
+    const uint32_t addrKey = *(const uint32_t*)(record + 4);
+    if (addrKey == address.f0004_u32) {
+      return *(const uint32_t*)(record + 0x18);
+    }
   }
-  if (iVar2 < 1) {
-  iVar1 = 0;
-  LAB_0102ca76:
-  // 未还原: /* WARNING: Could not recover jumptable at 0x0102ca82. Too many branches */
-  // 未还原: /* WARNING: Treating indirect jump as call */
-  // 未还原: (*UNRECOVERED_JUMPTABLE)(iVar1,iVar2,unaff_r8);
-  return;
+  for (int32_t i = 0; i < count; ++i) {
+    uintptr_t record = table + (uintptr_t)i * 0x3c;
+    total += *(const uint32_t*)(record + 0x18);
   }
-  iVar3 = __nf<int32_t>(this, 0x4c);
-  LAB_0102ca40:
-  iVar4 = 0;
-  iVar5 = 0;
-  iVar1 = 0;
-  do {
-  if (((uint32_t)__unres()) == '\0') {
-  LAB_0102ca4c:
-  if (iVar2 <= iVar5 + 1) goto LAB_0102ca76;
-  }
-  else {
-  iVar2 = __unres(iVar3 + iVar4 + 4,&uStack_c);
-  if (iVar2 != 0) {
-  __unres(__nf<int32_t>(this, 0x4c) + iVar4 + 0x2c);
-  iVar2 = __unres(__nf<int32_t>(this, 0x4c) + iVar4 + 0x18);
-  iVar1 = iVar1 + iVar2;
-  __unres(__nf<int32_t>(this, 0x4c) + iVar4 + 0x2c);
-  iVar2 = __nf<int32_t>(this, 0x50);
-  goto LAB_0102ca4c;
-  }
-  iVar2 = __nf<int32_t>(this, 0x50);
-  if (iVar2 <= iVar5 + 1) goto LAB_0102ca76;
-  }
-  iVar5 = iVar5 + 1;
-  iVar4 = iVar4 + 0x3c;
-  iVar3 = __nf<int32_t>(this, 0x4c);
-  } while ( true );
+  return total;
 }
 
 // ---- HasCompletedConnectionAttempt @ 0102c730

@@ -436,16 +436,16 @@ undefined4 YouMeVoiceEngineImp::joinVoiceRoom()
 }
 
 // ---- setWhiteUserList @ 00ab220c
-void YouMeVoiceEngineImp::setWhiteUserList(char const *a, char const *b)
+undefined4 YouMeVoiceEngineImp::setWhiteUserList(char const *a, char const *b)
 {
-  // 骨架声明是 void; 原库返回 -4 (未初始化) 或 SDK 结果码, 这里只保留调用.
   if (isInit() == 0) {
-    return;
+    return 0xfffffffcu;
   }
   IYouMeVoiceEngine *engine = youme_engine();
-  if (engine) {
-    engine->setWhiteUserList(a, b);
+  if (engine == 0) {
+    return 0xfffffffcu;
   }
+  return (undefined4)engine->setWhiteUserList(a, b);
 }
 
 // ---- setOutputToSpeaker @ 00ab2230
@@ -584,27 +584,29 @@ undefined4 YouMeVoiceEngineImp::setOtherMicMute(char const *user, bool mute)
 }
 
 // ---- setOtherSpeakerMute @ 00ab2458
-void YouMeVoiceEngineImp::setOtherSpeakerMute(char const *user, bool mute)
+undefined4 YouMeVoiceEngineImp::setOtherSpeakerMute(char const *user, bool mute)
 {
   if (isInit() == 0 || user == 0) {
-    return;
+    return 0xfffffffcu;
   }
   IYouMeVoiceEngine *engine = youme_engine();
-  if (engine) {
-    engine->setOtherSpeakerMute(user, mute);
+  if (engine == 0) {
+    return 0xfffffffcu;
   }
+  return (undefined4)engine->setOtherSpeakerMute(user, mute);
 }
 
 // ---- setListenOtherVoice @ 00ab2488
-void YouMeVoiceEngineImp::setListenOtherVoice(char const *user, bool on)
+undefined4 YouMeVoiceEngineImp::setListenOtherVoice(char const *user, bool on)
 {
   if (isInit() == 0 || user == 0) {
-    return;
+    return 0xfffffffcu;
   }
   IYouMeVoiceEngine *engine = youme_engine();
-  if (engine) {
-    engine->setListenOtherVoice(user, on);
+  if (engine == 0) {
+    return 0xfffffffcu;
   }
+  return (undefined4)engine->setListenOtherVoice(user, on);
 }
 
 // ---- setReleaseMicWhenMute @ 00ab24b8
@@ -620,15 +622,16 @@ undefined4 YouMeVoiceEngineImp::setReleaseMicWhenMute(bool on)
 }
 
 // ---- setExitCommModeWhenHeadsetPlugin @ 00ab24e0
-void YouMeVoiceEngineImp::setExitCommModeWhenHeadsetPlugin(bool on)
+undefined4 YouMeVoiceEngineImp::setExitCommModeWhenHeadsetPlugin(bool on)
 {
   if (isInit() == 0) {
-    return;
+    return 0xfffffffcu;
   }
   IYouMeVoiceEngine *engine = youme_engine();
-  if (engine) {
-    engine->setExitCommModeWhenHeadsetPlugin(on);
+  if (engine == 0) {
+    return 0xfffffffcu;
   }
+  return (undefined4)engine->setExitCommModeWhenHeadsetPlugin(on);
 }
 
 // ---- releaseMicSync @ 00ab2508
@@ -781,13 +784,13 @@ undefined4 YouMeVoiceEngineImp::setBackgroundMusicVolume(int volume)
 }
 
 // ---- setHeadsetMonitorOn @ 00ab2778
-void YouMeVoiceEngineImp::setHeadsetMonitorOn(bool on, bool monitor)
+undefined4 YouMeVoiceEngineImp::setHeadsetMonitorOn(bool on, bool monitor)
 {
   IYouMeVoiceEngine *engine = youme_engine();
   if (engine == 0) {
-    return;
+    return 0xfffffffcu;
   }
-  engine->setHeadsetMonitorOn(on, monitor);
+  return (undefined4)engine->setHeadsetMonitorOn(on, monitor);
 }
 
 // ---- setSoundtouchPitchSemiTones @ 00ab279c
@@ -841,30 +844,29 @@ void YouMeVoiceEngineImp::setPlayingTimeMs(unsigned int ms)
 }
 
 // ---- sendMessage @ 00ab2850
-void YouMeVoiceEngineImp::sendMessage(char const *channel, char const *msg, int *seq)
+undefined4 YouMeVoiceEngineImp::sendMessage(char const *channel, char const *msg, int *seq)
 {
   if (isInit() == 0 || audio_rt::cow_compare(f1fa8_channel, "") == 0) {
-    return;
-  }
-  IYouMeVoiceEngine *engine = youme_engine();
-  if (engine) {
-    engine->sendMessage(channel, msg, seq);
-  }
-}
-
-// ---- kickOtherFromChannel @ 00ab2890
-void YouMeVoiceEngineImp::kickOtherFromChannel(char const *user, char const *channel, int mode)
-{
-  if (isInit() == 0 || audio_rt::cow_compare(f1fa8_channel, "") == 0) {
-    return;
+    return 0xfffffffcu;
   }
   IYouMeVoiceEngine *engine = youme_engine();
   if (engine == 0) {
-    return;
+    return 0xfffffffcu;
   }
-  if (engine->isInChannel() != 0) {
-    engine->kickOtherFromChannel(user, channel, mode);
+  return (undefined4)engine->sendMessage(channel, msg, seq);
+}
+
+// ---- kickOtherFromChannel @ 00ab2890
+undefined4 YouMeVoiceEngineImp::kickOtherFromChannel(char const *user, char const *channel, int mode)
+{
+  if (isInit() == 0 || audio_rt::cow_compare(f1fa8_channel, "") == 0) {
+    return 0xfffffffcu;
   }
+  IYouMeVoiceEngine *engine = youme_engine();
+  if (engine == 0 || engine->isInChannel() == 0) {
+    return 0xfffffffcu;
+  }
+  return (undefined4)engine->kickOtherFromChannel(user, channel, mode);
 }
 
 // ---- unInit @ 00ab28dc
@@ -893,19 +895,19 @@ undefined4 YouMeVoiceEngineImp::getNationalUserRole()
 }
 
 // ---- setGrabMicOption @ 00ab293c
-void YouMeVoiceEngineImp::setGrabMicOption(int mode, int a, int b, unsigned int c)
+undefined4 YouMeVoiceEngineImp::setGrabMicOption(int mode, int a, int b, unsigned int c)
 {
   IYouMeVoiceEngine *engine = youme_engine();
   if (engine == 0 || isInit() == 0) {
-    return;
+    return 0xfffffffcu;
   }
   if (audio_rt::cow_compare(f1fa8_channel, "") == 0) {
-    return;
+    return 0xfffffffcu;
   }
   if (stub_ClientPlayer_isHost() == 0) {
-    return;
+    return 0xfffffffcu;
   }
-  engine->setGrabMicOption(channel_c_str(f1fa8_channel), mode, a, b, c);
+  return (undefined4)engine->setGrabMicOption(channel_c_str(f1fa8_channel), mode, a, b, c);
 }
 
 // ---- startGrabMicAction @ 00ab29b4
@@ -941,16 +943,16 @@ undefined4 YouMeVoiceEngineImp::stopGrabMicAction(char const *action)
 }
 
 // ---- requestGrabMic @ 00ab2a74
-void YouMeVoiceEngineImp::requestGrabMic(int timeout, bool autoStop, char const *tag)
+undefined4 YouMeVoiceEngineImp::requestGrabMic(int timeout, bool autoStop, char const *tag)
 {
   IYouMeVoiceEngine *engine = youme_engine();
   if (engine == 0 || isInit() == 0) {
-    return;
+    return 0xfffffffcu;
   }
   if (audio_rt::cow_compare(f1fa8_channel, "") == 0) {
-    return;
+    return 0xfffffffcu;
   }
-  engine->requestGrabMic(channel_c_str(f1fa8_channel), timeout, autoStop, tag);
+  return (undefined4)engine->requestGrabMic(channel_c_str(f1fa8_channel), timeout, autoStop, tag);
 }
 
 // ---- releaseGrabMic @ 00ab2ac8

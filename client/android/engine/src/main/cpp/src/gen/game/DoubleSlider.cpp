@@ -291,7 +291,7 @@ void DoubleSlider::UpdateSelf(float f)
 // ---- Draw @ 00f7cffc
 void DoubleSlider::Draw()
 {
-  stub_stub_Frame_Draw();
+  reinterpret_cast<Frame *>(this)->Frame::Draw();
   if ((*(int32_t *)((char *)thAt<0xdc>(this))) << 0x1c < 0) {
     ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f7d064 + 0xf7d052) + thVSlot<0xa4>()))))
               ((int *)**(uint32_t **)(iRam00f7d064 + 0xf7d052),((uintptr_t)this) + 0x3c);

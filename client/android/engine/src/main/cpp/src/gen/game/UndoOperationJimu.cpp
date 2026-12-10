@@ -32,8 +32,18 @@ undefined4 UndoOperationJimu::getSetBlockObj(UndoOperation* op)
   return (undefined4)(uintptr_t)op;
 }
 
-void UndoOperationJimu::saveSubOperation(UndoOperation*)
+void UndoOperationJimu::saveSubOperation(UndoOperation* p1)
 {
+  uint32_t *base = (uint32_t *)((uintptr_t)this + 0x20);
+  uint32_t *fin  = (uint32_t *)((uintptr_t)this + 0x28);
+  if (*fin - 4 == *base) {
+    return;
+  }
+  if (*base != 0) {
+    *(uint32_t *)*base = (uint32_t)(uintptr_t)p1;
+  }
+  *base += 4;
+  return;
 }
 
 void UndoOperationJimu::undoredo(bool)

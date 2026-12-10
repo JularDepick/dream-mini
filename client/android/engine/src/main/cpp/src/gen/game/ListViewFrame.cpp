@@ -354,15 +354,11 @@ void ListViewFrame::touchEnded(int n1, int n2, int n3, int n4, int n5)
 // ---- CopyMembers @ 00f28934
 void ListViewFrame::CopyMembers(ListViewFrame* p1)
 {
-  uint32_t v2 = 0;
-  uint32_t v3 = 0;
-  uintptr_t __b_p1 = (uintptr_t)p1;
-  uint32_t extraout_r2;
-
-  stub_stub_SlidingFrame_CopyMembers();
-  if (__b_p1 != 0) {
-    stub_stub_func_0x01871e84(__b_p1 + 0x270,((uintptr_t)this) + 0x270,extraout_r2,0x270,v3);
+  if (p1 == nullptr) {
+    return;
   }
+  reinterpret_cast<SlidingFrame *>(this)->SlidingFrame::CopyMembers(reinterpret_cast<SlidingFrame *>(p1));
+  memcpy((void *)((uintptr_t)p1 + 0x270), (const void *)((uintptr_t)this + 0x270), 0x270);
   return;
 }
 
@@ -447,16 +443,9 @@ void ListViewFrame::_addCellIfNecessary(Frame*)
 // ---- _indexFromOffset @ 00f2914c
 uint ListViewFrame::_indexFromOffset(LayoutDim v1)
 {
-  uintptr_t __b_v1 = (uintptr_t)&v1;
-  int iVar1;
-  uint uVar2;
-  uint8_t auStack_24 [16];
-
-  iVar1 = this->numberOfCellsInTableView();
-  stub_stub_LayoutDim_LayoutDim_3(auStack_24, __b_v1);
-  uVar2 = this->__indexFromOffset((*(LayoutDim *)(uintptr_t)(auStack_24)));
-  (::new ((void *)(auStack_24)) LayoutDim());
-  if ((uVar2 != 0xffffffff) && (uVar2 = uVar2 & (int)~uVar2 >> 0x1f, iVar1 <= (int)uVar2)) {
+  int iVar1 = (int32_t)this->numberOfCellsInTableView();
+  uint uVar2 = (uint)this->__indexFromOffset(v1);
+  if ((uVar2 != 0xffffffff) && (uVar2 = uVar2 & (uint)(int)~uVar2 >> 0x1f, iVar1 <= (int)uVar2)) {
     uVar2 = 0xffffffff;
   }
   return (uint)(uVar2);

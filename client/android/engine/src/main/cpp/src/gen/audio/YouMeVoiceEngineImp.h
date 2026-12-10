@@ -44,29 +44,29 @@ public:
   int joinSpectatorRoom(YouMeUserRole);  // 0x00ab1f70
   int joinTeamRoom();  // 0x00ab1c44
   undefined4 joinVoiceRoom();  // 0x00ab2160
-  void kickOtherFromChannel(char const*, char const*, int);  // 0x00ab2890
+  undefined4 kickOtherFromChannel(char const*, char const*, int);  // 0x00ab2890
   undefined4 pauseChannel();  // 0x00ab2548
   undefined4 playBackgroundMusic(char const*, bool);  // 0x00ab2610
   int quitRoom();  // 0x00ab2100
   undefined4 releaseGrabMic();  // 0x00ab2ac8
   undefined4 releaseMicSync();  // 0x00ab2508
-  void requestGrabMic(int, bool, char const*);  // 0x00ab2a74
+  undefined4 requestGrabMic(int, bool, char const*);  // 0x00ab2a74
   void requestRestApi(char const*, char const*, int);  // 0x00ab2c80
   undefined4 resumeChannel();  // 0x00ab256c
   undefined4 resumeMicSync();  // 0x00ab2528
-  void sendMessage(char const*, char const*, int*);  // 0x00ab2850
+  undefined4 sendMessage(char const*, char const*, int*);  // 0x00ab2850
   void sendToClientChangeRole(int, int);  // 0x00ab3ecc
   void sendToHostChangeRoleResult(int);  // 0x00ab3f38
   void sendToHostVoice(int, int, int);  // 0x00ab3f9c
   void setAutoSendStatus(bool);  // 0x00ab2354
   undefined4 setBackgroundMusicVolume(int);  // 0x00ab2700
-  void setExitCommModeWhenHeadsetPlugin(bool);  // 0x00ab24e0
-  void setGrabMicOption(int, int, int, unsigned int);  // 0x00ab293c
-  void setHeadsetMonitorOn(bool, bool);  // 0x00ab2778
-  void setListenOtherVoice(char const*, bool);  // 0x00ab2488
+  undefined4 setExitCommModeWhenHeadsetPlugin(bool);  // 0x00ab24e0
+  undefined4 setGrabMicOption(int, int, int, unsigned int);  // 0x00ab293c
+  undefined4 setHeadsetMonitorOn(bool, bool);  // 0x00ab2778
+  undefined4 setListenOtherVoice(char const*, bool);  // 0x00ab2488
   undefined4 setMicrophoneMute(bool);  // 0x00ab2ba4
   undefined4 setOtherMicMute(char const*, bool);  // 0x00ab2428
-  void setOtherSpeakerMute(char const*, bool);  // 0x00ab2458
+  undefined4 setOtherSpeakerMute(char const*, bool);  // 0x00ab2458
   undefined4 setOutputToSpeaker(bool);  // 0x00ab2230
   void setPlayingTimeMs(unsigned int);  // 0x00ab2838
   void setRecordingTimeMs(unsigned int);  // 0x00ab2820
@@ -77,7 +77,7 @@ public:
   void setUseMobileNetworkEnabled(bool);  // 0x00ab23f8
   undefined4 setVadCallbackEnabled(bool);  // 0x00ab2590
   void setVolume(unsigned int const&);  // 0x00ab23c8
-  void setWhiteUserList(char const*, char const*);  // 0x00ab220c
+  undefined4 setWhiteUserList(char const*, char const*);  // 0x00ab220c
   undefined4 startGrabMicAction(char const*);  // 0x00ab29b4
   undefined4 stopBackgroundMusic();  // 0x00ab268c
   undefined4 stopGrabMicAction(char const*);  // 0x00ab2a14

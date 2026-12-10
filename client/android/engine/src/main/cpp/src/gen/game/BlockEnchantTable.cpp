@@ -5,6 +5,7 @@
 #include "gen/th_abi.h"
 #include "gen/game/EffectManager.h"
 #include "gen/game/ModelBlockMaterial.h"
+#include "game/ClientPlayer.h"
 
 static int32_t iRam00da88f8 = 0;
 static int32_t iRam00da8904 = 0;
@@ -123,7 +124,7 @@ undefined4 BlockEnchantTable::onTrigger(World* p1, WCoord const& p2, DirectionTy
 
   iVar1 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 8)))(__b_p1);
   if (iVar1 == 0) {
-    stub_stub_ClientPlayer_notifyOpenWindow2Self(__b_p4, (*(uint32_t *)((char *)thAt<0x8>(this))));
+    reinterpret_cast<ClientPlayer *>(__b_p4)->notifyOpenWindow2Self((int32_t)(*(uint32_t *)((char *)thAt<0x8>(this))));
   }
   return (undefined4)(1);
 }

@@ -34,6 +34,7 @@ undefined4 physx::pvdsdk::MetaDataProvider::lock()
 
 void physx::pvdsdk::MetaDataProvider::unlock()
 {
+  static_cast<physx::shdfnd::MutexImpl*>(physx_rt::ptrSlotGet(*thAt<0x8, unsigned int>(this)))->unlock();
 }
 
 void physx::pvdsdk::MetaDataProvider::createInstance(physx::pvdsdk::NamespacedName const&, void const*)

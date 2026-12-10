@@ -138,9 +138,9 @@ undefined4 LayoutBox::isFrame()
 // ---- PostInit @ 00f21fa8
 void LayoutBox::PostInit()
 {
-  stub_stub_Frame_PostInit();
+  reinterpret_cast<Frame *>(this)->Frame::PostInit();
   if ((*(int8_t *)((char *)thAt<0x174>(this))) != '\0') {
-    stub_UpdateLayout_2(this,0);
+    this->UpdateLayout(false);
   }
   return;
 }
@@ -179,7 +179,7 @@ void LayoutBox::CopyMembers(LayoutBox* p1)
 {
   uintptr_t __b_p1 = (uintptr_t)p1;
   if (__b_p1 != 0) {
-    stub_stub_Frame_CopyMembers();
+    reinterpret_cast<Frame *>(this)->Frame::CopyMembers(reinterpret_cast<Frame *>(p1));
     *(uint32_t *)(__b_p1 + 0x164) = (*(uint32_t *)((char *)thAt<0x164>(this)));
     *(uint8_t *)(__b_p1 + 0x168) = (*(uint32_t *)((char *)thAt<0x168>(this)));
     *(uint8_t *)(__b_p1 + 0x169) = (*(uint32_t *)((char *)thAt<0x169>(this)));

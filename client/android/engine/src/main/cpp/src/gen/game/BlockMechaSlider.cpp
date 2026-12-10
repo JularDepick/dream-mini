@@ -190,23 +190,15 @@ undefined4 BlockMechaSlider::hasContainer()
 // ---- createContainer @ 006cb89c
 undefined4 BlockMechaSlider::createContainer(World* p1, WCoord const& p2)
 {
-  uint32_t v3 = 0;
-  uintptr_t __b_p1 = (uintptr_t)p1;
-  uintptr_t __b_p2 = (uintptr_t)&p2;
-  int iVar1;
-  uint32_t uVar2;
-
-  if ((__b_p1 == 0) ||
-     (iVar1 = stub_stub_func_0x00a37b90(__b_p1,*(uint32_t *)(iRam006cb8ec + 0x6cb8b0),
-                              *(uint32_t *)(iRam006cb8f0 + 0x6cb8b2),0,v3), iVar1 == 0)) {
-    uVar2 = r53_opnew(0x80);
-    (::new ((void *)(uVar2)) ContainerMecha());
+  if (p1 == nullptr) {
+    return (undefined4)(uintptr_t)(::new ContainerMecha());
   }
-  else {
-    uVar2 = r53_opnew(0xa0);
-    (::new ((void *)(uVar2)) VehicleContainerMecha());
+  uintptr_t veh = __dynamic_cast((uintptr_t)p1,
+    *(uint32_t *)(iRam006cb8ec + 0x6cb8b0), *(uint32_t *)(iRam006cb8f0 + 0x6cb8b2), 0);
+  if (veh == 0) {
+    return (undefined4)(uintptr_t)(::new ContainerMecha());
   }
-  return (undefined4)(uVar2);
+  return (undefined4)(uintptr_t)(::new VehicleContainerMecha());
 }
 
 // ---- onPlayRandEffect @ 006cb670
@@ -240,17 +232,17 @@ undefined4 BlockMechaSlider::getPlaceBlockData(World* p1, WCoord const& p2, Dire
 // ---- onNotify @ 006cd714
 void BlockMechaSlider::onNotify(World* p1, WCoord const& p2, int n3)
 {
-  uintptr_t __b_p1 = (uintptr_t)p1;
-  uintptr_t __b_p2 = (uintptr_t)&p2;
-  int iVar1;
-
-  if ((__b_p1 == 0) ||
-     (iVar1 = stub_stub_func_0x00a37b90(__b_p1,*(uint32_t *)(iRam006cd760 + 0x6cd732),
-                              *(uint32_t *)(iRam006cd764 + 0x6cd734),0), iVar1 == 0)) {
-    this->onNotifyWorld((World *)(uintptr_t)(__b_p1), (*(WCoord *)(uintptr_t)(__b_p2)), n3);
+  if (p1 == nullptr) {
+    this->onNotifyWorld(p1, p2, n3);
+    return;
+  }
+  uintptr_t veh = __dynamic_cast((uintptr_t)p1,
+    *(uint32_t *)(iRam006cd760 + 0x6cd732), *(uint32_t *)(iRam006cd764 + 0x6cd734), 0);
+  if (veh == 0) {
+    this->onNotifyWorld(p1, p2, n3);
   }
   else {
-    this->onNotifyVehicleWorld((VehicleWorld *)(uintptr_t)(iVar1), (*(WCoord *)(uintptr_t)(__b_p2)), n3);
+    this->onNotifyVehicleWorld((VehicleWorld *)(uintptr_t)veh, p2, n3);
   }
   return;
 }

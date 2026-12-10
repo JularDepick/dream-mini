@@ -9,6 +9,7 @@
 #include "gen/game/ClientActor.h"
 #include "gen/game/ModelBlockMaterial.h"
 #include "gen/game/RenderBlockMaterial.h"
+#include "game/ClientPlayer.h"
 #include "gen/game/SectionSubMesh.h"
 
 static int32_t iRam006da230 = 0;
@@ -324,7 +325,7 @@ undefined4 BlockRepairTable::onTrigger(World* p1, WCoord const& p2, DirectionTyp
   else {
     iVar1 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 8)))(__b_p1);
     if (iVar1 == 0) {
-      stub_stub_ClientPlayer_notifyOpenWindow2Self(__b_p4, (*(uint32_t *)((char *)thAt<0x8>(this))));
+      reinterpret_cast<ClientPlayer *>(__b_p4)->notifyOpenWindow2Self((int32_t)(*(uint32_t *)((char *)thAt<0x8>(this))));
       iVar1 = 1;
     }
   }

@@ -867,9 +867,9 @@ void physx::NpScene::addArticulationLinkConstraint(physx::NpArticulationLink&)
 }
 
 // ---- 0x011ccb6c ----
-void physx::NpScene::addMaterial(physx::NpMaterial const&)
+void physx::NpScene::addMaterial(physx::NpMaterial const& p0)
 {
-
+  thAt<0x10, physx::Scb::Scene>(this)->addMaterial(*reinterpret_cast<physx::Sc::MaterialCore const*>(thAt<0x20, unsigned char>(&p0)));
 }
 
 // ---- 0x011cfea8 ----
@@ -975,9 +975,9 @@ void physx::NpScene::removeFromRigidActorList(unsigned int const&)
 }
 
 // ---- 0x011ccb84 ----
-void physx::NpScene::removeMaterial(physx::NpMaterial const&)
+void physx::NpScene::removeMaterial(physx::NpMaterial const& p0)
 {
-
+  thAt<0x10, physx::Scb::Scene>(this)->removeMaterial(*reinterpret_cast<physx::Sc::MaterialCore const*>(thAt<0x20, unsigned char>(&p0)));
 }
 
 // ---- 0x011cb9f8 ----
@@ -1029,9 +1029,9 @@ void physx::NpScene::updateDirtyShaders()
 }
 
 // ---- 0x011ccb78 ----
-void physx::NpScene::updateMaterial(physx::NpMaterial const&)
+void physx::NpScene::updateMaterial(physx::NpMaterial const& p0)
 {
-
+  thAt<0x10, physx::Scb::Scene>(this)->updateMaterial(*reinterpret_cast<physx::Sc::MaterialCore const*>(thAt<0x20, unsigned char>(&p0)));
 }
 
 // ---- 0x011cb220 ----

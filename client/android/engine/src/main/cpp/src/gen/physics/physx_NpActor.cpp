@@ -147,8 +147,9 @@ void physx::NpActor::importExtraData(physx::PxDeserializationContext& ctx)
 
 
 
-void physx::NpActor::onActorRelease(physx::PxActor*)
+void physx::NpActor::onActorRelease(physx::PxActor*p0)
 {
+  (void)p0;
 }
 
 int physx::NpActor::release(physx::PxActor&)

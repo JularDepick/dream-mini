@@ -60,6 +60,7 @@ int physx::pvdsdk::PvdDefaultSocketTransport::lock()
 
 void physx::pvdsdk::PvdDefaultSocketTransport::unlock()
 {
+  static_cast<physx::shdfnd::MutexImpl*>(physx_rt::ptrSlotGet(*thAt<0x28, unsigned int>(this)))->unlock();
 }
 
 void physx::pvdsdk::PvdDefaultSocketTransport::flush()

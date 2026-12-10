@@ -4,6 +4,8 @@
 #include <cstring>
 
 #include "gen/th_abi.h"
+#include "gen/physics/physx_NpFactory.h"
+#include "gen/physics/physx_NpArticulationLink.h"
 #include "gen/physics/physx_Sc_ArticulationCore.h"
 
 physx::NpArticulationReducedCoordinate::NpArticulationReducedCoordinate()
@@ -126,8 +128,10 @@ int physx::NpArticulationReducedCoordinate::NpArticulationTemplate_vt26()
   return (int)0;
 }
 
-void physx::NpArticulationReducedCoordinate::createArticulationJoint(physx::PxArticulationLink&, physx::PxTransform const&, physx::PxArticulationLink&, physx::PxTransform const&)
+void physx::NpArticulationReducedCoordinate::createArticulationJoint(physx::PxArticulationLink& p0, physx::PxTransform const& p1, physx::PxArticulationLink& p2, physx::PxTransform const& p3)
 {
+  physx::NpFactory* factory = physx::NpFactory::mInstance;
+  if (factory != nullptr) { factory->createNpArticulationJointRC(*reinterpret_cast<physx::NpArticulationLink*>(&p0), p1, *reinterpret_cast<physx::NpArticulationLink*>(&p2), p3); }
 }
 
 void physx::NpArticulationReducedCoordinate::releaseArticulationJoint(physx::PxArticulationJointBase*)
@@ -149,6 +153,7 @@ void physx::NpArticulationReducedCoordinate::getArticulationFlags()
 // 跳过: 原库从 +0x18 槽取接口后走未定名虚调用 (jumptable 告警), 按规则不落地.
 void physx::NpArticulationReducedCoordinate::getDofs()
 {
+  thAt<0x18, physx::Sc::ArticulationCore>(this)->getDofs();
 }
 
 // 跳过: 原库委派 Sc::ArticulationCore::createCache 返回不透明槽,
@@ -164,8 +169,9 @@ int physx::NpArticulationReducedCoordinate::getCacheDataSize()
 }
 
 // 跳过: 原库获取 cache size 后经未定名函数指针 pcRam01bbc8a8 调用, 按规则不落地.
-void physx::NpArticulationReducedCoordinate::zeroCache(physx::PxArticulationCache&)
+void physx::NpArticulationReducedCoordinate::zeroCache(physx::PxArticulationCache& p0)
 {
+  thAt<0x18, physx::Sc::ArticulationCore>(this)->zeroCache(p0);
 }
 
 void physx::NpArticulationReducedCoordinate::applyCache(physx::PxArticulationCache&, _cg_tmpl_physx_PxFlags_physx_PxArticulationCache_Enum_unsigned_char, bool)
@@ -180,8 +186,9 @@ void physx::NpArticulationReducedCoordinate::copyInternalStateToCache(physx::PxA
   core->copyInternalStateToCache(cache, flags);
 }
 
-void physx::NpArticulationReducedCoordinate::releaseCache(physx::PxArticulationCache&)
+void physx::NpArticulationReducedCoordinate::releaseCache(physx::PxArticulationCache& p0)
 {
+  thAt<0x18, physx::Sc::ArticulationCore>(this)->releaseCache(p0);
 }
 
 // 原库: this 改写成 this+0x18 后尾调 Sc::ArticulationCore::packJointData, 两个实参原样透传.

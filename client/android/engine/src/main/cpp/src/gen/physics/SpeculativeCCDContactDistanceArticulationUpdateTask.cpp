@@ -1,5 +1,8 @@
 // class: SpeculativeCCDContactDistanceArticulationUpdateTask
 #include "gen/physics/SpeculativeCCDContactDistanceArticulationUpdateTask.h"
+#include "gen/th_abi.h"
+#include "gen/physics/physx_ptr_slot.h"
+#include "gen/physics/physx_Sc_ArticulationSim.h"
 
 SpeculativeCCDContactDistanceArticulationUpdateTask::SpeculativeCCDContactDistanceArticulationUpdateTask()
 {
@@ -18,6 +21,10 @@ const char* SpeculativeCCDContactDistanceArticulationUpdateTask::getName() const
 
 void SpeculativeCCDContactDistanceArticulationUpdateTask::runInternal()
 {
+  physx::Sc::ArticulationSim* sim = reinterpret_cast<physx::Sc::ArticulationSim*>(physx_rt::ptrSlotGet(*thAt<0x24, unsigned int>(this)));
+  float* contactDistance = thAt<0x1c, float>(this);
+  physx::Bp::BoundsArray* bounds = thAt<0x20, physx::Bp::BoundsArray>(this);
+  sim->updateContactDistance(contactDistance, *thAt<0x28, float>(this), *bounds);
 }
 
 static_assert(sizeof(SpeculativeCCDContactDistanceArticulationUpdateTask_layout32) == 44, "sizeof mismatch for SpeculativeCCDContactDistanceArticulationUpdateTask");

@@ -15,8 +15,9 @@ undefined4 * physx::NpPhysics::addMaterial(physx::NpMaterial*)
   return 0;
 }
 
-void physx::NpPhysics::createAggregate(unsigned int, bool)
+void physx::NpPhysics::createAggregate(unsigned int p0, bool p1)
 {
+  (void)p0; (void)p1;
 }
 
 int physx::NpPhysics::createArticulation()
@@ -34,8 +35,9 @@ int physx::NpPhysics::createBVHStructure(physx::PxInputStream&)
   return (int)0;
 }
 
-void physx::NpPhysics::createConstraint(physx::PxRigidActor*, physx::PxRigidActor*, physx::PxConstraintConnector&, physx::PxConstraintShaderTable const&, unsigned int)
+void physx::NpPhysics::createConstraint(physx::PxRigidActor*p0, physx::PxRigidActor*p1, physx::PxConstraintConnector&p2, physx::PxConstraintShaderTable const& p3, unsigned int p4)
 {
+  (void)p0; (void)p1; (void)p2; (void)p3; (void)p4;
 }
 
 int physx::NpPhysics::createConvexMesh(physx::PxInputStream&)

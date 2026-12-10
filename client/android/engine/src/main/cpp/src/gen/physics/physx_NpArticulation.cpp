@@ -5,6 +5,10 @@
 
 #include "gen/th_abi.h"
 #include "gen/physics/physx_ptr_slot.h"
+#include "gen/physics/physx_NpFactory.h"
+#include "gen/physics/physx_NpArticulationLink.h"
+#include "gen/physics/physx_Sc_ArticulationCore.h"
+#include "gen/physics/physx_Sc_BodyCore.h"
 
 physx::NpArticulation::NpArticulation()
 {
@@ -132,8 +136,10 @@ int physx::NpArticulation::NpArticulationTemplate_vt26()
   return (int)0;
 }
 
-void physx::NpArticulation::createArticulationJoint(physx::PxArticulationLink&, physx::PxTransform const&, physx::PxArticulationLink&, physx::PxTransform const&)
+void physx::NpArticulation::createArticulationJoint(physx::PxArticulationLink& p0, physx::PxTransform const& p1, physx::PxArticulationLink& p2, physx::PxTransform const& p3)
 {
+  physx::NpFactory* factory = physx::NpFactory::mInstance;
+  if (factory != nullptr) { factory->createNpArticulationJoint(*reinterpret_cast<physx::NpArticulationLink*>(&p0), p1, *reinterpret_cast<physx::NpArticulationLink*>(&p2), p3); }
 }
 
 void physx::NpArticulation::releaseArticulationJoint(physx::PxArticulationJointBase*)
@@ -200,16 +206,22 @@ undefined4 physx::NpArticulation::getExternalDriveIterations()
   return *reinterpret_cast<const undefined4*>(core + 0x04);
 }
 
-void physx::NpArticulation::createDriveCache(float, unsigned int)
+void physx::NpArticulation::createDriveCache(float p0, unsigned int p1)
 {
+  physx::Sc::ArticulationCore* core = thAt<0x18, physx::Sc::ArticulationCore>(this);
+  core->createDriveCache(p0, p1);
 }
 
-void physx::NpArticulation::updateDriveCache(physx::PxArticulationDriveCache&, float, unsigned int)
+void physx::NpArticulation::updateDriveCache(physx::PxArticulationDriveCache& p0, float p1, unsigned int p2)
 {
+  physx::Sc::ArticulationCore* core = thAt<0x18, physx::Sc::ArticulationCore>(this);
+  core->updateDriveCache(*reinterpret_cast<physx::Dy::FsData*>(&p0), p1, p2);
 }
 
-void physx::NpArticulation::releaseDriveCache(physx::PxArticulationDriveCache&)
+void physx::NpArticulation::releaseDriveCache(physx::PxArticulationDriveCache& p0)
 {
+  physx::Sc::ArticulationCore* core = thAt<0x18, physx::Sc::ArticulationCore>(this);
+  core->releaseDriveCache(*reinterpret_cast<physx::Dy::FsData*>(&p0));
 }
 
 void physx::NpArticulation::applyImpulse(physx::PxArticulationLink*, physx::PxArticulationDriveCache const&, physx::PxVec3 const&, physx::PxVec3 const&)
@@ -217,8 +229,10 @@ void physx::NpArticulation::applyImpulse(physx::PxArticulationLink*, physx::PxAr
 }
 
 // 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
-void physx::NpArticulation::computeImpulseResponse(physx::PxArticulationLink* p1, physx::PxVec3& p2, physx::PxVec3& p3, physx::PxArticulationDriveCache const& p4, physx::PxVec3 const& p5, physx::PxVec3 const& p6)
+void physx::NpArticulation::computeImpulseResponse(physx::PxArticulationLink* p0, physx::PxVec3& p1, physx::PxVec3& p2, physx::PxArticulationDriveCache const& p3, physx::PxVec3 const& p4, physx::PxVec3 const& p5)
 {
+  physx::Sc::ArticulationCore* core = thAt<0x18, physx::Sc::ArticulationCore>(this);
+  core->computeImpulseResponse(*reinterpret_cast<physx::Sc::BodyCore*>(p0), p1, p2, *reinterpret_cast<physx::Dy::FsData const*>(&p3), p4, p5);
 }
 
 void physx::NpArticulation::NpArticulationTemplate(physx::PxSerializationContext&)

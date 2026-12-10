@@ -545,7 +545,7 @@ void RichText::CalAbsRectSelf(unsigned int)
   uint32_t uVar2;
   uint32_t uVar3;
 
-  stub_stub_LayoutFrame_CalAbsRectSelf();
+  reinterpret_cast<LayoutFrame *>(this)->LayoutFrame::CalAbsRectSelf(0);
   iVar1 = (ui01_asf((*(uint32_t *)((char *)thAt<0x1e4>(this)))) == ui01_asf(0));
   if ((((iVar1 == 0) || (iVar1 = (ui01_asf((*(uint32_t *)((char *)thAt<0x1ec>(this)))) == ui01_asf(0)), iVar1 == 0)) ||
       (iVar1 = (ui01_asf((*(uint32_t *)((char *)thAt<0x1e0>(this)))) == ui01_asf(0)), iVar1 == 0)) ||

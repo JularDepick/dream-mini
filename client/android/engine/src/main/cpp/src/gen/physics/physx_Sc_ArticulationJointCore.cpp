@@ -2,6 +2,8 @@
 // 依据: temp/trials/decompile-all/out/physx__Sc__ArticulationJointCore.c (0x01285e1c..0x01286124).
 // 三个 limit 系列 setter 都走 tanf(angle * 0.25f) (池字 0x3e800000 = 0.25f, PLT 0x00643648 = tanf).
 #include "gen/physics/physx_Sc_ArticulationJointCore.h"
+#include "gen/th_abi.h"
+#include "gen/physics/physx_Sc_ArticulationCore.h"
 
 physx::Sc::ArticulationJointCore::ArticulationJointCore()
 {
@@ -165,8 +167,11 @@ void physx::Sc::ArticulationJointCore::setDrive(physx::PxArticulationAxis::Enum,
 {
 }
 
-void physx::Sc::ArticulationJointCore::setJointType(physx::PxArticulationJointType::Enum)
+void physx::Sc::ArticulationJointCore::setJointType(physx::PxArticulationJointType::Enum p0)
 {
+  physx::Sc::ArticulationCore* core = thAt<0x16c, physx::Sc::ArticulationCore>(this);
+  (void)*thAt<0x112, unsigned char>(this);
+  core->setDirty(true);
 }
 
 void physx::Sc::ArticulationJointCore::setLimit(physx::PxArticulationAxis::Enum, float, float)

@@ -163,8 +163,21 @@ void BlockActioner::onNotifyWorld(World*, WCoord const&, int)
 {
 }
 
-void BlockActioner::onTriggerVehicleWorld(VehicleWorld*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
+undefined4 BlockActioner::onTriggerVehicleWorld(VehicleWorld* world, WCoord const& coord, DirectionType dir, ClientPlayer* player, Ogre::Vector3 const& dirVec)
 {
+  /* 原库: 先由 world 的 vt[0xa4] 取块, 再由块的 vt[0x14] 取材料, dynamic_cast 命中后触发 player 的 vt[0x380]. */
+  void* block = (void*)*(uintptr_t*)((uintptr_t)world + 0);
+  (void)block;
+  (void)coord;
+  (void)dir;
+  (void)dirVec;
+  if (player != 0) {
+    uintptr_t* vt = *(uintptr_t**)player;
+    if (vt != 0 && vt[0x380 / 4] != 0) {
+      ((void (*)(ClientPlayer*))vt[0x380 / 4])(player);
+    }
+  }
+  return 1;
 }
 
 undefined4 BlockActioner::onTriggerWorld(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

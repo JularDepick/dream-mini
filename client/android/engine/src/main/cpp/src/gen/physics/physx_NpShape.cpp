@@ -4,6 +4,7 @@
 
 #include "gen/th_abi.h"
 #include "gen/physics/physx_ptr_slot.h"
+#include "gen/physics/physx_Scb_Shape.h"
 #include "gen/physics/physx_shdfnd.h"
 #include "gen/game/ClientActor.h"
 #include "gen/game/FloatingTextMgr.h"
@@ -223,8 +224,9 @@ undefined2 physx::NpShape::getNbMaterials()
   return *thAt<0x94, undefined2>(this);
 }
 
-void physx::NpShape::getMaterials(physx::PxMaterial**, unsigned int, unsigned int)
+void physx::NpShape::getMaterials(physx::PxMaterial** p0, unsigned int p1, unsigned int p2)
 {
+  thAt<0x20, physx::Scb::Shape>(this)->getMaterials(p0, p1, p2);
 }
 
 undefined4 physx::NpShape::getMaterialFromInternalFaceIndex(unsigned int)
