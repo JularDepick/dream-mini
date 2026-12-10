@@ -69,6 +69,22 @@ uint Ogre::Downloader::BlockDownload(char const*, int, int)
 
 void Ogre::Downloader::Close()
 {
+  // 原库 0xec0e70: +0x134 与 +0x13c 两个句柄非空则经 PLT 释放, 随后清零.
+  // 句柄槽相对 this 的偏移由 lsls #1 计算: 0x9a<<1 = 0x134, 0x9e<<1 = 0x13c.
+  void *h1 = *reinterpret_cast<void **>(reinterpret_cast<uint8_t *>(this) + 0x134u);
+  if (h1 != 0) {
+    ::operator delete(h1);
+    *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(this) + 0x138u) = 0;
+    *reinterpret_cast<void **>(reinterpret_cast<uint8_t *>(this) + 0x134u) = 0;
+  }
+  void *h2 = *reinterpret_cast<void **>(reinterpret_cast<uint8_t *>(this) + 0x13cu);
+  if (h2 != 0) {
+    ::operator delete(h2);
+    *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(this) + 0x140u) = 0;
+    *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(this) + 0x150u) = 0;
+    *reinterpret_cast<void **>(reinterpret_cast<uint8_t *>(this) + 0x13cu) = 0;
+  }
+  *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(this) + 0x14cu) = 0;
 }
 
 // ---- ContinueDownload @ 0x00ec0594 ----

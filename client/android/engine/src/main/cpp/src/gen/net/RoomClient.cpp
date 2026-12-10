@@ -6,6 +6,7 @@
 #include "gen/net/netrt.h"
 #include "gen/net/RakNet_SystemAddress.h"
 #include "gen/net/netrt_globals.h"
+#include "pb/generated/game_room_pb.h"
 #include "game/ClientManager.h"
 #include "game/ClientAccountMgr.h"
 #include "gen/net/GameNetManager.h"
@@ -790,17 +791,18 @@ int RoomClient::findRentHostAddrByUin(char const* p1)
 // ---- getLanRooms @ 0085e664
 undefined4 RoomClient::getLanRooms()
 {
-  uint8_t auStack_34[8];
-  uint32_t uStack_2c = 0;
-  uint32_t uStack_14 = 0;
-  // 0x0085e66a: r0 = this[4] (网络对象), ldr r4,[r2,#0xa0] 后 blx r4 (vt[40]);
-  // 0x0085e68c: r0 = this[8], ldr r3,[r3,#0xc] 后 blx r3 (vt[3]).
-  __unres((uintptr_t)__nf<uint32_t>(this, 0x4));
-  __unres(auStack_34);
-  uStack_14 = 1;
-  uStack_2c = uStack_2c | 1;
-  __unres((uintptr_t)__nf<uint32_t>(this, 0x8));
-  __unres(auStack_34);
+  // 原库 0x85e664: 栈上构造 PB_GetRoomsInfoRes; vt[40] 发请求; vt[3] 提交; 返回 1.
+  uint8_t auStack_34[0x28];
+  ::new (static_cast<void *>(auStack_34)) game::room::PB_GetRoomsInfoRes();
+  auStack_34[0x20] = 1;
+  void *conn = reinterpret_cast<void *>(static_cast<uintptr_t>(__nf<uint32_t>(this, 0x4)));
+  void **vt = *reinterpret_cast<void ***>(conn);
+  typedef void (*VFn)(void *, void *);
+  reinterpret_cast<VFn>(vt[0xa0 / 4])(conn, auStack_34);
+  void *svc = reinterpret_cast<void *>(static_cast<uintptr_t>(__nf<uint32_t>(this, 0x8)));
+  void **vt2 = *reinterpret_cast<void ***>(svc);
+  reinterpret_cast<VFn>(vt2[0xc / 4])(svc, auStack_34);
+  reinterpret_cast<game::room::PB_GetRoomsInfoRes *>(auStack_34)->~PB_GetRoomsInfoRes();
   return 1;
 }
 

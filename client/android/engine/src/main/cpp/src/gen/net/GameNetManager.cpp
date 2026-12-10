@@ -976,7 +976,7 @@ undefined4 GameNetManager::_terminateSelf()
 }
 
 // ---- addPendingPkgOnClient @ 0084950c
-void GameNetManager::addPendingPkgOnClient(int n1, tagPackData const* p2, bool b3, int n4)
+undefined4 GameNetManager::addPendingPkgOnClient(int n1, tagPackData const* p2, bool b3, int n4)
 {
   // 0x00849512-0x0084951e: 同 addPendingPkgOnHost 的录像分支.
   RecordPkgManager *pRec = RecordPkgManager::getInstance();
@@ -991,7 +991,7 @@ void GameNetManager::addPendingPkgOnClient(int n1, tagPackData const* p2, bool b
   bQueue = RecordPkgManager::getInstance()->isRecordPlaying();
   }
   if (!bQueue) {
-  return;
+  return (undefined4)0;
   }
   char *pCopy = const_cast<char *>(reinterpret_cast<char const *>(p2));
   bool bOk = true;
@@ -1013,10 +1013,11 @@ void GameNetManager::addPendingPkgOnClient(int n1, tagPackData const* p2, bool b
   pQueue->emplace_back(std::pair<int, tagPackData *>(n1, const_cast<tagPackData *>(p2)));
   }
   (void)n4;
+  return (undefined4)0;
 }
 
 // ---- addPendingPkgOnHost @ 008493bc
-void GameNetManager::addPendingPkgOnHost(int n1, tagPackData const* p2, bool b3, int n4)
+undefined4 GameNetManager::addPendingPkgOnHost(int n1, tagPackData const* p2, bool b3, int n4)
 {
   // 0x008493c2-0x008493ce: 录像在线时把整包塞进 RecordPkgManager.
   RecordPkgManager *pRec = RecordPkgManager::getInstance();

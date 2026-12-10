@@ -27,7 +27,7 @@ public:
   undefined4 GetScale();  // 0x00f0d598
   undefined4 GetText();  // 0x00f0ccc8
   undefined4 GetTextColor();  // 0x00f0d230
-  void GetTextExtentFitInWidth(char const*, int, bool, int);  // 0x00f0cc50
+  undefined4 GetTextExtentFitInWidth(char const*, int, bool, int);  // 0x00f0cc50
   undefined4 GetTextExtentHeight(char const*);  // 0x00f0cc04, 返回槽在 r0
   undefined4 GetTextExtentWidth(char const*);  // 0x00f0cbb8, 返回槽在 r0
   void SetAngle(float);  // 0x00f0d5b8

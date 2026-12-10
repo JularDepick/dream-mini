@@ -20,8 +20,8 @@ public:
   void DetachObj();  // 0x00fb6d3c
   void DetachObj(ClientActor*);  // 0x00fb6d28
   int * GetNodeByKey(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00fb6ed0
-  void GetTargetMob();  // 0x00fb6da8
-  void GetTargetPlayer();  // 0x00fb6dd0
+  undefined4 GetTargetMob();  // 0x00fb6da8
+  undefined4 GetTargetPlayer();  // 0x00fb6dd0
   undefined1 Init(char const*);  // 0x00fb6ca8
   uint IsTargetValid();  // 0x00fb6d48
   void Release();  // 0x00fb6e30

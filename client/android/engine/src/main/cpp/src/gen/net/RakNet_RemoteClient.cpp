@@ -31,25 +31,17 @@ void RakNet::RemoteClient::Send(char const* p1, unsigned int n2)
 // ---- SendOrBuffer @ 0102ce5c
 void RakNet::RemoteClient::SendOrBuffer(char const** p1, unsigned int const* p2, int n3)
 {
-  uint32_t uVar1 = 0;
-  uint32_t uVar2 = 0;
-  uint32_t uVar3 = 0;
-  int32_t iVar4 = 0;
-  int32_t iVar5 = 0;
-  uVar1 = __unres();
-  if ((__nf<int8_t>(this, 0x28) != '\0') && (0 < n3)) {
-  iVar4 = __unres() + 0x102ce84;
-  iVar5 = 0;
-  do {
-  __unres(((uintptr_t)((uintptr_t)this) + 44));
-  uVar2 = ((uint32_t)__unres());
-// 编译降级: p1 = ((uintptr_t)p1 + 4);
-  uVar3 = ((uint32_t)__unres());
-// 编译降级: p2 = ((uintptr_t)p2 + 4);
-  __unres(((uintptr_t)((uintptr_t)this) + 24),uVar2,uVar3,iVar4,uVar1);
-  iVar5 = iVar5 + 1;
-  __unres(((uintptr_t)((uintptr_t)this) + 44));
-  } while (iVar5 != n3);
+  // 原库 0x102ce5c: 若 active 且 n3>0, 对每个包 Lock -> ByteQueue::WriteBytes(p1[i],p2[i]) -> Unlock.
+  if (__nf<uint8_t>(this, 0x28) != 0 && n3 > 0) {
+    RakNet::SimpleMutex *mutex = reinterpret_cast<RakNet::SimpleMutex *>(
+        reinterpret_cast<uint8_t *>(this) + 0x2cu);
+    DataStructures::ByteQueue *queue = reinterpret_cast<DataStructures::ByteQueue *>(
+        reinterpret_cast<uint8_t *>(this) + 0x18u);
+    for (int i = 0; i < n3; i++) {
+      mutex->Lock();
+      queue->WriteBytes(p1[i], p2[i], 0, 0);
+      mutex->Unlock();
+    }
   }
   return;
 }

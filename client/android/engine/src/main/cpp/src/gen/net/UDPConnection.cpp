@@ -66,6 +66,9 @@ static inline int32_t cow_length(uint32_t slot)
 
 }  // namespace
 
+// 全局 manager 容器槽 (原库经 pc 相对寻址取得).
+static void * volatile g_pMemberMgr = 0;
+
 // ---- UDPConnection @ 008646e8
 UDPConnection::UDPConnection()
 {
@@ -621,19 +624,19 @@ undefined1 UDPConnection::isInBlack(int n1, int n2)
 // ---- isMemberFull @ 00862f48
 uint UDPConnection::isMemberFull()
 {
-  int32_t iVar1 = 0;
-  uintptr_t piVar2 = 0;
-  uint32_t uVar3 = 0;
-  uintptr_t puVar4 = 0;
-  int32_t iVar5 = 0;
-  uint32_t uVar6 = 0;
-  iVar5 = __nf<int32_t>(this, 0x20);
-  puVar4 = ((uint32_t)__unres());
-  iVar1 = __unres(((uint32_t)__unres()));
-  uVar6 = iVar5 - (uint)(((uint32_t)__unres()) == '\0');
-  piVar2 = (uintptr_t)__unres(((uint32_t)__unres()));
-  uVar3 = __unres();
-  return (((int)uVar3 >> 0x1f) - ((int)uVar6 >> 0x1f)) + (uint)(uVar6 <= uVar3) & 0xff;
+  // 原库 0x862f48: uMax = ClientManager::getCurGame()->[+0x88];
+  // uCur = ((*g_pCurGame)->vt[0x7c/4])();  this+0x20 是入会序号; 结果是无符号 <= 比较的 0/1 钳位.
+  uint32_t uSeq = __nf<uint32_t>(this, 0x20);
+  // 0x66da60 是 ldr r0,[r0,#0x78] 的取当前 game, 从全局 manager 槽读.
+  void *mgr = *reinterpret_cast<void **>(reinterpret_cast<void **>(g_pMemberMgr));
+  void *game = *reinterpret_cast<void **>(reinterpret_cast<uint8_t *>(mgr) + 0x78u);
+  uint32_t uMax = *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(game) + 0x88u);
+  typedef uint32_t (*GetCountFn)(void *);
+  GetCountFn fn = reinterpret_cast<GetCountFn>(
+      *reinterpret_cast<uintptr_t *>(reinterpret_cast<uint8_t *>(mgr) + 0x7cu));
+  uint32_t uCur = fn(mgr);
+  uint32_t adj = uSeq - (uint32_t)(uCur == 0u);
+  return (uint32_t)((int32_t)uMax >> 31) - (uint32_t)((int32_t)adj >> 31) + (uint32_t)(adj <= uMax);
 }
 
 // ---- kickoffClient @ 00863004

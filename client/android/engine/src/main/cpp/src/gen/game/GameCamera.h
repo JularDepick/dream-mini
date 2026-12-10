@@ -22,7 +22,7 @@ public:
   void disableZoom();  // 0x0072b77c
   void endCaptureAnim();  // 0x0072d104
   undefined1 getBobbing();  // 0x0072b6b0
-  void getEyePos();  // 0x0072b888
+  undefined4 * getEyePos();  // 0x0072b888
   Ogre::Vector3 getPosition();  // 0x0072b8bc, sret 12B
   undefined4 * getRotation();  // 0x0072b868
   void loadCaptureAnim();  // 0x0072d114

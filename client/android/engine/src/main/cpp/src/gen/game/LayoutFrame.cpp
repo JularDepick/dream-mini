@@ -1495,7 +1495,11 @@ undefined4 LayoutFrame::GetRight()
 // ---- GetSize @ 00f22ddc
 undefined4 LayoutFrame::GetSize()
 {
-  return (undefined4)0;
+  // 原库 0xf22ddc: 以 this 为输出缓冲, 从 this+0x58 拷贝 LayoutDim, 返回 this.
+  // placement copy ctor: 输出缓冲就是 this (原库 r0 未变), 源是 this+0x58.
+  ::new (static_cast<void *>(this)) LayoutDim(*reinterpret_cast<LayoutDim const *>(
+      reinterpret_cast<uint8_t const *>(this) + 0x58u));
+  return (undefined4)reinterpret_cast<uintptr_t>(this);
 }
 
 // ---- GetTextExtentHeight @ 00f22bb8

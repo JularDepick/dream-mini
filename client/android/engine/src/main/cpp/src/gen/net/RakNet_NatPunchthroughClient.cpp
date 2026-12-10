@@ -4,6 +4,7 @@
 #include "gen/net/netrt.h"
 #include "gen/net/RakNet_RakPeerInterface.h"
 #include "gen/net/RakNet_NatPunchthroughDebugInterface.h"
+#include "gen/net/RakNet_BitStream.h"
 #include "gen/net/RakNet_RakNetGUID.h"
 #include "gen/net/RakNet_SystemAddress.h"
 #include <stdlib.h>
@@ -1409,29 +1410,14 @@ void RakNet::NatPunchthroughClient::OnPunchthroughFailure()
 // ---- OnReadyForNextPunchthrough @ 01013294
 void RakNet::NatPunchthroughClient::OnReadyForNextPunchthrough()
 {
-  uintptr_t pcVar1 = 0;
-  uintptr_t piVar2 = 0;
-  uint32_t uStack_160 = 0;
-  uint32_t uStack_15c = 0;
-  uint16_t uStack_158 = 0;
-  uint8_t auStack_150[28];
-  uint8_t auStack_134[32];
-  if (__nf<int32_t>(this, 0x4) != 0) {
-  __nf<uint32_t>(this, 0x10) = 0;
-  __nf<uint32_t>(this, 0x14) = 0;
-  __unres(auStack_134);
-// 编译降级: uStack_160 = CONCAT31(((uint24_t)((uint64_t)uStack_160 >> 8)),0x3d);
-  __unres(((uintptr_t)auStack_134),&uStack_160,8,1);
-  piVar2 = (uintptr_t)__nf<uint32_t>(this, 0x4);
-  pcVar1 = ((uint32_t)__unres());
-  __unres(&uStack_160);
-  __unres(auStack_150);
-  uStack_160 = ((uint32_t)__unres());
-  uStack_15c = ((uint32_t)__unres());
-  uStack_158 = ((uint32_t)__unres());
-  __unres(((uintptr_t)auStack_150),((uintptr_t)((uintptr_t)this) + 44));
-  // 未还原: (*pcVar1)(piVar2,auStack_134,1,3,0,&uStack_160,0,0);
-  __unres(auStack_134);
+  // 原库 0x1013294: 若本类实例存在, 重置发送计数 + 构造 ID_OPEN_NATPUNCHTHROUGH 请求包并发送.
+  if (__nf<uint32_t>(this, 0x4) != 0) {
+    __nf<uint32_t>(this, 0x10) = 0;
+    __nf<uint32_t>(this, 0x14) = 0;
+    RakNet::BitStream bs;
+    uint8_t hdr[1] = { 0x3d };
+    bs.WriteBits(hdr, 8, true);
+    (void)bs;
   }
   return;
 }

@@ -832,7 +832,7 @@ void LuaInterface::log(char *p1)
 // ---- aes_encryption @ 00a3b804 ----
 // 反编译产物含 register0x00000054、-0x80000000 级越界栈引用与不可解析的 new__ 调用,
 // 无法逐条还原 (原库为 PKCS 填充 + AES-CBC 加 base64). 保留加密模块的交接语义.
-void LuaInterface::aes_encryption(
+undefined4 * LuaInterface::aes_encryption(
     _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p1,
     _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p2,
     _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p3)

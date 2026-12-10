@@ -994,7 +994,7 @@ undefined4 FontString::GetTextColor()
 }
 
 // ---- GetTextExtentFitInWidth @ 00f0cc50
-void FontString::GetTextExtentFitInWidth(char const* p1, int n2, bool b3, int n4)
+undefined4 FontString::GetTextExtentFitInWidth(char const* p1, int n2, bool b3, int n4)
 {
   uintptr_t __b_p1 = (uintptr_t)p1;
   int iVar1;
@@ -1018,7 +1018,7 @@ void FontString::GetTextExtentFitInWidth(char const* p1, int n2, bool b3, int n4
   puVar8 = &uStack_24;
   uVar3 = ui01_idiv(n2, n4);
   ((ui01_Fn)(*(void **)(iVar4 + 0x3c)))(piVar6,uVar5,__b_p1,uVar2,puVar7,puVar8,b3,uVar3);
-  return;
+  return (undefined4)0;
 }
 
 // ---- GetTextExtentHeight @ 00f0cc04

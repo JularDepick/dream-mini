@@ -933,7 +933,7 @@ int FrameManager::CreateObject(char const*, char const*, char const*)
 }
 
 // ---- DeleteFrameByName @ 00f1a094
-void FrameManager::DeleteFrameByName(char const* p1)
+undefined4 FrameManager::DeleteFrameByName(char const* p1)
 {
   uint32_t v2 = 0;
   uint32_t v3 = 0;
@@ -947,7 +947,7 @@ void FrameManager::DeleteFrameByName(char const* p1)
     uVar2 = reinterpret_cast<LayoutFrame *>((uintptr_t)iVar1)->GetParentFrame();
     this->disRegisterFromFrameMgr((Frame *)(uintptr_t)(iVar1), (Frame *)(uintptr_t)(uVar2));
   }
-  return;
+  return (undefined4)0;
 }
 
 // ---- DeleteTemplateByName @ 00f19f2c

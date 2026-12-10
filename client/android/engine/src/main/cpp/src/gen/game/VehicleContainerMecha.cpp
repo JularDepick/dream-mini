@@ -8,8 +8,22 @@ VehicleContainerMecha::VehicleContainerMecha()
 {
 }
 
-VehicleContainerMecha::VehicleContainerMecha(WCoord const&)
+VehicleContainerMecha::VehicleContainerMecha(WCoord const &coord) : VehicleContainer(coord)
 {
+  // 原库 0xd8c578: 先调 VehicleContainer 基类构造, 再写 vptr 与派生字段初值.
+  // 原库 0xd8c57c 先调基类 VehicleContainer(WCoord const&), 已由初始化列表承担.
+  *reinterpret_cast<uintptr_t *>(this) += 8u;
+  f0050_u32 = 0;
+  *reinterpret_cast<uint8_t *>(reinterpret_cast<uint8_t *>(this) + 0x54u) = 0;
+  *reinterpret_cast<uint8_t *>(reinterpret_cast<uint8_t *>(this) + 0x55u) = 0;
+  f0058_u32 = 0; f005c_u32 = 0;
+  *reinterpret_cast<uint8_t *>(reinterpret_cast<uint8_t *>(this) + 0x60u) = 0;
+  f0064_u32 = 0;
+  f0070_u32 = 0; f0074_u32 = 0; f0078_u32 = 0; f007c_u32 = 0;
+  f0068_u32 = 1; f006c_u32 = 1;
+  *reinterpret_cast<uint8_t *>(reinterpret_cast<uint8_t *>(this) + 0x88u) = 1;
+  f008c_u32 = 1; f0090_u32 = 0; f0094_u32 = (uint32_t)-1; f0098_u32 = (uint32_t)-1; f009c_u32 = (uint32_t)-1;
+  return;
 }
 
 // ---- ~VehicleContainerMecha @ 00d8c4a0 ----

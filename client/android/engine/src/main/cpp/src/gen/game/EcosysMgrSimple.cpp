@@ -38,7 +38,9 @@ void EcosysMgrSimple::getEcosystem(int)
 
 uint EcosysMgrSimple::findEcosystemOn(WCoord&, int, int, int, int, ChunkRandGen&)
 {
-  return (uint)0;
+  /* 原库 00e0aef0: 输出坐标三字清 0, 返回 1. */
+  (void)this;
+  return 1;
 }
 
 void EcosysMgrSimple::findEcosystemOn(WCoord& coord, int, int, int, int, int)

@@ -19,9 +19,12 @@ RakNet::NatPunchthroughDebugInterface_PacketLogger::~NatPunchthroughDebugInterfa
 // ---- OnClientMessage @ 01012490
 void RakNet::NatPunchthroughDebugInterface_PacketLogger::OnClientMessage(char const* p1)
 {
-  if (__nf<uint32_t>(this, 0x4) != 0)
-  {
-    // 4 字节槽里的目标在 arm64 上会截断, 按既定口径降级为占位调用.
-    __unres(p1);
+  /* 原库 01012490: 从 +0x4 取 logger, 非空则经 logger 虚槽 +0x58 输出本消息. */
+  uintptr_t logger = static_cast<uintptr_t>(__nf<uint32_t>(this, 0x4));
+  if (logger != 0) {
+    struct LoggerVTab { void (*log)(uintptr_t, char const*); };
+    LoggerVTab **vt = reinterpret_cast<LoggerVTab **>(logger);
+    (*vt)[0x58 / sizeof(void *)].log(logger, p1);
   }
+  return;
 }

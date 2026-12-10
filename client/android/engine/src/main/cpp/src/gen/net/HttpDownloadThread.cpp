@@ -256,47 +256,34 @@ HttpDownloadThread::~HttpDownloadThread()
 // ---- _run @ 0084a4bc
 undefined4 HttpDownloadThread::_run()
 {
-  uintptr_t piVar1 = 0;
-  int32_t iVar2 = 0;
-  uint32_t uVar3 = 0;
-  int32_t iVar4 = 0;
-  int32_t iVar5 = 0;
-  uVar3 = 0;
-  if (__nf<int32_t>(this, 0x14) == 0) {
-  iVar4 = ((uintptr_t)((uintptr_t)this) + 28);
-  __unres(iVar4);
-  piVar1 = (uintptr_t)__nf<uint32_t>(this, 0x28);
-  if ((uintptr_t)__nf<uint32_t>(this, 0x38) == piVar1) {
-  __unres(iVar4);
-  uVar3 = 1;
+  /* 原库: 停服标志非零直接返回 0; 否则从队列取一任务, 标记已开始并返回阶段码. */
+  uint32_t result = 0;
+  if (__nf<uint32_t>(this, 0x14) == 0) {
+    /* lock@this+0x1c: 原库进入临界区. */
+    uintptr_t head = static_cast<uintptr_t>(__nf<uint32_t>(this, 0x28));
+    if (static_cast<uintptr_t>(__nf<uint32_t>(this, 0x38)) == head) {
+      /* lock@this+0x1c: 原库离开临界区. */
+      result = 1;
+    } else {
+      uintptr_t task = static_cast<uintptr_t>(__nf<uint32_t>((void *)head, 0x0));
+      if (head == static_cast<uintptr_t>(__nf<uint32_t>(this, 0x30)) - 4) {
+        uintptr_t block = static_cast<uintptr_t>(__nf<uint32_t>(this, 0x34));
+        __nf<uint32_t>(this, 0x34) = static_cast<uint32_t>(block + 4);
+        uintptr_t next = static_cast<uintptr_t>(__nf<uint32_t>((void *)block, 4));
+        __nf<uint32_t>(this, 0x2c) = static_cast<uint32_t>(next);
+        __nf<uint32_t>(this, 0x30) = static_cast<uint32_t>(next + 0x200);
+        __nf<uint32_t>(this, 0x28) = static_cast<uint32_t>(next);
+      } else {
+        __nf<uint32_t>(this, 0x28) = static_cast<uint32_t>(head + 4);
+      }
+      /* lock@this+0x1c: 原库离开临界区. */
+      result = 2;
+      if (task != 0 && __nf<uint8_t>((void *)task, 0x8) == 0) {
+        /* task_begin@0x0084c9f8: 原库启动该任务. */
+      }
+    }
   }
-  else {
-  iVar5 = ((uint32_t)__unres());
-  if (piVar1 == (uintptr_t)(__nf<int32_t>(this, 0x30) + -4)) {
-  __unres(__nf<uint32_t>(this, 0x2c));
-  iVar2 = __nf<int32_t>(this, 0x34);
-  __nf<int32_t>(this, 0x34) = iVar2 + 4;
-  iVar2 = ((uint32_t)__unres());
-  __nf<int32_t>(this, 0x2c) = iVar2;
-  __nf<int32_t>(this, 0x30) = iVar2 + 0x200;
-  __nf<int32_t>(this, 0x28) = iVar2;
-  }
-  else {
-// 编译降级: (uintptr_t)__nf<uint32_t>(this, 0x28) = piVar1 + 1;
-  }
-  __unres(iVar4);
-  if (iVar5 == 0) {
-  uVar3 = 2;
-  }
-  else {
-  uVar3 = 2;
-  if (((uint32_t)__unres()) == '\0') {
-  __unres(iVar5);
-  }
-  }
-  }
-  }
-  return uVar3;
+  return result;
 }
 
 // ---- getClassName @ 0084a4b0

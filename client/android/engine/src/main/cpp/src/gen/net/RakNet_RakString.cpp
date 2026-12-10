@@ -517,7 +517,13 @@ int RakNet::RakString::ToString(unsigned long long n1) {
 void RakNet::RakString::LockMutex() { rak_enter(); return; }
 // ---- UnlockMutex @ 0x01023028
 void RakNet::RakString::UnlockMutex() { rak_leave(); return; }
-void RakNet::RakString::FreeMemory() { return; }
+void RakNet::RakString::FreeMemory() {
+  /* 原库: 加全局锁, 释放共享串, 解锁. */
+  LockMutex();
+  FreeMemoryNoMutex();
+  UnlockMutex();
+  return;
+}
 void RakNet::RakString::FreeMemoryNoMutex() { return; }
 
 // ---- SQL 转义

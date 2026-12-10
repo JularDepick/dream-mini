@@ -25,7 +25,7 @@ public:
   int CreateLuaTable(Frame*);  // 0x00f16f10
   bool CreateObjLuaTable(UIObject*, char const*);  // 0x00f1701c
   int CreateObject(char const*, char const*, char const*);  // 0x00f19cc4
-  void DeleteFrameByName(char const*);  // 0x00f1a094
+  undefined4 DeleteFrameByName(char const*);  // 0x00f1a094
   undefined4 DeleteTemplateByName(char const*);  // 0x00f19f2c
   void EnableAccelerator(bool);  // 0x00f17808
   undefined4 FindLayoutFrame(Ogre::FixedString const&);  // 0x00f189f0

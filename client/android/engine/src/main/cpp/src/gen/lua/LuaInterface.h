@@ -16,7 +16,7 @@ public:
   virtual ~LuaInterface();  // vt[0..1]
   // ---- non-virtual member functions ----
   void aes_decryption(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00a3b99c
-  void aes_encryption(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00a3b804
+  undefined4 * aes_encryption(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00a3b804
   uint band(int, int);  // 0x00a3b23c
   uint bnot(int);  // 0x00a3b238
   uint bor(int, int);  // 0x00a3b244

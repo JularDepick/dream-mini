@@ -19,9 +19,10 @@ RakNet::RakNetSocket2::RakNetSocket2()
 }
 
 // ---- ~RakNetSocket2 @ 01015ef8
-// 原库体为 bx lr; 编译器生成的虚表回写与基类析构由语言语义承担.
+// 原库体为 bx lr, 不写虚表也不释放资源; C++ 语言语义补足 vptr 回写.
 RakNet::RakNetSocket2::~RakNetSocket2()
 {
+  return;
 }
 
 // ---- DomainNameToIP @ 01015f4c

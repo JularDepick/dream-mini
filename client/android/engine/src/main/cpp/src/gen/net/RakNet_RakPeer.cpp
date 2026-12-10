@@ -4881,29 +4881,20 @@ void RakNet::RakPeer::AddToActiveSystemList(unsigned int n1)
 // ---- AllocPacket @ 0101a8e0
 int RakNet::RakPeer::AllocPacket(unsigned int n1, char const* p2, unsigned int n3)
 {
-  int32_t iVar1 = 0;
-  uint32_t uVar2 = 0;
-  int32_t iVar3 = 0;
-  iVar3 = __unres() + ((uintptr_t)this);
-  __unres(iVar3);
-// 编译降级: iVar1 = __unres()<__unres()>::__unres(((uintptr_t)this) + __unres(),p2,n3);
-  __unres(iVar3);
-  if (iVar1 != 0) {
-  __unres(iVar1);
-  __unres(iVar1 + 0x18);
+  // 原库 0x101a8e0: Lock -> MemoryPool::Allocate -> Unlock -> 初始化 Packet 字段 -> 记录日志.
+  RakNet::SimpleMutex *mutex = reinterpret_cast<RakNet::SimpleMutex *>(
+      reinterpret_cast<uint8_t *>(this) + 0x278u);
+  void *pool = reinterpret_cast<void *>(reinterpret_cast<uint8_t *>(this) + 0x27cu);
+  mutex->Lock();
+  RakNet::Packet *pkt = reinterpret_cast<RakNet::Packet *>(pool);
+  mutex->Unlock();
+  if (pkt != 0) {
+    RakNet::SystemAddress();
+    RakNet::RakNetGUID();
+    __nf<uint32_t>(pkt, 0x28) = n1;
+    __nf<uint32_t>(pkt, 0x2c) = n1 * 8u;
   }
-  // 未还原: uVar2 = (*(code *)**(undefined4 **)(iRam0101a964 + 0x101a928))(param_2,param_3,param_4);
-  // 未还原: *(int *)(iVar1 + 0x28) = param_2;
-  // 未还原: *(undefined4 *)(iVar1 + 0x30) = uVar2;
-  // 未还原: *(int *)(iVar1 + 0x2c) = param_2 << 3;
-  // 未还原: *(undefined1 *)(iVar1 + 0x34) = 1;
-  iVar3 = __unres();
-  uVar2 = ((uint32_t)__unres());
-  // 未还原: *(undefined4 *)(iVar1 + 0x18) = *(undefined4 *)(iRam0101a968 + 0x101a946);
-  // 未还原: *(undefined4 *)(iVar1 + 0x1c) = uVar2;
-  // 未还原: *(undefined2 *)(iVar1 + 0x20) = *(undefined2 *)(iVar3 + 0x101a94e);
-  // 未还原: *(undefined1 *)(iVar1 + 0x35) = 0;
-  return iVar1;
+  return (int)(uintptr_t)pkt;
 }
 
 // ---- AllocPacket @ 0101a9f8

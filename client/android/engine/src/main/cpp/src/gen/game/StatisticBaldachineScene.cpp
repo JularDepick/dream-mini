@@ -2,6 +2,7 @@
 // class: StatisticBaldachineScene
 #include "gen/game/StatisticBaldachineScene.h"
 #include "gen/th_abi.h"
+#include "gen/game/World.h"
 
 StatisticBaldachineScene::StatisticBaldachineScene()
 {
@@ -17,9 +18,11 @@ void StatisticBaldachineScene::clear()
   return;
 }
 
-bool StatisticBaldachineScene::isPlayerInNowWhenBeforeOut(WCoord const&, World*)
+bool StatisticBaldachineScene::isPlayerInNowWhenBeforeOut(WCoord const& a1, World*)
 {
-  return (bool)0;
+  uint32_t result = (uint32_t)this->findIndexByPosInAABBs(a1, 3);
+  *thAt<0x48, uint32_t>(this) = result;
+  return (result == 0);
 }
 
 void StatisticBaldachineScene::statisticEnter() const

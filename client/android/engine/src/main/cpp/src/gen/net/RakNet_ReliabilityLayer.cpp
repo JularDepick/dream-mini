@@ -414,6 +414,7 @@ void RakNet::ReliabilityLayer::AddToUnreliableLinkedList(RakNet::InternalPacket*
 // 无池直挂: 数据指针写 p1+0x44, 归属标记 p1+0x48 清 0 (0102597a str r2,[r1,#0x44] / 0102597c str r3=0,[r1,#0x48]).
 void RakNet::ReliabilityLayer::AllocInternalPacketData(RakNet::InternalPacket* p1, unsigned char* p2)
 {
+  /* 原库 01025978: str r2,[r1,#0x44]; movs r3,#0; str r3,[r1,#0x48]. */
   __nf<uint32_t>(p1, 0x44) = (uint32_t)(uintptr_t)p2;
   __nf<uint32_t>(p1, 0x48) = 0;
   return;

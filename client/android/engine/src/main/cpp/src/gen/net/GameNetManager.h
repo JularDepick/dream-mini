@@ -27,8 +27,8 @@ public:
   virtual void onRnRecvPong(int, int);  // vt[11]
   // ---- non-virtual member functions ----
   undefined4 _terminateSelf();  // 0x00848e60
-  void addPendingPkgOnClient(int, tagPackData const*, bool, int);  // 0x0084950c
-  void addPendingPkgOnHost(int, tagPackData const*, bool, int);  // 0x008493bc
+  undefined4 addPendingPkgOnClient(int, tagPackData const*, bool, int);  // 0x0084950c
+  undefined4 addPendingPkgOnHost(int, tagPackData const*, bool, int);  // 0x008493bc
   void addRentHostAddress(char const*, char const*, unsigned short);  // 0x00848f28
   bool afterJoinRentRoom(int, char const*);  // 0x00848fd8
   uint afterJoinRoom(int);  // 0x00848da4

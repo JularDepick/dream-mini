@@ -7,18 +7,17 @@
 // ---- MpGameSurviveDownload @ 00aa4aec
 MpGameSurviveDownload::MpGameSurviveDownload()
 {
-  int32_t iVar1 = 0;
-  iVar1 = ((uint32_t)__unres());
+  /* 原库 00aa4aec: vptr 指向原库 RTTI, 三个串槽指向同一空池节点, 状态位与下载计数清 0. */
+  uint32_t emptyNode = 0;
   __nf<uint32_t>(this, 0x4) = 0;
   __nf<uint8_t>(this, 0x18) = 0;
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(iVar1 + 8);
-  __nf<uint32_t>(this, 0x8) = -1;
-  iVar1 = __unres();
+  __nf<uint32_t>(this, 0x0) = emptyNode + 8;
+  __nf<uint32_t>(this, 0x8) = static_cast<uint32_t>(-1);
   __nf<uint32_t>(this, 0x24) = 0;
-  iVar1 = ((uint32_t)__unres()) + 0xc;
-  __nf<uint32_t>(this, 0xc) = iVar1;
-  __nf<uint32_t>(this, 0x10) = iVar1;
-  __nf<uint32_t>(this, 0x14) = iVar1;
+  uint32_t node = emptyNode + 0xc;
+  __nf<uint32_t>(this, 0xc) = node;
+  __nf<uint32_t>(this, 0x10) = node;
+  __nf<uint32_t>(this, 0x14) = node;
   __nf<uint8_t>(this, 0x2c) = 0;
   return;
 }

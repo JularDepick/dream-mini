@@ -52,21 +52,23 @@ int * BTreeIns::GetNodeByKey(_cg_tmpl_std_basic_string_char_std_char_traits_char
 }
 
 // ---- GetTargetMob @ 0x00fb6da8 ----
-void BTreeIns::GetTargetMob()
+undefined4 BTreeIns::GetTargetMob()
 {
   if (rbGetPtrSlot(f0038_ptr) == 0) {
-    return;
+    return (undefined4)0;
   }
   /* 原生体为 __dynamic_cast 到未定名 type_info, 无可用具名类型, 整函数跳过. */
+  return (undefined4)0;
 }
 
 // ---- GetTargetPlayer @ 0x00fb6dd0 ----
-void BTreeIns::GetTargetPlayer()
+undefined4 BTreeIns::GetTargetPlayer()
 {
   if (rbGetPtrSlot(f0038_ptr) == 0) {
-    return;
+    return (undefined4)0;
   }
   /* 原生体为 __dynamic_cast 到未定名 type_info, 无可用具名类型, 整函数跳过. */
+  return (undefined4)0;
 }
 
 undefined1 BTreeIns::Init(char const*)

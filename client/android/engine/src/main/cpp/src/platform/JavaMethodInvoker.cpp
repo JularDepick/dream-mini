@@ -452,9 +452,10 @@ JavaMethodInvokerBuilder* JavaMethodInvokerFactory::newStaticMethodInvoker()
     return new JavaMethodInvokerBuilder();
 }
 
-// orig: 0x00E27098  原实现为空.
+// 原库体为 bx lr, 无副作用; 未调用任何析构或全局清理.
 void JavaMethodInvokerFactory::release()
 {
+  return;
 }
 
 // orig: 0x00E2709C

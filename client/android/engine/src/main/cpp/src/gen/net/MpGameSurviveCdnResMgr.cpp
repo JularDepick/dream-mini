@@ -6,17 +6,15 @@
 // ---- MpGameSurviveCdnResMgr @ 00a95b8c
 MpGameSurviveCdnResMgr::MpGameSurviveCdnResMgr()
 {
-  uintptr_t x1 = 0;
-  uintptr_t x2 = 0;
-  uintptr_t x3 = 0;
-  uintptr_t x4 = 0;
-// 编译降级: *((uint32_t)__unres()) = ((uintptr_t)this);
-  __nf<int32_t>(this, 0x40) = ((uintptr_t)((uintptr_t)this) + 56);
-  __nf<int32_t>(this, 0x44) = ((uintptr_t)((uintptr_t)this) + 56);
-  __nf<int32_t>(this, 0xc) = ((uintptr_t)((uintptr_t)this) + 4);
-  __nf<int32_t>(this, 0x10) = ((uintptr_t)((uintptr_t)this) + 4);
-  __nf<uint32_t>(this, 0x50) = x2;
-  __nf<uint32_t>(this, 0x54) = x3;
+  /* 原库 00a95b8c: 单例自注册, 四个链表自指, 状态字段清 0. */
+  /* 原库先做单例自注册; 宿主单例另由 getInstance 维护, 不在此写原库全局槽. */
+  uintptr_t base = reinterpret_cast<uintptr_t>(this);
+  __nf<int32_t>(this, 0x40) = static_cast<int32_t>(base + 0x38);
+  __nf<int32_t>(this, 0x44) = static_cast<int32_t>(base + 0x38);
+  __nf<int32_t>(this, 0xc) = static_cast<int32_t>(base + 4);
+  __nf<int32_t>(this, 0x10) = static_cast<int32_t>(base + 4);
+  __nf<uint32_t>(this, 0x50) = 0;
+  __nf<uint32_t>(this, 0x54) = 0;
   __nf<uint32_t>(this, 0x4) = 0;
   __nf<uint32_t>(this, 0x8) = 0;
   __nf<uint32_t>(this, 0x14) = 0;
@@ -25,10 +23,10 @@ MpGameSurviveCdnResMgr::MpGameSurviveCdnResMgr()
   __nf<uint32_t>(this, 0x38) = 0;
   __nf<uint32_t>(this, 0x3c) = 0;
   __nf<uint32_t>(this, 0x48) = 0;
-  __nf<uint32_t>(this, 0x58) = x4;
-  __nf<int32_t>(this, 0x24) = ((uintptr_t)((uintptr_t)this) + 28);
+  __nf<uint32_t>(this, 0x58) = 0;
+  __nf<int32_t>(this, 0x24) = static_cast<int32_t>(base + 0x1c);
   __nf<uint32_t>(this, 0x20) = 0;
-  __nf<int32_t>(this, 0x28) = ((uintptr_t)((uintptr_t)this) + 28);
+  __nf<int32_t>(this, 0x28) = static_cast<int32_t>(base + 0x1c);
   __nf<uint32_t>(this, 0x2c) = 0;
   return;
 }

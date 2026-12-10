@@ -17,7 +17,17 @@ WorldContainer::WorldContainer()
   fld_0x14_u32() = 0;
 }
 
-WorldContainer::~WorldContainer() {}
+WorldContainer::~WorldContainer()
+{
+  // 原库 0x71e780: vptr 回写 vt+8; 清零 +0x20/+0x24; +0xc 非空则 operator delete.
+  *reinterpret_cast<uintptr_t *>(this) = *reinterpret_cast<uintptr_t *>(this) + 8u;
+  *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(this) + 0x20u) = 0;
+  *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(this) + 0x24u) = 0;
+  void *child = reinterpret_cast<void *>(static_cast<uintptr_t>(this->fld_0xc_u32()));
+  if (child != 0) {
+    ::operator delete(child);
+  }
+}
 
 undefined4 WorldContainer::index2Grid(int) { return 0; }
 void WorldContainer::afterChangeGrid(int) {}
@@ -115,7 +125,43 @@ int WorldContainer::getContainerName() const { return iRam006fba08 + 0x6fba06; }
 // ---- non-virtual ----
 void WorldContainer::dropOneItem(uintptr_t) {}
 int WorldContainer::getBlockMtl() { return 0; }
-void WorldContainer::loadContainerCommon(FBSave::ContainerCommon const *) {}
+void WorldContainer::loadContainerCommon(FBSave::ContainerCommon const *p1)
+{
+  // 原库 0x71edf0: flatbuffer vtable 读三个槽 -> 写 +0x38/+0x3c/+0x28/+0x2c/+0x30/+0x34.
+  uint8_t const *base = reinterpret_cast<uint8_t const *>(p1);
+  int32_t vt = *reinterpret_cast<int32_t const *>(base);
+  uint8_t const *vtbl = base - vt;
+  uint32_t f38 = 0;
+  uint32_t f3c = 0;
+  if (4 < *reinterpret_cast<uint16_t const *>(vtbl)) {
+    uint16_t off = *reinterpret_cast<uint16_t const *>(vtbl + 4);
+    if (off != 0) {
+      uint8_t const *sub = base + off;
+      f38 = *reinterpret_cast<uint32_t const *>(sub);
+      f3c = *reinterpret_cast<uint32_t const *>(sub + 4);
+    }
+  }
+  *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(this) + 0x38u) = f38;
+  *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(this) + 0x3cu) = f3c;
+  uint32_t f28 = 0, f2c = 0, f30 = 0, f34 = 0;
+  if (6 < *reinterpret_cast<uint16_t const *>(vtbl)) {
+    uint16_t off = *reinterpret_cast<uint16_t const *>(vtbl + 6);
+    if (off != 0) {
+      uint8_t const *sub = base + off;
+      f28 = *reinterpret_cast<uint32_t const *>(sub);
+      f2c = *reinterpret_cast<uint32_t const *>(sub + 4);
+      f30 = *reinterpret_cast<uint32_t const *>(sub + 8);
+    }
+  }
+  *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(this) + 0x28u) = f28;
+  *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(this) + 0x2cu) = f2c;
+  *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(this) + 0x30u) = f30;
+  if (8 < *reinterpret_cast<uint16_t const *>(vtbl)) {
+    uint16_t off = *reinterpret_cast<uint16_t const *>(vtbl + 8);
+    if (off != 0) f34 = *reinterpret_cast<uint32_t const *>(base + off);
+  }
+  *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(this) + 0x34u) = f34;
+}
 void WorldContainer::notifyChange2Openers(int, bool, uintptr_t) {}
 void WorldContainer::saveContainerCommon(flatbuffers::FlatBufferBuilder &) {}
 

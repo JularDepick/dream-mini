@@ -507,19 +507,10 @@ void RakNet::BitStream::PrintBits()
 // ---- PrintHex @ 01011bf0
 void RakNet::BitStream::PrintHex(char* p1)
 {
-  uintptr_t x1 = 0;
-  uintptr_t x2 = 0;
-  uintptr_t x3 = 0;
-  uint32_t uVar1 = 0;
-  int32_t iVar2 = 0;
-  uVar1 = 0;
-  if (this->f0000_u32 + 7U >> 3 != 0) {
-  iVar2 = __unres() + 0x1011c08;
-  do {
-  __unres(x1,iVar2,((uint32_t)(uintptr_t)this->f000c_ptr[uVar1]),(uint32_t)(uintptr_t)this->f000c_ptr,x3);
-  uVar1 = uVar1 + 1;
-  x1 = x1 + 3;
-  } while (uVar1 < this->f0000_u32 + 7U >> 3);
+  /* 原库 01011bf0: 逐字节把栈缓冲数据按两位十六进制写进 p1. */
+  uint32_t nbytes = (this->f0000_u32 + 7U) >> 3;
+  for (uint32_t i = 0; i < nbytes; ++i) {
+    snprintf(p1 + i * 3, 4, "%02x ", (unsigned char)this->f000c_ptr[i]);
   }
   return;
 }

@@ -15,8 +15,20 @@ Ogre::ProgressBarIn3D::ProgressBarIn3D(char const*, char const*)
 }
 
 Ogre::ProgressBarIn3D::~ProgressBarIn3D()
-
 {
+  // 原库 0xee8588: 两次 vptr 回写 (vt+8), 取 +0x150 槽经虚调释放子对象,
+  // 再回写 vptr 并调用基类析构.
+  *reinterpret_cast<uintptr_t *>(this) += 8u;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<uint8_t *>(this) + 0x1c0u) += 8u;
+  void *sub = *reinterpret_cast<void **>(reinterpret_cast<uint8_t *>(this) + 0x150u);
+  if (sub != 0) {
+    void **vt = *reinterpret_cast<void ***>(sub);
+    typedef void (*VFn)(void *);
+    reinterpret_cast<VFn>(vt[0x6c / 4])(sub);
+  }
+  *reinterpret_cast<uintptr_t *>(this) += 8u;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<uint8_t *>(this) + 0x1c0u) += 8u;
+  Ogre::MovableObject::~MovableObject();
 }
 
 // ---- getRTTI @ 0x00e46bd0

@@ -466,33 +466,23 @@ int MiniCodeHttpFileUpDownMgr::downloadFileLocal(_cg_tmpl_std_basic_string_char_
 }
 
 // ---- getCostTime @ 0100f600
-undefined8 MiniCodeHttpFileUpDownMgr::getCostTime(int n1)
-{
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  uint64_t uVar3 = 0;
-  uint32_t auStack_1c[4];
-  iVar2 = ((uintptr_t)((uintptr_t)this) + 28);
-  auStack_1c[0] = n1;
-  if (iVar2 == 0) {
-  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_1c);
-  if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) {
-  return CONCAT44(__unres(),__unres());
+undefined8 MiniCodeHttpFileUpDownMgr::getCostTime(int n1) {
+  uint32_t key = (uint32_t)n1;
+  Ogre::LockSection *lock = (Ogre::LockSection *)((uintptr_t)this + 0x1c);
+  Ogre::lockIf(lock);
+  uint32_t node = gnustl_abi::rb_find_int((uint32_t)((uintptr_t)this + 0x20), (uint32_t)(uintptr_t)&key);
+  if (node == (uint32_t)((uintptr_t)this + 0x24)) {
+    Ogre::unlockIf(lock);
+    return 0;
   }
+  uint32_t task = *(uint32_t *)(uintptr_t)(node + 0x14);
+  if (task == 0) {
+    Ogre::unlockIf(lock);
+    return 0;
   }
-  else {
-  __unres(iVar2);
-  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_1c);
-  uVar3 = CONCAT44(__unres(),__unres());
-  if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) goto LAB_0100f634;
-  }
-  uVar3 = __unres(((uint32_t)__unres()));
-  if (iVar2 == 0) {
-  return uVar3;
-  }
-  LAB_0100f634:
-  __unres(iVar2);
-  return uVar3;
+  undefined8 result = (undefined8)(((MiniCodeHttpFileTask *)(uintptr_t)task)->getCostTime());
+  Ogre::unlockIf(lock);
+  return result;
 }
 
 // ---- getInstance @ 0100fa20
@@ -508,129 +498,83 @@ int MiniCodeHttpFileUpDownMgr::getInstance()
 }
 
 // ---- getNetSpeed @ 0100f678
-undefined8 MiniCodeHttpFileUpDownMgr::getNetSpeed(int n1)
-{
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  uint64_t uVar3 = 0;
-  uint32_t auStack_1c[4];
-  iVar2 = ((uintptr_t)((uintptr_t)this) + 28);
-  auStack_1c[0] = n1;
-  if (iVar2 == 0) {
-  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_1c);
-  if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) {
-  return CONCAT44(__unres(),__unres());
+undefined8 MiniCodeHttpFileUpDownMgr::getNetSpeed(int n1) {
+  uint32_t key = (uint32_t)n1;
+  Ogre::LockSection *lock = (Ogre::LockSection *)((uintptr_t)this + 0x1c);
+  Ogre::lockIf(lock);
+  uint32_t node = gnustl_abi::rb_find_int((uint32_t)((uintptr_t)this + 0x20), (uint32_t)(uintptr_t)&key);
+  if (node == (uint32_t)((uintptr_t)this + 0x24)) {
+    Ogre::unlockIf(lock);
+    return 0;
   }
+  uint32_t task = *(uint32_t *)(uintptr_t)(node + 0x14);
+  if (task == 0) {
+    Ogre::unlockIf(lock);
+    return 0;
   }
-  else {
-  __unres(iVar2);
-  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_1c);
-  uVar3 = CONCAT44(__unres(),__unres());
-  if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) goto LAB_0100f6ac;
-  }
-  uVar3 = __unres(((uint32_t)__unres()));
-  if (iVar2 == 0) {
-  return uVar3;
-  }
-  LAB_0100f6ac:
-  __unres(iVar2);
-  return uVar3;
+  undefined8 result = (undefined8)(((MiniCodeHttpFileTask *)(uintptr_t)task)->getNetSpeed());
+  Ogre::unlockIf(lock);
+  return result;
 }
 
 // ---- getRemoteIp @ 0100f6f0
-undefined4 MiniCodeHttpFileUpDownMgr::getRemoteIp(int n1)
-{
-  int32_t iVar1 = 0;
-  uint32_t uVar2 = 0;
-  int32_t iVar3 = 0;
-  uint32_t auStack_14[4];
-  iVar3 = ((uintptr_t)((uintptr_t)this) + 28);
-  auStack_14[0] = n1;
-  if (iVar3 == 0) {
-  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_14);
-  if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) {
-  return 0;
+undefined4 MiniCodeHttpFileUpDownMgr::getRemoteIp(int n1) {
+  uint32_t key = (uint32_t)n1;
+  Ogre::LockSection *lock = (Ogre::LockSection *)((uintptr_t)this + 0x1c);
+  Ogre::lockIf(lock);
+  uint32_t node = gnustl_abi::rb_find_int((uint32_t)((uintptr_t)this + 0x20), (uint32_t)(uintptr_t)&key);
+  if (node == (uint32_t)((uintptr_t)this + 0x24)) {
+    Ogre::unlockIf(lock);
+    return 0;
   }
+  uint32_t task = *(uint32_t *)(uintptr_t)(node + 0x14);
+  if (task == 0) {
+    Ogre::unlockIf(lock);
+    return 0;
   }
-  else {
-  __unres(iVar3);
-  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_14);
-  if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) {
-  uVar2 = 0;
-  goto LAB_0100f722;
-  }
-  }
-  uVar2 = __unres(((uint32_t)__unres()));
-  if (iVar3 == 0) {
-  return uVar2;
-  }
-  LAB_0100f722:
-  __unres(iVar3);
-  return uVar2;
+  undefined4 result = (undefined4)(((MiniCodeHttpFileTask *)(uintptr_t)task)->getRemoteIp());
+  Ogre::unlockIf(lock);
+  return result;
 }
 
 // ---- getTaskProgress @ 0100f458
-undefined4 MiniCodeHttpFileUpDownMgr::getTaskProgress(int n1)
-{
-  int32_t iVar1 = 0;
-  uint32_t uVar2 = 0;
-  int32_t iVar3 = 0;
-  uint32_t auStack_14[4];
-  iVar3 = ((uintptr_t)((uintptr_t)this) + 28);
-  auStack_14[0] = n1;
-  if (iVar3 == 0) {
-  iVar3 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_14);
-  if (iVar3 == ((uintptr_t)((uintptr_t)this) + 36)) {
-  uVar2 = 0xfffffffe;
+undefined4 MiniCodeHttpFileUpDownMgr::getTaskProgress(int n1) {
+  uint32_t key = (uint32_t)n1;
+  Ogre::LockSection *lock = (Ogre::LockSection *)((uintptr_t)this + 0x1c);
+  Ogre::lockIf(lock);
+  uint32_t node = gnustl_abi::rb_find_int((uint32_t)((uintptr_t)this + 0x20), (uint32_t)(uintptr_t)&key);
+  if (node == (uint32_t)((uintptr_t)this + 0x24)) {
+    Ogre::unlockIf(lock);
+    return (undefined4)-2;
   }
-  else {
-  uVar2 = ((uint32_t)__unres());
+  uint32_t task = *(uint32_t *)(uintptr_t)(node + 0x14);
+  if (task == 0) {
+    Ogre::unlockIf(lock);
+    return (undefined4)-2;
   }
-  }
-  else {
-  __unres(iVar3);
-  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_14);
-  if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) {
-  uVar2 = 0xfffffffe;
-  }
-  else {
-  uVar2 = ((uint32_t)__unres());
-  }
-  __unres(iVar3);
-  }
-  return uVar2;
+  undefined4 result = (undefined4)(__nf<undefined4>((void *)(uintptr_t)task, 0x20));
+  Ogre::unlockIf(lock);
+  return result;
 }
 
 // ---- getTaskRespCode @ 0100f52c
-undefined4 MiniCodeHttpFileUpDownMgr::getTaskRespCode(int n1)
-{
-  int32_t iVar1 = 0;
-  uint32_t uVar2 = 0;
-  int32_t iVar3 = 0;
-  uint32_t auStack_14[4];
-  iVar3 = ((uintptr_t)((uintptr_t)this) + 28);
-  auStack_14[0] = n1;
-  if (iVar3 == 0) {
-  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_14);
-  if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) {
-  return 0xfffffffe;
+undefined4 MiniCodeHttpFileUpDownMgr::getTaskRespCode(int n1) {
+  uint32_t key = (uint32_t)n1;
+  Ogre::LockSection *lock = (Ogre::LockSection *)((uintptr_t)this + 0x1c);
+  Ogre::lockIf(lock);
+  uint32_t node = gnustl_abi::rb_find_int((uint32_t)((uintptr_t)this + 0x20), (uint32_t)(uintptr_t)&key);
+  if (node == (uint32_t)((uintptr_t)this + 0x24)) {
+    Ogre::unlockIf(lock);
+    return (undefined4)-2;
   }
+  uint32_t task = *(uint32_t *)(uintptr_t)(node + 0x14);
+  if (task == 0) {
+    Ogre::unlockIf(lock);
+    return (undefined4)-2;
   }
-  else {
-  __unres(iVar3);
-  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_14);
-  if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) {
-  uVar2 = 0xfffffffe;
-  goto LAB_0100f55e;
-  }
-  }
-  uVar2 = __unres(((uint32_t)__unres()));
-  if (iVar3 == 0) {
-  return uVar2;
-  }
-  LAB_0100f55e:
-  __unres(iVar3);
-  return uVar2;
+  undefined4 result = (undefined4)(((MiniCodeHttpFileTask *)(uintptr_t)task)->getHttpCode());
+  Ogre::unlockIf(lock);
+  return result;
 }
 
 // ---- getTaskRespData @ 0100f4b0
@@ -732,28 +676,23 @@ void MiniCodeHttpFileUpDownMgr::start_next()
 }
 
 // ---- stopTask @ 0100f754
-undefined4 MiniCodeHttpFileUpDownMgr::stopTask(int n1)
-{
-  int32_t iVar1 = 0;
-  uint32_t uVar2 = 0;
-  uint32_t auStack_14[4];
-  if (__nf<int32_t>(this, 0x14) == 0) {
-  auStack_14[0] = n1;
-  __unres(((uintptr_t)((uintptr_t)this) + 28));
-  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_14);
-  if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) {
-  uVar2 = 0xfffffffe;
+undefined4 MiniCodeHttpFileUpDownMgr::stopTask(int n1) {
+  uint32_t key = (uint32_t)n1;
+  Ogre::LockSection *lock = (Ogre::LockSection *)((uintptr_t)this + 0x1c);
+  Ogre::lockIf(lock);
+  uint32_t node = gnustl_abi::rb_find_int((uint32_t)((uintptr_t)this + 0x20), (uint32_t)(uintptr_t)&key);
+  if (node == (uint32_t)((uintptr_t)this + 0x24)) {
+    Ogre::unlockIf(lock);
+    return (undefined4)0xfffffffe;
   }
-  else {
-  __unres(((uint32_t)__unres()));
-  uVar2 = 0;
+  uint32_t task = *(uint32_t *)(uintptr_t)(node + 0x14);
+  if (task == 0) {
+    Ogre::unlockIf(lock);
+    return (undefined4)0xfffffffe;
   }
-  __unres(((uintptr_t)((uintptr_t)this) + 28));
-  }
-  else {
-  uVar2 = 0;
-  }
-  return uVar2;
+  undefined4 result = (undefined4)(((MiniCodeHttpFileTask *)(uintptr_t)task)->request_stop(), (undefined4)0);
+  Ogre::unlockIf(lock);
+  return result;
 }
 
 // ---- uploadFile @ 0100ffd0

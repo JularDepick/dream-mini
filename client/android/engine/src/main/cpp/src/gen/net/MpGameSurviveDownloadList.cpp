@@ -17,22 +17,22 @@ MpGameSurviveDownloadList::MpGameSurviveDownloadList()
 // ---- ~MpGameSurviveDownloadList @ 00aa49f0
 MpGameSurviveDownloadList::~MpGameSurviveDownloadList()
 {
-  uintptr_t puVar1 = 0;
-  uintptr_t puVar2 = 0;
-  uintptr_t puVar3 = 0;
-  puVar3 = (uintptr_t)__nf<uint32_t>(this, 0x8);
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(((uint32_t)__unres()) + 8);
-  puVar1 = (uintptr_t)__nf<uint32_t>(this, 0x4);
-  if ((uintptr_t)__nf<uint32_t>(this, 0x4) != puVar3) {
-  do {
-  puVar2 = puVar1 + 0xc;
-  // 未还原: (**(code **)*puVar1)(puVar1);
-  puVar1 = puVar2;
-  } while (puVar3 != puVar2);
-  puVar3 = (uintptr_t)__nf<uint32_t>(this, 0x4);
+  /* 原库 00aa49f0: 写回 vptr, 顺序对链表每个节点走虚析构, 最后 delete 尾哨兵. */
+  uintptr_t end = static_cast<uintptr_t>(__nf<uint32_t>(this, 0x8));
+  __nf<uint32_t>(this, 0x0) = 0;
+  uintptr_t node = static_cast<uintptr_t>(__nf<uint32_t>(this, 0x4));
+  if (node != end) {
+    do {
+      uintptr_t next = node + 0xc;
+      void **vt = *reinterpret_cast<void ***>(node);
+      reinterpret_cast<void (*)(uintptr_t)>(vt[0])(node);
+      node = next;
+    } while (end != node);
+    end = static_cast<uintptr_t>(__nf<uint32_t>(this, 0x4));
   }
-  if (puVar3 != 0) {
-  __unres(puVar3);
+  if (end != 0) {
+    /* 原库对尾哨兵执行 operator delete. */
+    ::operator delete(reinterpret_cast<void *>(end));
   }
   return;
 }

@@ -100,7 +100,7 @@ undefined1 GameCamera::getBobbing()
   return (*(unsigned char *)((char *)(const void *)this + 0x84));
 }
 
-void GameCamera::getEyePos()
+undefined4 * GameCamera::getEyePos()
 {
   // ---- getEyePos @ 0x0072b888 ----
   // 原库: 返回槽 param_1 写相机 +0x8/+0xc/+0x10 各除以 10; 宿主把结果落 eyePos 字段.

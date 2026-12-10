@@ -4,6 +4,8 @@
 #include "gen/game/Ogre.h"
 #include "gen/net/netrt.h"
 #include "gen/gnustl_abi.h"
+#include "ogre/utils/OgreLockSection.h"
+#include "gen/render/Ogre_Downloader.h"
 #include <ctime>
 
 // ---- HttpDownloadMgr @ 0084ea88
@@ -465,98 +467,63 @@ undefined8 HttpDownloadMgr::getCostTime(int n1)
 }
 
 // ---- getDownloadHttpProgress @ 0084e68c
-undefined4 HttpDownloadMgr::getDownloadHttpProgress(int n1)
-{
-  int32_t iVar1 = 0;
-  uint32_t uVar2 = 0;
-  int32_t iVar3 = 0;
-  uint32_t auStack_14[4];
-  iVar3 = ((uintptr_t)((uintptr_t)this) + 304);
-  auStack_14[0] = n1;
-  if (iVar3 == 0) {
-  iVar3 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)raw_at(this, 0x134), (uint32_t)(uintptr_t)auStack_14);
-  if (iVar3 == ((uintptr_t)((uintptr_t)this) + 312)) {
-  uVar2 = 0xfffffffe;
+undefined4 HttpDownloadMgr::getDownloadHttpProgress(int n1) {
+  uint32_t key = (uint32_t)n1;
+  Ogre::LockSection *lock = (Ogre::LockSection *)((uintptr_t)this + 0x130);
+  Ogre::lockIf(lock);
+  uint32_t node = gnustl_abi::rb_find_int((uint32_t)((uintptr_t)this + 0x134), (uint32_t)(uintptr_t)&key);
+  if (node == (uint32_t)((uintptr_t)this + 0x138)) {
+    Ogre::unlockIf(lock);
+    return (undefined4)-2;
   }
-  else {
-  uVar2 = ((uint32_t)__unres());
+  uint32_t task = *(uint32_t *)(uintptr_t)(node + 0x14);
+  if (task == 0) {
+    Ogre::unlockIf(lock);
+    return (undefined4)-2;
   }
-  }
-  else {
-  __unres(iVar3);
-  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)raw_at(this, 0x134), (uint32_t)(uintptr_t)auStack_14);
-  if (iVar1 == ((uintptr_t)((uintptr_t)this) + 312)) {
-  uVar2 = 0xfffffffe;
-  }
-  else {
-  uVar2 = ((uint32_t)__unres());
-  }
-  __unres(iVar3);
-  }
-  return uVar2;
+  undefined4 result = (undefined4)(__nf<undefined4>((void *)(uintptr_t)task, 0x180));
+  Ogre::unlockIf(lock);
+  return result;
 }
 
 // ---- getFileName @ 0084e7e8
-int HttpDownloadMgr::getFileName(int n1)
-{
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  uint32_t auStack_14[4];
-  iVar2 = ((uintptr_t)((uintptr_t)this) + 304);
-  auStack_14[0] = n1;
-  if (iVar2 == 0) {
-  iVar2 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)raw_at(this, 0x134), (uint32_t)(uintptr_t)auStack_14);
-  if (iVar2 == ((uintptr_t)((uintptr_t)this) + 312)) {
-  iVar1 = __unres() + 0x84e850;
+int HttpDownloadMgr::getFileName(int n1) {
+  uint32_t key = (uint32_t)n1;
+  Ogre::LockSection *lock = (Ogre::LockSection *)((uintptr_t)this + 0x130);
+  Ogre::lockIf(lock);
+  uint32_t node = gnustl_abi::rb_find_int((uint32_t)((uintptr_t)this + 0x134), (uint32_t)(uintptr_t)&key);
+  if (node == (uint32_t)((uintptr_t)this + 0x138)) {
+    Ogre::unlockIf(lock);
+    return 0;
   }
-  else {
-  iVar1 = ((uint32_t)__unres());
+  uint32_t task = *(uint32_t *)(uintptr_t)(node + 0x14);
+  if (task == 0) {
+    Ogre::unlockIf(lock);
+    return 0;
   }
-  }
-  else {
-  __unres(iVar2);
-  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)raw_at(this, 0x134), (uint32_t)(uintptr_t)auStack_14);
-  if (iVar1 == ((uintptr_t)((uintptr_t)this) + 312)) {
-  iVar1 = __unres() + 0x84e84a;
-  }
-  else {
-  iVar1 = ((uint32_t)__unres());
-  }
-  __unres(iVar2);
-  }
-  return iVar1;
+  int result = (int)(__nf<int>((void *)(uintptr_t)task, 0x168));
+  Ogre::unlockIf(lock);
+  return result;
 }
 
 // ---- getHttpContentSize @ 0084e77c
-undefined4 HttpDownloadMgr::getHttpContentSize(int n1)
-{
-  int32_t iVar1 = 0;
-  uint32_t uVar2 = 0;
-  int32_t iVar3 = 0;
-  uint32_t auStack_14[4];
-  iVar3 = ((uintptr_t)((uintptr_t)this) + 304);
-  auStack_14[0] = n1;
-  if (iVar3 == 0) {
-  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)raw_at(this, 0x134), (uint32_t)(uintptr_t)auStack_14);
-  if (iVar1 == ((uintptr_t)((uintptr_t)this) + 312)) {
-  return 0;
+undefined4 HttpDownloadMgr::getHttpContentSize(int n1) {
+  uint32_t key = (uint32_t)n1;
+  Ogre::LockSection *lock = (Ogre::LockSection *)((uintptr_t)this + 0x130);
+  Ogre::lockIf(lock);
+  uint32_t node = gnustl_abi::rb_find_int((uint32_t)((uintptr_t)this + 0x134), (uint32_t)(uintptr_t)&key);
+  if (node == (uint32_t)((uintptr_t)this + 0x138)) {
+    Ogre::unlockIf(lock);
+    return 0;
   }
+  uint32_t task = *(uint32_t *)(uintptr_t)(node + 0x14);
+  if (task == 0) {
+    Ogre::unlockIf(lock);
+    return 0;
   }
-  else {
-  __unres(iVar3);
-  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)raw_at(this, 0x134), (uint32_t)(uintptr_t)auStack_14);
-  if (iVar1 == ((uintptr_t)((uintptr_t)this) + 312)) {
-  uVar2 = 0;
-  goto LAB_0084e7b4;
-  }
-  }
-  uVar2 = __unres(((uint32_t)__unres()));
-  if (iVar3 == 0) {
-  return uVar2;
-  }
-  LAB_0084e7b4:
-  __unres(iVar3);
-  return uVar2;
+  undefined4 result = (undefined4)(((Ogre::Downloader *)(uintptr_t)task)->GetDownloadSize());
+  Ogre::unlockIf(lock);
+  return result;
 }
 
 // ---- getHttpContentStr @ 0084e6f4

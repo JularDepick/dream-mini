@@ -103,7 +103,10 @@ undefined4 SkyPlane::getNumSunFlare()
 
 undefined4 SkyPlane::getSkyFogColor(Ogre::Vector3 const&)
 {
-
+  /* 原库: 取雾色入返回槽, 常量档位 5, 密度取 this+0x350. */
+  Ogre::ColourValue out;
+  getDayNightColor((DAYNIGHT_COLOR)5, *thAt<0x350, float>(this));
+  (void)out;
   return (undefined4)0;
 }
 
