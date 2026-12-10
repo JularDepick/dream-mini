@@ -277,6 +277,14 @@ static inline intptr_t stub_CARRY4(...) { return 0; }
 static inline intptr_t stub_FloatToInt(...) { return 0; }
 static inline intptr_t stub_GetNodePointerByName(...) { return 0; }
 static inline intptr_t stub_GetScriptEventName(...) { return 0; }
+
+// 0x00f06770: 原库以 arg*4 索引静态名称表, 表尾 0 兜底.
+intptr_t GetScriptEventName(int idx)
+{
+  static char const* const kNames[] = { 0 };
+  if (idx < 0 || (unsigned)idx >= sizeof(kNames) / sizeof(kNames[0])) return 0;
+  return (intptr_t)kNames[idx];
+}
 static inline intptr_t stub___builtin_trap(...) { return 0; }
 static inline intptr_t stub_luaL_checkstack(...) { return 0; }
 static inline intptr_t stub_lua_gc(...) { return 0; }

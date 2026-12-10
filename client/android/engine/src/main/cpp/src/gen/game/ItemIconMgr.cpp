@@ -52,8 +52,24 @@ int ItemIconMgr::findItemIconDesc(int key)
   return (int)piVar1[2];
 }
 
-void ItemIconMgr::getIconTexture(int, _cg_tmpl_Ogre_TRect_int&, Ogre::ColorQuad&)
+undefined4 ItemIconMgr::getIconTexture(int iconId, _cg_tmpl_Ogre_TRect_int& rect, Ogre::ColorQuad& color)
 {
+  int desc = getItemIconDesc(iconId, 0);
+  if (desc == 0) {
+    return 0;
+  }
+  unsigned int d = (unsigned int)desc;
+  undefined4 left = *(undefined4 *)(d + 0xc);
+  undefined4 top = *(undefined4 *)(d + 0x10);
+  undefined4 width = *(undefined4 *)(d + 0x14);
+  undefined4 height = *(undefined4 *)(d + 0x18);
+  undefined4 *r = (undefined4 *)&rect;
+  r[0] = left;
+  r[1] = top;
+  r[2] = left + width;
+  r[3] = top + height;
+  *(undefined4 *)&color = *(undefined4 *)(d + 4);
+  return *(undefined4 *)(d + 8);
 }
 
 // ---- getImageMeshData @ 00a6d1fc ----

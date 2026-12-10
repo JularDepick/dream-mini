@@ -22,7 +22,7 @@ public:
   virtual bool RunBefore(BTNodeRunData const&);  // vt[17] aligned-to-base:BTNodeTask
   virtual undefined4 RunActive(BTNodeRunData const&);  // vt[18] aligned-to-base:BTNodeTask
   // ---- non-virtual member functions ----
-  void getDirectionByBlockData(int);  // 0x00fc3a98
+  undefined4 * getDirectionByBlockData(int);  // 0x00fc3a98
   // ---- static data members ----
   static unsigned int ms_paramkey_speed;
   // ---- fields (offset / type / confidence), from struct-extract ----

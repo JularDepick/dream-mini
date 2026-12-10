@@ -109,7 +109,7 @@ public:
   void toluaOpen();  // 0x00fc4888
   bool uncompressZip(char const*, char const*);  // 0x00fc51f4
   void update(float);  // 0x00fc9a64
-  void worldPos2BlockPos(WCoord&);  // 0x00fc56b0
+  undefined4 * worldPos2BlockPos(WCoord&);  // 0x00fc56b0
   // ---- static data members ----
   static unsigned int instance;
   // ---- fields (offset / type / confidence), from struct-extract ----

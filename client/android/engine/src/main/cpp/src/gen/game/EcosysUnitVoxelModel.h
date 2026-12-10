@@ -17,7 +17,7 @@ public:
   virtual ~EcosysUnitVoxelModel();  // vt[0..1]
   virtual int addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&);  // vt[2] aligned-to-base:EcosysUnit
   // ---- non-virtual member functions ----
-  void addTotemHouseToWorld(WorldProxy*, ChunkRandGen&, WCoord const&, int);  // 0x00e11d9c
+  undefined4 addTotemHouseToWorld(WorldProxy*, ChunkRandGen&, WCoord const&, int);  // 0x00e11d9c
   void getAddToWorldPos(WorldProxy*, ChunkRandGen&, WCoord const&, WCoord&);  // 0x00e11c0c
   undefined4 removeToWorld(WorldProxy*, ChunkRandGen&, WCoord const&);  // 0x00e11dd8
   // ---- fields (offset / type / confidence), from struct-extract ----

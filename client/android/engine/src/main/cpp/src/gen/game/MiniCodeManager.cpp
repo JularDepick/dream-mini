@@ -591,8 +591,13 @@ void MiniCodeManager::update(float)
 {
 }
 
-void MiniCodeManager::worldPos2BlockPos(WCoord&)
+undefined4 * MiniCodeManager::worldPos2BlockPos(WCoord& pos)
 {
+  undefined4 *out = (undefined4 *)&pos;
+  out[0] = (undefined4)((pos.x - 50) / 100);
+  out[1] = (undefined4)(pos.y / 100);
+  out[2] = (undefined4)((pos.z - 50) / 100);
+  return out;
 }
 
 unsigned int MiniCodeManager::instance = 0;

@@ -33,7 +33,7 @@ public:
   void GetAreaRectRange(unsigned int, int&, int&, int&, int&, int&, int&);  // 0x00e1f07c
   ulonglong GetLockedObj(int);  // 0x00e1e5e4
   undefined4 GetSceneArea(unsigned int);  // 0x00e1ef24
-  void LockAllObj(unsigned int, int);  // 0x00e1f154
+  undefined4 LockAllObj(unsigned int, int);  // 0x00e1f154
   void LockAllObj_Creature(unsigned int);  // 0x00e1f18c
   void LockAllObj_Player(unsigned int);  // 0x00e1f180
   void LockAllObjsInAreaRange(int, int, int, int, int, int, int);  // 0x00e1ec5c

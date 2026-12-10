@@ -66,8 +66,22 @@ void JointRevoluteLocoMotion::setRealAngle(int, bool)
 {
 }
 
-void JointRevoluteLocoMotion::setRotateDir(bool)
+undefined4 JointRevoluteLocoMotion::setRotateDir(bool positive)
 {
+  unsigned int base = (unsigned int)(uintptr_t)this;
+  unsigned int angle = *(unsigned int *)(base + 0x28);
+  if (positive) {
+    if ((int)angle <= 0) {
+      return 0;
+    }
+  }
+  else {
+    if ((int)angle >= 0) {
+      return 0;
+    }
+  }
+  *(unsigned int *)(base + 0x28) = angle ^ 0x80000000u;
+  return 1;
 }
 
 void JointRevoluteLocoMotion::startRotate()

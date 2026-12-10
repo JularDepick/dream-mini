@@ -131,8 +131,22 @@ void MechaLocoMotion::setMotionFromServer(int arg1, float arg2)
   return;
 }
 
-void MechaLocoMotion::setRotateDir(bool)
+undefined4 MechaLocoMotion::setRotateDir(bool positive)
 {
+  unsigned int base = (unsigned int)(uintptr_t)this;
+  unsigned int angle = *(unsigned int *)(base + 0x140);
+  if (positive) {
+    if ((int)angle <= 0) {
+      return 0;
+    }
+  }
+  else {
+    if ((int)angle >= 0) {
+      return 0;
+    }
+  }
+  *(unsigned int *)(base + 0x140) = angle ^ 0x80000000u;
+  return 1;
 }
 
 void MechaLocoMotion::startRotate(MECHA_MOVE_T, WCoord const&, WCoord const&, WCoord const&, WCoord const&, float, float, bool)

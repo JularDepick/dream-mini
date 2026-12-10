@@ -32,13 +32,16 @@ RakNet::RNS2_Berkley::RNS2_Berkley()
 // ---- ~RNS2_Berkley @ 010160d4
 RakNet::RNS2_Berkley::~RNS2_Berkley()
 {
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(((uint32_t)__unres()) + 8);
+  // 0x010160d4: 虚表 + fd 关闭 + 事件对象析构 + 基类清理.
+  __nf<uintptr_t>(this, 0x0) = (uintptr_t)this + 8;
   if ((int)__nf<uint32_t>(this, 0x24) != -1) {
   ::close((int)__nf<uint32_t>(this, 0x24));
   }
-  __unres(((uintptr_t)((uintptr_t)this) + 88));
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(((uint32_t)__unres()) + 8);
-  __unres(((uintptr_t)this));
+  if (uint32_t ev = __nf<uint32_t>(this, 0x58)) {
+  ::free((void *)(uintptr_t)ev);
+  }
+  __nf<uintptr_t>(this, 0x0) = (uintptr_t)this + 8;
+  RakNet::RakNetSocket2::~RakNetSocket2();
   return;
 }
 

@@ -197,6 +197,12 @@ static inline intptr_t stub_stub_func_0x00ea7180(...) { return 0; }
 static inline intptr_t stub_FloatToInt(...) { return 0; }
 static inline intptr_t stub_GetNodePointerByName(...) { return 0; }
 static inline intptr_t stub_RecursionAllNode(...) { return 0; }
+
+// 0x00f06780: 原库仅 movs r0,#0; bx lr, 返回空.
+intptr_t RecursionAllNode(tinyxml2::XMLElement* p1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p2, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p3)
+{
+  return 0;
+}
 static inline intptr_t stub_SetPoint_2(...) { return 0; }
 static inline intptr_t stub___dynamic_cast(...) { return 0; }
 static inline intptr_t stub_stub_FixedString_insert(...) { return 0; }

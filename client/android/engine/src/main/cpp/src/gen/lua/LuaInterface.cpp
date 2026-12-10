@@ -14,6 +14,7 @@
 // 闭包目标属于其它批次的静态闭包), 析构函数, aes_encryption / aes_decryption,
 // hash_sha512, setRoleInfoForEducationMap (反编译产物含 register0x00000054 与越界栈引用).
 #include "gen/lua/LuaInterface.h"
+#include "ogre/utils/OgreFileManager.h"
 #include "ogre/core/OgreSingleton.h"
 
 extern "C" {
@@ -28,6 +29,12 @@ extern "C" {
 #include "gen/render/Ogre_ScriptVM.h"
 #include "gen/types.h"
 #include "gen/th_abi.h"
+
+// 0x0067ccac: 取 FileManager 单例指针, 调用 isStdioFileExist(C 串).
+int gFunc_isStdioFileExist(char const* name)
+{
+  return (int)Ogre::FileManager::getSingleton().isStdioFileExist(name);
+}
 
 namespace {
 
@@ -108,6 +115,7 @@ extern "C" void LuaInterface_LogEmit(int, char const *, char const *, char const
 // 原库 gFunc_isStdioFileExist(C 串) -> int, isdebug 用它探两个调试开关文件.
 extern "C" int LuaInterface_isStdioFileExist(char const *) __attribute__((weak));
 extern "C" int LuaInterface_isStdioFileExist(char const *) { return 0; }
+
 
 // 原库 io_open 落到 Ogre::FileManager::openFile(单例, 文件名, 布尔, 模式, 第 4 参).
 extern "C" void LuaInterface_FileManager_openFile(void *, char const *, int, int, void *)

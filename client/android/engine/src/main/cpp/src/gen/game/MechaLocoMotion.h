@@ -25,7 +25,7 @@ public:
   void sendMechaMotionToClient(int);  // 0x00d0ca50
   void setEnd(bool);  // 0x00d07bd0
   void setMotionFromServer(int, float);  // 0x00d081a8
-  void setRotateDir(bool);  // 0x00d07f48
+  undefined4 setRotateDir(bool);  // 0x00d07f48
   void startRotate(MECHA_MOVE_T, WCoord const&, WCoord const&, WCoord const&, WCoord const&, float, float, bool);  // 0x00d07f98
   void startSlideToBlock(MECHA_MOVE_T, WCoord const&, WCoord const&, WCoord const&, WCoord const&, WCoord const&, int, int, bool);  // 0x00d07bd8
   void tickRotate();  // 0x00d0cae4

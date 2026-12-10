@@ -43,7 +43,7 @@ public:
   void updateTransferCoreInfo(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, bool, bool, int);  // 0x00a77bc8
   undefined4 updateTransferDataByOthers(game::hc::PB_TransferRecordHC&, bool);  // 0x00a74898
   bool updateTransferRecord(char const*);  // 0x00a77060
-  void updateTransferStatus(int, WCoord const&, int, ActorVehicleAssemble*);  // 0x00a77d14
+  undefined4 updateTransferStatus(int, WCoord const&, int, ActorVehicleAssemble*);  // 0x00a77d14
   void updateTransferStatusByClient(game::hc::PB_TransferNameTipHC&);  // 0x00a723f8
   void updateTransferStatusByHost(game::hc::PB_TransferNameTipHC&);  // 0x00a723a8
   undefined4 updateTransferVehicle(int, ActorVehicleAssemble*);  // 0x00a729b4

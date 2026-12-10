@@ -135,8 +135,16 @@ undefined4 SceneAreaManager::GetSceneArea(unsigned int areaKey)
   return (undefined4)*reinterpret_cast<uint32_t *>(node + 0x14);
 }
 
-void SceneAreaManager::LockAllObj(unsigned int, int)
+undefined4 SceneAreaManager::LockAllObj(unsigned int areaId, int flag)
 {
+  unsigned int base = (unsigned int)(uintptr_t)this;
+  unsigned int lo = *(unsigned int *)(base + 0x20);
+  unsigned int hi = *(unsigned int *)(base + 0x24);
+  if (lo != hi) {
+    return 0xffffffffu;
+  }
+  return (undefined4)lock_allobjInAreaRange(*(WCoord *)(base + 0x20), *(WCoord *)(base + 0xc), flag,
+                                             *(const _cg_tmpl_std_function_bool_int_int_const *)(base + 0x2c));
 }
 
 // ---- LockAllObj_Creature @ 0x00e1f18c ----

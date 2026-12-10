@@ -215,8 +215,24 @@ bool TransferMgr::updateTransferRecord(char const*)
   return (bool)0;
 }
 
-void TransferMgr::updateTransferStatus(int, WCoord const&, int, ActorVehicleAssemble*)
+undefined4 TransferMgr::updateTransferStatus(int status, WCoord const& pos, int kind, ActorVehicleAssemble* vehicle)
 {
+  unsigned int base = (unsigned int)(uintptr_t)this;
+  undefined4 *it = *(undefined4 **)(base + 4);
+  undefined4 *end = *(undefined4 **)(base + 0x24);
+  while (it != end) {
+    if ((it[4] == (undefined4)status) && (it[5] == (undefined4)pos.x) &&
+        (it[6] == (undefined4)pos.y) && (it[7] == (undefined4)pos.z) &&
+        ((vehicle == (ActorVehicleAssemble*)0) ||
+         (((int)it[8] == *(int *)((char *)vehicle + 0xe0)) &&
+          ((int)it[9] == *(int *)((char *)vehicle + 0xe4))))) {
+      it[3] = (undefined4)kind;
+      *(unsigned char *)(base + 0x1c) = 1;
+      return 1;
+    }
+    it += 0x12;
+  }
+  return 1;
 }
 
 void TransferMgr::updateTransferStatusByClient(game::hc::PB_TransferNameTipHC&)

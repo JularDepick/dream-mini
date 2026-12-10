@@ -1,4 +1,6 @@
 #include "prelude.h"
+#include "gen/net/netrt.h"
+#include "gen/th_abi.h"
 #include "cm_rt.h"
 #include "stubs.h"
 #include "cm_stubs.h"
@@ -13,7 +15,13 @@ VehicleContainer::VehicleContainer()
 }
 
 VehicleContainer::VehicleContainer(const WCoord &) : VehicleContainer() {}
-VehicleContainer::~VehicleContainer() {}
+VehicleContainer::~VehicleContainer()
+{
+  // 0x00d86d8c: 装析构虚表 (vptr = 基址 + 8), 然后调基类析构.
+  __nf<uintptr_t>(this, 0x0) = (uintptr_t)this + 8;
+  WorldContainer::~WorldContainer();
+  return;
+}
 
 undefined4 VehicleContainer::index2Grid(int) { return 0; }
 void VehicleContainer::afterChangeGrid(int) {}

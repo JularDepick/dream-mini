@@ -24,7 +24,7 @@ public:
   void setDriveTarget(float);  // 0x00e45aec
   void setEnd(bool);  // 0x00e45aa0
   void setRealAngle(int, bool);  // 0x00e45ba4
-  void setRotateDir(bool);  // 0x00e45aa8
+  undefined4 setRotateDir(bool);  // 0x00e45aa8
   void startRotate();  // 0x00e456a8
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_ptr;  // high

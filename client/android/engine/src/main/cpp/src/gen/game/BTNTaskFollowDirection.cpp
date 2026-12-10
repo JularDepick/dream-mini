@@ -54,8 +54,18 @@ undefined4 BTNTaskFollowDirection::RunActive(BTNodeRunData const&)
   return (undefined4)0;
 }
 
-void BTNTaskFollowDirection::getDirectionByBlockData(int)
+undefined4 * BTNTaskFollowDirection::getDirectionByBlockData(int dir)
 {
+  undefined4 *out = (undefined4 *)this;
+  if (dir < 8) {
+    out[0] = 0xffffffffu;
+  }
+  else {
+    out[0] = 0;
+  }
+  out[1] = 0;
+  out[2] = 0;
+  return out;
 }
 
 unsigned int BTNTaskFollowDirection::ms_paramkey_speed = 0;
