@@ -90,6 +90,7 @@ undefined4 ActorShapeShiftHorse::newLocoMotion()
 
 void ActorShapeShiftHorse::doSkillAttack(ClientActor*)
 {
+  return;
 }
 
 void ActorShapeShiftHorse::_vt205()

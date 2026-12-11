@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gen/game/ActorBody.h"
 #include "cm_rt.h"
 #include "ClientMonster.h"
 #include "stubs.h"
@@ -246,7 +247,7 @@ void ActorNpc::initMobBody(uintptr_t p1, uintptr_t p2) {
 
 // ---- showDialog @ 00d0ffa4  (_ZN8ActorNpc10showDialogEb)
 void ActorNpc::showDialog(bool b1) {
-  stub_ActorBody_setShowDialog(fld_0x70_u32());
+  reinterpret_cast<ActorBody *>((uintptr_t)fld_0x70_u32())->setShowDialog(b1);
   return;
 }
 

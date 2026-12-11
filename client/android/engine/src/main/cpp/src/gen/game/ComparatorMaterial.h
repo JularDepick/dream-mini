@@ -35,7 +35,7 @@ public:
   virtual undefined4 getNumSwitch();  // vt[96]
   // ---- non-virtual member functions ----
   bool checkInputOutputChange(World*, WCoord const&, int, int*);  // 0x00da5218
-  void comparatorChange(World*, WCoord const&);  // 0x00da5398
+  undefined4 comparatorChange(World*, WCoord const&);  // 0x00da5398
   int * newObject();  // 0x006c4ee4
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[4];

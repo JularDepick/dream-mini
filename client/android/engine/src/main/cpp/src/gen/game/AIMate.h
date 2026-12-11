@@ -25,7 +25,7 @@ public:
   virtual undefined4 canInterruptedByInteract();  // vt[9]
   virtual undefined4 getMotionType();  // vt[10]
   // ---- non-virtual member functions ----
-  void spawnBaby(ClientActor*);  // 0x006b4304
+  undefined4 spawnBaby(ClientActor*);  // 0x006b4304
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // certain
   unsigned int f0008_ptr;  // certain

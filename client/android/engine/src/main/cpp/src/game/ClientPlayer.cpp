@@ -1,4 +1,5 @@
 #include "ClientPlayer.h"
+#include "gen/game/PlayerStateManager.h"
 #include "gen/th_abi.h"
 #include "ClientActor.h"
 #include "ClientActorMgr.h"
@@ -8290,7 +8291,7 @@ undefined8 ClientPlayer::getRidingVehicle(void)
 //@FUNC 0x944d68 setMotionState
 void ClientPlayer::setMotionState(int param_1)
 {
-  stub_PlayerStateManager_setStateReal(param_1 + 0x5b8);
+  reinterpret_cast<PlayerStateManager *>((uintptr_t)param_1 + 0x5b8)->setStateReal((PLAYERST_TYPE)param_1, false);
   return;
 }
 //@END

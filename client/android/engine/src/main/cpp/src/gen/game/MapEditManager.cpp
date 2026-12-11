@@ -193,8 +193,9 @@ undefined4 MapEditManager::ExcuteCmd(bool)
   return (undefined4)1;
 }
 
-void MapEditManager::ExcuteCmdByClient(ClientPlayer*, MAP_EDIT_PARAM*, MAP_EDIT_POS*, bool)
+undefined4 MapEditManager::ExcuteCmdByClient(ClientPlayer*, MAP_EDIT_PARAM*, MAP_EDIT_POS*, bool)
 {
+  return (undefined4)1;
 }
 
 // ---- ExcuteCmdWithRBClicked @ 0x00792530 ----

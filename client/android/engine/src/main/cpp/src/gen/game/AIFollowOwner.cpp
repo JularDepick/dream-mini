@@ -59,6 +59,7 @@ undefined4 AIFollowOwner::getMotionType()
 
 void AIFollowOwner::tryGotoPos(WCoord const&)
 {
+  return;
 }
 
 static_assert(sizeof(AIFollowOwner_layout32) == 36, "sizeof mismatch for AIFollowOwner");

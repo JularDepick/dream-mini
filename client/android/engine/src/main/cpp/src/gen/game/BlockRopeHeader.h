@@ -39,7 +39,7 @@ public:
   void onNotifyWorld(World*, WCoord const&, int);  // 0x006dba48
   undefined4 onTriggerVehicleWorld(VehicleWorld*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&);  // 0x006dba50
   undefined4 onTriggerWorld(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&);  // 0x006dba4c
-  void tryConnect(WCoord const&, WCoord const&, ClientPlayer*, World*);  // 0x006dbac4
+  undefined4 tryConnect(WCoord const&, WCoord const&, ClientPlayer*, World*);  // 0x006dbac4
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[16];
   unsigned int f0014_u32;  // high

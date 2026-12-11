@@ -102,7 +102,7 @@ void ClientActorAttract::broadAttribChanges()
 {
 }
 
-void ClientActorAttract::callBack()
+undefined4 ClientActorAttract::callBack()
 {
 }
 

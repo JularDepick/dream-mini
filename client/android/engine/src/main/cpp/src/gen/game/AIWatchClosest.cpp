@@ -41,6 +41,7 @@ void AIWatchClosest::reset()
 
 void AIWatchClosest::update()
 {
+  return;
 }
 
 static_assert(sizeof(AIWatchClosest_layout32) == 36, "sizeof mismatch for AIWatchClosest");

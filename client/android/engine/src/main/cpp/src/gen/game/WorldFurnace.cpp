@@ -137,8 +137,9 @@ undefined4 WorldFurnace::getGridNum()
   return 3;
 }
 
-void WorldFurnace::addHeatOnce()
+undefined4 WorldFurnace::addHeatOnce()
 {
+  return (undefined4)3;
 }
 
 float WorldFurnace::getHeatPercent()

@@ -15,8 +15,8 @@ public:
   // ---- non-virtual member functions ----
   undefined4 checkIfNetWorkOK();  // 0x00cbdf04
   undefined4 downloadPatchFiles();  // 0x00cbdc78
-  void manageStatus();  // 0x00cbece0
-  void mergePatch();  // 0x00cbe0d0
+  undefined4 manageStatus();  // 0x00cbece0
+  undefined4 mergePatch();  // 0x00cbe0d0
   void patchProcessFinish(bool);  // 0x00cbdee0
   void popToNotify();  // 0x00cbdc94
   void renameFiles();  // 0x00cbe898

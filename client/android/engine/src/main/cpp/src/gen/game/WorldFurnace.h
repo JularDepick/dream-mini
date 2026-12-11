@@ -36,7 +36,7 @@ public:
   virtual void removeItemByCount(int, int);  // vt[61]
   virtual undefined4 getGridNum();  // vt[79]
   // ---- non-virtual member functions ----
-  void addHeatOnce();  // 0x0071fbd0
+  undefined4 addHeatOnce();  // 0x0071fbd0
   float getHeatPercent();  // 0x0071ff2c
   float getMeltTicksPercent();  // 0x0071ff50
   void meltOnce();  // 0x00728ec4

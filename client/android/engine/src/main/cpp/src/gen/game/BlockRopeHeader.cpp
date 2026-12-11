@@ -166,7 +166,7 @@ undefined4 BlockRopeHeader::onTriggerWorld(World*, WCoord const&, DirectionType,
   return 1;
 }
 
-void BlockRopeHeader::tryConnect(WCoord const&, WCoord const&, ClientPlayer*, World*)
+undefined4 BlockRopeHeader::tryConnect(WCoord const&, WCoord const&, ClientPlayer*, World*)
 {
 }
 

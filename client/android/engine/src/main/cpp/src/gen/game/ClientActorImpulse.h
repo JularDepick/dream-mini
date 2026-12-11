@@ -26,7 +26,7 @@ public:
   virtual undefined4 passActor();  // vt[164]
   // ---- non-virtual member functions ----
   void getShootingPlayer();  // 0x00d613d4
-  void onAttackActor(ClientActor*);  // 0x00d61c54
+  undefined4 onAttackActor(ClientActor*);  // 0x00d61c54
   int * shootImpulseAuto(int, World*, WCoord const&, Ogre::Vector3 const&, float, float, long long);  // 0x00d61404
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[107];

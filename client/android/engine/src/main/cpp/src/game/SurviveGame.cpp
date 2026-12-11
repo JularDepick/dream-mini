@@ -1,5 +1,6 @@
 // SurviveGame: 逐函数对照 temp/trials/decompile-all/out/SurviveGame.c 转写.
 #include "prelude.h"
+#include "game/WorldManager.h"
 #include "cm_rt.h"
 #include "ClientGame.h"
 #include "mps_stubs.h"
@@ -172,7 +173,7 @@ int iVar1;
 // ---- prepareTick @ 00a2d7b8  (_ZN11SurviveGame11prepareTickEv)
 void SurviveGame::prepareTick() {
 if (fld_0x68_i32() != 0) {
-    stub_WorldManager_prepareTick();
+    reinterpret_cast<WorldManager *>((uintptr_t)fld_0x68_u32())->prepareTick();
   }
   return;
 }
@@ -260,7 +261,7 @@ int iVar1;
 // ---- pauseGame @ 00a2d960  (_ZN11SurviveGame9pauseGameEv)
 void SurviveGame::pauseGame() {
 if (fld_0x68_i32() != 0) {
-    stub_WorldManager_save();
+    reinterpret_cast<WorldManager *>((uintptr_t)fld_0x68_u32())->save();
   }
   return;
 }

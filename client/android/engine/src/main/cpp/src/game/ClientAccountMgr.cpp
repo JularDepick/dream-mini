@@ -2388,13 +2388,13 @@ int ClientAccountMgr::getOwCommentInfo(int n1) {
 
 // ---- getCurGuideLevel @ 00a01274  (_ZN16ClientAccountMgr16getCurGuideLevelEv)
 void ClientAccountMgr::getCurGuideLevel() {
-  stub_ClientNoviceGuide_getCurGuideLevel(fld_0xb0_u32());
+  (void)reinterpret_cast<ClientNoviceGuide *>((uintptr_t)fld_0xb0_u32())->getCurGuideLevel();
   return;
 }
 
 // ---- setCurGuideLevel @ 00a01280  (_ZN16ClientAccountMgr16setCurGuideLevelEi)
 void ClientAccountMgr::setCurGuideLevel(int n1) {
-  stub_ClientNoviceGuide_setCurGuideLevel(fld_0xb0_u32());
+  reinterpret_cast<ClientNoviceGuide *>((uintptr_t)fld_0xb0_u32())->setCurGuideLevel(n1);
   return;
 }
 
@@ -2406,7 +2406,7 @@ void ClientAccountMgr::getCurGuideStep() {
 
 // ---- setCurGuideStep @ 00a01298  (_ZN16ClientAccountMgr15setCurGuideStepEi)
 void ClientAccountMgr::setCurGuideStep(int n1) {
-  stub_ClientNoviceGuide_setCurGuideStep(fld_0xb0_u32());
+  reinterpret_cast<ClientNoviceGuide *>((uintptr_t)fld_0xb0_u32())->setCurGuideStep(n1);
   return;
 }
 

@@ -186,6 +186,7 @@ undefined4 ActorLiving::checkNeedTickFactorForHPProgress()
 
 void ActorLiving::playHurtSound()
 {
+  return;
 }
 
 void ActorLiving::playDeathSound()
@@ -231,6 +232,7 @@ void ActorLiving::addGameScoreByRule(GAMEMAKER_RULE arg1, int arg2)
 
 void ActorLiving::onBuffChange(int, int, int, int, int)
 {
+  return;
 }
 
 void ActorLiving::attackActor(ClientActor*)

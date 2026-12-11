@@ -23,8 +23,8 @@ public:
   virtual undefined4 canInterruptInteract();  // vt[8]
   virtual undefined4 canInterruptedByInteract();  // vt[9]
   // ---- non-virtual member functions ----
-  void SpawnMobOnPos(ClientMob*, ClientMob*, int);  // 0x006a8274
-  void callback(ClientMob*);  // 0x006a80e4
+  undefined4 SpawnMobOnPos(ClientMob*, ClientMob*, int);  // 0x006a8274
+  undefined4 callback(ClientMob*);  // 0x006a80e4
   void spawnMob(ClientMob*);  // 0x006a83c8
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4

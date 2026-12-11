@@ -105,12 +105,14 @@ undefined4 WorldBonFire::bindActor(long long)
   return (undefined4)1;
 }
 
-void WorldBonFire::changeAttractState(int)
+undefined4 WorldBonFire::changeAttractState(int)
 {
+  return (undefined4)1;
 }
 
-void WorldBonFire::changeRoastState(int)
+undefined4 WorldBonFire::changeRoastState(int)
 {
+  return (undefined4)1;
 }
 
 void WorldBonFire::checkBindModsState()

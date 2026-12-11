@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gen/game/ActorBody.h"
 #include "cm_rt.h"
 #include "ClientMonster.h"
 #include "stubs.h"
@@ -268,7 +269,7 @@ void ClientHomelandLives::update(float f1) {
 // ---- onDie @ 00d76470  (_ZN19ClientHomelandLives5onDieEv)
 void ClientHomelandLives::onDie() {
   ClientMonster::onDie();
-  stub_ActorBody_setCurAnim(fld_0x70_u32(), 3, 0);
+  reinterpret_cast<ActorBody *>((uintptr_t)fld_0x70_u32())->setCurAnim(3, 0);
 }
 
 // ---- interact @ 00d75d3c  (_ZN19ClientHomelandLives8interactEP12ClientPlayerbb)

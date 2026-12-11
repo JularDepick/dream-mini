@@ -18,8 +18,8 @@ public:
   virtual undefined4 NeedUpdate();  // vt[8]
   // ---- non-virtual member functions ----
   void BindToModel(_cg_ns_Ogre_Entity*, char*);  // 0x00f79910
-  void BindToModelByAnchorId(_cg_ns_Ogre_Entity*, int);  // 0x00f79834
-  void CreateVertex();  // 0x00f78e9c
+  undefined4 BindToModelByAnchorId(_cg_ns_Ogre_Entity*, int);  // 0x00f79834
+  undefined4 CreateVertex();  // 0x00f78e9c
   undefined4 GetTrans(float, float, COOR_ARROW);  // 0x00f79b6c, 返回槽在 r0
   float GetXTrans(float, float);  // 0x00f7a684, 返回槽在 r0
   float GetYTrans(float, float);  // 0x00f7a690, 返回槽在 r0

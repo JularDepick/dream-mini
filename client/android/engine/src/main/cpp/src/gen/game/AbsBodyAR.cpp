@@ -571,6 +571,7 @@ void AbsBodyAR::showGameTips(char const* arg1)
 
 void AbsBodyAR::startPlayingDemo(char const*)
 {
+  return;
 }
 
 void AbsBodyAR::startRecording()

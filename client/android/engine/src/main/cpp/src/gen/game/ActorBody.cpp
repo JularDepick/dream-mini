@@ -583,6 +583,7 @@ void ActorBody::playRotate(Ogre::Vector3 const& arg1)
 
 void ActorBody::playWeaponAnim(int)
 {
+  return;
 }
 
 // ---- playWeaponMotion @ 0x00cd400c ----

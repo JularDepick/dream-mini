@@ -88,7 +88,7 @@ void ClientActorImpulse::getShootingPlayer()
 {
 }
 
-void ClientActorImpulse::onAttackActor(ClientActor*)
+undefined4 ClientActorImpulse::onAttackActor(ClientActor*)
 {
 }
 

@@ -104,6 +104,7 @@ undefined4 ActorRocket::canBeCollidedWith()
 
 void ActorRocket::teleportMap(int)
 {
+  return;
 }
 
 // ---- isForceTrack @ 00d11b80
@@ -155,6 +156,7 @@ undefined4 ActorRocket::canBeRided(ClientPlayer* arg1)
 
 void ActorRocket::playBodyEffect(char const*, bool)
 {
+  return;
 }
 
 void ActorRocket::stopBodyEffect(char const*, bool)
@@ -208,7 +210,7 @@ undefined4 ActorRocket::changeFuel(int, bool, bool)
   return (undefined4)1;
 }
 
-void ActorRocket::changeState(ROCKET_STATE, bool, bool)
+undefined4 ActorRocket::changeState(ROCKET_STATE, bool, bool)
 {
 }
 

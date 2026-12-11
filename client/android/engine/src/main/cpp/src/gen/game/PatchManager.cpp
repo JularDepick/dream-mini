@@ -25,12 +25,14 @@ undefined4 PatchManager::downloadPatchFiles()
   return (undefined4)1;
 }
 
-void PatchManager::manageStatus()
+undefined4 PatchManager::manageStatus()
 {
+  return (undefined4)1;
 }
 
-void PatchManager::mergePatch()
+undefined4 PatchManager::mergePatch()
 {
+  return (undefined4)1;
 }
 
 // ---- patchProcessFinish @ 00cbdee0 ----

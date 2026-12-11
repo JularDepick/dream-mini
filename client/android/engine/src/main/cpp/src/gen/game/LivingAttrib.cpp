@@ -489,12 +489,14 @@ int LivingAttrib::manageShieldLife(float)
   return (int)0;
 }
 
-void LivingAttrib::removeBuff(int, bool, int)
+undefined4 LivingAttrib::removeBuff(int, bool, int)
 {
+  return (undefined4)1;
 }
 
-void LivingAttrib::removeBuffByIndex(int)
+undefined4 LivingAttrib::removeBuffByIndex(int)
 {
+  return (undefined4)1;
 }
 
 void LivingAttrib::removeBuffByNature(int)

@@ -124,7 +124,7 @@ bool ComparatorMaterial::checkInputOutputChange(World*, WCoord const&, int, int*
   return (bool)0;
 }
 
-void ComparatorMaterial::comparatorChange(World*, WCoord const&)
+undefined4 ComparatorMaterial::comparatorChange(World*, WCoord const&)
 {
 }
 

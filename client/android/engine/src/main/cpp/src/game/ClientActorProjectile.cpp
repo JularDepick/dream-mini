@@ -130,7 +130,7 @@ void ClientActorProjectile::onImpactWithBlock(uintptr_t, int) {}
 void ClientActorProjectile::doTrigger() {}
 
 // ---- setNeedClearEx @ 00d6e40c
-void ClientActorProjectile::setNeedClearEx(int n1) { this->clearBlock(); stub_ClientActor_setNeedClear(n1); }
+void ClientActorProjectile::setNeedClearEx(int n1) { this->clearBlock(); this->ClientActor::setNeedClear(n1); }
 
 uint32_t ClientActorProjectile::passActor() { return 0; }
 

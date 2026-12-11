@@ -7753,7 +7753,7 @@ void ActorVehicleAssemble::getDirVec3(int n1) {
 // ---- reset @ 00d22dc0  (_ZN20ActorVehicleAssemble5resetEv)
 void ActorVehicleAssemble::reset() {
   if (fld_0xa8_i32() != 0) {
-    stub_VehicleAssembleLocoMotion_reset();
+    reinterpret_cast<VehicleAssembleLocoMotion *>((uintptr_t)fld_0xa8_u32())->reset();
   }
 }
 

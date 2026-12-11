@@ -82,6 +82,7 @@ void AIPatrolOnBlock::update()
 
 void AIPatrolOnBlock::getNextBlock()
 {
+  return;
 }
 
 bool AIPatrolOnBlock::goTargetBlock()

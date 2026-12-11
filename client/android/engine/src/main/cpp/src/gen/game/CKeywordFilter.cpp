@@ -32,7 +32,7 @@ undefined4 CKeywordFilter::Creat()
   return 1;
 }
 
-void CKeywordFilter::addOneFilterString(char const*, int, unsigned char, unsigned int, unsigned int, unsigned int)
+undefined4 CKeywordFilter::addOneFilterString(char const*, int, unsigned char, unsigned int, unsigned int, unsigned int)
 {
 }
 

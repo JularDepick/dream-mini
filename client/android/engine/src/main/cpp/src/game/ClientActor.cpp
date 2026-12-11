@@ -648,7 +648,7 @@ void ClientActor::setNickName(uintptr_t p1, uintptr_t v2, uintptr_t v3) {
 // ---- addIdleAnimal @ 00d4f020  (_ZN11ClientActor13addIdleAnimalEii)
 void ClientActor::addIdleAnimal(int n1, int n2) {
   if (fld_0x70_i32() != 0) {
-    stub_ActorBody_addIdleAnimal();
+    reinterpret_cast<ActorBody *>((uintptr_t)fld_0x70_u32())->addIdleAnimal(n1, n2);
   }
   return;
 }

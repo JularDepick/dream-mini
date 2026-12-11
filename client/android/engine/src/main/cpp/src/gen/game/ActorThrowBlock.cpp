@@ -69,6 +69,7 @@ int ActorThrowBlock::getObjType()
 
 void ActorThrowBlock::setMotionChange(Ogre::Vector3 const&, bool, bool)
 {
+  return;
 }
 
 void ActorThrowBlock::createMesh()

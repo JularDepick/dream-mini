@@ -43,6 +43,7 @@ void AIRideHorse::reset()
 
 void AIRideHorse::update()
 {
+  return;
 }
 
 static_assert(sizeof(AIRideHorse_layout32) == 32, "sizeof mismatch for AIRideHorse");

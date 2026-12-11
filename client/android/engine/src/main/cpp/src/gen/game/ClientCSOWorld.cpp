@@ -177,11 +177,11 @@ undefined4 ClientCSOWorld::isQQMap(long long)
   return (undefined4)0;
 }
 
-void ClientCSOWorld::loadWorldBackupInfos(long long)
+undefined4 ClientCSOWorld::loadWorldBackupInfos(long long)
 {
 }
 
-void ClientCSOWorld::notifyServerDownloadFinish(long long)
+undefined4 ClientCSOWorld::notifyServerDownloadFinish(long long)
 {
 }
 
@@ -246,7 +246,7 @@ undefined4 ClientCSOWorld::reqStopDownload(long long)
   return (undefined4)0;
 }
 
-void ClientCSOWorld::reqStopUpload(long long, bool)
+undefined4 ClientCSOWorld::reqStopUpload(long long, bool)
 {
 }
 

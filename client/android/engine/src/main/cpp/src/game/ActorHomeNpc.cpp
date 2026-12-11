@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gen/game/ActorBody.h"
 #include "cm_rt.h"
 #include "ClientMonster.h"
 #include "stubs.h"
@@ -459,7 +460,7 @@ bool ActorHomeNpc::canBeDeed() {
 
 // ---- showDialog @ 00cfd064  (_ZN12ActorHomeNpc10showDialogEb)
 void ActorHomeNpc::showDialog(bool b1) {
-  stub_ActorBody_setShowDialog(fld_0x70_u32());
+  reinterpret_cast<ActorBody *>((uintptr_t)fld_0x70_u32())->setShowDialog(b1);
 }
 
 // ---- setOpenType @ 00cfd070  (_ZN12ActorHomeNpc11setOpenTypeE15HomeLandNpcType)

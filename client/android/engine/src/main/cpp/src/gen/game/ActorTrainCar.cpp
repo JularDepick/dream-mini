@@ -37,6 +37,7 @@ void ActorTrainCar::onCollideWithPlayer(ClientPlayer* arg1)
 
 void ActorTrainCar::applyActorCollision(ClientActor*)
 {
+  return;
 }
 
 undefined4 ActorTrainCar::needCheckVisible()
@@ -83,6 +84,7 @@ undefined4 ActorTrainCar::canBePushed()
 
 void ActorTrainCar::onDie()
 {
+  return;
 }
 
 void ActorTrainCar::moveToPosition(WCoord const&, float, float, int)

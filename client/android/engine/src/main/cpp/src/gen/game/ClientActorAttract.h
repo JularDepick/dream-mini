@@ -30,7 +30,7 @@ public:
   virtual undefined4 passActor();  // vt[164]
   // ---- non-virtual member functions ----
   void broadAttribChanges();  // 0x00d5cdcc
-  void callBack();  // 0x00d5bddc
+  undefined4 callBack();  // 0x00d5bddc
   void getShootingPlayer();  // 0x00d5bdac
   void onAttackActor(ClientActor*);  // 0x00d5ce34
   void setBlockID(int);  // 0x00d5c054

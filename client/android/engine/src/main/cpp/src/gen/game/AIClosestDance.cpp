@@ -43,6 +43,7 @@ void AIClosestDance::reset()
 
 void AIClosestDance::update()
 {
+  return;
 }
 
 static_assert(sizeof(AIClosestDance_layout32) == 48, "sizeof mismatch for AIClosestDance");

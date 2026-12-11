@@ -116,12 +116,14 @@ void WorldBlueprint::ProductOne()
 {
 }
 
-void WorldBlueprint::SetFileInfo(char*, char const*, WCoord, WCoord, WCoord)
+undefined4 WorldBlueprint::SetFileInfo(char*, char const*, WCoord, WCoord, WCoord)
 {
+  return (undefined4)2;
 }
 
-void WorldBlueprint::SetSheetData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
+undefined4 WorldBlueprint::SetSheetData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
 {
+  return (undefined4)2;
 }
 
 static_assert(sizeof(WorldBlueprint_layout32) == 268, "sizeof mismatch for WorldBlueprint");

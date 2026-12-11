@@ -68,6 +68,7 @@ undefined4 ActorDouDuMount::newLocoMotion()
 
 void ActorDouDuMount::doSkillAttack(ClientActor*)
 {
+  return;
 }
 
 void ActorDouDuMount::_vt205()

@@ -63,6 +63,7 @@ void AILookIdle::reset()
 
 void AILookIdle::update()
 {
+  return;
 }
 
 // ---- getMotionType @ 006b321c

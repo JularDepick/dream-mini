@@ -43,8 +43,8 @@ public:
   undefined4 isDownloading();  // 0x00a213bc
   undefined4 isGmCommandsEnabled();  // 0x00a213e4
   undefined4 isQQMap(long long);  // 0x00a20b64
-  void loadWorldBackupInfos(long long);  // 0x00a26fe8
-  void notifyServerDownloadFinish(long long);  // 0x00a21354
+  undefined4 loadWorldBackupInfos(long long);  // 0x00a26fe8
+  undefined4 notifyServerDownloadFinish(long long);  // 0x00a21354
   undefined4 onGameEvent(GameEvent*);  // 0x00a2b28c, 返回槽在 r0
   uint onSyncMyWorldFromServer(MapInfoHttp const&);  // 0x00a23d84
   void onSyncMyWorldFromServerFinish();  // 0x00a214b0
@@ -57,7 +57,7 @@ public:
   undefined4 reqSetMapBlack(long long, bool);  // 0x00a213ec
   undefined4 reqSetMapChosen(long long, bool);  // 0x00a213e8
   undefined4 reqStopDownload(long long);  // 0x00a24d30
-  void reqStopUpload(long long, bool);  // 0x00a203b0
+  undefined4 reqStopUpload(long long, bool);  // 0x00a203b0
   int reqUpload(long long);  // 0x00a2a8f8
   void reqUploadTempFile(UploadTempFileInfo&);  // 0x00a235b8
   void resetOpenStatusOfShareWorlds();  // 0x00a214e4

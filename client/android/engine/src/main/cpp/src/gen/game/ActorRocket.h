@@ -38,7 +38,7 @@ public:
   // ---- non-virtual member functions ----
   void broadAttribChanges(int, int);  // 0x00d13060
   undefined4 changeFuel(int, bool, bool);  // 0x00d130dc
-  void changeState(ROCKET_STATE, bool, bool);  // 0x00d1332c
+  undefined4 changeState(ROCKET_STATE, bool, bool);  // 0x00d1332c
   int checkRided(ClientActor*, bool);  // 0x00d13238
   void collisionByBlock();  // 0x00d13a80
   int create(World*, int, int, int, float, float, float);  // 0x00d124c0

@@ -32,8 +32,8 @@ public:
   // ---- non-virtual member functions ----
   void addHeat(int);  // 0x0072711c
   undefined4 bindActor(long long);  // 0x00728218
-  void changeAttractState(int);  // 0x00726ef4
-  void changeRoastState(int);  // 0x007229cc
+  undefined4 changeAttractState(int);  // 0x00726ef4
+  undefined4 changeRoastState(int);  // 0x007229cc
   void checkBindModsState();  // 0x0072814c
   uint checkIfAttractFull();  // 0x00722c28
   uint checkIfAttractMobs();  // 0x00722c0c

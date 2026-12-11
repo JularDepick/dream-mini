@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gen/game/ActorBody.h"
 #include "cm_rt.h"
 #include "ClientMonster.h"
 #include "stubs.h"
@@ -251,7 +252,7 @@ void ClientActorPet::update(float f1) {
 // ---- onDie @ 00d6cfc8  (_ZN14ClientActorPet5onDieEv)
 void ClientActorPet::onDie() {
   ClientMonster::onDie();
-  stub_ActorBody_setCurAnim(fld_0x70_u32(), 3, 0);
+  reinterpret_cast<ActorBody *>((uintptr_t)fld_0x70_u32())->setCurAnim(3, 0);
 }
 
 // ---- getObjType @ 00d6c840  (_ZN14ClientActorPet10getObjTypeEv)

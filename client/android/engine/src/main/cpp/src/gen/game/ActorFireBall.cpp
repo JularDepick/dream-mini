@@ -41,6 +41,7 @@ int ActorFireBall::getObjType()
 
 void ActorFireBall::initFlySound()
 {
+  return;
 }
 
 undefined4 ActorFireBall::setAcceleration(Ogre::Vector3 const&)

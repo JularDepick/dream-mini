@@ -97,8 +97,8 @@ public:
   char isActionDisabled();  // 0x00cc430c
   undefined4 isNewStatus();  // 0x00cc1dc8
   int manageShieldLife(float);  // 0x00cc3bdc
-  void removeBuff(int, bool, int);  // 0x00cc811c
-  void removeBuffByIndex(int);  // 0x00cc9164
+  undefined4 removeBuff(int, bool, int);  // 0x00cc811c
+  undefined4 removeBuffByIndex(int);  // 0x00cc9164
   void removeBuffByNature(int);  // 0x00cc83b4
   void removeEnchant(int, int);  // 0x00cc18d0
   void removeEquipBuff(int);  // 0x00cc8390
