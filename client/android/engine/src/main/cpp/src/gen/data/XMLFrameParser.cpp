@@ -448,6 +448,7 @@ undefined4 XMLFrameParser::BackDropParser(Frame* p1, Ogre::XMLNode v2)
 void XMLFrameParser::FanShpaeParser(Frame* p1, Ogre::XMLNode v2)
 {
   return;
+  return;
 }
 
 // ---- FrameParserRecursive @ 00f4ac6c

@@ -185,6 +185,7 @@ undefined4 TransferMgr::setTransferVehicle(int, WCoord const&, ActorVehicleAssem
 void TransferMgr::showBlockTransferCoreName(int arg1, bool arg2)
 {
   return;
+  return;
 }
 
 int TransferMgr::syncTransferData(ClientPlayer*, int)

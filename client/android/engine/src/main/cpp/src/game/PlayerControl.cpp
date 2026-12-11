@@ -204,11 +204,13 @@ int PlayerControl::getViewModeNum()
 void PlayerControl::onTriggerUseAction()
 {
   return;
+  return;
 }
 
 // ---- onUseActionEnd @ 0096e9e8  (_ZN13PlayerControl14onUseActionEndEv)
 void PlayerControl::onUseActionEnd()
 {
+  return;
   return;
 }
 

@@ -89,6 +89,7 @@ void SandBoxManager::unSubscibe_(IEventExcute *cb, unsigned short a, unsigned ch
 void SandBoxManager::update(float arg1)
 {
   return;
+  return;
 }
 
 static_assert(sizeof(SandBoxManager_layout32) == 96, "sizeof mismatch for SandBoxManager");

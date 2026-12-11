@@ -376,6 +376,7 @@ undefined4 BlockButton::getTickInterval()
 void BlockButton::onBlockAdded(World* p1, WCoord const& p2)
 {
   return;
+  return;
 }
 
 // ---- onBlockRemoved @ 00d99a54

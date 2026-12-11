@@ -37,6 +37,7 @@ int BlockMaterial::getClassName() const
 void BlockMaterial::update(unsigned int arg1)
 {
   return;
+  return;
 }
 
 // ---- getGeomName @ 0x006c0954
@@ -54,11 +55,13 @@ undefined4 BlockMaterial::getDefaultGeomName()
 void BlockMaterial::createBlockMesh(BaseSection* arg1, WCoord const& arg2, SectionMesh* arg3)
 {
   return;
+  return;
 }
 
 // ---- createBlockMeshEx @ 006c09a8
 void BlockMaterial::createBlockMeshEx(BaseSection* arg1, WCoord const& arg2, SectionMesh* arg3)
 {
+  return;
   return;
 }
 
@@ -158,6 +161,7 @@ undefined4 BlockMaterial::canPlacedAgain(World* arg1, int arg2, Ogre::Vector3 co
 void BlockMaterial::onBlockPlacedBy(World* arg1, WCoord const& arg2, ClientPlayer* arg3, Ogre::Vector3 const& arg4, bool arg5, int arg6)
 {
   return;
+  return;
 }
 
 // ---- isOpaqueCube @ 006c09b4
@@ -235,11 +239,13 @@ undefined4 BlockMaterial::getTickRandomly()
 void BlockMaterial::blockTick(World* arg1, WCoord const& arg2)
 {
   return;
+  return;
 }
 
 // ---- onPlayRandEffect @ 006c0a14
 void BlockMaterial::onPlayRandEffect(World* arg1, WCoord const& arg2)
 {
+  return;
   return;
 }
 
@@ -259,11 +265,13 @@ undefined4 BlockMaterial::canTickImmediate()
 void BlockMaterial::onBlockAdded(World* arg1, WCoord const& arg2)
 {
   return;
+  return;
 }
 
 // ---- onBlockRemoved @ 006c0a24
 void BlockMaterial::onBlockRemoved(World* arg1, WCoord const& arg2, int arg3, int arg4)
 {
+  return;
   return;
 }
 
@@ -281,6 +289,7 @@ void BlockMaterial::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
 // ---- onBlockDestroyedBy @ 0x006c0a30 ----
 void BlockMaterial::onBlockDestroyedBy(World* arg1, WCoord const& arg2, int arg3, BLOCK_DESTROY_REASON_T arg4, ClientActor* arg5)
 {
+  return;
   return;
 }
 
@@ -313,11 +322,13 @@ undefined4 BlockMaterial::onActorCollidedWithBlock(World* arg1, WCoord const& ar
 void BlockMaterial::onActorWalking(World* arg1, WCoord const& arg2, ClientActor* arg3)
 {
   return;
+  return;
 }
 
 // ---- onNotify @ 006c0a44
 void BlockMaterial::onNotify(World* arg1, WCoord const& arg2, int arg3)
 {
+  return;
   return;
 }
 
@@ -456,11 +467,13 @@ undefined4 BlockMaterial::getDrawType()
 void BlockMaterial::setSpecialBlockActive(World* arg1, WCoord const& arg2, bool arg3)
 {
   return;
+  return;
 }
 
 // ---- setFuncBlockTrigger @ 006bf9d4
 void BlockMaterial::setFuncBlockTrigger(World* arg1, WCoord const& arg2, bool arg3)
 {
+  return;
   return;
 }
 
@@ -473,6 +486,7 @@ undefined4 BlockMaterial::getFuncBlockTrigger(World* arg1, WCoord const& arg2)
 // ---- refreshCusotmBlock @ 006bf9dc
 void BlockMaterial::refreshCusotmBlock()
 {
+  return;
   return;
 }
 
@@ -491,11 +505,13 @@ undefined4 BlockMaterial::getPhisicMeshBitWithWorld(World* arg1, WCoord const& a
 void BlockMaterial::ignoreCheckUpBlockWhenNotify(bool arg1)
 {
   return;
+  return;
 }
 
 // ---- tickCS @ 006c0b68
 void BlockMaterial::tickCS()
 {
+  return;
   return;
 }
 

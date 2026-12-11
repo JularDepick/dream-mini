@@ -10,6 +10,7 @@ SceneEffectGeom::SceneEffectGeom()
 void SceneEffectGeom::Clear()
 {
   return;
+  return;
 }
 
 // ---- IsActive @ 00e488dc

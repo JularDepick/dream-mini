@@ -98,6 +98,7 @@ undefined4 BlockRopeHeader::onTrigger(World*, WCoord const&, DirectionType, Clie
 void BlockRopeHeader::onNotify(World* arg1, WCoord const& arg2, int arg3)
 {
   return;
+  return;
 }
 
 uint BlockRopeHeader::canPutOntoPos(WorldProxy*, WCoord const&)
@@ -144,11 +145,13 @@ undefined4 BlockRopeHeader::newObject()
 void BlockRopeHeader::onNotifyVehicleWorld(VehicleWorld* arg1, WCoord const& arg2, int arg3)
 {
   return;
+  return;
 }
 
 // ---- onNotifyWorld @ 006dba48
 void BlockRopeHeader::onNotifyWorld(World* arg1, WCoord const& arg2, int arg3)
 {
+  return;
   return;
 }
 

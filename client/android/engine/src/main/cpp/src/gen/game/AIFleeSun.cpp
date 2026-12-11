@@ -49,6 +49,7 @@ void AIFleeSun::start()
 void AIFleeSun::reset()
 {
   return;
+  return;
 }
 
 undefined4 AIFleeSun::findPossibleShelter()

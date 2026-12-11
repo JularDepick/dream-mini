@@ -44,6 +44,7 @@ undefined4 ContainerWheel::load(void const*)
 void ContainerWheel::updateDisplay(float arg1)
 {
   return;
+  return;
 }
 
 static_assert(sizeof(ContainerWheel_layout32) == 100, "sizeof mismatch for ContainerWheel");

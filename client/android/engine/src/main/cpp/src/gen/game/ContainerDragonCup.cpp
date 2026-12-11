@@ -39,11 +39,13 @@ ContainerDragonCup::~ContainerDragonCup()
 void ContainerDragonCup::onAttachUI()
 {
   return;
+  return;
 }
 
 // ---- onDetachUI @ 00dd450c
 void ContainerDragonCup::onDetachUI()
 {
+  return;
   return;
 }
 

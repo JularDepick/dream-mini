@@ -1601,6 +1601,7 @@ void EditBox::OnChar(Ogre::InputEvent const& p1, bool b2)
 void EditBox::OnCopy()
 {
   return;
+  return;
 }
 
 // ---- OnCut @ 00f079c4
@@ -1621,6 +1622,7 @@ void EditBox::OnKeyDown(Ogre::InputEvent const&, bool)
 // ---- OnPaste @ 00f072e0
 void EditBox::OnPaste()
 {
+  return;
   return;
 }
 

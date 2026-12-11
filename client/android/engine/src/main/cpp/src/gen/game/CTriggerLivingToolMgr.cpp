@@ -23,6 +23,7 @@ void CTriggerLivingToolMgr::cancelSelect()
 void CTriggerLivingToolMgr::clearAllLivesTool()
 {
   return;
+  return;
 }
 
 void CTriggerLivingToolMgr::createLivesInWorld()

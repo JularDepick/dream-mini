@@ -39,6 +39,7 @@ void AIClosestDance::start()
 void AIClosestDance::reset()
 {
   return;
+  return;
 }
 
 void AIClosestDance::update()

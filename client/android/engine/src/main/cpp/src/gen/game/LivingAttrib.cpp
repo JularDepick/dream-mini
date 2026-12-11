@@ -78,11 +78,13 @@ void LivingAttrib::clearrevive(int arg1)
 void LivingAttrib::staminaUsed(float arg1)
 {
   return;
+  return;
 }
 
 // ---- dropEquipItemsToChest @ 00cc0508
 void LivingAttrib::dropEquipItemsToChest(int arg1)
 {
+  return;
   return;
 }
 
@@ -90,11 +92,13 @@ void LivingAttrib::dropEquipItemsToChest(int arg1)
 void LivingAttrib::ApplyWeaponEnchantEffect(ActorBody* arg1)
 {
   return;
+  return;
 }
 
 // ---- SyncWeaponEnchantEffect @ 00cc0510
 void LivingAttrib::SyncWeaponEnchantEffect()
 {
+  return;
   return;
 }
 

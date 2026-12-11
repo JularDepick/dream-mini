@@ -22,6 +22,7 @@ void MinimapRenderer::clearResources()
 void MinimapRenderer::clearSceneWorld()
 {
   return;
+  return;
 }
 
 void MinimapRenderer::projectPointToScreen(int&, int&, WCoord const&, World*)

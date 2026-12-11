@@ -67,6 +67,7 @@ undefined4 BlockSimpleCloset::onTrigger(World*, WCoord const&, DirectionType, Cl
 void BlockSimpleCloset::onNotify(World* arg1, WCoord const& arg2, int arg3)
 {
   return;
+  return;
 }
 
 // ---- convertDataByRotate @ 006e2e38

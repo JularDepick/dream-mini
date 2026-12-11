@@ -40,10 +40,12 @@ VehicleJointSpring::~VehicleJointSpring()
 void VehicleJointSpring::tick()
 {
   return;
+  return;
 }
 
 // ---- update @ 00d8e788  (_ZN18VehicleJointSpring6updateEf)
 void VehicleJointSpring::update(float f1)
 {
+  return;
   return;
 }

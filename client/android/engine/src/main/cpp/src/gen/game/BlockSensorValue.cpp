@@ -99,6 +99,7 @@ void BlockSensorValue::onBlockPlacedBy(World* a1, WCoord const& a2, ClientPlayer
 void BlockSensorValue::onBlockDestroyedBy(World* arg1, WCoord const& arg2, int arg3, BLOCK_DESTROY_REASON_T arg4, ClientActor* arg5)
 {
   return;
+  return;
 }
 
 undefined4 BlockSensorValue::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

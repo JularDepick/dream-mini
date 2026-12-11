@@ -53,6 +53,7 @@ void AIEvade::reset()
 void AIEvade::update()
 {
   return;
+  return;
 }
 
 bool AIEvade::atkDist(ClientActor*)

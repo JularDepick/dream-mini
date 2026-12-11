@@ -43,6 +43,7 @@ undefined4 BlueprintBlockMaterial::createContainer(World*, WCoord const& arg2)
 void BlueprintBlockMaterial::onPlayRandEffect(World* arg1, WCoord const& arg2)
 {
   return;
+  return;
 }
 
 void BlueprintBlockMaterial::onBlockRemoved(World*, WCoord const&, int, int)

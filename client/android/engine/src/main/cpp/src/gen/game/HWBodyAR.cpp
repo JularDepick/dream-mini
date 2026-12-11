@@ -16,6 +16,7 @@ HWBodyAR::~HWBodyAR()
 void HWBodyAR::onSetReadTPose()
 {
   return;
+  return;
 }
 
 void HWBodyAR::setUpperBodyAR()

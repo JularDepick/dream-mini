@@ -26,11 +26,13 @@ int PythonScriptWrap::call(char const*, char const*, char const*)
 void PythonScriptWrap::on_msg(char const* arg1)
 {
   return;
+  return;
 }
 
 // ---- trigger @ 00f8ccc8
 void PythonScriptWrap::trigger(char const* arg1, char const* arg2)
 {
+  return;
   return;
 }
 
@@ -77,6 +79,7 @@ void PythonScriptWrap::LoadPythonFileDef()
 // ---- Update @ 0x00f8cd70 ----
 void PythonScriptWrap::Update(double param_2)
 {
+  return;
   return;
 }
 

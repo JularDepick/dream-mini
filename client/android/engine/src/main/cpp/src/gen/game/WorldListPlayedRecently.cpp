@@ -14,6 +14,7 @@ WorldListPlayedRecently::~WorldListPlayedRecently()
 void WorldListPlayedRecently::GetCacheHostUinRecently()
 {
   return;
+  return;
 }
 
 int WorldListPlayedRecently::GetWorldListRecentlyByIndex(int)

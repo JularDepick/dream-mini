@@ -39,11 +39,13 @@ ContainerHorseEgg::~ContainerHorseEgg()
 void ContainerHorseEgg::onAttachUI()
 {
   return;
+  return;
 }
 
 // ---- onDetachUI @ 00dd9014
 void ContainerHorseEgg::onDetachUI()
 {
+  return;
   return;
 }
 

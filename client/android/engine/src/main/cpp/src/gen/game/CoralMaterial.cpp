@@ -30,6 +30,7 @@ undefined4 CoralMaterial::getTickRandomly()
 void CoralMaterial::blockTick(World* arg1, WCoord const& arg2)
 {
   return;
+  return;
 }
 
 void CoralMaterial::onNotify(World*, WCoord const&, int)

@@ -61,6 +61,8 @@ ReflectEffect::~ReflectEffect()
 void ReflectEffect::prepare(Ogre::SceneRenderer*, unsigned int)
 {
   return;
+  return;
+  return;
 }
 
 // ---- getEffectWeight @ 00e9a2e8
@@ -112,6 +114,8 @@ void ReflectEffect::onLostDevice()
 // ---- doRender @ 0x00e9a344 ----
 void ReflectEffect::doRender()
 {
+  return;
+  return;
   return;
 }
 

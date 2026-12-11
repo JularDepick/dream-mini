@@ -37,6 +37,7 @@ void AIWatchClosest::start()
 void AIWatchClosest::reset()
 {
   return;
+  return;
 }
 
 void AIWatchClosest::update()

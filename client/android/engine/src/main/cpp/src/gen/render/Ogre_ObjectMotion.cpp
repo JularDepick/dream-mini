@@ -60,12 +60,14 @@ void ObjectMotion::InitObject(Ogre::Entity*)
 void ObjectMotion::DelayStopObject(Ogre::Entity*, float)
 
 {
+  return;
 }
 
 // ---- OnPause @ 0x00eca484: 空实现 ----
 void ObjectMotion::OnPause(bool, float, Ogre::Entity*)
 
 {
+  return;
 }
 
 // ---- GetParent @ 0x00eca488: 基类无父指针, 恒返回 0 ----
@@ -79,12 +81,14 @@ Ogre::ObjectMotion* ObjectMotion::GetParent()
 void ObjectMotion::SetParent(Ogre::ObjectMotion*)
 
 {
+  return;
 }
 
 // ---- OnRestartObject @ 0x00eca490: 空实现 ----
 void ObjectMotion::OnRestartObject(Ogre::Entity*, float)
 
 {
+  return;
 }
 
 // ---- SetLodLevel(LOD_LEVEL) @ 0x00eca494: LOD 写 +0x38 ----
@@ -109,6 +113,9 @@ void ObjectMotion::OnChildStart(Ogre::ObjectMotion*, Ogre::Entity*)
 
 {
   return;
+  return;
+  return;
+  return;
 }
 
 // ---- OnChildEnd @ 00eca4a0
@@ -116,12 +123,14 @@ void ObjectMotion::OnChildEnd(Ogre::ObjectMotion*, Ogre::Entity*)
 
 {
   return;
+  return;
 }
 
 // ---- OnChildStop @ 00eca4a4
 void ObjectMotion::OnChildStop(Ogre::ObjectMotion*, Ogre::Entity*)
 
 {
+  return;
   return;
 }
 

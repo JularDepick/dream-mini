@@ -91,11 +91,13 @@ MovableObject::MovableObject()
 void MovableObject::enableUVMask(bool, bool)
 {
   return;
+  return;
 }
 
 // ---- setLiuGuangTexture @ 00e96184
 void MovableObject::setLiuGuangTexture(char const*)
 {
+  return;
   return;
 }
 
@@ -221,6 +223,7 @@ void MovableObject::buildLocalMatrix()
 // ---- prepareFrame @ 00e97b78
 void MovableObject::prepareFrame()
 {
+  return;
   return;
 }
 

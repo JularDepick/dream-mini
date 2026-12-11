@@ -51,6 +51,7 @@ void ActorAttrib::onDie()
 void ActorAttrib::resetByToggleGameMakerMode()
 {
   return;
+  return;
 }
 
 // ---- getMoveSpeed @ 00cc054c

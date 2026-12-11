@@ -33,6 +33,7 @@ void BlockSimpleCupBoard::onBlockDestroyedBy(World*, WCoord const&, int, BLOCK_D
 void BlockSimpleCupBoard::onNotify(World* arg1, WCoord const& arg2, int arg3)
 {
   return;
+  return;
 }
 
 // ---- getBlockGeomID @ 0x006e3898

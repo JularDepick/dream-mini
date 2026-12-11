@@ -51,6 +51,7 @@ void ListBox::AddGroup(Frame*)
 void ListBox::CopyMembers(ListBox* arg1)
 {
   return;
+  return;
 }
 
 undefined4 ListBox::GetItemFrame(int a1, int a2)

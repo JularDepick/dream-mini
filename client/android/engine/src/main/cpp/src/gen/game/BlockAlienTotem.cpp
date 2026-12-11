@@ -38,6 +38,7 @@ undefined4 BlockAlienTotem::createContainer(World*, WCoord const&)
 void BlockAlienTotem::onPlayRandEffect(World* arg1, WCoord const& arg2)
 {
   return;
+  return;
 }
 
 void BlockAlienTotem::onBlockAdded(World* a1, WCoord const& a2)

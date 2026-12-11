@@ -56,11 +56,13 @@ int GameSettings::getKeyBindKeyName(int p1)
 void GameSettings::loadSettings()
 {
   return;
+  return;
 }
 
 // ---- saveSettings @ 00a354bc
 void GameSettings::saveSettings()
 {
+  return;
   return;
 }
 

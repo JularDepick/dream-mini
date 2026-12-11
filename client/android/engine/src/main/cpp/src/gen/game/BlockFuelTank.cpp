@@ -145,11 +145,13 @@ undefined4 BlockFuelTank::newObject()
 void BlockFuelTank::onNotifyVehicleWorld(VehicleWorld* arg1, WCoord const& arg2, int arg3)
 {
   return;
+  return;
 }
 
 // ---- onNotifyWorld @ 00daf410
 void BlockFuelTank::onNotifyWorld(World* arg1, WCoord const& arg2, int arg3)
 {
+  return;
   return;
 }
 

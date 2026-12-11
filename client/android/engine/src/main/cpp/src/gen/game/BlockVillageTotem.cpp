@@ -83,6 +83,7 @@ undefined4 BlockVillageTotem::createContainer(World*, WCoord const&)
 void BlockVillageTotem::onBlockAdded(World* arg1, WCoord const& arg2)
 {
   return;
+  return;
 }
 
 void BlockVillageTotem::onBlockRemoved(World*, WCoord const&, int, int)

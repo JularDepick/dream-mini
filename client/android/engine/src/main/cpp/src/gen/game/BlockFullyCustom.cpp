@@ -28,6 +28,7 @@ int BlockFullyCustom::getGeomName()
 void BlockFullyCustom::createBlockMesh(BaseSection* arg1, WCoord const& arg2, SectionMesh* arg3)
 {
   return;
+  return;
 }
 
 // ---- isOpaqueCube @ 00daf700

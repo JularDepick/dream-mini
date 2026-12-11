@@ -255,6 +255,7 @@ undefined4 GameEventQue::getEventName(GameEvent* p1)
 void GameEventQue::postScreenImageCapturer()
 {
   return;
+  return;
 }
 
 // ---- allocEvent @ 00afd66c

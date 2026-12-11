@@ -332,7 +332,7 @@ void Material::ClearMacros() { mMacroKey.reset(); }
 void Material::checkRenderUsageExist(Ogre::RenderUsage usage) { mMacroKey.checkRenderUsageExist(usage); }
 
 // ---- AddTechName @ 00e740bc: 原库是空函数(0x00e740bc 只有 bx lr).
-void Material::AddTechName(Ogre::FixedString) { }
+void Material::AddTechName(Ogre::FixedString) { return; }
 
 // ---- ResetAllKeyWord @ 00e744bc
 void Material::ResetAllKeyWord() { mMacroKey.ResetAllKeyWord(); }

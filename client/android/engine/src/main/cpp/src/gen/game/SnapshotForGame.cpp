@@ -66,6 +66,7 @@ void SnapshotForGame::onLostDevice()
 void SnapshotForGame::onRestoreDevice()
 {
   return;
+  return;
 }
 
 undefined4 SnapshotForGame::removeSnapshotByIndex(int)

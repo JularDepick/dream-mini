@@ -35,6 +35,7 @@ undefined4 BlockHydarmMoving::onTrigger(World*, WCoord const&, DirectionType, Cl
 void BlockHydarmMoving::onNotify(World* arg1, WCoord const& arg2, int arg3)
 {
   return;
+  return;
 }
 
 // ---- canPutOntoPos @ 00dc1b44

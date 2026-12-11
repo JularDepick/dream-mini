@@ -45,6 +45,7 @@ void BlockTickMgr::addBlockEvent(WCoord const&, int, int, int)
 void BlockTickMgr::flushFrameChangeBlocks()
 {
   return;
+  return;
 }
 
 void BlockTickMgr::getActiveChunks()
@@ -65,11 +66,13 @@ undefined4 BlockTickMgr::onBlockEventReceived(BlockEventData const&)
 void BlockTickMgr::onEraseChunk(Chunk* arg1)
 {
   return;
+  return;
 }
 
 // ---- onInsertChunk @ 009c7c90
 void BlockTickMgr::onInsertChunk(Chunk* arg1)
 {
+  return;
   return;
 }
 

@@ -33,6 +33,7 @@ int BlockImportModel::getGeomName()
 void BlockImportModel::createBlockMesh(BaseSection* arg1, WCoord const& arg2, SectionMesh* arg3)
 {
   return;
+  return;
 }
 
 // ---- isOpaqueCube @ 00dc1d80

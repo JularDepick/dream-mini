@@ -19,11 +19,13 @@ WSAStartupSingleton::~WSAStartupSingleton()
 void WSAStartupSingleton::AddRef()
 {
   return;
+  return;
 }
 
 // ---- Deref @ 0102f38c
 void WSAStartupSingleton::Deref()
 {
+  return;
   return;
 }
 

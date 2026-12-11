@@ -155,6 +155,7 @@ void EffectManager::setParticleEffectScale(char const*, WCoord const&, float)
 void EffectManager::stopActorSound(ClientActor* arg1, char const* arg2, bool arg3)
 {
   return;
+  return;
 }
 
 void EffectManager::stopAllSoundEffects()

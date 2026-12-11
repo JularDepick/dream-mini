@@ -71,6 +71,7 @@ void SnapshotMgr::onLostDevice()
 void SnapshotMgr::onRestoreDevice()
 {
   return;
+  return;
 }
 
 void SnapshotMgr::requestSnapshot()

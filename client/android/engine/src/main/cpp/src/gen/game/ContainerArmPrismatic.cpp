@@ -65,6 +65,7 @@ void ContainerArmPrismatic::updateTick()
 void ContainerArmPrismatic::updateDisplay(float arg1)
 {
   return;
+  return;
 }
 
 // ---- remoteMarkBlockForUpdate @ 00dceba4

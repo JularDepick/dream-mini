@@ -522,6 +522,7 @@ void BackPack::updateProductContainer(int)
 void BackPack::validateItems()
 {
   return;
+  return;
 }
 
 static_assert(sizeof(BackPack_layout32) == 768, "sizeof mismatch for BackPack");

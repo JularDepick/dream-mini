@@ -59,6 +59,7 @@ void AILookIdle::start()
 void AILookIdle::reset()
 {
   return;
+  return;
 }
 
 void AILookIdle::update()

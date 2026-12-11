@@ -313,6 +313,7 @@ int VehicleWorld::clear()
 void VehicleWorld::tick()
 {
   return;
+  return;
 }
 
 // ---- getRealWorld @ 006dfe1c

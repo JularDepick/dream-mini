@@ -31,6 +31,7 @@ void VehicleContainerMgr::destroyContainer(WCoord const&)
 void VehicleContainerMgr::clearContainers()
 {
   return;
+  return;
 }
 
 int VehicleContainerMgr::getContainer(WCoord const&)

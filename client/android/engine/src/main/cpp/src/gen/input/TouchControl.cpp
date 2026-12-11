@@ -2684,6 +2684,7 @@ void TouchControl::renderDigProgress(float fDt)
 // ---- renderNoviceUIEffect @ 00a4a9c4
 void TouchControl::renderNoviceUIEffect()
 {
+  return;
     return;
 }
 

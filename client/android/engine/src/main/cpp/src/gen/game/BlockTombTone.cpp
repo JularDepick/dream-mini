@@ -37,6 +37,7 @@ int BlockTombTone::getClassName() const
 void BlockTombTone::update(unsigned int arg1)
 {
   return;
+  return;
 }
 
 // ---- hasContainer @ 006edeb8
@@ -54,17 +55,20 @@ undefined4 BlockTombTone::createContainer(World*, WCoord const&)
 void BlockTombTone::blockTick(World* arg1, WCoord const& arg2)
 {
   return;
+  return;
 }
 
 // ---- onPlayRandEffect @ 006edee0
 void BlockTombTone::onPlayRandEffect(World* arg1, WCoord const& arg2)
 {
   return;
+  return;
 }
 
 // ---- onBlockAdded @ 006ededc
 void BlockTombTone::onBlockAdded(World* arg1, WCoord const& arg2)
 {
+  return;
   return;
 }
 
@@ -94,6 +98,7 @@ undefined4 BlockTombTone::onTrigger(World*, WCoord const&, DirectionType, Client
 // ---- onNotify @ 006eded4
 void BlockTombTone::onNotify(World* arg1, WCoord const& arg2, int arg3)
 {
+  return;
   return;
 }
 

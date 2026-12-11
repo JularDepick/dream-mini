@@ -39,6 +39,7 @@ void AIBeg::start()
 void AIBeg::reset()
 {
   return;
+  return;
 }
 
 void AIBeg::update()

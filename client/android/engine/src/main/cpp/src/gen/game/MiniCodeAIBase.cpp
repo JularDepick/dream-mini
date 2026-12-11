@@ -29,11 +29,13 @@ MiniCodeAIBase::~MiniCodeAIBase()
 void MiniCodeAIBase::preTick()
 {
   return;
+  return;
 }
 
 // ---- onArrived @ 00fcfebc
 void MiniCodeAIBase::onArrived()
 {
+  return;
   return;
 }
 

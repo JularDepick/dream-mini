@@ -46,6 +46,7 @@ undefined4 BlockMechaRotater::createContainer(World*, WCoord const&)
 void BlockMechaRotater::onPlayRandEffect(World* arg1, WCoord const& arg2)
 {
   return;
+  return;
 }
 
 void BlockMechaRotater::onBlockRemoved(World*, WCoord const&, int, int)

@@ -190,6 +190,7 @@ void WebFrame::CopyMembers(WebFrame* p1)
 void WebFrame::ExecuteJS(char const* p1)
 {
   return;
+  return;
 }
 
 // ---- GetCursor @ 00f4a9c4
@@ -222,11 +223,13 @@ void WebFrame::LoadUrl(char const* p1)
 void WebFrame::OnBrowserCreated()
 {
   return;
+  return;
 }
 
 // ---- OnCefKeyEvent @ 00f4a9d0
 void WebFrame::OnCefKeyEvent(int n1)
 {
+  return;
   return;
 }
 
@@ -234,11 +237,13 @@ void WebFrame::OnCefKeyEvent(int n1)
 void WebFrame::OnOpenIDLibrary(int n1)
 {
   return;
+  return;
 }
 
 // ---- OnSaveScriptContent @ 00f4a9d8
 void WebFrame::OnSaveScriptContent(char const* p1)
 {
+  return;
   return;
 }
 
@@ -254,11 +259,13 @@ void WebFrame::Reload()
 void WebFrame::ResetBrowserPosition()
 {
   return;
+  return;
 }
 
 // ---- SetCursor @ 00f4a9c8
 void WebFrame::SetCursor(char const* p1)
 {
+  return;
   return;
 }
 
@@ -266,11 +273,13 @@ void WebFrame::SetCursor(char const* p1)
 void WebFrame::SetForbidInnerLinkFlag(bool b1)
 {
   return;
+  return;
 }
 
 // ---- SetLibraryJsonData @ 00f4a9e0
 void WebFrame::SetLibraryJsonData(char const* p1)
 {
+  return;
   return;
 }
 
@@ -278,11 +287,13 @@ void WebFrame::SetLibraryJsonData(char const* p1)
 void WebFrame::SetText(char const* p1)
 {
   return;
+  return;
 }
 
 // ---- ShowBrowserPanel @ 00f4a930
 void WebFrame::ShowBrowserPanel(bool b1)
 {
+  return;
   return;
 }
 

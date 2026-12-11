@@ -66,6 +66,7 @@ undefined4 BlockHomeFruiter::createContainer(World*, WCoord const&)
 void BlockHomeFruiter::onBlockAdded(World* arg1, WCoord const& arg2)
 {
   return;
+  return;
 }
 
 void BlockHomeFruiter::onBlockRemoved(World*, WCoord const&, int, int)

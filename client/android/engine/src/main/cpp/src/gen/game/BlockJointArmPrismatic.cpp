@@ -88,6 +88,7 @@ undefined4 BlockJointArmPrismatic::createContainer(World*, WCoord const& arg2)
 void BlockJointArmPrismatic::onPlayRandEffect(World* arg1, WCoord const& arg2)
 {
   return;
+  return;
 }
 
 // ---- onBlockAdded @ 0x00dc38b8 ----
@@ -182,6 +183,7 @@ void BlockJointArmPrismatic::onNotifyVehicleWorld(VehicleWorld*, WCoord const&, 
 // ---- onNotifyWorld @ 00dc2980
 void BlockJointArmPrismatic::onNotifyWorld(World* arg1, WCoord const& arg2, int arg3)
 {
+  return;
   return;
 }
 

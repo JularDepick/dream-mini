@@ -159,6 +159,7 @@ void PerfSampler::pause()
 void PerfSampler::resetContext(PerfContext_t* arg1)
 {
   return;
+  return;
 }
 
 // ---- resume @ 00eae3ec

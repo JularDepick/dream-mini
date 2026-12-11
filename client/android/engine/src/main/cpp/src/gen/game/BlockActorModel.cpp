@@ -26,6 +26,7 @@ int BlockActorModel::getClassName() const
 void BlockActorModel::createBlockMesh(BaseSection* arg1, WCoord const& arg2, SectionMesh* arg3)
 {
   return;
+  return;
 }
 
 void BlockActorModel::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)

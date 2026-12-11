@@ -22,7 +22,7 @@ struct WsMsgDataView
 
 // ---- onOpen @ 00df76f4 / onClose @ 00df76f8 / onError @ 00df76fc
 // 原库三函数均为立即返回.
-void LuaWebSocket::onOpen(Ogre::WebSocket*) {}
+void LuaWebSocket::onOpen(Ogre::WebSocket*) { return; }
 void LuaWebSocket::onClose(Ogre::WebSocket*) {}
 void LuaWebSocket::onError(Ogre::WebSocket*, int) {}
 

@@ -29,6 +29,7 @@ undefined4 AISeparate::willRun()
 void AISeparate::start()
 {
   return;
+  return;
 }
 
 // ---- reset @ 0x006b9e48
@@ -46,6 +47,7 @@ void AISeparate::reset()
 // ---- update @ 006b9bc4
 void AISeparate::update()
 {
+  return;
   return;
 }
 

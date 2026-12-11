@@ -65,6 +65,7 @@ undefined4 BlockJointSpherical::createContainer(World*, WCoord const&)
 void BlockJointSpherical::onPlayRandEffect(World* arg1, WCoord const& arg2)
 {
   return;
+  return;
 }
 
 
@@ -72,12 +73,14 @@ void BlockJointSpherical::onPlayRandEffect(World* arg1, WCoord const& arg2)
 void BlockJointSpherical::onBlockAdded(World* arg1, WCoord const& arg2)
 {
   return;
+  return;
 }
 
 
 // ---- onBlockRemoved @ 0x00dc38f0 ----
 void BlockJointSpherical::onBlockRemoved(World* arg1, WCoord const& arg2, int arg3, int arg4)
 {
+  return;
   return;
 }
 
@@ -119,12 +122,14 @@ undefined4 BlockJointSpherical::newObject()
 void BlockJointSpherical::onNotifyVehicleWorld(VehicleWorld* arg1, WCoord const& arg2, int arg3)
 {
   return;
+  return;
 }
 
 
 // ---- onNotifyWorld @ 0x00dc3c0c ----
 void BlockJointSpherical::onNotifyWorld(World* arg1, WCoord const& arg2, int arg3)
 {
+  return;
   return;
 }
 

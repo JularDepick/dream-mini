@@ -18,11 +18,13 @@ GameNetHostMsgHandler::~GameNetHostMsgHandler()
 void GameNetHostMsgHandler::onHostAddPartner(int n1)
 {
   return;
+  return;
 }
 
 // ---- onHostConnectFailed @ 00846b5c
 void GameNetHostMsgHandler::onHostConnectFailed()
 {
+  return;
   return;
 }
 
@@ -30,11 +32,13 @@ void GameNetHostMsgHandler::onHostConnectFailed()
 void GameNetHostMsgHandler::onHostConnectionLost(int n1)
 {
   return;
+  return;
 }
 
 // ---- handleSyncChunkData2Host @ 00a90f80
 void GameNetHostMsgHandler::handleSyncChunkData2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -42,11 +46,13 @@ void GameNetHostMsgHandler::handleSyncChunkData2Host(int n1, tagPackData const& 
 void GameNetHostMsgHandler::handleRoleEnterWorld2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleRoleLeaveWorld2Host @ 00a90f88
 void GameNetHostMsgHandler::handleRoleLeaveWorld2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -54,11 +60,13 @@ void GameNetHostMsgHandler::handleRoleLeaveWorld2Host(int n1, tagPackData const&
 void GameNetHostMsgHandler::handleRoleMove2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleActorRevive2Host @ 00a90f90
 void GameNetHostMsgHandler::handleActorRevive2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -66,11 +74,13 @@ void GameNetHostMsgHandler::handleActorRevive2Host(int n1, tagPackData const& p2
 void GameNetHostMsgHandler::handleActorGetAccountItem2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleRoleGotoPos2Host @ 00a90f98
 void GameNetHostMsgHandler::handleRoleGotoPos2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -78,11 +88,13 @@ void GameNetHostMsgHandler::handleRoleGotoPos2Host(int n1, tagPackData const& p2
 void GameNetHostMsgHandler::handleBlockInteract2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleBlockPunch2Host @ 00a90fa0
 void GameNetHostMsgHandler::handleBlockPunch2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -90,11 +102,13 @@ void GameNetHostMsgHandler::handleBlockPunch2Host(int n1, tagPackData const& p2)
 void GameNetHostMsgHandler::handleItemUse2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleSetHook2Host @ 00a90fa8
 void GameNetHostMsgHandler::handleSetHook2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -102,11 +116,13 @@ void GameNetHostMsgHandler::handleSetHook2Host(int n1, tagPackData const& p2)
 void GameNetHostMsgHandler::handleItemSkillUse2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handlePlayerSpecialSkill2Host @ 00a90fb0
 void GameNetHostMsgHandler::handlePlayerSpecialSkill2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -114,11 +130,13 @@ void GameNetHostMsgHandler::handlePlayerSpecialSkill2Host(int n1, tagPackData co
 void GameNetHostMsgHandler::handleSpecialItemUse2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleActorInteract2Host @ 00a90fb8
 void GameNetHostMsgHandler::handleActorInteract2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -126,11 +144,13 @@ void GameNetHostMsgHandler::handleActorInteract2Host(int n1, tagPackData const& 
 void GameNetHostMsgHandler::handleActorAnim2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleAccountHorse2Host @ 00a90fc0
 void GameNetHostMsgHandler::handleAccountHorse2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -138,11 +158,13 @@ void GameNetHostMsgHandler::handleAccountHorse2Host(int n1, tagPackData const& p
 void GameNetHostMsgHandler::handleBackPackGridSwap2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleBackPackGridDiscard2Host @ 00a90fc8
 void GameNetHostMsgHandler::handleBackPackGridDiscard2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -150,11 +172,13 @@ void GameNetHostMsgHandler::handleBackPackGridDiscard2Host(int n1, tagPackData c
 void GameNetHostMsgHandler::handleBackPackGridEquipWeapon2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleBackPackSort2Host @ 00a90fd0
 void GameNetHostMsgHandler::handleBackPackSort2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -162,11 +186,13 @@ void GameNetHostMsgHandler::handleBackPackSort2Host(int n1, tagPackData const& p
 void GameNetHostMsgHandler::handleStorageBoxSort2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleBackPackSetItem2Host @ 00a90fd8
 void GameNetHostMsgHandler::handleBackPackSetItem2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -174,11 +200,13 @@ void GameNetHostMsgHandler::handleBackPackSetItem2Host(int n1, tagPackData const
 void GameNetHostMsgHandler::handleBackPackSetItemWithoutLimit2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleBackPackMoveItem2Host @ 00a90fe0
 void GameNetHostMsgHandler::handleBackPackMoveItem2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -186,11 +214,13 @@ void GameNetHostMsgHandler::handleBackPackMoveItem2Host(int n1, tagPackData cons
 void GameNetHostMsgHandler::handleGetAccountItems2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleCraftItem2Host @ 00a90fe8
 void GameNetHostMsgHandler::handleCraftItem2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -198,11 +228,13 @@ void GameNetHostMsgHandler::handleCraftItem2Host(int n1, tagPackData const& p2)
 void GameNetHostMsgHandler::handleEnchantItem2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleEnchantItemRandom2Host @ 00a90ff0
 void GameNetHostMsgHandler::handleEnchantItemRandom2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -210,11 +242,13 @@ void GameNetHostMsgHandler::handleEnchantItemRandom2Host(int n1, tagPackData con
 void GameNetHostMsgHandler::handleRepairItem2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleLootItem2Host @ 00a90ff8
 void GameNetHostMsgHandler::handleLootItem2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -222,11 +256,13 @@ void GameNetHostMsgHandler::handleLootItem2Host(int n1, tagPackData const& p2)
 void GameNetHostMsgHandler::handleStoreItem2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleCloseContainer2Host @ 00a91000
 void GameNetHostMsgHandler::handleCloseContainer2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -234,11 +270,13 @@ void GameNetHostMsgHandler::handleCloseContainer2Host(int n1, tagPackData const&
 void GameNetHostMsgHandler::handleNeedContainerPassword2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleCloseDialogue2Host @ 00a91008
 void GameNetHostMsgHandler::handleCloseDialogue2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -246,11 +284,13 @@ void GameNetHostMsgHandler::handleCloseDialogue2Host(int n1, tagPackData const& 
 void GameNetHostMsgHandler::handleAnswerTask2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleCompleteTask2Host @ 00a91010
 void GameNetHostMsgHandler::handleCompleteTask2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -258,11 +298,13 @@ void GameNetHostMsgHandler::handleCompleteTask2Host(int n1, tagPackData const& p
 void GameNetHostMsgHandler::handleChat2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleYMVoice2Host @ 00a91018
 void GameNetHostMsgHandler::handleYMVoice2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -270,11 +312,13 @@ void GameNetHostMsgHandler::handleYMVoice2Host(int n1, tagPackData const& p2)
 void GameNetHostMsgHandler::handlePlayerMount2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handlePlayerMoveInput2Host @ 00a91020
 void GameNetHostMsgHandler::handlePlayerMoveInput2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -282,11 +326,13 @@ void GameNetHostMsgHandler::handlePlayerMoveInput2Host(int n1, tagPackData const
 void GameNetHostMsgHandler::handlePlayerSleep2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleNpcTrade2Host @ 00a91028
 void GameNetHostMsgHandler::handleNpcTrade2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -294,11 +340,13 @@ void GameNetHostMsgHandler::handleNpcTrade2Host(int n1, tagPackData const& p2)
 void GameNetHostMsgHandler::handleApplyPermits2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleHeartBeat2Host @ 00a91030
 void GameNetHostMsgHandler::handleHeartBeat2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -306,11 +354,13 @@ void GameNetHostMsgHandler::handleHeartBeat2Host(int n1, tagPackData const& p2)
 void GameNetHostMsgHandler::handleGunSpread2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleSyncSetInfo2Host @ 00a91038
 void GameNetHostMsgHandler::handleSyncSetInfo2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -318,11 +368,13 @@ void GameNetHostMsgHandler::handleSyncSetInfo2Host(int n1, tagPackData const& p2
 void GameNetHostMsgHandler::handleGunDoReload2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleSyncGridUserData2Host @ 00a91040
 void GameNetHostMsgHandler::handleSyncGridUserData2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -330,11 +382,13 @@ void GameNetHostMsgHandler::handleSyncGridUserData2Host(int n1, tagPackData cons
 void GameNetHostMsgHandler::handleTrainMove2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleYMChangeRole2Host @ 00a91048
 void GameNetHostMsgHandler::handleYMChangeRole2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -342,11 +396,13 @@ void GameNetHostMsgHandler::handleYMChangeRole2Host(int n1, tagPackData const& p
 void GameNetHostMsgHandler::handleBasketBallOperator2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleSpectatorMode2Host @ 00a91050
 void GameNetHostMsgHandler::handleSpectatorMode2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -354,11 +410,13 @@ void GameNetHostMsgHandler::handleSpectatorMode2Host(int n1, tagPackData const& 
 void GameNetHostMsgHandler::handleSpectatorType2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleSetSpetatorPlayer2Host @ 00a91058
 void GameNetHostMsgHandler::handleSetSpetatorPlayer2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -366,11 +424,13 @@ void GameNetHostMsgHandler::handleSetSpetatorPlayer2Host(int n1, tagPackData con
 void GameNetHostMsgHandler::handleActorTeleport2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleSetPlayerModelAni2Host @ 00a91060
 void GameNetHostMsgHandler::handleSetPlayerModelAni2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -378,11 +438,13 @@ void GameNetHostMsgHandler::handleSetPlayerModelAni2Host(int n1, tagPackData con
 void GameNetHostMsgHandler::handleSetMyViewModeToSpectator2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleSetBobblingToSpectator2Host @ 00a91068
 void GameNetHostMsgHandler::handleSetBobblingToSpectator2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -390,11 +452,13 @@ void GameNetHostMsgHandler::handleSetBobblingToSpectator2Host(int n1, tagPackDat
 void GameNetHostMsgHandler::handleBallOperate2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleRocketTeleport2Host @ 00a91070
 void GameNetHostMsgHandler::handleRocketTeleport2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -402,11 +466,13 @@ void GameNetHostMsgHandler::handleRocketTeleport2Host(int n1, tagPackData const&
 void GameNetHostMsgHandler::handlePlayAct2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handlePlayerSkin2Host @ 00a91078
 void GameNetHostMsgHandler::handlePlayerSkin2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -414,11 +480,13 @@ void GameNetHostMsgHandler::handlePlayerSkin2Host(int n1, tagPackData const& p2)
 void GameNetHostMsgHandler::handleCreateBlueprint2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleBluePrintPreBlock2Host @ 00a91080
 void GameNetHostMsgHandler::handleBluePrintPreBlock2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -426,11 +494,13 @@ void GameNetHostMsgHandler::handleBluePrintPreBlock2Host(int n1, tagPackData con
 void GameNetHostMsgHandler::handleGravityOperate2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleMakeCustomModel2Host @ 00a91088
 void GameNetHostMsgHandler::handleMakeCustomModel2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -438,11 +508,13 @@ void GameNetHostMsgHandler::handleMakeCustomModel2Host(int n1, tagPackData const
 void GameNetHostMsgHandler::handleSelectMobSpawnBlock2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleTransfer2Host @ 00a91090
 void GameNetHostMsgHandler::handleTransfer2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -450,11 +522,13 @@ void GameNetHostMsgHandler::handleTransfer2Host(int n1, tagPackData const& p2)
 void GameNetHostMsgHandler::handleTransferStatus2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleSyncLoveAmbassadorIcon2Host @ 00a91098
 void GameNetHostMsgHandler::handleSyncLoveAmbassadorIcon2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -462,11 +536,13 @@ void GameNetHostMsgHandler::handleSyncLoveAmbassadorIcon2Host(int n1, tagPackDat
 void GameNetHostMsgHandler::handleTransferTarget2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleNpcShopGetInfo2Host @ 00a910a0
 void GameNetHostMsgHandler::handleNpcShopGetInfo2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -474,11 +550,13 @@ void GameNetHostMsgHandler::handleNpcShopGetInfo2Host(int n1, tagPackData const&
 void GameNetHostMsgHandler::handleNpcShopBuySku2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleCloseEditActorModel2Host @ 00a910a8
 void GameNetHostMsgHandler::handleCloseEditActorModel2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -486,11 +564,13 @@ void GameNetHostMsgHandler::handleCloseEditActorModel2Host(int n1, tagPackData c
 void GameNetHostMsgHandler::handlePackGiftItemChg2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleVehiclePreBlock2Host @ 00a910b0
 void GameNetHostMsgHandler::handleVehiclePreBlock2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -498,11 +578,13 @@ void GameNetHostMsgHandler::handleVehiclePreBlock2Host(int n1, tagPackData const
 void GameNetHostMsgHandler::handleVehicleItemUse2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleVehicleStartBlock2Host @ 00a910b8
 void GameNetHostMsgHandler::handleVehicleStartBlock2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -510,11 +592,13 @@ void GameNetHostMsgHandler::handleVehicleStartBlock2Host(int n1, tagPackData con
 void GameNetHostMsgHandler::handleVehicleAttribChange2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleWorkshopItemInfo2Host @ 00a910c0
 void GameNetHostMsgHandler::handleWorkshopItemInfo2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -522,11 +606,13 @@ void GameNetHostMsgHandler::handleWorkshopItemInfo2Host(int n1, tagPackData cons
 void GameNetHostMsgHandler::handlePlayerVehicleMoveInput2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handlePlayerResetVehicle2Host @ 00a910c8
 void GameNetHostMsgHandler::handlePlayerResetVehicle2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -534,11 +620,13 @@ void GameNetHostMsgHandler::handlePlayerResetVehicle2Host(int n1, tagPackData co
 void GameNetHostMsgHandler::handlePlayerMotionStateChange2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handlePlayerClick2Host @ 00a910d0
 void GameNetHostMsgHandler::handlePlayerClick2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -546,11 +634,13 @@ void GameNetHostMsgHandler::handlePlayerClick2Host(int n1, tagPackData const& p2
 void GameNetHostMsgHandler::handlePlayerSelectShortcut2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleTriggerPlayerAttri2Host @ 00a910d8
 void GameNetHostMsgHandler::handleTriggerPlayerAttri2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -558,11 +648,13 @@ void GameNetHostMsgHandler::handleTriggerPlayerAttri2Host(int n1, tagPackData co
 void GameNetHostMsgHandler::handlePlayerAttrScale2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleReqDownloadResUrl2Host @ 00a910e0
 void GameNetHostMsgHandler::handleReqDownloadResUrl2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -570,11 +662,13 @@ void GameNetHostMsgHandler::handleReqDownloadResUrl2Host(int n1, tagPackData con
 void GameNetHostMsgHandler::handleCloseFullyCustomModelUI2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handlePlayerNavFinished2Host @ 00a910e8
 void GameNetHostMsgHandler::handlePlayerNavFinished2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -582,11 +676,13 @@ void GameNetHostMsgHandler::handlePlayerNavFinished2Host(int n1, tagPackData con
 void GameNetHostMsgHandler::handlePlayTriggerSound2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handlePlayerJumpOnce2Host @ 00a910f0
 void GameNetHostMsgHandler::handlePlayerJumpOnce2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -594,11 +690,13 @@ void GameNetHostMsgHandler::handlePlayerJumpOnce2Host(int n1, tagPackData const&
 void GameNetHostMsgHandler::handleCloudServerPlayerPermit2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleCloudServerAuthority2Host @ 00a910f8
 void GameNetHostMsgHandler::handleCloudServerAuthority2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -606,11 +704,13 @@ void GameNetHostMsgHandler::handleCloudServerAuthority2Host(int n1, tagPackData 
 void GameNetHostMsgHandler::handleSSTask2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleVehicleAssembleLine2Host @ 00a91100
 void GameNetHostMsgHandler::handleVehicleAssembleLine2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -618,11 +718,13 @@ void GameNetHostMsgHandler::handleVehicleAssembleLine2Host(int n1, tagPackData c
 void GameNetHostMsgHandler::handleVehicleAssembleLineOperate2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleUpdateActionerData2Host @ 00a91108
 void GameNetHostMsgHandler::handleUpdateActionerData2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -630,11 +732,13 @@ void GameNetHostMsgHandler::handleUpdateActionerData2Host(int n1, tagPackData co
 void GameNetHostMsgHandler::handleVehicleWorkshopLine2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleCloudServerChangePlayerTeam2Host @ 00a91110
 void GameNetHostMsgHandler::handleCloudServerChangePlayerTeam2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -642,11 +746,13 @@ void GameNetHostMsgHandler::handleCloudServerChangePlayerTeam2Host(int n1, tagPa
 void GameNetHostMsgHandler::handleCloudServerAutoMute2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleWorkshopLineUpdate2Host @ 00a91118
 void GameNetHostMsgHandler::handleWorkshopLineUpdate2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -654,11 +760,13 @@ void GameNetHostMsgHandler::handleWorkshopLineUpdate2Host(int n1, tagPackData co
 void GameNetHostMsgHandler::handleMapEditHandle2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleMapEditRevoke2Host @ 00a91120
 void GameNetHostMsgHandler::handleMapEditRevoke2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -666,11 +774,13 @@ void GameNetHostMsgHandler::handleMapEditRevoke2Host(int n1, tagPackData const& 
 void GameNetHostMsgHandler::handleCloudRoomOnwerStartGame2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleCloudRoomKickOff2Host @ 00a91128
 void GameNetHostMsgHandler::handleCloudRoomKickOff2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -678,11 +788,13 @@ void GameNetHostMsgHandler::handleCloudRoomKickOff2Host(int n1, tagPackData cons
 void GameNetHostMsgHandler::handleUsePackingFCMItem2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleCreatePackingCM2Host @ 00a91130
 void GameNetHostMsgHandler::handleCreatePackingCM2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -690,11 +802,13 @@ void GameNetHostMsgHandler::handleCreatePackingCM2Host(int n1, tagPackData const
 void GameNetHostMsgHandler::handlePlayerInputKeys2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handlePlayerInputContent2Host @ 00a91138
 void GameNetHostMsgHandler::handlePlayerInputContent2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -702,11 +816,13 @@ void GameNetHostMsgHandler::handlePlayerInputContent2Host(int n1, tagPackData co
 void GameNetHostMsgHandler::handleSensorContainerData2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleCarryActor2Host @ 00a91140
 void GameNetHostMsgHandler::handleCarryActor2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -714,11 +830,13 @@ void GameNetHostMsgHandler::handleCarryActor2Host(int n1, tagPackData const& p2)
 void GameNetHostMsgHandler::handleVillagerModifyName2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleSaveTombStone2Host @ 00a91148
 void GameNetHostMsgHandler::handleSaveTombStone2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -726,11 +844,13 @@ void GameNetHostMsgHandler::handleSaveTombStone2Host(int n1, tagPackData const& 
 void GameNetHostMsgHandler::handleCustomModelPre2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleMoveMobBackpack2Host @ 00a91150
 void GameNetHostMsgHandler::handleMoveMobBackpack2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -738,11 +858,13 @@ void GameNetHostMsgHandler::handleMoveMobBackpack2Host(int n1, tagPackData const
 void GameNetHostMsgHandler::handleMobInteractItem2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handlePlayerAltarLuckyDraw2Host @ 00a91158
 void GameNetHostMsgHandler::handlePlayerAltarLuckyDraw2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -750,11 +872,13 @@ void GameNetHostMsgHandler::handlePlayerAltarLuckyDraw2Host(int n1, tagPackData 
 void GameNetHostMsgHandler::handleDeformationSkin2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleResetDeformation2Host @ 00a91160
 void GameNetHostMsgHandler::handleResetDeformation2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -762,11 +886,13 @@ void GameNetHostMsgHandler::handleResetDeformation2Host(int n1, tagPackData cons
 void GameNetHostMsgHandler::handleRestoreDefomation2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleRolePushArch2Host @ 00a91168
 void GameNetHostMsgHandler::handleRolePushArch2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -774,11 +900,13 @@ void GameNetHostMsgHandler::handleRolePushArch2Host(int n1, tagPackData const& p
 void GameNetHostMsgHandler::handlePrayTimeHost(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleSummonPet2Host @ 00a91170
 void GameNetHostMsgHandler::handleSummonPet2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 
@@ -786,11 +914,13 @@ void GameNetHostMsgHandler::handleSummonPet2Host(int n1, tagPackData const& p2)
 void GameNetHostMsgHandler::handleHomelandRanchAnimalState2Host(int n1, tagPackData const& p2)
 {
   return;
+  return;
 }
 
 // ---- handleRequestAvtarModel2Host @ 00a91178
 void GameNetHostMsgHandler::handleRequestAvtarModel2Host(int n1, tagPackData const& p2)
 {
+  return;
   return;
 }
 

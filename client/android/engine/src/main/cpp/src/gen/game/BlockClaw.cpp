@@ -58,6 +58,7 @@ undefined4 BlockClaw::createContainer(World*, WCoord const&)
 void BlockClaw::onPlayRandEffect(World* arg1, WCoord const& arg2)
 {
   return;
+  return;
 }
 
 
@@ -65,12 +66,14 @@ void BlockClaw::onPlayRandEffect(World* arg1, WCoord const& arg2)
 void BlockClaw::onBlockAdded(World* arg1, WCoord const& arg2)
 {
   return;
+  return;
 }
 
 
 // ---- onBlockRemoved @ 0x00d9ce3c ----
 void BlockClaw::onBlockRemoved(World* arg1, WCoord const& arg2, int arg3, int arg4)
 {
+  return;
   return;
 }
 
@@ -112,12 +115,14 @@ undefined4 BlockClaw::newObject()
 void BlockClaw::onNotifyVehicleWorld(VehicleWorld* arg1, WCoord const& arg2, int arg3)
 {
   return;
+  return;
 }
 
 
 // ---- onNotifyWorld @ 0x00d9d0f4 ----
 void BlockClaw::onNotifyWorld(World* arg1, WCoord const& arg2, int arg3)
 {
+  return;
   return;
 }
 

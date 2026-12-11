@@ -66,6 +66,7 @@ VehicleJointArmPrismatic::~VehicleJointArmPrismatic()
 void VehicleJointArmPrismatic::SetArrive(bool b1)
 {
   return;
+  return;
 }
 
 // ---- setMove @ 00d8e0b0  (_ZN24VehicleJointArmPrismatic7setMoveEb)
@@ -78,6 +79,7 @@ undefined4 VehicleJointArmPrismatic::setMove(bool b1)
 // ---- setLoopType @ 00d8e0b4  (_ZN24VehicleJointArmPrismatic11setLoopTypeEc)
 void VehicleJointArmPrismatic::setLoopType(char c1)
 {
+  return;
   return;
 }
 
@@ -108,6 +110,7 @@ undefined4 VehicleJointArmPrismatic::setExtendSize(float f1)
 // ---- initExtendSize @ 00d8e0e0  (_ZN24VehicleJointArmPrismatic14initExtendSizeEi)
 void VehicleJointArmPrismatic::initExtendSize(int n1)
 {
+  return;
   return;
 }
 

@@ -10,4 +10,5 @@ DynamicCost::DynamicCost()
 void DynamicCost::tick()
 {
   return;
+  return;
 }

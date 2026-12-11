@@ -58,6 +58,7 @@ undefined4 BlockGravitySystem::onTrigger(World*, WCoord const&, DirectionType, C
 void BlockGravitySystem::onNotify(World* arg1, WCoord const& arg2, int arg3)
 {
   return;
+  return;
 }
 
 // ---- getBlockGeomID @ 0x00db8544

@@ -27,6 +27,7 @@ int AICombine::continueRun()
 void AICombine::start()
 {
   return;
+  return;
 }
 
 void AICombine::reset()

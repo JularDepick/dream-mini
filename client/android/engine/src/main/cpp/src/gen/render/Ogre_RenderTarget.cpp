@@ -50,6 +50,8 @@ undefined4 RenderTarget::isSuccessCreateDSBuffer()
 void RenderTarget::setStretchRect(int, int, int, int, int, int, int, int)
 {
   return;
+  return;
+  return;
 }
 
 }

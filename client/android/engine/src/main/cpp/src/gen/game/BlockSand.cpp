@@ -51,11 +51,13 @@ void BlockSand::onNotify(World*, WCoord const&, int)
 void BlockSand::onStartFalling(ActorFallingSand* arg1)
 {
   return;
+  return;
 }
 
 // ---- onFinishFalling @ 006dd244
 void BlockSand::onFinishFalling(World* arg1, WCoord const& arg2, int arg3)
 {
+  return;
   return;
 }
 

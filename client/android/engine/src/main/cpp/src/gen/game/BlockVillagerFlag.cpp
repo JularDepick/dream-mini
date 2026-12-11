@@ -68,6 +68,7 @@ undefined4 BlockVillagerFlag::createContainer(World*, WCoord const&)
 void BlockVillagerFlag::onBlockAdded(World* arg1, WCoord const& arg2)
 {
   return;
+  return;
 }
 
 void BlockVillagerFlag::onBlockRemoved(World*, WCoord const&, int, int)

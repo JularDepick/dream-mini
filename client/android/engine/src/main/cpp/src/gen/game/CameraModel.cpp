@@ -136,6 +136,7 @@ void CameraModel::playItemMotion(char const *arg1, bool arg2, int arg3, float ar
 void CameraModel::playWeaponMotion(char const* arg1, bool arg2, int arg3, float arg4)
 {
   return;
+  return;
 }
 
 // ---- resetShakeTime @ 00ddf600
@@ -215,6 +216,7 @@ void CameraModel::stopItemMotion(int)
 // ---- stopWeaponMotion @ 00ddeef4
 void CameraModel::stopWeaponMotion(int arg1)
 {
+  return;
   return;
 }
 

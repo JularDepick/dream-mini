@@ -367,6 +367,7 @@ undefined4 Ogre::GetNetworkState()
 void Ogre::GetOpenFile(char const* param_2, char const* param_3, char const* param_4, char* param_5)
 {
   return;
+  return;
 }
 
 undefined4 Ogre::GetOperatorAndNetworkType()
@@ -573,6 +574,7 @@ void Ogre::LoadingForOldVersion(Ogre::FixedString&, Ogre::FixedString&, int&)
 void Ogre::LogInfo(char const* param_2)
 {
   return;
+  return;
 }
 
 
@@ -601,6 +603,7 @@ void Ogre::Normalize(Ogre::Vector3&)
 // ---- OGL_SetDefaultState @ 0x00f84a1c ----
 void Ogre::OGL_SetDefaultState()
 {
+  return;
   return;
 }
 
@@ -652,6 +655,7 @@ void Ogre::OnOpenMiniProgramWithType(int p0)
 // ---- OnRequestReview @ 0x00ee0274 ----
 void Ogre::OnRequestReview()
 {
+  return;
   return;
 }
 
@@ -780,6 +784,7 @@ void Ogre::OpenQQBuLuo()
 void Ogre::OpenSchemes(char const* param_2)
 {
   return;
+  return;
 }
 
 // ---- OppoHyperBoostGameActionBurst @ 0x00ee01b4 ----
@@ -842,6 +847,7 @@ void Ogre::PolygonRectClip(Ogre::UIFaceVert*, int, Ogre::UIFaceVert*, int, _cg_t
 void Ogre::PopMessageBox(char const* param_2, char const* param_3)
 {
   return;
+  return;
 }
 
 // ---- PullTPApp @ 0x00ee03bc ----
@@ -860,11 +866,13 @@ void Ogre::ReleasePointerArray(_cg_tmpl_std_vector_GameMod_std_allocator_GameMod
 void Ogre::SaveAccount(char const* param_2)
 {
   return;
+  return;
 }
 
 // ---- SaveImageToPng @ 0x00ef1184 ----
 void Ogre::SaveImageToPng(char const* param_2, unsigned param_3, unsigned param_4, unsigned param_5, char* param_6)
 {
+  return;
   return;
 }
 
@@ -1109,6 +1117,7 @@ void Ogre::calculatePaintColors59T(unsigned char, unsigned char, void *, void *)
 // ---- crashlyticsLog @ 0x00ee059c ----
 void Ogre::crashlyticsLog(char const* param_2)
 {
+  return;
   return;
 }
 

@@ -37,6 +37,7 @@ undefined4 SwimState::update(float)
 void SwimState::doBeforeLeaving()
 {
   return;
+  return;
 }
 
 static_assert(sizeof(SwimState_layout32) == 44, "sizeof mismatch for SwimState");

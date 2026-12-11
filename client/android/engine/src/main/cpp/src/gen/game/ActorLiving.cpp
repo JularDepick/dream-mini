@@ -228,6 +228,7 @@ uint ActorLiving::isSameTeam(ActorLiving* arg1)
 void ActorLiving::addGameScoreByRule(GAMEMAKER_RULE arg1, int arg2)
 {
   return;
+  return;
 }
 
 void ActorLiving::onBuffChange(int, int, int, int, int)
@@ -287,6 +288,7 @@ undefined4 ActorLiving::getUIModelViewScale()
 // ---- updateHPProgress @ 0x00ce4e2c ----
 void ActorLiving::updateHPProgress()
 {
+  return;
   return;
 }
 

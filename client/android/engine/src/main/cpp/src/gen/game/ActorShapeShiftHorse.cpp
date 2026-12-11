@@ -81,6 +81,7 @@ int ActorShapeShiftHorse::getObjType()
 void ActorShapeShiftHorse::motionHasChange()
 {
   return;
+  return;
 }
 
 undefined4 ActorShapeShiftHorse::newLocoMotion()

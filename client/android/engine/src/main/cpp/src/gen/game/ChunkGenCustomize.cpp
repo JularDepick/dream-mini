@@ -26,6 +26,7 @@ int ChunkGenCustomize::createChunk(int p1, int p2)
 void ChunkGenCustomize::initEcosysData(int arg1, int arg2)
 {
   return;
+  return;
 }
 
 // ---- hasSky @ 00dffa90

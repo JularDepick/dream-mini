@@ -513,11 +513,13 @@ undefined4 Button::OnInputMessage(Ogre::InputEvent const& p1)
 void Button::OnBeginDrag(unsigned int, int n2, int n3)
 {
   return;
+  return;
 }
 
 // ---- Init @ 00f74738
 void Button::Init()
 {
+  return;
   return;
 }
 

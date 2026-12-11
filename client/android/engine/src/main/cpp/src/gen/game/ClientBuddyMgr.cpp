@@ -30,6 +30,7 @@ void ClientBuddyMgr::addFriendChat(int, char*)
 void ClientBuddyMgr::answerAddBuddy(int arg1, char const* arg2, bool arg3)
 {
   return;
+  return;
 }
 
 void // ---- clearCurChatBuddyNoReadNum @ 0x00a09550 ----
@@ -196,6 +197,7 @@ undefined4 ClientBuddyMgr::removeOneBuddy(int)
 // ---- requestBuddyChg @ 00a093dc
 void ClientBuddyMgr::requestBuddyChg(int arg1, int arg2)
 {
+  return;
   return;
 }
 

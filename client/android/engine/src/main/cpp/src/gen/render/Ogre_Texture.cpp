@@ -26,6 +26,7 @@ undefined4 Texture::getAlphaTexture()
 void Texture::UpdateSelf(float)
 {
   return;
+  return;
 }
 
 // ---- isLoaded @ 00e7c13c

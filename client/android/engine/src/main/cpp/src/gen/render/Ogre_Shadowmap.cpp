@@ -60,6 +60,8 @@ Shadowmap::~Shadowmap()
 void Shadowmap::queryShaderEnv(Ogre::ShaderEnvData&, Ogre::Matrix4 const&)
 {
   return;
+  return;
+  return;
 }
 
 // ---- getEffectWeight @ 00e98c2c

@@ -88,6 +88,7 @@ void PCControl::GetDpadValueRaw(float &arg1, float &arg2)
 void PCControl::GetDpadValue(float& arg1, float& arg2)
 {
   return;
+  return;
 }
 
 void PCControl::onInputEvent(Ogre::InputEvent const&)

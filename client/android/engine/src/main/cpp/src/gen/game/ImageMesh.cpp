@@ -32,6 +32,7 @@ void ImageMesh::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
 void ImageMesh::setOverlay(int arg1)
 {
   return;
+  return;
 }
 
 // ---- getModelType @ 00b03468

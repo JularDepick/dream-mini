@@ -56,7 +56,7 @@ void MaterialTemplate::onLostDevice()
 }
 
 // ---- applyTechCcheToMaterial @ 00e76564: 原库是空函数(只有 bx lr).
-void MaterialTemplate::applyTechCcheToMaterial(Ogre::Material*, TechCache*) { }
+void MaterialTemplate::applyTechCcheToMaterial(Ogre::Material*, TechCache*) { return; }
 
 // ---- findParamByName @ 00e76478
 int MaterialTemplate::findParamByName(Ogre::FixedString const& name)

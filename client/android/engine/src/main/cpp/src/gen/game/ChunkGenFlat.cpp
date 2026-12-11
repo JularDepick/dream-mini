@@ -26,6 +26,7 @@ int ChunkGenFlat::createChunk(int p1, int p2)
 void ChunkGenFlat::initEcosysData(int arg1, int arg2)
 {
   return;
+  return;
 }
 
 // ---- getSpawnMinY @ 00dffd20

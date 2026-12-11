@@ -15,6 +15,7 @@ CKeywordFilter::~CKeywordFilter()
 void CKeywordFilter::Release()
 {
   return;
+  return;
 }
 
 void CKeywordFilter::Filter(char*, bool, bool)

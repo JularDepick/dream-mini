@@ -67,6 +67,7 @@ void ClientActorThrowable::update(float)
 void ClientActorThrowable::onCollideWithPlayer(ClientPlayer* arg1)
 {
   return;
+  return;
 }
 
 

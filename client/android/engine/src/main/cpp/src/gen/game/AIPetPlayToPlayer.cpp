@@ -39,6 +39,7 @@ void AIPetPlayToPlayer::reset()
 void AIPetPlayToPlayer::update()
 {
   return;
+  return;
 }
 
 static_assert(sizeof(AIPetPlayToPlayer_layout32) == 60, "sizeof mismatch for AIPetPlayToPlayer");

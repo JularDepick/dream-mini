@@ -58,11 +58,13 @@ void AIGetSpecialAttackattr::start()
 void AIGetSpecialAttackattr::reset()
 {
   return;
+  return;
 }
 
 // ---- update @ 006af7dc
 void AIGetSpecialAttackattr::update()
 {
+  return;
   return;
 }
 

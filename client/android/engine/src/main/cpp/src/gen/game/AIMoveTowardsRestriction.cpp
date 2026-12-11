@@ -41,6 +41,7 @@ void AIMoveTowardsRestriction::start()
 void AIMoveTowardsRestriction::reset()
 {
   return;
+  return;
 }
 
 static_assert(sizeof(AIMoveTowardsRestriction_layout32) == 28, "sizeof mismatch for AIMoveTowardsRestriction");

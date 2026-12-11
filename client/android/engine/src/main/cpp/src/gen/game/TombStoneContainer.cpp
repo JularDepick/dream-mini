@@ -27,11 +27,13 @@ undefined4 TombStoneContainer::index2Grid(int)
 void TombStoneContainer::onAttachUI()
 {
   return;
+  return;
 }
 
 // ---- onDetachUI @ 0070c938
 void TombStoneContainer::onDetachUI()
 {
+  return;
   return;
 }
 
@@ -83,6 +85,7 @@ undefined4 TombStoneContainer::getItemAndAttrib(_cg_tmpl_google_protobuf_Repeate
 // ---- updateTick @ 0070c930
 void TombStoneContainer::updateTick()
 {
+  return;
   return;
 }
 

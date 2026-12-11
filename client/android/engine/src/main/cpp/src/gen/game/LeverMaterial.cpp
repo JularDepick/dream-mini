@@ -49,6 +49,7 @@ undefined4 LeverMaterial::canProvidePower()
 void LeverMaterial::onBlockAdded(World* arg1, WCoord const& arg2)
 {
   return;
+  return;
 }
 
 void LeverMaterial::onBlockRemoved(World*, WCoord const&, int, int)

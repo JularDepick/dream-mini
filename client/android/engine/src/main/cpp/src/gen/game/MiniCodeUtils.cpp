@@ -11,6 +11,7 @@ MiniCodeUtils::MiniCodeUtils()
 void MiniCodeUtils::ANSItoUTF8(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char param_2)
 {
   return;
+  return;
 }
 
 void MiniCodeUtils::basic_string(jsonxx::Array, int)
@@ -93,6 +94,7 @@ bool MiniCodeUtils::uncompressZip(char const*, char const*)
 // ---- wcharToString @ 0x00fcd388 ----
 void MiniCodeUtils::wcharToString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char param_2, wchar_t* param_3)
 {
+  return;
   return;
 }
 

@@ -1626,6 +1626,7 @@ void MultiEditBox::OnChar(Ogre::InputEvent const& p1, bool b2)
 void MultiEditBox::OnCopy()
 {
   return;
+  return;
 }
 
 // ---- OnCut @ 00f2ed00
@@ -1645,6 +1646,7 @@ void MultiEditBox::OnKeyDown(Ogre::InputEvent const&, bool)
 // ---- OnPaste @ 00f2e024
 void MultiEditBox::OnPaste()
 {
+  return;
   return;
 }
 
@@ -1785,6 +1787,7 @@ void MultiEditBox::SelectAllText()
 // ---- SetDefaultText @ 00f2f5b0
 void MultiEditBox::SetDefaultText(char const* p1)
 {
+  return;
   return;
 }
 

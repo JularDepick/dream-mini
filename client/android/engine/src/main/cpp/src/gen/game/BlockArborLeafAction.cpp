@@ -25,11 +25,13 @@ void BlockArborLeafAction::blockTick(World*, WCoord const&)
 void BlockArborLeafAction::onBlockAdded(World* arg1, WCoord const& arg2)
 {
   return;
+  return;
 }
 
 // ---- onBlockRemoved @ 00d91ba0
 void BlockArborLeafAction::onBlockRemoved(World* arg1, WCoord const& arg2, int arg3, int arg4)
 {
+  return;
   return;
 }
 

@@ -36,6 +36,7 @@ int AITransfiguration::continueRun()
 void AITransfiguration::reset()
 {
   return;
+  return;
 }
 
 void AITransfiguration::update()

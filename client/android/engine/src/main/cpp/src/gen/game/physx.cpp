@@ -380,6 +380,7 @@ void physx::PxvRegisterHeightFields()
 void physx::PxvTerm()
 {
   return;
+  return;
 }
 
 // ---- SetMFrictionVsSlipGraph @ 013f92d0 ----

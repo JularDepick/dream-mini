@@ -18,6 +18,7 @@ undefined2 * SimulationFilterCallback::pairFound(unsigned int, unsigned int, phy
 // 原库空体.
 void SimulationFilterCallback::pairLost(unsigned int, unsigned int, physx::PxFilterData, unsigned int, physx::PxFilterData, bool)
 {
+  return;
 }
 
 // ---- statusChange @ 0x009ea314

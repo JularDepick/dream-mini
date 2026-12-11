@@ -65,6 +65,7 @@ void MemStat::addSize(unsigned int n)
 void MemStat::printAll()
 {
   return;
+  return;
 }
 
 // ---- MemStat::trackObj @ 00eaef70
@@ -72,6 +73,7 @@ void MemStat::printAll()
 // orig: 0x00eaef70
 void MemStat::trackObj(DebugObject*)
 {
+  return;
 }
 
 // ---- MemStat::untrackObj @ 00eaef74
@@ -80,6 +82,7 @@ void MemStat::trackObj(DebugObject*)
 void MemStat::untrackObj(DebugObject*)
 {
   return;
+  return;
 }
 
 // ---- MemStat::printTrackObjs @ 00eaef78
@@ -87,6 +90,7 @@ void MemStat::untrackObj(DebugObject*)
 // orig: 0x00eaef78
 void MemStat::printTrackObjs()
 {
+  return;
 }
 
 // ---- MemStat::getEntry @ 00eaef7c

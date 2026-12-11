@@ -77,6 +77,8 @@ PostEffectMgr::~PostEffectMgr()
 void PostEffectMgr::onRestoreDevice()
 {
   return;
+  return;
+  return;
 }
 
 // ---- doSceneRender @ 00e526c8
@@ -150,6 +152,8 @@ Ogre::RenderTarget* PostEffectMgr::getInputTarget()
 // ---- clearTempTargets @ 0x00e5284c ----
 void PostEffectMgr::clearTempTargets()
 {
+  return;
+  return;
   return;
 }
 

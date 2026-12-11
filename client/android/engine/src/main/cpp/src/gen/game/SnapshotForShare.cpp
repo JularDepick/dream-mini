@@ -29,6 +29,7 @@ void SnapshotForShare::onLostDevice()
 void SnapshotForShare::onRestoreDevice()
 {
   return;
+  return;
 }
 
 void SnapshotForShare::requestSaveSnapshot()

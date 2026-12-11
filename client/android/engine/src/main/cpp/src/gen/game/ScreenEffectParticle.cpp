@@ -19,6 +19,7 @@ ScreenEffectParticle::~ScreenEffectParticle()
 void ScreenEffectParticle::tick()
 {
   return;
+  return;
 }
 
 void ScreenEffectParticle::update(float)

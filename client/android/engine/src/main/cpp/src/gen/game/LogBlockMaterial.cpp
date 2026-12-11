@@ -35,6 +35,7 @@ undefined4 LogBlockMaterial::renderTexRotByDir()
 void LogBlockMaterial::onBlockAdded(World* arg1, WCoord const& arg2)
 {
   return;
+  return;
 }
 
 void LogBlockMaterial::onBlockRemoved(World*, WCoord const&, int, int)

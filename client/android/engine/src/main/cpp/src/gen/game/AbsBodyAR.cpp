@@ -52,11 +52,13 @@ void AbsBodyAR::onChooseKeyFrameFile(_cg_tmpl_std_basic_string_char_std_char_tra
 void AbsBodyAR::onSetReadTPose()
 {
   return;
+  return;
 }
 
 // ---- switchDataShowingPositionFlag @ 00fa6e70
 void AbsBodyAR::switchDataShowingPositionFlag()
 {
+  return;
   return;
 }
 
@@ -567,6 +569,7 @@ void AbsBodyAR::showCurLoopPlayingRow()
 void AbsBodyAR::showGameTips(char const* arg1)
 {
   return;
+  return;
 }
 
 void AbsBodyAR::startPlayingDemo(char const*)
@@ -616,6 +619,7 @@ void AbsBodyAR::switchUseWorldCenter()
 // ---- testModelData @ 00fa8d50
 void AbsBodyAR::testModelData()
 {
+  return;
   return;
 }
 

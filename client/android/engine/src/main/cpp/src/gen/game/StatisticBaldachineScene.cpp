@@ -33,6 +33,7 @@ void StatisticBaldachineScene::statisticEnter() const
 void StatisticBaldachineScene::statisticExit() const
 {
   return;
+  return;
 }
 
 void StatisticBaldachineScene::onAddAABB(WCoord const& a1, WCoord const& a2)

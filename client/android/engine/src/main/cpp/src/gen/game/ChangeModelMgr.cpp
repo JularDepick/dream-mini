@@ -116,12 +116,14 @@ void ChangeModelMgr::changeSkinModelActor(ActorBody*, _cg_tmpl_std_basic_string_
 void ChangeModelMgr::checkDownModel()
 {
   return;
+  return;
 }
 
 
 // ---- load @ 0x00a6a10c ----
 void ChangeModelMgr::load(long long arg1)
 {
+  return;
   return;
 }
 
@@ -134,11 +136,13 @@ void ChangeModelMgr::notifiyModel(int, _cg_tmpl_std_basic_string_char_std_char_t
 void ChangeModelMgr::requestModel(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char arg1)
 {
   return;
+  return;
 }
 
 // ---- save @ 00a6a110
 void ChangeModelMgr::save()
 {
+  return;
   return;
 }
 

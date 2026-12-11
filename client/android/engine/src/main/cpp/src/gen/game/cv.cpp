@@ -1055,6 +1055,7 @@ void cv::setIdentity(cv::_OutputArray const&, _cg_tmpl_cv_Scalar_double_const co
 void cv::setNumThreads(int arg1)
 {
   return;
+  return;
 }
 
 void cv::setUseOptimized(bool)

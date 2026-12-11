@@ -78,6 +78,7 @@ void AIPatrolOnBlock::reset()
 void AIPatrolOnBlock::update()
 {
   return;
+  return;
 }
 
 void AIPatrolOnBlock::getNextBlock()

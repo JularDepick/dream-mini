@@ -53,6 +53,7 @@ undefined4 MapEditCmdBase::Recover()
 void MapEditCmdBase::Tick()
 {
   return;
+  return;
 }
 
 int * MapEditCmdBase::GetBlocks()
@@ -63,6 +64,7 @@ int * MapEditCmdBase::GetBlocks()
 // ---- ClearBlocks @ 00df431c
 void MapEditCmdBase::ClearBlocks()
 {
+  return;
   return;
 }
 

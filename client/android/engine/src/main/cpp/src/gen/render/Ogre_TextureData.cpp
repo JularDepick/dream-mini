@@ -293,6 +293,7 @@ int TextureData::getImageFileFormat(char const* data, unsigned int size)
 void TextureData::saveToFile(char const*)
 {
   return;
+  return;
 }
 
 // ---- convertToARGBBuffer @ 00eefd44

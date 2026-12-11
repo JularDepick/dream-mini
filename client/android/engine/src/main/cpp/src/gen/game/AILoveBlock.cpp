@@ -42,6 +42,7 @@ void AILoveBlock::reset()
 void AILoveBlock::update()
 {
   return;
+  return;
 }
 
 undefined4 AILoveBlock::goTargetBlock()

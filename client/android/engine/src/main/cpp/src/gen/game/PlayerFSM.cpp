@@ -46,6 +46,7 @@ void PlayerFSM::performTransition(PlayerStateTransition)
 void PlayerFSM::resetToDefaultState()
 {
   return;
+  return;
 }
 
 void PlayerFSM::setDefaultState(PlayerStateID)

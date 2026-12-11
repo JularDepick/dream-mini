@@ -50,6 +50,7 @@ void AIMilking::reset()
 void AIMilking::update()
 {
   return;
+  return;
 }
 
 static_assert(sizeof(AIMilking_layout32) == 16, "sizeof mismatch for AIMilking");

@@ -593,11 +593,13 @@ void LayoutFrame::CalAbsRectSelf(unsigned int)
 void LayoutFrame::UpdateSelf(float f1)
 {
   return;
+  return;
 }
 
 // ---- Draw @ 00f22000
 void LayoutFrame::Draw()
 {
+  return;
   return;
 }
 
@@ -638,6 +640,7 @@ void LayoutFrame::DrawDebugBarEdge()
 // ---- onShowOrHide @ 00f22004
 void LayoutFrame::onShowOrHide()
 {
+  return;
   return;
 }
 

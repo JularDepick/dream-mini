@@ -63,6 +63,7 @@ void ClientActorBlockLaser::update(float arg1)
 void ClientActorBlockLaser::onCollideWithPlayer(ClientPlayer* arg1)
 {
   return;
+  return;
 }
 
 // ---- needCheckVisible @ 00d5d630
@@ -89,11 +90,13 @@ void ClientActorBlockLaser::getViewBox(CollideAABB&)
 void ClientActorBlockLaser::onImpactWithActor(ClientActor* arg1)
 {
   return;
+  return;
 }
 
 // ---- onImpactWithBlock @ 00d5d628
 void ClientActorBlockLaser::onImpactWithBlock(WCoord const* arg1, int arg2)
 {
+  return;
   return;
 }
 

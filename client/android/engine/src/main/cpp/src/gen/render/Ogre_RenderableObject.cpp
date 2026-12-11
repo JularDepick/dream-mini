@@ -18,6 +18,7 @@ Ogre::RuntimeClass const* Ogre::RenderableObject::getRTTI() const
 void RenderableObject::enableUVMask(bool, bool)
 {
   return;
+  return;
 }
 
 // ---- setLiuGuangTexture @ 007843c4
@@ -56,11 +57,13 @@ void RenderableObject::clearRenderUsageBits(Ogre::RenderUsage usage)
 void RenderableObject::getRenderPassRequired(Ogre::RenderPassDesc&)
 {
   return;
+  return;
 }
 
 // ---- visitSceneRenderer @ 00784400
 void RenderableObject::visitSceneRenderer(Ogre::SceneRenderer*)
 {
+  return;
   return;
 }
 

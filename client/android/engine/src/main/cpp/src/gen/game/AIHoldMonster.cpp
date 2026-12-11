@@ -61,6 +61,7 @@ void AIHoldMonster::reset()
 void AIHoldMonster::update()
 {
   return;
+  return;
 }
 
 undefined4 AIHoldMonster::holdTarget()

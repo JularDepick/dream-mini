@@ -50,6 +50,7 @@ undefined4 VineMaterial::getTickRandomly()
 void VineMaterial::blockTick(World* arg1, WCoord const& arg2)
 {
   return;
+  return;
 }
 
 undefined4 VineMaterial::getPlaceBlockData(World*, WCoord const&, DirectionType arg3, float, float, float, int)

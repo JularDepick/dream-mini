@@ -28,6 +28,7 @@ undefined4 SimpleProfiler::getTime()
 void SimpleProfiler::printAll()
 {
   return;
+  return;
 }
 
 void SimpleProfiler::resetAll()

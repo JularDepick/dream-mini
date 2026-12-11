@@ -71,11 +71,13 @@ void WheatMaterial::blockTick(World*, WCoord const&)
 void WheatMaterial::onBlockAdded(World* arg1, WCoord const& arg2)
 {
   return;
+  return;
 }
 
 // ---- onBlockRemoved @ 006f342c
 void WheatMaterial::onBlockRemoved(World* arg1, WCoord const& arg2, int arg3, int arg4)
 {
+  return;
   return;
 }
 

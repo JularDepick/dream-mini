@@ -84,6 +84,7 @@ void AISitBlock::reset()
 void AISitBlock::update()
 {
   return;
+  return;
 }
 
 undefined4 AISitBlock::goTargetBlock()

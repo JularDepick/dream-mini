@@ -33,6 +33,7 @@ void ActorTrainCar::update(float)
 void ActorTrainCar::onCollideWithPlayer(ClientPlayer* arg1)
 {
   return;
+  return;
 }
 
 void ActorTrainCar::applyActorCollision(ClientActor*)

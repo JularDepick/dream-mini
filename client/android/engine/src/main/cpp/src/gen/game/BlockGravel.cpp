@@ -34,6 +34,7 @@ undefined4 BlockGravel::getTickRandomly()
 void BlockGravel::blockTick(World* arg1, WCoord const& arg2)
 {
   return;
+  return;
 }
 
 // ---- getTickInterval @ 00db7434
@@ -56,6 +57,7 @@ void BlockGravel::onBlockAdded(World* a1, WCoord const& a2)
 // ---- onBlockDestroyedBy @ 0x00db7540 ----
 void BlockGravel::onBlockDestroyedBy(World* arg1, WCoord const& arg2, int arg3, BLOCK_DESTROY_REASON_T arg4, ClientActor* arg5)
 {
+  return;
   return;
 }
 
@@ -88,11 +90,13 @@ void BlockGravel::tickCS()
 void BlockGravel::onStartFalling(ActorFallingGravel* arg1)
 {
   return;
+  return;
 }
 
 // ---- onFinishFalling @ 00db743c
 void BlockGravel::onFinishFalling(World* arg1, WCoord const& arg2, int arg3)
 {
+  return;
   return;
 }
 

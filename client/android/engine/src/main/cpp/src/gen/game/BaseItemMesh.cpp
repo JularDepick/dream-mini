@@ -16,12 +16,14 @@ BaseItemMesh::~BaseItemMesh()
 void BaseItemMesh::setOverlay(int arg1)
 {
   return;
+  return;
 }
 
 
 // ---- playMotion @ 0x00784408 ----
 void BaseItemMesh::playMotion(char const* arg1, bool arg2, int arg3, float arg4)
 {
+  return;
   return;
 }
 
@@ -30,12 +32,14 @@ void BaseItemMesh::playMotion(char const* arg1, bool arg2, int arg3, float arg4)
 void BaseItemMesh::playAnim(int arg1)
 {
   return;
+  return;
 }
 
 
 // ---- stopAnim @ 0x00784414 ----
 void BaseItemMesh::stopAnim(int arg1)
 {
+  return;
   return;
 }
 
@@ -51,12 +55,14 @@ undefined4 BaseItemMesh::hasAnimPlaying(int)
 void BaseItemMesh::switchModel(int arg1, int arg2)
 {
   return;
+  return;
 }
 
 
 // ---- setInstanceAmbient @ 0x00784420 ----
 void BaseItemMesh::setInstanceAmbient(Ogre::ColourValue arg1)
 {
+  return;
   return;
 }
 
@@ -65,12 +71,14 @@ void BaseItemMesh::setInstanceAmbient(Ogre::ColourValue arg1)
 void BaseItemMesh::setInstanceData(Ogre::Vector4 const& arg1)
 {
   return;
+  return;
 }
 
 
 // ---- updateTick @ 0x00784430 ----
 void BaseItemMesh::updateTick()
 {
+  return;
   return;
 }
 
@@ -85,6 +93,7 @@ void BaseItemMesh::setMeshModel(bool arg1)
 // ---- stopMotion @ 0x0078440c ----
 void BaseItemMesh::stopMotion(int arg1)
 {
+  return;
   return;
 }
 

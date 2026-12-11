@@ -127,6 +127,7 @@ undefined4 * GameCamera::getRotation()
 void GameCamera::loadCaptureAnim()
 {
   return;
+  return;
 }
 
 void GameCamera::moveForward(float)
@@ -178,6 +179,7 @@ void GameCamera::rotateOnScreen(int arg1, int arg2)
 // ---- saveCaptureAnim @ 0072d110
 void GameCamera::saveCaptureAnim()
 {
+  return;
   return;
 }
 

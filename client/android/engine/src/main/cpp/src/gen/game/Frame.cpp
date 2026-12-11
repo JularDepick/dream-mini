@@ -2267,6 +2267,7 @@ undefined4 Frame::ProcessMouseWheel()
 void Frame::OnBeginDrag(unsigned int, int n2, int n3)
 {
   return;
+  return;
 }
 
 // ---- FindFrameOnPoint @ 00f141e4
@@ -2405,6 +2406,7 @@ void Frame::AddFontString(DRAWLAYER_T v1, FontString *p2)
 // ---- AddHitRect @ 00f10ecc
 void Frame::AddHitRect(LayoutRect const& p1)
 {
+  return;
   return;
 }
 
@@ -3063,6 +3065,7 @@ void Frame::DeleteChildFrame(char const* p1)
 void Frame::DisableDrawLayer(DRAWLAYER_T v1)
 {
   return;
+  return;
 }
 
 // ---- DrawBackDrop @ 00f0fe48
@@ -3097,6 +3100,7 @@ void Frame::DrawBackDrop()
 // ---- EnableDrawLayer @ 00f10ed8
 void Frame::EnableDrawLayer(DRAWLAYER_T v1)
 {
+  return;
   return;
 }
 
@@ -3447,6 +3451,7 @@ void Frame::MoveFrameRecursive(int n1, int n2)
 // ---- MoveTo @ 00f10ed0
 void Frame::MoveTo()
 {
+  return;
   return;
 }
 

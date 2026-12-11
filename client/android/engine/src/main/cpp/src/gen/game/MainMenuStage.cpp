@@ -157,6 +157,7 @@ void MainMenuStage::setClickEffectEnabled(bool a1)
 
 void MainMenuStage::tick()
 {
+  return;
 }
 
 // ---- unload @ 00a2b9b0

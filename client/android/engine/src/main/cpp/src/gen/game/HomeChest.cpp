@@ -81,11 +81,13 @@ undefined4 HomeChest::isFreeOpenGrowUp()
 void HomeChest::releasePlantBody()
 {
   return;
+  return;
 }
 
 // ---- update @ 00b06934
 void HomeChest::update(float arg1)
 {
+  return;
   return;
 }
 

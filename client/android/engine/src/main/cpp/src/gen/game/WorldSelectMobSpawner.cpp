@@ -220,6 +220,7 @@ void WorldSelectMobSpawner::init(int arg1)
 void WorldSelectMobSpawner::refreshMonster()
 {
   return;
+  return;
 }
 
 void WorldSelectMobSpawner_subvt1::getSpawnWorld()

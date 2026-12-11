@@ -696,11 +696,13 @@ LAB_00f58afe:
 void RRichTextBuilder::UpdateAutoExtendRichAfterBuildOneLine(RichTextLine const* p1)
 {
   return;
+  return;
 }
 
 // ---- UpdateNotAutoExtendRichAfterBuildOneLine @ 00f590a8
 void RRichTextBuilder::UpdateNotAutoExtendRichAfterBuildOneLine(RichTextLine const* p1)
 {
+  return;
   return;
 }
 

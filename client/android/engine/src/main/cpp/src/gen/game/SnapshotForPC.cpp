@@ -14,6 +14,7 @@ SnapshotForPC::~SnapshotForPC()
 void SnapshotForPC::checkDirectory()
 {
   return;
+  return;
 }
 
 // ---- isSnapshotFinished @ 009f6560
@@ -30,11 +31,13 @@ void SnapshotForPC::onLostDevice()
 void SnapshotForPC::onRestoreDevice()
 {
   return;
+  return;
 }
 
 // ---- requestSaveSnapshot @ 009f655c
 void SnapshotForPC::requestSaveSnapshot()
 {
+  return;
   return;
 }
 
@@ -47,6 +50,7 @@ undefined4 SnapshotForPC::saveSnapshot(char const* arg1)
 // ---- update @ 009f6554
 void SnapshotForPC::update()
 {
+  return;
   return;
 }
 

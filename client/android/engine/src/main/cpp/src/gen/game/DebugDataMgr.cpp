@@ -98,6 +98,7 @@ void DebugDataMgr::renderUI()
 void DebugDataMgr::screenshot(int arg1)
 {
   return;
+  return;
 }
 
 // ---- setDebugRenderer @ 00a34878

@@ -435,4 +435,4 @@ undefined4 LuaScriptWrap::LoadDebugFile(char const*, char const*, std::string&)
 // ---- CleanDebugFiles @ 00f8cc54
 // 原库为空.
 // orig: 0x00f8cc54
-void LuaScriptWrap::CleanDebugFiles() {}
+void LuaScriptWrap::CleanDebugFiles() { return; }

@@ -87,6 +87,7 @@ undefined4 BlockRopeTail::getPlaceBlockData(World*, WCoord const&, DirectionType
 void BlockRopeTail::onBlockPlacedBy(World* arg1, WCoord const& arg2, ClientPlayer* arg3)
 {
   return;
+  return;
 }
 
 
@@ -99,6 +100,7 @@ undefined4 BlockRopeTail::onTrigger(World*, WCoord const&, DirectionType, Client
 // ---- onNotify @ 006dc660
 void BlockRopeTail::onNotify(World* arg1, WCoord const& arg2, int arg3)
 {
+  return;
   return;
 }
 
@@ -136,11 +138,13 @@ undefined4 BlockRopeTail::newObject()
 void BlockRopeTail::onNotifyVehicleWorld(VehicleWorld* arg1, WCoord const& arg2, int arg3)
 {
   return;
+  return;
 }
 
 // ---- onNotifyWorld @ 006dcc20
 void BlockRopeTail::onNotifyWorld(World* arg1, WCoord const& arg2, int arg3)
 {
+  return;
   return;
 }
 

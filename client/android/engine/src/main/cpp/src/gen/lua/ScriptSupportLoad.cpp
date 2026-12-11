@@ -268,7 +268,7 @@ void ScriptSupportLoad::RunScriptCode()
 
 // ---- TickPythonScript @ 00f8f234 ----
 // 原库函数体只有一条 ret.
-void ScriptSupportLoad::TickPythonScript() {}
+void ScriptSupportLoad::TickPythonScript() { return; }
 
 // ---- TickScriptCode @ 00f8f238 ----
 void ScriptSupportLoad::TickScriptCode()

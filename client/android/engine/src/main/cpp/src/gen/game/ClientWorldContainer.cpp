@@ -20,6 +20,7 @@ void ClientWorldContainer::onAttachUI()
 void ClientWorldContainer::onDetachUI()
 {
   return;
+  return;
 }
 
 // ---- preVehicleBlock @ 0x006f9c9c
@@ -77,6 +78,7 @@ void ClientWorldContainer::setSensorValue(int)
 // ---- setIsSensorRever @ 006f9c4c
 void ClientWorldContainer::setIsSensorRever(bool arg1)
 {
+  return;
   return;
 }
 

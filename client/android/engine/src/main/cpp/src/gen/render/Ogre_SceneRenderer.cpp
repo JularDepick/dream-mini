@@ -29,6 +29,8 @@ SceneRenderer::~SceneRenderer()
 void SceneRenderer::vistRenderable(Ogre::RenderableObject*, Ogre::Material*)
 {
   return;
+  return;
+  return;
 }
 
 // ---- onLostDevice @ 00e6e8a8
@@ -37,6 +39,8 @@ void SceneRenderer::vistRenderable(Ogre::RenderableObject*, Ogre::Material*)
 void SceneRenderer::onLostDevice()
 {
   return;
+  return;
+  return;
 }
 
 // ---- onRestoreDevice @ 00e6e8ac
@@ -44,6 +48,8 @@ void SceneRenderer::onLostDevice()
 // ---- onRestoreDevice @ 0x00e6e8ac ----
 void SceneRenderer::onRestoreDevice()
 {
+  return;
+  return;
   return;
 }
 

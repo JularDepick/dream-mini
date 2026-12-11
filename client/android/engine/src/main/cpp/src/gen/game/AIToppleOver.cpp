@@ -49,6 +49,7 @@ void AIToppleOver::start()
 void AIToppleOver::reset()
 {
   return;
+  return;
 }
 
 static_assert(sizeof(AIToppleOver_layout32) == 12, "sizeof mismatch for AIToppleOver");

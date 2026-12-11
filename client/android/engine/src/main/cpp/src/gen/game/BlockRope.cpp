@@ -87,6 +87,7 @@ undefined4 BlockRope::getPlaceBlockData(World*, WCoord const&, DirectionType arg
 void BlockRope::onBlockPlacedBy(World* arg1, WCoord const& arg2, ClientPlayer* arg3)
 {
   return;
+  return;
 }
 
 
@@ -99,6 +100,7 @@ undefined4 BlockRope::onTrigger(World*, WCoord const&, DirectionType, ClientPlay
 // ---- onNotify @ 006da9ac
 void BlockRope::onNotify(World* arg1, WCoord const& arg2, int arg3)
 {
+  return;
   return;
 }
 
@@ -142,11 +144,13 @@ undefined4 BlockRope::newObject()
 void BlockRope::onNotifyVehicleWorld(VehicleWorld* arg1, WCoord const& arg2, int arg3)
 {
   return;
+  return;
 }
 
 // ---- onNotifyWorld @ 006daf80
 void BlockRope::onNotifyWorld(World* arg1, WCoord const& arg2, int arg3)
 {
+  return;
   return;
 }
 

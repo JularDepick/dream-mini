@@ -53,6 +53,7 @@ void AIFollowParent::start()
 void AIFollowParent::reset()
 {
   return;
+  return;
 }
 
 void AIFollowParent::update()

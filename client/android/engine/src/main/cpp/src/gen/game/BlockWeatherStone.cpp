@@ -57,6 +57,7 @@ undefined4 BlockWeatherStone::onTrigger(World*, WCoord const&, DirectionType, Cl
 void BlockWeatherStone::onNotify(World* arg1, WCoord const& arg2, int arg3)
 {
   return;
+  return;
 }
 
 int * BlockWeatherStone::newObject()

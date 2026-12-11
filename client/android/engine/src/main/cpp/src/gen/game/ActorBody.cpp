@@ -579,6 +579,7 @@ void ActorBody::playMotion(char const* arg1, int arg2, bool arg3)
 void ActorBody::playRotate(Ogre::Vector3 const& arg1)
 {
   return;
+  return;
 }
 
 void ActorBody::playWeaponAnim(int)

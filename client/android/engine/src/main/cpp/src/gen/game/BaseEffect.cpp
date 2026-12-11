@@ -16,11 +16,13 @@ BaseEffect::~BaseEffect()
 void BaseEffect::tick()
 {
   return;
+  return;
 }
 
 // ---- update @ 0078befc
 void BaseEffect::update(float arg1)
 {
+  return;
   return;
 }
 

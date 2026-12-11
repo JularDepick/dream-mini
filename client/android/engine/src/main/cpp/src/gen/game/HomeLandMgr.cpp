@@ -132,6 +132,7 @@ void HomeLandMgr::SyncHomeLandRanchInfosToClient(int, _cg_tmpl_std_basic_string_
 void HomeLandMgr::SyncPrayErrorToClinet(int arg1)
 {
   return;
+  return;
 }
 
 void HomeLandMgr::SyncPrayStageToClient(int)

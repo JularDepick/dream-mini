@@ -17,11 +17,13 @@ JointRopeLocoMotion::~JointRopeLocoMotion() = default;
 void JointRopeLocoMotion::tick()
 {
   return;
+  return;
 }
 
 // ---- startExpansion @ 0x00e45c74
 void JointRopeLocoMotion::startExpansion(int)
 {
+  return;
   return;
 }
 

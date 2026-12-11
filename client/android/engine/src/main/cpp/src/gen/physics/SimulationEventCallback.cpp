@@ -15,18 +15,21 @@ SimulationEventCallback::~SimulationEventCallback()
 // 原库空体.
 void SimulationEventCallback::onConstraintBreak(physx::PxConstraintInfo*, unsigned int)
 {
+  return;
 }
 
 // ---- onWake @ 0x009ea300
 // 原库空体.
 void SimulationEventCallback::onWake(physx::PxActor**, unsigned int)
 {
+  return;
 }
 
 // ---- onSleep @ 0x009ea304
 // 原库空体.
 void SimulationEventCallback::onSleep(physx::PxActor**, unsigned int)
 {
+  return;
 }
 
 void SimulationEventCallback::onContact(physx::PxContactPairHeader const&, physx::PxContactPair const*, unsigned int)
@@ -37,12 +40,14 @@ void SimulationEventCallback::onContact(physx::PxContactPairHeader const&, physx
 // 原库空体.
 void SimulationEventCallback::onTrigger(physx::PxTriggerPair*, unsigned int)
 {
+  return;
 }
 
 // ---- onAdvance @ 0x009ea308
 // 原库空体.
 void SimulationEventCallback::onAdvance(physx::PxRigidBody const* const*, physx::PxTransform const*, unsigned int)
 {
+  return;
 }
 
 static_assert(sizeof(SimulationEventCallback_layout32) == 4, "sizeof mismatch for SimulationEventCallback");

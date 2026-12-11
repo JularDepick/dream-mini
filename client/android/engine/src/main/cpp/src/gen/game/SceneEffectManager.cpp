@@ -27,6 +27,7 @@ void SceneEffectManager::Draw()
 void SceneEffectManager::MoveSceneEffect(int arg1, WCoord const& arg2)
 {
   return;
+  return;
 }
 
 // ---- update @ 00e1f8b0 ----

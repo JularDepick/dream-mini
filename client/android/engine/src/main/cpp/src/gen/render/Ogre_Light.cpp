@@ -45,11 +45,13 @@ Ogre::RuntimeClass const* Ogre::Light::getRTTI() const
 void Light::prepare(Ogre::SceneRenderer*, unsigned int)
 {
   return;
+  return;
 }
 
 // ---- queryShaderEnv @ 00e96394
 void Light::queryShaderEnv(Ogre::ShaderEnvData&, Ogre::Matrix4 const&)
 {
+  return;
   return;
 }
 

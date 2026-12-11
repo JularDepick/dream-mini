@@ -32,6 +32,7 @@ undefined4 GravityGunUseState::update(float)
 void GravityGunUseState::doBeforeLeaving()
 {
   return;
+  return;
 }
 
 static_assert(sizeof(GravityGunUseState_layout32) == 44, "sizeof mismatch for GravityGunUseState");

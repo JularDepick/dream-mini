@@ -18,11 +18,13 @@ GameNetClientMsgHandler::~GameNetClientMsgHandler()
 void GameNetClientMsgHandler::onClientConnectSuccess()
 {
   return;
+  return;
 }
 
 // ---- onClientConnectFailed @ 00846b44
 void GameNetClientMsgHandler::onClientConnectFailed(int n1)
 {
+  return;
   return;
 }
 
@@ -30,11 +32,13 @@ void GameNetClientMsgHandler::onClientConnectFailed(int n1)
 void GameNetClientMsgHandler::onClientAuthenFailed()
 {
   return;
+  return;
 }
 
 // ---- onClientAddPartner @ 00846b4c
 void GameNetClientMsgHandler::onClientAddPartner(int n1)
 {
+  return;
   return;
 }
 
@@ -42,11 +46,13 @@ void GameNetClientMsgHandler::onClientAddPartner(int n1)
 void GameNetClientMsgHandler::onClientConnectionLost()
 {
   return;
+  return;
 }
 
 // ---- handleSyncChunkData2Client @ 00a90cac
 void GameNetClientMsgHandler::handleSyncChunkData2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -54,11 +60,13 @@ void GameNetClientMsgHandler::handleSyncChunkData2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleBlockUpdate2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleSyncSaveWorld @ 00a90cb4
 void GameNetClientMsgHandler::handleSyncSaveWorld(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -66,11 +74,13 @@ void GameNetClientMsgHandler::handleSyncSaveWorld(tagPackData const& p1)
 void GameNetClientMsgHandler::handleRoleEnterWorld2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleActorEnterAoi2Client @ 00a90cbc
 void GameNetClientMsgHandler::handleActorEnterAoi2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -78,11 +88,13 @@ void GameNetClientMsgHandler::handleActorEnterAoi2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleActorLeaveAoi2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleActorMove2Client @ 00a90cc4
 void GameNetClientMsgHandler::handleActorMove2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -90,11 +102,13 @@ void GameNetClientMsgHandler::handleActorMove2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleVehicleMove2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleTrainMove2Client @ 00a90ccc
 void GameNetClientMsgHandler::handleTrainMove2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -102,11 +116,13 @@ void GameNetClientMsgHandler::handleTrainMove2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleActorRevive2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleActorTeleport2Client @ 00a90cd4
 void GameNetClientMsgHandler::handleActorTeleport2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -114,11 +130,13 @@ void GameNetClientMsgHandler::handleActorTeleport2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleActorMotion2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleMechaMotion2Client @ 00a90cdc
 void GameNetClientMsgHandler::handleMechaMotion2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -126,11 +144,13 @@ void GameNetClientMsgHandler::handleMechaMotion2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleActorAttrChange2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleActorBuffChange2Client @ 00a90ce4
 void GameNetClientMsgHandler::handleActorBuffChange2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -138,11 +158,13 @@ void GameNetClientMsgHandler::handleActorBuffChange2Client(tagPackData const& p1
 void GameNetClientMsgHandler::handlePlayerAttrChange2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleBackPackGridUpdate2Client @ 00a90cec
 void GameNetClientMsgHandler::handleBackPackGridUpdate2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -150,11 +172,13 @@ void GameNetClientMsgHandler::handleBackPackGridUpdate2Client(tagPackData const&
 void GameNetClientMsgHandler::handleBackPackGridEquipWeapon2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleActorEquipItem2Client @ 00a90cf4
 void GameNetClientMsgHandler::handleActorEquipItem2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -162,11 +186,13 @@ void GameNetClientMsgHandler::handleActorEquipItem2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleOpenContainer2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleNeedContainerPassword2Client @ 00a90cfc
 void GameNetClientMsgHandler::handleNeedContainerPassword2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -174,11 +200,13 @@ void GameNetClientMsgHandler::handleNeedContainerPassword2Client(tagPackData con
 void GameNetClientMsgHandler::handleCloseContainer2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleCloseDialogue2Client @ 00a90d04
 void GameNetClientMsgHandler::handleCloseDialogue2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -186,11 +214,13 @@ void GameNetClientMsgHandler::handleCloseDialogue2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleUpdateTask2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleUpdateContainer2Client @ 00a90d0c
 void GameNetClientMsgHandler::handleUpdateContainer2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -198,11 +228,13 @@ void GameNetClientMsgHandler::handleUpdateContainer2Client(tagPackData const& p1
 void GameNetClientMsgHandler::handleEnchantSuccess2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleRepairSuccess2Client @ 00a90d14
 void GameNetClientMsgHandler::handleRepairSuccess2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -210,11 +242,13 @@ void GameNetClientMsgHandler::handleRepairSuccess2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleOpenHomeNpc2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleActorAnim2Client @ 00a90d1c
 void GameNetClientMsgHandler::handleActorAnim2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -222,11 +256,13 @@ void GameNetClientMsgHandler::handleActorAnim2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleChat2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleWGlobalUpdate2Client @ 00a90d24
 void GameNetClientMsgHandler::handleWGlobalUpdate2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -234,11 +270,13 @@ void GameNetClientMsgHandler::handleWGlobalUpdate2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handlePlayerInfoUpdate2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleCGameStage2Client @ 00a90d2c
 void GameNetClientMsgHandler::handleCGameStage2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -246,11 +284,13 @@ void GameNetClientMsgHandler::handleCGameStage2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handlePlayerPermits2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleGameTips2Client @ 00a90d34
 void GameNetClientMsgHandler::handleGameTips2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -258,11 +298,13 @@ void GameNetClientMsgHandler::handleGameTips2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handlePlayEffect2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleEffectScale2Client @ 00a90d3c
 void GameNetClientMsgHandler::handleEffectScale2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -270,11 +312,13 @@ void GameNetClientMsgHandler::handleEffectScale2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handlePlayWeaponEffectClient(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleScriptVars2Client @ 00a90d44
 void GameNetClientMsgHandler::handleScriptVars2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -282,11 +326,13 @@ void GameNetClientMsgHandler::handleScriptVars2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleAccountHorse2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleYMVoice2Client @ 00a90d4c
 void GameNetClientMsgHandler::handleYMVoice2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -294,11 +340,13 @@ void GameNetClientMsgHandler::handleYMVoice2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleSkillCD2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleHorseSkillCD2Client @ 00a90d54
 void GameNetClientMsgHandler::handleHorseSkillCD2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -306,11 +354,13 @@ void GameNetClientMsgHandler::handleHorseSkillCD2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleBlockInteract2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleBlockPunch2Client @ 00a90d5c
 void GameNetClientMsgHandler::handleBlockPunch2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -318,11 +368,13 @@ void GameNetClientMsgHandler::handleBlockPunch2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleItemUse2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleSetHook2Client @ 00a90d64
 void GameNetClientMsgHandler::handleSetHook2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -330,11 +382,13 @@ void GameNetClientMsgHandler::handleSetHook2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleItemSkillUse2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleSpecialItemUse2Client @ 00a90d6c
 void GameNetClientMsgHandler::handleSpecialItemUse2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -342,11 +396,13 @@ void GameNetClientMsgHandler::handleSpecialItemUse2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleLeaveRoomInfo2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleActorInteract2Client @ 00a90d74
 void GameNetClientMsgHandler::handleActorInteract2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -354,11 +410,13 @@ void GameNetClientMsgHandler::handleActorInteract2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handlePlayerMount2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleActorMount2Client @ 00a90d7c
 void GameNetClientMsgHandler::handleActorMount2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -366,11 +424,13 @@ void GameNetClientMsgHandler::handleActorMount2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleActorReverseClient(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleActorBindClient @ 00a90d84
 void GameNetClientMsgHandler::handleActorBindClient(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -378,11 +438,13 @@ void GameNetClientMsgHandler::handleActorBindClient(tagPackData const& p1)
 void GameNetClientMsgHandler::handlePlayerSleep2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleMobBodyChange2Client @ 00a90d8c
 void GameNetClientMsgHandler::handleMobBodyChange2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -390,11 +452,13 @@ void GameNetClientMsgHandler::handleMobBodyChange2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleOpenWindow2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleReplyApplyPermits2Client @ 00a90d94
 void GameNetClientMsgHandler::handleReplyApplyPermits2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -402,11 +466,13 @@ void GameNetClientMsgHandler::handleReplyApplyPermits2Client(tagPackData const& 
 void GameNetClientMsgHandler::handleGunDoReload2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleErrorMsg2Client @ 00846b54
 void GameNetClientMsgHandler::handleErrorMsg2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -414,11 +480,13 @@ void GameNetClientMsgHandler::handleErrorMsg2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleHeartBeat2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleSyncGridUserData2Client @ 00a90da0
 void GameNetClientMsgHandler::handleSyncGridUserData2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -426,11 +494,13 @@ void GameNetClientMsgHandler::handleSyncGridUserData2Client(tagPackData const& p
 void GameNetClientMsgHandler::handleSyncTriggerBlock2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleSyncTotemPoint2Client @ 00a90da8
 void GameNetClientMsgHandler::handleSyncTotemPoint2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -438,11 +508,13 @@ void GameNetClientMsgHandler::handleSyncTotemPoint2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleInviteJoinRoomClient(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleYMChangeRoleClient @ 00a90db0
 void GameNetClientMsgHandler::handleYMChangeRoleClient(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -450,11 +522,13 @@ void GameNetClientMsgHandler::handleYMChangeRoleClient(tagPackData const& p1)
 void GameNetClientMsgHandler::handleSpectatorMode2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleSpectatorType2Client @ 00a90db8
 void GameNetClientMsgHandler::handleSpectatorType2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -462,11 +536,13 @@ void GameNetClientMsgHandler::handleSpectatorType2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleSetSpetatorPlayer2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleSetPlayerModelAni2Client @ 00a90dc0
 void GameNetClientMsgHandler::handleSetPlayerModelAni2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -474,11 +550,13 @@ void GameNetClientMsgHandler::handleSetPlayerModelAni2Client(tagPackData const& 
 void GameNetClientMsgHandler::handleSetMyViewModeToSpectator2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleSetBobblingToSpectator2Client @ 00a90dc8
 void GameNetClientMsgHandler::handleSetBobblingToSpectator2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -486,11 +564,13 @@ void GameNetClientMsgHandler::handleSetBobblingToSpectator2Client(tagPackData co
 void GameNetClientMsgHandler::handleBallOperate2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleBasketBallOperator2Client @ 00a90dd0
 void GameNetClientMsgHandler::handleBasketBallOperator2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -498,11 +578,13 @@ void GameNetClientMsgHandler::handleBasketBallOperator2Client(tagPackData const&
 void GameNetClientMsgHandler::handleResetRound2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleRocketAttrChange2Client @ 00a90dd8
 void GameNetClientMsgHandler::handleRocketAttrChange2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -510,11 +592,13 @@ void GameNetClientMsgHandler::handleRocketAttrChange2Client(tagPackData const& p
 void GameNetClientMsgHandler::handleWorldTimes2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleStatistic2Client @ 00a90de0
 void GameNetClientMsgHandler::handleStatistic2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -522,11 +606,13 @@ void GameNetClientMsgHandler::handleStatistic2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleHorsreFlyState2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleOpenDialogue2Client @ 00a90de8
 void GameNetClientMsgHandler::handleOpenDialogue2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -534,11 +620,13 @@ void GameNetClientMsgHandler::handleOpenDialogue2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleSyncTaskEnterWorld2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleCompleteTask2Client @ 00a90df0
 void GameNetClientMsgHandler::handleCompleteTask2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -546,11 +634,13 @@ void GameNetClientMsgHandler::handleCompleteTask2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleAttractAttrChange2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleActorBodyTexture2Client @ 00a90df8
 void GameNetClientMsgHandler::handleActorBodyTexture2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -558,11 +648,13 @@ void GameNetClientMsgHandler::handleActorBodyTexture2Client(tagPackData const& p
 void GameNetClientMsgHandler::handlePlayerAddAvartar2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handlePlayerChangeModel2Client @ 00a90e00
 void GameNetClientMsgHandler::handlePlayerChangeModel2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -570,11 +662,13 @@ void GameNetClientMsgHandler::handlePlayerChangeModel2Client(tagPackData const& 
 void GameNetClientMsgHandler::handlePlayerTransformSkinModel2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handlePlayerAvartarColor2Client @ 00a90e08
 void GameNetClientMsgHandler::handlePlayerAvartarColor2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -582,11 +676,13 @@ void GameNetClientMsgHandler::handlePlayerAvartarColor2Client(tagPackData const&
 void GameNetClientMsgHandler::handlePlayAct2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handlePlayerSkin2Client @ 00a90e10
 void GameNetClientMsgHandler::handlePlayerSkin2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -594,11 +690,13 @@ void GameNetClientMsgHandler::handlePlayerSkin2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleMeasureDistance2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleBluePrintPreBlock2Client @ 00a90e18
 void GameNetClientMsgHandler::handleBluePrintPreBlock2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -606,11 +704,13 @@ void GameNetClientMsgHandler::handleBluePrintPreBlock2Client(tagPackData const& 
 void GameNetClientMsgHandler::handleGravityOperate2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handlePlayerBodyColor2Client @ 00a90e20
 void GameNetClientMsgHandler::handlePlayerBodyColor2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -618,11 +718,13 @@ void GameNetClientMsgHandler::handlePlayerBodyColor2Client(tagPackData const& p1
 void GameNetClientMsgHandler::handleCustomModel2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleCustomModelPre2Client @ 00a90e28
 void GameNetClientMsgHandler::handleCustomModelPre2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -630,11 +732,13 @@ void GameNetClientMsgHandler::handleCustomModelPre2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleCustomItemIDs2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handlePlayerSpawnPoint2Client @ 00a90e30
 void GameNetClientMsgHandler::handlePlayerSpawnPoint2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -642,11 +746,13 @@ void GameNetClientMsgHandler::handlePlayerSpawnPoint2Client(tagPackData const& p
 void GameNetClientMsgHandler::handleCustomModelClass2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleTransfer2Client @ 00a90e38
 void GameNetClientMsgHandler::handleTransfer2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -654,11 +760,13 @@ void GameNetClientMsgHandler::handleTransfer2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleTransferAddDel2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleTransferStatus2Client @ 00a90e40
 void GameNetClientMsgHandler::handleTransferStatus2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -666,11 +774,13 @@ void GameNetClientMsgHandler::handleTransferStatus2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleTransferData2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleTransferUI2Client @ 00a90e48
 void GameNetClientMsgHandler::handleTransferUI2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -678,11 +788,13 @@ void GameNetClientMsgHandler::handleTransferUI2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleSyncLoveAmbassadorIcon2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleNpcShopRespGetInfo2Client @ 00a90e50
 void GameNetClientMsgHandler::handleNpcShopRespGetInfo2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -690,11 +802,13 @@ void GameNetClientMsgHandler::handleNpcShopRespGetInfo2Client(tagPackData const&
 void GameNetClientMsgHandler::handleNpcShopNotifyBuySku2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleOpenEditActorModel2Client @ 00a90e58
 void GameNetClientMsgHandler::handleOpenEditActorModel2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -702,11 +816,13 @@ void GameNetClientMsgHandler::handleOpenEditActorModel2Client(tagPackData const&
 void GameNetClientMsgHandler::handleCloseEditActorModel2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleCustomActorModelData2Client @ 00a90e60
 void GameNetClientMsgHandler::handleCustomActorModelData2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -714,11 +830,13 @@ void GameNetClientMsgHandler::handleCustomActorModelData2Client(tagPackData cons
 void GameNetClientMsgHandler::handleVehiclePreBlock2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleVehicleAllItemid2Client @ 00a90e68
 void GameNetClientMsgHandler::handleVehicleAllItemid2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -726,11 +844,13 @@ void GameNetClientMsgHandler::handleVehicleAllItemid2Client(tagPackData const& p
 void GameNetClientMsgHandler::handleVehicleOneItemid2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleVehicleAttribChange2Client @ 00a90e70
 void GameNetClientMsgHandler::handleVehicleAttribChange2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -738,11 +858,13 @@ void GameNetClientMsgHandler::handleVehicleAttribChange2Client(tagPackData const
 void GameNetClientMsgHandler::handleWorkshopItemInfo2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleWorkshopBuild2Client @ 00a90e78
 void GameNetClientMsgHandler::handleWorkshopBuild2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -750,11 +872,13 @@ void GameNetClientMsgHandler::handleWorkshopBuild2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleVehicleAssembleBlockUpdate2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleVehicleAssembleBlockAll2Client @ 00a90e80
 void GameNetClientMsgHandler::handleVehicleAssembleBlockAll2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -762,11 +886,13 @@ void GameNetClientMsgHandler::handleVehicleAssembleBlockAll2Client(tagPackData c
 void GameNetClientMsgHandler::handlePlayerCameraRotate2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handlePlayerChangeViewMode2Client @ 00a90e88
 void GameNetClientMsgHandler::handlePlayerChangeViewMode2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -774,11 +900,13 @@ void GameNetClientMsgHandler::handlePlayerChangeViewMode2Client(tagPackData cons
 void GameNetClientMsgHandler::handlePlayerCanMove2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handlePlayerCanControl2Client @ 00a90e90
 void GameNetClientMsgHandler::handlePlayerCanControl2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -786,11 +914,13 @@ void GameNetClientMsgHandler::handlePlayerCanControl2Client(tagPackData const& p
 void GameNetClientMsgHandler::handlePlayerSetAttr2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleTriggerTimer2Client @ 00a90e98
 void GameNetClientMsgHandler::handleTriggerTimer2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -798,11 +928,13 @@ void GameNetClientMsgHandler::handleTriggerTimer2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleGameRule2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handlePlayerFreezing2Client @ 00a90ea0
 void GameNetClientMsgHandler::handlePlayerFreezing2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -810,11 +942,13 @@ void GameNetClientMsgHandler::handlePlayerFreezing2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handlePlayerAttrScale2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleTriggerMusic2Client @ 00a90ea8
 void GameNetClientMsgHandler::handleTriggerMusic2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -822,11 +956,13 @@ void GameNetClientMsgHandler::handleTriggerMusic2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handlePlayerNavigate2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handlePlayerFaceYaw2Client @ 00a90eb0
 void GameNetClientMsgHandler::handlePlayerFaceYaw2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -834,11 +970,13 @@ void GameNetClientMsgHandler::handlePlayerFaceYaw2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleOpenEditFullyCustomModel2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleCloseEditFullyCustomModel2Client @ 00a90eb8
 void GameNetClientMsgHandler::handleCloseEditFullyCustomModel2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -846,11 +984,13 @@ void GameNetClientMsgHandler::handleCloseEditFullyCustomModel2Client(tagPackData
 void GameNetClientMsgHandler::handleRespDownLoadRes2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handlePreOpenEditFCMUI2Client @ 00a90ec0
 void GameNetClientMsgHandler::handlePreOpenEditFCMUI2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -858,11 +998,13 @@ void GameNetClientMsgHandler::handlePreOpenEditFCMUI2Client(tagPackData const& p
 void GameNetClientMsgHandler::handlePlayerJumpOnce2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleVehicleAssembleLine2Client @ 00a90ec8
 void GameNetClientMsgHandler::handleVehicleAssembleLine2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -870,11 +1012,13 @@ void GameNetClientMsgHandler::handleVehicleAssembleLine2Client(tagPackData const
 void GameNetClientMsgHandler::handleVehicleAssembleLineOperate2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleVehicleBindActor2Client @ 00a90ed0
 void GameNetClientMsgHandler::handleVehicleBindActor2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -882,11 +1026,13 @@ void GameNetClientMsgHandler::handleVehicleBindActor2Client(tagPackData const& p
 void GameNetClientMsgHandler::handleCloudServerPlayerPermit2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleCloudServerAuthority2Client @ 00a90ed8
 void GameNetClientMsgHandler::handleCloudServerAuthority2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -894,11 +1040,13 @@ void GameNetClientMsgHandler::handleCloudServerAuthority2Client(tagPackData cons
 void GameNetClientMsgHandler::handleSSTask2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleCloudServerChangeState2Client @ 00a90ee0
 void GameNetClientMsgHandler::handleCloudServerChangeState2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -906,11 +1054,13 @@ void GameNetClientMsgHandler::handleCloudServerChangeState2Client(tagPackData co
 void GameNetClientMsgHandler::handleTriggerOpenStore2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleUsePackingFCMItem2Client @ 00a90ee8
 void GameNetClientMsgHandler::handleUsePackingFCMItem2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -918,11 +1068,13 @@ void GameNetClientMsgHandler::handleUsePackingFCMItem2Client(tagPackData const& 
 void GameNetClientMsgHandler::handleCreatePackingCM2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handlePackingFCMData2Client @ 00a90ef0
 void GameNetClientMsgHandler::handlePackingFCMData2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -930,11 +1082,13 @@ void GameNetClientMsgHandler::handlePackingFCMData2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handlePlayerCloudRoomStatusTime2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleSensorContainerData2Client @ 00a90ef8
 void GameNetClientMsgHandler::handleSensorContainerData2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -942,11 +1096,13 @@ void GameNetClientMsgHandler::handleSensorContainerData2Client(tagPackData const
 void GameNetClientMsgHandler::handleDoorData2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleCarryActor2Client @ 00a90f00
 void GameNetClientMsgHandler::handleCarryActor2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -954,11 +1110,13 @@ void GameNetClientMsgHandler::handleCarryActor2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleVillagerCloth2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleVillagerBodyChange2Client @ 00a90f08
 void GameNetClientMsgHandler::handleVillagerBodyChange2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -966,11 +1124,13 @@ void GameNetClientMsgHandler::handleVillagerBodyChange2Client(tagPackData const&
 void GameNetClientMsgHandler::handleTameActor2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleActorHeadDisplayIcon2Client @ 00a90f10
 void GameNetClientMsgHandler::handleActorHeadDisplayIcon2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -978,11 +1138,13 @@ void GameNetClientMsgHandler::handleActorHeadDisplayIcon2Client(tagPackData cons
 void GameNetClientMsgHandler::handleActorPlayAnimById2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handlePlayerLevelMode2Client @ 00a90f18
 void GameNetClientMsgHandler::handlePlayerLevelMode2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -990,11 +1152,13 @@ void GameNetClientMsgHandler::handlePlayerLevelMode2Client(tagPackData const& p1
 void GameNetClientMsgHandler::handleActionAttrState2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleVillageTotemTip2Client @ 00a90f20
 void GameNetClientMsgHandler::handleVillageTotemTip2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -1002,11 +1166,13 @@ void GameNetClientMsgHandler::handleVillageTotemTip2Client(tagPackData const& p1
 void GameNetClientMsgHandler::handleVillageTotemActive2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleImportModel2Client @ 00a90f28
 void GameNetClientMsgHandler::handleImportModel2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -1014,11 +1180,13 @@ void GameNetClientMsgHandler::handleImportModel2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handlePlayerArch2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handlePrayInfoClient @ 00a90f30
 void GameNetClientMsgHandler::handlePrayInfoClient(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -1026,11 +1194,13 @@ void GameNetClientMsgHandler::handlePrayInfoClient(tagPackData const& p1)
 void GameNetClientMsgHandler::handlePrayTimeClient(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handlePrayTreeStageClient @ 00a90f38
 void GameNetClientMsgHandler::handlePrayTreeStageClient(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -1038,11 +1208,13 @@ void GameNetClientMsgHandler::handlePrayTreeStageClient(tagPackData const& p1)
 void GameNetClientMsgHandler::handlePrayReqClient(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleOpenHomeCloset2Client @ 00a90f40
 void GameNetClientMsgHandler::handleOpenHomeCloset2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -1050,11 +1222,13 @@ void GameNetClientMsgHandler::handleOpenHomeCloset2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleRoleInfo2Client_Edu(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleLightning2Client @ 00a90f48
 void GameNetClientMsgHandler::handleLightning2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -1062,11 +1236,13 @@ void GameNetClientMsgHandler::handleLightning2Client(tagPackData const& p1)
 void GameNetClientMsgHandler::handleInteractMobPack2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleUpdateMobBackpack2Client @ 00a90f50
 void GameNetClientMsgHandler::handleUpdateMobBackpack2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -1074,11 +1250,13 @@ void GameNetClientMsgHandler::handleUpdateMobBackpack2Client(tagPackData const& 
 void GameNetClientMsgHandler::handleSFActivityClient(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleOpenDevGoodsBuyDialogClient @ 00a90f58
 void GameNetClientMsgHandler::handleOpenDevGoodsBuyDialogClient(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -1086,11 +1264,13 @@ void GameNetClientMsgHandler::handleOpenDevGoodsBuyDialogClient(tagPackData cons
 void GameNetClientMsgHandler::handleChangeGraphics2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleGodTempleCreate2Client @ 00a90f60
 void GameNetClientMsgHandler::handleGodTempleCreate2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -1098,11 +1278,13 @@ void GameNetClientMsgHandler::handleGodTempleCreate2Client(tagPackData const& p1
 void GameNetClientMsgHandler::handleHomelandRanchInfo2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleShapeAdditionAnim2Client @ 00a90f68
 void GameNetClientMsgHandler::handleShapeAdditionAnim2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -1110,11 +1292,13 @@ void GameNetClientMsgHandler::handleShapeAdditionAnim2Client(tagPackData const& 
 void GameNetClientMsgHandler::handleUseItemByHomeLand2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleCustomBaseModel2Client @ 00a90f70
 void GameNetClientMsgHandler::handleCustomBaseModel2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 
@@ -1122,11 +1306,13 @@ void GameNetClientMsgHandler::handleCustomBaseModel2Client(tagPackData const& p1
 void GameNetClientMsgHandler::handleChangeActorModel2Client(tagPackData const& p1)
 {
   return;
+  return;
 }
 
 // ---- handleNotifiyAvtarModel2Client @ 00a90f78
 void GameNetClientMsgHandler::handleNotifiyAvtarModel2Client(tagPackData const& p1)
 {
+  return;
   return;
 }
 

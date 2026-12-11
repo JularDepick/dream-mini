@@ -35,6 +35,7 @@ void ParticleNode::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
 void ParticleNode::getRenderPassRequired(Ogre::RenderPassDesc& arg1)
 {
   return;
+  return;
 }
 
 void ParticleNode::calWorldBounds()

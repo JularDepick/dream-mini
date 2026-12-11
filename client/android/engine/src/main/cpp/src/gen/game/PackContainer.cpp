@@ -41,11 +41,13 @@ undefined4 PackContainer::canPutItem(int arg1)
 void PackContainer::onAttachUI()
 {
   return;
+  return;
 }
 
 // ---- onDetachUI @ 006f9c94
 void PackContainer::onDetachUI()
 {
+  return;
   return;
 }
 

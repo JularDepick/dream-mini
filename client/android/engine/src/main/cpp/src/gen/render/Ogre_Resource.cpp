@@ -62,12 +62,16 @@ void Resource::save(Ogre::FixedString const& name)
 void Resource::setDebugName(char const*)
 {
   return;
+  return;
+  return;
+  return;
 }
 
 // ---- setDebugName @ 0x00ee26b0 (bx lr) ----
 // ---- setDebugName @ 0x00ee26ac ----
 void Resource::setDebugName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
 {
+  return;
   return;
 }
 

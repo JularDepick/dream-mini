@@ -67,11 +67,13 @@ uint32_t SimpleLoadingStage::load(uintptr_t p1)
 void SimpleLoadingStage::unload(uintptr_t v1)
 {
   return;
+  return;
 }
 
 // ---- update @ 00a2d408  (_ZN18SimpleLoadingStage6updateEf)
 void SimpleLoadingStage::update(float f1)
 {
+  return;
   return;
 }
 
@@ -79,11 +81,13 @@ void SimpleLoadingStage::update(float f1)
 void SimpleLoadingStage::applayGameSetData(bool b1)
 {
   return;
+  return;
 }
 
 // ---- renderUIEffect @ 00a2d410  (_ZN18SimpleLoadingStage14renderUIEffectEv)
 void SimpleLoadingStage::renderUIEffect()
 {
+  return;
   return;
 }
 
@@ -93,6 +97,7 @@ uint32_t SimpleLoadingStage::isInGame() { return 0; }
 // ---- beginGame @ 00a2d418  (_ZN18SimpleLoadingStage9beginGameEv)
 void SimpleLoadingStage::beginGame()
 {
+  return;
   return;
 }
 

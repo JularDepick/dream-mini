@@ -18,11 +18,13 @@ UDPConnectionHandler::~UDPConnectionHandler()
 void UDPConnectionHandler::onRnClientConnectSuccess()
 {
   return;
+  return;
 }
 
 // ---- onRnClientConnectFailed @ 00846b1c
 void UDPConnectionHandler::onRnClientConnectFailed(int n1)
 {
+  return;
   return;
 }
 
@@ -30,11 +32,13 @@ void UDPConnectionHandler::onRnClientConnectFailed(int n1)
 void UDPConnectionHandler::onRnClientAuthenFailed()
 {
   return;
+  return;
 }
 
 // ---- onRnClientConnectionLost @ 00846b24
 void UDPConnectionHandler::onRnClientConnectionLost(int n1)
 {
+  return;
   return;
 }
 
@@ -42,11 +46,13 @@ void UDPConnectionHandler::onRnClientConnectionLost(int n1)
 void UDPConnectionHandler::onRnClientAddPartner(int n1)
 {
   return;
+  return;
 }
 
 // ---- onRnHostAddPartner @ 00846b2c
 void UDPConnectionHandler::onRnHostAddPartner(int n1)
 {
+  return;
   return;
 }
 
@@ -54,11 +60,13 @@ void UDPConnectionHandler::onRnHostAddPartner(int n1)
 void UDPConnectionHandler::onRnHostConnectFailed()
 {
   return;
+  return;
 }
 
 // ---- onRnHostConnectionLost @ 00846b34
 void UDPConnectionHandler::onRnHostConnectionLost(int n1)
 {
+  return;
   return;
 }
 
@@ -66,11 +74,13 @@ void UDPConnectionHandler::onRnHostConnectionLost(int n1)
 void UDPConnectionHandler::onRnRecvPacket(long long n1, char const* p2, unsigned int n3)
 {
   return;
+  return;
 }
 
 // ---- onRnRecvPong @ 00846b3c
 void UDPConnectionHandler::onRnRecvPong(int n1, int n2)
 {
+  return;
   return;
 }
 

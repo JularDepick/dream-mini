@@ -51,6 +51,7 @@ void CutScenesMgr::playCutScene(int a1)
 void CutScenesMgr::reset()
 {
   return;
+  return;
 }
 
 void CutScenesMgr::save(char const* a1)

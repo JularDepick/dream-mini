@@ -108,11 +108,13 @@ uint StatisticSpecialScene::isPlayerIn(int arg1) const
 void StatisticSpecialScene::statisticEnter() const
 {
   return;
+  return;
 }
 
 // ---- statisticExit @ 0x00a367f0 ----
 void StatisticSpecialScene::statisticExit() const
 {
+  return;
   return;
 }
 

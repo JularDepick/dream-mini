@@ -34,6 +34,7 @@ int MeasureDistanceMaterial::getClassName() const
 void MeasureDistanceMaterial::update(unsigned int arg1)
 {
   return;
+  return;
 }
 
 // ---- createBlockMesh @ 0x006cb488
@@ -71,6 +72,7 @@ undefined4 MeasureDistanceMaterial::createContainer(World*, WCoord const&)
 void MeasureDistanceMaterial::blockTick(World* arg1, WCoord const& arg2)
 {
   return;
+  return;
 }
 
 void MeasureDistanceMaterial::onBlockAdded(World*, WCoord const&)
@@ -97,6 +99,7 @@ undefined4 MeasureDistanceMaterial::onTrigger(World*, WCoord const&, DirectionTy
 // ---- onNotify @ 006ca3ec
 void MeasureDistanceMaterial::onNotify(World* arg1, WCoord const& arg2, int arg3)
 {
+  return;
   return;
 }
 

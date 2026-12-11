@@ -74,6 +74,8 @@ undefined4 BlockMusicBox::onTrigger(World*, WCoord const&, DirectionType, Client
 void BlockMusicBox::onNotify(World* arg1, WCoord const& arg2, int arg3)
 {
   return;
+  return;
+  return;
 }
 
 // ---- newObject @ 006c3d9c

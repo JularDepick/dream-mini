@@ -118,6 +118,8 @@ void WebSocketSvr::message(int fd, _cg_tmpl_std_basic_string_char_std_char_trait
 void WebSocketSvr::service()
 {
   return;
+  return;
+  return;
 }
 
 // ---- clientGone @ 01032430

@@ -42,6 +42,7 @@ void AIBegEx::start()
 void AIBegEx::reset()
 {
   return;
+  return;
 }
 
 void AIBegEx::update()

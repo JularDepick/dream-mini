@@ -34,6 +34,7 @@ undefined4 WalkState::update(float)
 void WalkState::doBeforeLeaving()
 {
   return;
+  return;
 }
 
 static_assert(sizeof(WalkState_layout32) == 44, "sizeof mismatch for WalkState");

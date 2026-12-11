@@ -18,11 +18,13 @@ RoomClientHandler::~RoomClientHandler()
 void RoomClientHandler::onRSLoginRes(game::room::PB_LoginRoomServerRes const& p1)
 {
   return;
+  return;
 }
 
 // ---- onRSGetRoomsRes @ 009fee60
 void RoomClientHandler::onRSGetRoomsRes(game::room::PB_GetRoomsInfoRes const& p1)
 {
+  return;
   return;
 }
 
@@ -30,17 +32,20 @@ void RoomClientHandler::onRSGetRoomsRes(game::room::PB_GetRoomsInfoRes const& p1
 void RoomClientHandler::onNearByGetRoomsRes(game::room::PB_GetRoomsInfoRes const& p1)
 {
   return;
+  return;
 }
 
 // ---- onJoinRoomReqRes @ 009fee68
 void RoomClientHandler::onJoinRoomReqRes(game::room::PB_JoinRoomRes const& p1)
 {
   return;
+  return;
 }
 
 // ---- onLastPing @ 009fee6c
 void RoomClientHandler::onLastPing(int n1, bool b2)
 {
+  return;
   return;
 }
 

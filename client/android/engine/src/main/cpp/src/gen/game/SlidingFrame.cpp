@@ -889,17 +889,20 @@ void SlidingFrame::FindFrameOnPoint(int arg1, int arg2, _cg_tmpl_std_vector_Fram
 void SlidingFrame::scrollViewDidScroll(SlidingFrame* p1, bool b2)
 {
   return;
+  return;
 }
 
 // ---- touchBegan @ 00f3a898
 void SlidingFrame::touchBegan(int n1, int n2, int n3, int n4, int n5)
 {
   return;
+  return;
 }
 
 // ---- touchEnded @ 00f3a89c
 void SlidingFrame::touchEnded(int n1, int n2, int n3, int n4, int n5)
 {
+  return;
   return;
 }
 

@@ -163,6 +163,7 @@ int DrawLineFrame::GetTypeName()
 void DrawLineFrame::UpdateSelf(float param_2)
 {
   return;
+  return;
 }
 
 // ---- Draw @ 00f7df04

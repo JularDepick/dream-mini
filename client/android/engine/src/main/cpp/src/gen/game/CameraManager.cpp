@@ -20,6 +20,7 @@ CameraManager::~CameraManager()
 void CameraManager::LerpBackToTPSBackCamera()
 {
   return;
+  return;
 }
 
 void CameraManager::deleteGameCamera()

@@ -23,6 +23,7 @@ undefined4 UseState::update(float)
 void UseState::doBeforeLeaving()
 {
   return;
+  return;
 }
 
 static_assert(sizeof(UseState_layout32) == 52, "sizeof mismatch for UseState");

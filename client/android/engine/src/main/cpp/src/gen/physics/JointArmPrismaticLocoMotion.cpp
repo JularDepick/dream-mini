@@ -21,6 +21,7 @@ void JointArmPrismaticLocoMotion::tick()
 void JointArmPrismaticLocoMotion::endAction()
 {
   return;
+  return;
 }
 
 undefined4 JointArmPrismaticLocoMotion::getCurExtendPos()
@@ -50,6 +51,7 @@ void JointArmPrismaticLocoMotion::setCurExtendPos(float)
 // ---- setEnd @ 0x00e44634
 void JointArmPrismaticLocoMotion::setEnd(bool)
 {
+  return;
   return;
 }
 

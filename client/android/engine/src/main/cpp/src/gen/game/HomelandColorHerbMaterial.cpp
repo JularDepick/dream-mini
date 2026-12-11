@@ -81,6 +81,7 @@ void HomelandColorHerbMaterial::onBlockRemoved(World*, WCoord const&, int, int)
 void HomelandColorHerbMaterial::dropBlockAsItem(World* param_2, WCoord const& param_3, int param_4, BLOCK_MINE_TYPE param_5, float param_6)
 {
   return;
+  return;
 }
 
 int HomelandColorHerbMaterial::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)

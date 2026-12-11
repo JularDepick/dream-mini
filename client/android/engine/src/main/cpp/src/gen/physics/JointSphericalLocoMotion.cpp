@@ -26,6 +26,7 @@ JointSphericalLocoMotion::~JointSphericalLocoMotion()
 void JointSphericalLocoMotion::tick()
 {
   return;
+  return;
 }
 
 static_assert(sizeof(JointSphericalLocoMotion_layout32) == 40, "sizeof mismatch for JointSphericalLocoMotion");

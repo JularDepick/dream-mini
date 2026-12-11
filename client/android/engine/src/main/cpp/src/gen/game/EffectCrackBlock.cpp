@@ -29,6 +29,7 @@ void EffectCrackBlock::tick()
 void EffectCrackBlock::update(float arg1)
 {
   return;
+  return;
 }
 
 int EffectCrackBlock::getCrackProcess()

@@ -92,6 +92,7 @@ int CTriggerObjLibManager::LockAreaUUIDs(int)
 void CTriggerObjLibManager::ModefyActorName(int arg1, char* arg2)
 {
   return;
+  return;
 }
 
 // ---- ModifyAreaNameByUUID @ 0x00b17430 ----

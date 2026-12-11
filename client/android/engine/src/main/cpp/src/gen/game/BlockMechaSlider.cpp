@@ -205,6 +205,7 @@ undefined4 BlockMechaSlider::createContainer(World* p1, WCoord const& p2)
 void BlockMechaSlider::onPlayRandEffect(World* p1, WCoord const& p2)
 {
   return;
+  return;
 }
 
 // ---- onBlockRemoved @ 006cb87c

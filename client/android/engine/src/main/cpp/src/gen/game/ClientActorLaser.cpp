@@ -102,6 +102,7 @@ void ClientActorLaser::doTrigger()
 void ClientActorLaser::setNeedClearEx(int arg1)
 {
   return;
+  return;
 }
 
 undefined4 * ClientActorLaser::getActorGiant()

@@ -79,6 +79,7 @@ void ClientItem::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
 void ClientItem::fall(float arg1)
 {
   return;
+  return;
 }
 
 void ClientItem::onDie()

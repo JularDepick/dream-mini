@@ -150,6 +150,7 @@ FontInstance::~FontInstance()
 void FontInstance::SetFont(void* p1)
 {
   return;
+  return;
 }
 
 // ---- SetJustifyH @ 00f0c920

@@ -1530,6 +1530,7 @@ void UDPConnection::setPunchIPPort(_cg_tmpl_std_basic_string_char_std_char_trait
 void UDPConnection::setRentPassword(char const* p1)
 {
   return;
+  return;
 }
 
 // ---- udpInit @ 008631a0

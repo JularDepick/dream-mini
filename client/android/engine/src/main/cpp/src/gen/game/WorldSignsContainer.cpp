@@ -25,11 +25,13 @@ WorldSignsContainer::~WorldSignsContainer()
 void WorldSignsContainer::onAttachUI()
 {
   return;
+  return;
 }
 
 // ---- onDetachUI @ 0070b48c
 void WorldSignsContainer::onDetachUI()
 {
+  return;
   return;
 }
 

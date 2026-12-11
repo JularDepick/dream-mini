@@ -16,6 +16,7 @@ BlockScene::~BlockScene()
 void BlockScene::update(unsigned int arg1)
 {
   return;
+  return;
 }
 
 void BlockScene::onAttachObject(Ogre::MovableObject*)
@@ -31,11 +32,13 @@ void BlockScene::onDetachObject(Ogre::MovableObject*)
 void BlockScene::onObjectPosChange(Ogre::MovableObject* arg1)
 {
   return;
+  return;
 }
 
 // ---- onRender @ 00de4f8c
 void BlockScene::onRender(Ogre::SceneRenderer* arg1)
 {
+  return;
   return;
 }
 
