@@ -58,7 +58,7 @@ undefined4 AchievementManager::getCurTrackID()
 
 int AchievementManager::getTotalGameStatistics(int, int)
 {
-  return (int)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x18));
 }
 
 // ---- initAchievementState @ 009fdae4

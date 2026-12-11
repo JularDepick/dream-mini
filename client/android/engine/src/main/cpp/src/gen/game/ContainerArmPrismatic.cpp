@@ -140,7 +140,7 @@ undefined4 ContainerArmPrismatic::getBindJoint()
 
 undefined4 ContainerArmPrismatic::getBindUnit()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)thAt<0x50>(this)));
 }
 
 void ContainerArmPrismatic::setActionerStep(int, int)

@@ -115,7 +115,7 @@ void TombStoneContainer::setText(char const*)
 
 undefined4 TombStoneContainer::getAttrib(int)
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)thAt<0x58>(this)));
 }
 
 void TombStoneContainer::removeItemByCount(int, int)

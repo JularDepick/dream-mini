@@ -236,7 +236,7 @@ undefined4 VehicleContainerMecha::calRealAngle()
 
 int VehicleContainerMecha::getActionerCount()
 {
-  return (int)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x58));
 }
 
 // ---- getAngle @ 00d8c638
@@ -259,7 +259,7 @@ undefined4 VehicleContainerMecha::getBindJoint()
 
 undefined4 VehicleContainerMecha::getCurSlidePos()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x50));
 }
 
 // ---- getFuel @ 00d8c914

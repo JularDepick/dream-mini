@@ -99,7 +99,7 @@ void WorldSignsContainer::setText(char const*)
 
 undefined4 WorldSignsContainer::getAttrib(int)
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)thAt<0x60>(this)));
 }
 
 // ---- applyBlockDir @ 0x0070bd64

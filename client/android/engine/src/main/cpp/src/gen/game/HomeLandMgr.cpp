@@ -44,7 +44,7 @@ undefined4 HomeLandMgr::GetPrayStage()
 
 undefined4 HomeLandMgr::GetPrayTreeID()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)thAt<0x20>(this)));
 }
 
 void HomeLandMgr::InteractPrayTree(int)

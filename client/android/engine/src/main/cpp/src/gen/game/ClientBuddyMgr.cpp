@@ -174,7 +174,7 @@ undefined4 ClientBuddyMgr::getWatchBuddyInfo()
 
 undefined4 ClientBuddyMgr::isBuddy(int)
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0xc));
 }
 
 void ClientBuddyMgr::isNewChatUin(int)

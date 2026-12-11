@@ -59,7 +59,7 @@ uint16_t *MechaSection::getBlock(int, int, int)
 
 int MechaSection::getNeighborBlock(WCoord const&, DirectionType)
 {
-  return (int)0;
+  return (*(unsigned int *)((char *)thAt<0x24>(this)));
 }
 
 int MechaSection::getNeighborBlock(WCoord const&, WCoord const&)

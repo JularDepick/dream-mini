@@ -33,7 +33,7 @@ undefined4 BuddyInfo::getAchievementScore()
 
 undefined4 BuddyInfo::getBuddyOWorld(long long)
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x1c));
 }
 
 
@@ -99,7 +99,7 @@ undefined4 BuddyInfo::getVipLevel()
 
 undefined4 BuddyInfo::getWorldDesc(int)
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0xc));
 }
 
 // ---- getWorldNum @ 00a08fc4

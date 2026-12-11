@@ -178,7 +178,7 @@ undefined4 CTriggerPositionToolManager::getNameIndex()
 
 int CTriggerPositionToolManager::getPositionByIndex(int, int)
 {
-  return (int)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0xc));
 }
 
 // ---- gotoToolMode @ 00b189a8

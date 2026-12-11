@@ -252,7 +252,7 @@ WCoord MapEditManager::GetEndPos()
 
 bool MapEditManager::GetIsCopyedArea()
 {
-  return (bool)0;
+  return (*(unsigned int *)((char *)thAt<0xc>(this)));
 }
 
 bool MapEditManager::GetIsSelectArea()

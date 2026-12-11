@@ -231,12 +231,12 @@ undefined4 ActorBody::getEntity()
 
 undefined4 ActorBody::getForward()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)thAt<0x60>(this)));
 }
 
 int ActorBody::getHPChangeTextMgr()
 {
-  return (int)0;
+  return (*(unsigned int *)((char *)thAt<0x60>(this)));
 }
 
 // ---- getHPVisible @ 00cd4d20
