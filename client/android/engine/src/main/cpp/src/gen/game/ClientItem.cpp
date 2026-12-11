@@ -111,8 +111,9 @@ int ClientItem::checkPermissionFailed(ClientPlayer*)
   return (int)0;
 }
 
-void ClientItem::clearRenderObjs()
+undefined4 ClientItem::clearRenderObjs()
 {
+  return (undefined4)0;
 }
 
 int * ClientItem::createItemMeshModel(int, ITEM_MODELDISP_TYPE, float, int)
@@ -125,8 +126,9 @@ int * ClientItem::createItemModel(int, ITEM_MODELDISP_TYPE, float, int, ITEM_MES
   return 0;
 }
 
-void ClientItem::createRenderObjs()
+undefined4 ClientItem::createRenderObjs()
 {
+  return (undefined4)2;
 }
 
 undefined4 * ClientItem::getItemArmorPosition()

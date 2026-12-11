@@ -39,10 +39,16 @@ void AIBreakDoor::start()
 
 void AIBreakDoor::reset()
 {
+  AIDoorInteract::start();
+  f0028_u32 = 0;
+  return;
 }
 
 void AIBreakDoor::update()
 {
+  AIDoorInteract::start();
+  f0028_u32 = 0;
+  return;
 }
 
 static_assert(sizeof(AIBreakDoor_layout32) == 48, "sizeof mismatch for AIBreakDoor");

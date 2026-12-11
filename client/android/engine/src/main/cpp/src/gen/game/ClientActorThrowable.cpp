@@ -97,11 +97,11 @@ void ClientActorThrowable::init(int)
 {
 }
 
-void ClientActorThrowable::onImpact(ClientActor*, WCoord const*)
+undefined4 ClientActorThrowable::onImpact(ClientActor*, WCoord const*)
 {
 }
 
-void ClientActorThrowable::setShootingActor(ClientActor*)
+undefined4 ClientActorThrowable::setShootingActor(ClientActor*)
 {
 }
 

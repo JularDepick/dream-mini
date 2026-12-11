@@ -255,7 +255,7 @@ int ClientCSOWorld::reqUpload(long long)
   return (int)0;
 }
 
-void ClientCSOWorld::reqUploadTempFile(UploadTempFileInfo&)
+undefined4 ClientCSOWorld::reqUploadTempFile(UploadTempFileInfo&)
 {
 }
 
@@ -268,8 +268,9 @@ int ClientCSOWorld::resotreWorldBackup(WorldBackupInfo const&)
   return (int)0;
 }
 
-void ClientCSOWorld::respAfterUpload(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, UpDownWorldInfo&)
+undefined4 ClientCSOWorld::respAfterUpload(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, UpDownWorldInfo&)
 {
+  return (undefined4)0;
 }
 
 void ClientCSOWorld::respDownload(int, int, UpDownWorldInfo&)

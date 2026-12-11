@@ -177,10 +177,14 @@ void Ogre::CloseMobileWebView()
 
 void Ogre::Color2Opengl(_cg_tmpl_Ogre_KeyFrameArray_Ogre_ColourValue&)
 {
+  WindowBrowserCloseWebpageJNI();
+  return;
 }
 
 void Ogre::ColorAddBlendAlpha(Ogre::ColourValue&, float, int)
 {
+  WindowBrowserCloseWebpageJNI();
+  return;
 }
 
 void Ogre::ConvertArabicString(wchar_t*)
@@ -383,6 +387,8 @@ void Ogre::GetPackageName()
 
 void Ogre::GetPerpendicular(Ogre::Vector3&, Ogre::Vector3&, Ogre::Vector3 const&)
 {
+  GetPackageNameJNI();
+  return;
 }
 
 // ---- GetProcessUsedMemory @ 00ee0054 ----
@@ -528,6 +534,8 @@ void Ogre::JumpToOppoGameCenter()
 
 void Ogre::KEYFRAME_HERMITE(Ogre::ColourValue&, float, Ogre::ColourValue const&, Ogre::ColourValue const&, Ogre::ColourValue const&, Ogre::ColourValue const&)
 {
+  JumpToOppoGameCenterJNI();
+  return;
 }
 
 void Ogre::KEYFRAME_HERMITE(Ogre::Quaternion&, float, Ogre::Quaternion const&, Ogre::Quaternion const&, Ogre::Quaternion const&, Ogre::Quaternion const&)
@@ -957,6 +965,8 @@ void Ogre::ShowCameraQRScannerforARSkin()
 
 void Ogre::ShowImagePicker(char const*, void *, int, bool, int, int)
 {
+  showCameraQRScannerForSkinJNI();
+  return;
 }
 
 void Ogre::Slerp(Ogre::Vector3 const&, Ogre::Vector3 const&, float)
@@ -1081,6 +1091,8 @@ void Ogre::WindowBrowserShowWebpage()
 
 void Ogre::addForceAtPosInternal(physx::PxRigidBody&, physx::PxVec3 const&, physx::PxVec3 const&, physx::PxForceMode::Enum, bool)
 {
+  WindowBrowserShowWebpageJNI();
+  return;
 }
 
 void * Ogre::alloc(unsigned int)

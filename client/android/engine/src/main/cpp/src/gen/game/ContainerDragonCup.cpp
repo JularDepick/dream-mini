@@ -93,8 +93,9 @@ bool ContainerDragonCup::checkActive()
   return (bool)0;
 }
 
-void ContainerDragonCup::createFX(World*)
+undefined4 ContainerDragonCup::createFX(World*)
 {
+  return (undefined4)12;
 }
 
 static_assert(sizeof(ContainerDragonCup_layout32) == 96, "sizeof mismatch for ContainerDragonCup");

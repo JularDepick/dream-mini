@@ -20,7 +20,7 @@ public:
   virtual void onImpactWithActor(ClientActor*);  // vt[160]
   virtual void onImpactWithBlock(WCoord const*, int);  // vt[161]
   // ---- non-virtual member functions ----
-  void doAttackActor(ClientActor*, Ogre::Vector3&);  // 0x00d6ba50
+  undefined4 doAttackActor(ClientActor*, Ogre::Vector3&);  // 0x00d6ba50
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[107];
   unsigned char f006f_u8;  // guess

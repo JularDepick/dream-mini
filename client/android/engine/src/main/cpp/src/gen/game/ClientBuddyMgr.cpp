@@ -181,7 +181,7 @@ void ClientBuddyMgr::isNewChatUin(int)
 {
 }
 
-void ClientBuddyMgr::memoOWorld(long long, char const*)
+undefined4 ClientBuddyMgr::memoOWorld(long long, char const*)
 {
 }
 
@@ -189,7 +189,7 @@ void ClientBuddyMgr::removeNewChatUin(int)
 {
 }
 
-void ClientBuddyMgr::removeOneBuddy(int)
+undefined4 ClientBuddyMgr::removeOneBuddy(int)
 {
 }
 

@@ -33,10 +33,10 @@ public:
   virtual ~ClientItem();  // vt[154..155]
   virtual int checkPermissionFailed(ClientPlayer*);  // vt[159]
   // ---- non-virtual member functions ----
-  void clearRenderObjs();  // 0x00d77894
+  undefined4 clearRenderObjs();  // 0x00d77894
   int * createItemMeshModel(int, ITEM_MODELDISP_TYPE, float, int);  // 0x00d77a24
   int * createItemModel(int, ITEM_MODELDISP_TYPE, float, int, ITEM_MESH_TYPE, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00d77aa4
-  void createRenderObjs();  // 0x00d77de8
+  undefined4 createRenderObjs();  // 0x00d77de8
   undefined4 * getItemArmorPosition();  // 0x00d78374, 返回槽在 r0
   undefined4 getItemID();  // 0x00d77794, 返回槽在 r0 (转交 BackPackGrid::getItemID)
   undefined4 getItemNum();  // 0x00d777a8, 返回槽在 r0

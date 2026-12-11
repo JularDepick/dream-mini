@@ -395,8 +395,9 @@ undefined1 ClientMob::needUpdateAI()
   return uVar1;
 }
 
-void ClientMob::AddLevelExp2Killer(ClientPlayer*)
+undefined4 ClientMob::AddLevelExp2Killer(ClientPlayer*)
 {
+  return (undefined4)1;
 }
 
 // ---- GetBlackboardID @ 006880f0

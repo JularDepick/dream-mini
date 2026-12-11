@@ -51,7 +51,7 @@ public:
   int newBlockMaterial(char const*);  // 0x006c5fa0
   int * randomTexture(Ogre::TextureData*, int, int, int, int, int, int, int);  // 0x006c6608
   undefined4 refreshCustomBlock();  // 0x006c5ba8
-  void removeGenGeomTemplate(Ogre::FixedString const&);  // 0x006c6f80
+  undefined4 removeGenGeomTemplate(Ogre::FixedString const&);  // 0x006c6f80
   void resetBlockSettingAtt();  // 0x006c5b70
   void saveBlockSettingAtt(_cg_tmpl_std_vector_int_std_allocator_int&);  // 0x006c5a48
   void tickCS();  // 0x006c57d0

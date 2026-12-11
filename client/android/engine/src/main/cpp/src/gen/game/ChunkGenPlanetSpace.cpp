@@ -85,7 +85,7 @@ undefined4 ChunkGenPlanetSpace::genAirlandOffsetHeights(_cg_tmpl_std_vector_int_
   return (undefined4)0;
 }
 
-void ChunkGenPlanetSpace::geneBottomChunkData(ChunkGenData&, unsigned char*&, int, int)
+undefined4 ChunkGenPlanetSpace::geneBottomChunkData(ChunkGenData&, unsigned char*&, int, int)
 {
 }
 

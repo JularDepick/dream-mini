@@ -59,10 +59,10 @@ public:
   undefined4 reqStopDownload(long long);  // 0x00a24d30
   undefined4 reqStopUpload(long long, bool);  // 0x00a203b0
   int reqUpload(long long);  // 0x00a2a8f8
-  void reqUploadTempFile(UploadTempFileInfo&);  // 0x00a235b8
+  undefined4 reqUploadTempFile(UploadTempFileInfo&);  // 0x00a235b8
   void resetOpenStatusOfShareWorlds();  // 0x00a214e4
   int resotreWorldBackup(WorldBackupInfo const&);  // 0x00a21f6c
-  void respAfterUpload(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, UpDownWorldInfo&);  // 0x00a24480
+  undefined4 respAfterUpload(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, UpDownWorldInfo&);  // 0x00a24480
   void respDownload(int, int, UpDownWorldInfo&);  // 0x00a29e64
   void respPreUpload(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, UpDownWorldInfo&);  // 0x00a2adfc
   void respPreUploadTempFile(UploadTempFileInfo&, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00a2529c

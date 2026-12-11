@@ -33,7 +33,7 @@ public:
   undefined4 callBack();  // 0x00d5bddc
   undefined4 getShootingPlayer();  // 0x00d5bdac
   undefined4 onAttackActor(ClientActor*);  // 0x00d5ce34
-  void setBlockID(int);  // 0x00d5c054
+  undefined4 setBlockID(int);  // 0x00d5c054
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[140];
   unsigned int f0090_ptr;  // high

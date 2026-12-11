@@ -74,7 +74,7 @@ public:
   virtual undefined4 newLocoMotion();  // vt[191]
   virtual undefined1 needUpdateAI();  // vt[192]
   // ---- non-virtual member functions ----
-  void AddLevelExp2Killer(ClientPlayer*);  // 0x00681c08
+  undefined4 AddLevelExp2Killer(ClientPlayer*);  // 0x00681c08
   undefined4 GetBlackboardID();  // 0x006880f0
   void MobTick();  // 0x0069cd54
   bool OpenBTreeForTest();  // 0x006880bc

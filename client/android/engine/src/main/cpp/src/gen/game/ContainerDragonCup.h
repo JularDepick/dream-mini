@@ -26,7 +26,7 @@ public:
   virtual void updateTick();  // vt[26]
   // ---- non-virtual member functions ----
   bool checkActive();  // 0x00dd4634
-  void createFX(World*);  // 0x00dd46f0
+  undefined4 createFX(World*);  // 0x00dd46f0
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // certain
   unsigned char _pad_0008[4];

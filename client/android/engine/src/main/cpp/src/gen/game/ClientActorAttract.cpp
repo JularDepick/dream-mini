@@ -116,7 +116,7 @@ undefined4 ClientActorAttract::onAttackActor(ClientActor*)
   return (undefined4)1;
 }
 
-void ClientActorAttract::setBlockID(int)
+undefined4 ClientActorAttract::setBlockID(int)
 {
 }
 

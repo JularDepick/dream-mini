@@ -158,12 +158,14 @@ void ContainerFullyCustomModel::updateEntity()
 {
 }
 
-void ContainerFullyCustomModel::changeModelDir(int)
+undefined4 ContainerFullyCustomModel::changeModelDir(int)
 {
+  return (undefined4)0;
 }
 
-void ContainerFullyCustomModel::deleteFCMFile()
+undefined4 ContainerFullyCustomModel::deleteFCMFile()
 {
+  return (undefined4)0;
 }
 
 static_assert(sizeof(ContainerFullyCustomModel_layout32) == 344, "sizeof mismatch for ContainerFullyCustomModel");

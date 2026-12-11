@@ -348,6 +348,8 @@ void MiniCodeManager::registerEventByKey()
 
 void MiniCodeManager::releaseEduScript()
 {
+  reinterpret_cast<MiniCodeKeyEvent *>(thAt<0xd4, void>(this))->registerEventByKey();
+  return;
 }
 
 void MiniCodeManager::removeAllRoles()

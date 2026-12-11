@@ -189,7 +189,7 @@ undefined4 BlockMaterialMgr::refreshCustomBlock()
 {
 }
 
-void BlockMaterialMgr::removeGenGeomTemplate(Ogre::FixedString const&)
+undefined4 BlockMaterialMgr::removeGenGeomTemplate(Ogre::FixedString const&)
 {
 }
 

@@ -46,6 +46,8 @@ void AIBegEx::reset()
 
 void AIBegEx::update()
 {
+  f0014_u32 = (uint32_t)GenRandomInt(0x28, 0x4f);
+  return;
 }
 
 uint AIBegEx::targetPlayerHasBegItem(ClientPlayer*)

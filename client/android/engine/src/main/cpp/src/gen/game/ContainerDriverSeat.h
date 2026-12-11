@@ -27,8 +27,8 @@ public:
   undefined4 ConvertIdtoKeyVal(int);  // 0x006fbce0
   int ConvertKeyValtoId(int);  // 0x006fbcf8
   int FindNextEmptyKeyId();  // 0x006fcfd8
-  void RefreshSeatBindKeys();  // 0x006fcaf0
-  void addKeyBindInfo(WCoord, bool);  // 0x006fd590
+  undefined4 RefreshSeatBindKeys();  // 0x006fcaf0
+  undefined4 addKeyBindInfo(WCoord, bool);  // 0x006fd590
   void addOnePartData(WCoord, bool);  // 0x006fc93c
   void deleteOnePartData(WCoord);  // 0x006fbc40
   undefined1 getPartData(WCoord);  // 0x006fbca4

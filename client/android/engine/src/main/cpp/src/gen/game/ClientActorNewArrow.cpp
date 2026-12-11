@@ -40,7 +40,7 @@ void ClientActorNewArrow::onImpactWithBlock(WCoord const *arg1, int arg2)
   return;
 }
 
-void ClientActorNewArrow::doAttackActor(ClientActor*, Ogre::Vector3&)
+undefined4 ClientActorNewArrow::doAttackActor(ClientActor*, Ogre::Vector3&)
 {
 }
 

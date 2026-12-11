@@ -38,8 +38,8 @@ public:
   virtual void convertRotateByBluePrint(int);  // vt[83]
   virtual void updateEntity();  // vt[86]
   // ---- non-virtual member functions ----
-  void changeModelDir(int);  // 0x006ff588
-  void deleteFCMFile();  // 0x006ff494
+  undefined4 changeModelDir(int);  // 0x006ff588
+  undefined4 deleteFCMFile();  // 0x006ff494
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // certain
   unsigned char f0008_u8;  // high

@@ -39,9 +39,9 @@ public:
   undefined4 getWatchBuddyInfo();  // 0x00a09600
   undefined4 isBuddy(int);  // 0x00a095d4
   void isNewChatUin(int);  // 0x00a09634
-  void memoOWorld(long long, char const*);  // 0x00a0942c
+  undefined4 memoOWorld(long long, char const*);  // 0x00a0942c
   void removeNewChatUin(int);  // 0x00a09620
-  void removeOneBuddy(int);  // 0x00a09248
+  undefined4 removeOneBuddy(int);  // 0x00a09248
   void requestBuddyChg(int, int);  // 0x00a093dc
   void sendPrivateChat(int, char const*);  // 0x00a093b0
   void setBuddyChatMsg(tagOfflineChatDetail*);  // 0x00a0a1d0

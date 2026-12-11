@@ -29,6 +29,9 @@ void LivingAttrib::revive()
 
 void LivingAttrib::tick()
 {
+  ActorAttrib::revive();
+  *thAt<0x3c, float>(this) = 10.0f;
+  return;
 }
 
 uint LivingAttrib::attackedFrom(OneAttackData&, ClientActor*)

@@ -23,8 +23,8 @@ public:
   virtual ~ClientActorThrowable();  // vt[154..155]
   // ---- non-virtual member functions ----
   void init(int);  // 0x00d741cc
-  void onImpact(ClientActor*, WCoord const*);  // 0x00d74540
-  void setShootingActor(ClientActor*);  // 0x00d742d4
+  undefined4 onImpact(ClientActor*, WCoord const*);  // 0x00d74540
+  undefined4 setShootingActor(ClientActor*);  // 0x00d742d4
   int throwItem(World*, ClientActor*, int);  // 0x00d74334
   int throwItemAuto(World*, int, WCoord const&, Ogre::Vector3 const&, float, float, long long);  // 0x00d744b0
   // ---- fields (offset / type / confidence), from struct-extract ----

@@ -95,8 +95,9 @@ int ContainerActioner::getActionPartDef(int arg1)
   return (((int32_t)(*(unsigned int *)((char *)thAt<0x50>(this)))) + (arg1 * 0x128));
 }
 
-void ContainerActioner::AddNewPart(World*, WCoord, int)
+undefined4 ContainerActioner::AddNewPart(World*, WCoord, int)
 {
+  return (undefined4)38;
 }
 
 undefined4 ContainerActioner::ExecuteLineByIndex(World*, int)

@@ -77,12 +77,14 @@ int ContainerDriverSeat::FindNextEmptyKeyId()
   return (int)0;
 }
 
-void ContainerDriverSeat::RefreshSeatBindKeys()
+undefined4 ContainerDriverSeat::RefreshSeatBindKeys()
 {
+  return (undefined4)41;
 }
 
-void ContainerDriverSeat::addKeyBindInfo(WCoord, bool)
+undefined4 ContainerDriverSeat::addKeyBindInfo(WCoord, bool)
 {
+  return (undefined4)41;
 }
 
 void ContainerDriverSeat::addOnePartData(WCoord, bool)

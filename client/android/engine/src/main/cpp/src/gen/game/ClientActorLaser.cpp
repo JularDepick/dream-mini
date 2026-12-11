@@ -119,7 +119,7 @@ undefined4 ClientActorLaser::initFlySound()
   return (undefined4)46;
 }
 
-void ClientActorLaser::onAttackActor(ClientActor*)
+undefined4 ClientActorLaser::onAttackActor(ClientActor*)
 {
 }
 

@@ -28,7 +28,7 @@ public:
   virtual int getActionerPartsCount();  // vt[86]
   virtual int getActionPartDef(int);  // vt[87]
   // ---- non-virtual member functions ----
-  void AddNewPart(World*, WCoord, int);  // 0x00dca86c
+  undefined4 AddNewPart(World*, WCoord, int);  // 0x00dca86c
   undefined4 ExecuteLineByIndex(World*, int);  // 0x00dc9830
   int FindNextActiveLine(int);  // 0x00dc9adc
   void ResetCtrledBlocks(World*);  // 0x00dc9a3c
