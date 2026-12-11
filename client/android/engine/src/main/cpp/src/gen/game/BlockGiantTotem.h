@@ -20,7 +20,7 @@ public:
   virtual void onBlockAdded(World*, WCoord const&);  // vt[37]
   virtual void onBlockRemoved(World*, WCoord const&, int, int);  // vt[38]
   // ---- non-virtual member functions ----
-  void ChangeBlocksInArea(World*, WCoord const&, int, int, int);  // 0x00db3d2c
+  undefined4 ChangeBlocksInArea(World*, WCoord const&, int, int, int);  // 0x00db3d2c
   void createPolluteArea(World*, WCoord const&, int);  // 0x00db3dc8
   void destroyPolluteArea(int, World*, WCoord const&, int);  // 0x00db3df8
   int * newObject();  // 0x006c393c

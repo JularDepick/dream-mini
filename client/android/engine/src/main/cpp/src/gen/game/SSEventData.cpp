@@ -24,6 +24,9 @@ undefined4 SSEventData::IsActive()
 
 void SSEventData::OnActor(char const*, ObserverEvent const*)
 {
+  ScriptSupportEvent *sse = reinterpret_cast<ScriptSupportEvent *>((uintptr_t)f0008_u32);
+  sse->IsActive();
+  return;
 }
 
 void SSEventData::OnBlock(char const*, ObserverEvent const*)

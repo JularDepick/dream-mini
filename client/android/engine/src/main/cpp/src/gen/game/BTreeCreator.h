@@ -25,7 +25,7 @@ public:
   undefined4 ReleaseAllBTree();  // 0x00fbb6b4
   undefined4 ReleaseAllBlackboard();  // 0x00fbb740
   undefined4 ReleaseBTree(BTreeIns*);  // 0x00fbbb28
-  void ReleaseBlackboard(BTBlackboard*);  // 0x00fbbd98
+  undefined4 ReleaseBlackboard(BTBlackboard*);  // 0x00fbbd98
   undefined4 RmoveBTreeNode(BTreeIns*);  // 0x00fbb72c
   void SetBTreeNode(BTreeIns*, BTNodeBase*);  // 0x00fbb710
   void Tick();  // 0x00fbb860

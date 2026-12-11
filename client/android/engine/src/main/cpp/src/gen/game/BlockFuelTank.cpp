@@ -131,8 +131,9 @@ int BlockFuelTank::getProtoBlockGeomID(int *arg1, int *arg2)
   return 6;
 }
 
-void BlockFuelTank::isBlockInWorkshop(World*, WCoord)
+undefined4 BlockFuelTank::isBlockInWorkshop(World*, WCoord)
 {
+  return (undefined4)1;
 }
 
 undefined4 BlockFuelTank::newObject()

@@ -124,8 +124,9 @@ undefined4 BlockElectricUnit::getOneSideBlockPower(World*, WCoord const&, Direct
   return (undefined4)0;
 }
 
-void BlockElectricUnit::getTwoSidePower(int&, int&, World*, WCoord const&, int)
+undefined4 BlockElectricUnit::getTwoSidePower(int&, int&, World*, WCoord const&, int)
 {
+  return (undefined4)0;
 }
 
 bool BlockElectricUnit::repeaterDifferentDir(World*, WCoord const&, int)

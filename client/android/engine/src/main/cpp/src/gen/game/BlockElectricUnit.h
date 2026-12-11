@@ -40,7 +40,7 @@ public:
   // ---- non-virtual member functions ----
   int getMaxSidePower(World*, WCoord const&, int);  // 0x00da3c18
   undefined4 getOneSideBlockPower(World*, WCoord const&, DirectionType);  // 0x00da3bac, 返回槽在 r0
-  void getTwoSidePower(int&, int&, World*, WCoord const&, int);  // 0x00da3cac
+  undefined4 getTwoSidePower(int&, int&, World*, WCoord const&, int);  // 0x00da3cac
   bool repeaterDifferentDir(World*, WCoord const&, int);  // 0x00da3a2c
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[4];

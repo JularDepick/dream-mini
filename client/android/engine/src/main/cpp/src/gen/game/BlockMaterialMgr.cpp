@@ -81,8 +81,9 @@ int BlockMaterialMgr::genOneItemIconTex(int)
   return (int)0;
 }
 
-void BlockMaterialMgr::genRandomHSB()
+undefined4 BlockMaterialMgr::genRandomHSB()
 {
+  return (undefined4)1;
 }
 
 undefined4 BlockMaterialMgr::getEntity(char const*)
@@ -124,8 +125,9 @@ undefined4 BlockMaterialMgr::getShareMaterial(int arg1)
   return *(undefined4 *)(arg1 * 4 + ((int32_t)f014c_ptr));
 }
 
-void BlockMaterialMgr::initOneBlockMaterial(BlockDef const*, int)
+undefined4 BlockMaterialMgr::initOneBlockMaterial(BlockDef const*, int)
 {
+  return (undefined4)5;
 }
 
 undefined4 BlockMaterialMgr::initStep(int)

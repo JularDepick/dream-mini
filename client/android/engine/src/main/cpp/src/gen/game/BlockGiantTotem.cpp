@@ -44,8 +44,9 @@ void BlockGiantTotem::onBlockRemoved(World *world, WCoord const &pos, int arg3, 
   return;
 }
 
-void BlockGiantTotem::ChangeBlocksInArea(World*, WCoord const&, int, int, int)
+undefined4 BlockGiantTotem::ChangeBlocksInArea(World*, WCoord const&, int, int, int)
 {
+  return (undefined4)1;
 }
 
 // ---- createPolluteArea @ 00db3dc8 ----

@@ -72,7 +72,7 @@ undefined4 BTreeCreator::ReleaseBTree(BTreeIns*)
   return (undefined4)1;
 }
 
-void BTreeCreator::ReleaseBlackboard(BTBlackboard*)
+undefined4 BTreeCreator::ReleaseBlackboard(BTBlackboard*)
 {
 }
 

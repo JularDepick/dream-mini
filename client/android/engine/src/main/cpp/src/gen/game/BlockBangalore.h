@@ -24,7 +24,7 @@ public:
   virtual void onNotify(World*, WCoord const&, int);  // vt[47]
   virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   // ---- non-virtual member functions ----
-  void checkExplode(World*, WCoord const&, int, ClientActor*, bool);  // 0x006ec85c
+  undefined4 checkExplode(World*, WCoord const&, int, ClientActor*, bool);  // 0x006ec85c
   int * newObject();  // 0x006c2fd8
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[4];

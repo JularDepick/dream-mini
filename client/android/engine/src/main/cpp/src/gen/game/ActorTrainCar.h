@@ -44,8 +44,8 @@ public:
   undefined4 disconnectFromHeadCar();  // 0x00d1eb78
   undefined4 init(int);  // 0x00d1df58
   bool isHead();  // 0x00d1ec98
-  void onSetRailFromPlayerCtrl(WCoord const&, int, float, int, float, float, float);  // 0x00d1cfe8
-  void onSetRailFromServer(WCoord const&, int, float, long long, long long, int);  // 0x00d1cf4c
+  undefined4 onSetRailFromPlayerCtrl(WCoord const&, int, float, int, float, float, float);  // 0x00d1cfe8
+  undefined4 onSetRailFromServer(WCoord const&, int, float, long long, long long, int);  // 0x00d1cf4c
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[20];
   unsigned int f0018_u32;  // guess

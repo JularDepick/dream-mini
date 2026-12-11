@@ -121,7 +121,7 @@ void BlockClaw::onNotifyWorld(World* arg1, WCoord const& arg2, int arg3)
   return;
 }
 
-void BlockClaw::onTriggerVehicleWorld(VehicleWorld*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
+undefined4 BlockClaw::onTriggerVehicleWorld(VehicleWorld*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
 {
 }
 

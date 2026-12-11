@@ -78,9 +78,9 @@ undefined4 BlockHomeFruiter::getDrawType()
   return 1;
 }
 
-void BlockHomeFruiter::createMaterial(char const*)
+undefined4 BlockHomeFruiter::createMaterial(char const*)
 {
-  return;
+  return (undefined4)1;
 }
 
 undefined4 BlockHomeFruiter::getBlockFaceMeshIndex(int)

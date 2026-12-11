@@ -23,7 +23,7 @@ public:
   virtual void onBlockRemoved(World*, WCoord const&, int, int);  // vt[38]
   virtual undefined4 getDrawType();  // vt[67]
   // ---- non-virtual member functions ----
-  void createMaterial(char const*);  // 0x00dbf3b8
+  undefined4 createMaterial(char const*);  // 0x00dbf3b8
   undefined4 getBlockFaceMeshIndex(int);  // 0x00dbf470
   undefined4 getBlockMaterial(int);  // 0x00dbf438
   undefined4 newObject();  // 0x006c4134

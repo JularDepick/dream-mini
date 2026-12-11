@@ -25,7 +25,7 @@ public:
   virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   // ---- non-virtual member functions ----
   void growTree(World*, WCoord const&);  // 0x00d92770
-  void markOrGrowMarked(World*, WCoord const&);  // 0x00d928bc
+  undefined4 markOrGrowMarked(World*, WCoord const&);  // 0x00d928bc
   int * newObject();  // 0x006c3834
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[4];

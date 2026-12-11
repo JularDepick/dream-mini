@@ -76,6 +76,8 @@ void ActorMoonMount::endCharge()
 
 void ActorMoonMount::doSkillAttack(ClientActor*)
 {
+  ActorHorse::startCharge();
+  return;
 }
 
 // ---- getHorseFlySkills @ 00d0f714

@@ -20,9 +20,9 @@ public:
   virtual void render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&);  // vt[19]
   virtual undefined4 getModelType();  // vt[39]
   // ---- non-virtual member functions ----
-  void checkMaterial();  // 0x00784b48
+  undefined4 checkMaterial();  // 0x00784b48
   void setCenter(Ogre::Vector3 const&);  // 0x00784e9c
-  void setLightDir(Ogre::Vector3 const&);  // 0x00784df0
+  undefined4 setLightDir(Ogre::Vector3 const&);  // 0x00784df0
   void setReplaceTex(Ogre::Texture*);  // 0x00784eb0
   // ---- fields (具名成员, 原库 32 位偏移以注释为准; 只列基类尾之后的派生层) ----
   unsigned int f013c_u32;  // certain

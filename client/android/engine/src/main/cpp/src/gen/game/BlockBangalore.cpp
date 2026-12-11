@@ -70,7 +70,7 @@ int BlockBangalore::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoo
   return 1;
 }
 
-void BlockBangalore::checkExplode(World*, WCoord const&, int, ClientActor*, bool)
+undefined4 BlockBangalore::checkExplode(World*, WCoord const&, int, ClientActor*, bool)
 {
 }
 

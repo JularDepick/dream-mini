@@ -72,10 +72,14 @@ void ActorDragonMount::endCharge()
 
 void ActorDragonMount::doSkillAttack(ClientActor*)
 {
+  ActorHorse::startCharge();
+  return;
 }
 
 void ActorDragonMount::getHorseFlySkills(float*)
 {
+  ActorHorse::startCharge();
+  return;
 }
 
 void ActorDragonMount::checkBindPlayer(bool)

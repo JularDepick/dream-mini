@@ -63,8 +63,10 @@ void BlockTransferCore::onBlockAdded(World *world, WCoord const &pos)
   return;
 }
 
-void BlockTransferCore::onBlockRemoved(World*, WCoord const&, int, int)
+void BlockTransferCore::onBlockRemoved(World* arg1, WCoord const& arg2, int, int)
 {
+  BlockMaterial::onBlockAdded(arg1, arg2);
+  return;
 }
 
 void BlockTransferCore::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)

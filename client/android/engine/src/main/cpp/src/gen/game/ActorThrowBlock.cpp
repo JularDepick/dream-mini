@@ -41,6 +41,8 @@ void ActorThrowBlock::enterWorld(World*)
 
 void ActorThrowBlock::leaveWorld(bool)
 {
+  ClientActor::enterWorld(0);
+  return;
 }
 
 void ActorThrowBlock::tick()

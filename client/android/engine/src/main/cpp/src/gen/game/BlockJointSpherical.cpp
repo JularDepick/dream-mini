@@ -128,8 +128,9 @@ void BlockJointSpherical::onNotifyWorld(World* arg1, WCoord const& arg2, int arg
   return;
 }
 
-void BlockJointSpherical::onTriggerVehicleWorld(VehicleWorld*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
+undefined4 BlockJointSpherical::onTriggerVehicleWorld(VehicleWorld*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
 {
+  return (undefined4)1;
 }
 
 // ---- onTriggerWorld @ 0x00dc3c8c

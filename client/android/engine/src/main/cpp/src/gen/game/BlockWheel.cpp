@@ -51,12 +51,16 @@ void BlockWheel::onBlockAdded(World* a1, WCoord const& a2)
   BlockMaterial::onBlockAdded(a1, a2);
 }
 
-void BlockWheel::onBlockRemoved(World*, WCoord const&, int, int)
+void BlockWheel::onBlockRemoved(World* arg1, WCoord const& arg2, int, int)
 {
+  BlockMaterial::onBlockAdded(arg1, arg2);
+  return;
 }
 
-void BlockWheel::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+void BlockWheel::onBlockPlacedBy(World* arg1, WCoord const& arg2, ClientPlayer*)
 {
+  BlockMaterial::onBlockAdded(arg1, arg2);
+  return;
 }
 
 

@@ -177,11 +177,11 @@ bool ActorTrainCar::isHead()
   return (int)(*thAt<0x1bc, uint32_t>(this) + 0xffffca16u) == 0;
 }
 
-void ActorTrainCar::onSetRailFromPlayerCtrl(WCoord const&, int, float, int, float, float, float)
+undefined4 ActorTrainCar::onSetRailFromPlayerCtrl(WCoord const&, int, float, int, float, float, float)
 {
 }
 
-void ActorTrainCar::onSetRailFromServer(WCoord const&, int, float, long long, long long, int)
+undefined4 ActorTrainCar::onSetRailFromServer(WCoord const&, int, float, long long, long long, int)
 {
 }
 

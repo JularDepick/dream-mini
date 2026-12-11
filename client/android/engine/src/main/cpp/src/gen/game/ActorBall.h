@@ -42,8 +42,8 @@ public:
   undefined4 dribblingRotate(Ogre::Vector3, float);  // 0x00ccb944
   undefined4 init();  // 0x00ccabc8
   bool isPhysics();  // 0x00ccb9b8
-  void kickedByPlayer(int, float, ClientPlayer*);  // 0x00ccb3d8
-  void playSoundByPhysCollision();  // 0x00ccb89c
+  undefined4 kickedByPlayer(int, float, ClientPlayer*);  // 0x00ccb3d8
+  undefined4 playSoundByPhysCollision();  // 0x00ccb89c
   undefined4 tryCatchBall(ClientPlayer*);  // 0x00ccad88
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[52];

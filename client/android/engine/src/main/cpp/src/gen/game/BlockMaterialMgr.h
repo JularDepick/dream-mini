@@ -30,7 +30,7 @@ public:
   int genOneItemIconTex(int);  // 0x006c5ed8
   int genOneItemIconTex(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x006c5bf0
   int genOneItemIconTex(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int);  // 0x006c5dc8
-  void genRandomHSB();  // 0x006c8558
+  undefined4 genRandomHSB();  // 0x006c8558
   undefined4 getEntity(char const*);  // 0x006c5964
   undefined4 getGeomTemplate(Ogre::FixedString const&);  // 0x006c6da8
   undefined4 getInitStepCount();  // 0x006c5818
@@ -38,7 +38,7 @@ public:
   undefined4 getModel(char const*, char const*, int);  // 0x006c58d8, 返回槽在 r0
   undefined4 getRenderMaterial(Ogre::FixedString const&);  // 0x006c6ff4
   undefined4 getShareMaterial(int);  // 0x006c64f0
-  void initOneBlockMaterial(BlockDef const*, int);  // 0x006c60e0
+  undefined4 initOneBlockMaterial(BlockDef const*, int);  // 0x006c60e0
   undefined4 initStep(int);  // 0x006c7470
   void loadGeom();  // 0x006c581c
   int loadGeomFile();  // 0x006c7e3c

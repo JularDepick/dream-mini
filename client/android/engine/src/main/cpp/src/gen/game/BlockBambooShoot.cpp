@@ -67,7 +67,7 @@ void BlockBambooShoot::growTree(World*, WCoord const&)
 }
 
 // ---- markOrGrowMarked @ 0x00d928bc ----
-void BlockBambooShoot::markOrGrowMarked(World*, WCoord const&)
+undefined4 BlockBambooShoot::markOrGrowMarked(World*, WCoord const&)
 {
   // 原库经 World 对象虚表槽 +0x40 / +0x50 做未定名间接调用, 跳过整个函数.
 }

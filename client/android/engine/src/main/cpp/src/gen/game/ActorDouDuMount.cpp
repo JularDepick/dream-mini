@@ -37,10 +37,14 @@ void ActorDouDuMount::enterWorld(World* arg1)
 
 void ActorDouDuMount::tick()
 {
+  ActorHorse::enterWorld(0);
+  return;
 }
 
 void ActorDouDuMount::update(float)
 {
+  ActorHorse::enterWorld(0);
+  return;
 }
 
 // ---- moveToPosition @ 0x00ce9450 ----

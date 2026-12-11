@@ -24,9 +24,9 @@ undefined4 BlockMesh::getModelType()
   return 0;
 }
 
-void BlockMesh::checkMaterial()
+undefined4 BlockMesh::checkMaterial()
 {
-  return;
+  return (undefined4)0;
 }
 
 // ---- setCenter @ 00784e9c
@@ -38,8 +38,9 @@ void BlockMesh::setCenter(Ogre::Vector3 const& arg1)
   return;
 }
 
-void BlockMesh::setLightDir(Ogre::Vector3 const&)
+undefined4 BlockMesh::setLightDir(Ogre::Vector3 const&)
 {
+  return (undefined4)0;
 }
 
 // ---- setReplaceTex @ 00784eb0

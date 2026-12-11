@@ -189,11 +189,11 @@ bool ActorBall::isPhysics()
   return false;
 }
 
-void ActorBall::kickedByPlayer(int, float, ClientPlayer*)
+undefined4 ActorBall::kickedByPlayer(int, float, ClientPlayer*)
 {
 }
 
-void ActorBall::playSoundByPhysCollision()
+undefined4 ActorBall::playSoundByPhysCollision()
 {
 }
 

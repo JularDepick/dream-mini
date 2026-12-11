@@ -30,7 +30,7 @@ public:
   virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   virtual int getProtoBlockGeomID(int*, int*);  // vt[81]
   // ---- non-virtual member functions ----
-  void isBlockInWorkshop(World*, WCoord);  // 0x00daf46c
+  undefined4 isBlockInWorkshop(World*, WCoord);  // 0x00daf46c
   undefined4 newObject();  // 0x006c47bc
   void onNotifyVehicleWorld(VehicleWorld*, WCoord const&, int);  // 0x00daf40c
   void onNotifyWorld(World*, WCoord const&, int);  // 0x00daf410

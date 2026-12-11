@@ -120,11 +120,11 @@ undefined4 BlockCollider::calculatePowerByActor(World*, WCoord const&, ClientAct
   return (undefined4)0;
 }
 
-void BlockCollider::canTriggerByCollided(int, ClientActor*, World*, WCoord const&)
+undefined4 BlockCollider::canTriggerByCollided(int, ClientActor*, World*, WCoord const&)
 {
 }
 
-void BlockCollider::doCheckNeighbor(ClientActor*, World*, WCoord const&, _cg_tmpl_Ogre_HashTable_WCoord_WorldContainer_WCoordHashCoder&, int, bool&)
+undefined4 BlockCollider::doCheckNeighbor(ClientActor*, World*, WCoord const&, _cg_tmpl_Ogre_HashTable_WCoord_WorldContainer_WCoordHashCoder&, int, bool&)
 {
 }
 

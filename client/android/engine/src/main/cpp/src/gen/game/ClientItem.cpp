@@ -55,10 +55,14 @@ void ClientItem::tick()
 
 void ClientItem::update(float)
 {
+  ClientActor::leaveWorld(0);
+  return;
 }
 
 void ClientItem::onCollideWithPlayer(ClientPlayer*)
 {
+  ClientActor::leaveWorld(0);
+  return;
 }
 
 // ---- canAttackWithItem @ 00d76c34
