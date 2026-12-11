@@ -31,7 +31,7 @@ bool Ogre::RFontBitmapImpl::IsSameness(int, int, char const*, unsigned int)
 void Ogre::RFontBitmapImpl::JustBeforeRender()
 
 {
-  // 原库空实现.
+  return;
 }
 
 void Ogre::RFontBitmapImpl::TextureMap(wchar_t, _cg_tmpl_Ogre_TRect_float, Ogre::FontGlyphSlot&)

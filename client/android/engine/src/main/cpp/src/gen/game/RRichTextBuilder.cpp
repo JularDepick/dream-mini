@@ -695,14 +695,12 @@ LAB_00f58afe:
 // ---- UpdateAutoExtendRichAfterBuildOneLine @ 00f59010
 void RRichTextBuilder::UpdateAutoExtendRichAfterBuildOneLine(RichTextLine const* p1)
 {
-  uintptr_t __b_p1 = (uintptr_t)p1;
   return;
 }
 
 // ---- UpdateNotAutoExtendRichAfterBuildOneLine @ 00f590a8
 void RRichTextBuilder::UpdateNotAutoExtendRichAfterBuildOneLine(RichTextLine const* p1)
 {
-  uintptr_t __b_p1 = (uintptr_t)p1;
   return;
 }
 

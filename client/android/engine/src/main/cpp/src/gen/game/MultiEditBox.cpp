@@ -1785,7 +1785,6 @@ void MultiEditBox::SelectAllText()
 // ---- SetDefaultText @ 00f2f5b0
 void MultiEditBox::SetDefaultText(char const* p1)
 {
-  uintptr_t __b_p1 = (uintptr_t)p1;
   return;
 }
 

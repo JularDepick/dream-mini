@@ -187,7 +187,7 @@ void BlockBasketFrame::onBlockRemoved(World* p1, WCoord const& p2, int n3, int n
 // ---- hasActorCollidedWithBlockLogic @ 00d941bc
 undefined4 BlockBasketFrame::hasActorCollidedWithBlockLogic()
 {
-  return (undefined4)(1);
+  return (undefined4)1;
 }
 
 // ---- onActorCollidedWithBlock @ 00d95024
@@ -270,7 +270,7 @@ void BlockBasketFrame::hasActorCollided(World*, WCoord const&, bool)
 // ---- getDrawType @ 00d941d4
 undefined4 BlockBasketFrame::getDrawType()
 {
-  return (undefined4)(1);
+  return (undefined4)1;
 }
 
 // ---- calculatePower @ 00d942a4

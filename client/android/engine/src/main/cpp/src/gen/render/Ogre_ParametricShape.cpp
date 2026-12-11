@@ -84,14 +84,14 @@ void Ogre::ParametricShape::getRenderPassRequired(Ogre::RenderPassDesc& desc)
 void Ogre::ParametricShape::SetAABB()
 
 {
-  // 原库空实现.
+  return;
 }
 
 // ---- SetBlendMode @ 0103d600
 void Ogre::ParametricShape::SetBlendMode(int)
 
 {
-  // 原库空实现.
+  return;
 }
 
 // ---- SetSphereRadius @ 0103d590

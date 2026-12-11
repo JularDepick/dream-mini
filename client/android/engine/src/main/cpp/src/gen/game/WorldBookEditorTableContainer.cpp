@@ -216,7 +216,7 @@ undefined4 WorldBookEditorTableContainer::index2Grid(int n1)
 // ---- canPutItem @ 00dcf88c
 undefined4 WorldBookEditorTableContainer::canPutItem(int n1)
 {
-  return (undefined4)(1);
+  return (undefined4)1;
 }
 
 // ---- onAttachUI @ 00dcfa28
@@ -293,13 +293,13 @@ undefined4 WorldBookEditorTableContainer::addItem(int n1, int n2, int n3, int n4
 // ---- getObjType @ 00dcf888
 undefined4 WorldBookEditorTableContainer::getObjType()
 {
-  return (undefined4)(0x35);
+  return (undefined4)53;
 }
 
 // ---- getUnionType @ 00dcf884
 undefined4 WorldBookEditorTableContainer::getUnionType()
 {
-  return (undefined4)(0x20);
+  return (undefined4)32;
 }
 
 // ---- save @ 00dcfe34

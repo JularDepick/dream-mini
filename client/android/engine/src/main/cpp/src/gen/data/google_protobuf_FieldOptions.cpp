@@ -106,7 +106,7 @@ void google::protobuf::FieldOptions::CopyFrom(google::protobuf::FieldOptions con
 // ---- InitAsDefaultInstance @ 0x0164ed4c (2 字节, 原库空体)
 void google::protobuf::FieldOptions::InitAsDefaultInstance()
 {
-  // 原库体: 空 (无指针类默认实例需要挂接).
+  return;
 }
 
 void google::protobuf::FieldOptions::MergeFrom(google::protobuf::FieldOptions const&)

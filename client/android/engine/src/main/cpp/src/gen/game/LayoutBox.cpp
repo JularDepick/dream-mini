@@ -132,7 +132,7 @@ int LayoutBox::GetTypeName()
 // ---- isFrame @ 00f21930
 undefined4 LayoutBox::isFrame()
 {
-  return (undefined4)(1);
+  return (undefined4)1;
 }
 
 // ---- PostInit @ 00f21fa8

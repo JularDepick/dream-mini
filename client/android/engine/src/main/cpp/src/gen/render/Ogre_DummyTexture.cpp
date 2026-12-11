@@ -33,7 +33,7 @@ Ogre::RuntimeClass const* Ogre::DummyTexture::getRTTI() const
 void Ogre::DummyTexture::getDesc(Ogre::TextureDesc&)
 
 {
-  // 原库空实现.
+  return;
 }
 
 // ---- getHardwareTexture @ 00eee810
@@ -54,7 +54,7 @@ undefined4 Ogre::DummyTexture::lock(unsigned int, unsigned int, bool, Ogre::Lock
 void Ogre::DummyTexture::unlock(unsigned int, unsigned int)
 
 {
-  // 原库空实现.
+  return;
 }
 
 

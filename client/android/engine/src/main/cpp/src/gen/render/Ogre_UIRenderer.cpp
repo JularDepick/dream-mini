@@ -21,14 +21,14 @@ Ogre::UIRenderer::~UIRenderer()
 void Ogre::UIRenderer::onLostDevice()
 
 {
-  // 原库空实现.
+  return;
 }
 
 // ---- onRestoreDevice @ 00ef849c
 void Ogre::UIRenderer::onRestoreDevice()
 
 {
-  // 原库空实现.
+  return;
 }
 
 void Ogre::UIRenderer::doRender()
@@ -57,7 +57,7 @@ int * Ogre::UIRenderer::CreateBitmapFont(char const*)
 void Ogre::UIRenderer::ReleaseTrueTypeFont(void*)
 
 {
-  // 原库空实现 (GLES 字体资源由字体对象自身释放).
+  return;
 }
 
 int Ogre::UIRenderer::GetFontHeight(void*)
@@ -161,14 +161,14 @@ undefined4 Ogre::UIRenderer::GetNullTexture()
 void Ogre::UIRenderer::AddRef(void*)
 
 {
-  // 原库空实现.
+  return;
 }
 
 // ---- ReleaseUIRes @ 00ef84d0
 void Ogre::UIRenderer::ReleaseUIRes(void*)
 
 {
-  // 原库空实现.
+  return;
 }
 
 void Ogre::UIRenderer::BeginDraw(void*, Ogre::BlendModeType, void*, float, int, int)
@@ -180,7 +180,7 @@ void Ogre::UIRenderer::BeginDraw(void*, Ogre::BlendModeType, void*, float, int, 
 void Ogre::UIRenderer::EndDraw()
 
 {
-  // 原库空实现.
+  return;
 }
 
 void Ogre::UIRenderer::FlushDraw()
@@ -263,7 +263,7 @@ void Ogre::UIRenderer::setCursor(void*, int, int, int, int, int, int)
 void Ogre::UIRenderer::AddUIRenderTarget(char const*, Ogre::Texture*, Ogre::TextureRenderTarget*)
 
 {
-  // 原库空实现.
+  return;
 }
 
 void Ogre::UIRenderer::CheckRes()

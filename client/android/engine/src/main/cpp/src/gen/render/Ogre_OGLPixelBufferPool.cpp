@@ -40,7 +40,7 @@ undefined4 Ogre::OGLPixelBufferPool::lock(Ogre::HardwarePixelBuffer*, unsigned i
 void Ogre::OGLPixelBufferPool::unlock(Ogre::HardwarePixelBuffer*, unsigned int)
 
 {
-  // 原库空实现.
+  return;
 }
 
 void Ogre::OGLPixelBufferPool::loadSurfaceData(Ogre::HardwarePixelBuffer*, unsigned int, Ogre::SurfaceData*)
@@ -92,7 +92,7 @@ void Ogre::OGLPixelBufferPool::getSurfaceSize(unsigned int level, unsigned int& 
 void Ogre::OGLPixelBufferPool::onLostDevice()
 
 {
-  // 原库空实现.
+  return;
 }
 
 undefined4 Ogre::OGLPixelBufferPool::onResetDevice()

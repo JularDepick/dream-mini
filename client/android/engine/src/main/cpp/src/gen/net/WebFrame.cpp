@@ -189,7 +189,6 @@ void WebFrame::CopyMembers(WebFrame* p1)
 // ---- ExecuteJS @ 00f4a9cc
 void WebFrame::ExecuteJS(char const* p1)
 {
-  uintptr_t __b_p1 = (uintptr_t)p1;
   return;
 }
 
@@ -240,7 +239,6 @@ void WebFrame::OnOpenIDLibrary(int n1)
 // ---- OnSaveScriptContent @ 00f4a9d8
 void WebFrame::OnSaveScriptContent(char const* p1)
 {
-  uintptr_t __b_p1 = (uintptr_t)p1;
   return;
 }
 
@@ -261,7 +259,6 @@ void WebFrame::ResetBrowserPosition()
 // ---- SetCursor @ 00f4a9c8
 void WebFrame::SetCursor(char const* p1)
 {
-  uintptr_t __b_p1 = (uintptr_t)p1;
   return;
 }
 
@@ -274,14 +271,12 @@ void WebFrame::SetForbidInnerLinkFlag(bool b1)
 // ---- SetLibraryJsonData @ 00f4a9e0
 void WebFrame::SetLibraryJsonData(char const* p1)
 {
-  uintptr_t __b_p1 = (uintptr_t)p1;
   return;
 }
 
 // ---- SetText @ 00f4a9c0
 void WebFrame::SetText(char const* p1)
 {
-  uintptr_t __b_p1 = (uintptr_t)p1;
   return;
 }
 

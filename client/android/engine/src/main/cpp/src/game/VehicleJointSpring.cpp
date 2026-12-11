@@ -39,12 +39,11 @@ VehicleJointSpring::~VehicleJointSpring()
 // ---- tick @ 00d8e784  (_ZN18VehicleJointSpring4tickEv)
 void VehicleJointSpring::tick()
 {
-  /* 原库函数体只有 bx lr. */
+  return;
 }
 
 // ---- update @ 00d8e788  (_ZN18VehicleJointSpring6updateEf)
 void VehicleJointSpring::update(float f1)
 {
-  /* 原库函数体只有 bx lr: 不像基类那样把更新转给 loco motion. */
-  (void)f1;
+  return;
 }

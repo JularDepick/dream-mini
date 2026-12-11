@@ -20,14 +20,14 @@ Ogre::NormalSceneRenderer::~NormalSceneRenderer()
 void Ogre::NormalSceneRenderer::onLostDevice()
 
 {
-  // 原库空实现.
+  return;
 }
 
 // ---- onRestoreDevice @ 00e6fda8
 void Ogre::NormalSceneRenderer::onRestoreDevice()
 
 {
-  // 原库空实现.
+  return;
 }
 
 void Ogre::NormalSceneRenderer::doRender()

@@ -119,7 +119,7 @@ void BlockHonorFrame::createCollideData(CollisionDetect* p1, World* p2, WCoord c
 // ---- hasContainer @ 00dc06cc
 undefined4 BlockHonorFrame::hasContainer()
 {
-  return (undefined4)(1);
+  return (undefined4)1;
 }
 
 // ---- createContainer @ 00dc0774

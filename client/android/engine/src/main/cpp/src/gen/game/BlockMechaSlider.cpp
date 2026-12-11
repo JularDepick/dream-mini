@@ -184,7 +184,7 @@ undefined4 BlockMechaSlider::getDestroyTexture(Block* p1, BlockTexDesc& p2)
 // ---- hasContainer @ 006cb4c4
 undefined4 BlockMechaSlider::hasContainer()
 {
-  return (undefined4)(1);
+  return (undefined4)1;
 }
 
 // ---- createContainer @ 006cb89c
@@ -204,8 +204,6 @@ undefined4 BlockMechaSlider::createContainer(World* p1, WCoord const& p2)
 // ---- onPlayRandEffect @ 006cb670
 void BlockMechaSlider::onPlayRandEffect(World* p1, WCoord const& p2)
 {
-  uintptr_t __b_p1 = (uintptr_t)p1;
-  uintptr_t __b_p2 = (uintptr_t)&p2;
   return;
 }
 

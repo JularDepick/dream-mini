@@ -37,7 +37,7 @@ Ogre::RuntimeClass const* Ogre::SimpleGameScene::getRTTI() const
 void Ogre::SimpleGameScene::update(unsigned int)
 
 {
-  // 原库空实现.
+  return;
 }
 
 void Ogre::SimpleGameScene::onAttachObject(Ogre::MovableObject*)
@@ -54,14 +54,14 @@ void Ogre::SimpleGameScene::onDetachObject(Ogre::MovableObject*)
 void Ogre::SimpleGameScene::onObjectPosChange(Ogre::MovableObject*)
 
 {
-  // 原库空实现.
+  return;
 }
 
 // ---- onRender @ 00ecda60
 void Ogre::SimpleGameScene::onRender(Ogre::SceneRenderer*)
 
 {
-  // 原库空实现.
+  return;
 }
 
 

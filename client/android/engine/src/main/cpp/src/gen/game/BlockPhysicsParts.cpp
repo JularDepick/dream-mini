@@ -115,7 +115,7 @@ void BlockPhysicsParts::createCollideData(CollisionDetect* a1, World* a2, WCoord
 // ---- hasContainer @ 0x006d1cf0
 undefined4 BlockPhysicsParts::hasContainer()
 {
-    return (undefined4)(1);
+  return (undefined4)1;
 }
 
 // ---- createContainer @ 006d2110

@@ -103,7 +103,7 @@ void google::protobuf::FileOptions::CopyFrom(google::protobuf::FileOptions const
 // ---- InitAsDefaultInstance @ 0x0164ea74 (2 字节, 原库空体)
 void google::protobuf::FileOptions::InitAsDefaultInstance()
 {
-  // 原库体: 空 (无指针类默认实例需要挂接).
+  return;
 }
 
 void google::protobuf::FileOptions::MergeFrom(google::protobuf::FileOptions const&)

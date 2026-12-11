@@ -254,7 +254,7 @@ undefined4 GameEventQue::getEventName(GameEvent* p1)
 // ---- postScreenImageCapturer @ 00afd5c4
 void GameEventQue::postScreenImageCapturer()
 {
-  // 原库函数体只有 bx lr。
+  return;
 }
 
 // ---- allocEvent @ 00afd66c

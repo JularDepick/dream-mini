@@ -80,11 +80,6 @@ void HomelandColorHerbMaterial::onBlockRemoved(World*, WCoord const&, int, int)
 // ---- dropBlockAsItem @ 0x00dbcbb8 ----
 void HomelandColorHerbMaterial::dropBlockAsItem(World* param_2, WCoord const& param_3, int param_4, BLOCK_MINE_TYPE param_5, float param_6)
 {
-  uintptr_t p1 = (uintptr_t)param_2;
-  uintptr_t p2 = (uintptr_t)&param_3;
-  auto p3 = (int32_t)param_4;
-  auto p4 = param_5;
-  auto p5 = (float)param_6;
   return;
 }
 

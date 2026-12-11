@@ -78,8 +78,6 @@ void RakNet::CCRakNetSlidingWindow::Init(unsigned long long n1, unsigned int n2)
 // ---- Update @ 0102f3f0
 void RakNet::CCRakNetSlidingWindow::Update(unsigned long long n1, bool b2)
 {
-  (void)n1;
-  (void)b2;
   return;
 }
 
@@ -123,17 +121,12 @@ RakNet::uint24_t RakNet::CCRakNetSlidingWindow::GetAndIncrementNextDatagramSeque
 // ---- OnSendBytes @ 0102f44c
 void RakNet::CCRakNetSlidingWindow::OnSendBytes(unsigned long long n1, unsigned int n2)
 {
-  (void)n1;
-  (void)n2;
   return;
 }
 
 // ---- OnGotPacketPair @ 0102f450
 void RakNet::CCRakNetSlidingWindow::OnGotPacketPair(RakNet::uint24_t n1, unsigned int n2, unsigned long long n3)
 {
-  (void)n1;
-  (void)n2;
-  (void)n3;
   return;
 }
 
@@ -179,8 +172,6 @@ void RakNet::CCRakNetSlidingWindow::OnNAK(unsigned long long n1, RakNet::uint24_
 // ---- OnDuplicateAck @ 0102f510
 void RakNet::CCRakNetSlidingWindow::OnDuplicateAck(unsigned long long n1, RakNet::uint24_t n2)
 {
-  (void)n1;
-  (void)n2;
   return;
 }
 
@@ -207,8 +198,6 @@ void RakNet::CCRakNetSlidingWindow::OnSendAck(unsigned long long n1, unsigned in
 // ---- OnSendNACK @ 0102f528
 void RakNet::CCRakNetSlidingWindow::OnSendNACK(unsigned long long n1, unsigned int n2)
 {
-  (void)n1;
-  (void)n2;
   return;
 }
 

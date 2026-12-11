@@ -19,7 +19,6 @@ cv::BaseFilter::~BaseFilter()
 // ---- reset @ 0x017c44fc
 void cv::BaseFilter::reset()
 {
-  // 原库函数体无副作用。
   return;
 }
 

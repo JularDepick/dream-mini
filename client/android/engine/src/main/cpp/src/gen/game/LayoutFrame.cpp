@@ -592,7 +592,6 @@ void LayoutFrame::CalAbsRectSelf(unsigned int)
 // ---- UpdateSelf @ 00f21ffc
 void LayoutFrame::UpdateSelf(float f1)
 {
-  uint32_t __v_f1 = ui01_fb(f1);
   return;
 }
 

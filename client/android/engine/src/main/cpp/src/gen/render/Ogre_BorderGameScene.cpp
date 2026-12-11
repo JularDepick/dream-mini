@@ -57,14 +57,14 @@ void Ogre::BorderGameScene::onDetachObject(Ogre::MovableObject*)
 void Ogre::BorderGameScene::onObjectPosChange(Ogre::MovableObject*)
 
 {
-  // 原库空实现.
+  return;
 }
 
 // ---- onRender @ 00e94f48
 void Ogre::BorderGameScene::onRender(Ogre::SceneRenderer*)
 
 {
-  // 原库空实现.
+  return;
 }
 
 

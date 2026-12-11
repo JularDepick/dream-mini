@@ -20,7 +20,6 @@ byte Ogre::DownloadManager::run(int)
 // ---- release @ 0x00ebe3f0
 void Ogre::DownloadManager::release()
 {
-  // 原库函数体无副作用。
   return;
 }
 

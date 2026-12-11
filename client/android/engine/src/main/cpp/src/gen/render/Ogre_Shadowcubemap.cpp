@@ -33,7 +33,6 @@ void Ogre::Shadowcubemap::prepare(Ogre::SceneRenderer* renderer, unsigned int le
 // ---- queryShaderEnv @ 0x00e9a6a4
 void Ogre::Shadowcubemap::queryShaderEnv(Ogre::ShaderEnvData& a1, Ogre::Matrix4 const& a2)
 {
-  // 原库函数体无副作用。
   return;
 }
 

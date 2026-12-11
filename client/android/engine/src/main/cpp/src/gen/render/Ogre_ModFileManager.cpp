@@ -41,7 +41,6 @@ void Ogre::ModFileManager::deleteFile(_cg_tmpl_std_basic_string_char_std_char_tr
 // ---- getAllModsPath @ 0x008467b0
 void Ogre::ModFileManager::getAllModsPath()
 {
-  // 原库函数体无副作用。
   return;
 }
 

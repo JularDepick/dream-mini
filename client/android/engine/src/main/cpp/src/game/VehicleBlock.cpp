@@ -76,11 +76,7 @@ void VehicleBlock::setRealWorldPos(Ogre::Vector3 const &p1)
 // ---- onNotify @ 00d86c60  (_ZN12VehicleBlock8onNotifyEP5WorldP20ActorVehicleAssembleRK6WCoordi)
 void VehicleBlock::onNotify(World *w1, ActorVehicleAssemble *v2, WCoord const &p3, int n4)
 {
-  (void)w1;
-  (void)v2;
-  (void)p3;
-  (void)n4;
-  /* 原库空实现 (bx lr). */
+  return;
 }
 
 // ---- onTrigger @ 00d86c64  (_ZN12VehicleBlock9onTriggerEP5WorldP20ActorVehicleAssembleRK6WCoord13DirectionTypeP11ClientPlayer)

@@ -84,14 +84,14 @@ void Ogre::BindOjbect2Motion::OnChildStart(Ogre::ObjectMotion*, Ogre::Entity*)
 void Ogre::BindOjbect2Motion::OnChildEnd(Ogre::ObjectMotion*, Ogre::Entity*)
 
 {
-  // 原库空实现.
+  return;
 }
 
 // ---- OnChildStop @ 00eca4d8
 void Ogre::BindOjbect2Motion::OnChildStop(Ogre::ObjectMotion*, Ogre::Entity*)
 
 {
-  // 原库空实现.
+  return;
 }
 
 // ---- OnChildUpdate @ 0x00eca900 ----

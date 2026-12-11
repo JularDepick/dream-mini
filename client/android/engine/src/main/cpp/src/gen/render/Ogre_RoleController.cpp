@@ -42,14 +42,14 @@ void Ogre::RoleController::onShapeHit(physx::PxControllerShapeHit const& hit)
 void Ogre::RoleController::onControllerHit(physx::PxControllersHit const&)
 
 {
-  // 原库空实现.
+  return;
 }
 
 // ---- onObstacleHit @ 00b1a09c
 void Ogre::RoleController::onObstacleHit(physx::PxControllerObstacleHit const&)
 
 {
-  // 原库空实现.
+  return;
 }
 
 void Ogre::RoleController::getBehaviorFlags(physx::PxShape const&, physx::PxActor const&)

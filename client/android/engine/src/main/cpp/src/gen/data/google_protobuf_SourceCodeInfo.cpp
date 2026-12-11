@@ -121,7 +121,7 @@ void google::protobuf::SourceCodeInfo::CopyFrom(google::protobuf::SourceCodeInfo
 // ---- InitAsDefaultInstance @ 0x0164f73c (2 字节, 原库空体)
 void google::protobuf::SourceCodeInfo::InitAsDefaultInstance()
 {
-  // 原库体: 空 (无指针类默认实例需要挂接).
+  return;
 }
 
 void google::protobuf::SourceCodeInfo::MergeFrom(google::protobuf::SourceCodeInfo const&)
@@ -135,7 +135,7 @@ void google::protobuf::SourceCodeInfo::SharedCtor()
 // ---- SharedDtor @ 0x0164f7b6 (2 字节, 原库空体)
 void google::protobuf::SourceCodeInfo::SharedDtor()
 {
-  // 原库体: 空 (没有私有堆内存).
+  return;
 }
 
 // ---- Swap @ 0x01650650 (原库体: 同址直接返回, 否则逐字段交换)

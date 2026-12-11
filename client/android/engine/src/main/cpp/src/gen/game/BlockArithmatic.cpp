@@ -115,7 +115,7 @@ undefined4 BlockArithmatic::getIdleID()
 // ---- getNumSwitch @ 00da3fa4
 undefined4 BlockArithmatic::getNumSwitch()
 {
-  return (*(unsigned int *)((char *)thAt<0x8>(this)));
+  return (undefined4)2;
 }
 
 uint BlockArithmatic::calculateOutput(World*, WCoord const&, int)

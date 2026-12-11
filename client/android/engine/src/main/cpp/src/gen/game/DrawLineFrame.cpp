@@ -162,7 +162,6 @@ int DrawLineFrame::GetTypeName()
 // ---- UpdateSelf @ 0x00f7de80 ----
 void DrawLineFrame::UpdateSelf(float param_2)
 {
-  auto p1 = (float)param_2;
   return;
 }
 

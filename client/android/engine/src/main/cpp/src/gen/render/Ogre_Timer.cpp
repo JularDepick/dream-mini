@@ -74,7 +74,7 @@ int Ogre::Timer::getSystemTick()
 void Ogre::Timer::reset()
 
 {
-  // 原库空实现.
+  return;
 }
 
 // ---- setOption @ 00eadb6c

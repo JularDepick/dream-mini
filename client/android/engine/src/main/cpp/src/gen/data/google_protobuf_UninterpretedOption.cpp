@@ -113,7 +113,7 @@ void google::protobuf::UninterpretedOption::CopyFrom(google::protobuf::Uninterpr
 // ---- InitAsDefaultInstance @ 0x0164f49e (2 字节, 原库空体)
 void google::protobuf::UninterpretedOption::InitAsDefaultInstance()
 {
-  // 原库体: 空 (无指针类默认实例需要挂接).
+  return;
 }
 
 void google::protobuf::UninterpretedOption::MergeFrom(google::protobuf::UninterpretedOption const&)

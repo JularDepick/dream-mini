@@ -149,7 +149,6 @@ FontInstance::~FontInstance()
 // ---- SetFont @ 00f0c918
 void FontInstance::SetFont(void* p1)
 {
-  uintptr_t __b_p1 = (uintptr_t)p1;
   return;
 }
 

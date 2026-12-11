@@ -1873,8 +1873,7 @@ LAB_00f17e04:
 // ---- OnAccelerator @ 00f17228
 undefined4 FrameManager::OnAccelerator(Ogre::InputEvent const& p1)
 {
-  uintptr_t __b_p1 = (uintptr_t)&p1;
-  return (undefined4)(1);
+  return (undefined4)1;
 }
 
 // ---- OnInputMessage @ 00f1c5f4

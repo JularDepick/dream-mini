@@ -60,7 +60,7 @@ void Ogre::MaterialManager::onResetDevice()
 void Ogre::MaterialManager::saveShaders()
 
 {
-  // 原库空实现 (GLES 后端不导出色器缓存).
+  return;
 }
 
 // ---- getCompiledVSPS @ 00e75a34

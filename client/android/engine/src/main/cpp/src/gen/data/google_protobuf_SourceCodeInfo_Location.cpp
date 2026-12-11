@@ -140,7 +140,7 @@ void google::protobuf::SourceCodeInfo_Location::CopyFrom(google::protobuf::Sourc
 // ---- InitAsDefaultInstance @ 0x0164f674 (原库空体)
 void google::protobuf::SourceCodeInfo_Location::InitAsDefaultInstance()
 {
-  // 原库体: 空.
+  return;
 }
 
 void google::protobuf::SourceCodeInfo_Location::MergeFrom(google::protobuf::SourceCodeInfo_Location const&)

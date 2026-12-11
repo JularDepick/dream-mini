@@ -183,7 +183,7 @@ void Ogre::ScriptVM::setUserTypePointer(char const* name, char const* type, void
 void Ogre::ScriptVM::setValue(char const* name, int value)
 
 {
-  // 原库空实现.
+  return;
 }
 
 Ogre::ScriptVM* Ogre::ScriptVM::s_DeveloperScriptVM = 0;

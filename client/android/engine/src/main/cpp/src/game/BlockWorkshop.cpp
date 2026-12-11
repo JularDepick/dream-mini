@@ -51,10 +51,7 @@ undefined4 BlockWorkshop::coverNeighbor(int n1, SolidBlockMaterial *p2, int n3, 
 // ---- onNotify @ 006f5518  (_ZN13BlockWorkshop8onNotifyEP5WorldRK6WCoordi)
 void BlockWorkshop::onNotify(World *w1, WCoord const &p2, int n3)
 {
-  (void)w1;
-  (void)p2;
-  (void)n3;
-  /* 原库空实现 (bx lr). */
+  return;
 }
 
 // ---- init @ 006f56d4  (_ZN13BlockWorkshop4initEi)

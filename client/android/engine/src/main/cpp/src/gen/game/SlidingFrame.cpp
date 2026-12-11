@@ -888,7 +888,6 @@ void SlidingFrame::FindFrameOnPoint(int arg1, int arg2, _cg_tmpl_std_vector_Fram
 // ---- scrollViewDidScroll @ 00f3a894
 void SlidingFrame::scrollViewDidScroll(SlidingFrame* p1, bool b2)
 {
-  uintptr_t __b_p1 = (uintptr_t)p1;
   return;
 }
 

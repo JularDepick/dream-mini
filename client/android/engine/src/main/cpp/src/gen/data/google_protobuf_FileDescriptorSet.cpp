@@ -137,7 +137,7 @@ void google::protobuf::FileDescriptorSet::CopyFrom(google::protobuf::FileDescrip
 // ---- InitAsDefaultInstance @ 0x0164db48 (2 字节, 原库空体)
 void google::protobuf::FileDescriptorSet::InitAsDefaultInstance()
 {
-  // 原库体: 空 (无指针类默认实例需要挂接).
+  return;
 }
 
 void google::protobuf::FileDescriptorSet::MergeFrom(google::protobuf::FileDescriptorSet const&)
@@ -151,7 +151,7 @@ void google::protobuf::FileDescriptorSet::SharedCtor()
 // ---- SharedDtor @ 0x0164db9a (2 字节, 原库空体)
 void google::protobuf::FileDescriptorSet::SharedDtor()
 {
-  // 原库体: 空 (没有私有堆内存).
+  return;
 }
 
 // ---- Swap @ 0x0164dc10 (原库体: 同址直接返回, 否则逐字段交换)

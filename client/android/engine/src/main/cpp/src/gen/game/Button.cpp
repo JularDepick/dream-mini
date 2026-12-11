@@ -389,7 +389,7 @@ int Button::GetTypeName()
 // ---- isFrame @ 00f74734
 undefined4 Button::isFrame()
 {
-  return (undefined4)(1);
+  return (undefined4)1;
 }
 
 // ---- UpdateSelf @ 00f78030

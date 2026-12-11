@@ -65,8 +65,7 @@ VehicleJointArmPrismatic::~VehicleJointArmPrismatic()
 // ---- SetArrive @ 00d8dffc  (_ZN24VehicleJointArmPrismatic9SetArriveEb)
 void VehicleJointArmPrismatic::SetArrive(bool b1)
 {
-  /* 原库空实现 (bx lr), 形参完全不看. */
-  (void)b1;
+  return;
 }
 
 // ---- setMove @ 00d8e0b0  (_ZN24VehicleJointArmPrismatic7setMoveEb)
@@ -79,8 +78,7 @@ undefined4 VehicleJointArmPrismatic::setMove(bool b1)
 // ---- setLoopType @ 00d8e0b4  (_ZN24VehicleJointArmPrismatic11setLoopTypeEc)
 void VehicleJointArmPrismatic::setLoopType(char c1)
 {
-  /* 原库空实现. */
-  (void)c1;
+  return;
 }
 
 // ---- getLoopType @ 00d8e0b8  (_ZN24VehicleJointArmPrismatic11getLoopTypeEv)
@@ -110,8 +108,7 @@ undefined4 VehicleJointArmPrismatic::setExtendSize(float f1)
 // ---- initExtendSize @ 00d8e0e0  (_ZN24VehicleJointArmPrismatic14initExtendSizeEi)
 void VehicleJointArmPrismatic::initExtendSize(int n1)
 {
-  /* 原库空实现 (bx lr), 不转发给 loco motion. */
-  (void)n1;
+  return;
 }
 
 // ---- getCurExtendSize @ 00d8e0e4  (_ZN24VehicleJointArmPrismatic16getCurExtendSizeEv)

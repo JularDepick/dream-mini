@@ -366,10 +366,6 @@ undefined4 Ogre::GetNetworkState()
 // ---- GetOpenFile @ 0x00ee0050 ----
 void Ogre::GetOpenFile(char const* param_2, char const* param_3, char const* param_4, char* param_5)
 {
-  uintptr_t p1 = (uintptr_t)param_2;
-  uintptr_t p2 = (uintptr_t)param_3;
-  uintptr_t p3 = (uintptr_t)param_4;
-  uintptr_t p4 = (uintptr_t)param_5;
   return;
 }
 
@@ -576,7 +572,6 @@ void Ogre::LoadingForOldVersion(Ogre::FixedString&, Ogre::FixedString&, int&)
 // ---- LogInfo @ 0x00ee0578 ----
 void Ogre::LogInfo(char const* param_2)
 {
-  uintptr_t p1 = (uintptr_t)param_2;
   return;
 }
 
@@ -784,7 +779,6 @@ void Ogre::OpenQQBuLuo()
 // ---- OpenSchemes @ 0x00ee03c4 ----
 void Ogre::OpenSchemes(char const* param_2)
 {
-  uintptr_t p1 = (uintptr_t)param_2;
   return;
 }
 
@@ -847,8 +841,6 @@ void Ogre::PolygonRectClip(Ogre::UIFaceVert*, int, Ogre::UIFaceVert*, int, _cg_t
 // ---- PopMessageBox @ 0x00ee004c ----
 void Ogre::PopMessageBox(char const* param_2, char const* param_3)
 {
-  uintptr_t p1 = (uintptr_t)param_2;
-  uintptr_t p2 = (uintptr_t)param_3;
   return;
 }
 
@@ -867,15 +859,12 @@ void Ogre::ReleasePointerArray(_cg_tmpl_std_vector_GameMod_std_allocator_GameMod
 // ---- SaveAccount @ 0x00ee04d8 ----
 void Ogre::SaveAccount(char const* param_2)
 {
-  uintptr_t p1 = (uintptr_t)param_2;
   return;
 }
 
 // ---- SaveImageToPng @ 0x00ef1184 ----
 void Ogre::SaveImageToPng(char const* param_2, unsigned param_3, unsigned param_4, unsigned param_5, char* param_6)
 {
-  uintptr_t p1 = (uintptr_t)param_2;
-  uintptr_t p5 = (uintptr_t)param_6;
   return;
 }
 
@@ -1120,7 +1109,6 @@ void Ogre::calculatePaintColors59T(unsigned char, unsigned char, void *, void *)
 // ---- crashlyticsLog @ 0x00ee059c ----
 void Ogre::crashlyticsLog(char const* param_2)
 {
-  uintptr_t p1 = (uintptr_t)param_2;
   return;
 }
 

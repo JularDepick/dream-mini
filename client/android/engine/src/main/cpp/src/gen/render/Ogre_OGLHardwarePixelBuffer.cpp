@@ -23,14 +23,14 @@ Ogre::OGLHardwarePixelBuffer::~OGLHardwarePixelBuffer()
 void Ogre::OGLHardwarePixelBuffer::getColorBit(unsigned long*)
 
 {
-  // 原库空实现.
+  return;
 }
 
 // ---- dumpToDDS @ 00f86ebc
 void Ogre::OGLHardwarePixelBuffer::dumpToDDS(char const*)
 
 {
-  // 原库空实现.
+  return;
 }
 
 // ---- dumpToBuffer @ 00f86ec0

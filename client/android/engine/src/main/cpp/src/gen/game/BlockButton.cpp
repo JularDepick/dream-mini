@@ -301,7 +301,7 @@ void BlockButton::createBlockMesh(BaseSection* p1, WCoord const& p2, SectionMesh
 // ---- canProvidePower @ 00d988b0
 undefined4 BlockButton::canProvidePower()
 {
-  return (undefined4)(1);
+  return (undefined4)1;
 }
 
 // ---- blockTick @ 00d998cc
@@ -375,8 +375,6 @@ undefined4 BlockButton::getTickInterval()
 // ---- onBlockAdded @ 00d989c8
 void BlockButton::onBlockAdded(World* p1, WCoord const& p2)
 {
-  uintptr_t __b_p1 = (uintptr_t)p1;
-  uintptr_t __b_p2 = (uintptr_t)&p2;
   return;
 }
 
@@ -455,7 +453,7 @@ undefined4 BlockButton::onTrigger(World* p1, WCoord const& p2, DirectionType v3,
 // ---- hasActorCollidedWithBlockLogic @ 00d988ac
 undefined4 BlockButton::hasActorCollidedWithBlockLogic()
 {
-  return (undefined4)(1);
+  return (undefined4)1;
 }
 
 // ---- onActorCollidedWithBlock @ 00d9988c

@@ -73,7 +73,7 @@ undefined4 Ogre::RenderTexture::lock(unsigned int, unsigned int, bool, Ogre::Loc
 void Ogre::RenderTexture::unlock(unsigned int, unsigned int)
 
 {
-  // 原库空实现.
+  return;
 }
 
 

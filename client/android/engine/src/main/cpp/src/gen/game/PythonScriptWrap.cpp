@@ -77,7 +77,6 @@ void PythonScriptWrap::LoadPythonFileDef()
 // ---- Update @ 0x00f8cd70 ----
 void PythonScriptWrap::Update(double param_2)
 {
-  auto p1 = (double)param_2;
   return;
 }
 

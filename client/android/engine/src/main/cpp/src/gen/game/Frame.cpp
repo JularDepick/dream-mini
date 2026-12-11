@@ -936,7 +936,7 @@ int Frame::GetTypeName()
 // ---- isFrame @ 00f062d0
 undefined4 Frame::isFrame()
 {
-  return (undefined4)(1);
+  return (undefined4)1;
 }
 
 // ---- PostInit @ 00f0f340
@@ -2405,7 +2405,6 @@ void Frame::AddFontString(DRAWLAYER_T v1, FontString *p2)
 // ---- AddHitRect @ 00f10ecc
 void Frame::AddHitRect(LayoutRect const& p1)
 {
-  uintptr_t __b_p1 = (uintptr_t)&p1;
   return;
 }
 
@@ -3063,7 +3062,6 @@ void Frame::DeleteChildFrame(char const* p1)
 // ---- DisableDrawLayer @ 00f10ed4
 void Frame::DisableDrawLayer(DRAWLAYER_T v1)
 {
-  uintptr_t __b_v1 = (uintptr_t)&v1;
   return;
 }
 
@@ -3099,7 +3097,6 @@ void Frame::DrawBackDrop()
 // ---- EnableDrawLayer @ 00f10ed8
 void Frame::EnableDrawLayer(DRAWLAYER_T v1)
 {
-  uintptr_t __b_v1 = (uintptr_t)&v1;
   return;
 }
 
@@ -3462,8 +3459,7 @@ undefined4 Frame::OnChar(Ogre::InputEvent const&)
 // ---- OnKeyDown @ 00f106c4
 undefined4 Frame::OnKeyDown(Ogre::InputEvent const& p1)
 {
-  uintptr_t __b_p1 = (uintptr_t)&p1;
-  return (undefined4)(1);
+  return (undefined4)1;
 }
 
 // ---- ReLoadLuaFile @ 00f111a4

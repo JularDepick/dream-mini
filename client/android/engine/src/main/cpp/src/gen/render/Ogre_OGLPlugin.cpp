@@ -40,14 +40,14 @@ void Ogre::OGLPlugin::install()
 void Ogre::OGLPlugin::initialise()
 
 {
-  // 原库空实现.
+  return;
 }
 
 // ---- shutdown @ 00f83c68
 void Ogre::OGLPlugin::shutdown()
 
 {
-  // 原库空实现.
+  return;
 }
 
 // ---- uninstall @ 0x00f83c9c ----

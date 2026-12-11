@@ -35,14 +35,14 @@ undefined4 Ogre::OSThread::getDefaultWaitTime()
 void Ogre::OSThread::_onThreadStart()
 
 {
-  // 原库空实现.
+  return;
 }
 
 // ---- _onThreadEnd @ 00747234
 void Ogre::OSThread::_onThreadEnd()
 
 {
-  // 原库空实现.
+  return;
 }
 
 // ---- getClassName @ 00e9c60c ----

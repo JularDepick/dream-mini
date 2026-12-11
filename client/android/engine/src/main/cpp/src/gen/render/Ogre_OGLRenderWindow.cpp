@@ -56,7 +56,7 @@ undefined4 Ogre::OGLRenderWindow::beginScene()
 void Ogre::OGLRenderWindow::endScene()
 
 {
-  // 原库空实现.
+  return;
 }
 
 
@@ -80,7 +80,7 @@ undefined4 Ogre::OGLRenderWindow::getHWnd()
 void Ogre::OGLRenderWindow::onSizeOrMove()
 
 {
-  // 原库空实现.
+  return;
 }
 
 // ---- forceReset @ 00f852c0
@@ -94,14 +94,14 @@ void Ogre::OGLRenderWindow::forceReset()
 void Ogre::OGLRenderWindow::setSyncRefresh(bool)
 
 {
-  // 原库空实现 (GLES 后端无同步刷新开关).
+  return;
 }
 
 // ---- setMultiSampleLevel @ 00f852bc
 void Ogre::OGLRenderWindow::setMultiSampleLevel(int)
 
 {
-  // 原库空实现 (GLES 后端创建时已定采样级).
+  return;
 }
 
 // ---- createDeviceObj @ 00f85380
@@ -115,7 +115,7 @@ undefined4 Ogre::OGLRenderWindow::createDeviceObj()
 void Ogre::OGLRenderWindow::destroyDeviceObj()
 
 {
-  // 原库空实现.
+  return;
 }
 
 // ---- onInitialise @ 00f85318
@@ -149,7 +149,7 @@ void Ogre::OGLRenderWindow::onResetDevice(int width, int height)
 void Ogre::OGLRenderWindow::onShutdown()
 
 {
-  // 原库空实现.
+  return;
 }
 
 static_assert(sizeof(Ogre::Ogre_OGLRenderWindow_layout32) == 36, "sizeof mismatch for Ogre::OGLRenderWindow");

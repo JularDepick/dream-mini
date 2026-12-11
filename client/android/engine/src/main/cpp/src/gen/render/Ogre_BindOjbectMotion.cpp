@@ -47,21 +47,21 @@ void Ogre::BindOjbectMotion::EndObject(Ogre::Entity* entity)
 void Ogre::BindOjbectMotion::StopObject(Ogre::Entity*)
 
 {
-  // 原库空实现.
+  return;
 }
 
 // ---- DelayStopObject @ 00eca4b4
 void Ogre::BindOjbectMotion::DelayStopObject(Ogre::Entity*, float)
 
 {
-  // 原库空实现.
+  return;
 }
 
 // ---- UpdateData @ 00eca4b8
 void Ogre::BindOjbectMotion::UpdateData(float, Ogre::Entity*)
 
 {
-  // 原库空实现.
+  return;
 }
 
 

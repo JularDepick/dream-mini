@@ -66,28 +66,25 @@ uint32_t SimpleLoadingStage::load(uintptr_t p1)
 // ---- unload @ 00a2d404  (_ZN18SimpleLoadingStage6unloadEj)
 void SimpleLoadingStage::unload(uintptr_t v1)
 {
-  (void)v1;
-  /* 原库空实现. */
+  return;
 }
 
 // ---- update @ 00a2d408  (_ZN18SimpleLoadingStage6updateEf)
 void SimpleLoadingStage::update(float f1)
 {
-  (void)f1;
-  /* 原库空实现: 加载阶段的逐帧逻辑放在 tick 里. */
+  return;
 }
 
 // ---- applayGameSetData @ 00a2d40c  (_ZN18SimpleLoadingStage17applayGameSetDataEb)
 void SimpleLoadingStage::applayGameSetData(bool b1)
 {
-  (void)b1;
-  /* 原库空实现. */
+  return;
 }
 
 // ---- renderUIEffect @ 00a2d410  (_ZN18SimpleLoadingStage14renderUIEffectEv)
 void SimpleLoadingStage::renderUIEffect()
 {
-  /* 原库空实现. */
+  return;
 }
 
 // ---- isInGame @ 00a2d414  (_ZN18SimpleLoadingStage8isInGameEv)
@@ -96,7 +93,7 @@ uint32_t SimpleLoadingStage::isInGame() { return 0; }
 // ---- beginGame @ 00a2d418  (_ZN18SimpleLoadingStage9beginGameEv)
 void SimpleLoadingStage::beginGame()
 {
-  /* 原库空实现. */
+  return;
 }
 
 // ---- getGameStage @ 00a2d454  (_ZN18SimpleLoadingStage12getGameStageEv)

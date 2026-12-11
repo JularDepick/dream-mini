@@ -42,7 +42,6 @@ void Ogre::OGLIndexBuffer::updateData(void const*, unsigned int, unsigned int)
 // ---- onLostDevice @ 0x00f868e4
 void Ogre::OGLIndexBuffer::onLostDevice()
 {
-  // 原库函数体无副作用。
   return;
 }
 

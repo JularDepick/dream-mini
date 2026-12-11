@@ -141,7 +141,7 @@ void google::protobuf::UninterpretedOption_NamePart::CopyFrom(google::protobuf::
 // ---- InitAsDefaultInstance @ 0x0164f234 (原库空体)
 void google::protobuf::UninterpretedOption_NamePart::InitAsDefaultInstance()
 {
-  // 原库体: 空.
+  return;
 }
 
 void google::protobuf::UninterpretedOption_NamePart::MergeFrom(google::protobuf::UninterpretedOption_NamePart const&)

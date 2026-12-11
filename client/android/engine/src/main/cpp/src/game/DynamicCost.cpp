@@ -9,5 +9,5 @@ DynamicCost::DynamicCost()
 // ---- tick @ 00d79970  (_ZN11DynamicCost4tickEv)
 void DynamicCost::tick()
 {
-  /* 原库函数体只有 2 字节的 bx lr: 空实现, 不读写任何字段. */
+  return;
 }

@@ -80,7 +80,6 @@ void Ogre::FogEffect::_serialize(Ogre::Archive& archive, int)
 // ---- prepare @ 0x00e96194
 void Ogre::FogEffect::prepare(Ogre::SceneRenderer* a1, unsigned int a2)
 {
-  // 原库函数体无副作用。
   return;
 }
 

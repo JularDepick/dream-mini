@@ -223,13 +223,13 @@ void HonorFrameContainer::leaveWorld()
 // ---- getObjType @ 00dd85a8
 undefined4 HonorFrameContainer::getObjType()
 {
-  return (undefined4)(0x4b);
+  return (undefined4)75;
 }
 
 // ---- getUnionType @ 00dd85a4
 undefined4 HonorFrameContainer::getUnionType()
 {
-  return (undefined4)(0x35);
+  return (undefined4)53;
 }
 
 // ---- save @ 00dd8d20
@@ -309,7 +309,7 @@ void HonorFrameContainer::updateDisplay(float f)
 // ---- remoteMarkBlockForUpdate @ 00dd85a0
 undefined4 HonorFrameContainer::remoteMarkBlockForUpdate()
 {
-  return (undefined4)(1);
+  return (undefined4)1;
 }
 
 // ---- refresh @ 00dd87e4

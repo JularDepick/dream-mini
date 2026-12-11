@@ -128,21 +128,21 @@ void Ogre::OGLRenderSystem::setContextQueDesc(Ogre::ContextQueDesc const&, bool)
 void Ogre::OGLRenderSystem::setCursorProperty(Ogre::TextureData*, int, int, int, int, int, int)
 
 {
-  // 原库 GLES 后端不维护光标, 空实现.
+  return;
 }
 
 // ---- setCursorPosition @ 00f83d7c
 void Ogre::OGLRenderSystem::setCursorPosition(int, int)
 
 {
-  // 原库 GLES 后端不维护光标, 空实现.
+  return;
 }
 
 // ---- showCursor @ 00f83d80
 void Ogre::OGLRenderSystem::showCursor(bool)
 
 {
-  // 原库 GLES 后端不维护光标, 空实现.
+  return;
 }
 
 // ---- isCursorShow @ 00f83d84
@@ -156,14 +156,14 @@ undefined4 Ogre::OGLRenderSystem::isCursorShow()
 void Ogre::OGLRenderSystem::setVertexShader(Ogre::CompiledShader*)
 
 {
-  // 原库 GLES2 着色器由 OGLShaderTechImpl 绑定, 此处空实现.
+  return;
 }
 
 // ---- setPixelShader @ 00f83d8c
 void Ogre::OGLRenderSystem::setPixelShader(Ogre::CompiledShader*)
 
 {
-  // 原库 GLES2 着色器由 OGLShaderTechImpl 绑定, 此处空实现.
+  return;
 }
 
 void Ogre::OGLRenderSystem::setVertexBuffer(unsigned long, Ogre::HardwareBuffer*)
@@ -206,7 +206,7 @@ Ogre::ColourValue Ogre::OGLRenderSystem::GetScreenColor(int, int)
 void Ogre::OGLRenderSystem::DestroyOpenGLDevice()
 
 {
-  // 原库空实现.
+  return;
 }
 
 // ---- InitOpenGLDevice @ 00f84b9c

@@ -50,7 +50,7 @@ void Ogre::OGLShaderTechImpl::beginPass(Ogre::ShaderContext*)
 void Ogre::OGLShaderTechImpl::endPass()
 
 {
-  // 原库空实现.
+  return;
 }
 
 // ---- setConstant#0 @ 00f8852c
@@ -99,14 +99,14 @@ void Ogre::OGLShaderTechImpl::initProgram()
 void Ogre::OGLShaderTechImpl::begin()
 
 {
-  // 原库空实现 (GLES2 状态由 OGLState 管理).
+  return;
 }
 
 // ---- end @ 00f88524
 void Ogre::OGLShaderTechImpl::end()
 
 {
-  // 原库空实现.
+  return;
 }
 
 static_assert(sizeof(Ogre::Ogre_OGLShaderTechImpl_layout32) == 232, "sizeof mismatch for Ogre::OGLShaderTechImpl");

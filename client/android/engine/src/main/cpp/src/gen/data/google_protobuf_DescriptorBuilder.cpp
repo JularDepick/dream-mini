@@ -136,7 +136,7 @@ void google::protobuf::DescriptorBuilder::ValidateEnumOptions(google::protobuf::
 // ---- ValidateEnumValueOptions @ 0x01641ccc (2 字节, 原库空体)
 void google::protobuf::DescriptorBuilder::ValidateEnumValueOptions(google::protobuf::EnumValueDescriptor*, google::protobuf::EnumValueDescriptorProto const&)
 {
-  // 原库体: 空.
+  return;
 }
 
 void google::protobuf::DescriptorBuilder::ValidateFieldOptions(_cg_ns_google_protobuf_FieldDescriptor*, google::protobuf::FieldDescriptorProto const&)
@@ -158,7 +158,7 @@ void google::protobuf::DescriptorBuilder::ValidateMessageOptions(_cg_ns_google_p
 // ---- ValidateMethodOptions @ 0x01641cce (2 字节, 原库空体)
 void google::protobuf::DescriptorBuilder::ValidateMethodOptions(google::protobuf::MethodDescriptor*, google::protobuf::MethodDescriptorProto const&)
 {
-  // 原库体: 空.
+  return;
 }
 
 uint google::protobuf::DescriptorBuilder::ValidateQualifiedName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)

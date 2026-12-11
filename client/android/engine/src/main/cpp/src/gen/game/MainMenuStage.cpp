@@ -93,7 +93,7 @@ int MainMenuStage::getLoadStep()
 // ---- getMaxFPS @ 00a2b814
 undefined4 MainMenuStage::getMaxFPS()
 {
-  return (undefined4)(0x14);
+  return (undefined4)20;
 }
 
 // ---- getName @ 00a2b7fc

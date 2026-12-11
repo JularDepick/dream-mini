@@ -131,7 +131,7 @@ void google::protobuf::OneofDescriptorProto::CopyFrom(google::protobuf::OneofDes
 // ---- InitAsDefaultInstance @ 0x0164e2b4 (2 字节, 原库空体)
 void google::protobuf::OneofDescriptorProto::InitAsDefaultInstance()
 {
-  // 原库体: 空 (无指针类默认实例需要挂接).
+  return;
 }
 
 void google::protobuf::OneofDescriptorProto::MergeFrom(google::protobuf::OneofDescriptorProto const&)

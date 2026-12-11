@@ -65,9 +65,7 @@ XMLUIObjectParser::~XMLUIObjectParser()
 // ---- LoadUIObjectParam @ 00f4d6fc
 undefined4 XMLUIObjectParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, bool b3)
 {
-  uintptr_t __b_p1 = (uintptr_t)p1;
-  uintptr_t __b_v2 = (uintptr_t)&v2;
-  return (undefined4)(1);
+  return (undefined4)1;
 }
 
 static_assert(sizeof(XMLUIObjectParser_layout32) == 4, "sizeof mismatch for XMLUIObjectParser");

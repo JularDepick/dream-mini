@@ -10,7 +10,6 @@ MiniCodeUtils::MiniCodeUtils()
 // ---- ANSItoUTF8 @ 0x00fcd368 ----
 void MiniCodeUtils::ANSItoUTF8(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char param_2)
 {
-  auto p1 = param_2;
   return;
 }
 
@@ -94,8 +93,6 @@ bool MiniCodeUtils::uncompressZip(char const*, char const*)
 // ---- wcharToString @ 0x00fcd388 ----
 void MiniCodeUtils::wcharToString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char param_2, wchar_t* param_3)
 {
-  auto p1 = param_2;
-  uintptr_t p2 = (uintptr_t)param_3;
   return;
 }
 

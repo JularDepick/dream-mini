@@ -447,8 +447,6 @@ undefined4 XMLFrameParser::BackDropParser(Frame* p1, Ogre::XMLNode v2)
 // ---- FanShpaeParser @ 00f4b4c4
 void XMLFrameParser::FanShpaeParser(Frame* p1, Ogre::XMLNode v2)
 {
-  uintptr_t __b_p1 = (uintptr_t)p1;
-  uintptr_t __b_v2 = (uintptr_t)&v2;
   return;
 }
 

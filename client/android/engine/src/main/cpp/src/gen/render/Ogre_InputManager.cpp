@@ -27,7 +27,6 @@ Ogre::InputManager::~InputManager()
 // ---- Dispatch @ 0x00ecfd98
 void Ogre::InputManager::Dispatch()
 {
-  // 原库函数体只有一条 bx lr, 无副作用.
   return;
 }
 
@@ -153,7 +152,6 @@ void Ogre::InputManager::onTouchReleased(int id, int* xs, float* xp, float* yp)
 // ---- setCursorPos @ 0x00ecfa64
 void Ogre::InputManager::setCursorPos(int, int)
 {
-  // 原库 _ZN4Ogre12InputManager12setCursorPosEii 只有 bx lr, 两个实参都不读.
   return;
 }
 

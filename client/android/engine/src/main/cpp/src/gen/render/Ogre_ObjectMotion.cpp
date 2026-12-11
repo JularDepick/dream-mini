@@ -108,28 +108,28 @@ void ObjectMotion::SetLodLevel(int level)
 void ObjectMotion::OnChildStart(Ogre::ObjectMotion*, Ogre::Entity*)
 
 {
-  // 原库空实现.
+  return;
 }
 
 // ---- OnChildEnd @ 00eca4a0
 void ObjectMotion::OnChildEnd(Ogre::ObjectMotion*, Ogre::Entity*)
 
 {
-  // 原库空实现.
+  return;
 }
 
 // ---- OnChildStop @ 00eca4a4
 void ObjectMotion::OnChildStop(Ogre::ObjectMotion*, Ogre::Entity*)
 
 {
-  // 原库空实现.
+  return;
 }
 
 // ---- OnChildUpdate @ 00eca4a8
 void ObjectMotion::OnChildUpdate(Ogre::ObjectMotion*, float, Ogre::Entity*)
 
 {
-  // 原库空实现.
+  return;
 }
 
 // ---- GetLifeCtrl @ 0x00ec799c: 返回 +0x08 指针槽的真实指针 ----

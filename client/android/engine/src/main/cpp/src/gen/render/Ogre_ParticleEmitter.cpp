@@ -89,7 +89,6 @@ void Ogre::ParticleEmitter::forceStopEmit(bool a1)
 // ---- getCollisionFaceTrans @ 0x00e616cc
 void Ogre::ParticleEmitter::getCollisionFaceTrans(Ogre::PECollisionFace& a1, Ogre::Matrix4& a2)
 {
-  // 原库函数体无副作用。
   return;
 }
 

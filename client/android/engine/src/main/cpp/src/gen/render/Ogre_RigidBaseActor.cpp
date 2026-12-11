@@ -78,14 +78,14 @@ Ogre::RigidBaseActor::~RigidBaseActor()
 void Ogre::RigidBaseActor::SetLinearVelocity(Ogre::Vector3 const&)
 
 {
-  // 原库基类空实现, 派生类覆盖.
+  return;
 }
 
 // ---- SetAngularVelocity @ 00b1a10c ----
 void Ogre::RigidBaseActor::SetAngularVelocity(Ogre::Vector3 const&)
 
 {
-  // 原库基类空实现, 派生类覆盖.
+  return;
 }
 
 // ---- GetLinearVelocity @ 00b1a118 ----
@@ -101,14 +101,14 @@ Ogre::Vector3 Ogre::RigidBaseActor::GetLinearVelocity()
 void Ogre::RigidBaseActor::SetLinearDamping(float)
 
 {
-  // 原库基类空实现, 派生类覆盖.
+  return;
 }
 
 // ---- SetAngularDamping @ 00b1a114 ----
 void Ogre::RigidBaseActor::SetAngularDamping(float)
 
 {
-  // 原库基类空实现, 派生类覆盖.
+  return;
 }
 
 // ---- GetAngularVelocity @ 00b1a124 ----

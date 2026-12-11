@@ -78,7 +78,7 @@ undefined4 Ogre::OGLTextureRenderTarget::isSuccessCreateDSBuffer()
 void Ogre::OGLTextureRenderTarget::setStretchRect(int, int, int, int, int, int, int, int)
 
 {
-  // 原库空实现 (GLES 后端起拉伸由 FBO 拷贝完成).
+  return;
 }
 
 // ---- getColorTexture @ 00f87d90

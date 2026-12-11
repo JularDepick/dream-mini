@@ -104,7 +104,7 @@ int BlockPhotoFrame::getClassName() const
 // ---- hasContainer @ 006d1b2c
 undefined4 BlockPhotoFrame::hasContainer()
 {
-  return (undefined4)(1);
+  return (undefined4)1;
 }
 
 // ---- createContainer @ 006d1bac

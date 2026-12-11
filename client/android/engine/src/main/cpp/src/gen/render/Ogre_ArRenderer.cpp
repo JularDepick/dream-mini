@@ -45,7 +45,7 @@ undefined4 Ogre::ArRenderer::GetArSceneRenderer()
 void Ogre::ArRenderer::InitArRenderer()
 
 {
-  // 原库空实现.
+  return;
 }
 
 // ---- SetArCameraEnable @ 00e71910
