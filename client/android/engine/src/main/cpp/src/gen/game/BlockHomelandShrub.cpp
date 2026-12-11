@@ -65,6 +65,7 @@ undefined4 BlockHomelandShrub::getDrawType()
 
 void BlockHomelandShrub::createMaterial(char const*)
 {
+  return;
 }
 
 undefined4 BlockHomelandShrub::getBlockFaceMeshIndex(int)

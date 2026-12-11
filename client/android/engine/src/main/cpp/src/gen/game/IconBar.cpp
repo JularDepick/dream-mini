@@ -48,8 +48,9 @@ int IconBar::Save(tinyxml2::XMLElement*, bool)
   return (int)0;
 }
 
-void IconBar::AddIcon(int, int, int, int, int)
+undefined4 IconBar::AddIcon(int, int, int, int, int)
 {
+  return (undefined4)1;
 }
 
 void IconBar::AddSpecialIcon(int, int, int, int, int)

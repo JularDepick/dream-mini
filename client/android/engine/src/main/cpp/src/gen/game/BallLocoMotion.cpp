@@ -62,6 +62,7 @@ undefined4 BallLocoMotion::needFullRotation()
 
 void BallLocoMotion::updateBindActor()
 {
+  return;
 }
 
 void BallLocoMotion::attachPhysActor()

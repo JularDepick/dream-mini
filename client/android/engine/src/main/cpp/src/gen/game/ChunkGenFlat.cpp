@@ -36,6 +36,7 @@ undefined4 ChunkGenFlat::getSpawnMinY()
 
 void ChunkGenFlat::createChunkData(unsigned short*&, unsigned char*&, unsigned char*&, int, int)
 {
+  return;
 }
 
 static_assert(sizeof(ChunkGenFlat_layout32) == 4, "sizeof mismatch for ChunkGenFlat");

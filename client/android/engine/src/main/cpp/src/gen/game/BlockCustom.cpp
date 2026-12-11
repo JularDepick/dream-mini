@@ -98,6 +98,7 @@ undefined4 BlockCustom::getDrawType()
 
 void BlockCustom::refreshCusotmBlock()
 {
+  return;
 }
 
 // ---- getProtoBlockGeomID @ 0x00da1034

@@ -203,6 +203,7 @@ undefined4 ActorRocket::getRiddenChangeFPSView()
 
 void ActorRocket::broadAttribChanges(int, int)
 {
+  return;
 }
 
 undefined4 ActorRocket::changeFuel(int, bool, bool)

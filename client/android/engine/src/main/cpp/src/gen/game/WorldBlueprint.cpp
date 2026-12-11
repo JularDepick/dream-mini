@@ -112,8 +112,9 @@ undefined4 WorldBlueprint::getGridNum()
   return 2;
 }
 
-void WorldBlueprint::ProductOne()
+undefined4 WorldBlueprint::ProductOne()
 {
+  return (undefined4)2;
 }
 
 undefined4 WorldBlueprint::SetFileInfo(char*, char const*, WCoord, WCoord, WCoord)

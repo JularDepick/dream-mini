@@ -62,6 +62,7 @@ undefined4 BasketBallLocoMotion::needFullRotation()
 
 void BasketBallLocoMotion::doBlockCollision()
 {
+  return;
 }
 
 void BasketBallLocoMotion::updateBindActor()

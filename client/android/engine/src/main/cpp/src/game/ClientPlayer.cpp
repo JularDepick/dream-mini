@@ -6618,7 +6618,7 @@ void ClientPlayer::throwGravityActor(undefined4 param_2, undefined4 param_3, int
 void ClientPlayer::onOperateEnded(void)
 {
   int *param_1 = (int *)this;
-  stub_m_setOperate(param_1,0,0,0,0,0);
+  this->setOperate(0, 0, 0, 0, 0, 0);
   return;
 }
 //@END
@@ -14046,7 +14046,7 @@ undefined4 ClientPlayer::sleep(int *param_2, int param_3)
 //@FUNC 0x959e98 sleepInBed
 void ClientPlayer::sleepInBed(undefined4 param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4)
 {
-  stub_m_sleep(param_1,param_2,1,param_4,param_4);
+  this->sleep(reinterpret_cast<int *>(param_1), 1);
   return;
 }
 //@END

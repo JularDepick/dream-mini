@@ -27,7 +27,7 @@ public:
   virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   virtual undefined4 canOnlyOnDirt();  // vt[84]
   // ---- non-virtual member functions ----
-  void generateFlowerPotMesh(BaseSection*, WCoord const&, SectionMesh*, int, Ogre::Vector3);  // 0x00dbda0c
+  undefined4 generateFlowerPotMesh(BaseSection*, WCoord const&, SectionMesh*, int, Ogre::Vector3);  // 0x00dbda0c
   int * newObject();  // 0x006c3fac
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[4];

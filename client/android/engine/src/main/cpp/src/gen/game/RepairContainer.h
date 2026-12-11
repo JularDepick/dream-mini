@@ -18,7 +18,7 @@ public:
   virtual void afterChangeGrid(int);  // vt[3]
   virtual undefined4 canPutItem(int);  // vt[4]
   // ---- non-virtual member functions ----
-  void doRepair(int);  // 0x00dde544
+  undefined4 doRepair(int);  // 0x00dde544
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[8];
   unsigned int f000c_u32;  // 真字段: 反编译体访问 0xc

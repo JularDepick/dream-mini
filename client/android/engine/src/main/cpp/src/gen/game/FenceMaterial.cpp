@@ -95,8 +95,9 @@ undefined4 FenceMaterial::singleNeedCross()
   return 0;
 }
 
-void FenceMaterial::actorCollide(World*, WCoord const&)
+undefined4 FenceMaterial::actorCollide(World*, WCoord const&)
 {
+  return (undefined4)160;
 }
 
 // ---- newObject @ 006c2e78 ----

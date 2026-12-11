@@ -125,9 +125,8 @@ int ActorExpOrb::getObjType()
   return 8;
 }
 
-void ActorExpOrb::SpawnExpOrb(World*, int, WCoord const&, WCoord const&)
+undefined4 ActorExpOrb::SpawnExpOrb(World*, int, WCoord const&, WCoord const&)
 {
-  return;
 }
 
 void ActorExpOrb::init(int)

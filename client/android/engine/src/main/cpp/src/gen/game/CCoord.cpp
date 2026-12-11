@@ -55,6 +55,7 @@ undefined4 CCoord::NeedUpdate()
 
 void CCoord::BindToModel(_cg_ns_Ogre_Entity*, char*)
 {
+  return;
 }
 
 undefined4 CCoord::BindToModelByAnchorId(_cg_ns_Ogre_Entity* a1, int a2)

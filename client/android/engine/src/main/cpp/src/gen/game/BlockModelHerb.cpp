@@ -105,7 +105,7 @@ undefined4 BlockModelHerb::canOnlyOnDirt()
   return 1;
 }
 
-void BlockModelHerb::generateFlowerPotMesh(BaseSection*, WCoord const&, SectionMesh*, int, Ogre::Vector3)
+undefined4 BlockModelHerb::generateFlowerPotMesh(BaseSection*, WCoord const&, SectionMesh*, int, Ogre::Vector3)
 {
 }
 

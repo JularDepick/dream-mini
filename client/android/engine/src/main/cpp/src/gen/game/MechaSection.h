@@ -25,7 +25,7 @@ public:
   virtual void getFaceVertexLight(WCoord const&, DirectionType, float*);  // vt[9]
   virtual undefined4 getSectionType();  // vt[10]
   // ---- non-virtual member functions ----
-  void addBlock(WCoord const&, Block, BlockLight);  // 0x00d09734
+  undefined4 addBlock(WCoord const&, Block, BlockLight);  // 0x00d09734
   int block2Index(WCoord const&);  // 0x00d09660
   int block2Index(int, int, int);  // 0x00d09704
   int getNeighborLight(WCoord const&, DirectionType);  // 0x00d09754

@@ -61,9 +61,8 @@ undefined4 AIPetFollowOwner::getMotionType()
   return 5;
 }
 
-void AIPetFollowOwner::isInHomeLand(WCoord const&)
+undefined4 AIPetFollowOwner::isInHomeLand(WCoord const&)
 {
-  return;
 }
 
 void AIPetFollowOwner::tryGotoPos(WCoord const&)

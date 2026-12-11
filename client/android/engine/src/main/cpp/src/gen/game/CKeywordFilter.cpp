@@ -19,6 +19,7 @@ void CKeywordFilter::Release()
 
 void CKeywordFilter::Filter(char*, bool, bool)
 {
+  return;
 }
 
 int CKeywordFilter::Filtrate(char*, int&)
@@ -34,6 +35,7 @@ undefined4 CKeywordFilter::Creat()
 
 undefined4 CKeywordFilter::addOneFilterString(char const*, int, unsigned char, unsigned int, unsigned int, unsigned int)
 {
+
 }
 
 int CKeywordFilter::enc_get_utf8_size(char const*)

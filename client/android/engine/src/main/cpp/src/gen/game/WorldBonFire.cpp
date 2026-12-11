@@ -96,8 +96,9 @@ undefined4 WorldBonFire::getGridNum()
   return 1;
 }
 
-void WorldBonFire::addHeat(int)
+undefined4 WorldBonFire::addHeat(int)
 {
+  return (undefined4)1;
 }
 
 undefined4 WorldBonFire::bindActor(long long)

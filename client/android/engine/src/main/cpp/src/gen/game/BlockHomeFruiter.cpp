@@ -80,6 +80,7 @@ undefined4 BlockHomeFruiter::getDrawType()
 
 void BlockHomeFruiter::createMaterial(char const*)
 {
+  return;
 }
 
 undefined4 BlockHomeFruiter::getBlockFaceMeshIndex(int)

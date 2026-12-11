@@ -21,6 +21,7 @@ CameraConfig::~CameraConfig()
 
 void CameraConfig::GetDefaultValue(unsigned char, CameraConfig&)
 {
+  return;
 }
 
 

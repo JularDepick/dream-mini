@@ -30,7 +30,7 @@ public:
   virtual void removeItemByCount(int, int);  // vt[61]
   virtual undefined4 getGridNum();  // vt[79]
   // ---- non-virtual member functions ----
-  void addHeat(int);  // 0x0072711c
+  undefined4 addHeat(int);  // 0x0072711c
   undefined4 bindActor(long long);  // 0x00728218
   undefined4 changeAttractState(int);  // 0x00726ef4
   undefined4 changeRoastState(int);  // 0x007229cc

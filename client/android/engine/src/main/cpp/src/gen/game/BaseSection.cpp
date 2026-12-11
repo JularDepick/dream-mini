@@ -20,8 +20,9 @@ undefined4 BaseSection::getSectionType()
   return 0;
 }
 
-void BaseSection::getBlockVertexLight(WCoord const&, float*)
+undefined4 BaseSection::getBlockVertexLight(WCoord const&, float*)
 {
+  return (undefined4)0;
 }
 
 undefined4 BaseSection::getNeighborCover(WCoord const&, SolidBlockMaterial*, int, DirectionType)

@@ -22,7 +22,7 @@ public:
   virtual void update();  // vt[7]
   virtual undefined4 getMotionType();  // vt[10]
   // ---- non-virtual member functions ----
-  void FollowTarget();  // 0x006bde78
+  undefined4 FollowTarget();  // 0x006bde78
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // certain
   unsigned int f0008_ptr;  // certain

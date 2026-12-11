@@ -83,9 +83,8 @@ int ActorBomb::getObjType()
   return 10;
 }
 
-void ActorBomb::doExplode()
+undefined4 ActorBomb::doExplode()
 {
-  return;
 }
 
 undefined4 ActorBomb::getPlaceByActor()

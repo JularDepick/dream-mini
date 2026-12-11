@@ -65,6 +65,7 @@ undefined4 ChunkGenCustomize::getActualHeight()
 
 void ChunkGenCustomize::createChunkData(unsigned short*&, unsigned char*&, unsigned char*&, int, int)
 {
+  return;
 }
 
 static_assert(sizeof(ChunkGenCustomize_layout32) == 80, "sizeof mismatch for ChunkGenCustomize");

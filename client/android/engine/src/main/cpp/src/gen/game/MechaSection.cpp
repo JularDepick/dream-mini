@@ -88,8 +88,9 @@ undefined4 MechaSection::getSectionType()
   return 1;
 }
 
-void MechaSection::addBlock(WCoord const&, Block, BlockLight)
+undefined4 MechaSection::addBlock(WCoord const&, Block, BlockLight)
 {
+  return (undefined4)1;
 }
 
 // ---- block2Index @ 00d09660 ----

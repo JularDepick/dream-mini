@@ -23,7 +23,7 @@ public:
   virtual void getFaceVertexLight(WCoord const&, DirectionType, float*);  // vt[9]
   virtual undefined4 getSectionType();  // vt[10]
   // ---- non-virtual member functions ----
-  void getBlockVertexLight(WCoord const&, float*);  // 0x009c7918
+  undefined4 getBlockVertexLight(WCoord const&, float*);  // 0x009c7918
   undefined4 getNeighborCover(WCoord const&, SolidBlockMaterial*, int, DirectionType);  // 0x009c78bc, 返回槽在 r0
   // ---- static data members ----
   static unsigned int CornerNeighborCoord;

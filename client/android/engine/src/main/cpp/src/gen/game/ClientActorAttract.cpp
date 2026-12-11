@@ -98,7 +98,7 @@ undefined4 ClientActorAttract::passActor()
   return 1;
 }
 
-void ClientActorAttract::broadAttribChanges()
+undefined4 ClientActorAttract::broadAttribChanges()
 {
 }
 

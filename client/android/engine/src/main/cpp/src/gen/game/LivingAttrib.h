@@ -37,7 +37,7 @@ public:
   virtual undefined4 getBasicAttackPoint(ATTACK_TYPE);  // vt[24]
   virtual undefined4 getBasicArmorPoint(ATTACK_TYPE);  // vt[25]
   // ---- non-virtual member functions ----
-  void SetBuffTick(int, int, int);  // 0x00cc1fb8
+  undefined4 SetBuffTick(int, int, int);  // 0x00cc1fb8
   undefined4 addBuff(int, int, int, int);  // 0x00cc7a7c
   void addBuffOnLoad(int, int, int);  // 0x00cc808c
   void addBuffTimeExtended(int, int, float);  // 0x00cc7f7c

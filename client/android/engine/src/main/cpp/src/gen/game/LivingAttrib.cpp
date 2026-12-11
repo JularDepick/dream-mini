@@ -122,8 +122,9 @@ undefined4 LivingAttrib::getBasicArmorPoint(ATTACK_TYPE arg1)
   return 0;
 }
 
-void LivingAttrib::SetBuffTick(int, int, int)
+undefined4 LivingAttrib::SetBuffTick(int, int, int)
 {
+  return (undefined4)0;
 }
 
 undefined4 LivingAttrib::addBuff(int, int, int, int)

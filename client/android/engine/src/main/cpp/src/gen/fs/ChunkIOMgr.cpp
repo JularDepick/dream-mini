@@ -43,7 +43,9 @@ ChunkIOMgr* ChunkIOMgr::getInstance() { return gInstance; }
 
 // ---- clear @ 009cf6ac
 // orig: 0x009cf6ac
-void ChunkIOMgr::clear() {}
+void ChunkIOMgr::clear() {
+  return;
+}
 
 // ---- onSaveChunk @ 009cf670
 // 保存结果为 2 时限频提示一次.

@@ -20,6 +20,7 @@ void BlockScene::update(unsigned int arg1)
 
 void BlockScene::onAttachObject(Ogre::MovableObject*)
 {
+  return;
 }
 
 void BlockScene::onDetachObject(Ogre::MovableObject*)
@@ -40,6 +41,7 @@ void BlockScene::onRender(Ogre::SceneRenderer* arg1)
 
 void BlockScene::getShaderEnvData(Ogre::ShaderEnvData&, Ogre::RenderUsage)
 {
+  return;
 }
 
 // ---- getTerrainTile @ 00de4f90

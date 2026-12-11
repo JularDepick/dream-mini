@@ -21,7 +21,7 @@ public:
   virtual void getRotation(Ogre::Quaternion&);  // vt[16]
   virtual undefined4 needFullRotation();  // vt[17]
   // ---- non-virtual member functions ----
-  void checkBlockCollision();  // 0x00d13b70
+  undefined4 checkBlockCollision();  // 0x00d13b70
   int getAddSpeed();  // 0x00d1213c
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[8];

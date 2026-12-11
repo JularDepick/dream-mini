@@ -73,8 +73,9 @@ undefined4 LivingLocoMotion::isDoingRush()
   return 0;
 }
 
-void LivingLocoMotion::UpdateClimbTree()
+undefined4 LivingLocoMotion::UpdateClimbTree()
 {
+  return (undefined4)0;
 }
 
 undefined4 LivingLocoMotion::autoStep()

@@ -19,7 +19,7 @@ public:
   virtual undefined4 Recover();  // vt[6]
   virtual void Tick();  // vt[7] aligned-to-base:MapEditCmdBase
   // ---- non-virtual member functions ----
-  void SetStacks(_cg_tmpl_std_vector_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData_std_allocator_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData);  // 0x00df76e8
+  undefined4 SetStacks(_cg_tmpl_std_vector_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData_std_allocator_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData);  // 0x00df76e8
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[10];
   unsigned char f000e_u8;  // certain

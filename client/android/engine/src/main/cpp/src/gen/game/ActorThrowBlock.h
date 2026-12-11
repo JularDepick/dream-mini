@@ -24,7 +24,7 @@ public:
   virtual void setMotionChange(Ogre::Vector3 const&, bool, bool);  // vt[137]
   virtual ~ActorThrowBlock();  // vt[154..155]
   // ---- non-virtual member functions ----
-  void createMesh();  // 0x00d09b40
+  undefined4 createMesh();  // 0x00d09b40
   undefined4 initThrowBlock(World*, WCoord const&);  // 0x00d09be4
   void onArriveTarget();  // 0x00d0c264
   // ---- fields (offset / type / confidence), from struct-extract ----

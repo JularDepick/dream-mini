@@ -25,7 +25,7 @@ public:
   virtual int getObjType();  // vt[80]
   virtual ~ActorBomb();  // vt[154..155]
   // ---- non-virtual member functions ----
-  void doExplode();  // 0x00ce46a4
+  undefined4 doExplode();  // 0x00ce46a4
   undefined4 getPlaceByActor();  // 0x00ce465c
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[20];

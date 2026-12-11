@@ -49,9 +49,8 @@ undefined4 AIThief::getMotionType()
   return 0x12;
 }
 
-void AIThief::FollowTarget()
+undefined4 AIThief::FollowTarget()
 {
-  return;
 }
 
 static_assert(sizeof(AIThief_layout32) == 56, "sizeof mismatch for AIThief");

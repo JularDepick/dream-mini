@@ -109,6 +109,7 @@ int ActorTrainCar::getObjType()
 
 void ActorTrainCar::playBodyEffect(ACTORBODY_EFFECT)
 {
+  return;
 }
 
 void ActorTrainCar::stopBodyEffect(ACTORBODY_EFFECT)

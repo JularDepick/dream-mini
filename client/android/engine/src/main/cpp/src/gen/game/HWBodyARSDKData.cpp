@@ -27,7 +27,7 @@ undefined4 HWBodyARSDKData::getBoneCount()
   return 0xf;
 }
 
-void HWBodyARSDKData::copy(HWBodyARSDKData const*)
+undefined4 HWBodyARSDKData::copy(HWBodyARSDKData const*)
 {
 }
 

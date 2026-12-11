@@ -27,7 +27,7 @@ public:
   virtual undefined4 getCollideAddHeight();  // vt[82]
   virtual undefined4 singleNeedCross();  // vt[84]
   // ---- non-virtual member functions ----
-  void actorCollide(World*, WCoord const&);  // 0x00da9e38
+  undefined4 actorCollide(World*, WCoord const&);  // 0x00da9e38
   int * newObject();  // 0x006c2e78
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[4];

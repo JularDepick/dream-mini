@@ -52,8 +52,9 @@ undefined4 RocketLocoMotion::needFullRotation()
   return 1;
 }
 
-void RocketLocoMotion::checkBlockCollision()
+undefined4 RocketLocoMotion::checkBlockCollision()
 {
+  return (undefined4)1;
 }
 
 int RocketLocoMotion::getAddSpeed()

@@ -35,7 +35,7 @@ public:
   void clearCustomItemByLeaveWorld();  // 0x0074657c
   void clearDownLoadResArchive();  // 0x00730cd4
   undefined4 clientHasAvatarModel(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x0072fb78
-  void closeEditActorModel(ClientPlayer*, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, WCoord);  // 0x00743e80
+  undefined4 closeEditActorModel(ClientPlayer*, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, WCoord);  // 0x00743e80
   void convertCMBySmallRoutine(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x007395cc
   uint copyEquipCustomModel2StudioPath();  // 0x0072e86c
   void copyModelFileByMod(long long, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool, ResourceDefineType, int);  // 0x0072ee78

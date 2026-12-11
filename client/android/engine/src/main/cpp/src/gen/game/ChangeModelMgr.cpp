@@ -144,6 +144,7 @@ void ChangeModelMgr::save()
 
 void ChangeModelMgr::saveAvatorDataInMap(long long, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
 {
+  return;
 }
 
 void ChangeModelMgr::updateAllActor2Client(int)

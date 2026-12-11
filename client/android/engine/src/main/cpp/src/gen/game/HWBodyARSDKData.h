@@ -17,7 +17,7 @@ public:
   virtual bool isUseful();  // vt[0]
   virtual undefined4 getBoneCount();  // vt[1]
   // ---- non-virtual member functions ----
-  void copy(HWBodyARSDKData const*);  // 0x00faed40
+  undefined4 copy(HWBodyARSDKData const*);  // 0x00faed40
   bool isCenterValid();  // 0x00faeb24
   int obtain();  // 0x00faead0
   void onRecycle();  // 0x00faea8c

@@ -32,8 +32,9 @@ undefined4 RepairContainer::canPutItem(int arg1)
   return 1;
 }
 
-void RepairContainer::doRepair(int)
+undefined4 RepairContainer::doRepair(int)
 {
+  return (undefined4)1;
 }
 
 static_assert(sizeof(RepairContainer_layout32) == 28, "sizeof mismatch for RepairContainer");

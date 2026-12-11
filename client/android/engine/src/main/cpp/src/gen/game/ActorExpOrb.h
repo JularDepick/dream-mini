@@ -25,7 +25,7 @@ public:
   virtual int getObjType();  // vt[80]
   virtual ~ActorExpOrb();  // vt[154..155]
   // ---- non-virtual member functions ----
-  void SpawnExpOrb(World*, int, WCoord const&, WCoord const&);  // 0x00cef878
+  undefined4 SpawnExpOrb(World*, int, WCoord const&, WCoord const&);  // 0x00cef878
   void init(int);  // 0x00cef690
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[164];

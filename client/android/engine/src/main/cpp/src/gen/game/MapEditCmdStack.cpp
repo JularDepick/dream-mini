@@ -44,8 +44,9 @@ void MapEditCmdStack::Tick()
 {
 }
 
-void MapEditCmdStack::SetStacks(_cg_tmpl_std_vector_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData_std_allocator_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData)
+undefined4 MapEditCmdStack::SetStacks(_cg_tmpl_std_vector_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData_std_allocator_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData)
 {
+  return (undefined4)1;
 }
 
 static_assert(sizeof(MapEditCmdStack_layout32) == 64, "sizeof mismatch for MapEditCmdStack");

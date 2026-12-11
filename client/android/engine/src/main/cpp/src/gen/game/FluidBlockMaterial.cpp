@@ -157,8 +157,9 @@ undefined4 FluidBlockMaterial::isFullHeight()
   return (undefined4)0;
 }
 
-void FluidBlockMaterial::checkForHarden(World*, WCoord const&)
+undefined4 FluidBlockMaterial::checkForHarden(World*, WCoord const&)
 {
+  return (undefined4)0;
 }
 
 int FluidBlockMaterial::getEffectiveFlowDecay(World*, WCoord const&)

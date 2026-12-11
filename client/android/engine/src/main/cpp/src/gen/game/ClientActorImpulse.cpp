@@ -84,7 +84,7 @@ undefined4 ClientActorImpulse::passActor()
   return 1;
 }
 
-void ClientActorImpulse::getShootingPlayer()
+undefined4 ClientActorImpulse::getShootingPlayer()
 {
 }
 

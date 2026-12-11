@@ -94,6 +94,7 @@ void BaseItemMesh_subvt1::printMemStat(_cg_ph_sFILE*)
 
 void BaseItemMesh_subvt1::_vt1()
 {
+  return;
 }
 
 void BaseItemMesh_subvt1::_vt2()

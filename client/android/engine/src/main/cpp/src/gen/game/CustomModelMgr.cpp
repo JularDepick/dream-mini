@@ -121,8 +121,9 @@ undefined4 CustomModelMgr::clientHasAvatarModel(_cg_tmpl_std_basic_string_char_s
   return 0;
 }
 
-void CustomModelMgr::closeEditActorModel(ClientPlayer*, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, WCoord)
+undefined4 CustomModelMgr::closeEditActorModel(ClientPlayer*, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, WCoord)
 {
+  return (undefined4)0;
 }
 
 void CustomModelMgr::convertCMBySmallRoutine(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)

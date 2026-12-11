@@ -22,7 +22,7 @@ public:
   virtual void Draw();  // vt[9]
   virtual int Save(tinyxml2::XMLElement*, bool);  // vt[12] aligned-to-base:Frame
   // ---- non-virtual member functions ----
-  void AddIcon(int, int, int, int, int);  // 0x00f1fec0
+  undefined4 AddIcon(int, int, int, int, int);  // 0x00f1fec0
   void AddSpecialIcon(int, int, int, int, int);  // 0x00f1ff2c
   void CopyMembers(IconBar*);  // 0x00f1f660
   void SetBackgroundIcon(int);  // 0x00f1f3bc

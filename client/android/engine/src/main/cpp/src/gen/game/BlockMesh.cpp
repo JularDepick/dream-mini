@@ -26,6 +26,7 @@ undefined4 BlockMesh::getModelType()
 
 void BlockMesh::checkMaterial()
 {
+  return;
 }
 
 // ---- setCenter @ 00784e9c

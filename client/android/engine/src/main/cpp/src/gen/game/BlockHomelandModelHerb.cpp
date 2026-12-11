@@ -99,7 +99,7 @@ undefined4 BlockHomelandModelHerb::canOnlyOnDirt()
   return 0;
 }
 
-void BlockHomelandModelHerb::generateFlowerPotMesh(BaseSection*, WCoord const&, SectionMesh*, int, Ogre::Vector3)
+undefined4 BlockHomelandModelHerb::generateFlowerPotMesh(BaseSection*, WCoord const&, SectionMesh*, int, Ogre::Vector3)
 {
 }
 

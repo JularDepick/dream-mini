@@ -35,7 +35,7 @@ public:
   virtual undefined4 isFullHeight();  // vt[81]
   virtual undefined4 isFlowMaterial() = 0;  // vt[82] descendant own=__cxa_pure_virtual
   // ---- non-virtual member functions ----
-  void checkForHarden(World*, WCoord const&);  // 0x00dad27c
+  undefined4 checkForHarden(World*, WCoord const&);  // 0x00dad27c
   uint getEffectiveFlowDecay(Block*);  // 0x00dad994
   int getEffectiveFlowDecay(World*, WCoord const&);  // 0x00dad92c
   undefined4 getFlowDecay(World*, WCoord const&);  // 0x00dad18c, 返回槽在 r0

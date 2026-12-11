@@ -49,6 +49,7 @@ void BlockTickMgr::flushFrameChangeBlocks()
 
 void BlockTickMgr::getActiveChunks()
 {
+  return;
 }
 
 void BlockTickMgr::getChunkPendingSchedule(_cg_tmpl_std_vector_ScheduleBlock_const_std_allocator_ScheduleBlock_const const&, Chunk*)

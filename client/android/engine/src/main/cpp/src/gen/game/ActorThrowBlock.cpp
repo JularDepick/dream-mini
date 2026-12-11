@@ -72,7 +72,7 @@ void ActorThrowBlock::setMotionChange(Ogre::Vector3 const&, bool, bool)
   return;
 }
 
-void ActorThrowBlock::createMesh()
+undefined4 ActorThrowBlock::createMesh()
 {
 }
 

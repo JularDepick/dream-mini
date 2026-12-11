@@ -33,7 +33,7 @@ public:
   virtual void StartWorking(char const*, char const*);  // vt[46]
   virtual undefined4 getGridNum();  // vt[79]
   // ---- non-virtual member functions ----
-  void ProductOne();  // 0x0072120c
+  undefined4 ProductOne();  // 0x0072120c
   undefined4 SetFileInfo(char*, char const*, WCoord, WCoord, WCoord);  // 0x0072154c
   undefined4 SetSheetData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x00720a10
   // ---- fields (offset / type / confidence), from struct-extract ----

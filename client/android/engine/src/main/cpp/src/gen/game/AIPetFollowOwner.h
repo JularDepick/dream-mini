@@ -22,7 +22,7 @@ public:
   virtual void update();  // vt[7]
   virtual undefined4 getMotionType();  // vt[10]
   // ---- non-virtual member functions ----
-  void isInHomeLand(WCoord const&);  // 0x006b694c
+  undefined4 isInHomeLand(WCoord const&);  // 0x006b694c
   void tryGotoPos(WCoord const&);  // 0x006b6b00
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[4];

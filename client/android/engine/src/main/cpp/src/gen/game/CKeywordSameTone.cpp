@@ -33,6 +33,7 @@ undefined4 CKeywordSameTone::getWord()
 
 void CKeywordSameTone::SetKeyword(_cg_tmpl_std_vector_CKeyword_std_allocator_CKeyword*, int, unsigned short, unsigned char)
 {
+  return;
 }
 
 static_assert(sizeof(CKeywordSameTone_layout32) == 12, "sizeof mismatch for CKeywordSameTone");

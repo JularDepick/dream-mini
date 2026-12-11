@@ -23,7 +23,7 @@ public:
   virtual ~ActorFireBall();  // vt[154..155]
   virtual void onImpact(IntersectResult*) = 0;  // vt[159] descendant own=__cxa_pure_virtual
   // ---- non-virtual member functions ----
-  void initFlySound();  // 0x00cf149c
+  undefined4 initFlySound();  // 0x00cf149c
   undefined4 setAcceleration(Ogre::Vector3 const&);  // 0x00cf1558
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[140];

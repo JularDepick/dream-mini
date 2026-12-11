@@ -1095,9 +1095,13 @@ void ResourceCenter::AddResToLibs(int nId,
 
 // ---- reqSetGoodsChosen @ 00a41e94 / reqSetGoodsBlack @ 00a41e98
 // 原库两个函数体只有一句 return (空体), 保留具名入口.
-void ResourceCenter::reqSetGoodsChosen(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool) {}
+void ResourceCenter::reqSetGoodsChosen(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool) {
+  return;
+}
 // ---- reqSetGoodsBlack @ 00a41e98
-void ResourceCenter::reqSetGoodsBlack(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool) {}
+void ResourceCenter::reqSetGoodsBlack(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool) {
+  return;
+}
 
 // ---- clearResItemInfoHashMap @ 00a42ba8
 // 0: 0x54 的 hash_map 有元素则 clear(); 再整棵销毁 0x7c 与 0xc4 两棵树并把头结点复位.
