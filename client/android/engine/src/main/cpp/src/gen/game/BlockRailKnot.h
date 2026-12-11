@@ -31,7 +31,7 @@ public:
   virtual undefined4 getGeomMtl(BaseSection*, WCoord const&);  // vt[83] aligned-to-base:ModelBlockMaterial
   // ---- non-virtual member functions ----
   int checkConnectPowered(World*, WCoord const&, int);  // 0x006d4fd4
-  void getCurveTo(Ogre::CatmullRomCurve&, World*, WCoord const&, WCoord const&, WCoord const&);  // 0x0070863c
+  undefined4 getCurveTo(Ogre::CatmullRomCurve&, World*, WCoord const&, WCoord const&, WCoord const&);  // 0x0070863c
   undefined4 newObject();  // 0x006c5430
   void tryConnect(WCoord const&, WCoord const&, ClientPlayer*, World*);  // 0x006d5274
   // ---- fields (offset / type / confidence), from struct-extract ----

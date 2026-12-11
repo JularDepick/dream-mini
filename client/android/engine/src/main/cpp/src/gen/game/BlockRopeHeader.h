@@ -32,7 +32,7 @@ public:
   virtual undefined4 convertDataByRotate(int, int);  // vt[58] aligned-to-base:ModelBlockMaterial
   virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   // ---- non-virtual member functions ----
-  void isBlockInWorkshop(World*, WCoord);  // 0x006dba54
+  undefined4 isBlockInWorkshop(World*, WCoord);  // 0x006dba54
   undefined4 isConnected(WCoord, World*);  // 0x006dc234, 返回槽在 r0
   undefined4 newObject();  // 0x006c4810
   void onNotifyVehicleWorld(VehicleWorld*, WCoord const&, int);  // 0x006dba44

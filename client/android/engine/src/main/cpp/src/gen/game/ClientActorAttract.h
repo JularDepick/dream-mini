@@ -31,8 +31,8 @@ public:
   // ---- non-virtual member functions ----
   undefined4 broadAttribChanges();  // 0x00d5cdcc
   undefined4 callBack();  // 0x00d5bddc
-  void getShootingPlayer();  // 0x00d5bdac
-  void onAttackActor(ClientActor*);  // 0x00d5ce34
+  undefined4 getShootingPlayer();  // 0x00d5bdac
+  undefined4 onAttackActor(ClientActor*);  // 0x00d5ce34
   void setBlockID(int);  // 0x00d5c054
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[140];

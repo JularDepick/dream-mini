@@ -70,7 +70,7 @@ int BlockOneQuarter::getBlockGeomID(int* a1, int* a2, BaseSection* a3, WCoord co
   return 0;
 }
 
-void BlockOneQuarter::getBlockGeomIDWithContainer(int*, int*, BaseSection*, WCoord const&, WorldContainer*)
+undefined4 BlockOneQuarter::getBlockGeomIDWithContainer(int*, int*, BaseSection*, WCoord const&, WorldContainer*)
 {
 }
 

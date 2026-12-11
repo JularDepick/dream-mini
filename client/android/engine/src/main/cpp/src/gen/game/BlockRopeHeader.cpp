@@ -126,7 +126,7 @@ int BlockRopeHeader::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCo
   return 1;
 }
 
-void BlockRopeHeader::isBlockInWorkshop(World*, WCoord)
+undefined4 BlockRopeHeader::isBlockInWorkshop(World*, WCoord)
 {
 }
 

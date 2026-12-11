@@ -40,7 +40,7 @@ public:
   undefined4 getShareMaterial(int);  // 0x006c64f0
   undefined4 initOneBlockMaterial(BlockDef const*, int);  // 0x006c60e0
   undefined4 initStep(int);  // 0x006c7470
-  void loadGeom();  // 0x006c581c
+  undefined4 loadGeom();  // 0x006c581c
   int loadGeomFile();  // 0x006c7e3c
   int loadGeomFile(char const*);  // 0x006c7c80
   undefined4 loadGeomFromJson(jsonxx::Object&, GameMod*);  // 0x006c7ad4
@@ -50,7 +50,7 @@ public:
   undefined4 loadTextureAtlasFile();  // 0x006c59b0
   int newBlockMaterial(char const*);  // 0x006c5fa0
   int * randomTexture(Ogre::TextureData*, int, int, int, int, int, int, int);  // 0x006c6608
-  void refreshCustomBlock();  // 0x006c5ba8
+  undefined4 refreshCustomBlock();  // 0x006c5ba8
   void removeGenGeomTemplate(Ogre::FixedString const&);  // 0x006c6f80
   void resetBlockSettingAtt();  // 0x006c5b70
   void saveBlockSettingAtt(_cg_tmpl_std_vector_int_std_allocator_int&);  // 0x006c5a48

@@ -25,7 +25,7 @@ public:
   // ---- non-virtual member functions ----
   bool canFallBelow(World*, WCoord const&);  // 0x006dd36c
   int * newObject();  // 0x006c49cc
-  void tryToFall(World*, WCoord const&);  // 0x006dd3a4
+  undefined4 tryToFall(World*, WCoord const&);  // 0x006dd3a4
   // ---- static data members ----
   static unsigned char m_FallInstantly;
   // ---- fields (offset / type / confidence), from struct-extract ----

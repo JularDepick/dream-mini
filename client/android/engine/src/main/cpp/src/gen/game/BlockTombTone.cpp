@@ -136,7 +136,7 @@ int BlockTombTone::getProtoBlockGeomID(int *arg1, int *arg2)
   return 1;
 }
 
-void BlockTombTone::computeTextXform(Ogre::WorldPos&, Ogre::Quaternion&, World*, VehicleWorld*, WCoord const&)
+undefined4 BlockTombTone::computeTextXform(Ogre::WorldPos&, Ogre::Quaternion&, World*, VehicleWorld*, WCoord const&)
 {
 }
 
@@ -145,8 +145,9 @@ undefined4 BlockTombTone::newObject()
   return (undefined4)0;
 }
 
-void BlockTombTone::statisticEvent(int, TombStoneContainer*)
+undefined4 BlockTombTone::statisticEvent(int, TombStoneContainer*)
 {
+  return (undefined4)0;
 }
 
 static_assert(sizeof(BlockTombTone_layout32) == 168, "sizeof mismatch for BlockTombTone");

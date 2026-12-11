@@ -26,7 +26,7 @@ public:
   virtual void dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float);  // vt[60]
   virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   // ---- non-virtual member functions ----
-  void getBlockGeomIDWithContainer(int*, int*, BaseSection*, WCoord const&, WorldContainer*);  // 0x006d1224
+  undefined4 getBlockGeomIDWithContainer(int*, int*, BaseSection*, WCoord const&, WorldContainer*);  // 0x006d1224
   undefined4 newObject();  // 0x006c4574
   // ---- fields (offset / type / confidence), from struct-extract ----
 };

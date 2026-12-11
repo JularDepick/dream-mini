@@ -53,9 +53,9 @@ undefined4 CCoord::NeedUpdate()
   return 1;
 }
 
-void CCoord::BindToModel(_cg_ns_Ogre_Entity*, char*)
+undefined4 CCoord::BindToModel(_cg_ns_Ogre_Entity*, char*)
 {
-  return;
+  return (undefined4)1;
 }
 
 undefined4 CCoord::BindToModelByAnchorId(_cg_ns_Ogre_Entity* a1, int a2)

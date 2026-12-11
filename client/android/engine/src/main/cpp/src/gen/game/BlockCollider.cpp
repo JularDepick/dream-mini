@@ -135,7 +135,7 @@ int * BlockCollider::newObject()
   return (int *)new BlockCollider();
 }
 
-void BlockCollider::onNotifyByActor(World*, WCoord const&, int, ClientActor*)
+undefined4 BlockCollider::onNotifyByActor(World*, WCoord const&, int, ClientActor*)
 {
 }
 

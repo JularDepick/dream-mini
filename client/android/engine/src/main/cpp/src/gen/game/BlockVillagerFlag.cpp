@@ -117,8 +117,9 @@ int BlockVillagerFlag::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, W
   return 1;
 }
 
-void BlockVillagerFlag::OnRecordBlockOwner(ClientPlayer*, World*, WCoord const&, int)
+undefined4 BlockVillagerFlag::OnRecordBlockOwner(ClientPlayer*, World*, WCoord const&, int)
 {
+  return (undefined4)1;
 }
 
 // ---- getPartIndex @ 006f26ac

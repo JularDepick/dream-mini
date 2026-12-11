@@ -113,7 +113,7 @@ void BlockScene::beginOneFrame()
   return;
 }
 
-void BlockScene::onCullForMinimap(Ogre::Camera*, WCoord const&, int)
+undefined4 BlockScene::onCullForMinimap(Ogre::Camera*, WCoord const&, int)
 {
 }
 

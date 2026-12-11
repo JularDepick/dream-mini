@@ -106,12 +106,14 @@ undefined4 ClientActorAttract::callBack()
 {
 }
 
-void ClientActorAttract::getShootingPlayer()
+undefined4 ClientActorAttract::getShootingPlayer()
 {
+  return (undefined4)1;
 }
 
-void ClientActorAttract::onAttackActor(ClientActor*)
+undefined4 ClientActorAttract::onAttackActor(ClientActor*)
 {
+  return (undefined4)1;
 }
 
 void ClientActorAttract::setBlockID(int)

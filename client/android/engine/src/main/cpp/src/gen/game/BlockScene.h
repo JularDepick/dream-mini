@@ -34,7 +34,7 @@ public:
   virtual void getEffectObjects(_cg_tmpl_std_vector_Ogre_RenderableEffectInfo_std_allocator_Ogre_RenderableEffectInfo, Ogre::RenderableObject*);  // vt[26]
   // ---- non-virtual member functions ----
   void beginOneFrame();  // 0x00de57a4
-  void onCullForMinimap(Ogre::Camera*, WCoord const&, int);  // 0x00de57b0
+  undefined4 onCullForMinimap(Ogre::Camera*, WCoord const&, int);  // 0x00de57b0
   void setAmbientColor(Ogre::ColourValue const&);  // 0x00de5794
   void setBackground(Ogre::RenderableObject*);  // 0x00de5550
   void setFogColor(Ogre::ColourValue const&);  // 0x00de558c

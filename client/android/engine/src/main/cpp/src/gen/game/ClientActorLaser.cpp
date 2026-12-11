@@ -114,8 +114,9 @@ undefined4 ClientActorLaser::getTransformState()
   return (undefined4)0;
 }
 
-void ClientActorLaser::initFlySound()
+undefined4 ClientActorLaser::initFlySound()
 {
+  return (undefined4)46;
 }
 
 void ClientActorLaser::onAttackActor(ClientActor*)

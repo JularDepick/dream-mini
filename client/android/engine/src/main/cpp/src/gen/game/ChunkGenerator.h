@@ -32,7 +32,7 @@ public:
   // ---- non-virtual member functions ----
   void CalOffsetRange(int*, int&, int, int);  // 0x00e02ce4
   undefined4 addModelGen(char const*);  // 0x00e02fb8
-  void check();  // 0x00e02bfc
+  undefined4 check();  // 0x00e02bfc
   int getModelGen(char const*);  // 0x00e03094
   undefined4 requesChunk(int, int);  // 0x00e02bc8
   void startThread();  // 0x00e02bb0

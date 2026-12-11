@@ -140,7 +140,7 @@ int * BlockPortal::newObject()
   return (int *)new BlockPortal();
 }
 
-void BlockPortal::placePortal(World*, WCoord const&, bool)
+undefined4 BlockPortal::placePortal(World*, WCoord const&, bool)
 {
 }
 

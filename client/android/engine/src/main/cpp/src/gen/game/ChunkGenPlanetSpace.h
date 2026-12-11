@@ -27,9 +27,9 @@ public:
   virtual undefined4 getBiomeManager();  // vt[15]
   virtual void createChunkData(unsigned short*&, unsigned char*&, unsigned char*&, int, int);  // vt[16]
   // ---- non-virtual member functions ----
-  void addOneTotem(WCoord, int, int, bool);  // 0x00e05c78
+  undefined4 addOneTotem(WCoord, int, int, bool);  // 0x00e05c78
   bool canAddToWorld(WCoord&);  // 0x00e05c34
-  void genAirlandOffsetHeights(_cg_tmpl_std_vector_int_std_allocator_int&, int, int, int, int);  // 0x00e07588
+  undefined4 genAirlandOffsetHeights(_cg_tmpl_std_vector_int_std_allocator_int&, int, int, int, int);  // 0x00e07588
   void geneBottomChunkData(ChunkGenData&, unsigned char*&, int, int);  // 0x00e08360
   void generateAirLandTerrain(ChunkGenData&, int, int, _cg_tmpl_std_vector_int_std_allocator_int);  // 0x00e08484
   void initializeNoiseField(_cg_tmpl_std_vector_double_std_allocator_double&, int, int, int, int, int, int);  // 0x00e07a10

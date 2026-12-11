@@ -36,7 +36,7 @@ public:
   undefined4 clearPortalFrame(World*, WCoord const&, int, int);  // 0x006d37b0
   int * getPortalOriginAndDir(World*, WCoord const&, int&, int&, int&, bool);  // 0x006d35fc
   int * newObject();  // 0x006c49f8
-  void placePortal(World*, WCoord const&, bool);  // 0x006d3284
+  undefined4 placePortal(World*, WCoord const&, bool);  // 0x006d3284
   undefined4 tryCreatePortal(World*, WCoord&, int, int, int);  // 0x006d3358, 返回槽在 r0
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4

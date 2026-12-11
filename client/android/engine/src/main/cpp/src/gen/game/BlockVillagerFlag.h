@@ -30,7 +30,7 @@ public:
   virtual undefined4 getDrawType();  // vt[67]
   virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   // ---- non-virtual member functions ----
-  void OnRecordBlockOwner(ClientPlayer*, World*, WCoord const&, int);  // 0x006f25c8
+  undefined4 OnRecordBlockOwner(ClientPlayer*, World*, WCoord const&, int);  // 0x006f25c8
   uint getPartIndex(int);  // 0x006f26ac
   undefined4 newObject();  // 0x006c46dc
   // ---- fields (offset / type / confidence), from struct-extract ----

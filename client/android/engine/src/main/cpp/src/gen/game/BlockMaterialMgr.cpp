@@ -135,7 +135,7 @@ undefined4 BlockMaterialMgr::initStep(int)
   return (undefined4)0;
 }
 
-void BlockMaterialMgr::loadGeom()
+undefined4 BlockMaterialMgr::loadGeom()
 {
 }
 
@@ -185,7 +185,7 @@ int * BlockMaterialMgr::randomTexture(Ogre::TextureData*, int, int, int, int, in
   return 0;
 }
 
-void BlockMaterialMgr::refreshCustomBlock()
+undefined4 BlockMaterialMgr::refreshCustomBlock()
 {
 }
 

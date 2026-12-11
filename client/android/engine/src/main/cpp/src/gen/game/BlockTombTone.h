@@ -34,9 +34,9 @@ public:
   virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   virtual int getProtoBlockGeomID(int*, int*);  // vt[81]
   // ---- non-virtual member functions ----
-  void computeTextXform(Ogre::WorldPos&, Ogre::Quaternion&, World*, VehicleWorld*, WCoord const&);  // 0x006ee8a0
+  undefined4 computeTextXform(Ogre::WorldPos&, Ogre::Quaternion&, World*, VehicleWorld*, WCoord const&);  // 0x006ee8a0
   undefined4 newObject();  // 0x006c4714
-  void statisticEvent(int, TombStoneContainer*);  // 0x006ee318
+  undefined4 statisticEvent(int, TombStoneContainer*);  // 0x006ee318
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4
   unsigned int f0008_u32;  // 真字段: 反编译体访问 0x8

@@ -137,8 +137,9 @@ undefined4 ChunkGenerator::addModelGen(char const*)
   return (undefined4)0;
 }
 
-void ChunkGenerator::check()
+undefined4 ChunkGenerator::check()
 {
+  return (undefined4)1;
 }
 
 int ChunkGenerator::getModelGen(char const*)

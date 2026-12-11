@@ -72,7 +72,7 @@ int * BlockSand::newObject()
   return (int *)new BlockSand();
 }
 
-void BlockSand::tryToFall(World*, WCoord const&)
+undefined4 BlockSand::tryToFall(World*, WCoord const&)
 {
 }
 

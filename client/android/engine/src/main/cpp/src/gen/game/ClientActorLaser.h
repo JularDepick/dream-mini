@@ -34,7 +34,7 @@ public:
   // ---- non-virtual member functions ----
   undefined4 * getActorGiant();  // 0x00d62700, 返回槽在 r0
   undefined4 getTransformState();  // 0x00d626bc
-  void initFlySound();  // 0x00d62600
+  undefined4 initFlySound();  // 0x00d62600
   void onAttackActor(ClientActor*);  // 0x00d62730
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[140];

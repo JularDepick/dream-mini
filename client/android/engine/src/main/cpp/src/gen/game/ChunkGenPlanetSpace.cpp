@@ -70,8 +70,9 @@ void ChunkGenPlanetSpace::createChunkData(unsigned short*&, unsigned char*&, uns
 {
 }
 
-void ChunkGenPlanetSpace::addOneTotem(WCoord, int, int, bool)
+undefined4 ChunkGenPlanetSpace::addOneTotem(WCoord, int, int, bool)
 {
+  return (undefined4)1;
 }
 
 bool ChunkGenPlanetSpace::canAddToWorld(WCoord&)
@@ -79,8 +80,9 @@ bool ChunkGenPlanetSpace::canAddToWorld(WCoord&)
   return (bool)0;
 }
 
-void ChunkGenPlanetSpace::genAirlandOffsetHeights(_cg_tmpl_std_vector_int_std_allocator_int&, int, int, int, int)
+undefined4 ChunkGenPlanetSpace::genAirlandOffsetHeights(_cg_tmpl_std_vector_int_std_allocator_int&, int, int, int, int)
 {
+  return (undefined4)0;
 }
 
 void ChunkGenPlanetSpace::geneBottomChunkData(ChunkGenData&, unsigned char*&, int, int)

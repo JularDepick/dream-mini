@@ -23,7 +23,7 @@ public:
   undefined4 enc_utf8_to_unicode_one(char const*, unsigned short*);  // 0x00df1238, 返回槽在 r0
   undefined4 isFilter(char*, bool);  // 0x00df35c8
   void setCheckPingyin(bool);  // 0x00df15c4
-  void setDivideTokens(unsigned char*, unsigned char*);  // 0x00df1a54
+  undefined4 setDivideTokens(unsigned char*, unsigned char*);  // 0x00df1a54
   void setInvalidCode(unsigned char*, int);  // 0x00df1400
   void setInvalidCodes(unsigned char*, int);  // 0x00df1434
   // ---- fields (offset / type / confidence), from struct-extract ----

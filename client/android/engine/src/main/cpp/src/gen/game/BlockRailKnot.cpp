@@ -115,7 +115,7 @@ int BlockRailKnot::checkConnectPowered(World*, WCoord const&, int)
   return (int)0;
 }
 
-void BlockRailKnot::getCurveTo(Ogre::CatmullRomCurve&, World*, WCoord const&, WCoord const&, WCoord const&)
+undefined4 BlockRailKnot::getCurveTo(Ogre::CatmullRomCurve&, World*, WCoord const&, WCoord const&, WCoord const&)
 {
 }
 

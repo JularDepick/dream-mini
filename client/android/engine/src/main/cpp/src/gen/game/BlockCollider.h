@@ -37,7 +37,7 @@ public:
   undefined4 canTriggerByCollided(int, ClientActor*, World*, WCoord const&);  // 0x00d9e59c
   undefined4 doCheckNeighbor(ClientActor*, World*, WCoord const&, _cg_tmpl_Ogre_HashTable_WCoord_WorldContainer_WCoordHashCoder&, int, bool&);  // 0x00d9e36c
   int * newObject();  // 0x006c4bdc
-  void onNotifyByActor(World*, WCoord const&, int, ClientActor*);  // 0x00d9efc8
+  undefined4 onNotifyByActor(World*, WCoord const&, int, ClientActor*);  // 0x00d9efc8
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[4];
   unsigned int f0008_u32;  // high

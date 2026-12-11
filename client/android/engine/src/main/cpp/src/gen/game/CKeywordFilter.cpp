@@ -61,8 +61,9 @@ void CKeywordFilter::setCheckPingyin(bool param_2)
   return;
 }
 
-void CKeywordFilter::setDivideTokens(unsigned char*, unsigned char*)
+undefined4 CKeywordFilter::setDivideTokens(unsigned char*, unsigned char*)
 {
+  return (undefined4)1;
 }
 
 // ---- setInvalidCode @ 00df1400 ----
