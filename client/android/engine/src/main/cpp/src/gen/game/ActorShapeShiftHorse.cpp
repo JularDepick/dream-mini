@@ -101,8 +101,9 @@ void ActorShapeShiftHorse::_vt206()
 {
 }
 
-void ActorShapeShiftHorse::delayPlayActorHurt()
+undefined4 ActorShapeShiftHorse::delayPlayActorHurt()
 {
+  return (undefined4)0x38;
 }
 
 undefined4 ActorShapeShiftHorse::getSetZoomTime()

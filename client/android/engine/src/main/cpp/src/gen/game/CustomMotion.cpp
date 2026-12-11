@@ -42,8 +42,10 @@ void CustomMotion::setDuration(int arg1)
   return;
 }
 
-void CustomMotion::setMotionData(Ogre::ModelData*, int, Ogre::AnimPlayMode)
+void CustomMotion::setMotionData(Ogre::ModelData* arg1, int, Ogre::AnimPlayMode)
 {
+  f0024_u32 = (uint32_t)(uintptr_t)arg1;
+  return;
 }
 
 // ---- setMotionId @ 00774500

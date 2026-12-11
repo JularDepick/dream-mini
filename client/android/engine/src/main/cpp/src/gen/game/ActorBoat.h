@@ -35,7 +35,7 @@ public:
   virtual ~ActorBoat();  // vt[154..155]
   // ---- non-virtual member functions ----
   int * create(int, World*, int, int, int);  // 0x00cd2cb8
-  void init(int);  // 0x00cd2a3c
+  undefined4 init(int);  // 0x00cd2a3c
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // high
   unsigned int f0008_u32;  // high

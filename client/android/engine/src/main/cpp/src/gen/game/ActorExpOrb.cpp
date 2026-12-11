@@ -129,7 +129,7 @@ undefined4 ActorExpOrb::SpawnExpOrb(World*, int, WCoord const&, WCoord const&)
 {
 }
 
-void ActorExpOrb::init(int)
+undefined4 ActorExpOrb::init(int)
 {
 }
 

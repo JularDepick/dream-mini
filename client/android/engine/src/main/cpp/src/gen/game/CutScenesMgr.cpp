@@ -53,8 +53,10 @@ void CutScenesMgr::reset()
   return;
 }
 
-void CutScenesMgr::save(char const*)
+void CutScenesMgr::save(char const* a1)
 {
+  *(uint32_t *)((uintptr_t)this + 0x0) = (uint32_t)(uintptr_t)a1;
+  return;
 }
 
 // ---- setCameraTransform @ 00a6b494 ----

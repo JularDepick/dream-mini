@@ -26,7 +26,7 @@ public:
   // ---- non-virtual member functions ----
   undefined4 createMesh();  // 0x00d09b40
   undefined4 initThrowBlock(World*, WCoord const&);  // 0x00d09be4
-  void onArriveTarget();  // 0x00d0c264
+  undefined4 onArriveTarget();  // 0x00d0c264
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[40];
   // f002c_unknown: width unknown (guess)

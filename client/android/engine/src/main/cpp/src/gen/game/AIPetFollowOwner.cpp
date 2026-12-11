@@ -65,7 +65,7 @@ undefined4 AIPetFollowOwner::isInHomeLand(WCoord const&)
 {
 }
 
-void AIPetFollowOwner::tryGotoPos(WCoord const&)
+undefined4 AIPetFollowOwner::tryGotoPos(WCoord const&)
 {
 }
 

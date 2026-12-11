@@ -38,7 +38,7 @@ public:
   virtual void resetRound();  // vt[143]
   virtual ~ActorBasketBall();  // vt[154..155]
   // ---- non-virtual member functions ----
-  void adjustBallPos(int);  // 0x00cce960
+  undefined4 adjustBallPos(int);  // 0x00cce960
   void bePushWithPlayer(ClientPlayer*);  // 0x00cceb98
   undefined4 checkShootBasketBall(WCoord const&);  // 0x00cd11b4
   void clearBasketFrameEffect(ClientPlayer*);  // 0x00ccfc2c

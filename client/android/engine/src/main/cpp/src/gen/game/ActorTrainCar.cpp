@@ -151,9 +151,9 @@ undefined4 ActorTrainCar::getMinecartType()
   return 0;
 }
 
-void ActorTrainCar::create(int, World*, int, int, int, float, float, float)
+undefined4 ActorTrainCar::create(int, World*, int, int, int, float, float, float)
 {
-  return;
+  return (undefined4)0;
 }
 
 int ActorTrainCar::createConnectTailCar()

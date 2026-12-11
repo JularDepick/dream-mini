@@ -36,7 +36,7 @@ public:
   virtual undefined4 getRiddenChangeFPSView();  // vt[134]
   virtual ~ActorRocket();  // vt[154..155]
   // ---- non-virtual member functions ----
-  void broadAttribChanges(int, int);  // 0x00d13060
+  undefined4 broadAttribChanges(int, int);  // 0x00d13060
   undefined4 changeFuel(int, bool, bool);  // 0x00d130dc
   undefined4 changeState(ROCKET_STATE, bool, bool);  // 0x00d1332c
   int checkRided(ClientActor*, bool);  // 0x00d13238

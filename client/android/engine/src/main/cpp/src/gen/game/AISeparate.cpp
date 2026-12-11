@@ -57,7 +57,7 @@ void AISeparate::callback(ClientMob* param_2)
   return;
 }
 
-void AISeparate::spawnMob()
+undefined4 AISeparate::spawnMob()
 {
 }
 

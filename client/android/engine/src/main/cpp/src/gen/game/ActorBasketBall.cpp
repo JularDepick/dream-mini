@@ -177,7 +177,7 @@ void ActorBasketBall::resetRound()
 {
 }
 
-void ActorBasketBall::adjustBallPos(int)
+undefined4 ActorBasketBall::adjustBallPos(int)
 {
 }
 

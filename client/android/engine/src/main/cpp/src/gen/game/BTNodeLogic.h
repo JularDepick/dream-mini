@@ -27,7 +27,7 @@ public:
   virtual uint RunActiveChild(BTNodeRunData const&) = 0;  // vt[23] descendant own=__cxa_pure_virtual
   // ---- non-virtual member functions ----
   undefined4 CheckChild(BTNodeBase*);  // 0x00fbebe0
-  void CleanChildren();  // 0x00fbeb80
+  undefined4 CleanChildren();  // 0x00fbeb80
   void FirstChild();  // 0x00fbec48
   undefined4 GetFirstChild();  // 0x00fbec94
   undefined4 GetLastChild();  // 0x00fbeccc

@@ -39,7 +39,7 @@ public:
   virtual ~ActorTrainCar();  // vt[154..155]
   virtual undefined4 getMinecartType();  // vt[159]
   // ---- non-virtual member functions ----
-  void create(int, World*, int, int, int, float, float, float);  // 0x00d1e1b0
+  undefined4 create(int, World*, int, int, int, float, float, float);  // 0x00d1e1b0
   int createConnectTailCar();  // 0x00d1e92c
   void disconnectFromHeadCar();  // 0x00d1eb78
   void init(int);  // 0x00d1df58

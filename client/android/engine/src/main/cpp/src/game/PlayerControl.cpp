@@ -6,6 +6,7 @@
 #include "ClientActor.h"
 #include "World.h"
 #include "PlayerControl.h"
+#include "ClientManager.h"
 #include "ActorLocoMotion.h"       // 批次四: getLookDir 直调 ActorLocoMotion::getLookDir
 #include "gen/game/WCoord.h"       // 批次四: WCoord 按值形参/返回值 (12 字节)
 
@@ -461,7 +462,7 @@ undefined4 PlayerControl::getOverLookAngleToScreen()
 // 原库: ClientManager 单例 (槽 0x01BB66D8) -> getApiId()
 undefined4 PlayerControl::getApiid()
 {
-  return (undefined4)stub_ClientManager_getApiId((void *)g_PC_pClientManager);
+  return (undefined4)((ClientManager *)(uintptr_t)g_PC_pClientManager)->getApiId();
 }
 
 // ---- setOneKeyBindState @ 009715bc  (_ZN13PlayerControl18setOneKeyBindStateEbi)

@@ -57,8 +57,9 @@ void BTreeCreator::Release()
   ReleaseAllBlackboard();
 }
 
-void BTreeCreator::ReleaseAllBTree()
+undefined4 BTreeCreator::ReleaseAllBTree()
 {
+  return (undefined4)1;
 }
 
 void BTreeCreator::ReleaseAllBlackboard()

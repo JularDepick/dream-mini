@@ -62,8 +62,10 @@ void RecoverState::setRecoverAnimal(ClientActor* arg1)
   return;
 }
 
-void RecoverState::updateRecoverState(float, float)
+void RecoverState::updateRecoverState(float arg1, float)
 {
+  f0048_u32 = *(uint32_t const *)&arg1;
+  return;
 }
 
 static_assert(sizeof(RecoverState_layout32) == 80, "sizeof mismatch for RecoverState");

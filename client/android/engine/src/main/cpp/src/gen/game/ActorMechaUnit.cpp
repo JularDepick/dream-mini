@@ -85,8 +85,9 @@ undefined4 ActorMechaUnit::addBlockRecursive(World*, WCoord const&, Block*, Bloc
   return (undefined4)0;
 }
 
-void ActorMechaUnit::addCollisionDetect(CollisionDetect&, CollideAABB const&)
+undefined4 ActorMechaUnit::addCollisionDetect(CollisionDetect&, CollideAABB const&)
 {
+  return (undefined4)0;
 }
 
 undefined4 ActorMechaUnit::calBlockRecursive(World*, WCoord const&, Block*, BlockLight const*, _cg_tmpl_std_set_WCoord_std_less_WCoord_std_allocator_WCoord&)

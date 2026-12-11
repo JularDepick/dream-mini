@@ -27,7 +27,7 @@ public:
   undefined4 getImmuneTypeByAttackType(int);  // 0x00cc1074
   undefined4 getMaxHP();  // 0x00cc453c
   undefined4 getSpeedAtt(int);  // 0x00cc1060
-  void setHpForTrigger(float);  // 0x00cc49d8
+  undefined4 setHpForTrigger(float);  // 0x00cc49d8
   void setImmuneType(int, bool);  // 0x00cc11e8
   void setMaxHP(float);  // 0x00cc0fb8
   void setSpeedAtt(int, float);  // 0x00cc1044

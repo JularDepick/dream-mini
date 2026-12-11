@@ -826,8 +826,10 @@ void BackPackGrid::setIndex(int n1)
 }
 
 // ---- setItem @ 006f8bdc
-void BackPackGrid::setItem(BackPackGrid const&, int)
+void BackPackGrid::setItem(BackPackGrid const& arg1, int)
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(uintptr_t)&arg1;
+  return;
 }
 
 // ---- setItem @ 006f8450

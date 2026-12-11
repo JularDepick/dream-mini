@@ -294,12 +294,16 @@ void PermitsManager::onCSReset(int arg1)
   return;
 }
 
-void PermitsManager::onReset(bool, game::hc::PB_PlayerPermitHC*)
+void PermitsManager::onReset(bool arg1, game::hc::PB_PlayerPermitHC*)
 {
+  f006c_u32 = static_cast<unsigned int>(arg1);
+  return;
 }
 
-void PermitsManager::onReset(bool, int)
+void PermitsManager::onReset(bool arg1, int)
 {
+  f006c_u32 = static_cast<unsigned int>(arg1);
+  return;
 }
 
 void PermitsManager::reset(bool, int, int const*, int)

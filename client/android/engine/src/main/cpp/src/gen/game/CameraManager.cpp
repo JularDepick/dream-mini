@@ -113,8 +113,10 @@ void CameraManager::setSensitivity(int arg1)
   return;
 }
 
-void CameraManager::switchCameraControleType(CameraControlType)
+void CameraManager::switchCameraControleType(CameraControlType arg1)
 {
+  f001c_u32 = (uint32_t)arg1;
+  return;
 }
 
 // ---- tick @ 0072adb8 ----

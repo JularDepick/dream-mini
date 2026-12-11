@@ -107,8 +107,10 @@ void DebugDataMgr::setDebugRenderer(Ogre::DebugRenderer* arg1)
   return;
 }
 
-void DebugDataMgr::setEnablePHY(bool)
+void DebugDataMgr::setEnablePHY(bool arg1)
 {
+  f0010_u32 = (uint32_t)(uintptr_t)arg1;
+  return;
 }
 
 // ---- setRenderInfoFPS @ 00a34cd4

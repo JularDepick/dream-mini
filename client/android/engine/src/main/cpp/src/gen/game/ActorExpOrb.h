@@ -26,7 +26,7 @@ public:
   virtual ~ActorExpOrb();  // vt[154..155]
   // ---- non-virtual member functions ----
   undefined4 SpawnExpOrb(World*, int, WCoord const&, WCoord const&);  // 0x00cef878
-  void init(int);  // 0x00cef690
+  undefined4 init(int);  // 0x00cef690
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[164];
   unsigned int f00a8_ptr;  // certain

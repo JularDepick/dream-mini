@@ -31,7 +31,7 @@ public:
   virtual void _vt207();  // vt[207] unresolved own=non-virtual thunk to ActorDragonMount::~ActorDragonMount()
   virtual void _vt208();  // vt[208] unresolved own=non-virtual thunk to ActorDragonMount::~ActorDragonMount()
   // ---- non-virtual member functions ----
-  void OnActorDragonDismounted();  // 0x00cebee4
+  undefined4 OnActorDragonDismounted();  // 0x00cebee4
   void OnActorDragonMounted();  // 0x00cebea4
   void doSpitFireSkill();  // 0x00ced348
   void doSpitFireSkillInner(int);  // 0x00ceced8

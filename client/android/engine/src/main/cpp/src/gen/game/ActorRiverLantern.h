@@ -26,7 +26,7 @@ public:
   virtual int getObjType();  // vt[80]
   virtual ~ActorRiverLantern();  // vt[154..155]
   // ---- non-virtual member functions ----
-  void create(int, World*, int, int, int);  // 0x00d114fc
+  undefined4 create(int, World*, int, int, int);  // 0x00d114fc
   void init(int);  // 0x00d114b0
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[20];

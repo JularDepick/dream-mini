@@ -94,7 +94,7 @@ undefined4 ActorAttrib::getSpeedAtt(int a1)
   return 0xbf800000u;
 }
 
-void ActorAttrib::setHpForTrigger(float)
+undefined4 ActorAttrib::setHpForTrigger(float)
 {
 }
 

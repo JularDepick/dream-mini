@@ -79,7 +79,7 @@ void ActorDouDuMount::_vt206()
 {
 }
 
-void ActorDouDuMount::OnActorDouDuDismounted()
+undefined4 ActorDouDuMount::OnActorDouDuDismounted()
 {
 }
 

@@ -26,7 +26,7 @@ public:
   // ---- non-virtual member functions ----
   int create(World*, ClientActor*, int, int);  // 0x00cf2b58
   int create(World*, WCoord const&, int, int);  // 0x00cf2cd4
-  void init(int, int);  // 0x00cf26d0
+  undefined4 init(int, int);  // 0x00cf26d0
   undefined4 onExplode();  // 0x00cf2d68
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[20];

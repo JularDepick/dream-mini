@@ -37,7 +37,7 @@ public:
   virtual void resetRound();  // vt[143]
   virtual ~ActorBall();  // vt[154..155]
   // ---- non-virtual member functions ----
-  void bePushWithPlayer(ClientPlayer*);  // 0x00ccb798
+  undefined4 bePushWithPlayer(ClientPlayer*);  // 0x00ccb798
   int create(World*, int, int, int, float, float, float);  // 0x00ccb710
   void dribblingRotate(Ogre::Vector3, float);  // 0x00ccb944
   void init();  // 0x00ccabc8

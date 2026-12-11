@@ -167,7 +167,7 @@ void ActorBall::resetRound()
 {
 }
 
-void ActorBall::bePushWithPlayer(ClientPlayer*)
+undefined4 ActorBall::bePushWithPlayer(ClientPlayer*)
 {
 }
 

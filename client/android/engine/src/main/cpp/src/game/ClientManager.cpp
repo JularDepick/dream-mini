@@ -3,6 +3,10 @@
 #include "cm_rt.h"
 #include "cm_stubs.h"
 #include "ClientManager.h"
+namespace Ogre {
+void GetMobileLang();
+undefined4 GetNetworkState();
+}
 #include "cm_globals.h"
 
 /* Lua 解释器: tolua 入口要 lua_State*, 由 ScriptVM 提供(ClientManager 偏移 0x84 的
@@ -2035,8 +2039,7 @@ void ClientManager::setMobileLang(int n1) {
 
 // ---- getMobileLang @ 0066e778  (_ZN13ClientManager13getMobileLangEv)
 int ClientManager::getMobileLang() {
-  stub_Ogre_GetMobileLang();
-  return 0;
+  Ogre::GetMobileLang();
   return 0;
 }
 
@@ -2367,9 +2370,7 @@ uint32_t ClientManager::playSound2DControl(uintptr_t p1, float f2, bool b3, uint
 
 // ---- getNetworkState @ 0066ec78  (_ZN13ClientManager15getNetworkStateEv)
 int ClientManager::getNetworkState() {
-  stub_Ogre_GetNetworkState();
-  return 0;
-  return 0;
+  return Ogre::GetNetworkState();
 }
 
 // ---- getNetworkSignal @ 0066ec80  (_ZN13ClientManager16getNetworkSignalEv)

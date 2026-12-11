@@ -31,7 +31,7 @@ public:
   virtual void _vt207();  // vt[207] unresolved own=non-virtual thunk to ActorShapeShiftHorse::~ActorShapeShiftHorse()
   virtual void _vt208();  // vt[208] unresolved own=non-virtual thunk to ActorShapeShiftHorse::~ActorShapeShiftHorse()
   // ---- non-virtual member functions ----
-  void delayPlayActorHurt();  // 0x00d18150
+  undefined4 delayPlayActorHurt();  // 0x00d18150
   undefined4 getSetZoomTime();  // 0x00d15164
   undefined4 getSkillCD(int);  // 0x00d15150
   void initRotatePitch(float);  // 0x00d15294

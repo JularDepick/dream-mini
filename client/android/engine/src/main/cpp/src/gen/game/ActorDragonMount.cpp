@@ -88,7 +88,7 @@ void ActorDragonMount::_vt206()
 {
 }
 
-void ActorDragonMount::OnActorDragonDismounted()
+undefined4 ActorDragonMount::OnActorDragonDismounted()
 {
 }
 

@@ -88,9 +88,9 @@ int ActorFirework::create(World*, WCoord const&, int, int)
   return (int)0;
 }
 
-void ActorFirework::init(int, int)
+undefined4 ActorFirework::init(int, int)
 {
-  return;
+  return (undefined4)0;
 }
 
 undefined4 ActorFirework::onExplode()

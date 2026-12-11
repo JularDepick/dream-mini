@@ -290,8 +290,9 @@ void ActorLiving::updateHPProgress()
   return;
 }
 
-void ActorLiving::attachUIModelView(ModelView*, int)
+undefined4 ActorLiving::attachUIModelView(ModelView*, int)
 {
+  return (undefined4)0x3c;
 }
 
 byte ActorLiving::canActorBeSeen(ClientActor*)

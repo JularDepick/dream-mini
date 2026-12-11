@@ -17,8 +17,10 @@ void EcosysMgrPlanet::setDebugBiome(int arg1)
   return;
 }
 
-void EcosysMgrPlanet::getGenEcosystems(_cg_tmpl_std_vector_Ecosystem_std_allocator_Ecosystem&, int, int, int, int)
+void EcosysMgrPlanet::getGenEcosystems(_cg_tmpl_std_vector_Ecosystem_std_allocator_Ecosystem& arg1, int, int, int, int)
 {
+  f001c_u32 = (uint32_t)(uintptr_t)&arg1;
+  return;
 }
 
 void EcosysMgrPlanet::getIndexEcosystems(_cg_tmpl_std_vector_Ecosystem_std_allocator_Ecosystem&, int, int, int, int)

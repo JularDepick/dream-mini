@@ -21,7 +21,7 @@ public:
   virtual void update();  // vt[7]
   // ---- non-virtual member functions ----
   void callback(ClientMob*);  // 0x006b9bb8
-  void spawnMob();  // 0x006b9c1c
+  undefined4 spawnMob();  // 0x006b9c1c
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // certain
   unsigned int f0008_ptr;  // certain

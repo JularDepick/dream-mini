@@ -111,8 +111,9 @@ undefined4 BTNodeLogic::CheckChild(BTNodeBase* a1)
   return 1;
 }
 
-void BTNodeLogic::CleanChildren()
+undefined4 BTNodeLogic::CleanChildren()
 {
+  return (undefined4)0x32;
 }
 
 // ---- FirstChild @ 00fbec48

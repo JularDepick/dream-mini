@@ -113,9 +113,9 @@ int ActorRiverLantern::getObjType()
   return 0x15;
 }
 
-void ActorRiverLantern::create(int, World*, int, int, int)
+undefined4 ActorRiverLantern::create(int, World*, int, int, int)
 {
-  return;
+  return (undefined4)1;
 }
 
 // ---- init @ 00d114b0

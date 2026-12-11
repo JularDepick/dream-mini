@@ -81,8 +81,9 @@ undefined4 ActorThrowBlock::initThrowBlock(World*, WCoord const&)
   return (undefined4)0x23;
 }
 
-void ActorThrowBlock::onArriveTarget()
+undefined4 ActorThrowBlock::onArriveTarget()
 {
+  return (undefined4)0x23;
 }
 
 static_assert(sizeof(ActorThrowBlock_layout32) == 468, "sizeof mismatch for ActorThrowBlock");

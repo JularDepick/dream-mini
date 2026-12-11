@@ -119,12 +119,16 @@ void AchievementManager::setCurTrackID(int arg1)
   return;
 }
 
-void AchievementManager::setTotalGameStatistics(int, int, int)
+void AchievementManager::setTotalGameStatistics(int arg1, int, int)
 {
+  f0018_u32 = arg1;
+  return;
 }
 
-void AchievementManager::statisticsOnAchieve(int)
+void AchievementManager::statisticsOnAchieve(int arg1)
 {
+  f0018_u32 = arg1;
+  return;
 }
 
 static_assert(sizeof(AchievementManager_layout32) == 32, "sizeof mismatch for AchievementManager");

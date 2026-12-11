@@ -215,9 +215,9 @@ int * ActorBoat::create(int, World*, int, int, int)
   return 0;
 }
 
-void ActorBoat::init(int)
+undefined4 ActorBoat::init(int)
 {
-  return;
+  return (undefined4)0;
 }
 
 static_assert(sizeof(ActorBoat_layout32) == 516, "sizeof mismatch for ActorBoat");

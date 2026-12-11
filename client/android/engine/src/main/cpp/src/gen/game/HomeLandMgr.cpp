@@ -81,8 +81,10 @@ void HomeLandMgr::SetPrayHostUin(int arg1)
   return;
 }
 
-void HomeLandMgr::SetPrayStage(int)
+void HomeLandMgr::SetPrayStage(int arg1)
 {
+  f0028_u32 = arg1;
+  return;
 }
 
 void HomeLandMgr::SetPrayTreeID(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)

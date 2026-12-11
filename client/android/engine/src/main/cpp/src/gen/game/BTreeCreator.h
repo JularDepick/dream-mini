@@ -22,7 +22,7 @@ public:
   int * LoadBlackboard(char const*);  // 0x00fbbe0c
   int LockNodeData();  // 0x00fbb834
   void Release();  // 0x00fbb81c
-  void ReleaseAllBTree();  // 0x00fbb6b4
+  undefined4 ReleaseAllBTree();  // 0x00fbb6b4
   void ReleaseAllBlackboard();  // 0x00fbb740
   void ReleaseBTree(BTreeIns*);  // 0x00fbbb28
   void ReleaseBlackboard(BTBlackboard*);  // 0x00fbbd98

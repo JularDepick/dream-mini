@@ -62,7 +62,7 @@ public:
   virtual undefined4 getUIModelViewScale();  // vt[179]
   virtual void updateHPProgress();  // vt[180]
   // ---- non-virtual member functions ----
-  void attachUIModelView(ModelView*, int);  // 0x00d63a6c
+  undefined4 attachUIModelView(ModelView*, int);  // 0x00d63a6c
   byte canActorBeSeen(ClientActor*);  // 0x00d63cc4
   void detachUIModelView(int);  // 0x00d63b30
   undefined4 getAtkingTarget();  // 0x00d63c84
