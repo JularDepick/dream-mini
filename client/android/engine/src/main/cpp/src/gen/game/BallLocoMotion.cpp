@@ -65,12 +65,14 @@ void BallLocoMotion::updateBindActor()
   return;
 }
 
-void BallLocoMotion::attachPhysActor()
+undefined4 BallLocoMotion::attachPhysActor()
 {
+  return (undefined4)1;
 }
 
-void BallLocoMotion::attachPhysJoint(ClientPlayer*)
+undefined4 BallLocoMotion::attachPhysJoint(ClientPlayer*)
 {
+  return (undefined4)1;
 }
 
 void BallLocoMotion::checkPhysWorld()

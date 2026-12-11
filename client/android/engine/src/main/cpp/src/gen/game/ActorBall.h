@@ -39,8 +39,8 @@ public:
   // ---- non-virtual member functions ----
   undefined4 bePushWithPlayer(ClientPlayer*);  // 0x00ccb798
   int create(World*, int, int, int, float, float, float);  // 0x00ccb710
-  void dribblingRotate(Ogre::Vector3, float);  // 0x00ccb944
-  void init();  // 0x00ccabc8
+  undefined4 dribblingRotate(Ogre::Vector3, float);  // 0x00ccb944
+  undefined4 init();  // 0x00ccabc8
   bool isPhysics();  // 0x00ccb9b8
   void kickedByPlayer(int, float, ClientPlayer*);  // 0x00ccb3d8
   void playSoundByPhysCollision();  // 0x00ccb89c

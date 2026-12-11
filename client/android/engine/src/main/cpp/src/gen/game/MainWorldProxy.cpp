@@ -172,6 +172,9 @@ void MainWorldProxy::clearCacheBlock()
 
 void MainWorldProxy::scheduleImmediateBlockTick(int a1, WCoord const& a2)
 {
+  World *world = reinterpret_cast<World *>(gameSlotOf(*thAt<0x4, unsigned int>(this)));
+  world->clearCacheBlock();
+  return;
 }
 
 

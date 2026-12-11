@@ -100,7 +100,7 @@ int BlockScene::getShadowLight()
 // ---- isInGame @ 00de4f6c
 undefined4 BlockScene::isInGame()
 {
-  return 1;
+  return (*(unsigned int *)((char *)thAt<0x54>(this)));
 }
 
 // ---- beginOneFrame @ 00de57a4

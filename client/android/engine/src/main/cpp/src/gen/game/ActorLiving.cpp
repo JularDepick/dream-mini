@@ -300,9 +300,8 @@ byte ActorLiving::canActorBeSeen(ClientActor*)
   return (byte)0;
 }
 
-void ActorLiving::detachUIModelView(int)
+undefined4 ActorLiving::detachUIModelView(int)
 {
-  return;
 }
 
 undefined4 ActorLiving::getAtkingTarget()

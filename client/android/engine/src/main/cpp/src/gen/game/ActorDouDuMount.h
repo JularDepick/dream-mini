@@ -30,7 +30,7 @@ public:
   virtual void _vt208();  // vt[208] unresolved own=non-virtual thunk to ActorDouDuMount::~ActorDouDuMount()
   // ---- non-virtual member functions ----
   undefined4 OnActorDouDuDismounted();  // 0x00ce7d84
-  void OnActorDouDuMounted();  // 0x00ce7d44
+  undefined4 OnActorDouDuMounted();  // 0x00ce7d44
   undefined4 getSetZoomTime();  // 0x00ce7c18
   undefined4 getSkillCD(int);  // 0x00ce7c04
   void initRotateYaw(float);  // 0x00ce7d34

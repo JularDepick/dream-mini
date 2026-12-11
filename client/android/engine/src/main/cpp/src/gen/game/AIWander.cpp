@@ -63,6 +63,7 @@ void AIWander::reset()
 
 void AIWander::update()
 {
+  reinterpret_cast<NavigationPath *>(*(uint32_t *)((uintptr_t)f0008_ptr + 0xbc))->clearPathEntity();
 }
 
 // ---- getMotionType @ 006be130

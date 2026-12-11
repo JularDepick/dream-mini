@@ -25,8 +25,8 @@ public:
   virtual void doBlockCollision();  // vt[20]
   virtual void updateBindActor();  // vt[24]
   // ---- non-virtual member functions ----
-  void attachPhysActor();  // 0x00ccd2e4
-  void attachPhysJoint(ClientPlayer*);  // 0x00ccd510
+  undefined4 attachPhysActor();  // 0x00ccd2e4
+  undefined4 attachPhysJoint(ClientPlayer*);  // 0x00ccd510
   void checkPhysWorld();  // 0x00ccffe0
   void detachPhysActor();  // 0x00ccd43c
   void detachPhysJoint();  // 0x00ccd5d0

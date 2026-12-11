@@ -163,7 +163,7 @@ undefined4 ClientBuddyMgr::getNumCloseBuddy()
 // ---- getNumNormalBuddy @ 00a093e8
 undefined4 ClientBuddyMgr::getNumNormalBuddy()
 {
-  return 0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x28));
 }
 
 // ---- getWatchBuddyInfo @ 00a09600

@@ -96,6 +96,8 @@ void AILeopardAtk::reset()
 
 void AILeopardAtk::update()
 {
+  f004c_u32 = 0;
+  reinterpret_cast<NavigationPath *>(*(uint32_t *)((uintptr_t)f0008_ptr + 0xbc))->clearPathEntity();
 }
 
 bool AILeopardAtk::atkDist(ClientActor*)

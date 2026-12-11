@@ -28,7 +28,7 @@ public:
   void atkActor(ClientActor*);  // 0x00cf4984
   undefined4 atkDis(ClientActor*);  // 0x00cf4778
   undefined4 attackAndCollideActors(_cg_tmpl_std_vector_ClientActor_std_allocator_ClientActor&);  // 0x00cf3e2c
-  void clearAtkTarget();  // 0x00cf4524
+  undefined4 clearAtkTarget();  // 0x00cf4524
   undefined4 destroyBlocksInBox(CollideAABB const&);  // 0x00cf3e94
   undefined4 findRandTargetBlock(WCoord&, WCoord const*, int);  // 0x00cf40bc
   int * getAtkActor();  // 0x00cf4950

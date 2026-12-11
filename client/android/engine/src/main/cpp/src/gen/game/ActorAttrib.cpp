@@ -106,7 +106,7 @@ void ActorAttrib::setImmuneType(int a1, bool a2)
   *thAt<0x24, uint32_t>(this) = a2 ? (v | t) : (v & ~t);
 }
 
-void ActorAttrib::setMaxHP(float)
+undefined4 ActorAttrib::setMaxHP(float)
 {
 }
 

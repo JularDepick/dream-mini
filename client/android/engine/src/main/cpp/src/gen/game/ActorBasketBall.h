@@ -39,7 +39,7 @@ public:
   virtual ~ActorBasketBall();  // vt[154..155]
   // ---- non-virtual member functions ----
   undefined4 adjustBallPos(int);  // 0x00cce960
-  void bePushWithPlayer(ClientPlayer*);  // 0x00cceb98
+  undefined4 bePushWithPlayer(ClientPlayer*);  // 0x00cceb98
   undefined4 checkShootBasketBall(WCoord const&);  // 0x00cd11b4
   void clearBasketFrameEffect(ClientPlayer*);  // 0x00ccfc2c
   int create(World*, ClientPlayer*, int, int, int, float, float, float);  // 0x00cd0ed0

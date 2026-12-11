@@ -70,6 +70,8 @@ void ActorMoonMount::startCharge()
 
 void ActorMoonMount::endCharge()
 {
+  ActorHorse::startCharge();
+  return;
 }
 
 void ActorMoonMount::doSkillAttack(ClientActor*)

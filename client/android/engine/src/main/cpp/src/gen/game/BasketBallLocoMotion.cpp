@@ -69,12 +69,14 @@ void BasketBallLocoMotion::updateBindActor()
 {
 }
 
-void BasketBallLocoMotion::attachPhysActor()
+undefined4 BasketBallLocoMotion::attachPhysActor()
 {
+  return (undefined4)1;
 }
 
-void BasketBallLocoMotion::attachPhysJoint(ClientPlayer*)
+undefined4 BasketBallLocoMotion::attachPhysJoint(ClientPlayer*)
 {
+  return (undefined4)1;
 }
 
 void BasketBallLocoMotion::checkPhysWorld()

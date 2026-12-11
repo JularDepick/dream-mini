@@ -72,8 +72,9 @@ int BananaSapling::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoor
   return 1;
 }
 
-void BananaSapling::growTree(World*, WCoord const&)
+undefined4 BananaSapling::growTree(World*, WCoord const&)
 {
+  return (undefined4)1;
 }
 
 // ---- markOrGrowMarked @ 00d93344 ----

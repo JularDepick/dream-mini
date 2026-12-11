@@ -129,6 +129,7 @@ void BTreeIns::SetNode(BTNodeBase* a1)
 
 void BTreeIns::Tick()
 {
+  reinterpret_cast<BTNodeSingle *>((uintptr_t)(*thAt<0x34, uint32_t>(this)))->SetChild((BTNodeBase *)0);
 }
 
 static_assert(sizeof(BTreeIns_layout32) == 60, "sizeof mismatch for BTreeIns");

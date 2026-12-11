@@ -49,6 +49,8 @@ void ClientItem::leaveWorld(bool arg1)
 
 void ClientItem::tick()
 {
+  ClientActor::leaveWorld(0);
+  return;
 }
 
 void ClientItem::update(float)

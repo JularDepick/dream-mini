@@ -33,7 +33,7 @@ void BTNodeBase::ReleaseSelf() {}
 undefined4 BTNodeBase::GetParent() { return fld_0x18_u32(); }
 
 // ---- GetChildByIndex @ 00fbaf3c ----
-undefined4 BTNodeBase::GetChildByIndex(int) { return 0; }
+undefined4 BTNodeBase::GetChildByIndex(int) { return fld_0x18_u32(); }
 
 // ---- RunBefore @ 00fbaf40 (_ZN10BTNodeBase9RunBeforeERK13BTNodeRunData) ----
 bool BTNodeBase::RunBefore(BTNodeRunData const&) { return fld_0x1c_u32() != 0; }

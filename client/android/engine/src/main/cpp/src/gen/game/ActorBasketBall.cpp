@@ -181,7 +181,7 @@ undefined4 ActorBasketBall::adjustBallPos(int)
 {
 }
 
-void ActorBasketBall::bePushWithPlayer(ClientPlayer*)
+undefined4 ActorBasketBall::bePushWithPlayer(ClientPlayer*)
 {
 }
 

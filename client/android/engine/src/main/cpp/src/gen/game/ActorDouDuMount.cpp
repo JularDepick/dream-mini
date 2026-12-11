@@ -83,7 +83,7 @@ undefined4 ActorDouDuMount::OnActorDouDuDismounted()
 {
 }
 
-void ActorDouDuMount::OnActorDouDuMounted()
+undefined4 ActorDouDuMount::OnActorDouDuMounted()
 {
 }
 

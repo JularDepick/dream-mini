@@ -30,7 +30,7 @@ public:
   undefined4 addCollisionDetect(CollisionDetect&, CollideAABB const&);  // 0x00d08354
   undefined4 calBlockRecursive(World*, WCoord const&, Block*, BlockLight const*, _cg_tmpl_std_set_WCoord_std_less_WCoord_std_allocator_WCoord&);  // 0x00d0b4b4, 返回槽在 r0
   void calBlockRecursive(World*, WCoord const&, WCoord const&, MECHA_MOVE_T);  // 0x00d0b684
-  void calBoundBox(WCoord&, WCoord&);  // 0x00d08f10
+  undefined4 calBoundBox(WCoord&, WCoord&);  // 0x00d08f10
   int checkBlockCollision(WCoord const&, WCoord const&, int, bool&);  // 0x00d090cc
   undefined4 checkRotateCollision(float);  // 0x00d0937c
   bool continueMove();  // 0x00d08dc0

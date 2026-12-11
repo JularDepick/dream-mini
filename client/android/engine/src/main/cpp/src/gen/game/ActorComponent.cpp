@@ -68,6 +68,8 @@ void ActorComponent::tick()
 
 void ActorComponent::update(float)
 {
+  ClientActor::tick();
+  return;
 }
 
 // ---- onCull @ 0x00ce652c ----

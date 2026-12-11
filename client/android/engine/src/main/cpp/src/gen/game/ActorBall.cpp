@@ -176,11 +176,11 @@ int ActorBall::create(World*, int, int, int, float, float, float)
   return (int)0;
 }
 
-void ActorBall::dribblingRotate(Ogre::Vector3, float)
+undefined4 ActorBall::dribblingRotate(Ogre::Vector3, float)
 {
 }
 
-void ActorBall::init()
+undefined4 ActorBall::init()
 {
 }
 

@@ -62,12 +62,14 @@ undefined4 BTreeCreator::ReleaseAllBTree()
   return (undefined4)1;
 }
 
-void BTreeCreator::ReleaseAllBlackboard()
+undefined4 BTreeCreator::ReleaseAllBlackboard()
 {
+  return (undefined4)1;
 }
 
-void BTreeCreator::ReleaseBTree(BTreeIns*)
+undefined4 BTreeCreator::ReleaseBTree(BTreeIns*)
 {
+  return (undefined4)1;
 }
 
 void BTreeCreator::ReleaseBlackboard(BTBlackboard*)

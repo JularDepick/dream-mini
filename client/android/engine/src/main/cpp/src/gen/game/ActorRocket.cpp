@@ -220,7 +220,7 @@ int ActorRocket::checkRided(ClientActor*, bool)
   return (int)0;
 }
 
-void ActorRocket::collisionByBlock()
+undefined4 ActorRocket::collisionByBlock()
 {
 }
 
@@ -229,7 +229,7 @@ int ActorRocket::create(World*, int, int, int, float, float, float)
   return (int)0;
 }
 
-void ActorRocket::init()
+undefined4 ActorRocket::init()
 {
 }
 

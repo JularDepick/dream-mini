@@ -40,9 +40,9 @@ public:
   undefined4 changeFuel(int, bool, bool);  // 0x00d130dc
   undefined4 changeState(ROCKET_STATE, bool, bool);  // 0x00d1332c
   int checkRided(ClientActor*, bool);  // 0x00d13238
-  void collisionByBlock();  // 0x00d13a80
+  undefined4 collisionByBlock();  // 0x00d13a80
   int create(World*, int, int, int, float, float, float);  // 0x00d124c0
-  void init();  // 0x00d12278
+  undefined4 init();  // 0x00d12278
   void playLoopSound(int, char const*);  // 0x00d12564
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // guess

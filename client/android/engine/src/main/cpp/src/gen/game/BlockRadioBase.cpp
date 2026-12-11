@@ -84,7 +84,7 @@ undefined4 BlockRadioBase::getIdleID()
 // ---- getNumSwitch @ 00da576c
 undefined4 BlockRadioBase::getNumSwitch()
 {
-  return 0;
+  return (*(unsigned int *)((char *)thAt<0x8>(this)));
 }
 
 undefined4 BlockRadioBase::readOldPower(World*, WCoord const&)

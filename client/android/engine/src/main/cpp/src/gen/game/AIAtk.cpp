@@ -62,6 +62,7 @@ void AIAtk::reset()
 
 void AIAtk::update()
 {
+  reinterpret_cast<NavigationPath *>(*(uint32_t *)((uintptr_t)f000c_ptr + 0xbc))->clearPathEntity();
 }
 
 // ---- canInterruptInteract @ 006a2c98

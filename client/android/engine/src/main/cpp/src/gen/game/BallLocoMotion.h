@@ -24,8 +24,8 @@ public:
   virtual undefined4 needFullRotation();  // vt[17]
   virtual void updateBindActor();  // vt[24]
   // ---- non-virtual member functions ----
-  void attachPhysActor();  // 0x00cca7f4
-  void attachPhysJoint(ClientPlayer*);  // 0x00ccaa38
+  undefined4 attachPhysActor();  // 0x00cca7f4
+  undefined4 attachPhysJoint(ClientPlayer*);  // 0x00ccaa38
   void checkPhysWorld();  // 0x00ccba18
   void detachPhysActor();  // 0x00cca964
   void detachPhysJoint();  // 0x00ccaaf8

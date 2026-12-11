@@ -29,7 +29,7 @@ public:
   undefined4 getSpeedAtt(int);  // 0x00cc1060
   undefined4 setHpForTrigger(float);  // 0x00cc49d8
   void setImmuneType(int, bool);  // 0x00cc11e8
-  void setMaxHP(float);  // 0x00cc0fb8
+  undefined4 setMaxHP(float);  // 0x00cc0fb8
   void setSpeedAtt(int, float);  // 0x00cc1044
   // ---- static data members ----
   static unsigned char m_DisplayHurtNumber;

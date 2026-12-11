@@ -25,7 +25,7 @@ public:
   virtual undefined4 canStayOnPos(WorldProxy*, WCoord const&);  // vt[51] aligned-to-base:ModelBlockMaterial
   virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80] aligned-to-base:ModelBlockMaterial
   // ---- non-virtual member functions ----
-  void growTree(World*, WCoord const&);  // 0x00d93204
+  undefined4 growTree(World*, WCoord const&);  // 0x00d93204
   void markOrGrowMarked(World*, WCoord const&);  // 0x00d93344
   int * newObject();  // 0x006c3b78
   // ---- fields (offset / type / confidence), from struct-extract ----

@@ -1389,7 +1389,7 @@ undefined4 LayoutFrame::GetParentFrame()
 // ---- GetPoint @ 00f23074
 int LayoutFrame::GetPoint(int)
 {
-  return (int)0;
+  return (undefined4)((*(uint32_t *)((char *)thAt<0x50>(this))));
 }
 
 // ---- GetRealBottom @ 00f22ea4

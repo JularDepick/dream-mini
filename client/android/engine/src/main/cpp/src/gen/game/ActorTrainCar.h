@@ -41,8 +41,8 @@ public:
   // ---- non-virtual member functions ----
   undefined4 create(int, World*, int, int, int, float, float, float);  // 0x00d1e1b0
   int createConnectTailCar();  // 0x00d1e92c
-  void disconnectFromHeadCar();  // 0x00d1eb78
-  void init(int);  // 0x00d1df58
+  undefined4 disconnectFromHeadCar();  // 0x00d1eb78
+  undefined4 init(int);  // 0x00d1df58
   bool isHead();  // 0x00d1ec98
   void onSetRailFromPlayerCtrl(WCoord const&, int, float, int, float, float, float);  // 0x00d1cfe8
   void onSetRailFromServer(WCoord const&, int, float, long long, long long, int);  // 0x00d1cf4c

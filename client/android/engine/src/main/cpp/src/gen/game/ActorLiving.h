@@ -64,7 +64,7 @@ public:
   // ---- non-virtual member functions ----
   undefined4 attachUIModelView(ModelView*, int);  // 0x00d63a6c
   byte canActorBeSeen(ClientActor*);  // 0x00d63cc4
-  void detachUIModelView(int);  // 0x00d63b30
+  undefined4 detachUIModelView(int);  // 0x00d63b30
   undefined4 getAtkingTarget();  // 0x00d63c84
   undefined4 getMineBlockTicks(int, int, int, BLOCK_MINE_TYPE*);  // 0x00d64418, 返回槽在 r0
   undefined4 getUIViewBody();  // 0x00d63b68

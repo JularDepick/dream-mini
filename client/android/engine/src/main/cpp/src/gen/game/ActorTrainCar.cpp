@@ -161,12 +161,14 @@ int ActorTrainCar::createConnectTailCar()
   return (int)0;
 }
 
-void ActorTrainCar::disconnectFromHeadCar()
+undefined4 ActorTrainCar::disconnectFromHeadCar()
 {
+  return (undefined4)0;
 }
 
-void ActorTrainCar::init(int)
+undefined4 ActorTrainCar::init(int)
 {
+  return (undefined4)0;
 }
 
 // ---- isHead @ 0x00d1ec98 ----

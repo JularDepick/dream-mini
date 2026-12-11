@@ -116,7 +116,7 @@ undefined4 ComparatorMaterial::getIdleID()
 // ---- getNumSwitch @ 00da4b8c
 undefined4 ComparatorMaterial::getNumSwitch()
 {
-  return 4;
+  return (*(unsigned int *)((char *)thAt<0x8>(this)));
 }
 
 bool ComparatorMaterial::checkInputOutputChange(World*, WCoord const&, int, int*)

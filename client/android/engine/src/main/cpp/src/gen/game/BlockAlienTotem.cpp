@@ -59,10 +59,11 @@ undefined4 BlockAlienTotem::convertDataByRotate(int, int)
 }
 
 // ---- createSafeArea @ 00d91414 ----
-void BlockAlienTotem::createSafeArea(World*, WCoord const&, int)
+undefined4 BlockAlienTotem::createSafeArea(World*, WCoord const&, int)
 {
   // 原库主体为 World 虚槽 vt[43] getCurMapID() 判定后调未定名函数 func_0x00d91198(...),
   // 该符号在类/全局符号表里都没有名字, 按口径整处跳过.
+  return (undefined4)1;
 }
 
 // ---- destroySafeArea @ 00d91444 ----

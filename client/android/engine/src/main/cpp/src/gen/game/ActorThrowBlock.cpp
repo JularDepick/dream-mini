@@ -45,10 +45,14 @@ void ActorThrowBlock::leaveWorld(bool)
 
 void ActorThrowBlock::tick()
 {
+  ClientActor::enterWorld(0);
+  return;
 }
 
 void ActorThrowBlock::update(float)
 {
+  ClientActor::enterWorld(0);
+  return;
 }
 
 // ---- onCull @ 00d07650

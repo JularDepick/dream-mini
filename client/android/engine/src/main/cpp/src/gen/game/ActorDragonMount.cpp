@@ -66,6 +66,8 @@ void ActorDragonMount::startCharge()
 
 void ActorDragonMount::endCharge()
 {
+  ActorHorse::startCharge();
+  return;
 }
 
 void ActorDragonMount::doSkillAttack(ClientActor*)

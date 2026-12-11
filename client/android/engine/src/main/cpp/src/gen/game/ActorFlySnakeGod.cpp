@@ -103,7 +103,7 @@ undefined4 ActorFlySnakeGod::attackAndCollideActors(_cg_tmpl_std_vector_ClientAc
   return (undefined4)0;
 }
 
-void ActorFlySnakeGod::clearAtkTarget()
+undefined4 ActorFlySnakeGod::clearAtkTarget()
 {
 }
 

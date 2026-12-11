@@ -23,7 +23,7 @@ public:
   virtual undefined4 onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&);  // vt[42] aligned-to-base:ModelBlockMaterial
   virtual undefined4 convertDataByRotate(int, int);  // vt[58] aligned-to-base:ModelBlockMaterial
   // ---- non-virtual member functions ----
-  void createSafeArea(World*, WCoord const&, int);  // 0x00d91414
+  undefined4 createSafeArea(World*, WCoord const&, int);  // 0x00d91414
   void destroySafeArea(int, World*, WCoord const&, int);  // 0x00d91444
   void enableSafeArea(World*, WCoord const&);  // 0x00d9155c
   int * newObject();  // 0x006c38e4

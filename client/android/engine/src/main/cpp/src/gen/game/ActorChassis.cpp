@@ -78,6 +78,8 @@ void ActorChassis::tick()
 
 void ActorChassis::init(int)
 {
+  ActorComponent::tick();
+  return;
 }
 
 int * ActorChassis::create(World*, int, int, int, int, float, float)

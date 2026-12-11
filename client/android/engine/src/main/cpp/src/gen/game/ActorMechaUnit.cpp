@@ -99,7 +99,7 @@ void ActorMechaUnit::calBlockRecursive(World*, WCoord const&, WCoord const&, MEC
 {
 }
 
-void ActorMechaUnit::calBoundBox(WCoord&, WCoord&)
+undefined4 ActorMechaUnit::calBoundBox(WCoord&, WCoord&)
 {
 }
 
