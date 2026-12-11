@@ -126,8 +126,9 @@ void LivingAttrib::SetBuffTick(int, int, int)
 {
 }
 
-void LivingAttrib::addBuff(int, int, int, int)
+undefined4 LivingAttrib::addBuff(int, int, int, int)
 {
+  return (undefined4)0;
 }
 
 void LivingAttrib::addBuffOnLoad(int, int, int)

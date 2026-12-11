@@ -42,7 +42,7 @@ public:
   int getWorldOrdinaryBackupInfoNum();  // 0x00a231dc
   undefined4 isDownloading();  // 0x00a213bc
   undefined4 isGmCommandsEnabled();  // 0x00a213e4
-  void isQQMap(long long);  // 0x00a20b64
+  undefined4 isQQMap(long long);  // 0x00a20b64
   void loadWorldBackupInfos(long long);  // 0x00a26fe8
   void notifyServerDownloadFinish(long long);  // 0x00a21354
   undefined4 onGameEvent(GameEvent*);  // 0x00a2b28c, 返回槽在 r0

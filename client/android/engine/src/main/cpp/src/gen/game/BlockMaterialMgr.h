@@ -24,7 +24,7 @@ public:
   void createRenderMaterialStages(RenderBlockMaterial**, int, GameMod*, char const*, BlockDrawType, int);  // 0x006c8328
   void gcRenderMaterials();  // 0x006c64fc
   undefined4 genBlockIcon();  // 0x006c5f9c
-  void genGeomTemplate(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, _cg_tmpl_std_vector_unsigned_int_std_allocator_unsigned_int&, Ogre::FixedString const&);  // 0x006c7fd0
+  undefined4 genGeomTemplate(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, _cg_tmpl_std_vector_unsigned_int_std_allocator_unsigned_int&, Ogre::FixedString const&);  // 0x006c7fd0
   int genOneBlockIconTex(int);  // 0x006c6214
   int genOneBlockIconTex(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x006c6dc4
   int genOneItemIconTex(int);  // 0x006c5ed8

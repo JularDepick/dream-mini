@@ -92,8 +92,9 @@ void ActorFirework::init(int, int)
 {
 }
 
-void ActorFirework::onExplode()
+undefined4 ActorFirework::onExplode()
 {
+  return (undefined4)0x14;
 }
 
 static_assert(sizeof(ActorFirework_layout32) == 460, "sizeof mismatch for ActorFirework");

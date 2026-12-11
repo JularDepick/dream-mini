@@ -31,7 +31,7 @@ public:
   virtual undefined4 getGridNum();  // vt[79]
   // ---- non-virtual member functions ----
   void addHeat(int);  // 0x0072711c
-  void bindActor(long long);  // 0x00728218
+  undefined4 bindActor(long long);  // 0x00728218
   void changeAttractState(int);  // 0x00726ef4
   void changeRoastState(int);  // 0x007229cc
   void checkBindModsState();  // 0x0072814c

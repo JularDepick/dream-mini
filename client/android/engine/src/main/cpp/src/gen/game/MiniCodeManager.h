@@ -40,7 +40,7 @@ public:
   void createOneArrow(int);  // 0x00fc502c
   void createOneMonsterDef(int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, int, bool);  // 0x00fc914c
   undefined4 curlGet(char const*);  // 0x00fc6438
-  void doAction(int, char const*, int);  // 0x00fc4c18
+  undefined4 doAction(int, char const*, int);  // 0x00fc4c18
   int downloadFile(char const*, char const*, int);  // 0x00fc7ea0
   undefined4 findActorByWID(long long);  // 0x00fc55b4
   int getActionDealer();  // 0x00fc4bd8

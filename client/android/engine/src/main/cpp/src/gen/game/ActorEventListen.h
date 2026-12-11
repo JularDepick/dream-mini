@@ -18,7 +18,7 @@ public:
   virtual void OnEvent(char const*, ObserverEvent const*);  // vt[2]
   // ---- non-virtual member functions ----
   undefined4 Init();  // 0x00d8ff60
-  void RegEvent(char const*);  // 0x00d9004c
+  undefined4 RegEvent(char const*);  // 0x00d9004c
   void Release();  // 0x00d8fff8
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // certain

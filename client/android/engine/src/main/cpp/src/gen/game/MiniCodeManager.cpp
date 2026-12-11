@@ -156,8 +156,9 @@ undefined4 MiniCodeManager::curlGet(char const* arg1)
   return 0;
 }
 
-void MiniCodeManager::doAction(int, char const*, int)
+undefined4 MiniCodeManager::doAction(int, char const*, int)
 {
+  return (undefined4)0;
 }
 
 int MiniCodeManager::downloadFile(char const*, char const*, int)

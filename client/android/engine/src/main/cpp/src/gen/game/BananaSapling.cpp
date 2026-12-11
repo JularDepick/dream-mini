@@ -41,10 +41,12 @@ undefined4 BananaSapling::getTickRandomly()
 
 void BananaSapling::blockTick(World*, WCoord const&)
 {
+  return;
 }
 
 void BananaSapling::onNotify(World*, WCoord const&, int)
 {
+  return;
 }
 
 undefined4 BananaSapling::onFertilized(World*, WCoord const&, int)

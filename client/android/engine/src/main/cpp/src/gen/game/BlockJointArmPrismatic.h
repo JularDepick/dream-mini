@@ -42,7 +42,7 @@ public:
   void onNotifyWorld(World*, WCoord const&, int);  // 0x00dc2980
   undefined4 onTriggerVehicleWorld(VehicleWorld*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&);  // 0x00dc2ef8
   undefined4 onTriggerWorld(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&);  // 0x00dc2efc
-  void playEffectSound(World*, WCoord const&, int);  // 0x00dc311c
+  undefined4 playEffectSound(World*, WCoord const&, int);  // 0x00dc311c
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[8];
   unsigned int f000c_u32;  // 真字段: 反编译体访问 0xc

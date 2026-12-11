@@ -127,8 +127,9 @@ undefined4 MainMenuStage::load(ClientManager*)
 }
 
 // ---- loadBGWorld @ 00a2c7c0
-void MainMenuStage::loadBGWorld()
+undefined4 MainMenuStage::loadBGWorld()
 {
+  return (undefined4)0;
 }
 
 // ---- onInputEvent @ 00a2c0f4

@@ -108,7 +108,9 @@ void VehicleJoint::update(float f1)
 }
 
 // ---- tick @ 00d8df24  (_ZN12VehicleJoint4tickEv)
-void VehicleJoint::tick() {}
+void VehicleJoint::tick() {
+  return;
+}
 
 // ---- setContainerPos @ 00d8df28  (_ZN12VehicleJoint15setContainerPosE6WCoord)
 void VehicleJoint::setContainerPos(WCoord w1)

@@ -66,8 +66,9 @@ undefined4 BlockMaterialMgr::genBlockIcon()
   return 1;
 }
 
-void BlockMaterialMgr::genGeomTemplate(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, _cg_tmpl_std_vector_unsigned_int_std_allocator_unsigned_int&, Ogre::FixedString const&)
+undefined4 BlockMaterialMgr::genGeomTemplate(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, _cg_tmpl_std_vector_unsigned_int_std_allocator_unsigned_int&, Ogre::FixedString const&)
 {
+  return (undefined4)1;
 }
 
 int BlockMaterialMgr::genOneBlockIconTex(int)

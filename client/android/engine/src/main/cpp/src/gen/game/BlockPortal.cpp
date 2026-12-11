@@ -122,8 +122,9 @@ int BlockPortal::checkPortalComplete(World*, WCoord const&, bool, bool&)
   return (int)0;
 }
 
-void BlockPortal::clearPortalFrame(World*, WCoord const&, int, int)
+undefined4 BlockPortal::clearPortalFrame(World*, WCoord const&, int, int)
 {
+  return (undefined4)3;
 }
 
 int * BlockPortal::getPortalOriginAndDir(World*, WCoord const&, int&, int&, int&, bool)

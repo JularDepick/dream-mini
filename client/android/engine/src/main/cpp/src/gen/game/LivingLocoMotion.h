@@ -27,7 +27,7 @@ public:
   virtual undefined4 isDoingRush();  // vt[32]
   // ---- non-virtual member functions ----
   void UpdateClimbTree();  // 0x0069f518
-  void autoStep();  // 0x0069ffc0
+  undefined4 autoStep();  // 0x0069ffc0
   undefined4 calGravityMotionY(float);  // 0x006a00f0
   bool canDoJump();  // 0x006a0e20
   void clearTarget();  // 0x006a0bd4

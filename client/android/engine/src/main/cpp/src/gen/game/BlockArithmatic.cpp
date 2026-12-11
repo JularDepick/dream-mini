@@ -123,8 +123,9 @@ uint BlockArithmatic::calculateOutput(World*, WCoord const&, int)
   return (uint)0;
 }
 
-void BlockArithmatic::comparatorChange(World*, WCoord const&)
+undefined4 BlockArithmatic::comparatorChange(World*, WCoord const&)
 {
+  return (undefined4)2;
 }
 
 // ---- newObject @ 0x006c4f3c ----

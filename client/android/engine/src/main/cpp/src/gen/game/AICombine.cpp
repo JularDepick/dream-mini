@@ -51,6 +51,7 @@ undefined4 AICombine::canInterruptedByInteract()
 
 void AICombine::SpawnMobOnPos(ClientMob*, ClientMob*, int)
 {
+  return;
 }
 
 // ---- callback @ 006a80e4

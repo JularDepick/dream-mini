@@ -29,10 +29,16 @@ int AIBase::continueRun()
 }
 
 // ---- start @ 006a4838
-void AIBase::start() {}
+void AIBase::start() {
+  return;
+}
 
 // ---- reset @ 006a483c
-void AIBase::reset() {}
+void AIBase::reset() {
+  return;
+}
 
 // ---- update @ 006a4840
-void AIBase::update() {}
+void AIBase::update() {
+  return;
+}

@@ -188,8 +188,9 @@ undefined4 MapEditManager::EditParamIsChanged()
   return 1;
 }
 
-void MapEditManager::ExcuteCmd(bool)
+undefined4 MapEditManager::ExcuteCmd(bool)
 {
+  return (undefined4)1;
 }
 
 void MapEditManager::ExcuteCmdByClient(ClientPlayer*, MAP_EDIT_PARAM*, MAP_EDIT_POS*, bool)

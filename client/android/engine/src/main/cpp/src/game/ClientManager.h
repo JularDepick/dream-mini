@@ -266,7 +266,7 @@ public:
   void GetLoginStatusData(uintptr_t p1);
   uint32_t IsCef3CanUse();
   uint32_t IsBrowserCanUse();
-  void InitCefBrowser();
+  undefined4 InitCefBrowser();
   void ShowCefBrowser(bool b1);
   void parseSingleTOCFile(uintptr_t p1);
   void parseLuaFileInXml(uintptr_t p1);

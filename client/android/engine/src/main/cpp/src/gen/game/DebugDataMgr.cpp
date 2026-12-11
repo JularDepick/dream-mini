@@ -21,8 +21,9 @@ undefined4 DebugDataMgr::IsDevBuild()
   return 0;
 }
 
-void DebugDataMgr::closePanel()
+undefined4 DebugDataMgr::closePanel()
 {
+  return (undefined4)0;
 }
 
 void DebugDataMgr::decryptLogFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)

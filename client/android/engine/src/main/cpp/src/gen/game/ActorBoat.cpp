@@ -155,6 +155,7 @@ undefined4 ActorBoat::canBePushed()
 
 void ActorBoat::moveToPosition(WCoord const&, float, float, int)
 {
+  return;
 }
 
 undefined4 ActorBoat::interact(ClientPlayer*, bool, bool)
@@ -216,6 +217,7 @@ int * ActorBoat::create(int, World*, int, int, int)
 
 void ActorBoat::init(int)
 {
+  return;
 }
 
 static_assert(sizeof(ActorBoat_layout32) == 516, "sizeof mismatch for ActorBoat");

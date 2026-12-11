@@ -91,6 +91,7 @@ undefined4 ActorBasketBall::canBeCollidedWith()
 
 void ActorBasketBall::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
 {
+  return;
 }
 
 // ---- canBePushed @ 00ccc9ec
@@ -159,6 +160,7 @@ undefined4 ActorBasketBall::GetItemId()
 
 void ActorBasketBall::setMotionChange(Ogre::Vector3 const&, bool, bool)
 {
+  return;
 }
 
 void ActorBasketBall::setBindInfo(long long, WCoord const&, bool)

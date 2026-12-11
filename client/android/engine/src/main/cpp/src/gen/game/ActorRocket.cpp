@@ -119,6 +119,7 @@ undefined4 ActorRocket::attackedFrom(OneAttackData&, ClientActor*)
 
 void ActorRocket::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
 {
+  return;
 }
 
 // ---- canBePushed @ 00d11b7c
@@ -202,8 +203,9 @@ void ActorRocket::broadAttribChanges(int, int)
 {
 }
 
-void ActorRocket::changeFuel(int, bool, bool)
+undefined4 ActorRocket::changeFuel(int, bool, bool)
 {
+  return (undefined4)1;
 }
 
 void ActorRocket::changeState(ROCKET_STATE, bool, bool)

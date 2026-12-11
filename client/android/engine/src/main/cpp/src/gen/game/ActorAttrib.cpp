@@ -73,6 +73,7 @@ undefined4 ActorAttrib::getFlySpeed()
 
 void ActorAttrib::addHP(float)
 {
+  return;
 }
 
 undefined4 ActorAttrib::getImmuneTypeByAttackType(int)

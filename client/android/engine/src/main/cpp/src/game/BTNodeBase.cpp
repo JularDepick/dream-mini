@@ -39,7 +39,9 @@ undefined4 BTNodeBase::GetChildByIndex(int) { return 0; }
 bool BTNodeBase::RunBefore(BTNodeRunData const&) { return fld_0x1c_u32() != 0; }
 
 // ---- RunBack @ 00fbaf48 (_ZN10BTNodeBase7RunBackERK13BTNodeRunData) ----
-void BTNodeBase::RunBack(BTNodeRunData const&) {}
+void BTNodeBase::RunBack(BTNodeRunData const&) {
+  return;
+}
 
 // ---- Init @ 00fbaf58 ----
 undefined4 BTNodeBase::Init()

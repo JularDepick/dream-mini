@@ -69,6 +69,7 @@ undefined4 AIMate::getMotionType()
 
 void AIMate::spawnBaby(ClientActor*)
 {
+  return;
 }
 
 static_assert(sizeof(AIMate_layout32) == 60, "sizeof mismatch for AIMate");

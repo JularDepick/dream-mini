@@ -199,8 +199,9 @@ undefined4 BlockJointArmPrismatic::onTriggerWorld(World*, WCoord const&, Directi
   return 0;
 }
 
-void BlockJointArmPrismatic::playEffectSound(World*, WCoord const&, int)
+undefined4 BlockJointArmPrismatic::playEffectSound(World*, WCoord const&, int)
 {
+  return (undefined4)0;
 }
 
 static_assert(sizeof(BlockJointArmPrismatic_layout32) == 192, "sizeof mismatch for BlockJointArmPrismatic");

@@ -33,7 +33,7 @@ public:
   virtual undefined4 getDrawType();  // vt[67]
   // ---- non-virtual member functions ----
   int checkPortalComplete(World*, WCoord const&, bool, bool&);  // 0x006d36e8
-  void clearPortalFrame(World*, WCoord const&, int, int);  // 0x006d37b0
+  undefined4 clearPortalFrame(World*, WCoord const&, int, int);  // 0x006d37b0
   int * getPortalOriginAndDir(World*, WCoord const&, int&, int&, int&, bool);  // 0x006d35fc
   int * newObject();  // 0x006c49f8
   void placePortal(World*, WCoord const&, bool);  // 0x006d3284

@@ -43,8 +43,9 @@ void ActorFireBall::initFlySound()
 {
 }
 
-void ActorFireBall::setAcceleration(Ogre::Vector3 const&)
+undefined4 ActorFireBall::setAcceleration(Ogre::Vector3 const&)
 {
+  return (undefined4)0x20;
 }
 
 static_assert(sizeof(ActorFireBall_layout32) == 636, "sizeof mismatch for ActorFireBall");

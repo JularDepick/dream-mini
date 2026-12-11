@@ -51,6 +51,7 @@ undefined4 AIThief::getMotionType()
 
 void AIThief::FollowTarget()
 {
+  return;
 }
 
 static_assert(sizeof(AIThief_layout32) == 56, "sizeof mismatch for AIThief");

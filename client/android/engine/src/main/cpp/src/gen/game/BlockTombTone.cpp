@@ -125,6 +125,7 @@ undefined4 BlockTombTone::coverNeighbor(int, SolidBlockMaterial*, int, Direction
 
 int BlockTombTone::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
+  return (int)0;
 }
 
 // ---- getProtoBlockGeomID @ 0x006edf7c

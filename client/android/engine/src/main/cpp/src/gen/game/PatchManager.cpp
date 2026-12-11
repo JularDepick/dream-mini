@@ -20,8 +20,9 @@ undefined4 PatchManager::checkIfNetWorkOK()
   return 1;
 }
 
-void PatchManager::downloadPatchFiles()
+undefined4 PatchManager::downloadPatchFiles()
 {
+  return (undefined4)1;
 }
 
 void PatchManager::manageStatus()

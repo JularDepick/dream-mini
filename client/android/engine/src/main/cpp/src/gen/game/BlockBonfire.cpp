@@ -215,8 +215,9 @@ undefined4 BlockBonfire::newObject()
   return (undefined4)0;
 }
 
-void BlockBonfire::putOutBonfire(World*, WCoord const&)
+undefined4 BlockBonfire::putOutBonfire(World*, WCoord const&)
 {
+  return (undefined4)0;
 }
 
 static_assert(sizeof(BlockBonfire_layout32) == 328, "sizeof mismatch for BlockBonfire");

@@ -21,7 +21,7 @@ public:
   static int getTypeName();  // 0x00a2b808
   static undefined4 isInGame();  // 0x00a2b83c
   static undefined4 load(ClientManager*);  // 0x00a2b8fc
-  static void loadBGWorld();  // 0x00a2c7c0
+  static undefined4 loadBGWorld();  // 0x00a2c7c0
   static undefined4 onInputEvent(Ogre::InputEvent const&);  // 0x00a2c0f4
   static void reloadScene();  // 0x00a2c094
   static void renderUIEffect();  // 0x00a2c3c0

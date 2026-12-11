@@ -75,8 +75,9 @@ void ActorThrowBlock::createMesh()
 {
 }
 
-void ActorThrowBlock::initThrowBlock(World*, WCoord const&)
+undefined4 ActorThrowBlock::initThrowBlock(World*, WCoord const&)
 {
+  return (undefined4)0x23;
 }
 
 void ActorThrowBlock::onArriveTarget()

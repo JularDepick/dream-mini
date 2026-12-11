@@ -27,6 +27,26 @@ extern "C" {
  * 出现把 0x3f800000 之类位型当整数传的写法; arm64 是硬浮点, 必须按 float 传. */
 #include "ogre/audio/OgreSoundSystem.h"
 
+/* game 铺量: 这些 Ogre 平台转发函数在 src/gen/game/Ogre.cpp 已有真实定义.
+ * 此处只补最小可见声明, 避免引入 gen/game/Ogre.h 与音频侧 SOUND_SYSTEM_TYPE 冲突. */
+namespace Ogre {
+void SetMobileLang(int);
+void JumpToOppoGameCenter();
+void CanShowARCameraBackground();
+void OnClickCopy(char*);
+void OnOpenMiniProgram();
+void OnOpenMiniProgramWithType(int);
+void GameVibrate(int);
+void ScanImage(char const*);
+void GameStartUpdate();
+void ShowCameraQRScannerforARSkin();
+void IsAppExist(char const*);
+void IsAppInstall(char const*);
+unsigned int GetAccount();
+void SaveAccount(char const*);
+void Logout();
+}
+
 // ---- initSuccess @ 0066b638  (_ZN13ClientManager11initSuccessEv)
 void ClientManager::initSuccess() {
   return;
@@ -2009,7 +2029,7 @@ LAB_0066e670:
 
 // ---- setMobileLang @ 0066e76c  (_ZN13ClientManager13setMobileLangEi)
 void ClientManager::setMobileLang(int n1) {
-  stub_Ogre_SetMobileLang(n1);
+  Ogre::SetMobileLang(n1);
   return;
 }
 
@@ -2383,13 +2403,13 @@ void ClientManager::testForLogcat(uintptr_t p1) {
 
 // ---- jumpToOppoGameCenter @ 0066ecf8  (_ZN13ClientManager20jumpToOppoGameCenterEv)
 void ClientManager::jumpToOppoGameCenter() {
-  stub_Ogre_JumpToOppoGameCenter();
+  Ogre::JumpToOppoGameCenter();
   return;
 }
 
 // ---- canShowARCameraBackground @ 0066ed00  (_ZN13ClientManager25canShowARCameraBackgroundEv)
 void ClientManager::canShowARCameraBackground() {
-  stub_Ogre_CanShowARCameraBackground();
+  Ogre::CanShowARCameraBackground();
   return;
 }
 
@@ -2421,7 +2441,7 @@ void ClientManager::diagnoseNetwork() {
 // ---- clickCopy @ 0066ed34  (_ZN13ClientManager9clickCopyEPc)
 void ClientManager::clickCopy(uintptr_t p1) {
   uintptr_t __b_p1 = (uintptr_t)p1;
-  stub_Ogre_OnClickCopy(__b_p1);
+  Ogre::OnClickCopy((char*)__b_p1);
   return;
 }
 
@@ -2433,7 +2453,7 @@ uint32_t ClientManager::setPayExtendParamsToSdk(int n1) {
 
 // ---- openMiniProgram @ 0066ed58  (_ZN13ClientManager15openMiniProgramEv)
 void ClientManager::openMiniProgram() {
-  stub_Ogre_OnOpenMiniProgram();
+  Ogre::OnOpenMiniProgram();
   return;
 }
 
@@ -2445,7 +2465,7 @@ void ClientManager::getShareLink() {
 
 // ---- openMiniProgramWithType @ 0066ed74  (_ZN13ClientManager23openMiniProgramWithTypeEi)
 void ClientManager::openMiniProgramWithType(int n1) {
-  stub_Ogre_OnOpenMiniProgramWithType(n1);
+  Ogre::OnOpenMiniProgramWithType(n1);
   return;
 }
 
@@ -2550,7 +2570,7 @@ void ClientManager::setAvailableRAM(int32_t v1, uint32_t v2, uint32_t v3) {
 
 // ---- vibrate @ 0066eec0  (_ZN13ClientManager7vibrateEi)
 void ClientManager::vibrate(int n1) {
-  stub_Ogre_GameVibrate(n1);
+  Ogre::GameVibrate(n1);
   return;
 }
 
@@ -2624,7 +2644,7 @@ uint32_t ClientManager::getMobilePhoneInfo(uintptr_t p1, uintptr_t p2) {
 // ---- scanImage @ 0066efd4  (_ZN13ClientManager9scanImageEPKc)
 void ClientManager::scanImage(uintptr_t p1) {
   uintptr_t __b_p1 = (uintptr_t)p1;
-  stub_Ogre_ScanImage(__b_p1);
+  Ogre::ScanImage((char const*)__b_p1);
   return;
 }
 
@@ -2670,7 +2690,7 @@ bool ClientManager::isQQGamePcApi(int n1) {
 
 // ---- startUpdate @ 0066f078  (_ZN13ClientManager11startUpdateEv)
 void ClientManager::startUpdate() {
-  stub_Ogre_GameStartUpdate();
+  Ogre::GameStartUpdate();
   return;
 }
 
@@ -2970,7 +2990,7 @@ uint32_t ClientManager::IsDevBuild() {
 
 // ---- showARCameraQRScannerforSkin @ 0066f9e8  (_ZN13ClientManager28showARCameraQRScannerforSkinEv)
 void ClientManager::showARCameraQRScannerforSkin() {
-  stub_Ogre_ShowCameraQRScannerforARSkin();
+  Ogre::ShowCameraQRScannerforARSkin();
   return;
 }
 
@@ -3566,14 +3586,14 @@ uint8_t ClientManager::getIsIpv6Env() {
 // ---- CheckAppExist @ 0067091c  (_ZN13ClientManager13CheckAppExistEPKc)
 void ClientManager::CheckAppExist(uintptr_t p1) {
   uintptr_t __b_p1 = (uintptr_t)p1;
-  stub_Ogre_IsAppExist(__b_p1);
+  Ogre::IsAppExist((char const*)__b_p1);
   return;
 }
 
 // ---- CheckAppInstall @ 00670928  (_ZN13ClientManager15CheckAppInstallEPKc)
 void ClientManager::CheckAppInstall(uintptr_t p1) {
   uintptr_t __b_p1 = (uintptr_t)p1;
-  stub_Ogre_IsAppInstall(__b_p1);
+  Ogre::IsAppInstall((char const*)__b_p1);
   return;
 }
 
@@ -4334,7 +4354,7 @@ bool ClientManager::isSingleGame() {
 
 // ---- getUserAccountInfo @ 00671cb8  (_ZN13ClientManager18getUserAccountInfoEv)
 uint32_t ClientManager::getUserAccountInfo() {
-  stub_Ogre_GetAccount();
+  Ogre::GetAccount();
   return (uint32_t)(uintptr_t)this;
 }
 
@@ -4349,13 +4369,13 @@ uint32_t ClientManager::getAllAccountInfos() {
 // ---- saveUserAccountInfo @ 00671ce0  (_ZN13ClientManager19saveUserAccountInfoEPKc)
 void ClientManager::saveUserAccountInfo(uintptr_t p1) {
   uintptr_t __b_p1 = (uintptr_t)p1;
-  stub_Ogre_SaveAccount(__b_p1);
+  Ogre::SaveAccount((char const*)__b_p1);
   return;
 }
 
 // ---- logout @ 00671cec  (_ZN13ClientManager6logoutEv)
 void ClientManager::logout() {
-  stub_Ogre_Logout();
+  Ogre::Logout();
   return;
 }
 
@@ -4853,8 +4873,8 @@ uint32_t ClientManager::IsBrowserCanUse() {
 }
 
 // ---- InitCefBrowser @ 00672a0c  (_ZN13ClientManager14InitCefBrowserEv)
-void ClientManager::InitCefBrowser() {
-  return;
+undefined4 ClientManager::InitCefBrowser() {
+  return (undefined4)0;
 }
 
 // ---- ShowCefBrowser @ 00672a10  (_ZN13ClientManager14ShowCefBrowserEb)

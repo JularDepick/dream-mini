@@ -172,8 +172,9 @@ undefined4 ClientCSOWorld::isGmCommandsEnabled()
   return 0;
 }
 
-void ClientCSOWorld::isQQMap(long long)
+undefined4 ClientCSOWorld::isQQMap(long long)
 {
+  return (undefined4)0;
 }
 
 void ClientCSOWorld::loadWorldBackupInfos(long long)

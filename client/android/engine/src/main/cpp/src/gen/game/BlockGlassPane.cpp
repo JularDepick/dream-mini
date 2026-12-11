@@ -121,6 +121,7 @@ undefined4 BlockGlassPane::baseTexNeed4BitAlpha()
 
 int BlockGlassPane::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
+  return (int)3;
 }
 
 // ---- newObject @ 006c30b4 ----

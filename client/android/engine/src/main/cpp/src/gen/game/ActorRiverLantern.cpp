@@ -104,6 +104,7 @@ undefined4 ActorRiverLantern::canBePushed()
 
 void ActorRiverLantern::moveToPosition(WCoord const&, float, float, int)
 {
+  return;
 }
 
 // ---- getObjType @ 00d10cac
@@ -114,6 +115,7 @@ int ActorRiverLantern::getObjType()
 
 void ActorRiverLantern::create(int, World*, int, int, int)
 {
+  return;
 }
 
 // ---- init @ 00d114b0

@@ -15,7 +15,7 @@ public:
   ~DebugDataMgr();
   // ---- non-virtual member functions ----
   undefined4 IsDevBuild();  // 0x00a34d48
-  void closePanel();  // 0x00a35108
+  undefined4 closePanel();  // 0x00a35108
   void decryptLogFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00a35408
   void drawBounds(CollideAABB const*);  // 0x00a348e0
   void drawCamera(Ogre::WorldPos&, Ogre::Quaternion&);  // 0x00a34ad4

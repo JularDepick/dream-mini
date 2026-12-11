@@ -62,10 +62,12 @@ undefined4 BlockActorModel::hasContainer()
 
 void BlockActorModel::onBlockRemoved(World*, WCoord const&, int, int)
 {
+  return;
 }
 
 void BlockActorModel::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
 {
+  return;
 }
 
 undefined4 BlockActorModel::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

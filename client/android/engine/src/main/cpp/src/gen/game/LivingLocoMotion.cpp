@@ -77,8 +77,9 @@ void LivingLocoMotion::UpdateClimbTree()
 {
 }
 
-void LivingLocoMotion::autoStep()
+undefined4 LivingLocoMotion::autoStep()
 {
+  return (undefined4)0;
 }
 
 undefined4 LivingLocoMotion::calGravityMotionY(float)

@@ -14,7 +14,7 @@ public:
   ~PatchManager();
   // ---- non-virtual member functions ----
   undefined4 checkIfNetWorkOK();  // 0x00cbdf04
-  void downloadPatchFiles();  // 0x00cbdc78
+  undefined4 downloadPatchFiles();  // 0x00cbdc78
   void manageStatus();  // 0x00cbece0
   void mergePatch();  // 0x00cbe0d0
   void patchProcessFinish(bool);  // 0x00cbdee0

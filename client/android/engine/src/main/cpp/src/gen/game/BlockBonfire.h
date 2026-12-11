@@ -39,7 +39,7 @@ public:
   uint canBlockCatchFire(int);  // 0x00d9642c
   undefined4 canNeighborBurn(WorldProxy*, WCoord const&);  // 0x00d963d8
   undefined4 newObject();  // 0x006c4730
-  void putOutBonfire(World*, WCoord const&);  // 0x00d9647c
+  undefined4 putOutBonfire(World*, WCoord const&);  // 0x00d9647c
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[4];
   unsigned int f0008_u32;  // high

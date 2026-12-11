@@ -33,7 +33,7 @@ public:
   void CopyBlockData(WCoord, WCoord);  // 0x0078eab4
   void CopyEditParam();  // 0x0078d2d4
   undefined4 EditParamIsChanged();  // 0x0078d2d0
-  void ExcuteCmd(bool);  // 0x00791c58
+  undefined4 ExcuteCmd(bool);  // 0x00791c58
   void ExcuteCmdByClient(ClientPlayer*, MAP_EDIT_PARAM*, MAP_EDIT_POS*, bool);  // 0x007917d0
   undefined4 ExcuteCmdWithRBClicked();  // 0x00792530
   void ExcutePasteCmd(_cg_tmpl_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData);  // 0x00790ce4

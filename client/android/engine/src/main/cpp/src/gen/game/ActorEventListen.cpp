@@ -25,8 +25,9 @@ undefined4 ActorEventListen::Init()
   return 1;
 }
 
-void ActorEventListen::RegEvent(char const*)
+undefined4 ActorEventListen::RegEvent(char const*)
 {
+  return (undefined4)1;
 }
 
 // ---- Release @ 0x00d8fff8 ----

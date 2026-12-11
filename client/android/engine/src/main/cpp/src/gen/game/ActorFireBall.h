@@ -24,7 +24,7 @@ public:
   virtual void onImpact(IntersectResult*) = 0;  // vt[159] descendant own=__cxa_pure_virtual
   // ---- non-virtual member functions ----
   void initFlySound();  // 0x00cf149c
-  void setAcceleration(Ogre::Vector3 const&);  // 0x00cf1558
+  undefined4 setAcceleration(Ogre::Vector3 const&);  // 0x00cf1558
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[140];
   unsigned int f0090_u32;  // high

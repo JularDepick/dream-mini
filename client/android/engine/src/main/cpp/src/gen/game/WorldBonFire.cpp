@@ -100,8 +100,9 @@ void WorldBonFire::addHeat(int)
 {
 }
 
-void WorldBonFire::bindActor(long long)
+undefined4 WorldBonFire::bindActor(long long)
 {
+  return (undefined4)1;
 }
 
 void WorldBonFire::changeAttractState(int)

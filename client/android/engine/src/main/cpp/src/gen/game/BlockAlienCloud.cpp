@@ -30,6 +30,7 @@ undefined4 BlockAlienCloud::getTickRandomly()
 
 void BlockAlienCloud::blockTick(World*, WCoord const&)
 {
+  return;
 }
 
 // ---- getTickInterval @ 00d90ebc ----

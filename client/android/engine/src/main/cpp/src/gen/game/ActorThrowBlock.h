@@ -25,7 +25,7 @@ public:
   virtual ~ActorThrowBlock();  // vt[154..155]
   // ---- non-virtual member functions ----
   void createMesh();  // 0x00d09b40
-  void initThrowBlock(World*, WCoord const&);  // 0x00d09be4
+  undefined4 initThrowBlock(World*, WCoord const&);  // 0x00d09be4
   void onArriveTarget();  // 0x00d0c264
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[40];
