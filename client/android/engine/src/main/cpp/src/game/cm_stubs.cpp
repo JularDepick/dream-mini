@@ -1,5 +1,9 @@
 // GAMEPLAY-01 ClientManager 的跨类依赖桩定义, 见 cm_stubs.h.
 #include "cm_stubs.h"
+#include "platform/Advertisement.h"
+#include "platform/PlatformSdkManager.h"
+#include "gen/render/Ogre_Timer.h"
+#include "gen/render/Ogre_ScriptVM.h"
 #include <cstdarg>
 #include <cstdlib>
 #include <cstring>
@@ -22,7 +26,7 @@ extern "C" int getDataTransferStateJNI(...) { return 0; }
 extern "C" int kill_android_curl_openssllocks(...) { return 0; }
 extern "C" int stub_AIFunctionMgr_AIFunctionMgr(...) { return 0; }
 extern "C" int stub_AchievementManager_AchievementManager(...) { return 0; }
-extern "C" int stub_Advertisement_getInstance(...) { return 0; }
+extern "C" int stub_Advertisement_getInstance(...) { return (int)(uintptr_t)Advertisement::getInstance(); }
 extern "C" int stub_Advertisement_hasLoaded(...) { return 0; }
 extern "C" int stub_Advertisement_init(...) { return 0; }
 extern "C" int stub_Advertisement_preload(...) { return 0; }
@@ -311,7 +315,7 @@ extern "C" int stub_PerfSampler_frameStarted(...) { return 0; }
 extern "C" int stub_PerfSampler_instance(...) { return 0; }
 extern "C" int stub_PerfSampler_startFrame(...) { return 0; }
 extern "C" int stub_PermitsManager_PermitsManager(...) { return 0; }
-extern "C" int stub_PlatformSdkManager_create(...) { return 0; }
+extern "C" int stub_PlatformSdkManager_create(...) { return (int)(uintptr_t)PlatformSdkManager::create(); }
 extern "C" int stub_PlatformSdkManager_createBodyAR(...) { return 0; }
 extern "C" int stub_PlatformSdkManager_getPackageName(...) { return 0; }
 extern "C" int stub_PlatformSdkManager_getShareLink(...) { return 0; }
@@ -353,7 +357,7 @@ extern "C" int stub_ScriptVM_callFunction(...) { return 0; }
 extern "C" int stub_ScriptVM_callString(...) { return 0; }
 extern "C" int stub_ScriptVM_destroy(...) { return 0; }
 extern "C" int stub_ScriptVM_developer(...) { return 0; }
-extern "C" int stub_ScriptVM_game(...) { return 0; }
+extern "C" int stub_ScriptVM_game(...) { return (int)(uintptr_t)Ogre::ScriptVM::game(); }
 extern "C" intptr_t stub_ScriptVM_getLuaState(...) { return 0; }
 extern "C" int stub_ScriptVM_loadPackage(...) { return 0; }
 extern "C" int stub_ScriptVM_preInitLuaState(...) { return 0; }
@@ -373,7 +377,7 @@ extern "C" int stub_StatisticsTools_gameAction(...) { return 0; }
 extern "C" int stub_StatisticsTools_send(...) { return 0; }
 extern "C" int stub_StringUtil_split(...) { return 0; }
 extern "C" int stub_SurviveGame_SurviveGame(...) { return 0; }
-extern "C" int stub_Timer_getSystemTick(...) { return 0; }
+extern "C" int stub_Timer_getSystemTick(...) { return Ogre::Timer::getSystemTick(); }
 extern "C" int stub_TraceRoute_TraceRoute(...) { return 0; }
 extern "C" int stub_TraceRoute_addTraceRouteIpToList(...) { return 0; }
 extern "C" int stub_TraceRoute_onGetOneTraceItem(...) { return 0; }
@@ -419,12 +423,16 @@ extern "C" int stub_func_0x00642418(...) { return 0; }
 extern "C" int stub_func_0x00642424(...) { return 0; }
 // PLT strlen real impl
 extern "C" int stub_func_0x00642430(...) { va_list ap; va_start(ap,0); int v0=va_arg(ap,int); va_end(ap); return (int)std::strlen((char const*)(uintptr_t)(uint32_t)v0); }
-extern "C" int stub_func_0x0064243c(...) { return 0; }
+// PLT atoi real impl
+extern "C" int stub_func_0x0064243c(...) { va_list ap; va_start(ap,0); int v0=va_arg(ap,int); va_end(ap); return std::atoi((char const*)(uintptr_t)(uint32_t)v0); }
 extern "C" int stub_func_0x00642448(...) { return 0; }
 extern "C" int stub_func_0x00642454(...) { return 0; }
-extern "C" int stub_func_0x00642460(...) { return 0; }
-extern "C" int stub_func_0x0064246c(...) { return 0; }
-extern "C" int stub_func_0x00642478(...) { return 0; }
+// PLT snprintf real impl
+extern "C" int stub_func_0x00642460(...) { va_list ap; va_start(ap,0); int v0=va_arg(ap,int); int v1=va_arg(ap,int); int v2=va_arg(ap,int); int v3=va_arg(ap,int); va_end(ap); return std::snprintf((char*)(uintptr_t)(uint32_t)v0,(size_t)(uint32_t)v1,(char const*)(uintptr_t)(uint32_t)v2,v3); }
+// PLT fopen real impl
+extern "C" int stub_func_0x0064246c(...) { va_list ap; va_start(ap,0); int v0=va_arg(ap,int); int v1=va_arg(ap,int); va_end(ap); return (int)(uintptr_t)std::fopen((char const*)(uintptr_t)(uint32_t)v0,(char const*)(uintptr_t)(uint32_t)v1); }
+// PLT fread real impl
+extern "C" int stub_func_0x00642478(...) { va_list ap; va_start(ap,0); int v0=va_arg(ap,int); int v1=va_arg(ap,int); int v2=va_arg(ap,int); int v3=va_arg(ap,int); va_end(ap); return (int)std::fread((void*)(uintptr_t)(uint32_t)v0,(size_t)(uint32_t)v1,(size_t)(uint32_t)v2,(FILE*)(uintptr_t)(uint32_t)v3); }
 // PLT fclose real impl
 extern "C" int stub_func_0x00642484(...) { va_list ap; va_start(ap,0); int v0=va_arg(ap,int); va_end(ap); return (std::fclose((FILE*)(uintptr_t)(uint32_t)v0),0); }
 extern "C" int stub_func_0x00642490(...) { return 0; }

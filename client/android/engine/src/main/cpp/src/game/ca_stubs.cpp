@@ -1,5 +1,8 @@
 #include "prelude.h"
 #include "ca_stubs.h"
+#include "gen/data/google_protobuf_internal_StringTypeHandlerBase.h"
+#include <cmath>
+
 #include <cstdarg>
 #include <cstdlib>
 
@@ -125,7 +128,7 @@ extern "C" int stub_PB_Vector3_PB_Vector3(...) { return 0; }
 extern "C" int stub_Quaternion_EulerAngle(...) { return 0; }
 extern "C" int stub_RepeatedPtrFieldBase_Reserve(...) { return 0; }
 extern "C" int stub_ResourceManager_blockLoad(...) { return 0; }
-extern "C" int stub_StringTypeHandlerBase_New(...) { return 0; }
+extern "C" int stub_StringTypeHandlerBase_New(...) { return (int)(uintptr_t)google::protobuf::internal::StringTypeHandlerBase::New(); }
 extern "C" int stub_World_checkNoActorCollision(...) { return 0; }
 extern "C" int stub_World_findBlockFast(...) { return 0; }
 extern "C" int stub_World_getBiomeGen(...) { return 0; }
@@ -144,7 +147,8 @@ extern "C" int stub_func_0x006424e4(...) { return 0; }
 extern "C" int stub_func_0x00642520(...) { return 0; }
 extern "C" int stub_func_0x0064252c(...) { return 0; }
 extern "C" int stub_func_0x00642538(...) { return 0; }
-extern "C" int stub_func_0x00642544(...) { return 0; }
+// PLT sqrtf real impl
+extern "C" int stub_func_0x00642544(...) { va_list ap; va_start(ap,0); int v0=va_arg(ap,int); va_end(ap); float f=*(float*)(void*)&v0; float r=std::sqrt(f); return *(int*)(void*)&r; }
 extern "C" int stub_func_0x006426b8(...) { return 0; }
 extern "C" int stub_func_0x006426c4(...) { return 0; }
 extern "C" int stub_func_0x006426dc(...) { return 0; }
