@@ -2,6 +2,7 @@
 #include "cm_rt.h"
 #include "stubs.h"
 #include "DefManager.h"
+#include "game/ModManager.h"
 #include "gen/game/CKeywordFilter.h"
 #include <stdlib.h>
 #include <time.h>
@@ -1103,7 +1104,7 @@ int DefManager::getBiomeDef(int param_1)
 {
   int iVar1;
 
-  iVar1 = stub_ModManager_tryGetBiomeDef((uintptr_t)g_DefManager_singleton);
+  iVar1 = (int)reinterpret_cast<ModManager *>(g_DefManager_singleton)->tryGetBiomeDef((uint)param_1);
   if ((iVar1 == 0) && (param_1 < (int)((int)SELF->f_0008 - (int)SELF->f_0004) >> 2)) {
     iVar1 = *(int *)(uintptr_t)(undefined4)(param_1 * 4 + SELF->f_0004);
   }

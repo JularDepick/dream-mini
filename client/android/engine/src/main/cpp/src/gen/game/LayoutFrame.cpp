@@ -559,27 +559,24 @@ void LayoutFrame::ReplaceSpecialName()
 }
 
 // ---- CalAbsRectSelf @ 00f2369c
-void LayoutFrame::CalAbsRectSelf(unsigned int)
+void LayoutFrame::CalAbsRectSelf(unsigned int param_1)
 {
   uint32_t v2 = 0;
   uint32_t v3 = 0;
-  uint32_t v1 = 0;
+  uint32_t v1 = param_1;
   int *piVar1;
-  uint32_t extraout_r2;
-  uint32_t extraout_r2_00;
 
   (*(int32_t *)((char *)thAt<0x4c>(this))) = v1;
   if (0 < (*(int32_t *)((char *)thAt<0x8c>(this)))) {
     if ((((ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x68>(this)))) != 0) && (*ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x68>(this)))) != '\0')) &&
-        (piVar1 = (int *)stub_stub_FrameManager_FindLayoutFrame_3(**(uint32_t **)(iRam00f2372c + 0xf236c4), ((uintptr_t)this) + 0x68, v2, *(uint32_t **)(iRam00f2372c + 0xf236c4), v3),
-        v2 = extraout_r2, piVar1 != 0)) &&
+        (piVar1 = (int *)reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f2372c + 0xf236c4))->FindLayoutFrame(*(Ogre::FixedString *)(((uintptr_t)this) + 0x68)),
+        piVar1 != 0)) &&
        ((piVar1 != ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x50>(this)))) && (v1 != piVar1[0x13])))) {
       ((ui01_Fn)(*(void **)(*piVar1 + 0x1c)))(piVar1,v1);
-      v2 = extraout_r2_00;
     }
     if (((1 < (*(int32_t *)((char *)thAt<0x8c>(this)))) && (ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x7c>(this)))) != 0)) &&
        ((*ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x7c>(this)))) != '\0' &&
-        (((piVar1 = (int *)stub_stub_FrameManager_FindLayoutFrame_3(**(uint32_t **)(iRam00f23730 + 0xf23702), ((uintptr_t)this) + 0x7c, v2, *(uint32_t **)(iRam00f23730 + 0xf23702), v3),
+        (((piVar1 = (int *)reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f23730 + 0xf23702))->FindLayoutFrame(*(Ogre::FixedString *)(((uintptr_t)this) + 0x7c)),
           piVar1 != 0 && (piVar1 != ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x50>(this)))))) &&
          (v1 != piVar1[0x13])))))) {
       ((ui01_Fn)(*(void **)(*piVar1 + 0x1c)))(piVar1,v1);

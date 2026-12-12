@@ -294,7 +294,7 @@ uint BackPackGrid::addNum(int n1)
 // ---- clear @ 006f85bc
 void BackPackGrid::clear()
 {
-  stub_setItem_2(this,0,0,0xffffffff,0,1,0,iRam006f85e4 + 0x6f85ce,iRam006f85e4 + 0x6f85ce);
+  this->setItem(0,0,0xffffffff,0,1,0,(char const *)(uintptr_t)(iRam006f85e4 + 0x6f85ce),(char const *)(uintptr_t)(iRam006f85e4 + 0x6f85ce));
   return;
 }
 
@@ -778,7 +778,7 @@ undefined4 BackPackGrid::removeEnchant(int n1)
 void BackPackGrid::reset(int n1)
 {
   (*(uint32_t *)((char *)this + 0x0)) = n1;
-  stub_setItem_2(this,0,0,0xffffffff,0,1,0,iRam006f85b8 + 0x6f85a4,iRam006f85b8 + 0x6f85a4);
+  this->setItem(0,0,0xffffffff,0,1,0,(char const *)(uintptr_t)(iRam006f85b8 + 0x6f85a4),(char const *)(uintptr_t)(iRam006f85b8 + 0x6f85a4));
   return;
 }
 

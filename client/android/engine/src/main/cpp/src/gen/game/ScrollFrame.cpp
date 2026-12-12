@@ -313,7 +313,7 @@ undefined4 ScrollFrame::OnInputMessage(Ogre::InputEvent const& p1)
       (*(uint32_t *)((char *)thAt<0xe0>(this))) = (*(uint32_t *)((char *)thAt<0xe0>(this))) & 0xfffffffd;
       iVar2 = reinterpret_cast<Frame *>(this)->hasScriptsEvent(4);
       if (iVar2 != 0) {
-        reinterpret_cast<Frame *>(this)->CallScript((char const *)(uintptr_t)(4), (char const *)(uintptr_t)(iRam00f38c34 + 0xf38c2a));
+        reinterpret_cast<Frame *>(this)->CallScript(4, (char const *)(uintptr_t)(iRam00f38c34 + 0xf38c2a));
         return 0;
       }
     }
@@ -327,7 +327,7 @@ undefined4 ScrollFrame::OnInputMessage(Ogre::InputEvent const& p1)
       return (undefined4)(uVar1);
     }
     if (iVar2 != 3) {
-      uVar1 = stub_stub_Frame_OnInputMessage();
+      uVar1 = reinterpret_cast<Frame *>(this)->Frame::OnInputMessage(p1);
       return (undefined4)(uVar1);
     }
     if ((*(int8_t *)((char *)thAt<0x29>(this))) != '\0') {

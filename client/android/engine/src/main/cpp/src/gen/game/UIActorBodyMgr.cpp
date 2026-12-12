@@ -3109,11 +3109,7 @@ undefined4 UIActorBodyMgr::newShareSkinBody(int, int, int)
 // ---- onOneSeatAvatarBodyColorEvent @ 00a78b6c
 void UIActorBodyMgr::onOneSeatAvatarBodyColorEvent(ActorBody* p1, int n2, float f3, float f4, float f5, int n6, int n7, int n8)
 {
-  uintptr_t __b_p1 = (uintptr_t)p1;
-  uint32_t __v_f3 = ui01_fb(f3);
-  uint32_t __v_f4 = ui01_fb(f4);
-  uint32_t __v_f5 = ui01_fb(f5);
-  reinterpret_cast<GameEventQue *>(**(uint32_t **)(iRam00a78b94 + 0xa78b78))->postOneSeatAvatarBodyColorEvent(0, 0, 0, 0, 0, 0, 0, 0);
+  reinterpret_cast<GameEventQue *>(**(uint32_t **)(iRam00a78b94 + 0xa78b78))->postOneSeatAvatarBodyColorEvent(p1, n2, f3, f4, f5, n6, n7, n8);
   return;
 }
 
@@ -4172,11 +4168,11 @@ void UIActorBodyMgr::setCurARCarmeraTexture(Ogre::Texture* p1)
     uint32_t *puVar2 = *(uint32_t **)p1;
     uint32_t uVar3 = puVar2[2];
     uint32_t uVar4 = *(uint32_t *)(uintptr_t)(iRam00a7878c + 0xa7876a);
-    if (uVar3 != uVar4) {
-      ((ui01_Fn)(uintptr_t)uVar3)((void *)p1);
+    if (uVar3 == uVar4) {
+      r53_atomic_add_fetch((char *)p1 + 4, 1);
     }
     else {
-      r53_atomic_add_fetch((char *)p1 + 4, 1);
+      ((ui01_Fn)(uintptr_t)uVar3)((void *)p1);
     }
   }
   uVar1 = (*(uint32_t *)((char *)this + 0x4));

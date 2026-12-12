@@ -425,21 +425,18 @@ void HonorFrameContainer::refresh()
 }
 
 // ---- setHonorIdAndLevel @ 00dd8cdc
-void HonorFrameContainer::setHonorIdAndLevel(unsigned short, unsigned char)
+void HonorFrameContainer::setHonorIdAndLevel(unsigned short id, unsigned char level)
 {
-  uint32_t v3 = 0;
-  uint32_t v1 = 0;
-  uint32_t v2 = 0;
   int iVar1;
   uint16_t *puVar2;
   ui01_Fn pcVar3;
   int iVar4;
 
-  (*(uint32_t *)((char *)thAt<0x50>(this))) = v1;
-  (*(int8_t *)((char *)thAt<0x52>(this))) = (char)v2;
+  (*(uint32_t *)((char *)thAt<0x50>(this))) = id;
+  (*(int8_t *)((char *)thAt<0x52>(this))) = (char)level;
   iVar4 = ((uintptr_t)this) + 0x28;
   pcVar3 = *(ui01_Fn *)(*ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x20>(this)))) + 0x28);
-  iVar1 = (*pcVar3)(ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x20>(this)))),iVar4,v2,pcVar3,v3);
+  iVar1 = (*pcVar3)(ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x20>(this)))),iVar4,level,pcVar3,0);
   *(uint8_t *)(iVar1 + iRam00dd8d1c) = 1;
   puVar2 = (uint16_t *)
            ((ui01_Fn)(*(void **)(*ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x20>(this)))) + 0x34)))(ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x20>(this)))),iVar4);

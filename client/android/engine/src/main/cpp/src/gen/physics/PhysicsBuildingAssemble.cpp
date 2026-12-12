@@ -3,6 +3,7 @@
 #include "gen/physics/PhysicsBuildingAssemble.h"
 #include "gen/game/WCoord.h"
 #include "gen/fullrt.h"
+#include "game/World.h"
 
 extern "C" int32_t iRam00d7ad70;
 extern "C" int32_t iRam00d7ad74;
@@ -259,7 +260,7 @@ void PhysicsBuildingAssemble::initBlocks()
             iStack_2c = iStack_58 + iStack_50;
             iVar4 = ((FnPtr_t)(*(void **)((uintptr_t)*piVar10 + 0x28)))(piVar10,&iStack_34);
             if (iVar4 == 0) {
-              stub_PhysicsBuildingAssemble_World_syncLoadChunk(piVar10, &iStack_34, 1);
+              reinterpret_cast<World *>(piVar10)->syncLoadChunk((uintptr_t)&iStack_34, 1);
             }
             puVar2 = (uint16_t *)((FnPtr_t)(*(void **)((uintptr_t)*piVar10 + 0x34)))(piVar10,&iStack_34);
             if (*(intptr_t *)((uintptr_t)(uint32_t)0 + iVar3) != 0) {
