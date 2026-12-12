@@ -1,5 +1,7 @@
 #include "prelude.h"
 #include "ca_stubs.h"
+#include <cstdarg>
+#include <cstdlib>
 
 extern "C" int CanMonbSpawnHere(...) { return 0; }
 extern "C" int CheckMotionValid(...) { return 0; }
@@ -136,7 +138,8 @@ extern "C" int stub_World_getWaterSurfaceBlock(...) { return 0; }
 extern "C" int stub_World_isAnyBurning(...) { return 0; }
 extern "C" int stub_World_trackActor(...) { return 0; }
 extern "C" int stub_World_untrackActor(...) { return 0; }
-extern "C" int stub_func_0x00642370(...) { return 0; }
+// 0x00642370: PLT malloc, 参数是 32 位大小, 返回 32 位指针值.
+extern "C" int stub_func_0x00642370(...) { va_list ap; va_start(ap, 0); int n = va_arg(ap, int); va_end(ap); return (int)(uintptr_t)std::malloc((size_t)(uint32_t)n); }
 extern "C" int stub_func_0x006424e4(...) { return 0; }
 extern "C" int stub_func_0x00642520(...) { return 0; }
 extern "C" int stub_func_0x0064252c(...) { return 0; }
