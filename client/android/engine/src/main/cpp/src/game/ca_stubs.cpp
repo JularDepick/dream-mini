@@ -1,6 +1,7 @@
 #include "prelude.h"
 #include "ca_stubs.h"
 #include "gen/data/google_protobuf_internal_StringTypeHandlerBase.h"
+#include "gen/gnustl_abi.h"
 #include <cmath>
 
 #include <cstdarg>
@@ -193,12 +194,52 @@ extern "C" int stub_func_0x018702cc(...) { return 0; }
 extern "C" int stub_func_0x01870a48(...) { return 0; }
 extern "C" int stub_func_0x01870b58(...) { return 0; }
 extern "C" int stub_func_0x01870f5c(...) { return 0; }
-extern "C" int stub_func_0x01871148(...) { return 0; }
-extern "C" int stub_func_0x0187157c(...) { return 0; }
+extern "C" int stub_func_0x01871148(...)
+{
+  // COW string rep 释放: 调用方已把引用计数减到 0, 这里释放 rep 块.
+  va_list ap;
+  va_start(ap, 0);
+  uint32_t repBase = (uint32_t)va_arg(ap, int);
+  va_end(ap);
+  gnustl_abi::dispose_rep(repBase);
+  return 0;
+}
+extern "C" int stub_func_0x0187157c(...)
+{
+  // COW string assign(char const*, size_type): (dst, cstr, len).
+  va_list ap;
+  va_start(ap, 0);
+  uint32_t dst = (uint32_t)va_arg(ap, int);
+  uint32_t src = (uint32_t)va_arg(ap, int);
+  uint32_t len = (uint32_t)va_arg(ap, int);
+  va_end(ap);
+  gnustl_abi::assign_range(*(uint32_t *)(uintptr_t)dst, (char const *)(uintptr_t)src, len);
+  return 0;
+}
 extern "C" int stub_func_0x01871e10(...) { return 0; }
-extern "C" int stub_func_0x01871e84(...) { return 0; }
+extern "C" int stub_func_0x01871e84(...)
+{
+  // COW string 拷贝赋值: (dst_slot_addr, src_slot_addr).
+  va_list ap;
+  va_start(ap, 0);
+  uint32_t dstSlot = (uint32_t)va_arg(ap, int);
+  uint32_t srcSlot = (uint32_t)va_arg(ap, int);
+  va_end(ap);
+  gnustl_abi::assign_share(*(uint32_t *)(uintptr_t)dstSlot, *(uint32_t *)(uintptr_t)srcSlot);
+  return 0;
+}
 extern "C" int stub_func_0x01871f40(...) { return 0; }
-extern "C" int stub_func_0x018722e4(...) { return 0; }
+extern "C" int stub_func_0x018722e4(...)
+{
+  // COW string 构造 basic_string(char const*, allocator): (dst_slot, cstr, scratch).
+  va_list ap;
+  va_start(ap, 0);
+  uint32_t dstSlot = (uint32_t)va_arg(ap, int);
+  uint32_t src = (uint32_t)va_arg(ap, int);
+  va_end(ap);
+  gnustl_abi::construct_cstr(*(uint32_t *)(uintptr_t)dstSlot, (char const *)(uintptr_t)src);
+  return 0;
+}
 extern "C" int stub_jsonxx_Object_operator_lshift(...) { return 0; }
 extern "C" int stub_vector_downward_reallocate(...) { return 0; }
 extern "C" int v2(...) { return 0; }

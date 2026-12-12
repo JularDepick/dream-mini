@@ -21,6 +21,15 @@ inline uint32_t empty() { return (uint32_t)audio_rt::cow_empty(); }
 inline void dispose(uint32_t p) { audio_rt::cow_dispose((uintptr_t)p); }
 inline void share(uint32_t &dst, uint32_t src) { audio_rt::cow_share(dst, src); }
 
+// 释放已判定引用计数归零的 rep 块: 入参是 rep 头基址 (字符区指针 - 12).
+// 跳桩 0x01871148 的调用方已做原子递减, 这里只把块交还 operator delete.
+inline void dispose_rep(uint32_t repBase)
+{
+  if (repBase != 0) {
+    ::operator delete((void *)(uintptr_t)repBase);
+  }
+}
+
 // 新建独占 rep: 头 12 字节 + n 字节内容 + 结尾 0, 引用计数 1.
 inline uint32_t create_rep(uint32_t n)
 {
@@ -30,6 +39,21 @@ inline uint32_t create_rep(uint32_t n)
   *(int32_t *)(rep + 8) = 1;
   rep[12 + n] = 0;
   return (uint32_t)(uintptr_t)(rep + 12);
+}
+
+// 在未初始化的 string 槽上就地构造: 直接建 rep, 不读取或释放旧值.
+// 跳桩 0x018722e4 (basic_string(char const*, allocator const&)) 的目标槽构造前无有效 rep.
+inline void construct_cstr(uint32_t &dst, char const *s)
+{
+  if (s == 0) {
+    s = "";
+  }
+  uint32_t n = (uint32_t)::strlen(s);
+  uint32_t q = create_rep(n);
+  if (n) {
+    ::memcpy((void *)(uintptr_t)q, s, n);
+  }
+  dst = q;
 }
 
 inline bool is_shared(uint32_t p)

@@ -1,5 +1,8 @@
 #include "prelude.h"
 #include "mps_stubs.h"
+#include "pb/generated/game_hc_pb.h"
+#include <cstdarg>
+#include <new>
 
 extern "C" intptr_t GetScreenUIScale(...) { return 0; }
 extern "C" intptr_t MeasureDistance_ShowText(...) { return 0; }
@@ -158,14 +161,14 @@ extern "C" intptr_t stub_Ogre_SetScreenBrightness(...) { return 0; }
 extern "C" intptr_t stub_PB_AccountHorseCH_PB_AccountHorseCH(...) { return 0; }
 extern "C" intptr_t stub_PB_AccountHorseHC_PB_AccountHorseHC(...) { return 0; }
 extern "C" intptr_t stub_PB_ActionAttrStateHC_PB_ActionAttrStateHC(...) { return 0; }
-extern "C" intptr_t stub_PB_ActorAttrChangeHC_PB_ActorAttrChangeHC(...) { return 0; }
+extern "C" intptr_t stub_PB_ActorAttrChangeHC_PB_ActorAttrChangeHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_ActorAttrChangeHC(); return 0; }
 extern "C" intptr_t stub_PB_ActorInteractCH_PB_ActorInteractCH(...) { return 0; }
 extern "C" intptr_t stub_PB_ActorInteractHC_PB_ActorInteractHC(...) { return 0; }
-extern "C" intptr_t stub_PB_ActorLeaveAOIHC_PB_ActorLeaveAOIHC(...) { return 0; }
-extern "C" intptr_t stub_PB_ActorMotionHC_PB_ActorMotionHC(...) { return 0; }
+extern "C" intptr_t stub_PB_ActorLeaveAOIHC_PB_ActorLeaveAOIHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_ActorLeaveAOIHC(); return 0; }
+extern "C" intptr_t stub_PB_ActorMotionHC_PB_ActorMotionHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_ActorMotionHC(); return 0; }
 extern "C" intptr_t stub_PB_ActorMountActorHC_PB_ActorMountActorHC(...) { return 0; }
 extern "C" intptr_t stub_PB_ActorReviveCH_PB_ActorReviveCH(...) { return 0; }
-extern "C" intptr_t stub_PB_ActorReviveHC_PB_ActorReviveHC(...) { return 0; }
+extern "C" intptr_t stub_PB_ActorReviveHC_PB_ActorReviveHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_ActorReviveHC(); return 0; }
 extern "C" intptr_t stub_PB_AnswerTaskCH_PB_AnswerTaskCH(...) { return 0; }
 extern "C" intptr_t stub_PB_AttractAttribChangeHC_PB_AttractAttribChangeHC(...) { return 0; }
 extern "C" intptr_t stub_PB_BackPackEquipWeaponHC_PB_BackPackEquipWeaponHC(...) { return 0; }
@@ -186,7 +189,7 @@ extern "C" intptr_t stub_PB_CSAuthorityHC_PB_CSAuthorityHC(...) { return 0; }
 extern "C" intptr_t stub_PB_CSChangePlayerTeamCH_PB_CSChangePlayerTeamCH(...) { return 0; }
 extern "C" intptr_t stub_PB_CSPlayerPermitCH_PB_CSPlayerPermitCH(...) { return 0; }
 extern "C" intptr_t stub_PB_CSPlayerPermitHC_PB_CSPlayerPermitHC(...) { return 0; }
-extern "C" intptr_t stub_PB_ChatHC_PB_ChatHC(...) { return 0; }
+extern "C" intptr_t stub_PB_ChatHC_PB_ChatHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_ChatHC(); return 0; }
 extern "C" intptr_t stub_PB_CloseContainerHC_PB_CloseContainerHC(...) { return 0; }
 extern "C" intptr_t stub_PB_CloseDialogueHC_PB_CloseDialogueHC(...) { return 0; }
 extern "C" intptr_t stub_PB_CloudRoomOwnerStartGameCH_PB_CloudRoomOwnerStartGameCH(...) { return 0; }
@@ -227,7 +230,7 @@ extern "C" intptr_t stub_PB_LightningHC_PB_LightningHC(...) { return 0; }
 extern "C" intptr_t stub_PB_MakeCustomModelCH_PB_MakeCustomModelCH(...) { return 0; }
 extern "C" intptr_t stub_PB_MapEditRevokeCH_PB_MapEditRevokeCH(...) { return 0; }
 extern "C" intptr_t stub_PB_MeasureDistanceHC_PB_MeasureDistanceHC(...) { return 0; }
-extern "C" intptr_t stub_PB_MechaMotionHC_PB_MechaMotionHC(...) { return 0; }
+extern "C" intptr_t stub_PB_MechaMotionHC_PB_MechaMotionHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_MechaMotionHC(); return 0; }
 extern "C" intptr_t stub_PB_MobBodyChangeHC_PB_MobBodyChangeHC(...) { return 0; }
 extern "C" intptr_t stub_PB_MobDisplayData_PB_MobDisplayData(...) { return 0; }
 extern "C" intptr_t stub_PB_MoveMobBackpackItemCH_PB_MoveMobBackpackItemCH(...) { return 0; }
@@ -242,7 +245,7 @@ extern "C" intptr_t stub_PB_OpenEditActorModelHC_PB_OpenEditActorModelHC(...) { 
 extern "C" intptr_t stub_PB_OpenUIHC_PB_OpenUIHC(...) { return 0; }
 extern "C" intptr_t stub_PB_OpenWindowHC_PB_OpenWindowHC(...) { return 0; }
 extern "C" intptr_t stub_PB_Open_HomeCloset_HC_PB_Open_HomeCloset_HC(...) { return 0; }
-extern "C" intptr_t stub_PB_PlayerAttrChangeHC_PB_PlayerAttrChangeHC(...) { return 0; }
+extern "C" intptr_t stub_PB_PlayerAttrChangeHC_PB_PlayerAttrChangeHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_PlayerAttrChangeHC(); return 0; }
 extern "C" intptr_t stub_PB_PlayerAvartarColorHC_PB_PlayerAvartarColorHC(...) { return 0; }
 extern "C" intptr_t stub_PB_PlayerBodyColorHC_PB_PlayerBodyColorHC(...) { return 0; }
 extern "C" intptr_t stub_PB_PlayerCameraRotateHC_PB_PlayerCameraRotateHC(...) { return 0; }
@@ -289,12 +292,12 @@ extern "C" intptr_t stub_PB_SetSpectatorPlayerCH_PB_SetSpectatorPlayerCH(...) { 
 extern "C" intptr_t stub_PB_SetSpectatorPlayerHC_PB_SetSpectatorPlayerHC(...) { return 0; }
 extern "C" intptr_t stub_PB_SetSpectatorTypeHC_PB_SetSpectatorTypeHC(...) { return 0; }
 extern "C" intptr_t stub_PB_ShapeAdditionAnimHC_PB_ShapeAdditionAnimHC(...) { return 0; }
-extern "C" intptr_t stub_PB_SkillCDHC_PB_SkillCDHC(...) { return 0; }
+extern "C" intptr_t stub_PB_SkillCDHC_PB_SkillCDHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_SkillCDHC(); return 0; }
 extern "C" intptr_t stub_PB_SpecialItemUseCH_PB_SpecialItemUseCH(...) { return 0; }
 extern "C" intptr_t stub_PB_SyncTaskEnterWorldHC_PB_SyncTaskEnterWorldHC(...) { return 0; }
 extern "C" intptr_t stub_PB_SyncTriggerBlock_PB_SyncTriggerBlock(...) { return 0; }
 extern "C" intptr_t stub_PB_TRIGGERPLAYERATTRICH_PB_TRIGGERPLAYERATTRICH(...) { return 0; }
-extern "C" intptr_t stub_PB_TrainMoveHC_PB_TrainMoveHC(...) { return 0; }
+extern "C" intptr_t stub_PB_TrainMoveHC_PB_TrainMoveHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_TrainMoveHC(); return 0; }
 extern "C" intptr_t stub_PB_TransferAddDelHC_PB_TransferAddDelHC(...) { return 0; }
 extern "C" intptr_t stub_PB_TransferDataHC_PB_TransferDataHC(...) { return 0; }
 extern "C" intptr_t stub_PB_TransferNameTipHC_PB_TransferNameTipHC(...) { return 0; }
@@ -320,7 +323,7 @@ extern "C" intptr_t stub_PB_WorldTimesHC_PB_WorldTimesHC(...) { return 0; }
 extern "C" intptr_t stub_PB_YMChangeRoleCH_PB_YMChangeRoleCH(...) { return 0; }
 extern "C" intptr_t stub_PB_YMChangeRoleHC_PB_YMChangeRoleHC(...) { return 0; }
 extern "C" intptr_t stub_PB_YMVoiceCH_PB_YMVoiceCH(...) { return 0; }
-extern "C" intptr_t stub_PB_YMVoiceHC_PB_YMVoiceHC(...) { return 0; }
+extern "C" intptr_t stub_PB_YMVoiceHC_PB_YMVoiceHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_YMVoiceHC(); return 0; }
 extern "C" intptr_t stub_PCControl_renderUI(...) { return 0; }
 extern "C" intptr_t stub_PCControl_setReversalY(...) { return 0; }
 extern "C" intptr_t stub_PCControl_setSensitivity(...) { return 0; }
