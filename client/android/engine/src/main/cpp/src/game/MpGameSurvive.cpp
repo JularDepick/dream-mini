@@ -5,6 +5,9 @@
 #include "mps_stubs.h"
 #include "mps_globals.h"
 #include "MpGameSurvive.h"
+#include "pb/generated/game_hc_pb.h"
+#include "pb/generated/game_ch_pb.h"
+#include "pb/generated/game_common_pb.h"
 
 // ---- getNumPlayers @ 00a2cb90  (_ZN13MpGameSurvive13getNumPlayersEv)
 uint32_t MpGameSurvive::getNumPlayers() {
@@ -714,7 +717,7 @@ int iVar1;
   int iStack_14;
 
   stub_PB_ActorLeaveAOIHC_PB_ActorLeaveAOIHC(auStack_28);
-  stub_MessageLite_ParseFromArray(auStack_28, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_ActorLeaveAOIHC*>(reinterpret_cast<void*>(auStack_28))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   iVar3 = fld_0x6c_i32();
   if (((iVar3 != 0) &&
@@ -759,7 +762,7 @@ int iVar1;
   int iStack_18;
 
   stub_PB_TrainMoveHC_PB_TrainMoveHC(auStack_50);
-  stub_MessageLite_ParseFromArray(auStack_50, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_TrainMoveHC*>(reinterpret_cast<void*>(auStack_50))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   iVar1 = objId2ActorOnClient(extraout_r1, uStack_40, uStack_3c);
   if ((iVar1 != 0) &&
@@ -791,7 +794,7 @@ int iVar1;
   int iStack_20;
 
   stub_PB_ActorReviveHC_PB_ActorReviveHC(auStack_48);
-  stub_MessageLite_ParseFromArray(auStack_48, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_ActorReviveHC*>(reinterpret_cast<void*>(auStack_48))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   iVar1 = fld_0x6c_i32();
   if (((iVar1 != 0) && (iStack_38 == *(int *)(iVar1 + 0xe0))) &&
@@ -848,7 +851,7 @@ int *piVar1;
   uint32_t uStack_18;
 
   stub_PB_ActorMotionHC_PB_ActorMotionHC(auStack_38);
-  stub_MessageLite_ParseFromArray(auStack_38, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_ActorMotionHC*>(reinterpret_cast<void*>(auStack_38))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   piVar1 = (int *)objId2ActorOnClient(extraout_r1, uStack_28, uStack_24);
   if (piVar1 != 0) {
@@ -877,7 +880,7 @@ int iVar1;
   uint32_t uStack_14;
 
   stub_PB_MechaMotionHC_PB_MechaMotionHC(auStack_30);
-  stub_MessageLite_ParseFromArray(auStack_30, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_MechaMotionHC*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   iVar1 = objId2ActorOnClient(extraout_r1, uStack_20, uStack_1c);
   if ((iVar1 != 0) &&
@@ -905,7 +908,7 @@ int iVar1;
   uint32_t uStack_20;
 
   stub_PB_ActorAttrChangeHC_PB_ActorAttrChangeHC(auStack_40);
-  stub_MessageLite_ParseFromArray(auStack_40, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_ActorAttrChangeHC*>(reinterpret_cast<void*>(auStack_40))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   iVar1 = objId2ActorOnClient(extraout_r1, uStack_30, uStack_2c);
   if ((iVar1 != 0) && (piVar4 = *(int **)(iVar1 + 0xb0), piVar4 != 0)) {
@@ -939,7 +942,7 @@ uint32_t uVar1;
   uint32_t uStack_14;
 
   stub_PB_PlayerAttrChangeHC_PB_PlayerAttrChangeHC(auStack_30);
-  stub_MessageLite_ParseFromArray(auStack_30, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_PlayerAttrChangeHC*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if ((fld_0x6c_i32() != 0) &&
      (piVar3 = *(int **)(fld_0x6c_i32() + 0xb0), piVar3 != 0)) {
@@ -970,7 +973,7 @@ uint8_t auStack_34 [16];
   uint32_t uStack_14;
 
   stub_PB_ChatHC_PB_ChatHC(auStack_34);
-  stub_MessageLite_ParseFromArray(auStack_34, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_ChatHC*>(reinterpret_cast<void*>(auStack_34))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   stub_GameEventQue_postChatEvent(**(uint32_t **)(iRam00a9b1b4 + 0xa9b18a), uStack_24, *puStack_1c, *puStack_18, uStack_20, uStack_14);
   stub_PB_ChatHC_PB_ChatHC(auStack_34);
@@ -990,7 +993,7 @@ int iVar1;
   uint32_t uStack_14;
 
   stub_PB_YMVoiceHC_PB_YMVoiceHC(auStack_34);
-  stub_MessageLite_ParseFromArray(auStack_34, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_YMVoiceHC*>(reinterpret_cast<void*>(auStack_34))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   iVar1 = this->findPlayerInfoByUin(uStack_24);
   if (iVar1 == 0) {
@@ -1014,7 +1017,7 @@ uint8_t auStack_28 [16];
   uint32_t uStack_14;
 
   stub_PB_SkillCDHC_PB_SkillCDHC(auStack_28);
-  stub_MessageLite_ParseFromArray(auStack_28, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_SkillCDHC*>(reinterpret_cast<void*>(auStack_28))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   stub_ClientPlayer_setSkillCD(fld_0x6c_u32(), uStack_18, uStack_14);
   stub_PB_SkillCDHC_PB_SkillCDHC(auStack_28);
@@ -1042,7 +1045,7 @@ int iVar1;
   uint32_t uStack_14;
 
   stub_PB_CGameStageHC_PB_CGameStageHC(auStack_28);
-  stub_MessageLite_ParseFromArray(auStack_28, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_CGameStageHC*>(reinterpret_cast<void*>(auStack_28))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if (((1 < iStack_18 - 6U) && (fld_0x68_i32() != 0)) &&
      (iVar1 = *(int *)(fld_0x68_i32() + 0x18), iVar1 != 0)) {
@@ -1066,7 +1069,7 @@ uint8_t auStack_30 [16];
   uint32_t uStack_14;
 
   stub_PB_GameTipsHC_PB_GameTipsHC(auStack_30);
-  stub_MessageLite_ParseFromArray(auStack_30, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_GameTipsHC*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if (fld_0x6c_i32() != 0) {
     stub_ClientPlayer_notifyGameInfo2Self(fld_0x6c_i32(), uStack_20, uStack_1c, uStack_14, *puStack_18);
@@ -1084,7 +1087,7 @@ uint8_t auStack_2c [16];
   uint32_t uStack_14;
 
   stub_PB_AccountHorseHC_PB_AccountHorseHC(auStack_2c);
-  stub_MessageLite_ParseFromArray(auStack_2c, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_AccountHorseHC*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if ((fld_0x6c_i32() != 0) && (iStack_18 == 3)) {
     stub_ClientPlayer_resetAccountHorseLiveTick(fld_0x6c_i32(), uStack_1c, uStack_14);
@@ -1191,7 +1194,7 @@ int iVar1;
   uint32_t uStack_14;
 
   stub_PB_BlockInteractHC_PB_BlockInteractHC(auStack_30);
-  stub_MessageLite_ParseFromArray(auStack_30, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_BlockInteractHC*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   iVar1 = objId2ActorOnClient(extraout_r1, uStack_20, uStack_1c);
   if ((iVar1 != 0) &&
@@ -1231,7 +1234,7 @@ int iVar1;
   uint32_t uStack_14;
 
   stub_PB_BlockPunchHC_PB_BlockPunchHC(auStack_38);
-  stub_MessageLite_ParseFromArray(auStack_38, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_BlockPunchHC*>(reinterpret_cast<void*>(auStack_38))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   iVar1 = objId2ActorOnClient(extraout_r1, uStack_28, uStack_24);
   if ((iVar1 != 0) &&
@@ -1263,7 +1266,7 @@ int iVar1;
   uint32_t uStack_14;
 
   stub_PB_SetHookHC_PB_SetHookHC(auStack_30);
-  stub_MessageLite_ParseFromArray(auStack_30, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_SetHookHC*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   iVar1 = objId2ActorOnClient(extraout_r1, uStack_20, uStack_1c);
   if ((iVar1 != 0) &&
@@ -1289,7 +1292,7 @@ int iVar1;
   int iStack_18;
 
   stub_PB_ItemUseHC_PB_ItemUseHC(auStack_38);
-  stub_MessageLite_ParseFromArray(auStack_38, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_ItemUseHC*>(reinterpret_cast<void*>(auStack_38))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   iVar1 = objId2ActorOnClient(extraout_r1, uStack_28, uStack_24);
   if ((iVar1 != 0) &&
@@ -1319,7 +1322,7 @@ int iVar1;
   uint32_t uStack_18;
 
   stub_PB_ItemSkillUseHC_PB_ItemSkillUseHC(auStack_38);
-  stub_MessageLite_ParseFromArray(auStack_38, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_ItemSkillUseHC*>(reinterpret_cast<void*>(auStack_38))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   iVar1 = objId2ActorOnClient(extraout_r1, uStack_28, uStack_24);
   if ((iVar1 != 0) &&
@@ -1365,7 +1368,7 @@ uint32_t uVar1;
   uint32_t uStack_14;
 
   stub_PB_JruisdicTionHC_PB_JruisdicTionHC(auStack_24);
-  stub_MessageLite_ParseFromArray(auStack_24, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_JruisdicTionHC*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   uVar1 = stub_ScriptVM_game();
   stub_ScriptVM_callFunction(uVar1, iRam00a9c810 + 0xa9c7f8, iRam00a9c814 + 0xa9c7fa, uStack_14);
@@ -1383,7 +1386,7 @@ int iVar1;
 
   if (fld_0x6c_i32() != 0) {
     stub_PB_GunDoReloadHC_PB_GunDoReloadHC(auStack_28);
-    stub_MessageLite_ParseFromArray(auStack_28, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4));
+    reinterpret_cast<game::hc::PB_GunDoReloadHC*>(reinterpret_cast<void*>(auStack_28))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4));
     if ((fld_0x6c_i32() != 0) && (iVar1 = stub_ClientPlayer_getGunLogical(), iVar1 != 0)) {
       iVar2 = stub_GunLogical_getMagazine();
       stub_GunLogical_doReload(iVar1, iVar2 + iStack_14);
@@ -1409,7 +1412,7 @@ int iVar1;
   int iStack_14;
 
   stub_PB_ActorInteractHC_PB_ActorInteractHC(auStack_38);
-  stub_MessageLite_ParseFromArray(auStack_38, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_ActorInteractHC*>(reinterpret_cast<void*>(auStack_38))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   iVar1 = objId2ActorOnClient(extraout_r1, uStack_28, uStack_24);
   if (((iVar1 != 0) &&
@@ -1437,7 +1440,7 @@ int *piVar1;
   int iStack_18;
 
   stub_PB_PlayerMountActorHC_PB_PlayerMountActorHC(auStack_38);
-  stub_MessageLite_ParseFromArray(auStack_38, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_PlayerMountActorHC*>(reinterpret_cast<void*>(auStack_38))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   piVar1 = (int *)uin2Player(uStack_28);
   if (piVar1 != 0) {
@@ -1465,7 +1468,7 @@ int *piVar1;
   int iStack_1c;
 
   stub_PB_ActorMountActorHC_PB_ActorMountActorHC(auStack_38);
-  stub_MessageLite_ParseFromArray(auStack_38, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_ActorMountActorHC*>(reinterpret_cast<void*>(auStack_38))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if ((iStack_28 != 0 || iStack_24 != 0) &&
      (piVar1 = (int *)objId2ActorOnClient((uintptr_t)this, 0, 0), piVar1 != 0)) {
@@ -1553,7 +1556,7 @@ int iVar1;
   int iStack_14;
 
   stub_PB_MobBodyChangeHC_PB_MobBodyChangeHC(auStack_30);
-  stub_MessageLite_ParseFromArray(auStack_30, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_MobBodyChangeHC*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   iVar1 = objId2ActorOnClient(extraout_r1, uStack_20, uStack_1c);
   if ((iVar1 != 0) &&
@@ -1573,7 +1576,7 @@ uint8_t auStack_24 [16];
   uint32_t uStack_14;
 
   stub_PB_OpenWindowHC_PB_OpenWindowHC(auStack_24);
-  stub_MessageLite_ParseFromArray(auStack_24, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_OpenWindowHC*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if (fld_0x6c_i32() != 0) {
     stub_ClientPlayer_notifyOpenWindow2Self(fld_0x6c_i32(), uStack_14);
@@ -1594,7 +1597,7 @@ int *piVar1;
   uint32_t uStack_14;
 
   stub_PB_BackPackEquipWeaponHC_PB_BackPackEquipWeaponHC(auStack_24);
-  stub_MessageLite_ParseFromArray(auStack_24, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_BackPackEquipWeaponHC*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   piVar1 = __ptr<int *>(fld_0x6c_u32());
   if (piVar1 != 0) {
@@ -1619,7 +1622,7 @@ int iVar1;
   uint32_t uStack_20;
 
   stub_PB_NeedContainerPasswordHC_PB_NeedContainerPasswordHC(auStack_40);
-  stub_MessageLite_ParseFromArray(auStack_40, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_NeedContainerPasswordHC*>(reinterpret_cast<void*>(auStack_40))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   uStack_38 = uStack_38 | 1;
   if (iStack_30 == 0) {
@@ -1658,7 +1661,7 @@ uint8_t auStack_28 [20];
   uint32_t uStack_14;
 
   stub_PB_HomeNpcOpenHC_PB_HomeNpcOpenHC(auStack_28);
-  stub_MessageLite_ParseFromArray(auStack_28, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_HomeNpcOpenHC*>(reinterpret_cast<void*>(auStack_28))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   stub_GameEventQue_postOpenHomeNpc(**(uint32_t **)(iRam00a9cfd0 + 0xa9cfb6), uStack_14);
   stub_PB_HomeNpcOpenHC_PB_HomeNpcOpenHC(auStack_28);
@@ -1676,7 +1679,7 @@ uint8_t auStack_24 [16];
   int iStack_14;
 
   stub_PB_CloseContainerHC_PB_CloseContainerHC(auStack_24);
-  stub_MessageLite_ParseFromArray(auStack_24, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_CloseContainerHC*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if (iStack_14 == -1) {
     stub_GameEventQue_postCloseEditActorModel(**(uint32_t **)(iRam00a9d2c8 + 0xa9d2b2));
@@ -1704,7 +1707,7 @@ int iVar1;
   int iStack_14;
 
   stub_PB_UpdateContainerHC_PB_UpdateContainerHC(auStack_48);
-  stub_MessageLite_ParseFromArray(auStack_48, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_UpdateContainerHC*>(reinterpret_cast<void*>(auStack_48))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   iVar1 = fld_0xa4_i32();
   if (iStack_28 == 0) {
@@ -1731,7 +1734,7 @@ uint8_t auStack_24 [16];
   uint32_t uStack_14;
 
   stub_PB_EnchantItemSuccessHC_PB_EnchantItemSuccessHC(auStack_24);
-  stub_MessageLite_ParseFromArray(auStack_24, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_EnchantItemSuccessHC*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   stub_GameEventQue_postEnchantResult(**(uint32_t **)(iRam00a9d4ec + 0xa9d4d2), uStack_14);
   stub_PB_EnchantItemSuccessHC_PB_EnchantItemSuccessHC(auStack_24);
@@ -1745,7 +1748,7 @@ uint8_t auStack_24 [16];
   uint32_t uStack_14;
 
   stub_PB_RepairItemSuccessHC_PB_RepairItemSuccessHC(auStack_24);
-  stub_MessageLite_ParseFromArray(auStack_24, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_RepairItemSuccessHC*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   stub_GameEventQue_postRepairResult(**(uint32_t **)(iRam00a9d544 + 0xa9d52a), uStack_14);
   stub_PB_RepairItemSuccessHC_PB_RepairItemSuccessHC(auStack_24);
@@ -1770,7 +1773,7 @@ int *piVar1;
   uint32_t uStack_20;
 
   stub_PB_ItemGridUserData_PB_ItemGridUserData(auStack_38);
-  stub_MessageLite_ParseFromArray(auStack_38, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::ch::PB_ItemGridUserData*>(reinterpret_cast<void*>(auStack_38))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   piVar1 = (int *)uin2Player(uStack_28);
   if (piVar1 != 0) {
@@ -1794,7 +1797,7 @@ int iVar1;
   uint32_t uStack_14;
 
   stub_PB_SyncTriggerBlock_PB_SyncTriggerBlock(auStack_28);
-  stub_MessageLite_ParseFromArray(auStack_28, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_SyncTriggerBlock*>(reinterpret_cast<void*>(auStack_28))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   iVar1 = uin2Player(uStack_14);
   if (iVar1 != 0) {
@@ -1818,7 +1821,7 @@ uint32_t uVar1;
   uint32_t uStack_14;
 
   stub_PB_InviteJoinRoomHC_PB_InviteJoinRoomHC(auStack_2c);
-  stub_MessageLite_ParseFromArray(auStack_2c, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_InviteJoinRoomHC*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   uVar1 = stub_ScriptVM_game();
   stub_ScriptVM_callFunction(uVar1, iRam00a9d84c + 0xa9d82a, iRam00a9d850 + 0xa9d82c, uStack_14, *puStack_1c, *puStack_18);
@@ -1837,7 +1840,7 @@ int iVar1;
   piVar2 = *(int **)(iRam00a9d8bc + 0xa9d872);
   if (*piVar2 != 0) {
     stub_PB_YMChangeRoleHC_PB_YMChangeRoleHC(auStack_24);
-    stub_MessageLite_ParseFromArray(auStack_24, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4));
+    reinterpret_cast<game::hc::PB_YMChangeRoleHC*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4));
     iVar1 = stub_YouMeVoiceEngineImp_changeNationalRole(*piVar2, uStack_14);
     if (iVar1 != 0) {
       stub_YouMeVoiceEngineImp_sendToHostChangeRoleResult(*piVar2);
@@ -1860,7 +1863,7 @@ int iVar1;
   uint32_t uStack_14;
 
   stub_PB_SetSpectatorTypeHC_PB_SetSpectatorTypeHC(auStack_28);
-  stub_MessageLite_ParseFromArray(auStack_28, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_SetSpectatorTypeHC*>(reinterpret_cast<void*>(auStack_28))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   iVar1 = uin2Player(uStack_18);
   if (iVar1 != 0) {
@@ -1884,7 +1887,7 @@ int iVar1;
   uint32_t uStack_14;
 
   stub_PB_SetSpectatorPlayerHC_PB_SetSpectatorPlayerHC(auStack_28);
-  stub_MessageLite_ParseFromArray(auStack_28, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_SetSpectatorPlayerHC*>(reinterpret_cast<void*>(auStack_28))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   piVar2 = *(int **)(iRam00a9db3c + 0xa9db06);
   if (((*piVar2 != 0) && (iVar1 = uin2Player(uStack_14), iVar1 != 0)) && (iVar1 == *piVar2))
@@ -1910,7 +1913,7 @@ int extraout_r2;
   uint32_t uStack_14;
 
   stub_PB_SetPlayerModelAniHC_PB_SetPlayerModelAniHC(auStack_30);
-  stub_MessageLite_ParseFromArray(auStack_30, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_SetPlayerModelAniHC*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   piVar2 = *(int **)(iRam00a9dc44 + 0xa9db78);
   puVar3 = auStack_30;
@@ -1937,7 +1940,7 @@ int iVar1;
   uint32_t uStack_14;
 
   stub_PB_SendMyViewmodeToSpectatorHC_PB_SendMyViewmodeToSpectatorHC(auStack_2c);
-  stub_MessageLite_ParseFromArray(auStack_2c, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_SendMyViewmodeToSpectatorHC*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   piVar2 = *(int **)(iRam00a9dcd0 + 0xa9dc84);
   if ((((*piVar2 != 0) && (iVar1 = stub_ClientPlayer_getUin(), iVar1 == iStack_1c)) &&
@@ -1959,7 +1962,7 @@ int iVar1;
   int iStack_14;
 
   stub_PB_SetBobbingToSpectatorHC_PB_SetBobbingToSpectatorHC(auStack_2c);
-  stub_MessageLite_ParseFromArray(auStack_2c, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_SetBobbingToSpectatorHC*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   piVar2 = *(int **)(iRam00a9dd5c + 0xa9dd14);
   if ((((*piVar2 != 0) && (iVar1 = stub_ClientPlayer_getUin(), iVar1 == iStack_1c)) &&
@@ -1985,7 +1988,7 @@ int *piVar1;
   uint32_t uStack_20;
 
   stub_PB_BallOperateHC_PB_BallOperateHC(auStack_40);
-  stub_MessageLite_ParseFromArray(auStack_40, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_BallOperateHC*>(reinterpret_cast<void*>(auStack_40))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   piVar1 = (int *)uin2Player(uStack_20);
   if (piVar1 != 0) {
@@ -2050,7 +2053,7 @@ uint32_t uVar1;
   uint32_t uStack_28;
 
   stub_PB_BasketBallOperate_PB_BasketBallOperate(auStack_60);
-  stub_MessageLite_ParseFromArray(auStack_60, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::common::PB_BasketBallOperate*>(reinterpret_cast<void*>(auStack_60))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   piVar2 = (int *)uin2Player(uStack_34);
   if (piVar2 != 0) {
@@ -2136,7 +2139,7 @@ int *piVar1;
   uint32_t uStack_20;
 
   stub_PB_GravityOperateHC_PB_GravityOperateHC(auStack_40);
-  stub_MessageLite_ParseFromArray(auStack_40, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_GravityOperateHC*>(reinterpret_cast<void*>(auStack_40))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   piVar1 = (int *)uin2Player(uStack_20);
   if (piVar1 != 0) {
@@ -2179,7 +2182,7 @@ int iVar1;
   int iStack_14;
 
   stub_PB_RocketAttribChangeHC_PB_RocketAttribChangeHC(auStack_30);
-  stub_MessageLite_ParseFromArray(auStack_30, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_RocketAttribChangeHC*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   iVar1 = objId2ActorOnClient(extraout_r1, uStack_20, uStack_1c);
   if ((iVar1 != 0) &&
@@ -2208,7 +2211,7 @@ int iVar1;
   int iStack_14;
 
   stub_PB_AttractAttribChangeHC_PB_AttractAttribChangeHC(auStack_30);
-  stub_MessageLite_ParseFromArray(auStack_30, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_AttractAttribChangeHC*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   iVar1 = objId2ActorOnClient(extraout_r1, uStack_20, uStack_1c);
   if ((iVar1 != 0) &&
@@ -2233,7 +2236,7 @@ int iVar1;
   uint32_t *puStack_1c;
 
   stub_PB_WorldTimesHC_PB_WorldTimesHC(auStack_2c);
-  stub_MessageLite_ParseFromArray(auStack_2c, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_WorldTimesHC*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if (fld_0x6c_i32() != 0) {
     stub_ClientPlayer_setWorldTime(fld_0x6c_i32(), 0, *puStack_1c);
@@ -2262,7 +2265,7 @@ int iVar1;
   if ((fld_0x6c_i32() != 0) &&
      (iVar1 = stub_ClientActor_getRidingActor(fld_0x6c_i32()), iVar1 != 0)) {
     stub_PB_HorseFlyStateHC_PB_HorseFlyStateHC(auStack_28);
-    stub_MessageLite_ParseFromArray(auStack_28, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4));
+    reinterpret_cast<game::hc::PB_HorseFlyStateHC*>(reinterpret_cast<void*>(auStack_28))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4));
     iVar1 = stub_ClientActor_getRidingActor(fld_0x6c_u32());
     if ((iVar1 != 0) &&
        (iVar1 = __dynamic_cast(iVar1,*(uint32_t *)(iRam00a9e528 + 0xa9e4f4),
@@ -2288,7 +2291,7 @@ int iVar1;
   int iStack_18;
 
   stub_PB_OpenDialogueHC_PB_OpenDialogueHC(auStack_40);
-  stub_MessageLite_ParseFromArray(auStack_40, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_OpenDialogueHC*>(reinterpret_cast<void*>(auStack_40))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   iVar1 = objId2ActorOnClient(extraout_r1, uStack_30, uStack_2c);
   if ((iVar1 == 0) ||
@@ -2316,7 +2319,7 @@ void MpGameSurvive::handleCloseDialogue2Client(uintptr_t p1) {
 uint8_t auStack_20 [16];
 
   stub_PB_CloseDialogueHC_PB_CloseDialogueHC(auStack_20);
-  stub_MessageLite_ParseFromArray(auStack_20, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_CloseDialogueHC*>(reinterpret_cast<void*>(auStack_20))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if (fld_0x6c_i32() != 0) {
     stub_MpPlayerControl_onCloseDialogue();
@@ -2335,7 +2338,7 @@ uint8_t auStack_2c [16];
   uint32_t uStack_14;
 
   stub_PB_UpdateTaskHC_PB_UpdateTaskHC(auStack_2c);
-  stub_MessageLite_ParseFromArray(auStack_2c, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_UpdateTaskHC*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if (fld_0x6c_i32() != 0) {
     stub_ClientPlayer_updateTask(fld_0x6c_i32(), uStack_1c, uStack_18, uStack_14);
@@ -2351,7 +2354,7 @@ uint8_t auStack_30 [16];
   uint8_t auStack_20 [16];
 
   stub_PB_SyncTaskEnterWorldHC_PB_SyncTaskEnterWorldHC(auStack_30);
-  stub_MessageLite_ParseFromArray(auStack_30, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_SyncTaskEnterWorldHC*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if (fld_0x6c_i32() != 0) {
     stub_ClientPlayer_syncTaskByEnterWorld(fld_0x6c_i32(), auStack_20);
@@ -2368,7 +2371,7 @@ int iVar1;
   uint32_t uStack_14;
 
   stub_PB_CompleteTaskHC_PB_CompleteTaskHC(auStack_24);
-  stub_MessageLite_ParseFromArray(auStack_24, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_CompleteTaskHC*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if ((**(int **)(iRam00a9e748 + 0xa9e71c) != 0) &&
      (iVar1 = *(int *)(**(int **)(iRam00a9e748 + 0xa9e71c) + 0x2ec), iVar1 != 0)) {
@@ -2400,7 +2403,7 @@ int iVar1;
   iVar1 = stub_RecordPkgManager_isRecordPlaying();
   if (iVar1 != 0) {
     stub_PB_PlayerChangeModelHC_PB_PlayerChangeModelHC(auStack_30);
-    stub_MessageLite_ParseFromArray(auStack_30, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4));
+    reinterpret_cast<game::hc::PB_PlayerChangeModelHC*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4));
     piVar2 = (int *)uin2Player(uStack_20);
     if (piVar2 != 0) {
       ((FnPtr_t)(*(void **)(*piVar2 + 0x420)))(piVar2,uStack_1c,0,*puStack_18,0,0);
@@ -2434,7 +2437,7 @@ int iVar1;
   iVar1 = stub_RecordPkgManager_isRecordPlaying();
   if (iVar1 != 0) {
     stub_PB_PlayerAvartarColorHC_PB_PlayerAvartarColorHC(auStack_44);
-    stub_MessageLite_ParseFromArray(auStack_44, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4));
+    reinterpret_cast<game::hc::PB_PlayerAvartarColorHC*>(reinterpret_cast<void*>(auStack_44))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4));
     iVar1 = uin2Player(uStack_34);
     if ((iVar1 != 0) && (iVar1 = *(int *)(iVar1 + 0x70), iVar1 != 0)) {
       uVar2 = ((int32_t)__asf(uStack_24));
@@ -2474,7 +2477,7 @@ uint32_t uVar1;
   int iStack_24;
 
   stub_PB_MeasureDistanceHC_PB_MeasureDistanceHC(auStack_44);
-  stub_MessageLite_ParseFromArray(auStack_44, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_MeasureDistanceHC*>(reinterpret_cast<void*>(auStack_44))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   uVar1 = stub_WorldManager_getWorld(fld_0x68_u32(), uStack_30);
   if (iStack_2c == 0) {
@@ -2512,7 +2515,7 @@ int iVar1;
   uint32_t uStack_14;
 
   stub_PB_PlayerBodyColorHC_PB_PlayerBodyColorHC(auStack_2c);
-  stub_MessageLite_ParseFromArray(auStack_2c, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_PlayerBodyColorHC*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   iVar1 = uin2Player(uStack_14);
   if ((iVar1 != 0) && (*(int *)(iVar1 + 0x70) != 0)) {
@@ -2548,7 +2551,7 @@ uint32_t *puVar1;
   uint32_t uStack_24;
 
   stub_PB_PlayerSpawnPointHC_PB_PlayerSpawnPointHC(auStack_40);
-  stub_MessageLite_ParseFromArray(auStack_40, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_PlayerSpawnPointHC*>(reinterpret_cast<void*>(auStack_40))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   puVar1 = (uint32_t *)(uintptr_t)::operator new(0xc);
   *puVar1 = uStack_30;
@@ -2570,7 +2573,7 @@ void MpGameSurvive::handleCustomModelClass2Client(uintptr_t p1) {
 uint8_t auStack_30 [36];
 
   stub_PB_CustomModelClassHC_PB_CustomModelClassHC(auStack_30);
-  stub_MessageLite_ParseFromArray(auStack_30, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_CustomModelClassHC*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if (**(int **)(iRam00aa02e4 + 0xaa02c0) != 0) {
     stub_ResourceCenter_setClassInfoByHost(**(int **)(iRam00aa02e4 + 0xaa02c0), auStack_30, 0);
@@ -2586,7 +2589,7 @@ uint8_t auStack_2c [20];
   char cStack_18;
 
   stub_PB_TransferRecordHC_PB_TransferRecordHC(auStack_2c);
-  stub_MessageLite_ParseFromArray(auStack_2c, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_TransferRecordHC*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if (**(int **)(iRam00aa0350 + 0xaa0320) != 0) {
     if (cStack_18 == '\0') {
@@ -2606,7 +2609,7 @@ void MpGameSurvive::handleTransferAddDel2Client(uintptr_t p1) {
 uint8_t auStack_48 [60];
 
   stub_PB_TransferAddDelHC_PB_TransferAddDelHC(auStack_48);
-  stub_MessageLite_ParseFromArray(auStack_48, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_TransferAddDelHC*>(reinterpret_cast<void*>(auStack_48))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if (**(int **)(iRam00aa03ac + 0xaa038c) != 0) {
     stub_TransferMgr_addOrDelTransferDefByHost(**(int **)(iRam00aa03ac + 0xaa038c), auStack_48);
@@ -2621,7 +2624,7 @@ void MpGameSurvive::handleTransferStatus2Client(uintptr_t p1) {
 uint8_t auStack_34 [40];
 
   stub_PB_TransferNameTipHC_PB_TransferNameTipHC(auStack_34);
-  stub_MessageLite_ParseFromArray(auStack_34, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_TransferNameTipHC*>(reinterpret_cast<void*>(auStack_34))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if (**(int **)(iRam00aa0408 + 0xaa03e8) != 0) {
     stub_TransferMgr_updateTransferStatusByHost(**(int **)(iRam00aa0408 + 0xaa03e8), auStack_34);
@@ -2636,7 +2639,7 @@ void MpGameSurvive::handleTransferData2Client(uintptr_t p1) {
 uint8_t auStack_60 [84];
 
   stub_PB_TransferDataHC_PB_TransferDataHC(auStack_60);
-  stub_MessageLite_ParseFromArray(auStack_60, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_TransferDataHC*>(reinterpret_cast<void*>(auStack_60))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if (**(int **)(iRam00aa0464 + 0xaa0444) != 0) {
     stub_TransferMgr_loadTransferDataByHost(**(int **)(iRam00aa0464 + 0xaa0444), auStack_60);
@@ -2651,7 +2654,7 @@ void MpGameSurvive::handleTransferUI2Client(uintptr_t p1) {
 uint8_t auStack_2c [32];
 
   stub_PB_OpenUIHC_PB_OpenUIHC(auStack_2c);
-  stub_MessageLite_ParseFromArray(auStack_2c, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_OpenUIHC*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if (**(int **)(iRam00aa04c0 + 0xaa04a0) != 0) {
     stub_TransferMgr_notifyTransferUIByHost(**(int **)(iRam00aa04c0 + 0xaa04a0), auStack_2c);
@@ -2674,7 +2677,7 @@ int *piVar1;
   piVar1 = *(int **)(iRam00aa062c + 0xaa05de);
   if (*piVar1 != 0) {
     stub_PB_RespNpcShopInfoHC_PB_RespNpcShopInfoHC(auStack_24);
-    stub_MessageLite_ParseFromArray(auStack_24, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4));
+    reinterpret_cast<game::hc::PB_RespNpcShopInfoHC*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4));
     if (iStack_14 == 0) {
       iStack_14 = *(int *)(**(int **)(iRam00aa0630 + 0xaa061a) + 0x10);
     }
@@ -2702,7 +2705,7 @@ int iVar1;
   piVar2 = *(int **)(iRam00aa06bc + 0xaa0652);
   if (*piVar2 != 0) {
     stub_PB_NotifyNpcShopBuySkuHC_PB_NotifyNpcShopBuySkuHC(auStack_3c);
-    stub_MessageLite_ParseFromArray(auStack_3c, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4));
+    reinterpret_cast<game::hc::PB_NotifyNpcShopBuySkuHC*>(reinterpret_cast<void*>(auStack_3c))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4));
     if (iStack_2c == 0) {
       iVar1 = stub_ClientAccountMgr_getUin(**(uint32_t **)(iRam00aa06c0 + 0xaa06a2));
       bVar3 = iStack_18 == iVar1;
@@ -2724,7 +2727,7 @@ int *piVar1;
   uint32_t uStack_14;
 
   stub_PB_OpenEditActorModelHC_PB_OpenEditActorModelHC(auStack_28);
-  stub_MessageLite_ParseFromArray(auStack_28, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_OpenEditActorModelHC*>(reinterpret_cast<void*>(auStack_28))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if (((fld_0x68_i32() != 0) &&
       (piVar1 = (int *)stub_WorldManager_getWorld(fld_0x68_i32(), uStack_14),
@@ -2764,7 +2767,7 @@ uint8_t auStack_2c [16];
   uint32_t *puStack_1c;
 
   stub_PB_VehicleItemIdHC_PB_VehicleItemIdHC(auStack_2c);
-  stub_MessageLite_ParseFromArray(auStack_2c, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_VehicleItemIdHC*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if ((fld_0x68_i32() != 0) && (**(int **)(iRam00aa1508 + 0xaa14e4) != 0)) {
     stub_VehicleMgr_syncPlayerOneVehicleItemidByHost(**(int **)(iRam00aa1508 + 0xaa14e4), *puStack_1c);
@@ -2783,7 +2786,7 @@ void MpGameSurvive::handleWorkshopItemInfo2Client(uintptr_t p1) {
 uint8_t auStack_30 [32];
 
   stub_PB_WorkshopItemInfoHC_PB_WorkshopItemInfoHC(auStack_30);
-  stub_MessageLite_ParseFromArray(auStack_30, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_WorkshopItemInfoHC*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if (fld_0x68_i32() != 0) {
     if (**(int **)(iRam00aa16c0 + 0xaa16a0) != 0) {
@@ -2817,7 +2820,7 @@ int iVar1;
   uint32_t uStack_14;
 
   stub_PB_GameRuleHC_PB_GameRuleHC(auStack_2c);
-  stub_MessageLite_ParseFromArray(auStack_2c, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_GameRuleHC*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if (((((uStack_24 & 3) == 3) && ((int)(uStack_24 << 0x1d) < 0)) &&
       (**(int **)(iRam00aa1ac0 + 0xaa1a96) != 0)) &&
@@ -2836,7 +2839,7 @@ uint8_t auStack_28 [16];
   uint32_t uStack_14;
 
   stub_PB_PlayerCameraRotateHC_PB_PlayerCameraRotateHC(auStack_28);
-  stub_MessageLite_ParseFromArray(auStack_28, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_PlayerCameraRotateHC*>(reinterpret_cast<void*>(auStack_28))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if (**(int **)(iRam00aa1b20 + 0xaa1afc) != 0) {
     stub_ClientPlayer_rotateCamera(**(int **)(iRam00aa1b20 + 0xaa1afc), uStack_14, uStack_18);
@@ -2856,7 +2859,7 @@ int iVar1;
   char cStack_13;
 
   stub_PB_PlayerChangeViewModeHC_PB_PlayerChangeViewModeHC(auStack_28);
-  stub_MessageLite_ParseFromArray(auStack_28, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_PlayerChangeViewModeHC*>(reinterpret_cast<void*>(auStack_28))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   iVar2 = **(int **)(iRam00aa1ba8 + 0xaa1b5c);
   if (iVar2 != 0) {
@@ -2880,7 +2883,7 @@ int *piVar1;
   uint8_t uStack_14;
 
   stub_PB_PlayerCanMoveHC_PB_PlayerCanMoveHC(auStack_24);
-  stub_MessageLite_ParseFromArray(auStack_24, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_PlayerCanMoveHC*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   piVar1 = (int *)**(int **)(iRam00aa1c14 + 0xaa1bec);
   if (piVar1 != 0) {
@@ -2898,7 +2901,7 @@ int *piVar1;
   uint8_t uStack_14;
 
   stub_PB_PlayerCanControlHC_PB_PlayerCanControlHC(auStack_24);
-  stub_MessageLite_ParseFromArray(auStack_24, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_PlayerCanControlHC*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   piVar1 = (int *)**(int **)(iRam00aa1c78 + 0xaa1c50);
   if (piVar1 != 0) {
@@ -2925,7 +2928,7 @@ int iVar1;
   uint32_t uStack_14;
 
   stub_PB_PlayerLevelModeHC_PB_PlayerLevelModeHC(auStack_2c);
-  stub_MessageLite_ParseFromArray(auStack_2c, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_PlayerLevelModeHC*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   piVar3 = *(int **)(iRam00aa1ddc + 0xaa1d98);
   iVar1 = *piVar3;
@@ -2946,7 +2949,7 @@ uint8_t auStack_24 [16];
   uint32_t uStack_14;
 
   stub_PB_ActionAttrStateHC_PB_ActionAttrStateHC(auStack_24);
-  stub_MessageLite_ParseFromArray(auStack_24, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_ActionAttrStateHC*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if (**(int **)(iRam00aa1e3c + 0xaa1e1c) != 0) {
     stub_ClientActor_setAllActionAttrState(**(int **)(iRam00aa1e3c + 0xaa1e1c), uStack_14);
@@ -2962,7 +2965,7 @@ uint8_t auStack_24 [16];
   uint32_t uStack_14;
 
   stub_PB_PlayerFreezingHC_PB_PlayerFreezingHC(auStack_24);
-  stub_MessageLite_ParseFromArray(auStack_24, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_PlayerFreezingHC*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if (**(int **)(iRam00aa1e98 + 0xaa1e78) != 0) {
     stub_ClientPlayer_setFreezing(**(int **)(iRam00aa1e98 + 0xaa1e78), uStack_14);
@@ -2987,7 +2990,7 @@ int iVar1;
   uint32_t uStack_18;
 
   stub_PB_TriggerOpenStoreHC_PB_TriggerOpenStoreHC(auStack_28);
-  stub_MessageLite_ParseFromArray(auStack_28, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_TriggerOpenStoreHC*>(reinterpret_cast<void*>(auStack_28))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   iVar1 = uin2Player(uStack_18);
   if (iVar1 != 0) {
@@ -3077,7 +3080,7 @@ uint8_t auStack_24 [16];
   uint32_t uStack_14;
 
   stub_PB_PreOpenEditFCMUIHC_PB_PreOpenEditFCMUIHC(auStack_24);
-  stub_MessageLite_ParseFromArray(auStack_24, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_PreOpenEditFCMUIHC*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if (**(int **)(iRam00aa25d8 + 0xaa25b0) != 0) {
     stub_GameEventQue_postPreOpenEditFCMUI(**(uint32_t **)(iRam00aa25dc + 0xaa25be), uStack_14);
@@ -3092,7 +3095,7 @@ void MpGameSurvive::handleCloudServerPlayerPermit2Client(uintptr_t p1) {
 uint8_t auStack_48 [60];
 
   stub_PB_CSPlayerPermitHC_PB_CSPlayerPermitHC(auStack_48);
-  stub_MessageLite_ParseFromArray(auStack_48, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_CSPlayerPermitHC*>(reinterpret_cast<void*>(auStack_48))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   stub_PermitsManager_onCSReset_2(**(uint32_t **)(iRam00aa2634 + 0xaa261a), auStack_48);
   stub_PB_CSPlayerPermitHC_PB_CSPlayerPermitHC(auStack_48);
@@ -3105,7 +3108,7 @@ void MpGameSurvive::handleCloudServerAuthority2Client(uintptr_t p1) {
 uint8_t auStack_34 [40];
 
   stub_PB_CSAuthorityHC_PB_CSAuthorityHC(auStack_34);
-  stub_MessageLite_ParseFromArray(auStack_34, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_CSAuthorityHC*>(reinterpret_cast<void*>(auStack_34))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   stub_PermitsManager_onCSAuthorityReset_3(**(uint32_t **)(iRam00aa268c + 0xaa2672), auStack_34);
   stub_PB_CSAuthorityHC_PB_CSAuthorityHC(auStack_34);
@@ -3142,7 +3145,7 @@ int *piVar1;
   uint uStack_1c;
 
   stub_PB_VehicleAssembleLineHC_PB_VehicleAssembleLineHC(auStack_38);
-  stub_MessageLite_ParseFromArray(auStack_38, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_VehicleAssembleLineHC*>(reinterpret_cast<void*>(auStack_38))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if (((fld_0x6c_i32() == 0) ||
       (piVar1 = *(int **)(fld_0x6c_i32() + 0x90), piVar1 == 0)) ||
@@ -3185,7 +3188,7 @@ uint32_t uVar1;
   int iStack_28;
 
   stub_PB_VehicleBindActorHC_PB_VehicleBindActorHC(auStack_48);
-  stub_MessageLite_ParseFromArray(auStack_48, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_VehicleBindActorHC*>(reinterpret_cast<void*>(auStack_48))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if (iStack_28 == 0) {
     iStack_28 = *(int *)(**(int **)(iRam00aa2968 + 0xaa2956) + 0x20);
@@ -3228,7 +3231,7 @@ uint8_t auStack_24 [16];
   uint32_t uStack_14;
 
   stub_PB_UsePackingFcmItemHC_PB_UsePackingFcmItemHC(auStack_24);
-  stub_MessageLite_ParseFromArray(auStack_24, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_UsePackingFcmItemHC*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if (**(int **)(iRam00aa2a24 + 0xaa2a04) != 0) {
     stub_PackingFullyCustomModelMgr_handlePackingFcmItemUseResult(**(int **)(iRam00aa2a24 + 0xaa2a04), uStack_14);
@@ -3246,7 +3249,7 @@ int iVar1;
   uint32_t uStack_14;
 
   stub_PB_CreatePackingCMHC_PB_CreatePackingCMHC(auStack_24);
-  stub_MessageLite_ParseFromArray(auStack_24, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_CreatePackingCMHC*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   iVar1 = stub_ScriptVM_game();
   if (iVar1 != 0) {
@@ -3281,7 +3284,7 @@ int iVar1;
       (iVar1 = ((FnPtr_t)(*(void **)(*piVar2 + 0xa8)))(piVar2), iVar1 != 0)) &&
      (iVar1 = ((FnPtr_t)(*(void **)(**(int **)(fld_0x6c_i32() + 0x90) + 0xa4)))(), iVar1 != 0)) {
     stub_PB_DoorDataHC_PB_DoorDataHC(auStack_2c);
-    stub_MessageLite_ParseFromArray(auStack_2c, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4));
+    reinterpret_cast<game::hc::PB_DoorDataHC*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4));
     stub_World_markBlockForPhyUpdate(*(uint32_t *)(fld_0x6c_i32() + 0x90));
     stub_PB_DoorDataHC_PB_DoorDataHC(auStack_2c);
   }
@@ -3302,7 +3305,7 @@ int iVar1;
   int iStack_20;
 
   stub_PB_PlayerCarryActorHC_PB_PlayerCarryActorHC(auStack_38);
-  stub_MessageLite_ParseFromArray(auStack_38, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_PlayerCarryActorHC*>(reinterpret_cast<void*>(auStack_38))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   iVar1 = objId2ActorOnClient(extraout_r1, iStack_20, iStack_20 >> 0x1f);
   if ((iVar1 != 0) &&
@@ -3339,7 +3342,7 @@ int *piVar1;
   uint32_t uStack_20;
 
   stub_PB_PlayerTameActorHC_PB_PlayerTameActorHC(auStack_38);
-  stub_MessageLite_ParseFromArray(auStack_38, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_PlayerTameActorHC*>(reinterpret_cast<void*>(auStack_38))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if (((fld_0x6c_i32() != 0) &&
       (piVar1 = *(int **)(fld_0x6c_i32() + 0x90), piVar1 != 0)) &&
@@ -3428,7 +3431,7 @@ int *piVar1;
   uint32_t uStack_1c;
 
   stub_PB_VillageTotemActiveHC_PB_VillageTotemActiveHC(auStack_30);
-  stub_MessageLite_ParseFromArray(auStack_30, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_VillageTotemActiveHC*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   piVar1 = *(int **)(iRam00aa3784 + 0xaa372c);
   if (*piVar1 != 0) {
@@ -3461,7 +3464,7 @@ uint8_t auStack_24 [16];
   uint32_t uStack_14;
 
   stub_PB_PrayTreeStageHC_PB_PrayTreeStageHC(auStack_24);
-  stub_MessageLite_ParseFromArray(auStack_24, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_PrayTreeStageHC*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   stub_HomeLandMgr_SetPrayStage(**(uint32_t **)(iRam00aa3b6c + 0xaa3b52), uStack_14);
   stub_PB_PrayTreeStageHC_PB_PrayTreeStageHC(auStack_24);
@@ -3478,7 +3481,7 @@ int iVar1;
   uint32_t uStack_14;
 
   stub_PB_PrayTreeTimeUpdateHC_PB_PrayTreeTimeUpdateHC(auStack_28);
-  stub_MessageLite_ParseFromArray(auStack_28, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_PrayTreeTimeUpdateHC*>(reinterpret_cast<void*>(auStack_28))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   iVar1 = stub_ScriptVM_game();
   if (iVar1 != 0) {
@@ -3499,7 +3502,7 @@ int iVar1;
   uint32_t *puStack_14;
 
   stub_PB_PrayTreeReqHC_PB_PrayTreeReqHC(auStack_2c);
-  stub_MessageLite_ParseFromArray(auStack_2c, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_PrayTreeReqHC*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   iVar1 = stub_ScriptVM_game();
   if (iVar1 != 0) {
@@ -3527,7 +3530,7 @@ int iVar1;
   uint8_t uStack_1c;
 
   stub_PB_PlayerSaveArchHC_PB_PlayerSaveArchHC(auStack_38);
-  stub_MessageLite_ParseFromArray(auStack_38, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_PlayerSaveArchHC*>(reinterpret_cast<void*>(auStack_38))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   iVar1 = uin2Player(uStack_28);
   if (iVar1 != 0) {
@@ -3556,7 +3559,7 @@ uint32_t uVar1;
   uint32_t *puStack_18;
 
   stub_PB_Open_HomeCloset_HC_PB_Open_HomeCloset_HC(auStack_2c);
-  stub_MessageLite_ParseFromArray(auStack_2c, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_Open_HomeCloset_HC*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   uVar1 = stub_ScriptVM_game();
   stub_ScriptVM_callFunction(uVar1, iRam00aa3e04 + 0xaa3de8, iRam00aa3e08 + 0xaa3dee, *puStack_1c, *puStack_18);
@@ -3579,7 +3582,7 @@ int iVar1;
   int iStack_14;
 
   stub_PB_LightningHC_PB_LightningHC(auStack_24);
-  stub_MessageLite_ParseFromArray(auStack_24, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_LightningHC*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if (((**(int **)(iRam00aa3f58 + 0xaa3f0c) != 0) &&
       (iVar1 = *(int *)(**(int **)(iRam00aa3f58 + 0xaa3f0c) + 0x90), iVar1 != 0)) &&
@@ -3616,7 +3619,7 @@ int *piVar1;
   int iStack_24;
 
   stub_PB_UpdateMobBackpackHC_PB_UpdateMobBackpackHC(auStack_40);
-  stub_MessageLite_ParseFromArray(auStack_40, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_UpdateMobBackpackHC*>(reinterpret_cast<void*>(auStack_40))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if ((fld_0x6c_i32() != 0) &&
      (piVar1 = *(int **)(fld_0x6c_i32() + 0x90), piVar1 != 0)) {
@@ -3666,7 +3669,7 @@ uint8_t auStack_28 [16];
   uint32_t uStack_14;
 
   stub_PB_OpenDevGoodsBuyDialogHC_PB_OpenDevGoodsBuyDialogHC(auStack_28);
-  stub_MessageLite_ParseFromArray(auStack_28, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_OpenDevGoodsBuyDialogHC*>(reinterpret_cast<void*>(auStack_28))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if (fld_0x6c_i32() != 0) {
     stub_ClientPlayer_openDevGoodsBuyDialog(fld_0x6c_i32(), uStack_14, *puStack_18);
@@ -3688,7 +3691,7 @@ int *piVar1;
   char cStack_14;
 
   stub_PB_ShapeAdditionAnimHC_PB_ShapeAdditionAnimHC(auStack_28);
-  stub_MessageLite_ParseFromArray(auStack_28, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_ShapeAdditionAnimHC*>(reinterpret_cast<void*>(auStack_28))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   piVar1 = (int *)uin2Player(uStack_18);
   if (piVar1 != 0) {
@@ -3714,7 +3717,7 @@ int iVar1;
   uint32_t uStack_14;
 
   stub_PB_UseItemByHomelandHC_PB_UseItemByHomelandHC(auStack_28);
-  stub_MessageLite_ParseFromArray(auStack_28, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_UseItemByHomelandHC*>(reinterpret_cast<void*>(auStack_28))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   iVar1 = stub_ScriptVM_game();
   if (iVar1 != 0) {
@@ -3755,7 +3758,7 @@ int iVar1;
   uint8_t auStack_34 [36];
 
   stub_PB_HomelandRanchInfoHC_PB_HomelandRanchInfoHC(auStack_58);
-  stub_MessageLite_ParseFromArray(auStack_58, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_HomelandRanchInfoHC*>(reinterpret_cast<void*>(auStack_58))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   iVar1 = **(int **)(iRam00aa46e0 + 0xaa46a4);
   if (iVar1 != 0) {
@@ -3777,7 +3780,7 @@ int iVar1;
   uint32_t *puStack_14;
 
   stub_PB_CustomBaseModelHC_PB_CustomBaseModelHC(auStack_2c);
-  stub_MessageLite_ParseFromArray(auStack_2c, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_CustomBaseModelHC*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if ((**(int **)(iRam00aa4760 + 0xaa471e) != 0) &&
      (iVar1 = *(int *)(**(int **)(iRam00aa4760 + 0xaa471e) + 0x20), iVar1 != 0)) {
@@ -3811,7 +3814,7 @@ int iVar1;
   int iStack_30;
 
   stub_PB_NotifiyActorModelHC_PB_NotifiyActorModelHC(auStack_50);
-  stub_MessageLite_ParseFromArray(auStack_50, __b_p1 + 6, *(uint16_t *)(__b_p1 + 4))
+  reinterpret_cast<game::hc::PB_NotifiyActorModelHC*>(reinterpret_cast<void*>(auStack_50))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   iVar3 = 0;
   if (0 < iStack_3c) {
@@ -4111,7 +4114,7 @@ int *piVar1;
   uint32_t uStack_20;
 
   stub_PB_ActorReviveCH_PB_ActorReviveCH(auStack_38);
-  stub_MessageLite_ParseFromArray(auStack_38, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4))
+  reinterpret_cast<game::ch::PB_ActorReviveCH*>(reinterpret_cast<void*>(auStack_38))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4))
   ;
   if (((iStack_28 == n1) && (iStack_24 == n1 >> 0x1f)) &&
      (piVar1 = (int *)uin2Player(n1), piVar1 != 0)) {
@@ -4138,7 +4141,7 @@ int *piVar1;
   piVar1 = (int *)checkPlayerByMsg2Host(n1, 0);
   if (piVar1 != 0) {
     stub_PB_GetAccountItemsCH_PB_GetAccountItemsCH(auStack_28);
-    stub_MessageLite_ParseFromArray(auStack_28, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_GetAccountItemsCH*>(reinterpret_cast<void*>(auStack_28))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     ((FnPtr_t)(*(void **)(*piVar1 + 0x3cc)))(piVar1,uStack_18,uStack_14,1);
     stub_PB_GetAccountItemsCH_PB_GetAccountItemsCH(auStack_28);
   }
@@ -4157,7 +4160,7 @@ int *piVar1;
   piVar1 = (int *)checkPlayerByMsg2Host(n1, 0);
   if (piVar1 != 0) {
     stub_PB_GetAccountItemsCH_PB_GetAccountItemsCH(auStack_30);
-    stub_MessageLite_ParseFromArray(auStack_30, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_GetAccountItemsCH*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     if ((iStack_1c < 1) || (iStack_20 < 1)) {
       sendError2Client(n1, 0xd);
     }
@@ -4200,7 +4203,7 @@ int *piVar1;
   piVar1 = (int *)checkPlayerByMsg2Host(n1, 0);
   if (piVar1 != 0) {
     stub_PB_BlockPunchCH_PB_BlockPunchCH(auStack_30);
-    stub_MessageLite_ParseFromArray(auStack_30, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_BlockPunchCH*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     if (iStack_18 == 0) {
       iStack_18 = *(int *)(**(int **)(iRam00aa6f74 + 0xaa6f64) + 0x18);
     }
@@ -4234,7 +4237,7 @@ int *piVar1;
   piVar1 = (int *)checkPlayerByMsg2Host(n1, 0);
   if (piVar1 != 0) {
     stub_PB_ItemUseCH_PB_ItemUseCH(auStack_54);
-    stub_MessageLite_ParseFromArray(auStack_54, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_ItemUseCH*>(reinterpret_cast<void*>(auStack_54))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     if (iStack_2c == 0) {
       iStack_2c = *(int *)(**(int **)(iRam00aa7040 + 0xaa7030) + 0x28);
     }
@@ -4263,7 +4266,7 @@ int iVar1;
   uint32_t uStack_14;
 
   stub_PB_SetHookCH_PB_SetHookCH(auStack_30);
-  stub_MessageLite_ParseFromArray(auStack_30, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4))
+  reinterpret_cast<game::ch::PB_SetHookCH*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4))
   ;
   iVar1 = objId2ActorOnClient(extraout_r1, uStack_20, uStack_1c);
   if ((iVar1 != 0) &&
@@ -4291,7 +4294,7 @@ int *piVar1;
   piVar1 = (int *)checkPlayerByMsg2Host(n1, 1);
   if (piVar1 != 0) {
     stub_PB_SpecialItemUseCH_PB_SpecialItemUseCH(auStack_2c);
-    stub_MessageLite_ParseFromArray(auStack_2c, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_SpecialItemUseCH*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     if (iStack_1c < 0) {
       ((FnPtr_t)(*(void **)(*piVar1 + iRam00aa7580)))(piVar1,-iStack_1c);
     }
@@ -4327,7 +4330,7 @@ int *piVar1;
   piVar1 = (int *)checkPlayerByMsg2Host(n1, 0);
   if (piVar1 != 0) {
     stub_PB_ActorInteractCH_PB_ActorInteractCH(auStack_58);
-    stub_MessageLite_ParseFromArray(auStack_58, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_ActorInteractCH*>(reinterpret_cast<void*>(auStack_58))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     uVar6 = ((FnPtr_t)(*(void **)(*(int *)piVar1[0x24] + 0xa8)))();
     iVar2 = stub_ClientActorMgr_findActorByWID((int)uVar6, (int)((uint64_t)uVar6 >> 0x20), uStack_48, uStack_44);
     if (iVar2 != 0) {
@@ -4365,7 +4368,7 @@ int *piVar1;
   piVar1 = (int *)checkPlayerByMsg2Host(n1, 0);
   if (piVar1 != 0) {
     stub_PB_AccountHorseCH_PB_AccountHorseCH(auStack_34);
-    stub_MessageLite_ParseFromArray(auStack_34, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_AccountHorseCH*>(reinterpret_cast<void*>(auStack_34))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     if (iStack_20 == 1) {
       uVar2 = stub_ScriptVM_game();
       stub_ScriptVM_callFunction(uVar2, iRam00aa7994 + 0xaa797c, iRam00aa7998 + 0xaa7980, n1, uStack_24, 0);
@@ -4393,7 +4396,7 @@ int iVar1;
   iVar1 = checkPlayerByMsg2Host(n1, 0);
   if (iVar1 != 0) {
     stub_PB_BackPackGridDiscardCH_PB_BackPackGridDiscardCH(auStack_28);
-    stub_MessageLite_ParseFromArray(auStack_28, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_BackPackGridDiscardCH*>(reinterpret_cast<void*>(auStack_28))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     stub_ClientPlayer_discardItem(iVar1, uStack_18, uStack_14);
     stub_PB_BackPackGridDiscardCH_PB_BackPackGridDiscardCH(auStack_28);
   }
@@ -4414,7 +4417,7 @@ int *piVar1;
   piVar1 = (int *)checkPlayerByMsg2Host(n1, 0);
   if (piVar1 != 0) {
     stub_PB_BackPackSortCH_PB_BackPackSortCH(auStack_24);
-    stub_MessageLite_ParseFromArray(auStack_24, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_BackPackSortCH*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     ((FnPtr_t)(*(void **)(*piVar1 + 1000)))(piVar1,uStack_14);
     stub_PB_BackPackSortCH_PB_BackPackSortCH(auStack_24);
   }
@@ -4437,7 +4440,7 @@ int iVar1;
      ((iVar2 = ((FnPtr_t)(*(void **)(**(int **)(iVar1 + 0x90) + 0x6c)))(), iVar2 != 0 ||
       (*(int *)(*(int *)(iVar1 + 0x90) + 0x9c) == 1)))) {
     stub_PB_BackPackSetItemCH_PB_BackPackSetItemCH(auStack_2c);
-    stub_MessageLite_ParseFromArray(auStack_2c, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_BackPackSetItemCH*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     uVar3 = stub_ClientPlayer_getBackPack(iVar1);
     stub_BackPack_setItem(uVar3, uStack_1c, uStack_18, uStack_14, iRam00aa7cdc + 0xaa7cb6);
     stub_PB_BackPackSetItemCH_PB_BackPackSetItemCH(auStack_2c);
@@ -4459,7 +4462,7 @@ int iVar1;
   iVar1 = checkPlayerByMsg2Host(n1, 0);
   if ((iVar1 != 0) && (*(int *)(iVar1 + 0x90) != 0)) {
     stub_PB_BackPackSetItemWithoutLimitCH_PB_BackPackSetItemWithoutLimitCH(auStack_30);
-    stub_MessageLite_ParseFromArray(auStack_30, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_BackPackSetItemWithoutLimitCH*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     uVar2 = stub_ClientPlayer_getBackPack(iVar1);
     stub_BackPack_setItemWithoutLimit(uVar2, uStack_20, uStack_1c, uStack_14, *puStack_18, iRam00aa7d54 + 0xaa7d3a);
     stub_PB_BackPackSetItemWithoutLimitCH_PB_BackPackSetItemWithoutLimitCH(auStack_30);
@@ -4482,7 +4485,7 @@ int iVar1;
   iVar1 = checkPlayerByMsg2Host(n1, 0);
   if (iVar1 != 0) {
     stub_PB_CraftItemCH_PB_CraftItemCH(auStack_2c);
-    stub_MessageLite_ParseFromArray(auStack_2c, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_CraftItemCH*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     iVar1 = stub_ClientPlayer_getBackPack(iVar1);
     if (iVar1 != 0) {
       iStack_30 = 0;
@@ -4530,7 +4533,7 @@ int iVar1;
   iVar1 = checkPlayerByMsg2Host(n1, 0);
   if (iVar1 != 0) {
     stub_PB_BackPackStoreCH_PB_BackPackStoreCH(auStack_40);
-    stub_MessageLite_ParseFromArray(auStack_40, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_BackPackStoreCH*>(reinterpret_cast<void*>(auStack_40))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     iVar2 = stub_ClientPlayer_getBackPack(iVar1);
     if (iVar2 != 0) {
       iVar3 = stub_BackPack_addStorageItem(iVar2, uStack_30, iStack_2c, *(uint32_t *)(iVar1 + 0x240));
@@ -4563,7 +4566,7 @@ int *piVar1;
   piVar1 = (int *)checkPlayerByMsg2Host(n1, 0);
   if (piVar1 != 0) {
     stub_PB_NpcTradeCH_PB_NpcTradeCH(auStack_30);
-    stub_MessageLite_ParseFromArray(auStack_30, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_NpcTradeCH*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     ((FnPtr_t)(*(void **)(*piVar1 + 0x428)))
               (piVar1,uStack_20,uStack_1c,(uint)((iStack_18 >> 0x1f) - iStack_18) >> 0x1f,uStack_14)
     ;
@@ -4600,7 +4603,7 @@ int iVar1;
   }
   else {
     stub_PB_YMVoiceCH_PB_YMVoiceCH(auStack_54);
-    stub_MessageLite_ParseFromArray(auStack_54, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_YMVoiceCH*>(reinterpret_cast<void*>(auStack_54))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     stub_PB_YMVoiceHC_PB_YMVoiceHC(auStack_34);
     uStack_18 = uStack_3c;
     uStack_1c = uStack_40;
@@ -4633,7 +4636,7 @@ int *piVar1;
   piVar1 = (int *)checkPlayerByMsg2Host(n1, 0);
   if ((piVar1 != 0) && (iVar2 = stub_ClientActor_getRidingActor(), iVar2 != 0)) {
     stub_PB_PlayerMoveInputCH_PB_PlayerMoveInputCH(auStack_30);
-    stub_MessageLite_ParseFromArray(auStack_30, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_PlayerMoveInputCH*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     iVar2 = piVar1[0x2a];
     *(uint32_t *)(iVar2 + 0xf4) = uStack_20;
     *(uint32_t *)(iVar2 + 0xf8) = uStack_1c;
@@ -4655,7 +4658,7 @@ int iVar1;
   iVar1 = checkPlayerByMsg2Host(n1, 0);
   if (iVar1 != 0) {
     stub_PB_PlayerSleepCH_PB_PlayerSleepCH(auStack_24);
-    stub_MessageLite_ParseFromArray(auStack_24, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_PlayerSleepCH*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     if (iStack_14 != 0) {
       if (iStack_14 == 1) {
         stub_ClientPlayer_wakeUp(iVar1, 1, 0, 0);
@@ -4691,7 +4694,7 @@ int iVar1;
   iVar1 = checkPlayerByMsg2Host(n1, 0);
   if (iVar1 != 0) {
     stub_PB_GunInfoCH_PB_GunInfoCH(auStack_48);
-    stub_MessageLite_ParseFromArray(auStack_48, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_GunInfoCH*>(reinterpret_cast<void*>(auStack_48))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     if (iStack_30 == 0) {
       iStack_30 = *(int *)(**(int **)(iRam00aa8e08 + 0xaa8df8) + 0x18);
     }
@@ -4716,7 +4719,7 @@ int iVar1;
   iVar1 = checkPlayerByMsg2Host(n1, 0);
   if (iVar1 != 0) {
     stub_PB_SetInfoCH_PB_SetInfoCH(auStack_24);
-    stub_MessageLite_ParseFromArray(auStack_24, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_SetInfoCH*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     stub_ClientPlayer_setSelectedColor(iVar1, uStack_14);
     stub_PB_SetInfoCH_PB_SetInfoCH(auStack_24);
   }
@@ -4737,7 +4740,7 @@ int *piVar1;
   }
   else {
     stub_PB_GunDoReloadCH_PB_GunDoReloadCH(auStack_30);
-    stub_MessageLite_ParseFromArray(auStack_30, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_GunDoReloadCH*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     ((FnPtr_t)(*(void **)(*piVar1 + 0x3b8)))(piVar1,uStack_20,uStack_1c);
     stub_PB_GunDoReloadCH_PB_GunDoReloadCH(auStack_30);
   }
@@ -4766,7 +4769,7 @@ int iVar1;
   }
   else {
     stub_PB_YMChangeRoleCH_PB_YMChangeRoleCH(auStack_24);
-    stub_MessageLite_ParseFromArray(auStack_24, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_YMChangeRoleCH*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     uVar2 = stub_ScriptVM_game();
     stub_ScriptVM_callFunction(uVar2, iRam00aa9178 + 0xaa9154, iRam00aa917c + 0xaa9156, uStack_14);
     stub_PB_YMChangeRoleCH_PB_YMChangeRoleCH(auStack_24);
@@ -4799,7 +4802,7 @@ int iVar1;
   iVar1 = uin2Player(0);
   if (iVar1 != 0) {
     stub_PB_SetSpectatorPlayerCH_PB_SetSpectatorPlayerCH(auStack_48);
-    stub_MessageLite_ParseFromArray(auStack_48, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_SetSpectatorPlayerCH*>(reinterpret_cast<void*>(auStack_48))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     if (((*(int *)(iVar1 + 0x460) != 0) && (n1 == iStack_38)) &&
        (iVar1 = uin2Player(uStack_34), iVar1 != 0)) {
       *(int *)(iVar1 + 0x468) = n1;
@@ -4840,7 +4843,7 @@ int iVar1;
   uint32_t uStack_14;
 
   stub_PB_SetPlayerModelAniCH_PB_SetPlayerModelAniCH(auStack_50);
-  stub_MessageLite_ParseFromArray(auStack_50, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4))
+  reinterpret_cast<game::ch::PB_SetPlayerModelAniCH*>(reinterpret_cast<void*>(auStack_50))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4))
   ;
   iVar1 = uin2Player(uStack_40);
   if (iVar1 != 0) {
@@ -4874,7 +4877,7 @@ int iVar1;
   uint32_t uStack_14;
 
   stub_PB_SendMyViewmodeToSpectatorCH_PB_SendMyViewmodeToSpectatorCH(auStack_48);
-  stub_MessageLite_ParseFromArray(auStack_48, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4))
+  reinterpret_cast<game::ch::PB_SendMyViewmodeToSpectatorCH*>(reinterpret_cast<void*>(auStack_48))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4))
   ;
   iVar1 = uin2Player(uStack_38);
   if (iVar1 != 0) {
@@ -4910,7 +4913,7 @@ int *piVar1;
   uint32_t uStack_1c;
 
   stub_PB_BallOperateCH_PB_BallOperateCH(auStack_38);
-  stub_MessageLite_ParseFromArray(auStack_38, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4))
+  reinterpret_cast<game::ch::PB_BallOperateCH*>(reinterpret_cast<void*>(auStack_38))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4))
   ;
   piVar1 = (int *)checkPlayerByMsg2Host(n1, 0);
   if (piVar1 != 0) {
@@ -4974,7 +4977,7 @@ uint32_t uVar1;
   uint32_t uStack_28;
 
   stub_PB_BasketBallOperate_PB_BasketBallOperate(auStack_60);
-  stub_MessageLite_ParseFromArray(auStack_60, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4))
+  reinterpret_cast<game::common::PB_BasketBallOperate*>(reinterpret_cast<void*>(auStack_60))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4))
   ;
   piVar2 = (int *)checkPlayerByMsg2Host(n1, 0);
   if (piVar2 != 0) {
@@ -5062,7 +5065,7 @@ int *piVar1;
   uint32_t uStack_1c;
 
   stub_PB_GravityOperateCH_PB_GravityOperateCH(auStack_38);
-  stub_MessageLite_ParseFromArray(auStack_38, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4))
+  reinterpret_cast<game::ch::PB_GravityOperateCH*>(reinterpret_cast<void*>(auStack_38))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4))
   ;
   piVar1 = (int *)checkPlayerByMsg2Host(n1, 0);
   if (piVar1 != 0) {
@@ -5117,7 +5120,7 @@ int iVar1;
   int iStack_1c;
 
   stub_PB_AnswerTaskCH_PB_AnswerTaskCH(auStack_34);
-  stub_MessageLite_ParseFromArray(auStack_34, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4))
+  reinterpret_cast<game::ch::PB_AnswerTaskCH*>(reinterpret_cast<void*>(auStack_34))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4))
   ;
   iVar1 = uin2Player(n1);
   if (iVar1 == 0) {
@@ -5141,7 +5144,7 @@ int *piVar1;
   uint32_t uStack_1c;
 
   stub_PB_CompleteTaskCH_PB_CompleteTaskCH(auStack_2c);
-  stub_MessageLite_ParseFromArray(auStack_2c, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4))
+  reinterpret_cast<game::ch::PB_CompleteTaskCH*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4))
   ;
   piVar1 = (int *)uin2Player(n1);
   if (piVar1 == 0) {
@@ -5171,7 +5174,7 @@ int *piVar1;
   uint8_t auStack_38 [36];
 
   stub_PB_PlayerDeformationSkinCH_PB_PlayerDeformationSkinCH(auStack_38);
-  stub_MessageLite_ParseFromArray(auStack_38, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4))
+  reinterpret_cast<game::ch::PB_PlayerDeformationSkinCH*>(reinterpret_cast<void*>(auStack_38))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4))
   ;
   piVar1 = (int *)uin2Player(n1);
   if (piVar1 == 0) {
@@ -5198,7 +5201,7 @@ int iVar1;
   uint32_t uStack_24;
 
   stub_PB_PlayerResetDeformationCH_PB_PlayerResetDeformationCH(auStack_38);
-  stub_MessageLite_ParseFromArray(auStack_38, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4))
+  reinterpret_cast<game::ch::PB_PlayerResetDeformationCH*>(reinterpret_cast<void*>(auStack_38))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4))
   ;
   iVar1 = uin2Player(n1);
   if (iVar1 == 0) {
@@ -5225,7 +5228,7 @@ int *piVar1;
   uint8_t auStack_28 [20];
 
   stub_PB_PlayerRestoreTransformSkinCH_PB_PlayerRestoreTransformSkinCH(auStack_28);
-  stub_MessageLite_ParseFromArray(auStack_28, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4))
+  reinterpret_cast<game::ch::PB_PlayerRestoreTransformSkinCH*>(reinterpret_cast<void*>(auStack_28))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4))
   ;
   piVar1 = (int *)uin2Player(n1);
   if (piVar1 == 0) {
@@ -5250,7 +5253,7 @@ int iVar1;
   int iStack_1c;
 
   stub_PB_BluePrintPreBlockCH_PB_BluePrintPreBlockCH(auStack_2c);
-  stub_MessageLite_ParseFromArray(auStack_2c, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4))
+  reinterpret_cast<game::ch::PB_BluePrintPreBlockCH*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4))
   ;
   iVar1 = uin2Player(n1);
   if (iVar1 == 0) {
@@ -5292,7 +5295,7 @@ int iVar1;
   uint32_t uStack_1c;
 
   stub_PB_MakeCustomModelCH_PB_MakeCustomModelCH(auStack_38);
-  stub_MessageLite_ParseFromArray(auStack_38, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4))
+  reinterpret_cast<game::ch::PB_MakeCustomModelCH*>(reinterpret_cast<void*>(auStack_38))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4))
   ;
   iVar1 = uin2Player(n1);
   if (iVar1 == 0) {
@@ -5339,7 +5342,7 @@ int iVar1;
   int iStack_1c;
 
   stub_PB_SelectMobSpawnerCH_PB_SelectMobSpawnerCH(auStack_4c);
-  stub_MessageLite_ParseFromArray(auStack_4c, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4))
+  reinterpret_cast<game::ch::PB_SelectMobSpawnerCH*>(reinterpret_cast<void*>(auStack_4c))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4))
   ;
   if (iStack_3c == 0) {
     iStack_3c = *(int *)(**(int **)(iRam00aaa6a0 + 0xaaa682) + 0x10);
@@ -5372,7 +5375,7 @@ uint8_t auStack_2c [20];
   char cStack_18;
 
   stub_PB_TransferRecordHC_PB_TransferRecordHC(auStack_2c);
-  stub_MessageLite_ParseFromArray(auStack_2c, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4))
+  reinterpret_cast<game::hc::PB_TransferRecordHC*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4))
   ;
   if (**(int **)(iRam00aaa70c + 0xaaa6dc) != 0) {
     if (cStack_18 == '\0') {
@@ -5392,7 +5395,7 @@ void MpGameSurvive::handleTransferStatus2Host(int n1, uintptr_t p2) {
 uint8_t auStack_34 [40];
 
   stub_PB_TransferNameTipHC_PB_TransferNameTipHC(auStack_34);
-  stub_MessageLite_ParseFromArray(auStack_34, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4))
+  reinterpret_cast<game::hc::PB_TransferNameTipHC*>(reinterpret_cast<void*>(auStack_34))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4))
   ;
   if (**(int **)(iRam00aaa768 + 0xaaa748) != 0) {
     stub_TransferMgr_updateTransferStatusByClient(**(int **)(iRam00aaa768 + 0xaaa748), auStack_34);
@@ -5407,7 +5410,7 @@ void MpGameSurvive::handleTransferTarget2Host(int n1, uintptr_t p2) {
 uint8_t auStack_2c [32];
 
   stub_PB_TransferTargetHC_PB_TransferTargetHC(auStack_2c);
-  stub_MessageLite_ParseFromArray(auStack_2c, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4))
+  reinterpret_cast<game::hc::PB_TransferTargetHC*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4))
   ;
   if (**(int **)(iRam00aaa7c4 + 0xaaa7a4) != 0) {
     stub_TransferMgr_transferTargetByClient(**(int **)(iRam00aaa7c4 + 0xaaa7a4), auStack_2c);
@@ -5429,7 +5432,7 @@ int iVar1;
   uint32_t uStack_2c;
 
   stub_PB_MobDisplayData_PB_MobDisplayData(auStack_48);
-  stub_MessageLite_ParseFromArray(auStack_48, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4))
+  reinterpret_cast<game::common::PB_MobDisplayData*>(reinterpret_cast<void*>(auStack_48))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4))
   ;
   iVar1 = uin2Player(n1);
   if (iVar1 == 0) {
@@ -5473,7 +5476,7 @@ int iVar1;
   int iStack_1c;
 
   stub_PB_VehiclePreBlockCH_PB_VehiclePreBlockCH(auStack_2c);
-  stub_MessageLite_ParseFromArray(auStack_2c, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4))
+  reinterpret_cast<game::ch::PB_VehiclePreBlockCH*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4))
   ;
   iVar1 = uin2Player(n1);
   if (iVar1 == 0) {
@@ -5515,7 +5518,7 @@ int iVar1;
   uint32_t uStack_1c;
 
   stub_PB_VehicleItemUseCH_PB_VehicleItemUseCH(auStack_50);
-  stub_MessageLite_ParseFromArray(auStack_50, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4))
+  reinterpret_cast<game::ch::PB_VehicleItemUseCH*>(reinterpret_cast<void*>(auStack_50))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4))
   ;
   iVar1 = checkPlayerByMsg2Host(n1, 0);
   if (iVar1 != 0) {
@@ -5545,7 +5548,7 @@ int iVar1;
   int iStack_1c;
 
   stub_PB_VehicleStartBlockCH_PB_VehicleStartBlockCH(auStack_2c);
-  stub_MessageLite_ParseFromArray(auStack_2c, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4))
+  reinterpret_cast<game::ch::PB_VehicleStartBlockCH*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4))
   ;
   iVar1 = uin2Player(n1);
   if (iVar1 == 0) {
@@ -5599,7 +5602,7 @@ int *piVar1;
   }
   else {
     stub_PB_PlayerResetVehicleCH_PB_PlayerResetVehicleCH(auStack_30);
-    stub_MessageLite_ParseFromArray(auStack_30, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_PlayerResetVehicleCH*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     if ((0 < iStack_1c) || ((iStack_1c == 0 && (iStack_20 != 0)))) {
       uVar4 = ((FnPtr_t)(*(void **)(*(int *)piVar1[0x24] + 0xa8)))();
       iVar2 = stub_ClientActorMgr_findActorByWID((int)uVar4, (int)((uint64_t)uVar4 >> 0x20), iStack_20, iStack_1c);
@@ -5629,7 +5632,7 @@ int iVar1;
   }
   else {
     stub_PB_PlayerMotionStateChangeCH_PB_PlayerMotionStateChangeCH(auStack_30);
-    stub_MessageLite_ParseFromArray(auStack_30, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_PlayerMotionStateChangeCH*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     stub_ClientPlayer_setMotionState(iVar1, uStack_20, uStack_1c);
     stub_PB_PlayerMotionStateChangeCH_PB_PlayerMotionStateChangeCH(auStack_30);
   }
@@ -5651,7 +5654,7 @@ int iVar1;
   }
   else {
     stub_PB_PlayerClickCH_PB_PlayerClickCH(auStack_40);
-    stub_MessageLite_ParseFromArray(auStack_40, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_PlayerClickCH*>(reinterpret_cast<void*>(auStack_40))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     if (iStack_30 == 0 && iStack_2c == 0) {
       stub_ClientPlayer_clickBlockOnTrigger(iVar1, uStack_24);
     }
@@ -5677,7 +5680,7 @@ int iVar1;
   }
   else {
     stub_PB_PlayerSelectShortcutCH_PB_PlayerSelectShortcutCH(auStack_38);
-    stub_MessageLite_ParseFromArray(auStack_38, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_PlayerSelectShortcutCH*>(reinterpret_cast<void*>(auStack_38))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     stub_ClientPlayer_selectShortcutOnTrigger(iVar1, uStack_20, uStack_1c);
     stub_PB_PlayerSelectShortcutCH_PB_PlayerSelectShortcutCH(auStack_38);
   }
@@ -5710,7 +5713,7 @@ int iVar1;
   }
   else {
     stub_PB_TRIGGERPLAYERATTRICH_PB_TRIGGERPLAYERATTRICH(auStack_44);
-    stub_MessageLite_ParseFromArray(auStack_44, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_TRIGGERPLAYERATTRICH*>(reinterpret_cast<void*>(auStack_44))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     puStack_50 = 0;
     puStack_4c = 0;
     puStack_48 = 0;
@@ -5800,7 +5803,7 @@ int iVar1;
   }
   else {
     stub_PB_PlayerScaleHC_PB_PlayerScaleHC(auStack_30);
-    stub_MessageLite_ParseFromArray(auStack_30, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::hc::PB_PlayerScaleHC*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     uVar2 = stub_GameNetManager_getInstance();
     stub_GameNetManager_sendBroadCast(uVar2, uRam00aabd8c, auStack_30, 0, 1, 3);
     stub_PB_PlayerScaleHC_PB_PlayerScaleHC(auStack_30);
@@ -5870,7 +5873,7 @@ int iVar1;
   }
   else {
     stub_PB_CSPlayerPermitCH_PB_CSPlayerPermitCH(auStack_30);
-    stub_MessageLite_ParseFromArray(auStack_30, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_CSPlayerPermitCH*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     stub_PermitsManager_updateCSPermitMsgByClient(**(uint32_t **)(iRam00aac5d0 + 0xaac5a6), n1, auStack_30);
     stub_PB_CSPlayerPermitCH_PB_CSPlayerPermitCH(auStack_30);
   }
@@ -5890,7 +5893,7 @@ int iVar1;
   }
   else {
     stub_PB_CSAuthorityHC_PB_CSAuthorityHC(auStack_34);
-    stub_MessageLite_ParseFromArray(auStack_34, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::hc::PB_CSAuthorityHC*>(reinterpret_cast<void*>(auStack_34))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     stub_PermitsManager_onCSAuthorityReset_3(**(uint32_t **)(iRam00aac658 + 0xaac61a), auStack_34);
     uVar2 = stub_GameNetManager_getInstance();
     stub_GameNetManager_sendBroadCast(uVar2, uRam00aac65c, auStack_34, 0, 1, 3);
@@ -5953,7 +5956,7 @@ int iVar1;
   }
   else {
     stub_PB_CSChangePlayerTeamCH_PB_CSChangePlayerTeamCH(auStack_28);
-    stub_MessageLite_ParseFromArray(auStack_28, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_CSChangePlayerTeamCH*>(reinterpret_cast<void*>(auStack_28))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     uVar2 = stub_ScriptVM_game();
     stub_ScriptVM_callFunction(uVar2, iRam00aacc00 + 0xaacbda, iRam00aacc04 + 0xaacbdc, uStack_18, uStack_14);
     stub_PB_CSChangePlayerTeamCH_PB_CSChangePlayerTeamCH(auStack_28);
@@ -5986,7 +5989,7 @@ int iVar1;
   }
   else {
     stub_PB_MapEditRevokeCH_PB_MapEditRevokeCH(auStack_24);
-    stub_MessageLite_ParseFromArray(auStack_24, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_MapEditRevokeCH*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     if (cStack_14 == '\0') {
       stub_MapEditManager_RecoverCmdByClient(**(uint32_t **)(iRam00aacfa0 + 0xaacf68), n1);
     }
@@ -6016,7 +6019,7 @@ int *piVar1;
   }
   else {
     stub_PB_UsePackingFCMItemCH_PB_UsePackingFCMItemCH(auStack_30);
-    stub_MessageLite_ParseFromArray(auStack_30, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_UsePackingFCMItemCH*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     if (iStack_20 == 0) {
       iStack_20 = *(int *)(**(int **)(iRam00aad140 + 0xaad122) + 0x10);
     }
@@ -6047,7 +6050,7 @@ int iVar1;
   }
   else {
     stub_PB_InputContentCH_PB_InputContentCH(auStack_38);
-    stub_MessageLite_ParseFromArray(auStack_38, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_InputContentCH*>(reinterpret_cast<void*>(auStack_38))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     stub_func_0x01871e10((uintptr_t)&iStack_3c,uStack_20);
     stub_ClientPlayer_onInputContent(iVar1, (uintptr_t)&iStack_3c, 0);
     if ((iStack_3c + -0xc != *(int *)(iRam00aad468 + 0xaad414)) &&
@@ -6075,7 +6078,7 @@ int iVar1;
   }
   else {
     stub_PB_InputKeyCH_PB_InputKeyCH(auStack_38);
-    stub_MessageLite_ParseFromArray(auStack_38, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_InputKeyCH*>(reinterpret_cast<void*>(auStack_38))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     stub_func_0x01871e10((uintptr_t)&iStack_3c,uStack_20);
     stub_ClientPlayer_triggerInputEvent(iVar1, uStack_1c, iStack_3c);
     if ((iStack_3c + -0xc != *(int *)(iRam00aad520 + 0xaad4cc)) &&
@@ -6110,7 +6113,7 @@ int *piVar1;
   }
   else {
     stub_PB_PlayerCarryActorCH_PB_PlayerCarryActorCH(auStack_38);
-    stub_MessageLite_ParseFromArray(auStack_38, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_PlayerCarryActorCH*>(reinterpret_cast<void*>(auStack_38))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     if ((iStack_24 < 1) && ((iStack_24 != 0 || (iStack_28 == 0)))) {
       uVar3 = 0;
     }
@@ -6147,7 +6150,7 @@ int iVar1;
   }
   else {
     stub_PB_CustomModelPrepareCH_PB_CustomModelPrepareCH(auStack_30);
-    stub_MessageLite_ParseFromArray(auStack_30, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_CustomModelPrepareCH*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     *(bool *)(iVar1 + iRam00aad9a8) = iStack_1c != 0;
     stub_CustomModelMgr_syncCustomModelData(**(uint32_t **)(iRam00aad9ac + 0xaad978), iVar1, uStack_20, 0, iStack_1c == 0);
     stub_PB_CustomModelPrepareCH_PB_CustomModelPrepareCH(auStack_30);
@@ -6169,7 +6172,7 @@ int iVar1;
   }
   else {
     stub_PB_MoveMobBackpackItemCH_PB_MoveMobBackpackItemCH(auStack_30);
-    stub_MessageLite_ParseFromArray(auStack_30, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_MoveMobBackpackItemCH*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     stub_ClientPlayer_moveMobItem(iVar1, uStack_20, uStack_1c);
     stub_PB_MoveMobBackpackItemCH_PB_MoveMobBackpackItemCH(auStack_30);
   }
@@ -6190,7 +6193,7 @@ int *piVar1;
   }
   else {
     stub_PB_InteractMobBackpackItemCH_PB_InteractMobBackpackItemCH(auStack_30);
-    stub_MessageLite_ParseFromArray(auStack_30, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_InteractMobBackpackItemCH*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     ((FnPtr_t)(*(void **)(*piVar1 + iRam00aada84)))(piVar1,uStack_20,uStack_1c);
     stub_PB_InteractMobBackpackItemCH_PB_InteractMobBackpackItemCH(auStack_30);
   }
@@ -6219,7 +6222,7 @@ int *piVar1;
   piVar1 = (int *)checkPlayerByMsg2Host(n1, 0);
   if (piVar1 != 0) {
     stub_PB_SUMMONPETCH_PB_SUMMONPETCH(auStack_3c);
-    stub_MessageLite_ParseFromArray(auStack_3c, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_SUMMONPETCH*>(reinterpret_cast<void*>(auStack_3c))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     pcVar3 = *(FnPtr_t *)(*piVar1 + 0x478);
     stub_func_0x01871e10((uintptr_t)&iStack_40,uStack_2c);
     (*pcVar3)(piVar1,uStack_28,(uintptr_t)&iStack_40,uStack_24,uStack_20,uStack_1c);
@@ -6245,7 +6248,7 @@ int iVar1;
   }
   else {
     stub_PB_HomeLandRanchUpdateAnimalStateCH_PB_HomeLandRanchUpdateAnimalStateCH(auStack_50);
-    stub_MessageLite_ParseFromArray(auStack_50, __b_p2 + 6, *(uint16_t *)(__b_p2 + 4));
+    reinterpret_cast<game::ch::PB_HomeLandRanchUpdateAnimalStateCH*>(reinterpret_cast<void*>(auStack_50))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     iVar1 = **(int **)(iRam00aae030 + 0xaadfe8);
     if (iVar1 != 0) {
       stub_PB_HomeLandRanchUpdateAnimalStateCH_PB_HomeLandRanchUpdateAnimalStateCH_2(auStack_30, auStack_50);
