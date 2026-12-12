@@ -1,6 +1,8 @@
 #include "prelude.h"
 #include "mps_stubs.h"
 #include "pb/generated/game_hc_pb.h"
+#include "pb/generated/game_ch_pb.h"
+#include "pb/generated/game_common_pb.h"
 #include <cstdarg>
 #include <new>
 
@@ -158,171 +160,171 @@ extern "C" intptr_t stub_Ogre_OppoHyperBoostGameActionLoading(...) { return 0; }
 extern "C" intptr_t stub_Ogre_OppoHyperBoostGameSceneEnd(...) { return 0; }
 extern "C" intptr_t stub_Ogre_OppoHyperBoostGameSceneStart(...) { return 0; }
 extern "C" intptr_t stub_Ogre_SetScreenBrightness(...) { return 0; }
-extern "C" intptr_t stub_PB_AccountHorseCH_PB_AccountHorseCH(...) { return 0; }
-extern "C" intptr_t stub_PB_AccountHorseHC_PB_AccountHorseHC(...) { return 0; }
-extern "C" intptr_t stub_PB_ActionAttrStateHC_PB_ActionAttrStateHC(...) { return 0; }
+extern "C" intptr_t stub_PB_AccountHorseCH_PB_AccountHorseCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_AccountHorseCH(); return 0; }
+extern "C" intptr_t stub_PB_AccountHorseHC_PB_AccountHorseHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_AccountHorseHC(); return 0; }
+extern "C" intptr_t stub_PB_ActionAttrStateHC_PB_ActionAttrStateHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_ActionAttrStateHC(); return 0; }
 extern "C" intptr_t stub_PB_ActorAttrChangeHC_PB_ActorAttrChangeHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_ActorAttrChangeHC(); return 0; }
-extern "C" intptr_t stub_PB_ActorInteractCH_PB_ActorInteractCH(...) { return 0; }
-extern "C" intptr_t stub_PB_ActorInteractHC_PB_ActorInteractHC(...) { return 0; }
+extern "C" intptr_t stub_PB_ActorInteractCH_PB_ActorInteractCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_ActorInteractCH(); return 0; }
+extern "C" intptr_t stub_PB_ActorInteractHC_PB_ActorInteractHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_ActorInteractHC(); return 0; }
 extern "C" intptr_t stub_PB_ActorLeaveAOIHC_PB_ActorLeaveAOIHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_ActorLeaveAOIHC(); return 0; }
 extern "C" intptr_t stub_PB_ActorMotionHC_PB_ActorMotionHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_ActorMotionHC(); return 0; }
-extern "C" intptr_t stub_PB_ActorMountActorHC_PB_ActorMountActorHC(...) { return 0; }
-extern "C" intptr_t stub_PB_ActorReviveCH_PB_ActorReviveCH(...) { return 0; }
+extern "C" intptr_t stub_PB_ActorMountActorHC_PB_ActorMountActorHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_ActorMountActorHC(); return 0; }
+extern "C" intptr_t stub_PB_ActorReviveCH_PB_ActorReviveCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_ActorReviveCH(); return 0; }
 extern "C" intptr_t stub_PB_ActorReviveHC_PB_ActorReviveHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_ActorReviveHC(); return 0; }
-extern "C" intptr_t stub_PB_AnswerTaskCH_PB_AnswerTaskCH(...) { return 0; }
-extern "C" intptr_t stub_PB_AttractAttribChangeHC_PB_AttractAttribChangeHC(...) { return 0; }
-extern "C" intptr_t stub_PB_BackPackEquipWeaponHC_PB_BackPackEquipWeaponHC(...) { return 0; }
-extern "C" intptr_t stub_PB_BackPackGridDiscardCH_PB_BackPackGridDiscardCH(...) { return 0; }
-extern "C" intptr_t stub_PB_BackPackSetItemCH_PB_BackPackSetItemCH(...) { return 0; }
-extern "C" intptr_t stub_PB_BackPackSetItemWithoutLimitCH_PB_BackPackSetItemWithoutLimitCH(...) { return 0; }
-extern "C" intptr_t stub_PB_BackPackSortCH_PB_BackPackSortCH(...) { return 0; }
-extern "C" intptr_t stub_PB_BackPackStoreCH_PB_BackPackStoreCH(...) { return 0; }
-extern "C" intptr_t stub_PB_BallOperateCH_PB_BallOperateCH(...) { return 0; }
-extern "C" intptr_t stub_PB_BallOperateHC_PB_BallOperateHC(...) { return 0; }
-extern "C" intptr_t stub_PB_BasketBallOperate_PB_BasketBallOperate(...) { return 0; }
-extern "C" intptr_t stub_PB_BlockInteractHC_PB_BlockInteractHC(...) { return 0; }
-extern "C" intptr_t stub_PB_BlockPunchCH_PB_BlockPunchCH(...) { return 0; }
-extern "C" intptr_t stub_PB_BlockPunchHC_PB_BlockPunchHC(...) { return 0; }
-extern "C" intptr_t stub_PB_BluePrintPreBlockCH_PB_BluePrintPreBlockCH(...) { return 0; }
-extern "C" intptr_t stub_PB_CGameStageHC_PB_CGameStageHC(...) { return 0; }
-extern "C" intptr_t stub_PB_CSAuthorityHC_PB_CSAuthorityHC(...) { return 0; }
-extern "C" intptr_t stub_PB_CSChangePlayerTeamCH_PB_CSChangePlayerTeamCH(...) { return 0; }
-extern "C" intptr_t stub_PB_CSPlayerPermitCH_PB_CSPlayerPermitCH(...) { return 0; }
-extern "C" intptr_t stub_PB_CSPlayerPermitHC_PB_CSPlayerPermitHC(...) { return 0; }
+extern "C" intptr_t stub_PB_AnswerTaskCH_PB_AnswerTaskCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_AnswerTaskCH(); return 0; }
+extern "C" intptr_t stub_PB_AttractAttribChangeHC_PB_AttractAttribChangeHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_AttractAttribChangeHC(); return 0; }
+extern "C" intptr_t stub_PB_BackPackEquipWeaponHC_PB_BackPackEquipWeaponHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_BackPackEquipWeaponHC(); return 0; }
+extern "C" intptr_t stub_PB_BackPackGridDiscardCH_PB_BackPackGridDiscardCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_BackPackGridDiscardCH(); return 0; }
+extern "C" intptr_t stub_PB_BackPackSetItemCH_PB_BackPackSetItemCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_BackPackSetItemCH(); return 0; }
+extern "C" intptr_t stub_PB_BackPackSetItemWithoutLimitCH_PB_BackPackSetItemWithoutLimitCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_BackPackSetItemWithoutLimitCH(); return 0; }
+extern "C" intptr_t stub_PB_BackPackSortCH_PB_BackPackSortCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_BackPackSortCH(); return 0; }
+extern "C" intptr_t stub_PB_BackPackStoreCH_PB_BackPackStoreCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_BackPackStoreCH(); return 0; }
+extern "C" intptr_t stub_PB_BallOperateCH_PB_BallOperateCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_BallOperateCH(); return 0; }
+extern "C" intptr_t stub_PB_BallOperateHC_PB_BallOperateHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_BallOperateHC(); return 0; }
+extern "C" intptr_t stub_PB_BasketBallOperate_PB_BasketBallOperate(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::common::PB_BasketBallOperate(); return 0; }
+extern "C" intptr_t stub_PB_BlockInteractHC_PB_BlockInteractHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_BlockInteractHC(); return 0; }
+extern "C" intptr_t stub_PB_BlockPunchCH_PB_BlockPunchCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_BlockPunchCH(); return 0; }
+extern "C" intptr_t stub_PB_BlockPunchHC_PB_BlockPunchHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_BlockPunchHC(); return 0; }
+extern "C" intptr_t stub_PB_BluePrintPreBlockCH_PB_BluePrintPreBlockCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_BluePrintPreBlockCH(); return 0; }
+extern "C" intptr_t stub_PB_CGameStageHC_PB_CGameStageHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_CGameStageHC(); return 0; }
+extern "C" intptr_t stub_PB_CSAuthorityHC_PB_CSAuthorityHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_CSAuthorityHC(); return 0; }
+extern "C" intptr_t stub_PB_CSChangePlayerTeamCH_PB_CSChangePlayerTeamCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_CSChangePlayerTeamCH(); return 0; }
+extern "C" intptr_t stub_PB_CSPlayerPermitCH_PB_CSPlayerPermitCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_CSPlayerPermitCH(); return 0; }
+extern "C" intptr_t stub_PB_CSPlayerPermitHC_PB_CSPlayerPermitHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_CSPlayerPermitHC(); return 0; }
 extern "C" intptr_t stub_PB_ChatHC_PB_ChatHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_ChatHC(); return 0; }
-extern "C" intptr_t stub_PB_CloseContainerHC_PB_CloseContainerHC(...) { return 0; }
-extern "C" intptr_t stub_PB_CloseDialogueHC_PB_CloseDialogueHC(...) { return 0; }
+extern "C" intptr_t stub_PB_CloseContainerHC_PB_CloseContainerHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_CloseContainerHC(); return 0; }
+extern "C" intptr_t stub_PB_CloseDialogueHC_PB_CloseDialogueHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_CloseDialogueHC(); return 0; }
 extern "C" intptr_t stub_PB_CloudRoomOwnerStartGameCH_PB_CloudRoomOwnerStartGameCH(...) { return 0; }
-extern "C" intptr_t stub_PB_CompleteTaskCH_PB_CompleteTaskCH(...) { return 0; }
-extern "C" intptr_t stub_PB_CompleteTaskHC_PB_CompleteTaskHC(...) { return 0; }
-extern "C" intptr_t stub_PB_CraftItemCH_PB_CraftItemCH(...) { return 0; }
-extern "C" intptr_t stub_PB_CreatePackingCMHC_PB_CreatePackingCMHC(...) { return 0; }
-extern "C" intptr_t stub_PB_CustomBaseModelHC_PB_CustomBaseModelHC(...) { return 0; }
-extern "C" intptr_t stub_PB_CustomModelClassHC_PB_CustomModelClassHC(...) { return 0; }
-extern "C" intptr_t stub_PB_CustomModelPrepareCH_PB_CustomModelPrepareCH(...) { return 0; }
-extern "C" intptr_t stub_PB_DoorDataHC_PB_DoorDataHC(...) { return 0; }
-extern "C" intptr_t stub_PB_EnchantItemSuccessHC_PB_EnchantItemSuccessHC(...) { return 0; }
-extern "C" intptr_t stub_PB_GameRuleHC_PB_GameRuleHC(...) { return 0; }
-extern "C" intptr_t stub_PB_GameTipsHC_PB_GameTipsHC(...) { return 0; }
-extern "C" intptr_t stub_PB_GetAccountItemsCH_PB_GetAccountItemsCH(...) { return 0; }
-extern "C" intptr_t stub_PB_GravityOperateCH_PB_GravityOperateCH(...) { return 0; }
-extern "C" intptr_t stub_PB_GravityOperateHC_PB_GravityOperateHC(...) { return 0; }
-extern "C" intptr_t stub_PB_GunDoReloadCH_PB_GunDoReloadCH(...) { return 0; }
-extern "C" intptr_t stub_PB_GunDoReloadHC_PB_GunDoReloadHC(...) { return 0; }
-extern "C" intptr_t stub_PB_GunInfoCH_PB_GunInfoCH(...) { return 0; }
-extern "C" intptr_t stub_PB_HomeLandRanchUpdateAnimalStateCH_PB_HomeLandRanchUpdateAnimalStateCH(...) { return 0; }
+extern "C" intptr_t stub_PB_CompleteTaskCH_PB_CompleteTaskCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_CompleteTaskCH(); return 0; }
+extern "C" intptr_t stub_PB_CompleteTaskHC_PB_CompleteTaskHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_CompleteTaskHC(); return 0; }
+extern "C" intptr_t stub_PB_CraftItemCH_PB_CraftItemCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_CraftItemCH(); return 0; }
+extern "C" intptr_t stub_PB_CreatePackingCMHC_PB_CreatePackingCMHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_CreatePackingCMHC(); return 0; }
+extern "C" intptr_t stub_PB_CustomBaseModelHC_PB_CustomBaseModelHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_CustomBaseModelHC(); return 0; }
+extern "C" intptr_t stub_PB_CustomModelClassHC_PB_CustomModelClassHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_CustomModelClassHC(); return 0; }
+extern "C" intptr_t stub_PB_CustomModelPrepareCH_PB_CustomModelPrepareCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_CustomModelPrepareCH(); return 0; }
+extern "C" intptr_t stub_PB_DoorDataHC_PB_DoorDataHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_DoorDataHC(); return 0; }
+extern "C" intptr_t stub_PB_EnchantItemSuccessHC_PB_EnchantItemSuccessHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_EnchantItemSuccessHC(); return 0; }
+extern "C" intptr_t stub_PB_GameRuleHC_PB_GameRuleHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_GameRuleHC(); return 0; }
+extern "C" intptr_t stub_PB_GameTipsHC_PB_GameTipsHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_GameTipsHC(); return 0; }
+extern "C" intptr_t stub_PB_GetAccountItemsCH_PB_GetAccountItemsCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_GetAccountItemsCH(); return 0; }
+extern "C" intptr_t stub_PB_GravityOperateCH_PB_GravityOperateCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_GravityOperateCH(); return 0; }
+extern "C" intptr_t stub_PB_GravityOperateHC_PB_GravityOperateHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_GravityOperateHC(); return 0; }
+extern "C" intptr_t stub_PB_GunDoReloadCH_PB_GunDoReloadCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_GunDoReloadCH(); return 0; }
+extern "C" intptr_t stub_PB_GunDoReloadHC_PB_GunDoReloadHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_GunDoReloadHC(); return 0; }
+extern "C" intptr_t stub_PB_GunInfoCH_PB_GunInfoCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_GunInfoCH(); return 0; }
+extern "C" intptr_t stub_PB_HomeLandRanchUpdateAnimalStateCH_PB_HomeLandRanchUpdateAnimalStateCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_HomeLandRanchUpdateAnimalStateCH(); return 0; }
 extern "C" intptr_t stub_PB_HomeLandRanchUpdateAnimalStateCH_PB_HomeLandRanchUpdateAnimalStateCH_2(...) { return 0; }
-extern "C" intptr_t stub_PB_HomeNpcOpenHC_PB_HomeNpcOpenHC(...) { return 0; }
-extern "C" intptr_t stub_PB_HomelandRanchInfoHC_PB_HomelandRanchInfoHC(...) { return 0; }
+extern "C" intptr_t stub_PB_HomeNpcOpenHC_PB_HomeNpcOpenHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_HomeNpcOpenHC(); return 0; }
+extern "C" intptr_t stub_PB_HomelandRanchInfoHC_PB_HomelandRanchInfoHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_HomelandRanchInfoHC(); return 0; }
 extern "C" intptr_t stub_PB_HomelandRanchInfoHC_PB_HomelandRanchInfoHC_2(...) { return 0; }
-extern "C" intptr_t stub_PB_HorseFlyStateHC_PB_HorseFlyStateHC(...) { return 0; }
-extern "C" intptr_t stub_PB_InputContentCH_PB_InputContentCH(...) { return 0; }
-extern "C" intptr_t stub_PB_InputKeyCH_PB_InputKeyCH(...) { return 0; }
-extern "C" intptr_t stub_PB_InteractMobBackpackItemCH_PB_InteractMobBackpackItemCH(...) { return 0; }
-extern "C" intptr_t stub_PB_InviteJoinRoomHC_PB_InviteJoinRoomHC(...) { return 0; }
-extern "C" intptr_t stub_PB_ItemGridUserData_PB_ItemGridUserData(...) { return 0; }
-extern "C" intptr_t stub_PB_ItemSkillUseHC_PB_ItemSkillUseHC(...) { return 0; }
-extern "C" intptr_t stub_PB_ItemUseCH_PB_ItemUseCH(...) { return 0; }
-extern "C" intptr_t stub_PB_ItemUseHC_PB_ItemUseHC(...) { return 0; }
+extern "C" intptr_t stub_PB_HorseFlyStateHC_PB_HorseFlyStateHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_HorseFlyStateHC(); return 0; }
+extern "C" intptr_t stub_PB_InputContentCH_PB_InputContentCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_InputContentCH(); return 0; }
+extern "C" intptr_t stub_PB_InputKeyCH_PB_InputKeyCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_InputKeyCH(); return 0; }
+extern "C" intptr_t stub_PB_InteractMobBackpackItemCH_PB_InteractMobBackpackItemCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_InteractMobBackpackItemCH(); return 0; }
+extern "C" intptr_t stub_PB_InviteJoinRoomHC_PB_InviteJoinRoomHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_InviteJoinRoomHC(); return 0; }
+extern "C" intptr_t stub_PB_ItemGridUserData_PB_ItemGridUserData(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_ItemGridUserData(); return 0; }
+extern "C" intptr_t stub_PB_ItemSkillUseHC_PB_ItemSkillUseHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_ItemSkillUseHC(); return 0; }
+extern "C" intptr_t stub_PB_ItemUseCH_PB_ItemUseCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_ItemUseCH(); return 0; }
+extern "C" intptr_t stub_PB_ItemUseHC_PB_ItemUseHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_ItemUseHC(); return 0; }
 extern "C" intptr_t stub_PB_JruisdicTionCH_PB_JruisdicTionCH(...) { return 0; }
-extern "C" intptr_t stub_PB_JruisdicTionHC_PB_JruisdicTionHC(...) { return 0; }
-extern "C" intptr_t stub_PB_LightningHC_PB_LightningHC(...) { return 0; }
-extern "C" intptr_t stub_PB_MakeCustomModelCH_PB_MakeCustomModelCH(...) { return 0; }
-extern "C" intptr_t stub_PB_MapEditRevokeCH_PB_MapEditRevokeCH(...) { return 0; }
-extern "C" intptr_t stub_PB_MeasureDistanceHC_PB_MeasureDistanceHC(...) { return 0; }
+extern "C" intptr_t stub_PB_JruisdicTionHC_PB_JruisdicTionHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_JruisdicTionHC(); return 0; }
+extern "C" intptr_t stub_PB_LightningHC_PB_LightningHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_LightningHC(); return 0; }
+extern "C" intptr_t stub_PB_MakeCustomModelCH_PB_MakeCustomModelCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_MakeCustomModelCH(); return 0; }
+extern "C" intptr_t stub_PB_MapEditRevokeCH_PB_MapEditRevokeCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_MapEditRevokeCH(); return 0; }
+extern "C" intptr_t stub_PB_MeasureDistanceHC_PB_MeasureDistanceHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_MeasureDistanceHC(); return 0; }
 extern "C" intptr_t stub_PB_MechaMotionHC_PB_MechaMotionHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_MechaMotionHC(); return 0; }
-extern "C" intptr_t stub_PB_MobBodyChangeHC_PB_MobBodyChangeHC(...) { return 0; }
-extern "C" intptr_t stub_PB_MobDisplayData_PB_MobDisplayData(...) { return 0; }
-extern "C" intptr_t stub_PB_MoveMobBackpackItemCH_PB_MoveMobBackpackItemCH(...) { return 0; }
+extern "C" intptr_t stub_PB_MobBodyChangeHC_PB_MobBodyChangeHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_MobBodyChangeHC(); return 0; }
+extern "C" intptr_t stub_PB_MobDisplayData_PB_MobDisplayData(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::common::PB_MobDisplayData(); return 0; }
+extern "C" intptr_t stub_PB_MoveMobBackpackItemCH_PB_MoveMobBackpackItemCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_MoveMobBackpackItemCH(); return 0; }
 extern "C" intptr_t stub_PB_MsgErrorHC_PB_MsgErrorHC(...) { return 0; }
-extern "C" intptr_t stub_PB_NeedContainerPasswordHC_PB_NeedContainerPasswordHC(...) { return 0; }
-extern "C" intptr_t stub_PB_NotifiyActorModelHC_PB_NotifiyActorModelHC(...) { return 0; }
-extern "C" intptr_t stub_PB_NotifyNpcShopBuySkuHC_PB_NotifyNpcShopBuySkuHC(...) { return 0; }
-extern "C" intptr_t stub_PB_NpcTradeCH_PB_NpcTradeCH(...) { return 0; }
-extern "C" intptr_t stub_PB_OpenDevGoodsBuyDialogHC_PB_OpenDevGoodsBuyDialogHC(...) { return 0; }
-extern "C" intptr_t stub_PB_OpenDialogueHC_PB_OpenDialogueHC(...) { return 0; }
-extern "C" intptr_t stub_PB_OpenEditActorModelHC_PB_OpenEditActorModelHC(...) { return 0; }
-extern "C" intptr_t stub_PB_OpenUIHC_PB_OpenUIHC(...) { return 0; }
-extern "C" intptr_t stub_PB_OpenWindowHC_PB_OpenWindowHC(...) { return 0; }
-extern "C" intptr_t stub_PB_Open_HomeCloset_HC_PB_Open_HomeCloset_HC(...) { return 0; }
+extern "C" intptr_t stub_PB_NeedContainerPasswordHC_PB_NeedContainerPasswordHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_NeedContainerPasswordHC(); return 0; }
+extern "C" intptr_t stub_PB_NotifiyActorModelHC_PB_NotifiyActorModelHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_NotifiyActorModelHC(); return 0; }
+extern "C" intptr_t stub_PB_NotifyNpcShopBuySkuHC_PB_NotifyNpcShopBuySkuHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_NotifyNpcShopBuySkuHC(); return 0; }
+extern "C" intptr_t stub_PB_NpcTradeCH_PB_NpcTradeCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_NpcTradeCH(); return 0; }
+extern "C" intptr_t stub_PB_OpenDevGoodsBuyDialogHC_PB_OpenDevGoodsBuyDialogHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_OpenDevGoodsBuyDialogHC(); return 0; }
+extern "C" intptr_t stub_PB_OpenDialogueHC_PB_OpenDialogueHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_OpenDialogueHC(); return 0; }
+extern "C" intptr_t stub_PB_OpenEditActorModelHC_PB_OpenEditActorModelHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_OpenEditActorModelHC(); return 0; }
+extern "C" intptr_t stub_PB_OpenUIHC_PB_OpenUIHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_OpenUIHC(); return 0; }
+extern "C" intptr_t stub_PB_OpenWindowHC_PB_OpenWindowHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_OpenWindowHC(); return 0; }
+extern "C" intptr_t stub_PB_Open_HomeCloset_HC_PB_Open_HomeCloset_HC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_Open_HomeCloset_HC(); return 0; }
 extern "C" intptr_t stub_PB_PlayerAttrChangeHC_PB_PlayerAttrChangeHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_PlayerAttrChangeHC(); return 0; }
-extern "C" intptr_t stub_PB_PlayerAvartarColorHC_PB_PlayerAvartarColorHC(...) { return 0; }
-extern "C" intptr_t stub_PB_PlayerBodyColorHC_PB_PlayerBodyColorHC(...) { return 0; }
-extern "C" intptr_t stub_PB_PlayerCameraRotateHC_PB_PlayerCameraRotateHC(...) { return 0; }
-extern "C" intptr_t stub_PB_PlayerCanControlHC_PB_PlayerCanControlHC(...) { return 0; }
-extern "C" intptr_t stub_PB_PlayerCanMoveHC_PB_PlayerCanMoveHC(...) { return 0; }
-extern "C" intptr_t stub_PB_PlayerCarryActorCH_PB_PlayerCarryActorCH(...) { return 0; }
-extern "C" intptr_t stub_PB_PlayerCarryActorHC_PB_PlayerCarryActorHC(...) { return 0; }
-extern "C" intptr_t stub_PB_PlayerChangeModelHC_PB_PlayerChangeModelHC(...) { return 0; }
-extern "C" intptr_t stub_PB_PlayerChangeViewModeHC_PB_PlayerChangeViewModeHC(...) { return 0; }
-extern "C" intptr_t stub_PB_PlayerClickCH_PB_PlayerClickCH(...) { return 0; }
-extern "C" intptr_t stub_PB_PlayerDeformationSkinCH_PB_PlayerDeformationSkinCH(...) { return 0; }
-extern "C" intptr_t stub_PB_PlayerFreezingHC_PB_PlayerFreezingHC(...) { return 0; }
-extern "C" intptr_t stub_PB_PlayerLevelModeHC_PB_PlayerLevelModeHC(...) { return 0; }
-extern "C" intptr_t stub_PB_PlayerMotionStateChangeCH_PB_PlayerMotionStateChangeCH(...) { return 0; }
-extern "C" intptr_t stub_PB_PlayerMountActorHC_PB_PlayerMountActorHC(...) { return 0; }
-extern "C" intptr_t stub_PB_PlayerMoveInputCH_PB_PlayerMoveInputCH(...) { return 0; }
-extern "C" intptr_t stub_PB_PlayerResetDeformationCH_PB_PlayerResetDeformationCH(...) { return 0; }
-extern "C" intptr_t stub_PB_PlayerResetVehicleCH_PB_PlayerResetVehicleCH(...) { return 0; }
-extern "C" intptr_t stub_PB_PlayerRestoreTransformSkinCH_PB_PlayerRestoreTransformSkinCH(...) { return 0; }
-extern "C" intptr_t stub_PB_PlayerSaveArchHC_PB_PlayerSaveArchHC(...) { return 0; }
-extern "C" intptr_t stub_PB_PlayerScaleHC_PB_PlayerScaleHC(...) { return 0; }
-extern "C" intptr_t stub_PB_PlayerSelectShortcutCH_PB_PlayerSelectShortcutCH(...) { return 0; }
-extern "C" intptr_t stub_PB_PlayerSleepCH_PB_PlayerSleepCH(...) { return 0; }
-extern "C" intptr_t stub_PB_PlayerSpawnPointHC_PB_PlayerSpawnPointHC(...) { return 0; }
-extern "C" intptr_t stub_PB_PlayerTameActorHC_PB_PlayerTameActorHC(...) { return 0; }
-extern "C" intptr_t stub_PB_PrayTreeReqHC_PB_PrayTreeReqHC(...) { return 0; }
-extern "C" intptr_t stub_PB_PrayTreeStageHC_PB_PrayTreeStageHC(...) { return 0; }
-extern "C" intptr_t stub_PB_PrayTreeTimeUpdateHC_PB_PrayTreeTimeUpdateHC(...) { return 0; }
-extern "C" intptr_t stub_PB_PreOpenEditFCMUIHC_PB_PreOpenEditFCMUIHC(...) { return 0; }
-extern "C" intptr_t stub_PB_RepairItemSuccessHC_PB_RepairItemSuccessHC(...) { return 0; }
-extern "C" intptr_t stub_PB_RespNpcShopInfoHC_PB_RespNpcShopInfoHC(...) { return 0; }
-extern "C" intptr_t stub_PB_RocketAttribChangeHC_PB_RocketAttribChangeHC(...) { return 0; }
-extern "C" intptr_t stub_PB_SUMMONPETCH_PB_SUMMONPETCH(...) { return 0; }
-extern "C" intptr_t stub_PB_SelectMobSpawnerCH_PB_SelectMobSpawnerCH(...) { return 0; }
-extern "C" intptr_t stub_PB_SendMyViewmodeToSpectatorCH_PB_SendMyViewmodeToSpectatorCH(...) { return 0; }
-extern "C" intptr_t stub_PB_SendMyViewmodeToSpectatorHC_PB_SendMyViewmodeToSpectatorHC(...) { return 0; }
-extern "C" intptr_t stub_PB_SetBobbingToSpectatorHC_PB_SetBobbingToSpectatorHC(...) { return 0; }
-extern "C" intptr_t stub_PB_SetHookCH_PB_SetHookCH(...) { return 0; }
-extern "C" intptr_t stub_PB_SetHookHC_PB_SetHookHC(...) { return 0; }
-extern "C" intptr_t stub_PB_SetInfoCH_PB_SetInfoCH(...) { return 0; }
-extern "C" intptr_t stub_PB_SetPlayerModelAniCH_PB_SetPlayerModelAniCH(...) { return 0; }
-extern "C" intptr_t stub_PB_SetPlayerModelAniHC_PB_SetPlayerModelAniHC(...) { return 0; }
-extern "C" intptr_t stub_PB_SetSpectatorPlayerCH_PB_SetSpectatorPlayerCH(...) { return 0; }
-extern "C" intptr_t stub_PB_SetSpectatorPlayerHC_PB_SetSpectatorPlayerHC(...) { return 0; }
-extern "C" intptr_t stub_PB_SetSpectatorTypeHC_PB_SetSpectatorTypeHC(...) { return 0; }
-extern "C" intptr_t stub_PB_ShapeAdditionAnimHC_PB_ShapeAdditionAnimHC(...) { return 0; }
+extern "C" intptr_t stub_PB_PlayerAvartarColorHC_PB_PlayerAvartarColorHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_PlayerAvartarColorHC(); return 0; }
+extern "C" intptr_t stub_PB_PlayerBodyColorHC_PB_PlayerBodyColorHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_PlayerBodyColorHC(); return 0; }
+extern "C" intptr_t stub_PB_PlayerCameraRotateHC_PB_PlayerCameraRotateHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_PlayerCameraRotateHC(); return 0; }
+extern "C" intptr_t stub_PB_PlayerCanControlHC_PB_PlayerCanControlHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_PlayerCanControlHC(); return 0; }
+extern "C" intptr_t stub_PB_PlayerCanMoveHC_PB_PlayerCanMoveHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_PlayerCanMoveHC(); return 0; }
+extern "C" intptr_t stub_PB_PlayerCarryActorCH_PB_PlayerCarryActorCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_PlayerCarryActorCH(); return 0; }
+extern "C" intptr_t stub_PB_PlayerCarryActorHC_PB_PlayerCarryActorHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_PlayerCarryActorHC(); return 0; }
+extern "C" intptr_t stub_PB_PlayerChangeModelHC_PB_PlayerChangeModelHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_PlayerChangeModelHC(); return 0; }
+extern "C" intptr_t stub_PB_PlayerChangeViewModeHC_PB_PlayerChangeViewModeHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_PlayerChangeViewModeHC(); return 0; }
+extern "C" intptr_t stub_PB_PlayerClickCH_PB_PlayerClickCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_PlayerClickCH(); return 0; }
+extern "C" intptr_t stub_PB_PlayerDeformationSkinCH_PB_PlayerDeformationSkinCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_PlayerDeformationSkinCH(); return 0; }
+extern "C" intptr_t stub_PB_PlayerFreezingHC_PB_PlayerFreezingHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_PlayerFreezingHC(); return 0; }
+extern "C" intptr_t stub_PB_PlayerLevelModeHC_PB_PlayerLevelModeHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_PlayerLevelModeHC(); return 0; }
+extern "C" intptr_t stub_PB_PlayerMotionStateChangeCH_PB_PlayerMotionStateChangeCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_PlayerMotionStateChangeCH(); return 0; }
+extern "C" intptr_t stub_PB_PlayerMountActorHC_PB_PlayerMountActorHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_PlayerMountActorHC(); return 0; }
+extern "C" intptr_t stub_PB_PlayerMoveInputCH_PB_PlayerMoveInputCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_PlayerMoveInputCH(); return 0; }
+extern "C" intptr_t stub_PB_PlayerResetDeformationCH_PB_PlayerResetDeformationCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_PlayerResetDeformationCH(); return 0; }
+extern "C" intptr_t stub_PB_PlayerResetVehicleCH_PB_PlayerResetVehicleCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_PlayerResetVehicleCH(); return 0; }
+extern "C" intptr_t stub_PB_PlayerRestoreTransformSkinCH_PB_PlayerRestoreTransformSkinCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_PlayerRestoreTransformSkinCH(); return 0; }
+extern "C" intptr_t stub_PB_PlayerSaveArchHC_PB_PlayerSaveArchHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_PlayerSaveArchHC(); return 0; }
+extern "C" intptr_t stub_PB_PlayerScaleHC_PB_PlayerScaleHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_PlayerScaleHC(); return 0; }
+extern "C" intptr_t stub_PB_PlayerSelectShortcutCH_PB_PlayerSelectShortcutCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_PlayerSelectShortcutCH(); return 0; }
+extern "C" intptr_t stub_PB_PlayerSleepCH_PB_PlayerSleepCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_PlayerSleepCH(); return 0; }
+extern "C" intptr_t stub_PB_PlayerSpawnPointHC_PB_PlayerSpawnPointHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_PlayerSpawnPointHC(); return 0; }
+extern "C" intptr_t stub_PB_PlayerTameActorHC_PB_PlayerTameActorHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_PlayerTameActorHC(); return 0; }
+extern "C" intptr_t stub_PB_PrayTreeReqHC_PB_PrayTreeReqHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_PrayTreeReqHC(); return 0; }
+extern "C" intptr_t stub_PB_PrayTreeStageHC_PB_PrayTreeStageHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_PrayTreeStageHC(); return 0; }
+extern "C" intptr_t stub_PB_PrayTreeTimeUpdateHC_PB_PrayTreeTimeUpdateHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_PrayTreeTimeUpdateHC(); return 0; }
+extern "C" intptr_t stub_PB_PreOpenEditFCMUIHC_PB_PreOpenEditFCMUIHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_PreOpenEditFCMUIHC(); return 0; }
+extern "C" intptr_t stub_PB_RepairItemSuccessHC_PB_RepairItemSuccessHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_RepairItemSuccessHC(); return 0; }
+extern "C" intptr_t stub_PB_RespNpcShopInfoHC_PB_RespNpcShopInfoHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_RespNpcShopInfoHC(); return 0; }
+extern "C" intptr_t stub_PB_RocketAttribChangeHC_PB_RocketAttribChangeHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_RocketAttribChangeHC(); return 0; }
+extern "C" intptr_t stub_PB_SUMMONPETCH_PB_SUMMONPETCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_SUMMONPETCH(); return 0; }
+extern "C" intptr_t stub_PB_SelectMobSpawnerCH_PB_SelectMobSpawnerCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_SelectMobSpawnerCH(); return 0; }
+extern "C" intptr_t stub_PB_SendMyViewmodeToSpectatorCH_PB_SendMyViewmodeToSpectatorCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_SendMyViewmodeToSpectatorCH(); return 0; }
+extern "C" intptr_t stub_PB_SendMyViewmodeToSpectatorHC_PB_SendMyViewmodeToSpectatorHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_SendMyViewmodeToSpectatorHC(); return 0; }
+extern "C" intptr_t stub_PB_SetBobbingToSpectatorHC_PB_SetBobbingToSpectatorHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_SetBobbingToSpectatorHC(); return 0; }
+extern "C" intptr_t stub_PB_SetHookCH_PB_SetHookCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_SetHookCH(); return 0; }
+extern "C" intptr_t stub_PB_SetHookHC_PB_SetHookHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_SetHookHC(); return 0; }
+extern "C" intptr_t stub_PB_SetInfoCH_PB_SetInfoCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_SetInfoCH(); return 0; }
+extern "C" intptr_t stub_PB_SetPlayerModelAniCH_PB_SetPlayerModelAniCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_SetPlayerModelAniCH(); return 0; }
+extern "C" intptr_t stub_PB_SetPlayerModelAniHC_PB_SetPlayerModelAniHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_SetPlayerModelAniHC(); return 0; }
+extern "C" intptr_t stub_PB_SetSpectatorPlayerCH_PB_SetSpectatorPlayerCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_SetSpectatorPlayerCH(); return 0; }
+extern "C" intptr_t stub_PB_SetSpectatorPlayerHC_PB_SetSpectatorPlayerHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_SetSpectatorPlayerHC(); return 0; }
+extern "C" intptr_t stub_PB_SetSpectatorTypeHC_PB_SetSpectatorTypeHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_SetSpectatorTypeHC(); return 0; }
+extern "C" intptr_t stub_PB_ShapeAdditionAnimHC_PB_ShapeAdditionAnimHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_ShapeAdditionAnimHC(); return 0; }
 extern "C" intptr_t stub_PB_SkillCDHC_PB_SkillCDHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_SkillCDHC(); return 0; }
-extern "C" intptr_t stub_PB_SpecialItemUseCH_PB_SpecialItemUseCH(...) { return 0; }
-extern "C" intptr_t stub_PB_SyncTaskEnterWorldHC_PB_SyncTaskEnterWorldHC(...) { return 0; }
-extern "C" intptr_t stub_PB_SyncTriggerBlock_PB_SyncTriggerBlock(...) { return 0; }
-extern "C" intptr_t stub_PB_TRIGGERPLAYERATTRICH_PB_TRIGGERPLAYERATTRICH(...) { return 0; }
+extern "C" intptr_t stub_PB_SpecialItemUseCH_PB_SpecialItemUseCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_SpecialItemUseCH(); return 0; }
+extern "C" intptr_t stub_PB_SyncTaskEnterWorldHC_PB_SyncTaskEnterWorldHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_SyncTaskEnterWorldHC(); return 0; }
+extern "C" intptr_t stub_PB_SyncTriggerBlock_PB_SyncTriggerBlock(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_SyncTriggerBlock(); return 0; }
+extern "C" intptr_t stub_PB_TRIGGERPLAYERATTRICH_PB_TRIGGERPLAYERATTRICH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_TRIGGERPLAYERATTRICH(); return 0; }
 extern "C" intptr_t stub_PB_TrainMoveHC_PB_TrainMoveHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_TrainMoveHC(); return 0; }
-extern "C" intptr_t stub_PB_TransferAddDelHC_PB_TransferAddDelHC(...) { return 0; }
-extern "C" intptr_t stub_PB_TransferDataHC_PB_TransferDataHC(...) { return 0; }
-extern "C" intptr_t stub_PB_TransferNameTipHC_PB_TransferNameTipHC(...) { return 0; }
-extern "C" intptr_t stub_PB_TransferRecordHC_PB_TransferRecordHC(...) { return 0; }
-extern "C" intptr_t stub_PB_TransferTargetHC_PB_TransferTargetHC(...) { return 0; }
-extern "C" intptr_t stub_PB_TriggerOpenStoreHC_PB_TriggerOpenStoreHC(...) { return 0; }
-extern "C" intptr_t stub_PB_UpdateContainerHC_PB_UpdateContainerHC(...) { return 0; }
-extern "C" intptr_t stub_PB_UpdateMobBackpackHC_PB_UpdateMobBackpackHC(...) { return 0; }
-extern "C" intptr_t stub_PB_UpdateTaskHC_PB_UpdateTaskHC(...) { return 0; }
-extern "C" intptr_t stub_PB_UseItemByHomelandHC_PB_UseItemByHomelandHC(...) { return 0; }
-extern "C" intptr_t stub_PB_UsePackingFCMItemCH_PB_UsePackingFCMItemCH(...) { return 0; }
-extern "C" intptr_t stub_PB_UsePackingFcmItemHC_PB_UsePackingFcmItemHC(...) { return 0; }
+extern "C" intptr_t stub_PB_TransferAddDelHC_PB_TransferAddDelHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_TransferAddDelHC(); return 0; }
+extern "C" intptr_t stub_PB_TransferDataHC_PB_TransferDataHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_TransferDataHC(); return 0; }
+extern "C" intptr_t stub_PB_TransferNameTipHC_PB_TransferNameTipHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_TransferNameTipHC(); return 0; }
+extern "C" intptr_t stub_PB_TransferRecordHC_PB_TransferRecordHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_TransferRecordHC(); return 0; }
+extern "C" intptr_t stub_PB_TransferTargetHC_PB_TransferTargetHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_TransferTargetHC(); return 0; }
+extern "C" intptr_t stub_PB_TriggerOpenStoreHC_PB_TriggerOpenStoreHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_TriggerOpenStoreHC(); return 0; }
+extern "C" intptr_t stub_PB_UpdateContainerHC_PB_UpdateContainerHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_UpdateContainerHC(); return 0; }
+extern "C" intptr_t stub_PB_UpdateMobBackpackHC_PB_UpdateMobBackpackHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_UpdateMobBackpackHC(); return 0; }
+extern "C" intptr_t stub_PB_UpdateTaskHC_PB_UpdateTaskHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_UpdateTaskHC(); return 0; }
+extern "C" intptr_t stub_PB_UseItemByHomelandHC_PB_UseItemByHomelandHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_UseItemByHomelandHC(); return 0; }
+extern "C" intptr_t stub_PB_UsePackingFCMItemCH_PB_UsePackingFCMItemCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_UsePackingFCMItemCH(); return 0; }
+extern "C" intptr_t stub_PB_UsePackingFcmItemHC_PB_UsePackingFcmItemHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_UsePackingFcmItemHC(); return 0; }
 extern "C" intptr_t stub_PB_Vector3_PB_Vector3_2(...) { return 0; }
-extern "C" intptr_t stub_PB_VehicleAssembleLineHC_PB_VehicleAssembleLineHC(...) { return 0; }
-extern "C" intptr_t stub_PB_VehicleBindActorHC_PB_VehicleBindActorHC(...) { return 0; }
-extern "C" intptr_t stub_PB_VehicleItemIdHC_PB_VehicleItemIdHC(...) { return 0; }
-extern "C" intptr_t stub_PB_VehicleItemUseCH_PB_VehicleItemUseCH(...) { return 0; }
-extern "C" intptr_t stub_PB_VehiclePreBlockCH_PB_VehiclePreBlockCH(...) { return 0; }
-extern "C" intptr_t stub_PB_VehicleStartBlockCH_PB_VehicleStartBlockCH(...) { return 0; }
-extern "C" intptr_t stub_PB_VillageTotemActiveHC_PB_VillageTotemActiveHC(...) { return 0; }
-extern "C" intptr_t stub_PB_WorkshopItemInfoHC_PB_WorkshopItemInfoHC(...) { return 0; }
-extern "C" intptr_t stub_PB_WorldTimesHC_PB_WorldTimesHC(...) { return 0; }
-extern "C" intptr_t stub_PB_YMChangeRoleCH_PB_YMChangeRoleCH(...) { return 0; }
-extern "C" intptr_t stub_PB_YMChangeRoleHC_PB_YMChangeRoleHC(...) { return 0; }
-extern "C" intptr_t stub_PB_YMVoiceCH_PB_YMVoiceCH(...) { return 0; }
+extern "C" intptr_t stub_PB_VehicleAssembleLineHC_PB_VehicleAssembleLineHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_VehicleAssembleLineHC(); return 0; }
+extern "C" intptr_t stub_PB_VehicleBindActorHC_PB_VehicleBindActorHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_VehicleBindActorHC(); return 0; }
+extern "C" intptr_t stub_PB_VehicleItemIdHC_PB_VehicleItemIdHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_VehicleItemIdHC(); return 0; }
+extern "C" intptr_t stub_PB_VehicleItemUseCH_PB_VehicleItemUseCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_VehicleItemUseCH(); return 0; }
+extern "C" intptr_t stub_PB_VehiclePreBlockCH_PB_VehiclePreBlockCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_VehiclePreBlockCH(); return 0; }
+extern "C" intptr_t stub_PB_VehicleStartBlockCH_PB_VehicleStartBlockCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_VehicleStartBlockCH(); return 0; }
+extern "C" intptr_t stub_PB_VillageTotemActiveHC_PB_VillageTotemActiveHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_VillageTotemActiveHC(); return 0; }
+extern "C" intptr_t stub_PB_WorkshopItemInfoHC_PB_WorkshopItemInfoHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_WorkshopItemInfoHC(); return 0; }
+extern "C" intptr_t stub_PB_WorldTimesHC_PB_WorldTimesHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_WorldTimesHC(); return 0; }
+extern "C" intptr_t stub_PB_YMChangeRoleCH_PB_YMChangeRoleCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_YMChangeRoleCH(); return 0; }
+extern "C" intptr_t stub_PB_YMChangeRoleHC_PB_YMChangeRoleHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_YMChangeRoleHC(); return 0; }
+extern "C" intptr_t stub_PB_YMVoiceCH_PB_YMVoiceCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_YMVoiceCH(); return 0; }
 extern "C" intptr_t stub_PB_YMVoiceHC_PB_YMVoiceHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_YMVoiceHC(); return 0; }
 extern "C" intptr_t stub_PCControl_renderUI(...) { return 0; }
 extern "C" intptr_t stub_PCControl_setReversalY(...) { return 0; }
