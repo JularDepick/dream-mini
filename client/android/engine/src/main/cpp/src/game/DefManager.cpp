@@ -1120,39 +1120,30 @@ undefined4 DefManager::getOriginalBiomeDefById(int param_1)
 uint DefManager::getBiomeDefNum(int param_1, int param_2, int param_3)
 {
   int iVar1;
-
   if (param_2 == 1) {
     iVar1 = getBiomeDef(param_1);
-    if (iVar1 != 0) {
-      return (uint)*(ushort *)(uintptr_t)(undefined4)((param_3 + 0x18c) * 2 + iVar1);
-    }
-  }
-  else if (param_2 == 2) {
+    if (iVar1 != 0)
+      return (uint)*(uint16_t*)(unsigned long)((param_3 + 0x18c) * 2 + iVar1);
+  } else if (param_2 == 2) {
     iVar1 = getBiomeDef(param_1);
-    if (iVar1 != 0) {
-      return *(uint *)(uintptr_t)(undefined4)(iVar1 + (param_3 + 0x22) * 4 + 4);
-    }
-  }
-  else if (param_2 == 3) {
+    if (iVar1 != 0)
+      return *(uint *)(unsigned long)(iVar1 + (param_3 + 0x22) * 4 + 4);
+  } else if (param_2 == 3) {
     iVar1 = getBiomeDef(param_1);
-    if (iVar1 != 0) {
-      return *(uint *)(uintptr_t)(undefined4)(iVar1 + (param_3 + 0x2a) * 4 + 4);
-    }
-  }
-  else if (param_2 == 4) {
+    if (iVar1 != 0)
+      return *(uint *)(unsigned long)(iVar1 + (param_3 + 0x2a) * 4 + 4);
+  } else if (param_2 == 4) {
     iVar1 = getBiomeDef(param_1);
-    if (iVar1 != 0) {
-      return *(uint *)(uintptr_t)(undefined4)(iVar1 + (param_3 + 0x4a) * 4 + 4);
-    }
-  }
-  else if (param_2 == 5) {
+    if (iVar1 != 0)
+      return *(uint *)(unsigned long)(iVar1 + (param_3 + 0x4a) * 4 + 4);
+  } else if (param_2 == 5) {
     iVar1 = getBiomeDef(param_1);
-    if (iVar1 != 0) {
-      return *(uint *)(uintptr_t)(undefined4)(iVar1 + (param_3 + 0x62) * 4 + 4);
-    }
-  }
-  else if ((param_2 == 6) && (iVar1 = getBiomeDef(param_1), iVar1 != 0)) {
-    return *(uint *)(uintptr_t)(undefined4)(iVar1 + (param_3 + 0x38) * 4 + 4);
+    if (iVar1 != 0)
+      return *(uint *)(unsigned long)(iVar1 + (param_3 + 0x62) * 4 + 4);
+  } else if (param_2 == 6) {
+    iVar1 = getBiomeDef(param_1);
+    if (iVar1 != 0)
+      return *(uint *)(unsigned long)(iVar1 + (param_3 + 0x38) * 4 + 4);
   }
   return 0;
 }
@@ -1161,39 +1152,30 @@ uint DefManager::getBiomeDefNum(int param_1, int param_2, int param_3)
 undefined4 DefManager::getBiomeDefId(int param_1, int param_2, int param_3)
 {
   int iVar1;
-
   if (param_2 == 1) {
     iVar1 = getBiomeDef(param_1);
-    if (iVar1 != 0) {
-      return *(undefined4 *)(uintptr_t)(undefined4)((param_3 + 0x76) * 4 + iVar1);
-    }
-  }
-  else if (param_2 == 2) {
+    if (iVar1 != 0)
+      return *(undefined4 *)(unsigned long)((param_3 + 0x76) * 4 + iVar1);
+  } else if (param_2 == 2) {
     iVar1 = getBiomeDef(param_1);
-    if (iVar1 != 0) {
-      return *(undefined4 *)(uintptr_t)(undefined4)(iVar1 + (param_3 + 0x1e) * 4 + 4);
-    }
-  }
-  else if (param_2 == 3) {
+    if (iVar1 != 0)
+      return *(undefined4 *)(unsigned long)(iVar1 + (param_3 + 0x1e) * 4 + 4);
+  } else if (param_2 == 3) {
     iVar1 = getBiomeDef(param_1);
-    if (iVar1 != 0) {
-      return *(undefined4 *)(uintptr_t)(undefined4)(iVar1 + (param_3 + 0x26) * 4 + 4);
-    }
-  }
-  else if (param_2 == 4) {
+    if (iVar1 != 0)
+      return *(undefined4 *)(unsigned long)(iVar1 + (param_3 + 0x26) * 4 + 4);
+  } else if (param_2 == 4) {
     iVar1 = getBiomeDef(param_1);
-    if (iVar1 != 0) {
-      return *(undefined4 *)(uintptr_t)(undefined4)(iVar1 + (param_3 + 0x42) * 4 + 4);
-    }
-  }
-  else if (param_2 == 5) {
+    if (iVar1 != 0)
+      return *(undefined4 *)(unsigned long)(iVar1 + (param_3 + 0x42) * 4 + 4);
+  } else if (param_2 == 5) {
     iVar1 = getBiomeDef(param_1);
-    if (iVar1 != 0) {
-      return *(undefined4 *)(uintptr_t)(undefined4)(iVar1 + (param_3 + 0x5e) * 4 + 4);
-    }
-  }
-  else if ((param_2 == 6) && (iVar1 = getBiomeDef(param_1), iVar1 != 0)) {
-    return *(undefined4 *)(uintptr_t)(undefined4)(iVar1 + (param_3 + 0x2e) * 4 + 4);
+    if (iVar1 != 0)
+      return *(undefined4 *)(unsigned long)(iVar1 + (param_3 + 0x5e) * 4 + 4);
+  } else if (param_2 == 6) {
+    iVar1 = getBiomeDef(param_1);
+    if (iVar1 != 0)
+      return *(undefined4 *)(unsigned long)(iVar1 + (param_3 + 0x2e) * 4 + 4);
   }
   return 0;
 }
@@ -1532,14 +1514,14 @@ undefined4 DefManager::getRandGen()
 undefined4 DefManager::getOriginalOreTable()
 {
   preLoadOreCSV();
-  return (undefined4)(uintptr_t)((char *)this + 0x210);
+  return (undefined4)(unsigned long)thAt<0x210, void>(this);
 }
 
 // ---- getToolTable @ 00ad3f90  (DefManager::getToolTable())
 undefined4 DefManager::getToolTable()
 {
   preLoadToolCSV();
-  return (undefined4)(uintptr_t)((char *)this + 0x264);
+  return (undefined4)(unsigned long)thAt<0x264, void>(this);
 }
 
 // ---- getToolNum @ 00ad3fa0  (DefManager::getToolNum())
@@ -1560,7 +1542,7 @@ undefined4 DefManager::getMineToolIcon()
 undefined4 DefManager::getAchievementTable()
 {
   preLoadAchievementCSV();
-  return (undefined4)(uintptr_t)((char *)this + 0x430);
+  return (undefined4)(unsigned long)thAt<0x430, void>(this);
 }
 
 // ---- getCharDefTable @ 00adeabc  (DefManager::getCharDefTable())
@@ -1574,28 +1556,28 @@ undefined4 DefManager::getCharDefTable()
 undefined4 DefManager::getChestDefTable()
 {
   preLoadChestDef();
-  return (undefined4)(uintptr_t)((char *)this + 0x510);
+  return (undefined4)(unsigned long)thAt<0x510, void>(this);
 }
 
 // ---- getMobSpawnerTable @ 00adee34  (DefManager::getMobSpawnerTable())
 undefined4 DefManager::getMobSpawnerTable()
 {
   preLoadMobSpawnerDef();
-  return (undefined4)(uintptr_t)((char *)this + 0x538);
+  return (undefined4)(unsigned long)thAt<0x538, void>(this);
 }
 
 // ---- getGameRuleTable @ 00ae3850  (DefManager::getGameRuleTable())
 undefined4 DefManager::getGameRuleTable()
 {
   preLoadGameRuleDef();
-  return (undefined4)(uintptr_t)((char *)this + 0x688);
+  return (undefined4)(unsigned long)thAt<0x688, void>(this);
 }
 
 // ---- getMonsters @ 00ad6288  (DefManager::getMonsters())
 undefined4 DefManager::getMonsters()
 {
   preLoadMonsterCSV();
-  return (undefined4)(uintptr_t)((char *)this + 0x2f8);
+  return (undefined4)(unsigned long)thAt<0x2f8, void>(this);
 }
 
 // ---- getMonsterBiomesIDs @ 00ad78a0  (DefManager::getMonsterBiomesIDs())
@@ -1630,7 +1612,7 @@ int DefManager::getProjectileDefNum()
 undefined4 DefManager::getProjectileDefByIndex(int param_1)
 {
   preLoadProjectileDef();
-  return *(undefined4 *)(uintptr_t)(undefined4)(param_1 * 4 + SELF->f_0280);
+  return *(undefined4*)(unsigned long)(SELF->f_0280 + (uint32_t)param_1 * 4);
 }
 
 // ---- getCraftingDefNum @ 00ad4a54  (DefManager::getCraftingDefNum())
@@ -1644,7 +1626,7 @@ int DefManager::getCraftingDefNum()
 undefined4 DefManager::getCraftingDefByIndex(int param_1)
 {
   preLoadCraftingCSV();
-  return *(undefined4 *)(uintptr_t)(undefined4)(param_1 * 4 + SELF->f_02c4);
+  return *(undefined4*)(unsigned long)(SELF->f_02c4 + (uint32_t)param_1 * 4);
 }
 
 // ---- getMonsterDefNum @ 00ad6220  (DefManager::getMonsterDefNum())
@@ -1658,7 +1640,7 @@ int DefManager::getMonsterDefNum()
 undefined4 DefManager::getMonsterDefByIndex(int param_1)
 {
   preLoadMonsterCSV();
-  return *(undefined4 *)(uintptr_t)(undefined4)(param_1 * 4 + SELF->f_02ec);
+  return *(undefined4*)(unsigned long)(SELF->f_02ec + (uint32_t)param_1 * 4);
 }
 
 // ---- getFoodNum @ 00ad7db0  (DefManager::getFoodNum())
@@ -1686,7 +1668,7 @@ int DefManager::getPlantTreesDef(int param_1)
 undefined4 DefManager::getRoleActionDef(int param_1)
 {
   preLoadPlantTreesDef();
-  return *(undefined4 *)(uintptr_t)(undefined4)(param_1 * 4 + SELF->f_0758);
+  return *(undefined4*)(unsigned long)(SELF->f_0758 + (uint32_t)param_1 * 4);
 }
 
 // ---- getBuffEffectDefNum @ 00ad8820  (DefManager::getBuffEffectDefNum())
@@ -1728,7 +1710,7 @@ int DefManager::getFurnaceDefNum()
 undefined4 DefManager::getFurnaceDefByIndex(int param_1)
 {
   preLoadFurnaceCSV();
-  return *(undefined4 *)(uintptr_t)(undefined4)(param_1 * 4 + SELF->f_0408);
+  return *(undefined4*)(unsigned long)(SELF->f_0408 + (uint32_t)param_1 * 4);
 }
 
 // ---- getAchievementDefNum @ 00adb794  (DefManager::getAchievementDefNum())
@@ -1756,14 +1738,14 @@ int DefManager::getCurAccordEnchantsNum()
 undefined4 DefManager::getCurAccordEnchantDef(int param_1)
 {
   preLoadEnchantCSV();
-  return *(undefined4 *)(uintptr_t)(undefined4)(param_1 * 4 + SELF->f_04e8);
+  return *(undefined4*)(unsigned long)(SELF->f_04e8 + (uint32_t)param_1 * 4);
 }
 
 // ---- getOriginItemDef @ 00add628  (DefManager::getOriginItemDef(int))
 undefined4 DefManager::getOriginItemDef(int param_1)
 {
   preLoadItemCSV();
-  return *(undefined4 *)(uintptr_t)(undefined4)(param_1 * 4 + SELF->f_0258);
+  return *(undefined4*)(unsigned long)(SELF->f_0258 + (uint32_t)param_1 * 4);
 }
 
 // ---- getItemNum @ 00add6ac  (DefManager::getItemNum())
@@ -1784,7 +1766,7 @@ int DefManager::getRoleDefNum()
 undefined4 DefManager::getRoleSkinByIndex(int param_1)
 {
   preLoadRoleSkinDef();
-  return *(undefined4 *)(uintptr_t)(undefined4)(param_1 * 4 + SELF->f_0788);
+  return *(undefined4*)(unsigned long)(SELF->f_0788 + (uint32_t)param_1 * 4);
 }
 
 // ---- getRoleSkinNum @ 00ae021c  (DefManager::getRoleSkinNum())
@@ -1819,7 +1801,7 @@ int DefManager::getMiniCoinNum()
 undefined4 DefManager::getStoreHorseByIndex(int param_1)
 {
   preLoadStoreHorseDef();
-  return *(undefined4 *)(uintptr_t)(undefined4)(param_1 * 4 + SELF->f_0770);
+  return *(undefined4*)(unsigned long)(SELF->f_0770 + (uint32_t)param_1 * 4);
 }
 
 // ---- getStoreHorseNum @ 00ae1144  (DefManager::getStoreHorseNum())
@@ -3204,11 +3186,9 @@ int DefManager::getFileToLoadDef(int param_1)
 undefined4 DefManager::getGameRuleDef(int param_1)
 {
   preLoadGameRuleDef();
-  // 下表 idx 从 1 开始: idx < 1 或 idx >= 条数时返回 0 (原库同形)
-  if ((param_1 < 1) || (getGameRuleNum() <= param_1)) {
+  if (param_1 < 1 || getGameRuleNum() <= param_1)
     return 0;
-  }
-  return *(undefined4 *)(uintptr_t)(undefined4)(param_1 * 4 + SELF->f_0688);
+  return *(undefined4*)(unsigned long)(SELF->f_0688 + (uint32_t)param_1 * 4);
 }
 
 // ---- getRoleSkinDef @ 00ae01c4  (_ZN10DefManager14getRoleSkinDefEi)

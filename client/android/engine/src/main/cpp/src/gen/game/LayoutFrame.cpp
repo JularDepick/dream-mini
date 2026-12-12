@@ -1778,7 +1778,7 @@ void LayoutFrame::SetPoint(char const* p1, char const* p2, char const* p3, int n
 
   uVar1 = this->Name2FP((char const *)(uintptr_t)(__b_p1));
   uVar2 = this->Name2FP((char const *)(uintptr_t)(__b_p3));
-  stub_SetPoint_2(this,uVar1,__b_p2,uVar2,n4,n5);
+  this->SetPoint((FRAMEPOINT_T)(uintptr_t)uVar1, p2, (FRAMEPOINT_T)(uintptr_t)uVar2, n4, n5);
   return;
 }
 

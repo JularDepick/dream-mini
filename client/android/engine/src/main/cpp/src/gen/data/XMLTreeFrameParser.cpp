@@ -70,10 +70,8 @@ XMLTreeFrameParser::~XMLTreeFrameParser()
 // ---- LoadUIObjectParam @ 00f82608
 undefined4 XMLTreeFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, bool b3)
 {
-  uintptr_t __b_p1 = (uintptr_t)p1;
-  uintptr_t __b_v2 = (uintptr_t)&v2;
-  reinterpret_cast<XMLFrameParser *>(this)->LoadUIObjectParam((UIObject *)(uintptr_t)(__b_p1), (*(Ogre::XMLNode *)(void *)ui01_zero), 0);
-  return (undefined4)(1);
+  reinterpret_cast<XMLFrameParser*>(this)->LoadUIObjectParam(p1, v2, b3);
+  return 1;
 }
 
 static_assert(sizeof(XMLTreeFrameParser_layout32) == 12, "sizeof mismatch for XMLTreeFrameParser");

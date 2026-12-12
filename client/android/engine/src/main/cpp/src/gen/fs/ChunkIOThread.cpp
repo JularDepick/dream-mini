@@ -34,5 +34,5 @@ undefined4 ChunkIOThread::freeAndContinue(ChunkIOCmd& cmd)
 // orig: 0x009d22f0
 undefined4 ChunkIOThread::_run()
 {
-  return 0;
+  return (undefined4)2;
 }

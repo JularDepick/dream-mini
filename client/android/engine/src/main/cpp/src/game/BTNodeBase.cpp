@@ -166,7 +166,7 @@ uintptr_t BTNodeBase::GetRootNode() { return (uintptr_t)this->GetHeaderNode(); }
 // ---- GetBehaviorTreeInstance @ 00fbb3f8 ----
 uintptr_t BTNodeBase::GetBehaviorTreeInstance()
 {
-  uintptr_t root = this->GetRootNode();
+  unsigned long root = (unsigned long)this->GetRootNode();
   return root ? gpLdU32(root, 0x38) : 0;
 }
 

@@ -291,14 +291,12 @@ undefined4 MemMap::CheckNoGaps(MemMap* from, MemMap* to)
 {
   MemMap* cur = from;
   while (cur != 0) {
-    if (cur->mReadPos == to->mReadPos) {
+    if (cur->mReadPos == to->mReadPos)
       return 1;
-    }
-    const unsigned int next = (unsigned int)(uintptr_t)cur->mReadPos + (unsigned int)cur->mReadLen;
+    const uint32_t next = (uint32_t)(unsigned long)cur->mReadPos + (uint32_t)cur->mReadLen;
     MemMap* found = (MemMap*)GetLargestMemMapAt(next);
-    if (found == 0) {
+    if (found == 0)
       return 0;
-    }
     cur = found;
   }
   return 0;

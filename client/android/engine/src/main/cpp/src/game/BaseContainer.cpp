@@ -30,18 +30,12 @@ undefined4 BaseContainer::addItem(int, int, int, int, const int *, void *, const
 // ---- onSubtractItem @ 006f85e8
 void BaseContainer::onSubtractItem(uintptr_t p1, int n2, int n3)
 {
-  int iVar1;
-  undefined4 uVar2;
-  code *pcVar3;
-
-  if ((n2 != 0) && (iVar1 = ((BackPackGrid*)(uintptr_t)(n2))->getNum(), n3 <= iVar1)) {
-    ((BackPackGrid*)(uintptr_t)(n2))->addNum((int)(-n3));
-    iVar1 = ((BackPackGrid*)(uintptr_t)(n2))->getNum();
-    if (iVar1 == 0) {
-      ((BackPackGrid*)(uintptr_t)(n2))->clear();
-    }
-    pcVar3 = (code *)(uintptr_t)(*reinterpret_cast<uint32_t *>((char *)p1 + 0xc));
-    uVar2 = ((BackPackGrid*)(uintptr_t)(n2))->getIndex();
-    pcVar3(p1, uVar2);
+  int n = (int)((BackPackGrid*)((char*)n2))->getNum();
+  if (n2 != 0 && n3 <= n) {
+    ((BackPackGrid*)((char*)n2))->addNum(-n3);
+    if (((BackPackGrid*)((char*)n2))->getNum() == 0)
+      ((BackPackGrid*)((char*)n2))->clear();
+    FnPtr_t cb = (FnPtr_t)gpLdU32((unsigned long)p1, 0xc);
+    cb(p1, ((BackPackGrid*)((char*)n2))->getIndex());
   }
 }

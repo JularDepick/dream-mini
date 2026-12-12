@@ -40,7 +40,7 @@ void BTNTaskPlant::OnEnd()
     *thAt<0x64, uint32_t>(this) = 0x0;
     *thAt<0x68, uint32_t>(this) = 0xffffffff;
     *thAt<0x6C, uint32_t>(this) = 0x0;
-    this->OnEnd();
+    BTNodeTask::OnEnd();
   }
   return;
 }

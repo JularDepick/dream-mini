@@ -45,11 +45,10 @@ undefined4 BlockHalfCabinet::getPlaceBlockData(World*, WCoord const&, DirectionT
 // ---- onBlockPlacedBy @ 0x00db9edc
 void BlockHalfCabinet::onBlockPlacedBy(World* a1, WCoord const& a2, ClientPlayer* a3)
 {
-  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(a1)) + thVSlot<0x40>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)));
-  uintptr_t _t1 = ((ClientActor *)(uintptr_t)(a3))->getCurPlaceDir();
-  if (_t0 == 1) {
-  }
-  uintptr_t _t2 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(a1)) + thVSlot<0x50>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)));
+  int32_t collide = ((int32_t (*)(void *))(*(uintptr_t *)(*(uintptr_t *)a1 + thVSlot<0x40>())))((void *)a1);
+  uint32_t dir = ((ClientActor *)(uintptr_t)(a3))->getCurPlaceDir();
+  if (collide == 1) dir += 4;
+  ((void (*)(void *, void const *, int32_t, int32_t))(*(uintptr_t *)(*(uintptr_t *)a1 + thVSlot<0x50>())))((void *)a1, (void const *)&a2, (int32_t)dir, 3);
   return;
 }
 

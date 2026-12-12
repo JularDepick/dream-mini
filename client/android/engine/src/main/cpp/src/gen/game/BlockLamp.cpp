@@ -75,7 +75,7 @@ void BlockLamp::onBlockPlacedBy(World *world, WCoord const &pos, ClientPlayer *p
   if (f00a8_u8 == 0) {
     uint32_t dir = player->getCurPlaceDir();
     uintptr_t w = (uintptr_t)world;
-    (reinterpret_cast<void (*)(uintptr_t, uintptr_t, int, int)>(*(uintptr_t *)w))(w, (uintptr_t)&pos, (int)dir, 3);
+    (reinterpret_cast<void (*)(uintptr_t, uintptr_t, int, int)>(*(uintptr_t *)(*(uintptr_t *)w + thVSlot<0x50>())))(w, (uintptr_t)&pos, (int)dir, 3);
   }
   return;
 }

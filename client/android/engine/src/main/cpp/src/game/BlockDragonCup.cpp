@@ -71,10 +71,9 @@ undefined4 BlockDragonCup::createContainer(World *w1, WCoord const &p2)
 // ---- onBlockPlacedBy @ 00da2b64  (_ZN14BlockDragonCup15onBlockPlacedByEP5WorldRK6WCoordP11ClientPlayer)
 void BlockDragonCup::onBlockPlacedBy(World *w1, WCoord const &p2, ClientPlayer *p3)
 {
-  uint32_t data = (uint32_t)w1->getBlockData((uintptr_t)&p2);
-  /* 已放成 4 号朝向时, 追加放置朝向并保留 8 号标记位. */
+  uint32_t data = (uint32_t)w1->getBlockData((unsigned long)&p2);
   if ((data & 7u) == 4u)
-    w1->setBlockData((uintptr_t)&p2, (int)(p3->getCurPlaceDir() | 8u), 2);
+    w1->setBlockData((unsigned long)&p2, (int)(p3->getCurPlaceDir() | 8u), 2);
 }
 
 // ---- convertDataByRotate @ 00da2b9c  (_ZN14BlockDragonCup19convertDataByRotateEii)

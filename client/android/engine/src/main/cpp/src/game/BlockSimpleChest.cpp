@@ -59,7 +59,7 @@ int BlockSimpleChest::getProtoBlockGeomID(int *p1, int *p2)
 // ---- onBlockPlacedBy @ 00d9c864  (_ZN16BlockSimpleChest15onBlockPlacedByEP5WorldRK6WCoordP11ClientPlayer)
 void BlockSimpleChest::onBlockPlacedBy(World *w1, WCoord const &p2, ClientPlayer *p3)
 {
-  w1->setBlockData((uintptr_t)&p2, (int)p3->getCurPlaceDir(), 3);
+  w1->setBlockData((unsigned long)&p2, (int)p3->getCurPlaceDir(), 3);
 }
 
 // ---- createContainer @ 00d9c89c  (_ZN16BlockSimpleChest15createContainerEP5WorldRK6WCoord)

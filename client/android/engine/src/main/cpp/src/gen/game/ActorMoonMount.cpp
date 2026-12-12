@@ -83,13 +83,11 @@ void ActorMoonMount::doSkillAttack(ClientActor*)
 // ---- getHorseFlySkills @ 00d0f714
 void ActorMoonMount::getHorseFlySkills(float *param_2)
 {
-  // 原库先调 ActorHorse::getHorseSkill(this,0x24,0), 再分支; 这些是基类具名调用.
   uint32_t fly = ActorHorse::getHorseSkill(0x24, 0);
-  if (fly == 0) {
-    ActorHorse::getHorseFlySkills(reinterpret_cast<uintptr_t>(param_2));
-  } else {
-    ActorHorse::getHorseSkill(0x24, reinterpret_cast<uintptr_t>(param_2));
-  }
+  if (fly == 0)
+    ActorHorse::getHorseFlySkills((unsigned long)param_2);
+  else
+    ActorHorse::getHorseSkill(0x24, (unsigned long)param_2);
   return;
 }
 

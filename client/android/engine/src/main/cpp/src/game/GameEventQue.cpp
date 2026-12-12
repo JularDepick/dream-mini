@@ -328,12 +328,12 @@ void GameEventQue::postGameResume()
 // ---- postHttpDownloadProgress @ 00afd7a8
 void GameEventQue::postHttpDownloadProgress(int p1, int p2, void* p3)
 {
-  uint32_t *const pEv = reinterpret_cast<uint32_t *>(allocEvent());
-  pEv[2] = p1;
-  pEv[3] = p2;
-  pEv[4] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p3));
+  uint32_t *const pEv = (uint32_t*)allocEvent();
+  pEv[2] = (uint32_t)p1;
+  pEv[3] = (uint32_t)p2;
+  pEv[4] = (uint32_t)(unsigned long)p3;
   pEv[0] = 2;
-  pushEvent(reinterpret_cast<GameEvent *>(pEv));
+  pushEvent((GameEvent*)pEv);
 }
 
 // ---- postHTTPFileUploadProgress @ 00afd7cc
@@ -359,15 +359,15 @@ void GameEventQue::postHTTPFileDownloadProgress(int p1, int p2)
 // ---- postMapTransfer @ 00afd80c
 void GameEventQue::postMapTransfer(int p1, long long p2, long long p3, int p4)
 {
-  uint32_t *const pEv = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(allocEvent()));
-  pEv[4] = static_cast<uint32_t>(p2);
-  pEv[5] = static_cast<uint32_t>(static_cast<uint64_t>(p2) >> 32);
-  pEv[6] = static_cast<uint32_t>(p3);
-  pEv[7] = static_cast<uint32_t>(static_cast<uint64_t>(p3) >> 32);
-  pEv[2] = static_cast<uint32_t>(p1);
+  uint32_t *const pEv = (uint32_t*)(unsigned long)allocEvent();
+  pEv[4] = (uint32_t)p2;
+  pEv[5] = (uint32_t)((uint64_t)p2 >> 32);
+  pEv[6] = (uint32_t)p3;
+  pEv[7] = (uint32_t)((uint64_t)p3 >> 32);
+  pEv[2] = (uint32_t)p1;
   pEv[0] = 0x4e;
-  pEv[8] = static_cast<uint32_t>(p4);
-  pushEvent(reinterpret_cast<GameEvent *>(pEv));
+  pEv[8] = (uint32_t)p4;
+  pushEvent((GameEvent*)pEv);
 }
 
 // ---- postSyncWorldList @ 00afd83c
@@ -477,15 +477,14 @@ void GameEventQue::postTcpSocketRecvMsg()
 // ---- postWorldChange @ 00afd980
 void GameEventQue::postWorldChange(long long p1, long long p2, int p3)
 {
-  uint32_t *const pEv = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(allocEvent()));
-  /* 原库只写 p1 高字; pEv[6] 写调用方栈残留 (param_7), 不可复现, 置 0. */
-  pEv[2] = static_cast<uint32_t>(static_cast<uint64_t>(p1) >> 32);
-  pEv[3] = static_cast<uint32_t>(p2);
-  pEv[4] = static_cast<uint32_t>(static_cast<uint64_t>(p2) >> 32);
-  pEv[5] = static_cast<uint32_t>(p3);
+  uint32_t *const pEv = (uint32_t*)(unsigned long)allocEvent();
+  pEv[2] = (uint32_t)((uint64_t)p1 >> 32);
+  pEv[3] = (uint32_t)p2;
+  pEv[4] = (uint32_t)((uint64_t)p2 >> 32);
+  pEv[5] = (uint32_t)p3;
   pEv[0] = 10;
   pEv[6] = 0;
-  pushEvent(reinterpret_cast<GameEvent *>(pEv));
+  pushEvent((GameEvent*)pEv);
 }
 
 // ---- postLastPing @ 00afd9ac
@@ -519,16 +518,16 @@ void GameEventQue::postSignInChange()
 // ---- postUseStash @ 00afda0c
 void GameEventQue::postUseStash(int* p1, int* p2, int p3)
 {
-  uint32_t *const pEv = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(allocEvent()));
+  uint32_t *const pEv = (uint32_t*)(unsigned long)allocEvent();
   pEv[0] = 0x3d;
-  pEv[2] = static_cast<uint32_t>(p3);
+  pEv[2] = (uint32_t)p3;
   if (p3 > 0) {
     for (int i = 0; i < p3; ++i) {
-      pEv[3 + i] = static_cast<uint32_t>(p1[i]);
-      pEv[103 + i] = static_cast<uint32_t>(p2[i]);
+      pEv[3 + i] = (uint32_t)p1[i];
+      pEv[103 + i] = (uint32_t)p2[i];
     }
   }
-  pushEvent(reinterpret_cast<GameEvent *>(pEv));
+  pushEvent((GameEvent*)pEv);
 }
 
 // ---- postCustomGameStage @ 00afda5c
@@ -641,14 +640,14 @@ void GameEventQue::postAchievementReward(int p1, int p2)
 // ---- postMapLoadedResult @ 00afdbd8
 void GameEventQue::postMapLoadedResult(int p1, long long p2, long long p3)
 {
-  uint32_t *const pEv = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(allocEvent()));
-  pEv[2] = static_cast<uint32_t>(p2);
-  pEv[3] = static_cast<uint32_t>(static_cast<uint64_t>(p2) >> 32);
-  pEv[4] = static_cast<uint32_t>(p1);
+  uint32_t *const pEv = (uint32_t*)(unsigned long)allocEvent();
+  pEv[2] = (uint32_t)p2;
+  pEv[3] = (uint32_t)((uint64_t)p2 >> 32);
+  pEv[4] = (uint32_t)p1;
   pEv[0] = 0x55;
-  pEv[6] = static_cast<uint32_t>(p3);
-  pEv[7] = static_cast<uint32_t>(static_cast<uint64_t>(p3) >> 32);
-  pushEvent(reinterpret_cast<GameEvent *>(pEv));
+  pEv[6] = (uint32_t)p3;
+  pEv[7] = (uint32_t)((uint64_t)p3 >> 32);
+  pushEvent((GameEvent*)pEv);
 }
 
 // ---- postAddBuddySuccess @ 00afdc04
@@ -723,12 +722,11 @@ void GameEventQue::postNetChange()
 // ---- postWorldDownComplete @ 00afdce4
 void GameEventQue::postWorldDownComplete(long long p1)
 {
-  uint32_t *const pEv = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(allocEvent()));
-  /* 原库只写高字(p1>>32); pEv[3] 写 r3 残留, 置 0. */
-  pEv[2] = static_cast<uint32_t>(static_cast<uint64_t>(p1) >> 32);
+  uint32_t *const pEv = (uint32_t*)(unsigned long)allocEvent();
+  pEv[2] = (uint32_t)((uint64_t)p1 >> 32);
   pEv[3] = 0;
   pEv[0] = 0x28;
-  pushEvent(reinterpret_cast<GameEvent *>(pEv));
+  pushEvent((GameEvent*)pEv);
 }
 
 // ---- postInfoTips @ 00afdd04
@@ -1468,15 +1466,14 @@ void GameEventQue::postActorBodyAnimEnd(int p1)
 // ---- postCreateWorldByTmp @ 00afe970
 void GameEventQue::postCreateWorldByTmp(long long p1, long long p2, int p3)
 {
-  uint32_t *const pEv = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(allocEvent()));
-  /* 原库字段序: +8 = p3, +12 = p2 高字, +16 = p1 高字, +20 = p2 低字; +24 写栈残留置 0. */
+  uint32_t *const pEv = (uint32_t*)(unsigned long)allocEvent();
   pEv[0] = 0x88;
-  pEv[2] = static_cast<uint32_t>(p3);
-  pEv[3] = static_cast<uint32_t>(static_cast<uint64_t>(p2) >> 32);
-  pEv[4] = static_cast<uint32_t>(static_cast<uint64_t>(p1) >> 32);
-  pEv[5] = static_cast<uint32_t>(p2);
+  pEv[2] = (uint32_t)p3;
+  pEv[3] = (uint32_t)((uint64_t)p2 >> 32);
+  pEv[4] = (uint32_t)((uint64_t)p1 >> 32);
+  pEv[5] = (uint32_t)p2;
   pEv[6] = 0;
-  pushEvent(reinterpret_cast<GameEvent *>(pEv));
+  pushEvent((GameEvent*)pEv);
 }
 
 // ---- postPlayerDigBlockEnd @ 00afe99c
@@ -1491,12 +1488,11 @@ void GameEventQue::postPlayerDigBlockEnd(int p1)
 // ---- postMonsterDie @ 00afe9b8
 void GameEventQue::postMonsterDie(long long p1)
 {
-  uint32_t *const pEv = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(allocEvent()));
-  /* 原库只写高字(p1>>32); +12 写 r3 残留置 0. */
+  uint32_t *const pEv = (uint32_t*)(unsigned long)allocEvent();
   pEv[0] = 0x8a;
-  pEv[2] = static_cast<uint32_t>(static_cast<uint64_t>(p1) >> 32);
+  pEv[2] = (uint32_t)((uint64_t)p1 >> 32);
   pEv[3] = 0;
-  pushEvent(reinterpret_cast<GameEvent *>(pEv));
+  pushEvent((GameEvent*)pEv);
 }
 
 // ---- postEnterMiniLobbyFrame @ 00afe9d8

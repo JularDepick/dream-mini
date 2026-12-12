@@ -255,7 +255,7 @@ int DoubleSlider::GetTypeName()
 // ---- ReplaceSpecialName @ 00f7cfd0
 void DoubleSlider::ReplaceSpecialName()
 {
-  stub_stub_Frame_ReplaceSpecialName();
+  reinterpret_cast<Frame *>(this)->Frame::ReplaceSpecialName();
   if (ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x164>(this)))) != 0) {
     ((ui01_Fn)(*(void **)(*ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x164>(this)))) + 0x18)))();
   }
@@ -767,7 +767,7 @@ void DoubleSlider::CopyMembers(DoubleSlider* p1)
   int iVar1;
 
   if (__b_p1 != 0) {
-    stub_stub_Frame_CopyMembers();
+    reinterpret_cast<Frame *>(this)->Frame::CopyMembers(reinterpret_cast<Frame *>(p1));
     iVar1 = **(int **)(__b_p1 + 0xa0);
     *(int *)(__b_p1 + 0x164) = iVar1;
     *(int *)(iVar1 + 0x18) = *(int *)(iVar1 + 0x18) + 1;

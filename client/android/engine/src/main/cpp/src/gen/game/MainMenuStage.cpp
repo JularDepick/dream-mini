@@ -105,7 +105,7 @@ int MainMenuStage::getName()
 // ---- getSelectRoleIndex @ 00a2caec
 undefined4 MainMenuStage::getSelectRoleIndex()
 {
-  return (undefined4)0;
+  return (undefined4)1;
 }
 
 // ---- getTypeName @ 00a2b808
@@ -123,7 +123,7 @@ undefined4 MainMenuStage::isInGame()
 // ---- load @ 00a2b8fc
 undefined4 MainMenuStage::load(ClientManager*)
 {
-  return (undefined4)0;
+  return (undefined4)1;
 }
 
 // ---- loadBGWorld @ 00a2c7c0
@@ -178,5 +178,5 @@ void MainMenuStage::update(float)
 // ---- updateLoad @ 00a2c4e4
 undefined4 MainMenuStage::updateLoad()
 {
-  return (undefined4)0;
+  return (undefined4)1;
 }

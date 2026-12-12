@@ -33,50 +33,46 @@ void ActorFallingGravel::save(flatbuffers::FlatBufferBuilder&)
 // ---- load @ 0x00db75c8 ----
 void ActorFallingGravel::load(uintptr_t p1, int n2)
 {
-  intptr_t param_1 = (intptr_t)this;
-  int *param_2 = (int *)(intptr_t)p1;
+  int *param_2 = (int*)p1;
   uint *puVar1;
-  intptr_t iVar2;
+  intptr_t iVar2 = 0;
   uint uVar3;
   uint *puVar4;
   uint uVar5;
   bool bVar6;
-
-  puVar4 = (uint *)((intptr_t)param_2 - *param_2);
+  puVar4 = (uint*)((intptr_t)param_2 - *param_2);
   uVar3 = (uint)(uint16_t)*puVar4;
-  iVar2 = 0;
   if (4 < uVar3) {
     puVar1 = puVar4 + 1;
-    puVar4 = (uint *)((intptr_t)param_2 + (uint)(uint16_t)*puVar1);
-    uVar3 = 0;
+    puVar4 = (uint*)((intptr_t)param_2 + (uint)(uint16_t)*puVar1);
     if ((uint16_t)*puVar1 != 0) {
       uVar3 = *puVar4;
       iVar2 = (intptr_t)puVar4 + uVar3;
     }
   }
-  ClientActor::loadActorCommon((uintptr_t)iVar2);
+  ClientActor::loadActorCommon((unsigned long)iVar2);
   uVar3 = 0;
-  if ((6 < *(uint16_t *)((intptr_t)param_2 - *param_2)) && (uVar5 = (uint)((uint16_t *)((intptr_t)param_2 - *param_2))[3], uVar5 != 0)) {
-    uVar3 = (uint)*(uint16_t *)((intptr_t)param_2 + uVar5);
-  }
-  *(uint *)(param_1 + 0x1bc) = uVar3;
+  if ((6 < *(uint16_t*)((intptr_t)param_2 - *param_2)) &&
+      (uVar5 = (uint)((uint16_t*)((intptr_t)param_2 - *param_2))[3], uVar5 != 0))
+    uVar3 = (uint)*(uint16_t*)((intptr_t)param_2 + uVar5);
+  *thAt<0x1bc, uint>(this) = uVar3;
   uVar3 = 0;
-  if ((8 < *(uint16_t *)((intptr_t)param_2 - *param_2)) && (uVar5 = (uint)((uint16_t *)((intptr_t)param_2 - *param_2))[4], uVar5 != 0)) {
-    uVar3 = (uint)*(uint16_t *)((intptr_t)param_2 + uVar5);
-  }
-  *(uint *)(param_1 + 0x1c0) = uVar3;
+  if ((8 < *(uint16_t*)((intptr_t)param_2 - *param_2)) &&
+      (uVar5 = (uint)((uint16_t*)((intptr_t)param_2 - *param_2))[4], uVar5 != 0))
+    uVar3 = (uint)*(uint16_t*)((intptr_t)param_2 + uVar5);
+  *thAt<0x1c0, uint>(this) = uVar3;
   bVar6 = false;
-  if ((10 < *(uint16_t *)((intptr_t)param_2 - *param_2)) && (uVar3 = (uint)((uint16_t *)((intptr_t)param_2 - *param_2))[5], uVar3 != 0)) {
-    bVar6 = *(char *)((intptr_t)param_2 + uVar3) != '\0';
-  }
-  *(bool *)(param_1 + 0x1c4) = bVar6;
+  if ((10 < *(uint16_t*)((intptr_t)param_2 - *param_2)) &&
+      (uVar3 = (uint)((uint16_t*)((intptr_t)param_2 - *param_2))[5], uVar3 != 0))
+    bVar6 = *(char*)((intptr_t)param_2 + uVar3) != '\0';
+  *thAt<0x1c4, bool>(this) = bVar6;
   return;
 }
 
 // ---- enterWorld @ 0x00db8528 ----
 void ActorFallingGravel::enterWorld(World* arg1)
 {
-  ClientActor::enterWorld((uintptr_t)arg1);
+  ClientActor::enterWorld((unsigned long)arg1);
   return;
 }
 
@@ -90,13 +86,11 @@ void ActorFallingGravel::leaveWorld(bool arg1)
 // ---- tick @ 0x00db7544 ----
 void ActorFallingGravel::tick()
 {
-  if (f01bc_u32 == 0) {
+  if (*thAt<0x1bc, int>(this) == 0)
     ClientActor::setNeedClear(0);
-  }
-  uintptr_t uVar1 = rbGetPtrSlot(f00a8_ptr);
-  if (uVar1 != 0) {
-    ((ui01_Fn)(*(uintptr_t *)(*(uintptr_t *)uVar1 + thVSlot<0xc>())))();
-  }
+  unsigned long uVar1 = rbGetPtrSlot(f00a8_ptr);
+  if (uVar1 != 0)
+    ((ui01_Fn)(*(unsigned long*)(*(unsigned long*)uVar1 + thVSlot<0xc>())))();
   return;
 }
 

@@ -10,6 +10,7 @@
 #include "game/World.h"
 #include "game/ClientPlayer.h"
 #include "game/ClientActorMgr.h"
+#include "gen/physics/CollisionDetect.h"
 #include "wm_stubs.h"
 #include "BlockChair.h"
 
@@ -49,16 +50,15 @@ void BlockChair::createCollideData(CollisionDetect *p1, World *w2, WCoord const 
 {
   (void)w2;
   G14Coord3 const &c = g14Coord(p3);
-  /* 原库碰撞盒按 1/100 格缩放: 底面取格点, 高度只抬 0x3c (=60), 比其他方块矮. */
-  G15Vec3i vmin;
-  G15Vec3i vmax;
+  WCoord vmin;
+  WCoord vmax;
   vmin.x = c.x * 100;
   vmin.y = c.y * 100;
   vmin.z = c.z * 100;
   vmax.x = vmin.x + 100;
   vmax.y = vmin.y + 0x3c;
   vmax.z = vmin.z + 100;
-  stub_CollisionDetect_addObstacle(p1, &vmin, &vmax);
+  p1->addObstacle(vmin, vmax);
 }
 
 // ---- createContainer @ 00db0b74  (_ZN9BlockChair15createContainerEP5WorldRK6WCoord)

@@ -53,8 +53,8 @@ void BlockChestInitial::onBlockRemoved(World*, WCoord const&, int, int)
 // ---- onBlockPlacedBy @ 0x00d9c4b0
 void BlockChestInitial::onBlockPlacedBy(World* a1, WCoord const& a2, ClientPlayer* a3)
 {
-  uintptr_t _t0 = ((ClientActor *)(uintptr_t)(a3))->getCurPlaceDir();
-  uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)((uintptr_t)(*(uint32_t *)(uintptr_t)(a1)) + thVSlot<0x50>())))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)));
+  uint32_t dir = ((ClientActor *)(uintptr_t)(a3))->getCurPlaceDir();
+  ((void (*)(void *, void const *, int32_t, int32_t))(*(uintptr_t *)(*(uintptr_t *)a1 + thVSlot<0x50>())))((void *)a1, (void const *)&a2, (int32_t)dir, 3);
   return;
 }
 

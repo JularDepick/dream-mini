@@ -122,10 +122,9 @@ void AccountData::delOWScore(long long)
 // ---- getAccountItem @ 0x009f9a6c
 int AccountData::getAccountItem(int p1)
 {
-  if (getBagSize() <= p1) {
+  if (getBagSize() <= p1)
     return 0;
-  }
-  return (int)((uintptr_t)*(uint32_t *)((uintptr_t)this) + ((uintptr_t)p1 << 3));
+  return *(int*)((char*)this + ((unsigned long)p1 << 3));
 }
 
 // ---- getAccountItemById @ 009f99f4 ----
