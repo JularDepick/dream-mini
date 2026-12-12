@@ -1850,8 +1850,6 @@ int ModEditorManager::getStatusDefById(int n1) {
 
 // ---- getStatusDef @ 007f06d0  (_ZN16ModEditorManager12getStatusDefEi)
 uint32_t ModEditorManager::getStatusDef(int n1) {
-  uintptr_t v2 = 0;
-  uintptr_t v3 = 0;
   uint32_t uVar1;
   int iVar2;
   int iVar3;
@@ -1888,8 +1886,6 @@ int ModEditorManager::getNpcShopDefById(int n1) {
 
 // ---- getNpcShopDef @ 007f0744  (_ZN16ModEditorManager13getNpcShopDefEi)
 uint32_t ModEditorManager::getNpcShopDef(int n1) {
-  uintptr_t v2 = 0;
-  uintptr_t v3 = 0;
   uint32_t uVar1;
   int iVar2;
   int iVar3;

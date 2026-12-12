@@ -3386,8 +3386,6 @@ uint ModManager::tryGetStatusDefEx(int n1) {
 
 // ---- tryGetStatusDefByIndex @ 008107c0  (_ZN10ModManager22tryGetStatusDefByIndexEi)
 uint32_t ModManager::tryGetStatusDefByIndex(int n1) {
-  uintptr_t v2 = 0;
-  uintptr_t v3 = 0;
   uint32_t uVar1;
   int iVar2;
   uint uVar3;

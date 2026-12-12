@@ -269,7 +269,7 @@ void TreeFrame::CopyMembers(TreeFrame* p1)
 {
   uintptr_t __b_p1 = (uintptr_t)p1;
   if (__b_p1 != 0) {
-    stub_stub_Frame_CopyMembers();
+    reinterpret_cast<Frame *>(this)->Frame::CopyMembers(reinterpret_cast<Frame *>(p1));
   }
   return;
 }

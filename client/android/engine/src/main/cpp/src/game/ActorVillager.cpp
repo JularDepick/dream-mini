@@ -1425,8 +1425,6 @@ uint32_t ActorVillager::dyeHair(uintptr_t p1) {
 
 // ---- setHairId @ 00d492c4  (_ZN13ActorVillager9setHairIdEi)
 void ActorVillager::setHairId(int n1) {
-  uintptr_t v2 = 0;
-  uintptr_t v3 = 0;
   if (0 < n1) {
     setHairColor((uintptr_t)(this), fld_0x2d0_u32());
   }

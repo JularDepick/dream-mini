@@ -245,7 +245,6 @@ void ClientActorPet::tick() {
 
 // ---- update @ 00d6cf28  (_ZN14ClientActorPet6updateEf)
 void ClientActorPet::update(float f1) {
-  uint32_t __v_f1 = __fb(f1);
   ClientLiving::update((uintptr_t)this);
 }
 

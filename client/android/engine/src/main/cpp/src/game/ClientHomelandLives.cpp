@@ -262,7 +262,6 @@ void ClientHomelandLives::tick() {
 
 // ---- update @ 00d76398  (_ZN19ClientHomelandLives6updateEf)
 void ClientHomelandLives::update(float f1) {
-  uint32_t __v_f1 = __fb(f1);
   ClientLiving::update((uintptr_t)this);
 }
 

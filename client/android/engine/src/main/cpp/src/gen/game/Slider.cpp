@@ -322,7 +322,7 @@ int Slider::GetTypeName()
 // ---- ReplaceSpecialName @ 00f39218
 void Slider::ReplaceSpecialName()
 {
-  stub_stub_Frame_ReplaceSpecialName();
+  reinterpret_cast<Frame *>(this)->Frame::ReplaceSpecialName();
   if (ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x164>(this)))) != 0) {
     ((ui01_Fn)(*(void **)(*ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x164>(this)))) + 0x18)))();
   }
@@ -901,10 +901,10 @@ void Slider::CopyMembers(Slider* p1)
   int iVar2;
 
   if (__b_p1 != 0) {
-    stub_stub_Frame_CopyMembers();
+    reinterpret_cast<Frame *>(this)->Frame::CopyMembers(reinterpret_cast<Frame *>(p1));
     if ((*(int32_t *)((char *)thAt<0x164>(this))) != 0) {
-      uVar1 = this->GetName();
-      iVar2 = this->FindRegionsIndex((char const *)(uintptr_t)(__b_p1));
+      uVar1 = reinterpret_cast<UIObject *>(*reinterpret_cast<uint32_t *>((char *)thAt<0x164>(this)))->GetName();
+      iVar2 = reinterpret_cast<Slider *>(__b_p1)->FindRegionsIndex((char const *)(uintptr_t)uVar1);
       if (iVar2 < 1) {
         iVar2 = (**(ui01_Fn *)*ui01_ptr<uint32_t *>((*(uint32_t *)((char *)thAt<0x164>(this)))))();
         *(int *)(__b_p1 + 0x164) = iVar2;

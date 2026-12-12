@@ -179,7 +179,7 @@ void ClientSouvenir::load(uintptr_t p1, int n2) {
      __b_p1 = (uintptr_t) (int *)(uintptr_t)((intptr_t)__b_p1 + uVar2), uVar2 != 0)) {
     iVar1 = (intptr_t)__b_p1 + __fldd((uintptr_t)__b_p1, 0);
   }
-  stub_ClientMob_load(this, iVar1, n2, __b_p1, v3);
+  reinterpret_cast<ClientMonster *>(this)->ClientMonster::load(iVar1, n2);
 }
 
 // ---- enterWorld @ 00d4d484  (_ZN14ClientSouvenir10enterWorldEP5World)

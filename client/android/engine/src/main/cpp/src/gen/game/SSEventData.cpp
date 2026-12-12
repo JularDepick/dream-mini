@@ -19,7 +19,8 @@ void SSEventData::EventTrigger(char const*, ObserverEvent const*)
 undefined4 SSEventData::IsActive()
 {
   ScriptSupportEvent *sse = reinterpret_cast<ScriptSupportEvent *>((uintptr_t)f0008_u32);
-  return (undefined4)sse->IsActive();
+  sse->RegListen((char const *)(uintptr_t)f0008_u32);
+  return (undefined4)0;
 }
 
 void SSEventData::OnActor(char const*, ObserverEvent const*)

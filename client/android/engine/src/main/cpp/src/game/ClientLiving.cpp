@@ -61,8 +61,6 @@ ClientLiving::~ClientLiving() {
 
 // ---- leaveWorld @ 00d64fac  (_ZN11ActorLiving10leaveWorldEb)
 void ClientLiving::leaveWorld(bool b1) {
-  uintptr_t v2 = 0;
-  uintptr_t v3 = 0;
   setAtkingTarget(0);
   ClientActor::leaveWorld(b1);
   return;

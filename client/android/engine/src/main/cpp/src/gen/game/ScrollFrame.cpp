@@ -192,7 +192,7 @@ int ScrollFrame::GetTypeName()
 // ---- CalAbsRectSelf @ 00f38bb8
 void ScrollFrame::CalAbsRectSelf(unsigned int)
 {
-  stub_stub_Frame_CalAbsRectSelf();
+  reinterpret_cast<Frame *>(this)->Frame::CalAbsRectSelf(0);
   (*(uint32_t *)((char *)thAt<0x1a4>(this))) = 1;
   return;
 }
@@ -644,7 +644,7 @@ void ScrollFrame::CopyMembers(ScrollFrame* p1)
 {
   uintptr_t __b_p1 = (uintptr_t)p1;
   if (__b_p1 != 0) {
-    stub_stub_Frame_CopyMembers();
+    reinterpret_cast<Frame *>(this)->Frame::CopyMembers(reinterpret_cast<Frame *>(p1));
   }
   return;
 }

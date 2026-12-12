@@ -4481,9 +4481,6 @@ LAB_00d6b5ca:
 
 // ---- spawnActor @ 00d6b6bc  (_ZN14ClientActorMgr10spawnActorEP11ClientActoriiiff)
 void ClientActorMgr::spawnActor(uintptr_t p1, int n2, int n3, int n4, float f5, float f6) {
-  uintptr_t __b_p1 = (uintptr_t)p1;
-  uintptr_t __v_f5 = __fb(f5);
-  uintptr_t __v_f6 = __fb(f6);
   spawnActor_2();
   return;
 }

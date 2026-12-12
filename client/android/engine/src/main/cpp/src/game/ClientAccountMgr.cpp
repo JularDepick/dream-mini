@@ -1477,8 +1477,6 @@ uintptr_t ClientAccountMgr::doCreateWorld(uintptr_t p1, int64_t v2, uintptr_t p3
 
 // ---- doCreateWorldForEducation @ 00a00460  (_ZN16ClientAccountMgr25doCreateWorldForEducationEP9tagOWorldxPKc)
 void ClientAccountMgr::doCreateWorldForEducation(uintptr_t p1, int64_t v2, uintptr_t p3) {
-  uintptr_t __b_p1 = (uintptr_t)p1;
-  uintptr_t __b_p3 = (uintptr_t)p3;
   doCreateWorld(0, 0, 0, 0);
   return;
 }
