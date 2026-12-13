@@ -194,7 +194,16 @@ extern "C" int stub_func_0x0187020c(...) { return 0; }
 extern "C" int stub_func_0x018702cc(...) { return 0; }
 extern "C" int stub_func_0x01870a48(...) { return 0; }
 extern "C" int stub_func_0x01870b58(...) { return 0; }
-extern "C" int stub_func_0x01870f5c(...) { return 0; }
+extern "C" int stub_func_0x01870f5c(...)
+{
+  // COW string 与 C 串的 compare(s) 非零判定: (string_slot, cstr).
+  va_list ap;
+  va_start(ap, 0);
+  uint32_t strSlot = (uint32_t)va_arg(ap, int);
+  uint32_t cstr = (uint32_t)va_arg(ap, int);
+  va_end(ap);
+  return gnustl_abi::compare_cstr(strSlot, (char const *)(uintptr_t)cstr) != 0 ? 1 : 0;
+}
 extern "C" int stub_func_0x01871148(...)
 {
   // COW string rep 释放: 调用方已把引用计数减到 0, 这里释放 rep 块.

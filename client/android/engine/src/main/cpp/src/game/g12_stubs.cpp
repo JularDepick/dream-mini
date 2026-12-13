@@ -1,6 +1,7 @@
 #include "prelude.h"
 #include "stubs.h"
 #include "g12_stubs.h"
+#include <cstdarg>
 
 extern "C" intptr_t CreateContainerVec(...) { return 0; }
 extern "C" intptr_t CreateWorldVehicleContainerFromUnionType(...) { return 0; }
@@ -344,7 +345,22 @@ extern "C" intptr_t stub_func_0x00d475d8(...) { return 0; }
 extern "C" intptr_t stub_func_0x00d47622(...) { return 0; }
 extern "C" intptr_t stub_func_0x00d4762e(...) { return 0; }
 extern "C" intptr_t stub_func_0x00d47644(...) { return 0; }
-extern "C" intptr_t stub_func_0x01845910(...) { return 0; }
+extern "C" intptr_t stub_func_0x01845910(...)
+{
+  // 原库是 shared/ocd 容器的构造: 单参数对象槽, 清零主状态并返回该槽.
+  va_list ap;
+  va_start(ap, 0);
+  uintptr_t obj = (uintptr_t)va_arg(ap, int);
+  va_end(ap);
+  if (obj == 0) {
+    return 0;
+  }
+  uint32_t *words = (uint32_t *)obj;
+  words[0] = 0;
+  words[0x18 / 4] = 0;
+  words[0x68 / 4] = 0;
+  return (intptr_t)obj;
+}
 extern "C" intptr_t stub_func_0x01847778(...) { return 0; }
 extern "C" intptr_t stub_func_0x01847f08(...) { return 0; }
 extern "C" intptr_t stub_func_0x01847f24(...) { return 0; }

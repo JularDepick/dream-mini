@@ -520,7 +520,21 @@ extern "C" int stub_func_0x00a379c4(...)
   ::operator delete(p);
   return 0;
 }
-extern "C" int stub_func_0x00a379d0(...) { return 0; }
+extern "C" int stub_func_0x00a379d0(...)
+{
+  // 原库跳板落点恢复为双精度浮点规范化: 入参是 float 位模式低 32 位.
+  // 这里先转 float 再转 double, 由硬件完成规范化, 返回 double 位模式低半字.
+  va_list ap;
+  va_start(ap, 0);
+  uint32_t bits = (uint32_t)va_arg(ap, int);
+  va_end(ap);
+  float source;
+  ::memcpy(&source, &bits, sizeof(source));
+  double value = (double)source;
+  uint32_t result;
+  ::memcpy(&result, &value, sizeof(result));
+  return (int)result;
+}
 extern "C" int stub_func_0x00a379e8(...)
 {
   // COW string append(char const*, size_type): (dst_slot, cstr, len).

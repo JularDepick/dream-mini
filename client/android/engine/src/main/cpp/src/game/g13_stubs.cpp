@@ -1321,7 +1321,17 @@ extern "C" intptr_t stub_func_0x018711d4(...) { return 0; }
 extern "C" intptr_t stub_func_0x01871670(...) { return 0; }
 extern "C" intptr_t stub_func_0x018716c0(...) { return 0; }
 extern "C" intptr_t stub_func_0x01871854(...) { return 0; }
-extern "C" intptr_t stub_func_0x018719ac(...) { return 0; }
+extern "C" intptr_t stub_func_0x018719ac(...)
+{
+  // COW string 追加 C 串: (dst_slot, cstr).
+  va_list ap;
+  va_start(ap, 0);
+  uint32_t dstSlot = (uint32_t)va_arg(ap, int);
+  uint32_t cstr = (uint32_t)va_arg(ap, int);
+  va_end(ap);
+  gnustl_abi::append_cstr(*(uint32_t *)(uintptr_t)dstSlot, (char const *)(uintptr_t)cstr);
+  return (intptr_t)dstSlot;
+}
 extern "C" intptr_t stub_func_0x018720e4(...) { return 0; }
 extern "C" intptr_t stub_jsonxx_Array_operator__(...) { return 0; }
 extern "C" intptr_t stub_jsonxx_Array_operator_assign(...) { return 0; }
