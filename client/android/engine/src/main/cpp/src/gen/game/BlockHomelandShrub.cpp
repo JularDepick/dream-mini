@@ -7,6 +7,13 @@
 
 BlockHomelandShrub::BlockHomelandShrub()
 {
+  *(uint32_t *)((char *)this + 0xb0) = 0;
+  *(uint32_t *)((char *)this + 0xb4) = 0;
+  *(uint32_t *)((char *)this + 0xb8) = 0;
+  *(uint32_t *)((char *)this + 0xbc) = 0;
+  *(uint32_t *)((char *)this + 0xc0) = 0;
+  *(uint32_t *)((char *)this + 0xc4) = 0;
+  *(uint32_t *)((char *)this + 0xcc) = 0;
 }
 
 BlockHomelandShrub::~BlockHomelandShrub()

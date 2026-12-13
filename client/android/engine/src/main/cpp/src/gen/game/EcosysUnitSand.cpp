@@ -4,6 +4,8 @@
 
 EcosysUnitSand::EcosysUnitSand()
 {
+  *(uint32_t *)((char *)this + 0x8) = 0;
+  *(uint32_t *)((char *)this + 0xc) = 0;
 }
 
 // ---- ~EcosysUnitSand @ 0x00e10878 ----

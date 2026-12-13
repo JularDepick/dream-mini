@@ -4,6 +4,7 @@
 
 EnergyLightMaterial::EnergyLightMaterial()
 {
+  *(uint8_t *)((char *)this + 0xe0) = 0;
 }
 
 // ---- ~EnergyLightMaterial @ 00da8b2c ----

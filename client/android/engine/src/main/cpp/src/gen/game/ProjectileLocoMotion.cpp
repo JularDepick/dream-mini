@@ -20,6 +20,21 @@ inline Ogre::RigidBaseActor *physActorOf(unsigned int const &slot)
 
 ProjectileLocoMotion::ProjectileLocoMotion()
 {
+  *(uint32_t *)((char *)this + 0xf4) = 0;
+  *(uint32_t *)((char *)this + 0x114) = 0;
+  *(uint32_t *)((char *)this + 0x118) = 0;
+  *(uint32_t *)((char *)this + 0x11c) = 0;
+  *(uint32_t *)((char *)this + 0x120) = 0;
+  *(uint32_t *)((char *)this + 0x16c) = 0;
+  *(uint32_t *)((char *)this + 0x170) = 0;
+  *(uint32_t *)((char *)this + 0x1a4) = 0;
+  *(uint32_t *)((char *)this + 0x1cc) = 0;
+  *(uint32_t *)((char *)this + 0x1d4) = 0;
+  *(uint32_t *)((char *)this + 0x1d8) = 0;
+  *(uint32_t *)((char *)this + 0x1dc) = 0;
+  *(uint32_t *)((char *)this + 0x1e0) = 0;
+  *(uint32_t *)((char *)this + 0x1e4) = 0;
+  *(uint32_t *)((char *)this + 0x1e8) = 0;
 }
 
 ProjectileLocoMotion::~ProjectileLocoMotion()

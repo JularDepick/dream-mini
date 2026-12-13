@@ -5,6 +5,8 @@
 
 GravityGunChargeState::GravityGunChargeState()
 {
+  *(uint32_t *)((char *)this + 0x30) = 0;
+  *(uint32_t *)((char *)this + 0x34) = 0;
 }
 
 // ---- GravityGunChargeState @ 0x00dfcf1c ----

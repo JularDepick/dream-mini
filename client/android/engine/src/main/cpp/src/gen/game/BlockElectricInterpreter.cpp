@@ -4,6 +4,9 @@
 
 BlockElectricInterpreter::BlockElectricInterpreter()
 {
+  *(uint32_t *)((char *)this + 0x14) = 0;
+  *(uint32_t *)((char *)this + 0xc4) = 0;
+  *(uint32_t *)((char *)this + 0xe0) = 0;
 }
 
 // ---- ~BlockElectricInterpreter @ 00da6c2c

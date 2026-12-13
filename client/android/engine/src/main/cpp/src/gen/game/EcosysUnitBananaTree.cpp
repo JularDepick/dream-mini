@@ -4,6 +4,7 @@
 
 EcosysUnitBananaTree::EcosysUnitBananaTree()
 {
+  *(uint8_t *)((char *)this + 0x4) = 0;
 }
 
 // ---- ~EcosysUnitBananaTree @ 0x00e0cdb4 ----

@@ -80,6 +80,7 @@ static inline intptr_t stub_stub_EffectManager_playSound_2(...) { return 0; }
 // ---- BlockBasketFrame @ -
 BlockBasketFrame::BlockBasketFrame()
 {
+  *(uint8_t *)((char *)this + 0xa9) = 0;
 }
 
 // ---- ~BlockBasketFrame @ 00d941f4

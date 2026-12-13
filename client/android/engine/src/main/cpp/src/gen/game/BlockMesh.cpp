@@ -4,6 +4,15 @@
 
 BlockMesh::BlockMesh()
 {
+  *(uint32_t *)((char *)this + 0x13c) = 0;
+  *(uint32_t *)((char *)this + 0x140) = 0;
+  *(uint32_t *)((char *)this + 0x144) = 0;
+  *(uint32_t *)((char *)this + 0x148) = 0;
+  *(uint32_t *)((char *)this + 0x14c) = 0;
+  *(uint32_t *)((char *)this + 0x150) = 0;
+  *(uint32_t *)((char *)this + 0x154) = 0;
+  *(uint8_t *)((char *)this + 0x158) = 0;
+  *(uint32_t *)((char *)this + 0x15c) = 0;
 }
 
 BlockMesh::~BlockMesh()

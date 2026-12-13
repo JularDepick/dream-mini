@@ -5,6 +5,12 @@
 
 SceneAreaRect::SceneAreaRect()
 {
+  *(uint32_t *)((char *)this + 0x70) = 0;
+  *(uint32_t *)((char *)this + 0x74) = 0;
+  *(uint32_t *)((char *)this + 0x78) = 0;
+  *(uint32_t *)((char *)this + 0x7c) = 0;
+  *(uint32_t *)((char *)this + 0x80) = 0;
+  *(uint32_t *)((char *)this + 0x84) = 0;
 }
 
 SceneAreaRect::SceneAreaRect(World*, unsigned int, WCoord const&, WCoord const&)

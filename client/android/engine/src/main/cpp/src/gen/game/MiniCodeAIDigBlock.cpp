@@ -4,6 +4,7 @@
 
 MiniCodeAIDigBlock::MiniCodeAIDigBlock()
 {
+  *(uint32_t *)((char *)this + 0x4c) = 0;
 }
 
 // ---- ~MiniCodeAIDigBlock @ 00fd0600 ----

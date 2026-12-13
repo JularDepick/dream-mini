@@ -4,6 +4,12 @@
 
 EcosystemRainforest::EcosystemRainforest()
 {
+  *(uint32_t *)((char *)this + 0xac) = 0;
+  *(uint32_t *)((char *)this + 0xb0) = 0;
+  *(uint32_t *)((char *)this + 0xb4) = 0;
+  *(uint32_t *)((char *)this + 0xb8) = 0;
+  *(uint32_t *)((char *)this + 0xbc) = 0;
+  *(uint32_t *)((char *)this + 0xc0) = 0;
 }
 
 EcosystemRainforest::~EcosystemRainforest()

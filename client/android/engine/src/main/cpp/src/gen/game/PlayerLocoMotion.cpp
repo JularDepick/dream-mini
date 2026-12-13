@@ -6,6 +6,11 @@
 
 PlayerLocoMotion::PlayerLocoMotion()
 {
+  *(uint32_t *)((char *)this + 0x120) = 0;
+  *(uint32_t *)((char *)this + 0x124) = 0;
+  *(uint32_t *)((char *)this + 0x128) = 0;
+  *(uint32_t *)((char *)this + 0x12c) = 0;
+  *(uint32_t *)((char *)this + 0x154) = 0;
 }
 
 // ---- ~PlayerLocoMotion @ 0097e758 ----

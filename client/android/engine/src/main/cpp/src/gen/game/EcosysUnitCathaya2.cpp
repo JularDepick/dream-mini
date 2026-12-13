@@ -4,6 +4,7 @@
 
 EcosysUnitCathaya2::EcosysUnitCathaya2()
 {
+  *(uint8_t *)((char *)this + 0x4) = 0;
 }
 
 // ---- ~EcosysUnitCathaya2 @ 0x00989438 ----

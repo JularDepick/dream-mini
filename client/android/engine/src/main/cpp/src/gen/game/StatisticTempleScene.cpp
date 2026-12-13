@@ -6,6 +6,10 @@
 
 StatisticTempleScene::StatisticTempleScene()
 {
+  *(uint32_t *)((char *)this + 0x24) = 0;
+  *(uint32_t *)((char *)this + 0x28) = 0;
+  *(uint32_t *)((char *)this + 0x2c) = 0;
+  *(uint32_t *)((char *)this + 0x30) = 0;
 }
 
 void StatisticTempleScene::onPlayerPosChange(int, WCoord const&, World*)

@@ -4,6 +4,35 @@
 
 IconBar::IconBar()
 {
+  *(uint32_t *)((char *)this + 0x164) = 0;
+  *(uint32_t *)((char *)this + 0x168) = 0;
+  *(uint32_t *)((char *)this + 0x16c) = 0;
+  *(uint32_t *)((char *)this + 0x170) = 0;
+  *(uint32_t *)((char *)this + 0x174) = 0;
+  *(uint32_t *)((char *)this + 0x178) = 0;
+  *(uint32_t *)((char *)this + 0x17c) = 0;
+  *(uint32_t *)((char *)this + 0x180) = 0;
+  *(uint32_t *)((char *)this + 0x184) = 0;
+  *(uint32_t *)((char *)this + 0x188) = 0;
+  *(uint32_t *)((char *)this + 0x18c) = 0;
+  *(uint32_t *)((char *)this + 0x190) = 0;
+  *(uint32_t *)((char *)this + 0x194) = 0;
+  *(uint32_t *)((char *)this + 0x198) = 0;
+  *(uint32_t *)((char *)this + 0x19c) = 0;
+  *(uint32_t *)((char *)this + 0x1a0) = 0;
+  *(uint32_t *)((char *)this + 0x1a4) = 0;
+  *(uint32_t *)((char *)this + 0x1a8) = 0;
+  *(uint32_t *)((char *)this + 0x1ac) = 0;
+  *(uint32_t *)((char *)this + 0x1b0) = 0;
+  *(uint32_t *)((char *)this + 0x1b4) = 0;
+  *(uint32_t *)((char *)this + 0x1b8) = 0;
+  *(uint32_t *)((char *)this + 0x1bc) = 0;
+  *(uint32_t *)((char *)this + 0x1c0) = 0;
+  *(uint32_t *)((char *)this + 0x1c4) = 0;
+  *(uint32_t *)((char *)this + 0x1c8) = 0;
+  *(uint8_t *)((char *)this + 0x1cc) = 0;
+  *(uint32_t *)((char *)this + 0x1d0) = 0;
+  *(uint32_t *)((char *)this + 0x1d4) = 0;
 }
 
 IconBar::IconBar(IconBar const&)

@@ -6,6 +6,15 @@
 
 TerrainMonsterPreview::TerrainMonsterPreview()
 {
+  *(uint32_t *)((char *)this + 0x2c) = 0;
+  *(uint32_t *)((char *)this + 0x30) = 0;
+  *(uint32_t *)((char *)this + 0x34) = 0;
+  *(uint32_t *)((char *)this + 0x38) = 0;
+  *(uint32_t *)((char *)this + 0xa0) = 0;
+  *(uint32_t *)((char *)this + 0xa4) = 0;
+  *(uint32_t *)((char *)this + 0xa8) = 0;
+  *(uint32_t *)((char *)this + 0xac) = 0;
+  *(uint32_t *)((char *)this + 0x470) = 0;
 }
 
 TerrainMonsterPreview::~TerrainMonsterPreview()

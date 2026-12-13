@@ -7,6 +7,14 @@
 
 ListBox::ListBox()
 {
+  *(uint32_t *)((char *)this + 0x164) = 0;
+  *(uint32_t *)((char *)this + 0x168) = 0;
+  *(uint32_t *)((char *)this + 0x16c) = 0;
+  *(uint32_t *)((char *)this + 0x170) = 0;
+  *(uint32_t *)((char *)this + 0x174) = 0;
+  *(uint32_t *)((char *)this + 0x178) = 0;
+  *(uint32_t *)((char *)this + 0x17c) = 0;
+  *(uint32_t *)((char *)this + 0x180) = 0;
 }
 
 ListBox::ListBox(ListBox const&)

@@ -5,6 +5,20 @@
 
 BTNTaskRangeAttack::BTNTaskRangeAttack()
 {
+  *(uint32_t *)((char *)this + 0x34) = 0;
+  *(uint32_t *)((char *)this + 0x40) = 0;
+  *(uint32_t *)((char *)this + 0x44) = 0;
+  *(uint32_t *)((char *)this + 0x48) = 0;
+  *(uint32_t *)((char *)this + 0x4c) = 0;
+  *(uint32_t *)((char *)this + 0x50) = 0;
+  *(uint32_t *)((char *)this + 0x54) = 0;
+  *(uint32_t *)((char *)this + 0x5c) = 0;
+  *(uint32_t *)((char *)this + 0x60) = 0;
+  *(uint32_t *)((char *)this + 0x70) = 0;
+  *(uint32_t *)((char *)this + 0x74) = 0;
+  *(uint32_t *)((char *)this + 0x78) = 0;
+  *(uint32_t *)((char *)this + 0x7c) = 0;
+  *(uint32_t *)((char *)this + 0x80) = 0;
 }
 
 BTNTaskRangeAttack::~BTNTaskRangeAttack()

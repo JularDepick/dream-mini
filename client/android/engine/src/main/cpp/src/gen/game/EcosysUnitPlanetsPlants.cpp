@@ -4,6 +4,8 @@
 
 EcosysUnitPlanetsPlants::EcosysUnitPlanetsPlants()
 {
+  *(uint8_t *)((char *)this + 0x4) = 0;
+  *(uint32_t *)((char *)this + 0x8) = 0;
 }
 
 // ---- ~EcosysUnitPlanetsPlants @ 0x0098bac4 ----

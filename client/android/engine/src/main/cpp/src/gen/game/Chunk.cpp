@@ -13,6 +13,47 @@
 
 Chunk::Chunk()
 {
+  *(uint8_t *)((char *)this + 0x4) = 0;
+  *(uint8_t *)((char *)this + 0x10c) = 0;
+  *(uint8_t *)((char *)this + 0x10d) = 0;
+  *(uint32_t *)((char *)this + 0x110) = 0;
+  *(uint32_t *)((char *)this + 0x114) = 0;
+  *(uint32_t *)((char *)this + 0x118) = 0;
+  *(uint32_t *)((char *)this + 0x11c) = 0;
+  *(uint16_t *)((char *)this + 0x164) = 0;
+  *(uint32_t *)((char *)this + 0x520) = 0;
+  *(uint32_t *)((char *)this + 0x528) = 0;
+  *(uint32_t *)((char *)this + 0x530) = 0;
+  *(uint32_t *)((char *)this + 0x538) = 0;
+  *(uint32_t *)((char *)this + 0x540) = 0;
+  *(uint32_t *)((char *)this + 0x548) = 0;
+  *(uint32_t *)((char *)this + 0x560) = 0;
+  *(uint32_t *)((char *)this + 0x568) = 0;
+  *(uint32_t *)((char *)this + 0x578) = 0;
+  *(uint32_t *)((char *)this + 0x57c) = 0;
+  *(uint32_t *)((char *)this + 0x580) = 0;
+  *(uint32_t *)((char *)this + 0x588) = 0;
+  *(uint16_t *)((char *)this + 0x590) = 0;
+  *(uint32_t *)((char *)this + 0x5a0) = 0;
+  *(uint32_t *)((char *)this + 0x5a8) = 0;
+  *(uint32_t *)((char *)this + 0x5b0) = 0;
+  *(uint8_t *)((char *)this + 0x5b8) = 0;
+  *(uint32_t *)((char *)this + 0x5c0) = 0;
+  *(uint32_t *)((char *)this + 0x5c8) = 0;
+  *(uint32_t *)((char *)this + 0x5d0) = 0;
+  *(uint32_t *)((char *)this + 0x5d8) = 0;
+  *(uint32_t *)((char *)this + 0x5e0) = 0;
+  *(uint32_t *)((char *)this + 0x5e8) = 0;
+  *(uint32_t *)((char *)this + 0x5f0) = 0;
+  *(uint32_t *)((char *)this + 0x5f8) = 0;
+  *(uint32_t *)((char *)this + 0x608) = 0;
+  *(uint32_t *)((char *)this + 0x610) = 0;
+  *(uint32_t *)((char *)this + 0x618) = 0;
+  *(uint32_t *)((char *)this + 0x620) = 0;
+  *(uint32_t *)((char *)this + 0x628) = 0;
+  *(uint32_t *)((char *)this + 0x630) = 0;
+  *(uint32_t *)((char *)this + 0x638) = 0;
+  *(uint32_t *)((char *)this + 0x640) = 0;
 }
 
 // ---- Chunk(World*, int, int, unsigned short*) @ 0x009cc274, 556 bytes ----

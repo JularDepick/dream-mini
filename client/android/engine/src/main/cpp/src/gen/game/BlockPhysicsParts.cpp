@@ -71,6 +71,7 @@ static int stub_BlockPhysicsParts_func_0x00a37cf4(...) { return 0; }
 
 BlockPhysicsParts::BlockPhysicsParts()
 {
+  *(uint8_t *)((char *)this + 0xa8) = 0;
 }
 
 // ---- ~BlockPhysicsParts @ 006d2178

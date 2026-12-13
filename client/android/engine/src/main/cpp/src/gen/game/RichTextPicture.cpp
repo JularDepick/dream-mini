@@ -57,6 +57,7 @@ static int32_t iRam00f57d70 = 0;
 // ---- RichTextPicture @ -
 RichTextPicture::RichTextPicture()
 {
+  *(uint32_t *)((char *)this + 0x2c) = 0;
 }
 
 // ---- ~RichTextPicture @ 00f57d2c

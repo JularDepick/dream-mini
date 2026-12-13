@@ -11,6 +11,7 @@ typedef uintptr_t (*r94UiFn)(...);
 
 BlockGlassPane::BlockGlassPane()
 {
+  *(uint32_t *)((char *)this + 0xa8) = 0;
 }
 
 BlockGlassPane::~BlockGlassPane()

@@ -10,6 +10,7 @@
 
 BlockThruster::BlockThruster()
 {
+  *(uint32_t *)((char *)this + 0xa8) = 0;
 }
 
 // ---- ~BlockThruster @ 006edcf8 ----

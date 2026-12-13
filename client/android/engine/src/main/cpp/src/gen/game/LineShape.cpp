@@ -5,6 +5,15 @@
 
 LineShape::LineShape()
 {
+  *(uint32_t *)((char *)this + 0xa0) = 0;
+  *(uint32_t *)((char *)this + 0xa4) = 0;
+  *(uint8_t *)((char *)this + 0xa8) = 0;
+  *(uint32_t *)((char *)this + 0xac) = 0;
+  *(uint32_t *)((char *)this + 0xb0) = 0;
+  *(uint32_t *)((char *)this + 0xb4) = 0;
+  *(uint32_t *)((char *)this + 0xb8) = 0;
+  *(uint32_t *)((char *)this + 0xbc) = 0;
+  *(uint32_t *)((char *)this + 0xc0) = 0;
 }
 
 LineShape::LineShape(LineShape const&)

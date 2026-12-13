@@ -5,6 +5,7 @@
 
 GrassTopMaterial::GrassTopMaterial()
 {
+  *(uint32_t *)((char *)this + 0x38) = 0;
 }
 
 GrassTopMaterial::GrassTopMaterial(unsigned int, Ogre::TextureData*, Ogre::FixedString const&, BlockDrawType, int, GameMod*)

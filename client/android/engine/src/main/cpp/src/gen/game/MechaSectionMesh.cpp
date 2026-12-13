@@ -6,6 +6,7 @@
 
 MechaSectionMesh::MechaSectionMesh()
 {
+  *(uint32_t *)((char *)this + 0x154) = 0;
 }
 
 MechaSectionMesh::MechaSectionMesh(bool p1)

@@ -5,6 +5,8 @@
 
 EcosysUnitVoxelModel::EcosysUnitVoxelModel()
 {
+  *(uint32_t *)((char *)this + 0x18) = 0;
+  *(uint32_t *)((char *)this + 0x1c) = 0;
 }
 
 EcosysUnitVoxelModel::EcosysUnitVoxelModel(char const*, int, int)

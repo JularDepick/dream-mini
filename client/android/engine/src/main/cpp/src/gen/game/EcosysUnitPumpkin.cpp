@@ -4,6 +4,8 @@
 
 EcosysUnitPumpkin::EcosysUnitPumpkin()
 {
+  *(uint32_t *)((char *)this + 0x8) = 0;
+  *(uint32_t *)((char *)this + 0xc) = 0;
 }
 
 // ---- ~EcosysUnitPumpkin @ 0x00e10304 ----

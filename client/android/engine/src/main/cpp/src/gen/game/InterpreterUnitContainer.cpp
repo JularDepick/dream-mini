@@ -7,6 +7,39 @@
 
 InterpreterUnitContainer::InterpreterUnitContainer()
 {
+  *(uint32_t *)((char *)this + 0x68) = 0;
+  *(uint32_t *)((char *)this + 0x6c) = 0;
+  *(uint32_t *)((char *)this + 0x70) = 0;
+  *(uint32_t *)((char *)this + 0x74) = 0;
+  *(uint32_t *)((char *)this + 0x78) = 0;
+  *(uint32_t *)((char *)this + 0xa0) = 0;
+  *(uint32_t *)((char *)this + 0xa4) = 0;
+  *(uint32_t *)((char *)this + 0xa8) = 0;
+  *(uint32_t *)((char *)this + 0xb0) = 0;
+  *(uint32_t *)((char *)this + 0xb4) = 0;
+  *(uint32_t *)((char *)this + 0xb8) = 0;
+  *(uint32_t *)((char *)this + 0xc0) = 0;
+  *(uint32_t *)((char *)this + 0xc4) = 0;
+  *(uint32_t *)((char *)this + 0xc8) = 0;
+  *(uint32_t *)((char *)this + 0xd0) = 0;
+  *(uint32_t *)((char *)this + 0xd4) = 0;
+  *(uint32_t *)((char *)this + 0xd8) = 0;
+  *(uint32_t *)((char *)this + 0xe0) = 0;
+  *(uint32_t *)((char *)this + 0xe4) = 0;
+  *(uint32_t *)((char *)this + 0xe8) = 0;
+  *(uint32_t *)((char *)this + 0xf0) = 0;
+  *(uint32_t *)((char *)this + 0xf4) = 0;
+  *(uint32_t *)((char *)this + 0xf8) = 0;
+  *(uint32_t *)((char *)this + 0x100) = 0;
+  *(uint32_t *)((char *)this + 0x104) = 0;
+  *(uint32_t *)((char *)this + 0x108) = 0;
+  *(uint32_t *)((char *)this + 0x110) = 0;
+  *(uint32_t *)((char *)this + 0x114) = 0;
+  *(uint32_t *)((char *)this + 0x118) = 0;
+  *(uint32_t *)((char *)this + 0x11c) = 0;
+  *(uint32_t *)((char *)this + 0x120) = 0;
+  *(uint32_t *)((char *)this + 0x124) = 0;
+  *(uint32_t *)((char *)this + 0x128) = 0;
 }
 
 InterpreterUnitContainer::InterpreterUnitContainer(WCoord const&)

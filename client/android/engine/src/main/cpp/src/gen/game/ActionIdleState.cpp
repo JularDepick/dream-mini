@@ -5,6 +5,8 @@
 
 ActionIdleState::ActionIdleState()
 {
+  *(uint32_t *)((char *)this + 0x2c) = 0;
+  *(uint32_t *)((char *)this + 0x30) = 0;
 }
 
 // ---- ActionIdleState @ 0x00df78b4 ----

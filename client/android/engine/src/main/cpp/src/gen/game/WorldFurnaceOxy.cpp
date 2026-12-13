@@ -6,6 +6,13 @@
 
 WorldFurnaceOxy::WorldFurnaceOxy()
 {
+  *(uint32_t *)((char *)this + 0x118) = 0;
+  *(uint32_t *)((char *)this + 0x11c) = 0;
+  *(uint32_t *)((char *)this + 0x120) = 0;
+  *(uint32_t *)((char *)this + 0x124) = 0;
+  *(uint8_t *)((char *)this + 0x128) = 0;
+  *(uint32_t *)((char *)this + 0x12c) = 0;
+  *(uint32_t *)((char *)this + 0x130) = 0;
 }
 
 WorldFurnaceOxy::WorldFurnaceOxy(WCoord const&)

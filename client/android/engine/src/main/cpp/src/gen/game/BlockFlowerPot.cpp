@@ -7,6 +7,7 @@
 
 BlockFlowerPot::BlockFlowerPot()
 {
+  *(uint8_t *)((char *)this + 0xa8) = 0;
 }
 
 // ---- ~BlockFlowerPot @ 00dac5a0

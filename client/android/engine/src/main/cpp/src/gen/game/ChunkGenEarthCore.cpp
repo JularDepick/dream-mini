@@ -6,6 +6,26 @@
 
 ChunkGenEarthCore::ChunkGenEarthCore()
 {
+  *(uint32_t *)((char *)this + 0x38) = 0;
+  *(uint32_t *)((char *)this + 0x3c) = 0;
+  *(uint32_t *)((char *)this + 0x40) = 0;
+  *(uint32_t *)((char *)this + 0x44) = 0;
+  *(uint32_t *)((char *)this + 0x48) = 0;
+  *(uint32_t *)((char *)this + 0x4c) = 0;
+  *(uint32_t *)((char *)this + 0x50) = 0;
+  *(uint32_t *)((char *)this + 0x54) = 0;
+  *(uint32_t *)((char *)this + 0x58) = 0;
+  *(uint32_t *)((char *)this + 0x5c) = 0;
+  *(uint32_t *)((char *)this + 0x60) = 0;
+  *(uint32_t *)((char *)this + 0x64) = 0;
+  *(uint32_t *)((char *)this + 0x70) = 0;
+  *(uint32_t *)((char *)this + 0x7c) = 0;
+  *(uint32_t *)((char *)this + 0x88) = 0;
+  *(uint32_t *)((char *)this + 0x94) = 0;
+  *(uint32_t *)((char *)this + 0xa0) = 0;
+  *(uint32_t *)((char *)this + 0xac) = 0;
+  *(uint32_t *)((char *)this + 0xb8) = 0;
+  *(uint32_t *)((char *)this + 0xc4) = 0;
 }
 
 ChunkGenEarthCore::~ChunkGenEarthCore()

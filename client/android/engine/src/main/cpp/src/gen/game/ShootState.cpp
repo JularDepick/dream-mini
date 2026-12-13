@@ -5,6 +5,8 @@
 
 ShootState::ShootState()
 {
+  *(uint32_t *)((char *)this + 0x30) = 0;
+  *(uint32_t *)((char *)this + 0x34) = 0;
 }
 
 // ---- ShootState @ 0x0098536c ----

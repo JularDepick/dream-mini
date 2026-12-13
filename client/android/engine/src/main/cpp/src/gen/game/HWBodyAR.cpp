@@ -6,6 +6,16 @@
 
 HWBodyAR::HWBodyAR()
 {
+  *(uint32_t *)((char *)this + 0x1e0) = 0;
+  *(uint32_t *)((char *)this + 0x1e4) = 0;
+  *(uint32_t *)((char *)this + 0x1e8) = 0;
+  *(uint32_t *)((char *)this + 0x1ec) = 0;
+  *(uint32_t *)((char *)this + 0x1f0) = 0;
+  *(uint32_t *)((char *)this + 0x1f4) = 0;
+  *(uint32_t *)((char *)this + 0x1f8) = 0;
+  *(uint32_t *)((char *)this + 0x1fc) = 0;
+  *(uint32_t *)((char *)this + 0x204) = 0;
+  *(uint8_t *)((char *)this + 0x208) = 0;
 }
 
 HWBodyAR::~HWBodyAR()

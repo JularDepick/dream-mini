@@ -4,6 +4,7 @@
 
 EcosysUnitReeds::EcosysUnitReeds()
 {
+  *(uint32_t *)((char *)this + 0x8) = 0;
 }
 
 // ---- ~EcosysUnitReeds @ 0x00e10690 ----

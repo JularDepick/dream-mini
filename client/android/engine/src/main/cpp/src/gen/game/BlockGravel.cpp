@@ -6,6 +6,19 @@
 
 BlockGravel::BlockGravel()
 {
+  *(uint32_t *)((char *)this + 0xe0) = 0;
+  *(uint32_t *)((char *)this + 0xe4) = 0;
+  *(uint32_t *)((char *)this + 0xec) = 0;
+  *(uint32_t *)((char *)this + 0xf0) = 0;
+  *(uint32_t *)((char *)this + 0xf4) = 0;
+  *(uint32_t *)((char *)this + 0xf8) = 0;
+  *(uint32_t *)((char *)this + 0xfc) = 0;
+  *(uint32_t *)((char *)this + 0x100) = 0;
+  *(uint32_t *)((char *)this + 0x104) = 0;
+  *(uint32_t *)((char *)this + 0x108) = 0;
+  *(uint32_t *)((char *)this + 0x10c) = 0;
+  *(uint32_t *)((char *)this + 0x110) = 0;
+  *(uint32_t *)((char *)this + 0x114) = 0;
 }
 
 BlockGravel::~BlockGravel()

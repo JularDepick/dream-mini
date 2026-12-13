@@ -6,6 +6,8 @@
 
 BlockThicket::BlockThicket()
 {
+  *(uint32_t *)((char *)this + 0xa8) = 0;
+  *(uint32_t *)((char *)this + 0xac) = 0;
 }
 
 BlockThicket::~BlockThicket()

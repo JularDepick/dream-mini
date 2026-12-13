@@ -10,6 +10,8 @@ static int32_t iRam01bb762c = 0;
 
 RecordEditCamera::RecordEditCamera() : RecordEditCamera(0)
 {
+  *(uint8_t *)((char *)this + 0x30) = 0;
+  *(uint32_t *)((char *)this + 0x40) = 0;
 }
 
 // ---- RecordEditCamera @ 0x0072d314 (56 字节)

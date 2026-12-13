@@ -5,6 +5,18 @@
 
 GrassBlockMaterial::GrassBlockMaterial()
 {
+  *(uint32_t *)((char *)this + 0xa8) = 0;
+  *(uint32_t *)((char *)this + 0xac) = 0;
+  *(uint32_t *)((char *)this + 0xb4) = 0;
+  *(uint32_t *)((char *)this + 0xb8) = 0;
+  *(uint32_t *)((char *)this + 0xbc) = 0;
+  *(uint32_t *)((char *)this + 0xc0) = 0;
+  *(uint32_t *)((char *)this + 0xc4) = 0;
+  *(uint32_t *)((char *)this + 0xcc) = 0;
+  *(uint32_t *)((char *)this + 0xd0) = 0;
+  *(uint32_t *)((char *)this + 0xd4) = 0;
+  *(uint32_t *)((char *)this + 0xd8) = 0;
+  *(uint32_t *)((char *)this + 0xdc) = 0;
 }
 
 GrassBlockMaterial::~GrassBlockMaterial()

@@ -4,6 +4,12 @@
 
 HollowShade::HollowShade()
 {
+  *(uint32_t *)((char *)this + 0x164) = 0;
+  *(uint32_t *)((char *)this + 0x168) = 0;
+  *(uint32_t *)((char *)this + 0x180) = 0;
+  *(uint32_t *)((char *)this + 0x184) = 0;
+  *(uint32_t *)((char *)this + 0x188) = 0;
+  *(uint32_t *)((char *)this + 0x18c) = 0;
 }
 
 HollowShade::HollowShade(HollowShade const&)

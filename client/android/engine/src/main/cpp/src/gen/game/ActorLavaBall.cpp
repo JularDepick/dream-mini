@@ -4,6 +4,7 @@
 
 ActorLavaBall::ActorLavaBall()
 {
+  *(uint32_t *)((char *)this + 0x1dc) = 0;
 }
 
 ActorLavaBall::ActorLavaBall(ActorLiving*, Ogre::Vector3 const&, int)

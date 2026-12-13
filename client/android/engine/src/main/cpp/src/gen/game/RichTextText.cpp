@@ -58,6 +58,8 @@ static inline intptr_t stub_delete__(...) { return 0; }
 // ---- RichTextText @ -
 RichTextText::RichTextText()
 {
+  *(uint32_t *)((char *)this + 0x20) = 0;
+  *(uint32_t *)((char *)this + 0x24) = 0;
 }
 
 // ---- ~RichTextText @ 00f57dc0

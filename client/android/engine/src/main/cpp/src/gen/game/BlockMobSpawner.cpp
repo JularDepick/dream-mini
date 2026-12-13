@@ -4,6 +4,15 @@
 
 BlockMobSpawner::BlockMobSpawner()
 {
+  *(uint8_t *)((char *)this + 0xa9) = 0;
+  *(uint8_t *)((char *)this + 0xaa) = 0;
+  *(uint8_t *)((char *)this + 0xab) = 0;
+  *(uint8_t *)((char *)this + 0xad) = 0;
+  *(uint8_t *)((char *)this + 0xae) = 0;
+  *(uint8_t *)((char *)this + 0xaf) = 0;
+  *(uint8_t *)((char *)this + 0xb1) = 0;
+  *(uint8_t *)((char *)this + 0xb2) = 0;
+  *(uint8_t *)((char *)this + 0xb3) = 0;
 }
 
 BlockMobSpawner::~BlockMobSpawner()

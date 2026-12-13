@@ -8,6 +8,13 @@
 
 LivingAttrib::LivingAttrib()
 {
+  *(uint32_t *)((char *)this + 0x50) = 0;
+  *(uint32_t *)((char *)this + 0x5c) = 0;
+  *(uint32_t *)((char *)this + 0x68) = 0;
+  *(uint32_t *)((char *)this + 0x78) = 0;
+  *(uint32_t *)((char *)this + 0x7c) = 0;
+  *(uint32_t *)((char *)this + 0x8c) = 0;
+  *(uint32_t *)((char *)this + 0x9c) = 0;
 }
 
 LivingAttrib::LivingAttrib(ClientActor*)

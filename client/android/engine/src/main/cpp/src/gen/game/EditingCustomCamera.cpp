@@ -4,6 +4,10 @@
 
 EditingCustomCamera::EditingCustomCamera()
 {
+  *(uint8_t *)((char *)this + 0x30) = 0;
+  *(uint32_t *)((char *)this + 0x34) = 0;
+  *(uint32_t *)((char *)this + 0x38) = 0;
+  *(uint32_t *)((char *)this + 0x48) = 0;
 }
 
 // ---- ~EditingCustomCamera @ 0072d8bc ----

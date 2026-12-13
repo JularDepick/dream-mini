@@ -4,6 +4,7 @@
 
 ActorPoisonBall::ActorPoisonBall()
 {
+  *(uint32_t *)((char *)this + 0x1dc) = 0;
 }
 
 ActorPoisonBall::ActorPoisonBall(ActorLiving*, Ogre::Vector3 const&, int)

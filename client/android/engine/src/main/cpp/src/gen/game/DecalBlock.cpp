@@ -4,6 +4,12 @@
 
 DecalBlock::DecalBlock()
 {
+  *(uint32_t *)((char *)this + 0x14c) = 0;
+  *(uint32_t *)((char *)this + 0x150) = 0;
+  *(uint32_t *)((char *)this + 0x154) = 0;
+  *(uint32_t *)((char *)this + 0x158) = 0;
+  *(uint32_t *)((char *)this + 0x15c) = 0;
+  *(uint32_t *)((char *)this + 0x160) = 0;
 }
 
 DecalBlock::DecalBlock(char const*, int)

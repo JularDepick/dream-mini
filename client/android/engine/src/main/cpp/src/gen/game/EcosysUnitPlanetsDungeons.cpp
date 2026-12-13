@@ -4,6 +4,7 @@
 
 EcosysUnitPlanetsDungeons::EcosysUnitPlanetsDungeons()
 {
+  *(uint8_t *)((char *)this + 0x10) = 0;
 }
 
 // ---- ~EcosysUnitPlanetsDungeons @ 0x00e0fdbc ----

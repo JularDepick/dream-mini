@@ -4,6 +4,7 @@
 
 EcosysUnitSwamp::EcosysUnitSwamp()
 {
+  *(uint8_t *)((char *)this + 0x4) = 0;
 }
 
 // ---- ~EcosysUnitSwamp @ 0x00e10ed8 ----

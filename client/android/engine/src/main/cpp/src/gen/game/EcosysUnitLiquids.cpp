@@ -4,6 +4,7 @@
 
 EcosysUnitLiquids::EcosysUnitLiquids()
 {
+  *(uint32_t *)((char *)this + 0x8) = 0;
 }
 
 // ---- ~EcosysUnitLiquids @ 0x00e0f550 ----

@@ -4,6 +4,7 @@
 
 EcosysUnitNest::EcosysUnitNest()
 {
+  *(uint32_t *)((char *)this + 0x8) = 0;
 }
 
 // ---- ~EcosysUnitNest @ 0x00e0fca4 ----

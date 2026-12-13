@@ -5,6 +5,7 @@
 
 RepeaterMaterial::RepeaterMaterial()
 {
+  *(uint32_t *)((char *)this + 0xc0) = 0;
 }
 
 // ---- ~RepeaterMaterial @ 00da63e0 ----

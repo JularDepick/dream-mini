@@ -7,6 +7,7 @@
 
 BlockSigns::BlockSigns()
 {
+  *(uint8_t *)((char *)this + 0xa8) = 0;
 }
 
 // ---- ~BlockSigns @ 006e22c0 ----

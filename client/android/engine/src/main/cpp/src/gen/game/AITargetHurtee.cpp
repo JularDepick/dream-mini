@@ -9,6 +9,9 @@ static int32_t iRam006bc690 = 0;
 
 AITargetHurtee::AITargetHurtee()
 {
+  *(uint32_t *)((char *)this + 0x14) = 0;
+  *(uint8_t *)((char *)this + 0x18) = 0;
+  *(uint8_t *)((char *)this + 0x19) = 0;
 }
 
 // ---- AITargetHurtee @ 0x006bc86c ----

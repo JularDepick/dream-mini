@@ -4,6 +4,7 @@
 
 ExplosionDir::ExplosionDir()
 {
+  *(uint32_t *)((char *)this + 0x2c) = 0;
 }
 
 void ExplosionDir::doExplosionA()

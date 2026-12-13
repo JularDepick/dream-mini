@@ -22,6 +22,21 @@ inline uintptr_t gameSlotOf(unsigned int const &slot)
 
 TerrainPrewView::TerrainPrewView()
 {
+  *(uint32_t *)((char *)this + 0x2c) = 0;
+  *(uint32_t *)((char *)this + 0x30) = 0;
+  *(uint32_t *)((char *)this + 0x34) = 0;
+  *(uint32_t *)((char *)this + 0x38) = 0;
+  *(uint32_t *)((char *)this + 0xa4) = 0;
+  *(uint32_t *)((char *)this + 0xa8) = 0;
+  *(uint32_t *)((char *)this + 0xac) = 0;
+  *(uint32_t *)((char *)this + 0xb4) = 0;
+  *(uint32_t *)((char *)this + 0xb8) = 0;
+  *(uint32_t *)((char *)this + 0xbc) = 0;
+  *(uint32_t *)((char *)this + 0xc0) = 0;
+  *(uint32_t *)((char *)this + 0xc4) = 0;
+  *(uint32_t *)((char *)this + 0xc8) = 0;
+  *(uint32_t *)((char *)this + 0xcc) = 0;
+  *(uint32_t *)((char *)this + 0xd4) = 0;
 }
 
 // ---- ~TerrainPrewView @ 0x009f4734 ----

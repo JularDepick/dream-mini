@@ -25,6 +25,47 @@
 
 ClientMob::ClientMob()
 {
+  *(uint32_t *)((char *)this + 0x214) = 0;
+  *(uint32_t *)((char *)this + 0x218) = 0;
+  *(uint32_t *)((char *)this + 0x21c) = 0;
+  *(uint32_t *)((char *)this + 0x220) = 0;
+  *(uint32_t *)((char *)this + 0x224) = 0;
+  *(uint32_t *)((char *)this + 0x228) = 0;
+  *(uint32_t *)((char *)this + 0x22c) = 0;
+  *(uint32_t *)((char *)this + 0x230) = 0;
+  *(uint32_t *)((char *)this + 0x234) = 0;
+  *(uint32_t *)((char *)this + 0x238) = 0;
+  *(uint32_t *)((char *)this + 0x23c) = 0;
+  *(uint32_t *)((char *)this + 0x240) = 0;
+  *(uint32_t *)((char *)this + 0x244) = 0;
+  *(uint8_t *)((char *)this + 0x248) = 0;
+  *(uint32_t *)((char *)this + 0x24c) = 0;
+  *(uint8_t *)((char *)this + 0x250) = 0;
+  *(uint32_t *)((char *)this + 0x254) = 0;
+  *(uint32_t *)((char *)this + 0x258) = 0;
+  *(uint32_t *)((char *)this + 0x25c) = 0;
+  *(uint32_t *)((char *)this + 0x264) = 0;
+  *(uint32_t *)((char *)this + 0x268) = 0;
+  *(uint32_t *)((char *)this + 0x270) = 0;
+  *(uint32_t *)((char *)this + 0x274) = 0;
+  *(uint32_t *)((char *)this + 0x278) = 0;
+  *(uint32_t *)((char *)this + 0x27c) = 0;
+  *(uint32_t *)((char *)this + 0x280) = 0;
+  *(uint32_t *)((char *)this + 0x284) = 0;
+  *(uint8_t *)((char *)this + 0x294) = 0;
+  *(uint32_t *)((char *)this + 0x298) = 0;
+  *(uint32_t *)((char *)this + 0x29c) = 0;
+  *(uint32_t *)((char *)this + 0x2a0) = 0;
+  *(uint32_t *)((char *)this + 0x2a4) = 0;
+  *(uint32_t *)((char *)this + 0x2a8) = 0;
+  *(uint32_t *)((char *)this + 0x2ac) = 0;
+  *(uint32_t *)((char *)this + 0x2b0) = 0;
+  *(uint32_t *)((char *)this + 0x2b4) = 0;
+  *(uint32_t *)((char *)this + 0x2b8) = 0;
+  *(uint32_t *)((char *)this + 0x2bc) = 0;
+  *(uint32_t *)((char *)this + 0x2c0) = 0;
+  *(uint32_t *)((char *)this + 0x2c4) = 0;
+  *(uint32_t *)((char *)this + 0x2c8) = 0;
 }
 
 ClientMob::~ClientMob()

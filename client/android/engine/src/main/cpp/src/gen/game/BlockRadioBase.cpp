@@ -5,6 +5,8 @@
 
 BlockRadioBase::BlockRadioBase()
 {
+  *(uint32_t *)((char *)this + 0xc4) = 0;
+  *(uint32_t *)((char *)this + 0xe0) = 0;
 }
 
 BlockRadioBase::~BlockRadioBase()

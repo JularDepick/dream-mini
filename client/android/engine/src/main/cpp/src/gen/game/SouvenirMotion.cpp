@@ -10,6 +10,7 @@
 
 SouvenirMotion::SouvenirMotion()
 {
+  *(uint32_t *)((char *)this + 0x11c) = 0;
 }
 
 // ---- ~SouvenirMotion @ 0069f314 ----

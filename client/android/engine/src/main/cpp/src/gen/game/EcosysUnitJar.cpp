@@ -4,6 +4,8 @@
 
 EcosysUnitJar::EcosysUnitJar()
 {
+  *(uint32_t *)((char *)this + 0x8) = 0;
+  *(uint32_t *)((char *)this + 0xc) = 0;
 }
 
 // ---- ~EcosysUnitJar @ 0x00e0e8b8 ----

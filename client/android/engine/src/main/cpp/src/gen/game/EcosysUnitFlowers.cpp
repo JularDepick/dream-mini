@@ -4,6 +4,9 @@
 
 EcosysUnitFlowers::EcosysUnitFlowers()
 {
+  *(uint32_t *)((char *)this + 0x8) = 0;
+  *(uint32_t *)((char *)this + 0xc) = 0;
+  *(uint32_t *)((char *)this + 0x10) = 0;
 }
 
 // ---- ~EcosysUnitFlowers @ 0x00e0e44c ----

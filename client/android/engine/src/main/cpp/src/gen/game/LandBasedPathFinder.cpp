@@ -22,6 +22,10 @@ inline uintptr_t gameSlotOf(unsigned int const &slot)
 
 LandBasedPathFinder::LandBasedPathFinder()
 {
+  *(uint32_t *)((char *)this + 0x4) = 0;
+  *(uint32_t *)((char *)this + 0xa0) = 0;
+  *(uint32_t *)((char *)this + 0xa4) = 0;
+  *(uint32_t *)((char *)this + 0xa8) = 0;
 }
 
 LandBasedPathFinder::~LandBasedPathFinder()

@@ -5,6 +5,8 @@
 
 Fanshape::Fanshape()
 {
+  *(uint32_t *)((char *)this + 0x164) = 0;
+  *(uint32_t *)((char *)this + 0x170) = 0;
 }
 
 // ---- Fanshape @ 00f7e2dc ----

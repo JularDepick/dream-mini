@@ -29,6 +29,12 @@ inline uintptr_t gameSlotOf(unsigned int const &slot)
 
 ModelItemMesh::ModelItemMesh()
 {
+  *(uint32_t *)((char *)this + 0x148) = 0;
+  *(uint32_t *)((char *)this + 0x14c) = 0;
+  *(uint32_t *)((char *)this + 0x158) = 0;
+  *(uint32_t *)((char *)this + 0x164) = 0;
+  *(uint16_t *)((char *)this + 0x168) = 0;
+  *(uint8_t *)((char *)this + 0x16b) = 0;
 }
 
 ModelItemMesh::~ModelItemMesh()

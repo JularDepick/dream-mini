@@ -5,6 +5,7 @@
 
 ScreenEffectParticle::ScreenEffectParticle()
 {
+  *(uint32_t *)((char *)this + 0xc) = 0;
 }
 
 ScreenEffectParticle::ScreenEffectParticle(World*, char const*, WCoord const&, int, Ogre::ColorQuad)

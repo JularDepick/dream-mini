@@ -5,6 +5,8 @@
 
 EcosystemBasin::EcosystemBasin()
 {
+  *(uint32_t *)((char *)this + 0xb0) = 0;
+  *(uint32_t *)((char *)this + 0xb4) = 0;
 }
 
 EcosystemBasin::~EcosystemBasin()

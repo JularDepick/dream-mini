@@ -4,6 +4,7 @@
 
 RFaceCodeMap::RFaceCodeMap()
 {
+  *(uint32_t *)((char *)this + 0x4) = 0;
 }
 
 int RFaceCodeMap::GetFaceData(int)

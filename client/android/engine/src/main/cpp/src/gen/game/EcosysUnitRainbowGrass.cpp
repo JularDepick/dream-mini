@@ -4,6 +4,7 @@
 
 EcosysUnitRainbowGrass::EcosysUnitRainbowGrass()
 {
+  *(uint32_t *)((char *)this + 0x8) = 0;
 }
 
 // ---- ~EcosysUnitRainbowGrass @ 0x00e1049c ----

@@ -6,6 +6,7 @@
 
 BlockCollider::BlockCollider()
 {
+  *(uint8_t *)((char *)this + 0xe1) = 0;
 }
 
 // ---- ~BlockCollider @ 0x00d9d9a8 ----

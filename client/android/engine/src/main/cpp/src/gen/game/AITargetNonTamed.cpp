@@ -10,6 +10,10 @@ static int32_t iRam006bcabc = 0;
 
 AITargetNonTamed::AITargetNonTamed()
 {
+  *(uint32_t *)((char *)this + 0x14) = 0;
+  *(uint32_t *)((char *)this + 0x18) = 0;
+  *(uint32_t *)((char *)this + 0x20) = 0;
+  *(uint32_t *)((char *)this + 0x24) = 0;
 }
 
 // ---- ~AITargetNonTamed @ 0x006bcaa4

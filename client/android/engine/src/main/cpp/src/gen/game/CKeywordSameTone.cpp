@@ -4,6 +4,9 @@
 
 CKeywordSameTone::CKeywordSameTone()
 {
+  *(uint16_t *)((char *)this + 0x8) = 0;
+  *(uint8_t *)((char *)this + 0xa) = 0;
+  *(uint8_t *)((char *)this + 0xb) = 0;
 }
 
 CKeywordSameTone::~CKeywordSameTone()

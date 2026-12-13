@@ -50,6 +50,42 @@ inline uintptr_t worldSlotOf(unsigned int const &slot)
 
 VehicleAssembleLocoMotion::VehicleAssembleLocoMotion()
 {
+  *(uint32_t *)((char *)this + 0xf4) = 0;
+  *(uint32_t *)((char *)this + 0x170) = 0;
+  *(uint32_t *)((char *)this + 0x1a4) = 0;
+  *(uint32_t *)((char *)this + 0x1a8) = 0;
+  *(uint32_t *)((char *)this + 0x1ac) = 0;
+  *(uint32_t *)((char *)this + 0x1b4) = 0;
+  *(uint32_t *)((char *)this + 0x1b8) = 0;
+  *(uint32_t *)((char *)this + 0x1c8) = 0;
+  *(uint32_t *)((char *)this + 0x1cc) = 0;
+  *(uint32_t *)((char *)this + 0x1d0) = 0;
+  *(uint32_t *)((char *)this + 0x1d4) = 0;
+  *(uint32_t *)((char *)this + 0x1e0) = 0;
+  *(uint32_t *)((char *)this + 0x1e4) = 0;
+  *(uint32_t *)((char *)this + 0x1e8) = 0;
+  *(uint32_t *)((char *)this + 0x1ec) = 0;
+  *(uint32_t *)((char *)this + 0x1f0) = 0;
+  *(uint32_t *)((char *)this + 0x1fc) = 0;
+  *(uint32_t *)((char *)this + 0x200) = 0;
+  *(uint32_t *)((char *)this + 0x208) = 0;
+  *(uint32_t *)((char *)this + 0x20c) = 0;
+  *(uint32_t *)((char *)this + 0x214) = 0;
+  *(uint32_t *)((char *)this + 0x218) = 0;
+  *(uint32_t *)((char *)this + 0x224) = 0;
+  *(uint32_t *)((char *)this + 0x228) = 0;
+  *(uint32_t *)((char *)this + 0x22c) = 0;
+  *(uint32_t *)((char *)this + 0x234) = 0;
+  *(uint32_t *)((char *)this + 0x238) = 0;
+  *(uint8_t *)((char *)this + 0x245) = 0;
+  *(uint8_t *)((char *)this + 0x246) = 0;
+  *(uint8_t *)((char *)this + 0x247) = 0;
+  *(uint8_t *)((char *)this + 0x249) = 0;
+  *(uint8_t *)((char *)this + 0x24a) = 0;
+  *(uint32_t *)((char *)this + 0x24c) = 0;
+  *(uint8_t *)((char *)this + 0x251) = 0;
+  *(uint32_t *)((char *)this + 0x254) = 0;
+  *(uint32_t *)((char *)this + 0x258) = 0;
 }
 
 VehicleAssembleLocoMotion::~VehicleAssembleLocoMotion()

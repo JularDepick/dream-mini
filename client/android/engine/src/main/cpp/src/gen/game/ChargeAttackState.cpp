@@ -5,6 +5,9 @@
 
 ChargeAttackState::ChargeAttackState()
 {
+  *(uint32_t *)((char *)this + 0x2c) = 0;
+  *(uint32_t *)((char *)this + 0x30) = 0;
+  *(uint8_t *)((char *)this + 0x34) = 0;
 }
 
 // ---- ChargeAttackState @ 0x00dfb2a4 ----

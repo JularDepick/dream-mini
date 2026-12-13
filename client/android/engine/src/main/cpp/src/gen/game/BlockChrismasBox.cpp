@@ -5,6 +5,19 @@
 
 BlockChrismasBox::BlockChrismasBox()
 {
+  *(uint32_t *)((char *)this + 0x14) = 0;
+  *(uint8_t *)((char *)this + 0x2a) = 0;
+  *(uint8_t *)((char *)this + 0x2b) = 0;
+  *(uint8_t *)((char *)this + 0x2c) = 0;
+  *(uint8_t *)((char *)this + 0xa9) = 0;
+  *(uint8_t *)((char *)this + 0xaa) = 0;
+  *(uint8_t *)((char *)this + 0xab) = 0;
+  *(uint8_t *)((char *)this + 0xad) = 0;
+  *(uint8_t *)((char *)this + 0xae) = 0;
+  *(uint8_t *)((char *)this + 0xaf) = 0;
+  *(uint8_t *)((char *)this + 0xb1) = 0;
+  *(uint8_t *)((char *)this + 0xb2) = 0;
+  *(uint8_t *)((char *)this + 0xb3) = 0;
 }
 
 BlockChrismasBox::~BlockChrismasBox()

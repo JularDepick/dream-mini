@@ -6,6 +6,8 @@
 
 BlockTwoBlockRug::BlockTwoBlockRug()
 {
+  *(uint32_t *)((char *)this + 0x14) = 0;
+  *(uint32_t *)((char *)this + 0xa4) = 0;
 }
 
 // ---- ~BlockTwoBlockRug @ 00db0bd0 ----

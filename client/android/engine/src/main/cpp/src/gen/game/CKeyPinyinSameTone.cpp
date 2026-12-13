@@ -4,6 +4,8 @@
 
 CKeyPinyinSameTone::CKeyPinyinSameTone()
 {
+  *(uint32_t *)((char *)this + 0x8) = 0;
+  *(uint8_t *)((char *)this + 0xc) = 0;
 }
 
 CKeyPinyinSameTone::~CKeyPinyinSameTone()

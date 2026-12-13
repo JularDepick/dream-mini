@@ -11,6 +11,7 @@ static int32_t iRam00dc16a8 = (int32_t)0xfffffd32u;
 
 BlockHydarmBase::BlockHydarmBase()
 {
+  *(uint8_t *)((char *)this + 0xa8) = 0;
 }
 
 // ---- ~BlockHydarmBase @ 00dc0b10 ----

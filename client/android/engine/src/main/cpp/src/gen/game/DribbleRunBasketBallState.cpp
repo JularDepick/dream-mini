@@ -4,6 +4,7 @@
 
 DribbleRunBasketBallState::DribbleRunBasketBallState()
 {
+  *(uint32_t *)((char *)this + 0x2c) = 0;
 }
 
 DribbleRunBasketBallState::~DribbleRunBasketBallState()

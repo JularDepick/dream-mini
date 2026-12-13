@@ -6,6 +6,26 @@
 
 ChunkGenPlanetSpace::ChunkGenPlanetSpace()
 {
+  *(uint32_t *)((char *)this + 0x38) = 0;
+  *(uint32_t *)((char *)this + 0x3c) = 0;
+  *(uint32_t *)((char *)this + 0x50) = 0;
+  *(uint32_t *)((char *)this + 0x54) = 0;
+  *(uint32_t *)((char *)this + 0xbc) = 0;
+  *(uint32_t *)((char *)this + 0xc0) = 0;
+  *(uint32_t *)((char *)this + 0xc4) = 0;
+  *(uint32_t *)((char *)this + 0xc8) = 0;
+  *(uint32_t *)((char *)this + 0xcc) = 0;
+  *(uint32_t *)((char *)this + 0xd0) = 0;
+  *(uint32_t *)((char *)this + 0xdc) = 0;
+  *(uint32_t *)((char *)this + 0xe8) = 0;
+  *(uint32_t *)((char *)this + 0xf4) = 0;
+  *(uint32_t *)((char *)this + 0x100) = 0;
+  *(uint32_t *)((char *)this + 0x10c) = 0;
+  *(uint32_t *)((char *)this + 0x118) = 0;
+  *(uint32_t *)((char *)this + 0x12c) = 0;
+  *(uint32_t *)((char *)this + 0x130) = 0;
+  *(uint32_t *)((char *)this + 0x134) = 0;
+  *(uint32_t *)((char *)this + 0x13c) = 0;
 }
 
 ChunkGenPlanetSpace::~ChunkGenPlanetSpace()

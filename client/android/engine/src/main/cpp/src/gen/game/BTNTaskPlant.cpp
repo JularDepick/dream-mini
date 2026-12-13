@@ -6,6 +6,21 @@
 
 BTNTaskPlant::BTNTaskPlant()
 {
+  *(uint8_t *)((char *)this + 0x16) = 0;
+  *(uint32_t *)((char *)this + 0x1c) = 0;
+  *(uint32_t *)((char *)this + 0x34) = 0;
+  *(uint32_t *)((char *)this + 0x38) = 0;
+  *(uint32_t *)((char *)this + 0x40) = 0;
+  *(uint32_t *)((char *)this + 0x44) = 0;
+  *(uint32_t *)((char *)this + 0x48) = 0;
+  *(uint32_t *)((char *)this + 0x4c) = 0;
+  *(uint32_t *)((char *)this + 0x50) = 0;
+  *(uint32_t *)((char *)this + 0x54) = 0;
+  *(uint32_t *)((char *)this + 0x5c) = 0;
+  *(uint32_t *)((char *)this + 0x60) = 0;
+  *(uint32_t *)((char *)this + 0x64) = 0;
+  *(uint32_t *)((char *)this + 0x68) = 0;
+  *(uint32_t *)((char *)this + 0x6c) = 0;
 }
 
 BTNTaskPlant::~BTNTaskPlant()

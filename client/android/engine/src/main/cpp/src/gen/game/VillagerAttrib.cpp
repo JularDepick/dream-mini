@@ -6,6 +6,10 @@
 
 VillagerAttrib::VillagerAttrib()
 {
+  *(uint16_t *)((char *)this + 0xb6) = 0;
+  *(uint16_t *)((char *)this + 0xbc) = 0;
+  *(uint16_t *)((char *)this + 0xbe) = 0;
+  *(uint16_t *)((char *)this + 0xd4) = 0;
 }
 
 // ---- ~VillagerAttrib @ 00cc3ae4 ----

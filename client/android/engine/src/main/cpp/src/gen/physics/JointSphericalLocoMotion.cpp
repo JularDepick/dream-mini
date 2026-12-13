@@ -3,6 +3,7 @@
 
 JointSphericalLocoMotion::JointSphericalLocoMotion()
 {
+  *(uint32_t *)((char *)this + 0x4) = 0;
 }
 
 // ---- JointSphericalLocoMotion @ 0x00e45cb8

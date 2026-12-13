@@ -11,6 +11,7 @@
 
 BlockRangeHydarm::BlockRangeHydarm()
 {
+  *(uint8_t *)((char *)this + 0xa8) = 0;
 }
 
 // ---- ~BlockRangeHydarm @ 006d6f90 ----

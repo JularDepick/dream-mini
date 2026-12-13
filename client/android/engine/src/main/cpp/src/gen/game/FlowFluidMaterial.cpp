@@ -5,6 +5,10 @@
 
 FlowFluidMaterial::FlowFluidMaterial()
 {
+  *(uint32_t *)((char *)this + 0xbc) = 0;
+  *(uint32_t *)((char *)this + 0xc0) = 0;
+  *(uint32_t *)((char *)this + 0xc4) = 0;
+  *(uint32_t *)((char *)this + 0xc8) = 0;
 }
 
 // ---- ~FlowFluidMaterial @ 00dae448 ----

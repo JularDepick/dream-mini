@@ -5,6 +5,8 @@
 
 CraftingContainer::CraftingContainer()
 {
+  *(uint32_t *)((char *)this + 0x1c) = 0;
+  *(uint32_t *)((char *)this + 0x20) = 0;
 }
 
 // ---- ~CraftingContainer @ 00dd41c8 ----

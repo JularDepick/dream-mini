@@ -15,6 +15,7 @@ static int32_t iRam006bcbd8 = 0;
 
 AITargetOwnerHurtee::AITargetOwnerHurtee()
 {
+  *(uint32_t *)((char *)this + 0x14) = 0;
 }
 
 // ---- AITargetOwnerHurtee @ 0x006bcc74 ----

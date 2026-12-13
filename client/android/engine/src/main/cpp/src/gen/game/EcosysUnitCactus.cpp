@@ -4,6 +4,7 @@
 
 EcosysUnitCactus::EcosysUnitCactus()
 {
+  *(uint32_t *)((char *)this + 0x8) = 0;
 }
 
 // ---- ~EcosysUnitCactus @ 0x00e0d3c0 ----

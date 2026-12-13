@@ -5,6 +5,8 @@
 
 CSimpleToken::CSimpleToken()
 {
+  *(uint16_t *)((char *)this + 0x4) = 0;
+  *(uint8_t *)((char *)this + 0x6) = 0;
 }
 
 // ---- ~CSimpleToken @ 0x00df42f4 ----

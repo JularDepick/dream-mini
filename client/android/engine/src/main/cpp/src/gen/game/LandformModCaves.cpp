@@ -21,6 +21,7 @@ inline uintptr_t gameSlotOf(unsigned int const &slot)
 
 LandformModCaves::LandformModCaves()
 {
+  *(uint32_t *)((char *)this + 0x30) = 0;
 }
 
 // ---- ~LandformModCaves @ 0x00e11f5c ----

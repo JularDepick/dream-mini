@@ -6,6 +6,8 @@
 
 EcosystemPlantSpaceAirLand::EcosystemPlantSpaceAirLand()
 {
+  *(uint32_t *)((char *)this + 0xac) = 0;
+  *(uint32_t *)((char *)this + 0xb0) = 0;
 }
 
 EcosystemPlantSpaceAirLand::~EcosystemPlantSpaceAirLand()

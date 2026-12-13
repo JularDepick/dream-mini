@@ -4,6 +4,9 @@
 
 ImageMesh::ImageMesh()
 {
+  *(uint32_t *)((char *)this + 0x13c) = 0;
+  *(uint32_t *)((char *)this + 0x140) = 0;
+  *(uint32_t *)((char *)this + 0x144) = 0;
 }
 
 ImageMesh::~ImageMesh()

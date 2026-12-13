@@ -5,6 +5,14 @@
 
 MiniCodeAI_Atk::MiniCodeAI_Atk()
 {
+  *(uint32_t *)((char *)this + 0x24) = 0;
+  *(uint32_t *)((char *)this + 0x2c) = 0;
+  *(uint32_t *)((char *)this + 0x30) = 0;
+  *(uint32_t *)((char *)this + 0x34) = 0;
+  *(uint32_t *)((char *)this + 0x38) = 0;
+  *(uint32_t *)((char *)this + 0x3c) = 0;
+  *(uint32_t *)((char *)this + 0x40) = 0;
+  *(uint8_t *)((char *)this + 0x44) = 0;
 }
 
 MiniCodeAI_Atk::~MiniCodeAI_Atk()

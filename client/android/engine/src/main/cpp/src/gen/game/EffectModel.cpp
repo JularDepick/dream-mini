@@ -6,6 +6,11 @@
 
 EffectModel::EffectModel()
 {
+  *(uint8_t *)((char *)this + 0x4) = 0;
+  *(uint32_t *)((char *)this + 0xc) = 0;
+  *(uint32_t *)((char *)this + 0x10) = 0;
+  *(uint32_t *)((char *)this + 0x1c) = 0;
+  *(uint32_t *)((char *)this + 0x20) = 0;
 }
 
 EffectModel::EffectModel(World*, char const*, WCoord const&, int)

@@ -14,6 +14,7 @@ static int32_t iRam00dc6234 = (int32_t)0xfffff9e2u;
 
 BlockLamp::BlockLamp()
 {
+  *(uint8_t *)((char *)this + 0xa8) = 0;
 }
 
 // ---- ~BlockLamp @ 00dc5d30 ----

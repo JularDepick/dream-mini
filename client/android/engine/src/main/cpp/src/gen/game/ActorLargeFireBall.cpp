@@ -5,6 +5,7 @@
 
 ActorLargeFireBall::ActorLargeFireBall()
 {
+  *(uint32_t *)((char *)this + 0x1dc) = 0;
 }
 
 ActorLargeFireBall::ActorLargeFireBall(ActorLiving*, Ogre::Vector3 const&, int)

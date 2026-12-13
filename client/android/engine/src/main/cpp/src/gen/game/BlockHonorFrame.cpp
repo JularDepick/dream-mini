@@ -78,6 +78,7 @@ static inline intptr_t stub_stub_ClientPlayer_getUin(...) { va_list ap; va_start
 // ---- BlockHonorFrame @ -
 BlockHonorFrame::BlockHonorFrame()
 {
+  *(uint32_t *)((char *)this + 0xc) = 0;
 }
 
 // ---- ~BlockHonorFrame @ 00dc0798

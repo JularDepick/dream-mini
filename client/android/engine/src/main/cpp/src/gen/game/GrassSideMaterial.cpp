@@ -4,6 +4,7 @@
 
 GrassSideMaterial::GrassSideMaterial()
 {
+  *(uint32_t *)((char *)this + 0x38) = 0;
 }
 
 GrassSideMaterial::GrassSideMaterial(unsigned int, Ogre::TextureData*, Ogre::TextureData*, Ogre::FixedString const&, BlockDrawType, int, GameMod*)

@@ -5,6 +5,10 @@
 
 EffectDestroyBlock::EffectDestroyBlock()
 {
+  *(uint8_t *)((char *)this + 0x4) = 0;
+  *(uint32_t *)((char *)this + 0x18) = 0;
+  *(uint32_t *)((char *)this + 0x1c) = 0;
+  *(uint32_t *)((char *)this + 0x20) = 0;
 }
 
 EffectDestroyBlock::EffectDestroyBlock(World*, int, WCoord const&, DirectionType, int, int)

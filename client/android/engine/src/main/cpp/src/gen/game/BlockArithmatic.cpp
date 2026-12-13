@@ -5,6 +5,8 @@
 
 BlockArithmatic::BlockArithmatic()
 {
+  *(uint32_t *)((char *)this + 0xb0) = 0;
+  *(uint32_t *)((char *)this + 0xb4) = 0;
 }
 
 // ---- ~BlockArithmatic @ 0x00da405c ----

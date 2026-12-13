@@ -6,6 +6,10 @@
 
 HorseLocomotion::HorseLocomotion()
 {
+  *(uint32_t *)((char *)this + 0x11c) = 0;
+  *(uint8_t *)((char *)this + 0x124) = 0;
+  *(uint32_t *)((char *)this + 0x128) = 0;
+  *(uint32_t *)((char *)this + 0x12c) = 0;
 }
 
 // ---- ~HorseLocomotion @ 00cfdcac ----

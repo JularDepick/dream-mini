@@ -9,6 +9,7 @@
 
 BlockSimpleSofa::BlockSimpleSofa()
 {
+  *(uint32_t *)((char *)this + 0xc) = 0;
 }
 
 // ---- ~BlockSimpleSofa @ 006e3e74 ----

@@ -21,6 +21,7 @@ inline uintptr_t gameSlotOf(unsigned int const &slot)
 
 LandformModRavine::LandformModRavine()
 {
+  *(uint64_t *)((char *)this + 0x38) = 0;
 }
 
 // ---- ~LandformModRavine @ 0x00e11f90 ----

@@ -4,6 +4,7 @@
 
 EcosysUnitLotus::EcosysUnitLotus()
 {
+  *(uint32_t *)((char *)this + 0x8) = 0;
 }
 
 // ---- ~EcosysUnitLotus @ 0x00e0f560 ----

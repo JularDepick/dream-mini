@@ -5,6 +5,10 @@
 
 BTNTaskAttack::BTNTaskAttack()
 {
+  *(uint32_t *)((char *)this + 0x1c) = 0;
+  *(uint32_t *)((char *)this + 0x34) = 0;
+  *(uint32_t *)((char *)this + 0x40) = 0;
+  *(uint32_t *)((char *)this + 0x44) = 0;
 }
 
 BTNTaskAttack::~BTNTaskAttack()
