@@ -324,7 +324,7 @@ int DoubleSlider::Save(tinyxml2::XMLElement* p1, bool b2)
   uint32_t uStack_24;
 
   iVar7 = iRam00f7d388 + 0xf7d07c;
-  iVar1 = stub_stub_Frame_Save();
+  iVar1 = Frame::Save(p1, b2);
   iVar2 = iVar1;
   if (iVar1 == 0) {
     iVar2 = stub_stub_func_0x00f7d970();

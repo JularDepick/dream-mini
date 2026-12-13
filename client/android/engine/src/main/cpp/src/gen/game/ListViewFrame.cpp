@@ -967,7 +967,7 @@ void ListViewFrame::scrollTo(int n1)
   int iVar3;
 
   if (n1 < 1) {
-    iVar3 = stub_stub_LayoutFrame_GetHeight();
+    iVar3 = LayoutFrame::GetHeight();
     iVar3 = (iVar3 - (*(int32_t *)((char *)thAt<0x1a0>(this)))) + 1;
     if (iVar3 < n1) {
       iVar3 = n1;
@@ -1003,7 +1003,7 @@ void ListViewFrame::scrollToBottom()
   uint uVar3;
   uint uVar4;
 
-  iVar1 = stub_stub_LayoutFrame_GetHeight();
+  iVar1 = LayoutFrame::GetHeight();
   uVar3 = iVar1 - (*(int32_t *)((char *)thAt<0x1a0>(this)));
   uVar4 = uVar3 + 1;
   uVar4 = uVar4 & (int)(uVar3 | uVar4) >> 0x1f;

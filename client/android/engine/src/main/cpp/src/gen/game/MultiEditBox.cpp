@@ -500,7 +500,7 @@ int MultiEditBox::Save(tinyxml2::XMLElement* p1, bool b2)
   uint32_t uStack_28;
   int iStack_24;
 
-  iVar2 = stub_stub_Frame_Save();
+  iVar2 = Frame::Save(p1, b2);
   iVar9 = iRam00f306c0 + 0xf304b8;
   if (iVar2 == 0) {
     return 0;
@@ -975,7 +975,7 @@ undefined4 MultiEditBox::OnInputMessage(Ogre::InputEvent const& p1)
 {
   (*(int32_t *)((char *)thAt<0x1c4>(this))) = (*(int32_t *)((char *)thAt<0x1c4>(this))) + 1;
   if (0x12 < (*(uint32_t *)(uintptr_t)&p1)) {
-    return stub_stub_Frame_OnInputMessage(this, (void *)(uintptr_t)&p1);
+    return Frame::OnInputMessage(p1);
   }
   return 0;
 }
@@ -1192,7 +1192,7 @@ void MultiEditBox::CopyMembers(MultiEditBox* p1)
   uint32_t uVar1;
 
   if (__b_p1 != 0) {
-    stub_stub_Frame_CopyMembers();
+    Frame::CopyMembers(reinterpret_cast<Frame *>(p1));
     *(uint32_t *)(__b_p1 + 0x168) = (*(uint32_t *)((char *)thAt<0x168>(this)));
     *(uint32_t *)(__b_p1 + 0x16c) = (*(uint32_t *)((char *)thAt<0x16c>(this)));
     *(uint32_t *)(__b_p1 + 0x180) = (*(uint32_t *)((char *)thAt<0x180>(this)));

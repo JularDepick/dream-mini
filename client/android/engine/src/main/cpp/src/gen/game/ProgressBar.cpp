@@ -361,7 +361,7 @@ int ProgressBar::Save(tinyxml2::XMLElement* p1, bool b2)
   uint64_t uVar9;
   uint32_t auStack_a0 [33];
 
-  iVar1 = stub_stub_Frame_Save();
+  iVar1 = Frame::Save(p1, b2);
   iVar8 = iRam00f31dc8 + 0xf31ac2;
   if (iVar1 == 0) {
     return 0;

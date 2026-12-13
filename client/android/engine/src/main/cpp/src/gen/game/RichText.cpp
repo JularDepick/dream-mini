@@ -648,7 +648,7 @@ int RichText::Save(tinyxml2::XMLElement* p1, bool b2)
   uint32_t uStack_a4;
   int aiStack_a0 [32];
 
-  iVar2 = stub_stub_Frame_Save();
+  iVar2 = Frame::Save(p1, b2);
   iVar10 = iRam00f3606c + 0xf35d50;
   if (iVar2 == 0) {
     stub_stub_func_0x00f35fd0(0);
@@ -1488,7 +1488,7 @@ void RichText::CopyMembers(RichText* p1)
   uint32_t uVar4;
 
   if (__b_p1 != 0) {
-    stub_stub_Frame_CopyMembers();
+    Frame::CopyMembers(reinterpret_cast<Frame *>(p1));
     *(uint16_t *)(__b_p1 + 0x166) = (*(uint32_t *)((char *)thAt<0x166>(this)));
     *(uint32_t *)(__b_p1 + 0x17c) = (*(uint32_t *)((char *)thAt<0x17c>(this)));
     *(uint32_t *)(__b_p1 + 0x168) = (*(uint32_t *)((char *)thAt<0x168>(this)));
@@ -2570,7 +2570,7 @@ void RichText::SetLangScale(char const* p1)
   int iVar6;
   int iVar7;
 
-  iVar1 = stub_stub_LayoutFrame_GetParent();
+  iVar1 = LayoutFrame::GetParent();
   if ((iVar1 != 0) && (iVar1 = reinterpret_cast<LayoutFrame *>(this)->GetParentFrame(), iVar1 != 0)) {
     iVar4 = iRam00f33928 + 0xf338c6;
     iVar6 = iRam00f3392c + 0xf338ca;

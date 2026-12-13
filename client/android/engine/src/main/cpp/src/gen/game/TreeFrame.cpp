@@ -199,7 +199,7 @@ int TreeFrame::GetTypeName()
 // ---- Draw @ 00f4a838
 void TreeFrame::Draw()
 {
-  stub_stub_Frame_Draw();
+  Frame::Draw();
   this->Normalize();
   if ((*thAt<0xdc, int32_t>(this)) << 0x1c < 0) {
     ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f4a888 + 0xf4a876) + thVSlot<0xa4>()))))

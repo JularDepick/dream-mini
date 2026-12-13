@@ -404,7 +404,7 @@ int FontString::Save(tinyxml2::XMLElement* p1, bool b2)
   uint32_t auStack_a0 [32];
 
   iVar7 = iRam00f0dcd0 + 0xf0d9ec;
-  iVar2 = stub_stub_LayoutFrame_Save();
+  iVar2 = LayoutFrame::Save(p1, b2);
   iVar3 = iVar2;
   if (iVar2 == 0) {
     iVar3 = stub_stub_func_0x00f0f0ee();
@@ -930,7 +930,7 @@ void FontString::CopyMembers(FontString* p1)
   uint32_t uVar1;
 
   if (__b_p1 != 0) {
-    stub_stub_LayoutFrame_CopyMembers();
+    LayoutFrame::CopyMembers(reinterpret_cast<LayoutFrame *>(p1));
     *(uint32_t *)(__b_p1 + 0xa4) = (*(uint32_t *)((char *)thAt<0xa4>(this)));
     *(uint32_t *)(__b_p1 + 0xa8) = (*(uint32_t *)((char *)thAt<0xa8>(this)));
     *(uint32_t *)(__b_p1 + 0xac) = (*(uint32_t *)((char *)thAt<0xac>(this)));

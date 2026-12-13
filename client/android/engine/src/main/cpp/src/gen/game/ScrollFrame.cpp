@@ -274,7 +274,7 @@ int ScrollFrame::Save(tinyxml2::XMLElement* p1, bool b2)
   int iVar4;
   uint uVar5;
 
-  iVar1 = stub_stub_Frame_Save();
+  iVar1 = Frame::Save(p1, b2);
   if (iVar1 == 0) {
     iVar1 = 0;
   }

@@ -544,7 +544,7 @@ int EditBox::Save(tinyxml2::XMLElement* p1, bool b2)
   uint32_t auStack_a8 [33];
 
   iVar5 = iRam00f09cc8 + 0xf0999e;
-  iVar1 = stub_stub_Frame_Save();
+  iVar1 = Frame::Save(p1, b2);
   if (iVar1 == 0) {
     stub_stub_func_0x00f0b8c6();
   }
@@ -1363,7 +1363,7 @@ void EditBox::CopyMembers(EditBox* p1)
   uint32_t uVar1;
 
   if (__b_p1 != 0) {
-    stub_stub_Frame_CopyMembers();
+    Frame::CopyMembers(reinterpret_cast<Frame *>(p1));
     if (*(int *)(__b_p1 + 0xa4) - *(int *)(__b_p1 + 0xa0) >> 3 != 0) {
       *(int *)(__b_p1 + 0xa4) = *(int *)(__b_p1 + 0xa0);
     }

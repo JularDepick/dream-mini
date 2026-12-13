@@ -132,7 +132,7 @@ int LineFrame::GetTypeName()
 // ---- Draw @ 00f26bb0
 void LineFrame::Draw()
 {
-  stub_stub_Frame_Draw();
+  Frame::Draw();
   if ((*thAt<0xdc, int32_t>(this)) << 0x1c < 0) {
     ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f26bfc + 0xf26be8) + thVSlot<0xa4>()))))
               ((int *)**(uint32_t **)(iRam00f26bfc + 0xf26be8),(uintptr_t)thAt<0x3c>(this));
@@ -156,7 +156,7 @@ int LineFrame::Save(tinyxml2::XMLElement* p1, bool b2)
   int iVar6;
   uint32_t auStack_1c [2];
 
-  iVar1 = stub_stub_Frame_Save();
+  iVar1 = Frame::Save(p1, b2);
   if (iVar1 == 0) {
     return 0;
   }

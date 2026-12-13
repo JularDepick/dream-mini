@@ -396,7 +396,7 @@ int Slider::Save(tinyxml2::XMLElement* p1, bool b2)
   uint32_t auStack_2c [2];
 
   iVar7 = iRam00f39720 + 0xf394b6;
-  iVar1 = stub_stub_Frame_Save();
+  iVar1 = Frame::Save(p1, b2);
   iVar2 = iVar1;
   if (iVar1 == 0) {
     iVar2 = stub_stub_func_0x00f3a102();

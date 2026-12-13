@@ -428,7 +428,7 @@ int SlidingFrame::Save(tinyxml2::XMLElement* p1, bool b2)
   int iVar8;
   uint32_t auStack_24 [2];
 
-  iVar1 = stub_stub_Frame_Save();
+  iVar1 = Frame::Save(p1, b2);
   iVar7 = iRam00f3b840 + 0xf3b59a;
   iVar2 = iVar1;
   if (iVar1 == 0) {
@@ -913,7 +913,7 @@ void SlidingFrame::CopyMembers(SlidingFrame* p1)
   uint32_t uVar1;
 
   if (__b_p1 != 0) {
-    stub_stub_Frame_CopyMembers();
+    Frame::CopyMembers(reinterpret_cast<Frame *>(p1));
     *(uint8_t *)(__b_p1 + 0x178) = (*(uint32_t *)((char *)thAt<0x178>(this)));
     *(uint8_t *)(__b_p1 + 0x179) = (*(uint32_t *)((char *)thAt<0x179>(this)));
     *(uint32_t *)(__b_p1 + 0x17c) = (*(uint32_t *)((char *)thAt<0x17c>(this)));

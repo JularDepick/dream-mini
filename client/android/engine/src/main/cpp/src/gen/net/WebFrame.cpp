@@ -180,7 +180,7 @@ void WebFrame::CopyMembers(WebFrame* p1)
 {
   uintptr_t __b_p1 = (uintptr_t)p1;
   if (__b_p1 != 0) {
-    stub_stub_Frame_CopyMembers();
+    Frame::CopyMembers(reinterpret_cast<Frame *>(p1));
     stub_func_0x01871e84(__b_p1 + 0x164,((uintptr_t)this) + 0x164);
   }
   return;

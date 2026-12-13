@@ -277,7 +277,7 @@ void DrawLineFrame::CopyMembers(DrawLineFrame* p1)
   uint32_t uVar1;
 
   if (__b_p1 != 0) {
-    stub_stub_LayoutFrame_CopyMembers();
+    LayoutFrame::CopyMembers(reinterpret_cast<LayoutFrame *>(p1));
     uVar1 = (*(uint32_t *)((char *)thAt<0xa0>(this)));
     *(uint32_t *)(__b_p1 + 0xa0) = uVar1;
     stub_stub_func_0x00f743cc(__b_p1 + 0xbc,((uintptr_t)this) + 0xbc,uVar1,0xa0,v3);

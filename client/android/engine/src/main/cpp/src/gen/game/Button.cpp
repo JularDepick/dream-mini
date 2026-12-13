@@ -465,7 +465,7 @@ void Button::Draw()
 {
   int iVar1;
 
-  stub_stub_Frame_Draw();
+  Frame::Draw();
   if ((*(int8_t *)((char *)thAt<0x19c>(this))) != '\0') {
     iVar1 = (ui01_asf((*(uint32_t *)((char *)thAt<0x1a0>(this)))) < ui01_asf((*(uint32_t *)((char *)thAt<0x1a4>(this)))));
     if (iVar1 == 0) {
@@ -574,7 +574,7 @@ void Button::CopyMembers(Button* p1)
   uint32_t *puVar4;
 
   if (__b_p1 != 0) {
-    stub_stub_Frame_CopyMembers();
+    Frame::CopyMembers(reinterpret_cast<Frame *>(p1));
     if (*(int *)(__b_p1 + 0xa0) != *(int *)(__b_p1 + 0xa4)) {
       puVar4 = (uint32_t *)(((uintptr_t)this) + 0x164);
       piVar3 = (int *)(__b_p1 + 0x164);
