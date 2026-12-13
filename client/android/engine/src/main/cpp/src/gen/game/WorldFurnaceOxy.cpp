@@ -42,6 +42,7 @@ undefined4 WorldFurnaceOxy::onInsertItem(BackPackGrid const&, int, int)
 
 void WorldFurnaceOxy::enterWorld(World*)
 {
+  *(uint8_t *)((char *)this + 0x8) = 0;
 }
 
 // ---- leaveWorld @ 00728648 ----

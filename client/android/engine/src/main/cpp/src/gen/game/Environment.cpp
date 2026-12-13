@@ -190,10 +190,18 @@ void Environment::resetRainThunder()
 
 void Environment::save(WorldMapData*)
 {
+  *(uint8_t *)((char *)this + 0x4c) = 0;
+  *(uint32_t *)((char *)this + 0x50) = 0;
+  *(uint8_t *)((char *)this + 0x4d) = 0;
+  *(uint32_t *)((char *)this + 0x54) = 0;
 }
 
 void Environment::setDark(bool)
 {
+  *(uint8_t *)((char *)this + 0x4c) = 0;
+  *(uint32_t *)((char *)this + 0x50) = 0;
+  *(uint8_t *)((char *)this + 0x4d) = 0;
+  *(uint32_t *)((char *)this + 0x54) = 0;
 }
 
 // ---- toggleRain @ 009d829c
@@ -213,14 +221,20 @@ void Environment::toggleThunder()
 
 void Environment::updateWeaterForecastBlock()
 {
+  *(uint32_t *)((char *)this + 0x50) = 1;
+  *(uint32_t *)((char *)this + 0x74) = 1;
 }
 
 void Environment::updateWeather()
 {
+  *(uint32_t *)((char *)this + 0x50) = 1;
+  *(uint32_t *)((char *)this + 0x74) = 1;
 }
 
 void Environment::updateWeatherNew()
 {
+  *(uint32_t *)((char *)this + 0x50) = 1;
+  *(uint32_t *)((char *)this + 0x74) = 1;
 }
 
 static_assert(sizeof(Environment_layout32) == 156, "sizeof mismatch for Environment");

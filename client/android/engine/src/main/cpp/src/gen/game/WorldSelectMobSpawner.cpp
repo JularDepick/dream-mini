@@ -70,6 +70,7 @@ void WorldSelectMobSpawner::onDetachUI()
 
 void WorldSelectMobSpawner::enterWorld(World*)
 {
+  *(uint8_t *)((char *)this + 0x8) = 1;
 }
 
 // ---- leaveWorld @ 007286b0 ----

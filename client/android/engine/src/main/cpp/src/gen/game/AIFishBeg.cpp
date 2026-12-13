@@ -46,6 +46,11 @@ void AIFishBeg::reset()
 
 void AIFishBeg::update()
 {
+  *(uint8_t *)((char *)this + 0x34) = 0;
+  uint32_t *p_flag = (uint32_t *)(uintptr_t)(*(uint32_t *)((char *)this + 0x10) + 0x158);
+  if ((*p_flag & 0x800) == 0x800) {
+    *p_flag ^= 0x800;
+  }
 }
 
 // ---- getMotionType @ 006ad770

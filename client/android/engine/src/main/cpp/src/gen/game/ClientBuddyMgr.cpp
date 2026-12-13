@@ -184,6 +184,7 @@ void ClientBuddyMgr::isNewChatUin(int)
 
 undefined4 ClientBuddyMgr::memoOWorld(long long, char const*)
 {
+  return *(uint32_t *)((char *)this + 0xc);
 }
 
 void ClientBuddyMgr::removeNewChatUin(int)

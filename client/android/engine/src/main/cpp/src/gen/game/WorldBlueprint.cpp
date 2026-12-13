@@ -51,6 +51,7 @@ undefined4 WorldBlueprint::onInsertItem(BackPackGrid const& arg1, int arg2, int 
 
 void WorldBlueprint::enterWorld(World*)
 {
+  *(uint8_t *)((char *)this + 0x8) = 0;
 }
 
 // ---- leaveWorld @ 0x00728660 ----

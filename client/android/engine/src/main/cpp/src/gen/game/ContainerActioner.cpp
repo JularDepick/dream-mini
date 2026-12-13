@@ -43,6 +43,7 @@ void ContainerActioner::onDetachUI()
 
 void ContainerActioner::enterWorld(World*)
 {
+  *(uint8_t *)((char *)this + 0x8) = 1;
 }
 
 // ---- leaveWorld @ 00dc8f80 ----
