@@ -163,7 +163,7 @@ static inline intptr_t stub_stub_FixedString_release(...) { va_list ap; va_start
 static inline intptr_t stub_stub_FontString_GetText(...) { return 0; }
 static inline intptr_t stub_stub_FontString_SetText(...) { return 0; }
 static inline intptr_t stub_stub_FontString_SetTextColor(...) { return 0; }
-static inline intptr_t stub_stub_FontString_SetTextColor_2(...) { return 0; }
+static inline intptr_t stub_stub_FontString_SetTextColor_2(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); ((FontString*)(uintptr_t)p0)->SetTextColor((unsigned int)p1); return 0; }
 static inline intptr_t stub_stub_Frame_CopyMembers(...) { return 0; }
 static inline intptr_t stub_stub_Frame_Draw(...) { return 0; }
 static inline intptr_t stub_stub_Frame_UpdateSelf(...) { return 0; }
