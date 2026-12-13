@@ -793,14 +793,18 @@ int GetDeviceModelNeedRenderFixJNI()
     return 0;
 }
 
+// 真实实现位于 gen/game/OgrePlatformJNI.cpp(经 JNI 读 GameBaseActivity 的屏幕尺寸).
+extern "C" int AppPlayJniDeviceWidth();
+extern "C" int AppPlayJniDeviceHeight();
+
 int getGameDeviceWidthJNI()
 {
-    return 0;
+    return AppPlayJniDeviceWidth();
 }
 
 int getGameDeviceHeightJNI()
 {
-    return 0;
+    return AppPlayJniDeviceHeight();
 }
 
 void PatchManagerSetPatchList(const std::string& list)

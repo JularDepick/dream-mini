@@ -2248,3 +2248,7 @@ std::string getSoPathJNI()
 // {void*, 类型号} 返回. Holder 体系不在本仓库(见 temp/reports/migration-manifest.md
 // 的 lua2java 条目), 反编译体里三张 __gnu_thumb1_case_uhi 跳转表也没被还原, 无法写出
 // 不臆造 ABI 的真实实现, 故整条不定义也不声明.
+// 供 engine:: 侧转发: 上面真实实现位于匿名命名空间, 文件外不可见.
+// 原库 NativeInit 之后读取真实屏幕尺寸写入全局, 若返回 0 会使后续渲染初始化异常.
+extern "C" int AppPlayJniDeviceWidth() { return getGameDeviceWidthJNI(); }
+extern "C" int AppPlayJniDeviceHeight() { return getGameDeviceHeightJNI(); }
