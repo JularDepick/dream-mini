@@ -1,4 +1,6 @@
 // GAMEPLAY-01 ClientManager 的跨类依赖桩定义, 见 cm_stubs.h.
+#include "src/game/ModManager.h"
+#include "src/game/ModEditorManager.h"
 #include "cm_stubs.h"
 #include "src/game/ClientAccountMgr.h"
 #include "platform/Advertisement.h"
@@ -237,13 +239,13 @@ extern "C" int stub_MmkvMgr_isValid(...) { return 0; }
 extern "C" int stub_ModEditorManager_ModEditorManager(...) { return 0; }
 extern "C" int stub_ModEditorManager_getBlockItemDefById(...) { return 0; }
 extern "C" int stub_ModEditorManager_getItemDefById(...) { return 0; }
-extern "C" int stub_ModEditorManager_load(...) { return 0; }
+extern "C" int stub_ModEditorManager_load(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ModEditorManager*)(uintptr_t)p0; o->load(); return 0; }
 extern "C" int stub_ModFileManager_ModFileManager(...) { return 0; }
 extern "C" int stub_ModFileManager_checkInitialMod(...) { return 0; }
 extern "C" int stub_ModFileManager_refreshAllModsPath(...) { return 0; }
 extern "C" int stub_ModManager_ModManager(...) { return 0; }
 extern "C" int stub_ModManager_downLoadModFile(...) { return 0; }
-extern "C" int stub_ModManager_init(...) { return 0; }
+extern "C" int stub_ModManager_init(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ModManager*)(uintptr_t)p0; o->init(); return 0; }
 extern "C" int stub_ModManager_isLoadCompleted(...) { return 0; }
 extern "C" int stub_ModManager_isModExisted(...) { return 0; }
 extern "C" int stub_ModelView_getScene(...) { return 0; }
@@ -531,7 +533,21 @@ extern "C" int stub_func_0x00a379e8(...)
   gnustl_abi::append_range(*(uint32_t *)(uintptr_t)dstSlot, (char const *)(uintptr_t)src, len);
   return (int)dstSlot;
 }
-extern "C" int stub_func_0x00a379f4(...) { return 0; }
+extern "C" int stub_func_0x00a379f4(...)
+{
+  // COW string 拷贝构造到目标槽: (dst_slot, src_slot).
+  // 调用方随后检查源 rep 引用计数, 共享 rep 后返回目标槽.
+  va_list ap;
+  va_start(ap, 0);
+  uint32_t dstSlot = (uint32_t)va_arg(ap, int);
+  uint32_t srcSlot = (uint32_t)va_arg(ap, int);
+  va_end(ap);
+  if (dstSlot == 0 || srcSlot == 0) {
+    return (int)dstSlot;
+  }
+  gnustl_abi::assign_share(*(uint32_t *)(uintptr_t)dstSlot, *(uint32_t *)(uintptr_t)srcSlot);
+  return (int)dstSlot;
+}
 extern "C" int stub_func_0x00a37a00(...) { return 0; }
 extern "C" int stub_func_0x00a37a0c(...) { return 0; }
 extern "C" int stub_func_0x00a37a18(...)
@@ -546,7 +562,20 @@ extern "C" int stub_func_0x00a37a18(...)
   return 0;
 }
 extern "C" int stub_func_0x00a37a24(...) { return 0; }
-extern "C" int stub_func_0x00a37a30(...) { return 0; }
+extern "C" int stub_func_0x00a37a30(...)
+{
+  // COW string 区间赋值: (slot, cstr, len), 三段字面量拼接的常用构件.
+  va_list ap;
+  va_start(ap, 0);
+  uint32_t slot = (uint32_t)va_arg(ap, int);
+  uint32_t src = (uint32_t)va_arg(ap, int);
+  uint32_t len = (uint32_t)va_arg(ap, int);
+  va_end(ap);
+  if (slot != 0) {
+    gnustl_abi::assign_range(*(uint32_t *)(uintptr_t)slot, (char const *)(uintptr_t)src, len);
+  }
+  return (int)slot;
+}
 extern "C" int stub_func_0x00a37a3c(...) { return 0; }
 extern "C" int stub_func_0x00a37a48(...) { return 0; }
 extern "C" int stub_func_0x00a37a54(...) { return 0; }
@@ -560,7 +589,20 @@ extern "C" int stub_func_0x00a37ad8(...) { return 0; }
 extern "C" int stub_func_0x00a37ae4(...) { return 0; }
 extern "C" int stub_func_0x00a37af0(...) { return 0; }
 extern "C" int stub_func_0x00a37b08(...) { return 0; }
-extern "C" int stub_func_0x00a37b14(...) { return 0; }
+extern "C" int stub_func_0x00a37b14(...)
+{
+  // COW string 区间赋值: (slot, cstr, len), 与 0x00a37a30 同族.
+  va_list ap;
+  va_start(ap, 0);
+  uint32_t slot = (uint32_t)va_arg(ap, int);
+  uint32_t src = (uint32_t)va_arg(ap, int);
+  uint32_t len = (uint32_t)va_arg(ap, int);
+  va_end(ap);
+  if (slot != 0) {
+    gnustl_abi::assign_range(*(uint32_t *)(uintptr_t)slot, (char const *)(uintptr_t)src, len);
+  }
+  return (int)slot;
+}
 extern "C" int stub_func_0x00a37b20(...) { return 0; }
 extern "C" int stub_func_0x00a37b30(...) { return 0; }
 extern "C" int stub_func_0x00a37b3c(...) { return 0; }
@@ -575,7 +617,18 @@ extern "C" int stub_func_0x00a37b9c(...) { return 0; }
 extern "C" int stub_func_0x00a37ba8(...) { return 0; }
 extern "C" int stub_func_0x00a37bb4(...) { return 0; }
 extern "C" int stub_func_0x00a37bc0(...) { return 0; }
-extern "C" int stub_func_0x00a37bcc(...) { return 0; }
+extern "C" int stub_func_0x00a37bcc(...)
+{
+  // jsonxx::Object::get 返回的 pair 值读取: (lo, hi).
+  // 原库按 32 位整数值使用, 这里把两个字还原为 32 位值.
+  va_list ap;
+  va_start(ap, 0);
+  uint32_t lo = (uint32_t)va_arg(ap, int);
+  uint32_t hi = (uint32_t)va_arg(ap, int);
+  va_end(ap);
+  (void)hi;
+  return (int)lo;
+}
 extern "C" int stub_func_0x00a37c08(...) { return 0; }
 extern "C" int stub_func_0x00a37c14(...) { return 0; }
 extern "C" int stub_func_0x00a37c2c(...) { return 0; }

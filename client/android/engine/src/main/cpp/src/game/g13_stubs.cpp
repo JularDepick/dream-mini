@@ -1238,8 +1238,43 @@ extern "C" intptr_t stub_func_0x00fe0168(...)
   gnustl_abi::dispose_rep(repBase);
   return 0;
 }
-extern "C" intptr_t stub_func_0x00fe0188(...) { return 0; }
-extern "C" intptr_t stub_func_0x00fe01b0(...) { return 0; }
+extern "C" intptr_t stub_func_0x00fe0188(...)
+{
+  // jsonxx::Array 索引存在性检查: (array, index).
+  // 原库 Array 为 4 字节 begin/end/cap 三槽, size = (end - begin) >> 2.
+  va_list ap;
+  va_start(ap, 0);
+  uint32_t array = (uint32_t)va_arg(ap, int);
+  uint32_t index = (uint32_t)va_arg(ap, int);
+  va_end(ap);
+  if (array == 0) {
+    return 0;
+  }
+  uint32_t begin = *(uint32_t *)(uintptr_t)array;
+  uint32_t end = *(uint32_t *)(uintptr_t)(array + 4);
+  if (end < begin) {
+    return 0;
+  }
+  return (index < ((end - begin) >> 2)) ? 1 : 0;
+}
+extern "C" intptr_t stub_func_0x00fe01b0(...)
+{
+  // 与 0x00fe0188 同族的 jsonxx::Array 索引存在性检查.
+  va_list ap;
+  va_start(ap, 0);
+  uint32_t array = (uint32_t)va_arg(ap, int);
+  uint32_t index = (uint32_t)va_arg(ap, int);
+  va_end(ap);
+  if (array == 0) {
+    return 0;
+  }
+  uint32_t begin = *(uint32_t *)(uintptr_t)array;
+  uint32_t end = *(uint32_t *)(uintptr_t)(array + 4);
+  if (end < begin) {
+    return 0;
+  }
+  return (index < ((end - begin) >> 2)) ? 1 : 0;
+}
 extern "C" intptr_t stub_func_0x00fe01d8(...) { return 0; }
 extern "C" intptr_t stub_func_0x00fe3e48(...) { return 0; }
 extern "C" intptr_t stub_func_0x00ffc534(...) { return 0; }
