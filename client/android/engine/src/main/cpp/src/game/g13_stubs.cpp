@@ -1,6 +1,10 @@
 #include "prelude.h"
 #include "stubs.h"
 #include "g13_stubs.h"
+#include "gen/gnustl_abi.h"
+#include <cstdarg>
+#include "game/ClientAccountMgr.h"
+#include "game/ClientManager.h"
 
 extern "C" intptr_t CopyMyWorldData(...) { return 0; }
 extern "C" intptr_t VectorTableLookup(...) { return 0; }
@@ -60,7 +64,7 @@ extern "C" intptr_t stub_ClientAccountMgr_doCreateWorldForEducation(...) { retur
 extern "C" intptr_t stub_ClientAccountMgr_getArchiveLang(...) { return 0; }
 extern "C" intptr_t stub_ClientAccountMgr_getCurWorldId(...) { return 0; }
 extern "C" intptr_t stub_ClientAccountMgr_getMapPath(...) { return 0; }
-extern "C" intptr_t stub_ClientAccountMgr_getNickName(...) { return 0; }
+extern "C" intptr_t stub_ClientAccountMgr_getNickName(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ClientAccountMgr*)(uintptr_t)p0; return (int)(intptr_t)o->getNickName();; }
 extern "C" intptr_t stub_ClientAccountMgr_getOneMapPath(...) { return 0; }
 extern "C" intptr_t stub_ClientActor_dropItemToward(...) { return 0; }
 extern "C" intptr_t stub_ClientActor_dropItem_2(...) { return 0; }
@@ -129,7 +133,7 @@ extern "C" intptr_t stub_ClientCSOWorld_uploadTempFile(...) { return 0; }
 extern "C" intptr_t stub_ClientManager_Dev2GameCallAsync(...) { return 0; }
 extern "C" intptr_t stub_ClientManager_IsArchiveMapCollaborationMode(...) { return 0; }
 extern "C" intptr_t stub_ClientManager_appalyGameSetData(...) { return 0; }
-extern "C" intptr_t stub_ClientManager_clientVersion(...) { return 0; }
+extern "C" intptr_t stub_ClientManager_clientVersion(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ClientManager*)(uintptr_t)p0; return (int)(intptr_t)o->clientVersion();; }
 extern "C" intptr_t stub_ClientManager_clientVersionToStr(...) { return 0; }
 extern "C" intptr_t stub_ClientManager_gotoGame(...) { return 0; }
 extern "C" intptr_t stub_ClientManager_parseTextFromLanguageJson(...) { return 0; }
@@ -1219,7 +1223,16 @@ extern "C" intptr_t stub_func_0x00a37f90(...) { return 0; }
 extern "C" intptr_t stub_func_0x00a5c248(...) { return 0; }
 extern "C" intptr_t stub_func_0x00a5c2ec(...) { return 0; }
 extern "C" intptr_t stub_func_0x00a5c91c(...) { return 0; }
-extern "C" intptr_t stub_func_0x00fe0168(...) { return 0; }
+extern "C" intptr_t stub_func_0x00fe0168(...)
+{
+  // COW string rep 释放: (rep_base, scratch), 调用方已排除空 rep.
+  va_list ap;
+  va_start(ap, 0);
+  uint32_t repBase = (uint32_t)va_arg(ap, int);
+  va_end(ap);
+  gnustl_abi::dispose_rep(repBase);
+  return 0;
+}
 extern "C" intptr_t stub_func_0x00fe0188(...) { return 0; }
 extern "C" intptr_t stub_func_0x00fe01b0(...) { return 0; }
 extern "C" intptr_t stub_func_0x00fe01d8(...) { return 0; }

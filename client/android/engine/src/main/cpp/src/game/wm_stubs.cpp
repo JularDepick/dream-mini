@@ -1,5 +1,8 @@
 #include "prelude.h"
 #include "wm_stubs.h"
+#include "gen/gnustl_abi.h"
+#include <cstdarg>
+#include "game/ClientAccountMgr.h"
 
 extern "C" int AddBossToMapData(...) { return 0; }
 extern "C" int IsBlockCollideWithRay(...) { return 0; }
@@ -112,7 +115,7 @@ extern "C" int stub_Chunk_setBlockAll(...) { return 0; }
 extern "C" int stub_Chunk_setBlockData(...) { return 0; }
 extern "C" int stub_Chunk_setBlockLight(...) { return 0; }
 extern "C" int stub_ClientAccountMgr_findWorldDesc(...) { return 0; }
-extern "C" int stub_ClientAccountMgr_getHeadFrameId(...) { return 0; }
+extern "C" int stub_ClientAccountMgr_getHeadFrameId(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ClientAccountMgr*)(uintptr_t)p0; return (int)(intptr_t)o->getHeadFrameId();; }
 extern "C" int stub_ClientActorArrow_shootArrowAuto(...) { return 0; }
 extern "C" int stub_ClientActorImpulse_shootImpulseAuto(...) { return 0; }
 extern "C" int stub_ClientActorMgr_ClientActorMgr(...) { return 0; }
@@ -519,7 +522,18 @@ extern "C" int stub_func_0x0185ebb0(...) { return 0; }
 extern "C" int stub_func_0x0185ec2c(...) { return 0; }
 extern "C" int stub_func_0x0187050c(...) { return 0; }
 extern "C" int stub_func_0x01870a7c(...) { return 0; }
-extern "C" int stub_func_0x01871b44(...) { return 0; }
+extern "C" int stub_func_0x01871b44(...)
+{
+  // COW string 区间构造/赋值: (dst_slot, cstr, len), 返回目标槽.
+  va_list ap;
+  va_start(ap, 0);
+  uint32_t dstSlot = (uint32_t)va_arg(ap, int);
+  uint32_t src = (uint32_t)va_arg(ap, int);
+  uint32_t len = (uint32_t)va_arg(ap, int);
+  va_end(ap);
+  gnustl_abi::assign_range(*(uint32_t *)(uintptr_t)dstSlot, (char const *)(uintptr_t)src, len);
+  return (int)dstSlot;
+}
 extern "C" int stub_func_0x01871c44(...) { return 0; }
 extern "C" int stub_std__M_erase_3(...) { return 0; }
 extern "C" int syncLoadChunk_2(...) { return 0; }

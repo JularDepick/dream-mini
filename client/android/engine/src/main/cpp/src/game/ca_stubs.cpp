@@ -216,7 +216,21 @@ extern "C" int stub_func_0x0187157c(...)
   gnustl_abi::assign_range(*(uint32_t *)(uintptr_t)dst, (char const *)(uintptr_t)src, len);
   return 0;
 }
-extern "C" int stub_func_0x01871e10(...) { return 0; }
+extern "C" int stub_func_0x01871e10(...)
+{
+  // COW string 拷贝赋值: (dst_slot, src_slot); 目标槽为空时跳过.
+  va_list ap;
+  va_start(ap, 0);
+  uint32_t dstSlot = (uint32_t)va_arg(ap, int);
+  if (dstSlot == 0) {
+    va_end(ap);
+    return 0;
+  }
+  uint32_t srcSlot = (uint32_t)va_arg(ap, int);
+  va_end(ap);
+  gnustl_abi::assign_share(*(uint32_t *)(uintptr_t)dstSlot, *(uint32_t *)(uintptr_t)srcSlot);
+  return 0;
+}
 extern "C" int stub_func_0x01871e84(...)
 {
   // COW string 拷贝赋值: (dst_slot_addr, src_slot_addr).

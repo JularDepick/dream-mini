@@ -4,6 +4,7 @@
 #include "platform/PlatformSdkManager.h"
 #include "gen/render/Ogre_Timer.h"
 #include "gen/render/Ogre_ScriptVM.h"
+#include "gen/gnustl_abi.h"
 #include <cstdarg>
 #include <cstdlib>
 #include <cstring>
@@ -473,7 +474,16 @@ extern "C" int stub_func_0x006761e8(...) { return 0; }
 extern "C" int stub_func_0x006762f6(...) { return 0; }
 extern "C" int stub_func_0x00676344(...) { return 0; }
 extern "C" int stub_func_0x00676850(...) { return 0; }
-extern "C" int stub_func_0x00676918(...) { return 0; }
+extern "C" int stub_func_0x00676918(...)
+{
+  // std::_Rb_tree<string, pair<string const, T>>::find(tree, key_slot).
+  va_list ap;
+  va_start(ap, 0);
+  uint32_t tree = (uint32_t)va_arg(ap, int);
+  uint32_t keySlot = (uint32_t)va_arg(ap, int);
+  va_end(ap);
+  return (int)gnustl_abi::rb_find_str(tree, keySlot);
+}
 extern "C" int stub_func_0x0067699c(...) { return 0; }
 extern "C" int stub_func_0x00676a20(...) { return 0; }
 extern "C" int stub_func_0x00676ddc(...) { return 0; }
@@ -486,14 +496,54 @@ extern "C" int stub_func_0x00a3795c(...) { return 0; }
 extern "C" int stub_func_0x00a3796c(...) { return 0; }
 extern "C" int stub_func_0x00a37978(...) { return 0; }
 extern "C" int stub_func_0x00a37984(...) { return 0; }
-extern "C" int stub_func_0x00a37990(...) { return 0; }
-extern "C" int stub_func_0x00a379c4(...) { return 0; }
+extern "C" int stub_func_0x00a37990(...)
+{
+  // COW string 拷贝赋值: (dst_slot, src_slot).
+  va_list ap;
+  va_start(ap, 0);
+  uint32_t dstSlot = (uint32_t)va_arg(ap, int);
+  uint32_t srcSlot = (uint32_t)va_arg(ap, int);
+  va_end(ap);
+  gnustl_abi::assign_share(*(uint32_t *)(uintptr_t)dstSlot, *(uint32_t *)(uintptr_t)srcSlot);
+  return 0;
+}
+extern "C" int stub_func_0x00a379c4(...)
+{
+  // 析构后的 operator delete(void*).
+  va_list ap;
+  va_start(ap, 0);
+  void *p = (void *)(uintptr_t)(uint32_t)va_arg(ap, int);
+  va_end(ap);
+  ::operator delete(p);
+  return 0;
+}
 extern "C" int stub_func_0x00a379d0(...) { return 0; }
-extern "C" int stub_func_0x00a379e8(...) { return 0; }
+extern "C" int stub_func_0x00a379e8(...)
+{
+  // COW string append(char const*, size_type): (dst_slot, cstr, len).
+  va_list ap;
+  va_start(ap, 0);
+  uint32_t dstSlot = (uint32_t)va_arg(ap, int);
+  uint32_t src = (uint32_t)va_arg(ap, int);
+  uint32_t len = (uint32_t)va_arg(ap, int);
+  va_end(ap);
+  gnustl_abi::append_range(*(uint32_t *)(uintptr_t)dstSlot, (char const *)(uintptr_t)src, len);
+  return (int)dstSlot;
+}
 extern "C" int stub_func_0x00a379f4(...) { return 0; }
 extern "C" int stub_func_0x00a37a00(...) { return 0; }
 extern "C" int stub_func_0x00a37a0c(...) { return 0; }
-extern "C" int stub_func_0x00a37a18(...) { return 0; }
+extern "C" int stub_func_0x00a37a18(...)
+{
+  // COW string 拷贝赋值: (dst_slot, src_slot).
+  va_list ap;
+  va_start(ap, 0);
+  uint32_t dstSlot = (uint32_t)va_arg(ap, int);
+  uint32_t srcSlot = (uint32_t)va_arg(ap, int);
+  va_end(ap);
+  gnustl_abi::assign_share(*(uint32_t *)(uintptr_t)dstSlot, *(uint32_t *)(uintptr_t)srcSlot);
+  return 0;
+}
 extern "C" int stub_func_0x00a37a24(...) { return 0; }
 extern "C" int stub_func_0x00a37a30(...) { return 0; }
 extern "C" int stub_func_0x00a37a3c(...) { return 0; }
