@@ -139,8 +139,9 @@ void ClientActorProjectile::clearBlock()
 {
   if (fld_0x22c_u32() != 0) {
     uintptr_t world = gpGetPtrSlot(fld_0x90_u32());
-    if (world != 0) {
-      (void)stub_func_0x00a379c4(world);
+    int iVar1 = (**(code **)(intptr_t)(*(uint32_t *)(world + 0x3c)))(world, (uintptr_t)this + 0x230);
+    if ((iVar1 != 0x14) && (iVar1 != 0)) {
+      (**(code **)(intptr_t)(*(uint32_t *)(world + 0x44)))(world, (uintptr_t)this + 0x230, 0, 0, 2, 0);
     }
   }
 }
@@ -161,8 +162,8 @@ void ClientActorProjectile::playSoundByPhysCollision() {}
 void ClientActorProjectile::setBeShootedActor(uintptr_t p1)
 {
   fld_0x1b8_u32() = 0;
-  fld_0x200_u32() = p1 ? (uint32_t)stub_func_0x00a379c4(p1) : 0;
-  fld_0x204_u32() = p1 ? (uint32_t)(((uint64_t)(uintptr_t)stub_func_0x00a379c4(p1)) >> 32) : 0;
+  fld_0x200_u32() = p1 ? *(uint32_t *)(p1 + 0xe0) : 0;
+  fld_0x204_u32() = p1 ? *(uint32_t *)(p1 + 0xe4) : 0;
 }
 
 void ClientActorProjectile::setMotionScale(uintptr_t, float) {}
