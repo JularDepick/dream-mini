@@ -54,7 +54,6 @@ static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 static int32_t iRam00f064f8 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub_stub_MultiEditBox_CopyMembers(...) { return 0; }
 
 // ---- SafeMultiEditBox @ 00f0652c
 SafeMultiEditBox::SafeMultiEditBox()

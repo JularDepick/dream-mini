@@ -206,12 +206,8 @@ static inline uint64_t ui01_aeabi_dmul(uint32_t alo, uint32_t ahi, uint32_t blo,
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_GetNodePointerByName(...) { return 0; }
-static inline intptr_t stub___dynamic_cast(...) { return 0; }
 static inline intptr_t stub_stub_FixedString_insert(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)Ogre::FixedString::insert((char const*)(uintptr_t)p0,(int32_t)p1); }
 static inline intptr_t stub_stub_FixedString_release(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); Ogre::FixedString::release((void*)(uintptr_t)p0); return 0; }
-static inline intptr_t stub_stub_FrameManager_FindLayoutFrame_2(...) { return 0; }
-static inline intptr_t stub_stub_InputManager_enableIME(...) { return 0; }
-static inline intptr_t stub_stub_InputManager_setInitialInput(...) { return 0; }
 static inline intptr_t stub_stub_XMLAttribute_SetAttribute(...) { return 0; }
 static inline intptr_t stub_stub_XMLAttribute_SetAttribute_2(...) { return 0; }
 static inline intptr_t stub_stub_XMLDocument_NewElement(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)((tinyxml2::XMLDocument*)(uintptr_t)p0)->NewElement((char const*)(uintptr_t)p1); }

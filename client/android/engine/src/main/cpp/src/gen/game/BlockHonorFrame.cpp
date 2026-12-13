@@ -74,9 +74,6 @@ static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub___dynamic_cast(...) { return 0; }
 static inline intptr_t stub_stub_ClientPlayer_getUin(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)((ClientPlayer*)(uintptr_t)p0)->getUin(); }
-static inline intptr_t stub_stub_HonorFrameContainer_HonorFrameContainer_2(...) { return 0; }
-static inline intptr_t stub_stub_ScriptVM_callFunction(...) { return 0; }
-static inline intptr_t stub_stub_ScriptVM_game(...) { return 0; }
 
 // ---- BlockHonorFrame @ -
 BlockHonorFrame::BlockHonorFrame()

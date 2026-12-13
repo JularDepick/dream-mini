@@ -245,7 +245,6 @@ static inline intptr_t stub___dynamic_cast(...) { return 0; }
 static inline intptr_t stub_delete_2(...) { return 0; }
 static inline intptr_t stub_mod_equal(...) { return 0; }
 static inline intptr_t stub_new_2(...) { return 0; }
-static inline intptr_t stub_stub_vector_Frame_emplace_back_aux(...) { return 0; }
 static inline intptr_t stub_stub_Button_Button_2(...) { return 0; }
 static inline intptr_t stub_stub_DoubleSlider_DoubleSlider_2(...) { return 0; }
 static inline intptr_t stub_stub_FixedString_addRef(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); Ogre::FixedString::addRef((void*)(uintptr_t)p0); return 0; }
@@ -262,17 +261,13 @@ static inline intptr_t stub_stub_ListBox_ListBox_2(...) { return 0; }
 static inline intptr_t stub_stub_ListViewFrame_ListViewFrame_2(...) { return 0; }
 static inline intptr_t stub_stub_ModelView_ModelView_2(...) { return 0; }
 static inline intptr_t stub_stub_ProgressBar_ProgressBar_2(...) { return 0; }
-static inline intptr_t stub_stub_RPictureCodeMap_Init_2(...) { return 0; }
 static inline intptr_t stub_stub_RichText_RichText_2(...) { return 0; }
 static inline intptr_t stub_stub_ScriptVM_callFunction(...) { return 0; }
-static inline intptr_t stub_stub_ScriptVM_setUserTypePointer(...) { return 0; }
 static inline intptr_t stub_stub_Slider_Slider_2(...) { return 0; }
 static inline intptr_t stub_stub_SlidingFrame_SlidingFrame_2(...) { return 0; }
 static inline intptr_t stub_stub_Texture_Texture_2(...) { return 0; }
 static inline intptr_t stub_stub_Timer_getSystemTick(...) { return 0; }
-static inline intptr_t stub_stub_UIObjectFactory_createObject(...) { return 0; }
 static inline intptr_t stub_stub___gnu_thumb1_case_shi(...) { return 0; }
-static inline intptr_t stub_stub___gnu_thumb1_case_uqi(...) { return 0; }
 
 static inline intptr_t stub_stub_func_0x006424e4(...) { return 0; }
 static inline intptr_t stub_stub_func_0x0077c0c0(...) { return 0; }
@@ -290,18 +285,13 @@ static inline intptr_t stub_stub_func_0x00f18220(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f18334(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f183d4(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f1896c(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00f1a2d4(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f1af38(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f1beec(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f1c0cc(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f1c3b0(...) { return 0; }
-static inline intptr_t stub_stub_func_0x0185ead8(...) { return 0; }
 static inline intptr_t stub_stub_func_0x0185eb44(...) { return 0; }
 static inline intptr_t stub_stub_func_0x0185ec2c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x0185eda4(...) { return 0; }
-static inline intptr_t stub_stub_func_0x018702cc(...) { return 0; }
-
-static inline intptr_t stub_stub_func_0x018711d4(...) { return 0; }
 
 static inline intptr_t stub_stub_func_0x018716c0(...) { return 0; }
 

@@ -73,7 +73,6 @@ static inline intptr_t stub_BlockMaterialMgr_createRenderMaterialStages(...) { r
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_stub_BlockGeomTemplate_getFaceVerts_2(...) { return 0; }
 static inline intptr_t stub_stub_ClientActor_getCurPlaceDir(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)((ClientActor*)(uintptr_t)p0)->getCurPlaceDir(); }
-static inline intptr_t stub_stub_ClientPlayer_notifyOpenWindow2Self(...) { return 0; }
 
 // ---- BlockRepairTable @ 006da544
 BlockRepairTable::BlockRepairTable()

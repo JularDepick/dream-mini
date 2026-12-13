@@ -57,7 +57,7 @@ static int32_t iRam00e46da4 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_stub_ProgressBarIn3D_ProgressBarIn3D_2(...) { return 0; }
 static inline intptr_t stub_stub_ProgressBarIn3D_setTextrueName(...) { return 0; }
-static inline intptr_t stub_stub_ProgressBarIn3D_setVale(...) { return 0; }
+
 
 // ---- TriggerProgress @ 00e46d28
 TriggerProgress::TriggerProgress()
