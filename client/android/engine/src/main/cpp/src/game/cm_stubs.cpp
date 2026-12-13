@@ -495,7 +495,16 @@ extern "C" int stub_func_0x0067a240(...) { return 0; }
 extern "C" int stub_func_0x0067aec4(...) { return 0; }
 extern "C" int stub_func_0x0067af90(...) { return 0; }
 extern "C" int stub_func_0x0067c2a4(...) { return 0; }
-extern "C" int stub_func_0x00a3795c(...) { return 0; }
+extern "C" int stub_func_0x00a3795c(...)
+{
+  // __gnu_cxx::__exchange_and_add_dispatch: 对 rep-4 原子增减并返回旧值.
+  va_list ap;
+  va_start(ap, 0);
+  uint32_t atomic = (uint32_t)va_arg(ap, int);
+  int32_t delta = (int32_t)va_arg(ap, int);
+  va_end(ap);
+  return (int)__atomic_fetch_add((int32_t *)(uintptr_t)atomic, delta, __ATOMIC_ACQ_REL);
+}
 extern "C" int stub_func_0x00a3796c(...) { return 0; }
 extern "C" int stub_func_0x00a37978(...) { return 0; }
 extern "C" int stub_func_0x00a37984(...) { return 0; }
@@ -563,7 +572,15 @@ extern "C" int stub_func_0x00a379f4(...)
   return (int)dstSlot;
 }
 extern "C" int stub_func_0x00a37a00(...) { return 0; }
-extern "C" int stub_func_0x00a37a0c(...) { return 0; }
+extern "C" int stub_func_0x00a37a0c(...)
+{
+  // operator new(size): 与 0x00a379c4 的 operator delete 配对.
+  va_list ap;
+  va_start(ap, 0);
+  uint32_t n = (uint32_t)va_arg(ap, int);
+  va_end(ap);
+  return (int)(intptr_t)::operator new((size_t)n);
+}
 extern "C" int stub_func_0x00a37a18(...)
 {
   // COW string 拷贝赋值: (dst_slot, src_slot).
