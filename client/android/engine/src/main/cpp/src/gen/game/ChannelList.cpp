@@ -5,6 +5,7 @@
 
 ChannelList::ChannelList()
 {
+  *(uint8_t *)((char *)this + 0x4) = 0;
 }
 
 ChannelList::~ChannelList()

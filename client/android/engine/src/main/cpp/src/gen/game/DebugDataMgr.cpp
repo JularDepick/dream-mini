@@ -9,6 +9,18 @@ static int32_t iRam00a348dc = 0;
 
 DebugDataMgr::DebugDataMgr()
 {
+  *(uint8_t *)((char *)this + 0x1) = 0;
+  *(uint8_t *)((char *)this + 0x4) = 0;
+  *(uint8_t *)((char *)this + 0x6) = 0;
+  *(uint32_t *)((char *)this + 0x8) = 0;
+  *(uint32_t *)((char *)this + 0x10) = 0;
+  *(uint32_t *)((char *)this + 0x14) = 0;
+  *(uint8_t *)((char *)this + 0x18) = 0;
+  *(uint8_t *)((char *)this + 0x19) = 0;
+  *(uint8_t *)((char *)this + 0x1a) = 0;
+  *(uint8_t *)((char *)this + 0x1b) = 0;
+  *(uint8_t *)((char *)this + 0x1d) = 0;
+  *(uint32_t *)((char *)this + 0x20) = 0;
 }
 
 DebugDataMgr::~DebugDataMgr()

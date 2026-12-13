@@ -14,6 +14,9 @@ Guid::Guid(unsigned char const* p) : mBytes(p, p + 16)
 // new(0x10) + memset(0, 0x10).
 Guid::Guid() : mBytes(16, 0)
 {
+  *(uint32_t *)((char *)this + 0x0) = 0;
+  *(uint32_t *)((char *)this + 0x4) = 0;
+  *(uint32_t *)((char *)this + 0x8) = 0;
 }
 
 // ---- Guid @ 0x00e52df0

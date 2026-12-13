@@ -7,6 +7,72 @@
 
 BlockMaterial::BlockMaterial()
 {
+  *(uint8_t *)((char *)this + 0x4) = 0;
+  *(uint32_t *)((char *)this + 0x8) = 0;
+  *(uint32_t *)((char *)this + 0xc) = 0;
+  *(uint32_t *)((char *)this + 0x14) = 0;
+  *(uint8_t *)((char *)this + 0x1c) = 0;
+  *(uint8_t *)((char *)this + 0x1d) = 0;
+  *(uint8_t *)((char *)this + 0x1e) = 0;
+  *(uint8_t *)((char *)this + 0x1f) = 0;
+  *(uint8_t *)((char *)this + 0x20) = 0;
+  *(uint8_t *)((char *)this + 0x21) = 0;
+  *(uint8_t *)((char *)this + 0x22) = 0;
+  *(uint8_t *)((char *)this + 0x23) = 0;
+  *(uint8_t *)((char *)this + 0x24) = 0;
+  *(uint8_t *)((char *)this + 0x25) = 0;
+  *(uint8_t *)((char *)this + 0x26) = 0;
+  *(uint32_t *)((char *)this + 0x58) = 0;
+  *(uint8_t *)((char *)this + 0x5d) = 0;
+  *(uint8_t *)((char *)this + 0x5e) = 0;
+  *(uint8_t *)((char *)this + 0x5f) = 0;
+  *(uint8_t *)((char *)this + 0x61) = 0;
+  *(uint8_t *)((char *)this + 0x62) = 0;
+  *(uint8_t *)((char *)this + 0x63) = 0;
+  *(uint8_t *)((char *)this + 0x65) = 0;
+  *(uint8_t *)((char *)this + 0x66) = 0;
+  *(uint8_t *)((char *)this + 0x67) = 0;
+  *(uint8_t *)((char *)this + 0x69) = 0;
+  *(uint8_t *)((char *)this + 0x6a) = 0;
+  *(uint8_t *)((char *)this + 0x6b) = 0;
+  *(uint8_t *)((char *)this + 0x6d) = 0;
+  *(uint8_t *)((char *)this + 0x6e) = 0;
+  *(uint8_t *)((char *)this + 0x6f) = 0;
+  *(uint8_t *)((char *)this + 0x71) = 0;
+  *(uint8_t *)((char *)this + 0x72) = 0;
+  *(uint8_t *)((char *)this + 0x73) = 0;
+  *(uint8_t *)((char *)this + 0x75) = 0;
+  *(uint8_t *)((char *)this + 0x76) = 0;
+  *(uint8_t *)((char *)this + 0x77) = 0;
+  *(uint8_t *)((char *)this + 0x79) = 0;
+  *(uint8_t *)((char *)this + 0x7a) = 0;
+  *(uint8_t *)((char *)this + 0x7b) = 0;
+  *(uint8_t *)((char *)this + 0x7d) = 0;
+  *(uint8_t *)((char *)this + 0x7e) = 0;
+  *(uint8_t *)((char *)this + 0x7f) = 0;
+  *(uint8_t *)((char *)this + 0x81) = 0;
+  *(uint8_t *)((char *)this + 0x82) = 0;
+  *(uint8_t *)((char *)this + 0x83) = 0;
+  *(uint8_t *)((char *)this + 0x85) = 0;
+  *(uint8_t *)((char *)this + 0x86) = 0;
+  *(uint8_t *)((char *)this + 0x87) = 0;
+  *(uint8_t *)((char *)this + 0x89) = 0;
+  *(uint8_t *)((char *)this + 0x8a) = 0;
+  *(uint8_t *)((char *)this + 0x8b) = 0;
+  *(uint8_t *)((char *)this + 0x8d) = 0;
+  *(uint8_t *)((char *)this + 0x8e) = 0;
+  *(uint8_t *)((char *)this + 0x8f) = 0;
+  *(uint8_t *)((char *)this + 0x91) = 0;
+  *(uint8_t *)((char *)this + 0x92) = 0;
+  *(uint8_t *)((char *)this + 0x93) = 0;
+  *(uint8_t *)((char *)this + 0x95) = 0;
+  *(uint8_t *)((char *)this + 0x96) = 0;
+  *(uint8_t *)((char *)this + 0x97) = 0;
+  *(uint8_t *)((char *)this + 0x99) = 0;
+  *(uint8_t *)((char *)this + 0x9a) = 0;
+  *(uint8_t *)((char *)this + 0x9b) = 0;
+  *(uint32_t *)((char *)this + 0x9c) = 0;
+  *(uint32_t *)((char *)this + 0xa0) = 0;
 }
 
 BlockMaterial::~BlockMaterial()

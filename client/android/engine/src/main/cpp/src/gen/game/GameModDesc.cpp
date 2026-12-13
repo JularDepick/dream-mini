@@ -4,6 +4,14 @@
 
 GameModDesc::GameModDesc()
 {
+  *(uint32_t *)((char *)this + 0x0) = 0;
+  *(uint32_t *)((char *)this + 0x4) = 0;
+  *(uint32_t *)((char *)this + 0x8) = 0;
+  *(uint32_t *)((char *)this + 0xc) = 0;
+  *(uint32_t *)((char *)this + 0x10) = 0;
+  *(uint32_t *)((char *)this + 0x14) = 0;
+  *(uint32_t *)((char *)this + 0x40) = 0;
+  *(uint32_t *)((char *)this + 0x44) = 0;
 }
 
 GameModDesc::~GameModDesc()

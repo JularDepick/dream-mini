@@ -4,6 +4,7 @@
 
 ObjectEventManager::ObjectEventManager()
 {
+  *(uint32_t *)((char *)this + 0x4) = 0;
 }
 
 // ---- ~ObjectEventManager @ 0x00d90150 ----

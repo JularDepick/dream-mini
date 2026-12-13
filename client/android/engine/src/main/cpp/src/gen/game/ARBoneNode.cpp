@@ -6,6 +6,15 @@
 
 ARBoneNode::ARBoneNode()
 {
+  *(uint32_t *)((char *)this + 0x4) = 0;
+  *(uint32_t *)((char *)this + 0xc) = 0;
+  *(uint32_t *)((char *)this + 0x1c) = 0;
+  *(uint8_t *)((char *)this + 0x3a) = 0;
+  *(uint32_t *)((char *)this + 0xd8) = 0;
+  *(uint32_t *)((char *)this + 0xdc) = 0;
+  *(uint32_t *)((char *)this + 0xe4) = 0;
+  *(uint8_t *)((char *)this + 0xe8) = 0;
+  *(uint8_t *)((char *)this + 0xe9) = 0;
 }
 
 ARBoneNode::~ARBoneNode()

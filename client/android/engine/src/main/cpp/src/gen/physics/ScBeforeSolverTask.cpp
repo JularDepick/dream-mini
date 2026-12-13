@@ -3,6 +3,10 @@
 
 ScBeforeSolverTask::ScBeforeSolverTask()
 {
+  *(uint32_t *)((char *)this + 0x41c) = 0;
+  *(uint32_t *)((char *)this + 0x420) = 0;
+  *(uint32_t *)((char *)this + 0x424) = 0;
+  *(uint8_t *)((char *)this + 0x42c) = 0;
 }
 
 // ---- ~ScBeforeSolverTask @ 0x0129c834

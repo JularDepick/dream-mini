@@ -17,6 +17,70 @@
 #include "gen/render/Ogre_ScriptVM.h"
 MiniCodeManager::MiniCodeManager()
 {
+  *(uint32_t *)((char *)this + 0x4) = 0;
+  *(uint32_t *)((char *)this + 0x8) = 0;
+  *(uint8_t *)((char *)this + 0xc) = 0;
+  *(uint8_t *)((char *)this + 0xd) = 0;
+  *(uint8_t *)((char *)this + 0xf) = 0;
+  *(uint32_t *)((char *)this + 0x18) = 0;
+  *(uint8_t *)((char *)this + 0x20) = 0;
+  *(uint8_t *)((char *)this + 0x21) = 0;
+  *(uint8_t *)((char *)this + 0x24) = 0;
+  *(uint8_t *)((char *)this + 0x25) = 0;
+  *(uint8_t *)((char *)this + 0x26) = 0;
+  *(uint32_t *)((char *)this + 0x28) = 0;
+  *(uint32_t *)((char *)this + 0x2c) = 0;
+  *(uint32_t *)((char *)this + 0x30) = 0;
+  *(uint8_t *)((char *)this + 0x34) = 0;
+  *(uint32_t *)((char *)this + 0x38) = 0;
+  *(uint8_t *)((char *)this + 0x3d) = 0;
+  *(uint32_t *)((char *)this + 0x40) = 0;
+  *(uint8_t *)((char *)this + 0x47) = 0;
+  *(uint32_t *)((char *)this + 0x48) = 0;
+  *(uint32_t *)((char *)this + 0x54) = 0;
+  *(uint32_t *)((char *)this + 0x5c) = 0;
+  *(uint32_t *)((char *)this + 0x60) = 0;
+  *(uint8_t *)((char *)this + 0x64) = 0;
+  *(uint32_t *)((char *)this + 0x68) = 0;
+  *(uint32_t *)((char *)this + 0x6c) = 0;
+  *(uint32_t *)((char *)this + 0x70) = 0;
+  *(uint32_t *)((char *)this + 0x74) = 0;
+  *(uint8_t *)((char *)this + 0x90) = 0;
+  *(uint8_t *)((char *)this + 0x91) = 0;
+  *(uint32_t *)((char *)this + 0x94) = 0;
+  *(uint8_t *)((char *)this + 0x99) = 0;
+  *(uint32_t *)((char *)this + 0x9c) = 0;
+  *(uint32_t *)((char *)this + 0xa8) = 0;
+  *(uint32_t *)((char *)this + 0xac) = 0;
+  *(uint32_t *)((char *)this + 0xb0) = 0;
+  *(uint32_t *)((char *)this + 0xb4) = 0;
+  *(uint32_t *)((char *)this + 0xb8) = 0;
+  *(uint32_t *)((char *)this + 0xc0) = 0;
+  *(uint32_t *)((char *)this + 0xc4) = 0;
+  *(uint32_t *)((char *)this + 0xc8) = 0;
+  *(uint32_t *)((char *)this + 0xcc) = 0;
+  *(uint8_t *)((char *)this + 0xd0) = 0;
+  *(uint32_t *)((char *)this + 0xd4) = 0;
+  *(uint32_t *)((char *)this + 0xd8) = 0;
+  *(uint32_t *)((char *)this + 0xdc) = 0;
+  *(uint32_t *)((char *)this + 0xe0) = 0;
+  *(uint32_t *)((char *)this + 0xe8) = 0;
+  *(uint32_t *)((char *)this + 0xec) = 0;
+  *(uint32_t *)((char *)this + 0xf0) = 0;
+  *(uint32_t *)((char *)this + 0xf4) = 0;
+  *(uint32_t *)((char *)this + 0xf8) = 0;
+  *(uint32_t *)((char *)this + 0xfc) = 0;
+  *(uint32_t *)((char *)this + 0x100) = 0;
+  *(uint32_t *)((char *)this + 0x104) = 0;
+  *(uint32_t *)((char *)this + 0x108) = 0;
+  *(uint32_t *)((char *)this + 0x10c) = 0;
+  *(uint32_t *)((char *)this + 0x110) = 0;
+  *(uint32_t *)((char *)this + 0x114) = 0;
+  *(uint32_t *)((char *)this + 0x118) = 0;
+  *(uint8_t *)((char *)this + 0x11c) = 0;
+  *(uint32_t *)((char *)this + 0x120) = 0;
+  *(uint8_t *)((char *)this + 0x124) = 0;
+  *(uint32_t *)((char *)this + 0x128) = 0;
 }
 
 MiniCodeManager::~MiniCodeManager()

@@ -8,6 +8,24 @@
 
 CameraModel::CameraModel()
 {
+  *(uint8_t *)((char *)this + 0x1) = 0;
+  *(uint32_t *)((char *)this + 0xc) = 0;
+  *(uint32_t *)((char *)this + 0x10) = 0;
+  *(uint32_t *)((char *)this + 0x14) = 0;
+  *(uint32_t *)((char *)this + 0x18) = 0;
+  *(uint32_t *)((char *)this + 0x2c) = 0;
+  *(uint32_t *)((char *)this + 0x30) = 0;
+  *(uint8_t *)((char *)this + 0x34) = 0;
+  *(uint32_t *)((char *)this + 0x38) = 0;
+  *(uint32_t *)((char *)this + 0x3c) = 0;
+  *(uint32_t *)((char *)this + 0x40) = 0;
+  *(uint32_t *)((char *)this + 0x44) = 0;
+  *(uint32_t *)((char *)this + 0x48) = 0;
+  *(uint32_t *)((char *)this + 0x4c) = 0;
+  *(uint32_t *)((char *)this + 0x60) = 0;
+  *(uint32_t *)((char *)this + 0x70) = 0;
+  *(uint32_t *)((char *)this + 0x7c) = 0;
+  *(uint32_t *)((char *)this + 0x84) = 0;
 }
 
 CameraModel::CameraModel(int, int, char const*, char const*)

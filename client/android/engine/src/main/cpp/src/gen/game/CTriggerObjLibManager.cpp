@@ -6,6 +6,17 @@
 
 CTriggerObjLibManager::CTriggerObjLibManager()
 {
+  *(uint32_t *)((char *)this + 0x0) = 0;
+  *(uint32_t *)((char *)this + 0x4) = 0;
+  *(uint32_t *)((char *)this + 0xc) = 0;
+  *(uint32_t *)((char *)this + 0x28) = 0;
+  *(uint32_t *)((char *)this + 0x2c) = 0;
+  *(uint32_t *)((char *)this + 0x30) = 0;
+  *(uint32_t *)((char *)this + 0x34) = 0;
+  *(uint32_t *)((char *)this + 0x38) = 0;
+  *(uint32_t *)((char *)this + 0x3c) = 0;
+  *(uint32_t *)((char *)this + 0x40) = 0;
+  *(uint8_t *)((char *)this + 0x44) = 0;
 }
 
 CTriggerObjLibManager::~CTriggerObjLibManager()

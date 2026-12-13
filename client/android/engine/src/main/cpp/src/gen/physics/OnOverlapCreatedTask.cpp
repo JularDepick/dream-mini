@@ -3,6 +3,10 @@
 
 OnOverlapCreatedTask::OnOverlapCreatedTask()
 {
+  *(uint32_t *)((char *)this + 0x1c) = 0;
+  *(uint32_t *)((char *)this + 0x20) = 0;
+  *(uint32_t *)((char *)this + 0x24) = 0;
+  *(uint32_t *)((char *)this + 0x34) = 0;
 }
 
 // ---- ~OnOverlapCreatedTask @ 0x0129c820

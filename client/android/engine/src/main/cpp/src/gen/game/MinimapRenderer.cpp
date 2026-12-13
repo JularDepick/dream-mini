@@ -4,6 +4,15 @@
 
 MinimapRenderer::MinimapRenderer()
 {
+  *(uint32_t *)((char *)this + 0x260) = 0;
+  *(uint32_t *)((char *)this + 0x264) = 0;
+  *(uint32_t *)((char *)this + 0x280) = 0;
+  *(uint32_t *)((char *)this + 0x284) = 0;
+  *(uint32_t *)((char *)this + 0x288) = 0;
+  *(uint32_t *)((char *)this + 0x28c) = 0;
+  *(uint32_t *)((char *)this + 0x290) = 0;
+  *(uint32_t *)((char *)this + 0x294) = 0;
+  *(uint32_t *)((char *)this + 0x2a8) = 0;
 }
 
 MinimapRenderer::~MinimapRenderer()

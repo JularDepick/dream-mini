@@ -92,6 +92,14 @@ static inline intptr_t stub_stub_func_0x01871f40(...) { return 0; }
 // ---- RRichTextBuilder @ -
 RRichTextBuilder::RRichTextBuilder()
 {
+  *(uint32_t *)((char *)this + 0x0) = 0;
+  *(uint32_t *)((char *)this + 0x8) = 0;
+  *(uint32_t *)((char *)this + 0x10) = 0;
+  *(uint32_t *)((char *)this + 0x18) = 0;
+  *(uint32_t *)((char *)this + 0x1c) = 0;
+  *(uint8_t *)((char *)this + 0x20) = 0;
+  *(uint8_t *)((char *)this + 0x21) = 0;
+  *(uint8_t *)((char *)this + 0x28) = 0;
 }
 
 static int32_t iRam00f58338 = 0;

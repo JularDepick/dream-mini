@@ -8,6 +8,10 @@
 
 OverlapFilterTask::OverlapFilterTask()
 {
+  *(uint32_t *)((char *)this + 0x1c) = 0;
+  *(uint32_t *)((char *)this + 0x20) = 0;
+  *(uint32_t *)((char *)this + 0x24) = 0;
+  *(uint32_t *)((char *)this + 0xa8) = 0;
 }
 
 // ---- ~OverlapFilterTask @ 0x0129c824

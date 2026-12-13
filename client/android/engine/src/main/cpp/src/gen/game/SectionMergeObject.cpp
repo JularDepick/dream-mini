@@ -8,6 +8,33 @@
 
 SectionMergeObject::SectionMergeObject()
 {
+  *(uint8_t *)((char *)this + 0x3e) = 0;
+  *(uint8_t *)((char *)this + 0x44) = 0;
+  *(uint8_t *)((char *)this + 0x53) = 0;
+  *(uint32_t *)((char *)this + 0xe0) = 0;
+  *(uint32_t *)((char *)this + 0xe4) = 0;
+  *(uint8_t *)((char *)this + 0xf9) = 0;
+  *(uint32_t *)((char *)this + 0xfc) = 0;
+  *(uint32_t *)((char *)this + 0x100) = 0;
+  *(uint32_t *)((char *)this + 0x104) = 0;
+  *(uint32_t *)((char *)this + 0x108) = 0;
+  *(uint32_t *)((char *)this + 0x10c) = 0;
+  *(uint8_t *)((char *)this + 0x111) = 0;
+  *(uint32_t *)((char *)this + 0x114) = 0;
+  *(uint32_t *)((char *)this + 0x118) = 0;
+  *(uint32_t *)((char *)this + 0x11c) = 0;
+  *(uint32_t *)((char *)this + 0x120) = 0;
+  *(uint32_t *)((char *)this + 0x124) = 0;
+  *(uint32_t *)((char *)this + 0x128) = 0;
+  *(uint32_t *)((char *)this + 0x12c) = 0;
+  *(uint32_t *)((char *)this + 0x130) = 0;
+  *(uint32_t *)((char *)this + 0x134) = 0;
+  *(uint32_t *)((char *)this + 0x138) = 0;
+  *(uint32_t *)((char *)this + 0x13c) = 0;
+  *(uint32_t *)((char *)this + 0x140) = 0;
+  *(uint32_t *)((char *)this + 0x144) = 0;
+  *(uint32_t *)((char *)this + 0x148) = 0;
+  *(uint8_t *)((char *)this + 0x14c) = 0;
 }
 
 SectionMergeObject::~SectionMergeObject()

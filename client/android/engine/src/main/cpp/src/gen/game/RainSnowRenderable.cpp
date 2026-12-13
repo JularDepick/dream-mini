@@ -4,6 +4,14 @@
 
 RainSnowRenderable::RainSnowRenderable()
 {
+  *(uint32_t *)((char *)this + 0x98) = 0;
+  *(uint32_t *)((char *)this + 0x9c) = 0;
+  *(uint32_t *)((char *)this + 0xa0) = 0;
+  *(uint32_t *)((char *)this + 0xe0) = 0;
+  *(uint32_t *)((char *)this + 0x118) = 0;
+  *(uint32_t *)((char *)this + 0x11c) = 0;
+  *(uint32_t *)((char *)this + 0x144) = 0;
+  *(uint32_t *)((char *)this + 0x148) = 0;
 }
 
 RainSnowRenderable::RainSnowRenderable(World*, char const*, char const*)

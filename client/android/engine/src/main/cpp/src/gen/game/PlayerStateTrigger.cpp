@@ -4,6 +4,7 @@
 
 PlayerStateTrigger::PlayerStateTrigger()
 {
+  *(uint32_t *)((char *)this + 0x0) = 0;
 }
 
 undefined4 PlayerStateTrigger::makeInsid()

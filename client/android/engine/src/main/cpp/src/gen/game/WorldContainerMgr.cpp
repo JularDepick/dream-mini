@@ -12,6 +12,9 @@
 
 WorldContainerMgr::WorldContainerMgr()
 {
+  *(uint32_t *)((char *)this + 0x10) = 0;
+  *(uint32_t *)((char *)this + 0x14) = 0;
+  *(uint8_t *)((char *)this + 0x30) = 0;
 }
 
 WorldContainerMgr::~WorldContainerMgr()

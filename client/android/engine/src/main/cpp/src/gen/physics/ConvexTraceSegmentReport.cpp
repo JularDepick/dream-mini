@@ -15,6 +15,42 @@ extern "C" int32_t uRam0152f210;
 
 ConvexTraceSegmentReport::ConvexTraceSegmentReport()
 {
+  *(uint32_t *)((char *)this + 0x4) = 0;
+  *(uint8_t *)((char *)this + 0xa) = 0;
+  *(uint8_t *)((char *)this + 0xb) = 0;
+  *(uint8_t *)((char *)this + 0xc) = 0;
+  *(uint8_t *)((char *)this + 0xd) = 0;
+  *(uint32_t *)((char *)this + 0x10) = 0;
+  *(uint32_t *)((char *)this + 0x14) = 0;
+  *(uint32_t *)((char *)this + 0x18) = 0;
+  *(uint32_t *)((char *)this + 0x20) = 0;
+  *(uint32_t *)((char *)this + 0x24) = 0;
+  *(uint32_t *)((char *)this + 0x28) = 0;
+  *(uint32_t *)((char *)this + 0x30) = 0;
+  *(uint32_t *)((char *)this + 0x34) = 0;
+  *(uint32_t *)((char *)this + 0x38) = 0;
+  *(uint32_t *)((char *)this + 0x40) = 0;
+  *(uint32_t *)((char *)this + 0x44) = 0;
+  *(uint32_t *)((char *)this + 0x48) = 0;
+  *(uint32_t *)((char *)this + 0x50) = 0;
+  *(uint32_t *)((char *)this + 0x54) = 0;
+  *(uint32_t *)((char *)this + 0x58) = 0;
+  *(uint32_t *)((char *)this + 0x5c) = 0;
+  *(uint32_t *)((char *)this + 0x70) = 0;
+  *(uint32_t *)((char *)this + 0x74) = 0;
+  *(uint32_t *)((char *)this + 0x78) = 0;
+  *(uint32_t *)((char *)this + 0x118) = 0;
+  *(uint16_t *)((char *)this + 0x11c) = 0;
+  *(uint32_t *)((char *)this + 0x120) = 0;
+  *(uint32_t *)((char *)this + 0x124) = 0;
+  *(uint32_t *)((char *)this + 0x128) = 0;
+  *(uint32_t *)((char *)this + 0x12c) = 0;
+  *(uint32_t *)((char *)this + 0x130) = 0;
+  *(uint32_t *)((char *)this + 0x134) = 0;
+  *(uint32_t *)((char *)this + 0x160) = 0;
+  *(uint32_t *)((char *)this + 0x164) = 0;
+  *(uint32_t *)((char *)this + 0x168) = 0;
+  *(uint32_t *)((char *)this + 0x178) = 0;
 }
 
 ConvexTraceSegmentReport::ConvexTraceSegmentReport(physx::Gu::HeightFieldUtil const&, physx::Gu::ConvexHullData const&, physx::PxMeshScale const&, physx::PxTransform const&, physx::PxTransform const&, physx::PxVec3 const&, float, _cg_tmpl_physx_PxFlags_physx_PxHitFlag_Enum_unsigned_short, float)

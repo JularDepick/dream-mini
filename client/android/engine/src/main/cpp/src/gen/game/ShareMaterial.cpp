@@ -4,6 +4,7 @@
 
 ShareMaterial::ShareMaterial()
 {
+  *(uint32_t *)((char *)this + 0x0) = 0;
 }
 
 ShareMaterial::~ShareMaterial()

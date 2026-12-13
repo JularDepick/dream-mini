@@ -4,6 +4,8 @@
 
 BitArray::BitArray()
 {
+  *(uint32_t *)((char *)this + 0x0) = 0;
+  *(uint32_t *)((char *)this + 0x4) = 0;
 }
 
 // ---- ~BitArray @ 0x01315298 ----

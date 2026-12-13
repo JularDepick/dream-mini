@@ -5,6 +5,7 @@
 
 CKeywordFilter::CKeywordFilter()
 {
+  *(uint8_t *)((char *)this + 0x4) = 0;
 }
 
 CKeywordFilter::~CKeywordFilter()

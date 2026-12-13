@@ -8,6 +8,33 @@
 
 BlockMaterialMgr::BlockMaterialMgr()
 {
+  *(uint32_t *)((char *)this + 0x100) = 0;
+  *(uint32_t *)((char *)this + 0x108) = 0;
+  *(uint32_t *)((char *)this + 0x10c) = 0;
+  *(uint32_t *)((char *)this + 0x110) = 0;
+  *(uint32_t *)((char *)this + 0x114) = 0;
+  *(uint32_t *)((char *)this + 0x118) = 0;
+  *(uint32_t *)((char *)this + 0x120) = 0;
+  *(uint32_t *)((char *)this + 0x124) = 0;
+  *(uint32_t *)((char *)this + 0x128) = 0;
+  *(uint32_t *)((char *)this + 0x12c) = 0;
+  *(uint32_t *)((char *)this + 0x130) = 0;
+  *(uint32_t *)((char *)this + 0x134) = 0;
+  *(uint32_t *)((char *)this + 0x138) = 0;
+  *(uint32_t *)((char *)this + 0x13c) = 0;
+  *(uint32_t *)((char *)this + 0x150) = 0;
+  *(uint32_t *)((char *)this + 0x154) = 0;
+  *(uint32_t *)((char *)this + 0x158) = 0;
+  *(uint32_t *)((char *)this + 0x160) = 0;
+  *(uint32_t *)((char *)this + 0x164) = 0;
+  *(uint32_t *)((char *)this + 0x168) = 0;
+  *(uint32_t *)((char *)this + 0x16c) = 0;
+  *(uint32_t *)((char *)this + 0x170) = 0;
+  *(uint32_t *)((char *)this + 0x178) = 0;
+  *(uint32_t *)((char *)this + 0x17c) = 0;
+  *(uint32_t *)((char *)this + 0x180) = 0;
+  *(uint32_t *)((char *)this + 0x184) = 0;
+  *(uint32_t *)((char *)this + 0x188) = 0;
 }
 
 BlockMaterialMgr::~BlockMaterialMgr()

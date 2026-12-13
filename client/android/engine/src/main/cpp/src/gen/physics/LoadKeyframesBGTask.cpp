@@ -8,6 +8,7 @@
 
 LoadKeyframesBGTask::LoadKeyframesBGTask()
 {
+  *(uint32_t *)((char *)this + 0x8) = 0;
 }
 
 LoadKeyframesBGTask::LoadKeyframesBGTask(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool, bool)

@@ -4,6 +4,34 @@
 
 WorldDesc::WorldDesc()
 {
+  *(uint32_t *)((char *)this + 0x0) = 0;
+  *(uint32_t *)((char *)this + 0x4) = 0;
+  *(uint32_t *)((char *)this + 0x8) = 0;
+  *(uint32_t *)((char *)this + 0xc) = 0;
+  *(uint32_t *)((char *)this + 0x14) = 0;
+  *(uint32_t *)((char *)this + 0x20) = 0;
+  *(uint8_t *)((char *)this + 0x43) = 0;
+  *(uint32_t *)((char *)this + 0x48) = 0;
+  *(uint8_t *)((char *)this + 0x4e) = 0;
+  *(uint8_t *)((char *)this + 0x53) = 0;
+  *(uint32_t *)((char *)this + 0x68) = 0;
+  *(uint32_t *)((char *)this + 0x70) = 0;
+  *(uint32_t *)((char *)this + 0x8c) = 0;
+  *(uint32_t *)((char *)this + 0x9c) = 0;
+  *(uint32_t *)((char *)this + 0xa0) = 0;
+  *(uint32_t *)((char *)this + 0x134) = 0;
+  *(uint32_t *)((char *)this + 0x13c) = 0;
+  *(uint32_t *)((char *)this + 0x140) = 0;
+  *(uint32_t *)((char *)this + 0x144) = 0;
+  *(uint32_t *)((char *)this + 0x148) = 0;
+  *(uint8_t *)((char *)this + 0x14d) = 0;
+  *(uint8_t *)((char *)this + 0x14e) = 0;
+  *(uint32_t *)((char *)this + 0x150) = 0;
+  *(uint32_t *)((char *)this + 0x158) = 0;
+  *(uint32_t *)((char *)this + 0x15c) = 0;
+  *(uint32_t *)((char *)this + 0x160) = 0;
+  *(uint32_t *)((char *)this + 0x164) = 0;
+  *(uint32_t *)((char *)this + 0x168) = 0;
 }
 
 WorldDesc::~WorldDesc()

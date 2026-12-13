@@ -3,6 +3,7 @@
 
 ScKinematicAddDynamicTask::ScKinematicAddDynamicTask()
 {
+  *(uint32_t *)((char *)this + 0x20) = 0;
 }
 
 // ---- ~ScKinematicAddDynamicTask @ 0x0129c838

@@ -6,6 +6,7 @@
 
 BV4BuildParams::BV4BuildParams()
 {
+  *(uint32_t *)((char *)this + 0x18) = 0;
 }
 
 // ---- ~BV4BuildParams @ 0x015444c4 ----

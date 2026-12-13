@@ -25,6 +25,51 @@ inline uintptr_t gameSlotOf(unsigned int const &slot)
 
 SectionMesh::SectionMesh()
 {
+  *(uint32_t *)((char *)this + 0x3c) = 0;
+  *(uint32_t *)((char *)this + 0x40) = 0;
+  *(uint8_t *)((char *)this + 0x44) = 0;
+  *(uint32_t *)((char *)this + 0x48) = 0;
+  *(uint32_t *)((char *)this + 0x4c) = 0;
+  *(uint32_t *)((char *)this + 0x50) = 0;
+  *(uint32_t *)((char *)this + 0x54) = 0;
+  *(uint32_t *)((char *)this + 0x58) = 0;
+  *(uint32_t *)((char *)this + 0x5c) = 0;
+  *(uint32_t *)((char *)this + 0x60) = 0;
+  *(uint32_t *)((char *)this + 0x64) = 0;
+  *(uint32_t *)((char *)this + 0x68) = 0;
+  *(uint32_t *)((char *)this + 0x6c) = 0;
+  *(uint32_t *)((char *)this + 0x70) = 0;
+  *(uint32_t *)((char *)this + 0x74) = 0;
+  *(uint32_t *)((char *)this + 0x78) = 0;
+  *(uint32_t *)((char *)this + 0x98) = 0;
+  *(uint32_t *)((char *)this + 0x9c) = 0;
+  *(uint32_t *)((char *)this + 0xa0) = 0;
+  *(uint32_t *)((char *)this + 0xa4) = 0;
+  *(uint32_t *)((char *)this + 0xa8) = 0;
+  *(uint32_t *)((char *)this + 0xac) = 0;
+  *(uint32_t *)((char *)this + 0xb0) = 0;
+  *(uint32_t *)((char *)this + 0xc0) = 0;
+  *(uint32_t *)((char *)this + 0xe0) = 0;
+  *(uint32_t *)((char *)this + 0xe4) = 0;
+  *(uint8_t *)((char *)this + 0xf9) = 0;
+  *(uint32_t *)((char *)this + 0xfc) = 0;
+  *(uint32_t *)((char *)this + 0x100) = 0;
+  *(uint32_t *)((char *)this + 0x104) = 0;
+  *(uint32_t *)((char *)this + 0x108) = 0;
+  *(uint32_t *)((char *)this + 0x10c) = 0;
+  *(uint8_t *)((char *)this + 0x111) = 0;
+  *(uint8_t *)((char *)this + 0x112) = 0;
+  *(uint8_t *)((char *)this + 0x113) = 0;
+  *(uint32_t *)((char *)this + 0x120) = 0;
+  *(uint32_t *)((char *)this + 0x124) = 0;
+  *(uint32_t *)((char *)this + 0x128) = 0;
+  *(uint32_t *)((char *)this + 0x12c) = 0;
+  *(uint32_t *)((char *)this + 0x130) = 0;
+  *(uint32_t *)((char *)this + 0x134) = 0;
+  *(uint32_t *)((char *)this + 0x13c) = 0;
+  *(uint32_t *)((char *)this + 0x140) = 0;
+  *(uint32_t *)((char *)this + 0x144) = 0;
+  *(uint32_t *)((char *)this + 0x148) = 0;
 }
 
 SectionMesh::SectionMesh(bool p1)

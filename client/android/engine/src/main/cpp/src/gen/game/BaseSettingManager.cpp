@@ -9,6 +9,31 @@
 
 BaseSettingManager::BaseSettingManager()
 {
+  *(uint32_t *)((char *)this + 0x4) = 0;
+  *(uint32_t *)((char *)this + 0x64) = 0;
+  *(uint8_t *)((char *)this + 0x68) = 0;
+  *(uint32_t *)((char *)this + 0x6c) = 0;
+  *(uint32_t *)((char *)this + 0xd4) = 0;
+  *(uint8_t *)((char *)this + 0xd8) = 0;
+  *(uint32_t *)((char *)this + 0xdc) = 0;
+  *(uint32_t *)((char *)this + 0x144) = 0;
+  *(uint8_t *)((char *)this + 0x148) = 0;
+  *(uint32_t *)((char *)this + 0x14c) = 0;
+  *(uint32_t *)((char *)this + 0x1b4) = 0;
+  *(uint8_t *)((char *)this + 0x1b8) = 0;
+  *(uint32_t *)((char *)this + 0x1bc) = 0;
+  *(uint32_t *)((char *)this + 0x224) = 0;
+  *(uint8_t *)((char *)this + 0x228) = 0;
+  *(uint32_t *)((char *)this + 0x22c) = 0;
+  *(uint32_t *)((char *)this + 0x294) = 0;
+  *(uint8_t *)((char *)this + 0x298) = 0;
+  *(uint32_t *)((char *)this + 0x29c) = 0;
+  *(uint32_t *)((char *)this + 0x304) = 0;
+  *(uint8_t *)((char *)this + 0x308) = 0;
+  *(uint32_t *)((char *)this + 0x30c) = 0;
+  *(uint32_t *)((char *)this + 0x320) = 0;
+  *(uint32_t *)((char *)this + 0x440) = 0;
+  *(uint32_t *)((char *)this + 0x448) = 0;
 }
 
 BaseSettingManager::~BaseSettingManager()

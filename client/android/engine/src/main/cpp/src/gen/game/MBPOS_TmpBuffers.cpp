@@ -5,6 +5,11 @@
 
 MBPOS_TmpBuffers::MBPOS_TmpBuffers()
 {
+  *(uint32_t *)((char *)this + 0x3200) = 0;
+  *(uint32_t *)((char *)this + 0x3204) = 0;
+  *(uint32_t *)((char *)this + 0x3208) = 0;
+  *(uint32_t *)((char *)this + 0x320c) = 0;
+  *(uint32_t *)((char *)this + 0x3210) = 0;
 }
 
 MBPOS_TmpBuffers::~MBPOS_TmpBuffers()

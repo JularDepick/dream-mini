@@ -4,6 +4,12 @@
 
 FurnaceDef::FurnaceDef()
 {
+  *(uint32_t *)((char *)this + 0x6c) = 0;
+  *(uint32_t *)((char *)this + 0x74) = 0;
+  *(uint32_t *)((char *)this + 0x78) = 0;
+  *(uint32_t *)((char *)this + 0x7c) = 0;
+  *(uint32_t *)((char *)this + 0x80) = 0;
+  *(uint32_t *)((char *)this + 0x8c) = 0;
 }
 
 FurnaceDef::~FurnaceDef()

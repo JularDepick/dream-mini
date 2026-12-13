@@ -7,6 +7,9 @@
 
 InsertCustomMotionBGTask::InsertCustomMotionBGTask()
 {
+  *(uint32_t *)((char *)this + 0x4) = 0;
+  *(uint32_t *)((char *)this + 0xc) = 0;
+  *(uint8_t *)((char *)this + 0x10) = 0;
 }
 
 // ---- InsertCustomMotionBGTask @ 0x00fab33c

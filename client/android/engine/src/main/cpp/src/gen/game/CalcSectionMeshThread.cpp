@@ -4,6 +4,10 @@
 
 CalcSectionMeshThread::CalcSectionMeshThread()
 {
+  *(uint32_t *)((char *)this + 0x14) = 0;
+  *(uint32_t *)((char *)this + 0x20) = 0;
+  *(uint32_t *)((char *)this + 0x24) = 0;
+  *(uint32_t *)((char *)this + 0x28) = 0;
 }
 
 CalcSectionMeshThread::~CalcSectionMeshThread()

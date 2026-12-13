@@ -4,6 +4,8 @@
 
 ClientNoviceGuide::ClientNoviceGuide()
 {
+  *(uint32_t *)((char *)this + 0x0) = 0;
+  *(uint32_t *)((char *)this + 0x4) = 0;
 }
 
 // ---- ~ClientNoviceGuide @ 0x00a3355c ----

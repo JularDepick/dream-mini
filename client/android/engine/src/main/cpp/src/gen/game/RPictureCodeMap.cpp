@@ -6,6 +6,7 @@
 
 RPictureCodeMap::RPictureCodeMap()
 {
+  *(uint32_t *)((char *)this + 0x24) = 0;
 }
 
 // ---- GetPictureData @ 00f16b68

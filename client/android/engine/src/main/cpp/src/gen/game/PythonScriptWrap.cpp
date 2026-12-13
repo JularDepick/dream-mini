@@ -5,6 +5,10 @@
 
 PythonScriptWrap::PythonScriptWrap()
 {
+  *(uint32_t *)((char *)this + 0x4) = 0;
+  *(uint32_t *)((char *)this + 0x8) = 0;
+  *(uint32_t *)((char *)this + 0x18) = 0;
+  *(uint32_t *)((char *)this + 0x1c) = 0;
 }
 
 PythonScriptWrap::~PythonScriptWrap()

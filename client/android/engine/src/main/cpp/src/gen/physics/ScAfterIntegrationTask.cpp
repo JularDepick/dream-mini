@@ -3,6 +3,11 @@
 
 ScAfterIntegrationTask::ScAfterIntegrationTask()
 {
+  *(uint32_t *)((char *)this + 0x1c) = 0;
+  *(uint32_t *)((char *)this + 0x20) = 0;
+  *(uint32_t *)((char *)this + 0x24) = 0;
+  *(uint32_t *)((char *)this + 0x2c) = 0;
+  *(uint32_t *)((char *)this + 0x30) = 0;
 }
 
 // ---- ~ScAfterIntegrationTask @ 0x0129c878

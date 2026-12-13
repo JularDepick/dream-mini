@@ -4,6 +4,7 @@
 
 PxsCMUpdateTask::PxsCMUpdateTask()
 {
+  *(uint32_t *)((char *)this + 0x14) = 0;
 }
 
 PxsCMUpdateTask::~PxsCMUpdateTask()

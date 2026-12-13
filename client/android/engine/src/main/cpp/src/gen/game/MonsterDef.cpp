@@ -4,6 +4,15 @@
 
 MonsterDef::MonsterDef()
 {
+  *(uint32_t *)((char *)this + 0x10) = 0;
+  *(uint32_t *)((char *)this + 0x14) = 0;
+  *(uint32_t *)((char *)this + 0x18) = 0;
+  *(uint32_t *)((char *)this + 0x60) = 0;
+  *(uint32_t *)((char *)this + 0x420) = 0;
+  *(uint32_t *)((char *)this + 0x450) = 0;
+  *(uint32_t *)((char *)this + 0x468) = 0;
+  *(uint32_t *)((char *)this + 0x470) = 0;
+  *(uint32_t *)((char *)this + 0x490) = 0;
 }
 
 MonsterDef::~MonsterDef()

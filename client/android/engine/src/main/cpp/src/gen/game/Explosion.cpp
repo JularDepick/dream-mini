@@ -4,6 +4,8 @@
 
 Explosion::Explosion()
 {
+  *(uint32_t *)((char *)this + 0x8) = 0;
+  *(uint8_t *)((char *)this + 0x1d) = 0;
 }
 
 Explosion::Explosion(World*, ClientActor*, int, WCoord const&, bool, bool)

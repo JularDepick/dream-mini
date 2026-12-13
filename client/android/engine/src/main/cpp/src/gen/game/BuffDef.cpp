@@ -4,6 +4,36 @@
 
 BuffDef::BuffDef()
 {
+  *(uint8_t *)((char *)this + 0xa5) = 0;
+  *(uint8_t *)((char *)this + 0xa7) = 0;
+  *(uint8_t *)((char *)this + 0xe6) = 0;
+  *(uint32_t *)((char *)this + 0x284) = 0;
+  *(uint32_t *)((char *)this + 0x288) = 0;
+  *(uint32_t *)((char *)this + 0x28c) = 0;
+  *(uint32_t *)((char *)this + 0x290) = 0;
+  *(uint32_t *)((char *)this + 0x298) = 0;
+  *(uint32_t *)((char *)this + 0x2a0) = 0;
+  *(uint32_t *)((char *)this + 0x2a4) = 0;
+  *(uint32_t *)((char *)this + 0x2a8) = 0;
+  *(uint32_t *)((char *)this + 0x2ac) = 0;
+  *(uint32_t *)((char *)this + 0x2b0) = 0;
+  *(uint32_t *)((char *)this + 0x2b4) = 0;
+  *(uint32_t *)((char *)this + 0x2b8) = 0;
+  *(uint32_t *)((char *)this + 0x2bc) = 0;
+  *(uint32_t *)((char *)this + 0x2c0) = 0;
+  *(uint32_t *)((char *)this + 0x2c4) = 0;
+  *(uint32_t *)((char *)this + 0x2c8) = 0;
+  *(uint32_t *)((char *)this + 0x2cc) = 0;
+  *(uint32_t *)((char *)this + 0x2d0) = 0;
+  *(uint32_t *)((char *)this + 0x394) = 0;
+  *(uint32_t *)((char *)this + 0x39c) = 0;
+  *(uint32_t *)((char *)this + 0x3a0) = 0;
+  *(uint32_t *)((char *)this + 0x3a4) = 0;
+  *(uint32_t *)((char *)this + 0x3a8) = 0;
+  *(uint32_t *)((char *)this + 0x3ac) = 0;
+  *(uint32_t *)((char *)this + 0x3b0) = 0;
+  *(uint32_t *)((char *)this + 0x3bc) = 0;
+  *(uint32_t *)((char *)this + 0x468) = 0;
 }
 
 BuffDef::~BuffDef()

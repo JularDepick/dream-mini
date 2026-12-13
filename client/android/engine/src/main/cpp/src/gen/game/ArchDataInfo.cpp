@@ -4,6 +4,18 @@
 
 ArchDataInfo::ArchDataInfo()
 {
+  *(uint32_t *)((char *)this + 0x2) = 0;
+  *(uint32_t *)((char *)this + 0x6) = 0;
+  *(uint32_t *)((char *)this + 0xc) = 0;
+  *(uint32_t *)((char *)this + 0x10) = 0;
+  *(uint8_t *)((char *)this + 0x14) = 0;
+  *(uint32_t *)((char *)this + 0x1c) = 0;
+  *(uint32_t *)((char *)this + 0x20) = 0;
+  *(uint32_t *)((char *)this + 0x24) = 0;
+  *(uint32_t *)((char *)this + 0x28) = 0;
+  *(uint32_t *)((char *)this + 0x2c) = 0;
+  *(uint32_t *)((char *)this + 0x30) = 0;
+  *(uint32_t *)((char *)this + 0x34) = 0;
 }
 
 // ---- ArchDataInfo @ 0x00a614e0 ----

@@ -5,6 +5,9 @@
 
 PlayerState::PlayerState()
 {
+  *(uint32_t *)((char *)this + 0x1c) = 0;
+  *(uint32_t *)((char *)this + 0x20) = 0;
+  *(uint32_t *)((char *)this + 0x28) = 0;
 }
 
 PlayerState::~PlayerState()

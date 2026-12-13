@@ -5,6 +5,7 @@
 
 ScSimulationControllerCallback::ScSimulationControllerCallback()
 {
+  *(uint32_t *)((char *)this + 0x4) = 0;
 }
 
 // ---- ~ScSimulationControllerCallback @ 0x0129c874

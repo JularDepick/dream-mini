@@ -4,6 +4,25 @@
 
 ItemDef::ItemDef()
 {
+  *(uint32_t *)((char *)this + 0x4c) = 0;
+  *(uint32_t *)((char *)this + 0x90) = 0;
+  *(uint32_t *)((char *)this + 0x94) = 0;
+  *(uint32_t *)((char *)this + 0xd8) = 0;
+  *(uint32_t *)((char *)this + 0xdc) = 0;
+  *(uint32_t *)((char *)this + 0xe0) = 0;
+  *(uint32_t *)((char *)this + 0xe4) = 0;
+  *(uint32_t *)((char *)this + 0xec) = 0;
+  *(uint32_t *)((char *)this + 0x1b4) = 0;
+  *(uint32_t *)((char *)this + 0x1b8) = 0;
+  *(uint32_t *)((char *)this + 0x1c4) = 0;
+  *(uint32_t *)((char *)this + 0x1c8) = 0;
+  *(uint32_t *)((char *)this + 0x1cc) = 0;
+  *(uint32_t *)((char *)this + 0x1d0) = 0;
+  *(uint32_t *)((char *)this + 0x1dc) = 0;
+  *(uint32_t *)((char *)this + 0x1ec) = 0;
+  *(uint32_t *)((char *)this + 0x204) = 0;
+  *(uint32_t *)((char *)this + 0x214) = 0;
+  *(uint32_t *)((char *)this + 0x218) = 0;
 }
 
 ItemDef::~ItemDef()

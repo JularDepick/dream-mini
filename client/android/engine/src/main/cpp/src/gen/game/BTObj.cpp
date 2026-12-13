@@ -5,6 +5,8 @@
 
 BTObj::BTObj()
 {
+  *(uint32_t *)((char *)this + 0x10) = 0;
+  *(uint32_t *)((char *)this + 0x14) = 0;
 }
 
 // ---- ~BTObj @ 0x00fb6bc0 ----

@@ -4,6 +4,25 @@
 
 UpDownWorldInfo::UpDownWorldInfo()
 {
+  *(uint32_t *)((char *)this + 0x0) = 0;
+  *(uint32_t *)((char *)this + 0x4) = 0;
+  *(uint32_t *)((char *)this + 0x8) = 0;
+  *(uint32_t *)((char *)this + 0xc) = 0;
+  *(uint32_t *)((char *)this + 0x10) = 0;
+  *(uint32_t *)((char *)this + 0x14) = 0;
+  *(uint32_t *)((char *)this + 0x18) = 0;
+  *(uint32_t *)((char *)this + 0x1c) = 0;
+  *(uint32_t *)((char *)this + 0x20) = 0;
+  *(uint32_t *)((char *)this + 0x24) = 0;
+  *(uint32_t *)((char *)this + 0x80) = 0;
+  *(uint32_t *)((char *)this + 0x84) = 0;
+  *(uint32_t *)((char *)this + 0x88) = 0;
+  *(uint32_t *)((char *)this + 0x8c) = 0;
+  *(uint32_t *)((char *)this + 0x90) = 0;
+  *(uint32_t *)((char *)this + 0x94) = 0;
+  *(uint32_t *)((char *)this + 0xa0) = 0;
+  *(uint32_t *)((char *)this + 0xa4) = 0;
+  *(uint32_t *)((char *)this + 0xa8) = 0;
 }
 
 UpDownWorldInfo::UpDownWorldInfo(UpDownWorldInfo const&)

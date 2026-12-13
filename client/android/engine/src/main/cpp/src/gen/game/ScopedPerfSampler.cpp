@@ -4,6 +4,8 @@
 
 ScopedPerfSampler::ScopedPerfSampler()
 {
+  *(uint32_t *)((char *)this + 0x0) = 0;
+  *(uint32_t *)((char *)this + 0x4) = 0;
 }
 
 ScopedPerfSampler::ScopedPerfSampler(char const*, char const*, char const*, unsigned short)

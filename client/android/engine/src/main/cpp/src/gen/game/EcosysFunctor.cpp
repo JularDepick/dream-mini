@@ -6,6 +6,42 @@
 
 EcosysFunctor::EcosysFunctor()
 {
+  *(uint8_t *)((char *)this + 0x4) = 0;
+  *(uint32_t *)((char *)this + 0x8) = 0;
+  *(uint32_t *)((char *)this + 0xc) = 0;
+  *(uint32_t *)((char *)this + 0x10) = 0;
+  *(uint8_t *)((char *)this + 0x53) = 0;
+  *(uint8_t *)((char *)this + 0x54) = 0;
+  *(uint32_t *)((char *)this + 0x64) = 0;
+  *(uint32_t *)((char *)this + 0x68) = 0;
+  *(uint32_t *)((char *)this + 0x6c) = 0;
+  *(uint32_t *)((char *)this + 0x70) = 0;
+  *(uint32_t *)((char *)this + 0x74) = 0;
+  *(uint32_t *)((char *)this + 0x78) = 0;
+  *(uint32_t *)((char *)this + 0x7c) = 0;
+  *(uint32_t *)((char *)this + 0x80) = 0;
+  *(uint32_t *)((char *)this + 0x84) = 0;
+  *(uint32_t *)((char *)this + 0x94) = 0;
+  *(uint32_t *)((char *)this + 0x98) = 0;
+  *(uint32_t *)((char *)this + 0x9c) = 0;
+  *(uint32_t *)((char *)this + 0xa0) = 0;
+  *(uint32_t *)((char *)this + 0xa4) = 0;
+  *(uint32_t *)((char *)this + 0xac) = 0;
+  *(uint32_t *)((char *)this + 0xb0) = 0;
+  *(uint32_t *)((char *)this + 0xb4) = 0;
+  *(uint32_t *)((char *)this + 0xc0) = 0;
+  *(uint32_t *)((char *)this + 0xcc) = 0;
+  *(uint32_t *)((char *)this + 0xd0) = 0;
+  *(uint8_t *)((char *)this + 0x149) = 0;
+  *(uint8_t *)((char *)this + 0x14a) = 0;
+  *(uint8_t *)((char *)this + 0x14b) = 0;
+  *(uint8_t *)((char *)this + 0x14d) = 0;
+  *(uint8_t *)((char *)this + 0x14e) = 0;
+  *(uint8_t *)((char *)this + 0x14f) = 0;
+  *(uint8_t *)((char *)this + 0x151) = 0;
+  *(uint8_t *)((char *)this + 0x152) = 0;
+  *(uint8_t *)((char *)this + 0x153) = 0;
+  *(uint32_t *)((char *)this + 0x170) = 0;
 }
 
 EcosysFunctor::EcosysFunctor(Ecosystem*, BiomeDef const*)

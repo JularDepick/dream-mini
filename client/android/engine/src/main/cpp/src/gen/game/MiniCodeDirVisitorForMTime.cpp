@@ -4,6 +4,8 @@
 
 MiniCodeDirVisitorForMTime::MiniCodeDirVisitorForMTime()
 {
+  *(uint32_t *)((char *)this + 0x20) = 0;
+  *(uint32_t *)((char *)this + 0x2c) = 0;
 }
 
 void MiniCodeDirVisitorForMTime::handleFile(char const*)

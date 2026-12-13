@@ -3,6 +3,9 @@
 
 BoxTraceSegmentReport::BoxTraceSegmentReport()
 {
+  *(uint32_t *)((char *)this + 0x30) = 0;
+  *(uint32_t *)((char *)this + 0x34) = 0;
+  *(uint32_t *)((char *)this + 0x38) = 0;
 }
 
 // ---- ~BoxTraceSegmentReport @ 0x01526918

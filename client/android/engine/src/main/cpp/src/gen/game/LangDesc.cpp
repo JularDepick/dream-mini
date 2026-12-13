@@ -4,6 +4,7 @@
 
 LangDesc::LangDesc()
 {
+  *(uint32_t *)((char *)this + 0x4) = 0;
 }
 
 LangDesc::LangDesc(FBSave::LangDesc const*)

@@ -6,6 +6,18 @@
 
 ParticleTemplate::ParticleTemplate()
 {
+  *(uint32_t *)((char *)this + 0x70) = 0;
+  *(uint32_t *)((char *)this + 0x74) = 0;
+  *(uint32_t *)((char *)this + 0x78) = 0;
+  *(uint32_t *)((char *)this + 0x7c) = 0;
+  *(uint32_t *)((char *)this + 0x80) = 0;
+  *(uint32_t *)((char *)this + 0x84) = 0;
+  *(uint32_t *)((char *)this + 0x88) = 0;
+  *(uint32_t *)((char *)this + 0x8c) = 0;
+  *(uint32_t *)((char *)this + 0x90) = 0;
+  *(uint32_t *)((char *)this + 0x94) = 0;
+  *(uint32_t *)((char *)this + 0x98) = 0;
+  *(uint32_t *)((char *)this + 0x9c) = 0;
 }
 
 // ---- ~ParticleTemplate @ 0x00f01ab0 ----

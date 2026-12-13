@@ -115,6 +115,8 @@ static int32_t iRam00f06ad0 = 0;
 // ---- UIObject @ -
 UIObject::UIObject()
 {
+  *(uint32_t *)((char *)this + 0x10) = 0;
+  *(uint32_t *)((char *)this + 0x14) = 0;
 }
 
 // ---- ~UIObject @ 00f06718

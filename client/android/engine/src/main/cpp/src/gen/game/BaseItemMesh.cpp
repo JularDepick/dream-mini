@@ -5,6 +5,7 @@
 
 BaseItemMesh::BaseItemMesh()
 {
+  *(uint8_t *)((char *)this + 0x138) = 0;
 }
 
 BaseItemMesh::~BaseItemMesh()
