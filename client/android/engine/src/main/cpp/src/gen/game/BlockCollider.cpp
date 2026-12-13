@@ -122,6 +122,7 @@ undefined4 BlockCollider::calculatePowerByActor(World*, WCoord const&, ClientAct
 
 undefined4 BlockCollider::canTriggerByCollided(int, ClientActor*, World*, WCoord const&)
 {
+  return (undefined4)3;
 }
 
 undefined4 BlockCollider::doCheckNeighbor(ClientActor*, World*, WCoord const&, _cg_tmpl_Ogre_HashTable_WCoord_WorldContainer_WCoordHashCoder&, int, bool&)

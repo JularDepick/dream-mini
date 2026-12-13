@@ -248,6 +248,7 @@ undefined4 ClientCSOWorld::reqStopDownload(long long)
 
 undefined4 ClientCSOWorld::reqStopUpload(long long, bool)
 {
+  return (undefined4)0;
 }
 
 int ClientCSOWorld::reqUpload(long long)

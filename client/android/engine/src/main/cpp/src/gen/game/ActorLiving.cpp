@@ -374,6 +374,7 @@ void ActorLiving::setHPProgressDirty()
 
 void ActorLiving::updateLastAttackTime()
 {
+  *(uint8_t *)((char *)this + 0x208) = 1;
 }
 
 static_assert(sizeof(ActorLiving_layout32) == 720, "sizeof mismatch for ActorLiving");

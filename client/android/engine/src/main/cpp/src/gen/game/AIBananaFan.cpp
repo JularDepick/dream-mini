@@ -70,6 +70,9 @@ void AIBananaFan::reset()
 
 void AIBananaFan::update()
 {
+  *(uint32_t *)((char *)this + 0x10) = 0;
+  *(uint32_t *)((char *)this + 0x20) = 600;
+  *(uint32_t *)((char *)this + 0x28) = 100;
 }
 
 // ---- getMotionType @ 006a4408

@@ -289,6 +289,7 @@ void AbsBodyAR::onCompleteInsertingRecordedKeyFrames()
 
 void AbsBodyAR::onCompleteLoadingRecordedKeyFrames(_cg_tmpl_std_vector_LoadedBoneKeyframes_std_allocator_LoadedBoneKeyframes*)
 {
+  *(uint8_t *)((char *)this + 0x1d9) = 1;
 }
 
 // ---- onLoadRecordedKeyFramesFail @ 0x00fa8d54 ----

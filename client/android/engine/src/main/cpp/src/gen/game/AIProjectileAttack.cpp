@@ -125,6 +125,10 @@ void AIProjectileAttack::reset()
 
 void AIProjectileAttack::update()
 {
+  *(uint32_t *)((char *)this + 0x10) = 0;
+  *(uint32_t *)((char *)this + 0x14) = 0;
+  *(uint32_t *)((char *)this + 0x28) = 0;
+  *(uint32_t *)((char *)this + 0x1c) = 0xffffffff;
 }
 
 // ---- canInterruptInteract @ 006b8704

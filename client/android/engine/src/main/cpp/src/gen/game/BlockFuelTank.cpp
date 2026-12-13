@@ -111,6 +111,7 @@ undefined4 BlockFuelTank::convertDirToData(int arg1, int arg2)
 
 int BlockFuelTank::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
+  return 1;
 }
 
 // ---- getProtoBlockGeomID @ 0x00daeffc ----

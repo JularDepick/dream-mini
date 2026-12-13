@@ -40,6 +40,7 @@ void AIFollowDirection::reset()
 
 void AIFollowDirection::update()
 {
+  *(uint32_t *)((char *)this + 0x48) = 0;
 }
 
 undefined4 * AIFollowDirection::getDirectionByBlockData(int)

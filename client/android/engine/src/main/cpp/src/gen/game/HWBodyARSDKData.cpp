@@ -29,6 +29,7 @@ undefined4 HWBodyARSDKData::getBoneCount()
 
 undefined4 HWBodyARSDKData::copy(HWBodyARSDKData const*)
 {
+  return (undefined4)0xf;
 }
 
 bool HWBodyARSDKData::isCenterValid()

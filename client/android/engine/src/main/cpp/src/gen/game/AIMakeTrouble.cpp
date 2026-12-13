@@ -59,6 +59,8 @@ void AIMakeTrouble::start()
 
 void AIMakeTrouble::reset()
 {
+  *(uint32_t *)((char *)this + 0x30) = 0;
+  *(uint32_t *)((char *)this + 0x10) = 200;
 }
 
 undefined4 AIMakeTrouble::kickTargetBlock()

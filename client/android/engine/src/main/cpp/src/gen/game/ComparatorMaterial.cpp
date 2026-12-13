@@ -126,6 +126,7 @@ bool ComparatorMaterial::checkInputOutputChange(World*, WCoord const&, int, int*
 
 undefined4 ComparatorMaterial::comparatorChange(World*, WCoord const&)
 {
+  return (undefined4)4;
 }
 
 // ---- newObject @ 006c4ee4 ----

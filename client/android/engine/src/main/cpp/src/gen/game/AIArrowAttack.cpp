@@ -100,6 +100,7 @@ void AIArrowAttack::reset()
 
 void AIArrowAttack::update()
 {
+  *(uint32_t *)((char *)this + 0x18) = 0;
 }
 
 undefined4 AIArrowAttack::findObstacle(WCoord&)
