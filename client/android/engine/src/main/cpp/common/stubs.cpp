@@ -5,6 +5,7 @@
 #include "gen/fs/FileAutoClose.h"
 #include "gen/game/BackPackGrid.h"
 #include "gen/game/PlayerLevelMode.h"
+#include <cstdarg>
 
 // Definitions of the registered stubs. Kept in one place so the strict link
 // (-Wl,--no-undefined) can prove that nothing is silently missing.
@@ -95,7 +96,7 @@ extern "C" unsigned int iRam00939920 = 0;
 extern "C" unsigned int iRam00939924 = 0;
 extern "C" int stub_ActorBody_getHPVisible(...) { return (int)0; }
 extern "C" unsigned int iRam00939a78 = 0;
-extern "C" intptr_t stub_ClientManager_getCurGame(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ClientManager*)(uintptr_t)p0; return (int)(intptr_t)o->getCurGame();; }
+extern "C" intptr_t stub_ClientManager_getCurGame(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ClientManager*)(uintptr_t)p0; return (int)(intptr_t)o->getCurGame(); }
 extern "C" unsigned int iRam00939a7c = 0;
 extern "C" int stub_ActorBody_setHPVisible(...) { return (int)0; }
 extern "C" int stub_ActorBody_setHPColor(...) { return (int)0; }
@@ -258,7 +259,7 @@ extern "C" unsigned int iRam0093c5b4 = 0;
 extern "C" unsigned int iRam0093c5b8 = 0;
 extern "C" unsigned int iRam0093c5bc = 0;
 extern "C" unsigned int iRam0093c5c0 = 0;
-extern "C" int stub_ClientManager_getApiId(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ClientManager*)(uintptr_t)p0; return (int)(intptr_t)o->getApiId();; }
+extern "C" int stub_ClientManager_getApiId(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ClientManager*)(uintptr_t)p0; return (int)(intptr_t)o->getApiId(); }
 extern "C" int stub_ActorBody_setDispayName(...) { return (int)0; }
 extern "C" int func_0x0064237c(...) { return (int)0; }
 extern "C" int stub_m_applyDisplayName(...) { return (int)0; }
@@ -364,7 +365,7 @@ extern "C" int stub_LivingAttrib_getKnockUp(...) { return (int)0; }
 extern "C" unsigned int iRam0093dbac = 0;
 extern "C" unsigned int iRam0093dbb0 = 0;
 extern "C" int stub_BackPack_addItem(...) { return (int)0; }
-extern "C" int stub_ClientActor_getActorMgr(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ClientActor*)(uintptr_t)p0; return (int)(intptr_t)o->getActorMgr();; }
+extern "C" int stub_ClientActor_getActorMgr(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ClientActor*)(uintptr_t)p0; return (int)(intptr_t)o->getActorMgr(); }
 extern "C" unsigned int uRam0093dd30 = 0;
 extern "C" int stub_ClientActorMgr_spawnItem(...) { return (int)0; }
 extern "C" int PitchYaw2Direction(...) { return (int)0; }
@@ -399,7 +400,7 @@ extern "C" unsigned int iRam0093e5b0 = 0;
 extern "C" int stub_PlayerAttrib_onCurToolUsed(...) { return (int)0; }
 extern "C" int stub_BackPack_getContainer(...) { return (int)0; }
 extern "C" int stub_BackPackGrid_getNum(...) { return (int)0; }
-extern "C" int stub_BackPackGrid_getIndex(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(BackPackGrid*)(uintptr_t)p0; return (int)(intptr_t)o->getIndex();; }
+extern "C" int stub_BackPackGrid_getIndex(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(BackPackGrid*)(uintptr_t)p0; return (int)(intptr_t)o->getIndex(); }
 extern "C" int stub_BackPack_afterChangeGrid(...) { return (int)0; }
 extern "C" int stub_BackPackGrid_setNum(...) { return (int)0; }
 extern "C" unsigned int iRam0093ea24 = 0;
@@ -420,7 +421,7 @@ extern "C" int stub_BackPackGrid_addDuration(...) { return (int)0; }
 extern "C" int stub_DefManager_getExtremityScoreDef(...) { return (int)0; }
 extern "C" unsigned int iRam0093ea38 = 0;
 extern "C" int func_0x00642448(...) { return (int)0; }
-extern "C" int stub_BackPackGrid_getMaxDuration(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(BackPackGrid*)(uintptr_t)p0; return (int)(intptr_t)o->getMaxDuration();; }
+extern "C" int stub_BackPackGrid_getMaxDuration(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(BackPackGrid*)(uintptr_t)p0; return (int)(intptr_t)o->getMaxDuration(); }
 extern "C" unsigned int iRam0093ed2c = 0;
 extern "C" unsigned int iRam0093ed30 = 0;
 extern "C" unsigned int iRam0093ed34 = 0;
@@ -747,7 +748,7 @@ extern "C" unsigned int iRam00942410 = 0;
 extern "C" unsigned int iRam00942414 = 0;
 extern "C" unsigned int iRam00942418 = 0;
 extern "C" int stub_FileAutoClose_FileAutoClose(...) { return (int)0; }
-extern "C" int stub_FileAutoClose_isNull(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(FileAutoClose*)(uintptr_t)p0; return (int)(intptr_t)o->isNull();; }
+extern "C" int stub_FileAutoClose_isNull(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(FileAutoClose*)(uintptr_t)p0; return (int)(intptr_t)o->isNull(); }
 extern "C" int stub_FileAutoClose_dtorFileAutoClose(...) { return (int)0; }
 extern "C" unsigned int iRam009424a4 = 0;
 extern "C" unsigned int iRam009424a8 = 0;
@@ -1951,8 +1952,8 @@ extern "C" int stub_game_hc_PB_UseItemByHomelandHC_PB_UseItemByHomelandHC(...) {
 extern "C" unsigned int uRam0095b6b8 = 0;
 extern "C" int stub_game_hc_PB_UseItemByHomelandHC_dtorPB_UseItemByHomelandHC(...) { return (int)0; }
 extern "C" int stub_game_hc_PB_PlayerLevelModeHC_PB_PlayerLevelModeHC(...) { return (int)0; }
-extern "C" int stub_PlayerLevelMode_GetCurExp(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(PlayerLevelMode*)(uintptr_t)p0; return (int)(intptr_t)o->GetCurExp();; }
-extern "C" int stub_PlayerLevelMode_GetCurLevel(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(PlayerLevelMode*)(uintptr_t)p0; return (int)(intptr_t)o->GetCurLevel();; }
+extern "C" int stub_PlayerLevelMode_GetCurExp(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(PlayerLevelMode*)(uintptr_t)p0; return (int)(intptr_t)o->GetCurExp(); }
+extern "C" int stub_PlayerLevelMode_GetCurLevel(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(PlayerLevelMode*)(uintptr_t)p0; return (int)(intptr_t)o->GetCurLevel(); }
 extern "C" unsigned int uRam0095b758 = 0;
 extern "C" int stub_game_hc_PB_PlayerLevelModeHC_dtorPB_PlayerLevelModeHC(...) { return (int)0; }
 extern "C" int stub_game_hc_PB_WorldTimesHC_PB_WorldTimesHC(...) { return (int)0; }
@@ -2059,7 +2060,7 @@ extern "C" unsigned int uRam0095cc50 = 0;
 extern "C" unsigned int iRam0095cc58 = 0;
 extern "C" unsigned int iRam0095cc54 = 0;
 extern "C" unsigned int iRam0095cee8 = 0;
-extern "C" int stub_ClientManager_getRoomHostType(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ClientManager*)(uintptr_t)p0; return (int)(intptr_t)o->getRoomHostType();; }
+extern "C" int stub_ClientManager_getRoomHostType(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ClientManager*)(uintptr_t)p0; return (int)(intptr_t)o->getRoomHostType(); }
 extern "C" unsigned int uRam0095cf1c = 0;
 extern "C" unsigned int iRam0095cf20 = 0;
 extern "C" unsigned int iRam0095cc5c = 0;
@@ -2712,7 +2713,7 @@ extern "C" int stub_Ogre_LogSetCurParam(...) { return (int)0; }
 extern "C" int stub_Ogre_LogMessage(...) { return (int)0; }
 extern "C" int stub_EffectManager_playParticleEffect(...) { return (int)0; }
 extern "C" int stub_WorldManager_transferPlayer(...) { return (int)0; }
-extern "C" int stub_ClientManager_IsCurrentUserOuterChecker(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ClientManager*)(uintptr_t)p0; return (int)(intptr_t)o->IsCurrentUserOuterChecker();; }
+extern "C" int stub_ClientManager_IsCurrentUserOuterChecker(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ClientManager*)(uintptr_t)p0; return (int)(intptr_t)o->IsCurrentUserOuterChecker(); }
 extern "C" int stub_ActorBody_setHPTextrueName(...) { return (int)0; }
 extern "C" int stub_WorldManager_teleportPlayer(...) { return (int)0; }
 extern "C" int stub_MotionControl_pushback_walkUp(...) { return (int)0; }
@@ -2788,7 +2789,7 @@ extern "C" int stub_WorldManager_isRemote(...) { return (int)0; }
 extern "C" unsigned int iRam00a5f0d8 = 0;
 extern "C" unsigned int iRam00a5f104 = 0;
 extern "C" int stub_BaseSettingManager_getPlayerAttrState(...) { return (int)0; }
-extern "C" int stub_ArchiveTempMgr_GetInstancePtr(...) { return (int)(intptr_t)ArchiveTempMgr::GetInstancePtr();; }
+extern "C" int stub_ArchiveTempMgr_GetInstancePtr(...) { return (int)(intptr_t)ArchiveTempMgr::GetInstancePtr(); }
 extern "C" int stub_ArchiveTempMgr_IsUsedDownloadedCM(...) { return (int)0; }
 extern "C" unsigned int iRam00a5f194 = 0;
 extern "C" int stub_m_checkItemCanGet(...) { return (int)0; }

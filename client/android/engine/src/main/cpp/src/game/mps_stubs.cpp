@@ -30,7 +30,7 @@ extern "C" intptr_t stub_ActorVehicleAssemble_reset(...) { return 0; }
 extern "C" intptr_t stub_ArchiveManager_loadRoleArchData(...) { return 0; }
 extern "C" intptr_t stub_BackPack_addItem_2(...) { return 0; }
 extern "C" intptr_t stub_BackPack_doCrafting(...) { return 0; }
-extern "C" intptr_t stub_BaseSettingManager_getNeedShowSelTeamFrame(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(BaseSettingManager*)(uintptr_t)p0; return (int)(intptr_t)o->getNeedShowSelTeamFrame();; }
+extern "C" intptr_t stub_BaseSettingManager_getNeedShowSelTeamFrame(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(BaseSettingManager*)(uintptr_t)p0; return (int)(intptr_t)o->getNeedShowSelTeamFrame(); }
 extern "C" intptr_t stub_BaseSettingManager_setPlayerBaseModelData(...) { return 0; }
 extern "C" intptr_t stub_BlockMaterialMgr_clearOnEndGame(...) { return 0; }
 extern "C" intptr_t stub_CTriggerLivingToolMgr_loadLivingToolData(...) { return 0; }
@@ -48,8 +48,8 @@ extern "C" intptr_t stub_ClientActor_setAllActionAttrState(...) { return 0; }
 extern "C" intptr_t stub_ClientActor_setBodyEffectScale(...) { return 0; }
 extern "C" intptr_t stub_ClientCSMgr_leaveWorld(...) { return 0; }
 extern "C" intptr_t stub_ClientGame_ClientGame(...) { return 0; }
-extern "C" intptr_t stub_ClientManager_frameCount(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ClientManager*)(uintptr_t)p0; return (int)(intptr_t)o->frameCount();; }
-extern "C" intptr_t stub_ClientManager_getLoadingGame(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ClientManager*)(uintptr_t)p0; return (int)(intptr_t)o->getLoadingGame();; }
+extern "C" intptr_t stub_ClientManager_frameCount(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ClientManager*)(uintptr_t)p0; return (int)(intptr_t)o->frameCount(); }
+extern "C" intptr_t stub_ClientManager_getLoadingGame(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ClientManager*)(uintptr_t)p0; return (int)(intptr_t)o->getLoadingGame(); }
 extern "C" intptr_t stub_ClientManager_setRenderCamera(...) { return 0; }
 extern "C" intptr_t stub_ClientManager_setRenderContent(...) { return 0; }
 extern "C" intptr_t stub_ClientMob_resetInteractData(...) { return 0; }
@@ -371,7 +371,7 @@ extern "C" intptr_t stub_TouchControl_showOperateUI(...) { return 0; }
 extern "C" intptr_t stub_TransferMgr_addOrDelTransferDefByHost(...) { return 0; }
 extern "C" intptr_t stub_TransferMgr_deleteTransferDataByOthers(...) { return 0; }
 extern "C" intptr_t stub_TransferMgr_getTransferDef(...) { return 0; }
-extern "C" intptr_t stub_TransferMgr_getTransferDefNum(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(TransferMgr*)(uintptr_t)p0; return (int)(intptr_t)o->getTransferDefNum();; }
+extern "C" intptr_t stub_TransferMgr_getTransferDefNum(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(TransferMgr*)(uintptr_t)p0; return (int)(intptr_t)o->getTransferDefNum(); }
 extern "C" intptr_t stub_TransferMgr_loadMapTransferData(...) { return 0; }
 extern "C" intptr_t stub_TransferMgr_loadTransferDataByHost(...) { return 0; }
 extern "C" intptr_t stub_TransferMgr_notifyTransferUIByHost(...) { return 0; }
@@ -391,7 +391,7 @@ extern "C" intptr_t stub_WorldManager_createWorld(...) { return 0; }
 extern "C" intptr_t stub_WorldManager_doActualTeleport(...) { return 0; }
 extern "C" intptr_t stub_WorldManager_getTotemPoint(...) { return 0; }
 extern "C" intptr_t stub_WorldManager_getTotemPointMap(...) { return 0; }
-extern "C" intptr_t stub_WorldManager_getTotemPointNum(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(WorldManager*)(uintptr_t)p0; return (int)(intptr_t)o->getTotemPointNum();; }
+extern "C" intptr_t stub_WorldManager_getTotemPointNum(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(WorldManager*)(uintptr_t)p0; return (int)(intptr_t)o->getTotemPointNum(); }
 extern "C" intptr_t stub_WorldManager_loadFromFile(...) { return 0; }
 extern "C" intptr_t stub_WorldManager_loadGlobal(...) { return 0; }
 extern "C" intptr_t stub_WorldManager_prepareTick(...) { return 0; }

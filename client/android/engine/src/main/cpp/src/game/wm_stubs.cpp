@@ -115,7 +115,7 @@ extern "C" int stub_Chunk_setBlockAll(...) { return 0; }
 extern "C" int stub_Chunk_setBlockData(...) { return 0; }
 extern "C" int stub_Chunk_setBlockLight(...) { return 0; }
 extern "C" int stub_ClientAccountMgr_findWorldDesc(...) { return 0; }
-extern "C" int stub_ClientAccountMgr_getHeadFrameId(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ClientAccountMgr*)(uintptr_t)p0; return (int)(intptr_t)o->getHeadFrameId();; }
+extern "C" int stub_ClientAccountMgr_getHeadFrameId(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ClientAccountMgr*)(uintptr_t)p0; return (int)(intptr_t)o->getHeadFrameId(); }
 extern "C" int stub_ClientActorArrow_shootArrowAuto(...) { return 0; }
 extern "C" int stub_ClientActorImpulse_shootImpulseAuto(...) { return 0; }
 extern "C" int stub_ClientActorMgr_ClientActorMgr(...) { return 0; }

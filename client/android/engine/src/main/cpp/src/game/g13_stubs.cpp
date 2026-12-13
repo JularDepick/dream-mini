@@ -64,7 +64,7 @@ extern "C" intptr_t stub_ClientAccountMgr_doCreateWorldForEducation(...) { retur
 extern "C" intptr_t stub_ClientAccountMgr_getArchiveLang(...) { return 0; }
 extern "C" intptr_t stub_ClientAccountMgr_getCurWorldId(...) { return 0; }
 extern "C" intptr_t stub_ClientAccountMgr_getMapPath(...) { return 0; }
-extern "C" intptr_t stub_ClientAccountMgr_getNickName(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ClientAccountMgr*)(uintptr_t)p0; return (int)(intptr_t)o->getNickName();; }
+extern "C" intptr_t stub_ClientAccountMgr_getNickName(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ClientAccountMgr*)(uintptr_t)p0; return (int)(intptr_t)o->getNickName(); }
 extern "C" intptr_t stub_ClientAccountMgr_getOneMapPath(...) { return 0; }
 extern "C" intptr_t stub_ClientActor_dropItemToward(...) { return 0; }
 extern "C" intptr_t stub_ClientActor_dropItem_2(...) { return 0; }
@@ -133,7 +133,7 @@ extern "C" intptr_t stub_ClientCSOWorld_uploadTempFile(...) { return 0; }
 extern "C" intptr_t stub_ClientManager_Dev2GameCallAsync(...) { return 0; }
 extern "C" intptr_t stub_ClientManager_IsArchiveMapCollaborationMode(...) { return 0; }
 extern "C" intptr_t stub_ClientManager_appalyGameSetData(...) { return 0; }
-extern "C" intptr_t stub_ClientManager_clientVersion(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ClientManager*)(uintptr_t)p0; return (int)(intptr_t)o->clientVersion();; }
+extern "C" intptr_t stub_ClientManager_clientVersion(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ClientManager*)(uintptr_t)p0; return (int)(intptr_t)o->clientVersion(); }
 extern "C" intptr_t stub_ClientManager_clientVersionToStr(...) { return 0; }
 extern "C" intptr_t stub_ClientManager_gotoGame(...) { return 0; }
 extern "C" intptr_t stub_ClientManager_parseTextFromLanguageJson(...) { return 0; }
