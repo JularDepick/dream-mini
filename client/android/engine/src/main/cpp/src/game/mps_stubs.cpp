@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "src/game/ClientAccountMgr.h"
 #include "mps_stubs.h"
 #include "pb/generated/game_hc_pb.h"
 #include "pb/generated/game_ch_pb.h"
@@ -38,8 +39,8 @@ extern "C" intptr_t stub_CTriggerLivingToolMgr_showAllPreviewLives(...) { return
 extern "C" intptr_t stub_CameraManager_getEngineCamera(...) { return 0; }
 extern "C" intptr_t stub_Chunk_getAirLandBiome(...) { return 0; }
 extern "C" intptr_t stub_Chunk_getBiome(...) { return 0; }
-extern "C" intptr_t stub_ClientAccountMgr_getAccountData(...) { return 0; }
-extern "C" intptr_t stub_ClientAccountMgr_getRoleSkinModel(...) { return 0; }
+extern "C" intptr_t stub_ClientAccountMgr_getAccountData(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ClientAccountMgr*)(uintptr_t)p0; return (int)(intptr_t)o->getAccountData(); }
+extern "C" intptr_t stub_ClientAccountMgr_getRoleSkinModel(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ClientAccountMgr*)(uintptr_t)p0; return (int)(intptr_t)o->getRoleSkinModel(); }
 extern "C" intptr_t stub_ClientActorAttract_setBlockID(...) { return 0; }
 extern "C" intptr_t stub_ClientActorMgr_saveArchDataOnLeave(...) { return 0; }
 extern "C" intptr_t stub_ClientActorMgr_updateLoveAmbassadorIcon(...) { return 0; }

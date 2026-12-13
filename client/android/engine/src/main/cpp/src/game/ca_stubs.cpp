@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "src/game/ActorVehicleAssemble.h"
 #include "ca_stubs.h"
 #include "gen/data/google_protobuf_internal_StringTypeHandlerBase.h"
 #include "gen/gnustl_abi.h"
@@ -50,8 +51,8 @@ extern "C" int stub_ActorRocket_checkRided(...) { return 0; }
 extern "C" int stub_ActorTrader_SetOneGrid(...) { return 0; }
 extern "C" int stub_ActorVehicleAssemble_convertRealDir(...) { return 0; }
 extern "C" int stub_ActorVehicleAssemble_convertWcoord_2(...) { return 0; }
-extern "C" int stub_ActorVehicleAssemble_findEmptyRiddenIndexInOrder(...) { return 0; }
-extern "C" int stub_ActorVehicleAssemble_getCurSpeedShow(...) { return 0; }
+extern "C" int stub_ActorVehicleAssemble_findEmptyRiddenIndexInOrder(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ActorVehicleAssemble*)(uintptr_t)p0; return (int)(intptr_t)o->findEmptyRiddenIndexInOrder(); }
+extern "C" int stub_ActorVehicleAssemble_getCurSpeedShow(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ActorVehicleAssemble*)(uintptr_t)p0; return (int)(intptr_t)o->getCurSpeedShow(); }
 extern "C" int stub_ActorVehicleAssemble_getMassCenterWcoord(...) { return 0; }
 extern "C" int stub_ActorVehicleAssemble_getRiddenBindSeatPos(...) { return 0; }
 extern "C" int stub_ActorVehicleAssemble_intersect_2(...) { return 0; }

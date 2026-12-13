@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "src/game/ActorLocoMotion.h"
 #include "stubs.h"
 #include "cl_stubs.h"
 #include "gen/game/MobAttrib.h"
@@ -32,7 +33,7 @@ extern "C" int stub_ActorLiving_playStepSound(...) { return 0; }
 extern "C" int stub_ActorLiving_setScale(...) { return 0; }
 extern "C" int stub_ActorLiving_tick(...) { return 0; }
 extern "C" int stub_ActorLocoMotion_getOneNoOpaqueBlock(...) { return 0; }
-extern "C" int stub_ActorLocoMotion_isInsideNoOxygenBlock(...) { return 0; }
+extern "C" int stub_ActorLocoMotion_isInsideNoOxygenBlock(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ActorLocoMotion*)(uintptr_t)p0; return (int)(intptr_t)o->isInsideNoOxygenBlock(); }
 extern "C" int stub_ActorLocoMotion_isInsideOpaqueBlock_2(...) { return 0; }
 extern "C" int stub_ActorVillager_standUp(...) { return 0; }
 extern "C" int stub_Array_get(...) { return 0; }

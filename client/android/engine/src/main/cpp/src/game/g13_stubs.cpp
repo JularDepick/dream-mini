@@ -1,4 +1,9 @@
 #include "prelude.h"
+#include "src/game/app_instance.h"
+#include "src/game/ModManager.h"
+#include "src/game/ModEditorManager.h"
+#include "src/game/MiniCodeRole.h"
+#include "src/game/ClientAccountMgr.h"
 #include "stubs.h"
 #include "g13_stubs.h"
 #include "gen/gnustl_abi.h"
@@ -61,7 +66,7 @@ extern "C" intptr_t stub_CSVParser_GetString(...) { return 0; }
 extern "C" intptr_t stub_CSVParser_Load(...) { return 0; }
 extern "C" intptr_t stub_ChunkIOMgr_activateIOThread(...) { return 0; }
 extern "C" intptr_t stub_ClientAccountMgr_doCreateWorldForEducation(...) { return 0; }
-extern "C" intptr_t stub_ClientAccountMgr_getArchiveLang(...) { return 0; }
+extern "C" intptr_t stub_ClientAccountMgr_getArchiveLang(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ClientAccountMgr*)(uintptr_t)p0; return (int)(intptr_t)o->getArchiveLang(); }
 extern "C" intptr_t stub_ClientAccountMgr_getCurWorldId(...) { return 0; }
 extern "C" intptr_t stub_ClientAccountMgr_getMapPath(...) { return 0; }
 extern "C" intptr_t stub_ClientAccountMgr_getNickName(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ClientAccountMgr*)(uintptr_t)p0; return (int)(intptr_t)o->getNickName(); }
@@ -131,7 +136,7 @@ extern "C" intptr_t stub_ClientCSOWorld_reqDeleteUpload(...) { return 0; }
 extern "C" intptr_t stub_ClientCSOWorld_unzipFile2StdioDir(...) { return 0; }
 extern "C" intptr_t stub_ClientCSOWorld_uploadTempFile(...) { return 0; }
 extern "C" intptr_t stub_ClientManager_Dev2GameCallAsync(...) { return 0; }
-extern "C" intptr_t stub_ClientManager_IsArchiveMapCollaborationMode(...) { return 0; }
+extern "C" intptr_t stub_ClientManager_IsArchiveMapCollaborationMode(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ClientManager*)(uintptr_t)p0; return (int)(intptr_t)o->IsArchiveMapCollaborationMode(); }
 extern "C" intptr_t stub_ClientManager_appalyGameSetData(...) { return 0; }
 extern "C" intptr_t stub_ClientManager_clientVersion(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ClientManager*)(uintptr_t)p0; return (int)(intptr_t)o->clientVersion(); }
 extern "C" intptr_t stub_ClientManager_clientVersionToStr(...) { return 0; }
@@ -311,7 +316,7 @@ extern "C" intptr_t stub_MiniCodeManager_setPlayerInitInfo(...) { return 0; }
 extern "C" intptr_t stub_MiniCodeManager_setRTInputMode(...) { return 0; }
 extern "C" intptr_t stub_MiniCodeManager_setRule(...) { return 0; }
 extern "C" intptr_t stub_MiniCodeManager_stopMiniCodeRTForSnapShot(...) { return 0; }
-extern "C" intptr_t stub_MiniCodeRole_checkAndSetFlyingState(...) { return 0; }
+extern "C" intptr_t stub_MiniCodeRole_checkAndSetFlyingState(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(MiniCodeRole*)(uintptr_t)p0; return (int)(intptr_t)o->checkAndSetFlyingState(); }
 extern "C" intptr_t stub_MiniCodeRole_getRoleWorldPos(...) { return 0; }
 extern "C" intptr_t stub_MiniCodeRole_setBlockPos(...) { return 0; }
 extern "C" intptr_t stub_MiniCodeRule_setRule(...) { return 0; }
@@ -335,16 +340,16 @@ extern "C" intptr_t stub_ModEditorManager_getBlockDef(...) { return 0; }
 extern "C" intptr_t stub_ModEditorManager_getBlockDefById(...) { return 0; }
 extern "C" intptr_t stub_ModEditorManager_getCraftingDef(...) { return 0; }
 extern "C" intptr_t stub_ModEditorManager_getCraftingDefById(...) { return 0; }
-extern "C" intptr_t stub_ModEditorManager_getCurrentEditModUuid(...) { return 0; }
-extern "C" intptr_t stub_ModEditorManager_getCustomBioemCount(...) { return 0; }
-extern "C" intptr_t stub_ModEditorManager_getCustomBlockCount(...) { return 0; }
-extern "C" intptr_t stub_ModEditorManager_getCustomCraftingCount(...) { return 0; }
-extern "C" intptr_t stub_ModEditorManager_getCustomFurnaceCount(...) { return 0; }
-extern "C" intptr_t stub_ModEditorManager_getCustomItemCount(...) { return 0; }
-extern "C" intptr_t stub_ModEditorManager_getCustomMonsterCount(...) { return 0; }
-extern "C" intptr_t stub_ModEditorManager_getCustomNpcPlotCount(...) { return 0; }
-extern "C" intptr_t stub_ModEditorManager_getCustomOreCount(...) { return 0; }
-extern "C" intptr_t stub_ModEditorManager_getCustomStatusCount(...) { return 0; }
+extern "C" intptr_t stub_ModEditorManager_getCurrentEditModUuid(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ModEditorManager*)(uintptr_t)p0; return (int)(intptr_t)o->getCurrentEditModUuid(); }
+extern "C" intptr_t stub_ModEditorManager_getCustomBioemCount(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ModEditorManager*)(uintptr_t)p0; return (int)(intptr_t)o->getCustomBioemCount(); }
+extern "C" intptr_t stub_ModEditorManager_getCustomBlockCount(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ModEditorManager*)(uintptr_t)p0; return (int)(intptr_t)o->getCustomBlockCount(); }
+extern "C" intptr_t stub_ModEditorManager_getCustomCraftingCount(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ModEditorManager*)(uintptr_t)p0; return (int)(intptr_t)o->getCustomCraftingCount(); }
+extern "C" intptr_t stub_ModEditorManager_getCustomFurnaceCount(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ModEditorManager*)(uintptr_t)p0; return (int)(intptr_t)o->getCustomFurnaceCount(); }
+extern "C" intptr_t stub_ModEditorManager_getCustomItemCount(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ModEditorManager*)(uintptr_t)p0; return (int)(intptr_t)o->getCustomItemCount(); }
+extern "C" intptr_t stub_ModEditorManager_getCustomMonsterCount(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ModEditorManager*)(uintptr_t)p0; return (int)(intptr_t)o->getCustomMonsterCount(); }
+extern "C" intptr_t stub_ModEditorManager_getCustomNpcPlotCount(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ModEditorManager*)(uintptr_t)p0; return (int)(intptr_t)o->getCustomNpcPlotCount(); }
+extern "C" intptr_t stub_ModEditorManager_getCustomOreCount(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ModEditorManager*)(uintptr_t)p0; return (int)(intptr_t)o->getCustomOreCount(); }
+extern "C" intptr_t stub_ModEditorManager_getCustomStatusCount(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ModEditorManager*)(uintptr_t)p0; return (int)(intptr_t)o->getCustomStatusCount(); }
 extern "C" intptr_t stub_ModEditorManager_getFurnaceDef(...) { return 0; }
 extern "C" intptr_t stub_ModEditorManager_getFurnaceDefById(...) { return 0; }
 extern "C" intptr_t stub_ModEditorManager_getItemDef(...) { return 0; }
@@ -390,7 +395,7 @@ extern "C" intptr_t stub_ModManager_copyModFromLibraryToWorld(...) { return 0; }
 extern "C" intptr_t stub_ModManager_copyMods2Map(...) { return 0; }
 extern "C" intptr_t stub_ModManager_createGameModByUUID(...) { return 0; }
 extern "C" intptr_t stub_ModManager_dealWithModPkgFile(...) { return 0; }
-extern "C" intptr_t stub_ModManager_enableCopyMap2TempWorld(...) { return 0; }
+extern "C" intptr_t stub_ModManager_enableCopyMap2TempWorld(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ModManager*)(uintptr_t)p0; return (int)(intptr_t)o->enableCopyMap2TempWorld(); }
 extern "C" intptr_t stub_ModManager_findModDescFromLibrary(...) { return 0; }
 extern "C" intptr_t stub_ModManager_findModFromLibrary(...) { return 0; }
 extern "C" intptr_t stub_ModManager_getAllocateId(...) { return 0; }
@@ -404,9 +409,9 @@ extern "C" intptr_t stub_ModManager_getMapModDescByIndex(...) { return 0; }
 extern "C" intptr_t stub_ModManager_getModByUUID(...) { return 0; }
 extern "C" intptr_t stub_ModManager_getModDescByUUID(...) { return 0; }
 extern "C" intptr_t stub_ModManager_getNpcShopChangeConfigStatus(...) { return 0; }
-extern "C" intptr_t stub_ModManager_getSelecedMods(...) { return 0; }
-extern "C" intptr_t stub_ModManager_getSurvivalMapDefaultModUUID(...) { return 0; }
-extern "C" intptr_t stub_ModManager_getUserDefaultModUUID(...) { return 0; }
+extern "C" intptr_t stub_ModManager_getSelecedMods(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ModManager*)(uintptr_t)p0; return (int)(intptr_t)o->getSelecedMods(); }
+extern "C" intptr_t stub_ModManager_getSurvivalMapDefaultModUUID(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ModManager*)(uintptr_t)p0; return (int)(intptr_t)o->getSurvivalMapDefaultModUUID(); }
+extern "C" intptr_t stub_ModManager_getUserDefaultModUUID(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ModManager*)(uintptr_t)p0; return (int)(intptr_t)o->getUserDefaultModUUID(); }
 extern "C" intptr_t stub_ModManager_getWorldModsDir(...) { return 0; }
 extern "C" intptr_t stub_ModManager_isExistMod(...) { return 0; }
 extern "C" intptr_t stub_ModManager_loadWorldMods(...) { return 0; }
@@ -414,7 +419,7 @@ extern "C" intptr_t stub_ModManager_parseMod(...) { return 0; }
 extern "C" intptr_t stub_ModManager_setNpcShopChangeConfigStatus(...) { return 0; }
 extern "C" intptr_t stub_ModManager_unLoadCurMods_2(...) { return 0; }
 extern "C" intptr_t stub_ModManager_updateModList(...) { return 0; }
-extern "C" intptr_t stub_ModManager_writeAllocatedIdJson(...) { return 0; }
+extern "C" intptr_t stub_ModManager_writeAllocatedIdJson(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ModManager*)(uintptr_t)p0; return (int)(intptr_t)o->writeAllocatedIdJson(); }
 extern "C" intptr_t stub_Model_playAnim(...) { return 0; }
 extern "C" intptr_t stub_MonsterDef_operator_assign(...) { return 0; }
 extern "C" intptr_t stub_NewModFileManager_getAllModsPath(...) { return 0; }

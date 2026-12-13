@@ -1,5 +1,6 @@
 // GAMEPLAY-01 ClientManager 的跨类依赖桩定义, 见 cm_stubs.h.
 #include "cm_stubs.h"
+#include "src/game/ClientAccountMgr.h"
 #include "platform/Advertisement.h"
 #include "platform/PlatformSdkManager.h"
 #include "gen/render/Ogre_Timer.h"
@@ -60,7 +61,7 @@ extern "C" int stub_ChannelList_isCollapsableDevice(...) { return 0; }
 extern "C" int stub_ClientAccountMgr_ClientAccountMgr(...) { return 0; }
 extern "C" int stub_ClientAccountMgr_enterGame(...) { return 0; }
 extern "C" int stub_ClientAccountMgr_isSameDay(...) { return 0; }
-extern "C" int stub_ClientAccountMgr_requestEnterGame2New(...) { return 0; }
+extern "C" int stub_ClientAccountMgr_requestEnterGame2New(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ClientAccountMgr*)(uintptr_t)p0; return (int)(intptr_t)o->requestEnterGame2New(); }
 extern "C" int stub_ClientAccountMgr_requestEnterWorld(...) { return 0; }
 extern "C" int stub_ClientAccountMgr_sendToClientKickInfo(...) { return 0; }
 extern "C" int stub_ClientAccountMgr_setCurNoviceGuideTask(...) { return 0; }
