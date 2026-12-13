@@ -1364,8 +1364,10 @@ void ClientMob::setSheared(bool sheared)
   }
 }
 
-void ClientMob::setTamedOwnerUin(int)
+void ClientMob::setTamedOwnerUin(int p1)
 {
+  *(uint32_t *)((char *)this + 0x240) = (uint32_t)p1;
+  *(uint8_t *)((char *)this + 0x82) = 1;
 }
 
 // ---- shortcutItemUsed @ 0x00683cd4 ----

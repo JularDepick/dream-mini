@@ -306,8 +306,9 @@ void PermitsManager::onCSAuthorityReset(_cg_tmpl_std_basic_string_char_std_char_
 {
 }
 
-void PermitsManager::onCSReset(game::hc::PB_CSPlayerPermitHC&)
+void PermitsManager::onCSReset(game::hc::PB_CSPlayerPermitHC& p1)
 {
+  *(uint32_t *)((char *)this + 0x6c) = (uint32_t)(uintptr_t)&p1;
 }
 
 // ---- onCSReset @ 00a6e920
