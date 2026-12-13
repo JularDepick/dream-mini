@@ -24,7 +24,6 @@ undefined4 DribbleRunBasketBallState::update(float)
 
 void DribbleRunBasketBallState::doBeforeLeaving()
 {
-  *(uint32_t *)((char *)this + 0x2c) = 0x3e800000;
 }
 
 static_assert(sizeof(DribbleRunBasketBallState_layout32) == 48, "sizeof mismatch for DribbleRunBasketBallState");

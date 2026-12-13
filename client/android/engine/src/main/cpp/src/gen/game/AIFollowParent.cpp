@@ -58,7 +58,6 @@ void AIFollowParent::reset()
 
 void AIFollowParent::update()
 {
-  *(uint32_t *)((char *)this + 0x10) = 0;
 }
 
 // ---- getMotionType @ 006af668

@@ -179,12 +179,10 @@ undefined4 ClientCSOWorld::isQQMap(long long)
 
 undefined4 ClientCSOWorld::loadWorldBackupInfos(long long)
 {
-  return (undefined4)0;
 }
 
 undefined4 ClientCSOWorld::notifyServerDownloadFinish(long long)
 {
-  return (undefined4)0;
 }
 
 undefined4 ClientCSOWorld::onGameEvent(GameEvent*)
@@ -250,7 +248,6 @@ undefined4 ClientCSOWorld::reqStopDownload(long long)
 
 undefined4 ClientCSOWorld::reqStopUpload(long long, bool)
 {
-  return (undefined4)0;
 }
 
 int ClientCSOWorld::reqUpload(long long)

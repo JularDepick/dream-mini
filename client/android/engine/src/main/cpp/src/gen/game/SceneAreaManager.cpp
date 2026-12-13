@@ -235,12 +235,10 @@ void SceneAreaManager::UnlockAllObjsInAreaRange()
 
 void SceneAreaManager::blockInAreaRange(int, int, int, int, int, int, int)
 {
-  *(uint32_t *)((char *)this + 0x24) = *(uint32_t *)((char *)this + 0x20);
 }
 
 void SceneAreaManager::buildBlock()
 {
-  *(uint32_t *)((char *)this + 0x24) = *(uint32_t *)((char *)this + 0x20);
 }
 
 ulonglong SceneAreaManager::getLockedObjInAreaRange(int)

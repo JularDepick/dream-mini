@@ -171,7 +171,6 @@ undefined4 BlockRopeHeader::onTriggerWorld(World*, WCoord const&, DirectionType,
 
 undefined4 BlockRopeHeader::tryConnect(WCoord const&, WCoord const&, ClientPlayer*, World*)
 {
-  return (undefined4)1;
 }
 
 static_assert(sizeof(BlockRopeHeader_layout32) == 320, "sizeof mismatch for BlockRopeHeader");

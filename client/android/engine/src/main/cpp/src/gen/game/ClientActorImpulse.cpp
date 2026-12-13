@@ -86,12 +86,10 @@ undefined4 ClientActorImpulse::passActor()
 
 undefined4 ClientActorImpulse::getShootingPlayer()
 {
-  return (undefined4)1;
 }
 
 undefined4 ClientActorImpulse::onAttackActor(ClientActor*)
 {
-  return (undefined4)1;
 }
 
 int * ClientActorImpulse::shootImpulseAuto(int, World*, WCoord const&, Ogre::Vector3 const&, float, float, long long)

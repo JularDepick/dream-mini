@@ -85,7 +85,6 @@ void ActorDouDuMount::_vt206()
 
 undefined4 ActorDouDuMount::OnActorDouDuDismounted()
 {
-  return (undefined4)0x46;
 }
 
 undefined4 ActorDouDuMount::OnActorDouDuMounted()

@@ -213,7 +213,6 @@ undefined4 ActorRocket::changeFuel(int, bool, bool)
 
 undefined4 ActorRocket::changeState(ROCKET_STATE, bool, bool)
 {
-  return (undefined4)1;
 }
 
 int ActorRocket::checkRided(ClientActor*, bool)

@@ -38,14 +38,10 @@ void WorldListPlayedRecently::ResetDirtyFlag()
 
 void WorldListPlayedRecently::checkRecentlyPlayedWorldList(profile_struct*)
 {
-  *(uint8_t *)((char *)this + 0xc) = 1;
-  *(uint8_t *)((char *)this + 0xd) = 1;
 }
 
 void WorldListPlayedRecently::clearWorldListRecently()
 {
-  *(uint8_t *)((char *)this + 0xc) = 1;
-  *(uint8_t *)((char *)this + 0xd) = 1;
 }
 
 int WorldListPlayedRecently::loadLastJoinRoomInfo()

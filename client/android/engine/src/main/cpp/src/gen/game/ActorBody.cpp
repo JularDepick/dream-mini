@@ -173,11 +173,6 @@ int ActorBody::convertExtremisAnim(int)
 
 void ActorBody::createHPChangeText(char const*, int, Ogre::ColorQuad const&, bool)
 {
-  *(uint8_t *)((char *)this + 0x143) = 0;
-  *(uint32_t *)((char *)this + 0x2c) = 0;
-  *(uint32_t *)((char *)this + 0x30) = 0;
-  *(uint32_t *)((char *)this + 0x16c) = 0;
-  *(uint32_t *)((char *)this + 0x170) = 0;
 }
 
 // ---- detachUIModelView @ 0x00cd83ac ----
@@ -650,11 +645,6 @@ void ActorBody::resetSeqAnimDesc()
 
 void ActorBody::rotateBodyTo(WCoord const&, bool)
 {
-  *(uint32_t *)((char *)this + 0x294) = 0xffffffff;
-  *(uint32_t *)((char *)this + 0x29c) = *(uint32_t *)((char *)this + 0x298);
-  *(uint32_t *)((char *)this + 0x2a8) = *(uint32_t *)((char *)this + 0x2a4);
-  *(uint32_t *)((char *)this + 0x2b0) = 0;
-  *(uint8_t *)((char *)this + 0x15c) = 0;
 }
 
 // ---- rotateTo @ 0x00cd668c ----

@@ -80,7 +80,6 @@ void ActorThrowBlock::setMotionChange(Ogre::Vector3 const&, bool, bool)
 
 undefined4 ActorThrowBlock::createMesh()
 {
-  return (undefined4)0x23;
 }
 
 undefined4 ActorThrowBlock::initThrowBlock(World*, WCoord const&)

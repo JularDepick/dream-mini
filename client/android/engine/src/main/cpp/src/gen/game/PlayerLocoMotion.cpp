@@ -61,9 +61,6 @@ void PlayerLocoMotion::backToLastStep()
 
 void PlayerLocoMotion::doJump()
 {
-  *(uint32_t *)((char *)this + 0x3c) = *(uint32_t *)((char *)this + 0x48);
-  *(uint32_t *)((char *)this + 0x40) = *(uint32_t *)((char *)this + 0x4c);
-  *(uint32_t *)((char *)this + 0x44) = *(uint32_t *)((char *)this + 0x50);
 }
 
 undefined1 PlayerLocoMotion::prepareJump(int&)

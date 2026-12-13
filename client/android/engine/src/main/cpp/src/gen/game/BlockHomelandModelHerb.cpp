@@ -101,7 +101,6 @@ undefined4 BlockHomelandModelHerb::canOnlyOnDirt()
 
 undefined4 BlockHomelandModelHerb::generateFlowerPotMesh(BaseSection*, WCoord const&, SectionMesh*, int, Ogre::Vector3)
 {
-  return (undefined4)0;
 }
 
 // ---- newObject @ 006c3fac ----

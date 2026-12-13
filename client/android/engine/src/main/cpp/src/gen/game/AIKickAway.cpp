@@ -40,7 +40,6 @@ void AIKickAway::reset()
 
 void AIKickAway::update()
 {
-  *(uint32_t *)((char *)this + 0x24) = 200;
 }
 
 undefined4 AIKickAway::kickTarget()

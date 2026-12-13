@@ -42,12 +42,10 @@ void ContainerWorkshop::onDetachUI()
 
 void ContainerWorkshop::enterWorld(World*)
 {
-  *(uint8_t *)((char *)this + 0x8) = 0;
 }
 
 void ContainerWorkshop::leaveWorld()
 {
-  *(uint8_t *)((char *)this + 0x8) = 0;
 }
 
 // ---- getObjType @ 0070efe4
