@@ -42,6 +42,7 @@ undefined4 MapEditCmdStack::Recover()
 
 void MapEditCmdStack::Tick()
 {
+  MapEditCmdBase::Tick();
 }
 
 undefined4 MapEditCmdStack::SetStacks(_cg_tmpl_std_vector_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData_std_allocator_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData)

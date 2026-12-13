@@ -42,6 +42,7 @@ void BTNTaskDigBlock::OnStart(BTNodeRunData const&)
 
 void BTNTaskDigBlock::OnEnd()
 {
+  BTNodeTask::OnEnd();
 }
 
 bool BTNTaskDigBlock::ActivateCondition(BTNodeRunData const&)

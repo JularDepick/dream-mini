@@ -32,6 +32,7 @@ void MechaSectionMesh::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
 
 void MechaSectionMesh::onCreate()
 {
+  SectionMesh::onCreate();
 }
 
 // ---- setLight @ 00d09aa4

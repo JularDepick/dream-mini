@@ -15,6 +15,7 @@ DynamicSThrusterLocoMotion::~DynamicSThrusterLocoMotion()
 
 void DynamicSThrusterLocoMotion::tick()
 {
+  DynamicLocoMotion::tick();
 }
 
 void DynamicSThrusterLocoMotion::update(float)

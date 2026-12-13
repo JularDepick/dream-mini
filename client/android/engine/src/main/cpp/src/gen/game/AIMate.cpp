@@ -20,6 +20,7 @@ undefined4 AIMate::willRun()
 
 int AIMate::continueRun()
 {
+  return AIBase::continueRun();
 }
 
 // ---- isInterruptible @ 006b3d64

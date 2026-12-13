@@ -34,6 +34,7 @@ void BTNTaskBreakDoor::OnStart(BTNodeRunData const& arg1)
 
 void BTNTaskBreakDoor::OnEnd()
 {
+  BTNTaskDoorInteract::OnEnd();
 }
 
 bool BTNTaskBreakDoor::ActivateCondition(BTNodeRunData const&)

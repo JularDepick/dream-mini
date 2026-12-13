@@ -95,6 +95,7 @@ undefined4 SafeMultiEditBox::OnInputMessage(Ogre::InputEvent const&)
 // ---- onLostFocus @ 00f0667c
 void SafeMultiEditBox::onLostFocus()
 {
+  MultiEditBox::onLostFocus();
 }
 
 // ---- CopyMembers @ 00f06548

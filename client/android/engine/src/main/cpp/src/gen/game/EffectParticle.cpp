@@ -23,6 +23,7 @@ EffectParticle::~EffectParticle()
 
 void EffectParticle::tick()
 {
+  BaseEffect::tick();
 }
 
 void EffectParticle::update(float)

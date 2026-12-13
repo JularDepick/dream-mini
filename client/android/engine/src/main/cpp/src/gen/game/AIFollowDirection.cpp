@@ -25,6 +25,7 @@ undefined4 AIFollowDirection::willRun()
 
 int AIFollowDirection::continueRun()
 {
+  return AIBase::continueRun();
 }
 
 void AIFollowDirection::start()

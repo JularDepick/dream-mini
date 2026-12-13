@@ -40,10 +40,12 @@ bool StatisticTempleScene::isPlayerInNowWhenBeforeIn(WCoord const&, World*)
 
 void StatisticTempleScene::statisticEnter() const
 {
+  StatisticSpecialScene::statisticEnter();
 }
 
 void StatisticTempleScene::statisticExit() const
 {
+  StatisticSpecialScene::statisticExit();
 }
 
 void StatisticTempleScene::onAddAABB(WCoord const&, WCoord const&)

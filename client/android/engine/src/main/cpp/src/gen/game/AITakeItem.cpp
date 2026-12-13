@@ -30,6 +30,7 @@ undefined4 AITakeItem::willRun()
 
 int AITakeItem::continueRun()
 {
+  return AIBase::continueRun();
 }
 
 // ---- start @ 0x006bb5a0 ----

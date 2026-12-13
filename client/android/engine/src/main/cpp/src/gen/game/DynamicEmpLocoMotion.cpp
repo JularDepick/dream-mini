@@ -19,6 +19,7 @@ DynamicEmpLocoMotion::~DynamicEmpLocoMotion()
 
 void DynamicEmpLocoMotion::tick()
 {
+  DynamicLocoMotion::tick();
 }
 
 // ---- updateQuat @ 00e42b10 ----

@@ -29,6 +29,7 @@ undefined4 AIFollowOwner::willRun()
 
 int AIFollowOwner::continueRun()
 {
+  return AIBase::continueRun();
 }
 
 // ---- start @ 006af1fc

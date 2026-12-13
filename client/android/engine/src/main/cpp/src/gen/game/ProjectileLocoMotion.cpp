@@ -43,6 +43,7 @@ ProjectileLocoMotion::~ProjectileLocoMotion()
 
 void ProjectileLocoMotion::tick()
 {
+  PhysicsLocoMotion::tick();
 }
 
 // ---- setPosition @ 00d7ce40 ----

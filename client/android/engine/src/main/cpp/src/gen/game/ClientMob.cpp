@@ -313,6 +313,7 @@ undefined4 ClientMob::checkNeedTickFactorForHPProgress()
 
 void ClientMob::playHurtSound()
 {
+  ActorLiving::playHurtSound();
 }
 
 void ClientMob::playDeathSound()
@@ -364,6 +365,7 @@ void ClientMob::doActualRangeAttack(ClientActor*)
 
 void ClientMob::updateHPProgress()
 {
+  ActorLiving::updateHPProgress();
 }
 
 undefined4 ClientMob::init(int)

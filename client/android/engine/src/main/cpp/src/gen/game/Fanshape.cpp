@@ -41,6 +41,7 @@ int Fanshape::GetTypeName()
 
 void Fanshape::Draw()
 {
+  Frame::Draw();
 }
 
 // ---- Save @ 00f7e688

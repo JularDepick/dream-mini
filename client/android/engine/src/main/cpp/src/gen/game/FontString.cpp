@@ -372,6 +372,7 @@ void FontString::UpdateSelf(float f)
 // ---- Draw @ 00f0ccd0
 void FontString::Draw()
 {
+  LayoutFrame::Draw();
 }
 
 // ---- Save @ 00f0d9d8

@@ -24,6 +24,7 @@ undefined4 AIPlant::willRun()
 
 int AIPlant::continueRun()
 {
+  return AIBase::continueRun();
 }
 
 // ---- start @ 0x006b7ab0 ----

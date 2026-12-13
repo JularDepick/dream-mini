@@ -29,6 +29,7 @@ undefined4 AITempt::willRun()
 
 int AITempt::continueRun()
 {
+  return AIBase::continueRun();
 }
 
 // ---- start @ 0x006bd7c0 ----

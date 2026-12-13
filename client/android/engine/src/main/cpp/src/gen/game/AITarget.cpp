@@ -13,6 +13,7 @@ AITarget::~AITarget()
 
 int AITarget::continueRun()
 {
+  return AIBase::continueRun();
 }
 
 // ---- start @ 00d90180

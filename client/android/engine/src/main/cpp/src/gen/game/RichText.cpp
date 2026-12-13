@@ -616,6 +616,7 @@ void RichText::UpdateSelf(float f1)
 // ---- Draw @ 00f34868
 void RichText::Draw()
 {
+  Frame::Draw();
 }
 
 // ---- Save @ 00f35d34

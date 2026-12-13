@@ -122,6 +122,7 @@ void ModelItemMesh::setInstanceData(Ogre::Vector4 const &arg1)
 
 void ModelItemMesh::updateTick()
 {
+  BaseItemMesh::updateTick();
 }
 
 // ---- getModelType @ 0070113c

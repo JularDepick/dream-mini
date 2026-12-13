@@ -30,6 +30,7 @@ undefined4 AIStoreItem::willRun()
 
 int AIStoreItem::continueRun()
 {
+  return AIBase::continueRun();
 }
 
 // ---- start @ 0x006bac58 ----

@@ -25,6 +25,7 @@ undefined4 AITargetFollowingPlayer::willRun()
 
 int AITargetFollowingPlayer::continueRun()
 {
+  return AIBase::continueRun();
 }
 
 void AITargetFollowingPlayer::start()

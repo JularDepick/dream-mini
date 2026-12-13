@@ -15,6 +15,7 @@ MobAttrib::~MobAttrib()
 
 void MobAttrib::onDie()
 {
+  LivingAttrib::onDie();
 }
 
 undefined4 MobAttrib::getMoveSpeed(int)

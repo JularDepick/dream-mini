@@ -37,6 +37,7 @@ int HollowShade::GetTypeName()
 
 void HollowShade::Draw()
 {
+  Frame::Draw();
 }
 
 int HollowShade::Save(tinyxml2::XMLElement*, bool)

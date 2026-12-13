@@ -469,6 +469,7 @@ void MultiEditBox::UpdateSelf(float f1)
 // ---- Draw @ 00f2fd44
 void MultiEditBox::Draw()
 {
+  Frame::Draw();
 }
 
 // ---- Save @ 00f3049c

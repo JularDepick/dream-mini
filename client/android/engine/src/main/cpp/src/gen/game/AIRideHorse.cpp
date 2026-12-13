@@ -25,6 +25,7 @@ undefined4 AIRideHorse::willRun()
 
 int AIRideHorse::continueRun()
 {
+  return AIBase::continueRun();
 }
 
 // ---- start @ 006b942c

@@ -34,6 +34,7 @@ undefined4 AIFishBeg::willRun()
 
 int AIFishBeg::continueRun()
 {
+  return AIBase::continueRun();
 }
 
 void AIFishBeg::start()

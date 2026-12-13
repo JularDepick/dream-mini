@@ -15,6 +15,7 @@ ShapeShiftHorseLocomotion::~ShapeShiftHorseLocomotion()
 
 void ShapeShiftHorseLocomotion::tick()
 {
+  HorseLocomotion::tick();
 }
 
 static_assert(sizeof(ShapeShiftHorseLocomotion_layout32) == 4, "sizeof mismatch for ShapeShiftHorseLocomotion");

@@ -28,6 +28,7 @@ undefined4 AIHoldMonster::willRun()
 
 int AIHoldMonster::continueRun()
 {
+  return AIBase::continueRun();
 }
 
 // ---- start @ 006b0328

@@ -37,6 +37,7 @@ undefined4 AIFlyBeg::willRun()
 
 int AIFlyBeg::continueRun()
 {
+  return AIBase::continueRun();
 }
 
 void AIFlyBeg::start()

@@ -95,6 +95,7 @@ undefined4 SafeEditBox::OnInputMessage(Ogre::InputEvent const&)
 // ---- onLostFocus @ 00f06468
 void SafeEditBox::onLostFocus()
 {
+  EditBox::onLostFocus();
 }
 
 // ---- GetPassWord @ 00f06310

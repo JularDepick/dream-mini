@@ -19,6 +19,7 @@ undefined4 AIKickAway::willRun()
 
 int AIKickAway::continueRun()
 {
+  return AIBase::continueRun();
 }
 
 // ---- start @ 006b109c

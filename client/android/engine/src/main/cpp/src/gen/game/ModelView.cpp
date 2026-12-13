@@ -162,6 +162,7 @@ void ModelView::Draw()
 
 void ModelView::onShowOrHide()
 {
+  Frame::onShowOrHide();
 }
 
 int ModelView::Save(tinyxml2::XMLElement*, bool)

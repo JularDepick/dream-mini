@@ -19,6 +19,7 @@ undefined4 AIThief::willRun()
 
 int AIThief::continueRun()
 {
+  return AIBase::continueRun();
 }
 
 // ---- start @ 0x006bdb40 ----

@@ -97,6 +97,7 @@ void BlockGravel::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, f
 
 void BlockGravel::tickCS()
 {
+  BlockMaterial::tickCS();
 }
 
 // ---- onStartFalling @ 00db7438

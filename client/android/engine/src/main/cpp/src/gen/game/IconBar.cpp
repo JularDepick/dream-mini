@@ -70,6 +70,7 @@ void IconBar::UpdateSelf(float)
 
 void IconBar::Draw()
 {
+  Frame::Draw();
 }
 
 int IconBar::Save(tinyxml2::XMLElement*, bool)

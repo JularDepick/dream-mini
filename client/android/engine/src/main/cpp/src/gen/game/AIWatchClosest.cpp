@@ -26,6 +26,7 @@ undefined4 AIWatchClosest::willRun()
 
 int AIWatchClosest::continueRun()
 {
+  return AIBase::continueRun();
 }
 
 void AIWatchClosest::start()

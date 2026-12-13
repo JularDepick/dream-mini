@@ -39,6 +39,7 @@ undefined4 AITargetHurtee::willRun()
 
 void AITargetHurtee::start()
 {
+  AITarget::start();
 }
 
 // ---- canInterruptInteract @ 006bc670

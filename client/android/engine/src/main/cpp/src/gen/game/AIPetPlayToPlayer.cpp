@@ -22,6 +22,7 @@ undefined4 AIPetPlayToPlayer::willRun()
 
 int AIPetPlayToPlayer::continueRun()
 {
+  return AIBase::continueRun();
 }
 
 void AIPetPlayToPlayer::start()

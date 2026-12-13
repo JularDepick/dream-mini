@@ -18,6 +18,7 @@ JointRevoluteLocoMotion::~JointRevoluteLocoMotion() = default;
 
 void JointRevoluteLocoMotion::tick()
 {
+  JointLocoMotion::tick();
 }
 
 // ---- endRotate @ 0x00e459ec

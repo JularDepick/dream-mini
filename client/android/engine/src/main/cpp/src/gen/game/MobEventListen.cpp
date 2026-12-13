@@ -25,6 +25,7 @@ undefined1 MobEventListen::Init()
 
 void MobEventListen::Release()
 {
+  ActorEventListen::Release();
 }
 
 static_assert(sizeof(MobEventListen_layout32) == 16, "sizeof mismatch for MobEventListen");

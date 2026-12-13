@@ -20,6 +20,7 @@ undefined4 AINpcSleep::willRun()
 
 int AINpcSleep::continueRun()
 {
+  return AIBase::continueRun();
 }
 
 // ---- start @ 0x006b528c

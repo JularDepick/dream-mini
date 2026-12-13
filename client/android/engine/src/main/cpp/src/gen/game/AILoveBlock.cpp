@@ -23,6 +23,7 @@ undefined4 AILoveBlock::willRun()
 
 int AILoveBlock::continueRun()
 {
+  return AIBase::continueRun();
 }
 
 // ---- start @ 0x006b33a0 ----

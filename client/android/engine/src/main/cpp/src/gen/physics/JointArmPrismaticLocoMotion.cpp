@@ -19,6 +19,7 @@ JointArmPrismaticLocoMotion::~JointArmPrismaticLocoMotion() = default;
 
 void JointArmPrismaticLocoMotion::tick()
 {
+  JointLocoMotion::tick();
 }
 
 // ---- endAction @ 0x00e44638

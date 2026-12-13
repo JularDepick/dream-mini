@@ -27,10 +27,12 @@ bool StatisticRainforestScene::isPlayerInNowWhenBeforeIn(WCoord const&, World*)
 
 void StatisticRainforestScene::statisticEnter() const
 {
+  StatisticSpecialScene::statisticEnter();
 }
 
 void StatisticRainforestScene::statisticExit() const
 {
+  StatisticSpecialScene::statisticExit();
 }
 
 static_assert(sizeof(StatisticRainforestScene_layout32) == 4, "sizeof mismatch for StatisticRainforestScene");

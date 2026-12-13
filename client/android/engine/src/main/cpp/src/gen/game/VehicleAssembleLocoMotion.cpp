@@ -94,10 +94,12 @@ VehicleAssembleLocoMotion::~VehicleAssembleLocoMotion()
 
 void VehicleAssembleLocoMotion::prepareTick()
 {
+  PhysicsLocoMotion::prepareTick();
 }
 
 void VehicleAssembleLocoMotion::tick()
 {
+  PhysicsLocoMotion::tick();
 }
 
 void VehicleAssembleLocoMotion::update(float)
@@ -116,6 +118,7 @@ void VehicleAssembleLocoMotion::doBlockCollision()
 
 void VehicleAssembleLocoMotion::updateBindActor()
 {
+  PhysicsLocoMotion::updateBindActor();
 }
 
 
@@ -126,6 +129,7 @@ void VehicleAssembleLocoMotion::attachPhysActor(_cg_tmpl_std_vector_Ogre_BoxMesh
 
 void VehicleAssembleLocoMotion::detachPhysActor()
 {
+  PhysicsLocoMotion::detachPhysActor();
 }
 
 void VehicleAssembleLocoMotion::detachPhysActor(int)

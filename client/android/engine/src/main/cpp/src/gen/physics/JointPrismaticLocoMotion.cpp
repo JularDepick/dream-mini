@@ -31,6 +31,7 @@ JointPrismaticLocoMotion::~JointPrismaticLocoMotion() = default;
 
 void JointPrismaticLocoMotion::tick()
 {
+  JointLocoMotion::tick();
 }
 
 void JointPrismaticLocoMotion::endSlide(bool)

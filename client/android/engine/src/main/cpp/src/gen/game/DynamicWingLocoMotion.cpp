@@ -23,6 +23,7 @@ DynamicWingLocoMotion::DynamicWingLocoMotion(VehicleDynamic*)
 
 void DynamicWingLocoMotion::tick()
 {
+  DynamicLocoMotion::tick();
 }
 
 // ---- updateQuat @ 00e44458 ----

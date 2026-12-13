@@ -20,6 +20,7 @@ undefined4 AIPetDanceToPlayer::willRun()
 
 int AIPetDanceToPlayer::continueRun()
 {
+  return AIBase::continueRun();
 }
 
 void AIPetDanceToPlayer::start()

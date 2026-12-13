@@ -31,6 +31,7 @@ PlayerAttrib::~PlayerAttrib()
 
 void PlayerAttrib::revive()
 {
+  LivingAttrib::revive();
 }
 
 // ---- tick @ 00cc998c ----
@@ -52,6 +53,7 @@ uint PlayerAttrib::attackedFrom(OneAttackData&, ClientActor*)
 
 void PlayerAttrib::resetByToggleGameMakerMode()
 {
+  ActorAttrib::resetByToggleGameMakerMode();
 }
 
 undefined4 PlayerAttrib::getMoveSpeed(int)
@@ -130,6 +132,7 @@ void PlayerAttrib::ApplyWeaponEnchantEffect(ActorBody*)
 
 void PlayerAttrib::SyncWeaponEnchantEffect()
 {
+  LivingAttrib::SyncWeaponEnchantEffect();
 }
 
 undefined4 PlayerAttrib::getKnockback(ATTACK_TYPE, ATTACK_TARGET_TYPE)

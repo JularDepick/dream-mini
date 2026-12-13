@@ -520,6 +520,7 @@ void EditBox::UpdateSelf(float f)
 // ---- Draw @ 00f09100
 void EditBox::Draw()
 {
+  Frame::Draw();
 }
 
 // ---- Save @ 00f09988

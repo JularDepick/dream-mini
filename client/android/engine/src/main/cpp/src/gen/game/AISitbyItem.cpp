@@ -32,6 +32,7 @@ undefined4 AISitbyItem::willRun()
 
 int AISitbyItem::continueRun()
 {
+  return AIBase::continueRun();
 }
 
 // ---- start @ 0x006ba8ac

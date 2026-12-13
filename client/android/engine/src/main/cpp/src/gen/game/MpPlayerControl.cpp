@@ -61,6 +61,7 @@ undefined4 MpPlayerControl::doCatchBall(ClientActor*)
 
 void MpPlayerControl::beginChargeKickBall()
 {
+  PlayerControl::beginChargeKickBall();
 }
 
 undefined4 MpPlayerControl::doTackle()
@@ -70,6 +71,7 @@ undefined4 MpPlayerControl::doTackle()
 
 void MpPlayerControl::endTackle()
 {
+  PlayerControl::endTackle();
 }
 
 undefined4 MpPlayerControl::basketBallOPStart(int, ClientActor*)
@@ -88,6 +90,7 @@ undefined4 MpPlayerControl::doRunDribbleRunBasketBall(ClientActor*)
 
 void MpPlayerControl::beginChargeThrowBall()
 {
+  PlayerControl::beginChargeThrowBall();
 }
 
 void MpPlayerControl::doKickBasketBall(int, BasketballFall, float, ClientActor*, WCoord const&, float, float, int)
@@ -109,10 +112,12 @@ void MpPlayerControl::beginChargeThrowGravityActor()
 
 void MpPlayerControl::closeContainer()
 {
+  PlayerControl::closeContainer();
 }
 
 void MpPlayerControl::closePlotDialogue()
 {
+  PlayerControl::closePlotDialogue();
 }
 
 void MpPlayerControl::doReload(int, int)
@@ -144,6 +149,7 @@ void MpPlayerControl::sortPack(int)
 
 void MpPlayerControl::sortStorageBox()
 {
+  PlayerControl::sortStorageBox();
 }
 
 int MpPlayerControl::enchant(int, int, int*)
@@ -236,10 +242,12 @@ void MpPlayerControl::shapeShift()
 
 void MpPlayerControl::tryWakeup()
 {
+  PlayerControl::tryWakeup();
 }
 
 void MpPlayerControl::tryStandup()
 {
+  PlayerControl::tryStandup();
 }
 
 undefined4 MpPlayerControl::tryShapeShift(short)
@@ -294,6 +302,7 @@ undefined4 MpPlayerControl::takeAccountItemsToHost(int, int)
 
 void MpPlayerControl::resetActorBody()
 {
+  PlayerControl::resetActorBody();
 }
 
 void MpPlayerControl::tryCarryActor(ClientActor*, WCoord)

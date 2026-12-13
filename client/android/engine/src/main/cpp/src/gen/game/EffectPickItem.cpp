@@ -19,6 +19,7 @@ EffectPickItem::~EffectPickItem()
 
 void EffectPickItem::tick()
 {
+  BaseEffect::tick();
 }
 
 static_assert(sizeof(EffectPickItem_layout32) == 28, "sizeof mismatch for EffectPickItem");

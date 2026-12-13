@@ -45,6 +45,7 @@ int LineShape::GetTypeName()
 
 void LineShape::Draw()
 {
+  LayoutFrame::Draw();
 }
 
 int LineShape::Save(tinyxml2::XMLElement*, bool)

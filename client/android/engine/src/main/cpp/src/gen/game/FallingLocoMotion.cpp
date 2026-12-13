@@ -19,6 +19,7 @@ FallingLocoMotion::~FallingLocoMotion()
 
 void FallingLocoMotion::tick()
 {
+  PhysicsLocoMotion::tick();
 }
 
 static_assert(sizeof(FallingLocoMotion_layout32) == 424, "sizeof mismatch for FallingLocoMotion");

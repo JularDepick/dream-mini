@@ -138,6 +138,7 @@ void WorldFurnaceOxy::ShowCover()
 
 void WorldFurnaceOxy::addHeatOnce()
 {
+  WorldFurnace::addHeatOnce();
 }
 
 void WorldFurnaceOxy::deleteOxy()

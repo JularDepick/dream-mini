@@ -22,6 +22,7 @@ undefined4 MiniCodeAIDigBlock::willRun()
 
 void MiniCodeAIDigBlock::start()
 {
+  AIDigBlock::start();
 }
 
 void MiniCodeAIDigBlock::update()

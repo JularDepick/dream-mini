@@ -22,6 +22,7 @@ VillagerAttrib::~VillagerAttrib()
 
 void VillagerAttrib::tick()
 {
+  LivingAttrib::tick();
 }
 
 void VillagerAttrib::addHP(float)

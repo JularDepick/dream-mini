@@ -22,6 +22,7 @@ ClientWorldContainer::~ClientWorldContainer()
 
 void ClientWorldContainer::onAttachUI()
 {
+  PackContainer::onAttachUI();
 }
 
 // ---- onDetachUI @ 006f9c98

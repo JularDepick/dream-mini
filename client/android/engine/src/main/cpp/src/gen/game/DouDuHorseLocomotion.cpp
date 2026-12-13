@@ -16,6 +16,7 @@ DouDuHorseLocomotion::~DouDuHorseLocomotion()
 
 void DouDuHorseLocomotion::tick()
 {
+  HorseLocomotion::tick();
 }
 
 static_assert(sizeof(DouDuHorseLocomotion_layout32) == 4, "sizeof mismatch for DouDuHorseLocomotion");

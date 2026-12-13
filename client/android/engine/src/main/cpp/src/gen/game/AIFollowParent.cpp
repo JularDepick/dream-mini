@@ -40,6 +40,7 @@ undefined4 AIFollowParent::willRun()
 
 int AIFollowParent::continueRun()
 {
+  return AIBase::continueRun();
 }
 
 // ---- start @ 006af66c

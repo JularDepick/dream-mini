@@ -49,6 +49,7 @@ void VehicleBlockTickMgr::addBlockEvent(WCoord const&, int, int, int)
 
 void VehicleBlockTickMgr::sendApplyBlockEvents()
 {
+  BlockTickMgr::sendApplyBlockEvents();
 }
 
 undefined4 VehicleBlockTickMgr::onBlockEventReceived(BlockEventData const&)

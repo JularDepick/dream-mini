@@ -24,6 +24,7 @@ undefined4 AIPickupItem::willRun()
 
 int AIPickupItem::continueRun()
 {
+  return AIBase::continueRun();
 }
 
 // ---- start @ 0x006b730c ----

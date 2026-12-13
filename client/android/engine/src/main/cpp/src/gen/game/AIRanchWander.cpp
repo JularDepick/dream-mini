@@ -27,6 +27,7 @@ undefined4 AIRanchWander::willRun()
 
 int AIRanchWander::continueRun()
 {
+  return AIBase::continueRun();
 }
 
 // ---- start @ 0x006b8f08 ----

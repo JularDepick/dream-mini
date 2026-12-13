@@ -31,6 +31,7 @@ bool StatisticBaldachineScene::isPlayerInNowWhenBeforeOut(WCoord const& a1, Worl
 
 void StatisticBaldachineScene::statisticEnter() const
 {
+  StatisticSpecialScene::statisticEnter();
 }
 
 // ---- statisticExit @ 0x00a36950 ----
