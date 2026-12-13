@@ -505,7 +505,16 @@ extern "C" int stub_func_0x00a3795c(...)
   va_end(ap);
   return (int)__atomic_fetch_add((int32_t *)(uintptr_t)atomic, delta, __ATOMIC_ACQ_REL);
 }
-extern "C" int stub_func_0x00a3796c(...) { return 0; }
+extern "C" int stub_func_0x00a3796c(...)
+{
+  // COW string rep 释放: 引用计数归零后释放 rep 块 (与 0x01871148 同族).
+  va_list ap;
+  va_start(ap, 0);
+  uint32_t repBase = (uint32_t)va_arg(ap, int);
+  va_end(ap);
+  gnustl_abi::dispose_rep(repBase);
+  return 0;
+}
 extern "C" int stub_func_0x00a37978(...) { return 0; }
 extern "C" int stub_func_0x00a37984(...) { return 0; }
 extern "C" int stub_func_0x00a37990(...)
