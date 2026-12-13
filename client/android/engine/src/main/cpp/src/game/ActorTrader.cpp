@@ -571,7 +571,7 @@ void ActorTrader::onAttachUI() {
   uint uVar5;
   uint32_t *puVar6;
 
-  stub_ActorContainerMob_onAttachUI();
+  ActorContainerMob::onAttachUI();
   iVar2 = fld_0x2ec_i32();
   if ((((fld_0x2f0_i32() - iVar2 )>> 3)) * 0x11111111 != 0) {
     iVar4 = 0;

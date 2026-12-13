@@ -858,19 +858,16 @@ int AIFunctionMgr::TakeItem(uintptr_t p1, int n2, int n3, int n4, int n5, int n6
   FnPtr_t pcVar8;
   int *piVar9;
   int iVar10;
-  int in_stack_00000004;
-  int in_stack_00000008;
-  char in_stack_0000000c;
   int iStack_44;
 
   if ((((__b_p1 != 0) && (piVar9 = (int *)(uintptr_t)__fldd((uintptr_t)__b_p1, (0x24) * 4), piVar9 != (int *)(uintptr_t)0x0)) &&
-      (0 < in_stack_00000004)) && (0 < in_stack_00000008)) {
+      (0 < n5)) && (0 < n6)) {
     piVar1 = (decltype(piVar1))(uintptr_t)((int *)(uintptr_t)((ClientActor *)__b_p1)->getBags());
     piVar9 = (decltype(piVar9))(uintptr_t)((int *)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(*piVar9 + 0xa4)))(piVar9));
     piVar9 = (decltype(piVar9))(uintptr_t)((int *)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(*piVar9 + 0x14)))());
     if (((piVar9 != (int *)(uintptr_t)0x0) && (piVar1 != (int *)(uintptr_t)0x0)) &&
        (iVar2 = ((FnPtr_t)(*(void **)(uintptr_t)(*piVar9 + 0x28)))(), 0 < iVar2)) {
-      iStack_44 = in_stack_00000008;
+      iStack_44 = n6;
       iVar10 = 0;
       iVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar9 + 0x28)))(piVar9));
       if (0 < iVar2) {
@@ -878,9 +875,9 @@ int AIFunctionMgr::TakeItem(uintptr_t p1, int n2, int n3, int n4, int n5, int n6
           if (iStack_44 == 0) break;
           iVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar9 + 8)))(piVar9,iVar10 + iRam00a56950));
           if (((iVar2 != 0) && (iVar3 = stub_BackPackGrid_isEmpty(), iVar3 == 0)) &&
-             ((iVar3 = ((BackPackGrid*)(uintptr_t)(iVar2))->getItemID(), in_stack_00000004 == iVar3 ||
-              ((in_stack_0000000c != '\0' &&
-               (*(int *)(uintptr_t)(*(int *)(uintptr_t)(iVar2 + 0x24) + 0x150) == in_stack_00000004)))))) {
+             ((iVar3 = ((BackPackGrid*)(uintptr_t)(iVar2))->getItemID(), n5 == iVar3 ||
+              ((b7 != '\0' &&
+               (*(int *)(uintptr_t)(*(int *)(uintptr_t)(iVar2 + 0x24) + 0x150) == n5)))))) {
             iVar4 = ((BackPackGrid*)(uintptr_t)(iVar2))->getNum();
             iVar3 = iVar4;
             if (iStack_44 < iVar4) {
@@ -890,7 +887,7 @@ int AIFunctionMgr::TakeItem(uintptr_t p1, int n2, int n3, int n4, int n5, int n6
             uVar5 = ((BackPackGrid*)(uintptr_t)(iVar2))->getDuration();
             uVar6 = ((BackPackGrid*)(uintptr_t)(iVar2))->getNumEnchant();
             uVar7 = ((BackPackGrid*)(uintptr_t)(iVar2))->getEnchants();
-            iVar3 = (*pcVar8)(piVar1,in_stack_00000004,iVar3,uVar5,uVar6,uVar7,
+            iVar3 = (*pcVar8)(piVar1,n5,iVar3,uVar5,uVar6,uVar7,
                               *(uint32_t *)(uintptr_t)(iVar2 + 0x28),*(uint32_t *)(uintptr_t)(iVar2 + 0x34));
             if (iVar3 == 0) break;
             if (iVar3 < iVar4) {
@@ -905,7 +902,7 @@ int AIFunctionMgr::TakeItem(uintptr_t p1, int n2, int n3, int n4, int n5, int n6
           iVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar9 + 0x28)))(piVar9));
         } while (iVar10 < iVar2);
       }
-      return in_stack_00000008 - iStack_44;
+      return n6 - iStack_44;
     }
   }
   return 0;

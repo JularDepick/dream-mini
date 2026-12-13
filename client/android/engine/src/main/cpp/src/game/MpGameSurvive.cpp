@@ -3762,7 +3762,8 @@ int iVar1;
   ;
   iVar1 = **(int **)(iRam00aa46e0 + 0xaa46a4);
   if (iVar1 != 0) {
-    stub_PB_HomelandRanchInfoHC_PB_HomelandRanchInfoHC_2(auStack_34, auStack_58);
+    reinterpret_cast<game::hc::PB_HomelandRanchInfoHC*>(reinterpret_cast<void*>(auStack_34))->~PB_HomelandRanchInfoHC();
+  reinterpret_cast<game::hc::PB_HomelandRanchInfoHC*>(reinterpret_cast<void*>(auStack_58))->~PB_HomelandRanchInfoHC();
     stub_HomeLandMgr_UpdateHomeLandRanchInfosFromHost(iVar1, auStack_34);
     reinterpret_cast<game::hc::PB_HomelandRanchInfoHC*>(reinterpret_cast<void*>(auStack_34))->~PB_HomelandRanchInfoHC();
   }
@@ -6251,7 +6252,8 @@ int iVar1;
     reinterpret_cast<game::ch::PB_HomeLandRanchUpdateAnimalStateCH*>(reinterpret_cast<void*>(auStack_50))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     iVar1 = **(int **)(iRam00aae030 + 0xaadfe8);
     if (iVar1 != 0) {
-      stub_PB_HomeLandRanchUpdateAnimalStateCH_PB_HomeLandRanchUpdateAnimalStateCH_2(auStack_30, auStack_50);
+      reinterpret_cast<game::ch::PB_HomeLandRanchUpdateAnimalStateCH*>(reinterpret_cast<void*>(auStack_30))->~PB_HomeLandRanchUpdateAnimalStateCH();
+  reinterpret_cast<game::ch::PB_HomeLandRanchUpdateAnimalStateCH*>(reinterpret_cast<void*>(auStack_50))->~PB_HomeLandRanchUpdateAnimalStateCH();
       stub_HomeLandMgr_UpdateHomeLandRanchOneAnimalFromClient(iVar1, auStack_30);
       reinterpret_cast<game::ch::PB_HomeLandRanchUpdateAnimalStateCH*>(reinterpret_cast<void*>(auStack_30))->~PB_HomeLandRanchUpdateAnimalStateCH();
     }
