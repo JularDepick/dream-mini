@@ -181,10 +181,12 @@ void CTriggerObjLibManager::UnlockAreaUUIDs()
 
 void CTriggerObjLibManager::UpdateAreaRect(World*, unsigned int)
 {
+  *(uint32_t *)((char *)this + 0x20) = *(uint32_t *)((char *)this + 0x1c);
 }
 
 void CTriggerObjLibManager::UpdatePreviewEffect(WCoord&, int)
 {
+  *(uint32_t *)((char *)this + 0x20) = *(uint32_t *)((char *)this + 0x1c);
 }
 
 // ---- getActorByIndex @ 00b17864

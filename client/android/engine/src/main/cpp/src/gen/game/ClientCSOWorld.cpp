@@ -179,10 +179,12 @@ undefined4 ClientCSOWorld::isQQMap(long long)
 
 undefined4 ClientCSOWorld::loadWorldBackupInfos(long long)
 {
+  return (undefined4)0;
 }
 
 undefined4 ClientCSOWorld::notifyServerDownloadFinish(long long)
 {
+  return (undefined4)0;
 }
 
 undefined4 ClientCSOWorld::onGameEvent(GameEvent*)

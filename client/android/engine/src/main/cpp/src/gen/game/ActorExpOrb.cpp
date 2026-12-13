@@ -127,10 +127,12 @@ int ActorExpOrb::getObjType()
 
 undefined4 ActorExpOrb::SpawnExpOrb(World*, int, WCoord const&, WCoord const&)
 {
+  return (undefined4)8;
 }
 
 undefined4 ActorExpOrb::init(int)
 {
+  return (undefined4)8;
 }
 
 static_assert(sizeof(ActorExpOrb_layout32) == 452, "sizeof mismatch for ActorExpOrb");

@@ -63,10 +63,12 @@ undefined4 AIPetFollowOwner::getMotionType()
 
 undefined4 AIPetFollowOwner::isInHomeLand(WCoord const&)
 {
+  return (undefined4)5;
 }
 
 undefined4 AIPetFollowOwner::tryGotoPos(WCoord const&)
 {
+  return (undefined4)5;
 }
 
 static_assert(sizeof(AIPetFollowOwner_layout32) == 32, "sizeof mismatch for AIPetFollowOwner");

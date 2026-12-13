@@ -100,10 +100,12 @@ undefined4 ClientActorAttract::passActor()
 
 undefined4 ClientActorAttract::broadAttribChanges()
 {
+  return (undefined4)1;
 }
 
 undefined4 ClientActorAttract::callBack()
 {
+  return (undefined4)1;
 }
 
 undefined4 ClientActorAttract::getShootingPlayer()

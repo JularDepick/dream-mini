@@ -100,10 +100,12 @@ void ClientActorThrowable::init(int)
 
 undefined4 ClientActorThrowable::onImpact(ClientActor*, WCoord const*)
 {
+  return (undefined4)0x10;
 }
 
 undefined4 ClientActorThrowable::setShootingActor(ClientActor*)
 {
+  return (undefined4)0x10;
 }
 
 int ClientActorThrowable::throwItem(World*, ClientActor*, int)

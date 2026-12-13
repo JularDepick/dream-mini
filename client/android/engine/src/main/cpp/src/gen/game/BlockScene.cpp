@@ -118,6 +118,10 @@ void BlockScene::beginOneFrame()
 
 undefined4 BlockScene::onCullForMinimap(Ogre::Camera*, WCoord const&, int)
 {
+  *(uint32_t *)((char *)this + 0x3c) = 0;
+  *(uint32_t *)((char *)this + 0x40) = 0;
+  *(uint32_t *)((char *)this + 0x44) = 0;
+  *(uint32_t *)((char *)this + 0x48) = 0;
 }
 
 // ---- setAmbientColor @ 00de5794

@@ -165,6 +165,13 @@ void GameCamera::resetZoom()
 
 void GameCamera::rotate(float, float)
 {
+  *(uint8_t *)((char *)this + 0x61) = 0;
+  *(uint32_t *)((char *)this + 0x94) = *(uint32_t *)((char *)this + 0x50);
+  *(uint32_t *)((char *)this + 0x54) = *(uint32_t *)((char *)this + 0x50);
+  *(uint32_t *)((char *)this + 0x90) = 0;
+  *(uint8_t *)((char *)this + 0x85) = 0;
+  *(uint32_t *)((char *)this + 0x64) = 0;
+  *(uint32_t *)((char *)this + 0x8c) = 0;
 }
 
 void GameCamera::rotateOnScreen(int arg1, int arg2)
