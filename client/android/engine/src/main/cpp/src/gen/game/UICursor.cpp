@@ -122,7 +122,6 @@ static int32_t iRam00f7cb18 = 0;
 static uint32_t uRam00f7c77c = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_stub_LayoutFrame_SetPoint_2(...) { return 0; }
-static inline intptr_t stub_stub_UIObject_GetName(...) { return 0; }
 static inline intptr_t memcpy(...) { return 0; }
 static inline intptr_t strncpy(...) { return 0; }
 static inline intptr_t strcmp(...) { return 0; }

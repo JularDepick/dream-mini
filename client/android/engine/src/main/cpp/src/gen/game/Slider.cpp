@@ -223,10 +223,7 @@ static uint32_t uRam00f3a10c = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_FloatToIntEx(...) { return 0; }
 static inline intptr_t stub___dynamic_cast(...) { return 0; }
-static inline intptr_t stub_stub_Frame_CopyMembers(...) { return 0; }
 static inline intptr_t stub_stub_Frame_Frame_2(...) { return 0; }
-static inline intptr_t stub_stub_Frame_ReplaceSpecialName(...) { return 0; }
-static inline intptr_t stub_stub_Frame_Save(...) { return 0; }
 static inline intptr_t stub_stub_Texture_Texture_2(...) { return 0; }
 static inline intptr_t stub_stub_XMLAttribute_SetAttribute_5(...) { return 0; }
 static inline intptr_t strcmp(...) { return 0; }

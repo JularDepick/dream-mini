@@ -210,12 +210,8 @@ static inline intptr_t stub___dynamic_cast(...) { return 0; }
 static inline intptr_t stub_stub_FixedString_insert(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)Ogre::FixedString::insert((char const*)(uintptr_t)p0,(int32_t)p1); }
 static inline intptr_t stub_stub_FixedString_release(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); Ogre::FixedString::release((void*)(uintptr_t)p0); return 0; }
 static inline intptr_t stub_stub_FrameManager_FindLayoutFrame_2(...) { return 0; }
-static inline intptr_t stub_stub_Frame_CopyMembers(...) { return 0; }
-static inline intptr_t stub_stub_Frame_Save(...) { return 0; }
-static inline intptr_t stub_stub_Frame_onGainFocus(...) { return 0; }
 static inline intptr_t stub_stub_InputManager_enableIME(...) { return 0; }
 static inline intptr_t stub_stub_InputManager_setInitialInput(...) { return 0; }
-static inline intptr_t stub_stub_LayoutFrame_onAnchorChanged(...) { return 0; }
 static inline intptr_t stub_stub_XMLAttribute_SetAttribute(...) { return 0; }
 static inline intptr_t stub_stub_XMLAttribute_SetAttribute_2(...) { return 0; }
 static inline intptr_t stub_stub_XMLDocument_NewElement(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)((tinyxml2::XMLDocument*)(uintptr_t)p0)->NewElement((char const*)(uintptr_t)p1); }
@@ -232,7 +228,6 @@ static inline intptr_t stub_stub_func_0x00f30d58(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f30da0(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f30f84(...) { return 0; }
 
-static inline intptr_t stub_stub_Frame_OnInputMessage(...) { return 0; }
 static inline int32_t ui01_aeabi_f2iz(uint32_t fb) {
   float f = ui01_asf(fb);
   if (f != f) return 0;

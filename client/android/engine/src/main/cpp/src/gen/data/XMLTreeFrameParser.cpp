@@ -51,7 +51,6 @@ static inline uint64_t ui01_llsl(uint64_t a, uint32_t b) { return a << (b & 63);
 static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (a > b ? 1 : 0); }
 
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub_stub_XMLFrameParser_LoadUIObjectParam(...) { return 0; }
 
 // ---- XMLTreeFrameParser @ 00f825d0
 XMLTreeFrameParser::XMLTreeFrameParser()

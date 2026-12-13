@@ -209,9 +209,7 @@ static uint32_t uRam00f3ae9c = 0;
 static uint32_t uRam00f3b3d0 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub___builtin_trap(...) { return 0; }
-static inline intptr_t stub_stub_Frame_CopyMembers(...) { return 0; }
 static inline intptr_t stub_stub_Frame_Frame_2(...) { return 0; }
-static inline intptr_t stub_stub_Frame_Save(...) { return 0; }
 static inline intptr_t stub_stub_LayoutFrame_LayoutFrame_2(...) { return 0; }
 static inline intptr_t stub_stub___gnu_thumb1_case_shi(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f08558(...) { return 0; }

@@ -218,8 +218,6 @@ static inline intptr_t stub_stub_FrameManager_FindLayoutFrame_3(...) { return 0;
 static inline intptr_t stub_stub_LayoutDim_LayoutDim_2(...) { return 0; }
 static inline intptr_t stub_stub_LayoutDim_LayoutDim_3(...) { return 0; }
 static inline intptr_t stub_stub_SkinTextColorLoader_processFontString(...) { return 0; }
-static inline intptr_t stub_stub_UIObject_CopyMembers(...) { return 0; }
-static inline intptr_t stub_stub_UIObject_GetName(...) { return 0; }
 static inline intptr_t stub_stub_XMLAttribute_SetAttribute(...) { return 0; }
 static inline intptr_t stub_stub_XMLAttribute_SetAttribute_2(...) { return 0; }
 static inline intptr_t stub_stub_XMLDocument_NewElement(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)((tinyxml2::XMLDocument*)(uintptr_t)p0)->NewElement((char const*)(uintptr_t)p1); }
@@ -1210,7 +1208,7 @@ void LayoutFrame::CopyMembers(LayoutFrame* p1)
   int iVar5;
 
   if (__b_p1 != 0) {
-    stub_stub_UIObject_CopyMembers();
+    UIObject::CopyMembers(reinterpret_cast<UIObject *>(p1));
     *(uint32_t *)(__b_p1 + 0x1c) = (*(uint32_t *)((char *)thAt<0x1c>(this)));
     uVar2 = (*(uint32_t *)((char *)thAt<0x24>(this)));
     *(uint32_t *)(__b_p1 + 0x20) = (*(uint32_t *)((char *)thAt<0x20>(this)));

@@ -54,7 +54,6 @@ static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 static int32_t iRam00f80a94 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub_stub_XMLFrameParser_LoadUIObjectParam(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_attribToInt(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(Ogre::XMLNode*)(uintptr_t)p0; return (intptr_t)o->attribToInt((char const*)(uintptr_t)p1); }
 static inline intptr_t stub_stub_XMLNode_hasAttrib(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(Ogre::XMLNode*)(uintptr_t)p0; return (intptr_t)o->hasAttrib((char const*)(uintptr_t)p1); }
 
@@ -84,7 +83,7 @@ undefined4 XMLLineFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2,
 
   iVar3 = iRam00f80a94 + 0xf80a6c;
   uStack_14 = __b_v2;
-  stub_stub_XMLFrameParser_LoadUIObjectParam();
+  XMLFrameParser::LoadUIObjectParam(p1, v2, b3);
   iVar1 = stub_stub_XMLNode_hasAttrib(&uStack_14, iVar3);
   if (iVar1 != 0) {
     uVar2 = stub_stub_XMLNode_attribToInt(&uStack_14, iVar3);

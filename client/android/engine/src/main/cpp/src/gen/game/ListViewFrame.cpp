@@ -127,9 +127,7 @@ static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_GetCursorPosY(...) { return 0; }
 static inline intptr_t stub_stub_FrameManager_FindUIObjectOnPoint_2(...) { return 0; }
-static inline intptr_t stub_stub_Frame_PostInit(...) { return 0; }
 static inline intptr_t stub_stub_LayoutDim_LayoutDim_3(...) { return 0; }
-static inline intptr_t stub_stub_LayoutFrame_GetHeight(...) { return 0; }
 static inline intptr_t stub_stub_ScriptVM_callFunction(...) { return 0; }
 static inline intptr_t stub_stub_SlidingFrame_CopyMembers(...) { return 0; }
 static inline intptr_t stub_stub_SlidingFrame_SlidingFrame_2(...) { return 0; }

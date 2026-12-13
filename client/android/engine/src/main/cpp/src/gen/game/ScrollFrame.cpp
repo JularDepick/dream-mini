@@ -84,11 +84,7 @@ static int32_t iRam00f38994 = 0;
 static int32_t iRam00f38b94 = 0;
 static int32_t iRam00f38c34 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub_stub_Frame_CalAbsRectSelf(...) { return 0; }
-static inline intptr_t stub_stub_Frame_CopyMembers(...) { return 0; }
 static inline intptr_t stub_stub_Frame_Frame_2(...) { return 0; }
-static inline intptr_t stub_stub_Frame_OnInputMessage(...) { return 0; }
-static inline intptr_t stub_stub_Frame_Save(...) { return 0; }
 // ---- ceilf: 实参与返回值都按 32 位浮点位型传递 ----
 static inline uint32_t r53_ceilf(uint32_t fb = 0) { return ui01_fb(::ceilf(ui01_asf(fb))); }
 static inline intptr_t stub_stub_func_0x00f38720(...) { return 0; }

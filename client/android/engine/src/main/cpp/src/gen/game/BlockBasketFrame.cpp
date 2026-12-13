@@ -77,7 +77,6 @@ static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (
 static inline intptr_t stub___dynamic_cast(...) { return 0; }
 static inline intptr_t stub_stub_BlockMaterial_onBlockAdded(...) { return 0; }
 static inline intptr_t stub_stub_EffectManager_playSound_2(...) { return 0; }
-static inline intptr_t stub_stub_ModelBlockMaterial_init(...) { return 0; }
 
 // ---- BlockBasketFrame @ -
 BlockBasketFrame::BlockBasketFrame()
@@ -94,7 +93,7 @@ BlockBasketFrame::~BlockBasketFrame()
 // ---- init @ 00d95250
 void BlockBasketFrame::init(int n1)
 {
-  stub_stub_ModelBlockMaterial_init();
+  ModelBlockMaterial::init(n1);
   (*(uint32_t *)((char *)thAt<0xa8>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0xa9>(this))) = 0;
   return;

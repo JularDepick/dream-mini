@@ -81,8 +81,6 @@ static int32_t iRam00f4a884 = 0;
 static int32_t iRam00f4a888 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_coprocessor_loadlong(...) { return 0; }
-static inline intptr_t stub_stub_Frame_CopyMembers(...) { return 0; }
-static inline intptr_t stub_stub_Frame_Draw(...) { return 0; }
 static inline intptr_t stub_stub___gnu_thumb1_case_sqi(...) { return 0; }
 static inline intptr_t stub_stub_cxa(...) { return 0; }
 static inline intptr_t atoi(...) { return 0; }

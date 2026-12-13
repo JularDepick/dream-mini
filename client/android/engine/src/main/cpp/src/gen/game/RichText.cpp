@@ -307,10 +307,6 @@ static inline intptr_t stub_GetNodePointerByName(...) { return 0; }
 static inline intptr_t stub_GetTextLangScale(...) { return 0; }
 static inline intptr_t stub___builtin_trap(...) { return 0; }
 static inline intptr_t stub_isPointInFrame_2(...) { return 0; }
-static inline intptr_t stub_stub_Frame_CopyMembers(...) { return 0; }
-static inline intptr_t stub_stub_Frame_Save(...) { return 0; }
-static inline intptr_t stub_stub_LayoutFrame_CalAbsRectSelf(...) { return 0; }
-static inline intptr_t stub_stub_LayoutFrame_GetParent(...) { return 0; }
 static inline intptr_t stub_stub_XMLAttribute_SetAttribute_4(...) { return 0; }
 static inline intptr_t stub_stub___gnu_thumb1_case_shi(...) { return 0; }
 static inline intptr_t memcmp(...) { return 0; }

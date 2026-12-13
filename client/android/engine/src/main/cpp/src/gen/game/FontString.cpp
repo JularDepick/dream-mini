@@ -193,10 +193,7 @@ static inline intptr_t stub_GetTextLangScale(...) { return 0; }
 static inline intptr_t stub_stub_FixedString_insert(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)Ogre::FixedString::insert((char const*)(uintptr_t)p0,(int32_t)p1); }
 static inline intptr_t stub_stub_FixedString_release(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); Ogre::FixedString::release((void*)(uintptr_t)p0); return 0; }
 static inline intptr_t stub_stub_FontInstance_FontInstance_2(...) { return 0; }
-static inline intptr_t stub_stub_LayoutFrame_CopyMembers(...) { return 0; }
 static inline intptr_t stub_stub_LayoutFrame_LayoutFrame_2(...) { return 0; }
-static inline intptr_t stub_stub_LayoutFrame_Save(...) { return 0; }
-static inline intptr_t stub_stub_LayoutFrame_getRootFrame(...) { return 0; }
 static inline intptr_t stub_stub_SkinTextColorLoader_processFontString(...) { return 0; }
 static inline intptr_t stub_stub_XMLAttribute_SetAttribute(...) { return 0; }
 static inline intptr_t stub_stub_XMLAttribute_SetAttribute_2(...) { return 0; }

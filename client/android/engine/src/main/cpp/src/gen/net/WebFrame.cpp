@@ -77,8 +77,6 @@ static int32_t iRam00f4a894 = 0;
 static int32_t iRam00f4a8e4 = 0;
 static int32_t iRam00f4a924 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub_stub_Frame_CopyMembers(...) { return 0; }
-static inline intptr_t stub_stub_Frame_Hide(...) { return 0; }
 static inline intptr_t stub_stub_Ogre_CloseMobileWebView(...) { return 0; }
 
 // ---- WebFrame @ 00f4a8fc

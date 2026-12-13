@@ -256,8 +256,6 @@ static inline intptr_t stub_stub_Frame_CallScript_2(...) { return 0; }
 static inline intptr_t stub_stub_HollowShade_HollowShade_2(...) { return 0; }
 static inline intptr_t stub_stub_IconBar_IconBar_2(...) { return 0; }
 static inline intptr_t stub_stub_InputManager_findTouchObjById(...) { return 0; }
-static inline intptr_t stub_stub_LayoutFrame_GetParentFrame(...) { return 0; }
-static inline intptr_t stub_stub_LayoutFrame_IsShown(...) { return 0; }
 static inline intptr_t stub_stub_LineFrame_LineFrame_2(...) { return 0; }
 static inline intptr_t stub_stub_LineShape_LineShape_2(...) { return 0; }
 static inline intptr_t stub_stub_ListBox_ListBox_2(...) { return 0; }

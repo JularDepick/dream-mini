@@ -305,16 +305,7 @@ static inline intptr_t stub_stub_EditBox_EditBox_2(...) { return 0; }
 static inline intptr_t stub_stub_FixedString_insert(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)Ogre::FixedString::insert((char const*)(uintptr_t)p0,(int32_t)p1); }
 static inline intptr_t stub_stub_FixedString_operator_assign(...) { return 0; }
 static inline intptr_t stub_stub_FixedString_release(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); Ogre::FixedString::release((void*)(uintptr_t)p0); return 0; }
-static inline intptr_t stub_stub_LayoutFrame_CalAbsRectSelf(...) { return 0; }
-static inline intptr_t stub_stub_LayoutFrame_CopyMembers(...) { return 0; }
 static inline intptr_t stub_stub_LayoutFrame_LayoutFrame_2(...) { return 0; }
-static inline intptr_t stub_stub_LayoutFrame_MoveFrameAbsrect(...) { return 0; }
-static inline intptr_t stub_stub_LayoutFrame_PointInLayoutFrame(...) { return 0; }
-static inline intptr_t stub_stub_LayoutFrame_PostInit(...) { return 0; }
-static inline intptr_t stub_stub_LayoutFrame_ReplaceSpecialName(...) { return 0; }
-static inline intptr_t stub_stub_LayoutFrame_Save(...) { return 0; }
-static inline intptr_t stub_stub_LayoutFrame_SetFrameStrata(...) { return 0; }
-static inline intptr_t stub_stub_LayoutFrame_onShowOrHide(...) { return 0; }
 static inline intptr_t stub_stub_MultiEditBox_MultiEditBox_2(...) { return 0; }
 static inline intptr_t stub_stub_ScriptVM_callStringNoBack(...) { return 0; }
 static inline intptr_t stub_stub_ScriptVM_callStringWithLuaThreadPool(...) { return 0; }
@@ -951,7 +942,7 @@ void Frame::PostInit()
   int iVar2;
   uint uVar3;
 
-  stub_stub_LayoutFrame_PostInit();
+  LayoutFrame::PostInit();
   iVar2 = (*(int32_t *)((char *)thAt<0xa0>(this)));
   uVar3 = 0;
   if ((*(int32_t *)((char *)thAt<0xa4>(this))) - iVar2 >> 3 != 0) {
@@ -986,7 +977,7 @@ void Frame::ReplaceSpecialName()
   int iVar2;
   uint uVar3;
 
-  stub_stub_LayoutFrame_ReplaceSpecialName();
+  LayoutFrame::ReplaceSpecialName();
   iVar2 = (*(int32_t *)((char *)thAt<0xa0>(this)));
   uVar3 = 0;
   if ((*(int32_t *)((char *)thAt<0xa4>(this))) - iVar2 >> 3 != 0) {
@@ -1015,14 +1006,14 @@ void Frame::ReplaceSpecialName()
 }
 
 // ---- CalAbsRectSelf @ 00f0f420
-void Frame::CalAbsRectSelf(unsigned int)
+void Frame::CalAbsRectSelf(unsigned int p1)
 {
   uint32_t v1 = 0;
   int *piVar1;
   int iVar2;
   uint uVar3;
 
-  stub_stub_LayoutFrame_CalAbsRectSelf();
+  LayoutFrame::CalAbsRectSelf(p1);
   if ((*(int32_t *)((char *)thAt<0xdc>(this))) << 0x1c < 0) {
     (*(uint32_t *)((char *)thAt<0x3c>(this))) = (*(uint32_t *)((char *)thAt<0x2c>(this)));
     (*(uint32_t *)((char *)thAt<0x40>(this))) = (*(uint32_t *)((char *)thAt<0x30>(this)));
@@ -1309,7 +1300,7 @@ int Frame::Save(tinyxml2::XMLElement* p1, bool b2)
   uint32_t uStack_30;
   int aiStack_2c [2];
 
-  iVar1 = stub_stub_LayoutFrame_Save();
+  iVar1 = LayoutFrame::Save(p1, b2);
   iVar10 = iRam00f12b7c + 0xf12896;
   iVar2 = iVar1;
   if (iVar1 == 0) {
@@ -2773,7 +2764,7 @@ void Frame::CopyMembers(Frame* p1)
   if (__b_p1 == 0) {
     return;
   }
-  stub_stub_LayoutFrame_CopyMembers();
+  LayoutFrame::CopyMembers(reinterpret_cast<LayoutFrame *>(p1));
   iVar1 = (*(int32_t *)((char *)thAt<0xa0>(this)));
   iVar12 = (*(int32_t *)((char *)thAt<0xa4>(this))) - iVar1;
   iVar8 = *(int *)(__b_p1 + 0xa0);

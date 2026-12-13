@@ -214,10 +214,7 @@ static inline intptr_t stub_VectorAdd(...) { return 0; }
 static inline intptr_t stub___builtin_trap(...) { return 0; }
 static inline intptr_t stub_stub_FixedString_insert(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)Ogre::FixedString::insert((char const*)(uintptr_t)p0,(int32_t)p1); }
 static inline intptr_t stub_stub_FixedString_release(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); Ogre::FixedString::release((void*)(uintptr_t)p0); return 0; }
-static inline intptr_t stub_stub_Frame_CopyMembers(...) { return 0; }
 static inline intptr_t stub_stub_Frame_Frame_2(...) { return 0; }
-static inline intptr_t stub_stub_Frame_Save(...) { return 0; }
-static inline intptr_t stub_stub_Frame_onGainFocus(...) { return 0; }
 static inline intptr_t stub_stub_InputManager_enableIME(...) { return 0; }
 static inline intptr_t stub_stub_InputManager_setInitialInput(...) { return 0; }
 static inline intptr_t stub_stub_XMLAttribute_SetAttribute(...) { return 0; }

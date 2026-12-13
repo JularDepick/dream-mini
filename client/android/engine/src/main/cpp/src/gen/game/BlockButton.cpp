@@ -103,7 +103,6 @@ static inline intptr_t stub_stub_ActorVehicleAssemble_convertWcoord_2(...) { ret
 static inline intptr_t stub_stub_BlockGeomTemplate_getFaceVerts_2(...) { return 0; }
 static inline intptr_t stub_stub_ClientPlayer_getCurToolID(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)((ClientPlayer*)(uintptr_t)p0)->getCurToolID(); }
 static inline intptr_t stub_stub_EffectManager_playSound_2(...) { return 0; }
-static inline intptr_t stub_stub_ModelBlockMaterial_init(...) { return 0; }
 
 // ---- BlockButton @ 00d99168
 BlockButton::BlockButton()
