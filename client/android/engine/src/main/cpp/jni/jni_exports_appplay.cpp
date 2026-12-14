@@ -78,10 +78,14 @@ JNIEXPORT void JNICALL Java_org_appplay_lib_AppPlayNatives_NativeInit(
         jclass activityClass = env->FindClass("org/appplay/lib/AppPlayBaseActivity");
         bool matched = false;
         if (activityClass != nullptr) {
-            jmethodID staticField = env->GetStaticMethodID(
+            /* sTheActivity 是静态字段(public static AppPlayBaseActivity), 不是方法;
+               取方法会抛 NoSuchMethodError 并留下挂起异常, 导致后续 JNI 调用中止. */
+            jfieldID staticField = env->GetStaticFieldID(
                 activityClass, "sTheActivity", "Lorg/appplay/lib/AppPlayBaseActivity;");
-            if (staticField != nullptr) {
-                jobject activity = env->CallStaticObjectMethod(activityClass, staticField);
+            if (staticField == nullptr) {
+                env->ExceptionClear();
+            } else {
+                jobject activity = env->GetStaticObjectField(activityClass, staticField);
                 if (activity != nullptr) {
                     jclass activityCls = env->GetObjectClass(activity);
                     if (activityCls != nullptr) {
