@@ -6,6 +6,8 @@
 #include "platform/Advertisement.h"
 #include "platform/PlatformSdkManager.h"
 #include "gen/render/Ogre_Timer.h"
+#include "gen/render/Ogre_NormalSceneRenderer.h"
+#include <new>
 #include "gen/render/Ogre_ScriptVM.h"
 #include "gen/gnustl_abi.h"
 #include <cstdarg>
@@ -253,7 +255,18 @@ extern "C" int stub_ModelView_getScene(...) { return 0; }
 extern "C" int stub_ModelView_setRootNode(...) { return 0; }
 extern "C" int stub_MpGameSurvive_MpGameSurvive(...) { return 0; }
 extern "C" int stub_NewModFileManager_NewModFileManager(...) { return 0; }
-extern "C" int stub_NormalSceneRenderer_NormalSceneRenderer(...) { return 0; }
+extern "C" int stub_NormalSceneRenderer_NormalSceneRenderer(...)
+{
+  // 场景渲染器构造: 入参是 operator new 出来的对象首址, 就地构造.
+  va_list ap;
+  va_start(ap, 0);
+  uint32_t self = (uint32_t)va_arg(ap, int);
+  va_end(ap);
+  if (self != 0) {
+    new ((void *)(uintptr_t)self) Ogre::NormalSceneRenderer();
+  }
+  return 0;
+}
 extern "C" int stub_NoticeManager_getInstance(...) { return 0; }
 extern "C" int stub_NoticeManager_setInterval(...) { return 0; }
 extern "C" int stub_NoticeManager_setShowCount(...) { return 0; }
