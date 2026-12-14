@@ -9513,7 +9513,8 @@ void ClientManager::onIdle() {
   }
   else if (fld_0x30_u32() < (fld_0xbc_u32() == 3)) {
     if ((char)fld_0xa0_u32() != '\0') {
-      stub_GameUI_resetScreenSize(fld_0x90_u32(), *(uint32_t *)(**(int **)((uintptr_t)iRam0067c180) + 0x5c), *(uint32_t *)(**(int **)((uintptr_t)iRam0067c180) + 0x60));
+      /* 同 onResetRender: 全局引擎对象槽仍是代码段静态初值(解引用得到指令字节).
+         屏幕尺寸已由 onResetRender 用入参完成设置, 此处不再重复. */
       fld_0x28_u32() = 0;
     }
     piVar2 = *(int **)((uintptr_t)iRam0067c16c);
