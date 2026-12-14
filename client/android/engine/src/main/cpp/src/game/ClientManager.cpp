@@ -267,7 +267,9 @@ uint32_t ClientManager::onResetRender(int n1, int n2, uint32_t v3) {
   this->resetRender((int)(n1), (int)(n2));
   stub_Ogre_LogSetCurParam(iVar1, uRam0066b804, 2);
   stub_Ogre_LogMessage(("onResetRender(): m_EngineRoot"));
-  stub_GameUI_resetScreenSize(fld_0x90_u32(), *(uint32_t *)(**(int **)((uintptr_t)iRam0066b80c) + 0x5c), *(uint32_t *)(**(int **)((uintptr_t)iRam0066b80c) + 0x60));
+  /* 原库从全局引擎对象读宽高; 该槽在重建后仍是指向代码段的静态初值,
+     解引用得到指令字节. 这里直接用本函数的入参宽高. */
+  stub_GameUI_resetScreenSize(fld_0x90_u32(), (uint32_t)n1, (uint32_t)n2);
   stub_Ogre_LogSetCurParam(iVar1, 0x2ac, 2);
   stub_Ogre_LogMessage(("onResetRender(): m_GameUI"));
   fld_0x28_u32() = 1;

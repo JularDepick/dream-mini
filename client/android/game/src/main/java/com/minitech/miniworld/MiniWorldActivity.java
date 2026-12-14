@@ -22,6 +22,7 @@ public class MiniWorldActivity extends AppPlayBaseActivity {
     private static boolean sHasInvokedOnActivityResult4x = false;
     private static boolean sHasSplashed4x = false;
     private static int timeInterval = 240000;
+    private static boolean sPendingShowGLView = false;
     private Handler handler = new Handler();
     private Runnable runnable = new Runnable() { // from class: com.minitech.miniworld.MiniWorldActivity.1
         @Override // java.lang.Runnable
@@ -63,7 +64,9 @@ public class MiniWorldActivity extends AppPlayBaseActivity {
             }
             AppPlayNatives.sHasLoadedSoFiles = true;
             CommonNatives.sHasLoadedSoFiles = true;
-            Show_GLView();
+            /* 此回调早于 onStart/onResume, 此时宿主窗口尚未恢复到前台, GLSurfaceView
+               拿到的 surface 会立刻销毁. 记录的意图延后到 onResume 之后执行. */
+            sPendingShowGLView = true;
             onNewIntent(getIntent());
             return;
         }
@@ -73,6 +76,11 @@ public class MiniWorldActivity extends AppPlayBaseActivity {
     @Override // org.appplay.lib.AppPlayBaseActivity, org.appplay.lib.GameBaseActivity, android.app.Activity
     protected void onResume() {
         super.onResume();
+        if (sPendingShowGLView) {
+            sPendingShowGLView = false;
+            Log.d("MiniWorldActivity", "onResume(): deferred Show_GLView");
+            Show_GLView();
+        }
         if (sHasSplashed4x && sHasFinishedSplashing4x && sHasInvokedOnActivityResult4x) {
             Log.d("MiniWorldActivity", "onResume(): sHasSplashed4x = " + sHasSplashed4x);
             Log.d("MiniWorldActivity", "onResume(): sHasFinishedSplashing4x = " + sHasFinishedSplashing4x);
