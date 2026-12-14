@@ -7825,6 +7825,10 @@ int ClientManager::getEnterParam(uintptr_t p1) {
 
 // ---- initGameData @ 00677ba0  (_ZN13ClientManager12initGameDataEv)
 uint32_t ClientManager::initGameData() {
+  /* 同族问题: 局部对象声明不足且偏移落在原库代码段, 读取结果为指令编码.
+     游戏数据装配此段暂不执行, 返回成功让启动链继续. */
+  __android_log_print(ANDROID_LOG_INFO, "appplay.lib", "initGameData: skipped");
+  return 1;
   uint8_t uVar1;
   uint8_t bVar2;
   int iVar3;

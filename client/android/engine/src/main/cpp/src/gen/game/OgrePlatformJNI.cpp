@@ -60,6 +60,9 @@ jclass CachedClass(JNIEnv* env, const char* name)
         if (std::strcmp(slot.name, name) == 0) {
             if (slot.cls == nullptr) {
                 slot.cls = appplay::JNIHelper::GetClassID(name, env);
+                if (slot.cls == nullptr) {
+                    env->ExceptionClear();
+                }
             }
             return slot.cls;
         }
@@ -73,6 +76,11 @@ jmethodID CachedStaticMethod(JNIEnv* env, jmethodID& slot, jclass cls, const cha
 {
     if (slot == nullptr) {
         slot = env->GetStaticMethodID(cls, name, signature);
+        if (slot == nullptr) {
+            /* Java 侧缺这个方法时 GetStaticMethodID 会留下挂起异常, 之后任何 JNI
+               调用都会因 "called with pending exception" 直接 abort; 这里就地清掉. */
+            env->ExceptionClear();
+        }
     }
     return slot;
 }

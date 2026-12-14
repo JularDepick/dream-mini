@@ -164861,6 +164861,25 @@ const RamVar kRamVars[] = {
     {(int32_t *)&iRam0067c98c, 0x013270f0u},
 };
 
+/* 依据字节分布粗判一段镜像是否为 ARM 指令(零字节少、可打印字符少). */
+bool looksLikeCode(const unsigned char *img, unsigned long addr)
+{
+    if (addr + 64 > kImageSize) {
+        return false;
+    }
+    int zeros = 0;
+    int printable = 0;
+    for (int i = 0; i < 64; ++i) {
+        const unsigned char c = img[addr + i];
+        if (c == 0) {
+            ++zeros;
+        } else if (c >= 32 && c < 127) {
+            ++printable;
+        }
+    }
+    return zeros < 10 && printable < 22;
+}
+
 void *g_imageBase = nullptr;
 
 int RemapAndFill()
@@ -164910,9 +164929,12 @@ int RemapAndFill()
     __android_log_print(ANDROID_LOG_INFO, "appplay.lib", "imgsnap: relocated=%lu", relocated);
     int fixed = 0;
     for (unsigned long i = 0; i < sizeof(kRamVars) / sizeof(kRamVars[0]); ++i) {
+        /* 统一改写为 base+原值: 这些值都落在镜像长度内, 指向 .text 的项同样落在
+           已映射区间, 访问安全; 是否被当作函数指针由调用点自行判断. */
         *kRamVars[i].slot = (int32_t)(uintptr_t)(b + kRamVars[i].orig);
         ++fixed;
     }
+    __android_log_print(ANDROID_LOG_INFO, "appplay.lib", "imgsnap: vars=%d", fixed);
     __android_log_print(ANDROID_LOG_INFO, "appplay.lib", "imgsnap: base=%p vars=%d", base, fixed);
     g_imageBase = base;
     return fixed;
