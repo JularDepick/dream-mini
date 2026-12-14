@@ -334,7 +334,7 @@ FrameManager::FrameManager()
   (*(uint32_t *)((char *)this + 0xec)) = 0;
   (*(uint32_t *)((char *)this + 0xf0)) = 0;
   (*(uint32_t *)((char *)this + 0xf4)) = 0;
-  iVar8 = *(int *)(iRam00f1acb8 + 0xf1a9f4);
+  iVar8 = *(int *)((uintptr_t)iRam00f1acb8);
   iVar5 = iVar8 + 0xc;
   (*(uint32_t *)((char *)this + 0xf8)) = (uint32_t)iVar5;
   (*(uint32_t *)((char *)this + 0x100)) = 0;
@@ -428,7 +428,7 @@ FrameManager::~FrameManager()
   int iVar9;
   uint8_t auStack_24 [4];
 
-  iVar3 = iRam00f18700 + 0xf18412;
+  iVar3 = (uintptr_t)iRam00f18700;
   for (iVar6 = (*(int32_t *)((char *)this + 0x44)); iVar6 != ((uintptr_t)this) + 0x3c; iVar6 = gnustl_abi::rb_next(iVar6)) {
     piVar1 = *(int **)(iVar6 + 0x14);
     iVar4 = piVar1[6];
@@ -791,15 +791,15 @@ int * FrameManager::CreateFrameByTemplate(char const* p1, char const* p2, char c
     if (piVar2 != 0) {
       iVar3 = this->FindLayoutFrame((*(Ogre::FixedString *)(uintptr_t)(__b_p4)));
       if (iVar3 != 0) {
-        uVar4 = *(uint32_t *)(iRam00f19e28 + 0xf19dbe);
-        iVar3 = stub___dynamic_cast(iVar3,*(uint32_t *)(iRam00f19e2c + 0xf19dc2),uVar4,0);
-        piVar1 = (int *)stub___dynamic_cast(piVar2,*(uint32_t *)(iRam00f19e30 + 0xf19dd0),uVar4,0);
+        uVar4 = *(uint32_t *)((uintptr_t)iRam00f19e28);
+        iVar3 = stub___dynamic_cast(iVar3,*(uint32_t *)((uintptr_t)iRam00f19e2c),uVar4,0);
+        piVar1 = (int *)stub___dynamic_cast(piVar2,*(uint32_t *)((uintptr_t)iRam00f19e30),uVar4,0);
         if ((piVar1 != 0) && (iVar3 != 0)) {
           reinterpret_cast<Frame *>(iVar3)->AddChildFrame((Frame *)(uintptr_t)(piVar1));
           ((ui01_Fn)(*(void **)(*piVar1 + 0x18)))(piVar1);
           reinterpret_cast<Frame *>(piVar1)->InitFrameStrata();
           reinterpret_cast<LayoutFrame *>(piVar1)->CalAbsRect();
-          reinterpret_cast<Frame *>(piVar1)->RegisterToFrameMgr((FrameManager *)(uintptr_t)(**(uint32_t **)(iRam00f19e34 + 0xf19e06)));
+          reinterpret_cast<Frame *>(piVar1)->RegisterToFrameMgr((FrameManager *)(uintptr_t)(**(uint32_t **)((uintptr_t)iRam00f19e34)));
         }
       }
       iVar3 = piVar2[6];
@@ -844,7 +844,7 @@ void FrameManager::CreateFrameListByIndex(char const* p1, char const* p2, char c
     uStack_128 = 0;
     r52_memset(auStack_124,0,0xfc);
     uVar1 = this->FindLayoutFrame((*(Ogre::FixedString *)(uintptr_t)(__b_p4)));
-    iVar4 = iRam00f19f0c + 0xf19e8c;
+    iVar4 = (uintptr_t)iRam00f19f0c;
     do {
       r53_sprintf(&uStack_128,iVar4,__b_p2,n5);
       iVar2 = this->FindLayoutFrame((*(Ogre::FixedString *)(uintptr_t)(&uStack_128)));
@@ -854,7 +854,7 @@ void FrameManager::CreateFrameListByIndex(char const* p1, char const* p2, char c
         reinterpret_cast<Frame *>(uVar1)->AddChildFrame((Frame *)(uintptr_t)(piVar3));
         ((ui01_Fn)(*(void **)(*piVar3 + 0x18)))(piVar3);
         reinterpret_cast<Frame *>(piVar3)->InitFrameStrata();
-        reinterpret_cast<Frame *>(piVar3)->RegisterToFrameMgr((FrameManager *)(uintptr_t)(**(uint32_t **)(iRam00f19f10 + 0xf19eec)));
+        reinterpret_cast<Frame *>(piVar3)->RegisterToFrameMgr((FrameManager *)(uintptr_t)(**(uint32_t **)((uintptr_t)iRam00f19f10)));
         iVar2 = piVar3[6];
         piVar3[6] = iVar2 + -1;
         if (iVar2 + -1 == 0) {
@@ -893,7 +893,7 @@ int FrameManager::CreateLuaTable(Frame* p1)
       iVar1 = 1;
     }
     else {
-      reinterpret_cast<Frame *>(__b_p1)->CallScript((char const *)(uintptr_t)(0x1a), (char const *)(uintptr_t)(iRam00f16f84 + 0xf16f7c));
+      reinterpret_cast<Frame *>(__b_p1)->CallScript((char const *)(uintptr_t)(0x1a), (char const *)(uintptr_t)((uintptr_t)iRam00f16f84));
     }
   }
   return (int)(iVar1);
@@ -911,7 +911,7 @@ bool FrameManager::CreateObjLuaTable(UIObject* p1, char const* p2)
 
   bVar1 = __b_p2 != 0 && __b_p1 != 0;
   if (bVar1) {
-    uVar3 = **(uint32_t **)(iRam00f17054 + 0xf17038);
+    uVar3 = **(uint32_t **)((uintptr_t)iRam00f17054);
     uVar2 = p1->GetTypeName();
     reinterpret_cast<Ogre::ScriptVM *>(uVar3)->setUserTypePointer((char const *)__b_p2, (char const *)uVar2, (void *)__b_p1);
   }
@@ -934,8 +934,8 @@ undefined4 FrameManager::DeleteFrameByName(char const* p1)
   uint32_t uVar2;
 
   if (((__b_p1 != 0) && (iVar1 = this->FindLayoutFrame((*(Ogre::FixedString *)(void *)ui01_zero)), iVar1 != 0)) &&
-     (iVar1 = stub___dynamic_cast(iVar1,*(uint32_t *)(iRam00f1a0cc + 0xf1a0ae),
-                             *(uint32_t *)(iRam00f1a0d0 + 0xf1a0b0),0,v3), iVar1 != 0)) {
+     (iVar1 = stub___dynamic_cast(iVar1,*(uint32_t *)((uintptr_t)iRam00f1a0cc),
+                             *(uint32_t *)((uintptr_t)iRam00f1a0d0),0,v3), iVar1 != 0)) {
     uVar2 = reinterpret_cast<LayoutFrame *>((uintptr_t)iVar1)->GetParentFrame();
     this->disRegisterFromFrameMgr((Frame *)(uintptr_t)(iVar1), (Frame *)(uintptr_t)(uVar2));
   }
@@ -1124,7 +1124,7 @@ LAB_00f160de:
     } while (uVar8 < (uint)((*(int32_t *)((char *)this + 0x6c)) - iVar5 >> 2));
 LAB_00f160be:
     if (iStack_3c - (int)(uintptr_t)puStack_40 >> 2 == 0) goto LAB_00f161d4;
-    stub_stub_func_0x00f15d30(puStack_40,iStack_3c,iRam00f16254 + 0xf160d0);
+    stub_stub_func_0x00f15d30(puStack_40,iStack_3c,(uintptr_t)iRam00f16254);
     if (b3 == 0) {
 LAB_00f160da:
       uVar7 = *puStack_40;
@@ -1140,7 +1140,7 @@ LAB_00f16132:
         iVar5 = puStack_40[uVar8];
         do {
           iVar2 = reinterpret_cast<LayoutFrame *>(iVar5)->GetParent();
-          if ((iVar2 == 0) || (iVar2 == **(int **)(iRam00f16258 + 0xf1613e))) {
+          if ((iVar2 == 0) || (iVar2 == **(int **)((uintptr_t)iRam00f16258))) {
             if ((iVar5 != 0) && (*(int *)(iVar5 + 0xe4) != -1)) {
               piVar1 = ui01_ptr<int *>((*(uint32_t *)((char *)this + 0x68)));
               piVar3 = ui01_ptr<int *>((*(uint32_t *)((char *)this + 0x6c)));
@@ -1264,7 +1264,7 @@ LAB_00f15ea8:
   uVar5 = ui01_fldd((uintptr_t)__b_p1, (1) * 4) - ui01_fldd((uintptr_t)__b_p1, 0) >> 2;
   if (uVar5 != 1) {
     if (1 < uVar5) {
-      stub_stub_func_0x00f15d30(ui01_fldd((uintptr_t)__b_p1, 0),ui01_fldd((uintptr_t)__b_p1, (1) * 4),iRam00f15f00 + 0xf15ebc);
+      stub_stub_func_0x00f15d30(ui01_fldd((uintptr_t)__b_p1, 0),ui01_fldd((uintptr_t)__b_p1, (1) * 4),(uintptr_t)iRam00f15f00);
     }
     if (b4 != '\0') {
       piVar2 = (int *)ui01_fldd((uintptr_t)__b_p1, 0);
@@ -1326,7 +1326,7 @@ LAB_00f15e14:
     uVar3 = (*(uint32_t *)((char *)this + 0x4));
     uVar2 = (*(uint32_t *)((char *)this + 0x0));
   }
-  stub_stub_func_0x00f15d30(uVar2,uVar3,iRam00f15e44 + 0xf15e20);
+  stub_stub_func_0x00f15d30(uVar2,uVar3,(uintptr_t)iRam00f15e44);
   return (undefined4 *)this;
 }
 
@@ -1387,7 +1387,7 @@ int FrameManager::GetRootFrame(Frame* p1)
   int iVar2;
   uint32_t uVar3;
 
-  uVar3 = **(uint32_t **)(iRam00f16f0c + 0xf16eee);
+  uVar3 = **(uint32_t **)((uintptr_t)iRam00f16f0c);
   while ((iVar2 = *(int *)(__b_p1 + 0x50), iVar2 != 0 &&
          (iVar1 = r53_strcmp(uVar3,*(uint32_t *)(iVar2 + 0x10)), iVar1 != 0))) {
     __b_p1 = (uintptr_t) iVar2;
@@ -1401,7 +1401,7 @@ undefined4 FrameManager::GetUIClientFrame()
   uint32_t v1 = 0;
   uint32_t v2 = 0;
   uint32_t v3 = 0;
-  return this->FindLayoutFrame((*(Ogre::FixedString *)(uintptr_t)(**(uint32_t **)(iRam00f19b9c + 0xf19b94))));
+  return this->FindLayoutFrame((*(Ogre::FixedString *)(uintptr_t)(**(uint32_t **)((uintptr_t)iRam00f19b9c))));
 }
 
 // ---- HandleMouseInOutByCapture @ 00f1c4f8
@@ -1440,8 +1440,8 @@ void FrameManager::InitFaceTexture(int n1, int n2)
   ((void)0);
   (*(uint32_t *)((char *)this + 0x134)) = uVar1;
   reinterpret_cast<RFaceCodeMap *>(uVar1)->Init((char const *)(uintptr_t)((*(uint32_t *)((char *)this + 0x138))));
-  uVar1 = ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f174bc + 0xf173f8) + thVSlot<0x4c>()))))
-                    ((int *)**(uint32_t **)(iRam00f174bc + 0xf173f8),
+  uVar1 = ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)((uintptr_t)iRam00f174bc) + thVSlot<0x4c>()))))
+                    ((int *)**(uint32_t **)((uintptr_t)iRam00f174bc),
                      (*(uint32_t *)((char *)this + 0x13c)),0,0,1,0,0);
   (*(uint32_t *)((char *)this + 0x140)) = uVar1;
   (*(uint32_t *)((char *)this + 0x14c)) = n1;
@@ -1474,8 +1474,8 @@ void FrameManager::InitPictureTexture(int n1, int n2)
   int iVar2;
 
   iVar2 = (*(int32_t *)((char *)this + 0x170));
-  uVar1 = ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f1a8d8 + 0xf1a8ac) + thVSlot<0x4c>()))))
-                    ((int *)**(uint32_t **)(iRam00f1a8d8 + 0xf1a8ac),*(uint32_t *)(iVar2 + 4),0,
+  uVar1 = ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)((uintptr_t)iRam00f1a8d8) + thVSlot<0x4c>()))))
+                    ((int *)**(uint32_t **)((uintptr_t)iRam00f1a8d8),*(uint32_t *)(iVar2 + 4),0,
                      0,1,0,0);
   *(uint32_t *)(iVar2 + 8) = uVar1;
   iVar2 = (*(int32_t *)((char *)this + 0x170));
@@ -1495,11 +1495,11 @@ void FrameManager::InitRootFrames()
   int *piVar6;
 
   if ((*(int32_t *)((char *)this + 0x8c)) == 0) {
-    uVar1 = this->CreateObject((char const *)(uintptr_t)(iRam00f1c32c + 0xf1c300), (char const *)(uintptr_t)(**(uint32_t **)(iRam00f1c328 + 0xf1c2fc)), 0);
+    uVar1 = this->CreateObject((char const *)(uintptr_t)((uintptr_t)iRam00f1c32c), (char const *)(uintptr_t)(**(uint32_t **)((uintptr_t)iRam00f1c328)), 0);
     (*(uint32_t *)((char *)this + 0x8c)) = uVar1;
     reinterpret_cast<LayoutFrame *>(uVar1)->setInputTransparent(1);
     ((ui01_Fn)(*(void **)(*ui01_ptr<int *>((*(uint32_t *)((char *)this + 0x8c))) + 0x3c)))();
-    this->RegisterObject((UIObject *)(uintptr_t)((*(uint32_t *)((char *)this + 0x8c))), (char const *)(uintptr_t)(iRam00f1c330 + 0xf1c320));
+    this->RegisterObject((UIObject *)(uintptr_t)((*(uint32_t *)((char *)this + 0x8c))), (char const *)(uintptr_t)((uintptr_t)iRam00f1c330));
   }
   iVar3 = (*(int32_t *)((char *)this + 0x68));
   iVar5 = (*(int32_t *)((char *)this + 0x6c));
@@ -1514,7 +1514,7 @@ void FrameManager::InitRootFrames()
       ((ui01_Fn)(*(void **)(*piVar6 + 0x18)))(piVar6);
       reinterpret_cast<Frame *>(piVar6)->InitFrameStrata();
       uVar4 = uVar4 + 1;
-      reinterpret_cast<Frame *>(piVar6)->RegisterToFrameMgr((FrameManager *)(uintptr_t)(**(uint32_t **)(iRam00f1c324 + 0xf1c264)));
+      reinterpret_cast<Frame *>(piVar6)->RegisterToFrameMgr((FrameManager *)(uintptr_t)(**(uint32_t **)((uintptr_t)iRam00f1c324)));
       iVar3 = (*(int32_t *)((char *)this + 0x68));
       iVar5 = (*(int32_t *)((char *)this + 0x6c));
       uVar2 = iVar5 - iVar3 >> 2;
@@ -1568,7 +1568,7 @@ void FrameManager::InitRootFramesReload()
   iVar2 = (*(int32_t *)((char *)this + 0x74));
   if ((*(int32_t *)((char *)this + 0x78)) - iVar2 >> 2 != 0) {
     uVar4 = 0;
-    puVar5 = *(uint32_t **)(iRam00f17018 + 0xf16fa2);
+    puVar5 = *(uint32_t **)((uintptr_t)iRam00f17018);
     do {
       piVar3 = *(int **)(uVar4 * 4 + iVar2);
       uVar4 = uVar4 + 1;
@@ -1615,17 +1615,17 @@ int * FrameManager::InternalCreateUIObj(char const* p1, char const* p2)
   uint8_t auStack_28 [4];
   int aiStack_24 [2];
 
-  iVar3 = iRam00f17f44 + 0xf17c10;
+  iVar3 = (uintptr_t)iRam00f17f44;
   if ((__b_p1 == 0) || (__b_p2 == 0)) {
     return 0;
   }
-  iVar1 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)(iRam00f17f48 + 0xf17c26));
+  iVar1 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17f48));
   if (iVar1 == 0) {
     piVar2 = (int *)(uintptr_t)::operator new(0x168);
     ((void)0);
   }
   else {
-    iVar1 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)(iRam00f17f4c + 0xf17c36));
+    iVar1 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17f4c));
     if (iVar1 == 0) {
       piVar2 = (int *)(uintptr_t)::operator new(0xe8);
       ((void)0);
@@ -1667,54 +1667,54 @@ int * FrameManager::InternalCreateUIObj(char const* p1, char const* p2)
       piVar2[0x2d] = 0;
     }
     else {
-      iVar1 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)(iRam00f17f50 + 0xf17c46));
+      iVar1 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17f50));
       if (iVar1 == 0) {
         piVar2 = (int *)(uintptr_t)::operator new(200);
         stub_stub_LineShape_LineShape_2();
       }
       else {
-        iVar1 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)(iRam00f17f54 + 0xf17c56));
+        iVar1 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17f54));
         if (iVar1 == 0) {
           piVar2 = (int *)(uintptr_t)::operator new(0x138);
           stub_stub_FontString_FontString_2();
         }
         else {
-          iVar5 = iRam00f17f58 + 0xf17c66;
+          iVar5 = (uintptr_t)iRam00f17f58;
           iVar1 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)(iVar5));
           if (iVar1 == 0) {
             stub_func_0x018722e4(aiStack_24,iVar5,auStack_2c);
             piVar2 = (int *)Ogre::UIObjectFactory::createObject(std::string((char const *)(uintptr_t)aiStack_24));
           }
           else {
-            iVar5 = iRam00f17f5c + 0xf17c78;
+            iVar5 = (uintptr_t)iRam00f17f5c;
             iVar1 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)(iVar5));
             if (iVar1 == 0) {
               stub_func_0x018722e4(aiStack_24,iVar5,auStack_2c);
               piVar2 = (int *)Ogre::UIObjectFactory::createObject(std::string((char const *)(uintptr_t)aiStack_24));
             }
             else {
-              iVar5 = iRam00f17f60 + 0xf17c8a;
+              iVar5 = (uintptr_t)iRam00f17f60;
               iVar1 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)(iVar5));
               if (iVar1 == 0) {
                 stub_func_0x018722e4(aiStack_24,iVar5,auStack_2c);
                 piVar2 = (int *)Ogre::UIObjectFactory::createObject(std::string((char const *)(uintptr_t)aiStack_24));
               }
               else {
-                iVar1 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)(iRam00f17f64 + 0xf17c9c));
+                iVar1 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17f64));
                 if (iVar1 != 0) {
-                  iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)(iRam00f17f68 + 0xf17cac));
+                  iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17f68));
                   if (iVar3 == 0) {
                     piVar2 = (int *)(uintptr_t)::operator new(0x2f8);
                     stub_stub_ModelView_ModelView_2();
                   }
                   else {
-                    iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)(iRam00f17f6c + 0xf17cbc));
+                    iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17f6c));
                     if (iVar3 == 0) {
                       piVar2 = (int *)(uintptr_t)::operator new(0x178);
                       stub_stub_Texture_Texture_2();
                     }
                     else {
-                      iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)(iRam00f17f70 + 0xf17ccc));
+                      iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17f70));
                       if (iVar3 == 0) {
                         piVar2 = (int *)(uintptr_t)::operator new(0x1d8);
                         stub_stub_Button_Button_2();
@@ -1722,106 +1722,102 @@ int * FrameManager::InternalCreateUIObj(char const* p1, char const* p2)
                         ((ui01_Fn)(*(void **)(*piVar2 + 0x74)))(piVar2);
                         return (int *)(uintptr_t)(piVar2);
                       }
-                      iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)(iRam00f17f74 + 0xf17cdc));
+                      iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17f74));
                       if (iVar3 == 0) {
                         piVar2 = (int *)(uintptr_t)::operator new(0x1e0);
                         ((void)0);
                       }
                       else {
-                        iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)(iRam00f17f78 + 0xf17cec));
+                        iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17f78));
                         if (iVar3 == 0) {
                           piVar2 = (int *)(uintptr_t)::operator new(400);
                           stub_stub_Slider_Slider_2();
                         }
                         else {
-                          iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)(iRam00f17f7c + 0xf17cfc));
+                          iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17f7c));
                           if (iVar3 == 0) {
                             piVar2 = (int *)(uintptr_t)::operator new(400);
                             stub_stub_DoubleSlider_DoubleSlider_2();
                           }
                           else {
-                            iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)(iRam00f17f80 + 0xf17d0c));
+                            iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17f80));
                             if (iVar3 == 0) {
                               piVar2 = (int *)(uintptr_t)::operator new(0x188);
                               stub_stub_ListBox_ListBox_2();
                             }
                             else {
-                              iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)(iRam00f17f84 + 0xf17d1c));
+                              iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17f84));
                               if (iVar3 == 0) {
                                 piVar2 = (int *)(uintptr_t)::operator new(0x1a8);
                                 ((void)0);
                               }
                               else {
-                                iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)(iRam00f17f88 + 0xf17d2c));
+                                iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17f88));
                                 if (iVar3 == 0) {
                                   piVar2 = (int *)(uintptr_t)::operator new(0x1e8);
                                   stub_stub_SlidingFrame_SlidingFrame_2();
                                 }
                                 else {
-                                  iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)(iRam00f17f8c + 0xf17d3c));
+                                  iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17f8c));
                                   if (iVar3 == 0) {
                                     piVar2 = (int *)(uintptr_t)::operator new(400);
                                     stub_stub_HollowShade_HollowShade_2();
                                   }
                                   else {
-                                    iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)(iRam00f17f90 + 0xf17d4c));
+                                    iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17f90));
                                     if (iVar3 == 0) {
                                       piVar2 = (int *)(uintptr_t)::operator new(0x178);
                                       stub_stub_LineFrame_LineFrame_2();
                                     }
                                     else {
-                                      iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)(iRam00f17f94 + 0xf17d5c));
+                                      iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17f94));
                                       if (iVar3 == 0) {
                                         piVar2 = (int *)(uintptr_t)::operator new(0x248);
                                         stub_stub_RichText_RichText_2();
                                       }
                                       else {
-                                        iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)(iRam00f17f98 + 0xf17d6c));
+                                        iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17f98));
                                         if (iVar3 == 0) {
                                           piVar2 = (int *)(uintptr_t)::operator new(0x1e8);
                                           ((void)0);
                                         }
                                         else {
-                                          iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)(iRam00f17f9c + 0xf17d7c));
+                                          iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17f9c));
                                           if (iVar3 == 0) {
                                             return 0;
                                           }
-                                          iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)(iRam00f17fa0 + 0xf17d8c));
+                                          iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17fa0));
                                           if (iVar3 == 0) {
                                             piVar2 = (int *)(uintptr_t)::operator new(0x1d8);
                                             stub_stub_IconBar_IconBar_2();
                                           }
                                           else {
-                                            iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)(iRam00f17fa4 + 0xf17d9c))
+                                            iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17fa4))
                                             ;
                                             if (iVar3 == 0) {
                                               piVar2 = (int *)(uintptr_t)::operator new(0x188);
                                               stub_stub_ProgressBar_ProgressBar_2();
                                             }
                                             else {
-                                              iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)(iRam00f17fa8 +
-                                                                              0xf17dac));
+                                              iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17fa8));
                                               if (iVar3 == 0) {
                                                 piVar2 = (int *)(uintptr_t)::operator new(0x278);
                                                 stub_stub_ListViewFrame_ListViewFrame_2();
                                               }
                                               else {
-                                                iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)(iRam00f17fac +
-                                                                                0xf17dbc));
+                                                iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17fac));
                                                 if (iVar3 == 0) {
                                                   piVar2 = (int *)(uintptr_t)::operator new(400);
                                                   ((void)0);
                                                 }
                                                 else {
-                                                  iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)(iRam00f17fb0 +
-                                                                                  0xf17dcc));
+                                                  iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17fb0));
                                                   if (iVar3 == 0) {
                                                     piVar2 = (int *)(uintptr_t)::operator new(0x168);
                                                     ((void)0);
                                                   }
                                                   else {
-                                                    iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)(iRam00f17fb4 +
-                                                                                    0xf17ddc));
+                                                    iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17fb4));
                                                     if (iVar3 != 0) {
                                                       return 0;
                                                     }
@@ -1846,7 +1842,7 @@ int * FrameManager::InternalCreateUIObj(char const* p1, char const* p2)
                   }
                   goto LAB_00f17e04;
                 }
-                stub_func_0x018722e4(aiStack_24,iRam00f181a8 + 0xf17ff2,auStack_2c);
+                stub_func_0x018722e4(aiStack_24,(uintptr_t)iRam00f181a8,auStack_2c);
                 piVar2 = (int *)Ogre::UIObjectFactory::createObject(std::string((char const *)(uintptr_t)aiStack_24));
               }
             }
@@ -1909,7 +1905,7 @@ undefined4 FrameManager::ProcessAccelerator(AccelItem const& p1, bool b2)
         if (cVar1 == '\0') {
           return 0;
         }
-        stub_stub_Frame_CallScript_2((*(uint32_t *)((char *)this + 0x8c)), iVar2, iRam00f1721c + 0xf1720c, 0x8c, v3);
+        stub_stub_Frame_CallScript_2((*(uint32_t *)((char *)this + 0x8c)), iVar2, (uintptr_t)iRam00f1721c, 0x8c, v3);
         return 0;
       }
       iVar4 = iVar4 + 1;
@@ -1955,7 +1951,7 @@ LAB_00f1c19a:
       iVar5 = iVar3;
       if ((bVar6) && (*(uint *)(iVar3 + 0x10) <= *(uint *)(__b_p1 + 0x10))) goto LAB_00f1c1b8;
     }
-    iVar3 = stub_stub_func_0x00f1c0cc(((uintptr_t)this) + 0x20,iVar5,iRam00f1c20c + 0xf1c1b0,aiStack_1c,auStack_20);
+    iVar3 = stub_stub_func_0x00f1c0cc(((uintptr_t)this) + 0x20,iVar5,(uintptr_t)iRam00f1c20c,aiStack_1c,auStack_20);
   }
   else {
     iVar5 = ((uintptr_t)this) + 0x3c;
@@ -1977,7 +1973,7 @@ LAB_00f1c1e2:
       iVar5 = iVar3;
       if ((bVar6) && (*(uint *)(iVar3 + 0x10) <= *(uint *)(__b_p1 + 0x10))) goto LAB_00f1c1b8;
     }
-    iVar3 = stub_stub_func_0x00f1c0cc(((uintptr_t)this) + 0x38,iVar5,iRam00f1c210 + 0xf1c1f8,aiStack_1c,auStack_20);
+    iVar3 = stub_stub_func_0x00f1c0cc(((uintptr_t)this) + 0x38,iVar5,(uintptr_t)iRam00f1c210,aiStack_1c,auStack_20);
   }
 LAB_00f1c1b8:
   *(int *)(iVar3 + 0x14) = __b_p1;
@@ -2008,13 +2004,13 @@ void FrameManager::Render()
   }
   iVar3 = (*(int32_t *)((char *)this + 0x80));
   iVar4 = (*(int32_t *)((char *)this + 0x84));
-  iVar5 = iRam00f16b1c + 0xf16a54;
+  iVar5 = (uintptr_t)iRam00f16b1c;
   iVar7 = iVar4 - iVar3 >> 2;
   if (iVar7 < 1) {
-    uVar8 = *(uint32_t *)(iRam00f16b24 + 0xf16ae4);
+    uVar8 = *(uint32_t *)((uintptr_t)iRam00f16b24);
   }
   else {
-    uVar8 = *(uint32_t *)(iRam00f16b20 + 0xf16a64);
+    uVar8 = *(uint32_t *)((uintptr_t)iRam00f16b20);
     do {
       iVar2 = stub_new_2(iVar7 << 2,uVar8);
       if (iVar2 != 0) {
@@ -2067,7 +2063,7 @@ void FrameManager::SendEvent(char const* p1)
     return;
   }
   stub_func_0x018722e4(aiStack_2c,__b_p1,auStack_34);
-  iVar3 = *(int *)(iRam00f173b8 + 0xf172cc);
+  iVar3 = *(int *)((uintptr_t)iRam00f173b8);
   puVar4 = (uint *)(aiStack_2c[0] + -0xc);
   if (*(int *)(iVar3 + 8) != 0) {
     uVar9 = *puVar4;
@@ -2111,14 +2107,14 @@ LAB_00f17318:
   }
   iVar8 = iVar3 + 4;
 LAB_00f1733e:
-  if ((puVar4 != *(uint **)(iRam00f173bc + 0xf17344)) &&
+  if ((puVar4 != *(uint **)((uintptr_t)iRam00f173bc)) &&
      (iVar2 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_2c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
     stub_func_0x01871148(puVar4,auStack_30);
   }
   if ((iVar8 != iVar3 + 4) &&
      (iVar3 = *(int *)(iVar8 + 0x14), *(int *)(iVar8 + 0x18) - iVar3 >> 2 != 0)) {
     uVar9 = 0;
-    iVar2 = iRam00f173c0 + 0xf17362;
+    iVar2 = (uintptr_t)iRam00f173c0;
     do {
       reinterpret_cast<Frame *>(*(uint32_t *)(uVar9 * 4 + iVar3))->CallScript((char const *)(uintptr_t)(0xe), (char const *)(uintptr_t)(iVar2), __b_p1);
       iVar3 = *(int *)(iVar8 + 0x14);
@@ -2202,7 +2198,7 @@ void FrameManager::Update(float f1)
   uint8_t auStack_30 [4];
   int aiStack_2c [2];
 
-  iVar6 = iRam00f19b0c + 0xf19890;
+  iVar6 = (uintptr_t)iRam00f19b0c;
   this->UpdateGameFont();
   iVar5 = (*(int32_t *)((char *)this + 0x4)) + 1;
   (*(int32_t *)((char *)this + 0x4)) = iVar5;
@@ -2226,7 +2222,7 @@ void FrameManager::Update(float f1)
   }
   uVar10 = **(uint32_t **)(iVar6 + iRam00f19b10);
   uVar15 = ui01_db((double)ui01_asf(__v_f1));
-  stub_stub_ScriptVM_callFunction(uVar10, iRam00f19b18 + 0xf198f0, iRam00f19b14 + 0xf198ee);
+  stub_stub_ScriptVM_callFunction(uVar10, (uintptr_t)iRam00f19b18, (uintptr_t)iRam00f19b14);
   iVar5 = (*(int32_t *)((char *)this + 0x68));
   uVar11 = 0;
   if ((*(int32_t *)((char *)this + 0x6c)) - iVar5 >> 2 != 0) {
@@ -2244,7 +2240,7 @@ void FrameManager::Update(float f1)
   iVar5 = (*(int32_t *)((char *)this + 0x124));
   iVar13 = ((uintptr_t)this) + 0x11c;
   if (iVar5 != iVar13) {
-    iVar8 = iRam00f19b1c + 0xf19948;
+    iVar8 = (uintptr_t)iRam00f19b1c;
     do {
       while (*(uint *)(iVar5 + 0x14) < uVar11) {
         stub_func_0x018722e4(aiStack_2c,iVar8,auStack_34);
@@ -2258,7 +2254,7 @@ void FrameManager::Update(float f1)
            (iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_2c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
           stub_func_0x01871148(iVar14,auStack_30);
         }
-        stub_func_0x018722e4(aiStack_2c,iRam00f19b24 + 0xf199a2,auStack_34);
+        stub_func_0x018722e4(aiStack_2c,(uintptr_t)iRam00f19b24,auStack_34);
         piVar1 = (int *)stub_stub_func_0x018716c0(aiStack_2c,0,*(uint32_t *)(iVar5 + 0x10),
                                         *(uint32_t *)(*(int *)(iVar5 + 0x10) + -0xc));
         iVar14 = *piVar1;
@@ -2373,7 +2369,7 @@ void FrameManager::UpdateGameFont()
   uint uVar9;
   int iVar10;
 
-  iVar7 = iRam00f16cf4 + 0xf16bb8;
+  iVar7 = (uintptr_t)iRam00f16cf4;
   uVar1 = ui01_fb(ui01_asf((*(uint32_t *)((char *)this + 0x0))) * ui01_asf((*(uint32_t *)((char *)this + 0x14))));
   iVar2 = (ui01_asf((*(uint32_t *)((char *)this + 0xdc))) == ui01_asf(uVar1));
   if (iVar2 == 0) {
@@ -2542,7 +2538,7 @@ LAB_00f1c4c6:
   }
   puStack_14 = &uStack_1c;
   uStack_1c = __b_p1;
-  iVar3 = stub_stub_func_0x00f1c3b0(((uintptr_t)this) + 0x9c,iVar5,iRam00f1c4f4 + 0xf1c4e0,&puStack_14,auStack_18);
+  iVar3 = stub_stub_func_0x00f1c3b0(((uintptr_t)this) + 0x9c,iVar5,(uintptr_t)iRam00f1c4f4,&puStack_14,auStack_18);
 LAB_00f1c4e6:
   *(uint32_t *)(iVar3 + 0x14) = n2;
   *(uint8_t *)(iVar3 + 0x18) = 0;
@@ -2722,14 +2718,14 @@ void FrameManager::delPopWindow(char const* p1)
 
   stub_func_0x018722e4(aiStack_2c,__b_p1,&iStack_34);
   iVar1 = stub_stub_func_0x00f1896c(((uintptr_t)this) + 0x118,aiStack_2c);
-  iVar5 = *(int *)(iRam00f18cd4 + 0xf18a80);
+  iVar5 = *(int *)((uintptr_t)iRam00f18cd4);
   iVar6 = aiStack_2c[0] + -0xc;
   if ((iVar6 != iVar5) && (iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_2c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
     stub_func_0x01871148(iVar6,&iStack_30);
   }
   if (((uintptr_t)this) + 0x11c != iVar1) {
     stub_func_0x018722e4(&iStack_30,__b_p1,auStack_40);
-    stub_func_0x018722e4(aiStack_2c,iRam00f18cd8 + 0xf18ab4,auStack_3c);
+    stub_func_0x018722e4(aiStack_2c,(uintptr_t)iRam00f18cd8,auStack_3c);
     stub_stub_func_0x0077c0c0(&iStack_38,&iStack_30,aiStack_2c);
     iVar6 = aiStack_2c[0] + -0xc;
     if ((iVar6 != iVar5) && (iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_2c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
@@ -2740,7 +2736,7 @@ void FrameManager::delPopWindow(char const* p1)
       stub_func_0x01871148(iVar6,aiStack_2c);
     }
     stub_func_0x018722e4(&iStack_30,__b_p1,auStack_44);
-    stub_func_0x018722e4(aiStack_2c,iRam00f18cdc + 0xf18af4,auStack_40);
+    stub_func_0x018722e4(aiStack_2c,(uintptr_t)iRam00f18cdc,auStack_40);
     stub_stub_func_0x0077c0c0(&iStack_34,&iStack_30,aiStack_2c);
     if ((aiStack_2c[0] + -0xc != iVar5) &&
        (iVar6 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_2c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar6 < 1)) {
@@ -2891,7 +2887,7 @@ void FrameManager::frameShow(Frame* p1)
   p1->Show();
   iVar2 = (*(int32_t *)((char *)this + 0xa8));
   while (iVar2 != ((uintptr_t)this) + 0xa0) {
-    iVar1 = stub_stub_InputManager_findTouchObjById(**(uint32_t **)(iRam00f17178 + 0xf170f4), *(uint32_t *)(iVar2 + 0x14));
+    iVar1 = stub_stub_InputManager_findTouchObjById(**(uint32_t **)((uintptr_t)iRam00f17178), *(uint32_t *)(iVar2 + 0x14));
     if ((iVar1 == 0) ||
        (iVar1 = stub_FindUIObjectOnPoint_2(this,*(uint32_t *)(iVar1 + 0x18),*(uint32_t *)(iVar1 + 0x1c),0),
        iVar1 != *(int *)(iVar2 + 0x10))) {
@@ -3108,8 +3104,8 @@ void FrameManager::hideFrame(char const* p1)
 
   piVar1 = (int *)this->FindLayoutFrame((*(Ogre::FixedString *)(void *)ui01_zero));
   if ((piVar1 != 0) && (iVar2 = reinterpret_cast<LayoutFrame *>((uintptr_t)piVar1)->IsShown(), iVar2 != 0)) {
-    iVar2 = stub___dynamic_cast(piVar1,*(uint32_t *)(iRam00f19be0 + 0xf19bc0),
-                           *(uint32_t *)(iRam00f19be4 + 0xf19bc2),0,v3);
+    iVar2 = stub___dynamic_cast(piVar1,*(uint32_t *)((uintptr_t)iRam00f19be0),
+                           *(uint32_t *)((uintptr_t)iRam00f19be4),0,v3);
     if (iVar2 != 0) {
       this->clearFrameMouseID(0);
     }
@@ -3136,8 +3132,8 @@ void FrameManager::hidePopWin(char const* p1)
   int aiStack_2c [2];
 
   stub_func_0x018722e4(&iStack_30,__b_p1,auStack_40);
-  iVar4 = iRam00f19654 + 0xf1947a;
-  stub_func_0x018722e4(aiStack_2c,iRam00f19650 + 0xf19476,auStack_3c);
+  iVar4 = (uintptr_t)iRam00f19654;
+  stub_func_0x018722e4(aiStack_2c,(uintptr_t)iRam00f19650,auStack_3c);
   stub_stub_func_0x0077c0c0(&iStack_38,&iStack_30,aiStack_2c);
   iVar4 = *(int *)(iVar4 + iRam00f19658);
   iVar5 = aiStack_2c[0] + -0xc;
@@ -3149,7 +3145,7 @@ void FrameManager::hidePopWin(char const* p1)
     stub_func_0x01871148(iVar5,aiStack_2c);
   }
   stub_func_0x018722e4(&iStack_30,__b_p1,auStack_44);
-  stub_func_0x018722e4(aiStack_2c,iRam00f1965c + 0xf194be,auStack_40);
+  stub_func_0x018722e4(aiStack_2c,(uintptr_t)iRam00f1965c,auStack_40);
   stub_stub_func_0x0077c0c0(&iStack_34,&iStack_30,aiStack_2c);
   if ((aiStack_2c[0] + -0xc != iVar4) &&
      (iVar5 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_2c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar5 < 1)) {
@@ -3452,11 +3448,11 @@ void FrameManager::setScreenParam(int n1, int n2, int n3)
 
   (*(uint32_t *)((char *)this + 0xc)) = n2;
   (*(int32_t *)((char *)this + 0x8)) = n1 + n3 * -2;
-  uVar1 = ui01_aeabi_i2f((int32_t)ui01_w32(**(uint32_t **)(iRam00f17800 + 0xf177aa)));
-  uVar2 = ui01_fb((float)(int32_t)ui01_w32(**(uint32_t **)(iRam00f17800 + 0xf177aa)));
+  uVar1 = ui01_aeabi_i2f((int32_t)ui01_w32(**(uint32_t **)((uintptr_t)iRam00f17800)));
+  uVar2 = ui01_fb((float)(int32_t)ui01_w32(**(uint32_t **)((uintptr_t)iRam00f17800)));
   uVar2 = ui01_fb(ui01_asf(uVar1) / ui01_asf(uVar2));
   uVar1 = ui01_fb((float)(int32_t)ui01_w32(n2));
-  uVar3 = ui01_fb((float)(int32_t)ui01_w32(**(uint32_t **)(iRam00f17804 + 0xf177c8)));
+  uVar3 = ui01_fb((float)(int32_t)ui01_w32(**(uint32_t **)((uintptr_t)iRam00f17804)));
   uVar3 = ui01_fb(ui01_asf(uVar1) / ui01_asf(uVar3));
   iVar4 = (ui01_asf(uVar2) > ui01_asf(uVar3));
   uVar1 = uVar3;
@@ -3506,8 +3502,8 @@ void FrameManager::showPopWin(char const* p1)
   int aiStack_2c [2];
 
   stub_func_0x018722e4(&iStack_30,__b_p1,auStack_40);
-  iVar4 = iRam00f1986c + 0xf19692;
-  stub_func_0x018722e4(aiStack_2c,iRam00f19868 + 0xf1968e,auStack_3c);
+  iVar4 = (uintptr_t)iRam00f1986c;
+  stub_func_0x018722e4(aiStack_2c,(uintptr_t)iRam00f19868,auStack_3c);
   stub_stub_func_0x0077c0c0(&iStack_38,&iStack_30,aiStack_2c);
   iVar4 = *(int *)(iVar4 + iRam00f19870);
   iVar5 = aiStack_2c[0] + -0xc;
@@ -3519,7 +3515,7 @@ void FrameManager::showPopWin(char const* p1)
     stub_func_0x01871148(iVar5,aiStack_2c);
   }
   stub_func_0x018722e4(&iStack_30,__b_p1,auStack_44);
-  stub_func_0x018722e4(aiStack_2c,iRam00f19874 + 0xf196d6,auStack_40);
+  stub_func_0x018722e4(aiStack_2c,(uintptr_t)iRam00f19874,auStack_40);
   stub_stub_func_0x0077c0c0(&iStack_34,&iStack_30,aiStack_2c);
   if ((aiStack_2c[0] + -0xc != iVar4) &&
      (iVar5 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_2c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar5 < 1)) {

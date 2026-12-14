@@ -46,7 +46,7 @@ void BlockJarEx::onBlockDestroyedBy(World *world, WCoord const &pos, int, BLOCK_
   /* 原库仅在生存模式下推送 "获得图腾核心" 成就: 经全局二级槽取事件队列单例,
      坐标取 WCoord 三个分量, 末参取施动者 +0xe0 的整数字段. */
   if (world->isSurviveMode() != 0) {
-    reinterpret_cast<GameEventQue *>(**(uint32_t **)(iRam00dc24e0 + 0xdc24ca))
+    reinterpret_cast<GameEventQue *>(**(uint32_t **)((uintptr_t)iRam00dc24e0))
         ->postArchievement_GetTotemCore(pos.x, pos.y, pos.z,
                                         (long)(*(int32_t *)((char *)(uintptr_t)actor + 0xe0)));
   }

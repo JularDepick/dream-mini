@@ -65,7 +65,7 @@ TriggerProgress::TriggerProgress()
   int iVar1;
 
   stub_stub_ProgressBarIn3D_ProgressBarIn3D_2();
-  iVar1 = *(int *)(iRam00e46d9c + 0xe46d3a);
+  iVar1 = *(int *)((uintptr_t)iRam00e46d9c);
   (*(uint32_t *)((char *)this + 0xe0)) = iVar1 + 0x8c;
   (*(uint32_t *)((char *)this + 0x184)) = 0;
   (*(uint32_t *)((char *)this + 0x188)) = 0;
@@ -75,7 +75,7 @@ TriggerProgress::TriggerProgress()
   (*(uint32_t *)((char *)this + 0x16c)) = 0;
   (*(uint32_t *)((char *)this + 0x170)) = 0;
   (*(uint32_t *)((char *)this + 0x190)) = 3;
-  stub_stub_ProgressBarIn3D_setTextrueName(this, iRam00e46da0 + 0xe46d80, iRam00e46da4 + 0xe46d82);
+  stub_stub_ProgressBarIn3D_setTextrueName(this, (uintptr_t)iRam00e46da0, (uintptr_t)iRam00e46da4);
   (*(uint32_t *)((char *)this + 0x65)) = 0;
   return;
 }
@@ -85,7 +85,7 @@ TriggerProgress::~TriggerProgress()
 {
   int iVar1;
 
-  iVar1 = *(int *)(iRam00e46c14 + 0xe46bfc);
+  iVar1 = *(int *)((uintptr_t)iRam00e46c14);
   (*(uint32_t *)((char *)this + 0xe0)) = iVar1 + 0x8c;
   ((void)0);
   return;

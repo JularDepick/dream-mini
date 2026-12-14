@@ -145,7 +145,7 @@ UICursor::UICursor()
 {
   uint32_t *puVar1;
 
-  puVar1 = *(uint32_t **)(iRam00f7c5cc + 0xf7c594);
+  puVar1 = *(uint32_t **)((uintptr_t)iRam00f7c5cc);
   (*(uint32_t *)((char *)this + 0x4)) = 0;
   (*(uint32_t *)((char *)this + 0x8)) = 0;
   *puVar1 = (int)(uintptr_t)this;
@@ -175,7 +175,7 @@ UICursor::~UICursor()
   if (((*(uint32_t *)((char *)this + 0x4)) - iVar1 >> 5) * -0x55555555 != 0) {
     iVar4 = 0;
     uVar3 = 0;
-    puVar5 = *(uint32_t **)(iRam00f7c650 + 0xf7c5fe);
+    puVar5 = *(uint32_t **)((uintptr_t)iRam00f7c650);
     do {
       piVar2 = (int *)*puVar5;
       ((ui01_Fn)(*(void **)(*piVar2 + 0x6c)))
@@ -190,7 +190,7 @@ UICursor::~UICursor()
   if ((*(uint32_t *)((char *)this + 0x0)) != 0) {
     ::operator delete((void *)0);
   }
-  **(uint32_t **)(iRam00f7c654 + 0xf7c64c) = 0;
+  **(uint32_t **)((uintptr_t)iRam00f7c654) = 0;
   return;
 }
 
@@ -210,7 +210,7 @@ void UICursor::BeginDrag(char const* p1, int n2, int n3, int n4)
         return;
       }
     }
-    puVar3 = (uint32_t *)(iRam00f7cb14 + 0xf7ca88);
+    puVar3 = (uint32_t *)((uintptr_t)iRam00f7cb14);
     this->EndDrag(0);
     iVar2 = reinterpret_cast<FrameManager *>(*(uint32_t *)*puVar3)->FindLayoutFrame((*(Ogre::FixedString *)(uintptr_t)(__b_p1)));
     if (iVar2 != 0) {
@@ -227,7 +227,7 @@ void UICursor::BeginDrag(char const* p1, int n2, int n3, int n4)
       (*(uint32_t *)((char *)this + 0x1a)) = *(uint8_t *)(iVar2 + 0x6e);
       (*(uint32_t *)((char *)this + 0x1c)) = *(uint32_t *)(iVar2 + 0x70);
       (*(uint32_t *)((char *)this + 0x20)) = *(uint32_t *)(iVar2 + 0x74);
-      stub_stub_LayoutFrame_SetPoint_2((*(uint32_t *)((char *)this + 0xc)), 0, 0, 0, **(int **)(iRam00f7cb18 + 0xf7cae8) + (*(int32_t *)((char *)this + 0x28)), (*(int **)(iRam00f7cb18 + 0xf7cae8))[1] + (*(int32_t *)((char *)this + 0x2c)));
+      stub_stub_LayoutFrame_SetPoint_2((*(uint32_t *)((char *)this + 0xc)), 0, 0, 0, **(int **)((uintptr_t)iRam00f7cb18) + (*(int32_t *)((char *)this + 0x28)), (*(int **)((uintptr_t)iRam00f7cb18))[1] + (*(int32_t *)((char *)this + 0x2c)));
       ((ui01_Fn)(*(void **)(*ui01_ptr<int *>((*(uint32_t *)((char *)this + 0xc))) + 0x38)))();
     }
   }
@@ -305,8 +305,8 @@ void UICursor::addCursor(char const* p1, char const* p2, int n3, int n4, int n5,
   uint32_t uStack_1c;
 
   strncpy(auStack_78,__b_p2,0x40);
-  uStack_38 = ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f7c778 + 0xf7c67a) + thVSlot<0x4c>()))))
-                        ((int *)**(uint32_t **)(iRam00f7c778 + 0xf7c67a),__b_p1,auStack_30,
+  uStack_38 = ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)((uintptr_t)iRam00f7c778) + thVSlot<0x4c>()))))
+                        ((int *)**(uint32_t **)((uintptr_t)iRam00f7c778),__b_p1,auStack_30,
                          auStack_2c,0,1,0);
   iVar1 = (*(uint32_t *)((char *)this + 0x4));
   uStack_28 = n4;
@@ -374,7 +374,7 @@ int UICursor::getCursor()
     iVar1 = (*(uint32_t *)((char *)this + 0x0)) + (*(uint32_t *)((char *)this + 0x34)) * 0x60;
   }
   else {
-    iVar1 = iRam00f7c7b4 + 0xf7c7b4;
+    iVar1 = (uintptr_t)iRam00f7c7b4;
   }
   return (int)(iVar1);
 }
@@ -442,7 +442,7 @@ void UICursor::update(float f1)
       stub_updateCursor((uintptr_t)this);
     }
     if ((*(int32_t *)(uintptr_t)((char *)this + 0xc)) != 0) {
-      puVar8 = *(uint32_t **)(iRam00f7c9a8 + 0xf7c94c);
+      puVar8 = *(uint32_t **)((uintptr_t)iRam00f7c9a8);
       uVar2 = ui01_aeabi_i2f((int32_t)*puVar8);
       uVar3 = (uint32_t)stub_GetScreenUIScale();
       uVar4 = ui01_aeabi_i2f((int32_t)puVar8[1]);
@@ -478,7 +478,7 @@ void UICursor::updateCursor()
     uVar9 = *(uint32_t *)(iVar7 + 0x54);
     iVar1 = ui01_idiv(*(uint32_t *)(iVar7 + 0x48), uVar9);
     iVar2 = ui01_idiv(*(uint32_t *)(iVar7 + 0x4c), *(uint32_t *)(iVar7 + 0x50));
-    piVar10 = (int *)**(uint32_t **)(iRam00f7c868 + 0xf7c80e);
+    piVar10 = (int *)**(uint32_t **)((uintptr_t)iRam00f7c868);
     iVar3 = (*(uint32_t *)((char *)this + 0x3c));
     iVar4 = *piVar10;
     uVar5 = *(uint32_t *)(iVar7 + 0x40);

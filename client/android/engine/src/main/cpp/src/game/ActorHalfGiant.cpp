@@ -215,7 +215,7 @@ void ActorHalfGiant::enterWorld(uintptr_t p1) {
   stub_LivingAttrib_addBuff(fld_0xb0_u32(), 0xce, 1, 0xffffffff, 0);
   stub_LivingAttrib_addBuff(fld_0xb0_u32(), 0xcf, 1, 0xffffffff, 0);
   stub_LivingAttrib_addBuff(fld_0xb0_u32(), 0xd0, 1, 0xffffffff, 0);
-  uVar8 = **(uint32_t **)(uintptr_t)(iRam00cfcaf4 + 0xcfca50);
+  uVar8 = **(uint32_t **)(uintptr_t)((uintptr_t)iRam00cfcaf4);
   piVar1 = (int *)(uintptr_t)ClientActor::getPosition();
   iVar7 = *piVar1;
   iVar2 = __idiv(iVar7, 100);
@@ -260,7 +260,7 @@ void ActorHalfGiant::tick() {
   uint32_t uStack_2c;
 
   ClientLiving::tick();
-  iVar8 = iRam00cfc670 + 0xcfc346;
+  iVar8 = (uintptr_t)iRam00cfc670;
   iVar1 = (uintptr_t)(this->isDead());
   if (iVar1 != 0) {
   }
@@ -476,7 +476,7 @@ void ActorHalfGiant::onClear() {
   uint32_t uStack_24;
 
   uVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0x20)))());
-  uVar11 = **(uint32_t **)(uintptr_t)(iRam00cfb55c + 0xcfb456);
+  uVar11 = **(uint32_t **)(uintptr_t)((uintptr_t)iRam00cfb55c);
   puVar2 = (uint32_t *)(uintptr_t)ClientActor::getPosition();
   uStack_2c = *puVar2;
   uStack_24 = puVar2[2];
@@ -484,7 +484,7 @@ void ActorHalfGiant::onClear() {
   stub_EffectManager_playParticleEffect(uVar1, uVar11, &uStack_2c, 200, 0, 0, 1, 0, 0, 0xffffffff, 0);
   iVar3 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0x18)))());
   if ((iVar3 != 0) &&
-     (piVar4 = (int *)(uintptr_t)__dynamic_cast(iVar3, *(uint32_t *)(uintptr_t)(iRam00cfb560 + 0xcfb4aa), *(uint32_t *)(uintptr_t)(iRam00cfb564 + 0xcfb4ac), 0),
+     (piVar4 = (int *)(uintptr_t)__dynamic_cast(iVar3, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00cfb560), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00cfb564), 0),
      piVar4 != (int *)(uintptr_t)0x0)) {
     piVar5 = (int *)(uintptr_t)ClientActor::getPosition();
     iVar10 = *piVar5;
@@ -514,7 +514,7 @@ void ActorHalfGiant::onDie() {
   int iVar7;
   uint64_t uVar8;
 
-  iVar7 = iRam00cfb788 + 0xcfb584;
+  iVar7 = (uintptr_t)iRam00cfb788;
   iVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)fld_0x90_u32() + 8)))());
   if (iVar2 == 0) {
     piVar6 = (decltype(piVar6))(uintptr_t)(*(int **)(uintptr_t)(iVar7 + iRam00cfb78c));
@@ -626,9 +626,9 @@ void ActorHalfGiant::init(int n1) {
   int iVar8;
   uint8_t auStack_128 [260];
 
-  iVar1 = stub_DefManager_getMonsterDef(**(uint32_t **)(uintptr_t)(iRam00cfba94 + 0xcfb8f2), n1, 0);
+  iVar1 = stub_DefManager_getMonsterDef(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00cfba94), n1, 0);
   fld_0x2ac_u32() = iVar1;
-  if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(fld_0x0_u32() + 0x2b8)) == (uintptr_t)(*(FnPtr_t *)(uintptr_t)(iRam00cfba9c + 0xcfb916))) {
+  if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(fld_0x0_u32() + 0x2b8)) == (uintptr_t)(*(FnPtr_t *)(uintptr_t)((uintptr_t)iRam00cfba9c))) {
     fld_0x1c4_u32() = *(int *)(uintptr_t)(iVar1 + iRam00cfba98);
     fld_0x208_u8() = 1;
   }
@@ -674,10 +674,10 @@ void ActorHalfGiant::init(int n1) {
   stub_ClientMob_initMobBody(iVar1, fld_0x2ac_u32(), 0);
   ((ActorBody*)(uintptr_t)(fld_0x70_u32()))->setNeedUpdateAnim((bool)(0));
   *(uint8_t *)(uintptr_t)(fld_0x70_u32() + 0x234) = 1;
-  stub_ActorBody_playMotion(fld_0x70_u32(), **(uint32_t **)(uintptr_t)(iRam00cfbaa4 + 0xcfba48), 0, 0);
-  stub_func_0x00642460(auStack_128, 0x100, iRam00cfbaa8 + 0xcfba5e, *(uint32_t *)(uintptr_t)fld_0x2ac_u32());
+  stub_ActorBody_playMotion(fld_0x70_u32(), **(uint32_t **)(uintptr_t)((uintptr_t)iRam00cfbaa4), 0, 0);
+  stub_func_0x00642460(auStack_128, 0x100, (uintptr_t)iRam00cfbaa8, *(uint32_t *)(uintptr_t)fld_0x2ac_u32());
   uVar3 = stub_ScriptVM_game();
-  stub_ScriptVM_callFunction(uVar3, auStack_128, iRam00cfbaac + 0xcfba6e, this);
+  stub_ScriptVM_callFunction(uVar3, auStack_128, (uintptr_t)iRam00cfbaac, this);
 }
 
 // ---- setSpawnPoint @ 00cfbb40  (_ZN14ActorHalfGiant13setSpawnPointERK6WCoord)
@@ -709,7 +709,7 @@ void ActorHalfGiant::setTransformState(uintptr_t v1) {
   uint64_t uVar7;
   uint8_t auStack_128 [260];
 
-  iVar5 = iRam00cfbdb0 + 0xcfbb9e;
+  iVar5 = (uintptr_t)iRam00cfbdb0;
   if (fld_0x23c_u32() == __b_v1) {
   }
   fld_0x23c_u32() = __b_v1;
@@ -753,19 +753,19 @@ LAB_00cfbcbc:
       iVar1 = fld_0x23c_u32();
       if (iVar1 == 1) {
         ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x124)))(this,**(uint32_t **)(uintptr_t)(iVar5 + iRam00cfbdbc),1);
-        stub_func_0x00642448(auStack_128, iRam00cfbdd8 + 0xcfbd6e, **(uint32_t **)(uintptr_t)(iVar5 + iRam00cfbdc8))
+        stub_func_0x00642448(auStack_128, (uintptr_t)iRam00cfbdd8, **(uint32_t **)(uintptr_t)(iVar5 + iRam00cfbdc8))
         ;
         goto LAB_00cfbc52;
       }
       if (iVar1 == 2) {
         ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x124)))(this,**(uint32_t **)(uintptr_t)(iVar5 + iRam00cfbdc0),1);
-        stub_func_0x00642448(auStack_128, iRam00cfbddc + 0xcfbd96, **(uint32_t **)(uintptr_t)(iVar5 + iRam00cfbdc8))
+        stub_func_0x00642448(auStack_128, (uintptr_t)iRam00cfbddc, **(uint32_t **)(uintptr_t)(iVar5 + iRam00cfbdc8))
         ;
         goto LAB_00cfbc52;
       }
       if (iVar1 == 3) {
         ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x124)))(this,**(uint32_t **)(uintptr_t)(iVar5 + iRam00cfbdc4),1);
-        stub_func_0x00642448(auStack_128, iRam00cfbdd4 + 0xcfbcf0, **(uint32_t **)(uintptr_t)(iVar5 + iRam00cfbdc8))
+        stub_func_0x00642448(auStack_128, (uintptr_t)iRam00cfbdd4, **(uint32_t **)(uintptr_t)(iVar5 + iRam00cfbdc8))
         ;
         goto LAB_00cfbc52;
       }
@@ -774,9 +774,9 @@ LAB_00cfbcbc:
   ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x128)))(this,**(uint32_t **)(uintptr_t)(iVar5 + iRam00cfbdbc),1);
   ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x128)))(this,**(uint32_t **)(uintptr_t)(iVar5 + iRam00cfbdc0),1);
   ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x128)))(this,**(uint32_t **)(uintptr_t)(iVar5 + iRam00cfbdc4),1);
-  stub_func_0x00642448(auStack_128, iRam00cfbdcc + 0xcfbc50, **(uint32_t **)(uintptr_t)(iVar5 + iRam00cfbdc8));
+  stub_func_0x00642448(auStack_128, (uintptr_t)iRam00cfbdcc, **(uint32_t **)(uintptr_t)(iVar5 + iRam00cfbdc8));
 LAB_00cfbc52:
-  this->changeBodyTex((uintptr_t)(auStack_128), (uintptr_t)(iRam00cfbdd0 + 0xcfbc64), (bool)(1));
+  this->changeBodyTex((uintptr_t)(auStack_128), (uintptr_t)((uintptr_t)iRam00cfbdd0), (bool)(1));
 }
 
 // ---- getGhostsDeadNum @ 00cfbde0  (_ZN14ActorHalfGiant16getGhostsDeadNumEv)
@@ -793,7 +793,7 @@ int ActorHalfGiant::getGhostsDeadNum() {
     uVar5 = ClientActor::getActorMgr();
     iVar1 = stub_ClientActorMgr_findActorByWID((int)(uintptr_t)uVar5, (int)((uint64_t)uVar5 >> 0x20), *puVar3, puVar3[1]);
     if (((iVar1 == 0) ||
-        (piVar2 = (int *)(uintptr_t)__dynamic_cast(iVar1, *(uint32_t *)(uintptr_t)(iRam00cfbe40 + 0xcfbe16), *(uint32_t *)(uintptr_t)(iRam00cfbe44 + 0xcfbe18), 0),
+        (piVar2 = (int *)(uintptr_t)__dynamic_cast(iVar1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00cfbe40), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00cfbe44), 0),
         piVar2 == (int *)(uintptr_t)0x0)) || (iVar1 = ((FnPtr_t)(*(void **)(uintptr_t)(*piVar2 + 0xb4)))(), iVar1 != 0)) {
       iVar4 = iVar4 + 1;
     }
@@ -814,7 +814,7 @@ void ActorHalfGiant::addGhostsBuff(int n1) {
     uVar4 = ClientActor::getActorMgr();
     iVar1 = stub_ClientActorMgr_findActorByWID((int)(uintptr_t)uVar4, (int)((uint64_t)uVar4 >> 0x20), *puVar3, puVar3[1]);
     if (((iVar1 != 0) &&
-        (piVar2 = (int *)(uintptr_t)__dynamic_cast(iVar1, *(uint32_t *)(uintptr_t)(iRam00cfbf0c + 0xcfbe8c), *(uint32_t *)(uintptr_t)(iRam00cfbf10 + 0xcfbe8e), 0),
+        (piVar2 = (int *)(uintptr_t)__dynamic_cast(iVar1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00cfbf0c), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00cfbf10), 0),
         piVar2 != (int *)(uintptr_t)0x0)) && (iVar1 = ((FnPtr_t)(*(void **)(uintptr_t)(*piVar2 + 0xb4)))(), iVar1 == 0)) {
       stub_LivingAttrib_addBuff(piVar2[0x2c], 4, n1, 0xffffffff, 0);
       stub_LivingAttrib_addBuff(piVar2[0x2c], 0x11, n1, 0xffffffff, 0);
@@ -854,7 +854,7 @@ void ActorHalfGiant::beatGround(uintptr_t p1, uintptr_t v2) {
   int *piStack_28;
   uint32_t uStack_24;
 
-  iVar5 = iRam00cfc248 + 0xcfbf3c;
+  iVar5 = (uintptr_t)iRam00cfc248;
   iStack_34 = 0;
   uStack_30 = 0;
   iStack_38 = 0;
@@ -862,7 +862,7 @@ void ActorHalfGiant::beatGround(uintptr_t p1, uintptr_t v2) {
   uVar2 = ClientActor::getPosition();
   __fb(__asf(*(uint32_t *)(uintptr_t)(fld_0x2ac_u32() + 0x144)) * __asf(uRam00cfc24c));
   uVar3 = __aeabi_f2iz();
-  ((ClientActorMgr*)(uintptr_t)(uVar1))->selectNearAllPlayers((uintptr_t)(&iStack_38),(uintptr_t)(uVar2),(int)(uVar3),(uintptr_t)(iRam00cfc250 + 0xcfbf7a),(uintptr_t)(0));
+  ((ClientActorMgr*)(uintptr_t)(uVar1))->selectNearAllPlayers((uintptr_t)(&iStack_38),(uintptr_t)(uVar2),(int)(uVar3),(uintptr_t)((uintptr_t)iRam00cfc250),(uintptr_t)(0));
   piStack_28 = (int *)(uintptr_t)0x0;
   uStack_24 = 0;
   piStack_2c = (int *)(uintptr_t)0x0;
@@ -870,7 +870,7 @@ void ActorHalfGiant::beatGround(uintptr_t p1, uintptr_t v2) {
   uVar2 = ClientActor::getPosition();
   __fb(__asf(*(uint32_t *)(uintptr_t)(fld_0x2ac_u32() + 0x144)) * __asf(uRam00cfc24c));
   uVar3 = __aeabi_f2iz();
-  ((ClientActorMgr*)(uintptr_t)(uVar1))->selectNearAllMobs((uintptr_t)(&piStack_2c),(uintptr_t)(uVar2),(int)(uVar3),(uintptr_t)(iRam00cfc254 + 0xcfbfc2),(uintptr_t)(0));
+  ((ClientActorMgr*)(uintptr_t)(uVar1))->selectNearAllMobs((uintptr_t)(&piStack_2c),(uintptr_t)(uVar2),(int)(uVar3),(uintptr_t)((uintptr_t)iRam00cfc254),(uintptr_t)(0));
   if (__b_v2 == 0) {
     if (((iStack_34 - iStack_38 )>> 2) != 0) {
       uVar8 = 0;
@@ -982,7 +982,7 @@ uint8_t ActorHalfGiant::isSuitableTarget(uintptr_t p1) {
     bVar1 = 0;
   }
   else {
-    iVar2 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00cfc2bc + 0xcfc28e), *(uint32_t *)(uintptr_t)(iRam00cfc2c0 + 0xcfc290), 0, v3);
+    iVar2 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00cfc2bc), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00cfc2c0), 0, v3);
     if (iVar2 == 0) {
       bVar1 = 1;
     }
@@ -1043,8 +1043,8 @@ void ActorHalfGiant::summonGhosts() {
   iStack_2c = iVar7;
   iVar4 = stub_ClientActorMgr_spawnMob(uVar3, &iStack_34, uRam00cfc9f0, 0, 0, uRam00cfc9ec, 0);
   if (iVar4 != 0) {
-    uVar12 = *(uint32_t *)(uintptr_t)(iRam00cfc9f4 + 0xcfc8e2);
-    uVar11 = *(uint32_t *)(uintptr_t)(iRam00cfc9f8 + 0xcfc8e4);
+    uVar12 = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00cfc9f4);
+    uVar11 = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00cfc9f8);
     iVar4 = __dynamic_cast(iVar4, uVar12, uVar11, 0);
     uVar3 = *(uint32_t *)(uintptr_t)(iVar4 + 0xe4);
     fld_0x248_u32() = *(uint32_t *)(uintptr_t)(iVar4 + 0xe0);

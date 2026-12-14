@@ -288,7 +288,7 @@ EditBox::EditBox()
   (*(uint32_t *)((char *)thAt<0x164>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x168>(this))) = 0;
   iVar1 = iRam00f07028;
-  (*(uint32_t *)((char *)thAt<0x17c>(this))) = *(int *)(iRam00f07024 + 0xf06f44) + 0xc;
+  (*(uint32_t *)((char *)thAt<0x17c>(this))) = *(int *)((uintptr_t)iRam00f07024) + 0xc;
   (*(uint32_t *)((char *)thAt<0x1c4>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x1c8>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x1cc>(this))) = 0;
@@ -334,7 +334,7 @@ EditBox::EditBox(EditBox const& p1)
   uint uVar4;
 
   stub_stub_Frame_Frame_2();
-  (*(uint32_t *)((char *)thAt<0x17c>(this))) = *(int *)(iRam00f08554 + 0xf0833e) + 0xc;
+  (*(uint32_t *)((char *)thAt<0x17c>(this))) = *(int *)((uintptr_t)iRam00f08554) + 0xc;
   (*(uint32_t *)((char *)thAt<0x1c4>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x1c8>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x1cc>(this))) = 0;
@@ -420,7 +420,7 @@ EditBox::~EditBox()
   int *piVar5;
   uint8_t auStack_24 [8];
 
-  iVar4 = iRam00f06ef4 + 0xf06e06;
+  iVar4 = (uintptr_t)iRam00f06ef4;
   piVar1 = (int *)(*(uint32_t *)((char *)thAt<0x164>(this)));
   if (piVar1 != 0) {
     iVar3 = piVar1[6];
@@ -482,7 +482,7 @@ int * EditBox::CreateClone()
 // ---- GetTypeName @ 00f06dc8
 int EditBox::GetTypeName()
 {
-  return (int)(iRam00f06dd0 + 0xf06dce);
+  return (int)((uintptr_t)iRam00f06dd0);
 }
 
 // ---- UpdateSelf @ 00f08ba8
@@ -495,7 +495,7 @@ void EditBox::UpdateSelf(float f)
   }
   reinterpret_cast<Frame *>(this)->UpdateSelf(f);
   this->CheckForReason();
-  if ((uint32_t)reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f070bc + 0xf070a6))
+  if ((uint32_t)reinterpret_cast<FrameManager *>(**(uint32_t **)((uintptr_t)iRam00f070bc))
           ->getCurEditBox() != (uint32_t)(uintptr_t)this) {
     (*(uint32_t *)((char *)thAt<0x198>(this))) = 1;
     (*(uint32_t *)((char *)thAt<0x194>(this))) = 0;
@@ -541,7 +541,7 @@ int EditBox::Save(tinyxml2::XMLElement* p1, bool b2)
   uint64_t uVar8;
   uint32_t auStack_a8 [33];
 
-  iVar5 = iRam00f09cc8 + 0xf0999e;
+  iVar5 = (uintptr_t)iRam00f09cc8;
   iVar1 = Frame::Save(p1, b2);
   if (iVar1 == 0) {
     stub_stub_func_0x00f0b8c6();
@@ -554,7 +554,7 @@ int EditBox::Save(tinyxml2::XMLElement* p1, bool b2)
     iVar5 = (*(int32_t *)((char *)thAt<0x16c>(this)));
     if (iVar5 != iRam00f09f0c) {
 LAB_00f099d2:
-      uVar2 = stub_stub_XMLElement_FindOrCreateAttribute(iVar1, iRam00f09cd0 + 0xf099da);
+      uVar2 = stub_stub_XMLElement_FindOrCreateAttribute(iVar1, (uintptr_t)iRam00f09cd0);
       stub_stub_XMLAttribute_SetAttribute(uVar2, iVar5);
       pcVar7 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
 LAB_00f099e4:
@@ -562,8 +562,8 @@ LAB_00f099e4:
     }
     if ((*(int8_t *)((char *)thAt<0x170>(this))) != '\0') {
 LAB_00f09a00:
-      uVar2 = stub_stub_XMLElement_FindOrCreateAttribute(iVar1, iRam00f09cd4 + 0xf09a08);
-      stub_stub_XMLAttribute_SetAttribute_2(uVar2, iRam00f09cd8 + 0xf09a10);
+      uVar2 = stub_stub_XMLElement_FindOrCreateAttribute(iVar1, (uintptr_t)iRam00f09cd4);
+      stub_stub_XMLAttribute_SetAttribute_2(uVar2, (uintptr_t)iRam00f09cd8);
       pcVar7 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
 LAB_00f09a14:
       if (pcVar7 != 0) goto LAB_00f09a1a;
@@ -573,8 +573,8 @@ LAB_00f09a14:
 LAB_00f09eaa:
     if ((*(int32_t *)((char *)thAt<0x178>(this))) << 0x1a < 0) {
 LAB_00f09e5a:
-      uVar2 = stub_stub_XMLElement_FindOrCreateAttribute(iVar1, iRam00f09f00 + 0xf09e62);
-      stub_stub_XMLAttribute_SetAttribute_2(uVar2, iRam00f09f04 + 0xf09e6a);
+      uVar2 = stub_stub_XMLElement_FindOrCreateAttribute(iVar1, (uintptr_t)iRam00f09f00);
+      stub_stub_XMLAttribute_SetAttribute_2(uVar2, (uintptr_t)iRam00f09f04);
       pcVar7 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       goto LAB_00f09a60;
     }
@@ -582,7 +582,7 @@ LAB_00f09eb4:
     iVar5 = (*(int32_t *)((char *)thAt<0x178>(this)));
     if (iVar5 != iRam00f09f10) {
 LAB_00f09a7e:
-      uVar2 = stub_stub_XMLElement_FindOrCreateAttribute(iVar1, iRam00f09ce4 + 0xf09a86);
+      uVar2 = stub_stub_XMLElement_FindOrCreateAttribute(iVar1, (uintptr_t)iRam00f09ce4);
       stub_stub_XMLAttribute_SetAttribute(uVar2, iVar5);
       pcVar7 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       goto LAB_00f09a90;
@@ -591,7 +591,7 @@ LAB_00f09ec2:
     iVar5 = (*(int32_t *)((char *)thAt<0x184>(this)));
     if (iVar5 != 0) {
 LAB_00f09e70:
-      uVar2 = stub_stub_XMLElement_FindOrCreateAttribute(iVar1, iRam00f09f08 + 0xf09e78);
+      uVar2 = stub_stub_XMLElement_FindOrCreateAttribute(iVar1, (uintptr_t)iRam00f09f08);
       stub_stub_XMLAttribute_SetAttribute(uVar2, iVar5);
       pcVar7 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       goto LAB_00f09aae;
@@ -601,15 +601,15 @@ LAB_00f09ecc:
     if (iVar5 != -1) {
 LAB_00f09aca:
       r52_memset(auStack_a8,0,0x80);
-      r53_sprintf(auStack_a8,iRam00f09ce8 + 0xf09ade,iVar5);
-      uVar2 = stub_stub_XMLElement_FindOrCreateAttribute(iVar1, iRam00f09cec + 0xf09aea);
+      r53_sprintf(auStack_a8,(uintptr_t)iRam00f09ce8,iVar5);
+      uVar2 = stub_stub_XMLElement_FindOrCreateAttribute(iVar1, (uintptr_t)iRam00f09cec);
       stub_stub_XMLAttribute_SetAttribute_2(uVar2, auStack_a8);
       pcVar7 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       goto LAB_00f09af4;
     }
 LAB_00f09b00:
     if ((*(int32_t *)((char *)thAt<0x164>(this))) == 0) goto LAB_00f09f14;
-    uVar2 = stub_stub_XMLDocument_NewElement(*(uint32_t *)(iVar1 + 4), iRam00f09cf0 + 0xf09b14);
+    uVar2 = stub_stub_XMLDocument_NewElement(*(uint32_t *)(iVar1 + 4), (uintptr_t)iRam00f09cf0);
     stub_stub_XMLNode_InsertEndChild(iVar1, uVar2);
     pcVar7 = *(char **)((*(int32_t *)((char *)thAt<0x164>(this))) + 0x10);
     if ((pcVar7 == 0) || (*pcVar7 == '\0')) {
@@ -619,7 +619,7 @@ LAB_00f09de4:
       if (pcVar7 == 0) goto LAB_00f09f14;
     }
     else {
-      uVar3 = stub_stub_XMLElement_FindOrCreateAttribute(uVar2, iRam00f09cf4 + 0xf09b42);
+      uVar3 = stub_stub_XMLElement_FindOrCreateAttribute(uVar2, (uintptr_t)iRam00f09cf4);
       stub_stub_XMLAttribute_SetAttribute_2(uVar3, pcVar7);
       pcVar7 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       if (pcVar7 == 0) {
@@ -647,9 +647,9 @@ LAB_00f09de4:
         r52_memset(auStack_a8,0,0x80);
         uVar8 = ui01_db((double)(int32_t)ui01_w32(cVar4));
         uVar8 = ui01_aeabi_ddiv((int)uVar8, (int)((uint64_t)uVar8 >> 0x20), uRam00f09cc0, uRam00f09cc4);
-        r53_sprintf(auStack_a8,iRam00f09cf8 + 0xf09bfa,(int)uVar8,
+        r53_sprintf(auStack_a8,(uintptr_t)iRam00f09cf8,(int)uVar8,
                         (int)((uint64_t)uVar8 >> 0x20));
-        uVar3 = stub_stub_XMLElement_FindOrCreateAttribute(uVar2, iRam00f09cfc + 0xf09c06);
+        uVar3 = stub_stub_XMLElement_FindOrCreateAttribute(uVar2, (uintptr_t)iRam00f09cfc);
         stub_stub_XMLAttribute_SetAttribute_2(uVar3, auStack_a8);
         pcVar7 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
         if (pcVar7 == 0) {
@@ -657,9 +657,9 @@ LAB_00f09de4:
         }
       }
       if ((*pcVar7 == '\0') &&
-         (*(int *)(iRam00f09d00 + 0xf09c30) != *(int *)((*(int32_t *)((char *)thAt<0x164>(this))) + 0xb0))) {
-        r53_sprintf(auStack_a8,iRam00f09d04 + 0xf09c3e);
-        uVar3 = stub_stub_XMLElement_FindOrCreateAttribute(uVar2, iRam00f09d08 + 0xf09c48);
+         (*(int *)((uintptr_t)iRam00f09d00) != *(int *)((*(int32_t *)((char *)thAt<0x164>(this))) + 0xb0))) {
+        r53_sprintf(auStack_a8,(uintptr_t)iRam00f09d04);
+        uVar3 = stub_stub_XMLElement_FindOrCreateAttribute(uVar2, (uintptr_t)iRam00f09d08);
         stub_stub_XMLAttribute_SetAttribute_2(uVar3, auStack_a8);
         pcVar7 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
         if (pcVar7 == 0) {
@@ -690,8 +690,8 @@ LAB_00f09de4:
         if (iVar5 == 2) {
           uVar3 = stub_stub_func_0x00f0c21c();
         }
-        uVar3 = stub_stub_XMLElement_FindOrCreateAttribute(uVar3, iRam00f09edc + 0xf09d3a);
-        stub_stub_XMLAttribute_SetAttribute_2(uVar3, iRam00f09ee0 + 0xf09d42);
+        uVar3 = stub_stub_XMLElement_FindOrCreateAttribute(uVar3, (uintptr_t)iRam00f09edc);
+        stub_stub_XMLAttribute_SetAttribute_2(uVar3, (uintptr_t)iRam00f09ee0);
         pcVar7 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
         if (pcVar7 == 0) {
           stub_stub_func_0x00f0bea0();
@@ -706,8 +706,8 @@ LAB_00f09de4:
         if (iVar5 == 2) {
           uVar3 = stub_stub_func_0x00f0c160();
         }
-        uVar3 = stub_stub_XMLElement_FindOrCreateAttribute(uVar3, iRam00f09ee4 + 0xf09d7c);
-        stub_stub_XMLAttribute_SetAttribute_2(uVar3, iRam00f09ee8 + 0xf09d84);
+        uVar3 = stub_stub_XMLElement_FindOrCreateAttribute(uVar3, (uintptr_t)iRam00f09ee4);
+        stub_stub_XMLAttribute_SetAttribute_2(uVar3, (uintptr_t)iRam00f09ee8);
         pcVar7 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
         if (pcVar7 == 0) {
           stub_stub_func_0x00f0b4dc();
@@ -718,8 +718,8 @@ LAB_00f09de4:
       }
       if (*pcVar7 == '\0') {
         if (*(int *)((*(int32_t *)((char *)thAt<0x164>(this))) + 0xac) != -1) {
-          r53_sprintf(auStack_a8,iRam00f09eec + 0xf09dd0);
-          uVar2 = stub_stub_XMLElement_FindOrCreateAttribute(uVar2, iRam00f09ef0 + 0xf09dda);
+          r53_sprintf(auStack_a8,(uintptr_t)iRam00f09eec);
+          uVar2 = stub_stub_XMLElement_FindOrCreateAttribute(uVar2, (uintptr_t)iRam00f09ef0);
           stub_stub_XMLAttribute_SetAttribute_2(uVar2, auStack_a8);
           goto LAB_00f09de2;
         }
@@ -746,7 +746,7 @@ LAB_00f099ea:
       stub_stub_FixedString_release(auStack_a8[0]);
       iVar6 = (*(int32_t *)((char *)thAt<0x16c>(this)));
       if ((iVar6 != *(int *)(*(int *)(iVar5 + 0x14) + 0x16c)) && (iVar6 + iRam00f09ef8 != 0)) {
-        uVar2 = stub_stub_XMLElement_FindOrCreateAttribute(iVar1, iRam00f09efc + 0xf09e4e);
+        uVar2 = stub_stub_XMLElement_FindOrCreateAttribute(iVar1, (uintptr_t)iRam00f09efc);
         stub_stub_XMLAttribute_SetAttribute(uVar2, iVar6);
       }
       pcVar7 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
@@ -759,7 +759,7 @@ LAB_00f09a1a:
     iVar5 = (*(int32_t *)((char *)thAt<0x174>(this)));
     if (0 < iVar5) {
 LAB_00f09a30:
-      uVar2 = stub_stub_XMLElement_FindOrCreateAttribute(iVar1, iRam00f09cdc + 0xf09a38);
+      uVar2 = stub_stub_XMLElement_FindOrCreateAttribute(iVar1, (uintptr_t)iRam00f09cdc);
       stub_stub_XMLAttribute_SetAttribute(uVar2, iVar5);
       pcVar7 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
     }
@@ -800,14 +800,14 @@ LAB_00f09af4:
   }
 LAB_00f09f14:
   if ((*(int32_t *)((char *)thAt<0x168>(this))) != 0) {
-    uVar2 = stub_stub_XMLDocument_NewElement(*(uint32_t *)(iVar1 + 4), iRam00f0a260 + 0xf09f28);
+    uVar2 = stub_stub_XMLDocument_NewElement(*(uint32_t *)(iVar1 + 4), (uintptr_t)iRam00f0a260);
     stub_stub_XMLNode_InsertEndChild(iVar1, uVar2);
     pcVar7 = *(char **)((*(int32_t *)((char *)thAt<0x168>(this))) + 0x10);
     if ((pcVar7 != 0) && (*pcVar7 != '\0')) {
-      uVar3 = stub_stub_XMLElement_FindOrCreateAttribute(uVar2, iRam00f0a264 + 0xf09f52);
+      uVar3 = stub_stub_XMLElement_FindOrCreateAttribute(uVar2, (uintptr_t)iRam00f0a264);
       stub_stub_XMLAttribute_SetAttribute_2(uVar3, pcVar7);
-      uVar3 = stub_stub_XMLElement_FindOrCreateAttribute(uVar2, iRam00f0a268 + 0xf09f62);
-      stub_stub_XMLAttribute_SetAttribute_2(uVar3, iRam00f0a26c + 0xf09f6a);
+      uVar3 = stub_stub_XMLElement_FindOrCreateAttribute(uVar2, (uintptr_t)iRam00f0a268);
+      stub_stub_XMLAttribute_SetAttribute_2(uVar3, (uintptr_t)iRam00f0a26c);
       pcVar7 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       if (pcVar7 == 0) {
         stub_stub_func_0x00f0bd7c();
@@ -834,9 +834,9 @@ LAB_00f09f14:
         r52_memset(auStack_a8,0,0x80);
         uVar8 = ui01_db((double)(int32_t)ui01_w32(cVar4));
         uVar8 = ui01_aeabi_ddiv((int)uVar8, (int)((uint64_t)uVar8 >> 0x20), uRam00f0a258, uRam00f0a25c);
-        r53_sprintf(auStack_a8,iRam00f0a270 + 0xf0a01c,(int)uVar8,
+        r53_sprintf(auStack_a8,(uintptr_t)iRam00f0a270,(int)uVar8,
                         (int)((uint64_t)uVar8 >> 0x20));
-        uVar3 = stub_stub_XMLElement_FindOrCreateAttribute(uVar2, iRam00f0a274 + 0xf0a028);
+        uVar3 = stub_stub_XMLElement_FindOrCreateAttribute(uVar2, (uintptr_t)iRam00f0a274);
         stub_stub_XMLAttribute_SetAttribute_2(uVar3, auStack_a8);
         pcVar7 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
         if (pcVar7 == 0) {
@@ -844,9 +844,9 @@ LAB_00f09f14:
         }
       }
       if ((*pcVar7 == '\0') &&
-         (*(int *)(iRam00f0a278 + 0xf0a052) != *(int *)((*(int32_t *)((char *)thAt<0x168>(this))) + 0xb0))) {
-        r53_sprintf(auStack_a8,iRam00f0a27c + 0xf0a060);
-        uVar3 = stub_stub_XMLElement_FindOrCreateAttribute(uVar2, iRam00f0a280 + 0xf0a06a);
+         (*(int *)((uintptr_t)iRam00f0a278) != *(int *)((*(int32_t *)((char *)thAt<0x168>(this))) + 0xb0))) {
+        r53_sprintf(auStack_a8,(uintptr_t)iRam00f0a27c);
+        uVar3 = stub_stub_XMLElement_FindOrCreateAttribute(uVar2, (uintptr_t)iRam00f0a280);
         stub_stub_XMLAttribute_SetAttribute_2(uVar3, auStack_a8);
         pcVar7 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
         if (pcVar7 == 0) {
@@ -877,8 +877,8 @@ LAB_00f09f14:
         if (iVar5 == 2) {
           uVar3 = stub_stub_func_0x00f0c174();
         }
-        uVar3 = stub_stub_XMLElement_FindOrCreateAttribute(uVar3, iRam00f0a284 + 0xf0a106);
-        stub_stub_XMLAttribute_SetAttribute_2(uVar3, iRam00f0a288 + 0xf0a10e);
+        uVar3 = stub_stub_XMLElement_FindOrCreateAttribute(uVar3, (uintptr_t)iRam00f0a284);
+        stub_stub_XMLAttribute_SetAttribute_2(uVar3, (uintptr_t)iRam00f0a288);
         pcVar7 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
         if (pcVar7 == 0) {
           stub_stub_func_0x00f0beaa();
@@ -893,8 +893,8 @@ LAB_00f09f14:
         if (iVar5 == 2) {
           uVar3 = stub_stub_func_0x00f0c208();
         }
-        uVar3 = stub_stub_XMLElement_FindOrCreateAttribute(uVar3, iRam00f0a28c + 0xf0a148);
-        stub_stub_XMLAttribute_SetAttribute_2(uVar3, iRam00f0a290 + 0xf0a150);
+        uVar3 = stub_stub_XMLElement_FindOrCreateAttribute(uVar3, (uintptr_t)iRam00f0a28c);
+        stub_stub_XMLAttribute_SetAttribute_2(uVar3, (uintptr_t)iRam00f0a290);
         pcVar7 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
         if (pcVar7 == 0) {
           stub_stub_func_0x00f0b396();
@@ -904,8 +904,8 @@ LAB_00f09f14:
         stub_stub_func_0x00f0b88c();
       }
       if ((*pcVar7 == '\0') && (*(int *)((*(int32_t *)((char *)thAt<0x168>(this))) + 0xac) != -1)) {
-        r53_sprintf(auStack_a8,iRam00f0a294 + 0xf0a190);
-        uVar2 = stub_stub_XMLElement_FindOrCreateAttribute(uVar2, iRam00f0a298 + 0xf0a19a);
+        r53_sprintf(auStack_a8,(uintptr_t)iRam00f0a294);
+        uVar2 = stub_stub_XMLElement_FindOrCreateAttribute(uVar2, (uintptr_t)iRam00f0a298);
         stub_stub_XMLAttribute_SetAttribute_2(uVar2, auStack_a8);
       }
     }
@@ -951,7 +951,7 @@ void EditBox::AddStringToHistory(char const* p1)
   int iStack_30;
   int aiStack_2c [2];
 
-  iVar7 = iRam00f08ba0 + 0xf089b8;
+  iVar7 = (uintptr_t)iRam00f08ba0;
   if (__b_p1 == 0) {
     return;
   }
@@ -1148,7 +1148,7 @@ void EditBox::CheckForReason()
   uint32_t uStack_24;
   int aiStack_20 [2];
 
-  iVar6 = iRam00f072c8 + 0xf070d4;
+  iVar6 = (uintptr_t)iRam00f072c8;
   if ((int)(*(uint32_t *)((char *)thAt<0x190>(this))) < 0) {
     (*(uint32_t *)((char *)thAt<0x190>(this))) = 0;
     iVar3 = (*(int32_t *)((char *)thAt<0x164>(this)));
@@ -1196,7 +1196,7 @@ joined_r0x00f07110:
     uStack_24 = 0;
     uVar7 = *(uint *)(*(int *)(iVar3 + 0xb4) + -0xc);
     if (uVar7 < uVar4) {
-      stub_stub_func_0x018702cc(iRam00f072d8 + 0xf072ac,iRam00f072dc + 0xf072ae,uVar4,uVar7);
+      stub_stub_func_0x018702cc((uintptr_t)iRam00f072d8,(uintptr_t)iRam00f072dc,uVar4,uVar7);
       if (aiStack_20[0] + -0xc != *(int *)(iVar6 + iRam00f072d4)) {
         stub_stub_func_0x00f06dd4(aiStack_20[0] + -0xc,aiStack_20 + 1);
       }
@@ -1336,7 +1336,7 @@ int EditBox::ClearSel()
   uVar4 = uVar4 - uVar1;
   uVar2 = *(uint32_t *)(*(uint32_t *)((*(uint32_t *)((char *)thAt<0x164>(this))) + 0xb4) - 0xc);
   if (uVar2 < uVar1) {
-    stub_stub_func_0x018702cc(iRam00f079bc + 0xf079b8, iRam00f079c0 + 0xf079ba, uVar1);
+    stub_stub_func_0x018702cc((uintptr_t)iRam00f079bc, (uintptr_t)iRam00f079c0, uVar1);
     return iVar3;
   }
   uVar2 = uVar2 - uVar1;
@@ -1444,7 +1444,7 @@ void EditBox::Encrypt()
                       *(uint32_t *)(*(int *)((*(int32_t *)((char *)thAt<0x164>(this))) + 0xb4) + -0xc),0),
      0 < iVar2)) {
     iVar6 = 0;
-    puVar3 = *(uint **)(iRam00f0753c + 0xf074e2);
+    puVar3 = *(uint **)((uintptr_t)iRam00f0753c);
     do {
       iVar5 = (*(int32_t *)((char *)thAt<0x164>(this)));
       iVar4 = *(int *)(iVar5 + 0xb4);
@@ -1511,10 +1511,10 @@ void EditBox::GetTextExtentWidth(char const* p1)
   uint32_t uStack_18;
   uint8_t auStack_14 [4];
 
-  ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f0808c + 0xf08048) + thVSlot<0x38>()))))
-            ((int *)**(uint32_t **)(iRam00f0808c + 0xf08048),
+  ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)((uintptr_t)iRam00f0808c) + thVSlot<0x38>()))))
+            ((int *)**(uint32_t **)((uintptr_t)iRam00f0808c),
              *(uint32_t *)
-              (*(int *)(**(int **)(iRam00f08090 + 0xf08054) + 0xd0) +
+              (*(int *)(**(int **)((uintptr_t)iRam00f08090) + 0xd0) +
                *(int *)((*(int32_t *)((char *)thAt<0x164>(this))) + 0xa4) * 0x24 + 0x14),__b_p1,&uStack_18,
              auStack_14,0);
   stub_FloatToInt(uStack_18);
@@ -1539,7 +1539,7 @@ bool EditBox::IsCursorVisible()
   if ((*(uint32_t *)((char *)thAt<0x190>(this))) != (*(uint32_t *)((char *)thAt<0x188>(this)))) {
     return false;
   }
-  if ((uint32_t)reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f070bc + 0xf070a6))
+  if ((uint32_t)reinterpret_cast<FrameManager *>(**(uint32_t **)((uintptr_t)iRam00f070bc))
           ->getCurEditBox() != (uint32_t)(uintptr_t)this) {
     return false;
   }
@@ -1553,7 +1553,7 @@ void EditBox::OnChangeText()
 
   iVar1 = reinterpret_cast<Frame *>(this)->hasScriptsEvent(2);
   if (iVar1 != 0) {
-    reinterpret_cast<Frame *>(this)->CallScript((char const *)(uintptr_t)(2), (char const *)(uintptr_t)(iRam00f07304 + 0xf07300));
+    reinterpret_cast<Frame *>(this)->CallScript((char const *)(uintptr_t)(2), (char const *)(uintptr_t)((uintptr_t)iRam00f07304));
   }
   return;
 }
@@ -1579,7 +1579,7 @@ void EditBox::OnChar(Ogre::InputEvent const& p1, bool b2)
   iVar1 = reinterpret_cast<Frame *>(this)->hasScriptsEvent(3);
   if (iVar1 != 0) {
     cStack_19 = '\x01';
-    reinterpret_cast<Frame *>(this)->CallFunction(3, (char const *)(uintptr_t)(iRam00f08e78 + 0xf08c8a), (*(uint32_t *)((char *)thAt<0x188>(this))), (*(uint32_t *)((char *)thAt<0x190>(this))), &cStack_19);
+    reinterpret_cast<Frame *>(this)->CallFunction(3, (char const *)(uintptr_t)((uintptr_t)iRam00f08e78), (*(uint32_t *)((char *)thAt<0x188>(this))), (*(uint32_t *)((char *)thAt<0x190>(this))), &cStack_19);
     if (cStack_19 == '\0') {
       return;
     }
@@ -1595,9 +1595,9 @@ void EditBox::OnChar(Ogre::InputEvent const& p1, bool b2)
   }
   iVar1 = reinterpret_cast<Frame *>(this)->hasScriptsEvent(0xb);
   if (iVar1 != 0) {
-    reinterpret_cast<Frame *>(this)->CallScript((char const *)(uintptr_t)(0xb), (char const *)(uintptr_t)(iRam00f08e88 + 0xf08e0a));
+    reinterpret_cast<Frame *>(this)->CallScript((char const *)(uintptr_t)(0xb), (char const *)(uintptr_t)((uintptr_t)iRam00f08e88));
   }
-  reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f08e7c + 0xf08cd4))->setCurEditBox(0);
+  reinterpret_cast<FrameManager *>(**(uint32_t **)((uintptr_t)iRam00f08e7c))->setCurEditBox(0);
   return;
 }
 
@@ -1701,7 +1701,7 @@ void EditBox::ReplaceSelectText(char const* p1)
 
   iVar3 = (*(int32_t *)((char *)thAt<0x190>(this)));
   iVar5 = (*(int32_t *)((char *)thAt<0x188>(this)));
-  iVar7 = iRam00f07768 + 0xf075ae;
+  iVar7 = (uintptr_t)iRam00f07768;
   if (iVar3 != iVar5) {
     if (iVar3 < iVar5) {
       iVar5 = iVar3;
@@ -1712,7 +1712,7 @@ void EditBox::ReplaceSelectText(char const* p1)
       uVar4 = (*(uint32_t *)((char *)thAt<0x190>(this)));
     }
     if (*(uint *)(*(int *)((*(int32_t *)((char *)thAt<0x164>(this))) + 0xb4) + -0xc) < uVar4) {
-      stub_stub_func_0x018702cc(iRam00f07770 + 0xf07712,iRam00f07774 + 0xf07714);
+      stub_stub_func_0x018702cc((uintptr_t)iRam00f07770,(uintptr_t)iRam00f07774);
       iVar5 = *(int *)(iVar7 + iRam00f0776c);
       do {
         do {
@@ -1883,7 +1883,7 @@ void EditBox::ValueToCaption()
   uint8_t auStack_90 [128];
 
   uVar1 = ui01_aeabi_d2iz((*(uint32_t *)((char *)thAt<0x1a8>(this))), (*(uint32_t *)((char *)thAt<0x1ac>(this))));
-  r53_sprintf(auStack_90,iRam00f07360 + 0xf07324,uVar1);
+  r53_sprintf(auStack_90,(uintptr_t)iRam00f07360,uVar1);
   uVar1 = r52_strlen(auStack_90);
   gnustl_abi::assign_range(*(uint32_t *)((*(int32_t *)((char *)thAt<0x164>(this))) + 0xb4), (char const *)auStack_90, uVar1);
   uVar1 = *(uint32_t *)(*(int *)((*(int32_t *)((char *)thAt<0x164>(this))) + 0xb4) + -0xc);
@@ -1907,7 +1907,7 @@ void EditBox::clearHistory()
   piVar2 = ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x1c4>(this))));
   piVar6 = ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x1c8>(this))));
   if (piVar2 != piVar6) {
-    iVar5 = *(int *)(iRam00f08004 + 0xf07fbe);
+    iVar5 = *(int *)((uintptr_t)iRam00f08004);
     piVar3 = piVar2;
     do {
       while( true ) {
@@ -1950,7 +1950,7 @@ void EditBox::enableIME(bool b1, int n2)
   int iVar4;
   uint32_t *puVar5;
 
-  iVar4 = iRam00f081a0 + 0xf08152;
+  iVar4 = (uintptr_t)iRam00f081a0;
   if (b1 == 0) {
     puVar5 = *(uint32_t **)(iVar4 + iRam00f081a4);
   }

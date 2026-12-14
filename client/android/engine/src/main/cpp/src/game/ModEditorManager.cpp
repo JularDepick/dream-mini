@@ -28,7 +28,7 @@ ModEditorManager::~ModEditorManager() {
   uint8_t auStack_14 [4];
 
   fld_0x20c_u32() = 0;
-  iVar2 = *(int *)(uintptr_t)(iRam007f55d4 + 0x7f5422);
+  iVar2 = *(int *)(uintptr_t)((uintptr_t)iRam007f55d4);
   iVar3 = fld_0x21c_i32() + -0xc;
   if ((iVar3 != iVar2) &&
      (iVar1 = stub_func_0x00a3795c(fld_0x21c_i32() + -4, 0xffffffff), iVar1 < 1)) {
@@ -102,7 +102,7 @@ ModEditorManager::~ModEditorManager() {
   }
   stub_func_0x007f53cc(((uintptr_t)this) + 0x120);
   stub_func_0x007f5390(((uintptr_t)this) + 0x104);
-  **(uint32_t **)(uintptr_t)(iRam007f55d8 + 0x7f5566) = 0;
+  **(uint32_t **)(uintptr_t)((uintptr_t)iRam007f55d8) = 0;
   return;
 }
 
@@ -115,7 +115,7 @@ ModEditorManager::ModEditorManager() {
   int *piVar5;
 
   fld_0x10c_u32() = 0;
-  piVar5 = (decltype(piVar5))(uintptr_t)(*(int **)(uintptr_t)(iRam007f5834 + 0x7f55fa));
+  piVar5 = (decltype(piVar5))(uintptr_t)(*(int **)(uintptr_t)((uintptr_t)iRam007f5834));
   fld_0x110_u32() = 0;
   fld_0x114_u32() = 0x3f800000;
   *piVar5 = (int)(uintptr_t)this;
@@ -232,13 +232,13 @@ void ModEditorManager::onImagePicked(bool b1) {
     stub_Ogre_LogMessage(("!!!!!!!!!!!!OnImagePicked!!!!!!!!!!!! failed"));
   }
   else {
-    puVar1 = (decltype(puVar1))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam007ee198 + 0x7ee144));
-    uVar2 = **(uint32_t **)(uintptr_t)(iRam007ee19c + 0x7ee148);
+    puVar1 = (decltype(puVar1))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam007ee198));
+    uVar2 = **(uint32_t **)(uintptr_t)((uintptr_t)iRam007ee19c);
     auStack_14[0] = stub_FixedString_insert(*puVar1, 0xffffffff);
     stub_ResourceManager_forceReload(uVar2, auStack_14);
     stub_FixedString_release(auStack_14[0]);
     uVar2 = stub_ScriptVM_game();
-    stub_ScriptVM_callFunction(uVar2, ("OnImagePicked"), iRam007ee1a4 + 0x7ee170, *puVar1);
+    stub_ScriptVM_callFunction(uVar2, ("OnImagePicked"), (uintptr_t)iRam007ee1a4, *puVar1);
   }
   return;
 }
@@ -478,7 +478,7 @@ int ModEditorManager::ensureMapHasDefualtMod(int64_t v1, int n2) {
 // ---- checkFileExit @ 007ef088  (_ZN16ModEditorManager13checkFileExitEPc)
 void ModEditorManager::checkFileExit(uintptr_t p1) {
   uintptr_t __b_p1 = (uintptr_t)p1;
-  stub_FileManager_isFileExist(**(uint32_t **)(uintptr_t)(iRam007ef098 + 0x7ef090));
+  stub_FileManager_isFileExist(**(uint32_t **)(uintptr_t)((uintptr_t)iRam007ef098));
   return;
 }
 
@@ -486,7 +486,7 @@ void ModEditorManager::checkFileExit(uintptr_t p1) {
 int ModEditorManager::modVersionToStr(int n1) {
   int iVar1;
 
-  iVar1 = iRam007ef0c4 + 0x7ef0b4;
+  iVar1 = (uintptr_t)iRam007ef0c4;
   stub_func_0x00642460(iVar1, 0x100, ("%d.%d"), (int)(uintptr_t)n1 >> 8 & 0xff,n1 & 0xff);
   return iVar1;
 }
@@ -497,7 +497,7 @@ uint32_t ModEditorManager::getCurrentEditModPath() {
   uint8_t auStack_c [4];
 
   if (fld_0x208_i32() == 0) {
-    stub_func_0x00a37978(__sret, iRam007ef0f4 + 0x7ef0f0, auStack_c);
+    stub_func_0x00a37978(__sret, (uintptr_t)iRam007ef0f4, auStack_c);
   }
   else {
     stub_func_0x00a37990(__sret, fld_0x208_i32() + 0x10);
@@ -511,7 +511,7 @@ uint32_t ModEditorManager::getCurrentEditModUuid() {
   uint8_t auStack_c [4];
 
   if (fld_0x208_i32() == 0) {
-    stub_func_0x00a37978(__sret, iRam007ef120 + 0x7ef11a, auStack_c);
+    stub_func_0x00a37978(__sret, (uintptr_t)iRam007ef120, auStack_c);
   }
   else {
     stub_func_0x00a37990();
@@ -803,14 +803,14 @@ uint32_t ModEditorManager::requestReplaceModIcon() {
   int aiStack_1c [2];
 
   stub_func_0x00a37990(&iStack_20, fld_0x208_i32() + 0x10);
-  iVar3 = iRam007ef4fc + 0x7ef424;
+  iVar3 = (uintptr_t)iRam007ef4fc;
   stub_func_0x00a379e8(&iStack_20, ("/icon.png"), 9);
   iVar2 = *(int *)(uintptr_t)(iVar3 + iRam007ef500);
   aiStack_1c[0] = iVar2 + 0xc;
   stub_func_0x00a37a18(*(uint32_t *)(uintptr_t)(iVar3 + iRam007ef504), &iStack_20);
   stub_FileManager_gamePath2StdioPath(**(uint32_t **)(uintptr_t)(iVar3 + iRam007ef508), aiStack_1c, iStack_20);
   stub_Ogre_ShowImagePicker(aiStack_1c[0], *(uint32_t *)(uintptr_t)(iVar3 + iRam007ef50c), 1, 1, 0x500, 0x500);
-  stub_func_0x00a37978(__sret, iRam007ef510 + 0x7ef472, auStack_24);
+  stub_func_0x00a37978(__sret, (uintptr_t)iRam007ef510, auStack_24);
   iVar3 = aiStack_1c[0] + -0xc;
   if ((iVar3 != iVar2) && (iVar1 = stub_func_0x00a3795c(aiStack_1c[0] + -4, 0xffffffff), iVar1 < 1)) {
     stub_func_0x00a3796c(iVar3, auStack_24);
@@ -835,14 +835,14 @@ uint32_t ModEditorManager::requestImportPngTexture(uintptr_t p1) {
 
   stub_func_0x00a37990(&iStack_20, fld_0x208_i32() + 0x10);
   uVar1 = stub_func_0x00642430(__b_p1);
-  iVar4 = iRam007ef614 + 0x7ef540;
+  iVar4 = (uintptr_t)iRam007ef614;
   stub_func_0x00a379e8(&iStack_20, __b_p1, uVar1);
   iVar3 = *(int *)(uintptr_t)(iVar4 + iRam007ef618);
   aiStack_1c[0] = iVar3 + 0xc;
   stub_func_0x00a37a18(*(uint32_t *)(uintptr_t)(iVar4 + iRam007ef61c), &iStack_20);
   stub_FileManager_gamePath2StdioPath(**(uint32_t **)(uintptr_t)(iVar4 + iRam007ef620), aiStack_1c, iStack_20);
   stub_Ogre_ShowImagePicker(aiStack_1c[0], *(uint32_t *)(uintptr_t)(iVar4 + iRam007ef624), 1, 1, 0x500, 0x500);
-  stub_func_0x00a37978(__sret, iRam007ef628 + 0x7ef58e, auStack_24);
+  stub_func_0x00a37978(__sret, (uintptr_t)iRam007ef628, auStack_24);
   iVar4 = aiStack_1c[0] + -0xc;
   if ((iVar4 != iVar3) && (iVar2 = stub_func_0x00a3795c(aiStack_1c[0] + -4, 0xffffffff), iVar2 < 1)) {
     stub_func_0x00a3796c(iVar4, auStack_24);
@@ -863,14 +863,14 @@ uint32_t ModEditorManager::requestChooseModIcon() {
   int iStack_1c;
 
   stub_func_0x00a37978(&iStack_20, ("data/mods/"), &iStack_1c);
-  iVar2 = iRam007ef720 + 0x7ef654;
+  iVar2 = (uintptr_t)iRam007ef720;
   stub_func_0x00a379e8(&iStack_20, ("tmpimage.png"), 0xc);
   iVar3 = *(int *)(uintptr_t)(iVar2 + iRam007ef724);
   iStack_1c = iVar3 + 0xc;
   stub_func_0x00a37a18(*(uint32_t *)(uintptr_t)(iVar2 + iRam007ef728), &iStack_20);
   stub_FileManager_gamePath2StdioPath(**(uint32_t **)(uintptr_t)(iVar2 + iRam007ef72c), &iStack_1c, iStack_20);
   stub_Ogre_ShowImagePicker(iStack_1c, *(uint32_t *)(uintptr_t)(iVar2 + iRam007ef730), 1, 1, 0x500, 0x500);
-  stub_func_0x00a37978(this, iRam007ef734 + 0x7ef6a0, auStack_24);
+  stub_func_0x00a37978(this, (uintptr_t)iRam007ef734, auStack_24);
   iVar2 = iStack_1c + -0xc;
   if ((iVar2 != iVar3) && (iVar1 = stub_func_0x00a3795c(iStack_1c + -4, 0xffffffff), iVar1 < 1)) {
     stub_func_0x00a3796c(iVar2, auStack_24);
@@ -1036,7 +1036,7 @@ void ModEditorManager::clearBiomeDef() {
   iVar2 = fld_0x20c_i32();
   if (iVar2 != 0) {
     if (*(int **)(uintptr_t)(iVar2 + 0x324) != (int *)(uintptr_t)0x0) {
-      iVar4 = *(int *)(uintptr_t)(iRam007efab4 + 0x7ef9a2);
+      iVar4 = *(int *)(uintptr_t)((uintptr_t)iRam007efab4);
       piVar3 = (decltype(piVar3))(uintptr_t)(*(int **)(uintptr_t)(iVar2 + 0x324));
 LAB_007ef9dc:
       do {
@@ -1161,7 +1161,7 @@ void ModEditorManager::resetCurrentEditMod() {
   uint32_t *puVar2;
   uint32_t *puVar3;
 
-  puVar3 = (decltype(puVar3))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam007efbf0 + 0x7efbbe));
+  puVar3 = (decltype(puVar3))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam007efbf0));
   uVar1 = stub_ModManager_getMapDefaultModUUID(*puVar3);
   puVar2 = (decltype(puVar2))(uintptr_t)((uint32_t *)(uintptr_t)stub_ModManager_getModDescByUUID(*puVar3, uVar1));
   __pfldw<uint32_t *>(fld_0x208_u32()) = puVar2;
@@ -1186,7 +1186,7 @@ void ModEditorManager::requestSaveTempMapModSetting() {
   int aiStack_1c [2];
 
   resetCurrentEditMod();
-  iVar2 = iRam007efd04 + 0x7efc0a;
+  iVar2 = (uintptr_t)iRam007efd04;
   if (fld_0x20c_i32() != 0) {
     stub_ModManager_parseMod(**(uint32_t **)(uintptr_t)(iVar2 + iRam007efd08), fld_0x20c_i32(), 1, 0xffffffff);
   }
@@ -1786,7 +1786,7 @@ void ModEditorManager::ReLoadNpcTaskMod() {
   uintptr_t v1 = 0;
   uintptr_t v2 = 0;
   uintptr_t v3 = 0;
-  stub_ModManager_LoadNpcTaskMod(**(uint32_t **)(uintptr_t)(iRam007f05e8 + 0x7f05de), fld_0x20c_u32(), 0x20c, **(uint32_t **)(uintptr_t)(iRam007f05e8 + 0x7f05de), v3);
+  stub_ModManager_LoadNpcTaskMod(**(uint32_t **)(uintptr_t)((uintptr_t)iRam007f05e8), fld_0x20c_u32(), 0x20c, **(uint32_t **)(uintptr_t)((uintptr_t)iRam007f05e8), v3);
   return;
 }
 
@@ -1795,7 +1795,7 @@ void ModEditorManager::ReLoadNpcPlotMod() {
   uintptr_t v1 = 0;
   uintptr_t v2 = 0;
   uintptr_t v3 = 0;
-  stub_ModManager_LoadNpcPlotMod(**(uint32_t **)(uintptr_t)(iRam007f0604 + 0x7f05fa), fld_0x20c_u32(), 0x20c, **(uint32_t **)(uintptr_t)(iRam007f0604 + 0x7f05fa), v3);
+  stub_ModManager_LoadNpcPlotMod(**(uint32_t **)(uintptr_t)((uintptr_t)iRam007f0604), fld_0x20c_u32(), 0x20c, **(uint32_t **)(uintptr_t)((uintptr_t)iRam007f0604), v3);
   return;
 }
 
@@ -1804,7 +1804,7 @@ void ModEditorManager::ReLoadNpcShopMod() {
   uintptr_t v1 = 0;
   uintptr_t v2 = 0;
   uintptr_t v3 = 0;
-  stub_ModManager_LoadNpcShopMod(**(uint32_t **)(uintptr_t)(iRam007f0620 + 0x7f0616), fld_0x20c_u32(), 0x20c, **(uint32_t **)(uintptr_t)(iRam007f0620 + 0x7f0616), v3);
+  stub_ModManager_LoadNpcShopMod(**(uint32_t **)(uintptr_t)((uintptr_t)iRam007f0620), fld_0x20c_u32(), 0x20c, **(uint32_t **)(uintptr_t)((uintptr_t)iRam007f0620), v3);
   return;
 }
 
@@ -1920,8 +1920,8 @@ uint32_t ModEditorManager::getNpcShopKeys(int n1) {
   int iStack_b4;
   int aiStack_b0 [35];
 
-  iVar4 = iRam007f0918 + 0x7f0782;
-  stub_func_0x00a37978(&iStack_e8, iRam007f091c + 0x7f0790, auStack_f0);
+  iVar4 = (uintptr_t)iRam007f0918;
+  stub_func_0x00a37978(&iStack_e8, (uintptr_t)iRam007f091c, auStack_f0);
   stub_func_0x00a37f38(aiStack_e4, &iStack_e8, 0x18);
   iVar5 = *(int *)(uintptr_t)(iVar4 + iRam007f0920);
   if ((iStack_e8 + -0xc != iVar5) && (iVar3 = stub_func_0x00a3795c(iStack_e8 + -4, 0xffffffff), iVar3 < 1)) {
@@ -1932,7 +1932,7 @@ uint32_t ModEditorManager::getNpcShopKeys(int n1) {
     iVar3 = 0;
     if (piVar7 != (int *)(uintptr_t)0x0) {
       piVar1 = (decltype(piVar1))(uintptr_t)(aiStack_e4 + 2);
-      iVar6 = iRam007f0924 + 0x7f07da;
+      iVar6 = (uintptr_t)iRam007f0924;
       do {
         while(true) {
           iVar8 = piVar7[1];
@@ -1997,10 +1997,10 @@ uint32_t ModEditorManager::getItemForeignIds(uintptr_t p1) {
   int iStack_b4;
   int aiStack_b0 [35];
 
-  iVar3 = iRam007f0b00 + 0x7f0952;
+  iVar3 = (uintptr_t)iRam007f0b00;
   stub_func_0x00a37a24(aiStack_e4, 0x18);
   piVar1 = (decltype(piVar1))(uintptr_t)(aiStack_e4 + 2);
-  stub_func_0x00a37a30(piVar1, iRam007f0b04 + 0x7f096a, 1);
+  stub_func_0x00a37a30(piVar1, (uintptr_t)iRam007f0b04, 1);
   if (__b_p1 != 0) {
     iVar6 = *(int *)(uintptr_t)(__b_p1 + 0x1e0);
     __b_p1 = (uintptr_t) __b_p1 + 0x1d8;
@@ -2015,7 +2015,7 @@ uint32_t ModEditorManager::getItemForeignIds(uintptr_t p1) {
           uVar7 = stub_func_0x00a37dbc(piVar1, uVar7);
           stub_func_0x00a37a30(uVar7, iVar5, 10);
           uVar7 = stub_func_0x00a37a30(uVar7, iStack_e8, *(uint32_t *)(uintptr_t)(iStack_e8 + -0xc));
-          stub_func_0x00a37a30(uVar7, iRam007f0b10 + 0x7f09de, 3);
+          stub_func_0x00a37a30(uVar7, (uintptr_t)iRam007f0b10, 3);
           iVar8 = iStack_e8 + -0xc;
           if ((iVar8 == *(int *)(uintptr_t)(iVar3 + iRam007f0b14)) ||
              (iVar2 = stub_func_0x00a3795c(iStack_e8 + -4, 0xffffffff), 0 < iVar2)) break;
@@ -2028,7 +2028,7 @@ uint32_t ModEditorManager::getItemForeignIds(uintptr_t p1) {
     }
   }
 LAB_007f0a14:
-  stub_func_0x00a37a30(piVar1, iRam007f0b18 + 0x7f0a1c, 1);
+  stub_func_0x00a37a30(piVar1, (uintptr_t)iRam007f0b18, 1);
   stub_func_0x00a37c14(__sret, aiStack_e4 + 3);
   aiStack_e4[2] = *(int *)(uintptr_t)(iVar3 + iRam007f0b1c);
   aiStack_e4[0] = aiStack_e4[2] + 0xc;
@@ -2077,9 +2077,9 @@ uint32_t ModEditorManager::getBlockForeignIds(uintptr_t p1) {
   int iStack_b4;
   int aiStack_b0 [35];
 
-  iVar3 = iRam007f0d40 + 0x7f0b46;
+  iVar3 = (uintptr_t)iRam007f0d40;
   if ((__b_p1 == 0) || (iVar4 = fld_0x20c_i32(), iVar4 == 0)) {
-    stub_func_0x00a37978(__sret, iRam007f0d70 + 0x7f0d0c, aiStack_e4);
+    stub_func_0x00a37978(__sret, (uintptr_t)iRam007f0d70, aiStack_e4);
     return (uint32_t)(uintptr_t)__sret;
   }
   uStack_e8 = __fldd((uintptr_t)__b_p1, 0);
@@ -2095,7 +2095,7 @@ uint32_t ModEditorManager::getBlockForeignIds(uintptr_t p1) {
 LAB_007f0b94:
   stub_func_0x00a37a24(aiStack_e4, 0x18);
   piVar1 = (decltype(piVar1))(uintptr_t)(aiStack_e4 + 2);
-  stub_func_0x00a37a30(piVar1, iRam007f0d44 + 0x7f0baa, 1);
+  stub_func_0x00a37a30(piVar1, (uintptr_t)iRam007f0d44, 1);
   if (uVar7 != 0) {
     iVar4 = *(int *)(uintptr_t)(uVar7 + 0x1e0);
     iVar10 = uVar7 + 0x1d8;
@@ -2110,7 +2110,7 @@ LAB_007f0b94:
           uVar8 = stub_func_0x00a37dbc(piVar1, uVar8);
           stub_func_0x00a37a30(uVar8, iVar6, 10);
           uVar8 = stub_func_0x00a37a30(uVar8, iStack_ec, *(uint32_t *)(uintptr_t)(iStack_ec + -0xc));
-          stub_func_0x00a37a30(uVar8, iRam007f0d50 + 0x7f0c1e, 3);
+          stub_func_0x00a37a30(uVar8, (uintptr_t)iRam007f0d50, 3);
           iVar9 = iStack_ec + -0xc;
           if ((iVar9 == *(int *)(uintptr_t)(iVar3 + iRam007f0d54)) ||
              (iVar2 = stub_func_0x00a3795c(iStack_ec + -4, 0xffffffff), 0 < iVar2)) break;
@@ -2123,7 +2123,7 @@ LAB_007f0b94:
     }
   }
 LAB_007f0c54:
-  stub_func_0x00a37a30(piVar1, iRam007f0d58 + 0x7f0c5c, 1);
+  stub_func_0x00a37a30(piVar1, (uintptr_t)iRam007f0d58, 1);
   stub_func_0x00a37c14(__sret, aiStack_e4 + 3);
   aiStack_e4[2] = *(int *)(uintptr_t)(iVar3 + iRam007f0d5c);
   aiStack_e4[0] = aiStack_e4[2] + 0xc;
@@ -2167,10 +2167,10 @@ uint32_t ModEditorManager::getActorForeignIds(uintptr_t p1) {
   int iStack_b4;
   int aiStack_b0 [35];
 
-  iVar3 = iRam007f0f24 + 0x7f0d8a;
+  iVar3 = (uintptr_t)iRam007f0f24;
   stub_func_0x00a37a24(aiStack_e4, 0x18);
   piVar1 = (decltype(piVar1))(uintptr_t)(aiStack_e4 + 2);
-  stub_func_0x00a37a30(piVar1, iRam007f0f28 + 0x7f0da2, 1);
+  stub_func_0x00a37a30(piVar1, (uintptr_t)iRam007f0f28, 1);
   if (__b_p1 != 0) {
     iVar6 = *(int *)(uintptr_t)(__b_p1 + 0x480);
     __b_p1 = (uintptr_t) __b_p1 + 0x478;
@@ -2185,7 +2185,7 @@ uint32_t ModEditorManager::getActorForeignIds(uintptr_t p1) {
           uVar7 = stub_func_0x00a37dbc(piVar1, uVar7);
           stub_func_0x00a37a30(uVar7, iVar5, 10);
           uVar7 = stub_func_0x00a37a30(uVar7, iStack_e8, *(uint32_t *)(uintptr_t)(iStack_e8 + -0xc));
-          stub_func_0x00a37a30(uVar7, iRam007f0f34 + 0x7f0e16, 3);
+          stub_func_0x00a37a30(uVar7, (uintptr_t)iRam007f0f34, 3);
           iVar8 = iStack_e8 + -0xc;
           if ((iVar8 == *(int *)(uintptr_t)(iVar3 + iRam007f0f38)) ||
              (iVar2 = stub_func_0x00a3795c(iStack_e8 + -4, 0xffffffff), 0 < iVar2)) break;
@@ -2198,7 +2198,7 @@ uint32_t ModEditorManager::getActorForeignIds(uintptr_t p1) {
     }
   }
 LAB_007f0e4c:
-  stub_func_0x00a37a30(piVar1, iRam007f0f3c + 0x7f0e54, 1);
+  stub_func_0x00a37a30(piVar1, (uintptr_t)iRam007f0f3c, 1);
   stub_func_0x00a37c14(__sret, aiStack_e4 + 3);
   aiStack_e4[2] = *(int *)(uintptr_t)(iVar3 + iRam007f0f40);
   aiStack_e4[0] = aiStack_e4[2] + 0xc;
@@ -2242,10 +2242,10 @@ uint32_t ModEditorManager::getCraftingForeignIds(uintptr_t p1) {
   int iStack_b4;
   int aiStack_b0 [35];
 
-  iVar3 = iRam007f1100 + 0x7f0f6a;
+  iVar3 = (uintptr_t)iRam007f1100;
   stub_func_0x00a37a24(aiStack_e4, 0x18);
   piVar1 = (decltype(piVar1))(uintptr_t)(aiStack_e4 + 2);
-  stub_func_0x00a37a30(piVar1, iRam007f1104 + 0x7f0f82, 1);
+  stub_func_0x00a37a30(piVar1, (uintptr_t)iRam007f1104, 1);
   if (__b_p1 != 0) {
     iVar6 = *(int *)(uintptr_t)(__b_p1 + 200);
     __b_p1 = (uintptr_t) __b_p1 + 0xc0;
@@ -2260,7 +2260,7 @@ uint32_t ModEditorManager::getCraftingForeignIds(uintptr_t p1) {
           uVar7 = stub_func_0x00a37dbc(piVar1, uVar7);
           stub_func_0x00a37a30(uVar7, iVar5, 10);
           uVar7 = stub_func_0x00a37a30(uVar7, iStack_e8, *(uint32_t *)(uintptr_t)(iStack_e8 + -0xc));
-          stub_func_0x00a37a30(uVar7, iRam007f1110 + 0x7f0ff2, 3);
+          stub_func_0x00a37a30(uVar7, (uintptr_t)iRam007f1110, 3);
           iVar8 = iStack_e8 + -0xc;
           if ((iVar8 == *(int *)(uintptr_t)(iVar3 + iRam007f1114)) ||
              (iVar2 = stub_func_0x00a3795c(iStack_e8 + -4, 0xffffffff), 0 < iVar2)) break;
@@ -2273,7 +2273,7 @@ uint32_t ModEditorManager::getCraftingForeignIds(uintptr_t p1) {
     }
   }
 LAB_007f1028:
-  stub_func_0x00a37a30(piVar1, iRam007f1118 + 0x7f1030, 1);
+  stub_func_0x00a37a30(piVar1, (uintptr_t)iRam007f1118, 1);
   stub_func_0x00a37c14(__sret, aiStack_e4 + 3);
   aiStack_e4[2] = *(int *)(uintptr_t)(iVar3 + iRam007f111c);
   aiStack_e4[0] = aiStack_e4[2] + 0xc;
@@ -2317,10 +2317,10 @@ uint32_t ModEditorManager::getFurnaceForeignIds(uintptr_t p1) {
   int iStack_b4;
   int aiStack_b0 [35];
 
-  iVar3 = iRam007f12f0 + 0x7f1146;
+  iVar3 = (uintptr_t)iRam007f12f0;
   stub_func_0x00a37a24(aiStack_e4, 0x18);
   piVar1 = (decltype(piVar1))(uintptr_t)(aiStack_e4 + 2);
-  stub_func_0x00a37a30(piVar1, iRam007f12f4 + 0x7f115e, 1);
+  stub_func_0x00a37a30(piVar1, (uintptr_t)iRam007f12f4, 1);
   if (__b_p1 != 0) {
     iVar6 = *(int *)(uintptr_t)(__b_p1 + 0x90);
     __b_p1 = (uintptr_t) __b_p1 + 0x88;
@@ -2335,7 +2335,7 @@ uint32_t ModEditorManager::getFurnaceForeignIds(uintptr_t p1) {
           uVar7 = stub_func_0x00a37dbc(piVar1, uVar7);
           stub_func_0x00a37a30(uVar7, iVar5, 10);
           uVar7 = stub_func_0x00a37a30(uVar7, iStack_e8, *(uint32_t *)(uintptr_t)(iStack_e8 + -0xc));
-          stub_func_0x00a37a30(uVar7, iRam007f1300 + 0x7f11ce, 3);
+          stub_func_0x00a37a30(uVar7, (uintptr_t)iRam007f1300, 3);
           iVar8 = iStack_e8 + -0xc;
           if ((iVar8 == *(int *)(uintptr_t)(iVar3 + iRam007f1304)) ||
              (iVar2 = stub_func_0x00a3795c(iStack_e8 + -4, 0xffffffff), 0 < iVar2)) break;
@@ -2348,7 +2348,7 @@ uint32_t ModEditorManager::getFurnaceForeignIds(uintptr_t p1) {
     }
   }
 LAB_007f1204:
-  stub_func_0x00a37a30(piVar1, iRam007f1308 + 0x7f120c, 1);
+  stub_func_0x00a37a30(piVar1, (uintptr_t)iRam007f1308, 1);
   stub_func_0x00a37c14(__sret, aiStack_e4 + 3);
   aiStack_e4[2] = *(int *)(uintptr_t)(iVar3 + iRam007f130c);
   aiStack_e4[0] = aiStack_e4[2] + 0xc;
@@ -2393,10 +2393,10 @@ uint32_t ModEditorManager::getNpcPlotForeignIds(uintptr_t p1) {
   int iStack_b4;
   int aiStack_b0 [35];
 
-  iVar3 = iRam007f14cc + 0x7f1336;
+  iVar3 = (uintptr_t)iRam007f14cc;
   stub_func_0x00a37a24(aiStack_e4, 0x18);
   piVar1 = (decltype(piVar1))(uintptr_t)(aiStack_e4 + 2);
-  stub_func_0x00a37a30(piVar1, iRam007f14d0 + 0x7f134e, 1);
+  stub_func_0x00a37a30(piVar1, (uintptr_t)iRam007f14d0, 1);
   if (__b_p1 != 0) {
     iVar6 = *(int *)(uintptr_t)(__b_p1 + 100);
     __b_p1 = (uintptr_t) __b_p1 + 0x5c;
@@ -2411,7 +2411,7 @@ uint32_t ModEditorManager::getNpcPlotForeignIds(uintptr_t p1) {
           uVar7 = stub_func_0x00a37dbc(piVar1, uVar7);
           stub_func_0x00a37a30(uVar7, iVar5, 10);
           uVar7 = stub_func_0x00a37a30(uVar7, iStack_e8, *(uint32_t *)(uintptr_t)(iStack_e8 + -0xc));
-          stub_func_0x00a37a30(uVar7, iRam007f14dc + 0x7f13bc, 3);
+          stub_func_0x00a37a30(uVar7, (uintptr_t)iRam007f14dc, 3);
           iVar8 = iStack_e8 + -0xc;
           if ((iVar8 == *(int *)(uintptr_t)(iVar3 + iRam007f14e0)) ||
              (iVar2 = stub_func_0x00a3795c(iStack_e8 + -4, 0xffffffff), 0 < iVar2)) break;
@@ -2424,7 +2424,7 @@ uint32_t ModEditorManager::getNpcPlotForeignIds(uintptr_t p1) {
     }
   }
 LAB_007f13f2:
-  stub_func_0x00a37a30(piVar1, iRam007f14e4 + 0x7f13fa, 1);
+  stub_func_0x00a37a30(piVar1, (uintptr_t)iRam007f14e4, 1);
   stub_func_0x00a37c14(__sret, aiStack_e4 + 3);
   aiStack_e4[2] = *(int *)(uintptr_t)(iVar3 + iRam007f14e8);
   aiStack_e4[0] = aiStack_e4[2] + 0xc;
@@ -2468,10 +2468,10 @@ uint32_t ModEditorManager::getNpcTaskForeignIds(uintptr_t p1) {
   int iStack_b4;
   int aiStack_b0 [35];
 
-  iVar3 = iRam007f16a8 + 0x7f1512;
+  iVar3 = (uintptr_t)iRam007f16a8;
   stub_func_0x00a37a24(aiStack_e4, 0x18);
   piVar1 = (decltype(piVar1))(uintptr_t)(aiStack_e4 + 2);
-  stub_func_0x00a37a30(piVar1, iRam007f16ac + 0x7f152a, 1);
+  stub_func_0x00a37a30(piVar1, (uintptr_t)iRam007f16ac, 1);
   if (__b_p1 != 0) {
     iVar6 = *(int *)(uintptr_t)(__b_p1 + 0x7c);
     __b_p1 = (uintptr_t) __b_p1 + 0x74;
@@ -2486,7 +2486,7 @@ uint32_t ModEditorManager::getNpcTaskForeignIds(uintptr_t p1) {
           uVar7 = stub_func_0x00a37dbc(piVar1, uVar7);
           stub_func_0x00a37a30(uVar7, iVar5, 10);
           uVar7 = stub_func_0x00a37a30(uVar7, iStack_e8, *(uint32_t *)(uintptr_t)(iStack_e8 + -0xc));
-          stub_func_0x00a37a30(uVar7, iRam007f16b8 + 0x7f1598, 3);
+          stub_func_0x00a37a30(uVar7, (uintptr_t)iRam007f16b8, 3);
           iVar8 = iStack_e8 + -0xc;
           if ((iVar8 == *(int *)(uintptr_t)(iVar3 + iRam007f16bc)) ||
              (iVar2 = stub_func_0x00a3795c(iStack_e8 + -4, 0xffffffff), 0 < iVar2)) break;
@@ -2499,7 +2499,7 @@ uint32_t ModEditorManager::getNpcTaskForeignIds(uintptr_t p1) {
     }
   }
 LAB_007f15ce:
-  stub_func_0x00a37a30(piVar1, iRam007f16c0 + 0x7f15d6, 1);
+  stub_func_0x00a37a30(piVar1, (uintptr_t)iRam007f16c0, 1);
   stub_func_0x00a37c14(__sret, aiStack_e4 + 3);
   aiStack_e4[2] = *(int *)(uintptr_t)(iVar3 + iRam007f16c4);
   aiStack_e4[0] = aiStack_e4[2] + 0xc;
@@ -2543,10 +2543,10 @@ uint32_t ModEditorManager::getStatusForeignIds(uintptr_t p1) {
   int iStack_b4;
   int aiStack_b0 [35];
 
-  iVar3 = iRam007f1888 + 0x7f16ee;
+  iVar3 = (uintptr_t)iRam007f1888;
   stub_func_0x00a37a24(aiStack_e4, 0x18);
   piVar1 = (decltype(piVar1))(uintptr_t)(aiStack_e4 + 2);
-  stub_func_0x00a37a30(piVar1, iRam007f188c + 0x7f1706, 1);
+  stub_func_0x00a37a30(piVar1, (uintptr_t)iRam007f188c, 1);
   if (__b_p1 != 0) {
     iVar6 = *(int *)(uintptr_t)(__b_p1 + 0x3c0);
     __b_p1 = (uintptr_t) __b_p1 + 0x3b8;
@@ -2561,7 +2561,7 @@ uint32_t ModEditorManager::getStatusForeignIds(uintptr_t p1) {
           uVar7 = stub_func_0x00a37dbc(piVar1, uVar7);
           stub_func_0x00a37a30(uVar7, iVar5, 10);
           uVar7 = stub_func_0x00a37a30(uVar7, iStack_e8, *(uint32_t *)(uintptr_t)(iStack_e8 + -0xc));
-          stub_func_0x00a37a30(uVar7, iRam007f1898 + 0x7f177a, 3);
+          stub_func_0x00a37a30(uVar7, (uintptr_t)iRam007f1898, 3);
           iVar8 = iStack_e8 + -0xc;
           if ((iVar8 == *(int *)(uintptr_t)(iVar3 + iRam007f189c)) ||
              (iVar2 = stub_func_0x00a3795c(iStack_e8 + -4, 0xffffffff), 0 < iVar2)) break;
@@ -2574,7 +2574,7 @@ uint32_t ModEditorManager::getStatusForeignIds(uintptr_t p1) {
     }
   }
 LAB_007f17b0:
-  stub_func_0x00a37a30(piVar1, iRam007f18a0 + 0x7f17b8, 1);
+  stub_func_0x00a37a30(piVar1, (uintptr_t)iRam007f18a0, 1);
   stub_func_0x00a37c14(__sret, aiStack_e4 + 3);
   aiStack_e4[2] = *(int *)(uintptr_t)(iVar3 + iRam007f18a4);
   aiStack_e4[0] = aiStack_e4[2] + 0xc;
@@ -3445,7 +3445,7 @@ uint32_t ModEditorManager::saveAllocatedIds(uintptr_t p1) {
   uint32_t uVar2;
 
   if ((__b_p1 == 0) ||
-     (iVar1 = stub_ModManager_findModFromLibrary(**(uint32_t **)(uintptr_t)(iRam007f2b70 + 0x7f2b5c)), iVar1 == 0
+     (iVar1 = stub_ModManager_findModFromLibrary(**(uint32_t **)(uintptr_t)((uintptr_t)iRam007f2b70)), iVar1 == 0
      )) {
     uVar2 = 0;
   }
@@ -3471,7 +3471,7 @@ void ModEditorManager::copyResToMod(int n1, uintptr_t o2, uintptr_t p3) {
   int iStack_28;
   int iStack_24;
 
-  iVar4 = iRam007f2e30 + 0x7f2b86;
+  iVar4 = (uintptr_t)iRam007f2e30;
   if (__b_p3 == 0) {
     return;
   }
@@ -3568,7 +3568,7 @@ bool ModEditorManager::fwriteJsonToFile(uintptr_t p1, uintptr_t p2, bool b3) {
   int iStack_20;
   int iStack_1c;
 
-  iVar2 = iRam007f2f8c + 0x7f2e6e;
+  iVar2 = (uintptr_t)iRam007f2f8c;
   if (b3 == 0) {
     stub_Object_json(&iStack_20);
     iVar1 = iStack_20;
@@ -3630,7 +3630,7 @@ uint32_t ModEditorManager::requestCreateBlock(uintptr_t p1, uintptr_t p2) {
   iVar4 = iRam007f3168;
   iVar10 = iRam007f3168 + 0x200;
   iVar12 = iRam007f3168 + 0x200;
-  iVar13 = iRam007f316c + 0x7f2fb4;
+  iVar13 = (uintptr_t)iRam007f316c;
   if (fld_0x208_i32() == 0) {
     return 0;
   }
@@ -3664,7 +3664,7 @@ uint32_t ModEditorManager::requestCreateBlock(uintptr_t p1, uintptr_t p2) {
        (iVar10 = stub_func_0x00a3795c(iVar10 + -4, 0xffffffff), iVar10 < 1)) {
       stub_func_0x00a3796c(iVar6, iVar2);
     }
-    iVar10 = stub_FileManager_openStdioFile(**(uint32_t **)(uintptr_t)(iVar13 + iRam007f3180), puVar3, iRam007f3184 + 0x7f3048);
+    iVar10 = stub_FileManager_openStdioFile(**(uint32_t **)(uintptr_t)(iVar13 + iRam007f3180), puVar3, (uintptr_t)iRam007f3184);
     if (iVar10 != 0) {
       uVar7 = fwriteJsonToFile((uintptr_t)(this), iVar1, iVar10);
       stub_func_0x00642484(iVar10);
@@ -3707,7 +3707,7 @@ uint32_t ModEditorManager::requestCreateBiome(uintptr_t p1, uintptr_t p2) {
 
   iVar3 = iRam007f3304;
   iVar8 = iRam007f3304 + 0x200;
-  iVar10 = iRam007f3308 + 0x7f31bc;
+  iVar10 = (uintptr_t)iRam007f3308;
   if (fld_0x208_i32() == 0) {
     return 0;
   }
@@ -3738,7 +3738,7 @@ uint32_t ModEditorManager::requestCreateBiome(uintptr_t p1, uintptr_t p2) {
        (iVar8 = stub_func_0x00a3795c(iVar8 + -4, 0xffffffff), iVar8 < 1)) {
       stub_func_0x00a3796c(iVar11, iVar2);
     }
-    iVar8 = stub_FileManager_openStdioFile(**(uint32_t **)(uintptr_t)(iVar10 + iRam007f331c), &uStack00000014 + iVar3, iRam007f3320 + 0x7f324c);
+    iVar8 = stub_FileManager_openStdioFile(**(uint32_t **)(uintptr_t)(iVar10 + iRam007f331c), &uStack00000014 + iVar3, (uintptr_t)iRam007f3320);
     if (iVar8 != 0) {
       uVar6 = fwriteJsonToFile((uintptr_t)(this), iVar1, iVar8);
       stub_func_0x00642484(iVar8);
@@ -3770,7 +3770,7 @@ uint32_t ModEditorManager::requestCreateOre(uintptr_t p1, uintptr_t p2) {
 
   iVar3 = iRam007f3494;
   iVar8 = iRam007f3494 + 0x200;
-  iVar10 = iRam007f3498 + 0x7f334c;
+  iVar10 = (uintptr_t)iRam007f3498;
   if (fld_0x208_i32() == 0) {
     return 0;
   }
@@ -3801,7 +3801,7 @@ uint32_t ModEditorManager::requestCreateOre(uintptr_t p1, uintptr_t p2) {
        (iVar8 = stub_func_0x00a3795c(iVar8 + -4, 0xffffffff), iVar8 < 1)) {
       stub_func_0x00a3796c(iVar11, iVar2);
     }
-    iVar8 = stub_FileManager_openStdioFile(**(uint32_t **)(uintptr_t)(iVar10 + iRam007f34ac), &uStack00000014 + iVar3, iRam007f34b0 + 0x7f33dc);
+    iVar8 = stub_FileManager_openStdioFile(**(uint32_t **)(uintptr_t)(iVar10 + iRam007f34ac), &uStack00000014 + iVar3, (uintptr_t)iRam007f34b0);
     if (iVar8 != 0) {
       uVar6 = fwriteJsonToFile((uintptr_t)(this), iVar1, iVar8);
       stub_func_0x00642484(iVar8);
@@ -3833,7 +3833,7 @@ uint32_t ModEditorManager::requestCreateActor(uintptr_t p1, uintptr_t p2) {
 
   iVar3 = iRam007f3620;
   iVar8 = iRam007f3620 + 0x200;
-  iVar10 = iRam007f3624 + 0x7f34d8;
+  iVar10 = (uintptr_t)iRam007f3624;
   if (fld_0x208_i32() == 0) {
     return 0;
   }
@@ -3864,7 +3864,7 @@ uint32_t ModEditorManager::requestCreateActor(uintptr_t p1, uintptr_t p2) {
        (iVar8 = stub_func_0x00a3795c(iVar8 + -4, 0xffffffff), iVar8 < 1)) {
       stub_func_0x00a3796c(iVar11, iVar2);
     }
-    iVar8 = stub_FileManager_openStdioFile(**(uint32_t **)(uintptr_t)(iVar10 + iRam007f3638), &uStack00000014 + iVar3, iRam007f363c + 0x7f3568);
+    iVar8 = stub_FileManager_openStdioFile(**(uint32_t **)(uintptr_t)(iVar10 + iRam007f3638), &uStack00000014 + iVar3, (uintptr_t)iRam007f363c);
     if (iVar8 != 0) {
       uVar6 = fwriteJsonToFile((uintptr_t)(this), iVar1, iVar8);
       stub_func_0x00642484(iVar8);
@@ -3896,7 +3896,7 @@ uint32_t ModEditorManager::requestCreateItem(uintptr_t p1, uintptr_t p2) {
 
   iVar3 = iRam007f37ac;
   iVar8 = iRam007f37ac + 0x200;
-  iVar10 = iRam007f37b0 + 0x7f3664;
+  iVar10 = (uintptr_t)iRam007f37b0;
   if (fld_0x208_i32() == 0) {
     return 0;
   }
@@ -3927,7 +3927,7 @@ uint32_t ModEditorManager::requestCreateItem(uintptr_t p1, uintptr_t p2) {
        (iVar8 = stub_func_0x00a3795c(iVar8 + -4, 0xffffffff), iVar8 < 1)) {
       stub_func_0x00a3796c(iVar11, iVar2);
     }
-    iVar8 = stub_FileManager_openStdioFile(**(uint32_t **)(uintptr_t)(iVar10 + iRam007f37c4), &uStack00000014 + iVar3, iRam007f37c8 + 0x7f36f4);
+    iVar8 = stub_FileManager_openStdioFile(**(uint32_t **)(uintptr_t)(iVar10 + iRam007f37c4), &uStack00000014 + iVar3, (uintptr_t)iRam007f37c8);
     if (iVar8 != 0) {
       uVar6 = fwriteJsonToFile((uintptr_t)(this), iVar1, iVar8);
       stub_func_0x00642484(iVar8);
@@ -3959,7 +3959,7 @@ uint32_t ModEditorManager::requestCreateCrafting(uintptr_t p1, uintptr_t p2) {
 
   iVar3 = iRam007f3938;
   iVar8 = iRam007f3938 + 0x200;
-  iVar10 = iRam007f393c + 0x7f37f0;
+  iVar10 = (uintptr_t)iRam007f393c;
   if (fld_0x208_i32() == 0) {
     return 0;
   }
@@ -3990,7 +3990,7 @@ uint32_t ModEditorManager::requestCreateCrafting(uintptr_t p1, uintptr_t p2) {
        (iVar8 = stub_func_0x00a3795c(iVar8 + -4, 0xffffffff), iVar8 < 1)) {
       stub_func_0x00a3796c(iVar11, iVar2);
     }
-    iVar8 = stub_FileManager_openStdioFile(**(uint32_t **)(uintptr_t)(iVar10 + iRam007f3950), &uStack00000014 + iVar3, iRam007f3954 + 0x7f3880);
+    iVar8 = stub_FileManager_openStdioFile(**(uint32_t **)(uintptr_t)(iVar10 + iRam007f3950), &uStack00000014 + iVar3, (uintptr_t)iRam007f3954);
     if (iVar8 != 0) {
       uVar6 = fwriteJsonToFile((uintptr_t)(this), iVar1, iVar8);
       stub_func_0x00642484(iVar8);
@@ -4022,7 +4022,7 @@ uint32_t ModEditorManager::requestCreateFurnace(uintptr_t p1, uintptr_t p2) {
 
   iVar3 = iRam007f3ac8;
   iVar8 = iRam007f3ac8 + 0x200;
-  iVar10 = iRam007f3acc + 0x7f3980;
+  iVar10 = (uintptr_t)iRam007f3acc;
   if (fld_0x208_i32() == 0) {
     return 0;
   }
@@ -4053,7 +4053,7 @@ uint32_t ModEditorManager::requestCreateFurnace(uintptr_t p1, uintptr_t p2) {
        (iVar8 = stub_func_0x00a3795c(iVar8 + -4, 0xffffffff), iVar8 < 1)) {
       stub_func_0x00a3796c(iVar11, iVar2);
     }
-    iVar8 = stub_FileManager_openStdioFile(**(uint32_t **)(uintptr_t)(iVar10 + iRam007f3ae0), &uStack00000014 + iVar3, iRam007f3ae4 + 0x7f3a10);
+    iVar8 = stub_FileManager_openStdioFile(**(uint32_t **)(uintptr_t)(iVar10 + iRam007f3ae0), &uStack00000014 + iVar3, (uintptr_t)iRam007f3ae4);
     if (iVar8 != 0) {
       uVar6 = fwriteJsonToFile((uintptr_t)(this), iVar1, iVar8);
       stub_func_0x00642484(iVar8);
@@ -4085,7 +4085,7 @@ uint32_t ModEditorManager::requestCreatePlot(uintptr_t p1, uintptr_t p2) {
 
   iVar3 = iRam007f3c58;
   iVar8 = iRam007f3c58 + 0x200;
-  iVar10 = iRam007f3c5c + 0x7f3b10;
+  iVar10 = (uintptr_t)iRam007f3c5c;
   if (fld_0x208_i32() == 0) {
     return 0;
   }
@@ -4116,7 +4116,7 @@ uint32_t ModEditorManager::requestCreatePlot(uintptr_t p1, uintptr_t p2) {
        (iVar8 = stub_func_0x00a3795c(iVar8 + -4, 0xffffffff), iVar8 < 1)) {
       stub_func_0x00a3796c(iVar11, iVar2);
     }
-    iVar8 = stub_FileManager_openStdioFile(**(uint32_t **)(uintptr_t)(iVar10 + iRam007f3c70), &uStack00000014 + iVar3, iRam007f3c74 + 0x7f3ba0);
+    iVar8 = stub_FileManager_openStdioFile(**(uint32_t **)(uintptr_t)(iVar10 + iRam007f3c70), &uStack00000014 + iVar3, (uintptr_t)iRam007f3c74);
     if (iVar8 != 0) {
       uVar6 = fwriteJsonToFile((uintptr_t)(this), iVar1, iVar8);
       stub_func_0x00642484(iVar8);
@@ -4147,7 +4147,7 @@ uint32_t ModEditorManager::requestCreateTask(uintptr_t p1, uintptr_t p2) {
   int aiStack_224 [128];
 
   iVar4 = iRam007f3de4;
-  iVar11 = iRam007f3de8 + 0x7f3ca0;
+  iVar11 = (uintptr_t)iRam007f3de8;
   iVar7 = iRam007f3de4 + 0x200;
   if (fld_0x208_i32() == 0) {
     return 0;
@@ -4178,7 +4178,7 @@ uint32_t ModEditorManager::requestCreateTask(uintptr_t p1, uintptr_t p2) {
       if (iVar7 != *(int *)(uintptr_t)((int)(uintptr_t)aiStack_224 + iVar4 + 0x20c)) {
         stub_func_0x007ee110(iVar7, iVar2);
       }
-      iVar7 = stub_FileManager_openStdioFile(**(uint32_t **)(uintptr_t)(iVar11 + iRam007f3dfc), &uStack00000014 + iVar4, iRam007f3e00 + 0x7f3d3e);
+      iVar7 = stub_FileManager_openStdioFile(**(uint32_t **)(uintptr_t)(iVar11 + iRam007f3dfc), &uStack00000014 + iVar4, (uintptr_t)iRam007f3e00);
       if (iVar7 != 0) {
         uVar8 = fwriteJsonToFile((uintptr_t)(this), iVar1, iVar7);
         stub_func_0x00642484(iVar7);
@@ -4214,7 +4214,7 @@ uint32_t ModEditorManager::requestCreateShop(uintptr_t p1, uintptr_t p2) {
 
   iVar2 = iRam007f4058;
   iVar6 = iRam007f4058 + 0x200;
-  iVar9 = iRam007f405c + 0x7f3e2c;
+  iVar9 = (uintptr_t)iRam007f405c;
   if (fld_0x208_i32() == 0) {
     return 0;
   }
@@ -4271,7 +4271,7 @@ uint32_t ModEditorManager::requestCreateShop(uintptr_t p1, uintptr_t p2) {
         stub_func_0x00a3796c(iVar10, iVar6);
       }
     }
-    iVar6 = stub_FileManager_openStdioFile(*puVar7, &uStack0000001c + iVar2, iRam007f407c + 0x7f3f44);
+    iVar6 = stub_FileManager_openStdioFile(*puVar7, &uStack0000001c + iVar2, (uintptr_t)iRam007f407c);
     if (iVar6 != 0) {
       uVar8 = fwriteJsonToFile((uintptr_t)(this), (uintptr_t)(puVar1), iVar6);
       stub_func_0x00642484(iVar6);
@@ -4306,7 +4306,7 @@ uint32_t ModEditorManager::requestCreateStatus(uintptr_t p1, uintptr_t p2) {
 
   iVar3 = iRam007f42bc;
   iVar8 = iRam007f42bc + 0x200;
-  iVar10 = iRam007f42c0 + 0x7f40a4;
+  iVar10 = (uintptr_t)iRam007f42c0;
   if (fld_0x208_i32() == 0) {
     return 0;
   }
@@ -4361,7 +4361,7 @@ uint32_t ModEditorManager::requestCreateStatus(uintptr_t p1, uintptr_t p2) {
         stub_func_0x007ee110(iVar10, iVar8);
       }
     }
-    iVar8 = stub_FileManager_openStdioFile(*puVar9, &uStack0000001c + iVar3, iRam007f42e0 + 0x7f41b8);
+    iVar8 = stub_FileManager_openStdioFile(*puVar9, &uStack0000001c + iVar3, (uintptr_t)iRam007f42e0);
     if (iVar8 != 0) {
       uVar6 = fwriteJsonToFile((uintptr_t)(this), (uintptr_t)(puVar1), iVar8);
       stub_func_0x00642484(iVar8);
@@ -4401,7 +4401,7 @@ uint32_t ModEditorManager::requestSaveUserModAllocatedId() {
   int iStack_b4;
   int aiStack_b0 [35];
 
-  iVar8 = iRam007f4660 + 0x7f4306;
+  iVar8 = (uintptr_t)iRam007f4660;
   if ((__ptr<uint32_t *>(fld_0x208_u32()) == (uint32_t *)(uintptr_t)0x0) || (fld_0x20c_i32() == 0))
   {
     return 0;
@@ -4465,7 +4465,7 @@ uint32_t ModEditorManager::requestSaveUserModAllocatedId() {
       uStack_108 = stub_func_0x00a37b60(uVar3);
       stub_jsonxx_Object_operator__(auStack_100, auStack_110);
       stub_Value_reset(auStack_110);
-      iVar4 = stub_FileManager_openStdioFile(**(uint32_t **)(uintptr_t)(iVar8 + iRam007f467c), iStack_134, iRam007f4680 + 0x7f44d2)
+      iVar4 = stub_FileManager_openStdioFile(**(uint32_t **)(uintptr_t)(iVar8 + iRam007f467c), iStack_134, (uintptr_t)iRam007f4680)
       ;
       if (iVar4 != 0) {
         uVar3 = fwriteJsonToFile((uintptr_t)(this), (uintptr_t)(auStack_100), iVar4);
@@ -4525,7 +4525,7 @@ uint32_t ModEditorManager::resetDisableIDListFile(uintptr_t p1, uintptr_t p2, bo
   int aiStack_220 [128];
 
   iVar3 = iRam007f47c4;
-  iVar8 = iRam007f47c8 + 0x7f46dc;
+  iVar8 = (uintptr_t)iRam007f47c8;
   if ((__b_p1 == 0 || __b_p2 == 0) ||
      (iVar2 = stub_ModManager_getMapModByUUID(**(uint32_t **)(uintptr_t)(iVar8 + iRam007f47cc), __b_p2),
      iVar2 == 0)) {
@@ -4547,7 +4547,7 @@ uint32_t ModEditorManager::resetDisableIDListFile(uintptr_t p1, uintptr_t p2, bo
     uVar6 = 0;
     if (iVar4 != 0) {
       stub_func_0x00642448(&uStack00000010 + iVar3, ("%s/%s"), *(uint32_t *)(uintptr_t)(iVar2 + 0x34), ("pack_disables.json"));
-      iVar3 = stub_FileManager_openStdioFile(**(uint32_t **)(uintptr_t)(iVar8 + iRam007f47dc), &uStack00000010 + iVar3, iRam007f47e0 + 0x7f4762);
+      iVar3 = stub_FileManager_openStdioFile(**(uint32_t **)(uintptr_t)(iVar8 + iRam007f47dc), &uStack00000010 + iVar3, (uintptr_t)iRam007f47e0);
       if (iVar3 != 0) {
         uVar6 = stub_ModManager_getEncryptFlag();
         uVar6 = fwriteJsonToFile(iVar1, iVar3, uVar6);
@@ -4574,7 +4574,7 @@ uint32_t ModEditorManager::resetAcceSignListFile(uintptr_t p1, uintptr_t p2) {
   int aiStack_220 [128];
 
   iVar3 = iRam007f48e8;
-  iVar8 = iRam007f48ec + 0x7f4800;
+  iVar8 = (uintptr_t)iRam007f48ec;
   if ((__b_p1 == 0 || __b_p2 == 0) ||
      (iVar2 = stub_ModManager_getModByUUID(**(uint32_t **)(uintptr_t)(iVar8 + iRam007f48f0), __b_p2), iVar2 == 0)) {
     uVar6 = 0;
@@ -4595,7 +4595,7 @@ uint32_t ModEditorManager::resetAcceSignListFile(uintptr_t p1, uintptr_t p2) {
     uVar6 = 0;
     if (iVar4 != 0) {
       stub_func_0x00642448(&uStack00000010 + iVar3, ("%s/%s"), *(uint32_t *)(uintptr_t)(iVar2 + 0x34), ("sign_manifest.json"));
-      iVar3 = stub_FileManager_openStdioFile(**(uint32_t **)(uintptr_t)(iVar8 + iRam007f4900), &uStack00000010 + iVar3, iRam007f4904 + 0x7f4886);
+      iVar3 = stub_FileManager_openStdioFile(**(uint32_t **)(uintptr_t)(iVar8 + iRam007f4900), &uStack00000010 + iVar3, (uintptr_t)iRam007f4904);
       if (iVar3 != 0) {
         uVar6 = stub_ModManager_getEncryptFlag();
         uVar6 = fwriteJsonToFile(iVar1, iVar3, uVar6);
@@ -4627,10 +4627,10 @@ uint32_t ModEditorManager::requestEditMod(uintptr_t p1, uintptr_t p2) {
     return 0;
   }
   if (*(char *)(uintptr_t)(__b_p2 + 0x400) == '\0') {
-    puVar5 = (decltype(puVar5))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam007f520c + 0x7f4f3a));
+    puVar5 = (decltype(puVar5))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam007f520c));
   }
   else {
-    puVar5 = (decltype(puVar5))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam007f5210 + 0x7f51f0));
+    puVar5 = (decltype(puVar5))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam007f5210));
     uVar1 = stub_ModManager_getMapDefaultModUUID(*puVar5);
     iVar2 = stub_func_0x00a37b3c(__b_p1, uVar1);
     if (iVar2 != 0) goto LAB_007f4f46;
@@ -4867,8 +4867,8 @@ uint32_t ModEditorManager::gensAcceSignListFile(uintptr_t p1, int64_t v2, uintpt
   uint32_t auStack_7ffffffc [536870902];
 
   iVar2 = iRam007f5368;
-  iVar8 = iRam007f5364 + 0x7f522c;
-  iVar5 = iRam007f5368 + 0x7fffffd8;
+  iVar8 = (uintptr_t)iRam007f5364;
+  iVar5 = (uintptr_t)iRam007f5368;
   puVar6 = (decltype(puVar6))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar8 + iRam007f536c));
   iVar3 = stub_ModManager_findModFromLibrary(*puVar6);
   iVar4 = stub_ModManager_findModDescFromLibrary(*puVar6, __b_p1);
@@ -4900,7 +4900,7 @@ uint32_t ModEditorManager::gensAcceSignListFile(uintptr_t p1, int64_t v2, uintpt
     uVar7 = 0;
     if (iVar5 != 0) {
       stub_func_0x00642448(&uStack0000001c + iVar2, ("%s/%s"), *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar2 + 0x1244), ("sign_manifest.json"));
-      iVar5 = stub_FileManager_openStdioFile(**(uint32_t **)(uintptr_t)(iVar8 + iRam007f5388), &uStack0000001c + iVar2, iRam007f538c + 0x7f5304);
+      iVar5 = stub_FileManager_openStdioFile(**(uint32_t **)(uintptr_t)(iVar8 + iRam007f5388), &uStack0000001c + iVar2, (uintptr_t)iRam007f538c);
       if (iVar5 != 0) {
         uVar7 = stub_ModManager_getEncryptFlag();
         uVar7 = fwriteJsonToFile((uintptr_t)(puVar1), iVar5, uVar7);
@@ -5031,18 +5031,18 @@ uint32_t ModEditorManager::requestCreateMod(uintptr_t p1, uintptr_t p2, uintptr_
   int aiStack_7ffffffc [536870902];
 
   iVar3 = iRam007f5dec;
-  iVar12 = iRam007f5dec + 0x7fffffd8;
-  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam007f5dec + 0x7fffffec) = __b_p2;
+  iVar12 = (uintptr_t)iRam007f5dec;
+  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam007f5dec) = __b_p2;
   bVar2 = *(uint8_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iRam007f5dec + 0x70c);
   puVar1 = (decltype(puVar1))(uintptr_t)(&v36+ iRam007f5dec);
   *(uint32_t **)(uintptr_t)(&b4 + iRam007f5dec) = (uint32_t *)(uintptr_t)(this);
-  *(uint *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam007f5dec + 0x7ffffff0) = (uint)(uintptr_t)bVar2;
-  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam007f5dec + 0x7fffffe8) = __b_p1;
-  *(uint *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam007f5dec + 0x7ffffff4) =
-       (uint)*(uint8_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam007f5df0 + iRam007f5dec + 0x7ffffff8);
-  iVar7 = iRam007f5df4 + 0x7f5a44;
+  *(uint *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam007f5dec) = (uint)(uintptr_t)bVar2;
+  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam007f5dec) = __b_p1;
+  *(uint *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam007f5dec) =
+       (uint)*(uint8_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam007f5df0 + (uintptr_t)iRam007f5dec);
+  iVar7 = (uintptr_t)iRam007f5df4;
   uVar8 = fld_0x0_u32();
-  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam007f5dec + 0x7fffffe0) = uVar8;
+  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam007f5dec) = uVar8;
   stub_GuidGenerator_newGuid(puVar1, uVar8);
   stub_func_0x00a37a24((int)(uintptr_t)register0x00000054 + iVar3 + 0x228, 0x18);
   stub_operator__((int)(uintptr_t)register0x00000054 + iVar3 + 0x230,puVar1);
@@ -5050,7 +5050,7 @@ uint32_t ModEditorManager::requestCreateMod(uintptr_t p1, uintptr_t p2, uintptr_
   stub_func_0x00a37c14(&v18 + iVar3, (int)(uintptr_t)register0x00000054 + iVar3 + 0x234);
   iVar11 = (int)(uintptr_t)register0x00000054 + iVar3 + 0x2e4;
   *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar3 + 0x7fffffe4) = iVar11;
-  *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar12) = iRam007f5df8 + 0x7f5a80;
+  *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar12) = (uintptr_t)iRam007f5df8;
   stub_func_0x00642448(iVar11, ("%s0.1_%s%s"), ("data/mods/"), *(uint32_t *)(uintptr_t)(&v18 + iVar3));
   puVar14 = (decltype(puVar14))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar7 + iRam007f5e04));
   stub_FileManager_makeStdioDir(*puVar14, iVar11);
@@ -5165,7 +5165,7 @@ uint32_t ModEditorManager::requestCreateMod(uintptr_t p1, uintptr_t p2, uintptr_
   stub_jsonxx_Object_operator__(iVar11, puVar1);
   stub_Value_reset(puVar1);
   *(uint32_t *)(uintptr_t)(&v55 + iVar3) = 6;
-  stub_func_0x00a37978(&v29 + iVar3, iRam007f5e30 + 0x7f5d6c, &v11 + iVar3);
+  stub_func_0x00a37978(&v29 + iVar3, (uintptr_t)iRam007f5e30, &v11 + iVar3);
   puVar1 = (decltype(puVar1))(uintptr_t)(&v55+ iVar3);
   stub_Value_reset(puVar1);
   *(uint32_t *)(uintptr_t)(&v55 + iVar3) = 1;
@@ -5360,7 +5360,7 @@ uint32_t ModEditorManager::requestCreateMod(uintptr_t p1, uintptr_t p2, uintptr_
   stub_jsonxx_Object_operator__(iVar11, iVar15);
   stub_Value_reset(iVar15);
   stub_func_0x00642448(iVar13, ("%s%s"), *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar3 + 0x7fffffe4), ("pack_manifest.json"));
-  iVar6 = stub_FileManager_openStdioFile(*puVar14, iVar13, iRam007f6274 + 0x7f615e);
+  iVar6 = stub_FileManager_openStdioFile(*puVar14, iVar13, (uintptr_t)iRam007f6274);
   if (iVar6 == 0) {
     iVar11 = *(int *)(uintptr_t)(&v18 + iVar3);
     uVar8 = 0;
@@ -5611,31 +5611,31 @@ bool ModEditorManager::isModSetting(uintptr_t p1, uintptr_t p2, bool b3, bool b4
   int aiStack_7ffffffc [536870902];
 
   iVar17 = iRam007f6dac;
-  iVar23 = iRam007f6dac + 0x7fffffd8;
-  iVar21 = iRam007f6dac + 0x7fffffd8;
-  iVar20 = iRam007f6dac + 0x7fffffd8;
-  iVar22 = iRam007f6dac + 0x7fffffd8;
-  iVar24 = iRam007f6dac + 0x7fffffd8;
-  iVar25 = iRam007f6dac + 0x7fffffd8;
-  iVar4 = iRam007f6dac + 0x7fffffd8;
-  iVar5 = iRam007f6dac + 0x7fffffd8;
-  iVar6 = iRam007f6dac + 0x7fffffd8;
-  iVar7 = iRam007f6dac + 0x7fffffd8;
-  iVar8 = iRam007f6dac + 0x7fffffd8;
-  iVar9 = iRam007f6dac + 0x7fffffd8;
-  iVar10 = iRam007f6dac + 0x7fffffd8;
-  iVar11 = iRam007f6dac + 0x7fffffd8;
-  iVar12 = iRam007f6dac + 0x7fffffd8;
-  iVar13 = iRam007f6dac + 0x7fffffd8;
-  iVar14 = iRam007f6dac + 0x7fffffd8;
-  iVar15 = iRam007f6dac + 0x7fffffd8;
-  iVar16 = iRam007f6dac + 0x7fffffd8;
+  iVar23 = (uintptr_t)iRam007f6dac;
+  iVar21 = (uintptr_t)iRam007f6dac;
+  iVar20 = (uintptr_t)iRam007f6dac;
+  iVar22 = (uintptr_t)iRam007f6dac;
+  iVar24 = (uintptr_t)iRam007f6dac;
+  iVar25 = (uintptr_t)iRam007f6dac;
+  iVar4 = (uintptr_t)iRam007f6dac;
+  iVar5 = (uintptr_t)iRam007f6dac;
+  iVar6 = (uintptr_t)iRam007f6dac;
+  iVar7 = (uintptr_t)iRam007f6dac;
+  iVar8 = (uintptr_t)iRam007f6dac;
+  iVar9 = (uintptr_t)iRam007f6dac;
+  iVar10 = (uintptr_t)iRam007f6dac;
+  iVar11 = (uintptr_t)iRam007f6dac;
+  iVar12 = (uintptr_t)iRam007f6dac;
+  iVar13 = (uintptr_t)iRam007f6dac;
+  iVar14 = (uintptr_t)iRam007f6dac;
+  iVar15 = (uintptr_t)iRam007f6dac;
+  iVar16 = (uintptr_t)iRam007f6dac;
   bVar3 = *(uint8_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iRam007f6dac + 0x3b4);
   iVar1 = (int)(uintptr_t)register0x00000054 + iRam007f6dac + 0x298;
-  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam007f6dac + 0x7fffffd8) = (uint32_t)(uintptr_t)(this);
-  *(uint *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam007f6dac + 0x7fffffe4) = (uint)(uintptr_t)bVar3;
+  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam007f6dac) = (uint32_t)(uintptr_t)(this);
+  *(uint *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam007f6dac) = (uint)(uintptr_t)bVar3;
   *(uint32_t *)(uintptr_t)(&v49 + iVar17) = 6;
-  iVar28 = iRam007f6db4 + 0x7f6a1a;
+  iVar28 = (uintptr_t)iRam007f6db4;
   stub_func_0x00a37978(&v28 + iVar17, ("name"), (int)(uintptr_t)aiStack_7ffffffc + iVar17 + 0x7ffffff0);
   puVar2 = (decltype(puVar2))(uintptr_t)(&v49+ iVar17);
   stub_Value_reset(puVar2);
@@ -6291,11 +6291,11 @@ uint32_t ModEditorManager::requestSaveModSetting(uintptr_t p1, uintptr_t p2, uin
 
   iVar4 = iRam007f7eac;
   uVar20 = CONCAT44(__b_p1, this);
-  iVar16 = iRam007f7eac + 0x7fffffd8;
-  *(uint *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam007f7eac + 0x7fffffe8) =
+  iVar16 = (uintptr_t)iRam007f7eac;
+  *(uint *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam007f7eac) =
        (uint)*(uint8_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iRam007f7eac + 0x57c);
-  cVar3 = *(char *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam007f7eb0 + iRam007f7eac + 0x7ffffff8);
-  iVar8 = iRam007f7eb4 + 0x7f7af0;
+  cVar3 = *(char *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam007f7eb0 + (uintptr_t)iRam007f7eac);
+  iVar8 = (uintptr_t)iRam007f7eb4;
   iVar9 = fld_0x208_i32();
   if (iVar9 == 0) {
     uVar20 = stub_func_0x007f8964();
@@ -6641,7 +6641,7 @@ uint32_t ModEditorManager::requestSaveModSetting(uintptr_t p1, uintptr_t p2, uin
   uVar7 = stub_ClientAccountMgr_getSvrTime(**(uint32_t **)(uintptr_t)(iVar8 + iRam007f831c));
   *(uint32_t *)(uintptr_t)(&v28 + iVar4) = uVar7;
   uVar7 = stub_ScriptVM_game();
-  stub_ScriptVM_callFunction(uVar7, ("getServerTime"), iRam007f8324 + 0x7f82e8, &v28 + iVar4);
+  stub_ScriptVM_callFunction(uVar7, ("getServerTime"), (uintptr_t)iRam007f8324, &v28 + iVar4);
   *(uint32_t *)(uintptr_t)(&uStack0000017c + iVar4) = 6;
   stub_func_0x00a37978(&v42 + iVar4, ("timeStamp"), &v19 + iVar4);
   puVar2 = (decltype(puVar2))(uintptr_t)(&uStack0000017c+ iVar4);
@@ -6671,7 +6671,7 @@ uint32_t ModEditorManager::requestSaveModSetting(uintptr_t p1, uintptr_t p2, uin
   stub_Value_reset(iVar9);
   puVar6 = (decltype(puVar6))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar8 + iRam007f8678));
   stub_FileManager_deleteStdioFile(*puVar6, *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar4 + 0x7fffffe8));
-  iVar9 = stub_FileManager_openStdioFile(*puVar6, *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar4 + 0x7fffffe8), iRam007f867c + 0x7f83ca);
+  iVar9 = stub_FileManager_openStdioFile(*puVar6, *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar4 + 0x7fffffe8), (uintptr_t)iRam007f867c);
   if (iVar9 == 0) {
     uVar7 = 0;
   }
@@ -6694,7 +6694,7 @@ uint32_t ModEditorManager::requestSaveModSetting(uintptr_t p1, uintptr_t p2, uin
          (iVar9 = stub_func_0x006423b8(*(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar4 + 0x7ffffff8)),
          iVar9 != 0)) {
         *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar16) = (uint32_t)(uintptr_t)(*puVar14);
-        *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar4 + 0x7fffffdc) = iRam007f868c + 0x7f844c;
+        *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar4 + 0x7fffffdc) = (uintptr_t)iRam007f868c;
         uVar7 = *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar4 + 0x7fffffe8);
         stub_func_0x00642448(uVar7, ("%s%s_0.1_%s%s"), ("data/mods/"), *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar4 + 0x7fffffec));
         stub_FileManager_renamePkgFolder(*puVar6, *(uint32_t *)(uintptr_t)(*(int *)(uintptr_t)(iVar5 + 0x208) + 0x10), uVar7);
@@ -6863,7 +6863,7 @@ uint32_t ModEditorManager::requestSaveModSetting(uintptr_t p1, uintptr_t p2, uin
           *(int *)(uintptr_t)(iVar5 + 0x1d0) = iVar16 + 4;
         }
       }
-      uVar7 = stub_func_0x00a37e8c(*(int *)(uintptr_t)(iVar5 + 0x208) + 0x10, iRam007f8aa0 + 0x7f8714, 0xffffffff, 1);
+      uVar7 = stub_func_0x00a37e8c(*(int *)(uintptr_t)(iVar5 + 0x208) + 0x10, (uintptr_t)iRam007f8aa0, 0xffffffff, 1);
       iVar16 = *piVar19;
       stub_func_0x00a37b30(&v29 + iVar4, *(int *)(uintptr_t)(iVar5 + 0x208) + 0x10, 0, uVar7);
       stub_func_0x00a379f4(iVar16 + 0x10c, &v29 + iVar4);
@@ -6953,14 +6953,14 @@ uint32_t ModEditorManager::getItemAllSkillString(int n1) {
 
   auStack_1c[0] = n1;
   if (fld_0x20c_i32() == 0) {
-    stub_func_0x00a37978(__sret, iRam007f8f90 + 0x7f8f78, auStack_14);
+    stub_func_0x00a37978(__sret, (uintptr_t)iRam007f8f90, auStack_14);
   }
   else {
     iVar1 = stub_func_0x007f8e78(fld_0x20c_i32() + iRam007f8f7c, auStack_1c);
     if (iVar1 == fld_0x20c_i32() + 0x4a8) {
       stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniGame/iworld/mod/ModEditorManager.cpp"), uRam007f8f84, 2);
       stub_Ogre_LogMessage(("getItemAllSkillString error, itemid = "), auStack_1c[0]);
-      stub_func_0x00a37978(__sret, iRam007f8f8c + 0x7f8f6a, auStack_14);
+      stub_func_0x00a37978(__sret, (uintptr_t)iRam007f8f8c, auStack_14);
     }
     else {
       stub_Array_json(__sret, iVar1 + 0x14);
@@ -6998,7 +6998,7 @@ uint32_t ModEditorManager::copyPlugin(uintptr_t p1, uintptr_t p2, uintptr_t p3, 
   uint8_t auStack_44 [4];
   uint8_t auStack_40 [28];
 
-  iVar7 = iRam007f92b4 + 0x7f9014;
+  iVar7 = (uintptr_t)iRam007f92b4;
   if ((__b_p3 == 0 || __b_p2 == 0) || __b_p1 == 0) {
     return 0;
   }
@@ -7123,7 +7123,7 @@ joined_r0x007f90b2:
     }
   }
 LAB_007f90bc:
-  iVar7 = stub_FileManager_openStdioFile(**(uint32_t **)(uintptr_t)(iVar7 + iRam007f92c8), __b_p2, iRam007f92cc + 0x7f90c8);
+  iVar7 = stub_FileManager_openStdioFile(**(uint32_t **)(uintptr_t)(iVar7 + iRam007f92c8), __b_p2, (uintptr_t)iRam007f92cc);
   if (iVar7 != 0) {
     uVar4 = fwriteJsonToFile((uintptr_t)(auStack_44), iVar7, *(uint8_t *)(uintptr_t)((intptr_t)__b_p3 + 0x39));
     stub_func_0x00642484(iVar7);
@@ -7169,18 +7169,18 @@ uint32_t ModEditorManager::copyBlock(uintptr_t o1, uintptr_t p2, uintptr_t p3, u
   int aiStack_7ffffffc [536870902];
 
   iVar9 = iRam007f9884;
-  iVar16 = iRam007f9884 + 0x7fffffd8;
-  iVar19 = iRam007f9884 + 0x7fffffd8;
-  iVar12 = iRam007f9884 + 0x7fffffd8;
-  iVar3 = iRam007f9884 + 0x7fffffd8;
-  iVar4 = iRam007f9884 + 0x7fffffd8;
-  iVar5 = iRam007f9884 + 0x7fffffd8;
-  iVar6 = iRam007f9884 + 0x7fffffd8;
-  iVar7 = iRam007f9884 + 0x7fffffd8;
-  iVar8 = iRam007f9884 + 0x7fffffd8;
-  iVar14 = iRam007f9888 + 0x7f953e;
+  iVar16 = (uintptr_t)iRam007f9884;
+  iVar19 = (uintptr_t)iRam007f9884;
+  iVar12 = (uintptr_t)iRam007f9884;
+  iVar3 = (uintptr_t)iRam007f9884;
+  iVar4 = (uintptr_t)iRam007f9884;
+  iVar5 = (uintptr_t)iRam007f9884;
+  iVar6 = (uintptr_t)iRam007f9884;
+  iVar7 = (uintptr_t)iRam007f9884;
+  iVar8 = (uintptr_t)iRam007f9884;
+  iVar14 = (uintptr_t)iRam007f9888;
   iVar13 = *(int *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iRam007f9884 + 0x444);
-  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam007f9884 + 0x7fffffec) = (uint32_t)(uintptr_t)(this);
+  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam007f9884) = (uint32_t)(uintptr_t)(this);
   if ((iVar13 == 0 || __b_p3 == 0) || (__b_p2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniGame/iworld/mod/ModEditorManager.cpp"), 0x166, 2);
     stub_Ogre_LogMessage(("  failed: moddesc or mod not found"));
@@ -7188,7 +7188,7 @@ uint32_t ModEditorManager::copyBlock(uintptr_t o1, uintptr_t p2, uintptr_t p3, u
   }
   else {
     iVar15 = *(int *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iRam007f9884 + 0x444) + 0x10;
-    iVar13 = (int)(uintptr_t)aiStack_7ffffffc + iRam007f9884 + 0x7ffffff8;
+    iVar13 = (int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam007f9884;
     stub_func_0x00a37990(iVar13, iVar15);
     stub_func_0x00a379e8(iVar13, ("/behavior/block/"), 0x10);
     puVar17 = (decltype(puVar17))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar14 + iRam007f9890));
@@ -7346,22 +7346,22 @@ uint32_t ModEditorManager::copyActor(uintptr_t o1, uintptr_t p2, uintptr_t p3, u
   int aiStack_7ffffffc [536870902];
 
   iVar4 = iRam007f9dec;
-  iVar5 = iRam007f9dec + 0x7fffffd8;
-  iVar11 = iRam007f9dec + 0x7fffffd8;
-  iVar6 = iRam007f9dec + 0x7fffffd8;
-  iVar13 = iRam007f9dec + 0x7fffffd8;
-  iVar2 = iRam007f9dec + 0x7fffffd8;
-  iVar3 = iRam007f9dec + 0x7fffffd8;
+  iVar5 = (uintptr_t)iRam007f9dec;
+  iVar11 = (uintptr_t)iRam007f9dec;
+  iVar6 = (uintptr_t)iRam007f9dec;
+  iVar13 = (uintptr_t)iRam007f9dec;
+  iVar2 = (uintptr_t)iRam007f9dec;
+  iVar3 = (uintptr_t)iRam007f9dec;
   iVar8 = *(int *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iRam007f9dec + 0x42c);
-  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam007f9dec + 0x7fffffe0) = (uint32_t)(uintptr_t)(this);
-  iVar12 = iRam007f9df0 + 0x7f9ad8;
+  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam007f9dec) = (uint32_t)(uintptr_t)(this);
+  iVar12 = (uintptr_t)iRam007f9df0;
   if ((iVar8 == 0 || __b_p3 == 0) || (__b_p2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniGame/iworld/mod/ModEditorManager.cpp"), 0x1ac, 2);
     stub_Ogre_LogMessage(("  failed: moddesc or mod not found"));
     uVar7 = 0;
   }
   else {
-    iVar8 = (int)(uintptr_t)aiStack_7ffffffc + iRam007f9dec + 0x7fffffec;
+    iVar8 = (int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam007f9dec;
     iVar9 = *(int *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iRam007f9dec + 0x42c) + 0x10;
     stub_func_0x00a37990(iVar8, iVar9);
     stub_func_0x00a379e8(iVar8, ("/behavior/actor/"), 0x10);
@@ -7477,22 +7477,22 @@ uint32_t ModEditorManager::copyItem(uintptr_t o1, uintptr_t p2, uintptr_t p3, ui
   int aiStack_7ffffffc [536870902];
 
   iVar4 = iRam007fa1c8;
-  iVar5 = iRam007fa1c8 + 0x7fffffd8;
-  iVar11 = iRam007fa1c8 + 0x7fffffd8;
-  iVar6 = iRam007fa1c8 + 0x7fffffd8;
-  iVar13 = iRam007fa1c8 + 0x7fffffd8;
-  iVar2 = iRam007fa1c8 + 0x7fffffd8;
-  iVar3 = iRam007fa1c8 + 0x7fffffd8;
+  iVar5 = (uintptr_t)iRam007fa1c8;
+  iVar11 = (uintptr_t)iRam007fa1c8;
+  iVar6 = (uintptr_t)iRam007fa1c8;
+  iVar13 = (uintptr_t)iRam007fa1c8;
+  iVar2 = (uintptr_t)iRam007fa1c8;
+  iVar3 = (uintptr_t)iRam007fa1c8;
   iVar8 = *(int *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iRam007fa1c8 + 0x42c);
-  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam007fa1c8 + 0x7fffffe0) = (uint32_t)(uintptr_t)(this);
-  iVar12 = iRam007fa1cc + 0x7f9eb4;
+  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam007fa1c8) = (uint32_t)(uintptr_t)(this);
+  iVar12 = (uintptr_t)iRam007fa1cc;
   if ((iVar8 == 0 || __b_p3 == 0) || (__b_p2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniGame/iworld/mod/ModEditorManager.cpp"), 0x1d9, 2);
     stub_Ogre_LogMessage(("  failed: moddesc or mod not found"));
     uVar7 = 0;
   }
   else {
-    iVar8 = (int)(uintptr_t)aiStack_7ffffffc + iRam007fa1c8 + 0x7fffffec;
+    iVar8 = (int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam007fa1c8;
     iVar9 = *(int *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iRam007fa1c8 + 0x42c) + 0x10;
     stub_func_0x00a37990(iVar8, iVar9);
     stub_func_0x00a379e8(iVar8, ("/behavior/item/"), 0xf);
@@ -7603,21 +7603,21 @@ uint32_t ModEditorManager::copyPhyMaterial(int n1, uintptr_t p2, uintptr_t p3, u
   uint32_t auStack_7ffffffc [536870902];
 
   iVar2 = iRam007fa4a4;
-  iVar6 = iRam007fa4a4 + 0x7fffffd8;
-  iVar4 = iRam007fa4a4 + 0x7fffffd8;
-  iVar5 = iRam007fa4a4 + 0x7fffffd8;
-  iVar1 = iRam007fa4a4 + 0x7fffffd8;
+  iVar6 = (uintptr_t)iRam007fa4a4;
+  iVar4 = (uintptr_t)iRam007fa4a4;
+  iVar5 = (uintptr_t)iRam007fa4a4;
+  iVar1 = (uintptr_t)iRam007fa4a4;
   puVar10 = (decltype(puVar10))(uintptr_t)(*(uint32_t **)(uintptr_t)((int)(uintptr_t)register0x00000054 + iRam007fa4a4 + 0x424));
-  *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iRam007fa4a4 + 0x7fffffe0) = (uint32_t)(uintptr_t)(this);
-  iVar9 = iRam007fa4a8 + 0x7fa292;
+  *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + (uintptr_t)iRam007fa4a4) = (uint32_t)(uintptr_t)(this);
+  iVar9 = (uintptr_t)iRam007fa4a8;
   if ((puVar10 == (uint32_t *)(uintptr_t)0x0 || __b_p3 == 0) || (__b_p2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniGame/iworld/mod/ModEditorManager.cpp"), uRam007fa4fc, 2);
     stub_Ogre_LogMessage(("  failed: moddesc or mod not found"));
     uVar7 = 0;
   }
   else {
-    iVar3 = (int)(uintptr_t)auStack_7ffffffc + iRam007fa4a4 + 0x7fffffec;
-    *(uint32_t **)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iRam007fa4a4 + 0x7fffffe4) = (uint32_t *)(uintptr_t)(puVar10 + 4);
+    iVar3 = (int)(uintptr_t)auStack_7ffffffc + (uintptr_t)iRam007fa4a4;
+    *(uint32_t **)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + (uintptr_t)iRam007fa4a4) = (uint32_t *)(uintptr_t)(puVar10 + 4);
     stub_func_0x00a37990(iVar3, puVar10 + 4);
     stub_func_0x00a379e8(iVar3, ("/behavior/phy_mat/"), 0x12);
     puVar8 = (decltype(puVar8))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar9 + iRam007fa4b0));
@@ -7697,11 +7697,11 @@ uint32_t ModEditorManager::copyCrafting(uintptr_t o1, uintptr_t p2, uintptr_t p3
   int aiStack_7ffffffc [536870902];
 
   iVar4 = iRam007fa7d0;
-  iVar6 = iRam007fa7d0 + 0x7fffffd8;
-  iVar7 = iRam007fa7d0 + 0x7fffffd8;
-  iVar12 = iRam007fa7d0 + 0x7fffffd8;
-  iVar3 = iRam007fa7d0 + 0x7fffffd8;
-  iVar10 = iRam007fa7d4 + 0x7fa530;
+  iVar6 = (uintptr_t)iRam007fa7d0;
+  iVar7 = (uintptr_t)iRam007fa7d0;
+  iVar12 = (uintptr_t)iRam007fa7d0;
+  iVar3 = (uintptr_t)iRam007fa7d0;
+  iVar10 = (uintptr_t)iRam007fa7d4;
   if ((*(int *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iRam007fa7d0 + 0x42c) == 0 || __b_p3 == 0) ||
      (__b_p2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniGame/iworld/mod/ModEditorManager.cpp"), 0x228, 2);
@@ -7709,7 +7709,7 @@ uint32_t ModEditorManager::copyCrafting(uintptr_t o1, uintptr_t p2, uintptr_t p3
     uVar8 = 0;
   }
   else {
-    iVar5 = (int)(uintptr_t)aiStack_7ffffffc + iRam007fa7d0 + 0x7ffffff0;
+    iVar5 = (int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam007fa7d0;
     iVar9 = *(int *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iRam007fa7d0 + 0x42c) + 0x10;
     stub_func_0x00a37990(iVar5, iVar9);
     stub_func_0x00a379e8(iVar5, ("/behavior/crafting/"), 0x13);
@@ -7803,21 +7803,21 @@ uint32_t ModEditorManager::copyFurnace(uintptr_t o1, uintptr_t p2, uintptr_t p3,
   uint32_t auStack_7ffffffc [536870902];
 
   iVar2 = iRam007faa80;
-  iVar6 = iRam007faa80 + 0x7fffffd8;
-  iVar4 = iRam007faa80 + 0x7fffffd8;
-  iVar5 = iRam007faa80 + 0x7fffffd8;
-  iVar1 = iRam007faa80 + 0x7fffffd8;
+  iVar6 = (uintptr_t)iRam007faa80;
+  iVar4 = (uintptr_t)iRam007faa80;
+  iVar5 = (uintptr_t)iRam007faa80;
+  iVar1 = (uintptr_t)iRam007faa80;
   puVar10 = (decltype(puVar10))(uintptr_t)(*(uint32_t **)(uintptr_t)((int)(uintptr_t)register0x00000054 + iRam007faa80 + 0x424));
-  *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iRam007faa80 + 0x7fffffe0) = (uint32_t)(uintptr_t)(this);
-  iVar9 = iRam007faa84 + 0x7fa85e;
+  *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + (uintptr_t)iRam007faa80) = (uint32_t)(uintptr_t)(this);
+  iVar9 = (uintptr_t)iRam007faa84;
   if ((puVar10 == (uint32_t *)(uintptr_t)0x0 || __b_p3 == 0) || (__b_p2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniGame/iworld/mod/ModEditorManager.cpp"), uRam007faacc, 2);
     stub_Ogre_LogMessage(("  failed: moddesc or mod not found"));
     uVar7 = 0;
   }
   else {
-    iVar3 = (int)(uintptr_t)auStack_7ffffffc + iRam007faa80 + 0x7fffffec;
-    *(uint32_t **)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iRam007faa80 + 0x7fffffe4) = (uint32_t *)(uintptr_t)(puVar10 + 4);
+    iVar3 = (int)(uintptr_t)auStack_7ffffffc + (uintptr_t)iRam007faa80;
+    *(uint32_t **)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + (uintptr_t)iRam007faa80) = (uint32_t *)(uintptr_t)(puVar10 + 4);
     stub_func_0x00a37990(iVar3, puVar10 + 4);
     stub_func_0x00a379e8(iVar3, ("/behavior/furnace/"), 0x12);
     puVar8 = (decltype(puVar8))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar9 + iRam007faa8c));
@@ -7896,21 +7896,21 @@ uint32_t ModEditorManager::copyPlot(uintptr_t o1, uintptr_t p2, uintptr_t p3, ui
   uint32_t auStack_7ffffffc [536870902];
 
   iVar2 = iRam007fad20;
-  iVar6 = iRam007fad20 + 0x7fffffd8;
-  iVar4 = iRam007fad20 + 0x7fffffd8;
-  iVar5 = iRam007fad20 + 0x7fffffd8;
-  iVar1 = iRam007fad20 + 0x7fffffd8;
+  iVar6 = (uintptr_t)iRam007fad20;
+  iVar4 = (uintptr_t)iRam007fad20;
+  iVar5 = (uintptr_t)iRam007fad20;
+  iVar1 = (uintptr_t)iRam007fad20;
   puVar10 = (decltype(puVar10))(uintptr_t)(*(uint32_t **)(uintptr_t)((int)(uintptr_t)register0x00000054 + iRam007fad20 + 0x424));
-  *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iRam007fad20 + 0x7fffffe0) = (uint32_t)(uintptr_t)(this);
-  iVar9 = iRam007fad24 + 0x7fab02;
+  *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + (uintptr_t)iRam007fad20) = (uint32_t)(uintptr_t)(this);
+  iVar9 = (uintptr_t)iRam007fad24;
   if ((puVar10 == (uint32_t *)(uintptr_t)0x0 || __b_p3 == 0) || (__b_p2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniGame/iworld/mod/ModEditorManager.cpp"), 0x274, 2);
     stub_Ogre_LogMessage(("  failed: moddesc or mod not found"));
     uVar7 = 0;
   }
   else {
-    iVar3 = (int)(uintptr_t)auStack_7ffffffc + iRam007fad20 + 0x7fffffec;
-    *(uint32_t **)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iRam007fad20 + 0x7fffffe4) = (uint32_t *)(uintptr_t)(puVar10 + 4);
+    iVar3 = (int)(uintptr_t)auStack_7ffffffc + (uintptr_t)iRam007fad20;
+    *(uint32_t **)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + (uintptr_t)iRam007fad20) = (uint32_t *)(uintptr_t)(puVar10 + 4);
     stub_func_0x00a37990(iVar3, puVar10 + 4);
     stub_func_0x00a379e8(iVar3, ("/behavior/plot/"), 0xf);
     puVar8 = (decltype(puVar8))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar9 + iRam007fad2c));
@@ -7989,21 +7989,21 @@ uint32_t ModEditorManager::copyTask(uintptr_t o1, uintptr_t p2, uintptr_t p3, ui
   uint32_t auStack_7ffffffc [536870902];
 
   iVar2 = iRam007fafc4;
-  iVar6 = iRam007fafc4 + 0x7fffffd8;
-  iVar4 = iRam007fafc4 + 0x7fffffd8;
-  iVar5 = iRam007fafc4 + 0x7fffffd8;
-  iVar1 = iRam007fafc4 + 0x7fffffd8;
+  iVar6 = (uintptr_t)iRam007fafc4;
+  iVar4 = (uintptr_t)iRam007fafc4;
+  iVar5 = (uintptr_t)iRam007fafc4;
+  iVar1 = (uintptr_t)iRam007fafc4;
   puVar10 = (decltype(puVar10))(uintptr_t)(*(uint32_t **)(uintptr_t)((int)(uintptr_t)register0x00000054 + iRam007fafc4 + 0x424));
-  *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iRam007fafc4 + 0x7fffffe0) = (uint32_t)(uintptr_t)(this);
-  iVar9 = iRam007fafc8 + 0x7fadaa;
+  *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + (uintptr_t)iRam007fafc4) = (uint32_t)(uintptr_t)(this);
+  iVar9 = (uintptr_t)iRam007fafc8;
   if ((puVar10 == (uint32_t *)(uintptr_t)0x0 || __b_p3 == 0) || (__b_p2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniGame/iworld/mod/ModEditorManager.cpp"), uRam007fb01c, 2);
     stub_Ogre_LogMessage(("  failed: moddesc or mod not found"));
     uVar7 = 0;
   }
   else {
-    iVar3 = (int)(uintptr_t)auStack_7ffffffc + iRam007fafc4 + 0x7fffffec;
-    *(uint32_t **)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iRam007fafc4 + 0x7fffffe4) = (uint32_t *)(uintptr_t)(puVar10 + 4);
+    iVar3 = (int)(uintptr_t)auStack_7ffffffc + (uintptr_t)iRam007fafc4;
+    *(uint32_t **)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + (uintptr_t)iRam007fafc4) = (uint32_t *)(uintptr_t)(puVar10 + 4);
     stub_func_0x00a37990(iVar3, puVar10 + 4);
     stub_func_0x00a379e8(iVar3, ("/behavior/task/"), 0xf);
     puVar8 = (decltype(puVar8))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar9 + iRam007fafd0));
@@ -8082,21 +8082,21 @@ uint32_t ModEditorManager::copyShop(uintptr_t o1, uintptr_t p2, uintptr_t p3, ui
   uint32_t auStack_7ffffffc [536870902];
 
   iVar2 = iRam007fb26c;
-  iVar6 = iRam007fb26c + 0x7fffffd8;
-  iVar4 = iRam007fb26c + 0x7fffffd8;
-  iVar5 = iRam007fb26c + 0x7fffffd8;
-  iVar1 = iRam007fb26c + 0x7fffffd8;
+  iVar6 = (uintptr_t)iRam007fb26c;
+  iVar4 = (uintptr_t)iRam007fb26c;
+  iVar5 = (uintptr_t)iRam007fb26c;
+  iVar1 = (uintptr_t)iRam007fb26c;
   puVar10 = (decltype(puVar10))(uintptr_t)(*(uint32_t **)(uintptr_t)((int)(uintptr_t)register0x00000054 + iRam007fb26c + 0x424));
-  *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iRam007fb26c + 0x7fffffe0) = (uint32_t)(uintptr_t)(this);
-  iVar9 = iRam007fb270 + 0x7fb052;
+  *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + (uintptr_t)iRam007fb26c) = (uint32_t)(uintptr_t)(this);
+  iVar9 = (uintptr_t)iRam007fb270;
   if ((puVar10 == (uint32_t *)(uintptr_t)0x0 || __b_p3 == 0) || (__b_p2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniGame/iworld/mod/ModEditorManager.cpp"), uRam007fb2c4, 2);
     stub_Ogre_LogMessage(("  failed: moddesc or mod not found"));
     uVar7 = 0;
   }
   else {
-    iVar3 = (int)(uintptr_t)auStack_7ffffffc + iRam007fb26c + 0x7fffffec;
-    *(uint32_t **)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iRam007fb26c + 0x7fffffe4) = (uint32_t *)(uintptr_t)(puVar10 + 4);
+    iVar3 = (int)(uintptr_t)auStack_7ffffffc + (uintptr_t)iRam007fb26c;
+    *(uint32_t **)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + (uintptr_t)iRam007fb26c) = (uint32_t *)(uintptr_t)(puVar10 + 4);
     stub_func_0x00a37990(iVar3, puVar10 + 4);
     stub_func_0x00a379e8(iVar3, ("/behavior/shop/"), 0xf);
     puVar8 = (decltype(puVar8))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar9 + iRam007fb278));
@@ -8175,21 +8175,21 @@ uint32_t ModEditorManager::copyStatus(uintptr_t o1, uintptr_t p2, uintptr_t p3, 
   uint32_t auStack_7ffffffc [536870902];
 
   iVar2 = iRam007fb51c;
-  iVar6 = iRam007fb51c + 0x7fffffd8;
-  iVar4 = iRam007fb51c + 0x7fffffd8;
-  iVar5 = iRam007fb51c + 0x7fffffd8;
-  iVar1 = iRam007fb51c + 0x7fffffd8;
+  iVar6 = (uintptr_t)iRam007fb51c;
+  iVar4 = (uintptr_t)iRam007fb51c;
+  iVar5 = (uintptr_t)iRam007fb51c;
+  iVar1 = (uintptr_t)iRam007fb51c;
   puVar10 = (decltype(puVar10))(uintptr_t)(*(uint32_t **)(uintptr_t)((int)(uintptr_t)register0x00000054 + iRam007fb51c + 0x424));
-  *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iRam007fb51c + 0x7fffffe0) = (uint32_t)(uintptr_t)(this);
-  iVar9 = iRam007fb520 + 0x7fb2fa;
+  *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + (uintptr_t)iRam007fb51c) = (uint32_t)(uintptr_t)(this);
+  iVar9 = (uintptr_t)iRam007fb520;
   if ((puVar10 == (uint32_t *)(uintptr_t)0x0 || __b_p3 == 0) || (__b_p2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniGame/iworld/mod/ModEditorManager.cpp"), uRam007fb568, 2);
     stub_Ogre_LogMessage(("  failed: moddesc or mod not found"));
     uVar7 = 0;
   }
   else {
-    iVar3 = (int)(uintptr_t)auStack_7ffffffc + iRam007fb51c + 0x7fffffec;
-    *(uint32_t **)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iRam007fb51c + 0x7fffffe4) = (uint32_t *)(uintptr_t)(puVar10 + 4);
+    iVar3 = (int)(uintptr_t)auStack_7ffffffc + (uintptr_t)iRam007fb51c;
+    *(uint32_t **)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + (uintptr_t)iRam007fb51c) = (uint32_t *)(uintptr_t)(puVar10 + 4);
     stub_func_0x00a37990(iVar3, puVar10 + 4);
     stub_func_0x00a379e8(iVar3, ("/behavior/status/"), 0x11);
     puVar8 = (decltype(puVar8))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar9 + iRam007fb528));
@@ -8280,7 +8280,7 @@ uint32_t ModEditorManager::requestCreatePhysicsMaterial(uintptr_t p1) {
 
   iVar6 = iRam007fb8d0;
   iVar14 = iRam007fb8d0 + 0x200;
-  iVar13 = iRam007fb8d4 + 0x7fb58c;
+  iVar13 = (uintptr_t)iRam007fb8d4;
   if (fld_0x208_i32() == 0) {
     *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_224 + iRam007fb8d0 + 0x20c) = 0;
     goto LAB_007fb784;
@@ -8364,7 +8364,7 @@ uint32_t ModEditorManager::requestCreatePhysicsMaterial(uintptr_t p1) {
        (iVar13 = stub_func_0x00a3795c(*(int *)(uintptr_t)(&v8 + iVar6) + -4, 0xffffffff), iVar13 < 1)) {
       stub_func_0x00a3796c(iVar14, puVar4);
     }
-    iVar14 = stub_FileManager_openStdioFile(**(uint32_t **)(uintptr_t)((int)(uintptr_t)auStack_224 + iVar6 + 0x214), puVar3, iRam007fb8f8 + 0x7fb6f8);
+    iVar14 = stub_FileManager_openStdioFile(**(uint32_t **)(uintptr_t)((int)(uintptr_t)auStack_224 + iVar6 + 0x214), puVar3, (uintptr_t)iRam007fb8f8);
     if (iVar14 == 0) {
       stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniGame/iworld/mod/ModEditorManager.cpp"), uRam007fb924, 2);
       stub_Ogre_LogMessage(("fp is null, create fail"));
@@ -8507,26 +8507,26 @@ uint32_t ModEditorManager::resetUserModListFile(uintptr_t p1, uintptr_t p2, bool
   int aiStack_7ffffffc [536870902];
 
   iVar5 = iRam007fb9bc;
-  iVar16 = iRam007fb9bc + 0x7fffffd8;
-  iVar11 = iRam007fb9bc + 0x7fffffd8;
-  *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam007fb9bc + 0x7fffffd8) = __b_p2;
+  iVar16 = (uintptr_t)iRam007fb9bc;
+  iVar11 = (uintptr_t)iRam007fb9bc;
+  *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam007fb9bc) = __b_p2;
   *(uint32_t *)(uintptr_t)(&__b_p4 + iRam007fb9bc) = b3;
   *(uint32_t *)(uintptr_t)(&b5 + iRam007fb9bc) = (uint32_t)(uintptr_t)(this);
-  *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam007fb9bc + 0x7ffffff4) = __b_p1;
+  *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam007fb9bc) = __b_p1;
   *(uint *)(uintptr_t)(&v6 + iRam007fb9bc) =
        (uint)*(uint8_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iRam007fb9bc + 0x408);
-  *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam007fb9bc + 0x7ffffff0) = iRam007fb9c0 + 0x7fb994;
+  *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam007fb9bc) = (uintptr_t)iRam007fb9c0;
   uVar12 = (uint)(__b_p1 == 0 || __b_p2 == 0);
-  *(uint *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam007fb9bc + 0x7fffffec) = uVar12;
+  *(uint *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam007fb9bc) = uVar12;
   if (uVar12 != 0) {
-    *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam007fb9bc + 0x7fffffec) = 0;
+    *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam007fb9bc) = 0;
     goto LAB_007fb9a8;
   }
   puVar7 = (decltype(puVar7))(uintptr_t)(&uStack000001c0+ iRam007fb9bc);
   puVar1 = (decltype(puVar1))(uintptr_t)(&uStack00000194+ iRam007fb9bc);
   puVar2 = (decltype(puVar2))(uintptr_t)(&uStack000001dc+ iRam007fb9bc);
-  *(uint8_t **)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam007fb9bc + 0x7fffffe8) = (uint8_t *)(uintptr_t)(puVar7);
-  stub_func_0x00a37978(puVar7, *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam007fb9bc + 0x7ffffff4));
+  *(uint8_t **)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam007fb9bc) = (uint8_t *)(uintptr_t)(puVar7);
+  stub_func_0x00a37978(puVar7, *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam007fb9bc));
   stub_ModManager_getListFileByPath(puVar2, puVar7);
   iVar13 = *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar5 + 0x7ffffff0);
   *(uint32_t *)(uintptr_t)(&v14 + iVar5) = *(uint32_t *)(uintptr_t)(&uStack000001dc + iVar5);
@@ -8619,7 +8619,7 @@ LAB_007fc306:
       *(uint32_t *)(uintptr_t)(&uStack000001dc + iVar5) = uRam007fc4c0;
       *(uint32_t *)(uintptr_t)(&uStack000001e0 + iVar5) = uRam007fc4c4;
       uVar17 = stub_ScriptVM_game();
-      stub_ScriptVM_callFunction(uVar17, ("ResourceCenterArchiveSelectOwid"), iRam007fc4d8 + 0x7fc31e, puVar2);
+      stub_ScriptVM_callFunction(uVar17, ("ResourceCenterArchiveSelectOwid"), (uintptr_t)iRam007fc4d8, puVar2);
       uVar15 = **(uint32_t **)(uintptr_t)
                  (*(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar5 + 0x7ffffff0) + iRam007fc4cc);
       uVar19 = stub_func_0x00a37f5c(*(uint32_t *)(uintptr_t)(&uStack000001dc + iVar5), *(uint32_t *)(uintptr_t)(&uStack000001e0 + iVar5));
@@ -8809,7 +8809,7 @@ LAB_007fbb10:
       }
       stub_jsonxx_Object_operator__(puVar2, puVar3);
       stub_Value_reset(puVar3);
-      stub_func_0x00a37978(&v27 + iVar5, iRam007fc17c + 0x7fc0f6, &uStack00000174 + iVar5);
+      stub_func_0x00a37978(&v27 + iVar5, (uintptr_t)iRam007fc17c, &uStack00000174 + iVar5);
       *(uint32_t *)(uintptr_t)(&uStack00000184 + iVar5) = 6;
       stub_Value_reset(puVar7);
       *(uint32_t *)(uintptr_t)(&uStack00000184 + iVar5) = 1;
@@ -8906,7 +8906,7 @@ LAB_007fbb10:
   }
   stub_func_0x00642448(puVar2, ("%s/%s"), *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar5 + 0x7ffffff4), *(uint32_t *)(uintptr_t)(&v14 + iVar5));
   iVar16 = stub_FileManager_openStdioFile(**(uint32_t **)(uintptr_t)
-                        (*(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar5 + 0x7ffffff0) + iRam007fc15c), puVar2, iRam007fc160 + 0x7fbe40);
+                        (*(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar5 + 0x7ffffff0) + iRam007fc15c), puVar2, (uintptr_t)iRam007fc160);
   if (iVar16 != 0) {
     uVar17 = stub_ModManager_getEncryptFlag();
     uVar17 = fwriteJsonToFile(*(uint32_t *)(uintptr_t)(&b5 + iVar5), *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar5 + 0x7fffffe8), iVar16);
@@ -9014,7 +9014,7 @@ uintptr_t ModEditorManager::setStatusInfo(int n1, uintptr_t p2) {
     puVar4 = (decltype(puVar4))(uintptr_t)((uint8_t *)(uintptr_t)stub_func_0x007fcedc());
   }
   iVar3 = **(int **)(uintptr_t)(puVar4 + 0x14);
-  iVar10 = *(int *)(uintptr_t)(iRam007fc9b4 + 0x7fc654);
+  iVar10 = *(int *)(uintptr_t)((uintptr_t)iRam007fc9b4);
   if (iStack_7c + -0xc != iVar10) {
     stub_func_0x007fcee4();
   }
@@ -9221,7 +9221,7 @@ uintptr_t ModEditorManager::setStatusInfo(int n1, uintptr_t p2) {
             stub_func_0x007ee110(iStack_44 + -0xc, &iStack_a0);
           }
         }
-        stub_func_0x00a37978(&iStack_b4, iRam007fcd38 + 0x7fcbea, &iStack_44);
+        stub_func_0x00a37978(&iStack_b4, (uintptr_t)iRam007fcd38, &iStack_44);
         iStack_b0 = 1;
         iVar12 = (intptr_t)(uintptr_t)("effect_info");
         do {
@@ -9392,7 +9392,7 @@ uint32_t ModEditorManager::newRequestParseData(uintptr_t p1, uintptr_t p2, int n
   uint32_t uStack_30;
   uint32_t uStack_2c;
 
-  iVar14 = iRam007fd5c0 + 0x7fd298;
+  iVar14 = (uintptr_t)iRam007fd5c0;
   if (((__b_p2 != 0 && __b_p1 != 0) && (fld_0x20c_i32() != 0)) &&
      (fld_0x208_i32() != 0)) {
     puVar15 = (decltype(puVar15))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar14 + iRam007fd5c4));
@@ -9424,7 +9424,7 @@ uint32_t ModEditorManager::newRequestParseData(uintptr_t p1, uintptr_t p2, int n
           uVar6 = stub_Array_get(aiStack_a4, uStack_190);
           stub_Object_Object_2(&iStack_7c, uVar6);
           if (n3 == 1) {
-            stub_func_0x00a37978(&iStack_154, iRam007fd5d8 + 0x7fd416, auStack_a8);
+            stub_func_0x00a37978(&iStack_154, (uintptr_t)iRam007fd5d8, auStack_a8);
             puVar3 = (decltype(puVar3))(uintptr_t)((uint8_t *)(uintptr_t)stub_func_0x00676918(&iStack_7c, &iStack_154));
             if (puVar3 == auStack_78) {
               puVar3 = (decltype(puVar3))(uintptr_t)((uint8_t *)(uintptr_t)stub_func_0x007fe004());
@@ -9434,7 +9434,7 @@ uint32_t ModEditorManager::newRequestParseData(uintptr_t p1, uintptr_t p2, int n
               stub_func_0x007fe016();
             }
             if (iVar16 == 0) {
-              stub_func_0x00a37978(&iStack_150, iRam007fd5dc + 0x7fd452, auStack_a8);
+              stub_func_0x00a37978(&iStack_150, (uintptr_t)iRam007fd5dc, auStack_a8);
               puVar15 = (decltype(puVar15))(uintptr_t)((uint32_t *)(uintptr_t)stub_func_0x00676a20(&iStack_7c, &iStack_150));
               iVar16 = stub_func_0x00a37bcc(*puVar15, puVar15[1]);
               if (iStack_150 + -0xc != iVar12) {
@@ -9474,7 +9474,7 @@ LAB_007fd558:
             }
           }
           else if (n3 == 3) {
-            stub_func_0x00a37978(&iStack_13c, iRam007fd970 + 0x7fd5f2, auStack_a8);
+            stub_func_0x00a37978(&iStack_13c, (uintptr_t)iRam007fd970, auStack_a8);
             puVar3 = (decltype(puVar3))(uintptr_t)((uint8_t *)(uintptr_t)stub_func_0x00676918(&iStack_7c, &iStack_13c));
             if (puVar3 == auStack_78) {
               puVar3 = (decltype(puVar3))(uintptr_t)((uint8_t *)(uintptr_t)stub_func_0x007fe00a());
@@ -9484,7 +9484,7 @@ LAB_007fd558:
               stub_func_0x007fe03a();
             }
             if (iVar16 == 0) {
-              stub_func_0x00a37978(&iStack_138, iRam007fd974 + 0x7fd630, auStack_a8);
+              stub_func_0x00a37978(&iStack_138, (uintptr_t)iRam007fd974, auStack_a8);
               puVar15 = (decltype(puVar15))(uintptr_t)((uint32_t *)(uintptr_t)stub_func_0x00676a20(&iStack_7c, &iStack_138));
               iVar16 = stub_func_0x00a37bcc(*puVar15, puVar15[1]);
               if (iStack_138 + -0xc != iVar12) {
@@ -9572,7 +9572,7 @@ LAB_007fd7ca:
             }
           }
           else if (n3 == 2) {
-            stub_func_0x00a37978(&iStack_120, iRam007fd978 + 0x7fd816, auStack_a8);
+            stub_func_0x00a37978(&iStack_120, (uintptr_t)iRam007fd978, auStack_a8);
             puVar3 = (decltype(puVar3))(uintptr_t)((uint8_t *)(uintptr_t)stub_func_0x00676918(&iStack_7c, &iStack_120));
             if (puVar3 == auStack_78) {
               puVar3 = (decltype(puVar3))(uintptr_t)((uint8_t *)(uintptr_t)stub_func_0x007fe010());
@@ -9582,7 +9582,7 @@ LAB_007fd7ca:
               stub_func_0x007fe05e();
             }
             if (iVar16 == 0) {
-              stub_func_0x00a37978(&iStack_11c, iRam007fd97c + 0x7fd854, auStack_a8);
+              stub_func_0x00a37978(&iStack_11c, (uintptr_t)iRam007fd97c, auStack_a8);
               puVar15 = (decltype(puVar15))(uintptr_t)((uint32_t *)(uintptr_t)stub_func_0x00676a20(&iStack_7c, &iStack_11c));
               iVar16 = stub_func_0x00a37bcc(*puVar15, puVar15[1]);
               if (iStack_11c + -0xc != iVar12) {
@@ -9877,8 +9877,8 @@ uint32_t ModEditorManager::newRequestCreateMod(uintptr_t p1) {
 
   iVar3 = iRam007feb74;
   uVar18 = CONCAT44(__b_p1, this);
-  iVar12 = iRam007feb70 + 0x7fe79c;
-  iVar17 = iRam007feb74 + 0x7fffffd8;
+  iVar12 = (uintptr_t)iRam007feb70;
+  iVar17 = (uintptr_t)iRam007feb74;
   if (__b_p1 == 0) {
     uVar18 = stub_func_0x007ffcac();
   }
@@ -10105,7 +10105,7 @@ uint32_t ModEditorManager::newRequestCreateMod(uintptr_t p1) {
   uVar11 = stub_ClientAccountMgr_getSvrTime(*puVar13);
   *(uint32_t *)(uintptr_t)(&v31 + iVar3) = uVar11;
   uVar11 = stub_ScriptVM_game();
-  stub_ScriptVM_callFunction(uVar11, ("getServerTime"), iRam007fefc0 + 0x7fed5e, &v31 + iVar3);
+  stub_ScriptVM_callFunction(uVar11, ("getServerTime"), (uintptr_t)iRam007fefc0, &v31 + iVar3);
   *(uint32_t *)(uintptr_t)(&v75 + iVar3) = 6;
   stub_func_0x00a37978(&v44 + iVar3, ("timeStamp"), &v11 + iVar3);
   puVar6 = (decltype(puVar6))(uintptr_t)(&v75+ iVar3);
@@ -10267,7 +10267,7 @@ uint32_t ModEditorManager::newRequestCreateMod(uintptr_t p1) {
   stub_jsonxx_Object_operator__(iVar15, puVar6);
   stub_Value_reset(puVar6);
   *(uint32_t *)(uintptr_t)(&v99 + iVar3) = 6;
-  stub_func_0x00a37978(&v50 + iVar3, iRam007ff410 + 0x7ff16c, &v17 + iVar3);
+  stub_func_0x00a37978(&v50 + iVar3, (uintptr_t)iRam007ff410, &v17 + iVar3);
   puVar6 = (decltype(puVar6))(uintptr_t)(&v99+ iVar3);
   stub_Value_reset(puVar6);
   *(uint32_t *)(uintptr_t)(&v99 + iVar3) = 1;
@@ -10315,7 +10315,7 @@ uint32_t ModEditorManager::newRequestCreateMod(uintptr_t p1) {
   }
   uVar11 = *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar3 + 0x7fffffe0);
   stub_func_0x00642448(uVar11, ("%s%s"), iVar9, ("pack_manifest.json"));
-  iVar8 = stub_FileManager_openStdioFile(*puVar16, uVar11, iRam007ff424 + 0x7ff298);
+  iVar8 = stub_FileManager_openStdioFile(*puVar16, uVar11, (uintptr_t)iRam007ff424);
   if (iVar8 != 0) {
     iVar7 = stub_ModManager_getEncryptFlag();
     if (iVar7 == 0) {
@@ -10512,7 +10512,7 @@ uint32_t ModEditorManager::addBlockDef(int n1, bool b2) {
   int aiStack_224 [128];
 
   iVar1 = iRam008001e8;
-  puVar5 = (decltype(puVar5))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam008001e4 + 0x7fffa6));
+  puVar5 = (decltype(puVar5))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam008001e4));
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_224 + iRam008001e8 + 0x204) = b2;
   puVar5 = (decltype(puVar5))(uintptr_t)((uint32_t *)(uintptr_t)stub_DefManager_getBlockDef(*puVar5, n1, 1));
   if (puVar5 == (uint32_t *)(uintptr_t)0x0) {
@@ -10602,7 +10602,7 @@ uint32_t ModEditorManager::addBlockDef(int n1, bool b2) {
     uVar3 = *(uint32_t *)(uintptr_t)(&v9 + iVar1);
   }
   else {
-    uVar3 = stub_ModManager_allocateNewId(**(uint32_t **)(uintptr_t)(iRam00800518 + 0x8003d0), 0, fld_0x20c_u32());
+    uVar3 = stub_ModManager_allocateNewId(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00800518), 0, fld_0x20c_u32());
     iVar4 = *(int *)(uintptr_t)(puVar6 + 0x1c8);
     *(uint32_t *)(uintptr_t)(&v9 + iVar1) = uVar3;
     if (iVar4 == 0) {
@@ -10830,15 +10830,15 @@ uint32_t ModEditorManager::addBlockItemDef(int n1, int n2) {
   int aiStack_7ffffffc [536870902];
 
   iVar6 = iRam008009d4;
-  iVar11 = iRam008009d4 + 0x7fffffd8;
-  iVar9 = iRam008009d4 + 0x7fffffd8;
-  iVar13 = iRam008009d4 + 0x7fffffd8;
-  iVar2 = iRam008009d4 + 0x7fffffd8;
-  iVar3 = iRam008009d4 + 0x7fffffd8;
-  iVar4 = iRam008009d4 + 0x7fffffd8;
-  iVar5 = iRam008009d4 + 0x7fffffd8;
+  iVar11 = (uintptr_t)iRam008009d4;
+  iVar9 = (uintptr_t)iRam008009d4;
+  iVar13 = (uintptr_t)iRam008009d4;
+  iVar2 = (uintptr_t)iRam008009d4;
+  iVar3 = (uintptr_t)iRam008009d4;
+  iVar4 = (uintptr_t)iRam008009d4;
+  iVar5 = (uintptr_t)iRam008009d4;
   puVar7 = (decltype(puVar7))(uintptr_t)((uint32_t *)(uintptr_t)getBlockDefById(n2));
-  iVar15 = iRam008009d8 + 0x80060c;
+  iVar15 = (uintptr_t)iRam008009d8;
   puVar8 = (decltype(puVar8))(uintptr_t)((uint32_t *)(uintptr_t)stub_DefManager_getItemDef(**(uint32_t **)(uintptr_t)(iVar15 + iRam008009dc), n1, 0));
   if (puVar8 == (uint32_t *)(uintptr_t)0x0) {
     puVar8 = (decltype(puVar8))(uintptr_t)((uint32_t *)(uintptr_t)getBlockItemDefById(n1));
@@ -10973,7 +10973,7 @@ uint32_t ModEditorManager::addBlockItemDef(int n1, int n2) {
   }
   stub_func_0x00a37a18((int)(uintptr_t)register0x00000054 + iVar6 + 0x280, fld_0x20c_i32() + 8);
   iVar11 = (int)(uintptr_t)aiStack_7ffffffc + iVar6 + 0x7fffffec;
-  stub_func_0x00a37978(iVar11, iRam008009e8 + 0x80099a, (int)(uintptr_t)aiStack_7ffffffc + iVar6 + 0x7fffffe4);
+  stub_func_0x00a37978(iVar11, (uintptr_t)iRam008009e8, (int)(uintptr_t)aiStack_7ffffffc + iVar6 + 0x7fffffe4);
   stub_func_0x00a379f4((int)(uintptr_t)register0x00000054 + iVar6 + 0x27c, iVar11);
   iVar9 = *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar6 + 0x7fffffec);
   iVar12 = iVar9 + -0xc;
@@ -10981,7 +10981,7 @@ uint32_t ModEditorManager::addBlockItemDef(int n1, int n2) {
      (iVar9 = stub_func_0x00a3795c(iVar9 + -4, 0xffffffff), iVar9 < 1)) {
     stub_func_0x00a3796c(iVar12, (int)(uintptr_t)aiStack_7ffffffc + iVar6 + 0x7ffffff4);
   }
-  stub_func_0x00a37b14(*(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar6 + 0x7fffffdc), iRam008009ec + 0x8009c4, 0);
+  stub_func_0x00a37b14(*(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar6 + 0x7fffffdc), (uintptr_t)iRam008009ec, 0);
   uVar16 = *(uint32_t *)(uintptr_t)(&uStack000000b8 + iVar6);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar6 + 0x7ffffff4) = uVar16;
   iVar9 = fld_0x20c_i32();
@@ -11098,8 +11098,8 @@ uint32_t ModEditorManager::addItemDef(int n1, bool b2) {
   int aiStack_7ffffffc [536870902];
 
   iVar1 = iRam00800fa0;
-  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam00800fa0 + 0x7fffffe0) = b2;
-  iVar7 = iRam00800fa4 + 0x800bd2;
+  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam00800fa0) = b2;
+  iVar7 = (uintptr_t)iRam00800fa4;
   puVar2 = (decltype(puVar2))(uintptr_t)((uint32_t *)(uintptr_t)stub_DefManager_getItemDef(**(uint32_t **)(uintptr_t)(iVar7 + iRam00800fa8), n1, 0));
   iVar3 = *(int *)(uintptr_t)(iVar7 + iRam00800fac);
   *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar1 + 0x7fffffdc) = iVar3;
@@ -11234,7 +11234,7 @@ uint32_t ModEditorManager::addItemDef(int n1, bool b2) {
   else {
     stub_func_0x00a37a18((int)(uintptr_t)register0x00000054 + iVar1 + 0x288, fld_0x20c_i32() + 8);
     iVar3 = (int)(uintptr_t)aiStack_7ffffffc + iVar1 + 0x7ffffff4;
-    stub_func_0x00a37978(iVar3, iRam00800fb4 + 0x800f30, (int)(uintptr_t)aiStack_7ffffffc + iVar1 + 0x7fffffec);
+    stub_func_0x00a37978(iVar3, (uintptr_t)iRam00800fb4, (int)(uintptr_t)aiStack_7ffffffc + iVar1 + 0x7fffffec);
     stub_func_0x00a379f4(*(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar1 + 0x7fffffe4), iVar3);
     iVar3 = *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar1 + 0x7ffffff4);
     iVar8 = iVar3 + -0xc;
@@ -11242,7 +11242,7 @@ uint32_t ModEditorManager::addItemDef(int n1, bool b2) {
        (iVar3 = stub_func_0x00a3795c(iVar3 + -4, 0xffffffff), iVar3 < 1)) {
       stub_func_0x00a3796c(iVar8, &v4 + iVar1);
     }
-    stub_func_0x00a37b14((int)(uintptr_t)register0x00000054 + iVar1 + 0x28c, iRam00800fb8 + 0x800f52, 0);
+    stub_func_0x00a37b14((int)(uintptr_t)register0x00000054 + iVar1 + 0x28c, (uintptr_t)iRam00800fb8, 0);
     uVar11 = *(uint32_t *)(uintptr_t)(&uStack000000c0 + iVar1);
     *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar1 + 0x2dc) = uVar11;
     iVar3 = fld_0x20c_i32();
@@ -11378,12 +11378,12 @@ uint32_t ModEditorManager::retriveTempBiomeDef(int n1, int n2) {
   int aiStack_7ffffffc [536870902];
 
   iVar3 = iRam008015c0;
-  iVar9 = iRam008015bc + 0x8011da;
-  iVar6 = iRam008015c0 + 0x7fffffd8;
-  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam008015c0 + 0x7fffffe4) = (uint32_t)(uintptr_t)(this);
-  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam008015c0 + 0x7fffffec) = n1;
+  iVar9 = (uintptr_t)iRam008015bc;
+  iVar6 = (uintptr_t)iRam008015c0;
+  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam008015c0) = (uint32_t)(uintptr_t)(this);
+  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam008015c0) = n1;
   uVar4 = **(uint32_t **)(uintptr_t)(iVar9 + iRam008015c4);
-  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam008015c0 + 0x7fffffe8) = n2;
+  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam008015c0) = n2;
   puVar5 = (decltype(puVar5))(uintptr_t)((uint32_t *)(uintptr_t)stub_DefManager_getBiomeDef(uVar4, n2));
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar3 + 500) = 0;
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar3 + 0x1f8) = 0;
@@ -11840,7 +11840,7 @@ void ModEditorManager::retriveTempOreDef(int n1) {
   int iStack_28;
   int iStack_24;
 
-  iVar4 = iRam00801dc4 + 0x801b6c;
+  iVar4 = (uintptr_t)iRam00801dc4;
   puVar5 = (decltype(puVar5))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar4 + iRam00801dc8));
   iVar1 = stub_DefManager_getOriginalOreTable(*puVar5);
   iStack_80 = n1;
@@ -12073,9 +12073,9 @@ uint32_t ModEditorManager::addMonsterDef(int n1, bool b2) {
   int aiStack_7ffffffc [536870902];
 
   iVar3 = iRam008021bc;
-  iVar8 = iRam008021b8 + 0x801de2;
-  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam008021bc + 0x7fffffe4) = b2;
-  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam008021bc + 0x7fffffdc) = (uint32_t)(uintptr_t)(this);
+  iVar8 = (uintptr_t)iRam008021b8;
+  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam008021bc) = b2;
+  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam008021bc) = (uint32_t)(uintptr_t)(this);
   puVar4 = (uint32_t *)(uintptr_t)
            stub_DefManager_getMonsterDef(**(uint32_t **)(uintptr_t)(iVar8 + iRam008021c0), n1, 0);
   if (puVar4 == (uint32_t *)(uintptr_t)0x0) {
@@ -12277,14 +12277,14 @@ uint32_t ModEditorManager::addMonsterDef(int n1, bool b2) {
   stub_func_0x00a37a18(*(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar3 + 0x7fffffec), *(int *)(uintptr_t)(*(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar3 + 0x7fffffdc) + 0x20c) + 8);
   puVar2 = (decltype(puVar2))(uintptr_t)(&v34+ iVar3);
   *(uint8_t **)(uintptr_t)(&v29 + iVar3) = (uint8_t *)(uintptr_t)(puVar2);
-  stub_func_0x00a37978(puVar2, iRam008024a4 + 0x8023b0, &v32 + iVar3);
+  stub_func_0x00a37978(puVar2, (uintptr_t)iRam008024a4, &v32 + iVar3);
   stub_func_0x00a379f4(*(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar3 + 0x7fffffe8), puVar2);
   iVar9 = *(int *)(uintptr_t)(&v34 + iVar3) + -0xc;
   if ((iVar9 != *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar3 + 0x7fffffe0)) &&
      (iVar7 = stub_func_0x00a3795c(*(int *)(uintptr_t)(&v34 + iVar3) + -4, 0xffffffff), iVar7 < 1)) {
     stub_func_0x00a3796c(iVar9, &v36 + iVar3);
   }
-  stub_func_0x00a37b14(*(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar3 + 0x7ffffff0), iRam008024a8 + 0x8023d8, 0);
+  stub_func_0x00a37b14(*(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar3 + 0x7ffffff0), (uintptr_t)iRam008024a8, 0);
   iVar9 = *(int *)(uintptr_t)(*(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar3 + 0x7fffffdc) + 0x20c);
   uVar5 = *(uint32_t *)(uintptr_t)(&uStack00000140 + iVar3);
   *(uint32_t *)(uintptr_t)(&v36 + iVar3) = uVar5;
@@ -12590,7 +12590,7 @@ uint32_t ModEditorManager::addPhysicsMaterialDef(int n1, bool b2) {
   int iStack_b4;
   int aiStack_b0 [35];
 
-  iVar3 = iRam00802f98 + 0x802c1e;
+  iVar3 = (uintptr_t)iRam00802f98;
   piVar1 = (decltype(piVar1))(uintptr_t)((int *)(uintptr_t)stub_DefManager_getPhysicsMaterialDef(**(uint32_t **)(uintptr_t)(iVar3 + iRam00802f9c)));
   iStack_120 = 0;
   iStack_11c = 0;
@@ -12633,10 +12633,10 @@ uint32_t ModEditorManager::addPhysicsMaterialDef(int n1, bool b2) {
   stub_func_0x00a37a18(&iStack_e8, piVar1 + 0x10);
   if (b2 != 0) {
     iStack_128 = stub_func_0x0064249c(0);
-    if (iStack_128 == *(int *)(uintptr_t)(iRam00802fc4 + 0x802f74)) {
+    if (iStack_128 == *(int *)(uintptr_t)((uintptr_t)iRam00802fc4)) {
       iStack_128 = iStack_128 + 1;
     }
-    *(int *)(uintptr_t)(iRam00802fc8 + 0x802f80) = iStack_128;
+    *(int *)(uintptr_t)((uintptr_t)iRam00802fc8) = iStack_128;
   }
   stub_func_0x00a37a24(aiStack_e4, 0x18);
   uVar7 = stub_ClientAccountMgr_getUin(**(uint32_t **)(uintptr_t)(iVar3 + iRam00802fa4));
@@ -12648,13 +12648,13 @@ uint32_t ModEditorManager::addPhysicsMaterialDef(int n1, bool b2) {
     stub_func_0x00a3796c(iStack_138 + -0xc, &iStack_12c);
   }
   stub_func_0x00a37a18(&iStack_f0, fld_0x20c_i32() + 8);
-  stub_func_0x00a37978(&iStack_134, iRam00802fa8 + 0x802d48, auStack_13c);
+  stub_func_0x00a37978(&iStack_134, (uintptr_t)iRam00802fa8, auStack_13c);
   stub_func_0x00a379f4(&iStack_f4, &iStack_134);
   if ((iStack_134 + -0xc != iVar4) &&
      (iVar2 = stub_func_0x00a3795c(iStack_134 + -4, 0xffffffff), iVar2 < 1)) {
     stub_func_0x00a3796c(iStack_134 + -0xc, &iStack_12c);
   }
-  stub_func_0x00a37b14(&iStack_ec, iRam00802fac + 0x802d6e, 0);
+  stub_func_0x00a37b14(&iStack_ec, (uintptr_t)iRam00802fac, 0);
   iVar2 = iStack_128;
   iVar5 = fld_0x20c_i32();
   iStack_12c = iStack_128;
@@ -12777,14 +12777,14 @@ void ModEditorManager::addPhysicsActorDef(int n1, int n2) {
     return;
   }
   if (n2 < 1) {
-    puVar7 = (decltype(puVar7))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00803268 + 0x80322c));
+    puVar7 = (decltype(puVar7))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00803268));
     puVar4 = (decltype(puVar4))(uintptr_t)((uint32_t *)(uintptr_t)stub_DefManager_getPhysicsActorDef(*puVar7, uStack_74));
     if (puVar4 == (uint32_t *)(uintptr_t)0x0) goto LAB_00803258;
     stub_func_0x0064237c(auStack_68, puVar4, 0x50);
     uVar5 = *puVar4;
   }
   else {
-    puVar7 = (decltype(puVar7))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00803264 + 0x803176));
+    puVar7 = (decltype(puVar7))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00803264));
     iVar1 = stub_DefManager_getPhysicsActorDef(*puVar7, n2);
     if (iVar1 == 0) {
 LAB_00803258:
@@ -12854,7 +12854,7 @@ void ModEditorManager::addItemEquipDef(int n1, int n2) {
   int iStack_c0;
   uint8_t auStack_98 [124];
 
-  iVar7 = iRam008034b0 + 0x803286;
+  iVar7 = (uintptr_t)iRam008034b0;
   auStack_15c[0] = n1;
   iVar3 = getItemEquipDefById(0);
   if (iVar3 != 0) {
@@ -12978,7 +12978,7 @@ void ModEditorManager::addToolDef(int n1, int n2) {
   if (iVar5 != 0) {
     return;
   }
-  puVar10 = (decltype(puVar10))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00803620 + 0x8034ec));
+  puVar10 = (decltype(puVar10))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00803620));
   puVar6 = (decltype(puVar6))(uintptr_t)((uint32_t *)(uintptr_t)stub_DefManager_getToolDef(*puVar10, n1));
   if (n2 < 1) {
     if (puVar6 == (uint32_t *)(uintptr_t)0x0) goto LAB_008035e4;
@@ -13081,13 +13081,13 @@ void ModEditorManager::addProjectileDef(int n1, int n2) {
   if (iVar1 != 0) {
     return;
   }
-  puVar6 = (decltype(puVar6))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam008038c8 + 0x803658));
+  puVar6 = (decltype(puVar6))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam008038c8));
   iVar1 = stub_DefManager_getProjectileDef(*puVar6, n1, 0);
   if (0 < n2) {
     iVar1 = stub_DefManager_getProjectileDef(*puVar6, n2, 0);
   }
   uStack_114 = 0;
-  iVar5 = *(int *)(uintptr_t)(iRam008038cc + 0x80368a);
+  iVar5 = *(int *)(uintptr_t)((uintptr_t)iRam008038cc);
   uStack_120 = 0;
   uStack_11c = 0;
   iStack_88 = iVar5 + 0xc;
@@ -13213,7 +13213,7 @@ void ModEditorManager::addFoodDef(int n1, int n2) {
   if (iVar1 != 0) {
     return;
   }
-  puVar4 = (decltype(puVar4))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00803a1c + 0x8038fa));
+  puVar4 = (decltype(puVar4))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00803a1c));
   puVar2 = (decltype(puVar2))(uintptr_t)((uint32_t *)(uintptr_t)stub_DefManager_getFoodDef(*puVar4, n1));
   if (n2 < 1) {
     if (puVar2 == (uint32_t *)(uintptr_t)0x0) goto LAB_008039e8;
@@ -13333,13 +13333,13 @@ void ModEditorManager::addGunDef(int n1, int n2) {
   if (iVar2 != 0) {
     return;
   }
-  puVar7 = (decltype(puVar7))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00803cf4 + 0x803a5a));
+  puVar7 = (decltype(puVar7))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00803cf4));
   puVar3 = (decltype(puVar3))(uintptr_t)((uint32_t *)(uintptr_t)stub_DefManager_getGunDef(*puVar7, n1));
   if (0 < n2) {
     puVar3 = (decltype(puVar3))(uintptr_t)((uint32_t *)(uintptr_t)stub_DefManager_getGunDef(*puVar7, n2));
   }
   iVar2 = (int)(uintptr_t)auStack_220 + iVar1 + 0x210;
-  iVar8 = *(int *)(uintptr_t)(iRam00803cf8 + 0x803a82);
+  iVar8 = *(int *)(uintptr_t)((uintptr_t)iRam00803cf8);
   *(int *)(uintptr_t)(&uStack000001ec + iVar1) = iVar8 + 0xc;
   if (puVar3 == (uint32_t *)(uintptr_t)0x0) {
     uVar6 = stub_DefManager_getGunDef(*puVar7, uRam00803cfc);
@@ -13472,7 +13472,7 @@ uint32_t ModEditorManager::addCraftingDef(int n1, bool b2) {
   uint32_t *puStack_34;
   uint32_t uStack_30;
 
-  iVar3 = iRam008040e4 + 0x803d94;
+  iVar3 = (uintptr_t)iRam008040e4;
   iVar1 = stub_DefManager_getCraftingDef(**(uint32_t **)(uintptr_t)(iVar3 + iRam008040e8), n1, 0);
   iVar7 = *(int *)(uintptr_t)(iVar3 + iRam008040ec);
   iStack_5c = iVar7 + 0xc;
@@ -13506,13 +13506,13 @@ uint32_t ModEditorManager::addCraftingDef(int n1, bool b2) {
     stub_func_0x00a3796c(iStack_1cc + -0xc, &uStack_1c0);
   }
   stub_func_0x00a37a18(&iStack_50, fld_0x20c_i32() + 8);
-  stub_func_0x00a37978(&iStack_1c8, iRam008040f4 + 0x803e5c, auStack_1d0);
+  stub_func_0x00a37978(&iStack_1c8, (uintptr_t)iRam008040f4, auStack_1d0);
   stub_func_0x00a379f4(&iStack_54, &iStack_1c8);
   if ((iStack_1c8 + -0xc != iVar7) &&
      (iVar1 = stub_func_0x00a3795c(iStack_1c8 + -4, 0xffffffff), iVar1 < 1)) {
     stub_func_0x00a3796c(iStack_1c8 + -0xc, &uStack_1c0);
   }
-  stub_func_0x00a37b14(&iStack_4c, iRam008040f8 + 0x803e80, 0);
+  stub_func_0x00a37b14(&iStack_4c, (uintptr_t)iRam008040f8, 0);
   uVar8 = auStack_100[0];
   iVar1 = fld_0x20c_i32();
   uStack_1c0 = auStack_100[0];
@@ -13646,7 +13646,7 @@ uint32_t ModEditorManager::addFurnaceDef(int n1, bool b2) {
   int iStack_b4;
   int aiStack_b0 [35];
 
-  iVar4 = iRam0080459c + 0x804258;
+  iVar4 = (uintptr_t)iRam0080459c;
   iVar1 = stub_DefManager_getFurnaceDef(**(uint32_t **)(uintptr_t)(iVar4 + iRam008045a0));
   iVar7 = *(int *)(uintptr_t)(iVar4 + iRam008045a4);
   iStack_120 = iVar7 + 0xc;
@@ -13680,13 +13680,13 @@ uint32_t ModEditorManager::addFurnaceDef(int n1, bool b2) {
     stub_func_0x00a3796c(iStack_19c + -0xc, &uStack_190);
   }
   stub_func_0x00a37a18(&iStack_114, fld_0x20c_i32() + 8);
-  stub_func_0x00a37978(&iStack_198, iRam008045ac + 0x804324, auStack_1a0);
+  stub_func_0x00a37978(&iStack_198, (uintptr_t)iRam008045ac, auStack_1a0);
   stub_func_0x00a379f4(&iStack_118, &iStack_198);
   if ((iStack_198 + -0xc != iVar7) &&
      (iVar1 = stub_func_0x00a3795c(iStack_198 + -4, 0xffffffff), iVar1 < 1)) {
     stub_func_0x00a3796c(iStack_198 + -0xc, &uStack_190);
   }
-  stub_func_0x00a37b14(&iStack_110, iRam008045b0 + 0x804348, 0);
+  stub_func_0x00a37b14(&iStack_110, (uintptr_t)iRam008045b0, 0);
   uVar2 = auStack_18c[0];
   iVar1 = fld_0x20c_i32();
   uStack_190 = auStack_18c[0];
@@ -13879,7 +13879,7 @@ void ModEditorManager::saveItemSkillID(int n1, uintptr_t o2) {
   if (*(int *)(uintptr_t)(iVar6 + iRam00804954) == 0) {
 LAB_00804870:
     piStack_64 = (decltype(piStack_64))(uintptr_t)(&iStack_6c);
-    iVar3 = stub_func_0x007b3f34(iVar6 + iRam0080494c, iVar1, iRam00804950 + 0x804884, &piStack_64, auStack_68);
+    iVar3 = stub_func_0x007b3f34(iVar6 + iRam0080494c, iVar1, (uintptr_t)iRam00804950, &piStack_64, auStack_68);
   }
   else {
     iVar4 = iVar1;
@@ -13929,10 +13929,10 @@ uint32_t ModEditorManager::getMonsterAIString(int n1, uintptr_t o2) {
   int *piStack_44;
   uint8_t auStack_40 [28];
 
-  iVar9 = iRam00804b5c + 0x804974;
+  iVar9 = (uintptr_t)iRam00804b5c;
   iStack_5c = n1;
   if (fld_0x20c_i32() == 0) {
-    stub_func_0x00a37978(__sret, iRam00804b7c + 0x804b1e, &piStack_44);
+    stub_func_0x00a37978(__sret, (uintptr_t)iRam00804b7c, &piStack_44);
   }
   else {
     iVar2 = getMonsterAINum(n1);
@@ -13945,7 +13945,7 @@ uint32_t ModEditorManager::getMonsterAIString(int n1, uintptr_t o2) {
           iVar4 = iVar11;
 LAB_008049da:
           piStack_44 = (decltype(piStack_44))(uintptr_t)(&iStack_5c);
-          iVar4 = stub_func_0x007b3f34(iVar3 + iRam00804b64, iVar4, iRam00804b68 + 0x8049ee, &piStack_44, &iStack_48);
+          iVar4 = stub_func_0x007b3f34(iVar3 + iRam00804b64, iVar4, (uintptr_t)iRam00804b68, &piStack_44, &iStack_48);
         }
         else {
           iVar8 = iVar11;
@@ -14004,7 +14004,7 @@ LAB_00804af6:
         iVar10 = iVar10 + 1;
       } while (iVar2 != iVar10);
     }
-    stub_func_0x00a37978(__sret, iRam00804b74 + 0x804a5e, &piStack_44);
+    stub_func_0x00a37978(__sret, (uintptr_t)iRam00804b74, &piStack_44);
   }
   return (uint32_t)(uintptr_t)__sret;
 }
@@ -14026,14 +14026,14 @@ uint32_t ModEditorManager::getMonsterAllAIString(int n1) {
   iVar3 = fld_0x20c_i32();
   iStack_24 = n1;
   if (iVar3 == 0) {
-    stub_func_0x00a37978(__sret, iRam00804c90 + 0x804c68, apiStack_1c);
+    stub_func_0x00a37978(__sret, (uintptr_t)iRam00804c90, apiStack_1c);
     return (uint32_t)(uintptr_t)__sret;
   }
   iVar5 = iVar3 + 0x448;
   if (*(int *)(uintptr_t)(iVar3 + iRam00804c7c) == 0) {
 LAB_00804bc6:
     apiStack_1c[0] = &iStack_24;
-    iVar4 = stub_func_0x007b3f34(iVar3 + iRam00804c80, iVar5, iRam00804c84 + 0x804bda, apiStack_1c, auStack_20);
+    iVar4 = stub_func_0x007b3f34(iVar3 + iRam00804c80, iVar5, (uintptr_t)iRam00804c84, apiStack_1c, auStack_20);
   }
   else {
     iVar6 = iVar5;
@@ -14055,7 +14055,7 @@ LAB_00804bbc:
   }
   iVar3 = stub_Array_size(iVar4 + 0x14);
   if (iVar3 == 0) {
-    stub_func_0x00a37978(__sret, iRam00804c8c + 0x804c52, apiStack_1c);
+    stub_func_0x00a37978(__sret, (uintptr_t)iRam00804c8c, apiStack_1c);
     return (uint32_t)(uintptr_t)__sret;
   }
   iVar5 = fld_0x20c_i32();
@@ -14079,7 +14079,7 @@ LAB_00804c1c:
     if ((bVar7) && (*(int *)(uintptr_t)(iVar4 + 0x10) <= iStack_24)) goto LAB_00804c3e;
   }
   apiStack_1c[0] = &iStack_24;
-  iVar4 = stub_func_0x007b3f34(iVar5 + iRam00804c80, iVar3, iRam00804c88 + 0x804c3a, apiStack_1c, auStack_20)
+  iVar4 = stub_func_0x007b3f34(iVar5 + iRam00804c80, iVar3, (uintptr_t)iRam00804c88, apiStack_1c, auStack_20)
   ;
 LAB_00804c3e:
   stub_Array_json(__sret, iVar4 + 0x14);
@@ -14134,7 +14134,7 @@ void ModEditorManager::saveMonsterAIID(int n1, uintptr_t o2) {
   if (*(int *)(uintptr_t)(iVar6 + iRam00804e00) == 0) {
 LAB_00804db2:
     piStack_64 = (decltype(piStack_64))(uintptr_t)(&iStack_6c);
-    iVar4 = stub_func_0x007b3f34(iVar6 + iRam00804dfc, iVar1, iRam00804e04 + 0x804dc6, &piStack_64, auStack_68);
+    iVar4 = stub_func_0x007b3f34(iVar6 + iRam00804dfc, iVar1, (uintptr_t)iRam00804e04, &piStack_64, auStack_68);
   }
   else {
     iVar3 = iVar1;
@@ -14292,7 +14292,7 @@ LAB_00805148:
     else {
       bVar16 = **(int **)(uintptr_t)(puVar1 + 0x14) == 5;
     }
-    iVar13 = *(int *)(uintptr_t)(iRam008054c0 + 0x8051ae);
+    iVar13 = *(int *)(uintptr_t)((uintptr_t)iRam008054c0);
     if ((iStack_68 + -0xc != iVar13) &&
        (iVar8 = stub_func_0x00a3795c(iStack_68 + -4, 0xffffffff), iVar8 < 1)) {
       stub_func_0x00a3796c(iStack_68 + -0xc, &iStack_4c);
@@ -14582,18 +14582,18 @@ uint32_t ModEditorManager::createStatus(int n1, bool b2, uintptr_t p3) {
   int aiStack_7ffffffc [536870902];
 
   iVar8 = iRam00805c80;
-  iVar18 = iRam00805c80 + 0x7fffffd8;
-  iVar21 = iRam00805c80 + 0x7fffffd8;
-  iVar3 = iRam00805c80 + 0x7fffffd8;
-  iVar4 = iRam00805c80 + 0x7fffffd8;
-  iVar5 = iRam00805c80 + 0x7fffffd8;
-  iVar6 = iRam00805c80 + 0x7fffffd8;
-  iVar7 = iRam00805c80 + 0x7fffffd8;
-  iVar12 = iRam00805c80 + 0x7fffffd8;
-  iVar17 = iRam00805c84 + 0x80598a;
+  iVar18 = (uintptr_t)iRam00805c80;
+  iVar21 = (uintptr_t)iRam00805c80;
+  iVar3 = (uintptr_t)iRam00805c80;
+  iVar4 = (uintptr_t)iRam00805c80;
+  iVar5 = (uintptr_t)iRam00805c80;
+  iVar6 = (uintptr_t)iRam00805c80;
+  iVar7 = (uintptr_t)iRam00805c80;
+  iVar12 = (uintptr_t)iRam00805c80;
+  iVar17 = (uintptr_t)iRam00805c84;
   if (fld_0x20c_i32() != 0) {
-    *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam00805c80 + 0x7fffffe4) = __b_p3;
-    *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam00805c80 + 0x7fffffd8) = (uint32_t)(uintptr_t)(this);
+    *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam00805c80) = __b_p3;
+    *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam00805c80) = (uint32_t)(uintptr_t)(this);
     puVar15 = (decltype(puVar15))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar17 + iRam00805c88));
     puVar9 = (decltype(puVar9))(uintptr_t)((uint32_t *)(uintptr_t)stub_DefManager_getStatusDef(*puVar15));
     if (puVar9 != (uint32_t *)(uintptr_t)0x0) {
@@ -14709,7 +14709,7 @@ uint32_t ModEditorManager::createStatus(int n1, bool b2, uintptr_t p3) {
       stub_func_0x00a37a18((int)(uintptr_t)register0x00000054 + iVar8 + 0x49c, *(int *)(uintptr_t)(*(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar18) + 0x20c) + 8);
       puVar2 = (decltype(puVar2))(uintptr_t)(&v17+ iVar8);
       *(uint8_t **)(uintptr_t)(&v14 + iVar8) = (uint8_t *)(uintptr_t)(puVar2);
-      stub_func_0x00a37978(puVar2, iRam00805cac + 0x805c24, &v15 + iVar8);
+      stub_func_0x00a37978(puVar2, (uintptr_t)iRam00805cac, &v15 + iVar8);
       stub_func_0x00a379f4(*(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar8 + 0x7fffffdc), puVar2);
       iVar18 = *(int *)(uintptr_t)(&v17 + iVar8) + -0xc;
       if ((iVar18 != iVar12) &&
@@ -14717,7 +14717,7 @@ uint32_t ModEditorManager::createStatus(int n1, bool b2, uintptr_t p3) {
         stub_func_0x00a3796c(iVar18, &v18 + iVar8);
       }
       *(int *)(uintptr_t)(&v4 + iVar8) = (int)(uintptr_t)register0x00000054 + iVar8 + 0x4a0;
-      stub_func_0x00a37b14((int)(uintptr_t)register0x00000054 + iVar8 + 0x4a0, iRam00805cb0 + 0x805c4c, 0);
+      stub_func_0x00a37b14((int)(uintptr_t)register0x00000054 + iVar8 + 0x4a0, (uintptr_t)iRam00805cb0, 0);
       stub_func_0x00a37a18(*(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar8 + 0x7fffffe0), *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar8 + 0x7fffffe4));
       *(uint8_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar8 + 0x490) = 0;
       iVar18 = *(int *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar8 + 0x4b4);
@@ -15021,7 +15021,7 @@ uintptr_t ModEditorManager::setNpcShopInfo(int n1, uintptr_t o2) {
   int iStack_44;
   uint8_t auStack_40 [28];
 
-  iVar11 = iRam008067a8 + 0x806462;
+  iVar11 = (uintptr_t)iRam008067a8;
   iVar12 = fld_0x20c_i32();
   if ((iVar12 == 0) || (*(int *)(uintptr_t)(iVar12 + 0x3b4) == 0)) {
     return 0;
@@ -15045,7 +15045,7 @@ uintptr_t ModEditorManager::setNpcShopInfo(int n1, uintptr_t o2) {
   piStack_b0 = (decltype(piStack_b0))(uintptr_t)((int *)(uintptr_t)0x0);
   puStack_88 = (decltype(puStack_88))(uintptr_t)(&uStack_90);
   puStack_84 = (decltype(puStack_84))(uintptr_t)(&uStack_90);
-  stub_func_0x00a37978(&iStack_120, iRam008067ac + 0x8064d4, &iStack_44);
+  stub_func_0x00a37978(&iStack_120, (uintptr_t)iRam008067ac, &iStack_44);
   iVar2 = stub_Object_parse(auStack_7c, __b_o2);
   if (iVar2 == 0) {
     iVar2 = *(int *)(uintptr_t)(iVar11 + iRam008067b0);
@@ -15533,7 +15533,7 @@ LAB_00807114:
   stub_func_0x007f4908(iVar12 + 0x1c, &piStack_b8, uVar8, iVar12, uVar8);
   piStack_b4 = (decltype(piStack_b4))(uintptr_t)(piStack_b8);
   if ((iStack_80 != 0) &&
-     (iVar12 = stub_func_0x00a37b3c(&iStack_120, iRam008067c8 + 0x80669c), iVar12 != 0)) {
+     (iVar12 = stub_func_0x00a37b3c(&iStack_120, (uintptr_t)iRam008067c8), iVar12 != 0)) {
     stub_ModManager_setNpcShopChangeConfigStatus(**(uint32_t **)(uintptr_t)(iVar11 + iRam008067cc), iStack_120, auStack_94);
   }
   uVar8 = 1;
@@ -15590,7 +15590,7 @@ uintptr_t ModEditorManager::resetNpcShopSkuLeftCount(int n1) {
   uint32_t *******pppppppuStack_30;
   uint32_t *******pppppppuStack_2c;
 
-  iVar11 = iRam008077b8 + 0x807532;
+  iVar11 = (uintptr_t)iRam008077b8;
   if ((fld_0x20c_i32() != 0) && (__ptr<uint32_t *>(fld_0x208_u32()) != (uint32_t *)(uintptr_t)0x0))
   {
     uVar13 = *__ptr<uint32_t *>(fld_0x208_u32());
@@ -15598,7 +15598,7 @@ uintptr_t ModEditorManager::resetNpcShopSkuLeftCount(int n1) {
     uVar3 = stub_ModManager_getMapDefaultModUUID(*puVar7);
     pppppppuStack_3c = (decltype(pppppppuStack_3c))(uintptr_t)((uint32_t *******)(uintptr_t)stub_func_0x00642454(uVar13, uVar3));
     if (pppppppuStack_3c == (uint32_t *******)(uintptr_t)0x0) {
-      stub_func_0x00a37978(&iStack_58, iRam008077c0 + 0x807574);
+      stub_func_0x00a37978(&iStack_58, (uintptr_t)iRam008077c0);
       pppppppuStack_38 = (decltype(pppppppuStack_38))(uintptr_t)(pppppppuStack_3c);
       pppppppuStack_34 = (decltype(pppppppuStack_34))(uintptr_t)(&pppppppuStack_3c);
       pppppppuStack_30 = (decltype(pppppppuStack_30))(uintptr_t)(&pppppppuStack_3c);
@@ -15642,7 +15642,7 @@ LAB_00807606:
 LAB_008076f4:
             piStack_50 = (decltype(piStack_50))(uintptr_t)(piVar9 + 2);
             pppppppuVar6 = (uint32_t *******)(uintptr_t)
-                           stub_func_0x00806308(auStack_40, pppppppuVar6, iRam008077d0 + 0x807708, &piStack_50, auStack_5c);
+                           stub_func_0x00806308(auStack_40, pppppppuVar6, (uintptr_t)iRam008077d0, &piStack_50, auStack_5c);
           }
           else {
             pppppppuVar10 = (decltype(pppppppuVar10))(uintptr_t)(&pppppppuStack_3c);
@@ -15670,7 +15670,7 @@ LAB_00807666:
 LAB_0080768c:
       pppppppuVar6 = (decltype(pppppppuVar6))(uintptr_t)(pppppppuStack_38);
       if (pppppppuStack_2c != (uint32_t *******)(uintptr_t)0x0) {
-        iVar11 = stub_func_0x00a37b3c(&iStack_58, iRam008077d4 + 0x807716);
+        iVar11 = stub_func_0x00a37b3c(&iStack_58, (uintptr_t)iRam008077d4);
         pppppppuVar6 = (decltype(pppppppuVar6))(uintptr_t)(pppppppuStack_38);
         if (iVar11 != 0) {
           stub_ModManager_setNpcShopChangeConfigStatus(*puVar7, iStack_58, auStack_40);
@@ -15729,7 +15729,7 @@ int ModEditorManager::createNpcShop(int n1, uintptr_t o2, uintptr_t o3, uintptr_
       iStack_4c = n1;
       if (iVar5 == 0) {
 LAB_00807848:
-        iVar4 = *(int *)(uintptr_t)(iRam00807a44 + 0x807852);
+        iVar4 = *(int *)(uintptr_t)((uintptr_t)iRam00807a44);
         iStack_44 = iVar4 + 0xc;
         aiStack_34[0] = 0;
         aiStack_34[1] = 0;
@@ -15872,7 +15872,7 @@ LAB_00807b7e:
     if (*(uint *)(uintptr_t)(iVar3 + 0x10) <= v2) goto LAB_00807bdc;
   }
   iVar4 = stub_func_0x00a37a0c(0x18);
-  *(int *)(uintptr_t)(iVar4 + 0x14) = *(int *)(uintptr_t)(iRam00807bfc + 0x807b9e) + 0xc;
+  *(int *)(uintptr_t)(iVar4 + 0x14) = *(int *)(uintptr_t)((uintptr_t)iRam00807bfc) + 0xc;
   *(uint *)(uintptr_t)(iVar4 + 0x10) = v2;
   stub_func_0x00807a48(&iStack_28, iVar5 + 0x1dc, iVar3, iVar4 + 0x10);
   if (iStack_24 == 0) {
@@ -15939,7 +15939,7 @@ LAB_00807c54:
     if (*(uint *)(uintptr_t)(iVar5 + 0x10) <= v2) goto LAB_00807cb4;
   }
   iVar3 = stub_func_0x00a37a0c(0x18);
-  *(int *)(uintptr_t)(iVar3 + 0x14) = *(int *)(uintptr_t)(iRam00807ce8 + 0x807c6e) + 0xc;
+  *(int *)(uintptr_t)(iVar3 + 0x14) = *(int *)(uintptr_t)((uintptr_t)iRam00807ce8) + 0xc;
   iVar4 = iRam00807cec;
   *(uint *)(uintptr_t)(iVar3 + 0x10) = v2;
   __b_p1 = (uintptr_t) __b_p1 + iVar4;
@@ -16008,7 +16008,7 @@ LAB_00807d42:
     if (*(uint *)(uintptr_t)(iVar5 + 0x10) <= v2) goto LAB_00807d9e;
   }
   iVar4 = stub_func_0x00a37a0c(0x18);
-  *(int *)(uintptr_t)(iVar4 + 0x14) = *(int *)(uintptr_t)(iRam00807dcc + 0x807d5c) + 0xc;
+  *(int *)(uintptr_t)(iVar4 + 0x14) = *(int *)(uintptr_t)((uintptr_t)iRam00807dcc) + 0xc;
   *(uint *)(uintptr_t)(iVar4 + 0x10) = v2;
   stub_func_0x00807a48(&iStack_28, __b_p1 + 0x84, iVar5, iVar4 + 0x10);
   if (iStack_24 == 0) {
@@ -16071,7 +16071,7 @@ LAB_00807e2a:
     if ((iVar6 != iVar5) && (*(uint *)(uintptr_t)(iVar5 + 0x10) <= v2)) goto LAB_00807e86;
   }
   iVar3 = stub_func_0x00a37a0c(0x18);
-  iVar4 = *(int *)(uintptr_t)(iRam00807eb4 + 0x807e4e);
+  iVar4 = *(int *)(uintptr_t)((uintptr_t)iRam00807eb4);
   *(uint *)(uintptr_t)(iVar3 + 0x10) = v2;
   *(int *)(uintptr_t)(iVar3 + 0x14) = iVar4 + 0xc;
   stub_func_0x00807a48(&iStack_28, __b_p1 + 0x3b4, iVar5, iVar3 + 0x10);
@@ -16135,7 +16135,7 @@ LAB_00807f0e:
     if ((iVar6 != iVar5) && (*(uint *)(uintptr_t)(iVar5 + 0x10) <= v2)) goto LAB_00807f64;
   }
   iVar3 = stub_func_0x00a37a0c(0x18);
-  iVar4 = *(int *)(uintptr_t)(iRam00807f90 + 0x807f2c);
+  iVar4 = *(int *)(uintptr_t)((uintptr_t)iRam00807f90);
   *(uint *)(uintptr_t)(iVar3 + 0x10) = v2;
   *(int *)(uintptr_t)(iVar3 + 0x14) = iVar4 + 0xc;
   stub_func_0x00807a48(&iStack_28, __b_p1 + 0xbc, iVar5, iVar3 + 0x10);
@@ -16199,7 +16199,7 @@ LAB_00807fee:
     if ((iVar6 != iVar5) && (*(uint *)(uintptr_t)(iVar5 + 0x10) <= v2)) goto LAB_00808046;
   }
   iVar3 = stub_func_0x00a37a0c(0x18);
-  *(int *)(uintptr_t)(iVar3 + 0x14) = *(int *)(uintptr_t)(iRam00808074 + 0x80800c) + 0xc;
+  *(int *)(uintptr_t)(iVar3 + 0x14) = *(int *)(uintptr_t)((uintptr_t)iRam00808074) + 0xc;
   *(uint *)(uintptr_t)(iVar3 + 0x10) = v2;
   stub_func_0x00807a48(&iStack_28, __b_p1 + 0x1d4, iVar5, iVar3 + 0x10);
   if (iStack_24 == 0) {
@@ -16262,7 +16262,7 @@ LAB_008080cc:
     if ((iVar6 != iVar5) && (*(uint *)(uintptr_t)(iVar5 + 0x10) <= v2)) goto LAB_00808124;
   }
   iVar3 = stub_func_0x00a37a0c(0x18);
-  *(int *)(uintptr_t)(iVar3 + 0x14) = *(int *)(uintptr_t)(iRam00808150 + 0x8080e4) + 0xc;
+  *(int *)(uintptr_t)(iVar3 + 0x14) = *(int *)(uintptr_t)((uintptr_t)iRam00808150) + 0xc;
   *(uint *)(uintptr_t)(iVar3 + 0x10) = v2;
   stub_func_0x00807a48(&iStack_28, __b_p1 + 0x70, iVar5, iVar3 + 0x10);
   if (iStack_24 == 0) {
@@ -16329,7 +16329,7 @@ LAB_008081a4:
     if (*(uint *)(uintptr_t)(iVar5 + 0x10) <= v2) goto LAB_00808200;
   }
   iVar4 = stub_func_0x00a37a0c(0x18);
-  *(int *)(uintptr_t)(iVar4 + 0x14) = *(int *)(uintptr_t)(iRam00808230 + 0x8081be) + 0xc;
+  *(int *)(uintptr_t)(iVar4 + 0x14) = *(int *)(uintptr_t)((uintptr_t)iRam00808230) + 0xc;
   *(uint *)(uintptr_t)(iVar4 + 0x10) = v2;
   stub_func_0x00807a48(&iStack_28, __b_p1 + 0x58, iVar5, iVar4 + 0x10);
   if (iStack_24 == 0) {
@@ -16465,7 +16465,7 @@ uintptr_t ModEditorManager::delModSlotFile(int n1, int n2) {
   iVar3 = iRam008090d8 + 0x200;
   iVar7 = iRam008090d8 + 0x200;
   iVar12 = iRam008090d8 + 0x200;
-  iVar11 = iRam008090dc + 0x808e38;
+  iVar11 = (uintptr_t)iRam008090dc;
   if (n1 == 1) {
     iVar3 = getBlockDef(n2);
     if (iVar3 == 0) {
@@ -16902,8 +16902,8 @@ int ModEditorManager::delModSlotFileById(int n1, int n2, int64_t v3, int n4) {
   int aiStack_7ffffffc [536870902];
 
   iVar1 = iRam00809b0c;
-  iVar8 = iRam00809b0c + 0x7fffffd8;
-  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam00809b0c + 0x7fffffec) = (uint32_t)(uintptr_t)(this);
+  iVar8 = (uintptr_t)iRam00809b0c;
+  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam00809b0c) = (uint32_t)(uintptr_t)(this);
   stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniGame/iworld/mod/ModEditorManager.cpp"), uRam00809b14, 2);
   iVar13 = iRam00809b1c;
   stub_Ogre_LogMessage(("ModEditorManager::delModSlotFileById type=%d id=%d"), n1, n2);
@@ -17362,7 +17362,7 @@ uint32_t ModEditorManager::addNpcPlotDef(int n1, bool b2) {
   int iStack_b4;
   int aiStack_b0 [35];
 
-  iVar2 = iRam0080ab74 + 0x80a878;
+  iVar2 = (uintptr_t)iRam0080ab74;
   iVar1 = stub_DefManager_getNpcPlotDef(**(uint32_t **)(uintptr_t)(iVar2 + iRam0080ab78));
   iVar3 = *(int *)(uintptr_t)(iVar2 + iRam0080ab7c);
   iStack_150 = iVar3 + 0xc;
@@ -17405,13 +17405,13 @@ uint32_t ModEditorManager::addNpcPlotDef(int n1, bool b2) {
     stub_func_0x00a3796c(iStack_164 + -0xc, &uStack_158);
   }
   stub_func_0x00a37a18(&iStack_108, fld_0x20c_i32() + 8);
-  stub_func_0x00a37978(&iStack_160, iRam0080ab84 + 0x80a950, auStack_168);
+  stub_func_0x00a37978(&iStack_160, (uintptr_t)iRam0080ab84, auStack_168);
   stub_func_0x00a379f4(&iStack_10c, &iStack_160);
   if ((iStack_160 + -0xc != iVar3) &&
      (iVar1 = stub_func_0x00a3795c(iStack_160 + -4, 0xffffffff), iVar1 < 1)) {
     stub_func_0x00a3796c(iStack_160 + -0xc, &uStack_158);
   }
-  stub_func_0x00a37b14(&iStack_104, iRam0080ab88 + 0x80a976, 0);
+  stub_func_0x00a37b14(&iStack_104, (uintptr_t)iRam0080ab88, 0);
   uVar6 = uStack_154;
   iVar1 = fld_0x20c_i32();
   uStack_158 = uStack_154;
@@ -17527,7 +17527,7 @@ uint32_t ModEditorManager::addNpcTaskDef(int n1, bool b2, uintptr_t o3) {
   int iStack_b4;
   int aiStack_b0 [35];
 
-  iVar2 = iRam0080af08 + 0x80abb2;
+  iVar2 = (uintptr_t)iRam0080af08;
   iVar1 = stub_DefManager_getNpcTaskDef(**(uint32_t **)(uintptr_t)(iVar2 + iRam0080af0c));
   piVar3 = (decltype(piVar3))(uintptr_t)(*(int **)(uintptr_t)(iVar2 + iRam0080af10));
   piStack_168 = (decltype(piStack_168))(uintptr_t)(piVar3 + 3);
@@ -17582,7 +17582,7 @@ uint32_t ModEditorManager::addNpcTaskDef(int n1, bool b2, uintptr_t o3) {
     }
     else {
       uVar6 = *puVar4;
-      stub_func_0x00a37978(&iStack_184, iRam0080af38 + 0x80ae7c, &uStack_174);
+      stub_func_0x00a37978(&iStack_184, (uintptr_t)iRam0080af38, &uStack_174);
       stub_func_0x00a37990(&iStack_180, fld_0x20c_i32() + 8);
       stub_func_0x00a37990(aiStack_e4, __b_o3);
       uStack_16c = stub_ModManager_getAllocateId(uVar6, &iStack_184, &iStack_180, aiStack_e4, 0xe, fld_0x20c_u32(), 1);
@@ -17611,13 +17611,13 @@ uint32_t ModEditorManager::addNpcTaskDef(int n1, bool b2, uintptr_t o3) {
     stub_func_0x00a3796c((int *)(uintptr_t)(iStack_17c + -0xc), &uStack_170);
   }
   stub_func_0x00a37a18(&piStack_108, fld_0x20c_i32() + 8);
-  stub_func_0x00a37978(&iStack_178, iRam0080af18 + 0x80ac96, auStack_18c);
+  stub_func_0x00a37978(&iStack_178, (uintptr_t)iRam0080af18, auStack_18c);
   stub_func_0x00a379f4(&piStack_10c, &iStack_178);
   if (((int *)(uintptr_t)(iStack_178 + -0xc) != piVar3) &&
      (iVar1 = stub_func_0x00a3795c(iStack_178 + -4, 0xffffffff), iVar1 < 1)) {
     stub_func_0x00a3796c((int *)(uintptr_t)(iStack_178 + -0xc), &uStack_170);
   }
-  stub_func_0x00a37b14(&piStack_104, iRam0080af1c + 0x80acbc, 0);
+  stub_func_0x00a37b14(&piStack_104, (uintptr_t)iRam0080af1c, 0);
   uVar6 = uStack_16c;
   iVar1 = fld_0x20c_i32();
   uStack_170 = uStack_16c;
@@ -17737,18 +17737,18 @@ uint32_t ModEditorManager::loadEnditorEntryCSV(uintptr_t p1) {
   uint8_t auStack_7ffffffe [2147483610];
 
   iVar5 = iRam0080b0d0;
-  iVar12 = iRam0080b0d0 + 0x7fffffda;
-  iVar3 = iRam0080b0d0 + 0x7fffffda;
-  iVar4 = iRam0080b0d0 + 0x7fffffda;
+  iVar12 = (uintptr_t)iRam0080b0d0;
+  iVar3 = (uintptr_t)iRam0080b0d0;
+  iVar4 = (uintptr_t)iRam0080b0d0;
   puVar1 = (decltype(puVar1))(uintptr_t)(&v19+ iRam0080b0d0);
-  *(uint32_t *)(uintptr_t)(auStack_7ffffffe + iRam0080b0d0 + 0x7fffffe2) = (uint32_t)(uintptr_t)(this);
-  iVar10 = iRam0080b0d0 + 0x7ffffff2;
+  *(uint32_t *)(uintptr_t)(auStack_7ffffffe + (uintptr_t)iRam0080b0d0) = (uint32_t)(uintptr_t)(this);
+  iVar10 = (uintptr_t)iRam0080b0d0;
   puVar2 = (decltype(puVar2))(uintptr_t)(&uStack0000006c+ iRam0080b0d0);
-  *(uint8_t **)(uintptr_t)(auStack_7ffffffe + iRam0080b0d0 + 0x7fffffee) = (uint8_t *)(uintptr_t)(puVar1);
+  *(uint8_t **)(uintptr_t)(auStack_7ffffffe + (uintptr_t)iRam0080b0d0) = (uint8_t *)(uintptr_t)(puVar1);
   stub_func_0x00a37978(auStack_7ffffffe + iVar10, __b_p1, puVar2);
   uVar6 = stub_CSVParser_Load(puVar1, auStack_7ffffffe + iVar10, 0);
   *(uint32_t *)(uintptr_t)(auStack_7ffffffe + iVar5 + 0x7fffffea) = uVar6;
-  if (*(int *)(uintptr_t)(auStack_7ffffffe + iVar5 + 0x7ffffff2) + -0xc != *(int *)(uintptr_t)(iRam0080b0d4 + 0x80b072)) {
+  if (*(int *)(uintptr_t)(auStack_7ffffffe + iVar5 + 0x7ffffff2) + -0xc != *(int *)(uintptr_t)((uintptr_t)iRam0080b0d4)) {
     stub_func_0x007ee110(*(int *)(uintptr_t)(auStack_7ffffffe + iVar5 + 0x7ffffff2) + -0xc, &uStack000000ac + iVar5);
   }
   if (*(int *)(uintptr_t)(auStack_7ffffffe + iVar5 + 0x7fffffea) != 0) {
@@ -17772,7 +17772,7 @@ uint32_t ModEditorManager::loadEnditorEntryCSV(uintptr_t p1) {
       do {
         while(true) {
           iVar11 = iVar10 * 8;
-          uVar6 = stub_CSVParser_GetString(*(uint32_t *)(uintptr_t)(*(int *)(uintptr_t)(&uStack00000050 + iVar5) + iVar11), ((uint32_t *)(uintptr_t)(*(int *)(uintptr_t)(&uStack00000050 + iVar5) + iVar11))[1], iRam0080b474 + 0x80b0f8);
+          uVar6 = stub_CSVParser_GetString(*(uint32_t *)(uintptr_t)(*(int *)(uintptr_t)(&uStack00000050 + iVar5) + iVar11), ((uint32_t *)(uintptr_t)(*(int *)(uintptr_t)(&uStack00000050 + iVar5) + iVar11))[1], (uintptr_t)iRam0080b474);
           piVar7 = (decltype(piVar7))(uintptr_t)((int *)(uintptr_t)(&uStack000000ac + iVar5));
           iVar12 = stub_func_0x0064243c(*(uint32_t *)(uintptr_t)(&uStack000000ac + iVar5));
           if (iVar12 == 0) break;
@@ -17801,12 +17801,12 @@ uint32_t ModEditorManager::loadEnditorEntryCSV(uintptr_t p1) {
           uVar6 = stub_CSVParser_GetString(*(uint32_t *)(uintptr_t)(*(int *)(uintptr_t)(&uStack00000050 + iVar5) + iVar11), ((uint32_t *)(uintptr_t)(*(int *)(uintptr_t)(&uStack00000050 + iVar5) + iVar11))[1], ("InputType"));
           uVar6 = stub_func_0x0064243c(*(uint32_t *)(uintptr_t)(&v11 + iVar5));
           *(uint32_t *)(uintptr_t)(&uStack0000017c + iVar5) = uVar6;
-          uVar6 = stub_CSVParser_GetString(*(uint32_t *)(uintptr_t)(*(int *)(uintptr_t)(&uStack00000050 + iVar5) + iVar11), ((uint32_t *)(uintptr_t)(*(int *)(uintptr_t)(&uStack00000050 + iVar5) + iVar11))[1], iRam0080b4a0 + 0x80b282);
+          uVar6 = stub_CSVParser_GetString(*(uint32_t *)(uintptr_t)(*(int *)(uintptr_t)(&uStack00000050 + iVar5) + iVar11), ((uint32_t *)(uintptr_t)(*(int *)(uintptr_t)(&uStack00000050 + iVar5) + iVar11))[1], (uintptr_t)iRam0080b4a0);
           stub_func_0x0064243c(*(uint32_t *)(uintptr_t)(&v12 + iVar5));
           uVar6 = stub_func_0x00a379d0();
           uVar6 = stub_func_0x00a37cd0(uVar6, uRam0080b4a4);
           *(uint32_t *)(uintptr_t)(&uStack00000180 + iVar5) = uVar6;
-          uVar6 = stub_CSVParser_GetString(*(uint32_t *)(uintptr_t)(*(int *)(uintptr_t)(&uStack00000050 + iVar5) + iVar11), ((uint32_t *)(uintptr_t)(*(int *)(uintptr_t)(&uStack00000050 + iVar5) + iVar11))[1], iRam0080b4a8 + 0x80b2b0);
+          uVar6 = stub_CSVParser_GetString(*(uint32_t *)(uintptr_t)(*(int *)(uintptr_t)(&uStack00000050 + iVar5) + iVar11), ((uint32_t *)(uintptr_t)(*(int *)(uintptr_t)(&uStack00000050 + iVar5) + iVar11))[1], (uintptr_t)iRam0080b4a8);
           stub_func_0x0064243c(*(uint32_t *)(uintptr_t)(&v13 + iVar5));
           uVar6 = stub_func_0x00a379d0();
           uVar6 = stub_func_0x00a37cd0(uVar6, uRam0080b4a4);
@@ -17901,7 +17901,7 @@ int ModEditorManager::loadModModelCSV(uintptr_t p1) {
   uint32_t uStack_30;
   stub_func_0x00a37978(&iStack_84, __b_p1);
   iVar1 = stub_CSVParser_Load(auStack_58, &iStack_84, 0);
-  if ((iStack_84 + -0xc != *(int *)(uintptr_t)(iRam0080b774 + 0x80b50a)) &&
+  if ((iStack_84 + -0xc != *(int *)(uintptr_t)((uintptr_t)iRam0080b774)) &&
      (iVar13 = stub_func_0x00a3795c(iStack_84 + -4, 0xffffffff), iVar13 < 1)) {
     stub_func_0x00a3796c(iStack_84 + -0xc, &iStack_5c);
   }
@@ -17918,7 +17918,7 @@ int ModEditorManager::loadModModelCSV(uintptr_t p1) {
     uStack_30 = 1;
     iVar13 = 2;
     if (2 < iStack_38) {
-      iVar14 = iRam0080b778 + 0x80b568;
+      iVar14 = (uintptr_t)iRam0080b778;
       iVar15 = (intptr_t)(uintptr_t)("Type");
       do {
         while(true) {

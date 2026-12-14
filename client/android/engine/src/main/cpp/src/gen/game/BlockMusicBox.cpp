@@ -34,7 +34,7 @@ BlockMusicBox::BlockMusicBox()
 // ---- ~BlockMusicBox @ 006d0a5c
 BlockMusicBox::~BlockMusicBox()
 {
-    __m<uint8_t>(this) = *(intptr_t *)((uintptr_t)iRam006d0a74 + 0x6d0a66) + 8;
+    __m<uint8_t>(this) = *(intptr_t *)((uintptr_t)(uintptr_t)iRam006d0a74) + 8;
     stub_BlockMusicBox_ModelBlockMaterial_ModelBlockMaterial();
     return;
 }
@@ -42,7 +42,7 @@ BlockMusicBox::~BlockMusicBox()
 // ---- getClassName @ 006d09b0
 int BlockMusicBox::getClassName() const
 {
-    return (int)(iRam006d09b8 + 0x6d09b6);
+    return (int)((uintptr_t)iRam006d09b8);
 }
 
 // getGeomName @ 006d09bc

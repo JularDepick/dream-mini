@@ -68,7 +68,7 @@ RichTextPicture::~RichTextPicture()
   uint8_t auStack_14 [8];
 
   iVar2 = (*(uint32_t *)((char *)thAt<0x2c>(this))) + -0xc;
-  if ((iVar2 != *(int *)(iRam00f57d70 + 0xf57d48)) &&
+  if ((iVar2 != *(int *)((uintptr_t)iRam00f57d70)) &&
      (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>((*(uint32_t *)((char *)thAt<0x2c>(this))) + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     stub_func_0x01871148(iVar2,auStack_14);
   }

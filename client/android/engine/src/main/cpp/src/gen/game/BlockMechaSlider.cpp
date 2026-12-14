@@ -138,14 +138,14 @@ void BlockMechaSlider::init(int n1)
   uint8_t auStack_120 [260];
 
   SolidBlockMaterial::init(n1);
-  if (**(char **)(iRam006cd85c + 0x6cd7ca) == '\0') {
-    r53_sprintf(auStack_120,iRam006cd860 + 0x6cd7ec,
+  if (**(char **)((uintptr_t)iRam006cd85c) == '\0') {
+    r53_sprintf(auStack_120,(uintptr_t)iRam006cd860,
                     *(uint32_t *)((*(int32_t *)((char *)thAt<0xc>(this))) + 0xb4));
-    puVar2 = *(uint32_t **)(iRam006cd864 + 0x6cd802);
+    puVar2 = *(uint32_t **)((uintptr_t)iRam006cd864);
     uVar1 = reinterpret_cast<BlockMaterialMgr *>(*puVar2)->createRenderMaterial((char const *)(uintptr_t)(auStack_120), (GameMod *)(uintptr_t)(*(uint32_t *)((*(int32_t *)((char *)thAt<0xc>(this))) + 0x1c4)), 1, (*(BlockDrawType *)(void *)ui01_zero), 0, 0)
     ;
     (*(uint32_t *)((char *)thAt<0xa8>(this))) = uVar1;
-    r53_sprintf(auStack_120,iRam006cd868 + 0x6cd824,
+    r53_sprintf(auStack_120,(uintptr_t)iRam006cd868,
                     *(uint32_t *)((*(int32_t *)((char *)thAt<0xc>(this))) + 0xb4));
     uVar1 = reinterpret_cast<BlockMaterialMgr *>(*puVar2)->createRenderMaterial((char const *)(uintptr_t)(auStack_120), (GameMod *)(uintptr_t)(*(uint32_t *)((*(int32_t *)((char *)thAt<0xc>(this))) + 0x1c4)), 1, (*(BlockDrawType *)(void *)ui01_zero), 0, 0)
     ;
@@ -159,7 +159,7 @@ void BlockMechaSlider::init(int n1)
 // ---- getClassName @ 006cb4b8
 int BlockMechaSlider::getClassName() const
 {
-  return (int)(iRam006cb4c0 + 0x6cb4be);
+  return (int)((uintptr_t)iRam006cb4c0);
 }
 
 // ---- getDestroyTexture @ 006cb6dc
@@ -192,7 +192,7 @@ undefined4 BlockMechaSlider::createContainer(World* p1, WCoord const& p2)
     return (undefined4)(uintptr_t)(::new ContainerMecha());
   }
   uintptr_t veh = __dynamic_cast((uintptr_t)p1,
-    *(uint32_t *)(iRam006cb8ec + 0x6cb8b0), *(uint32_t *)(iRam006cb8f0 + 0x6cb8b2), 0);
+    *(uint32_t *)((uintptr_t)iRam006cb8ec), *(uint32_t *)((uintptr_t)iRam006cb8f0), 0);
   if (veh == 0) {
     return (undefined4)(uintptr_t)(::new ContainerMecha());
   }
@@ -234,7 +234,7 @@ void BlockMechaSlider::onNotify(World* p1, WCoord const& p2, int n3)
     return;
   }
   uintptr_t veh = __dynamic_cast((uintptr_t)p1,
-    *(uint32_t *)(iRam006cd760 + 0x6cd732), *(uint32_t *)(iRam006cd764 + 0x6cd734), 0);
+    *(uint32_t *)((uintptr_t)iRam006cd760), *(uint32_t *)((uintptr_t)iRam006cd764), 0);
   if (veh == 0) {
     this->onNotifyWorld(p1, p2, n3);
   }

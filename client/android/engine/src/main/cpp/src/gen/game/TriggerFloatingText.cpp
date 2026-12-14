@@ -67,7 +67,7 @@ TriggerFloatingText::TriggerFloatingText()
   int iVar1;
 
   ((void)0);
-  iVar1 = *(int *)(iRam00e46e64 + 0xe46e20);
+  iVar1 = *(int *)((uintptr_t)iRam00e46e64);
   (*thAt<0xe0, uint32_t>(this)) = iVar1 + 0x88;
   (*thAt<0x174, uint32_t>(this)) = 0;
   (*thAt<0x178, uint32_t>(this)) = 0;
@@ -89,7 +89,7 @@ TriggerFloatingText::TriggerFloatingText(char const* p1, int n2, Ogre::ColorQuad
   int iVar1;
 
   ((void)0);
-  iVar1 = *(int *)(iRam00e46e64 + 0xe46e20);
+  iVar1 = *(int *)((uintptr_t)iRam00e46e64);
   (*thAt<0xe0, uint32_t>(this)) = iVar1 + 0x88;
   (*thAt<0x174, uint32_t>(this)) = 0;
   (*thAt<0x178, uint32_t>(this)) = 0;
@@ -107,7 +107,7 @@ TriggerFloatingText::~TriggerFloatingText()
 {
   int iVar1;
 
-  iVar1 = *(int *)(iRam00e46cac + 0xe46c94);
+  iVar1 = *(int *)((uintptr_t)iRam00e46cac);
   (*thAt<0xe0, uint32_t>(this)) = iVar1 + 0x88;
   ((void)0);
   return;

@@ -30,10 +30,10 @@ MiniCodeActionDealer::~MiniCodeActionDealer() {
   uint8_t auStack_24 [4];
 
   if (fld_0x10_u32() == 0) {
-    iVar4 = *(int *)(uintptr_t)(iRam01008f24 + 0x1008f12);
+    iVar4 = *(int *)(uintptr_t)((uintptr_t)iRam01008f24);
   }
   else {
-    iVar4 = *(int *)(uintptr_t)(iRam01008f20 + 0x1008e42);
+    iVar4 = *(int *)(uintptr_t)((uintptr_t)iRam01008f20);
     iVar3 = fld_0x10_u32();
     do {
       while(true) {
@@ -171,7 +171,7 @@ void MiniCodeActionDealer::action_clearMapEditItem(uintptr_t p1, uintptr_t p2, u
   uint32_t uVar2;
   uint8_t *in_r3;
 
-  iVar1 = stub_MapEditManager_GetIsStartEdit(**(uint32_t **)(uintptr_t)(iRam00fe0160 + 0xfe0140));
+  iVar1 = stub_MapEditManager_GetIsStartEdit(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00fe0160));
   if (iVar1 != 0) {
     uVar2 = stub_ScriptVM_game();
     stub_ScriptVM_callFunction(uVar2, ("MinicodeExitMapEdit"), 0);
@@ -185,7 +185,7 @@ void MiniCodeActionDealer::action_saveKeyWorld(uintptr_t p1, uintptr_t p2, uintp
   uintptr_t __b_p1 = (uintptr_t)p1;
   uintptr_t __b_p2 = (uintptr_t)p2;
   uintptr_t __b_p3 = (uintptr_t)p3;
-  stub_func_0x0187157c(__b_p2, iRam00fe0210 + 0xfe020a, 3, __b_p3, __b_p3);
+  stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fe0210, 3, __b_p3, __b_p3);
   return;
 }
 
@@ -194,10 +194,10 @@ void MiniCodeActionDealer::action_restoreLevel(uintptr_t p1, uintptr_t p2, uintp
   uintptr_t __b_p1 = (uintptr_t)p1;
   uintptr_t __b_p2 = (uintptr_t)p2;
   uintptr_t __b_p3 = (uintptr_t)p3;
-  if (**(int **)(uintptr_t)(iRam00fe0238 + 0xfe021c) != 0) {
+  if (**(int **)(uintptr_t)((uintptr_t)iRam00fe0238) != 0) {
     stub_WorldManager_resetDataByToggleGameMakerMode();
   }
-  stub_func_0x0187157c(__b_p2, iRam00fe023c + 0xfe0230, 3);
+  stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fe023c, 3);
   return;
 }
 
@@ -207,7 +207,7 @@ void MiniCodeActionDealer::action_enterStarMode(uintptr_t p1, uintptr_t p2, uint
   uintptr_t __b_p2 = (uintptr_t)p2;
   uintptr_t __b_p3 = (uintptr_t)p3;
   stub_MiniCodeManager_onGainFocus(*(uint32_t *)(uintptr_t)this);
-  stub_func_0x0187157c(__b_p2, iRam00fe0258 + 0xfe0252, 3);
+  stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fe0258, 3);
   return;
 }
 
@@ -218,7 +218,7 @@ void MiniCodeActionDealer::action_startLevelSetRoleAfter(uintptr_t p1, uintptr_t
   uintptr_t __b_p3 = (uintptr_t)p3;
   *(uint32_t *)(uintptr_t)(fld_0x0_u32() + 0x30) = (uint32_t)(uintptr_t)(1);
   stub_MiniCodeManager_setAutoSaveFlagLong(fld_0x0_u32(), 0);
-  stub_func_0x0187157c(__b_p2, iRam00fe027c + 0xfe0276, 3);
+  stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fe027c, 3);
   return;
 }
 
@@ -230,7 +230,7 @@ void MiniCodeActionDealer::action_cancelRecord(uintptr_t p1, uintptr_t p2, uintp
   fld_0x20_u8() = (uint32_t)(uintptr_t)(0);
   stub_RecordPkgManager_getInstance();
   stub_RecordPkgManager_recordStop();
-  stub_func_0x0187157c(__b_p2, iRam00fe02a0 + 0xfe029a, 3);
+  stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fe02a0, 3);
   return;
 }
 
@@ -244,7 +244,7 @@ void MiniCodeActionDealer::action_preDestoryWorld(uintptr_t p1, uintptr_t p2, ui
   int *piVar3;
 
   if (*(int *)(uintptr_t)(fld_0x0_u32() + 0x30) == 0) {
-    puVar2 = (decltype(puVar2))(uintptr_t)((uint32_t *)(uintptr_t)(iRam00fe02e8 + 0xfe02b8));
+    puVar2 = (decltype(puVar2))(uintptr_t)((uint32_t *)(uintptr_t)((uintptr_t)iRam00fe02e8));
     stub_MiniCodeManager_setAutoSaveFlag(fld_0x0_u32(), 0, __b_p2, __b_p3, __b_p3);
     piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)*puVar2);
     iVar1 = *piVar3;
@@ -253,7 +253,7 @@ void MiniCodeActionDealer::action_preDestoryWorld(uintptr_t p1, uintptr_t p2, ui
       *(uint32_t *)(uintptr_t)(*piVar3 + 4) = 0;
     }
   }
-  stub_func_0x0187157c(__b_p2, iRam00fe02ec + 0xfe02e0, 3);
+  stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fe02ec, 3);
   return;
 }
 
@@ -276,10 +276,10 @@ void MiniCodeActionDealer::action_startRecord(uintptr_t p1, uintptr_t p2, uintpt
     stub_func_0x0187157c(((uintptr_t)this) + 0x24, auStack_98, uVar1);
     uVar1 = stub_RecordPkgManager_getInstance();
     stub_RecordPkgManager_startMinicodeRecordVedio(uVar1, ((uintptr_t)this) + 0x24);
-    stub_func_0x0187157c(__b_p2, iRam00fe0360 + 0xfe0344, 3);
+    stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fe0360, 3);
   }
   else {
-    stub_func_0x0187157c(__b_p2, iRam00fe0364 + 0xfe0354, 3);
+    stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fe0364, 3);
   }
   return;
 }
@@ -291,15 +291,15 @@ void MiniCodeActionDealer::action_getCodeGameEnv(uintptr_t p1, uintptr_t p2, uin
   uintptr_t __b_p3 = (uintptr_t)p3;
   int iVar1;
 
-  iVar1 = stub_ClientManager_getGameData(**(uint32_t **)(uintptr_t)(iRam00fe03b0 + 0xfe0370), ("game_env"));
+  iVar1 = stub_ClientManager_getGameData(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00fe03b0), ("game_env"));
   if (iVar1 == 0) {
-    stub_func_0x0187157c(__b_p2, iRam00fe03bc + 0xfe039a, 3);
+    stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fe03bc, 3);
   }
   else if (iVar1 == 1) {
-    stub_func_0x0187157c(__b_p2, iRam00fe03c0 + 0xfe03a8, 3);
+    stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fe03c0, 3);
   }
   else {
-    stub_func_0x0187157c(__b_p2, iRam00fe03b8 + 0xfe038c, 3);
+    stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fe03b8, 3);
   }
   return;
 }
@@ -318,7 +318,7 @@ void MiniCodeActionDealer::action_getCurWorldMapid(uintptr_t p1, uintptr_t p2, u
   int iStack_64;
   uint8_t auStack_60 [68];
 
-  iVar3 = iRam00fe04a8 + 0xfe03cc;
+  iVar3 = (uintptr_t)iRam00fe04a8;
   puVar4 = (decltype(puVar4))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar3 + iRam00fe04ac));
   uVar5 = stub_ClientAccountMgr_getCurWorldId(*puVar4);
   uVar2 = (uint32_t)((uint64_t)uVar5 >> 0x20);
@@ -327,12 +327,12 @@ void MiniCodeActionDealer::action_getCurWorldMapid(uintptr_t p1, uintptr_t p2, u
   stub_MiniCodeUtils_ANSItoUTF8(uVar1, &iStack_64);
   stub_func_0x0064240c(auStack_60, 0, 0x40);
   stub_func_0x00642448(auStack_60, ("%lld"), (int)(uintptr_t)uVar5, uVar2);
-  stub_func_0x0187157c(__b_p2, iRam00fe04b4 + 0xfe0426, 3);
+  stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fe04b4, 3);
   uVar1 = stub_func_0x00642430(auStack_60);
   stub_func_0x01871b44(__b_p2, auStack_60, uVar1);
-  stub_func_0x01871b44(__b_p2, iRam00fe04b8 + 0xfe0442, 2);
+  stub_func_0x01871b44(__b_p2, (uintptr_t)iRam00fe04b8, 2);
   stub_func_0x018719ac(__b_p2, &iStack_64);
-  stub_func_0x01871b44(__b_p2, iRam00fe04bc + 0xfe0456, 2);
+  stub_func_0x01871b44(__b_p2, (uintptr_t)iRam00fe04bc, 2);
   if ((iStack_64 + -0xc != *(int *)(uintptr_t)(iVar3 + iRam00fe04c0)) &&
      (iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_64 + -4),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
     stub_func_0x01871148(iStack_64 + -0xc, auStack_68);
@@ -357,12 +357,12 @@ void MiniCodeActionDealer::action_getGameMode(uintptr_t p1, uintptr_t p2, uintpt
   int iStack_ac;
   int aiStack_a8 [35];
 
-  iVar3 = iRam00fe0698 + 0xfe04d6;
+  iVar3 = (uintptr_t)iRam00fe0698;
   iVar2 = **(int **)(uintptr_t)(iVar3 + iRam00fe069c);
   if ((iVar2 == 0) || (**(int **)(uintptr_t)(iVar3 + iRam00fe06a0) == 0)) {
-    stub_func_0x0187157c(__b_p2, iRam00fe06c4 + 0xfe05fa, 3);
-    stub_func_0x01871b44(__b_p2, iRam00fe06c8 + 0xfe0606, 1);
-    stub_func_0x01871b44(__b_p2, iRam00fe06cc + 0xfe0612, 1);
+    stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fe06c4, 3);
+    stub_func_0x01871b44(__b_p2, (uintptr_t)iRam00fe06c8, 1);
+    stub_func_0x01871b44(__b_p2, (uintptr_t)iRam00fe06cc, 1);
   }
   else {
     iVar2 = stub_ClientCSMgr_findWorldDesc(**(int **)(uintptr_t)(iVar3 + iRam00fe06a0), __b_p1, *(uint32_t *)(uintptr_t)(iVar2 + 0x30), *(uint32_t *)(uintptr_t)(iVar2 + 0x34));
@@ -370,7 +370,7 @@ void MiniCodeActionDealer::action_getGameMode(uintptr_t p1, uintptr_t p2, uintpt
     iVar4 = *(int *)(uintptr_t)(iVar3 + iRam00fe06a4);
     iStack_e4 = iVar4 + 0xc;
     if (iVar2 == 0) {
-      stub_func_0x0187157c(&iStack_e4, iRam00fe06d0 + 0xfe0620, 1);
+      stub_func_0x0187157c(&iStack_e4, (uintptr_t)iRam00fe06d0, 1);
     }
     else {
       stub_func_0x0185af80(aiStack_dc + 2, *(uint16_t *)(uintptr_t)(iVar2 + 0xd0));
@@ -381,9 +381,9 @@ void MiniCodeActionDealer::action_getGameMode(uintptr_t p1, uintptr_t p2, uintpt
         stub_func_0x01871148(iStack_e0 + -0xc, auStack_e8);
       }
     }
-    stub_func_0x0187157c(__b_p2, iRam00fe06a8 + 0xfe054e, 3);
+    stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fe06a8, 3);
     stub_func_0x018719ac(__b_p2, &iStack_e4);
-    stub_func_0x01871b44(__b_p2, iRam00fe06ac + 0xfe0562, 1);
+    stub_func_0x01871b44(__b_p2, (uintptr_t)iRam00fe06ac, 1);
     iVar2 = iStack_e4 + -0xc;
     if ((iVar2 != iVar4) && (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_e4 + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
       stub_func_0x01871148(iVar2, &iStack_e0);
@@ -531,7 +531,7 @@ LAB_00fe0776:
   iStack_48 = iStack_34;
   puStack_4c = (decltype(puStack_4c))(uintptr_t)((uint *)(uintptr_t)(iStack_34 + -0xc));
 LAB_00fe078a:
-  if ((puStack_4c != *(uint **)(uintptr_t)(iRam00fe0898 + 0xfe0792)) &&
+  if ((puStack_4c != *(uint **)(uintptr_t)((uintptr_t)iRam00fe0898)) &&
      (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_48 + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
     stub_func_0x01871148(puStack_4c, auStack_38);
   }
@@ -549,9 +549,9 @@ void MiniCodeActionDealer::registerAllActionFuncs() {
   uint32_t auStack_7ffffffc [536870906];
 
   iVar1 = iRam00fe0c20;
-  iVar2 = (int)(uintptr_t)auStack_7ffffffc + iRam00fe0c20 + 0x7ffffff4;
-  stub_func_0x018722e4(iVar2, iRam00fe0c24 + 0xfe08b2, (int)(uintptr_t)register0x00000054 + iRam00fe0c20 + 0x3e4);
-  iVar5 = iRam00fe0c2c + 0xfe08c6;
+  iVar2 = (int)(uintptr_t)auStack_7ffffffc + (uintptr_t)iRam00fe0c20;
+  stub_func_0x018722e4(iVar2, (uintptr_t)iRam00fe0c24, (int)(uintptr_t)register0x00000054 + iRam00fe0c20 + 0x3e4);
+  iVar5 = (uintptr_t)iRam00fe0c2c;
   stub_func_0x0187157c(iVar2, ("setPosition"), 0xb);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe0c30);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
@@ -1162,7 +1162,7 @@ void MiniCodeActionDealer::setRoleInfoForMap(int64_t v1, int n2) {
   uint32_t auStack_30 [2];
   uint64_t uStack_28;
 
-  iVar2 = iRam00fe1e90 + 0xfe1cb0;
+  iVar2 = (uintptr_t)iRam00fe1e90;
   stub_Array_Array_2(auStack_7c);
   auStack_70[0] = 6;
   stub_Value_reset(auStack_70);
@@ -1171,7 +1171,7 @@ void MiniCodeActionDealer::setRoleInfoForMap(int64_t v1, int n2) {
   uStack_64 = uRam00fe1e84;
   stub_Array_import(auStack_7c, auStack_70);
   stub_Value_reset(auStack_70);
-  stub_func_0x018722e4(&iStack_84, iRam00fe1e94 + 0xfe1ce6, auStack_40);
+  stub_func_0x018722e4(&iStack_84, (uintptr_t)iRam00fe1e94, auStack_40);
   auStack_60[0] = 6;
   stub_Value_reset(auStack_60, extraout_r1, iVar2, *(uint32_t *)(uintptr_t)(iVar2 + iRam00fe1e98));
   auStack_60[0] = 1;
@@ -1235,7 +1235,7 @@ void MiniCodeActionDealer::requestEnterWorld(int64_t v1) {
   uint32_t uStack_20;
   uint32_t uStack_1c;
 
-  iVar1 = iRam00fe2028 + 0xfe1ec4;
+  iVar1 = (uintptr_t)iRam00fe2028;
   stub_Array_Array_2(auStack_64);
   uVar3 = __aeabi_l2d(v2, v3);
   auStack_58[0] = 6;
@@ -1278,8 +1278,8 @@ void MiniCodeActionDealer::requestEnterWorld(int64_t v1) {
 // ---- getGifFullPath @ 00fe2040  (_ZN20MiniCodeActionDealer14getGifFullPathERSs)
 void MiniCodeActionDealer::getGifFullPath(uintptr_t p1) {
   uintptr_t __b_p1 = (uintptr_t)p1;
-  stub_func_0x0187157c(__b_p1, iRam00fe2064 + 0xfe204e, 0);
-  stub_FileManager_gamePath2StdioPath(**(uint32_t **)(uintptr_t)(iRam00fe2068 + 0xfe205a), __b_p1, ("data/video/minicodeRecord.gif"));
+  stub_func_0x0187157c(__b_p1, (uintptr_t)iRam00fe2064, 0);
+  stub_FileManager_gamePath2StdioPath(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00fe2068), __b_p1, ("data/video/minicodeRecord.gif"));
   return;
 }
 
@@ -1288,10 +1288,10 @@ void MiniCodeActionDealer::getMp4FullPath(uintptr_t p1) {
   uintptr_t __b_p1 = (uintptr_t)p1;
   uint8_t auStack_90 [128];
 
-  stub_func_0x0187157c(__b_p1, iRam00fe20b0 + 0xfe2082, 0);
+  stub_func_0x0187157c(__b_p1, (uintptr_t)iRam00fe20b0, 0);
   stub_func_0x0064240c(auStack_90, 0, 0x80);
   stub_func_0x00642448(auStack_90, ("data/video/%s"), fld_0x24_u32());
-  stub_FileManager_gamePath2StdioPath(**(uint32_t **)(uintptr_t)(iRam00fe20b8 + 0xfe20a2), __b_p1, auStack_90);
+  stub_FileManager_gamePath2StdioPath(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00fe20b8), __b_p1, auStack_90);
   return;
 }
 
@@ -1351,7 +1351,7 @@ uint32_t MiniCodeActionDealer::placeBlock(int n1, uintptr_t p2, int n3, uintptr_
   }
   uVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar10 + 0x3c)))(piVar10,__b_p2));
   uVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar10 + 0x40)))(piVar10,__b_p2));
-  iVar3 = stub_DefManager_getItemDef(**(uint32_t **)(uintptr_t)(iRam00fe2350 + 0xfe21fc), n1, 0);
+  iVar3 = stub_DefManager_getItemDef(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00fe2350), n1, 0);
   if (iVar3 == 0) {
     return 0;
   }
@@ -1435,7 +1435,7 @@ void MiniCodeActionDealer::placeMultiBlocks(int n1, int n2, int n3, int n4, uint
   uint8_t auStack_30 [4];
   int aiStack_2c [2];
 
-  iVar3 = iRam00fe2574 + 0xfe23d8;
+  iVar3 = (uintptr_t)iRam00fe2574;
   iVar1 = stub_DefManager_getItemDef(**(uint32_t **)(uintptr_t)(iVar3 + iRam00fe2578), n2, 0);
   if ((((iVar1 == 0) ||
        (iVar1 = stub_func_0x00642454(*(uint32_t *)(uintptr_t)(iVar1 + 0xd8), ("unavailable in this version")), iVar1 != 0))
@@ -1478,10 +1478,10 @@ LAB_00fe243a:
     }
 LAB_00fe24de:
     *(uint8_t *)(uintptr_t)(fld_0x0_u32() + 0x3c) = 0;
-    stub_func_0x0187157c(__b_p6, iRam00fe2584 + 0xfe24f0, 3);
+    stub_func_0x0187157c(__b_p6, (uintptr_t)iRam00fe2584, 3);
   }
   else {
-    stub_func_0x0187157c(__b_p6, iRam00fe2588 + 0xfe250c, 3);
+    stub_func_0x0187157c(__b_p6, (uintptr_t)iRam00fe2588, 3);
   }
   return;
 }
@@ -1504,7 +1504,7 @@ void MiniCodeActionDealer::deleteMultiBlocks(uintptr_t p1, int n2, uintptr_t p3,
   *(uint8_t *)(uintptr_t)(fld_0x0_u32() + 0x3c) = 1;
   puVar5 = (decltype(puVar5))(uintptr_t)((uint32_t *)(uintptr_t)__fldd((uintptr_t)__b_p1, 0));
   if (puVar5 != (uint32_t *)(uintptr_t)__fldd((uintptr_t)__b_p1, (1) * 4)) {
-    iVar2 = *(int *)(uintptr_t)(iRam00fe264c + 0xfe25c2);
+    iVar2 = *(int *)(uintptr_t)((uintptr_t)iRam00fe264c);
     do {
       uVar3 = *puVar5;
       uVar4 = puVar5[1];
@@ -1571,7 +1571,7 @@ LAB_00fe268c:
       iVar3 = *(int *)(uintptr_t)(iVar9 + 0x14);
       if (0xf < *(int *)(uintptr_t)(iVar9 + 0x18) - iVar3) {
         iVar12 = 0;
-        iVar5 = *(int *)(uintptr_t)(iRam00fe2864 + 0xfe26c2);
+        iVar5 = *(int *)(uintptr_t)((uintptr_t)iRam00fe2864);
         do {
           iVar3 = iVar3 + iVar12 * 0x10;
           iVar4 = *(int *)(uintptr_t)(iVar3 + 4);
@@ -1616,7 +1616,7 @@ LAB_00fe268c:
         }
       }
       *(uint8_t *)(uintptr_t)(fld_0x0_u32() + 0x3c) = 0;
-      stub_func_0x0187157c(__b_p4, iRam00fe2868 + 0xfe275e, 3);
+      stub_func_0x0187157c(__b_p4, (uintptr_t)iRam00fe2868, 3);
       return;
     }
   }
@@ -1663,7 +1663,7 @@ void MiniCodeActionDealer::pushParamToStrLuaFunc(uintptr_t p1, int n2, uintptr_t
   uint8_t auStack_2c [4];
   int iStack_24;
 
-  iVar3 = *(int *)(uintptr_t)(iRam00fe2994 + 0xfe28f4);
+  iVar3 = *(int *)(uintptr_t)((uintptr_t)iRam00fe2994);
   *__sret = iVar3 + 0xc;
   iVar2 = n2 / 2 + n2 + 0x32;
   uVar1 = stub_func_0x00642370(iVar2);
@@ -1700,12 +1700,12 @@ void MiniCodeActionDealer::update(float f1) {
       fld_0x30_u32() = iVar1;
       iVar1 = (__asf(iVar1) <= __asf(0));
       if (iVar1 != 0) {
-        iVar1 = *(int *)(uintptr_t)(iRam00fe2f2c + 0xfe2e42);
+        iVar1 = *(int *)(uintptr_t)((uintptr_t)iRam00fe2f2c);
         iStack_20 = iVar1 + 0xc;
         uVar2 = stub_MiniCodeUtils_getInstance();
         stub_MiniCodeUtils_intToString(uVar2, &iStack_20, *(uint32_t *)(uintptr_t)(fld_0x0_u32() + 200));
         stub_func_0x0073df70(&iStack_1c, ("MiniTimer:deleteTimer("), &iStack_20);
-        piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_1c, iRam00fe2f34 + 0xfe2e70, 1));
+        piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_1c, (uintptr_t)iRam00fe2f34, 1));
         iVar5 = *piVar3;
         *piVar3 = iVar1 + 0xc;
         if ((iStack_1c + -0xc != iVar1) &&
@@ -1767,7 +1767,7 @@ void MiniCodeActionDealer::action_configGetView(uintptr_t p1, uintptr_t p2, uint
   uint32_t uStack_30;
   uint32_t uStack_2c;
 
-  iVar12 = iRam00fe3214 + 0xfe2f4e;
+  iVar12 = (uintptr_t)iRam00fe3214;
   if (fld_0x4_i32() == 0) {
     uVar15 = 0;
   }
@@ -1821,8 +1821,8 @@ void MiniCodeActionDealer::action_configGetView(uintptr_t p1, uintptr_t p2, uint
   iStack_f0 = iVar12 + 0xc;
   stub_func_0x0185af7c(aiStack_dc, uVar15);
   stub_func_0x01847778(aiStack_e4, &iStack_f0);
-  stub_func_0x0073df70(&iStack_ec, iRam00fe3230 + 0xfe307a, &iStack_f0);
-  piVar1 = (decltype(piVar1))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_ec, iRam00fe3234 + 0xfe3086, 1));
+  stub_func_0x0073df70(&iStack_ec, (uintptr_t)iRam00fe3230, &iStack_f0);
+  piVar1 = (decltype(piVar1))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_ec, (uintptr_t)iRam00fe3234, 1));
   iStack_e8 = *piVar1;
   *piVar1 = iVar12 + 0xc;
   stub_func_0x01870a48(__b_p2, &iStack_e8);
@@ -1896,7 +1896,7 @@ void MiniCodeActionDealer::action_configGetViewDistance(uintptr_t p1, uintptr_t 
   uint32_t uStack_30;
   uint32_t uStack_2c;
 
-  iVar13 = iRam00fe350c + 0xfe3250;
+  iVar13 = (uintptr_t)iRam00fe350c;
   uVar1 = stub_ClientManager_getGameData(**(uint32_t **)(uintptr_t)(iVar13 + iRam00fe3510), ("view_distance"));
   stub_func_0x018457cc(aiStack_b0);
   iVar9 = *(int *)(uintptr_t)(iVar13 + iRam00fe3518);
@@ -1945,8 +1945,8 @@ void MiniCodeActionDealer::action_configGetViewDistance(uintptr_t p1, uintptr_t 
   iStack_f0 = iVar13 + 0xc;
   stub_func_0x0185af7c(aiStack_dc, uVar1);
   stub_func_0x01847778(aiStack_e4, &iStack_f0);
-  stub_func_0x0073df70(&iStack_ec, iRam00fe3530 + 0xfe337a, &iStack_f0);
-  piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_ec, iRam00fe3534 + 0xfe3386, 1));
+  stub_func_0x0073df70(&iStack_ec, (uintptr_t)iRam00fe3530, &iStack_f0);
+  piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_ec, (uintptr_t)iRam00fe3534, 1));
   iStack_e8 = *piVar2;
   *piVar2 = iVar13 + 0xc;
   stub_func_0x01870a48(__b_p2, &iStack_e8);
@@ -2006,7 +2006,7 @@ void MiniCodeActionDealer::action_cancelUploadCourseHomeWork(uintptr_t p1, uintp
   __fldd((uintptr_t)__b_p3, 0) = 1;
   uVar1 = stub_MiniCodeWorldUpload_getInstance();
   uVar2 = stub_MiniCodeWorldUpload_cancelUploadMCode(uVar1, 0xffffffff);
-  iVar5 = iRam00fe3704 + 0xfe355e;
+  iVar5 = (uintptr_t)iRam00fe3704;
   if (1 < uVar2) {
     stub_func_0x0185d3c8(aiStack_dc, 0x18);
     iVar6 = *(int *)(uintptr_t)(iVar5 + iRam00fe3708);
@@ -2014,7 +2014,7 @@ void MiniCodeActionDealer::action_cancelUploadCourseHomeWork(uintptr_t p1, uintp
     stub_func_0x0185af7c(aiStack_dc + 2, uVar2);
     stub_func_0x01847778(aiStack_dc, &iStack_e8);
     stub_func_0x0073df70(&iStack_e4, ("[1, "), &iStack_e8);
-    piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_e4, iRam00fe3710 + 0xfe35a4, 1));
+    piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_e4, (uintptr_t)iRam00fe3710, 1));
     iStack_e0 = *piVar3;
     *piVar3 = iVar6 + 0xc;
     stub_func_0x01870a48(__b_p2, &iStack_e0);
@@ -2080,7 +2080,7 @@ void MiniCodeActionDealer::action_cancelUploadMCode(uintptr_t p1, uintptr_t p2, 
   __fldd((uintptr_t)__b_p3, 0) = 1;
   uVar1 = stub_MiniCodeWorldUpload_getInstance();
   uVar2 = stub_MiniCodeWorldUpload_cancelUploadMCode(uVar1, 0xffffffff);
-  iVar5 = iRam00fe3910 + 0xfe374e;
+  iVar5 = (uintptr_t)iRam00fe3910;
   if (1 < uVar2) {
     stub_func_0x0185d3c8(aiStack_dc, 0x18);
     iVar6 = *(int *)(uintptr_t)(iVar5 + iRam00fe3914);
@@ -2088,7 +2088,7 @@ void MiniCodeActionDealer::action_cancelUploadMCode(uintptr_t p1, uintptr_t p2, 
     stub_func_0x0185af7c(aiStack_dc + 2, uVar2);
     stub_func_0x01847778(aiStack_dc, &iStack_e8);
     stub_func_0x0073df70(&iStack_e4, ("[1, "), &iStack_e8);
-    piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_e4, iRam00fe391c + 0xfe3794, 1));
+    piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_e4, (uintptr_t)iRam00fe391c, 1));
     iStack_e0 = *piVar3;
     *piVar3 = iVar6 + 0xc;
     stub_func_0x01870a48(__b_p2, &iStack_e0);
@@ -2155,7 +2155,7 @@ void MiniCodeActionDealer::action_cancelUploadMCodeGringotts(uintptr_t p1, uintp
   __fldd((uintptr_t)__b_p3, 0) = 1;
   uVar1 = stub_MiniCodeWorldUpload_getInstance();
   uVar2 = stub_MiniCodeWorldUpload_cancelUploadMCodeGringotts(uVar1, 0xffffffff);
-  iVar5 = iRam00fe3b20 + 0xfe395e;
+  iVar5 = (uintptr_t)iRam00fe3b20;
   if (1 < uVar2) {
     stub_func_0x0185d3c8(aiStack_dc, 0x18);
     iVar6 = *(int *)(uintptr_t)(iVar5 + iRam00fe3b24);
@@ -2163,7 +2163,7 @@ void MiniCodeActionDealer::action_cancelUploadMCodeGringotts(uintptr_t p1, uintp
     stub_func_0x0185af7c(aiStack_dc + 2, uVar2);
     stub_func_0x01847778(aiStack_dc, &iStack_e8);
     stub_func_0x0073df70(&iStack_e4, ("[1, "), &iStack_e8);
-    piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_e4, iRam00fe3b2c + 0xfe39a4, 1));
+    piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_e4, (uintptr_t)iRam00fe3b2c, 1));
     iStack_e0 = *piVar3;
     *piVar3 = iVar6 + 0xc;
     stub_func_0x01870a48(__b_p2, &iStack_e0);
@@ -2244,7 +2244,7 @@ void MiniCodeActionDealer::action_getArrowsVisible(uintptr_t p1, uintptr_t p2, u
   uint32_t uStack_30;
   uint32_t uStack_2c;
 
-  iVar13 = iRam00fe3e1c + 0xfe3b60;
+  iVar13 = (uintptr_t)iRam00fe3e1c;
   uVar1 = stub_ClientManager_getGameData(**(uint32_t **)(uintptr_t)(iVar13 + iRam00fe3e20), ("minicode_show_arrow"));
   stub_func_0x018457cc(aiStack_b0);
   iVar9 = *(int *)(uintptr_t)(iVar13 + iRam00fe3e28);
@@ -2293,8 +2293,8 @@ void MiniCodeActionDealer::action_getArrowsVisible(uintptr_t p1, uintptr_t p2, u
   iStack_f0 = iVar13 + 0xc;
   stub_func_0x0185af7c(aiStack_dc, uVar1);
   stub_func_0x01847778(aiStack_e4, &iStack_f0);
-  stub_func_0x0073df70(&iStack_ec, iRam00fe3e40 + 0xfe3c8a, &iStack_f0);
-  piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_ec, iRam00fe3e44 + 0xfe3c96, 1));
+  stub_func_0x0073df70(&iStack_ec, (uintptr_t)iRam00fe3e40, &iStack_f0);
+  piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_ec, (uintptr_t)iRam00fe3e44, 1));
   iStack_e8 = *piVar2;
   *piVar2 = iVar13 + 0xc;
   stub_func_0x01870a48(__b_p2, &iStack_e8);
@@ -2345,7 +2345,7 @@ uint32_t MiniCodeActionDealer::getJimuIDFromJson(uintptr_t p1, int n2) {
     stub_func_0x01871e10(__sret, uVar3);
   }
   else {
-    stub_func_0x018722e4(__sret, iRam00fe3fac + 0xfe3f84, auStack_14);
+    stub_func_0x018722e4(__sret, (uintptr_t)iRam00fe3fac, auStack_14);
   }
   return (uint32_t)(uintptr_t)__sret;
 }
@@ -2374,7 +2374,7 @@ void MiniCodeActionDealer::action_reqDeleteUpload(uintptr_t p1, uintptr_t p2, ui
   int iStack_ac;
   int aiStack_a8 [34];
 
-  iVar7 = iRam00fe4300 + 0xfe3fc6;
+  iVar7 = (uintptr_t)iRam00fe4300;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar4 = stub_func_0x00fe0188(__b_p1, 1), iVar4 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe4334, 2);
@@ -2417,7 +2417,7 @@ void MiniCodeActionDealer::action_reqDeleteUpload(uintptr_t p1, uintptr_t p2, ui
   stub_func_0x0185d3c8(aiStack_dc, 0x18);
   stub_func_0x0185a8a0(aiStack_dc + 2, iStack_f4, *(uint32_t *)(uintptr_t)(iStack_f4 + -0xc));
   stub_func_0x018471ec(aiStack_dc, &iStack_e8);
-  stub_func_0x0187157c(fld_0x0_u32() + 0xb0, iRam00fe4304 + 0xfe4020, 0);
+  stub_func_0x0187157c(fld_0x0_u32() + 0xb0, (uintptr_t)iRam00fe4304, 0);
   iVar4 = stub_ClientCSOWorld_reqDeleteUpload(*(uint32_t *)(uintptr_t)(**(int **)(uintptr_t)(iVar7 + iRam00fe4308) + iRam00fe430c), extraout_r1, iStack_e8, uStack_e4, 0);
   if (iVar4 == 0) {
     stub_func_0x0187157c(__b_p2, ("[-1, \"check wdesc failed\"]"), 0x1a);
@@ -2439,7 +2439,7 @@ LAB_00fe41ec:
       goto LAB_00fe41ec;
     }
     stub_func_0x0073df70(&iStack_f0, ("[0,\""), fld_0x0_u32() + 0xb0);
-    piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_f0, iRam00fe4314 + 0xfe4064, 2));
+    piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_f0, (uintptr_t)iRam00fe4314, 2));
     iStack_ec = *piVar3;
     iVar5 = *(int *)(uintptr_t)(iVar7 + iRam00fe4318);
     *piVar3 = iVar5 + 0xc;
@@ -2640,7 +2640,7 @@ void MiniCodeActionDealer::action_enterLevel(uintptr_t p1, uintptr_t p2, uintptr
           }
           stub_func_0x018455bc(aiStack_b0, 0);
           uVar1 = stub_func_0x0185a8a0(piVar5, iStack_110, *(uint32_t *)(uintptr_t)(iStack_110 + -0xc));
-          stub_func_0x0185a8a0(uVar1, iRam00fe4aec + 0xfe47a8, 1);
+          stub_func_0x0185a8a0(uVar1, (uintptr_t)iRam00fe4aec, 1);
           stub_func_0x0185a8a0(uVar1, iStack_114, *(uint32_t *)(uintptr_t)(iStack_114 + -0xc));
           uVar1 = stub_func_0x018471ec(aiStack_e4, &iStack_120);
           stub_func_0x01846560(uVar1, &uStack_13c);
@@ -2655,14 +2655,14 @@ void MiniCodeActionDealer::action_enterLevel(uintptr_t p1, uintptr_t p2, uintptr
           requestEnterWorld((uintptr_t)(this));
           stub_func_0x0187157c(__b_p2, ("[0,\""), 4);
           stub_func_0x01871e10(&iStack_134, &iStack_108);
-          stub_func_0x01871b44(&iStack_134, iRam00fe4af8 + 0xfe4838, 3);
+          stub_func_0x01871b44(&iStack_134, (uintptr_t)iRam00fe4af8, 3);
           stub_func_0x018719ac(__b_p2, &iStack_134);
           if ((iStack_134 + -0xc != iVar8) &&
              (iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_134 + -4),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
             stub_func_0x01871148(iStack_134 + -0xc, &iStack_12c);
           }
           stub_func_0x01871e10(&iStack_130, &iStack_10c);
-          stub_func_0x01871b44(&iStack_130, iRam00fe4afc + 0xfe4868, 3);
+          stub_func_0x01871b44(&iStack_130, (uintptr_t)iRam00fe4afc, 3);
           stub_func_0x018719ac(__b_p2, &iStack_130);
           if (iStack_130 + -0xc != iVar8) {
             iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_130 + -4),-1,__ATOMIC_SEQ_CST);
@@ -2672,7 +2672,7 @@ void MiniCodeActionDealer::action_enterLevel(uintptr_t p1, uintptr_t p2, uintptr
           }
           piStack_170 = (decltype(piStack_170))(uintptr_t)(&iStack_12c);
           stub_func_0x01871e10(piStack_170, &iStack_110);
-          stub_func_0x01871b44(piStack_170, iRam00fe4b00 + 0xfe489e, 2);
+          stub_func_0x01871b44(piStack_170, (uintptr_t)iRam00fe4b00, 2);
           stub_func_0x018719ac(__b_p2, piStack_170);
           if ((iStack_12c + -0xc != iVar8) &&
              (iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_12c + -4),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
@@ -2739,7 +2739,7 @@ void MiniCodeActionDealer::action_enterLevel(uintptr_t p1, uintptr_t p2, uintptr
           return;
         }
         stub_func_0x0073df70(&iStack_140, ("[-1,\""), &iStack_144);
-        piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_140, iRam00fe4b1c + 0xfe4a2e, 2));
+        piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_140, (uintptr_t)iRam00fe4b1c, 2));
         iStack_120 = *piVar6;
         *piVar6 = iVar8 + 0xc;
         stub_func_0x01870a48(__b_p2, &iStack_120);
@@ -2941,7 +2941,7 @@ void MiniCodeActionDealer::action_enterLocalBackup(uintptr_t p1, uintptr_t p2, u
           stub_func_0x01871148(iStack_138 + -0xc, aiStack_e4);
         }
         stub_func_0x01871e84(&iStack_100, &iStack_144);
-        stub_func_0x006425c8(iRam00fe54a0 + 0xfe5132, iStack_fc, iStack_f8, iStack_f4);
+        stub_func_0x006425c8((uintptr_t)iRam00fe54a0, iStack_fc, iStack_f8, iStack_f4);
         iStack_138 = iVar7 + 0xc;
         iStack_114 = iStack_138;
         iStack_110 = iStack_138;
@@ -2951,7 +2951,7 @@ void MiniCodeActionDealer::action_enterLocalBackup(uintptr_t p1, uintptr_t p2, u
         iVar3 = stub_MCodeStorage_unarchiveMCode(uVar1, &iStack_100, &iStack_114, &iStack_138);
         if (iVar3 < 0) {
           stub_func_0x0073df70(&iStack_134, ("[-1,\""), &iStack_138);
-          piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_134, iRam00fe54d8 + 0xfe5414, 2));
+          piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_134, (uintptr_t)iRam00fe54d8, 2));
           aiStack_e4[0] = *piVar5;
           *piVar5 = iVar7 + 0xc;
           stub_func_0x01870a48(__b_p2, aiStack_e4);
@@ -2976,7 +2976,7 @@ void MiniCodeActionDealer::action_enterLocalBackup(uintptr_t p1, uintptr_t p2, u
         stub_func_0x0185d3c8(aiStack_e4, 0x18);
         stub_func_0x018455bc(aiStack_b0, 0);
         uVar4 = stub_func_0x0185a8a0(aiStack_e4 + 2, iStack_110, *(uint32_t *)(uintptr_t)(iStack_110 + -0xc));
-        stub_func_0x0185a8a0(uVar4, iRam00fe54a8 + 0xfe51b6, 1);
+        stub_func_0x0185a8a0(uVar4, (uintptr_t)iRam00fe54a8, 1);
         stub_func_0x0185a8a0(uVar4, iStack_114, *(uint32_t *)(uintptr_t)(iStack_114 + -0xc));
         uVar4 = stub_func_0x018471ec(aiStack_e4, &uStack_120);
         stub_func_0x01846560(uVar4, &uStack_130);
@@ -2991,9 +2991,9 @@ void MiniCodeActionDealer::action_enterLocalBackup(uintptr_t p1, uintptr_t p2, u
         requestEnterWorld((uintptr_t)(this));
         stub_func_0x0187157c(__b_p2, ("[0,\""), 4);
         stub_func_0x018719ac(__b_p2, &iStack_108);
-        stub_func_0x01871b44(__b_p2, iRam00fe54b4 + 0xfe5242, 3);
+        stub_func_0x01871b44(__b_p2, (uintptr_t)iRam00fe54b4, 3);
         stub_func_0x018719ac(__b_p2, &iStack_10c);
-        stub_func_0x01871b44(__b_p2, iRam00fe54b8 + 0xfe5256, 2);
+        stub_func_0x01871b44(__b_p2, (uintptr_t)iRam00fe54b8, 2);
         *(uint32_t *)(uintptr_t)(fld_0x0_u32() + 0x30) = 0;
         uVar4 = stub_MiniCodeUtils_getInstance();
         stub_MiniCodeUtils_getJsCurTime(&iStack_128, uVar4);
@@ -3119,7 +3119,7 @@ void MiniCodeActionDealer::action_guestLocalBackupToUin(uintptr_t p1, uintptr_t 
   int iStack_28;
   int iStack_24;
 
-  iVar6 = iRam00fe58fc + 0xfe5738;
+  iVar6 = (uintptr_t)iRam00fe58fc;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe0188(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), 0x6f0, 2);
@@ -3158,12 +3158,12 @@ void MiniCodeActionDealer::action_guestLocalBackupToUin(uintptr_t p1, uintptr_t 
   else {
     uVar3 = stub_func_0x009f34f0(__b_p1, 1);
     stub_func_0x01871e10(&iStack_24, uVar3);
-    iVar2 = stub_func_0x01870f5c(&iStack_24, iRam00fe5900 + 0xfe576a);
+    iVar2 = stub_func_0x01870f5c(&iStack_24, (uintptr_t)iRam00fe5900);
     if (iVar2 != 0) {
       uVar3 = stub_MCodeStorage_GetInstance();
       stub_MCodeStorage_copyGuestBackupToUin(uVar3, &iStack_24);
     }
-    stub_func_0x0187157c(__b_p2, iRam00fe5904 + 0xfe5782, 3);
+    stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fe5904, 3);
     if ((iStack_24 + -0xc != *(int *)(uintptr_t)(iVar6 + iRam00fe5908)) &&
        (iVar6 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_24 + -4),-1,__ATOMIC_SEQ_CST), iVar6 < 1)) {
       stub_func_0x01871148(iStack_24 + -0xc, &iStack_28);
@@ -3190,7 +3190,7 @@ void MiniCodeActionDealer::action_getBackupMcodePath(uintptr_t p1, uintptr_t p2,
   int iStack_30;
   int aiStack_2c [2];
 
-  iVar6 = iRam00fe5c78 + 0xfe5932;
+  iVar6 = (uintptr_t)iRam00fe5c78;
   uVar1 = stub_Array_size(__b_p1);
   if (uVar1 < 2) {
     return;
@@ -3272,7 +3272,7 @@ void MiniCodeActionDealer::action_getBackupMcodePath(uintptr_t p1, uintptr_t p2,
     uVar2 = stub_MCodeStorage_GetInstance();
     stub_MCodeStorage_getBackupMcodePath(&iStack_34, uVar2, &iStack_40, &iStack_38);
     stub_func_0x0073df70(&iStack_30, ("[0,\""), &iStack_34);
-    piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_30, iRam00fe5cac + 0xfe5b44, 2));
+    piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_30, (uintptr_t)iRam00fe5cac, 2));
     aiStack_2c[0] = *piVar3;
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam00fe5c7c);
     *piVar3 = iVar6 + 0xc;
@@ -3339,7 +3339,7 @@ void MiniCodeActionDealer::action_operateVar(uintptr_t p1, uintptr_t p2, uintptr
   int iStack_30;
   int aiStack_2c [2];
 
-  iVar6 = iRam00fe6090 + 0xfe5dc2;
+  iVar6 = (uintptr_t)iRam00fe6090;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar4 = stub_func_0x00fe0188(__b_p1, 1), iVar4 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe60b0, 2);
@@ -3486,8 +3486,8 @@ void MiniCodeActionDealer::action_operateVar(uintptr_t p1, uintptr_t p2, uintptr
         uVar2 = stub_func_0x009f34f0(__b_p1, 4);
         stub_func_0x01871e10(&iStack_4c, uVar2);
         if (*(int *)(uintptr_t)(iStack_4c + -0xc) == 0) {
-          stub_func_0x0073df70(&iStack_48, iRam00fe67a0 + 0xfe6458, &iStack_4c);
-          piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_48, iRam00fe67a8 + 0xfe6466, 1));
+          stub_func_0x0073df70(&iStack_48, (uintptr_t)iRam00fe67a0, &iStack_4c);
+          piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_48, (uintptr_t)iRam00fe67a8, 1));
           aiStack_2c[0] = *piVar3;
           iVar6 = *(int *)(uintptr_t)(iVar6 + iRam00fe67a4);
           *piVar3 = iVar6 + 0xc;
@@ -3505,9 +3505,9 @@ void MiniCodeActionDealer::action_operateVar(uintptr_t p1, uintptr_t p2, uintptr
         else {
           iVar6 = *(int *)(uintptr_t)(iVar6 + iRam00fe6408);
         }
-        stub_func_0x018722e4(&iStack_44, iRam00fe6420 + 0xfe625c, aiStack_2c);
-        stub_func_0x0073df70(&iStack_40, iRam00fe6424 + 0xfe626a, &iStack_6c);
-        piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_40, iRam00fe6428 + 0xfe6276, 2));
+        stub_func_0x018722e4(&iStack_44, (uintptr_t)iRam00fe6420, aiStack_2c);
+        stub_func_0x0073df70(&iStack_40, (uintptr_t)iRam00fe6424, &iStack_6c);
+        piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_40, (uintptr_t)iRam00fe6428, 2));
         aiStack_2c[0] = *piVar3;
         *piVar3 = iVar6 + 0xc;
         stub_func_0x018719ac(&iStack_44, aiStack_2c);
@@ -3520,8 +3520,8 @@ void MiniCodeActionDealer::action_operateVar(uintptr_t p1, uintptr_t p2, uintptr
            (iVar4 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_40 + -4),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
           stub_func_0x01871148(iStack_40 + -0xc, aiStack_2c);
         }
-        stub_func_0x0073df70(&iStack_3c, iRam00fe642c + 0xfe62b2, &iStack_60);
-        piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_3c, iRam00fe6430 + 0xfe62be, 2));
+        stub_func_0x0073df70(&iStack_3c, (uintptr_t)iRam00fe642c, &iStack_60);
+        piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_3c, (uintptr_t)iRam00fe6430, 2));
         aiStack_2c[0] = *piVar3;
         *piVar3 = iVar6 + 0xc;
         stub_func_0x018719ac(&iStack_44, aiStack_2c);
@@ -3534,8 +3534,8 @@ void MiniCodeActionDealer::action_operateVar(uintptr_t p1, uintptr_t p2, uintptr
            (iVar4 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_3c + -4),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
           stub_func_0x01871148(iStack_3c + -0xc, aiStack_2c);
         }
-        stub_func_0x0073df70(&iStack_38, iRam00fe6434 + 0xfe62fa, &iStack_54);
-        piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_38, iRam00fe6438 + 0xfe6308, 2));
+        stub_func_0x0073df70(&iStack_38, (uintptr_t)iRam00fe6434, &iStack_54);
+        piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_38, (uintptr_t)iRam00fe6438, 2));
         aiStack_2c[0] = *piVar3;
         *piVar3 = iVar6 + 0xc;
         stub_func_0x018719ac(&iStack_44, aiStack_2c);
@@ -3550,8 +3550,8 @@ void MiniCodeActionDealer::action_operateVar(uintptr_t p1, uintptr_t p2, uintptr
            (iVar4 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_38 + -4),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
           stub_func_0x01871148(iStack_38 + -0xc, aiStack_2c);
         }
-        stub_func_0x0073df70(&iStack_30, iRam00fe643c + 0xfe6348, &iStack_4c);
-        piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_30, iRam00fe6440 + 0xfe6354, 1));
+        stub_func_0x0073df70(&iStack_30, (uintptr_t)iRam00fe643c, &iStack_4c);
+        piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_30, (uintptr_t)iRam00fe6440, 1));
         aiStack_2c[0] = *piVar3;
         *piVar3 = iVar6 + 0xc;
         stub_func_0x018719ac(&iStack_44, aiStack_2c);
@@ -3571,7 +3571,7 @@ void MiniCodeActionDealer::action_operateVar(uintptr_t p1, uintptr_t p2, uintptr
         uVar2 = stub_ScriptVM_developer();
         stub_ScriptVM_callStringForMiniCode_Task(uVar2, iStack_44, &iStack_34, &iStack_30, aiStack_2c)
         ;
-        stub_func_0x0187157c(__b_p2, iRam00fe6448 + 0xfe63ba, 3);
+        stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fe6448, 3);
         iVar4 = aiStack_2c[0] + -0xc;
         if ((iVar4 != iVar6) && (iVar5 = __atomic_fetch_add((int32_t *)(uintptr_t)(aiStack_2c[0] + -4),-1,__ATOMIC_SEQ_CST), iVar5 < 1))
         {
@@ -3642,7 +3642,7 @@ void MiniCodeActionDealer::action_askMsgThreadFinish(uintptr_t p1, uintptr_t p2,
   int iStack_28;
   int iStack_24;
 
-  iVar7 = iRam00fe6bd0 + 0xfe6904;
+  iVar7 = (uintptr_t)iRam00fe6bd0;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe0188(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe6be8, 2);
@@ -3683,7 +3683,7 @@ void MiniCodeActionDealer::action_askMsgThreadFinish(uintptr_t p1, uintptr_t p2,
     uVar3 = stub_func_0x009f34f0(__b_p1, 1);
     stub_func_0x01871e10(&iStack_30, uVar3);
     stub_func_0x0073df70(&iStack_24, ("return _G._tMiniCodeContentFromScratchJs_ and _G._tMiniCodeContentFromScratchJs_.tMiniCode.checkMessageThreadAllFinish(\""), &iStack_30);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_24, iRam00fe6bd8 + 0xfe6944, 3));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_24, (uintptr_t)iRam00fe6bd8, 3));
     iVar7 = *(int *)(uintptr_t)(iVar7 + iRam00fe6bdc);
     iVar2 = *piVar4;
     *piVar4 = iVar7 + 0xc;
@@ -3740,7 +3740,7 @@ void MiniCodeActionDealer::action_broadcastReceivedRunGameMode(uintptr_t p1, uin
   int iStack_28;
   int iStack_24;
 
-  iVar6 = iRam00fe6e54 + 0xfe6c10;
+  iVar6 = (uintptr_t)iRam00fe6e54;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe0188(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe6e6c, 2);
@@ -3780,8 +3780,8 @@ void MiniCodeActionDealer::action_broadcastReceivedRunGameMode(uintptr_t p1, uin
   else {
     uVar3 = stub_func_0x009f34f0(__b_p1, 1);
     stub_func_0x01871e10(&iStack_28, uVar3);
-    stub_func_0x0073df70(&iStack_24, iRam00fe6e58 + 0xfe6c44, &iStack_28);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_24, iRam00fe6e5c + 0xfe6c50, 0xf));
+    stub_func_0x0073df70(&iStack_24, (uintptr_t)iRam00fe6e58, &iStack_28);
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_24, (uintptr_t)iRam00fe6e5c, 0xf));
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam00fe6e60);
     iVar2 = *piVar4;
     *piVar4 = iVar6 + 0xc;
@@ -3791,7 +3791,7 @@ void MiniCodeActionDealer::action_broadcastReceivedRunGameMode(uintptr_t p1, uin
     }
     uVar3 = stub_ScriptVM_developer();
     stub_ScriptVM_callString(uVar3, iVar2, 0);
-    stub_func_0x0187157c(__b_p2, iRam00fe6e64 + 0xfe6c84, 3);
+    stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fe6e64, 3);
     if ((iVar2 + -0xc != iVar6) && (iVar7 = __atomic_fetch_add((int32_t *)(uintptr_t)(iVar2 + -4),-1,__ATOMIC_SEQ_CST), iVar7 < 1)) {
       stub_func_0x01871148(iVar2 + -0xc, &iStack_24);
     }
@@ -3834,9 +3834,9 @@ void MiniCodeActionDealer::action_jsNotifyEventTrigger(uintptr_t p1, uintptr_t p
 
   uVar1 = stub_func_0x009f34f0(__b_p1, 1);
   stub_func_0x01871e10(&iStack_100, uVar1);
-  iVar7 = iRam00fe71cc + 0xfe6eb0;
+  iVar7 = (uintptr_t)iRam00fe71cc;
   stub_func_0x0073df70(&iStack_e8, ("return _G._tMiniCodeContentFromScratchJs_ and _G._tMiniCodeContentFromScratchJs_.jsNotifyEventTrigger('"), &iStack_100);
-  piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_e8, iRam00fe71d0 + 0xfe6eba, 3));
+  piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_e8, (uintptr_t)iRam00fe71d0, 3));
   iVar5 = *piVar2;
   iVar6 = *(int *)(uintptr_t)(iVar7 + iRam00fe71d4);
   *piVar2 = iVar6 + 0xc;
@@ -3848,7 +3848,7 @@ void MiniCodeActionDealer::action_jsNotifyEventTrigger(uintptr_t p1, uintptr_t p
   }
   uStack_fc = 0xfffffffd;
   iStack_f8 = iVar6 + 0xc;
-  stub_func_0x018722e4(&iStack_f4, iRam00fe71d8 + 0xfe6ef4, aiStack_e4);
+  stub_func_0x018722e4(&iStack_f4, (uintptr_t)iRam00fe71d8, aiStack_e4);
   iStack_f0 = iVar6 + 0xc;
   if (*(int *)(uintptr_t)(fld_0x0_u32() + 0xcc) == 1) {
     uVar1 = stub_ScriptVM_game();
@@ -3860,8 +3860,8 @@ void MiniCodeActionDealer::action_jsNotifyEventTrigger(uintptr_t p1, uintptr_t p
   stub_func_0x0185d3c8(aiStack_e4, 0x18);
   stub_func_0x0185af7c(aiStack_e4 + 2, uStack_fc);
   stub_func_0x01847778(aiStack_e4, &iStack_f8);
-  stub_func_0x0073df70(&iStack_ec, iRam00fe71dc + 0xfe6f4a, &iStack_f8);
-  piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_ec, iRam00fe71e0 + 0xfe6f58, 1));
+  stub_func_0x0073df70(&iStack_ec, (uintptr_t)iRam00fe71dc, &iStack_f8);
+  piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_ec, (uintptr_t)iRam00fe71e0, 1));
   iStack_e8 = *piVar2;
   *piVar2 = iVar6 + 0xc;
   stub_func_0x01870a48(__b_p2, &iStack_e8);
@@ -3942,7 +3942,7 @@ void MiniCodeActionDealer::action_saveMinicodeLua(uintptr_t p1, uintptr_t p2, ui
   int iStack_b4;
   int aiStack_b0 [35];
 
-  iVar7 = iRam00fe74f8 + 0xfe7210;
+  iVar7 = (uintptr_t)iRam00fe74f8;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe0188(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe7518, 2);
@@ -4070,7 +4070,7 @@ void MiniCodeActionDealer::action_saveMinicodeLua(uintptr_t p1, uintptr_t p2, ui
       uVar3 = stub_MiniCodeFileManager_getInstance();
       stub_MiniCodeFileManager_createDirectory(uVar3, iStack_104);
       stub_func_0x01871e10(&iStack_f4, &iStack_104);
-      stub_func_0x01871b44(&iStack_f4, iRam00fe78cc + 0xfe75fa, 1);
+      stub_func_0x01871b44(&iStack_f4, (uintptr_t)iRam00fe78cc, 1);
       piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018719ac(&iStack_f4, &iStack_108));
       iStack_100 = *piVar4;
       *piVar4 = iVar6 + 0xc;
@@ -4083,7 +4083,7 @@ void MiniCodeActionDealer::action_saveMinicodeLua(uintptr_t p1, uintptr_t p2, ui
       iVar2 = stub_ClientManager_getGameData(**(uint32_t **)(uintptr_t)(iVar7 + iRam00fe78d0), ("game_env"));
       if (iVar2 == 1) {
         stub_func_0x01871e10(&iStack_fc, &iStack_100);
-        stub_func_0x01871b44(&iStack_fc, iRam00fe78f0 + 0xfe7752, 1);
+        stub_func_0x01871b44(&iStack_fc, (uintptr_t)iRam00fe78f0, 1);
         uVar3 = stub_MiniCodeFileManager_getInstance();
         stub_MiniCodeFileManager_writeToFile(uVar3, iStack_fc, iStack_110, *(uint32_t *)(uintptr_t)(iStack_110 + -0xc));
         stub_func_0x01871e10(&iStack_f8, fld_0x0_u32() + 0xac);
@@ -4104,7 +4104,7 @@ void MiniCodeActionDealer::action_saveMinicodeLua(uintptr_t p1, uintptr_t p2, ui
           stub_func_0x01871148(iStack_fc + -0xc, &iStack_f4);
         }
       }
-      stub_func_0x0187157c(__b_p2, iRam00fe78d8 + 0xfe7650, 3);
+      stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fe78d8, 3);
       iVar2 = iStack_100 + -0xc;
       if ((iVar2 != iVar6) && (iVar5 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_100 + -4),-1,__ATOMIC_SEQ_CST), iVar5 < 1)) {
         stub_func_0x01871148(iVar2, &iStack_f4);
@@ -4186,7 +4186,7 @@ uintptr_t MiniCodeActionDealer::action_setMapName(uintptr_t p1, uintptr_t p2, ui
   int iStack_28;
   int iStack_24;
 
-  iVar6 = iRam00fe7d70 + 0xfe7b6c;
+  iVar6 = (uintptr_t)iRam00fe7d70;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe0188(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe7d88, 2);
@@ -4267,7 +4267,7 @@ uintptr_t MiniCodeActionDealer::action_setMapMemo(uintptr_t p1, uintptr_t p2, ui
   int iStack_28;
   int iStack_24;
 
-  iVar6 = iRam00fe7fbc + 0xfe7db4;
+  iVar6 = (uintptr_t)iRam00fe7fbc;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe0188(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe7fd8, 2);
@@ -4348,7 +4348,7 @@ void MiniCodeActionDealer::action_loadLuaString(uintptr_t p1, uintptr_t p2, uint
   int iStack_28;
   int iStack_24;
 
-  iVar6 = iRam00fe8248 + 0xfe8004;
+  iVar6 = (uintptr_t)iRam00fe8248;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe0188(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe8268, 2);
@@ -4396,8 +4396,8 @@ void MiniCodeActionDealer::action_loadLuaString(uintptr_t p1, uintptr_t p2, uint
     iStack_24 = iStack_28;
     uVar3 = stub_ScriptVM_developer();
     stub_ScriptVM_callStringForMiniCode_Task(uVar3, iStack_30, &iStack_2c, &iStack_28, &iStack_24);
-    stub_func_0x01870f5c(&iStack_28, iRam00fe825c + 0xfe806e);
-    stub_func_0x0187157c(__b_p2, iRam00fe8260 + 0xfe8078, 3);
+    stub_func_0x01870f5c(&iStack_28, (uintptr_t)iRam00fe825c);
+    stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fe8260, 3);
     iVar2 = iStack_24 + -0xc;
     if ((iVar2 != iVar6) && (iVar5 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_24 + -4),-1,__ATOMIC_SEQ_CST), iVar5 < 1)) {
       stub_func_0x01871148(iVar2, auStack_34);
@@ -4434,7 +4434,7 @@ void MiniCodeActionDealer::action_setPlayerInitInfo(uintptr_t p1, uintptr_t p2, 
   int iStack_28;
   int iStack_24;
 
-  iVar6 = iRam00fe8440 + 0xfe828e;
+  iVar6 = (uintptr_t)iRam00fe8440;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe0188(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe8450, 2);
@@ -4474,7 +4474,7 @@ void MiniCodeActionDealer::action_setPlayerInitInfo(uintptr_t p1, uintptr_t p2, 
     uVar3 = stub_func_0x009f34f0(__b_p1, 1);
     stub_func_0x01871e10(&iStack_24, uVar3);
     stub_MiniCodeManager_setPlayerInitInfo(fld_0x0_u32(), &iStack_24);
-    stub_func_0x0187157c(__b_p2, iRam00fe8444 + 0xfe82c8, 3);
+    stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fe8444, 3);
     if ((iStack_24 + -0xc != *(int *)(uintptr_t)(iVar6 + iRam00fe8448)) &&
        (iVar6 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_24 + -4),-1,__ATOMIC_SEQ_CST), iVar6 < 1)) {
       stub_func_0x01871148(iStack_24 + -0xc, &iStack_28);
@@ -4499,7 +4499,7 @@ void MiniCodeActionDealer::action_setTerrainMod(uintptr_t p1, uintptr_t p2, uint
   int iStack_28;
   int iStack_24;
 
-  iVar6 = iRam00fe862c + 0xfe8476;
+  iVar6 = (uintptr_t)iRam00fe862c;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe0188(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe863c, 2);
@@ -4539,7 +4539,7 @@ void MiniCodeActionDealer::action_setTerrainMod(uintptr_t p1, uintptr_t p2, uint
     uVar3 = stub_func_0x009f34f0(__b_p1, 1);
     stub_func_0x01871e10(&iStack_24, uVar3);
     stub_func_0x01871e84(fld_0x0_u32() + 0xb8, &iStack_24);
-    stub_func_0x0187157c(__b_p2, iRam00fe8630 + 0xfe84b2, 3);
+    stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fe8630, 3);
     if ((iStack_24 + -0xc != *(int *)(uintptr_t)(iVar6 + iRam00fe8634)) &&
        (iVar6 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_24 + -4),-1,__ATOMIC_SEQ_CST), iVar6 < 1)) {
       stub_func_0x01871148(iStack_24 + -0xc, &iStack_28);
@@ -4566,7 +4566,7 @@ void MiniCodeActionDealer::action_setSound_B(uintptr_t p1, uintptr_t p2, uintptr
   int iStack_28;
   int iStack_24;
 
-  iVar8 = iRam00fe8810 + 0xfe8660;
+  iVar8 = (uintptr_t)iRam00fe8810;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe8820, 2);
@@ -4611,7 +4611,7 @@ void MiniCodeActionDealer::action_setSound_B(uintptr_t p1, uintptr_t p2, uintptr
     stub_Root_setGlobalMusicVolume(uVar7, uVar4);
     uVar4 = __fb((float)(uVar1 & 1));
     stub_Root_setGlobalSoundVolume(*puVar3, uVar4);
-    stub_func_0x0187157c(__b_p2, iRam00fe8818 + 0xfe86c0, 3);
+    stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fe8818, 3);
   }
   return;
 }
@@ -4633,7 +4633,7 @@ void MiniCodeActionDealer::action_endGame(uintptr_t p1, uintptr_t p2, uintptr_t 
   int iStack_28;
   int iStack_24;
 
-  iVar7 = iRam00fe8a10 + 0xfe884a;
+  iVar7 = (uintptr_t)iRam00fe8a10;
   if (fld_0x4_i32() != 0) {
     piVar6 = (decltype(piVar6))(uintptr_t)(*(int **)(uintptr_t)(iVar7 + iRam00fe8a14));
     iVar5 = *piVar6;
@@ -4689,7 +4689,7 @@ void MiniCodeActionDealer::action_endGame(uintptr_t p1, uintptr_t p2, uintptr_t 
       }
     }
   }
-  stub_func_0x0187157c(__b_p2, iRam00fe8a18 + 0xfe886c, 3);
+  stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fe8a18, 3);
   return;
 }
 
@@ -4711,12 +4711,12 @@ void MiniCodeActionDealer::action_startTimer(uintptr_t p1, uintptr_t p2, uintptr
   int iStack_30;
   int aiStack_2c [2];
 
-  iVar8 = iRam00fe8d74 + 0xfe8a4a;
+  iVar8 = (uintptr_t)iRam00fe8d74;
   if (((**(int **)(uintptr_t)(iVar8 + iRam00fe8d78) == 0) ||
       (*(int *)(uintptr_t)(**(int **)(uintptr_t)(iVar8 + iRam00fe8d78) + 0x60) != 5)) || (*(int *)(uintptr_t)(fld_0x0_u32() + 200) != -1))
   {
 LAB_00fe8a5e:
-    stub_func_0x0187157c(__b_p2, iRam00fe8d7c + 0xfe8a66, 3);
+    stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fe8d7c, 3);
   }
   else {
     uVar1 = stub_Array_size(__b_p1);
@@ -4868,10 +4868,10 @@ void MiniCodeActionDealer::action_playEffectNew(uintptr_t p1, uintptr_t p2, uint
   iVar1 = iRam00fe91c0;
   iVar12 = iRam00fe91c0 + 0x200;
   iVar16 = iRam00fe91c0 + 0x200;
-  iVar11 = iRam00fe91c4 + 0xfe8e7a;
+  iVar11 = (uintptr_t)iRam00fe91c4;
   if ((fld_0x4_i32() == 0) || (*(int *)(uintptr_t)(fld_0x4_i32() + 0x90) == 0)) {
 LAB_00fe8f4c:
-    stub_func_0x0187157c(__b_p2, iRam00fe91e0 + 0xfe8f54, 3);
+    stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fe91e0, 3);
   }
   else {
     uVar2 = stub_Array_size(__b_p1);
@@ -5103,7 +5103,7 @@ LAB_00fe92e6:
                 *(uint8_t **)(uintptr_t)((int)(uintptr_t)aiStack_224 + iVar12) = (uint8_t *)(uintptr_t)(puVar15);
                 stub_World_stopParticleEffectOnPos(uVar7, uVar9, uVar13, uVar6);
               }
-              stub_func_0x0187157c(__b_p2, iRam00fe95e8 + 0xfe94e4, 3);
+              stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fe95e8, 3);
               return;
             }
             goto LAB_00fe8f4c;
@@ -5173,7 +5173,7 @@ void MiniCodeActionDealer::action_setGameEnv(uintptr_t p1, uintptr_t p2, uintptr
   int iStack_28;
   int iStack_24;
 
-  iVar7 = iRam00fe97dc + 0xfe9644;
+  iVar7 = (uintptr_t)iRam00fe97dc;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe97f0, 2);
@@ -5216,7 +5216,7 @@ void MiniCodeActionDealer::action_setGameEnv(uintptr_t p1, uintptr_t p2, uintptr
       uVar4 = __aeabi_d2iz(*puVar3, puVar3[1]);
       ((FnPtr_t)(*(void **)(uintptr_t)(*piVar6 + 0x48)))(piVar6,("game_env"),uVar4);
     }
-    stub_func_0x0187157c(__b_p2, iRam00fe97e8 + 0xfe968c, 3);
+    stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fe97e8, 3);
   }
   return;
 }
@@ -5236,7 +5236,7 @@ void MiniCodeActionDealer::action_gameSetting(uintptr_t p1, uintptr_t p2, uintpt
   int iStack_28;
   int iStack_24;
 
-  iVar5 = iRam00fe9a94 + 0xfe9818;
+  iVar5 = (uintptr_t)iRam00fe9a94;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe9ab4, 2);
@@ -5272,7 +5272,7 @@ void MiniCodeActionDealer::action_gameSetting(uintptr_t p1, uintptr_t p2, uintpt
     uVar1 = stub_Array_size(__b_p1);
     if ((2 < uVar1) && (iVar2 = stub_func_0x00fe01b0(__b_p1, 2), iVar2 != 0)) {
       stub_func_0x00688794(__b_p1, 2);
-      stub_func_0x0187157c(__b_p2, iRam00fe9ac4 + 0xfe9992, 3);
+      stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fe9ac4, 3);
       return;
     }
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe9a9c, 2);
@@ -5380,7 +5380,7 @@ void MiniCodeActionDealer::action_reqUploadCourseHomeWork(uintptr_t p1, uintptr_
   uint8_t auStack_dc [44];
   uint8_t auStack_b0 [140];
 
-  iVar14 = iRam00fe9db0 + 0xfe9ade;
+  iVar14 = (uintptr_t)iRam00fe9db0;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe0188(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), 0x508, 2);
@@ -5682,7 +5682,7 @@ LAB_00fe9ebc:
             stub_func_0x0185af7c(auStack_dc, uVar3);
             stub_func_0x01847778(aiStack_e4, &piStack_154);
             stub_func_0x01871e84(&piStack_11c, &piStack_154);
-            stub_func_0x0187157c(&piStack_114, iRam00fea598 + 0xfea50e, 0);
+            stub_func_0x0187157c(&piStack_114, (uintptr_t)iRam00fea598, 0);
             stub_MCodeStorage_getCourseHWMcodePath(&piStack_150, uVar6, &piStack_11c, &iStack_190, &iStack_184);
             stub_func_0x01870a48(&piStack_118, &piStack_150);
             if (piStack_150 + -3 != piVar10) {
@@ -5715,7 +5715,7 @@ LAB_00fea552:
               }
               stub_func_0x018455bc(auStack_b0, 0);
               uVar11 = stub_func_0x0185a8a0(auStack_dc, piStack_130, piStack_130[-3]);
-              uVar11 = stub_func_0x0185acdc(uVar11, iRam00fea944 + 0xfea5ea);
+              uVar11 = stub_func_0x0185acdc(uVar11, (uintptr_t)iRam00fea944);
               stub_func_0x0185a8a0(uVar11, piStack_134, piStack_134[-3]);
               uVar11 = stub_func_0x018471ec(aiStack_e4, &uStack_140);
               stub_func_0x01846560(uVar11, &iStack_14c);
@@ -5811,7 +5811,7 @@ LAB_00fea684:
                 stub_func_0x018455bc(auStack_b0, 0);
                 stub_func_0x0185af7c(auStack_dc, iVar14);
                 stub_func_0x01847778(aiStack_e4, &piStack_104);
-                stub_func_0x01871670(__b_p2, iRam00fea990 + 0xfea8ac);
+                stub_func_0x01871670(__b_p2, (uintptr_t)iRam00fea990);
                 stub_func_0x018719ac(__b_p2, &piStack_104);
                 stub_func_0x01871c44(__b_p2, (", \"reqUploadMCode failed\"]"));
                 if (piStack_104 + -3 != piVar10) {
@@ -5954,15 +5954,15 @@ uintptr_t MiniCodeActionDealer::action_preRecomposeMCode(uintptr_t p1, uintptr_t
   uint32_t auStack_7ffffffc [536870902];
 
   iVar9 = iRam00feafec;
-  iVar17 = iRam00feafe4 + 0xfeac7e;
-  iVar23 = iRam00feafec + 0x7fffffd8;
-  iVar13 = iRam00feafec + 0x7fffffd8;
-  iVar15 = iRam00feafec + 0x7fffffd8;
-  iVar20 = iRam00feafec + 0x7fffffd8;
-  iVar22 = iRam00feafec + 0x7fffffd8;
-  iVar6 = iRam00feafec + 0x7fffffd8;
-  iVar7 = iRam00feafec + 0x7fffffd8;
-  iVar8 = iRam00feafec + 0x7fffffd8;
+  iVar17 = (uintptr_t)iRam00feafe4;
+  iVar23 = (uintptr_t)iRam00feafec;
+  iVar13 = (uintptr_t)iRam00feafec;
+  iVar15 = (uintptr_t)iRam00feafec;
+  iVar20 = (uintptr_t)iRam00feafec;
+  iVar22 = (uintptr_t)iRam00feafec;
+  iVar6 = (uintptr_t)iRam00feafec;
+  iVar7 = (uintptr_t)iRam00feafec;
+  iVar8 = (uintptr_t)iRam00feafec;
   iVar21 = *(int *)(uintptr_t)(iVar17 + iRam00feafe8);
   puVar1 = (decltype(puVar1))(uintptr_t)(&v37+ iRam00feafec);
   iVar18 = iVar21 + 0xc;
@@ -6226,7 +6226,7 @@ uintptr_t MiniCodeActionDealer::action_preRecomposeMCode(uintptr_t p1, uintptr_t
             stub_func_0x01871e84(&v43 + iVar9, uVar10);
             stub_func_0x01871e84(&v45 + iVar9, *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar9 + 0x7fffffe8));
             stub_func_0x01871e84(&v44 + iVar9, *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar9 + 0x7fffffec));
-            stub_func_0x0187157c(puVar2, iRam00feb888 + 0xfeb516, 0);
+            stub_func_0x0187157c(puVar2, (uintptr_t)iRam00feb888, 0);
             iVar18 = stub_MCodeStorage_unarchiveMCode(*(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar9 + 0x7fffffe0), puVar2, puVar1, &v10 + iVar9);
             if (-1 < iVar18) {
               stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00feb890, 2);
@@ -6368,12 +6368,12 @@ uintptr_t MiniCodeActionDealer::action_preRecomposeMCode(uintptr_t p1, uintptr_t
                                                 ((int)(uintptr_t)auStack_7ffffffc + iVar9 + 0x7fffffe4));
                         *(uint8_t **)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar9 + 0x7fffffec) = (uint8_t *)(uintptr_t)(puVar3);
                         stub_func_0x01871e84(&v50 + iVar9, puVar3);
-                        stub_func_0x01871670(&v52 + iVar9, iRam00febc78 + 0xfebaaa);
+                        stub_func_0x01871670(&v52 + iVar9, (uintptr_t)iRam00febc78);
                         uVar10 = *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar9 + 0x7ffffff8);
                         *(uint32_t *)(uintptr_t)(&v57 + iVar9) = 1;
                         stub_func_0x01871e84(&v53 + iVar9, uVar10);
-                        stub_func_0x01871670(&v58 + iVar9, iRam00febc7c + 0xfebac0);
-                        stub_func_0x01871670(&v59 + iVar9, iRam00febc80 + 0xfebaca);
+                        stub_func_0x01871670(&v58 + iVar9, (uintptr_t)iRam00febc7c);
+                        stub_func_0x01871670(&v59 + iVar9, (uintptr_t)iRam00febc80);
                         stub_MCodeStorage_getBackupMcodePath(&v30 + iVar9, *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar9 + 0x7fffffe0), *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar9 + 0x7fffffe4), *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar9 + 0x7fffffec));
                         uVar25 = stub_MCodeStorage_saveRecomposeMapToMCode(*(uint32_t *)(uintptr_t)
                                              ((int)(uintptr_t)auStack_7ffffffc + iVar9 + 0x7fffffe0), &v30 + iVar9, puVar5, &v29 + iVar9);
@@ -6382,7 +6382,7 @@ uintptr_t MiniCodeActionDealer::action_preRecomposeMCode(uintptr_t p1, uintptr_t
                           stub_Ogre_LogMessage(("preRecomposeMCode Step 9 finish"));
                           stub_func_0x0073df70(&v31 + iVar9, ("[0,\""), *(uint32_t *)(uintptr_t)
                                            ((int)(uintptr_t)auStack_7ffffffc + iVar9 + 0x7fffffec));
-                          piVar12 = (int *)(uintptr_t)stub_func_0x01871c44(&v31 + iVar9, iRam00febc90 + 0xfebb1a);
+                          piVar12 = (int *)(uintptr_t)stub_func_0x01871c44(&v31 + iVar9, (uintptr_t)iRam00febc90);
                           *(int *)(uintptr_t)(&v32 + iVar9) = (uint32_t)(uintptr_t)(*piVar12);
                           *piVar12 = iVar21 + 0xc;
                           puVar3 = (decltype(puVar3))(uintptr_t)(&v32+ iVar9);
@@ -6495,7 +6495,7 @@ uintptr_t MiniCodeActionDealer::action_preRecomposeMCode(uintptr_t p1, uintptr_t
               goto LAB_00feb2e4;
             }
             stub_func_0x0073df70(&v32 + iVar9, ("[-1,\""), &v10 + iVar9);
-            piVar12 = (decltype(piVar12))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&v32 + iVar9, iRam00feb8f0 + 0xfeb7f2, 2));
+            piVar12 = (decltype(piVar12))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&v32 + iVar9, (uintptr_t)iRam00feb8f0, 2));
             puVar1 = (decltype(puVar1))(uintptr_t)(&uStack000001bc+ iVar9);
             *(int *)(uintptr_t)(&uStack000001bc + iVar9) = (uint32_t)(uintptr_t)(*piVar12);
             *piVar12 = iVar21 + 0xc;
@@ -6632,7 +6632,7 @@ uintptr_t MiniCodeActionDealer::action_reqUploadMCode(uintptr_t p1, uintptr_t p2
   int iStack_b4;
   int aiStack_b0 [35];
 
-  iVar7 = iRam00fec1f8 + 0xfebf6c;
+  iVar7 = (uintptr_t)iRam00fec1f8;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fec218, 2);
@@ -6882,7 +6882,7 @@ LAB_00fec7c2:
                 stub_func_0x018455bc(aiStack_b0, 0);
                 stub_func_0x0185af7c(aiStack_e4 + 2, iVar2);
                 stub_func_0x01847778(aiStack_e4, &piStack_104);
-                stub_func_0x01871670(__b_p2, iRam00fecca8 + 0xfecc06);
+                stub_func_0x01871670(__b_p2, (uintptr_t)iRam00fecca8);
                 stub_func_0x018719ac(__b_p2, &piStack_104);
                 stub_func_0x01871c44(__b_p2, (", \"reqUploadMCode failed\"]"));
                 if (piStack_104 + -3 != piVar9) {
@@ -6909,7 +6909,7 @@ LAB_00fec7c2:
               stub_func_0x01847778(aiStack_e4, &piStack_158);
               stub_func_0x01871e84(&piStack_11c, &piStack_15c);
               stub_func_0x01871e10(&iStack_154, &piStack_158);
-              stub_func_0x0187157c(&piStack_114, iRam00fecc88 + 0xfec98c, 0);
+              stub_func_0x0187157c(&piStack_114, (uintptr_t)iRam00fecc88, 0);
               stub_MCodeStorage_getBackupMcodePath(&piStack_150, uVar5, &piStack_11c, &iStack_154);
               stub_func_0x01870a48(&piStack_118, &piStack_150);
               if (piStack_150 + -3 != piVar9) {
@@ -6940,7 +6940,7 @@ LAB_00fec7c2:
                   }
                   stub_func_0x018455bc(piStack_194, 0);
                   uVar5 = stub_func_0x0185a8a0(piStack_198, piStack_130, piStack_130[-3]);
-                  uVar5 = stub_func_0x0185acdc(uVar5, iRam00fecc94 + 0xfecaae);
+                  uVar5 = stub_func_0x0185acdc(uVar5, (uintptr_t)iRam00fecc94);
                   stub_func_0x0185a8a0(uVar5, piStack_134, piStack_134[-3]);
                   uVar5 = stub_func_0x018471ec(aiStack_e4, &iStack_140);
                   stub_func_0x01846560(uVar5, &iStack_14c);
@@ -7130,7 +7130,7 @@ void MiniCodeActionDealer::action_reqUploadMCodeGringotts(uintptr_t p1, uintptr_
   int iStack_e8;
   int aiStack_e4 [48];
 
-  iVar11 = iRam00fed270 + 0xfecfc6;
+  iVar11 = (uintptr_t)iRam00fed270;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fed290, 2);
@@ -7343,7 +7343,7 @@ void MiniCodeActionDealer::action_notifyfaceYawChanged(uintptr_t p1, uintptr_t p
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fed8fc, 2);
     stub_Array_json(&iStack_24, __b_p1);
     stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
-    iVar2 = *(int *)(uintptr_t)(iRam00fed904 + 0xfed7c8);
+    iVar2 = *(int *)(uintptr_t)((uintptr_t)iRam00fed904);
     if (iStack_24 + -0xc != iVar2) {
       iVar9 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_24 + -4),-1,__ATOMIC_SEQ_CST);
       if (iVar9 < 1) {
@@ -7378,13 +7378,13 @@ void MiniCodeActionDealer::action_notifyfaceYawChanged(uintptr_t p1, uintptr_t p
     uVar4 = __aeabi_d2iz(*puVar3, puVar3[1]);
     iVar2 = stub_MiniCodeManager_getRoleByObjId(fld_0x0_u32(), uVar4);
     if (iVar2 == 0) {
-      stub_func_0x0187157c(__b_p2, iRam00fed910 + 0xfed848, 3);
+      stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fed910, 3);
     }
     else {
       uVar8 = fld_0x0_u32();
       uVar5 = stub_ClientActor_getFaceYaw();
       stub_MiniCodeManager_notifyPosChanged(uVar8, uVar4, uVar5);
-      stub_func_0x0187157c(__b_p2, iRam00fed8f4 + 0xfed794, 3);
+      stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fed8f4, 3);
     }
   }
   return;
@@ -7406,7 +7406,7 @@ void MiniCodeActionDealer::action_setMute(uintptr_t p1, uintptr_t p2, uintptr_t 
   int iStack_28;
   int iStack_24;
 
-  iVar6 = iRam00fedac8 + 0xfed92c;
+  iVar6 = (uintptr_t)iRam00fedac8;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fedad8, 2);
@@ -7452,7 +7452,7 @@ void MiniCodeActionDealer::action_setMute(uintptr_t p1, uintptr_t p2, uintptr_t 
     else {
       stub_ClientManager_setPause(*puVar3, 0);
     }
-    stub_func_0x0187157c(__b_p2, iRam00fedad0 + 0xfed96c, 3);
+    stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fedad0, 3);
   }
   return;
 }
@@ -7476,7 +7476,7 @@ void MiniCodeActionDealer::action_changeRoleName(uintptr_t p1, uintptr_t p2, uin
   int iStack_28;
   int iStack_24;
 
-  iVar7 = iRam00fedde0 + 0xfedb02;
+  iVar7 = (uintptr_t)iRam00fedde0;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fede00, 2);
@@ -7520,7 +7520,7 @@ void MiniCodeActionDealer::action_changeRoleName(uintptr_t p1, uintptr_t p2, uin
       iVar2 = stub_MiniCodeManager_getRoleByObjId(uVar5, uVar8);
       if (iVar2 != 0) {
         stub_ActorBody_setDispayName(*(uint32_t *)(uintptr_t)(iVar2 + 0x70), iStack_24, 5, 0);
-        stub_func_0x0187157c(__b_p2, iRam00fede10 + 0xfedcb0, 3);
+        stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fede10, 3);
       }
       if (iStack_24 + -0xc == *(int *)(uintptr_t)(iVar7 + iRam00feddf0)) {
         return;
@@ -7589,7 +7589,7 @@ uintptr_t MiniCodeActionDealer::action_setMapLabel(uintptr_t p1, uintptr_t p2, u
   int iStack_28;
   int iStack_24;
 
-  iVar8 = iRam00fedfe8 + 0xfede28;
+  iVar8 = (uintptr_t)iRam00fedfe8;
   uVar2 = stub_Array_size(__b_p1);
   if ((uVar2 < 2) || (iVar3 = stub_func_0x00fe01b0(__b_p1, 1), iVar3 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fedffc, 2);
@@ -7663,7 +7663,7 @@ void MiniCodeActionDealer::action_setMapOpenCode(uintptr_t p1, uintptr_t p2, uin
   int iStack_28;
   int iStack_24;
 
-  iVar7 = iRam00fee1b4 + 0xfee028;
+  iVar7 = (uintptr_t)iRam00fee1b4;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), 0xa50, 2);
@@ -7730,7 +7730,7 @@ uintptr_t MiniCodeActionDealer::action_setMapOpenMode(uintptr_t p1, uintptr_t p2
   int iStack_28;
   int iStack_24;
 
-  iVar7 = iRam00fee3b0 + 0xfee1e8;
+  iVar7 = (uintptr_t)iRam00fee3b0;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fee3c8, 2);
@@ -7809,7 +7809,7 @@ uintptr_t MiniCodeActionDealer::action_setMapCanRecord(uintptr_t p1, uintptr_t p
   int iStack_28;
   int iStack_24;
 
-  iVar8 = iRam00fee5b4 + 0xfee3f4;
+  iVar8 = (uintptr_t)iRam00fee5b4;
   uVar2 = stub_Array_size(__b_p1);
   if ((uVar2 < 2) || (iVar3 = stub_func_0x00fe01b0(__b_p1, 1), iVar3 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fee5c8, 2);
@@ -7887,9 +7887,9 @@ void MiniCodeActionDealer::action_setGameRule(uintptr_t p1, uintptr_t p2, uintpt
   int iStack_28;
   int iStack_24;
 
-  iVar10 = iRam00fee940 + 0xfee5f6;
+  iVar10 = (uintptr_t)iRam00fee940;
   if ((fld_0x4_i32() == 0) || (*(int *)(uintptr_t)(fld_0x4_i32() + 0x90) == 0)) {
-    stub_func_0x0187157c(__b_p2, iRam00fee970 + 0xfee77a, 3);
+    stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fee970, 3);
   }
   else {
     uVar1 = stub_Array_size(__b_p1);
@@ -7968,7 +7968,7 @@ void MiniCodeActionDealer::action_setGameRule(uintptr_t p1, uintptr_t p2, uintpt
           uVar8 = __aeabi_d2iz(uVar7, uVar9);
           uVar7 = __aeabi_d2f(*puVar3, puVar3[1]);
           stub_World_setGameRule(uVar11, uVar6, uVar8, uVar7);
-          stub_func_0x0187157c(__b_p2, iRam00fee988 + 0xfee8b6, 3);
+          stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fee988, 3);
           return;
         }
         stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fee978, 2);
@@ -8029,7 +8029,7 @@ void MiniCodeActionDealer::action_setAutoSaveMode(uintptr_t p1, uintptr_t p2, ui
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00feebc4, 2);
     stub_Array_json(&iStack_24, __b_p1);
     stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
-    iVar2 = *(int *)(uintptr_t)(iRam00feebcc + 0xfeeaaa);
+    iVar2 = *(int *)(uintptr_t)((uintptr_t)iRam00feebcc);
     if (iStack_24 + -0xc != iVar2) {
       iVar5 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_24 + -4),-1,__ATOMIC_SEQ_CST);
       if (iVar5 < 1) {
@@ -8061,7 +8061,7 @@ void MiniCodeActionDealer::action_setAutoSaveMode(uintptr_t p1, uintptr_t p2, ui
   }
   else {
     stub_func_0x00688794(__b_p1, 1);
-    stub_func_0x0187157c(__b_p2, iRam00feebbc + 0xfeea6c, 3);
+    stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00feebbc, 3);
   }
   return;
 }
@@ -8087,7 +8087,7 @@ void MiniCodeActionDealer::action_getNewMapPath(uintptr_t p1, uintptr_t p2, uint
   int aiStack_160 [16];
   int aiStack_120 [64];
 
-  iVar7 = iRam00feeec4 + 0xfeebf2;
+  iVar7 = (uintptr_t)iRam00feeec4;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar9 = stub_func_0x00fe01b0(__b_p1, 1), iVar9 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00feeef8, 2);
@@ -8152,12 +8152,12 @@ void MiniCodeActionDealer::action_getNewMapPath(uintptr_t p1, uintptr_t p2, uint
     stub_MiniCodeUtils_ANSItoUTF8(uVar3, &iStack_164);
     stub_func_0x0064240c(aiStack_160, 0, 0x40);
     stub_func_0x00642448(aiStack_160, ("%lld"), iVar9, uVar8);
-    stub_func_0x0187157c(__b_p2, iRam00feeee8 + 0xfeecda, 3);
+    stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00feeee8, 3);
     uVar3 = stub_func_0x00642430(aiStack_160);
     stub_func_0x01871b44(__b_p2, aiStack_160, uVar3);
-    stub_func_0x01871b44(__b_p2, iRam00feeeec + 0xfeecf6, 2);
+    stub_func_0x01871b44(__b_p2, (uintptr_t)iRam00feeeec, 2);
     stub_func_0x018719ac(__b_p2, &iStack_164);
-    stub_func_0x01871b44(__b_p2, iRam00feeef0 + 0xfeed0a, 2);
+    stub_func_0x01871b44(__b_p2, (uintptr_t)iRam00feeef0, 2);
     if ((iStack_164 + -0xc != iVar5) &&
        (iVar7 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_164 + -4),-1,__ATOMIC_SEQ_CST), iVar7 < 1)) {
       stub_func_0x01871148(iStack_164 + -0xc, auStack_16c);
@@ -8188,7 +8188,7 @@ void MiniCodeActionDealer::action_getOneMapPath(uintptr_t p1, uintptr_t p2, uint
   int iStack_28;
   int iStack_24;
 
-  iVar7 = iRam00fef108 + 0xfeef1c;
+  iVar7 = (uintptr_t)iRam00fef108;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fef124, 2);
@@ -8231,10 +8231,10 @@ void MiniCodeActionDealer::action_getOneMapPath(uintptr_t p1, uintptr_t p2, uint
     stub_ClientAccountMgr_getOneMapPath(&iStack_24, uVar6, (int)(uintptr_t)uVar8, (int)((uint64_t)uVar8 >> 0x20), 0);
     uVar6 = stub_MiniCodeUtils_getInstance();
     stub_MiniCodeUtils_ANSItoUTF8(uVar6, &iStack_24);
-    stub_func_0x0187157c(__b_p2, iRam00fef110 + 0xfeef6e, 3);
-    stub_func_0x01871b44(__b_p2, iRam00fef114 + 0xfeef7a, 1);
+    stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fef110, 3);
+    stub_func_0x01871b44(__b_p2, (uintptr_t)iRam00fef114, 1);
     stub_func_0x018719ac(__b_p2, &iStack_24);
-    stub_func_0x01871b44(__b_p2, iRam00fef118 + 0xfeef8e, 2);
+    stub_func_0x01871b44(__b_p2, (uintptr_t)iRam00fef118, 2);
     if ((iStack_24 + -0xc != *(int *)(uintptr_t)(iVar7 + iRam00fef11c)) &&
        (iVar7 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_24 + -4),-1,__ATOMIC_SEQ_CST), iVar7 < 1)) {
       stub_func_0x01871148(iStack_24 + -0xc, &iStack_28);
@@ -8566,10 +8566,10 @@ LAB_00fef2b6:
             stub_func_0x00fe0168(iStack_12c + -0xc, aiStack_e4);
   return 0;
           }
-          stub_func_0x0187157c(__b_p2, iRam00fefbb4 + 0xfefad6, 3);
-          stub_func_0x01871b44(__b_p2, iRam00fefbb8 + 0xfefae2, 1);
+          stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fefbb4, 3);
+          stub_func_0x01871b44(__b_p2, (uintptr_t)iRam00fefbb8, 1);
           stub_func_0x018719ac(__b_p2, &iStack_100);
-          stub_func_0x01871b44(__b_p2, iRam00fefbbc + 0xfefaf6, 2);
+          stub_func_0x01871b44(__b_p2, (uintptr_t)iRam00fefbbc, 2);
           if (iStack_fc + -0xc != iVar3) {
             stub_func_0x00fe0168(iStack_fc + -0xc, &iStack_e8);
           }
@@ -8978,10 +8978,10 @@ LAB_00ff000c:
               stub_func_0x00fe0168(iStack_134 + -0xc, &iStack_e8);
   return 0;
             }
-            stub_func_0x0187157c(__b_p2, iRam00ff0b88 + 0xff08e4, 3);
-            stub_func_0x01871b44(__b_p2, iRam00ff0b8c + 0xff08f0, 1);
+            stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ff0b88, 3);
+            stub_func_0x01871b44(__b_p2, (uintptr_t)iRam00ff0b8c, 1);
             stub_func_0x018719ac(__b_p2, &iStack_100);
-            stub_func_0x01871b44(__b_p2, iRam00ff0b90 + 0xff0904, 2);
+            stub_func_0x01871b44(__b_p2, (uintptr_t)iRam00ff0b90, 2);
             if (iStack_fc + -0xc != iVar14) {
               stub_func_0x00fe0168(iStack_fc + -0xc, &iStack_e8);
             }
@@ -9078,7 +9078,7 @@ void MiniCodeActionDealer::action_setStarMode(uintptr_t p1, uintptr_t p2, uintpt
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff0e28, 2);
     stub_Array_json(&iStack_24, __b_p1);
     stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
-    iVar2 = *(int *)(uintptr_t)(iRam00ff0e30 + 0xff0cfa);
+    iVar2 = *(int *)(uintptr_t)((uintptr_t)iRam00ff0e30);
     if (iStack_24 + -0xc != iVar2) {
       iVar6 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_24 + -4),-1,__ATOMIC_SEQ_CST);
       if (iVar6 < 1) {
@@ -9118,7 +9118,7 @@ void MiniCodeActionDealer::action_setStarMode(uintptr_t p1, uintptr_t p2, uintpt
       *(uint8_t *)(uintptr_t)(fld_0x0_u32() + 0x91) = 1;
     }
     *(uint8_t *)(uintptr_t)(fld_0x0_u32() + 0x91) = 1;
-    stub_func_0x0187157c(__b_p2, iRam00ff0e20 + 0xff0cc8, 3);
+    stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ff0e20, 3);
   }
   return;
 }
@@ -9143,7 +9143,7 @@ void MiniCodeActionDealer::action_callLuaForTest(uintptr_t p1, uintptr_t p2, uin
   int aiStack_1b0 [34];
   int aiStack_128 [65];
 
-  iVar9 = iRam00ff1194 + 0xff0e56;
+  iVar9 = (uintptr_t)iRam00ff1194;
   uVar2 = stub_Array_size(__b_p1);
   if ((uVar2 < 2) || (iVar7 = stub_func_0x00fe0188(__b_p1, 1), iVar7 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff11b4, 2);
@@ -9224,7 +9224,7 @@ void MiniCodeActionDealer::action_callLuaForTest(uintptr_t p1, uintptr_t p2, uin
       iVar9 = *(int *)(uintptr_t)(iVar9 + iRam00ff1198);
       iStack_1b4 = iVar9 + 0xc;
       stub_func_0x0064240c(aiStack_128, 0, 0x100);
-      stub_func_0x00642448(aiStack_128, iRam00ff11c4 + 0xff105e, uVar3);
+      stub_func_0x00642448(aiStack_128, (uintptr_t)iRam00ff11c4, uVar3);
       piVar4 = (decltype(piVar4))(uintptr_t)(aiStack_1b0 + 2);
       stub_func_0x018722e4(aiStack_1b0, aiStack_128, piVar4);
       stub_func_0x018719ac(aiStack_1b0, &iStack_1bc);
@@ -9239,7 +9239,7 @@ void MiniCodeActionDealer::action_callLuaForTest(uintptr_t p1, uintptr_t p2, uin
         }
         else {
           if (iStack_1b8 == 2) {
-            iVar7 = stub_func_0x01870c4c(piVar1, iRam00ff13ec + 0xff121e, 0, 1);
+            iVar7 = stub_func_0x01870c4c(piVar1, (uintptr_t)iRam00ff13ec, 0, 1);
             if (iVar7 != -1) {
               uVar2 = iVar7 + 1U;
               if (*(uint *)(uintptr_t)(aiStack_1b0[1] + -0xc) < iVar7 + 1U) {
@@ -9247,7 +9247,7 @@ void MiniCodeActionDealer::action_callLuaForTest(uintptr_t p1, uintptr_t p2, uin
               }
               stub_func_0x018711d4(piVar1, 0, uVar2, 0);
             }
-            uVar2 = stub_func_0x01870cd8(piVar1, iRam00ff13f0 + 0xff124a, 0xffffffff, 1);
+            uVar2 = stub_func_0x01870cd8(piVar1, (uintptr_t)iRam00ff13f0, 0xffffffff, 1);
             if (uVar2 != 0xffffffff) {
               if (*(uint *)(uintptr_t)(aiStack_1b0[1] + -0xc) < uVar2) {
                 stub_func_0x018702cc(("%s: __pos (which is %zu) > this->size() (which is %zu)"), ("basic_string::erase"), uVar2);
@@ -9283,14 +9283,14 @@ void MiniCodeActionDealer::action_callLuaForTest(uintptr_t p1, uintptr_t p2, uin
         }
       }
       else {
-        iVar7 = iRam00ff11c8 + 0xff10a8;
-        iVar8 = iRam00ff11cc + 0xff10aa;
+        iVar7 = (uintptr_t)iRam00ff11c8;
+        iVar8 = (uintptr_t)iRam00ff11cc;
         while (iVar6 = stub_func_0x01870a7c(&iStack_1b4, iVar8, 0, 1), iVar6 != -1) {
           stub_func_0x018720e4(&iStack_1b4, iVar6, 1, iVar7, 1);
         }
         stub_func_0x0187157c(__b_p2, ("[0,-1,'"), 7);
         stub_func_0x018719ac(__b_p2, &iStack_1b4);
-        stub_func_0x01871b44(__b_p2, iRam00ff11d4 + 0xff10e8, 2);
+        stub_func_0x01871b44(__b_p2, (uintptr_t)iRam00ff11d4, 2);
       }
       iVar7 = aiStack_1b0[1] + -0xc;
       if ((iVar7 != iVar9) && (iVar8 = __atomic_fetch_add((int32_t *)(uintptr_t)(aiStack_1b0[1] + -4),-1,__ATOMIC_SEQ_CST), iVar8 < 1))
@@ -9335,7 +9335,7 @@ void MiniCodeActionDealer::action_callLuaStringForTask(uintptr_t p1, uintptr_t p
   int aiStack_1a8 [32];
   int aiStack_128 [65];
 
-  iVar8 = iRam00ff175c + 0xff141a;
+  iVar8 = (uintptr_t)iRam00ff175c;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar6 = stub_func_0x00fe0188(__b_p1, 1), iVar6 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff1788, 2);
@@ -9417,7 +9417,7 @@ void MiniCodeActionDealer::action_callLuaStringForTask(uintptr_t p1, uintptr_t p
       iVar8 = *(int *)(uintptr_t)(iVar8 + iRam00ff1764);
       iStack_1b4 = iVar8 + 0xc;
       stub_func_0x0064240c(aiStack_128, 0, 0x100);
-      stub_func_0x00642448(aiStack_128, iRam00ff1798 + 0xff1640, uVar2);
+      stub_func_0x00642448(aiStack_128, (uintptr_t)iRam00ff1798, uVar2);
       stub_func_0x018722e4(&iStack_1b0, aiStack_128, aiStack_1a8);
       stub_func_0x018719ac(&iStack_1b0, &iStack_1bc);
       iStack_1ac = iVar8 + 0xc;
@@ -9430,7 +9430,7 @@ void MiniCodeActionDealer::action_callLuaStringForTask(uintptr_t p1, uintptr_t p
         }
         else {
           if (iStack_1b8 == 2) {
-            iVar6 = stub_func_0x01870c4c(&iStack_1ac, iRam00ff19f4 + 0xff180c, 0, 1);
+            iVar6 = stub_func_0x01870c4c(&iStack_1ac, (uintptr_t)iRam00ff19f4, 0, 1);
             if (iVar6 != -1) {
               uVar1 = iVar6 + 1U;
               if (*(uint *)(uintptr_t)(iStack_1ac + -0xc) < iVar6 + 1U) {
@@ -9438,7 +9438,7 @@ void MiniCodeActionDealer::action_callLuaStringForTask(uintptr_t p1, uintptr_t p
               }
               stub_func_0x018711d4(&iStack_1ac, 0, uVar1, 0);
             }
-            uVar1 = stub_func_0x01870cd8(&iStack_1ac, iRam00ff19f8 + 0xff1838, 0xffffffff, 1);
+            uVar1 = stub_func_0x01870cd8(&iStack_1ac, (uintptr_t)iRam00ff19f8, 0xffffffff, 1);
             if (uVar1 != 0xffffffff) {
               if (*(uint *)(uintptr_t)(iStack_1ac + -0xc) < uVar1) {
                 stub_func_0x018702cc(("%s: __pos (which is %zu) > this->size() (which is %zu)"), ("basic_string::erase"), uVar1);
@@ -9472,14 +9472,14 @@ void MiniCodeActionDealer::action_callLuaStringForTask(uintptr_t p1, uintptr_t p
         }
       }
       else {
-        iVar6 = iRam00ff179c + 0xff168a;
-        iVar7 = iRam00ff17a0 + 0xff168c;
+        iVar6 = (uintptr_t)iRam00ff179c;
+        iVar7 = (uintptr_t)iRam00ff17a0;
         while (iVar5 = stub_func_0x01870a7c(&iStack_1b4, iVar7, 0, 1), iVar5 != -1) {
           stub_func_0x018720e4(&iStack_1b4, iVar5, 1, iVar6, 1);
         }
         stub_func_0x0187157c(__b_p2, ("[0,-1,'"), 7);
         stub_func_0x018719ac(__b_p2, &iStack_1b4);
-        stub_func_0x01871b44(__b_p2, iRam00ff17a8 + 0xff16ca, 2);
+        stub_func_0x01871b44(__b_p2, (uintptr_t)iRam00ff17a8, 2);
       }
       iVar6 = iStack_1ac + -0xc;
       if ((iVar6 != iVar8) && (iVar7 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_1ac + -4),-1,__ATOMIC_SEQ_CST), iVar7 < 1)) {
@@ -9520,7 +9520,7 @@ void MiniCodeActionDealer::action_playAni(uintptr_t p1, uintptr_t p2, uintptr_t 
   int iStack_28;
   int iStack_24;
 
-  iVar6 = iRam00ff1d30 + 0xff1a26;
+  iVar6 = (uintptr_t)iRam00ff1d30;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff1d50, 2);
@@ -9584,7 +9584,7 @@ void MiniCodeActionDealer::action_playAni(uintptr_t p1, uintptr_t p2, uintptr_t 
           stub_ActorBody_playMotion(*(uint32_t *)(uintptr_t)(iVar5 + 0x70), *(uint32_t *)(uintptr_t)(iVar6 + 0xc), uRam00ff1d6c, 0);
         }
       }
-      stub_func_0x0187157c(__b_p2, iRam00ff1d64 + 0xff1bd2, 3);
+      stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ff1d64, 3);
       return;
     }
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff1d38, 2);
@@ -9647,7 +9647,7 @@ void MiniCodeActionDealer::action_checkIsBlockExist(uintptr_t p1, uintptr_t p2, 
   uint32_t uStack_28;
   uint32_t uStack_24;
 
-  iVar12 = iRam00ff20bc + 0xff1d84;
+  iVar12 = (uintptr_t)iRam00ff20bc;
   if ((fld_0x4_i32() != 0) && (*(int *)(uintptr_t)(fld_0x4_i32() + 0x90) != 0)) {
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
@@ -9763,7 +9763,7 @@ void MiniCodeActionDealer::action_checkIsBlockExist(uintptr_t p1, uintptr_t p2, 
             iVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar4 + 0x3c)))(piVar4,&iStack_2c));
             if (iVar2 == 0) {
               if (iVar12 == 0) {
-                stub_func_0x01871670(__b_p2, iRam00ff22fc + 0xff21a8);
+                stub_func_0x01871670(__b_p2, (uintptr_t)iRam00ff22fc);
                 return;
               }
               return;
@@ -9774,7 +9774,7 @@ void MiniCodeActionDealer::action_checkIsBlockExist(uintptr_t p1, uintptr_t p2, 
             if (iVar2 + iRam00ff2300 == 0) {
               return;
             }
-            stub_func_0x0187157c(__b_p2, iRam00ff2304 + 0xff21c6, 3);
+            stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ff2304, 3);
             return;
           }
           stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff2104, 2);
@@ -9833,7 +9833,7 @@ void MiniCodeActionDealer::action_setArrowsVisible(uintptr_t p1, uintptr_t p2, u
   int iStack_28;
   int iStack_24;
 
-  iVar6 = iRam00ff24fc + 0xff2322;
+  iVar6 = (uintptr_t)iRam00ff24fc;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff2510, 2);
@@ -9885,7 +9885,7 @@ void MiniCodeActionDealer::action_setArrowsVisible(uintptr_t p1, uintptr_t p2, u
       *(uint8_t *)(uintptr_t)(*(int *)(uintptr_t)(fld_0x0_u32() + 0x88) + 0xc3) = 1;
       *(uint8_t *)(uintptr_t)(*(int *)(uintptr_t)(fld_0x0_u32() + 0x8c) + 0xc3) = 1;
     }
-    stub_func_0x0187157c(__b_p2, iRam00ff2508 + 0xff2386, 3);
+    stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ff2508, 3);
   }
   return;
 }
@@ -9908,7 +9908,7 @@ void MiniCodeActionDealer::action_setMoveSpeed(uintptr_t p1, uintptr_t p2, uintp
   int iStack_28;
   int iStack_24;
 
-  iVar6 = iRam00ff282c + 0xff253e;
+  iVar6 = (uintptr_t)iRam00ff282c;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff284c, 2);
@@ -9967,7 +9967,7 @@ void MiniCodeActionDealer::action_setMoveSpeed(uintptr_t p1, uintptr_t p2, uintp
         }
         *(int *)(uintptr_t)(iVar6 + 0x2e4) = iVar5;
       }
-      stub_func_0x0187157c(__b_p2, iRam00ff2860 + 0xff2702, 3);
+      stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ff2860, 3);
       return;
     }
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff2834, 2);
@@ -10028,7 +10028,7 @@ void MiniCodeActionDealer::action_removeRole(uintptr_t p1, uintptr_t p2, uintptr
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff2a30, 2);
     stub_Array_json(&iStack_24, __b_p1);
     stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
-    iVar2 = *(int *)(uintptr_t)(iRam00ff2a38 + 0xff290e);
+    iVar2 = *(int *)(uintptr_t)((uintptr_t)iRam00ff2a38);
     if (iStack_24 + -0xc != iVar2) {
       iVar7 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_24 + -4),-1,__ATOMIC_SEQ_CST);
       if (iVar7 < 1) {
@@ -10068,7 +10068,7 @@ void MiniCodeActionDealer::action_removeRole(uintptr_t p1, uintptr_t p2, uintptr
       }
       ((FnPtr_t)(*(void **)(uintptr_t)(*piVar5 + 0x24)))(piVar5,0);
       stub_ClientActor_release(piVar5);
-      stub_func_0x0187157c(__b_p2, iRam00ff2a28 + 0xff28d0, 3);
+      stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ff2a28, 3);
     }
   }
   return;
@@ -10107,7 +10107,7 @@ void MiniCodeActionDealer::action_setPosition(uintptr_t p1, uintptr_t p2, uintpt
   uint32_t uStack_30;
   int iStack_2c;
 
-  iVar14 = iRam00ff2d90 + 0xff2a60;
+  iVar14 = (uintptr_t)iRam00ff2d90;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff2db0, 2);
@@ -10241,7 +10241,7 @@ void MiniCodeActionDealer::action_setPosition(uintptr_t p1, uintptr_t p2, uintpt
               stub_MiniCodeManager_notifyPosChanged(fld_0x0_u32(), 0, uRam00ff3198);
             }
             *(uint8_t *)(uintptr_t)(fld_0x0_u32() + 0x124) = 1;
-            stub_func_0x0187157c(__b_p2, iRam00ff319c + 0xff2ef6, 3);
+            stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ff319c, 3);
           }
           else {
             iVar6 = stub_MiniCodeManager_getRoleByObjId(fld_0x0_u32(), iVar2);
@@ -10271,7 +10271,7 @@ void MiniCodeActionDealer::action_setPosition(uintptr_t p1, uintptr_t p2, uintpt
               stub_MiniCodeRole_setBlockPos(iVar6, &iStack_58);
               stub_MiniCodeRole_checkAndSetFlyingState(iVar6);
               stub_MiniCodeManager_notifyPosChanged(fld_0x0_u32(), iVar2, uRam00ff3198);
-              stub_func_0x0187157c(__b_p2, iRam00ff31a4 + 0xff306e, 3);
+              stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ff31a4, 3);
             }
           }
           if (iStack_5c + -0xc == *(int *)(uintptr_t)(iVar14 + iRam00ff31a0)) {
@@ -10346,7 +10346,7 @@ void MiniCodeActionDealer::action_rotate(uintptr_t p1, uintptr_t p2, uintptr_t p
   uint32_t uStack_30;
   uint32_t uStack_2c;
 
-  iVar8 = iRam00ff3514 + 0xff31c8;
+  iVar8 = (uintptr_t)iRam00ff3514;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff3530, 2);
@@ -10403,7 +10403,7 @@ void MiniCodeActionDealer::action_rotate(uintptr_t p1, uintptr_t p2, uintptr_t p
         uVar10 = stub_ClientActor_getFaceYaw(iVar7);
         uVar6 = (uintptr_t)::operator new(0x2c);
         stub_UndoOperationManager_saveJimuRunOperationSaveSubOper(uVar9, uVar6, &iStack_44);
-        stub_func_0x0187157c(__b_p2, iRam00ff3540 + 0xff3468, 3);
+        stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ff3540, 3);
       }
       if (iStack_44 + -0xc == *(int *)(uintptr_t)(iVar8 + iRam00ff3520)) {
         return;
@@ -10471,7 +10471,7 @@ void MiniCodeActionDealer::action_syncYawDirJS2Lua(uintptr_t p1, uintptr_t p2, u
   int iStack_30;
   int aiStack_2c [2];
 
-  iVar8 = iRam00ff38e4 + 0xff35a8;
+  iVar8 = (uintptr_t)iRam00ff38e4;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff3904, 2);
@@ -10510,7 +10510,7 @@ void MiniCodeActionDealer::action_syncYawDirJS2Lua(uintptr_t p1, uintptr_t p2, u
     if ((2 < uVar1) && (iVar2 = stub_func_0x00fe01b0(__b_p1, 2), iVar2 != 0)) {
       puVar3 = (decltype(puVar3))(uintptr_t)((uint32_t *)(uintptr_t)stub_func_0x00688794(__b_p1, 2));
       uVar5 = __aeabi_d2iz(*puVar3, puVar3[1]);
-      stub_func_0x018722e4(&iStack_30, iRam00ff3914 + 0xff3746, aiStack_2c);
+      stub_func_0x018722e4(&iStack_30, (uintptr_t)iRam00ff3914, aiStack_2c);
       iVar2 = iStack_30;
       uVar10 = *(uint32_t *)(uintptr_t)(iStack_30 + -0xc);
       uVar7 = __aeabi_d2iz(uVar7, uVar9);
@@ -10593,7 +10593,7 @@ void MiniCodeActionDealer::action_setPlayerDirection(uintptr_t p1, uintptr_t p2,
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff3af0, 2);
     stub_Array_json(&iStack_24, __b_p1);
     stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
-    iVar2 = *(int *)(uintptr_t)(iRam00ff3af8 + 0xff39cc);
+    iVar2 = *(int *)(uintptr_t)((uintptr_t)iRam00ff3af8);
     if (iStack_24 + -0xc != iVar2) {
       iVar6 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_24 + -4),-1,__ATOMIC_SEQ_CST);
       if (iVar6 < 1) {
@@ -10629,8 +10629,8 @@ void MiniCodeActionDealer::action_setPlayerDirection(uintptr_t p1, uintptr_t p2,
     iVar2 = fld_0x4_i32();
     if (((iVar2 != 0) && ((uint)(uVar1 < 4) != (int)(uintptr_t)uVar1 >> 0x1f)) &&
        (*(int *)(uintptr_t)(iVar2 + iRam00ff3ae0) != 0)) {
-      stub_ClientPlayer_rotateCamera(iVar2, *(uint32_t *)(uintptr_t)(uVar1 * 4 + iRam00ff3ae4 + 0xff3982), *(uint32_t *)(uintptr_t)(*(int *)(uintptr_t)(iVar2 + iRam00ff3ae0) + 4));
-      stub_func_0x0187157c(__b_p2, iRam00ff3ae8 + 0xff398e, 3);
+      stub_ClientPlayer_rotateCamera(iVar2, *(uint32_t *)(uintptr_t)(uVar1 * 4 + (uintptr_t)iRam00ff3ae4), *(uint32_t *)(uintptr_t)(*(int *)(uintptr_t)(iVar2 + iRam00ff3ae0) + 4));
+      stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ff3ae8, 3);
     }
   }
   return;
@@ -10667,7 +10667,7 @@ uintptr_t MiniCodeActionDealer::action_PlaceBlock(uintptr_t p1, uintptr_t p2, ui
   uint32_t uStack_30;
   uint32_t uStack_2c;
 
-  iVar19 = iRam00ff3e64 + 0xff3b20;
+  iVar19 = (uintptr_t)iRam00ff3e64;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff3e84, 2);
@@ -10940,20 +10940,20 @@ LAB_00ff406a:
         }
         *(uint8_t *)(uintptr_t)(fld_0x0_u32() + 0x98) = 1;
         stub_MiniCodeSpecialItemDealer_dealWithSpecialItemAfterPlace(*(uint32_t *)(uintptr_t)(fld_0x0_u32() + 0xc0), uVar11, &iStack_34);
-        stub_func_0x0187157c(__b_p2, iRam00ff4534 + 0xff4410, 3);
+        stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ff4534, 3);
         if (iStack_40 + -0xc == iVar19) {
   return 0;
         }
         stub_func_0x00fe0168(iStack_40 + -0xc, &iStack_38);
   return 0;
       }
-      stub_func_0x0187157c(__b_p2, iRam00ff4530 + 0xff433c, 3);
+      stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ff4530, 3);
       goto LAB_00ff428c;
     }
-    stub_func_0x01871670(__b_p2, iRam00ff4538 + 0xff4474);
+    stub_func_0x01871670(__b_p2, (uintptr_t)iRam00ff4538);
   }
   else {
-    stub_func_0x0187157c(__b_p2, iRam00ff452c + 0xff4282, 3);
+    stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ff452c, 3);
   }
   iVar19 = *(int *)(uintptr_t)(iVar19 + iRam00ff4520);
 LAB_00ff428c:
@@ -10988,7 +10988,7 @@ void MiniCodeActionDealer::action_DelBlock(uintptr_t p1, uintptr_t p2, uintptr_t
   uint32_t uStack_30;
   uint32_t uStack_2c;
 
-  iVar12 = iRam00ff489c + 0xff4554;
+  iVar12 = (uintptr_t)iRam00ff489c;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), 0xf30, 2);
@@ -11081,7 +11081,7 @@ void MiniCodeActionDealer::action_DelBlock(uintptr_t p1, uintptr_t p2, uintptr_t
         if ((iVar2 != iVar12) && (iVar7 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_34 + -4),-1,__ATOMIC_SEQ_CST), iVar7 < 1)) {
           stub_func_0x01871148(iVar2, &iStack_3c);
         }
-        stub_func_0x0187157c(__b_p2, iRam00ff48e0 + 0xff4866, 3);
+        stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ff48e0, 3);
         *(uint8_t *)(uintptr_t)(fld_0x0_u32() + 0x98) = 1;
         iVar2 = iStack_38 + -0xc;
         if (iVar2 == iVar12) {
@@ -11155,7 +11155,7 @@ void MiniCodeActionDealer::action_checkPositionAvailable(uintptr_t p1, uintptr_t
   int iStack_28;
   int iStack_24;
 
-  iVar11 = iRam00ff4da0 + 0xff4a62;
+  iVar11 = (uintptr_t)iRam00ff4da0;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff4dc0, 2);
@@ -11268,10 +11268,10 @@ void MiniCodeActionDealer::action_checkPositionAvailable(uintptr_t p1, uintptr_t
           uVar12 = __aeabi_d2iz(uVar12, uVar13);
           iVar11 = stub_MiniCodeManager_checkPositionAvailable(uVar10, uVar6, uVar8, uVar7, uVar12, 2);
           if (iVar11 == 0) {
-            stub_func_0x0187157c(__b_p2, iRam00ff4fb8 + 0xff4e5a, 3);
+            stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ff4fb8, 3);
             return;
           }
-          stub_func_0x0187157c(__b_p2, iRam00ff4fbc + 0xff4eb8, 3);
+          stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ff4fbc, 3);
           return;
         }
         stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff4de8, 2);
@@ -11341,7 +11341,7 @@ void MiniCodeActionDealer::action_checkPositionAvailable2(uintptr_t p1, uintptr_
   int iStack_ac;
   int aiStack_a8 [34];
 
-  iVar13 = iRam00ff5314 + 0xff4fda;
+  iVar13 = (uintptr_t)iRam00ff5314;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff5334, 2);
@@ -11485,7 +11485,7 @@ void MiniCodeActionDealer::action_checkPositionAvailable2(uintptr_t p1, uintptr_
             stub_func_0x0185d3c8(aiStack_dc, 0x18);
             stub_func_0x0185a8a0(aiStack_dc + 2, iStack_f0, *(uint32_t *)(uintptr_t)(iStack_f0 + -0xc));
             stub_func_0x01846560(aiStack_dc, &iStack_ec);
-            stub_func_0x0187157c(__b_p2, iRam00ff5710 + 0xff54ba, 3);
+            stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ff5710, 3);
             if ((fld_0x4_i32() == 0) ||
                (piVar3 = *(int **)(uintptr_t)(fld_0x4_i32() + 0x90), piVar3 == (int *)(uintptr_t)0x0)) {
               aiStack_a8[0] = *(int *)(uintptr_t)(iVar13 + iRam00ff5714);
@@ -11504,7 +11504,7 @@ void MiniCodeActionDealer::action_checkPositionAvailable2(uintptr_t p1, uintptr_
               uStack_e0 = __aeabi_d2iz(uVar9, uVar12);
               iVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar3 + 0x3c)))(piVar3,&iStack_e8));
               if (iVar2 == iStack_ec) {
-                stub_func_0x0187157c(__b_p2, iRam00ff5728 + 0xff5666, 3);
+                stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ff5728, 3);
               }
               aiStack_a8[0] = *(int *)(uintptr_t)(iVar13 + iRam00ff5714);
               aiStack_dc[0] = aiStack_a8[0] + 0xc;
@@ -11592,7 +11592,7 @@ void MiniCodeActionDealer::action_jimuRunOnBegin(uintptr_t p1, uintptr_t p2, uin
   int iStack_28;
   int iStack_24;
 
-  iVar6 = iRam00ff5944 + 0xff5790;
+  iVar6 = (uintptr_t)iRam00ff5944;
   iVar7 = **(int **)(uintptr_t)(iVar6 + iRam00ff5948);
   if ((iVar7 == 0) || (*(int *)(uintptr_t)(iVar7 + 0x60) == 5)) {
     stub_func_0x0187157c(__b_p2, ("[0,0]"), 5);
@@ -11753,7 +11753,7 @@ void MiniCodeActionDealer::action_recoveryBlocks(uintptr_t p1, uintptr_t p2, uin
   int iStack_38;
   int aiStack_34 [4];
 
-  iVar9 = iRam00ff5f4c + 0xff5c08;
+  iVar9 = (uintptr_t)iRam00ff5f4c;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff5f6c, 2);
@@ -11797,7 +11797,7 @@ void MiniCodeActionDealer::action_recoveryBlocks(uintptr_t p1, uintptr_t p2, uin
         puVar3 = (decltype(puVar3))(uintptr_t)((uint32_t *)(uintptr_t)stub_func_0x00688794(__b_p1, 3));
         uVar5 = __aeabi_d2iz(*puVar3, puVar3[1]);
         getPosFromString((uintptr_t)(aiStack_34));
-        stub_func_0x018722e4(&iStack_38, iRam00ff5f90 + 0xff5eda, &iStack_40);
+        stub_func_0x018722e4(&iStack_38, (uintptr_t)iRam00ff5f90, &iStack_40);
         uVar7 = __aeabi_d2iz(uVar7, uVar8);
         recoveryBlocks(uVar7, (uintptr_t)(aiStack_34), uVar5, __b_p2, (uintptr_t)(&iStack_38));
         iVar9 = *(int *)(uintptr_t)(iVar9 + iRam00ff5f5c);
@@ -11917,7 +11917,7 @@ void MiniCodeActionDealer::action_downloadFile(uintptr_t p1, uintptr_t p2, uintp
   int iStack_b4;
   int aiStack_b0 [35];
 
-  iVar8 = iRam00ff641c + 0xff614c;
+  iVar8 = (uintptr_t)iRam00ff641c;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe0188(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff643c, 2);
@@ -12045,9 +12045,9 @@ LAB_00ff658e:
           stub_func_0x0185d3c8(aiStack_e4, 0x18);
           stub_func_0x0185af7c(aiStack_e4 + 2, iVar2);
           stub_func_0x01847778(aiStack_e4, &iStack_e8);
-          stub_func_0x0187157c(__b_p2, iRam00ff67c0 + 0xff64da, 3);
+          stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ff67c0, 3);
           stub_func_0x018719ac(__b_p2, &iStack_e8);
-          stub_func_0x01871b44(__b_p2, iRam00ff67c4 + 0xff64ee, 1);
+          stub_func_0x01871b44(__b_p2, (uintptr_t)iRam00ff67c4, 1);
           aiStack_e4[2] = *(int *)(uintptr_t)(iVar8 + iRam00ff67c8);
           aiStack_e4[0] = aiStack_e4[2] + 0xc;
           aiStack_b0[0] = aiStack_e4[2] + 0x34;
@@ -12117,7 +12117,7 @@ void MiniCodeActionDealer::action_flushChunk(uintptr_t p1, uintptr_t p2, uintptr
   int iStack_28;
   int iStack_24;
 
-  iVar7 = iRam00ff6a14 + 0xff6844;
+  iVar7 = (uintptr_t)iRam00ff6a14;
   piVar6 = (decltype(piVar6))(uintptr_t)(*(int **)(uintptr_t)(iVar7 + iRam00ff6a18));
   if (*piVar6 != 0) {
     if (*(int *)(uintptr_t)(*piVar6 + 0x60) == 5) {
@@ -12199,7 +12199,7 @@ void MiniCodeActionDealer::action_setMapUploadUin(uintptr_t p1, uintptr_t p2, ui
   int iStack_28;
   int iStack_24;
 
-  iVar6 = iRam00ff6d64 + 0xff6a48;
+  iVar6 = (uintptr_t)iRam00ff6d64;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff6d84, 2);
@@ -12256,7 +12256,7 @@ void MiniCodeActionDealer::action_setMapUploadUin(uintptr_t p1, uintptr_t p2, ui
         stub_ClientCSMgr_CreateWorldSig(puVar3);
         stub_ClientCSMgr_saveOWDesc(*piVar4, extraout_r1, (int)(uintptr_t)uVar9, uVar7);
       }
-      stub_func_0x0187157c(__b_p2, iRam00ff6da0 + 0xff6c3c, 3);
+      stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ff6da0, 3);
       return;
     }
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff6d6c, 2);
@@ -12396,7 +12396,7 @@ void MiniCodeActionDealer::action_setRTInputMode(uintptr_t p1, uintptr_t p2, uin
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff7158, 2);
     stub_Array_json(&iStack_24, __b_p1);
     stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
-    iVar2 = *(int *)(uintptr_t)(iRam00ff7160 + 0xff703c);
+    iVar2 = *(int *)(uintptr_t)((uintptr_t)iRam00ff7160);
     if (iStack_24 + -0xc != iVar2) {
       iVar7 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_24 + -4),-1,__ATOMIC_SEQ_CST);
       if (iVar7 < 1) {
@@ -12430,7 +12430,7 @@ void MiniCodeActionDealer::action_setRTInputMode(uintptr_t p1, uintptr_t p2, uin
     puVar3 = (decltype(puVar3))(uintptr_t)((uint32_t *)(uintptr_t)stub_func_0x00688794(__b_p1, 1));
     uVar4 = __aeabi_d2iz(*puVar3, puVar3[1]);
     stub_MiniCodeManager_setRTInputMode(fld_0x0_u32(), uVar4, 0);
-    stub_func_0x0187157c(__b_p2, iRam00ff7150 + 0xff6ffe, 3);
+    stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ff7150, 3);
   }
   return;
 }
@@ -12475,7 +12475,7 @@ void MiniCodeActionDealer::action_placeBlocksAtLine(uintptr_t p1, uintptr_t p2, 
   int iStack_38;
   int aiStack_34 [4];
 
-  iVar15 = iRam00ff742c + 0xff7188;
+  iVar15 = (uintptr_t)iRam00ff742c;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff744c, 2);
@@ -12719,7 +12719,7 @@ LAB_00ff794c:
           if (iStack_50 + -0xc != iVar15) {
             stub_func_0x00fe0168(iStack_50 + -0xc, &iStack_54);
           }
-          stub_func_0x0187157c(__b_p2, iRam00ff7b90 + 0xff7a04, 3);
+          stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ff7b90, 3);
           if (aiStack_34[0] != 0) {
             ::operator delete((void *)(uintptr_t)0);
           }
@@ -12745,7 +12745,7 @@ LAB_00ff7940:
         }
       }
 LAB_00ff78c4:
-      stub_func_0x0187157c(__b_p2, iRam00ff7b8c + 0xff78cc, 3);
+      stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ff7b8c, 3);
       iVar15 = *(int *)(uintptr_t)(iVar15 + iRam00ff7b88);
       if (iStack_58 + -0xc != iVar15) {
         stub_func_0x00fe0168(iStack_58 + -0xc, aiStack_34);
@@ -12821,7 +12821,7 @@ uintptr_t MiniCodeActionDealer::action_placeBlocksAtCircle(uintptr_t p1, uintptr
   int aiStack_4c [3];
   int aiStack_40 [7];
 
-  iVar22 = iRam00ff7f34 + 0xff7c84;
+  iVar22 = (uintptr_t)iRam00ff7f34;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff7f54, 2);
@@ -13056,9 +13056,9 @@ LAB_00ff8272:
               uVar8 = __aeabi_d2iz(uVar12, uVar19);
               if (uVar8 < 4) {
                 __gnu_thumb1_case_uhi();
-                stub_func_0x018722e4(&iStack_a0, iRam00ff899c + 0xff8802, auStack_5c);
-                stub_func_0x018722e4(&iStack_9c, iRam00ff89a0 + 0xff8810);
-                stub_func_0x018722e4(&iStack_98, iRam00ff89a4 + 0xff8820);
+                stub_func_0x018722e4(&iStack_a0, (uintptr_t)iRam00ff899c, auStack_5c);
+                stub_func_0x018722e4(&iStack_9c, (uintptr_t)iRam00ff89a0);
+                stub_func_0x018722e4(&iStack_98, (uintptr_t)iRam00ff89a4);
                 stub_MiniCodeAlgorithm_generateBlocksPosAtCircleOuter(aiStack_40, aiStack_4c, iVar2, &iStack_a0, &iStack_9c, &iStack_98);
                 iVar22 = *(int *)(uintptr_t)(iVar22 + iRam00ff8998);
                 if (iStack_98 + -0xc != iVar22) {
@@ -13083,9 +13083,9 @@ LAB_00ff8272:
                   }
                   goto LAB_00ff86e4;
                 }
-                stub_func_0x018722e4(&iStack_94, iRam00ff89a8 + 0xff8868, auStack_5c);
-                stub_func_0x018722e4(&iStack_90, iRam00ff89ac + 0xff8878, auStack_58);
-                stub_func_0x018722e4(aiStack_8c, iRam00ff89b0 + 0xff8886, &iStack_54);
+                stub_func_0x018722e4(&iStack_94, (uintptr_t)iRam00ff89a8, auStack_5c);
+                stub_func_0x018722e4(&iStack_90, (uintptr_t)iRam00ff89ac, auStack_58);
+                stub_func_0x018722e4(aiStack_8c, (uintptr_t)iRam00ff89b0, &iStack_54);
                 stub_MiniCodeAlgorithm_generateBlocksPosAtCircleInner(piVar6, aiStack_4c, iVar2, &iStack_94, &iStack_90, aiStack_8c);
                 if (aiStack_8c[0] + -0xc != iVar22) {
                   stub_func_0x00fe0168(aiStack_8c[0] + -0xc, &iStack_50);
@@ -13107,7 +13107,7 @@ LAB_00ff8272:
                 __builtin_trap();
               }
 LAB_00ff86e4:
-              stub_func_0x0187157c(__b_p2, iRam00ff8994 + 0xff86ec, 3);
+              stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ff8994, 3);
               if (aiStack_40[3] != 0) {
                 ::operator delete((void *)(uintptr_t)0);
               }
@@ -13123,7 +13123,7 @@ LAB_00ff86e4:
               stub_func_0x00fe0168(iStack_e8 + -0xc, piVar6);
   return 0;
             }
-            stub_func_0x0187157c(__b_p2, iRam00ff866c + 0xff859c, 3);
+            stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ff866c, 3);
             iVar22 = *(int *)(uintptr_t)(iVar22 + iRam00ff8640);
             if (aiStack_bc[0] + -0xc != iVar22) {
               stub_func_0x00fe0168(aiStack_bc[0] + -0xc, aiStack_40 + 3);
@@ -13251,7 +13251,7 @@ uintptr_t MiniCodeActionDealer::action_placeBlocksAtSphere(uintptr_t p1, uintptr
   int aiStack_4c [3];
   int aiStack_40 [7];
 
-  iVar19 = iRam00ff921c + 0xff8f78;
+  iVar19 = (uintptr_t)iRam00ff921c;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
     piVar6 = (decltype(piVar6))(uintptr_t)(aiStack_40 + 3);
@@ -13438,7 +13438,7 @@ LAB_00ff90ca:
             getJimuIDFromJson((uintptr_t)(&iStack_74), (uintptr_t)(this));
             iVar2 = __aeabi_d2iz(uVar5, uVar14);
             if (0x1d < iVar2 - 1U) {
-              stub_func_0x0187157c(__b_p2, iRam00ff98ec + 0xff9762, 3);
+              stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ff98ec, 3);
               iVar19 = *(int *)(uintptr_t)(iVar19 + iRam00ff98d4);
               if (iStack_74 + -0xc != iVar19) {
                 stub_func_0x00fe0168(iStack_74 + -0xc, aiStack_40 + 3);
@@ -13524,7 +13524,7 @@ LAB_00ff9a6a:
               stub_func_0x00fe0168(iStack_58, &iStack_50);
             }
 LAB_00ff9846:
-            stub_func_0x0187157c(__b_p2, iRam00ff98f0 + 0xff984e, 3);
+            stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ff98f0, 3);
             if (aiStack_40[3] != 0) {
               ::operator delete((void *)(uintptr_t)0);
             }
@@ -13659,7 +13659,7 @@ uintptr_t MiniCodeActionDealer::action_placeBlocksAtCube(uintptr_t p1, uintptr_t
   int iStack_44;
   int aiStack_40 [7];
 
-  iVar18 = iRam00ff9f68 + 0xff9cc4;
+  iVar18 = (uintptr_t)iRam00ff9f68;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
     piVar6 = (decltype(piVar6))(uintptr_t)(aiStack_40 + 3);
@@ -13960,7 +13960,7 @@ LAB_00ffa2ce:
           stub_func_0x00fe0168(iStack_c0 + -0xc, piVar6);
   return 0;
         }
-        stub_func_0x0187157c(__b_p2, iRam00ffa6b0 + 0xffa54a, 3);
+        stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ffa6b0, 3);
         iVar18 = *(int *)(uintptr_t)(iVar18 + iRam00ffa698);
         if (aiStack_98[0] + -0xc != iVar18) {
           stub_func_0x00fe0168(aiStack_98[0] + -0xc, aiStack_40 + 3);
@@ -14024,7 +14024,7 @@ uintptr_t MiniCodeActionDealer::action_replaceBlocksAtCube(uintptr_t p1, uintptr
   int iStack_44;
   int aiStack_40 [7];
 
-  iVar16 = iRam00ffaedc + 0xffac54;
+  iVar16 = (uintptr_t)iRam00ffaedc;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
     piVar6 = (decltype(piVar6))(uintptr_t)(aiStack_40 + 3);
@@ -14257,7 +14257,7 @@ LAB_00ffafee:
               stub_func_0x00fe0168(iStack_84 + -0xc, piVar6);
   return 0;
             }
-            stub_func_0x0187157c(__b_p2, iRam00ffb634 + 0xffb39c, 3);
+            stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ffb634, 3);
             if (aiStack_40[3] != 0) {
               ::operator delete((void *)(uintptr_t)0);
             }
@@ -14416,15 +14416,15 @@ uintptr_t MiniCodeActionDealer::action_PlaceMultiBlocks(uintptr_t p1, uintptr_t 
   int aiStack_7ffffffc [536870902];
 
   iVar2 = iRam00ffb998;
-  iVar18 = iRam00ffb998 + 0x7fffffd8;
-  iVar10 = iRam00ffb998 + 0x7fffffd8;
-  iVar19 = iRam00ffb998 + 0x7fffffd8;
-  *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam00ffb998 + 0x7fffffe4) = iRam00ffb99c + 0xffb73a;
+  iVar18 = (uintptr_t)iRam00ffb998;
+  iVar10 = (uintptr_t)iRam00ffb998;
+  iVar19 = (uintptr_t)iRam00ffb998;
+  *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam00ffb998) = (uintptr_t)iRam00ffb99c;
   iVar9 = fld_0x4_i32();
-  *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam00ffb998 + 0x7fffffe8) = (uint32_t)(uintptr_t)(this);
-  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam00ffb998 + 0x7fffffec) = __b_p2;
+  *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam00ffb998) = (uint32_t)(uintptr_t)(this);
+  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam00ffb998) = __b_p2;
   if ((iVar9 == 0) || (*(int *)(uintptr_t)(iVar9 + 0x90) == 0)) {
-    stub_func_0x0187157c(*(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam00ffb998 + 0x7fffffec), iRam00ffb9b8 + 0xffb812, 3);
+    stub_func_0x0187157c(*(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam00ffb998), (uintptr_t)iRam00ffb9b8, 3);
   }
   else {
     uVar3 = stub_Array_size(__b_p1);
@@ -14640,7 +14640,7 @@ uintptr_t MiniCodeActionDealer::action_PlaceMultiBlocks(uintptr_t p1, uintptr_t 
                 stub_func_0x01871e10(piVar5, &v26 + iVar2, iVar9, *(uint32_t *)(uintptr_t)(iVar9 + iRam00ffc124));
                 piVar1 = (decltype(piVar1))(uintptr_t)((int *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar2 + 0x218));
                 *(uint8_t **)(uintptr_t)(&v16 + iVar2) = (uint8_t *)(uintptr_t)(&v41 + iVar2);
-                stub_func_0x018722e4(piVar1, iRam00ffc128 + 0xffbdbc, &v41 + iVar2);
+                stub_func_0x018722e4(piVar1, (uintptr_t)iRam00ffc128, &v41 + iVar2);
                 stub_StringUtil_split(&v35 + iVar2, piVar5, piVar1);
                 iVar9 = *(int *)(uintptr_t)(*(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar2 + 0x7fffffe4) + iRam00ffc124
                                 );
@@ -14667,7 +14667,7 @@ uintptr_t MiniCodeActionDealer::action_PlaceMultiBlocks(uintptr_t p1, uintptr_t 
                     stub_func_0x01871e10(uVar15, *(uint32_t *)(uintptr_t)
                                             ((int)(uintptr_t)aiStack_7ffffffc + iVar2 + 0x7ffffff0));
                     piVar20 = (decltype(piVar20))(uintptr_t)(*(int **)(uintptr_t)(&v17 + iVar2));
-                    stub_func_0x018722e4(piVar20, iRam00ffc12c + 0xffbe2e, piVar5);
+                    stub_func_0x018722e4(piVar20, (uintptr_t)iRam00ffc12c, piVar5);
                     stub_StringUtil_split(puVar4, uVar15, piVar20);
                     iVar8 = *piVar20 + -0xc;
                     if ((iVar8 != iVar9) &&
@@ -14999,7 +14999,7 @@ LAB_00ffc0e0:
                     *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar2 + 0x7ffffff0) = iVar12;
                   } while (iVar8 != iVar12);
                 }
-                stub_func_0x0187157c(*(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar2 + 0x7fffffec), iRam00ffc14c + 0xffc110, 3);
+                stub_func_0x0187157c(*(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar2 + 0x7fffffec), (uintptr_t)iRam00ffc14c, 3);
                 piVar5 = (decltype(piVar5))(uintptr_t)(*(int **)(uintptr_t)(&v35 + iVar2));
                 piVar20 = (decltype(piVar20))(uintptr_t)(*(int **)(uintptr_t)(*(int *)(uintptr_t)(&v24 + iVar2) + 4));
                 if (piVar5 != piVar20) {
@@ -15025,7 +15025,7 @@ LAB_00ffc0e0:
                 stub_func_0x00fe0168(*(int *)(uintptr_t)(&v26 + iVar2) + -0xc, piVar1);
   return 0;
               }
-              stub_func_0x0187157c(*(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar2 + 0x7fffffec), iRam00ffbd68 + 0xffbd16, 3);
+              stub_func_0x0187157c(*(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar2 + 0x7fffffec), (uintptr_t)iRam00ffbd68, 3);
               iVar18 = *(int *)(uintptr_t)(*(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar2 + 0x7fffffe4) + iRam00ffbd34)
               ;
               if (*(int *)(uintptr_t)(&v27 + iVar2) + -0xc != iVar18) {
@@ -15163,10 +15163,10 @@ void MiniCodeActionDealer::action_DelMultiBlocks(uintptr_t p1, uintptr_t p2, uin
   int aiStack_7ffffffc [536870902];
 
   iVar1 = iRam00ffc9fc;
-  iVar4 = iRam00ffc9fc + 0x7fffffd8;
+  iVar4 = (uintptr_t)iRam00ffc9fc;
   *(uint32_t *)(uintptr_t)(&v10 + iRam00ffc9fc) = (uint32_t)(uintptr_t)(this);
   *(uint32_t *)(uintptr_t)(&v15 + iRam00ffc9fc) = __b_p2;
-  *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam00ffc9fc + 0x7fffffec) = iRam00ffca00 + 0xffc826;
+  *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam00ffc9fc) = (uintptr_t)iRam00ffca00;
   uVar2 = stub_Array_size(__b_p1);
   if ((uVar2 < 2) || (iVar8 = stub_func_0x00fe0188(__b_p1, 1), iVar8 == 0)) {
     piVar14 = (decltype(piVar14))(uintptr_t)((int *)(uintptr_t)(&uStack000001e8 + iVar1));
@@ -15297,7 +15297,7 @@ LAB_00ffcf6a:
     stub_func_0x01871e10(piVar5, &v18 + iVar1);
     puVar6 = (decltype(puVar6))(uintptr_t)((uint32_t *)(uintptr_t)(&v29 + iVar1));
     piVar14 = (decltype(piVar14))(uintptr_t)((int *)(uintptr_t)(&uStack000001e8 + iVar1));
-    stub_func_0x018722e4(piVar14, iRam00ffcdd0 + 0xffcaa4, puVar6);
+    stub_func_0x018722e4(piVar14, (uintptr_t)iRam00ffcdd0, puVar6);
     stub_StringUtil_split(&v26 + iVar1, piVar5, piVar14);
     iVar16 = *(int *)(uintptr_t)(&uStack000001e8 + iVar1);
     iVar9 = *(int *)(uintptr_t)(*(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar1 + 0x7fffffec) + iRam00ffcdcc);
@@ -15326,7 +15326,7 @@ LAB_00ffcf6a:
         *(uint32_t *)(uintptr_t)(&v31 + iVar1) = 0;
         stub_func_0x01871e10(uVar3, *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar1 + 0x7ffffff0));
         piVar20 = (decltype(piVar20))(uintptr_t)((int *)(uintptr_t)(&v21 + iVar1));
-        stub_func_0x018722e4(piVar20, iRam00ffcdd4 + 0xffcb16, piVar5);
+        stub_func_0x018722e4(piVar20, (uintptr_t)iRam00ffcdd4, piVar5);
         stub_StringUtil_split(puVar6, uVar3, piVar20);
         iVar8 = *piVar20 + -0xc;
         if ((iVar8 == *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar1 + 0x7fffffe4)) ||
@@ -15504,7 +15504,7 @@ LAB_00ffce20:
         *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar1 + 0x7ffffff0) = iVar16;
       } while (iVar8 != iVar16);
     }
-    stub_func_0x0187157c(*(uint32_t *)(uintptr_t)(&v15 + iVar1), iRam00ffd17c + 0xffce4e, 3);
+    stub_func_0x0187157c(*(uint32_t *)(uintptr_t)(&v15 + iVar1), (uintptr_t)iRam00ffd17c, 3);
     piVar5 = (decltype(piVar5))(uintptr_t)(*(int **)(uintptr_t)(&v26 + iVar1));
     piVar20 = (decltype(piVar20))(uintptr_t)(*(int **)(uintptr_t)(*(int *)(uintptr_t)(&v16 + iVar1) + 4));
     if (piVar5 != piVar20) {
@@ -15619,9 +15619,9 @@ uintptr_t MiniCodeActionDealer::action_addRole(uintptr_t p1, uintptr_t p2, uintp
   int aiStack_7ffffffc [536870902];
 
   iVar5 = iRam00ffd518;
-  iVar11 = iRam00ffd514 + 0xffd1c4;
-  iVar6 = iRam00ffd518 + 0x7fffffd8;
-  iVar14 = iRam00ffd518 + 0x7fffffd8;
+  iVar11 = (uintptr_t)iRam00ffd514;
+  iVar6 = (uintptr_t)iRam00ffd518;
+  iVar14 = (uintptr_t)iRam00ffd518;
   if ((fld_0x4_u32() == 0) || (*(int *)(uintptr_t)(fld_0x4_u32() + 0x90) == 0)) {
     stub_func_0x0187157c(__b_p2, ("[-1]"), 4);
   return 0;
@@ -15890,22 +15890,22 @@ LAB_00ffd348:
     }
   }
   else if (3399u < *(int *)(uintptr_t)(&v7 + iVar5)) {
-    uVar13 = *(uint32_t *)(uintptr_t)(iRam00ffdbbc + 0xffdad0);
-    uVar9 = *(uint32_t *)(uintptr_t)(iRam00ffdbbc + 0xffdad4);
+    uVar13 = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00ffdbbc);
+    uVar9 = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00ffdbbc);
     *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x210) =
-         *(uint32_t *)(uintptr_t)(iRam00ffdbbc + 0xffdacc);
+         *(uint32_t *)(uintptr_t)((uintptr_t)iRam00ffdbbc);
     *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x214) = uVar13;
     *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x218) = uVar9;
-    uVar13 = *(uint32_t *)(uintptr_t)(iRam00ffdbbc + 0xffdadc);
-    uVar9 = *(uint32_t *)(uintptr_t)(iRam00ffdbbc + 0xffdae0);
+    uVar13 = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00ffdbbc);
+    uVar9 = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00ffdbbc);
     *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x21c) =
-         *(uint32_t *)(uintptr_t)(iRam00ffdbbc + 0xffdad8);
+         *(uint32_t *)(uintptr_t)((uintptr_t)iRam00ffdbbc);
     *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x220) = uVar13;
     *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x224) = uVar9;
-    uVar13 = *(uint32_t *)(uintptr_t)(iRam00ffdbbc + 0xffdae8);
-    uVar9 = *(uint32_t *)(uintptr_t)(iRam00ffdbbc + 0xffdaec);
+    uVar13 = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00ffdbbc);
+    uVar9 = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00ffdbbc);
     *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x228) =
-         *(uint32_t *)(uintptr_t)(iRam00ffdbbc + 0xffdae4);
+         *(uint32_t *)(uintptr_t)((uintptr_t)iRam00ffdbbc);
     *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x22c) = uVar13;
     *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x230) = uVar9;
     iVar15 = *(int *)(uintptr_t)(&v7 + iVar5);
@@ -15967,7 +15967,7 @@ LAB_00ffd890:
     stub_func_0x01871e10(puVar18, &v30 + iVar5);
     iVar7 = (int)(uintptr_t)register0x00000054 + iVar5 + 0x210;
     *(uint8_t **)(uintptr_t)(&v12 + iVar5) = (uint8_t *)(uintptr_t)(&v35 + iVar5);
-    stub_func_0x018722e4(iVar7, iRam00ffe004 + 0xffdc74, &v35 + iVar5);
+    stub_func_0x018722e4(iVar7, (uintptr_t)iRam00ffe004, &v35 + iVar5);
     stub_StringUtil_split(*(uint32_t *)(uintptr_t)(&v5 + iVar5), puVar18, iVar7);
     iVar15 = *(int *)(uintptr_t)(iVar11 + iRam00ffe000);
     iVar8 = *(int *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x210) + -0xc;
@@ -16158,11 +16158,11 @@ LAB_00ffd890:
       stub_func_0x0185af7c((int)(uintptr_t)register0x00000054 + iVar5 + 0x218, uVar13);
       puVar18 = (decltype(puVar18))(uintptr_t)(&v42+ iVar5);
       stub_func_0x0185c90c(puVar18, (int)(uintptr_t)register0x00000054 + iVar5 + 0x21c);
-      stub_func_0x0187157c(__b_p2, iRam00ffdb98 + 0xffd9ae, 3);
+      stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ffdb98, 3);
       stub_func_0x018719ac(__b_p2, puVar18);
-      stub_func_0x01871b44(__b_p2, iRam00ffdb9c + 0xffd9c2, 2);
+      stub_func_0x01871b44(__b_p2, (uintptr_t)iRam00ffdb9c, 2);
       stub_func_0x018719ac(__b_p2, uVar16);
-      stub_func_0x01871b44(__b_p2, iRam00ffdba0 + 0xffd9d6, 2);
+      stub_func_0x01871b44(__b_p2, (uintptr_t)iRam00ffdba0, 2);
       if (*(int *)(uintptr_t)(&v42 + iVar5) + -0xc != iVar15) {
         stub_func_0x00fe0168(*(int *)(uintptr_t)(&v42 + iVar5) + -0xc, &v29 + iVar5);
       }
@@ -16273,7 +16273,7 @@ void MiniCodeActionDealer::action_getPosition(uintptr_t p1, uintptr_t p2, uintpt
   int iStack_b4;
   int aiStack_b0 [35];
 
-  iVar8 = iRam00ffe500 + 0xffe1f8;
+  iVar8 = (uintptr_t)iRam00ffe500;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar9 = stub_func_0x00fe01b0(__b_p1, 1), iVar9 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ffe52c, 2);
@@ -16332,11 +16332,11 @@ void MiniCodeActionDealer::action_getPosition(uintptr_t p1, uintptr_t p2, uintpt
     stub_func_0x0185d3c8(aiStack_e4, 0x18);
     stub_func_0x0185af7c(aiStack_e4 + 2, iVar9);
     stub_func_0x0185c90c(&iStack_e8, aiStack_e4 + 3);
-    stub_func_0x0187157c(__b_p2, iRam00ffe504 + 0xffe266, 3);
+    stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ffe504, 3);
     stub_func_0x018719ac(__b_p2, &iStack_e8);
-    stub_func_0x01871b44(__b_p2, iRam00ffe508 + 0xffe27a, 2);
+    stub_func_0x01871b44(__b_p2, (uintptr_t)iRam00ffe508, 2);
     stub_func_0x018719ac(__b_p2, &iStack_ec);
-    stub_func_0x01871b44(__b_p2, iRam00ffe50c + 0xffe28e, 2);
+    stub_func_0x01871b44(__b_p2, (uintptr_t)iRam00ffe50c, 2);
     iVar4 = *(int *)(uintptr_t)(iVar8 + iRam00ffe510);
     if ((iStack_e8 + -0xc != iVar4) &&
        (iVar9 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_e8 + -4),-1,__ATOMIC_SEQ_CST), iVar9 < 1)) {
@@ -16396,7 +16396,7 @@ void MiniCodeActionDealer::action_getRotation(uintptr_t p1, uintptr_t p2, uintpt
   int iStack_b4;
   int aiStack_b0 [35];
 
-  iVar6 = iRam00ffe804 + 0xffe554;
+  iVar6 = (uintptr_t)iRam00ffe804;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar7 = stub_func_0x00fe01b0(__b_p1, 1), iVar7 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ffe82c, 2);
@@ -16442,9 +16442,9 @@ void MiniCodeActionDealer::action_getRotation(uintptr_t p1, uintptr_t p2, uintpt
       uVar3 = ((int32_t)__asf(uVar3));
       stub_func_0x0185af7c(aiStack_e4 + 2, uVar3);
       stub_func_0x0185c90c(&iStack_e8, aiStack_e4 + 3);
-      stub_func_0x0187157c(__b_p2, iRam00ffe808 + 0xffe5c2, 3);
+      stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ffe808, 3);
       stub_func_0x018719ac(__b_p2, &iStack_e8);
-      stub_func_0x01871b44(__b_p2, iRam00ffe80c + 0xffe5d6, 1);
+      stub_func_0x01871b44(__b_p2, (uintptr_t)iRam00ffe80c, 1);
       iVar7 = *(int *)(uintptr_t)(iVar6 + iRam00ffe810);
       if ((iStack_e8 + -0xc != iVar7) &&
          (iVar5 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_e8 + -4),-1,__ATOMIC_SEQ_CST), iVar5 < 1)) {
@@ -16498,7 +16498,7 @@ void MiniCodeActionDealer::action_showGuildEffect1(uintptr_t p1, uintptr_t p2, u
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ffea40, 2);
     stub_Array_json(&iStack_24, __b_p1);
     stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
-    iVar2 = *(int *)(uintptr_t)(iRam00ffea48 + 0xffe924);
+    iVar2 = *(int *)(uintptr_t)((uintptr_t)iRam00ffea48);
     if (iStack_24 + -0xc != iVar2) {
       iVar6 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_24 + -4),-1,__ATOMIC_SEQ_CST);
       if (iVar6 < 1) {
@@ -16531,7 +16531,7 @@ void MiniCodeActionDealer::action_showGuildEffect1(uintptr_t p1, uintptr_t p2, u
   else {
     puVar3 = (decltype(puVar3))(uintptr_t)((uint8_t *)(uintptr_t)stub_Array_get(__b_p1, 1));
     *(uint8_t *)(uintptr_t)(fld_0x0_u32() + 0x44) = (uint32_t)(uintptr_t)(*puVar3);
-    stub_func_0x0187157c(__b_p2, iRam00ffea38 + 0xffe8e8, 3);
+    stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ffea38, 3);
   }
   return;
 }
@@ -16555,11 +16555,11 @@ void MiniCodeActionDealer::action_setPlayerAttr(uintptr_t p1, uintptr_t p2, uint
   int iStack_28;
   int iStack_24;
 
-  iVar9 = iRam00ffed3c + 0xffea6e;
+  iVar9 = (uintptr_t)iRam00ffed3c;
   if (((fld_0x4_u32() == 0) || (**(int **)(uintptr_t)(iVar9 + iRam00ffed40) == 0)) ||
      (*(int *)(uintptr_t)(**(int **)(uintptr_t)(iVar9 + iRam00ffed40) + 0x60) != 5)) {
 LAB_00ffea86:
-    stub_func_0x0187157c(__b_p2, iRam00ffed44 + 0xffea8e, 3);
+    stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00ffed44, 3);
   }
   else {
     uVar1 = stub_Array_size(__b_p1);
@@ -16662,7 +16662,7 @@ void MiniCodeActionDealer::action_setTimerVisible(uintptr_t p1, uintptr_t p2, ui
   int iStack_28;
   int iStack_24;
 
-  iVar7 = iRam00fff028 + 0xffed88;
+  iVar7 = (uintptr_t)iRam00fff028;
   if ((**(int **)(uintptr_t)(iVar7 + iRam00fff02c) != 0) &&
      (*(int *)(uintptr_t)(**(int **)(uintptr_t)(iVar7 + iRam00fff02c) + 0x60) == 5)) {
     uVar1 = stub_Array_size(__b_p1);
@@ -16713,7 +16713,7 @@ void MiniCodeActionDealer::action_setTimerVisible(uintptr_t p1, uintptr_t p2, ui
       uVar4 = stub_MiniCodeUtils_getInstance();
       stub_MiniCodeUtils_intToString(uVar4, &iStack_28, *(uint32_t *)(uintptr_t)(fld_0x0_u32() + 200));
       stub_func_0x0073df70(&iStack_24, ("MiniTimer:deleteTimer("), &iStack_28);
-      piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_24, iRam00fff03c + 0xffee1a, 1));
+      piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_24, (uintptr_t)iRam00fff03c, 1));
       iVar2 = *piVar5;
       *piVar5 = iVar7 + 0xc;
       if ((iStack_24 + -0xc != iVar7) &&
@@ -16733,7 +16733,7 @@ void MiniCodeActionDealer::action_setTimerVisible(uintptr_t p1, uintptr_t p2, ui
       }
     }
   }
-  stub_func_0x0187157c(__b_p2, iRam00fff030 + 0xffeda4, 3);
+  stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fff030, 3);
   return;
 }
 
@@ -16760,7 +16760,7 @@ void MiniCodeActionDealer::action_setUndoOperationSwitch(uintptr_t p1, uintptr_t
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fff1f0, 2);
     stub_Array_json(&iStack_24, __b_p1);
     stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
-    iVar3 = *(int *)(uintptr_t)(iRam00fff1f8 + 0xfff0d6);
+    iVar3 = *(int *)(uintptr_t)((uintptr_t)iRam00fff1f8);
     if (iStack_24 + -0xc != iVar3) {
       iVar8 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_24 + -4),-1,__ATOMIC_SEQ_CST);
       if (iVar8 < 1) {
@@ -16795,7 +16795,7 @@ void MiniCodeActionDealer::action_setUndoOperationSwitch(uintptr_t p1, uintptr_t
     uVar1 = *puVar4;
     uVar5 = stub_UndoOperationManager_getInstance();
     stub_UndoOperationManager_setSwitchOpen(uVar5, uVar1);
-    stub_func_0x0187157c(__b_p2, iRam00fff1e8 + 0xfff098, 3);
+    stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fff1e8, 3);
   }
   return;
 }
@@ -16816,7 +16816,7 @@ void MiniCodeActionDealer::action_mobileSetViewUseful(uintptr_t p1, uintptr_t p2
   int iStack_28;
   int iStack_24;
 
-  iVar6 = iRam00fff3b0 + 0xfff21c;
+  iVar6 = (uintptr_t)iRam00fff3b0;
   iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)**(uint32_t **)(uintptr_t)(iVar6 + iRam00fff3b4) + 0xbc)))());
   if (iVar1 != 0) {
     uVar2 = stub_Array_size(__b_p1);
@@ -16863,7 +16863,7 @@ void MiniCodeActionDealer::action_mobileSetViewUseful(uintptr_t p1, uintptr_t p2
     puVar3 = (decltype(puVar3))(uintptr_t)((uint8_t *)(uintptr_t)stub_Array_get(__b_p1, 1));
     fld_0x2c_u8() = (uint32_t)(uintptr_t)(*puVar3);
   }
-  stub_func_0x0187157c(__b_p2, iRam00fff3b8 + 0xfff260, 3);
+  stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fff3b8, 3);
   return;
 }
 
@@ -17044,7 +17044,7 @@ void MiniCodeActionDealer::action_enterCourseHomeWork(uintptr_t p1, uintptr_t p2
              (iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_138 + -4),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
             stub_func_0x01871148(iStack_138 + -0xc, aiStack_e4);
           }
-          stub_func_0x006425c8(iRam00fffb0c + 0xfff856, iStack_fc, iStack_f8, iStack_f4);
+          stub_func_0x006425c8((uintptr_t)iRam00fffb0c, iStack_fc, iStack_f8, iStack_f4);
           if (cVar10 != '\0') {
             uStack_120 = 0;
             iStack_118 = 0;
@@ -17091,7 +17091,7 @@ void MiniCodeActionDealer::action_enterCourseHomeWork(uintptr_t p1, uintptr_t p2
           iVar3 = stub_MCodeStorage_unarchiveMCode(uVar1, &iStack_100, &iStack_118, &iStack_138);
           if (iVar3 < 0) {
             stub_func_0x0073df70(&iStack_134, ("[-1,\""), &iStack_138);
-            piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_134, iRam00ffff2c + 0xfffcec, 2));
+            piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_134, (uintptr_t)iRam00ffff2c, 2));
             aiStack_e4[0] = *piVar5;
             *piVar5 = iVar8 + 0xc;
             stub_func_0x01870a48(__b_p2, aiStack_e4);
@@ -17115,7 +17115,7 @@ void MiniCodeActionDealer::action_enterCourseHomeWork(uintptr_t p1, uintptr_t p2
           stub_func_0x0185d3c8(aiStack_e4, 0x18);
           stub_func_0x018455bc(aiStack_b0, 0);
           uVar4 = stub_func_0x0185a8a0(aiStack_e4 + 2, iStack_114, *(uint32_t *)(uintptr_t)(iStack_114 + -0xc));
-          stub_func_0x0185a8a0(uVar4, iRam00fffb14 + 0xfff8e0, 1);
+          stub_func_0x0185a8a0(uVar4, (uintptr_t)iRam00fffb14, 1);
           stub_func_0x0185a8a0(uVar4, iStack_118, *(uint32_t *)(uintptr_t)(iStack_118 + -0xc));
           uVar4 = stub_func_0x018471ec(aiStack_e4, &uStack_120);
           stub_func_0x01846560(uVar4, &uStack_130);
@@ -17130,11 +17130,11 @@ void MiniCodeActionDealer::action_enterCourseHomeWork(uintptr_t p1, uintptr_t p2
           requestEnterWorld((uintptr_t)(this));
           stub_func_0x0187157c(__b_p2, ("[0,\""), 4);
           stub_func_0x018719ac(__b_p2, &iStack_10c);
-          stub_func_0x01871b44(__b_p2, iRam00fffb20 + 0xfff96c, 3);
+          stub_func_0x01871b44(__b_p2, (uintptr_t)iRam00fffb20, 3);
           stub_func_0x018719ac(__b_p2, &iStack_110);
-          stub_func_0x01871b44(__b_p2, iRam00fffb24 + 0xfff980, 3);
+          stub_func_0x01871b44(__b_p2, (uintptr_t)iRam00fffb24, 3);
           stub_func_0x018719ac(__b_p2, &iStack_114);
-          stub_func_0x01871b44(__b_p2, iRam00fffb28 + 0xfff994, 2);
+          stub_func_0x01871b44(__b_p2, (uintptr_t)iRam00fffb28, 2);
           *(uint32_t *)(uintptr_t)(fld_0x0_u32() + 0x30) = 0;
           uVar4 = stub_MiniCodeUtils_getInstance();
           stub_MiniCodeUtils_getJsCurTime(&iStack_128, uVar4);
@@ -17275,7 +17275,7 @@ void MiniCodeActionDealer::action_setVisible_ModelLibBtn(uintptr_t p1, uintptr_t
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam010001f0, 2);
     stub_Array_json(&iStack_24, __b_p1);
     stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
-    iVar2 = *(int *)(uintptr_t)(iRam010001f8 + 0x10000d6);
+    iVar2 = *(int *)(uintptr_t)((uintptr_t)iRam010001f8);
     if (iStack_24 + -0xc != iVar2) {
       iVar6 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_24 + -4),-1,__ATOMIC_SEQ_CST);
       if (iVar6 < 1) {
@@ -17308,7 +17308,7 @@ void MiniCodeActionDealer::action_setVisible_ModelLibBtn(uintptr_t p1, uintptr_t
   else {
     puVar3 = (decltype(puVar3))(uintptr_t)((uint8_t *)(uintptr_t)stub_Array_get(__b_p1, 1));
     stub_MiniCodeManager_setRule(fld_0x0_u32(), 0xfffffffb, *puVar3);
-    stub_func_0x0187157c(__b_p2, iRam010001e8 + 0x1000098, 3);
+    stub_func_0x0187157c(__b_p2, (uintptr_t)iRam010001e8, 3);
   }
   return;
 }
@@ -17329,7 +17329,7 @@ void MiniCodeActionDealer::action_gotoMainMenuStage(uintptr_t p1, uintptr_t p2, 
   int iStack_30;
   int aiStack_2c [3];
 
-  iVar6 = iRam01000498 + 0x1000260;
+  iVar6 = (uintptr_t)iRam01000498;
   uVar1 = stub_Array_size(__b_p1);
   if (uVar1 < 2) {
     stub_ClientManager_gotoGame(**(uint32_t **)(uintptr_t)(iVar6 + iRam010004a0), ("MainMenuStage"), 0);
@@ -17397,7 +17397,7 @@ void MiniCodeActionDealer::action_gotoMainMenuStage(uintptr_t p1, uintptr_t p2, 
       stub_func_0x01871148(iStack_30 + -0xc, aiStack_2c);
     }
   }
-  stub_func_0x0187157c(__b_p2, iRam010004c0 + 0x100039e, 3);
+  stub_func_0x0187157c(__b_p2, (uintptr_t)iRam010004c0, 3);
   return;
 }
 
@@ -17418,7 +17418,7 @@ void MiniCodeActionDealer::action_getCourseHomeWorkList(uintptr_t p1, uintptr_t 
   int iStack_30;
   int aiStack_2c [3];
 
-  iVar5 = iRam0100079c + 0x10004d8;
+  iVar5 = (uintptr_t)iRam0100079c;
   uVar1 = stub_Array_size(__b_p1);
   if (1 < uVar1) {
     uVar1 = stub_Array_size(__b_p1);
@@ -17459,7 +17459,7 @@ void MiniCodeActionDealer::action_getCourseHomeWorkList(uintptr_t p1, uintptr_t 
     }
     else {
       stub_func_0x01000208(&iStack_38, aiStack_2c, 1);
-      iVar2 = stub_func_0x01870f5c(&iStack_38, iRam010007a0 + 0x100051e);
+      iVar2 = stub_func_0x01870f5c(&iStack_38, (uintptr_t)iRam010007a0);
       if (iVar2 == 0) {
         stub_func_0x0187157c(__b_p2, ("[-1, \"args(uin) err\"]"), 0x15);
         iVar2 = iStack_38 + -0xc;
@@ -17472,8 +17472,8 @@ void MiniCodeActionDealer::action_getCourseHomeWorkList(uintptr_t p1, uintptr_t 
         iStack_34 = iVar6 + 0xc;
         uVar3 = stub_MCodeStorage_GetInstance();
         stub_MCodeStorage_getCourseHWList(uVar3, &iStack_38, &iStack_34);
-        stub_func_0x0073df70(&iStack_30, iRam010007a8 + 0x100054a, &iStack_34);
-        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_30, iRam010007ac + 0x1000558, 1));
+        stub_func_0x0073df70(&iStack_30, (uintptr_t)iRam010007a8, &iStack_34);
+        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_30, (uintptr_t)iRam010007ac, 1));
         aiStack_2c[0] = *piVar4;
         *piVar4 = iVar6 + 0xc;
         stub_func_0x01870a48(__b_p2, aiStack_2c);
@@ -17521,7 +17521,7 @@ void MiniCodeActionDealer::action_getLocalMCodeList(uintptr_t p1, uintptr_t p2, 
   int iStack_30;
   int aiStack_2c [3];
 
-  iVar5 = iRam01000aa0 + 0x10007dc;
+  iVar5 = (uintptr_t)iRam01000aa0;
   uVar1 = stub_Array_size(__b_p1);
   if (1 < uVar1) {
     uVar1 = stub_Array_size(__b_p1);
@@ -17562,7 +17562,7 @@ void MiniCodeActionDealer::action_getLocalMCodeList(uintptr_t p1, uintptr_t p2, 
     }
     else {
       stub_func_0x01000208(&iStack_38, aiStack_2c, 1);
-      iVar2 = stub_func_0x01870f5c(&iStack_38, iRam01000aa4 + 0x1000822);
+      iVar2 = stub_func_0x01870f5c(&iStack_38, (uintptr_t)iRam01000aa4);
       if (iVar2 == 0) {
         stub_func_0x0187157c(__b_p2, ("[-1, \"args(uin) err\"]"), 0x15);
         iVar2 = iStack_38 + -0xc;
@@ -17575,8 +17575,8 @@ void MiniCodeActionDealer::action_getLocalMCodeList(uintptr_t p1, uintptr_t p2, 
         iStack_34 = iVar6 + 0xc;
         uVar3 = stub_MCodeStorage_GetInstance();
         stub_MCodeStorage_getLocalMCodeList(uVar3, &iStack_38, &iStack_34);
-        stub_func_0x0073df70(&iStack_30, iRam01000aac + 0x100084e, &iStack_34);
-        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_30, iRam01000ab0 + 0x100085c, 1));
+        stub_func_0x0073df70(&iStack_30, (uintptr_t)iRam01000aac, &iStack_34);
+        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_30, (uintptr_t)iRam01000ab0, 1));
         aiStack_2c[0] = *piVar4;
         *piVar4 = iVar6 + 0xc;
         stub_func_0x01870a48(__b_p2, aiStack_2c);
@@ -17626,7 +17626,7 @@ void MiniCodeActionDealer::action_createAutoLocalBackupCopy(uintptr_t p1, uintpt
   int iStack_38;
   int aiStack_34 [4];
 
-  iVar6 = iRam01000e2c + 0x1000ae2;
+  iVar6 = (uintptr_t)iRam01000e2c;
   uVar1 = stub_Array_size(__b_p1);
   if (uVar1 < 3) {
     return;
@@ -17706,8 +17706,8 @@ void MiniCodeActionDealer::action_createAutoLocalBackupCopy(uintptr_t p1, uintpt
     uVar3 = stub_MCodeStorage_GetInstance();
     stub_MCodeStorage_createAutoLocalBackupCopy(uVar3, &iStack_4c, &iStack_40);
     stub_MCodeStorage_getLcoalMCodeJmi(&iStack_3c, uVar3, &iStack_4c, &iStack_40);
-    stub_func_0x0073df70(&iStack_38, iRam01000e5c + 0x1000d04, &iStack_3c);
-    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_38, iRam01000e60 + 0x1000d12, 1));
+    stub_func_0x0073df70(&iStack_38, (uintptr_t)iRam01000e5c, &iStack_3c);
+    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_38, (uintptr_t)iRam01000e60, 1));
     aiStack_34[0] = *piVar2;
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam01000e30);
     *piVar2 = iVar6 + 0xc;
@@ -17764,7 +17764,7 @@ void MiniCodeActionDealer::action_createLocalBackupCopy(uintptr_t p1, uintptr_t 
   int iStack_38;
   int aiStack_34 [4];
 
-  iVar6 = iRam010012e4 + 0x1000f9a;
+  iVar6 = (uintptr_t)iRam010012e4;
   uVar1 = stub_Array_size(__b_p1);
   if (uVar1 < 3) {
     return;
@@ -17844,8 +17844,8 @@ void MiniCodeActionDealer::action_createLocalBackupCopy(uintptr_t p1, uintptr_t 
     uVar3 = stub_MCodeStorage_GetInstance();
     stub_MCodeStorage_createLocalBackupCopy(uVar3, &iStack_4c, &iStack_40);
     stub_MCodeStorage_getLcoalMCodeJmi(&iStack_3c, uVar3, &iStack_4c, &iStack_40);
-    stub_func_0x0073df70(&iStack_38, iRam01001314 + 0x10011bc, &iStack_3c);
-    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_38, iRam01001318 + 0x10011ca, 1));
+    stub_func_0x0073df70(&iStack_38, (uintptr_t)iRam01001314, &iStack_3c);
+    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_38, (uintptr_t)iRam01001318, 1));
     aiStack_34[0] = *piVar2;
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam010012e8);
     *piVar2 = iVar6 + 0xc;
@@ -17901,7 +17901,7 @@ void MiniCodeActionDealer::action_getAutoLocalBackupCopyList(uintptr_t p1, uintp
   int iStack_38;
   int aiStack_34 [4];
 
-  iVar6 = iRam01001798 + 0x1001452;
+  iVar6 = (uintptr_t)iRam01001798;
   uVar1 = stub_Array_size(__b_p1);
   if (uVar1 < 3) {
     return;
@@ -17982,8 +17982,8 @@ void MiniCodeActionDealer::action_getAutoLocalBackupCopyList(uintptr_t p1, uintp
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam0100179c);
     iStack_3c = iVar6 + 0xc;
     stub_MCodeStorage_getLocalBackupCopyList(uVar3, &iStack_48, &iStack_40, 0, &iStack_3c);
-    stub_func_0x0073df70(&iStack_38, iRam010017c8 + 0x1001678, &iStack_3c);
-    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_38, iRam010017cc + 0x1001684, 1));
+    stub_func_0x0073df70(&iStack_38, (uintptr_t)iRam010017c8, &iStack_3c);
+    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_38, (uintptr_t)iRam010017cc, 1));
     aiStack_34[0] = *piVar2;
     *piVar2 = iVar6 + 0xc;
     stub_func_0x01870a48(__b_p2, aiStack_34);
@@ -18038,7 +18038,7 @@ void MiniCodeActionDealer::action_getLocalBackupCopyList(uintptr_t p1, uintptr_t
   int iStack_38;
   int aiStack_34 [4];
 
-  iVar6 = iRam01001c44 + 0x10018fe;
+  iVar6 = (uintptr_t)iRam01001c44;
   uVar1 = stub_Array_size(__b_p1);
   if (uVar1 < 3) {
     return;
@@ -18119,8 +18119,8 @@ void MiniCodeActionDealer::action_getLocalBackupCopyList(uintptr_t p1, uintptr_t
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam01001c48);
     iStack_3c = iVar6 + 0xc;
     stub_MCodeStorage_getLocalBackupCopyList(uVar3, &iStack_48, &iStack_40, 1, &iStack_3c);
-    stub_func_0x0073df70(&iStack_38, iRam01001c74 + 0x1001b24, &iStack_3c);
-    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_38, iRam01001c78 + 0x1001b30, 1));
+    stub_func_0x0073df70(&iStack_38, (uintptr_t)iRam01001c74, &iStack_3c);
+    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_38, (uintptr_t)iRam01001c78, 1));
     aiStack_34[0] = *piVar2;
     *piVar2 = iVar6 + 0xc;
     stub_func_0x01870a48(__b_p2, aiStack_34);
@@ -18179,7 +18179,7 @@ void MiniCodeActionDealer::action_delLocalBackup(uintptr_t p1, uintptr_t p2, uin
   int iStack_38;
   int aiStack_34 [4];
 
-  iVar6 = iRam01002104 + 0x1001daa;
+  iVar6 = (uintptr_t)iRam01002104;
   uVar1 = stub_Array_size(__b_p1);
   if (uVar1 < 3) {
     return;
@@ -18258,7 +18258,7 @@ void MiniCodeActionDealer::action_delLocalBackup(uintptr_t p1, uintptr_t p2, uin
     stub_func_0x01000208(&iStack_50, aiStack_34, 2);
     uVar3 = stub_MCodeStorage_GetInstance();
     stub_MCodeStorage_getBackupMcodePath(&iStack_4c, uVar3, &iStack_54, &iStack_50);
-    uVar3 = stub_func_0x01870cd8(&iStack_4c, iRam01002134 + 0x1001fca, 0xffffffff, 1);
+    uVar3 = stub_func_0x01870cd8(&iStack_4c, (uintptr_t)iRam01002134, 0xffffffff, 1);
     stub_func_0x01871f40(&iStack_3c, &iStack_4c, 0, uVar3);
     stub_func_0x01870a48(&iStack_4c, &iStack_3c);
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam01002108);
@@ -18277,8 +18277,8 @@ void MiniCodeActionDealer::action_delLocalBackup(uintptr_t p1, uintptr_t p2, uin
     iStack_3c = iVar6 + 0xc;
     uVar3 = stub_MCodeStorage_GetInstance();
     stub_MCodeStorage_getLocalMCodeList(uVar3, &iStack_54, &iStack_3c);
-    stub_func_0x0073df70(&iStack_38, iRam01002138 + 0x100204e, &iStack_3c);
-    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_38, iRam0100213c + 0x100205a, 1));
+    stub_func_0x0073df70(&iStack_38, (uintptr_t)iRam01002138, &iStack_3c);
+    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_38, (uintptr_t)iRam0100213c, 1));
     aiStack_34[0] = *piVar2;
     *piVar2 = iVar6 + 0xc;
     stub_func_0x01870a48(__b_p2, aiStack_34);
@@ -18359,7 +18359,7 @@ void MiniCodeActionDealer::action_checkSnapShot(uintptr_t p1, uintptr_t p2, uint
   int iStack_b4;
   int aiStack_b0 [35];
 
-  iVar7 = iRam010026d4 + 0x10023da;
+  iVar7 = (uintptr_t)iRam010026d4;
   uVar1 = stub_Array_size(__b_p1);
   if (uVar1 < 4) {
     return;
@@ -18487,8 +18487,8 @@ void MiniCodeActionDealer::action_checkSnapShot(uintptr_t p1, uintptr_t p2, uint
         stub_func_0x0185af7c(aiStack_e4 + 2, uVar3);
         iStack_100 = iVar4 + 0xc;
         stub_func_0x01847778(aiStack_e4, &iStack_100);
-        stub_func_0x0073df70(&iStack_fc, iRam01002aa0 + 0x10027fe, &iStack_100);
-        piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_fc, iRam01002aa4 + 0x100280a, 1));
+        stub_func_0x0073df70(&iStack_fc, (uintptr_t)iRam01002aa0, &iStack_100);
+        piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_fc, (uintptr_t)iRam01002aa4, 1));
         iStack_f8 = *piVar2;
         *piVar2 = iVar4 + 0xc;
         piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018719ac(&iStack_f8, &iStack_104));
@@ -18604,7 +18604,7 @@ void MiniCodeActionDealer::action_delCourseHomeWork(uintptr_t p1, uintptr_t p2, 
   int iStack_38;
   int aiStack_34 [4];
 
-  iVar6 = iRam01002f78 + 0x1002c8a;
+  iVar6 = (uintptr_t)iRam01002f78;
   uVar1 = stub_Array_size(__b_p1);
   if (uVar1 < 4) {
     return;
@@ -18719,7 +18719,7 @@ void MiniCodeActionDealer::action_delCourseHomeWork(uintptr_t p1, uintptr_t p2, 
       stub_func_0x01871e10(&iStack_50, uVar3);
       uVar3 = stub_MCodeStorage_GetInstance();
       stub_MCodeStorage_getCourseHWMcodePath(&iStack_4c, uVar3, &iStack_5c, &iStack_54, &iStack_50);
-      uVar3 = stub_func_0x01870cd8(&iStack_4c, iRam01003328 + 0x100300e, 0xffffffff, 1);
+      uVar3 = stub_func_0x01870cd8(&iStack_4c, (uintptr_t)iRam01003328, 0xffffffff, 1);
       stub_func_0x01871f40(aiStack_34, &iStack_4c, 0, uVar3);
       stub_func_0x01870a48(&iStack_4c, aiStack_34);
       iVar6 = *(int *)(uintptr_t)(iVar6 + iRam01003324);
@@ -18738,8 +18738,8 @@ void MiniCodeActionDealer::action_delCourseHomeWork(uintptr_t p1, uintptr_t p2, 
       iStack_3c = iVar6 + 0xc;
       uVar3 = stub_MCodeStorage_GetInstance();
       stub_MCodeStorage_getCourseHWList(uVar3, &iStack_5c, &iStack_3c);
-      stub_func_0x0073df70(&iStack_38, iRam0100332c + 0x1003094, &iStack_3c);
-      piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_38, iRam01003330 + 0x10030a0, 1));
+      stub_func_0x0073df70(&iStack_38, (uintptr_t)iRam0100332c, &iStack_3c);
+      piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_38, (uintptr_t)iRam01003330, 1));
       aiStack_34[0] = *piVar2;
       *piVar2 = iVar6 + 0xc;
       stub_func_0x01870a48(__b_p2, aiStack_34);
@@ -18859,7 +18859,7 @@ uintptr_t MiniCodeActionDealer::action_enterWorldEx(uintptr_t p1, uintptr_t p2, 
   int aiStack_38 [2];
   int *piStack_30;
 
-  iVar6 = iRam01003808 + 0x10034a8;
+  iVar6 = (uintptr_t)iRam01003808;
   uVar1 = stub_Array_size(__b_p1);
   if (uVar1 < 7) {
   return 0;
@@ -19203,7 +19203,7 @@ void MiniCodeActionDealer::action_configSetView(uintptr_t p1, uintptr_t p2, uint
   int iStack_30;
   int aiStack_2c [3];
 
-  iVar5 = iRam01004280 + 0x100408c;
+  iVar5 = (uintptr_t)iRam01004280;
   puVar6 = (decltype(puVar6))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar5 + iRam01004284));
   iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)*puVar6 + 0xbc)))());
   if (((iVar1 == 0) || ((char)fld_0x2c_u32() != '\0')) &&
@@ -19260,7 +19260,7 @@ void MiniCodeActionDealer::action_configSetView(uintptr_t p1, uintptr_t p2, uint
       }
     }
   }
-  stub_func_0x0187157c(__b_p2, iRam01004288 + 0x100411e, 3);
+  stub_func_0x0187157c(__b_p2, (uintptr_t)iRam01004288, 3);
   return;
 }
 
@@ -19280,7 +19280,7 @@ void MiniCodeActionDealer::action_configSetViewDistance(uintptr_t p1, uintptr_t 
   int iStack_30;
   int aiStack_2c [3];
 
-  iVar5 = iRam010044ac + 0x10042bc;
+  iVar5 = (uintptr_t)iRam010044ac;
   uVar1 = stub_Array_size(__b_p1);
   if (1 < uVar1) {
     uVar1 = stub_Array_size(__b_p1);
@@ -19334,7 +19334,7 @@ void MiniCodeActionDealer::action_configSetViewDistance(uintptr_t p1, uintptr_t 
       stub_ClientManager_appalyGameSetData(*puVar6, iVar2 != iVar5);
     }
   }
-  stub_func_0x0187157c(__b_p2, iRam010044b0 + 0x1004326, 3);
+  stub_func_0x0187157c(__b_p2, (uintptr_t)iRam010044b0, 3);
   return;
 }
 
@@ -19365,7 +19365,7 @@ void MiniCodeActionDealer::action_restoreAutoLocalBackupCopy(uintptr_t p1, uintp
   int iStack_b4;
   int aiStack_b0 [35];
 
-  iVar8 = iRam010047e0 + 0x10044ea;
+  iVar8 = (uintptr_t)iRam010047e0;
   uVar1 = stub_Array_size(__b_p1);
   if (uVar1 < 4) {
     return;
@@ -19485,8 +19485,8 @@ void MiniCodeActionDealer::action_restoreAutoLocalBackupCopy(uintptr_t p1, uintp
       stub_func_0x0185af7c(aiStack_e4 + 2, uVar3);
       iStack_108 = iVar5 + 0xc;
       stub_func_0x01847778(aiStack_e4, &iStack_108);
-      stub_func_0x0073df70(&iStack_104, iRam01004b84 + 0x10048b2, &iStack_108);
-      piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_104, iRam01004b88 + 0x10048be, 1));
+      stub_func_0x0073df70(&iStack_104, (uintptr_t)iRam01004b84, &iStack_108);
+      piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_104, (uintptr_t)iRam01004b88, 1));
       iStack_100 = *piVar2;
       *piVar2 = iVar5 + 0xc;
       piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018719ac(&iStack_100, &iStack_10c));
@@ -19597,7 +19597,7 @@ void MiniCodeActionDealer::action_restoreLocalBackupCopy(uintptr_t p1, uintptr_t
   int iStack_b4;
   int aiStack_b0 [35];
 
-  iVar8 = iRam01004fe0 + 0x1004ce6;
+  iVar8 = (uintptr_t)iRam01004fe0;
   uVar1 = stub_Array_size(__b_p1);
   if (uVar1 < 4) {
     return;
@@ -19717,8 +19717,8 @@ void MiniCodeActionDealer::action_restoreLocalBackupCopy(uintptr_t p1, uintptr_t
       stub_func_0x0185af7c(aiStack_e4 + 2, uVar3);
       iStack_108 = iVar5 + 0xc;
       stub_func_0x01847778(aiStack_e4, &iStack_108);
-      stub_func_0x0073df70(&iStack_104, iRam01005380 + 0x10050ae, &iStack_108);
-      piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_104, iRam01005384 + 0x10050ba, 1));
+      stub_func_0x0073df70(&iStack_104, (uintptr_t)iRam01005380, &iStack_108);
+      piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_104, (uintptr_t)iRam01005384, 1));
       iStack_100 = *piVar2;
       *piVar2 = iVar5 + 0xc;
       piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018719ac(&iStack_100, &iStack_10c));
@@ -19829,7 +19829,7 @@ void MiniCodeActionDealer::action_delAutoLocalBackupCopy(uintptr_t p1, uintptr_t
   int iStack_b4;
   int aiStack_b0 [35];
 
-  iVar8 = iRam010057d8 + 0x10054e2;
+  iVar8 = (uintptr_t)iRam010057d8;
   uVar1 = stub_Array_size(__b_p1);
   if (uVar1 < 4) {
     return;
@@ -19949,8 +19949,8 @@ void MiniCodeActionDealer::action_delAutoLocalBackupCopy(uintptr_t p1, uintptr_t
       stub_func_0x0185af7c(aiStack_e4 + 2, uVar3);
       iStack_108 = iVar5 + 0xc;
       stub_func_0x01847778(aiStack_e4, &iStack_108);
-      stub_func_0x0073df70(&iStack_104, iRam01005b7c + 0x10058aa, &iStack_108);
-      piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_104, iRam01005b80 + 0x10058b6, 1));
+      stub_func_0x0073df70(&iStack_104, (uintptr_t)iRam01005b7c, &iStack_108);
+      piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_104, (uintptr_t)iRam01005b80, 1));
       iStack_100 = *piVar2;
       *piVar2 = iVar5 + 0xc;
       piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018719ac(&iStack_100, &iStack_10c));
@@ -20061,7 +20061,7 @@ void MiniCodeActionDealer::action_delLocalBackupCopy(uintptr_t p1, uintptr_t p2,
   int iStack_b4;
   int aiStack_b0 [35];
 
-  iVar8 = iRam01005fd8 + 0x1005cde;
+  iVar8 = (uintptr_t)iRam01005fd8;
   uVar1 = stub_Array_size(__b_p1);
   if (uVar1 < 4) {
     return;
@@ -20181,8 +20181,8 @@ void MiniCodeActionDealer::action_delLocalBackupCopy(uintptr_t p1, uintptr_t p2,
       stub_func_0x0185af7c(aiStack_e4 + 2, uVar3);
       iStack_108 = iVar5 + 0xc;
       stub_func_0x01847778(aiStack_e4, &iStack_108);
-      stub_func_0x0073df70(&iStack_104, iRam01006378 + 0x10060a6, &iStack_108);
-      piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_104, iRam0100637c + 0x10060b2, 1));
+      stub_func_0x0073df70(&iStack_104, (uintptr_t)iRam01006378, &iStack_108);
+      piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_104, (uintptr_t)iRam0100637c, 1));
       iStack_100 = *piVar2;
       *piVar2 = iVar5 + 0xc;
       piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018719ac(&iStack_100, &iStack_10c));
@@ -20305,9 +20305,9 @@ void MiniCodeActionDealer::action_finishRecord(uintptr_t p1, uintptr_t p2, uintp
   iVar3 = __aeabi_d2iz();
   if ((iVar3 == 0) || (lVar7 == 0)) {
     stub_func_0x0187157c(__b_p2, ("[-1,"), 4);
-    stub_func_0x01871b44(__b_p2, iRam01006860 + 0x10066f0, 1);
+    stub_func_0x01871b44(__b_p2, (uintptr_t)iRam01006860, 1);
     stub_func_0x01871b44(__b_p2, ("args err"), 8);
-    stub_func_0x01871b44(__b_p2, iRam01006868 + 0x1006708, 2);
+    stub_func_0x01871b44(__b_p2, (uintptr_t)iRam01006868, 2);
   }
   else {
     iVar5 = *(int *)(uintptr_t)(iVar6 + iRam01006838);
@@ -20327,10 +20327,10 @@ void MiniCodeActionDealer::action_finishRecord(uintptr_t p1, uintptr_t p2, uintp
     getMp4FullPath((uintptr_t)(&iStack_e8));
     uVar2 = stub_MiniCodeFileManager_getInstance();
     stub_MiniCodeFileManager_copyFile(uVar2, iStack_e8, iStack_f0);
-    stub_func_0x0187157c(__b_p2, iRam0100683c + 0x10065ea, 3);
-    stub_func_0x01871b44(__b_p2, iRam01006840 + 0x10065f6, 1);
+    stub_func_0x0187157c(__b_p2, (uintptr_t)iRam0100683c, 3);
+    stub_func_0x01871b44(__b_p2, (uintptr_t)iRam01006840, 1);
     stub_func_0x018719ac(__b_p2, &iStack_ec);
-    stub_func_0x01871b44(__b_p2, iRam01006844 + 0x100660a, 2);
+    stub_func_0x01871b44(__b_p2, (uintptr_t)iRam01006844, 2);
     iVar3 = iStack_e8 + -0xc;
     if ((iVar3 != iVar5) && (iVar4 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_e8 + -4),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
       stub_func_0x01871148(iVar3, auStack_100);
@@ -20403,7 +20403,7 @@ void MiniCodeActionDealer::action_playChosenEffect(uintptr_t p1, uintptr_t p2, u
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01006a50, 2);
     stub_Array_json(aiStack_2c, __b_p1);
     stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_2c[0]);
-    iVar2 = *(int *)(uintptr_t)(iRam01006a58 + 0x1006928);
+    iVar2 = *(int *)(uintptr_t)((uintptr_t)iRam01006a58);
     if (aiStack_2c[0] + -0xc != iVar2) {
       iVar6 = __atomic_fetch_add((int32_t *)(uintptr_t)(aiStack_2c[0] + -4),-1,__ATOMIC_SEQ_CST);
       if (iVar6 < 1) {
@@ -20441,9 +20441,9 @@ void MiniCodeActionDealer::action_playChosenEffect(uintptr_t p1, uintptr_t p2, u
     iVar2 = stub_MiniCodeManager_getRoleByObjId(uVar7, uVar3);
     if (iVar2 != 0) {
       stub_MiniCodeManager_playChosenEffect(*(uint32_t *)(uintptr_t)this);
-      stub_func_0x0187157c(__b_p2, iRam01006a44 + 0x10068de, 3);
+      stub_func_0x0187157c(__b_p2, (uintptr_t)iRam01006a44, 3);
     }
-    stub_func_0x0187157c(__b_p2, iRam01006a48 + 0x10068ea, 3);
+    stub_func_0x0187157c(__b_p2, (uintptr_t)iRam01006a48, 3);
   }
   return;
 }
@@ -20469,7 +20469,7 @@ void MiniCodeActionDealer::action_changeGameMode(uintptr_t p1, uintptr_t p2, uin
   int iStack_b4;
   int aiStack_b0 [35];
 
-  iVar5 = iRam01006d9c + 0x1006a7c;
+  iVar5 = (uintptr_t)iRam01006d9c;
   if (*(int *)(uintptr_t)(fld_0x0_u32() + 0x54) == 0) {
     return;
   }
@@ -20490,7 +20490,7 @@ void MiniCodeActionDealer::action_changeGameMode(uintptr_t p1, uintptr_t p2, uin
     uVar2 = stub_MiniCodeUtils_getInstance();
     stub_MiniCodeUtils_intToString(uVar2, &iStack_e8, *(uint32_t *)(uintptr_t)(fld_0x0_u32() + 200));
     stub_func_0x0073df70(aiStack_e4, ("MiniTimer:deleteTimer("), &iStack_e8);
-    piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(aiStack_e4, iRam01006dac + 0x1006b18, 1));
+    piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(aiStack_e4, (uintptr_t)iRam01006dac, 1));
     iVar8 = *piVar3;
     *piVar3 = iVar1 + 0xc;
     if ((aiStack_e4[0] + -0xc != iVar1) &&
@@ -20512,7 +20512,7 @@ void MiniCodeActionDealer::action_changeGameMode(uintptr_t p1, uintptr_t p2, uin
   stub_MiniCodeManager_removeChosenEffect(iVar1);
   stub_MiniCodeManager_removeAllRoles(*(uint32_t *)(uintptr_t)this);
   uVar2 = stub_ScriptVM_game();
-  stub_ScriptVM_callFunction(uVar2, ("ChangeGameModeBtn_OnClick"), iRam01006db4 + 0x1006b7c);
+  stub_ScriptVM_callFunction(uVar2, ("ChangeGameModeBtn_OnClick"), (uintptr_t)iRam01006db4);
   iVar1 = *(int *)(uintptr_t)(*piVar6 + 0x18);
   iVar8 = *(int *)(uintptr_t)(*piVar6 + 0x60);
   if (iVar1 != 0) {
@@ -20532,16 +20532,16 @@ void MiniCodeActionDealer::action_changeGameMode(uintptr_t p1, uintptr_t p2, uin
   }
   if ((iVar8 == 4) && (iVar1 = stub_MiniCodeManager_getInstance(), *(int *)(uintptr_t)(iVar1 + 0x1c) != 0)) {
     iVar1 = stub_MiniCodeManager_getInstance();
-    ((FnPtr_t)(*(void **)(uintptr_t)(iVar1 + 0x1c)))(0xfffffff2,iRam01006dd4 + 0x1006cc4);
+    ((FnPtr_t)(*(void **)(uintptr_t)(iVar1 + 0x1c)))(0xfffffff2,(uintptr_t)iRam01006dd4);
   }
 LAB_01006bcc:
   fld_0x2c_u8() = 1;
   stub_func_0x0185d3c8(aiStack_e4, 0x18);
   stub_func_0x0185af7c(aiStack_e4 + 2, iVar8);
   stub_func_0x0185c90c(&iStack_e8, aiStack_e4 + 3);
-  stub_func_0x0187157c(__b_p2, iRam01006db8 + 0x1006bfa, 3);
+  stub_func_0x0187157c(__b_p2, (uintptr_t)iRam01006db8, 3);
   stub_func_0x018719ac(__b_p2, &iStack_e8);
-  stub_func_0x01871b44(__b_p2, iRam01006dbc + 0x1006c0e, 1);
+  stub_func_0x01871b44(__b_p2, (uintptr_t)iRam01006dbc, 1);
   iVar8 = iStack_e8 + -0xc;
   iVar1 = *(int *)(uintptr_t)(iVar5 + iRam01006da4);
   if ((iVar8 != iVar1) && (iVar4 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_e8 + -4),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
@@ -20645,7 +20645,7 @@ uintptr_t MiniCodeActionDealer::action_saveCourseHomeWork(uintptr_t p1, uintptr_
   if (uVar1 < 8) {
   return 0;
   }
-  iVar6 = *(int *)(uintptr_t)(iRam010070dc + 0x1006e0e);
+  iVar6 = *(int *)(uintptr_t)((uintptr_t)iRam010070dc);
   iStack_74 = iVar6 + 0xc;
   iStack_70 = iStack_74;
   iStack_6c = iStack_74;
@@ -20933,12 +20933,12 @@ LAB_01007336:
             stub_MCodeStorage_saveToCourseHW(uVar2, &iStack_74, aiStack_a4);
             stub_MiniCodeManager_setAutoSaveFlag(fld_0x0_u32(), 1);
             if (*(int *)(uintptr_t)(iStack_38 + -0xc) == 0) {
-              stub_func_0x018722e4(&iStack_ec, iRam01007ba8 + 0x10078c0, auStack_160);
+              stub_func_0x018722e4(&iStack_ec, (uintptr_t)iRam01007ba8, auStack_160);
             }
             else {
               stub_func_0x01871e10(&iStack_ec, &iStack_38);
             }
-            piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871854(&iStack_ec, 0, iRam01007bac + 0x10078cc));
+            piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871854(&iStack_ec, 0, (uintptr_t)iRam01007bac));
             iVar3 = iRam01007bb0;
             aiStack_98[0] = *piVar4;
             *piVar4 = iVar6 + 0xc;
@@ -20946,13 +20946,13 @@ LAB_01007336:
             aiStack_8c[0] = *piVar4;
             *piVar4 = iVar6 + 0xc;
             if (*(int *)(uintptr_t)(aiStack_a4[0] + -0xc) == 0) {
-              stub_func_0x018722e4(&iStack_e8, iRam01007bb4 + 0x1007902, auStack_15c);
+              stub_func_0x018722e4(&iStack_e8, (uintptr_t)iRam01007bb4, auStack_15c);
             }
             else {
               stub_func_0x01871e10(&iStack_e8, aiStack_a4);
             }
             stub_func_0x0077c0c0(&iStack_e4, aiStack_8c, &iStack_e8);
-            piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871c44(&iStack_e4, iRam01007bb8 + 0x100791a));
+            piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871c44(&iStack_e4, (uintptr_t)iRam01007bb8));
             aiStack_80[0] = *piVar4;
             *piVar4 = iVar6 + 0xc;
             stub_func_0x01870a48(__b_p2, aiStack_80);
@@ -21103,7 +21103,7 @@ uintptr_t MiniCodeActionDealer::action_saveLocalBackup(uintptr_t p1, uintptr_t p
   if (uVar1 < 8) {
   return 0;
   }
-  iVar7 = *(int *)(uintptr_t)(iRam01007fd0 + 0x1007d02);
+  iVar7 = *(int *)(uintptr_t)((uintptr_t)iRam01007fd0);
   iStack_74 = iVar7 + 0xc;
   iStack_70 = iStack_74;
   iStack_6c = iStack_74;
@@ -21438,12 +21438,12 @@ LAB_0100822a:
             stub_MCodeStorage_saveToBackup(uVar2, &iStack_74, aiStack_a4, 1);
             stub_MiniCodeManager_setAutoSaveFlag(fld_0x0_u32(), 1);
             if (*(int *)(uintptr_t)(iStack_38 + -0xc) == 0) {
-              stub_func_0x018722e4(&iStack_110, iRam01008bf8 + 0x10088dc, auStack_194);
+              stub_func_0x018722e4(&iStack_110, (uintptr_t)iRam01008bf8, auStack_194);
             }
             else {
               stub_func_0x01871e10(&iStack_110, &iStack_38);
             }
-            piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871854(&iStack_110, 0, iRam01008bfc + 0x10088e8));
+            piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871854(&iStack_110, 0, (uintptr_t)iRam01008bfc));
             iVar3 = iRam01008c00;
             aiStack_98[0] = *piVar4;
             *piVar4 = iVar7 + 0xc;
@@ -21451,13 +21451,13 @@ LAB_0100822a:
             aiStack_8c[0] = *piVar4;
             *piVar4 = iVar7 + 0xc;
             if (*(int *)(uintptr_t)(aiStack_a4[0] + -0xc) == 0) {
-              stub_func_0x018722e4(&iStack_10c, iRam01008c04 + 0x100891e, auStack_190);
+              stub_func_0x018722e4(&iStack_10c, (uintptr_t)iRam01008c04, auStack_190);
             }
             else {
               stub_func_0x01871e10(&iStack_10c, aiStack_a4);
             }
             stub_func_0x0077c0c0(&iStack_108, aiStack_8c, &iStack_10c);
-            piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871c44(&iStack_108, iRam01008c08 + 0x1008936));
+            piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871c44(&iStack_108, (uintptr_t)iRam01008c08));
             aiStack_80[0] = *piVar4;
             *piVar4 = iVar7 + 0xc;
             stub_func_0x01870a48(__b_p2, aiStack_80);
@@ -21589,7 +21589,7 @@ uintptr_t MiniCodeActionDealer::copyBlocks(int n1, int n2, uintptr_t p3, uintptr
   int iStack_40;
   int iStack_3c;
 
-  iVar3 = iRam0100962c + 0x10093d8;
+  iVar3 = (uintptr_t)iRam0100962c;
   if ((fld_0x4_u32() != 0) && (*(int *)(uintptr_t)(fld_0x4_u32() + 0x90) != 0)) {
     iVar13 = __fldd((uintptr_t)__b_p5, 0);
     iVar14 = __fldd((uintptr_t)__b_p4, 0);
@@ -21860,7 +21860,7 @@ LAB_010096f2:
         }
       }
       *(uint8_t *)(uintptr_t)(fld_0x0_u32() + 0x3c) = 0;
-      stub_func_0x0187157c(__b_p6, iRam01009630 + 0x100954c, 3);
+      stub_func_0x0187157c(__b_p6, (uintptr_t)iRam01009630, 3);
       if (iStack_8c != 0) {
         ::operator delete((void *)(uintptr_t)0);
       }
@@ -21928,7 +21928,7 @@ void MiniCodeActionDealer::action_copyBlocks(uintptr_t p1, uintptr_t p2, uintptr
   int iStack_38;
   int aiStack_34 [4];
 
-  iVar11 = iRam01009ea8 + 0x1009c04;
+  iVar11 = (uintptr_t)iRam01009ea8;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01009ec8, 2);
@@ -22114,7 +22114,7 @@ void MiniCodeActionDealer::action_copyBlocks(uintptr_t p1, uintptr_t p2, uintptr
               stub_func_0x00fe0168(iStack_78 + -0xc, &iStack_50);
               return;
             }
-            stub_func_0x0187157c(__b_p2, iRam0100a274 + 0x100a21a, 3);
+            stub_func_0x0187157c(__b_p2, (uintptr_t)iRam0100a274, 3);
             iVar11 = *(int *)(uintptr_t)(iVar11 + iRam0100a248);
             if ((iStack_54 + -0xc != iVar11) &&
                (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_54 + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
@@ -22223,7 +22223,7 @@ void MiniCodeActionDealer::saveBlocks(int n1, uintptr_t p2, uintptr_t p3, int n4
   int iStack_40;
   int iStack_3c;
 
-  iVar8 = iRam0100aa34 + 0x100a72c;
+  iVar8 = (uintptr_t)iRam0100aa34;
   if ((fld_0x4_u32() == 0) || (*(int *)(uintptr_t)(fld_0x4_u32() + 0x90) == 0)) {
 LAB_0100aab4:
     stub_func_0x0187157c(__b_p5, ("[-1]"), 4);
@@ -22344,11 +22344,11 @@ LAB_0100a950:
     iVar10 = iVar6;
     if ((bVar11) && (*(int *)(uintptr_t)(iVar6 + 0x10) <= n4)) goto LAB_0100aa02;
   }
-  iVar6 = stub_func_0x0100a624(iVar2 + 0xe4, iVar10, iRam0100aa44 + 0x100a9fe, auStack_94 + -4, auStack_a8);
+  iVar6 = stub_func_0x0100a624(iVar2 + 0xe4, iVar10, (uintptr_t)iRam0100aa44, auStack_94 + -4, auStack_a8);
 LAB_0100aa02:
   stub_func_0x00fe3e48(iVar6 + 0x14, &iStack_8c);
   *(uint8_t *)(uintptr_t)(fld_0x0_u32() + 0x3c) = 0;
-  stub_func_0x0187157c(__b_p5, iRam0100aa48 + 0x100aa1e, 3);
+  stub_func_0x0187157c(__b_p5, (uintptr_t)iRam0100aa48, 3);
   if (iStack_78 != 0) {
     iVar10 = *(int *)(uintptr_t)(iVar8 + iRam0100aa3c);
     iVar8 = iStack_78;
@@ -22405,7 +22405,7 @@ void MiniCodeActionDealer::action_saveBlocks(uintptr_t p1, uintptr_t p2, uintptr
   int iStack_30;
   int iStack_2c;
 
-  iVar10 = iRam0100ad9c + 0x100aaf8;
+  iVar10 = (uintptr_t)iRam0100ad9c;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
     stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam0100adbc, 2);
@@ -22527,7 +22527,7 @@ void MiniCodeActionDealer::action_saveBlocks(uintptr_t p1, uintptr_t p2, uintptr
               (int)((iStack_30 - iStack_3c) + uVar1 ^ uVar1) < 0x65)) &&
              (uVar1 =(( iStack_2c - iStack_38 )>> 0x1f),
              (int)((iStack_2c - iStack_38) + uVar1 ^ uVar1) < 0x65)) {
-            stub_func_0x018722e4(&iStack_44, iRam0100b158 + 0x100b072, &iStack_4c);
+            stub_func_0x018722e4(&iStack_44, (uintptr_t)iRam0100b158, &iStack_4c);
             uVar7 = __aeabi_d2iz(uVar7, uVar8);
             uVar8 = __aeabi_d2iz(uVar5, uVar9);
             saveBlocks(uVar7, (uintptr_t)(&iStack_40), (uintptr_t)(&iStack_34), uVar8, __b_p2, (uintptr_t)(&iStack_44));
@@ -22544,7 +22544,7 @@ void MiniCodeActionDealer::action_saveBlocks(uintptr_t p1, uintptr_t p2, uintptr
             stub_func_0x00fe0168(iStack_5c + -0xc, &iStack_44);
             return;
           }
-          stub_func_0x0187157c(__b_p2, iRam0100b154 + 0x100afa0, 3);
+          stub_func_0x0187157c(__b_p2, (uintptr_t)iRam0100b154, 3);
           iVar10 = *(int *)(uintptr_t)(iVar10 + iRam0100b13c);
         }
         if ((iStack_50 + -0xc != iVar10) &&

@@ -471,7 +471,7 @@ Frame::Frame(Frame const& p1)
         if (iVar5 == 0) {
           piVar2 = (int *)(uintptr_t)::operator new(0xe8);
           ((void)0);
-          *piVar2 = *(int *)(iRam00f145e8 + 0xf142ea) + 8;
+          *piVar2 = *(int *)((uintptr_t)iRam00f145e8) + 8;
           piVar2[0x28] = piVar10[0x28];
           piVar2[0x29] = piVar10[0x29];
           piVar2[0x2a] = piVar10[0x2a];
@@ -702,7 +702,7 @@ LAB_00f14570:
                                   if (iVar5 == 0) {
                                     piVar2 = (int *)(uintptr_t)::operator new(sizeof(Frame));
                                     (::new ((void *)(piVar2)) Frame());
-                                    *piVar2 = *(int *)(iRam00f14b84 + 0xf149fc) + 8;
+                                    *piVar2 = *(int *)((uintptr_t)iRam00f14b84) + 8;
                                     stub_stub_func_0x00f12538(piVar2 + 0x59,piVar10 + 0x59);
                                     piVar2[0x5c] = piVar10[0x5c];
                                     piVar2[0x5d] = piVar10[0x5d];
@@ -1066,7 +1066,7 @@ void Frame::UpdateSelf(float f1)
       iVar1 = (ui01_asf(uVar2) >= ui01_asf(uVar5));
       if (iVar1 != 0) {
         ui01_db((double)ui01_asf(uVar5));
-        this->CallScript((char const *)(uintptr_t)(0x2c), (char const *)(uintptr_t)(iRam00f11f08 + 0xf11e20));
+        this->CallScript((char const *)(uintptr_t)(0x2c), (char const *)(uintptr_t)((uintptr_t)iRam00f11f08));
         (*(uint32_t *)((char *)thAt<0x11c>(this))) = 0;
       }
     }
@@ -1137,7 +1137,7 @@ void Frame::Draw()
   uint32_t uVar13;
   uint uVar14;
 
-  iVar8 = iRam00f12180 + 0xf11f22;
+  iVar8 = (uintptr_t)iRam00f12180;
   if ((*(int32_t *)((char *)thAt<0xdc>(this))) << 0x1c < 0) {
     ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iVar8 + iRam00f12184) + thVSlot<0xa4>()))))
               ((int *)**(uint32_t **)(iVar8 + iRam00f12184),((uintptr_t)this) + 0x3c);
@@ -1163,7 +1163,7 @@ void Frame::Draw()
         uVar11 = 0x3f800000;
       }
       else {
-        this->CallScript((char const *)(uintptr_t)(0x33), (char const *)(uintptr_t)(iRam00f12188 + 0xf12178));
+        this->CallScript((char const *)(uintptr_t)(0x33), (char const *)(uintptr_t)((uintptr_t)iRam00f12188));
         uVar11 = 0x3f800000;
       }
     }
@@ -1301,7 +1301,7 @@ int Frame::Save(tinyxml2::XMLElement* p1, bool b2)
   int aiStack_2c [2];
 
   iVar1 = LayoutFrame::Save(p1, b2);
-  iVar10 = iRam00f12b7c + 0xf12896;
+  iVar10 = (uintptr_t)iRam00f12b7c;
   iVar2 = iVar1;
   if (iVar1 == 0) {
     iVar2 = stub_stub_func_0x00f13e82();
@@ -1315,7 +1315,7 @@ int Frame::Save(tinyxml2::XMLElement* p1, bool b2)
       iVar7 = extraout_r3;
     }
     if (iVar7 != *(int *)(iVar6 + 0x1c)) {
-      uVar14 = *(uint32_t *)(iVar7 * 4 + iRam00f12b80 + 0xf128bc);
+      uVar14 = *(uint32_t *)(iVar7 * 4 + (uintptr_t)iRam00f12b80);
       uVar3 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, ("frameStrata"));
       stub_stub_XMLAttribute_SetAttribute_2(uVar3, uVar14);
     }
@@ -1461,14 +1461,14 @@ LAB_00f1374a:
       uVar3 = stub_stub_XMLElement_FindOrCreateAttribute(iVar1, iVar7);
       stub_stub_XMLAttribute_SetAttribute_2(uVar3, iVar2);
     }
-    iVar7 = iRam00f132ec + 0xf130ec;
+    iVar7 = (uintptr_t)iRam00f132ec;
     iVar2 = stub_stub_XMLElement_Attribute(iVar1, iVar7, 0);
     if (iVar2 == 0) {
       pcVar5 = (char *)(*(uint32_t *)((char *)thAt<0x14>(this)));
       if ((pcVar5 == 0) || (*pcVar5 == '\0')) {
         iVar2 = (*(uint32_t *)((char *)thAt<0x134>(this)));
         if (iVar2 != 0) {
-          uVar3 = stub_stub_XMLElement_FindOrCreateAttribute(iVar1, iRam00f13a24 + 0xf13732);
+          uVar3 = stub_stub_XMLElement_FindOrCreateAttribute(iVar1, (uintptr_t)iRam00f13a24);
           stub_stub_XMLAttribute_SetAttribute(uVar3, iVar2);
         }
         goto LAB_00f1310c;
@@ -1498,7 +1498,7 @@ LAB_00f1310c:
           stub_stub_func_0x00f13de4();
         }
         uStack_30 = 0;
-        stub_func_0x018722e4(aiStack_2c,iRam00f1368c + 0xf133a0,&uStack_38);
+        stub_func_0x018722e4(aiStack_2c,(uintptr_t)iRam00f1368c,&uStack_38);
         iVar2 = stub_GetNodePointerByName(iVar1,("Frames"),&uStack_30,aiStack_2c);
         iVar7 = *(int *)(iVar10 + iRam00f13694);
         if (aiStack_2c[0] + -0xc != iVar7) {
@@ -1526,7 +1526,7 @@ LAB_00f1310c:
     if (((char *)(*(uint32_t *)((char *)thAt<0x14>(this))) == 0) || (*(char *)(*(uint32_t *)((char *)thAt<0x14>(this))) == '\0')) {
       uStack_38 = 0;
       puVar16 = &uStack_34;
-      stub_func_0x018722e4(aiStack_2c,iRam00f132f0 + 0xf1316c,puVar16);
+      stub_func_0x018722e4(aiStack_2c,(uintptr_t)iRam00f132f0,puVar16);
       iVar2 = stub_GetNodePointerByName(iVar1,("Scripts"),&uStack_38,aiStack_2c);
       iVar10 = *(int *)(iVar10 + iRam00f132f8);
       if (aiStack_2c[0] + -0xc != iVar10) {
@@ -1559,7 +1559,7 @@ LAB_00f1310c:
             uVar3 = uStack_34;
             uStack_30 = 0;
             uVar14 = this->getScriptFunc(iVar1);
-            stub_func_0x018722e4(aiStack_2c,iRam00f13304 + 0xf13252,auStack_40);
+            stub_func_0x018722e4(aiStack_2c,(uintptr_t)iRam00f13304,auStack_40);
             iVar7 = stub_GetNodePointerByName(uVar3,uVar14,&uStack_30,aiStack_2c);
             if (aiStack_2c[0] + -0xc != iVar10) {
               stub_stub_func_0x00f13e88();
@@ -1582,7 +1582,7 @@ LAB_00f1310c:
     }
     uStack_38 = 0;
     puVar16 = &uStack_34;
-    stub_func_0x018722e4(aiStack_2c,iRam00f136b4 + 0xf134ea,puVar16);
+    stub_func_0x018722e4(aiStack_2c,(uintptr_t)iRam00f136b4,puVar16);
     iVar2 = stub_GetNodePointerByName(iVar1,("Scripts"),&uStack_38,aiStack_2c);
     iVar10 = *(int *)(iVar10 + iRam00f13694);
     if (aiStack_2c[0] + -0xc != iVar10) {
@@ -1615,7 +1615,7 @@ LAB_00f1310c:
           uVar3 = uStack_34;
           uStack_30 = 0;
           uVar14 = this->getScriptFunc(iVar1);
-          stub_func_0x018722e4(aiStack_2c,iRam00f136c4 + 0xf135d2,auStack_40);
+          stub_func_0x018722e4(aiStack_2c,(uintptr_t)iRam00f136c4,auStack_40);
           iVar7 = stub_GetNodePointerByName(uVar3,uVar14,&uStack_30,aiStack_2c);
           if (aiStack_2c[0] + -0xc != iVar10) {
             stub_stub_func_0x00f13efc();
@@ -1704,7 +1704,7 @@ LAB_00f12cd0:
     iVar2 = (*(uint32_t *)((char *)thAt<0x134>(this)));
     if (iVar2 != 0) {
 LAB_00f12d0c:
-      uVar3 = stub_stub_XMLElement_FindOrCreateAttribute(iVar1, iRam00f12f04 + 0xf12d14);
+      uVar3 = stub_stub_XMLElement_FindOrCreateAttribute(iVar1, (uintptr_t)iRam00f12f04);
       stub_stub_XMLAttribute_SetAttribute(uVar3, iVar2);
       pcVar5 = (char *)(*(uint32_t *)((char *)thAt<0x14>(this)));
       goto LAB_00f12cea;
@@ -1732,7 +1732,7 @@ LAB_00f12b34:
           }
           uVar3 = stub_stub_XMLDocument_NewElement(*(uint32_t *)(iVar2 + 4), iVar10);
           stub_stub_XMLNode_InsertEndChild(iVar2, uVar3);
-          uVar11 = *(uint32_t *)(iVar7 * 4 + iRam00f12f08 + 0xf12d3e);
+          uVar11 = *(uint32_t *)(iVar7 * 4 + (uintptr_t)iRam00f12f08);
           uVar14 = stub_stub_XMLElement_FindOrCreateAttribute(uVar3, ("level"));
           stub_stub_XMLAttribute_SetAttribute_2(uVar14, uVar11);
           iVar6 = (*(uint32_t *)((char *)thAt<0xa0>(this)));
@@ -1990,7 +1990,7 @@ void Frame::Show()
   reinterpret_cast<LayoutFrame *>(this)->Show();
   iVar1 = this->hasScriptsEvent(0x26);
   if (iVar1 != 0) {
-    this->CallScript((char const *)(uintptr_t)(0x26), (char const *)(uintptr_t)(iRam00f11c6c + 0xf11c60));
+    this->CallScript((char const *)(uintptr_t)(0x26), (char const *)(uintptr_t)((uintptr_t)iRam00f11c6c));
   }
   (*(uint32_t *)((char *)thAt<0x161>(this))) = 0;
   return;
@@ -2007,7 +2007,7 @@ void Frame::Hide()
   reinterpret_cast<LayoutFrame *>(this)->Hide();
   iVar1 = this->hasScriptsEvent(0x11);
   if (iVar1 != 0) {
-    this->CallScript((char const *)(uintptr_t)(0x11), (char const *)(uintptr_t)(iRam00f11cac + 0xf11ca0));
+    this->CallScript((char const *)(uintptr_t)(0x11), (char const *)(uintptr_t)((uintptr_t)iRam00f11cac));
   }
   (*(uint32_t *)((char *)thAt<0x162>(this))) = 0;
   return;
@@ -2033,7 +2033,7 @@ void Frame::SetSelfScale(float f1)
     iVar2 = r52_strcmp(uVar1,("Frame"));
     v2 = extraout_r2_00;
     if (iVar2 == 0) {
-      reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f0f598 + 0xf0f58c))->AddReCalFrame(this);
+      reinterpret_cast<FrameManager *>(**(uint32_t **)((uintptr_t)iRam00f0f598))->AddReCalFrame(this);
       v2 = extraout_r2_01;
     }
   }
@@ -2124,7 +2124,7 @@ void Frame::FillDrawItems(int n1, int n2)
       (*(uint32_t *)((char *)thAt<0x20>(this))) = uRam00f10e38;
       (*(uint32_t *)((char *)thAt<0x24>(this))) = uVar1;
     }
-    reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f10e40 + 0xf10dd6))->AddDrawItems(this);
+    reinterpret_cast<FrameManager *>(**(uint32_t **)((uintptr_t)iRam00f10e40))->AddDrawItems(this);
     this->FillChildren(n2 + 1);
   }
   return;
@@ -2172,7 +2172,7 @@ undefined4 Frame::OnInputMessage(Ogre::InputEvent const& p1)
       uVar12 = *(uint32_t *)(iVar13 + 0x68);
       uVar4 = reinterpret_cast<LayoutFrame *>((int)*(short *)(iVar13 + 0x66))->FP2Name((*(FRAMEPOINT_T *)(void *)ui01_zero));
       uVar5 = reinterpret_cast<LayoutDim *>(iVar13 + 0x6c)->GetX();
-      puVar15 = *(uint32_t **)(iRam00f124ec + 0xf1222a);
+      puVar15 = *(uint32_t **)((uintptr_t)iRam00f124ec);
       iVar14 = (int)sVar2;
       uVar6 = ui01_fb(ui01_asf(*(uint32_t *)*puVar15) * ui01_asf(((uint32_t *)*puVar15)[5]));
       iVar10 = (int)sVar1;
@@ -2210,7 +2210,7 @@ void Frame::onGainFocus()
 
   iVar1 = this->hasScriptsEvent(0xf);
   if (iVar1 != 0) {
-    this->CallScript((char const *)(uintptr_t)(0xf), (char const *)(uintptr_t)(iRam00f11da4 + 0xf11da0));
+    this->CallScript((char const *)(uintptr_t)(0xf), (char const *)(uintptr_t)((uintptr_t)iRam00f11da4));
   }
   return;
 }
@@ -2222,7 +2222,7 @@ void Frame::onLostFocus()
 
   iVar1 = this->hasScriptsEvent(0x10);
   if (iVar1 != 0) {
-    this->CallScript((char const *)(uintptr_t)(0x10), (char const *)(uintptr_t)(iRam00f11dc4 + 0xf11dc0));
+    this->CallScript((char const *)(uintptr_t)(0x10), (char const *)(uintptr_t)((uintptr_t)iRam00f11dc4));
   }
   return;
 }
@@ -2409,7 +2409,7 @@ void Frame::AddHitRect(LayoutRect const& p1)
 // ---- AddLevelRecursive @ 00f10e48
 void Frame::AddLevelRecursive(int)
 {
-  int32_t *piVar1 = *(int32_t **)(uintptr_t)(iRam00f10e5c + 0xf10e4e);
+  int32_t *piVar1 = *(int32_t **)(uintptr_t)((uintptr_t)iRam00f10e5c);
   int32_t iVar2 = piVar1[7] + 1;
 
   piVar1[7] = iVar2;
@@ -2585,10 +2585,10 @@ void Frame::CallFunction(int n1, char const* p2, ...)
 
   uVar1 = n1;
   uStack_4 = __b_v3;
-  if ((*(int *)(**(int **)(iRam00f11a68 + 0xf1189c) + 0x174) == 0) &&
+  if ((*(int *)(**(int **)((uintptr_t)iRam00f11a68) + 0x174) == 0) &&
      (uVar12 = this->hasScriptsEvent(0), uVar1 = (uint32_t)((uint64_t)uVar12 >> 0x20), (int)uVar12 != 0)
      ) {
-    puVar6 = *(uint32_t **)(iRam00f11a6c + 0xf118d8);
+    puVar6 = *(uint32_t **)((uintptr_t)iRam00f11a6c);
     iVar9 = (intptr_t)(uintptr_t)("this");
     uVar1 = stub_stub_ScriptVM_getLuaState(*puVar6);
     stub_lua_getfield(uVar1,uRam00f11a74,iVar9);
@@ -2598,8 +2598,8 @@ void Frame::CallFunction(int n1, char const* p2, ...)
     cVar5 = ui01_fldd((uintptr_t)__b_p2, 0);
     puStack_34 = &uStack_4;
     if (cVar5 != '\0') {
-      iVar9 = iRam00f11a78 + 0xf1191e;
-      puVar10 = (uint32_t *)(iRam00f11a7c + 0xf11920);
+      iVar9 = (uintptr_t)iRam00f11a78;
+      puVar10 = (uint32_t *)((uintptr_t)iRam00f11a7c);
       uVar2 = extraout_r1;
       do {
         if (cVar5 == 'i') {
@@ -2685,7 +2685,7 @@ void Frame::CallScript(char const* p1, char const* p2, ...)
   uint32_t *puStack_34;
   uint32_t uStack_4;
 
-  puVar8 = *(uint32_t **)(iRam00f11190 + 0xf110a4);
+  puVar8 = *(uint32_t **)((uintptr_t)iRam00f11190);
   puStack_34 = &uStack_4;
   uStack_4 = __b_v3;
   uVar1 = stub_stub_ScriptVM_getLuaState(*puVar8);
@@ -2696,7 +2696,7 @@ void Frame::CallScript(char const* p1, char const* p2, ...)
   stub_stub_ScriptVM_setUserTypePointer(uVar4, iVar6, uVar2, this);
   cVar3 = ui01_fldd((uintptr_t)__b_p2, 0);
   if (cVar3 != '\0') {
-    puVar7 = (uint32_t *)(iRam00f1119c + 0xf110f2);
+    puVar7 = (uint32_t *)((uintptr_t)iRam00f1119c);
     uVar2 = extraout_r1;
     do {
       __b_p2 = (uintptr_t) __b_p2 + 1;
@@ -3483,7 +3483,7 @@ void Frame::RegisterToFrameMgr(FrameManager* p1)
   uint uVar3;
   int *piVar4;
 
-  reinterpret_cast<FrameManager *>(__b_p1)->RegisterObject(this, (char const *)(uintptr_t)(iRam00f1075c + 0xf106da));
+  reinterpret_cast<FrameManager *>(__b_p1)->RegisterObject(this, (char const *)(uintptr_t)((uintptr_t)iRam00f1075c));
   iVar2 = (*(int32_t *)((char *)thAt<0xec>(this)));
   uVar3 = 0;
   if ((*(int32_t *)((char *)thAt<0xf0>(this))) - iVar2 >> 2 != 0) {
@@ -3541,7 +3541,7 @@ void Frame::SetBackDropBorderTex(char const* p1)
   uint32_t uVar4;
 
   uVar4 = (*(uint32_t *)((char *)thAt<0x124>(this)));
-  puVar3 = *(uint32_t **)(iRam00f1065c + 0xf10630);
+  puVar3 = *(uint32_t **)((uintptr_t)iRam00f1065c);
   piVar1 = (int *)*puVar3;
   uVar2 = ((ui01_Fn)(*(void **)(*piVar1 + 0x4c)))(piVar1,__b_p1,0,0,1,0,0);
   (*(uint32_t *)((char *)thAt<0x124>(this))) = uVar2;
@@ -3574,7 +3574,7 @@ void Frame::SetBackDropEdgeTex(char const* p1)
   uint32_t uVar4;
 
   uVar4 = (*(uint32_t *)((char *)thAt<0x120>(this)));
-  puVar3 = *(uint32_t **)(iRam00f1069c + 0xf10670);
+  puVar3 = *(uint32_t **)((uintptr_t)iRam00f1069c);
   piVar1 = (int *)*puVar3;
   uVar2 = ((ui01_Fn)(*(void **)(*piVar1 + 0x4c)))(piVar1,__b_p1,0,0,1,0,0);
   (*(uint32_t *)((char *)thAt<0x120>(this))) = uVar2;
@@ -3763,7 +3763,7 @@ undefined4 Frame::addScriptFunc(int n1, char const* p2, char const* p3)
     if (piVar2 == 0) {
       piVar2 = (int *)(uintptr_t)::operator new(0x10);
       *piVar2 = 0;
-      iVar1 = stub_stub_FixedString_insert(iRam00f113a0 + 0xf11350, 0xffffffff);
+      iVar1 = stub_stub_FixedString_insert((uintptr_t)iRam00f113a0, 0xffffffff);
       piVar2[1] = iVar1;
       iVar1 = iRam00f113a4;
       piVar2[2] = 0;

@@ -35,13 +35,22 @@ JNIEXPORT void JNICALL Java_org_appplay_lib_AppPlayNatives_nativeOnResetRender(
     }
 }
 
+// 平台层: 把原库镜像数据段映射回原地址(见 platform/image_snapshot.cpp).
+extern "C" int AppPlayMapImageSnapshot();
+
 // orig: 0x00669F58  Java_org_appplay_lib_AppPlayNatives_NativeInit
 JNIEXPORT void JNICALL Java_org_appplay_lib_AppPlayNatives_NativeInit(
     JNIEnv* env, jclass clazz, jstring dataPath, jstring resPath, jint flag)
 {
     (void)clazz;
+    /* 重建库缺少原库镜像里的若干全局数据段, 那些绝对地址被 iRam_ 表引用.
+       先把镜像快照映射回原地址, 后续任何指针表访问才落到有效内存. */
+    AppPlayMapImageSnapshot();
+    __android_log_print(ANDROID_LOG_INFO, "appplay.lib", "nativeinit: imgsnap done");
     engine::LogSetCurParam("AppPlayJNI.cpp", 0x93, engine::kLogInfo);
+    __android_log_print(ANDROID_LOG_INFO, "appplay.lib", "nativeinit: logparam done");
     engine::LogMessage("JNI_NativeInit.");
+    __android_log_print(ANDROID_LOG_INFO, "appplay.lib", "nativeinit: logmsg done");
 
     // 原库用 .bss 里的一个 int 做 "已初始化" 判定, 首次进入走完整初始化.
     static bool s_initialized = false;
@@ -57,9 +66,13 @@ JNIEXPORT void JNICALL Java_org_appplay_lib_AppPlayNatives_NativeInit(
         __android_log_print(ANDROID_LOG_INFO, jni::kTag, "path: %s--%s", path1.c_str(),
                             second.c_str());
 
+        __android_log_print(ANDROID_LOG_INFO, "appplay.lib", "nativeinit: before AppCreate");
         engine::AppCreate(path1.c_str(), nullptr, second.c_str(), nullptr, nullptr);
+        __android_log_print(ANDROID_LOG_INFO, "appplay.lib", "nativeinit: AppCreate done");
         __android_log_print(ANDROID_LOG_INFO, jni::kTag, "CreateApplication");
+        __android_log_print(ANDROID_LOG_INFO, "appplay.lib", "nativeinit: before AppInitialize");
         engine::AppInitialize(path1.c_str(), second.c_str(), flag);
+        __android_log_print(ANDROID_LOG_INFO, "appplay.lib", "nativeinit: AppInitialize done");
 
         // 渠道包名校验: AppPlayBaseActivity.sTheActivity -> getPackageManager().getPackageName()
         jclass activityClass = env->FindClass("org/appplay/lib/AppPlayBaseActivity");

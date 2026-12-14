@@ -186,7 +186,7 @@ void ActorEarthCoreMan::tick() {
   int iStack_30;
   int iStack_2c;
 
-  iVar9 = iRam00cef158 + 0xceee36;
+  iVar9 = (uintptr_t)iRam00cef158;
   iVar1 = ClientActor::isWet();
   if (iVar1 != 0) {
     iVar1 = ClientActor::get_lua_const();
@@ -374,7 +374,7 @@ LAB_00cef41a:
     *(uint8_t *)(uintptr_t)((int)((uintptr_t)this) + iRam00cef43c) = 1;
     __b_p2 = (uintptr_t) piVar4;
 LAB_00cef37e:
-    iVar1 = __dynamic_cast(__b_p2, *(uint32_t *)(uintptr_t)(iRam00cef440 + 0xcef388), *(uint32_t *)(uintptr_t)(iRam00cef444 + 0xcef38a), 0);
+    iVar1 = __dynamic_cast(__b_p2, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00cef440), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00cef444), 0);
     if ((iVar1 == 0) || (iVar1 = ((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p2, 0) + 0x94)))(__b_p2,0), iVar1 != 0)) {
       if (__b_p2 == 0) goto LAB_00cef41a;
     }
@@ -439,7 +439,7 @@ void ActorEarthCoreMan::playSaySound() {
   else {
     uVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x290)))());
     uVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x294)))(this));
-    ClientActor::playSound(iRam00cef368 + 0xcef35c, uVar1, uVar2, 3);
+    ClientActor::playSound((uintptr_t)iRam00cef368, uVar1, uVar2, 3);
   }
 }
 
@@ -489,7 +489,7 @@ int ActorEarthCoreMan::findPlayerToAttack() {
   int iVar4;
 
   pcVar3 = (decltype(pcVar3))(uintptr_t)(*(FnPtr_t *)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0xa8));
-  if ((uintptr_t)(pcVar3) == (uintptr_t)(*(FnPtr_t *)(uintptr_t)(iRam00cee6e8 + 0xcee636))) {
+  if ((uintptr_t)(pcVar3) == (uintptr_t)(*(FnPtr_t *)(uintptr_t)((uintptr_t)iRam00cee6e8))) {
     iVar4 = (__ptr<int *>(fld_0x90_u32()))[0x168];
   }
   else {
@@ -504,13 +504,13 @@ int ActorEarthCoreMan::findPlayerToAttack() {
       iVar2 = fld_0x2cc_i32();
       if (iVar2 == 0) {
         pcVar3 = (decltype(pcVar3))(uintptr_t)(*(FnPtr_t *)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0x20));
-        if ((uintptr_t)(pcVar3) == (uintptr_t)(*(FnPtr_t *)(uintptr_t)(iRam00cee6f0 + 0xcee6a8))) {
+        if ((uintptr_t)(pcVar3) == (uintptr_t)(*(FnPtr_t *)(uintptr_t)((uintptr_t)iRam00cee6f0))) {
           iVar2 = (__ptr<int *>(fld_0x90_u32()))[0x16a];
         }
         else {
           iVar2 = (*pcVar3)();
         }
-        stub_EffectManager_playSoundAtActor(iVar2, iVar4, iRam00cee6f4 + 0xcee6c4, 0x3f800000, 0x3f800000, 3)
+        stub_EffectManager_playSoundAtActor(iVar2, iVar4, (uintptr_t)iRam00cee6f4, 0x3f800000, 0x3f800000, 3)
         ;
         iVar2 = fld_0x2cc_i32();
       }
@@ -572,14 +572,14 @@ int ActorEarthCoreMan::teleportTo(uintptr_t p1) {
   iVar1 = ((World*)(uintptr_t)(fld_0x90_u32()))->blockExists((uintptr_t)(&iStack_64));
   if (iVar1 != 0) {
     for (; 0 < iStack_60; iStack_60 = iStack_60 + -1) {
-      iVar1 = *(int *)(uintptr_t)(iRam00cee908 + 0xcee7b4);
+      iVar1 = *(int *)(uintptr_t)((uintptr_t)iRam00cee908);
       iStack_3c = iStack_60 + *(int *)(uintptr_t)(iVar1 + 0x34);
       iStack_38 = iStack_5c + *(int *)(uintptr_t)(iVar1 + 0x38);
       iStack_40 = *(int *)(uintptr_t)(iVar1 + 0x30) + iStack_64;
       iVar1 = ((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0x3c)))(__ptr<int *>(fld_0x90_u32()),&iStack_40)
       ;
       if (iVar1 != 0) {
-        iVar1 = stub_BlockMaterialMgr_getMaterial(**(uint32_t **)(uintptr_t)(iRam00cee90c + 0xcee7de));
+        iVar1 = stub_BlockMaterialMgr_getMaterial(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00cee90c));
         if ((*(int *)(uintptr_t)(iVar1 + 0xc) != 0) && ((*(uint *)(uintptr_t)(*(int *)(uintptr_t)(iVar1 + 0xc) + 0x10) & 1) != 0)) {
           iStack_34 = *(int *)(uintptr_t)(fld_0xa8_i32() + 0x24);
           iStack_38 = iStack_68 - iStack_34 / 2;
@@ -607,7 +607,7 @@ int ActorEarthCoreMan::teleportTo(uintptr_t p1) {
           iStack_38 = piVar3[2];
           piVar3 = __ptr<int *>(fld_0xa8_u32());
           ((FnPtr_t)(*(void **)(uintptr_t)(*piVar3 + 0x14)))(piVar3,&iStack_70,piVar3[3],piVar3[4]);
-          pcVar8 = (uintptr_t)(*(FnPtr_t *)(uintptr_t)(iRam00cee910 + 0xcee8a4));
+          pcVar8 = (uintptr_t)(*(FnPtr_t *)(uintptr_t)((uintptr_t)iRam00cee910));
           pcVar5 = (decltype(pcVar5))(uintptr_t)(*(FnPtr_t *)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0x20));
           if ((uintptr_t)pcVar5 == (uintptr_t)pcVar8) {
             iVar2 = (__ptr<int *>(fld_0x90_u32()))[0x16a];
@@ -615,7 +615,7 @@ int ActorEarthCoreMan::teleportTo(uintptr_t p1) {
           else {
             iVar2 = (*pcVar5)();
           }
-          stub_EffectManager_playSound_2(iVar2, &iStack_40, iRam00cee914 + 0xcee8c6, 0x3f800000, 0x3f800000, 0, 0xffffffff);
+          stub_EffectManager_playSound_2(iVar2, &iStack_40, (uintptr_t)iRam00cee914, 0x3f800000, 0x3f800000, 0, 0xffffffff);
           pcVar5 = (decltype(pcVar5))(uintptr_t)(*(FnPtr_t *)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0x20));
           if ((uintptr_t)pcVar5 == (uintptr_t)pcVar8) {
             iVar2 = (__ptr<int *>(fld_0x90_u32()))[0x16a];
@@ -623,7 +623,7 @@ int ActorEarthCoreMan::teleportTo(uintptr_t p1) {
           else {
             iVar2 = (*pcVar5)();
           }
-          stub_EffectManager_playSound_2(iVar2, &iStack_70, iRam00cee918 + 0xcee8f6, 0x3f800000, 0x3f800000, 0, 0xffffffff);
+          stub_EffectManager_playSound_2(iVar2, &iStack_70, (uintptr_t)iRam00cee918, 0x3f800000, 0x3f800000, 0, 0xffffffff);
           return iVar1;
         }
       }

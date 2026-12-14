@@ -13,7 +13,7 @@ AITargetFollowingPlayer::AITargetFollowingPlayer()
 // ---- ~AITargetFollowingPlayer @ 0x006bbd2c
 AITargetFollowingPlayer::~AITargetFollowingPlayer()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006bbd44 + 0x6bbd36) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006bbd44) + 8U;
   AIBase::~AIBase();
   return;
 }

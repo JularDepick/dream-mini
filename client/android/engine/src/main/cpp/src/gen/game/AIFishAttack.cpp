@@ -23,7 +23,7 @@ AIFishAttack::AIFishAttack(ClientMob*, bool, float)
 // ---- ~AIFishAttack @ 006ad480
 AIFishAttack::~AIFishAttack()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006ad498 + 0x6ad48a) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006ad498) + 8U;
   AIBase::~AIBase();
   return;
 }

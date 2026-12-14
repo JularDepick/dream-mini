@@ -10,14 +10,14 @@ static int32_t iRam00f4c7e4 = 0;
 // ---- XMLTextureParser @ 0x00f4c7b0
 XMLTextureParser::XMLTextureParser() : XMLLayoutFrameParser()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam00f4c7c8 + 0xf4c7c0) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam00f4c7c8) + 8U;
   return;
 }
 
 // ---- ~XMLTextureParser @ 0x00f4c7cc
 XMLTextureParser::~XMLTextureParser()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam00f4c7e4 + 0xf4c7d6) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam00f4c7e4) + 8U;
   XMLLayoutFrameParser::~XMLLayoutFrameParser();
   return;
 }

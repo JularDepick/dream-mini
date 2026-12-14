@@ -14,7 +14,7 @@ AISit::AISit()
 // ---- ~AISit @ 0x006ba054
 AISit::~AISit()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006ba06c + 0x6ba05e) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006ba06c) + 8U;
   AIBase::~AIBase();
   return;
 }

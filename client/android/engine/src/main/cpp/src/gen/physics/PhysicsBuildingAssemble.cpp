@@ -75,7 +75,7 @@ PhysicsBuildingAssemble::~PhysicsBuildingAssemble()
     intptr_t *piVar4;
     intptr_t *piVar5;
 
-    __m<uint8_t>(this) = *(intptr_t *)((uintptr_t)iRam00d7ad70 + 0xd7ad28) + 8;
+    __m<uint8_t>(this) = *(intptr_t *)((uintptr_t)(uintptr_t)iRam00d7ad70) + 8;
     piVar2 = (intptr_t *)(iRam00d7ad74 + (intptr_t)(uint32_t)0);
     piVar5 = (intptr_t *)(iRam00d7ad78 + (intptr_t)(uint32_t)0);
     do {

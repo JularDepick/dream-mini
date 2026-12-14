@@ -98,7 +98,7 @@ WorldBookEditorTableContainer::WorldBookEditorTableContainer()
   (*(uint8_t *)((char *)thAt<0x40>(this))) = 0;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x41>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x1c>(this))) = -1;
-  iVar1 = *(int *)(iRam00dd00e0 + 0xdd0062);
+  iVar1 = *(int *)((uintptr_t)iRam00dd00e0);
   (*(uint32_t *)((char *)thAt<0x44>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x48>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x4c>(this))) = 0;
@@ -181,7 +181,7 @@ WorldBookEditorTableContainer::~WorldBookEditorTableContainer()
   iVar2 = (*(uint32_t *)((char *)thAt<0x50>(this)));
   iVar4 = (*(uint32_t *)((char *)thAt<0x54>(this)));
   if (iVar2 != iVar4) {
-    iVar3 = *(int *)(iRam00dcfc08 + 0xdcfb80);
+    iVar3 = *(int *)((uintptr_t)iRam00dcfc08);
     do {
       while( true ) {
         iVar5 = *(int *)(iVar2 + 0x38) + -0xc;
@@ -232,7 +232,7 @@ void WorldBookEditorTableContainer::onAttachUI()
   (*(uint32_t *)((char *)thAt<0x8>(this))) = 1;
   if (((*(int32_t *)((char *)thAt<0x54>(this))) - (*(int32_t *)((char *)thAt<0x50>(this))) >> 2) * 0x11111111 != 0) {
     uVar1 = 0;
-    puVar2 = *(uint32_t **)(iRam00dcfa7c + 0xdcfa50);
+    puVar2 = *(uint32_t **)((uintptr_t)iRam00dcfa7c);
     do {
       reinterpret_cast<GameEventQue *>(*puVar2)->postBackpackChange(uVar1 + 32000);
       uVar1 = uVar1 + 1;
@@ -416,7 +416,7 @@ void WorldBookEditorTableContainer::syncItemUserdata(ClientPlayer* p1)
   iVar3 = (*(int32_t *)((char *)thAt<0x50>(this)));
   if (((*(int32_t *)((char *)thAt<0x54>(this))) - iVar3 >> 2) * 0x11111111 != 0) {
     uVar5 = 0;
-    iVar6 = *(int *)(iRam00dd0364 + 0xdd01de);
+    iVar6 = *(int *)((uintptr_t)iRam00dd0364);
     do {
       (::new ((void *)(auStack_64)) BackPackGrid());
       iVar3 = reinterpret_cast<BackPackGrid *>(auStack_64)->isEmpty();
@@ -427,7 +427,7 @@ void WorldBookEditorTableContainer::syncItemUserdata(ClientPlayer* p1)
         iStack_70 = uVar5 + 32000;
         uVar4 = *(uint32_t *)(iStack_30 + -0xc);
         uStack_7c = uStack_7c | 7;
-        if (piStack_6c == (int *)**(int **)(iRam00dd0368 + 0xdd026e)) {
+        if (piStack_6c == (int *)**(int **)((uintptr_t)iRam00dd0368)) {
           piStack_6c = (int *)(uintptr_t)::operator new(4);
           *piStack_6c = iVar6 + 0xc;
         }

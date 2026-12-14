@@ -17,7 +17,7 @@ AIRandomSwim::AIRandomSwim()
 // ---- ~AIRandomSwim @ 0x006b9230
 AIRandomSwim::~AIRandomSwim()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006b9248 + 0x6b923a) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006b9248) + 8U;
   AIBase::~AIBase();
   return;
 }

@@ -33,7 +33,12 @@ android {
          * libAppPlayJNI.so; 引擎若同时产 v7a 会同名撞车(合并原生库阶段直接报错),
          * 因此该变体下引擎只产 arm64, 由 app 的 abiFilters 在打包阶段丢弃. */
         ndk {
-            abiFilters += if (legacy32) listOf("arm64-v8a") else listOf("arm64-v8a", "armeabi-v7a")
+            val v7only: Boolean = providers.gradleProperty("v7only").orNull == "true"
+    abiFilters += when {
+        legacy32 -> listOf("arm64-v8a")
+        v7only -> listOf("armeabi-v7a")
+        else -> listOf("arm64-v8a", "armeabi-v7a")
+    }
         }
 
         externalNativeBuild {

@@ -20,7 +20,7 @@ AISitbyItem::AISitbyItem()
 // ---- ~AISitbyItem @ 0x006ba604
 AISitbyItem::~AISitbyItem()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006ba61c + 0x6ba60e) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006ba61c) + 8U;
   AIBase::~AIBase();
   return;
 }

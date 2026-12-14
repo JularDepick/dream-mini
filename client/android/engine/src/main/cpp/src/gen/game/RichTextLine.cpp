@@ -87,7 +87,7 @@ RichTextLine::RichTextLine(RichTextLine const& p1)
     iVar6 = piVar9[2];
     if (iVar6 != 0) {
       piVar1 = (int32_t *)(uintptr_t)::operator new(0x18);
-      piVar1[0] = (*(int32_t *)(iRam00f57f10 + 0xf57eba)) + 8;
+      piVar1[0] = (*(int32_t *)((uintptr_t)iRam00f57f10)) + 8;
       piVar1[1] = (*(int32_t *)(uintptr_t)(iVar6 + 4));
       iVar3 = (*(int32_t *)(uintptr_t)(iVar6 + 0xc));
       iVar7 = (*(int32_t *)(uintptr_t)(iVar6 + 0x10));

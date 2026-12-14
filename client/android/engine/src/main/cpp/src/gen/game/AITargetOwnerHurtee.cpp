@@ -21,7 +21,7 @@ AITargetOwnerHurtee::AITargetOwnerHurtee()
 // ---- AITargetOwnerHurtee @ 0x006bcc74 ----
 AITargetOwnerHurtee::AITargetOwnerHurtee(ClientMob* param_1) : AITarget(param_1, false)
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006bcc94 + 0x6bcc86) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006bcc94) + 8U;
   (*(uint32_t *)((char *)thAt<0x14>(this))) = 0U;
   (*(uint32_t *)((char *)thAt<0x4>(this))) = 1U;
   return;
@@ -30,7 +30,7 @@ AITargetOwnerHurtee::AITargetOwnerHurtee(ClientMob* param_1) : AITarget(param_1,
 // ---- ~AITargetOwnerHurtee @ 006bcbc0
 AITargetOwnerHurtee::~AITargetOwnerHurtee()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006bcbd8 + 0x6bcbca) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006bcbd8) + 8U;
   AIBase::~AIBase();
   return;
 }

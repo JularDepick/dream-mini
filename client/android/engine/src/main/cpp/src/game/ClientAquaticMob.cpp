@@ -214,7 +214,7 @@ void ClientAquaticMob::load(uintptr_t p1, int n2) {
     }
     fld_0x2cc_u32() = uVar4;
     iVar3 = fld_0xa8_i32();
-    puVar6 = *(uint32_t **)(uintptr_t)(uint32_t)(iRam00d75518 + 0xd754c6);
+    puVar6 = *(uint32_t **)(uintptr_t)(uint32_t)((uintptr_t)iRam00d75518);
     *(uint32_t *)(uintptr_t)(uint32_t)(iVar3 + 0x7c) = *puVar6;
     uVar4 = puVar6[2];
     *(uint32_t *)(uintptr_t)(uint32_t)(iVar3 + 0x80) = puVar6[1];
@@ -264,7 +264,7 @@ void ClientAquaticMob::tick() {
   }
   if ((0 < fld_0x1c8_u32()) && (iVar4 = fld_0x1c8_u32() + -1, fld_0x1c8_u32() = iVar4, iVar4 == 0)) {
     pcVar3 = *(FnPtr_t *)(uintptr_t)(uint32_t)(*(int *)(uintptr_t)fld_0x90_u32() + 0xa8);
-    if (pcVar3 == *(FnPtr_t *)(uintptr_t)(uint32_t)(iRam00d75168 + 0xd750b0)) {
+    if (pcVar3 == *(FnPtr_t *)(uintptr_t)(uint32_t)((uintptr_t)iRam00d75168)) {
       uVar5 = CONCAT44((int)((uint64_t)uVar5 >> 0x20),((int *)(uintptr_t)fld_0x90_u32())[0x168]);
     }
     else {
@@ -317,8 +317,8 @@ LAB_00d7504a:
       }
       if (((fld_0x38_u32() != 0 || fld_0x3c_u32() != 0) &&
           (iVar4 = ClientActor::getRidingActor(), iVar4 != 0)) &&
-         (iVar4 = __dynamic_cast(iVar4,*(uint32_t *)(uintptr_t)(uint32_t)(iRam00d75160 + 0xd7508c),
-                                 *(uint32_t *)(uintptr_t)(uint32_t)(iRam00d75164 + 0xd7508e),0), iVar4 != 0)) {
+         (iVar4 = __dynamic_cast(iVar4,*(uint32_t *)(uintptr_t)(uint32_t)((uintptr_t)iRam00d75160),
+                                 *(uint32_t *)(uintptr_t)(uint32_t)((uintptr_t)iRam00d75164),0), iVar4 != 0)) {
         ClientMonster::mountActor(0);
       }
       goto LAB_00d7500a;

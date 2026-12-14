@@ -1596,7 +1596,7 @@ void TouchControl::ResetAllInput()
 // 0x40 位(长按/过热)走 Timer 计时分支, 其余按 1/2/4/8/0x10/0x20/0x80/0x100 逐位取方向.
 void TouchControl::GetDpadValueRaw(float& fX, float& fY)
 {
-  uintptr_t uPic = (uintptr_t)("YOUME_EVENT_OTHER_PLAY_BACKGRAOUND_MUSIC");  /* 真公式数据槽: YOUME_EVENT_OTHER_PLAY_BACKGRAOUND_MUSIC -> T=0x01bbc860, 原文 iVar8 = iRam00a51490 + 0xa5115a; */
+  uintptr_t uPic = (uintptr_t)("YOUME_EVENT_OTHER_PLAY_BACKGRAOUND_MUSIC");  /* 真公式数据槽: YOUME_EVENT_OTHER_PLAY_BACKGRAOUND_MUSIC -> T=0x01bbc860, 原文 iVar8 = (uintptr_t)iRam00a51490; */
   int nSeq;
 
   if (__m<uint32_t>(&this->f00dc_ptr) == 0) {
@@ -1915,7 +1915,7 @@ void TouchControl::CheckColorCursor()
         uVar5 = ((FnPtr_t)(*(void **)((uintptr_t)**(intptr_t **)((uintptr_t)*piVar10 + 0x90) + 0x40)))
                           (*(intptr_t **)((uintptr_t)*piVar10 + 0x90),(void *)&this->f02ec_u32);
         uVar6 = (uintptr_t)(Ogre::ScriptVM::game());
-        __obj<Ogre::ScriptVM *>((void *)(uintptr_t)(uVar6))->callFunction(__obj<char const*>((void *)(uintptr_t)(("IsColorBlock"))), __obj<char const*>((void *)(uintptr_t)(("mass_limit"))), (uintptr_t)(uVar4), (uintptr_t)(&cStack_e9));  /* 真公式数据槽: mass_limit -> T=0x019a2d90, 原文 (uVar6,iRam00a4b840 + 0xa4b7c2,iRam00a4b844 + 0xa4b7c4,uVar4,&cStack_e9); */
+        __obj<Ogre::ScriptVM *>((void *)(uintptr_t)(uVar6))->callFunction(__obj<char const*>((void *)(uintptr_t)(("IsColorBlock"))), __obj<char const*>((void *)(uintptr_t)(("mass_limit"))), (uintptr_t)(uVar4), (uintptr_t)(&cStack_e9));  /* 真公式数据槽: mass_limit -> T=0x019a2d90, 原文 (uVar6,(uintptr_t)iRam00a4b840,(uintptr_t)iRam00a4b844,uVar4,&cStack_e9); */
         uVar6 = (uintptr_t)(Ogre::ScriptVM::game());
         __obj<Ogre::ScriptVM *>((void *)(uintptr_t)(uVar6))->callFunction(__obj<char const*>((void *)(uintptr_t)(("GetColorFromBlockInfo"))), __obj<char const*>((void *)(uintptr_t)(("ii>i"))), (uintptr_t)(uVar4), (uintptr_t)(uVar5), (uintptr_t)(&iStack_e8));
         iVar1 = __m<uint32_t>(&this->f02ec_u32) * 100;
@@ -1954,7 +1954,7 @@ void TouchControl::CheckColorCursor()
           __m<uint32_t>(&this->f02e4_u32) = iStack_e8;
           *(uint8_t *)((uintptr_t)(uint32_t)0 + iRam00a4b814) = 1;
           uVar4 = (uintptr_t)(Ogre::ScriptVM::game());
-          __obj<Ogre::ScriptVM *>((void *)(uintptr_t)(uVar4))->callFunction(__obj<char const*>((void *)(uintptr_t)(("ShowColorTip"))), __obj<char const*>((void *)(uintptr_t)(("dismount_state"))), (uintptr_t)(iStack_e8));  /* 真公式数据槽: dismount_state -> T=0x019a4554, 原文 (uVar4,iRam00a4b838 + 0xa4b788,iRam00a4b83c + 0xa4b78a,iStack_e8); */
+          __obj<Ogre::ScriptVM *>((void *)(uintptr_t)(uVar4))->callFunction(__obj<char const*>((void *)(uintptr_t)(("ShowColorTip"))), __obj<char const*>((void *)(uintptr_t)(("dismount_state"))), (uintptr_t)(iStack_e8));  /* 真公式数据槽: dismount_state -> T=0x019a4554, 原文 (uVar4,(uintptr_t)iRam00a4b838,(uintptr_t)iRam00a4b83c,iStack_e8); */
           return;
         }
         return;
@@ -2215,7 +2215,7 @@ char TouchControl::isShowRocker()
 bool TouchControl::onInputEvent(Ogre::InputEvent const &ev)
 {
   const uint32_t *pEv = reinterpret_cast<const uint32_t *>(&ev);
-  uintptr_t uPic = (uintptr_t)("joinSpectatorRoom");  /* 真公式数据槽: joinSpectatorRoom -> T=0x01bbc860, 原文 iVar13 = iRam00a51d00 + 0xa519fa; */
+  uintptr_t uPic = (uintptr_t)("joinSpectatorRoom");  /* 真公式数据槽: joinSpectatorRoom -> T=0x01bbc860, 原文 iVar13 = (uintptr_t)iRam00a51d00; */
   uintptr_t uPlayer = (uintptr_t)__m<uint32_t>(&this->f00dc_ptr);
   uintptr_t *puRootSlot = *(uintptr_t **)(uPic + (uintptr_t)iRam00a51d04);
   int nRoot = *puRootSlot;
@@ -2548,7 +2548,7 @@ bool TouchControl::onInputEvent(Ogre::InputEvent const &ev)
 // 说明: 与原库一致, 进度条几何写进 0x27c..0x2b8 这 8 个 Vector2 视角的浮点槽.
 void TouchControl::renderDigProgress(float fDt)
 {
-  uintptr_t uPic = (uintptr_t)("addBluePrint");  /* 真公式数据槽: addBluePrint -> T=0x01bbc860, 原文 iVar15 = iRam00a4c648 + 0xa4c618; */
+  uintptr_t uPic = (uintptr_t)("addBluePrint");  /* 真公式数据槽: addBluePrint -> T=0x01bbc860, 原文 iVar15 = (uintptr_t)iRam00a4c648; */
   Ogre::UIRenderer *pRenderer = __obj<Ogre::UIRenderer *>((void *)(uintptr_t)__m<uint32_t>(&this->f00d8_ptr));
   uintptr_t *puGp = *(uintptr_t **)(uPic + (uintptr_t)iRam00a4c64c);
 
@@ -2732,7 +2732,7 @@ void TouchControl::renderDigProgress(float fDt)
     uint32_t uColor = 0xffffffff;
     ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + thVSlot<0x2c>())))(
         pRenderer, *(uint32_t *)((uintptr_t)nFont + 0x14), 0, szText, fRect, 0, 0, 0, &uColor,
-        0x3f800000, 0, (uintptr_t)("quat"));  /* 真公式数据槽: quat -> T=0x020c27d0, 原文 ,&uStack_7c,0x3f800000,0,iRam00a4d18c + 0xa4d126); */
+        0x3f800000, 0, (uintptr_t)("quat"));  /* 真公式数据槽: quat -> T=0x020c27d0, 原文 ,&uStack_7c,0x3f800000,0,(uintptr_t)iRam00a4d18c); */
   } else {
     // 左侧: 镜像
     int nLen = (int)(fDt * __asf(uRam00a4ca00));
@@ -2819,7 +2819,7 @@ void TouchControl::renderDigProgress(float fDt)
     uint32_t uColor = 0xffffffff;
     ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + thVSlot<0x2c>())))(
         pRenderer, *(uint32_t *)((uintptr_t)nFont + 0x14), 0, szText, fRect, 0, 0, 0, &uColor,
-        0x3f800000, 0, (uintptr_t)("ITEM_MOD"));  /* 真公式数据槽: ITEM_MOD -> T=0x020c27d0, 原文 ,&uStack_7c,0x3f800000,0,iRam00a4ce68 + 0xa4cbe4); */
+        0x3f800000, 0, (uintptr_t)("ITEM_MOD"));  /* 真公式数据槽: ITEM_MOD -> T=0x020c27d0, 原文 ,&uStack_7c,0x3f800000,0,(uintptr_t)iRam00a4ce68); */
   }
   {
     // 当前工具的物品图标
@@ -2866,7 +2866,7 @@ void TouchControl::renderNoviceUIEffect()
 //         "取最大百分比 + 任一不可用即过热" 还原, 其余算术逐条照抄.
 void TouchControl::renderOverheatProgress(float fDelta)
 {
-  uintptr_t uPic = (uintptr_t)("updateHomeLandLivesDropList");  /* 真公式数据槽: updateHomeLandLivesDropList -> T=0x01bbc860, 原文 iVar19 = iRam00a53460 + 0xa53196; */
+  uintptr_t uPic = (uintptr_t)("updateHomeLandLivesDropList");  /* 真公式数据槽: updateHomeLandLivesDropList -> T=0x01bbc860, 原文 iVar19 = (uintptr_t)iRam00a53460; */
   Ogre::UIRenderer *pRenderer = __obj<Ogre::UIRenderer *>((void *)(uintptr_t)__m<uint32_t>(&this->f00d8_ptr));
 
   if (*(uint8_t *)(uintptr_t)(**(uintptr_t **)(uPic + (uintptr_t)iRam00a53464) + 0xc1) != 0) {
@@ -3025,7 +3025,7 @@ void TouchControl::renderOverheatProgress(float fDelta)
     stub_TouchControl_func_0x00642448(szText, (uintptr_t)("%d%%"), nPctText);
     ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + thVSlot<0x2c>())))(
         pRenderer, *(uint32_t *)((uintptr_t)nFont + 0x14), 0, szText, &fRectX, 0, 0, 0, &uColor,
-        0x3f800000, 0, (uintptr_t)("data/http/thumbs_room/"));  /* 真公式数据槽: data/http/thumbs_room/ -> T=0x020c27d0, 原文 ,&piStack_90,0,0,0,&piStack_94,0x3f800000,0,iRam00a538ec + 0xa5387c); */
+        0x3f800000, 0, (uintptr_t)("data/http/thumbs_room/"));  /* 真公式数据槽: data/http/thumbs_room/ -> T=0x020c27d0, 原文 ,&piStack_90,0,0,0,&piStack_94,0x3f800000,0,(uintptr_t)iRam00a538ec); */
     ((FnPtr_t)(*(void **)((uintptr_t)__vptr(pRenderer) + thVSlot<0x74>())))();
   }
   return;
@@ -3038,7 +3038,7 @@ void TouchControl::renderOverheatProgress(float fDelta)
 // 说明: 原库在 0xa4d706 处用三个 std::string 临时量拼元素名, 这里直接按同一常量取其名.
 void TouchControl::renderUI(bool bSkipAim, void *pTexture)
 {
-  uintptr_t uPic = (uintptr_t)("genActorTexture");  /* 真公式数据槽: genActorTexture -> T=0x01bbc860, 原文 iVar11 = iRam00a4d398 + 0xa4d35e; */
+  uintptr_t uPic = (uintptr_t)("genActorTexture");  /* 真公式数据槽: genActorTexture -> T=0x01bbc860, 原文 iVar11 = (uintptr_t)iRam00a4d398; */
   Ogre::UIRenderer *pRenderer = __obj<Ogre::UIRenderer *>((void *)(uintptr_t)__m<uint32_t>(&this->f00d8_ptr));
   uintptr_t uPlayer = (uintptr_t)__m<uint32_t>(&this->f00dc_ptr);
 
@@ -3224,7 +3224,7 @@ void TouchControl::renderUI(bool bSkipAim, void *pTexture)
         uint32_t uC3 = g_ram_01a4dfca;
         int nHy2 = *(int32_t *)((uintptr_t)nRootF + 0x60);
         nElem = (int)__obj<XMLManager *>((void *)(uintptr_t)(*puXmlF))
-                    ->requestPackElement((char const *)(uintptr_t)(("RefreshAreaLib")),  /* 真公式数据槽: RefreshAreaLib -> T=0x01bbd294, 原文 uVar5 = *(undefined4 *)(iRam00a4e0ec + 0xa4dfca); */
+                    ->requestPackElement((char const *)(uintptr_t)(("RefreshAreaLib")),  /* 真公式数据槽: RefreshAreaLib -> T=0x01bbd294, 原文 uVar5 = *(undefined4 *)((uintptr_t)iRam00a4e0ec); */
                                          (char const *)(uintptr_t)(("icon_up_down.png")));
         if (nElem != 0) {
           int nOffY3 = (int)(__asf(uC3) * __asf(uRam00a4e0f0));
@@ -3397,7 +3397,7 @@ void TouchControl::setTriggerKeys(int nKey, char cMode)
 // 说明: 原库每个图标块的第三段 f2iz 结果被丢弃 (Ghidra 丢实参), 这里按"同值宽高"还原为边长.
 void TouchControl::setVehicleControlUI()
 {
-  uintptr_t uPic = (uintptr_t)("explosion_velocity");  /* 真公式数据槽: explosion_velocity -> T=0x01bbc860, 原文 iVar10 = iRam00a4b900 + 0xa4b866; */
+  uintptr_t uPic = (uintptr_t)("explosion_velocity");  /* 真公式数据槽: explosion_velocity -> T=0x01bbc860, 原文 iVar10 = (uintptr_t)iRam00a4b900; */
   Ogre::UIRenderer *pRenderer = __obj<Ogre::UIRenderer *>((void *)(uintptr_t)__m<uint32_t>(&this->f00d8_ptr));
   int nVehicle = (int)__obj<PlayerControl *>((void *)(uintptr_t)__m<uint32_t>(&this->f00dc_ptr))->getDrivingVehicle();
 
@@ -3627,7 +3627,7 @@ void TouchControl::setVehicleControlUI()
       nCx = (int)(__asf(uScale) * __asf(uRam00a4c084));
       uintptr_t uRoot = **(uintptr_t **)(uPic + (uintptr_t)iRam00a4c060);
       nCy = *(int32_t *)(uRoot + 0x60) -
-            /* 真公式: iRam00a4c08c + 0xa4be5a -> 0x01bbd294, .data 浮点配置槽. */
+            /* 真公式: (uintptr_t)iRam00a4c08c -> 0x01bbd294, .data 浮点配置槽. */
             (int)(*(float *)(uintptr_t)((uintptr_t)0x01bbd294) * __asf(uRam00a4c088));
       uColor = (uint32_t)uRam00a4c090;
     } else {
@@ -3675,7 +3675,7 @@ void TouchControl::showOperateUI(bool b1)
 // 跟踪 (0xc4/0xc8 取触摸点与 0x1cc/0x1d0 的比值); 末尾推进按键长按计数与过热提示动画.
 void TouchControl::tick()
 {
-  uintptr_t uPic = (uintptr_t)("play_ball_angularZ_v");  /* 真公式数据槽: play_ball_angularZ_v -> T=0x01bbc860, 原文 iVar6 = iRam00a4b528 + 0xa4b2aa; */
+  uintptr_t uPic = (uintptr_t)("play_ball_angularZ_v");  /* 真公式数据槽: play_ball_angularZ_v -> T=0x01bbc860, 原文 iVar6 = (uintptr_t)iRam00a4b528; */
   int nSeq;
 
   if (-1 < (int)__m<uint32_t>(&this->f019c_u32)) {
@@ -3816,7 +3816,7 @@ void TouchControl::triggerNormalshotTip()
 void TouchControl::update(float fDelta)
 {
   uint32_t uScale = (uint32_t)stub_TouchControl_free_GetScreenUIScale();
-  uintptr_t uPic = (uintptr_t)("YOUME_EVENT_MY_MIC_LEVEL");  /* 真公式数据槽: YOUME_EVENT_MY_MIC_LEVEL -> T=0x01bbd294, 原文 *(undefined4 *)(iRam00a50d18 + 0xa50a8a) = uVar1; */
+  uintptr_t uPic = (uintptr_t)("YOUME_EVENT_MY_MIC_LEVEL");  /* 真公式数据槽: YOUME_EVENT_MY_MIC_LEVEL -> T=0x01bbd294, 原文 *(undefined4 *)((uintptr_t)iRam00a50d18) = uVar1; */
   g_ram_01a50a8a = uScale;
   // 树 0x234 (帧号) -> 清 0x1ec 的同键 bool
   unsigned int uEnd = tcTreeBase(this, 0x234) + tcRbColor;

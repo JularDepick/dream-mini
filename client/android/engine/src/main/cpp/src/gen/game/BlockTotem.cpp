@@ -45,7 +45,7 @@ void BlockTotem::onBlockRemoved(World *world, WCoord const &pos, int, int)
 {
   /* 原库经全局二级槽取世界管理器单例, 非空时先取世界对象虚表 +0xac 槽的值,
      再把 (坐标, 该值) 交给 WorldManager::removeTotemPoint. */
-  WorldManager *wm = reinterpret_cast<WorldManager *>(**(int32_t **)(iRam006ef5c4 + 0x6ef5a4));
+  WorldManager *wm = reinterpret_cast<WorldManager *>(**(int32_t **)((uintptr_t)iRam006ef5c4));
   if (wm != 0) {
     uintptr_t w = (uintptr_t)world;
     uint32_t slotValue = (reinterpret_cast<uint32_t (*)(uintptr_t)>(*(uintptr_t *)w))(w);

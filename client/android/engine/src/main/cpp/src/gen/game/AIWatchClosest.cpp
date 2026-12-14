@@ -14,7 +14,7 @@ AIWatchClosest::AIWatchClosest()
 // ---- ~AIWatchClosest @ 006be964
 AIWatchClosest::~AIWatchClosest()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006be97c + 0x6be96e) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006be97c) + 8U;
   AIBase::~AIBase();
   return;
 }

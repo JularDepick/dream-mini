@@ -101,7 +101,7 @@ void BlockSimpleWindow::init(int n1)
 // ---- getClassName @ 006e6fa8
 int BlockSimpleWindow::getClassName() const
 {
-  return (int)(iRam006e6fb0 + 0x6e6fae);
+  return (int)((uintptr_t)iRam006e6fb0);
 }
 
 // ---- getGeomName @ 006e6fc8
@@ -174,7 +174,7 @@ void BlockSimpleWindow::createBlockMesh(BaseSection* p1, WCoord const& p2, Secti
   uint32_t uStack_30;
   uint32_t uStack_2c;
 
-  if (*(ui01_Fn *)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x14) == *(ui01_Fn *)(iRam006e71f4 + 0x6e70b6)) {
+  if (*(ui01_Fn *)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x14) == *(ui01_Fn *)((uintptr_t)iRam006e71f4)) {
     if (ui01_fldd((uintptr_t)__b_p1, (6) * 4) == 0) {
       puVar1 = (uint16_t *)(__b_p1 + 0x94);
     }
@@ -287,7 +287,7 @@ void BlockSimpleWindow::onNotify(World* p1, WCoord const& p2, int n3)
   int iStack_28;
   uint32_t uStack_24;
 
-  iVar4 = iRam006e74d4 + 0x6e7364;
+  iVar4 = (uintptr_t)iRam006e74d4;
   uVar1 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x40)))(__b_p1,__b_p2);
   if ((uVar1 & 4) == 0) {
     uStack_38 = ui01_fldd((uintptr_t)__b_p2, 0);

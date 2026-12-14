@@ -460,7 +460,7 @@ if (0) {
 // 编译降级: uStack_14 = n1;
 if (0) {
   piStack_18 = (uintptr_t)__unres(4);
-  // 未还原: *piStack_18 = *(int *)(iRam00862ad8 + 0x862ab0) + 0xc;
+  // 未还原: *piStack_18 = *(int *)((uintptr_t)iRam00862ad8) + 0xc;
   }
   __unres(piStack_18,p2);
   uVar1 = __unres();

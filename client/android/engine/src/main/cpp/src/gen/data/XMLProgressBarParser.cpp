@@ -104,33 +104,33 @@ undefined4 XMLProgressBarParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v
   uint8_t auStack_20 [4];
   int aiStack_1c [2];
 
-  iVar3 = iRam00f8149c + 0xf8138e;
+  iVar3 = (uintptr_t)iRam00f8149c;
   uStack_24 = __b_v2;
   reinterpret_cast<XMLFrameParser *>(this)->LoadUIObjectParam(0, (*(Ogre::XMLNode *)(void *)ui01_zero), 0);
   (*(uint32_t *)((char *)this + 0xc)) = __b_p1;
   iVar1 = stub_stub_XMLNode_attribToString(&uStack_24, iVar3);
   if (iVar1 != 0) {
     uVar2 = stub_stub_XMLNode_attribToString(&uStack_24, iVar3);
-    iVar1 = r53_strcasecmp(uVar2,iRam00f814a0 + 0xf813ae);
+    iVar1 = r53_strcasecmp(uVar2,(uintptr_t)iRam00f814a0);
     if (iVar1 == 0) {
       *(uint32_t *)((*(int32_t *)((char *)this + 0xc)) + 0x16c) = 1;
     }
     else {
       uVar2 = stub_stub_XMLNode_attribToString(&uStack_24, iVar3);
-      iVar1 = r53_strcasecmp(uVar2,iRam00f814ac + 0xf81404);
+      iVar1 = r53_strcasecmp(uVar2,(uintptr_t)iRam00f814ac);
       if (iVar1 == 0) {
         *(uint32_t *)((*(int32_t *)((char *)this + 0xc)) + 0x16c) = 2;
       }
     }
   }
-  iVar3 = iRam00f814a4 + 0xf813c6;
+  iVar3 = (uintptr_t)iRam00f814a4;
   iVar1 = stub_stub_XMLNode_attribToString(&uStack_24, iVar3);
   if (iVar1 != 0) {
     uVar4 = (*(uint32_t *)((char *)this + 0xc));
     uVar2 = stub_stub_XMLNode_attribToFloat(&uStack_24, iVar3);
     reinterpret_cast<ProgressBar *>(uVar4)->SetValue(uVar2);
   }
-  iVar3 = iRam00f814a8 + 0xf813e8;
+  iVar3 = (uintptr_t)iRam00f814a8;
   iVar1 = stub_stub_XMLNode_hasAttrib(&uStack_24, iVar3);
   if (iVar1 != 0) {
     uVar2 = stub_stub_XMLNode_attribToString(&uStack_24, iVar3);
@@ -139,7 +139,7 @@ undefined4 XMLProgressBarParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v
     iVar1 = (*(int32_t *)((char *)this + 0xc));
     uVar2 = reinterpret_cast<Frame *>(iVar1)->findDrawRegion((char const *)(uintptr_t)(aiStack_1c[0]));
     *(uint32_t *)(iVar1 + 0x164) = uVar2;
-    if ((aiStack_1c[0] + -0xc != *(int *)(iRam00f814b0 + 0xf81452)) &&
+    if ((aiStack_1c[0] + -0xc != *(int *)((uintptr_t)iRam00f814b0)) &&
        (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_1c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
       stub_func_0x01871148(aiStack_1c[0] + -0xc,auStack_20);
     }

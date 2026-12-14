@@ -48,7 +48,14 @@ android {
          * legacy32 参考变体: 只出 armeabi-v7a, 因为原版预编译 libAppPlayJNI.so 只有 ELF32 ARM 一份
          * (soft-float, armeabi 谱系), 没有 64 位版本. 详见 client/android/README.md. */
         ndk {
-            abiFilters += if (legacy32) listOf("armeabi-v7a") else listOf("arm64-v8a", "armeabi-v7a")
+            /* v7only: 只出 32 位. 反解还原的布局按 ELF32 编写(虚表槽 4 字节等),
+             * 64 位下指针宽度不同会使这些偏移错位, 故提供只出 armeabi-v7a 的构建开关. */
+            val v7only: Boolean = providers.gradleProperty("v7only").orNull == "true"
+            abiFilters += when {
+                legacy32 -> listOf("armeabi-v7a")
+                v7only -> listOf("armeabi-v7a")
+                else -> listOf("arm64-v8a", "armeabi-v7a")
+            }
         }
 
         /* 第三方 SDK 凭据占位: 仓库内一律留空, 真实取值在部署打包时注入;

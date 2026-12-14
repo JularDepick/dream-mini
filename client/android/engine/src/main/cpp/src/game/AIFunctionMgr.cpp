@@ -41,7 +41,7 @@ AIFunctionMgr::~AIFunctionMgr() {
   if (fld_0x20_i32() != 0) {
     ::operator delete((void *)(uintptr_t)0);
   }
-  **(uint32_t **)(uintptr_t)(iRam00a55b34 + 0xa55b30) = (uint32_t)(uintptr_t)(0);
+  **(uint32_t **)(uintptr_t)((uintptr_t)iRam00a55b34) = (uint32_t)(uintptr_t)(0);
   return;
 }
 
@@ -86,7 +86,7 @@ uint32_t AIFunctionMgr::GetHoldItemId(uintptr_t p1) {
   uint32_t uVar2;
 
   if ((__b_p1 == 0) ||
-     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a55b68 + 0xa55b4a), *(uint32_t *)(uintptr_t)(iRam00a55b64 + 0xa55b4c), 0, v3), iVar1 == 0)) {
+     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a55b68), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a55b64), 0, v3), iVar1 == 0)) {
     uVar2 = 0;
   }
   else {
@@ -103,19 +103,19 @@ uint32_t AIFunctionMgr::GetInteractDis(int n1) {
   auStack_c[0] = 0;
   if (n1 == 1) {
     uVar1 = stub_ScriptVM_game();
-    stub_ScriptVM_callFunction(uVar1, iRam00a55be8 + 0xa55bb4, iRam00a55bec + 0xa55bb6, iRam00a55bf0 + 0xa55bb8, auStack_c);
+    stub_ScriptVM_callFunction(uVar1, (uintptr_t)iRam00a55be8, (uintptr_t)iRam00a55bec, (uintptr_t)iRam00a55bf0, auStack_c);
     uVar1 = auStack_c[0];
   }
   else if (n1 == 2) {
     uVar1 = stub_ScriptVM_game();
-    stub_ScriptVM_callFunction(uVar1, iRam00a55bf4 + 0xa55bd0, iRam00a55bf8 + 0xa55bd2, iRam00a55bfc + 0xa55bd4, auStack_c);
+    stub_ScriptVM_callFunction(uVar1, (uintptr_t)iRam00a55bf4, (uintptr_t)iRam00a55bf8, (uintptr_t)iRam00a55bfc, auStack_c);
     uVar1 = auStack_c[0];
   }
   else {
     uVar1 = 0;
     if (n1 == 3) {
       uVar1 = stub_ScriptVM_game(0);
-      stub_ScriptVM_callFunction(uVar1, iRam00a55bdc + 0xa55b98, iRam00a55be0 + 0xa55b9a, iRam00a55be4 + 0xa55b9c, auStack_c);
+      stub_ScriptVM_callFunction(uVar1, (uintptr_t)iRam00a55bdc, (uintptr_t)iRam00a55be0, (uintptr_t)iRam00a55be4, auStack_c);
       uVar1 = auStack_c[0];
     }
   }
@@ -167,7 +167,7 @@ int AIFunctionMgr::GetItemOwnedCount(uintptr_t p1, int n2, bool b3) {
   int iVar9;
   int aiStack_80 [24];
 
-  iVar9 = iRam00a55f38 + 0xa55c98;
+  iVar9 = (uintptr_t)iRam00a55f38;
   if (b3 == 0) {
     if ((0 < n2) && (__b_p1 != 0)) {
       iVar1 = (uintptr_t)(((ClientActor *)__b_p1)->getBags());
@@ -208,7 +208,7 @@ int AIFunctionMgr::GetItemOwnedCount(uintptr_t p1, int n2, bool b3) {
   else if (n2 == 2) {
     if ((__b_p1 != 0) && (iVar9 = ((ClientActor *)__b_p1)->getBags(), iVar9 != 0)) {
       piVar2 = (decltype(piVar2))(uintptr_t)(aiStack_80);
-      stub_func_0x0064237c(piVar2, iRam00a55f48 + 0xa55dc6, 0x60);
+      stub_func_0x0064237c(piVar2, (uintptr_t)iRam00a55f48, 0x60);
       iVar1 = 0;
       do {
         iVar3 = stub_PackContainer_getGridByItemID(iVar9, *piVar2);
@@ -224,11 +224,11 @@ int AIFunctionMgr::GetItemOwnedCount(uintptr_t p1, int n2, bool b3) {
   else if (((99 < n2) && (__b_p1 != 0)) &&
           (iVar1 = ((ClientActor *)__b_p1)->getBags(), iVar1 != 0)) {
     if (n2 == 100) {
-      aiStack_80[0] = *(int *)(uintptr_t)(iRam00a55f58 + 0xa55ee0);
-      aiStack_80[1] = *(uint32_t *)(uintptr_t)(iRam00a55f58 + 0xa55ee4);
-      aiStack_80[2] = *(uint32_t *)(uintptr_t)(iRam00a55f58 + 0xa55ee8);
-      aiStack_80[3] = *(uint32_t *)(uintptr_t)(iRam00a55f58 + 0xa55eec);
-      aiStack_80[4] = *(uint32_t *)(uintptr_t)(iRam00a55f58 + 0xa55ef0);
+      aiStack_80[0] = *(int *)(uintptr_t)((uintptr_t)iRam00a55f58);
+      aiStack_80[1] = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a55f58);
+      aiStack_80[2] = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a55f58);
+      aiStack_80[3] = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a55f58);
+      aiStack_80[4] = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a55f58);
       piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)0x0);
       iVar9 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iVar9 + iRam00a55f3c), *(uint32_t *)(uintptr_t)(iVar9 + iRam00a55f40), 0, *(uint32_t *)(uintptr_t)(iVar9 + iRam00a55f3c), *(uint32_t *)(uintptr_t)(iVar9 + iRam00a55f40));
       if (iVar9 != 0) {
@@ -254,10 +254,10 @@ int AIFunctionMgr::GetItemOwnedCount(uintptr_t p1, int n2, bool b3) {
       return iVar9;
     }
     if (n2 == 0x65) {
-      aiStack_80[0] = *(int *)(uintptr_t)(iRam00a55f5c + 0xa55f7c);
-      aiStack_80[1] = *(uint32_t *)(uintptr_t)(iRam00a55f5c + 0xa55f80);
-      aiStack_80[2] = *(uint32_t *)(uintptr_t)(iRam00a55f5c + 0xa55f84);
-      aiStack_80[3] = *(uint32_t *)(uintptr_t)(iRam00a55f5c + 0xa55f88);
+      aiStack_80[0] = *(int *)(uintptr_t)((uintptr_t)iRam00a55f5c);
+      aiStack_80[1] = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a55f5c);
+      aiStack_80[2] = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a55f5c);
+      aiStack_80[3] = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a55f5c);
       piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)0x0);
       iVar9 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iVar9 + iRam00a55f3c), *(uint32_t *)(uintptr_t)(iVar9 + iRam00a55f40), 0, *(uint32_t *)(uintptr_t)(iVar9 + iRam00a55f3c), *(uint32_t *)(uintptr_t)(iVar9 + iRam00a55f40));
       if (iVar9 != 0) {
@@ -283,11 +283,11 @@ int AIFunctionMgr::GetItemOwnedCount(uintptr_t p1, int n2, bool b3) {
       return iVar9;
     }
     if (n2 == 0x66) {
-      aiStack_80[0] = *(int *)(uintptr_t)(iRam00a560c4 + 0xa55fbc);
-      aiStack_80[1] = *(uint32_t *)(uintptr_t)(iRam00a560c4 + 0xa55fc0);
-      aiStack_80[2] = *(uint32_t *)(uintptr_t)(iRam00a560c4 + 0xa55fc4);
-      aiStack_80[3] = *(uint32_t *)(uintptr_t)(iRam00a560c4 + 0xa55fc8);
-      aiStack_80[4] = *(uint32_t *)(uintptr_t)(iRam00a560c4 + 0xa55fcc);
+      aiStack_80[0] = *(int *)(uintptr_t)((uintptr_t)iRam00a560c4);
+      aiStack_80[1] = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a560c4);
+      aiStack_80[2] = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a560c4);
+      aiStack_80[3] = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a560c4);
+      aiStack_80[4] = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a560c4);
       iVar9 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iVar9 + iRam00a560c8), *(uint32_t *)(uintptr_t)(iVar9 + iRam00a560cc), 0, *(uint32_t *)(uintptr_t)(iVar9 + iRam00a560c8), *(uint32_t *)(uintptr_t)(iVar9 + iRam00a560cc));
       if (iVar9 == 0) {
         piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)0x0);
@@ -316,11 +316,11 @@ int AIFunctionMgr::GetItemOwnedCount(uintptr_t p1, int n2, bool b3) {
       return iVar9;
     }
     if (n2 == 0x67) {
-      aiStack_80[0] = *(int *)(uintptr_t)(iRam00a560d0 + 0xa56056);
-      aiStack_80[1] = *(uint32_t *)(uintptr_t)(iRam00a560d0 + 0xa5605a);
-      aiStack_80[2] = *(uint32_t *)(uintptr_t)(iRam00a560d0 + 0xa5605e);
-      aiStack_80[3] = *(uint32_t *)(uintptr_t)(iRam00a560d0 + 0xa56062);
-      aiStack_80[4] = *(uint32_t *)(uintptr_t)(iRam00a560d0 + 0xa56066);
+      aiStack_80[0] = *(int *)(uintptr_t)((uintptr_t)iRam00a560d0);
+      aiStack_80[1] = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a560d0);
+      aiStack_80[2] = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a560d0);
+      aiStack_80[3] = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a560d0);
+      aiStack_80[4] = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a560d0);
       iVar9 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iVar9 + iRam00a560c8), *(uint32_t *)(uintptr_t)(iVar9 + iRam00a560cc), 0, *(uint32_t *)(uintptr_t)(iVar9 + iRam00a560c8), *(uint32_t *)(uintptr_t)(iVar9 + iRam00a560cc));
       if (iVar9 == 0) {
         piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)0x0);
@@ -396,7 +396,7 @@ int AIFunctionMgr::GetEmptyGridCount(uintptr_t p1) {
   }
   else {
     iVar4 = 0;
-    pcVar5 = (uintptr_t)(*(FnPtr_t *)(uintptr_t)(iRam00a5614c + 0xa560f4));
+    pcVar5 = (uintptr_t)(*(FnPtr_t *)(uintptr_t)((uintptr_t)iRam00a5614c));
     pcVar3 = (decltype(pcVar3))(uintptr_t)(*(FnPtr_t *)(uintptr_t)(*piVar1 + 0x28));
     iVar6 = 0;
     if ((uintptr_t)pcVar3 != pcVar5) goto LAB_00a56136;
@@ -433,7 +433,7 @@ int AIFunctionMgr::GetOwnedFoodCount(uintptr_t p1) {
   int iVar8;
   int iVar9;
 
-  iVar8 = iRam00a5625c + 0xa56162;
+  iVar8 = (uintptr_t)iRam00a5625c;
   if (__b_p1 == 0) {
     return 0;
   }
@@ -532,7 +532,7 @@ int AIFunctionMgr::GetPlayerSavageCount(uintptr_t p1, int n2) {
   int iStack_1c;
   int iStack_18;
 
-  iVar2 = **(int **)(uintptr_t)(iRam00a56330 + 0xa562f6);
+  iVar2 = **(int **)(uintptr_t)((uintptr_t)iRam00a56330);
   if ((__b_p1 == 0) || (iVar2 == 0)) {
     iVar2 = 0;
   }
@@ -556,7 +556,7 @@ bool AIFunctionMgr::IsPlayerHaveBindPoint(uintptr_t p1) {
   int iStack_14;
   int iStack_10;
 
-  iVar2 = **(int **)(uintptr_t)(iRam00a56390 + 0xa5633c);
+  iVar2 = **(int **)(uintptr_t)((uintptr_t)iRam00a56390);
   bVar3 = false;
   if (iVar2 != 0 && __b_p1 != 0) {
     uVar1 = stub_ClientPlayer_getUin(__b_p1);
@@ -578,7 +578,7 @@ uint32_t AIFunctionMgr::GetOwner(uintptr_t p1) {
   uint32_t uVar2;
 
   if ((__b_p1 == 0) ||
-     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a563c0 + 0xa563a6), *(uint32_t *)(uintptr_t)(iRam00a563bc + 0xa563a8), 0, v3), iVar1 == 0)) {
+     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a563c0), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a563bc), 0, v3), iVar1 == 0)) {
     uVar2 = 0;
   }
   else {
@@ -596,7 +596,7 @@ void AIFunctionMgr::GetOwnerRevivePos(uintptr_t p1, uintptr_t p2, uintptr_t p3, 
   int iVar1;
 
   if (((__b_p1 != 0) &&
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a56410 + 0xa563d8), *(uint32_t *)(uintptr_t)(iRam00a5640c + 0xa563da), 0, __b_p3), iVar1 != 0)) &&
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a56410), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5640c), 0, __b_p3), iVar1 != 0)) &&
      (iVar1 = stub_ClientMob_getTamedOwner(), iVar1 != 0)) {
     __fldd((uintptr_t)__b_p2, 0) = *(uint32_t *)(uintptr_t)(iVar1 + 0x388);
     __fldd((uintptr_t)__b_p3, 0) = *(uint32_t *)(uintptr_t)(iVar1 + 0x38c);
@@ -614,7 +614,7 @@ uint32_t AIFunctionMgr::GetFullUp(uintptr_t p1) {
   uint32_t uVar2;
 
   if (((__b_p1 == 0) ||
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a56448 + 0xa56426), *(uint32_t *)(uintptr_t)(iRam00a56444 + 0xa56428), 0, v3), iVar1 == 0)) ||
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a56448), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a56444), 0, v3), iVar1 == 0)) ||
      (*(int *)(uintptr_t)(iVar1 + 0xb0) == 0)) {
     uVar2 = 0;
   }
@@ -636,7 +636,7 @@ int AIFunctionMgr::GetFatigue(uintptr_t p1) {
     sVar2 = 0;
   }
   else {
-    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a56488 + 0xa5645e), *(uint32_t *)(uintptr_t)(iRam00a56484 + 0xa56460), 0, v3);
+    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a56488), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a56484), 0, v3);
     sVar2 = 0;
     if ((iVar1 != 0) && (*(int *)(uintptr_t)(iVar1 + 0xb0) != 0)) {
       sVar2 = *(short *)(uintptr_t)(*(int *)(uintptr_t)(iVar1 + 0xb0) + 0xba);
@@ -651,11 +651,11 @@ uint32_t AIFunctionMgr::GetTime() {
   int iVar2;
   uint32_t extraout_r1;
 
-  if (**(int **)(uintptr_t)(iRam00a564dc + 0xa56494) == 0) {
+  if (**(int **)(uintptr_t)((uintptr_t)iRam00a564dc) == 0) {
     uVar1 = 0;
   }
   else {
-    __idivmod(*(uint32_t *)(uintptr_t)(**(int **)(uintptr_t)(iRam00a564dc + 0xa56494) + 0x138), uRam00a564e0);
+    __idivmod(*(uint32_t *)(uintptr_t)(**(int **)(uintptr_t)((uintptr_t)iRam00a564dc) + 0x138), uRam00a564e0);
     uVar1 = __fb((float)(int32_t)__w32(extraout_r1));
     uVar1 = __fb(__asf(uVar1) * __asf(uRam00a564e4));
     uVar1 = __fb(__asf(uVar1) / __asf(uRam00a564e8));
@@ -675,7 +675,7 @@ uint32_t AIFunctionMgr::GetSearchRange() {
 
   auStack_c[0] = 0;
   uVar1 = stub_ScriptVM_game();
-  stub_ScriptVM_callFunction(uVar1, iRam00a56518 + 0xa5650a, iRam00a5651c + 0xa5650c, iRam00a56520 + 0xa5650e, auStack_c);
+  stub_ScriptVM_callFunction(uVar1, (uintptr_t)iRam00a56518, (uintptr_t)iRam00a5651c, (uintptr_t)iRam00a56520, auStack_c);
   return auStack_c[0];
 }
 
@@ -687,7 +687,7 @@ uint32_t AIFunctionMgr::GetWorkRange(uintptr_t v1) {
 
   auStack_c[0] = 0;
   uVar1 = stub_ScriptVM_game();
-  stub_ScriptVM_callFunction(uVar1, iRam00a5654c + 0xa5653e, iRam00a56550 + 0xa56540, iRam00a56554 + 0xa56542, auStack_c);
+  stub_ScriptVM_callFunction(uVar1, (uintptr_t)iRam00a5654c, (uintptr_t)iRam00a56550, (uintptr_t)iRam00a56554, auStack_c);
   return auStack_c[0];
 }
 
@@ -701,26 +701,26 @@ uint32_t AIFunctionMgr::GetPlantWorkRange(uintptr_t v1) {
   int iStack_18;
   uint32_t uStack_14;
 
-  iVar2 = *(int *)(uintptr_t)(iRam00a56608 + 0xa56564);
+  iVar2 = *(int *)(uintptr_t)((uintptr_t)iRam00a56608);
   iStack_18 = iVar2 + 0xc;
   if (__b_v1 == 1) {
-    stub_func_0x0187157c(&iStack_18, iRam00a5660c + 0xa56592, 0x19);
+    stub_func_0x0187157c(&iStack_18, (uintptr_t)iRam00a5660c, 0x19);
   }
   else if (__b_v1 == 2) {
-    stub_func_0x0187157c(&iStack_18, iRam00a56618 + 0xa565da, 0x1c);
+    stub_func_0x0187157c(&iStack_18, (uintptr_t)iRam00a56618, 0x1c);
   }
   else if (__b_v1 == 3) {
-    stub_func_0x0187157c(&iStack_18, iRam00a5661c + 0xa565e6, 0x1a);
+    stub_func_0x0187157c(&iStack_18, (uintptr_t)iRam00a5661c, 0x1a);
   }
   else {
     if (__b_v1 != 4) {
       return 0;
     }
-    stub_func_0x0187157c(&iStack_18, iRam00a56620 + 0xa565f2, 0x1d);
+    stub_func_0x0187157c(&iStack_18, (uintptr_t)iRam00a56620, 0x1d);
   }
   uStack_14 = 0;
   uVar1 = stub_ScriptVM_game();
-  stub_ScriptVM_callFunction(uVar1, iRam00a56610 + 0xa565a8, iRam00a56614 + 0xa565aa, iStack_18, &uStack_14);
+  stub_ScriptVM_callFunction(uVar1, (uintptr_t)iRam00a56610, (uintptr_t)iRam00a56614, iStack_18, &uStack_14);
   uVar1 = uStack_14;
   iVar3 = iStack_18 + -0xc;
   if ((iVar3 != iVar2) && (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_18 + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
@@ -738,7 +738,7 @@ uint32_t AIFunctionMgr::GetMobAttackedType(uintptr_t p1) {
   uint32_t uVar2;
 
   if ((__b_p1 == 0) ||
-     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a56654 + 0xa56636), *(uint32_t *)(uintptr_t)(iRam00a56650 + 0xa56638), 0, v3), iVar1 == 0)) {
+     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a56654), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a56650), 0, v3), iVar1 == 0)) {
     uVar2 = 0xffffffff;
   }
   else {
@@ -816,7 +816,7 @@ int AIFunctionMgr::findEnemyAttacked(uintptr_t p1) {
   int iVar2;
 
   if (((__b_p1 == 0) || (iVar1 = ((ClientActor*)(uintptr_t)(__b_p1))->getBeHurtTarget(), iVar1 == 0)) ||
-     ((iVar2 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a567b0 + 0xa56780), *(uint32_t *)(uintptr_t)(iRam00a567b4 + 0xa56782), 0, v3), iVar2 != 0 &&
+     ((iVar2 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a567b0), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a567b4), 0, v3), iVar2 != 0 &&
       ((*(int *)(uintptr_t)(iVar1 + 0xe0) == *(int *)(uintptr_t)(iVar2 + 0x240) &&
        (*(int *)(uintptr_t)(iVar1 + 0xe4) ==(( *(int *)(uintptr_t)(iVar2 + 0x240) )>> 0x1f))))))) {
     iVar1 = 0;
@@ -836,7 +836,7 @@ int AIFunctionMgr::getExtremisVal(uintptr_t p1) {
     sVar2 = 0;
   }
   else {
-    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a567f4 + 0xa567ca), *(uint32_t *)(uintptr_t)(iRam00a567f0 + 0xa567cc), 0, v3);
+    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a567f4), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a567f0), 0, v3);
     sVar2 = 0;
     if ((iVar1 != 0) && (*(int *)(uintptr_t)(iVar1 + 0xb0) != 0)) {
       sVar2 = *(short *)(uintptr_t)(*(int *)(uintptr_t)(iVar1 + 0xb0) + 0xbc);
@@ -976,7 +976,7 @@ uint32_t AIFunctionMgr::StoreAllItem(uintptr_t p1, int n2, int n3, int n4) {
     piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(*piVar2 + 0x14)))(piVar2,&uStack_2c));
     if ((piVar2 != (int *)(uintptr_t)0x0) && (piVar1 != (int *)(uintptr_t)0x0)) {
       iVar8 = 0;
-      pcVar6 = (uintptr_t)(*(FnPtr_t *)(uintptr_t)(iRam00a56b38 + 0xa56a5c));
+      pcVar6 = (uintptr_t)(*(FnPtr_t *)(uintptr_t)((uintptr_t)iRam00a56b38));
       pcVar7 = (decltype(pcVar7))(uintptr_t)(*(FnPtr_t *)(uintptr_t)(*piVar1 + 0x28));
       if ((uintptr_t)pcVar7 != pcVar6) goto LAB_00a56aa6;
       do {
@@ -1033,7 +1033,7 @@ uint32_t AIFunctionMgr::DigBlock(uintptr_t p1, int n2, int n3) {
     uVar2 = 0;
   }
   else {
-    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a56b94 + 0xa56b5c), *(uint32_t *)(uintptr_t)(iRam00a56b90 + 0xa56b5e), 0);
+    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a56b94), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a56b90), 0);
     uVar2 = 0;
     if (iVar1 != 0) {
       stub_ClientMob_addAIDigBlock(iVar1, 10, 1, n3, n2, 0x3f800000, 10, 1, 0x3f800000);
@@ -1229,7 +1229,7 @@ uint32_t AIFunctionMgr::hasProp(uintptr_t p1, int n2, uintptr_t p3, uintptr_t p4
   }
   else {
     GetRangeBlockPos((uintptr_t)(&piStack_34), (uintptr_t)(this));
-    puVar9 = (decltype(puVar9))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00a5707c + 0xa56e28));
+    puVar9 = (decltype(puVar9))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00a5707c));
     uVar10 = *puVar9;
     iVar1 = stub_DefManager_getItemDef(uVar10, n2, 0, uVar10, uVar10);
     if (piStack_34 == piStack_30) {
@@ -1365,7 +1365,7 @@ int AIFunctionMgr::hasitemByType(uintptr_t p1, int n2, uintptr_t p3, uintptr_t p
   int *piStack_34;
   int *piStack_30;
 
-  iVar10 = iRam00a57390 + 0xa5709c;
+  iVar10 = (uintptr_t)iRam00a57390;
   if (__b_p1 == 0) {
     iStack_4c = 0;
     goto LAB_00a572b6;
@@ -1523,8 +1523,8 @@ uint64_t AIFunctionMgr::getMeleeAttackDist(uintptr_t p1, uintptr_t p2) {
   uint32_t uStack_2c;
 
   if (__b_p1 != 0) {
-    uVar4 = *(uint32_t *)(uintptr_t)(iRam00a57520 + 0xa573ce);
-    iVar1 = __dynamic_cast(__b_p1, uVar4, *(uint32_t *)(uintptr_t)(iRam00a57524 + 0xa573d8), 0);
+    uVar4 = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a57520);
+    iVar1 = __dynamic_cast(__b_p1, uVar4, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a57524), 0);
     if (iVar1 != 0) {
       uStack_40 = 0;
       uStack_3c = 0;
@@ -1549,7 +1549,7 @@ uint64_t AIFunctionMgr::getMeleeAttackDist(uintptr_t p1, uintptr_t p2) {
       if (iVar5 != 5) {
         return uVar6;
       }
-      iVar5 = __dynamic_cast(__b_p2, uVar4, *(uint32_t *)(uintptr_t)(iRam00a57530 + 0xa57490), 0);
+      iVar5 = __dynamic_cast(__b_p2, uVar4, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a57530), 0);
       if (iVar5 == 0) {
         return uVar6;
       }
@@ -1587,7 +1587,7 @@ uint32_t AIFunctionMgr::GetMoveSpeed(uintptr_t p1, int n2) {
   uint32_t uVar3;
 
   if (((__b_p1 == 0) ||
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a57574 + 0xa5754c), *(uint32_t *)(uintptr_t)(iRam00a57570 + 0xa5754e), 0), iVar1 == 0)) ||
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a57574), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a57570), 0), iVar1 == 0)) ||
      (piVar2 = *(int **)(uintptr_t)(iVar1 + 0xb0), piVar2 == (int *)(uintptr_t)0x0)) {
     uVar3 = 0;
   }
@@ -1605,7 +1605,7 @@ void AIFunctionMgr::SetMoveSpeed(uintptr_t p1, float f2, int n3) {
   int *piVar2;
 
   if (((__b_p1 != 0) &&
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a575b4 + 0xa5758c), *(uint32_t *)(uintptr_t)(iRam00a575b0 + 0xa5758e), 0, n3), iVar1 != 0)) &&
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a575b4), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a575b0), 0, n3), iVar1 != 0)) &&
      (piVar2 = *(int **)(uintptr_t)(iVar1 + 0xb0), piVar2 != (int *)(uintptr_t)0x0)) {
     ((FnPtr_t)(*(void **)(uintptr_t)(*piVar2 + 0x70)))(piVar2,__v_f2,n3);
   }
@@ -1620,7 +1620,7 @@ uint32_t AIFunctionMgr::GetMoveBaseSpeed(uintptr_t p1, int n2) {
   uint32_t uVar3;
 
   if (((__b_p1 == 0) ||
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a575f4 + 0xa575cc), *(uint32_t *)(uintptr_t)(iRam00a575f0 + 0xa575ce), 0), iVar1 == 0)) ||
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a575f4), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a575f0), 0), iVar1 == 0)) ||
      (piVar2 = *(int **)(uintptr_t)(iVar1 + 0xb0), piVar2 == (int *)(uintptr_t)0x0)) {
     uVar3 = 0;
   }
@@ -1637,7 +1637,7 @@ uint32_t AIFunctionMgr::GetAttackBase(uintptr_t p1, int n2) {
   uint32_t uVar2;
 
   if (((__b_p1 == 0) ||
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a57630 + 0xa5760c), *(uint32_t *)(uintptr_t)(iRam00a5762c + 0xa5760e), 0), iVar1 == 0)) ||
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a57630), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5762c), 0), iVar1 == 0)) ||
      (*(int *)(uintptr_t)(iVar1 + 0xb0) == 0)) {
     uVar2 = 0;
   }
@@ -1653,12 +1653,12 @@ uint32_t AIFunctionMgr::GetBlockId(int n1, int n2, int n3) {
   uint32_t uVar2;
   int *piVar3;
 
-  piVar3 = (decltype(piVar3))(uintptr_t)(*(int **)(uintptr_t)(iRam00a57688 + 0xa57640));
+  piVar3 = (decltype(piVar3))(uintptr_t)(*(int **)(uintptr_t)((uintptr_t)iRam00a57688));
   if ((*piVar3 == 0) || (iVar1 = stub_WorldManager_IsRentServerHost(), iVar1 == 0)) {
-    if (**(int **)(uintptr_t)(iRam00a5768c + 0xa57658) == 0) {
+    if (**(int **)(uintptr_t)((uintptr_t)iRam00a5768c) == 0) {
       return 0;
     }
-    piVar3 = (decltype(piVar3))(uintptr_t)(*(int **)(uintptr_t)(**(int **)(uintptr_t)(iRam00a5768c + 0xa57658) + 0x90));
+    piVar3 = (decltype(piVar3))(uintptr_t)(*(int **)(uintptr_t)(**(int **)(uintptr_t)((uintptr_t)iRam00a5768c) + 0x90));
   }
   else {
     piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)((WorldManager*)(uintptr_t)(*piVar3))->getWorld((int)(0)));
@@ -1682,7 +1682,7 @@ int AIFunctionMgr::getHugger(uintptr_t p1) {
     sVar2 = 0;
   }
   else {
-    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a576cc + 0xa576a2), *(uint32_t *)(uintptr_t)(iRam00a576c8 + 0xa576a4), 0, v3);
+    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a576cc), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a576c8), 0, v3);
     sVar2 = 0;
     if ((iVar1 != 0) && (*(int *)(uintptr_t)(iVar1 + 0xb0) != 0)) {
       sVar2 = *(short *)(uintptr_t)(*(int *)(uintptr_t)(iVar1 + 0xb0) + 0xbe);
@@ -1703,7 +1703,7 @@ int AIFunctionMgr::getHuggerStatus(uintptr_t p1) {
     sVar2 = 0;
   }
   else {
-    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5770c + 0xa576e2), *(uint32_t *)(uintptr_t)(iRam00a57708 + 0xa576e4), 0, v3);
+    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5770c), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a57708), 0, v3);
     sVar2 = 0;
     if ((iVar1 != 0) && (*(int *)(uintptr_t)(iVar1 + 0xb0) != 0)) {
       sVar2 = *(short *)(uintptr_t)(*(int *)(uintptr_t)(iVar1 + 0xb0) + 0xc0);
@@ -1721,7 +1721,7 @@ uint32_t AIFunctionMgr::getMonsterId(uintptr_t p1) {
   uint32_t uVar2;
 
   if (((__b_p1 == 0) ||
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a57748 + 0xa57722), *(uint32_t *)(uintptr_t)(iRam00a57744 + 0xa57724), 0, v3), iVar1 == 0)) ||
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a57748), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a57744), 0, v3), iVar1 == 0)) ||
      (*(uint32_t **)(uintptr_t)(iVar1 + 0x210) == (uint32_t *)(uintptr_t)0x0)) {
     uVar2 = 0xffffffff;
   }
@@ -1740,7 +1740,7 @@ int AIFunctionMgr::getProfession(uintptr_t p1) {
   int iVar2;
 
   if ((__b_p1 == 0) ||
-     (iVar2 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a57780 + 0xa5775e), *(uint32_t *)(uintptr_t)(iRam00a5777c + 0xa57760), 0, v3), iVar2 == 0)) {
+     (iVar2 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a57780), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5777c), 0, v3), iVar2 == 0)) {
     sVar1 = (short)(uintptr_t)uRam00a57784;
   }
   else {
@@ -1761,7 +1761,7 @@ int AIFunctionMgr::getDisposition(uintptr_t p1) {
     sVar2 = 0;
   }
   else {
-    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a577c4 + 0xa5779a), *(uint32_t *)(uintptr_t)(iRam00a577c0 + 0xa5779c), 0, v3);
+    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a577c4), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a577c0), 0, v3);
     sVar2 = 0;
     if ((iVar1 != 0) && (*(int *)(uintptr_t)(iVar1 + 0xb0) != 0)) {
       sVar2 = *(short *)(uintptr_t)(*(int *)(uintptr_t)(iVar1 + 0xb0) + 0xc2);
@@ -1782,7 +1782,7 @@ int AIFunctionMgr::getFavor(uintptr_t p1) {
     sVar2 = 0;
   }
   else {
-    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a57804 + 0xa577da), *(uint32_t *)(uintptr_t)(iRam00a57800 + 0xa577dc), 0, v3);
+    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a57804), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a57800), 0, v3);
     sVar2 = 0;
     if ((iVar1 != 0) && (*(int *)(uintptr_t)(iVar1 + 0xb0) != 0)) {
       sVar2 = *(short *)(uintptr_t)(*(int *)(uintptr_t)(iVar1 + 0xb0) + 0xc4);
@@ -1803,7 +1803,7 @@ int AIFunctionMgr::getDemand(uintptr_t p1) {
     sVar2 = 0;
   }
   else {
-    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5783c + 0xa5781a), *(uint32_t *)(uintptr_t)(iRam00a57838 + 0xa5781c), 0, v3);
+    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5783c), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a57838), 0, v3);
     sVar2 = 0;
     if (iVar1 != 0) {
       sVar2 = *(short *)(uintptr_t)(iVar1 + 0x2f4);
@@ -1824,7 +1824,7 @@ uint AIFunctionMgr::getSitState(uintptr_t p1) {
     uVar2 = 0;
   }
   else {
-    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a57874 + 0xa57852), *(uint32_t *)(uintptr_t)(iRam00a57870 + 0xa57854), 0, v3);
+    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a57874), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a57870), 0, v3);
     uVar2 = 0;
     if (iVar1 != 0) {
       uVar2 =(( (*(uint *)(uintptr_t)(iVar1 + 0x98) & 0x3ff) )>> 9);
@@ -1839,12 +1839,12 @@ uint32_t AIFunctionMgr::GetBlockOccupieState(int n1, int n2, int n3) {
   uint32_t uVar2;
   int *piVar3;
 
-  piVar3 = (decltype(piVar3))(uintptr_t)(*(int **)(uintptr_t)(iRam00a578d0 + 0xa57884));
+  piVar3 = (decltype(piVar3))(uintptr_t)(*(int **)(uintptr_t)((uintptr_t)iRam00a578d0));
   if ((*piVar3 == 0) || (iVar1 = stub_WorldManager_IsRentServerHost(), iVar1 == 0)) {
-    if (**(int **)(uintptr_t)(iRam00a578d4 + 0xa5789c) == 0) {
+    if (**(int **)(uintptr_t)((uintptr_t)iRam00a578d4) == 0) {
       return 0;
     }
-    piVar3 = (decltype(piVar3))(uintptr_t)(*(int **)(uintptr_t)(**(int **)(uintptr_t)(iRam00a578d4 + 0xa5789c) + 0x90));
+    piVar3 = (decltype(piVar3))(uintptr_t)(*(int **)(uintptr_t)(**(int **)(uintptr_t)((uintptr_t)iRam00a578d4) + 0x90));
   }
   else {
     piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)((WorldManager*)(uintptr_t)(*piVar3))->getWorld((int)(0)));
@@ -1866,12 +1866,12 @@ uint32_t AIFunctionMgr::IsBedCanBeBind(int n1, int n2, int n3) {
   uint32_t uStack_20;
   uint32_t uStack_1c;
 
-  piVar2 = (decltype(piVar2))(uintptr_t)(*(int **)(uintptr_t)(iRam00a579c0 + 0xa578e4));
+  piVar2 = (decltype(piVar2))(uintptr_t)(*(int **)(uintptr_t)((uintptr_t)iRam00a579c0));
   if ((*piVar2 == 0) || (iVar1 = stub_WorldManager_IsRentServerHost(), iVar1 == 0)) {
-    if (**(int **)(uintptr_t)(iRam00a579c4 + 0xa57900) == 0) {
+    if (**(int **)(uintptr_t)((uintptr_t)iRam00a579c4) == 0) {
       return 0;
     }
-    piVar2 = (decltype(piVar2))(uintptr_t)(*(int **)(uintptr_t)(**(int **)(uintptr_t)(iRam00a579c4 + 0xa57900) + 0x90));
+    piVar2 = (decltype(piVar2))(uintptr_t)(*(int **)(uintptr_t)(**(int **)(uintptr_t)((uintptr_t)iRam00a579c4) + 0x90));
   }
   else {
     piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)((WorldManager*)(uintptr_t)(*piVar2))->getWorld((int)(0)));
@@ -1911,7 +1911,7 @@ uint32_t AIFunctionMgr::canSeeInAICache(uintptr_t p1, int64_t v2) {
   uint64_t uVar4;
 
   if (((__b_p1 != 0) &&
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a57a3c + 0xa57a04), *(uint32_t *)(uintptr_t)(iRam00a57a40 + 0xa57a06), 0), iVar1 != 0)) &&
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a57a3c), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a57a40), 0), iVar1 != 0)) &&
      (*(int **)(uintptr_t)(iVar1 + 0x90) != (int *)(uintptr_t)0x0)) {
     uVar4 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(**(int **)(uintptr_t)(iVar1 + 0x90) + 0xa8)))());
     iVar2 = stub_ClientActorMgr_findActorByWID((int)(uintptr_t)uVar4, (int)((uint64_t)uVar4 >> 0x20), v2, v3);
@@ -2173,13 +2173,13 @@ void AIFunctionMgr::GetRandStrollPos(uintptr_t p1, uintptr_t p2, uintptr_t p3, u
   if (__b_p1 != 0) {
     iStack_38 = 0;
     uVar1 = stub_ScriptVM_game();
-    stub_ScriptVM_callFunction(uVar1, iRam00a57f58 + 0xa57ebc, iRam00a57f5c + 0xa57ebe, iRam00a57f60 + 0xa57ec0, &iStack_38);
+    stub_ScriptVM_callFunction(uVar1, (uintptr_t)iRam00a57f58, (uintptr_t)iRam00a57f5c, (uintptr_t)iRam00a57f60, &iStack_38);
     if (n8 != 0) {
       iStack_38 = n8;
     }
     iStack_34 = 0;
     uVar1 = stub_ScriptVM_game();
-    stub_ScriptVM_callFunction(uVar1, iRam00a57f64 + 0xa57ee0, iRam00a57f68 + 0xa57ee2, iRam00a57f6c + 0xa57ee4, &iStack_34);
+    stub_ScriptVM_callFunction(uVar1, (uintptr_t)iRam00a57f64, (uintptr_t)iRam00a57f68, (uintptr_t)iRam00a57f6c, &iStack_34);
     if (n9 != 0) {
       iStack_34 = n9;
     }
@@ -2218,13 +2218,13 @@ void AIFunctionMgr::GetRandStrollPosBySelf(uintptr_t p1, uintptr_t p2, uintptr_t
   if (__b_p1 != 0) {
     iStack_2c = 0;
     uVar1 = stub_ScriptVM_game();
-    stub_ScriptVM_callFunction(uVar1, iRam00a58020 + 0xa57f98, iRam00a58024 + 0xa57f9a, iRam00a58028 + 0xa57f9c, &iStack_2c);
+    stub_ScriptVM_callFunction(uVar1, (uintptr_t)iRam00a58020, (uintptr_t)iRam00a58024, (uintptr_t)iRam00a58028, &iStack_2c);
     if (n5 != 0) {
       iStack_2c = n5;
     }
     iStack_28 = 0;
     uVar1 = stub_ScriptVM_game();
-    stub_ScriptVM_callFunction(uVar1, iRam00a5802c + 0xa57fbc, iRam00a58030 + 0xa57fbe, iRam00a58034 + 0xa57fc0, &iStack_28);
+    stub_ScriptVM_callFunction(uVar1, (uintptr_t)iRam00a5802c, (uintptr_t)iRam00a58030, (uintptr_t)iRam00a58034, &iStack_28);
     if (n6 != 0) {
       iStack_28 = n6;
     }
@@ -2381,7 +2381,7 @@ void AIFunctionMgr::getBedBindPos(uintptr_t p1, uintptr_t p2, uintptr_t p3, uint
   uint32_t uVar4;
 
   if (__b_p1 != 0) {
-    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a582ac + 0xa58274), *(uint32_t *)(uintptr_t)(iRam00a582a8 + 0xa58276), 0, __b_p3);
+    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a582ac), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a582a8), 0, __b_p3);
     if (iVar1 == 0) {
       uVar3 = 0;
       uVar2 = 0;
@@ -2411,7 +2411,7 @@ uint8_t AIFunctionMgr::IsDefection(uintptr_t p1) {
     uVar1 = 0;
   }
   else {
-    iVar2 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a582e0 + 0xa582c2), *(uint32_t *)(uintptr_t)(iRam00a582dc + 0xa582c4), 0, v3);
+    iVar2 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a582e0), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a582dc), 0, v3);
     uVar1 = 0;
     if (iVar2 != 0) {
       uVar1 = *(uint8_t *)(uintptr_t)(iVar2 + iRam00a582e4);
@@ -2426,7 +2426,7 @@ void AIFunctionMgr::SetIsDefection(uintptr_t p1, bool b2) {
   int iVar1;
 
   if ((__b_p1 != 0) &&
-     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a58314 + 0xa582fc), *(uint32_t *)(uintptr_t)(iRam00a58310 + 0xa582fe), 0), iVar1 != 0)) {
+     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a58314), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a58310), 0), iVar1 != 0)) {
     ((ActorVillager*)(uintptr_t)(iVar1))->setIsTraitor((bool)(b2));
   }
   return;
@@ -2448,7 +2448,7 @@ bool AIFunctionMgr::IsBindWithPoint(uintptr_t p1, uintptr_t v2, int n3, int n4, 
   int iStack_20;
   int iStack_1c;
 
-  iVar4 = iRam00a584c4 + 0xa58326;
+  iVar4 = (uintptr_t)iRam00a584c4;
   if (__b_p1 == 0) {
     return false;
   }
@@ -2621,7 +2621,7 @@ uint32_t AIFunctionMgr::showSkinByName(uintptr_t p1, uintptr_t p2) {
   uint32_t uVar2;
 
   if ((__b_p1 == 0) ||
-     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a586e0 + 0xa586c0), *(uint32_t *)(uintptr_t)(iRam00a586dc + 0xa586c2), 0), iVar1 == 0)) {
+     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a586e0), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a586dc), 0), iVar1 == 0)) {
     uVar2 = 0;
   }
   else {
@@ -2639,7 +2639,7 @@ uint32_t AIFunctionMgr::hideSkinByName(uintptr_t p1, uintptr_t p2) {
   uint32_t uVar2;
 
   if ((__b_p1 == 0) ||
-     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a58718 + 0xa586f8), *(uint32_t *)(uintptr_t)(iRam00a58714 + 0xa586fa), 0), iVar1 == 0)) {
+     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a58718), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a58714), 0), iVar1 == 0)) {
     uVar2 = 0;
   }
   else {
@@ -2893,9 +2893,9 @@ uint64_t AIFunctionMgr::findNearestActor(uintptr_t p1, int n2, int n3, int n4) {
     uStack_1c = 0;
   }
   else {
-    stub_func_0x018722e4(&iStack_24, iRam00a58a48 + 0xa589d8, auStack_2c);
+    stub_func_0x018722e4(&iStack_24, (uintptr_t)iRam00a58a48, auStack_2c);
     ((ClientActor*)(uintptr_t)(__b_p1))->findNearestActor((uintptr_t)(&uStack_20),(int)(n3),(int)(n4),(int)(n2),(int)(uRam00a58a4c),(uint64_t)(0),(uint64_t)(&iStack_24),(bool)(0));
-    if ((iStack_24 + -0xc != *(int *)(uintptr_t)(iRam00a58a50 + 0xa58a04)) &&
+    if ((iStack_24 + -0xc != *(int *)(uintptr_t)((uintptr_t)iRam00a58a50)) &&
        (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_24 + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
       stub_func_0x01871148(iStack_24 + -0xc, auStack_28);
     }
@@ -2933,7 +2933,7 @@ void AIFunctionMgr::attackActor(uintptr_t p1, uintptr_t p2) {
   int *piVar1;
 
   if ((__b_p1 != 0) &&
-     (piVar1 = (int *)(uintptr_t)__dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a58ac8 + 0xa58aa8), *(uint32_t *)(uintptr_t)(iRam00a58ac4 + 0xa58aaa), 0),
+     (piVar1 = (int *)(uintptr_t)__dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a58ac8), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a58ac4), 0),
      piVar1 != (int *)(uintptr_t)0x0)) {
     ((FnPtr_t)(*(void **)(uintptr_t)(*piVar1 + 0x2a8)))(piVar1,__b_p2);
   }
@@ -2959,7 +2959,7 @@ int AIFunctionMgr::giveItem(int n1, int n2, uintptr_t p3, uintptr_t p4, bool b5)
   uint8_t auStack_30 [4];
   int aiStack_2c [2];
 
-  iVar12 = iRam00a58d70 + 0xa58aec;
+  iVar12 = (uintptr_t)iRam00a58d70;
   if ((__b_p3 != 0) && (__b_p4 != 0)) {
     iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p4, 0) + 0x140)))(__b_p4));
     if (iVar1 == 5) {
@@ -3100,7 +3100,7 @@ uintptr_t AIFunctionMgr::giveAllItem(uintptr_t p1, uintptr_t p2) {
   uint8_t auStack_30 [4];
   int aiStack_2c [2];
 
-  iVar13 = iRam00a59040 + 0xa58d98;
+  iVar13 = (uintptr_t)iRam00a59040;
   if ((__b_p1 != 0) && (__b_p2 != 0)) {
     iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p2, 0) + 0x140)))(__b_p2));
     if (iVar1 == 5) {
@@ -3199,10 +3199,10 @@ void AIFunctionMgr::pickItem(uintptr_t p1, uintptr_t p2) {
   uint32_t uVar3;
 
   if (__b_p1 != 0) {
-    uVar3 = *(uint32_t *)(uintptr_t)(iRam00a590c4 + 0xa5908a);
-    iVar1 = __dynamic_cast(__b_p1, uVar3, *(uint32_t *)(uintptr_t)(iRam00a590c8 + 0xa59092), 0);
+    uVar3 = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a590c4);
+    iVar1 = __dynamic_cast(__b_p1, uVar3, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a590c8), 0);
     if (((__b_p2 != 0) &&
-        (iVar2 = __dynamic_cast(__b_p2, uVar3, *(uint32_t *)(uintptr_t)(iRam00a590cc + 0xa590a8), 0),
+        (iVar2 = __dynamic_cast(__b_p2, uVar3, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a590cc), 0),
         iVar2 != 0)) && (iVar1 != 0)) {
       stub_ClientMob_pickItem(iVar1, iVar2, 1);
     }
@@ -3232,7 +3232,7 @@ void AIFunctionMgr::discardItem(uintptr_t p1, int n2, int n3) {
   int iStack_30;
   int iStack_2c;
 
-  iVar10 = iRam00a59368 + 0xa590ea;
+  iVar10 = (uintptr_t)iRam00a59368;
   if ((__b_p1 != 0) && (iVar1 = ((ClientActor *)__b_p1)->getBags(), iVar1 != 0)) {
     iStack_88 = n3;
     while (iVar2 = stub_PackContainer_getGridByItemID(iVar1, n2), iVar2 != 0) {
@@ -3359,7 +3359,7 @@ void AIFunctionMgr::removeItem(uintptr_t p1, int n2, int n3, bool b4) {
       }
     }
     else {
-      iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a59450 + 0xa593b2), *(uint32_t *)(uintptr_t)(iRam00a59454 + 0xa593b4), 0);
+      iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a59450), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a59454), 0);
       if (((iVar1 != 0) && (piVar4 = *(int **)(uintptr_t)(iVar1 + 0xb0), piVar4 != (int *)(uintptr_t)0x0)) &&
          (iVar1 = ((FnPtr_t)(*(void **)(uintptr_t)(*piVar4 + 0x48)))(piVar4,5), iVar1 != 0)) {
         iVar2 = stub_BackPackGrid_getNum();
@@ -3405,7 +3405,7 @@ void AIFunctionMgr::equipWeapon(uintptr_t p1, int n2, int n3) {
 
   if (((((0 < n3) && (__b_p1 != 0)) &&
        (iVar1 = ((ClientActor *)__b_p1)->getBags(), iVar1 != 0)) &&
-      ((iVar2 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a595ec + 0xa5949c), *(uint32_t *)(uintptr_t)(iRam00a595f0 + 0xa5949e), 0), iVar2 != 0 &&
+      ((iVar2 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a595ec), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a595f0), 0), iVar2 != 0 &&
        (piVar6 = *(int **)(uintptr_t)(iVar2 + 0xb0), piVar6 != (int *)(uintptr_t)0x0)))) &&
      ((iVar2 = ((FnPtr_t)(*(void **)(uintptr_t)(*piVar6 + 0x48)))(piVar6,5), iVar2 != 0 &&
       (iVar3 = stub_BackPackGrid_getItemID(), iVar3 != n2)))) {
@@ -3426,7 +3426,7 @@ void AIFunctionMgr::equipWeapon(uintptr_t p1, int n2, int n3) {
         }
       }
       else {
-        iVar4 = *(int *)(uintptr_t)(iRam00a595f4 + 0xa594d8);
+        iVar4 = *(int *)(uintptr_t)((uintptr_t)iRam00a595f4);
         iStack_30 = iVar4 + 0xc;
         uStack_64 = 0;
         uStack_60 = 0;
@@ -3475,7 +3475,7 @@ void AIFunctionMgr::putHandItemInBags(uintptr_t p1) {
 
   if ((((__b_p1 != 0) &&
        (piVar1 = (int *)(uintptr_t)((ClientActor *)__b_p1)->getBags(), piVar1 != (int *)(uintptr_t)0x0)) &&
-      (iVar2 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a596cc + 0xa59626), *(uint32_t *)(uintptr_t)(iRam00a596d0 + 0xa59628), 0), iVar2 != 0)) &&
+      (iVar2 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a596cc), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a596d0), 0), iVar2 != 0)) &&
      ((piVar11 = *(int **)(uintptr_t)(iVar2 + 0xb0), piVar11 != (int *)(uintptr_t)0x0 &&
       (iVar2 = ((FnPtr_t)(*(void **)(uintptr_t)(*piVar11 + 0x48)))(piVar11,5), iVar2 != 0)))) {
     uVar3 = stub_BackPackGrid_getNum();
@@ -3512,8 +3512,8 @@ uint32_t AIFunctionMgr::sleepInBed(uintptr_t p1, int n2, int n3, int n4) {
   uint32_t uStack_24;
 
   if (__b_p1 != 0) {
-    uVar3 = *(uint32_t *)(uintptr_t)(iRam00a597d4 + 0xa596ee);
-    piVar1 = (decltype(piVar1))(uintptr_t)((int *)(uintptr_t)__dynamic_cast(__b_p1, uVar3, *(uint32_t *)(uintptr_t)(iRam00a597d8 + 0xa596f6), 0));
+    uVar3 = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a597d4);
+    piVar1 = (decltype(piVar1))(uintptr_t)((int *)(uintptr_t)__dynamic_cast(__b_p1, uVar3, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a597d8), 0));
     if (piVar1 != (int *)(uintptr_t)0x0) {
       uStack_24 = n4;
       uStack_2c = n2;
@@ -3526,7 +3526,7 @@ uint32_t AIFunctionMgr::sleepInBed(uintptr_t p1, int n2, int n3, int n4) {
            ((iVar2 + iRam00a597f0 == 0 ||
             ((iVar2 + iRam00a597f4 == 0 || (iVar2 + iRam00a597f8 == 0)))))) ||
           ((iVar2 + iRam00a597fc == 0 || (iVar2 + iRam00a59804 == 0)))))) {
-        iVar2 = __dynamic_cast(__b_p1, uVar3, *(uint32_t *)(uintptr_t)(iRam00a59800 + 0xa59784), 0);
+        iVar2 = __dynamic_cast(__b_p1, uVar3, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a59800), 0);
         if ((iVar2 != 0) && (*(int *)(uintptr_t)(iVar2 + 0xb0) != 0)) {
           *(uint16_t *)(uintptr_t)(*(int *)(uintptr_t)(iVar2 + 0xb0) + 0xba) = 0;
         }
@@ -3551,7 +3551,7 @@ uint32_t AIFunctionMgr::sitDown(uintptr_t p1, int n2, int n3, int n4) {
     uVar2 = 0;
   }
   else {
-    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a59858 + 0xa5981e), *(uint32_t *)(uintptr_t)(iRam00a5985c + 0xa59820), 0);
+    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a59858), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5985c), 0);
     uVar2 = 0;
     if (iVar1 != 0) {
       uVar2 = 1;
@@ -3574,7 +3574,7 @@ uint32_t AIFunctionMgr::sitDown(uintptr_t p1) {
     uVar2 = 0;
   }
   else {
-    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a598a4 + 0xa59872), *(uint32_t *)(uintptr_t)(iRam00a598a0 + 0xa59874), 0);
+    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a598a4), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a598a0), 0);
     uVar2 = 0;
     if (iVar1 != 0) {
       uVar2 = 1;
@@ -3597,7 +3597,7 @@ uint32_t AIFunctionMgr::standUp(uintptr_t p1) {
     uVar2 = 0;
   }
   else {
-    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a598ec + 0xa598ba), *(uint32_t *)(uintptr_t)(iRam00a598e8 + 0xa598bc), 0);
+    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a598ec), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a598e8), 0);
     uVar2 = 0;
     if (iVar1 != 0) {
       uVar2 = 1;
@@ -3616,7 +3616,7 @@ void AIFunctionMgr::setSitting(uintptr_t p1, bool b2) {
   int iVar1;
 
   if ((__b_p1 != 0) &&
-     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a59934 + 0xa59908), *(uint32_t *)(uintptr_t)(iRam00a59930 + 0xa5990a), 0), iVar1 != 0)) {
+     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a59934), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a59930), 0), iVar1 != 0)) {
     if (b2 == 0) {
       *(uint *)(uintptr_t)(iVar1 + 0x98) = (uint32_t)(uintptr_t)(uRam00a59938 & *(uint *)(uintptr_t)(iVar1 + 0x98));
     }
@@ -3635,7 +3635,7 @@ void AIFunctionMgr::wakeUp(uintptr_t p1) {
   int *piVar1;
 
   if ((__b_p1 != 0) &&
-     (piVar1 = (int *)(uintptr_t)__dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5996c + 0xa5994e), *(uint32_t *)(uintptr_t)(iRam00a59968 + 0xa59950), 0, v3),
+     (piVar1 = (int *)(uintptr_t)__dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5996c), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a59968), 0, v3),
      piVar1 != (int *)(uintptr_t)0x0)) {
     ((FnPtr_t)(*(void **)(uintptr_t)(*piVar1 + 0x2e8)))();
   }
@@ -3653,7 +3653,7 @@ void AIFunctionMgr::setSleeping(uintptr_t p1, bool b2) {
   uint32_t uStack_1c;
 
   if ((__b_p1 != 0) &&
-     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a59a78 + 0xa5998a), *(uint32_t *)(uintptr_t)(iRam00a59a7c + 0xa5998c), 0), iVar1 != 0)) {
+     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a59a78), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a59a7c), 0), iVar1 != 0)) {
     uStack_24 = *(uint32_t *)(uintptr_t)(iVar1 + 0x2d8);
     uStack_20 = *(uint32_t *)(uintptr_t)(iVar1 + 0x2dc);
     uStack_1c = *(uint32_t *)(uintptr_t)(iVar1 + 0x2e0);
@@ -3701,7 +3701,7 @@ uintptr_t AIFunctionMgr::findFoodByBags(uintptr_t p1) {
   int iVar10;
   int iVar11;
 
-  iVar10 = iRam00a59c04 + 0xa59ac4;
+  iVar10 = (uintptr_t)iRam00a59c04;
   if ((__b_p1 == 0) || (iVar1 = ((ClientActor *)__b_p1)->getBags(), iVar1 == 0)) {
     uVar6 = 0;
   }
@@ -3805,10 +3805,10 @@ uint AIFunctionMgr::PutCrops(uintptr_t p1, int n2, int n3, int n4, int n5, int n
     if ((auStack_2c[0] == 0) && (iVar2 = stub_PackContainer_getGridByItemID(iVar2, n2), iVar2 != 0))
     {
       uVar3 = stub_ScriptVM_game();
-      stub_ScriptVM_callFunction(uVar3, iRam00a59d90 + 0xa59ce4, iRam00a59d94 + 0xa59ce6, iRam00a59d98 + 0xa59ce8, auStack_2c);
+      stub_ScriptVM_callFunction(uVar3, (uintptr_t)iRam00a59d90, (uintptr_t)iRam00a59d94, (uintptr_t)iRam00a59d98, auStack_2c);
       iVar8 = -auStack_2c[0];
       if (iVar8 <= (int)(uintptr_t)auStack_2c[0]) {
-        iVar5 = iRam00a59d9c + 0xa59cfc;
+        iVar5 = (uintptr_t)iRam00a59d9c;
         uVar7 = auStack_2c[0];
         iStack_34 = iVar8;
         while(true) {
@@ -3866,8 +3866,8 @@ uint32_t AIFunctionMgr::TurnSwitch(uintptr_t p1, int n2, int n3, int n4, bool b5
     uStack_30 = n3;
     piVar1 = (decltype(piVar1))(uintptr_t)((int *)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)__fldd((uintptr_t)__b_p1, (0x24) * 4) + 0x30)))((int *)(uintptr_t)__fldd((uintptr_t)__b_p1, (0x24) * 4),&uStack_34));
     if (piVar1 != (int *)(uintptr_t)0x0) {
-      uVar5 = *(uint32_t *)(uintptr_t)(iRam00a59e6c + 0xa59de0);
-      iVar2 = __dynamic_cast(__b_p1, uVar5, *(uint32_t *)(uintptr_t)(iRam00a59e70 + 0xa59de4), 0);
+      uVar5 = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a59e6c);
+      iVar2 = __dynamic_cast(__b_p1, uVar5, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a59e70), 0);
       if (iVar2 != 0) {
         uVar3 = stub_ClientMob_getEquipItem(iVar2, 5);
         iVar2 = CanActivateBlock(piVar1[2], uVar3);
@@ -3877,7 +3877,7 @@ uint32_t AIFunctionMgr::TurnSwitch(uintptr_t p1, int n2, int n3, int n4, bool b5
           uStack_38 = n4;
           uStack_40 = n2;
           uStack_3c = n3;
-          uVar5 = __dynamic_cast(__b_p1, uVar5, *(uint32_t *)(uintptr_t)(iRam00a59e74 + 0xa59e48), 0);
+          uVar5 = __dynamic_cast(__b_p1, uVar5, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a59e74), 0);
           uStack_34 = 0;
           uStack_30 = 0;
           uStack_2c = 0;
@@ -3901,7 +3901,7 @@ uint32_t AIFunctionMgr::addBufferByType(uintptr_t p1, int n2, int n3, float f4) 
     uVar2 = 0;
   }
   else {
-    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a59eb8 + 0xa59e8c), *(uint32_t *)(uintptr_t)(iRam00a59ebc + 0xa59e8e), 0, n3);
+    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a59eb8), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a59ebc), 0, n3);
     uVar2 = 0;
     if ((iVar1 != 0) && (*(int *)(uintptr_t)(iVar1 + 0xb0) != 0)) {
       stub_LivingAttrib_addBuffTimeExtended(*(int *)(uintptr_t)(iVar1 + 0xb0), n2, n3, __v_f4);
@@ -3925,14 +3925,14 @@ void AIFunctionMgr::setBedBindPos(uintptr_t p1, int n2, int n3, int n4) {
   uint32_t uStack_1c;
 
   if ((__b_p1 != 0) &&
-     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a59f84 + 0xa59eda), *(uint32_t *)(uintptr_t)(iRam00a59f88 + 0xa59edc), 0), iVar1 != 0)) {
+     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a59f84), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a59f88), 0), iVar1 != 0)) {
     uStack_30 = *(uint32_t *)(uintptr_t)(iVar1 + 0x2d8);
     uStack_2c = *(uint32_t *)(uintptr_t)(iVar1 + 0x2dc);
     uStack_28 = *(uint32_t *)(uintptr_t)(iVar1 + 0x2e0);
     piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(**(int **)(uintptr_t)(iVar1 + 0x90) + 0xa4)))());
     iVar3 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar2 + 0x14)))(piVar2,&uStack_30));
     if ((iVar3 != 0) &&
-       (((iVar3 = __dynamic_cast(iVar3, *(uint32_t *)(uintptr_t)(iRam00a59f8c + 0xa59f22), *(uint32_t *)(uintptr_t)(iRam00a59f90 + 0xa59f24), 0), iVar3 != 0 &&
+       (((iVar3 = __dynamic_cast(iVar3, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a59f8c), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a59f90), 0), iVar3 != 0 &&
          (*(int *)(uintptr_t)(iVar3 + 0x50) == *(int *)(uintptr_t)(iVar1 + 0xe0))) &&
         (*(int *)(uintptr_t)(iVar3 + 0x54) == *(int *)(uintptr_t)(iVar1 + 0xe4))))) {
       *(uint32_t *)(uintptr_t)(iVar3 + 0x50) = 0;
@@ -3958,7 +3958,7 @@ void AIFunctionMgr::addFullUp(uintptr_t p1, float f2) {
   uint32_t uVar2;
 
   if (((__b_p1 != 0) &&
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a59fd0 + 0xa59fa8), *(uint32_t *)(uintptr_t)(iRam00a59fcc + 0xa59faa), 0), iVar1 != 0)) &&
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a59fd0), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a59fcc), 0), iVar1 != 0)) &&
      (iVar1 = *(int *)(uintptr_t)(iVar1 + 0xb0), iVar1 != 0)) {
     uVar2 = __fb(__asf(__v_f2) + __asf(*(uint32_t *)(uintptr_t)(iVar1 + 0xa4)));
     *(uint32_t *)(uintptr_t)(iVar1 + 0xa4) = (uint32_t)(uintptr_t)(uVar2);
@@ -3972,7 +3972,7 @@ void AIFunctionMgr::addFatigue(uintptr_t p1, short h2) {
   int iVar1;
 
   if (((__b_p1 != 0) &&
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5a018 + 0xa59fe8), *(uint32_t *)(uintptr_t)(iRam00a5a014 + 0xa59fea), 0), iVar1 != 0)) &&
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a018), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a014), 0), iVar1 != 0)) &&
      (iVar1 = *(int *)(uintptr_t)(iVar1 + 0xb0), iVar1 != 0)) {
     h2 = *(short *)(uintptr_t)(iVar1 + 0xba) + h2;
     if (4 < h2) {
@@ -3989,7 +3989,7 @@ void AIFunctionMgr::addExtremisVal(uintptr_t p1, short h2) {
   int iVar1;
 
   if (((__b_p1 != 0) &&
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5a050 + 0xa5a030), *(uint32_t *)(uintptr_t)(iRam00a5a04c + 0xa5a032), 0), iVar1 != 0)) &&
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a050), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a04c), 0), iVar1 != 0)) &&
      (*(int *)(uintptr_t)(iVar1 + 0xb0) != 0)) {
     stub_VillagerAttrib_addExtremisVal(*(int *)(uintptr_t)(iVar1 + 0xb0), h2);
   }
@@ -4002,7 +4002,7 @@ void AIFunctionMgr::addHugger(uintptr_t p1, short h2) {
   int iVar1;
 
   if (((__b_p1 != 0) &&
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5a088 + 0xa5a068), *(uint32_t *)(uintptr_t)(iRam00a5a084 + 0xa5a06a), 0), iVar1 != 0)) &&
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a088), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a084), 0), iVar1 != 0)) &&
      (*(int *)(uintptr_t)(iVar1 + 0xb0) != 0)) {
     ((VillagerAttrib*)(uintptr_t)(*(int *)(uintptr_t)(iVar1 + 0xb0)))->addHugger((short)(h2));
   }
@@ -4015,7 +4015,7 @@ void AIFunctionMgr::addHuggerStatus(uintptr_t p1, short h2) {
   int iVar1;
 
   if (((__b_p1 != 0) &&
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5a0d0 + 0xa5a0a0), *(uint32_t *)(uintptr_t)(iRam00a5a0cc + 0xa5a0a2), 0), iVar1 != 0)) &&
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a0d0), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a0cc), 0), iVar1 != 0)) &&
      (iVar1 = *(int *)(uintptr_t)(iVar1 + 0xb0), iVar1 != 0)) {
     h2 = *(short *)(uintptr_t)(iVar1 + 0xc0) + h2;
     if (4 < h2) {
@@ -4032,7 +4032,7 @@ void AIFunctionMgr::addFavor(uintptr_t p1, short h2) {
   int iVar1;
 
   if (((__b_p1 != 0) &&
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5a12c + 0xa5a0e8), *(uint32_t *)(uintptr_t)(iRam00a5a128 + 0xa5a0ea), 0), iVar1 != 0)) &&
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a12c), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a128), 0), iVar1 != 0)) &&
      (iVar1 = *(int *)(uintptr_t)(iVar1 + 0xb0), iVar1 != 0)) {
     h2 = *(short *)(uintptr_t)(iVar1 + 0xc4) + h2;
     if (*(short *)(uintptr_t)(iVar1 + 0xb8) < h2) {
@@ -4056,7 +4056,7 @@ void AIFunctionMgr::addHP(uintptr_t p1, short h2) {
   int *piVar3;
 
   if (((__b_p1 != 0) &&
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5a170 + 0xa5a144), *(uint32_t *)(uintptr_t)(iRam00a5a16c + 0xa5a146), 0), iVar1 != 0)) &&
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a170), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a16c), 0), iVar1 != 0)) &&
      (piVar3 = *(int **)(uintptr_t)(iVar1 + 0xb0), piVar3 != (int *)(uintptr_t)0x0)) {
     uVar2 = __fb((float)(int32_t)__w32(h2));
     ((FnPtr_t)(*(void **)(uintptr_t)(*piVar3 + 0x28)))(piVar3,uVar2);
@@ -4074,10 +4074,10 @@ void AIFunctionMgr::setFullUp(uintptr_t p1, float f2) {
   uint32_t uVar4;
 
   if (__b_p1 != 0) {
-    uVar4 = *(uint32_t *)(uintptr_t)(iRam00a5a1e0 + 0xa5a18a);
-    iVar1 = __dynamic_cast(__b_p1, uVar4, *(uint32_t *)(uintptr_t)(iRam00a5a1e4 + 0xa5a18e), 0);
+    uVar4 = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a1e0);
+    iVar1 = __dynamic_cast(__b_p1, uVar4, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a1e4), 0);
     if ((iVar1 != 0) && (iVar3 = *(int *)(uintptr_t)(iVar1 + 0xb0), iVar3 != 0)) {
-      iVar2 = __dynamic_cast(__b_p1, uVar4, *(uint32_t *)(uintptr_t)(iRam00a5a1e8 + 0xa5a1b2), 0);
+      iVar2 = __dynamic_cast(__b_p1, uVar4, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a1e8), 0);
       if ((iVar2 != 0) && (*(int *)(uintptr_t)(iVar2 + 0xb0) != 0)) {
         *(uint16_t *)(uintptr_t)(*(int *)(uintptr_t)(iVar2 + 0xb0) + 0xc0) = (uint32_t)(uintptr_t)(0);
         iVar3 = *(int *)(uintptr_t)(iVar1 + 0xb0);
@@ -4095,7 +4095,7 @@ void AIFunctionMgr::setFatigue(uintptr_t p1, short h2) {
   int iVar1;
 
   if (((__b_p1 != 0) &&
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5a228 + 0xa5a1fe), *(uint32_t *)(uintptr_t)(iRam00a5a22c + 0xa5a202), 0, v3), iVar1 != 0)) &&
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a228), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a22c), 0, v3), iVar1 != 0)) &&
      (iVar1 = *(int *)(uintptr_t)(iVar1 + 0xb0), iVar1 != 0)) {
     if (h2 < 5) {
       *(short *)(uintptr_t)(iVar1 + 0xba) = (short)(uintptr_t)h2;
@@ -4113,7 +4113,7 @@ void AIFunctionMgr::setExtremisVal(uintptr_t p1, short h2) {
   int iVar1;
 
   if (((__b_p1 != 0) &&
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5a264 + 0xa5a244), *(uint32_t *)(uintptr_t)(iRam00a5a260 + 0xa5a246), 0), iVar1 != 0)) &&
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a264), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a260), 0), iVar1 != 0)) &&
      (*(int *)(uintptr_t)(iVar1 + 0xb0) != 0)) {
     stub_VillagerAttrib_setExtremisVal(*(int *)(uintptr_t)(iVar1 + 0xb0), h2);
   }
@@ -4126,7 +4126,7 @@ void AIFunctionMgr::setHugger(uintptr_t p1, short h2) {
   int iVar1;
 
   if (((__b_p1 != 0) &&
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5a29c + 0xa5a27c), *(uint32_t *)(uintptr_t)(iRam00a5a298 + 0xa5a27e), 0), iVar1 != 0)) &&
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a29c), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a298), 0), iVar1 != 0)) &&
      (*(int *)(uintptr_t)(iVar1 + 0xb0) != 0)) {
     ((VillagerAttrib*)(uintptr_t)(*(int *)(uintptr_t)(iVar1 + 0xb0)))->setHugger((short)(h2));
   }
@@ -4140,7 +4140,7 @@ void AIFunctionMgr::setHuggerStatus(uintptr_t p1, short h2) {
   int iVar1;
 
   if (((__b_p1 != 0) &&
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5a2dc + 0xa5a2b2), *(uint32_t *)(uintptr_t)(iRam00a5a2e0 + 0xa5a2b6), 0, v3), iVar1 != 0)) &&
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a2dc), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a2e0), 0, v3), iVar1 != 0)) &&
      (iVar1 = *(int *)(uintptr_t)(iVar1 + 0xb0), iVar1 != 0)) {
     if (h2 < 5) {
       *(short *)(uintptr_t)(iVar1 + 0xc0) = (short)(uintptr_t)h2;
@@ -4159,7 +4159,7 @@ void AIFunctionMgr::setFavor(uintptr_t p1, short h2) {
   int iVar1;
 
   if (((__b_p1 != 0) &&
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5a334 + 0xa5a2f6), *(uint32_t *)(uintptr_t)(iRam00a5a338 + 0xa5a2fa), 0, v3), iVar1 != 0)) &&
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a334), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a338), 0, v3), iVar1 != 0)) &&
      (iVar1 = *(int *)(uintptr_t)(iVar1 + 0xb0), iVar1 != 0)) {
     if (*(short *)(uintptr_t)(iVar1 + 0xb8) < h2) {
       *(short *)(uintptr_t)(iVar1 + 0xc4) = *(short *)(uintptr_t)(iVar1 + 0xb8);
@@ -4180,7 +4180,7 @@ void AIFunctionMgr::setDemand(uintptr_t p1, short h2) {
   int iVar1;
 
   if ((__b_p1 != 0) &&
-     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5a368 + 0xa5a350), *(uint32_t *)(uintptr_t)(iRam00a5a364 + 0xa5a352), 0), iVar1 != 0)) {
+     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a368), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a364), 0), iVar1 != 0)) {
     ((ActorVillager*)(uintptr_t)(iVar1))->setDemand((short)(h2));
   }
   return;
@@ -4193,7 +4193,7 @@ void AIFunctionMgr::setFoodByTamed(uintptr_t p1, short h2) {
   int iVar1;
 
   if ((__b_p1 != 0) &&
-     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5a398 + 0xa5a37e), *(uint32_t *)(uintptr_t)(iRam00a5a39c + 0xa5a382), 0, v3), iVar1 != 0)) {
+     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a398), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a39c), 0, v3), iVar1 != 0)) {
     *(uint16_t *)(uintptr_t)(iVar1 + 0x2fc) = (uint32_t)(uintptr_t)(h2);
   }
   return;
@@ -4206,7 +4206,7 @@ void AIFunctionMgr::setDisposition(uintptr_t p1, short h2) {
   int iVar1;
 
   if (((__b_p1 != 0) &&
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5a3d0 + 0xa5a3b2), *(uint32_t *)(uintptr_t)(iRam00a5a3d4 + 0xa5a3b6), 0, v3), iVar1 != 0)) &&
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a3d0), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a3d4), 0, v3), iVar1 != 0)) &&
      (*(int *)(uintptr_t)(iVar1 + 0xb0) != 0)) {
     *(uint16_t *)(uintptr_t)(*(int *)(uintptr_t)(iVar1 + 0xb0) + 0xc2) = (uint32_t)(uintptr_t)(h2);
   }
@@ -4221,7 +4221,7 @@ void AIFunctionMgr::setProfession(uintptr_t p1, short h2) {
   int iVar2;
 
   if (((__b_p1 != 0) &&
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5a418 + 0xa5a3ee), *(uint32_t *)(uintptr_t)(iRam00a5a41c + 0xa5a3f0), 0, v3), iVar1 != 0)) &&
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a418), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a41c), 0, v3), iVar1 != 0)) &&
      (iVar2 = getProfession(__b_p1), iVar2 != h2)) {
     stub_ClientMob_ResetBTree(iVar1);
     *(short *)(uintptr_t)(iVar1 + 0x2f0) = (short)(uintptr_t)h2;
@@ -4238,7 +4238,7 @@ uint32_t AIFunctionMgr::AttackWithProjectile(uintptr_t p1, uintptr_t p2, int n3,
   int iVar3;
 
   if ((__b_p1 == 0) ||
-     (piVar1 = (int *)(uintptr_t)__dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5a470 + 0xa5a436), *(uint32_t *)(uintptr_t)(iRam00a5a474 + 0xa5a438), 0),
+     (piVar1 = (int *)(uintptr_t)__dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a470), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a474), 0),
      piVar1 == (int *)(uintptr_t)0x0)) {
     uVar2 = 0;
   }
@@ -4258,7 +4258,7 @@ void AIFunctionMgr::addItemToBags(uintptr_t p1, int n2, int n3) {
 
   if ((__b_p1 != 0) &&
      (piVar1 = (int *)(uintptr_t)((ClientActor *)__b_p1)->getBags(), piVar1 != (int *)(uintptr_t)0x0)) {
-    ((FnPtr_t)(*(void **)(uintptr_t)(*piVar1 + 0x2c)))(piVar1,n2,n3,0xffffffff,0,0,0,iRam00a5a4b4 + 0xa5a4a0);
+    ((FnPtr_t)(*(void **)(uintptr_t)(*piVar1 + 0x2c)))(piVar1,n2,n3,0xffffffff,0,0,0,(uintptr_t)iRam00a5a4b4);
   }
   return;
 }
@@ -4281,7 +4281,7 @@ void AIFunctionMgr::SetMoveBaseSpeed(uintptr_t p1, float f2, int n3) {
   int *piVar2;
 
   if (((__b_p1 != 0) &&
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5a518 + 0xa5a4f0), *(uint32_t *)(uintptr_t)(iRam00a5a514 + 0xa5a4f2), 0, n3), iVar1 != 0)) &&
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a518), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a514), 0, n3), iVar1 != 0)) &&
      (piVar2 = *(int **)(uintptr_t)(iVar1 + 0xb0), piVar2 != (int *)(uintptr_t)0x0)) {
     ((FnPtr_t)(*(void **)(uintptr_t)(*piVar2 + 0x70)))(piVar2,__v_f2,n3);
   }
@@ -4295,7 +4295,7 @@ void AIFunctionMgr::SetAttackBase(uintptr_t p1, float f2, int n3) {
   int iVar1;
 
   if (((__b_p1 != 0) &&
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5a554 + 0xa5a530), *(uint32_t *)(uintptr_t)(iRam00a5a550 + 0xa5a532), 0, n3), iVar1 != 0)) &&
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a554), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a550), 0, n3), iVar1 != 0)) &&
      (*(int *)(uintptr_t)(iVar1 + 0xb0) != 0)) {
     stub_LivingAttrib_setAttackBaseLua(*(int *)(uintptr_t)(iVar1 + 0xb0), n3, __v_f2);
   }
@@ -4308,7 +4308,7 @@ void AIFunctionMgr::placeBlock(uintptr_t p1, int n2, int n3, int n4, int n5, int
   int iVar1;
 
   if ((__b_p1 != 0) &&
-     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5a5a0 + 0xa5a56e), *(uint32_t *)(uintptr_t)(iRam00a5a59c + 0xa5a570), 0), iVar1 != 0)) {
+     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a5a0), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a59c), 0), iVar1 != 0)) {
     stub_ClientMob_placeBlock(iVar1, n2, n3, n4, n5, n6, 0, 0, 0);
   }
   return;
@@ -4326,7 +4326,7 @@ bool AIFunctionMgr::GetTamedStatus(uintptr_t p1) {
     bVar2 = false;
   }
   else {
-    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5a5dc + 0xa5a5b6), *(uint32_t *)(uintptr_t)(iRam00a5a5d8 + 0xa5a5b8), 0, v3);
+    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a5dc), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a5d8), 0, v3);
     bVar2 = false;
     if (iVar1 != 0) {
       bVar2 = *(int *)(uintptr_t)(iVar1 + 0x240) != 0;
@@ -4353,7 +4353,7 @@ uint32_t AIFunctionMgr::getWakeupTime(uintptr_t p1) {
   uint32_t uVar2;
 
   if (((__b_p1 == 0) ||
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5a634 + 0xa5a602), *(uint32_t *)(uintptr_t)(iRam00a5a630 + 0xa5a604), 0, v3), iVar1 == 0)) ||
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a634), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a630), 0, v3), iVar1 == 0)) ||
      (*(int *)(uintptr_t)(iVar1 + 0xb0) == 0)) {
     uVar2 = uRam00a5a640;
   }
@@ -4375,7 +4375,7 @@ void AIFunctionMgr::setWakeupTime(uintptr_t p1, float f2) {
   uint32_t uVar3;
 
   if (((__b_p1 != 0) &&
-      (iVar2 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5a6a0 + 0xa5a658), *(uint32_t *)(uintptr_t)(iRam00a5a69c + 0xa5a65a), 0, v3), iVar2 != 0)) &&
+      (iVar2 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a6a0), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a69c), 0, v3), iVar2 != 0)) &&
      (iVar2 = *(int *)(uintptr_t)(iVar2 + 0xb0), iVar2 != 0)) {
     uVar3 = __fb(__asf(__v_f2) * __asf(uRam00a5a6a4));
     __fb(__asf(uVar3) / __asf(uRam00a5a6a8));
@@ -4399,7 +4399,7 @@ uint32_t AIFunctionMgr::getSleepTime(uintptr_t p1) {
   uint32_t uVar2;
 
   if (((__b_p1 == 0) ||
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5a6f4 + 0xa5a6c2), *(uint32_t *)(uintptr_t)(iRam00a5a6f0 + 0xa5a6c4), 0, v3), iVar1 == 0)) ||
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a6f4), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a6f0), 0, v3), iVar1 == 0)) ||
      (*(int *)(uintptr_t)(iVar1 + 0xb0) == 0)) {
     uVar2 = uRam00a5a700;
   }
@@ -4421,7 +4421,7 @@ void AIFunctionMgr::setSleepTime(uintptr_t p1, float f2) {
   uint32_t uVar3;
 
   if (((__b_p1 != 0) &&
-      (iVar2 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5a760 + 0xa5a718), *(uint32_t *)(uintptr_t)(iRam00a5a75c + 0xa5a71a), 0, v3), iVar2 != 0)) &&
+      (iVar2 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a760), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a75c), 0, v3), iVar2 != 0)) &&
      (iVar2 = *(int *)(uintptr_t)(iVar2 + 0xb0), iVar2 != 0)) {
     uVar3 = __fb(__asf(__v_f2) * __asf(uRam00a5a764));
     __fb(__asf(uVar3) / __asf(uRam00a5a768));
@@ -4445,7 +4445,7 @@ uint32_t AIFunctionMgr::getStayupTime(uintptr_t p1) {
   uint32_t uVar2;
 
   if (((__b_p1 == 0) ||
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5a7b4 + 0xa5a782), *(uint32_t *)(uintptr_t)(iRam00a5a7b0 + 0xa5a784), 0, v3), iVar1 == 0)) ||
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a7b4), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a7b0), 0, v3), iVar1 == 0)) ||
      (*(int *)(uintptr_t)(iVar1 + 0xb0) == 0)) {
     uVar2 = 0;
   }
@@ -4467,7 +4467,7 @@ void AIFunctionMgr::setStayupTime(uintptr_t p1, float f2) {
   uint32_t uVar3;
 
   if (((__b_p1 != 0) &&
-      (iVar2 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5a81c + 0xa5a7d4), *(uint32_t *)(uintptr_t)(iRam00a5a818 + 0xa5a7d6), 0, v3), iVar2 != 0)) &&
+      (iVar2 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a81c), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a818), 0, v3), iVar2 != 0)) &&
      (iVar2 = *(int *)(uintptr_t)(iVar2 + 0xb0), iVar2 != 0)) {
     uVar3 = __fb(__asf(__v_f2) * __asf(uRam00a5a820));
     __fb(__asf(uVar3) / __asf(uRam00a5a824));
@@ -4491,11 +4491,11 @@ uint AIFunctionMgr::isSleeping(uintptr_t p1) {
   uint uVar2;
 
   if ((__b_p1 == 0) ||
-     (piVar1 = (int *)(uintptr_t)__dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5a870 + 0xa5a83e), *(uint32_t *)(uintptr_t)(iRam00a5a86c + 0xa5a840), 0, v3),
+     (piVar1 = (int *)(uintptr_t)__dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a870), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a86c), 0, v3),
      piVar1 == (int *)(uintptr_t)0x0)) {
     uVar2 = 0;
   }
-  else if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(*piVar1 + 0x10)) == (uintptr_t)(*(FnPtr_t *)(uintptr_t)(iRam00a5a874 + 0xa5a854))) {
+  else if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(*piVar1 + 0x10)) == (uintptr_t)(*(FnPtr_t *)(uintptr_t)((uintptr_t)iRam00a5a874))) {
     uVar2 = (piVar1[0x26] & 0x1ffU) >> 8;
   }
   else {
@@ -4510,7 +4510,7 @@ void AIFunctionMgr::setHairColor(uintptr_t p1, uint32_t v2, int n3) {
   int iVar1;
 
   if ((__b_p1 != 0) &&
-     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5a8a8 + 0xa5a88c), *(uint32_t *)(uintptr_t)(iRam00a5a8a4 + 0xa5a88e), 0, n3), iVar1 != 0)) {
+     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a8a8), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a8a4), 0, n3), iVar1 != 0)) {
     ((ActorVillager*)(uintptr_t)(iVar1))->setHairColor((uint32_t)(v2),(int)(n3));
   }
   return;
@@ -4528,7 +4528,7 @@ uint32_t AIFunctionMgr::getHairColor(uintptr_t p1) {
     uVar2 = 0;
   }
   else {
-    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5a8e0 + 0xa5a8be), *(uint32_t *)(uintptr_t)(iRam00a5a8dc + 0xa5a8c0), 0, v3);
+    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a8e0), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a8dc), 0, v3);
     uVar2 = 0;
     if (iVar1 != 0) {
       uVar2 = *(uint32_t *)(uintptr_t)(iVar1 + 0x2d0);
@@ -4543,7 +4543,7 @@ void AIFunctionMgr::setRandHair(uintptr_t p1, int n2) {
   int iVar1;
 
   if ((__b_p1 != 0) &&
-     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5a910 + 0xa5a8f8), *(uint32_t *)(uintptr_t)(iRam00a5a90c + 0xa5a8fa), 0), iVar1 != 0)) {
+     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a910), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a90c), 0), iVar1 != 0)) {
     ((ActorVillager*)(uintptr_t)(iVar1))->setRandHair((int)(n2));
   }
   return;
@@ -4555,7 +4555,7 @@ void AIFunctionMgr::setHairId(uintptr_t p1, int n2) {
   int iVar1;
 
   if ((__b_p1 != 0) &&
-     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5a940 + 0xa5a928), *(uint32_t *)(uintptr_t)(iRam00a5a93c + 0xa5a92a), 0), iVar1 != 0)) {
+     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a940), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a93c), 0), iVar1 != 0)) {
     ((ActorVillager*)(uintptr_t)(iVar1))->setHairId((int)(n2));
   }
   return;
@@ -4573,7 +4573,7 @@ uint32_t AIFunctionMgr::getHairId(uintptr_t p1) {
     uVar2 = 1;
   }
   else {
-    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5a978 + 0xa5a956), *(uint32_t *)(uintptr_t)(iRam00a5a974 + 0xa5a958), 0, v3);
+    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a978), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a974), 0, v3);
     uVar2 = 1;
     if (iVar1 != 0) {
       uVar2 = *(uint32_t *)(uintptr_t)(iVar1 + 0x2cc);
@@ -4588,7 +4588,7 @@ void AIFunctionMgr::setFaceId(uintptr_t p1, int n2) {
   int iVar1;
 
   if ((__b_p1 != 0) &&
-     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5a9a8 + 0xa5a990), *(uint32_t *)(uintptr_t)(iRam00a5a9a4 + 0xa5a992), 0), iVar1 != 0)) {
+     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a9a8), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a9a4), 0), iVar1 != 0)) {
     ((ActorVillager*)(uintptr_t)(iVar1))->setFaceId((int)(n2));
   }
   return;
@@ -4606,7 +4606,7 @@ uint32_t AIFunctionMgr::getFaceId(uintptr_t p1) {
     uVar2 = 0;
   }
   else {
-    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5a9e0 + 0xa5a9be), *(uint32_t *)(uintptr_t)(iRam00a5a9dc + 0xa5a9c0), 0, v3);
+    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a9e0), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5a9dc), 0, v3);
     uVar2 = 0;
     if (iVar1 != 0) {
       uVar2 = *(uint32_t *)(uintptr_t)(iVar1 + 0x2d4);
@@ -4627,7 +4627,7 @@ uint8_t AIFunctionMgr::isStayingUp(uintptr_t p1) {
     uVar1 = 0;
   }
   else {
-    iVar2 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5aa1c + 0xa5a9f6), *(uint32_t *)(uintptr_t)(iRam00a5aa18 + 0xa5a9f8), 0, v3);
+    iVar2 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5aa1c), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5aa18), 0, v3);
     uVar1 = 0;
     if ((iVar2 != 0) && (*(int *)(uintptr_t)(iVar2 + 0xb0) != 0)) {
       uVar1 = *(uint8_t *)(uintptr_t)(*(int *)(uintptr_t)(iVar2 + 0xb0) + 0xd2);
@@ -4643,7 +4643,7 @@ void AIFunctionMgr::setStayingUp(uintptr_t p1, bool b2) {
   int iVar1;
 
   if (((__b_p1 != 0) &&
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5aa50 + 0xa5aa32), *(uint32_t *)(uintptr_t)(iRam00a5aa54 + 0xa5aa36), 0, v3), iVar1 != 0)) &&
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5aa50), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5aa54), 0, v3), iVar1 != 0)) &&
      (*(int *)(uintptr_t)(iVar1 + 0xb0) != 0)) {
     *(uint8_t *)(uintptr_t)(*(int *)(uintptr_t)(iVar1 + 0xb0) + 0xd2) = (uint32_t)(uintptr_t)(b2);
   }
@@ -4673,9 +4673,9 @@ void AIFunctionMgr::GetVillagePoint(uintptr_t p1, uintptr_t p2, uintptr_t p3, ui
   uint32_t uStack_14;
 
   if (((__b_p1 != 0) &&
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5aac0 + 0xa5aa82), *(uint32_t *)(uintptr_t)(iRam00a5aabc + 0xa5aa84), 0), iVar1 != 0)) &&
-     (**(int **)(uintptr_t)(iRam00a5aac4 + 0xa5aa96) != 0)) {
-    stub_WorldManager_getVillagePoint(&uStack_1c, **(int **)(uintptr_t)(iRam00a5aac4 + 0xa5aa96), *(uint32_t *)(uintptr_t)(iVar1 + 0x240));
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5aac0), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5aabc), 0), iVar1 != 0)) &&
+     (**(int **)(uintptr_t)((uintptr_t)iRam00a5aac4) != 0)) {
+    stub_WorldManager_getVillagePoint(&uStack_1c, **(int **)(uintptr_t)((uintptr_t)iRam00a5aac4), *(uint32_t *)(uintptr_t)(iVar1 + 0x240));
     __fldd((uintptr_t)__b_p2, 0) = uStack_1c;
     __fldd((uintptr_t)__b_p3, 0) = uStack_18;
     __fldd((uintptr_t)__b_p4, 0) = uStack_14;
@@ -4694,7 +4694,7 @@ void AIFunctionMgr::getWorkBindPos(uintptr_t p1, uintptr_t p2, uintptr_t p3, uin
   uint32_t uVar3;
 
   if ((__b_p1 != 0) &&
-     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5ab0c + 0xa5aadc), *(uint32_t *)(uintptr_t)(iRam00a5ab08 + 0xa5aade), 0, __b_p3), iVar1 != 0)) {
+     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5ab0c), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5ab08), 0, __b_p3), iVar1 != 0)) {
     uVar3 = *(uint32_t *)(uintptr_t)(iVar1 + 0x2e8);
     uVar2 = *(uint32_t *)(uintptr_t)(iVar1 + 0x2ec);
     __fldd((uintptr_t)__b_p2, 0) = *(uint32_t *)(uintptr_t)(iVar1 + 0x2e4);
@@ -4792,9 +4792,9 @@ uint32_t AIFunctionMgr::GetNearestActorPos(uintptr_t p1, int n2, uintptr_t p3, i
   int aiStack_24 [2];
 
   if (__b_p1 != 0) {
-    stub_func_0x018722e4(aiStack_24, iRam00a5ad0c + 0xa5ac3a, auStack_2c);
+    stub_func_0x018722e4(aiStack_24, (uintptr_t)iRam00a5ad0c, auStack_2c);
     iVar1 = ((ClientActor*)(uintptr_t)(__b_p1))->findNearestActor((uintptr_t)(__b_p3),(int)(((((int)(((uint)(n5 >> 0x1f) >> 0x1c) + n5) )>> 4)) + 1),(int)(n4),(int)(n2),(int)(iRam00a5ad10 * n5 * n5),(uint64_t)(0),(uint64_t)(aiStack_24),(bool)(0));
-    if ((aiStack_24[0] + -0xc != *(int *)(uintptr_t)(iRam00a5ad14 + 0xa5ac7c)) &&
+    if ((aiStack_24[0] + -0xc != *(int *)(uintptr_t)((uintptr_t)iRam00a5ad14)) &&
        (iVar4 = __atomic_fetch_add((int32_t *)(uintptr_t)(aiStack_24[0] + -4),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
       stub_func_0x01871148(aiStack_24[0] + -0xc, auStack_28);
     }
@@ -4867,7 +4867,7 @@ int AIFunctionMgr::getNearBoxItemCount(uintptr_t p1, int n2, uintptr_t p3) {
     iStack_38 = 0;
   }
   else {
-    puVar8 = (decltype(puVar8))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00a5ae60 + 0xa5ad6a));
+    puVar8 = (decltype(puVar8))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00a5ae60));
     iVar1 = stub_DefManager_getItemDef(*puVar8, n2, 0);
     iVar11 = __fldd((uintptr_t)__b_p3, 0);
     if (iVar11 == __fldd((uintptr_t)__b_p3, (1) * 4)) {
@@ -4928,12 +4928,12 @@ int AIFunctionMgr::getBagItemCount(uintptr_t p1, int n2) {
   int iStack_30;
 
   if (__b_p1 != 0) {
-    puVar7 = (decltype(puVar7))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00a5af74 + 0xa5ae86));
+    puVar7 = (decltype(puVar7))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00a5af74));
     iVar1 = stub_DefManager_getItemDef(*puVar7, n2, 0);
     piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)((ClientActor *)__b_p1)->getBags());
     if (piVar2 != (int *)(uintptr_t)0x0) {
       iStack_30 = 0;
-      pcVar11 = (uintptr_t)(*(FnPtr_t *)(uintptr_t)(iRam00a5af78 + 0xa5aeb4));
+      pcVar11 = (uintptr_t)(*(FnPtr_t *)(uintptr_t)((uintptr_t)iRam00a5af78));
       pcVar8 = (decltype(pcVar8))(uintptr_t)(*(FnPtr_t *)(uintptr_t)(*piVar2 + 0x28));
       iVar10 = 0;
       if ((uintptr_t)pcVar8 != pcVar11) goto LAB_00a5aef6;
@@ -4984,11 +4984,11 @@ uint32_t AIFunctionMgr::eatHandFood(uintptr_t p1, uintptr_t p2) {
   uint32_t uVar5;
 
   if ((((__b_p1 != 0) &&
-       (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5b010 + 0xa5af96), *(uint32_t *)(uintptr_t)(iRam00a5b014 + 0xa5af98), 0), iVar1 != 0)) &&
+       (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b010), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b014), 0), iVar1 != 0)) &&
       (piVar2 = *(int **)(uintptr_t)(iVar1 + 0xb0), piVar2 != (int *)(uintptr_t)0x0)) &&
      ((iVar1 = ((FnPtr_t)(*(void **)(uintptr_t)(*piVar2 + 0x48)))(piVar2,5), iVar1 != 0 &&
       (iVar3 = stub_BackPackGrid_isEmpty(), iVar3 == 0)))) {
-    uVar5 = **(uint32_t **)(uintptr_t)(iRam00a5b018 + 0xa5afca);
+    uVar5 = **(uint32_t **)(uintptr_t)((uintptr_t)iRam00a5b018);
     uVar4 = ((BackPackGrid*)(uintptr_t)(iVar1))->getItemID();
     iVar3 = stub_DefManager_getFoodDef(uVar5, uVar4);
     if (iVar3 != 0) {
@@ -5008,7 +5008,7 @@ void AIFunctionMgr::setCoolingTime(uintptr_t p1, int n2, int n3) {
   int iVar1;
 
   if ((__b_p1 != 0) &&
-     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5b04c + 0xa5b030), *(uint32_t *)(uintptr_t)(iRam00a5b048 + 0xa5b032), 0, n3), iVar1 != 0)) {
+     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b04c), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b048), 0, n3), iVar1 != 0)) {
     ((ActorVillager*)(uintptr_t)(iVar1))->setCoolingTime((int)(n2),(int)(n3));
   }
   return;
@@ -5021,7 +5021,7 @@ uint32_t AIFunctionMgr::getCoolingTime(uintptr_t p1, int n2) {
   uint32_t uVar2;
 
   if ((__b_p1 == 0) ||
-     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5b080 + 0xa5b064), *(uint32_t *)(uintptr_t)(iRam00a5b07c + 0xa5b066), 0), iVar1 == 0)) {
+     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b080), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b07c), 0), iVar1 == 0)) {
     uVar2 = 0;
   }
   else {
@@ -5058,7 +5058,7 @@ int AIFunctionMgr::getFoodByTamed(uintptr_t p1) {
     sVar2 = 0;
   }
   else {
-    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5b0d8 + 0xa5b0b6), *(uint32_t *)(uintptr_t)(iRam00a5b0d4 + 0xa5b0b8), 0, v3);
+    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b0d8), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b0d4), 0, v3);
     sVar2 = 0;
     if (iVar1 != 0) {
       sVar2 = *(short *)(uintptr_t)(iVar1 + 0x2fc);
@@ -5074,7 +5074,7 @@ void AIFunctionMgr::setSpeedOfBreakingBlock(uintptr_t p1, float f2) {
   int iVar1;
 
   if (((__b_p1 != 0) &&
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5b110 + 0xa5b0f0), *(uint32_t *)(uintptr_t)(iRam00a5b10c + 0xa5b0f2), 0), iVar1 != 0)) &&
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b110), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b10c), 0), iVar1 != 0)) &&
      (*(int *)(uintptr_t)(iVar1 + 0xb0) != 0)) {
     *(uint32_t *)(uintptr_t)(*(int *)(uintptr_t)(iVar1 + 0xb0) + 200) = (uint32_t)(uintptr_t)(__v_f2);
   }
@@ -5090,7 +5090,7 @@ uint32_t AIFunctionMgr::getSpeedOfBreakingBlock(uintptr_t p1) {
   uint32_t uVar2;
 
   if (((__b_p1 == 0) ||
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5b148 + 0xa5b126), *(uint32_t *)(uintptr_t)(iRam00a5b144 + 0xa5b128), 0, v3), iVar1 == 0)) ||
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b148), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b144), 0, v3), iVar1 == 0)) ||
      (*(int *)(uintptr_t)(iVar1 + 0xb0) == 0)) {
     uVar2 = 0;
   }
@@ -5107,7 +5107,7 @@ void AIFunctionMgr::setMaxHp(uintptr_t p1, float f2) {
   int iVar1;
 
   if (((__b_p1 != 0) &&
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5b180 + 0xa5b160), *(uint32_t *)(uintptr_t)(iRam00a5b17c + 0xa5b162), 0), iVar1 != 0)) &&
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b180), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b17c), 0), iVar1 != 0)) &&
      (*(int *)(uintptr_t)(iVar1 + 0xb0) != 0)) {
     stub_ActorAttrib_setMaxHP(*(int *)(uintptr_t)(iVar1 + 0xb0), __v_f2);
   }
@@ -5123,7 +5123,7 @@ uint32_t AIFunctionMgr::getMaxHp(uintptr_t p1) {
   uint32_t uVar2;
 
   if (((__b_p1 == 0) ||
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5b1b8 + 0xa5b196), *(uint32_t *)(uintptr_t)(iRam00a5b1b4 + 0xa5b198), 0, v3), iVar1 == 0)) ||
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b1b8), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b1b4), 0, v3), iVar1 == 0)) ||
      (*(int *)(uintptr_t)(iVar1 + 0xb0) == 0)) {
     uVar2 = 0;
   }
@@ -5143,7 +5143,7 @@ void AIFunctionMgr::setHp(uintptr_t p1, float f2) {
   int iVar3;
 
   if (((__b_p1 != 0) &&
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5b208 + 0xa5b1d0), *(uint32_t *)(uintptr_t)(iRam00a5b204 + 0xa5b1d2), 0, v3), iVar1 != 0)) &&
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b208), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b204), 0, v3), iVar1 != 0)) &&
      (iVar1 = *(int *)(uintptr_t)(iVar1 + 0xb0), iVar1 != 0)) {
     uVar2 = stub_ActorAttrib_getMaxHP(iVar1);
     iVar3 = (__asf(__v_f2) > __asf(uVar2));
@@ -5167,7 +5167,7 @@ uint32_t AIFunctionMgr::getHp(uintptr_t p1) {
   uint32_t uVar2;
 
   if (((__b_p1 == 0) ||
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5b240 + 0xa5b21e), *(uint32_t *)(uintptr_t)(iRam00a5b23c + 0xa5b220), 0, v3), iVar1 == 0)) ||
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b240), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b23c), 0, v3), iVar1 == 0)) ||
      (*(int *)(uintptr_t)(iVar1 + 0xb0) == 0)) {
     uVar2 = 0;
   }
@@ -5184,7 +5184,7 @@ void AIFunctionMgr::SetDefenseBase(uintptr_t p1, float f2, int n3) {
   int iVar1;
 
   if (((__b_p1 != 0) &&
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5b27c + 0xa5b258), *(uint32_t *)(uintptr_t)(iRam00a5b278 + 0xa5b25a), 0, n3), iVar1 != 0)) &&
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b27c), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b278), 0, n3), iVar1 != 0)) &&
      (*(int *)(uintptr_t)(iVar1 + 0xb0) != 0)) {
     stub_LivingAttrib_setArmorBaseLua(*(int *)(uintptr_t)(iVar1 + 0xb0), n3, __v_f2);
   }
@@ -5198,7 +5198,7 @@ uint32_t AIFunctionMgr::GetDefenseBase(uintptr_t p1, int n2) {
   uint32_t uVar2;
 
   if (((__b_p1 == 0) ||
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5b2b8 + 0xa5b294), *(uint32_t *)(uintptr_t)(iRam00a5b2b4 + 0xa5b296), 0), iVar1 == 0)) ||
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b2b8), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b2b4), 0), iVar1 == 0)) ||
      (*(int *)(uintptr_t)(iVar1 + 0xb0) == 0)) {
     uVar2 = 0;
   }
@@ -5215,7 +5215,7 @@ void AIFunctionMgr::setScale(uintptr_t p1, float f2) {
   int *piVar1;
 
   if ((__b_p1 != 0) &&
-     (piVar1 = (int *)(uintptr_t)__dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5b2f0 + 0xa5b2d0), *(uint32_t *)(uintptr_t)(iRam00a5b2ec + 0xa5b2d2), 0),
+     (piVar1 = (int *)(uintptr_t)__dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b2f0), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b2ec), 0),
      piVar1 != (int *)(uintptr_t)0x0)) {
     ((FnPtr_t)(*(void **)(uintptr_t)(*piVar1 + 300)))(piVar1,__v_f2);
   }
@@ -5231,7 +5231,7 @@ uint32_t AIFunctionMgr::getScale(uintptr_t p1) {
   uint32_t uVar2;
 
   if ((__b_p1 == 0) ||
-     (piVar1 = (int *)(uintptr_t)__dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5b328 + 0xa5b306), *(uint32_t *)(uintptr_t)(iRam00a5b324 + 0xa5b308), 0, v3),
+     (piVar1 = (int *)(uintptr_t)__dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b328), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b324), 0, v3),
      piVar1 == (int *)(uintptr_t)0x0)) {
     uVar2 = 0;
   }
@@ -5247,7 +5247,7 @@ void AIFunctionMgr::setWorkBindPos(uintptr_t p1, int n2, int n3, int n4) {
   int iVar1;
 
   if ((__b_p1 != 0) &&
-     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5b368 + 0xa5b340), *(uint32_t *)(uintptr_t)(iRam00a5b364 + 0xa5b342), 0, n3), iVar1 != 0)) {
+     (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b368), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b364), 0, n3), iVar1 != 0)) {
     *(uint32_t *)(uintptr_t)(iVar1 + 0x2e4) = (uint32_t)(uintptr_t)(n2);
     *(uint32_t *)(uintptr_t)(iVar1 + 0x2e8) = (uint32_t)(uintptr_t)(n3);
     *(uint32_t *)(uintptr_t)(iVar1 + 0x2ec) = (uint32_t)(uintptr_t)(n4);
@@ -5292,7 +5292,7 @@ uintptr_t AIFunctionMgr::GetOneOfBlockPosInRange(uintptr_t p1, int n2, int n3, i
   stub_func_0x018722e4(&iStack_34, __b_p8, auStack_48);
   stub_Array_parse(&iStack_40, &iStack_34);
   iVar8 = iStack_34 + -0xc;
-  if ((iVar8 == *(int *)(uintptr_t)(iRam00a5b628 + 0xa5b3cc)) ||
+  if ((iVar8 == *(int *)(uintptr_t)((uintptr_t)iRam00a5b628)) ||
      (iVar4 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_34 + -4),-1,__ATOMIC_SEQ_CST), 0 < iVar4)) {
     piVar5 = (decltype(piVar5))(uintptr_t)(*(int **)(uintptr_t)(__b_p1 + 0x90));
   }
@@ -5307,7 +5307,7 @@ uintptr_t AIFunctionMgr::GetOneOfBlockPosInRange(uintptr_t p1, int n2, int n3, i
       iVar8 = n6 + n3;
       do {
         if (n2 - n5 <= n5 + n2) {
-          iVar4 = iRam00a5b62c + 0xa5b426;
+          iVar4 = (uintptr_t)iRam00a5b62c;
           iStack_74 = n2 - n5;
           do {
             if (n3 - n6 <= iVar8) {
@@ -5335,13 +5335,13 @@ joined_r0x00a5b5a0:
                         uVar7 = uVar7 + 1) {
                       uVar9 = __db((double)(int32_t)__w32(iVar1));
                       uVar2 = stub_Array_size(&iStack_40);
-                      stub_jsonxx_assertion(iVar4, 0x152, iRam00a5b630 + 0xa5b4c2, uVar7 < uVar2);
+                      stub_jsonxx_assertion(iVar4, 0x152, (uintptr_t)iRam00a5b630, uVar7 < uVar2);
                       if ((uint)(((iStack_3c - iStack_40 )>> 2)) <= uVar7) {
-                        stub_func_0x018702cc(iRam00a5b63c + 0xa5b5ae, uVar7);
+                        stub_func_0x018702cc((uintptr_t)iRam00a5b63c, uVar7);
                         return 0;
                       }
                       piVar6 = (decltype(piVar6))(uintptr_t)(*(int **)(uintptr_t)(uVar7 * 4 + iStack_40));
-                      stub_jsonxx_assertion(iRam00a5b634 + 0xa5b4e2, 0x1be, iRam00a5b638 + 0xa5b4ea, *piVar6 == 0);
+                      stub_jsonxx_assertion((uintptr_t)iRam00a5b634, 0x1be, (uintptr_t)iRam00a5b638, *piVar6 == 0);
                       iVar3 = __aeabi_dcmpeq((int)(uintptr_t)uVar9, (int)((uint64_t)uVar9 >> 0x20),piVar6[2],
                                              piVar6[3]);
                       if (iVar3 != 0) {
@@ -5402,10 +5402,10 @@ uint32_t AIFunctionMgr::IsHelperHasWorkTarget(uintptr_t p1, uintptr_t p2, uintpt
     uVar2 = 0;
   }
   else {
-    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5b6b4 + 0xa5b66e), *(uint32_t *)(uintptr_t)(iRam00a5b6b8 + 0xa5b670), 0);
+    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b6b4), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b6b8), 0);
     uVar2 = 0;
-    if (**(int **)(uintptr_t)(iRam00a5b6bc + 0xa5b680) != 0 && iVar1 != 0) {
-      uVar2 = ((WorldManager*)(uintptr_t)(**(int **)(uintptr_t)(iRam00a5b6bc + 0xa5b680)))->getVillageHelperRelationship((int)(*(uint32_t *)(uintptr_t)(iVar1 + 0x240)),(int64_t)(*(uint32_t *)(uintptr_t)(iVar1 + 0xe0)),(uintptr_t)(*(uint32_t *)(uintptr_t)(iVar1 + 0xe4)),(uintptr_t)(__b_p2),(uintptr_t)(__b_p3),(uintptr_t)(__b_p4));
+    if (**(int **)(uintptr_t)((uintptr_t)iRam00a5b6bc) != 0 && iVar1 != 0) {
+      uVar2 = ((WorldManager*)(uintptr_t)(**(int **)(uintptr_t)((uintptr_t)iRam00a5b6bc)))->getVillageHelperRelationship((int)(*(uint32_t *)(uintptr_t)(iVar1 + 0x240)),(int64_t)(*(uint32_t *)(uintptr_t)(iVar1 + 0xe0)),(uintptr_t)(*(uint32_t *)(uintptr_t)(iVar1 + 0xe4)),(uintptr_t)(__b_p2),(uintptr_t)(__b_p3),(uintptr_t)(__b_p4));
     }
   }
   return uVar2;
@@ -5417,9 +5417,9 @@ void AIFunctionMgr::RemoveHelperRelationship(uintptr_t p1) {
   int iVar1;
 
   if (__b_p1 != 0) {
-    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5b704 + 0xa5b6d2), *(uint32_t *)(uintptr_t)(iRam00a5b700 + 0xa5b6d4), 0);
-    if ((iVar1 != 0) && (**(int **)(uintptr_t)(iRam00a5b708 + 0xa5b6e0) != 0)) {
-      ((WorldManager*)(uintptr_t)(**(int **)(uintptr_t)(iRam00a5b708 + 0xa5b6e0)))->removeVillageHelperRelationship((int)(*(uint32_t *)(uintptr_t)(iVar1 + 0x240)),(int64_t)(*(uint32_t *)(uintptr_t)(iVar1 + 0xe0)),(uintptr_t)(*(uint32_t *)(uintptr_t)(iVar1 + 0xe4)));
+    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b704), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b700), 0);
+    if ((iVar1 != 0) && (**(int **)(uintptr_t)((uintptr_t)iRam00a5b708) != 0)) {
+      ((WorldManager*)(uintptr_t)(**(int **)(uintptr_t)((uintptr_t)iRam00a5b708)))->removeVillageHelperRelationship((int)(*(uint32_t *)(uintptr_t)(iVar1 + 0x240)),(int64_t)(*(uint32_t *)(uintptr_t)(iVar1 + 0xe0)),(uintptr_t)(*(uint32_t *)(uintptr_t)(iVar1 + 0xe4)));
     }
   }
   return;
@@ -5435,10 +5435,10 @@ uint32_t AIFunctionMgr::IsVillagerHasHelper(uintptr_t p1) {
     uVar2 = 0;
   }
   else {
-    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5b75c + 0xa5b71e), *(uint32_t *)(uintptr_t)(iRam00a5b758 + 0xa5b720), 0);
+    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b75c), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b758), 0);
     uVar2 = 0;
-    if (**(int **)(uintptr_t)(iRam00a5b760 + 0xa5b72e) != 0 && iVar1 != 0) {
-      uVar2 = ((WorldManager*)(uintptr_t)(**(int **)(uintptr_t)(iRam00a5b760 + 0xa5b72e)))->hadVillageHelperRelationship((int)(*(uint32_t *)(uintptr_t)(iVar1 + 0x240)),(int64_t)(*(uint32_t *)(uintptr_t)(iVar1 + 0xe0)),(uintptr_t)(*(uint32_t *)(uintptr_t)(iVar1 + 0xe4)));
+    if (**(int **)(uintptr_t)((uintptr_t)iRam00a5b760) != 0 && iVar1 != 0) {
+      uVar2 = ((WorldManager*)(uintptr_t)(**(int **)(uintptr_t)((uintptr_t)iRam00a5b760)))->hadVillageHelperRelationship((int)(*(uint32_t *)(uintptr_t)(iVar1 + 0x240)),(int64_t)(*(uint32_t *)(uintptr_t)(iVar1 + 0xe0)),(uintptr_t)(*(uint32_t *)(uintptr_t)(iVar1 + 0xe4)));
     }
   }
   return uVar2;
@@ -5453,8 +5453,8 @@ uintptr_t AIFunctionMgr::AskForVillageHelper(uintptr_t p1, int n2, int n3) {
   int64_t lVar4;
 
   if (__b_p1 != 0) {
-    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5b7f0 + 0xa5b780), *(uint32_t *)(uintptr_t)(iRam00a5b7f4 + 0xa5b782), 0);
-    piVar3 = (decltype(piVar3))(uintptr_t)(*(int **)(uintptr_t)(iRam00a5b7f8 + 0xa5b794));
+    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b7f0), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b7f4), 0);
+    piVar3 = (decltype(piVar3))(uintptr_t)(*(int **)(uintptr_t)((uintptr_t)iRam00a5b7f8));
     iVar2 = *piVar3;
     if (iVar2 != 0 && iVar1 != 0) {
       lVar4 = ((WorldManager*)(uintptr_t)(iVar2))->getFreeVillageHelper((int)(*(uint32_t *)(uintptr_t)(iVar1 + 0x240)));
@@ -5478,8 +5478,8 @@ uintptr_t AIFunctionMgr::CancelVillageHelperTask(uintptr_t p1) {
   int64_t lVar4;
 
   if (__b_p1 != 0) {
-    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5b85c + 0xa5b80e), *(uint32_t *)(uintptr_t)(iRam00a5b858 + 0xa5b810), 0, v3);
-    piVar3 = (decltype(piVar3))(uintptr_t)(*(int **)(uintptr_t)(iRam00a5b860 + 0xa5b81e));
+    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b85c), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b858), 0, v3);
+    piVar3 = (decltype(piVar3))(uintptr_t)(*(int **)(uintptr_t)((uintptr_t)iRam00a5b860));
     iVar2 = *piVar3;
     if ((iVar1 != 0) && (iVar2 != 0)) {
       lVar4 = ((WorldManager*)(uintptr_t)(iVar2))->getVillageHelperId((int)(*(uint32_t *)(uintptr_t)(iVar1 + 0x240)),(int64_t)(*(uint32_t *)(uintptr_t)(iVar1 + 0xe0)),(uintptr_t)(*(uint32_t *)(uintptr_t)(iVar1 + 0xe4)));
@@ -5503,7 +5503,7 @@ uint32_t AIFunctionMgr::GetViewDis(uintptr_t p1) {
     uVar2 = 0;
   }
   else {
-    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5b8a0 + 0xa5b876), *(uint32_t *)(uintptr_t)(iRam00a5b89c + 0xa5b878), 0, v3);
+    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b8a0), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b89c), 0, v3);
     uVar2 = 0;
     if ((iVar1 != 0) && (*(int *)(uintptr_t)(iVar1 + 0x210) != 0)) {
       uVar2 = *(uint32_t *)(uintptr_t)(*(int *)(uintptr_t)(iVar1 + 0x210) + 0x140);
@@ -5524,7 +5524,7 @@ uint32_t AIFunctionMgr::GetIsInWater(uintptr_t p1) {
     uVar2 = 0;
   }
   else {
-    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5b8e0 + 0xa5b8b6), *(uint32_t *)(uintptr_t)(iRam00a5b8dc + 0xa5b8b8), 0, v3);
+    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b8e0), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b8dc), 0, v3);
     uVar2 = 0;
     if ((iVar1 != 0) && (*(int *)(uintptr_t)(iVar1 + 0x210) != 0)) {
       uVar2 = ((ClientActor*)(uintptr_t)(iVar1))->isInWater();
@@ -5545,7 +5545,7 @@ uint32_t AIFunctionMgr::getTamedId(uintptr_t p1) {
     uVar2 = 0;
   }
   else {
-    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5b920 + 0xa5b8f6), *(uint32_t *)(uintptr_t)(iRam00a5b91c + 0xa5b8f8), 0, v3);
+    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b920), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b91c), 0, v3);
     uVar2 = 0;
     if ((iVar1 != 0) && (*(int *)(uintptr_t)(iVar1 + 0x210) != 0)) {
       uVar2 = *(uint32_t *)(uintptr_t)(iVar1 + 0x240);
@@ -5566,7 +5566,7 @@ uint32_t AIFunctionMgr::getHurtType(uintptr_t p1) {
     uVar2 = 0;
   }
   else {
-    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5b960 + 0xa5b936), *(uint32_t *)(uintptr_t)(iRam00a5b95c + 0xa5b938), 0, v3);
+    iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b960), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b95c), 0, v3);
     uVar2 = 0;
     if ((iVar1 != 0) && (*(int *)(uintptr_t)(iVar1 + 0x210) != 0)) {
       uVar2 = *(uint32_t *)(uintptr_t)(iVar1 + 0x1f8);
@@ -5584,7 +5584,7 @@ void AIFunctionMgr::discardEquipItem(uintptr_t p1, int n2, uintptr_t p3) {
   uint32_t uVar3;
 
   if (((__b_p1 != 0) &&
-      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a5b9e8 + 0xa5b97a), *(uint32_t *)(uintptr_t)(iRam00a5b9ec + 0xa5b97c), 0), iVar1 != 0)) &&
+      (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b9e8), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b9ec), 0), iVar1 != 0)) &&
      (piVar2 = *(int **)(uintptr_t)(iVar1 + 0xb0), piVar2 != (int *)(uintptr_t)0x0)) {
     uVar3 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar2 + 0x48)))(piVar2,n2));
     if (__b_p3 == 0) {
@@ -5593,7 +5593,7 @@ void AIFunctionMgr::discardEquipItem(uintptr_t p1, int n2, uintptr_t p3) {
     else {
       ((ClientActor*)(uintptr_t)(iVar1))->dropItemToward((uintptr_t)(uVar3),(uintptr_t)(__b_p3));
     }
-    stub_BackPackGrid_setItem_2(uVar3, 0, 0, 0xffffffff, 0, 1, 0, iRam00a5b9f0 + 0xa5b9b6, iRam00a5b9f0 + 0xa5b9b6);
+    stub_BackPackGrid_setItem_2(uVar3, 0, 0, 0xffffffff, 0, 1, 0, (uintptr_t)iRam00a5b9f0, (uintptr_t)iRam00a5b9f0);
     if ((*(int *)(uintptr_t)(iVar1 + 0xb0) != 0) && (*(int *)(uintptr_t)(iVar1 + 0x70) != 0)) {
       stub_LivingAttrib_applyEquips(*(int *)(uintptr_t)(iVar1 + 0xb0), *(int *)(uintptr_t)(iVar1 + 0x70), 5);
     }
@@ -5768,7 +5768,7 @@ LAB_00a5bcac:
               iStack_bc = iRam00a5bddc;
               apiStack_c8[0][2] = (int)(uintptr_t)&puStack_d4;
               iStack_bc = iStack_bc + 0xa5bd44;
-              pcStack_c0 = (decltype(pcStack_c0))(uintptr_t)((FnPtr_t)(iRam00a5bde0 + 0xa5bd4e));
+              pcStack_c0 = (decltype(pcStack_c0))(uintptr_t)((FnPtr_t)((uintptr_t)iRam00a5bde0));
               uVar15 = EachPositionByAnnulus
                                  ((int)(uintptr_t)uVar17, iVar6, extraout_r2 + 4, *(uint32_t *)(uintptr_t)(extraout_r2 + 0x10), *(uint32_t *)(uintptr_t)(extraout_r2 + 0x14), *(uint32_t *)(uintptr_t)(extraout_r2 + 0x18));
               if (pcStack_c0 != 0) {
@@ -6053,7 +6053,7 @@ uint32_t AIFunctionMgr::FindBlock(uintptr_t p1, uintptr_t p2, uintptr_t p3) {
       iStack_2c = iRam00a5bddc;
       apiStack_38[0][2] = (int)(uintptr_t)&puStack_44;
       iStack_2c = iStack_2c + 0xa5bd44;
-      pcStack_30 = (decltype(pcStack_30))(uintptr_t)((FnPtr_t)(iRam00a5bde0 + 0xa5bd4e));
+      pcStack_30 = (decltype(pcStack_30))(uintptr_t)((FnPtr_t)((uintptr_t)iRam00a5bde0));
       uVar9 = EachPositionByAnnulus
                         ((uintptr_t)(this), iVar3, __b_p2 + 4, *(uint32_t *)(uintptr_t)(__b_p2 + 0x10), *(uint32_t *)(uintptr_t)(__b_p2 + 0x14), *(uint32_t *)(uintptr_t)(__b_p2 + 0x18));
       if (pcStack_30 != 0) {
@@ -6165,7 +6165,7 @@ uint32_t AIFunctionMgr::FindItemsFromBox(uintptr_t p1, uintptr_t p2, uintptr_t p
       iStack_2c = iRam00a5bf30;
       apiStack_38[0][2] = (int)(uintptr_t)&puStack_44;
       iStack_2c = iStack_2c + 0xa5be9a;
-      pcStack_30 = (decltype(pcStack_30))(uintptr_t)((FnPtr_t)(iRam00a5bf34 + 0xa5bea4));
+      pcStack_30 = (decltype(pcStack_30))(uintptr_t)((FnPtr_t)((uintptr_t)iRam00a5bf34));
       uVar9 = EachPositionByAnnulus
                         ((uintptr_t)(this), iVar3, __b_p2 + 4, *(uint32_t *)(uintptr_t)(__b_p2 + 0x10), *(uint32_t *)(uintptr_t)(__b_p2 + 0x14), *(uint32_t *)(uintptr_t)(__b_p2 + 0x18));
       if (pcStack_30 != 0) {
@@ -6247,7 +6247,7 @@ LAB_00a5c050:
           iStack_44 = iRam00a5c0e0;
           *(uint8_t *)(uintptr_t)(apiStack_50[0] + 1) = extraout_r3;
           iStack_44 = iStack_44 + 0xa5c090;
-          pcStack_48 = (decltype(pcStack_48))(uintptr_t)((FnPtr_t)(iRam00a5c0e4 + 0xa5c098));
+          pcStack_48 = (decltype(pcStack_48))(uintptr_t)((FnPtr_t)((uintptr_t)iRam00a5c0e4));
           EachItemFromBody(uVar3, iVar6, 4);
           if (pcStack_48 != 0) {
             (*pcStack_48)(apiStack_50,apiStack_50,3);
@@ -6264,7 +6264,7 @@ LAB_00a5c050:
     if ((((uint)(uintptr_t)n2 & 0xfffffffd) == 4) &&
        (n2 = (int)(uintptr_t)((ClientActor *)__b_p1)->getBags(), n2 != 0)) {
       iVar6 = 0;
-      unaff_r9 = (uintptr_t)(*(FnPtr_t *)(uintptr_t)(iRam00a5c054 + 0xa5bfa2));
+      unaff_r9 = (uintptr_t)(*(FnPtr_t *)(uintptr_t)((uintptr_t)iRam00a5c054));
       pcVar5 = (decltype(pcVar5))(uintptr_t)(*(FnPtr_t *)(uintptr_t)(*(int *)(uintptr_t)n2 + 0x28));
       if ((uintptr_t)pcVar5 != unaff_r9) goto LAB_00a5bfee;
       do {
@@ -6317,7 +6317,7 @@ uint32_t AIFunctionMgr::getItemCountByBags(uintptr_t p1, int n2, bool b3) {
     iStack_1c = iRam00a5c0e0;
     *(uint8_t *)(uintptr_t)(apuStack_28[0] + 1) = b3;
     iStack_1c = iStack_1c + 0xa5c090;
-    pcStack_20 = (decltype(pcStack_20))(uintptr_t)((FnPtr_t)(iRam00a5c0e4 + 0xa5c098));
+    pcStack_20 = (decltype(pcStack_20))(uintptr_t)((FnPtr_t)((uintptr_t)iRam00a5c0e4));
     EachItemFromBody(__b_p1, 4, (uintptr_t)(apuStack_28));
     if (pcStack_20 != 0) {
       (*pcStack_20)(apuStack_28,apuStack_28,3);
@@ -6396,7 +6396,7 @@ uintptr_t AIFunctionMgr::GetItem(uintptr_t p1, uintptr_t p2, uintptr_t p3) {
       iStack_2c = iRam00a5c20c;
       apiStack_38[0][1] = (int)(uintptr_t)&puStack_44;
       iStack_2c = iStack_2c + 0xa5c180;
-      pcStack_30 = (decltype(pcStack_30))(uintptr_t)((FnPtr_t)(iRam00a5c210 + 0xa5c188));
+      pcStack_30 = (decltype(pcStack_30))(uintptr_t)((FnPtr_t)((uintptr_t)iRam00a5c210));
       uVar8 = EachItemFromBody(__b_p1, uVar8, (uintptr_t)(apiStack_38));
       if (pcStack_30 != 0) {
         (*pcStack_30)(apiStack_38,apiStack_38,3);
@@ -6450,7 +6450,7 @@ void AIFunctionMgr::stealItem(uintptr_t p1, uintptr_t p2) {
   int *piStack_30;
   int *piStack_2c;
 
-  iVar6 = iRam00a5c5d0 + 0xa5c3a4;
+  iVar6 = (uintptr_t)iRam00a5c5d0;
   if ((__b_p1 != 0) && (__b_p2 != 0)) {
     uVar7 = *(uint32_t *)(uintptr_t)(iVar6 + iRam00a5c5d4);
     iVar1 = __dynamic_cast(__b_p1, uVar7, *(uint32_t *)(uintptr_t)(iVar6 + iRam00a5c5d8), 0);
@@ -6584,7 +6584,7 @@ uintptr_t AIFunctionMgr::CalcCraftingItemRecursion(uintptr_t p1, int n2, int n3,
 
   puVar2 = (decltype(puVar2))(uintptr_t)(__b_p6);
   piVar9 = (decltype(piVar9))(uintptr_t)(__b_p5);
-  iVar13 = iRam00a5cca8 + 0xa5c9f0;
+  iVar13 = (uintptr_t)iRam00a5cca8;
   if ((__b_p1 == 0 || (int)(n2 | n2 - 1) < 0) || (n3 < 1)) {
     return 0;
   }
@@ -6614,7 +6614,7 @@ uintptr_t AIFunctionMgr::CalcCraftingItemRecursion(uintptr_t p1, int n2, int n3,
   iStack_2c = iRam00a5ccac;
   *piStack_38 = (int)(uintptr_t)auStack_6c;
   iStack_2c = iStack_2c + 0xa5ca74;
-  pcStack_30 = (decltype(pcStack_30))(uintptr_t)((FnPtr_t)(iRam00a5ccb0 + 0xa5ca7e));
+  pcStack_30 = (decltype(pcStack_30))(uintptr_t)((FnPtr_t)((uintptr_t)iRam00a5ccb0));
   puVar3 = (decltype(puVar3))(uintptr_t)((uint *)(uintptr_t)EachItemFromBody(__b_p1, 6, (uintptr_t)(&piStack_38)));
   if (pcStack_30 != 0) {
     (*pcStack_30)(&piStack_38,&piStack_38,3);
@@ -6807,7 +6807,7 @@ code_r0x00a5ccc2:
 LAB_00a5ccc8:
   iVar7 = ((FnPtr_t)(*(void **)(uintptr_t)(*piVar4 + 0x2c)))
                     (piVar4,*(uint32_t *)(uintptr_t)(iVar16 + 0xc),*(uint32_t *)(uintptr_t)(iVar16 + 0x10),0xffffffff,
-                     0,0,0,iRam00a5cf60 + 0xa5cce0);
+                     0,0,0,(uintptr_t)iRam00a5cf60);
   iVar6 = iVar7;
   if (iStack_70 < iVar7) {
     iVar6 = iStack_70;
@@ -6823,7 +6823,7 @@ LAB_00a5ccc8:
   }
   iVar7 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iVar13 + iRam00a5cf64), *(uint32_t *)(uintptr_t)(iVar13 + iRam00a5cf68), 0);
   if (iVar7 != 0) {
-    ((ActorVillager*)(uintptr_t)(iVar7))->addHuggerByType((uintptr_t)(iRam00a5cf6c + 0xa5cd3e),(int)(1));
+    ((ActorVillager*)(uintptr_t)(iVar7))->addHuggerByType((uintptr_t)((uintptr_t)iRam00a5cf6c),(int)(1));
   }
   *piVar9 = *piVar9 + 1;
   if (__b_p7 == 0) goto LAB_00a5cdde;
@@ -7039,8 +7039,8 @@ uintptr_t AIFunctionMgr::CalcCraftingItemMaterials(uintptr_t p1, int n2, int n3,
   *(int **)(uintptr_t)(pcStack_38 + 4) = (int *)(uintptr_t)(&iStack_60);
   *(uint32_t **)(uintptr_t)(pcStack_38 + 8) = (uint32_t *)(uintptr_t)(register0x00000054);
   *(int *)(uintptr_t)(pcStack_38 + 0xc) = iVar5;
-  iStack_2c = iRam00a5d5d0 + 0xa5d2a4;
-  pcStack_30 = (decltype(pcStack_30))(uintptr_t)((FnPtr_t)(iRam00a5d5d4 + 0xa5d2ac));
+  iStack_2c = (uintptr_t)iRam00a5d5d0;
+  pcStack_30 = (decltype(pcStack_30))(uintptr_t)((FnPtr_t)((uintptr_t)iRam00a5d5d4));
   iVar7 = EachItemFromBody(__b_p1, 6, (uintptr_t)(&pcStack_38));
   if (pcStack_30 != 0) {
     (*pcStack_30)(&pcStack_38,&pcStack_38,3);
@@ -7157,7 +7157,7 @@ LAB_00a5d6dc:
   piStack_4c = (decltype(piStack_4c))(uintptr_t)((int *)(uintptr_t)0x0);
   piStack_48 = (decltype(piStack_48))(uintptr_t)((int *)(uintptr_t)0x0);
   if (b4 != '\0') {
-    iVar7 = stub_DefManager_getItemsByGroup(**(uint32_t **)(uintptr_t)(iRam00a5d5d8 + 0xa5d372), iStack_5c, &piStack_50);
+    iVar7 = stub_DefManager_getItemsByGroup(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a5d5d8), iStack_5c, &piStack_50);
     if (iVar7 != 0) goto LAB_00a5d3bc;
     if (piStack_4c != piStack_48) {
       if (piStack_4c != (int *)(uintptr_t)0x0) {
@@ -7173,7 +7173,7 @@ LAB_00a5d3bc:
   piStack_40 = (decltype(piStack_40))(uintptr_t)((int *)(uintptr_t)0x0);
   piStack_3c = (decltype(piStack_3c))(uintptr_t)((int *)(uintptr_t)0x0);
   if (piStack_50 != piStack_4c) {
-    puVar20 = (decltype(puVar20))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00a5d5dc + 0xa5d3d8));
+    puVar20 = (decltype(puVar20))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00a5d5dc));
     piVar6 = (decltype(piVar6))(uintptr_t)(piStack_50);
     do {
       pcStack_38 = (uintptr_t)((FnPtr_t)stub_DefManager_findCrafting(*puVar20, *piVar6));
@@ -7382,7 +7382,7 @@ uintptr_t AIFunctionMgr::GetItemsDataWithTypeInBag(uintptr_t p1, int n2, uintptr
       uStack_2c = 0;
       iStack_68 = 0;
       iVar9 = 0;
-      pcVar7 = (uintptr_t)(*(FnPtr_t *)(uintptr_t)(iRam00a5dcf8 + 0xa5da22));
+      pcVar7 = (uintptr_t)(*(FnPtr_t *)(uintptr_t)((uintptr_t)iRam00a5dcf8));
       pcVar8 = (decltype(pcVar8))(uintptr_t)(*(FnPtr_t *)(uintptr_t)(*piVar1 + 0x28));
       puStack_34 = (decltype(puStack_34))(uintptr_t)(&uStack_3c);
       puStack_30 = (decltype(puStack_30))(uintptr_t)(&uStack_3c);
@@ -7401,7 +7401,7 @@ LAB_00a5da32:
                 goto LAB_00a5da64;
               }
               else if (n2 == 3) {
-                iVar3 = stub_DefManager_getFoodDef(**(uint32_t **)(uintptr_t)(iRam00a5dd10 + 0xa5dc2c));
+                iVar3 = stub_DefManager_getFoodDef(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a5dd10));
                 if ((iVar3 == 0) || (*(int *)(uintptr_t)(iVar3 + 0x50) < 1)) goto LAB_00a5da64;
               }
               else if (n2 == 4) {
@@ -7474,8 +7474,8 @@ LAB_00a5da6c:
         } while(true);
       }
       if ((iStack_68 != 0) && (puStack_34 != &uStack_3c)) {
-        iVar9 = iRam00a5dcfc + 0xa5da8a;
-        iVar2 = iRam00a5dd00 + 0xa5da92;
+        iVar9 = (uintptr_t)iRam00a5dcfc;
+        iVar2 = (uintptr_t)iRam00a5dd00;
         puVar5 = (decltype(puVar5))(uintptr_t)(puStack_34);
         while(true) {
           uStack_5c = 0;
@@ -7496,7 +7496,7 @@ LAB_00a5da6c:
           if (puVar5 == &uStack_3c) break;
           if (puStack_34 != puVar5) {
             stub_func_0x01871b44(__b_p4, iVar2, 1);
-            stub_func_0x01871b44(__b_p5, iRam00a5dd04 + 0xa5daae, 1);
+            stub_func_0x01871b44(__b_p5, (uintptr_t)iRam00a5dd04, 1);
           }
         }
       }
@@ -7528,7 +7528,7 @@ void AIFunctionMgr::getCraftlist(int n1, uintptr_t p2) {
   int iStack_30;
   int iStack_2c;
 
-  iVar2 = stub_DefManager_findCrafting(**(uint32_t **)(uintptr_t)(iRam00a5de48 + 0xa5dd42));
+  iVar2 = stub_DefManager_findCrafting(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a5de48));
   if (iVar2 == 0) {
     return;
   }
@@ -7632,7 +7632,7 @@ int AIFunctionMgr::NewCraftingItem(uintptr_t p1, int n2, int n3, uintptr_t p4, u
   uint uStack_2c;
 
   if ((__b_p1 != 0) && (uVar14 = (uint)(n2 == 0), uVar14 == 0)) {
-    puVar9 = (decltype(puVar9))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00a5e0f4 + 0xa5de7e));
+    puVar9 = (decltype(puVar9))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00a5e0f4));
     iVar1 = stub_DefManager_findCrafting(*puVar9, n2);
     if ((iVar1 != 0) &&
        (piVar2 = (int *)(uintptr_t)((ClientActor *)__b_p1)->getBags(), piVar2 != (int *)(uintptr_t)0x0)) {
@@ -7678,7 +7678,7 @@ int AIFunctionMgr::NewCraftingItem(uintptr_t p1, int n2, int n3, uintptr_t p4, u
           do {
             uStack_58 = puVar6[5];
             iVar10 = stub_DefManager_getItemDef(*puVar9, puVar6[4], 0);
-            pcVar15 = (uintptr_t)(*(FnPtr_t *)(uintptr_t)(iRam00a5e0f8 + 0xa5df50));
+            pcVar15 = (uintptr_t)(*(FnPtr_t *)(uintptr_t)((uintptr_t)iRam00a5e0f8));
             pcVar11 = (decltype(pcVar11))(uintptr_t)(*(FnPtr_t *)(uintptr_t)(*piVar2 + 0x28));
             uVar14 = 0;
             if ((uintptr_t)pcVar11 != pcVar15) goto LAB_00a5df92;
@@ -7727,7 +7727,7 @@ LAB_00a5df92:
       }
       ((FnPtr_t)(*(void **)(uintptr_t)(*piVar2 + 0x2c)))
                 (piVar2,*(uint32_t *)(uintptr_t)(iVar1 + 0xc),iVar10 * iStack_4c,0xffffffff,0,0,0,
-                 iRam00a5e0fc + 0xa5dfc6);
+                 (uintptr_t)iRam00a5e0fc);
       iVar1 = 0;
       uVar14 = uStack_38;
 joined_r0x00a5dfd6:
@@ -7766,7 +7766,7 @@ uint AIFunctionMgr::tryCrfting(uintptr_t p1, int n2, int n3, uintptr_t p4, uintp
   int iStack_2c;
 
   if ((((__b_p1 == 0) || (iVar5 = -((((int)(n3 - 1 | n3) )>> 0x1f)), iVar5 != 0)) ||
-      (iVar1 = stub_DefManager_findCrafting(**(uint32_t **)(uintptr_t)(iRam00a5e2a8 + 0xa5e128), n2), iVar1 == 0)) || (*(int *)(uintptr_t)(iVar1 + 0xd4) == 1)) {
+      (iVar1 = stub_DefManager_findCrafting(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a5e2a8), n2), iVar1 == 0)) || (*(int *)(uintptr_t)(iVar1 + 0xd4) == 1)) {
     n3 = 0;
   }
   else {
@@ -7885,7 +7885,7 @@ uint32_t AIFunctionMgr::isCanCrfting(uintptr_t p1, int n2, int n3) {
   uint32_t uStack_2c;
 
   if ((__b_p1 == 0) ||
-     (iVar1 = stub_DefManager_findCrafting(**(uint32_t **)(uintptr_t)(iRam00a5e504 + 0xa5e2cc), n2),
+     (iVar1 = stub_DefManager_findCrafting(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a5e504), n2),
      iVar1 == 0)) {
     n2 = 0;
   }
@@ -8022,7 +8022,7 @@ int AIFunctionMgr::CraftingCondation(uintptr_t p1, int64_t v2, int n3) {
       uVar4 = ((ClientActor*)(uintptr_t)(__b_p1))->getActorMgr();
       iVar1 = stub_ClientActorMgr_findActorByWID((int)(uintptr_t)uVar4, (int)((uint64_t)uVar4 >> 0x20), v2, n3);
       if (((iVar1 != 0) &&
-          (iVar1 = __dynamic_cast(iVar1, *(uint32_t *)(uintptr_t)(iRam00a5e5e0 + 0xa5e55a), *(uint32_t *)(uintptr_t)(iRam00a5e5e4 + 0xa5e55c), 0), iVar1 != 0)) &&
+          (iVar1 = __dynamic_cast(iVar1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5e5e0), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5e5e4), 0), iVar1 != 0)) &&
          (iVar1 = (int)*(short *)(uintptr_t)(iVar1 + 0x2f0), iVar1 - 1U < 4)) {
         if (3 < iVar1) {
           iVar1 = 0;
@@ -8099,7 +8099,7 @@ int AIFunctionMgr::CraftingItem(uintptr_t p1, int n2, uintptr_t p3, uintptr_t p4
     iVar14 = 0;
   }
   else {
-    puVar10 = (decltype(puVar10))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00a5e8f0 + 0xa5e630));
+    puVar10 = (decltype(puVar10))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00a5e8f0));
     iVar1 = stub_DefManager_findCrafting(*puVar10, n2);
     if ((iVar1 == 0) ||
        (piVar2 = (int *)(uintptr_t)((ClientActor *)__b_p1)->getBags(), piVar2 == (int *)(uintptr_t)0x0)) {
@@ -8166,7 +8166,7 @@ LAB_00a5e75e:
       if (piVar9 != &iStack_3c) {
         piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_DefManager_getItemDef(*puVar10, piVar9[4], 0));
         iVar14 = piVar9[5];
-        pcVar15 = (uintptr_t)(*(FnPtr_t *)(uintptr_t)(iRam00a5e8f8 + 0xa5e784));
+        pcVar15 = (uintptr_t)(*(FnPtr_t *)(uintptr_t)((uintptr_t)iRam00a5e8f8));
         pcVar11 = (decltype(pcVar11))(uintptr_t)(*(FnPtr_t *)(uintptr_t)(*piVar2 + 0x28));
         uVar13 = 0;
         if ((uintptr_t)pcVar11 != pcVar15) goto LAB_00a5e7c6;
@@ -8213,7 +8213,7 @@ LAB_00a5e7c6:
       }
       ((FnPtr_t)(*(void **)(uintptr_t)(*piVar2 + 0x2c)))
                 (piVar2,*(uint32_t *)(uintptr_t)(iVar1 + 0xc),*(int *)(uintptr_t)(iVar1 + 0x10) * __fldd((uintptr_t)__b_p3, 0),0xffffffff,0,
-                 0,0,iRam00a5e8fc + 0xa5e8b6,piVar3);
+                 0,0,(uintptr_t)iRam00a5e8fc,piVar3);
       iVar14 = 0;
       iVar4 = iStack_38;
 joined_r0x00a5e870:
@@ -8248,7 +8248,7 @@ void AIFunctionMgr::modifyName(int64_t v1, uintptr_t o2) {
   uint32_t uStack_24;
   int *piStack_20;
 
-  iVar3 = iRam00a5ea48 + 0xa5e910;
+  iVar3 = (uintptr_t)iRam00a5ea48;
   piVar4 = (decltype(piVar4))(uintptr_t)(*(int **)(uintptr_t)(iVar3 + iRam00a5ea4c));
   if ((*piVar4 == 0) || (iVar1 = stub_WorldManager_IsRentServerHost(), iVar1 == 0)) {
     if (**(int **)(uintptr_t)(iVar3 + iRam00a5ea50) == 0) {

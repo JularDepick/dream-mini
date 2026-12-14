@@ -84,9 +84,9 @@ ClientMonster::ClientMonster() {
   fld_0x2a0_u32() = 0;
   fld_0x2a4_u32() = 0;
   fld_0x278_u8() = 0;
-  stub_func_0x00a37b14(((uintptr_t)this) + 0xae,iRam006811bc + 0x681126,0);
+  stub_func_0x00a37b14(((uintptr_t)this) + 0xae,(uintptr_t)iRam006811bc,0);
   fld_0x264_u32() = 0;
-  stub_func_0x00a37b14(((uintptr_t)this) + 0xb2,iRam006811c0 + 0x68113e);
+  stub_func_0x00a37b14(((uintptr_t)this) + 0xb2,(uintptr_t)iRam006811c0);
   fld_0x2bc_u32() = -1;
   return;
 }
@@ -98,7 +98,7 @@ ClientMonster::~ClientMonster() {
   int iVar3;
   uint8_t auStack_1c [8];
 
-  iVar3 = iRam0068090c + 0x6807fa;
+  iVar3 = (uintptr_t)iRam0068090c;
   if (fld_0x2c4_u32() != 0) {
     stub_BTManager_DestoryBlackboard(*(uint32_t *)(**(int **)(iVar3 + iRam00680914) + 0x2a8));
     fld_0x2c4_u32() = 0;
@@ -274,7 +274,7 @@ void ClientMonster::load(uintptr_t p1, int n2) {
   int iStack_30;
   int iStack_2c;
 
-  iVar10 = iRam0069d840 + 0x69d646;
+  iVar10 = (uintptr_t)iRam0069d840;
   uVar5 = 0;
   if ((6 < *(uint16_t *)((intptr_t)__b_p1 - __fldd((uintptr_t)__b_p1, 0))) &&
      (uVar11 = (uint)((uint16_t *)((intptr_t)__b_p1 - __fldd((uintptr_t)__b_p1, 0)))[3], uVar11 != 0)) {
@@ -309,7 +309,7 @@ void ClientMonster::load(uintptr_t p1, int n2) {
     uVar5 = *(uint32_t *)((intptr_t)__b_p1 + uVar14);
   }
   uVar5 = stub_func_0x00a37cf4(uVar5,*(uint32_t *)(fld_0x210_u32() + iRam0069d844));
-  if (pcVar21 == (FnPtr_t)(iRam0069d848 + 0x69d6f0)) {
+  if (pcVar21 == (FnPtr_t)((uintptr_t)iRam0069d848)) {
     stub_ActorLiving_setScale(this, uVar5);
     updateBound();
   }
@@ -681,7 +681,7 @@ LAB_0069d988:
     if ((puVar15[0x12] != 0) &&
        (puVar17 = (uint32_t *)((intptr_t)piVar12 + *piVar12), puVar17 != (uint32_t *)0x0)) {
       stub_func_0x00a37c2c(&iStack_64,puVar17 + 1,*puVar17,auStack_68);
-      iVar8 = stub_func_0x00a37b3c(&iStack_64,iRam0069db08 + 0x69da04);
+      iVar8 = stub_func_0x00a37b3c(&iStack_64,(uintptr_t)iRam0069db08);
       iVar2 = *(int *)(iVar10 + iRam0069db04);
       iVar18 = iStack_64 + -0xc;
       if ((iVar18 != iVar2) && (iVar4 = stub_func_0x00a3795c(iStack_64 + -4,0xffffffff), iVar4 < 1)) {
@@ -772,7 +772,7 @@ void ClientMonster::enterWorld(uintptr_t p1) {
     if (fld_0x2c0_u32() != 0) {
       stub_BTreeIns_SetActive(fld_0x2c0_u32(), 1);
     }
-    if (*(FnPtr_t *)(fld_0x0_u32() + 0x10) == *(FnPtr_t *)(iRam0069ba94 + 0x69b9e8)) {
+    if (*(FnPtr_t *)(fld_0x0_u32() + 0x10) == *(FnPtr_t *)((uintptr_t)iRam0069ba94)) {
       uVar2 = (fld_0x98_u32() & 0x1ffU) >> 8;
     }
     else {
@@ -862,7 +862,7 @@ uint32_t ClientMonster::attackedFrom(uintptr_t p1, uintptr_t p2) {
   uint uVar9;
 
   piVar7 = (int *)__fldd((uintptr_t)__b_p1, (0xd) * 4);
-  iVar8 = iRam0069e684 + 0x69e3e2;
+  iVar8 = (uintptr_t)iRam0069e684;
   if (piVar7 == (int *)0x0) {
     iVar1 = checkIfSavageSleeping();
     piVar7 =(int *)(uintptr_t)(__b_p2);
@@ -963,7 +963,7 @@ LAB_0069e488:
   iVar8 = GenRandomInt(100);
   if (iVar8 < 0x14) {
     iVar8 = GenRandomInt(7);
-    ClientActor::dropItem(*(uint32_t *)(iVar8 * 4 + iRam0069e6ac + 0x69e5de), 1);
+    ClientActor::dropItem(*(uint32_t *)(iVar8 * 4 + (uintptr_t)iRam0069e6ac), 1);
     return uVar9;
   }
   return uVar9;
@@ -1037,7 +1037,7 @@ void ClientMonster::onDie() {
   int aiStack_1d8 [54];
   int aiStack_100 [55];
 
-  iVar7 = iRam00681f3c + 0x681c6e;
+  iVar7 = (uintptr_t)iRam00681f3c;
   if ((int *)(uintptr_t)fld_0x90_u32() == (int *)0x0) goto LAB_00681ec4;
   uVar18 = ((FnPtr_t)(*(void **)(*(int *)(uintptr_t)fld_0x90_u32() + 8)))();
   v1 = (uintptr_t)((uint64_t)uVar18 >> 0x20);
@@ -1401,7 +1401,7 @@ uint32_t ClientMonster::checkInteractPlot(uintptr_t p1) {
   int iStack_30;
   int iStack_2c;
 
-  iVar4 = iRam00689ec4 + 0x689ba0;
+  iVar4 = (uintptr_t)iRam00689ec4;
   if (((fld_0x254_i32() == 0) || (iVar1 = stub_AITask_canInterruptedByInteract(), iVar1 != 0))
      && (__b_p1 != 0)) {
     if (fld_0x294_i8() == '\0') {
@@ -1560,7 +1560,7 @@ uint32_t ClientMonster::isPotionApplicable(int n1) {
     if (iVar1 == 0) {
       stub_func_0x00642460(auStack_110,0x100,("F%d_IsPotionApplicable"),*__ptr<uint32_t *>(fld_0x210_u32()));
       uVar2 = stub_ScriptVM_game();
-      stub_ScriptVM_callFunction(uVar2, auStack_110, iRam006801f4 + 0x6801e4, n1, &uStack_111);
+      stub_ScriptVM_callFunction(uVar2, auStack_110, (uintptr_t)iRam006801f4, n1, &uStack_111);
     }
   }
   return uStack_111;
@@ -1587,7 +1587,7 @@ uint32_t ClientMonster::getFullyCustomModelKey() {
 
   iVar1 = fld_0x210_i32();
   if ((iVar1 == 0) || (*(int *)(iVar1 + 0x1c) != 50000u)) {
-    stub_func_0x00a37978(__sret,iRam00680190 + 0x680178,auStack_c);
+    stub_func_0x00a37978(__sret,(uintptr_t)iRam00680190,auStack_c);
     return (uint32_t)(uintptr_t)__sret;
   }
   stub_func_0x00a37990(__sret,iVar1 + 0x18);
@@ -1606,7 +1606,7 @@ void ClientMonster::updateBodyByFullyCustomModel() {
     if (*(int *)(iVar1 + 0x1c) == 50000u) {
       stub_func_0x00a37990(aiStack_14,iVar1 + 0x18);
       stub_ActorBody_initFullyCustomActor(iVar2, 0, 0, aiStack_14, 0, 0x3f800000);
-      if ((aiStack_14[0] + -0xc != *(int *)(iRam006809b4 + 0x68097a)) &&
+      if ((aiStack_14[0] + -0xc != *(int *)((uintptr_t)iRam006809b4)) &&
          (iVar2 = stub_func_0x00a3795c(aiStack_14[0] + -4,0xffffffff), iVar2 < 1)) {
         stub_func_0x00a3796c(aiStack_14[0] + -0xc,auStack_18);
       }
@@ -1625,7 +1625,7 @@ void ClientMonster::updateBodyByImportModel() {
   uint8_t auStack_20 [4];
   int iStack_1c;
 
-  iVar3 = iRam00680aa4 + 0x6809cc;
+  iVar3 = (uintptr_t)iRam00680aa4;
   if (((fld_0x70_i32() != 0) && (iVar2 = fld_0x210_i32(), iVar2 != 0)) &&
      (*(int *)(iVar2 + 0x1c) == 60000u)) {
     iVar5 = **(int **)(iVar3 + iRam00680aac);
@@ -1712,7 +1712,7 @@ uint32_t ClientMonster::canAttackByItemSkill(int n1, uintptr_t p2) {
   int iVar4;
   bool bVar5;
 
-  iVar3 = stub_DefManager_getItemSkillDef(**(uint32_t **)(iRam00680408 + 0x68038e));
+  iVar3 = stub_DefManager_getItemSkillDef(**(uint32_t **)((uintptr_t)iRam00680408));
   if (iVar3 != 0) {
     iVar4 = (int)*(short *)(iVar3 + 0x2a);
     bVar5 = (__ptr<int *>(fld_0x210_u32()))[0x19] == iVar4;
@@ -1776,8 +1776,8 @@ uint32_t ClientMonster::checkNeedTickFactorForHPProgress() {
     ((FnPtr_t)(*(void **)(*piVar2 + 0xa8)))(piVar2);
     iVar1 = stub_ClientActorMgr_findActorByWID();
     if ((iVar1 != 0) &&
-       ((iVar1 = stub_func_0x00a37b90(iVar1,*(uint32_t *)(iRam00680150 + 0x68012a),
-                                 *(uint32_t *)(iRam00680154 + 0x68012c),0,v3), iVar1 != 0 &&
+       ((iVar1 = stub_func_0x00a37b90(iVar1,*(uint32_t *)((uintptr_t)iRam00680150),
+                                 *(uint32_t *)((uintptr_t)iRam00680154),0,v3), iVar1 != 0 &&
         (*(int *)(iVar1 + 0x1c4) != fld_0x2bc_i32())))) {
       fld_0x2bc_i32() = *(int *)(iVar1 + 0x1c4);
       return 1;
@@ -1884,7 +1884,7 @@ void ClientMonster::addGameScoreByRule(uintptr_t v1, int n2) {
   int iVar3;
   uint32_t uVar4;
 
-  iVar3 = *(int *)(**(int **)(iRam00680380 + 0x680348) + 0x18);
+  iVar3 = *(int *)(**(int **)((uintptr_t)iRam00680380) + 0x18);
   if (iVar3 != 0) {
     uVar1 = stub_GameMakerManager_getRuleOptionVal(iVar3);
     uVar4 = fld_0x1c4_u32();
@@ -1909,7 +1909,7 @@ uint32_t ClientMonster::newActorBody() {
   0;
   initMobBody(uVar1,fld_0x210_u32(),0);
   if (fld_0x210_u32() == 0) {
-    stub_func_0x00a37b14(((uintptr_t)this) + 0x52,iRam0069d37c + 0x69d364,0);
+    stub_func_0x00a37b14(((uintptr_t)this) + 0x52,(uintptr_t)iRam0069d37c,0);
   }
   else {
     uVar5 = *(uint32_t *)(fld_0x210_u32() + 0x100);
@@ -1920,7 +1920,7 @@ uint32_t ClientMonster::newActorBody() {
     fld_0x24c_u32() = iVar4;
     pcVar6 = *(FnPtr_t *)(fld_0x0_u32() + 300);
     uVar2 = stub_func_0x00a37cf4(iVar4,*(uint32_t *)(fld_0x210_u32() + iRam0069d374));
-    if (pcVar6 == (FnPtr_t)(iRam0069d378 + 0x69d33a)) {
+    if (pcVar6 == (FnPtr_t)((uintptr_t)iRam0069d378)) {
       stub_ActorLiving_setScale();
       updateBound();
     }
@@ -1981,7 +1981,7 @@ void ClientMonster::doActualAttack(uintptr_t p1) {
   uint32_t uStack_1e0;
   uint8_t auStack_128 [260];
 
-  iVar4 = iRam00687858 + 0x6874f0;
+  iVar4 = (uintptr_t)iRam00687858;
   if (__b_p1 != 0) {
     uVar14 = stub_ClientActor_getSquareDistToActor();
     puVar11 = (uint32_t *)(uintptr_t)fld_0x210_u32();
@@ -2116,7 +2116,7 @@ void ClientMonster::doActualAttack(uintptr_t p1) {
         }
         uStack_204 = 0;
         uVar13 = stub_ScriptVM_game();
-        stub_ScriptVM_callFunction(uVar13, ("AIFunctionDefs_GetHungryReduceByType"), iRam00687894 + 0x687840, ("attack"), &uStack_204);
+        stub_ScriptVM_callFunction(uVar13, ("AIFunctionDefs_GetHungryReduceByType"), (uintptr_t)iRam00687894, ("attack"), &uStack_204);
         ((VillagerAttrib*)(uintptr_t)(uVar5))->addHugger((short)((int)(short)uStack_204));
       }
     }
@@ -2139,7 +2139,7 @@ void ClientMonster::doActualRangeAttack(uintptr_t p1) {
   int iVar9;
   int aiStack_f0 [55];
 
-  iVar9 = iRam00687b30 + 0x6878f6;
+  iVar9 = (uintptr_t)iRam00687b30;
   if ((__b_p1 != 0) && (checkIfActorCanAttack(0, 0, 0), 0 != 0)) {
     ClientActor::setBeHurtTarget(__b_p1);
     iVar1 = 0;
@@ -2221,7 +2221,7 @@ void ClientMonster::doActualRangeAttack(uintptr_t p1) {
       }
       aiStack_f0[0] = 0;
       uVar3 = stub_ScriptVM_game();
-      stub_ScriptVM_callFunction(uVar3, ("AutoAddCurShortCutItem"), iRam00687b6c + 0x687ac0, ("attack"), aiStack_f0);
+      stub_ScriptVM_callFunction(uVar3, ("AutoAddCurShortCutItem"), (uintptr_t)iRam00687b6c, ("attack"), aiStack_f0);
       ((VillagerAttrib*)(uintptr_t)(uVar2))->addHugger((short)((int)(short)aiStack_f0[0]));
     }
   }
@@ -2243,7 +2243,7 @@ void ClientMonster::updateHPProgress() {
   int iVar11;
   int iStack_34;
 
-  iVar8 = iRam00680090 + 0x67fd64;
+  iVar8 = (uintptr_t)iRam00680090;
   if (fld_0x70_u32() == 0) {
     if ((char)fld_0x1fc_u32() == '\0') {
       return;
@@ -2405,14 +2405,14 @@ uint32_t ClientMonster::init(int n1) {
   uint16_t uStack_118;
   uint8_t uStack_116;
 
-  puVar13 = *(uint32_t **)(iRam0069ee24 + 0x69ea82);
+  puVar13 = *(uint32_t **)((uintptr_t)iRam0069ee24);
   puVar2 = (uint32_t *)stub_DefManager_getMonsterDef(*puVar13, n1, 1);
   if (puVar2 == (uint32_t *)0x0) {
     return 0;
   }
   fld_0x210_u32() = (intptr_t)puVar2;
   iVar10 = fld_0x0_u32();
-  if (*(FnPtr_t *)(iVar10 + 0x2b8) == *(FnPtr_t *)(iRam0069ee2c + 0x69eaac)) {
+  if (*(FnPtr_t *)(iVar10 + 0x2b8) == *(FnPtr_t *)((uintptr_t)iRam0069ee2c)) {
     fld_0x1c4_u32() = *(int *)((intptr_t)puVar2 + iRam0069ee28);
     fld_0x208_u8() = 1;
     puVar7 = puVar2;
@@ -2477,7 +2477,7 @@ uint32_t ClientMonster::init(int n1) {
   pcStack_120 = (FnPtr_t)piVar6[0x23];
   piVar6[0x23] = iVar10 + 0x69ebf8;
   iStack_11c = piVar6[0x24];
-  piVar6[0x24] = iRam0069ee3c + 0x69ec06;
+  piVar6[0x24] = (uintptr_t)iRam0069ee3c;
   iStack_124 = iVar3;
   if (pcStack_120 != (FnPtr_t)0x0) {
     (*pcStack_120)(&iStack_128,&iStack_128,3);
@@ -2494,7 +2494,7 @@ uint32_t ClientMonster::init(int n1) {
   pcStack_120 = (FnPtr_t)piVar6[0x27];
   piVar6[0x27] = iVar10 + 0x69ec48;
   iStack_11c = piVar6[0x28];
-  piVar6[0x28] = iRam0069ee44 + 0x69ec56;
+  piVar6[0x28] = (uintptr_t)iRam0069ee44;
   iStack_124 = iVar3;
   if (pcStack_120 != (FnPtr_t)0x0) {
     (*pcStack_120)(&iStack_128,&iStack_128,3);
@@ -2511,7 +2511,7 @@ uint32_t ClientMonster::init(int n1) {
   stub_func_0x00642460(&iStack_128,0x100,("F%d_Init"),*(uint32_t *)(uintptr_t)fld_0x210_u32());
   uVar4 = stub_ScriptVM_game();
   stub_ScriptVM_callFunction(uVar4, &iStack_128, ("u[ClientMob]"), this);
-  piVar6 = *(int **)(iRam0069ee54 + 0x69ecba);
+  piVar6 = *(int **)((uintptr_t)iRam0069ee54);
   if ((*piVar6 != 0) && (*(int *)(*piVar6 + 0x2a8) != 0)) {
     iVar3 = (intptr_t)(uintptr_t)("MOB_%d");
     stub_func_0x00642460(&iStack_128,0xff,iVar3,*(uint32_t *)(uintptr_t)fld_0x210_u32());
@@ -2579,11 +2579,11 @@ LAB_0069ef36:
   if ((*(int *)(fld_0x210_u32() + 0x1c) + iRam0069f034 == 0) ||
      (*(int *)(fld_0x210_u32() + 0x1c) + iRam0069f038 == 0)) {
     iStack_128 = *(int *)(("FCustomActor_SetAi"));
-    iStack_124 = *(int *)(iRam0069f048 + 0x69ef8c);
-    pcStack_120 = *(FnPtr_t *)(iRam0069f048 + 0x69ef90);
-    iStack_11c = *(int *)(iRam0069f048 + 0x69ef94);
-    uStack_118 = *(uint16_t *)(iRam0069f048 + 0x69ef98);
-    uStack_116 = *(uint8_t *)(iRam0069f048 + 0x69ef9a);
+    iStack_124 = *(int *)((uintptr_t)iRam0069f048);
+    pcStack_120 = *(FnPtr_t *)((uintptr_t)iRam0069f048);
+    iStack_11c = *(int *)((uintptr_t)iRam0069f048);
+    uStack_118 = *(uint16_t *)((uintptr_t)iRam0069f048);
+    uStack_116 = *(uint8_t *)((uintptr_t)iRam0069f048);
   }
   else {
     iVar10 = getIsHomeLandPet();
@@ -2690,7 +2690,7 @@ int ClientMonster::canSpawnHere(uintptr_t p1, uintptr_t p2) {
   iStack_64 = iVar1;
   iStack_60 = iVar2;
   if (iVar4 == 1) {
-    iVar5 = *(int *)(iRam00683148 + 0x683060);
+    iVar5 = *(int *)((uintptr_t)iRam00683148);
     iStack_3c = iVar2 + *(int *)(iVar5 + 0x34);
     iStack_38 = iStack_5c + *(int *)(iVar5 + 0x38);
     iStack_40 = *(int *)(iVar5 + 0x30) + iVar1;
@@ -2802,12 +2802,12 @@ void ClientMonster::doProjectileAttack(uintptr_t p1, int n2, float f3, int n4, i
       iVar1 = fld_0x50_u32();
       iVar4 = fld_0x54_u32();
       0;
-      iVar6 = *(int *)(iRam006874b8 + 0x68732c);
+      iVar6 = *(int *)((uintptr_t)iRam006874b8);
       aiStack_f8[0] = iVar6 + 8;
       stub_ObserverEvent_SetData_EventObj(aiStack_f8, extraout_r1, iVar3, iVar5);
       stub_ObserverEvent_SetData_ToObj(aiStack_f8, extraout_r1_00, iVar1, iVar4);
       ((ObserverEvent*)(uintptr_t)(aiStack_f8))->SetData_Hurt((int)(0));
-      if (*(FnPtr_t *)(fld_0x0_u32() + 0x240) == *(FnPtr_t *)(iRam006874bc + 0x68735c)) {
+      if (*(FnPtr_t *)(fld_0x0_u32() + 0x240) == *(FnPtr_t *)((uintptr_t)iRam006874bc)) {
         if ((uint32_t *)(uintptr_t)fld_0x210_u32() == (uint32_t *)0x0) {
           uVar2 = 0;
         }
@@ -2825,7 +2825,7 @@ void ClientMonster::doProjectileAttack(uintptr_t p1, int n2, float f3, int n4, i
         uVar2 = ((ClientActor *)__b_p1)->getDefID();
         ((ObserverEvent*)(uintptr_t)(aiStack_f8))->SetData_TargetActorID((int)(uVar2));
       }
-      stub_ObserverEventManager_OnTriggerEvent(**(uint32_t **)(iRam006874c0 + 0x6873a8), ("Actor.Attack"), aiStack_f8);
+      stub_ObserverEventManager_OnTriggerEvent(**(uint32_t **)((uintptr_t)iRam006874c0), ("Actor.Attack"), aiStack_f8);
       aiStack_f8[0] = iVar6 + 8;
       0;
     }
@@ -2879,7 +2879,7 @@ uint32_t ClientMonster::sleepInBed(uintptr_t p1) {
       if (fld_0x98_u32() << 0x16 < 0) {
         return 1;
       }
-      if (*(FnPtr_t *)(fld_0x0_u32() + 0x10) == *(FnPtr_t *)(iRam0069e3c8 + 0x69e280)) {
+      if (*(FnPtr_t *)(fld_0x0_u32() + 0x10) == *(FnPtr_t *)((uintptr_t)iRam0069e3c8)) {
         uVar5 = (uint)fld_0x98_u32() >> 8 & 1;
       }
       else {
@@ -2937,7 +2937,7 @@ uint32_t ClientMonster::sleepInBed(uintptr_t p1) {
                 ((int *)(uintptr_t)fld_0xa8_u32(),__fldd((uintptr_t)__b_p1, 0) * 100 + 0x32,__fldd((uintptr_t)__b_p1, (1) * 4) * 100 + 0x50,
                  __fldd((uintptr_t)__b_p1, (2) * 4) * 100 + 0x32);
       *(uint32_t *)(fld_0xa8_u32() + 0xc) =
-           *(uint32_t *)((uVar5 & 3) * 4 + iRam0069e394 + 0x69e1b8);
+           *(uint32_t *)((uVar5 & 3) * 4 + (uintptr_t)iRam0069e394);
       *(uint32_t *)(fld_0xa8_u32() + 0x10) = uRam0069e398;
     }
     iVar1 = ((FnPtr_t)(*(void **)(*(int *)(uintptr_t)fld_0x90_u32() + 0x3c)))((int *)(uintptr_t)fld_0x90_u32(),__b_p1);
@@ -3002,7 +3002,7 @@ void ClientMonster::wakeUp() {
     stub_BlockBed_setBedOccupied(fld_0x90_u32(), &iStack_44, 0);
     iVar2 = stub_BlockBed_getNearestEmptyChunkCoordinates(&iStack_38, fld_0x90_u32(), &iStack_44, 0);
     if (iVar2 == 0) {
-      iVar2 = *(int *)(iRam006807e8 + 0x680798);
+      iVar2 = *(int *)((uintptr_t)iRam006807e8);
       iStack_38 = iStack_44 + *(int *)(iVar2 + 0x3c);
       iStack_34 = iStack_40 + *(int *)(iVar2 + 0x40);
       iStack_30 = iStack_3c + *(int *)(iVar2 + 0x44);
@@ -3029,7 +3029,7 @@ void ClientMonster::playSaySound() {
 
   iVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x140)))();
   if (iVar1 == 0x3e) {
-    if (*(FnPtr_t *)(fld_0x0_u32() + 0x10) == *(FnPtr_t *)(iRam006872ac + 0x68728e)) {
+    if (*(FnPtr_t *)(fld_0x0_u32() + 0x10) == *(FnPtr_t *)((uintptr_t)iRam006872ac)) {
       uVar3 = (fld_0x98_u32() & 0x1ffU) >> 8;
     }
     else {
@@ -3106,7 +3106,7 @@ void ClientMonster::pickUpLoot() {
       if (iVar2 != 6) {
         iVar3 = ((FnPtr_t)(*(void **)(*__ptr<int *>(fld_0xb0_u32()) + 0x48)))(__ptr<int *>(fld_0xb0_u32()),iVar2);
         if ((iVar3 != 0) && (*(int *)(iVar3 + 0x24) != 0)) {
-          puVar8 = *(uint32_t **)(iRam00681c04 + 0x681b52);
+          puVar8 = *(uint32_t **)((uintptr_t)iRam00681c04);
           iVar4 = stub_DefManager_getToolDef(*puVar8, **(uint32_t **)(iVar7 + 0x1dc));
           iVar5 = stub_DefManager_getToolDef(*puVar8, **(uint32_t **)(iVar3 + 0x24));
           if (iVar2 == 5) {
@@ -3197,7 +3197,7 @@ void ClientMonster::initMobBody(uintptr_t p1, uintptr_t p2, bool b3) {
   int aiStack_224 [128];
 
   iVar4 = iRam00680f14;
-  iVar6 = iRam00680f10 + 0x680be8;
+  iVar6 = (uintptr_t)iRam00680f10;
   iVar5 = iRam00680f14 + 0x200;
   iVar9 = iRam00680f14 + 0x200;
   iVar11 = iRam00680f14 + 0x200;
@@ -3314,20 +3314,20 @@ void ClientMonster::initMobBody(uintptr_t p1, uintptr_t p2, bool b3) {
         }
         puVar14 = (uint32_t *)(&uStack000000f4 + iVar4);
         if (cVar2 == 'a') {
-          uVar10 = *(uint32_t *)(iRam00680f74 + 0x680e92);
-          uVar13 = *(uint32_t *)(iRam00680f74 + 0x680e96);
+          uVar10 = *(uint32_t *)((uintptr_t)iRam00680f74);
+          uVar13 = *(uint32_t *)((uintptr_t)iRam00680f74);
           *puVar14 = *(uint32_t *)(("entity/player/player12/body.omod"));
           *(uint32_t *)(&uStack000000f8 + iVar4) = uVar10;
           *(uint32_t *)(&uStack000000fc + iVar4) = uVar13;
-          uVar10 = *(uint32_t *)(iRam00680f74 + 0x680e9e);
-          uVar13 = *(uint32_t *)(iRam00680f74 + 0x680ea2);
-          *(uint32_t *)(&uStack00000100 + iVar4) = *(uint32_t *)(iRam00680f74 + 0x680e9a);
+          uVar10 = *(uint32_t *)((uintptr_t)iRam00680f74);
+          uVar13 = *(uint32_t *)((uintptr_t)iRam00680f74);
+          *(uint32_t *)(&uStack00000100 + iVar4) = *(uint32_t *)((uintptr_t)iRam00680f74);
           *(uint32_t *)(&uStack00000104 + iVar4) = uVar10;
           *(uint32_t *)(&uStack00000108 + iVar4) = uVar13;
-          uVar10 = *(uint32_t *)(iRam00680f74 + 0x680eaa);
-          *(uint32_t *)(&uStack0000010c + iVar4) = *(uint32_t *)(iRam00680f74 + 0x680ea6);
+          uVar10 = *(uint32_t *)((uintptr_t)iRam00680f74);
+          *(uint32_t *)(&uStack0000010c + iVar4) = *(uint32_t *)((uintptr_t)iRam00680f74);
           *(uint32_t *)(&uStack00000110 + iVar4) = uVar10;
-          (&uStack00000114)[iVar4] = *(uint8_t *)(iRam00680f74 + 0x680eae);
+          (&uStack00000114)[iVar4] = *(uint8_t *)((uintptr_t)iRam00680f74);
         }
         else {
           stub_func_0x00642448(puVar14,("entity/%s/body.omod"),pcVar8);
@@ -3391,9 +3391,9 @@ void ClientMonster::updateModelName() {
   uint32_t uStack_30;
   uint32_t uStack_2c;
 
-  iVar7 = iRam00681490 + 0x6811de;
+  iVar7 = (uintptr_t)iRam00681490;
   if (fld_0x210_i32() == 0) {
-    stub_func_0x00a37b14(((uintptr_t)this) + 0x148,iRam006814c8 + 0x6813f0,0);
+    stub_func_0x00a37b14(((uintptr_t)this) + 0x148,(uintptr_t)iRam006814c8,0);
     return;
   }
   stub_func_0x00a37a84(aiStack_b0);
@@ -3488,7 +3488,7 @@ int * ClientMonster::createFromDef(int n1, int n2) {
   uint32_t *puVar4;
   int iVar5;
 
-  iVar5 = iRam00681718 + 0x6814d8;
+  iVar5 = (uintptr_t)iRam00681718;
   if (n1 == 1) {
     piVar3 = (int *)stub_func_0x00a37a0c(0x2e8);
     0;
@@ -3627,7 +3627,7 @@ void ClientMonster::pickItem(uintptr_t p1, int n2) {
   int iStack_cc;
   int iStack_c8;
 
-  iVar10 = iRam00681a8c + 0x681782;
+  iVar10 = (uintptr_t)iRam00681a8c;
   iVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x1a4)))(this,0x100);
   if (iVar1 != 0) {
     if (n2 == 0) {
@@ -3732,7 +3732,7 @@ void ClientMonster::AddLevelExp2Killer(uintptr_t p1) {
   int iVar1;
   int *piVar2;
 
-  piVar2 = *(int **)(iRam00681c58 + 0x681c10);
+  piVar2 = *(int **)((uintptr_t)iRam00681c58);
   iVar1 = *piVar2;
   if ((iVar1 != 0) && (iVar1 = ((WorldManager*)(uintptr_t)(iVar1))->isGameMakerRunMode(), iVar1 != 0)) {
     if (((*(int *)(*piVar2 + 0x20) != 0) &&
@@ -4346,7 +4346,7 @@ int ClientMonster::selectNearMob(int n1, int n2, int n3) {
   iStack_30 = (n3 / 2) * 2 + iStack_30;
   iStack_2c = n3 * 2 + iStack_2c;
   uVar9 = fld_0x90_u32();
-  iVar1 = stub_DefManager_getMonsterDef(**(uint32_t **)(iRam00682c00 + 0x682a86), n1, 0);
+  iVar1 = stub_DefManager_getMonsterDef(**(uint32_t **)((uintptr_t)iRam00682c00), n1, 0);
   if (iVar1 == 0) {
     bVar5 = 0;
   }
@@ -4466,8 +4466,8 @@ LAB_00682c7a:
       uVar5 = 0;
     }
     else {
-      uVar5 = stub_func_0x00a37b90(iVar6,*(uint32_t *)(iRam00682cc0 + 0x682c9c),
-                              *(uint32_t *)(iRam00682cc4 + 0x682c9e),0);
+      uVar5 = stub_func_0x00a37b90(iVar6,*(uint32_t *)((uintptr_t)iRam00682cc0),
+                              *(uint32_t *)((uintptr_t)iRam00682cc4),0);
     }
   }
   stub_func_0x00a379c4(piVar1);
@@ -4547,7 +4547,7 @@ uint32_t ClientMonster::getBlockPathWeight(uintptr_t p1, uintptr_t p2) {
 
   iVar3 = *(int *)(fld_0x210_i32() + 100);
   if (iVar3 == 1) {
-    iVar3 = *(int *)(iRam00682f40 + 0x682ef4);
+    iVar3 = *(int *)((uintptr_t)iRam00682f40);
     iStack_20 = __fldd((uintptr_t)__b_p2, (1) * 4) + *(int *)(iVar3 + 0x34);
     iStack_1c = __fldd((uintptr_t)__b_p2, (2) * 4) + *(int *)(iVar3 + 0x38);
     iStack_24 = *(int *)(iVar3 + 0x30) + __fldd((uintptr_t)__b_p2, 0);
@@ -4609,7 +4609,7 @@ uint32_t ClientMonster::isBreedItem(int n1) {
   int iVar5;
   int iVar6;
 
-  iVar4 = *(int *)(iRam006831a4 + 0x68316c);
+  iVar4 = *(int *)((uintptr_t)iRam006831a4);
   n1 = n1 | *__ptr<int *>(fld_0x210_u32()) << 0x10;
   if (*(int *)(iVar4 + 8) == 0) {
     uVar3 = 0;
@@ -4641,8 +4641,8 @@ void ClientMonster::dropBagsAll(uint32_t v1, uint32_t v2, uint32_t v3) {
   int iVar1;
 
   if ((fld_0xb0_i32() != 0) &&
-     (iVar1 = stub_func_0x00a37b90(fld_0xb0_i32(),*(uint32_t *)(iRam006831d0 + 0x6831bc),
-                              *(uint32_t *)(iRam006831d4 + 0x6831be),0,v3), iVar1 != 0)) {
+     (iVar1 = stub_func_0x00a37b90(fld_0xb0_i32(),*(uint32_t *)((uintptr_t)iRam006831d0),
+                              *(uint32_t *)((uintptr_t)iRam006831d4),0,v3), iVar1 != 0)) {
     stub_MobAttrib_dropBagsItems();
   }
   return;
@@ -4657,7 +4657,7 @@ uint32_t ClientMonster::onFeed(int n1, uint32_t v2, uint32_t v3) {
   FnPtr_t pcVar4;
   uint32_t uVar5;
 
-  iVar1 = stub_DefManager_getFoodDef(**(uint32_t **)(iRam00683228 + 0x6831e2));
+  iVar1 = stub_DefManager_getFoodDef(**(uint32_t **)((uintptr_t)iRam00683228));
   if ((iVar1 == 0) || (*(int *)(iVar1 + 0x14) < 1)) {
     uVar2 = 0;
   }
@@ -4735,7 +4735,7 @@ uint32_t ClientMonster::attackActorRanged(uintptr_t p1, uint32_t v2, uint32_t v3
   fld_0x1cc_u32() = 1;
   iVar3 = fld_0x0_u32();
   pcVar2 = *(FnPtr_t *)(iVar3 + 700);
-  if (pcVar2 == (FnPtr_t)(iRam00683364 + 0x683332)) {
+  if (pcVar2 == (FnPtr_t)((uintptr_t)iRam00683364)) {
     iVar1 = (int)*(short *)(fld_0x210_u32() + 0x124);
   }
   else {
@@ -4760,7 +4760,7 @@ void ClientMonster::updateBound() {
   iVar6 = fld_0x210_u32();
   if ((iVar6 != 0) && (iVar7 = fld_0xa8_u32(), iVar7 != 0)) {
     uVar5 = *(uint32_t *)(iVar6 + iRam00683444);
-    if (*(FnPtr_t *)(fld_0x0_u32() + 0x13c) == *(FnPtr_t *)(iRam00683448 + 0x68339a)) {
+    if (*(FnPtr_t *)(fld_0x0_u32() + 0x13c) == *(FnPtr_t *)((uintptr_t)iRam00683448)) {
       iVar4 = fld_0x1f4_u32();
     }
     else {
@@ -4878,8 +4878,8 @@ uint32_t ClientMonster::followOwnerAttack(uintptr_t p1, uintptr_t p2) {
   int iVar1;
 
   if ((__b_p1 != 0) && (__b_p2 != 0)) {
-    iVar1 = stub_func_0x00a37b90(__b_p1,*(uint32_t *)(iRam006835ec + 0x6835b0),
-                            *(uint32_t *)(iRam006835f0 + 0x6835b2),0);
+    iVar1 = stub_func_0x00a37b90(__b_p1,*(uint32_t *)((uintptr_t)iRam006835ec),
+                            *(uint32_t *)((uintptr_t)iRam006835f0),0);
     if (iVar1 == 0) {
       return 1;
     }
@@ -4999,7 +4999,7 @@ void ClientMonster::calUnmountPos(uintptr_t p1) {
           ((FnPtr_t)(*(void **)(*piVar1 + 0x14)))(piVar1,&iStack_64,piVar1[3],piVar1[4]);
           return;
         }
-        iVar14 = *(int *)(iRam00683878 + 0x6837ba);
+        iVar14 = *(int *)((uintptr_t)iRam00683878);
         iStack_60 = iStack_6c + *(int *)(iVar14 + 0x34);
         iStack_5c = iStack_68 + *(int *)(iVar14 + 0x38);
         iStack_64 = *(int *)(iVar14 + 0x30) + iStack_70;
@@ -5052,7 +5052,7 @@ uint32_t ClientMonster::interactBlock(uintptr_t p1) {
     stub_LivingAttrib_removeBuff(fld_0xb0_u32(), uRam006839c0, 1, 0);
     uVar2 = ((FnPtr_t)(*(void **)(*(int *)(uintptr_t)fld_0x90_u32() + 0x3c)))((int *)(uintptr_t)fld_0x90_u32(),__b_p1);
     ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x2ac)))(this,2,0,0x7f);
-    piVar3 = (int *)stub_BlockMaterialMgr_getMaterial(**(uint32_t **)(iRam006839c4 + 0x6838e2), uVar2);
+    piVar3 = (int *)stub_BlockMaterialMgr_getMaterial(**(uint32_t **)((uintptr_t)iRam006839c4), uVar2);
     if (piVar3 != (int *)0x0) {
       aiStack_100[1] = 0;
       aiStack_100[2] = 0;
@@ -5066,7 +5066,7 @@ uint32_t ClientMonster::interactBlock(uintptr_t p1) {
         uVar5 = __fldd((uintptr_t)__b_p1, (1) * 4);
         uVar6 = __fldd((uintptr_t)__b_p1, (2) * 4);
         0;
-        iVar1 = *(int *)(iRam006839c8 + 0x68393e);
+        iVar1 = *(int *)((uintptr_t)iRam006839c8);
         aiStack_100[0] = iVar1 + 8;
         stub_ObserverEvent_SetData_EventObj(aiStack_100, extraout_r1, iVar7, iVar8);
         ((ObserverEvent*)(uintptr_t)(aiStack_100))->SetData_Block((int)(iVar4));
@@ -5074,7 +5074,7 @@ uint32_t ClientMonster::interactBlock(uintptr_t p1) {
         uVar5 = stub_func_0x00a379d0(uVar5);
         uVar6 = stub_func_0x00a379d0(uVar6);
         stub_ObserverEvent_SetData_Position(aiStack_100, uVar2, uVar5, uVar6);
-        stub_ObserverEventManager_OnTriggerEvent(**(uint32_t **)(iRam006839cc + 0x683984), ("Block.Trigger"), aiStack_100);
+        stub_ObserverEventManager_OnTriggerEvent(**(uint32_t **)((uintptr_t)iRam006839cc), ("Block.Trigger"), aiStack_100);
         ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x2ac)))(this,2,0,0x7f);
         aiStack_100[0] = iVar1 + 8;
         0;
@@ -5103,7 +5103,7 @@ void ClientMonster::destroyBlock(uintptr_t p1, bool b2) {
     iVar3 = stub_DefManager_checkItemCrc(*puVar4, uVar2);
     if (iVar3 != 0) {
       ((FnPtr_t)(*(void **)(*__ptr<int *>(fld_0x90_u32()) + 0x40)))(__ptr<int *>(fld_0x90_u32()),__b_p1);
-      stub_BlockMaterialMgr_getMaterial(**(uint32_t **)(iRam00683b08 + 0x683a36), uVar2);
+      stub_BlockMaterialMgr_getMaterial(**(uint32_t **)((uintptr_t)iRam00683b08), uVar2);
       iVar3 = stub_DefManager_getBlockDef(*puVar4, uVar2, 1);
       if (b2 == 0) {
         ((World*)(uintptr_t)(__ptr<int *>(fld_0x90_u32())))->mobDestroyBlock((uintptr_t)(__b_p1));
@@ -5157,7 +5157,7 @@ uint32_t ClientMonster::addBagsItem(int n1, int n2) {
   else {
     piVar2 = (int *)((MobAttrib*)(uintptr_t)(uVar3))->getBags();
     uVar3 = ((FnPtr_t)(*(void **)(*piVar2 + 0x2c)))
-                      (piVar2,n1,n2,0xffffffff,0,0,0,iRam00683b60 + 0x683b4e);
+                      (piVar2,n1,n2,0xffffffff,0,0,0,(uintptr_t)iRam00683b60);
   }
   return uVar3;
 }
@@ -5176,7 +5176,7 @@ void ClientMonster::playBlockPlaceSound(int n1, int n2, int n3, int n4) {
   int iStack_20;
   int iStack_1c;
 
-  iVar1 = stub_DefManager_getBlockDef(**(uint32_t **)(iRam00683be4 + 0x683b7e), n1, 1);
+  iVar1 = stub_DefManager_getBlockDef(**(uint32_t **)((uintptr_t)iRam00683be4), n1, 1);
   iStack_1c = n4 * 100 + 0x32;
   iStack_24 = n2 * 100 + 0x32;
   iStack_20 = n3 * 100 + 0x32;
@@ -5204,7 +5204,7 @@ void ClientMonster::playBlockDigSound(int n1, int n2, int n3, int n4) {
   int iStack_20;
   int iStack_1c;
 
-  iVar1 = stub_DefManager_getBlockDef(**(uint32_t **)(iRam00683c4c + 0x683bfa), n1, 1);
+  iVar1 = stub_DefManager_getBlockDef(**(uint32_t **)((uintptr_t)iRam00683c4c), n1, 1);
   iStack_1c = n4 * 100 + 0x32;
   iStack_24 = n2 * 100 + 0x32;
   iStack_20 = n3 * 100 + 0x32;
@@ -5227,7 +5227,7 @@ void ClientMonster::addCurToolDuration(int n1) {
   if ((this != 0) && (piVar2 = __ptr<int *>(fld_0xb0_u32()), piVar2 != (int *)0x0)) {
     iVar1 = ((FnPtr_t)(*(void **)(*piVar2 + 0x48)))(piVar2,5);
     if ((*(uint32_t **)(iVar1 + 0x24) != (uint32_t *)0x0) &&
-       ((iVar1 = stub_DefManager_getToolDef(**(uint32_t **)(iRam00683c98 + 0x683c7e), **(uint32_t **)(iVar1 + 0x24)), iVar1 != 0 &&
+       ((iVar1 = stub_DefManager_getToolDef(**(uint32_t **)((uintptr_t)iRam00683c98), **(uint32_t **)(iVar1 + 0x24)), iVar1 != 0 &&
         (0 < *(int *)(iVar1 + 100))))) {
       stub_MobAttrib_onCurToolUsed(fld_0xb0_u32(), n1);
     }
@@ -5335,14 +5335,14 @@ uint32_t ClientMonster::placeBlock(int n1, int n2, int n3, int n4, int n5, float
     ((FnPtr_t)(*(void **)(*(int *)(uintptr_t)fld_0xa8_u32() + 100)))();
     ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x224)))(this,fld_0xa8_u32() + 0x7c,0,0);
   }
-  piVar2 = (int *)stub_BlockMaterialMgr_getMaterial(**(uint32_t **)(iRam00683f20 + 0x683d74), n1);
+  piVar2 = (int *)stub_BlockMaterialMgr_getMaterial(**(uint32_t **)((uintptr_t)iRam00683f20), n1);
   uVar3 = ((FnPtr_t)(*(void **)(*piVar2 + 0x9c)))(piVar2,piVar5,&iStack_4c,n5,__v_f6,__v_f7,__v_f8,0);
   if ((int)uVar3 < 0) {
     return 0;
   }
   ((FnPtr_t)(*(void **)(*piVar5 + 0x44)))(piVar5,&iStack_4c,n1,uVar3,3,0);
   stub_MobAttrib_onCurToolUsed(fld_0xb0_u32(), 0xffffffff);
-  iVar1 = stub_DefManager_getBlockDef(**(uint32_t **)(iRam00683f24 + 0x683dcc), n1, 1);
+  iVar1 = stub_DefManager_getBlockDef(**(uint32_t **)((uintptr_t)iRam00683f24), n1, 1);
   if (1 < *(int *)(iVar1 + 0x50)) {
     iVar4 = 1;
     do {
@@ -5372,7 +5372,7 @@ void ClientMonster::applyDisplayName() {
     stub_func_0x00a37990(iVar2,fld_0x210_u32() + 0x10);
     cVar5 = *(char *)(fld_0x210_u32() + 0x438);
     if (cVar5 == '\0') {
-      iVar4 = stub_func_0x00a37b3c(((uintptr_t)this) + 0xae,iRam006840f0 + 0x684020);
+      iVar4 = stub_func_0x00a37b3c(((uintptr_t)this) + 0xae,(uintptr_t)iRam006840f0);
       if (iVar4 != 0) {
         stub_func_0x00a37a18(iVar2,((uintptr_t)this) + 0xae);
         cVar5 = '\x01';
@@ -5383,7 +5383,7 @@ void ClientMonster::applyDisplayName() {
     if (iVar2 == 0x4c) {
       iVar2 = getTamedOwner();
       if (iVar2 == 0) {
-        stub_func_0x00a37b14(*(int *)(fld_0x70_u32() + 0x120) + 0x1b0,iRam006840fc + 0x6840be,0);
+        stub_func_0x00a37b14(*(int *)(fld_0x70_u32() + 0x120) + 0x1b0,(uintptr_t)iRam006840fc,0);
       }
       else {
         iVar2 = (intptr_t)aiStack_214 + iVar1 + 0x208;
@@ -5396,12 +5396,12 @@ void ClientMonster::applyDisplayName() {
       }
     }
     else {
-      stub_func_0x00a37b14(*(int *)(fld_0x70_u32() + 0x120) + 0x1b0,iRam006840e0 + 0x683f88,0);
+      stub_func_0x00a37b14(*(int *)(fld_0x70_u32() + 0x120) + 0x1b0,(uintptr_t)iRam006840e0,0);
       stub_Text3D_setDescVisible(*(uint32_t *)(fld_0x70_u32() + 0x120), *(uint8_t *)(fld_0x210_u32() + iRam006840e4));
       iVar2 = *(int *)(fld_0x70_u32() + 0x120);
       iVar4 = *(int *)(fld_0x210_u32() + iRam006840e8);
       if (iVar4 == 0) {
-        stub_func_0x00a37b14(iVar2 + 0x118,iRam006840f4 + 0x684040,0);
+        stub_func_0x00a37b14(iVar2 + 0x118,(uintptr_t)iRam006840f4,0);
       }
       else {
         uVar3 = stub_func_0x00642430(iVar4);
@@ -5413,7 +5413,7 @@ void ClientMonster::applyDisplayName() {
     *(uint8_t *)(*(int *)(fld_0x70_u32() + 0x120) + 0x126) = 1;
     iVar2 = *(int *)((intptr_t)aiStack_214 + iVar1 + 0x204);
     iVar4 = iVar2 + -0xc;
-    if ((iVar4 != *(int *)(iRam006840ec + 0x684004)) &&
+    if ((iVar4 != *(int *)((uintptr_t)iRam006840ec)) &&
        (iVar2 = stub_func_0x00a3795c(iVar2 + -4,0xffffffff), iVar2 < 1)) {
       stub_func_0x00a3796c(iVar4,(intptr_t)aiStack_214 + iVar1 + 0x208);
     }
@@ -5463,7 +5463,7 @@ void ClientMonster::mobTamed(int n1, int n2) {
   ClientActor::setNeedClear(0);
   if (*__ptr<int *>(fld_0x210_u32()) == iRam00684238) {
     uVar4 = stub_StatisticsTools_getInstance();
-    iVar5 = iRam0068423c + 0x684224;
+    iVar5 = (uintptr_t)iRam0068423c;
     stub_StatisticsTools_gameEvent(uVar4, ("Tame"), ("MonsterName"), *(uint32_t *)(fld_0x210_i32() + 0x10), iVar5, iVar5, iVar5, iVar5);
   }
   return;
@@ -7420,17 +7420,17 @@ void ClientMonster::updateActorDisplayName(int n1, int n2, int n3, int n4) {
     }
     if (n2 == 0) {
       *(uint32_t *)(fld_0x70_i32() + 300) =
-           *(uint32_t *)(**(int **)(iRam006871a8 + 0x6870ac) + 0x134);
+           *(uint32_t *)(**(int **)((uintptr_t)iRam006871a8) + 0x134);
     }
     else {
       uStack_17c = 0;
       uStack_178 = 0;
       stub_func_0x00642448(auStack_158,("F%d_GetCurNeedItemCount"),iRam006871a4);
       uVar1 = stub_ScriptVM_game();
-      stub_ScriptVM_callFunction(uVar1, auStack_158, iRam006871b0 + 0x6870e2, &uStack_17c, &uStack_178);
+      stub_ScriptVM_callFunction(uVar1, auStack_158, (uintptr_t)iRam006871b0, &uStack_17c, &uStack_178);
       uStack_17c = n3;
-      if (**(int **)(iRam006871b4 + 0x6870ec) != 0) {
-        iVar2 = ((ClientManager*)(uintptr_t)(**(uint32_t **)(iRam006871b8 + 0x6870fa)))->getItemIcon((int)(n2),(uintptr_t)(auStack_174),(uintptr_t)(auStack_170),(uintptr_t)(auStack_16c),(uintptr_t)(auStack_168),(uintptr_t)(auStack_164),(uintptr_t)(auStack_160),(uintptr_t)(auStack_15c));
+      if (**(int **)((uintptr_t)iRam006871b4) != 0) {
+        iVar2 = ((ClientManager*)(uintptr_t)(**(uint32_t **)((uintptr_t)iRam006871b8)))->getItemIcon((int)(n2),(uintptr_t)(auStack_174),(uintptr_t)(auStack_170),(uintptr_t)(auStack_16c),(uintptr_t)(auStack_168),(uintptr_t)(auStack_164),(uintptr_t)(auStack_160),(uintptr_t)(auStack_15c));
         if (iVar2 != 0) {
           stub_Text3D_setVisible(*(uint32_t *)(fld_0x70_i32() + 0x120), 1);
           iVar3 = *(int *)(fld_0x70_i32() + 0x120);
@@ -7515,13 +7515,13 @@ void ClientMonster::onBuffAppend(int n1, int n2) {
     stub_Ogre_LogMessage(("BUFF for callback.[mob]: append! buffid=%d, bufflvl=%d"), n1, n2);
     iVar4 = fld_0xe0_u32();
     iVar5 = fld_0xe4_u32();
-    piVar2 = (int *)(iRam00687ca8 + 0x687c12);
+    piVar2 = (int *)((uintptr_t)iRam00687ca8);
     0;
     iVar3 = *piVar2;
     aiStack_f8[0] = iVar3 + 8;
     stub_ObserverEvent_SetData_EventObj(aiStack_f8, extraout_r1, iVar4, iVar5);
     ((ObserverEvent*)(uintptr_t)(aiStack_f8))->SetData_Buff((int)(n1),(int)(n2));
-    if (*(FnPtr_t *)(fld_0x0_u32() + 0x240) == *(FnPtr_t *)(iRam00687cac + 0x687c40)) {
+    if (*(FnPtr_t *)(fld_0x0_u32() + 0x240) == *(FnPtr_t *)((uintptr_t)iRam00687cac)) {
       if ((uint32_t *)(uintptr_t)fld_0x210_u32() == (uint32_t *)0x0) {
         uVar1 = 0;
       }
@@ -7533,7 +7533,7 @@ void ClientMonster::onBuffAppend(int n1, int n2) {
       uVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x240)))(this);
     }
     ((ObserverEvent*)(uintptr_t)(aiStack_f8))->SetData_Actor((int)(uVar1));
-    stub_ObserverEventManager_OnTriggerEvent(**(uint32_t **)(iRam00687cb0 + 0x687c60), ("Actor.AddBuff"), aiStack_f8);
+    stub_ObserverEventManager_OnTriggerEvent(**(uint32_t **)((uintptr_t)iRam00687cb0), ("Actor.AddBuff"), aiStack_f8);
     aiStack_f8[0] = iVar3 + 8;
     0;
   }
@@ -7555,13 +7555,13 @@ void ClientMonster::onBuffRemove(int n1, int n2) {
     stub_Ogre_LogMessage(("BUFF for callback.[mob]: remove! buffid=%d, bufflvl=%d"), n1, n2);
     iVar4 = fld_0xe0_u32();
     iVar5 = fld_0xe4_u32();
-    piVar2 = (int *)(iRam00687d9c + 0x687d06);
+    piVar2 = (int *)((uintptr_t)iRam00687d9c);
     0;
     iVar3 = *piVar2;
     aiStack_f8[0] = iVar3 + 8;
     stub_ObserverEvent_SetData_EventObj(aiStack_f8, extraout_r1, iVar4, iVar5);
     ((ObserverEvent*)(uintptr_t)(aiStack_f8))->SetData_Buff((int)(n1),(int)(n2));
-    if (*(FnPtr_t *)(fld_0x0_u32() + 0x240) == *(FnPtr_t *)(iRam00687da0 + 0x687d34)) {
+    if (*(FnPtr_t *)(fld_0x0_u32() + 0x240) == *(FnPtr_t *)((uintptr_t)iRam00687da0)) {
       if ((uint32_t *)(uintptr_t)fld_0x210_u32() == (uint32_t *)0x0) {
         uVar1 = 0;
       }
@@ -7573,7 +7573,7 @@ void ClientMonster::onBuffRemove(int n1, int n2) {
       uVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x240)))(this);
     }
     ((ObserverEvent*)(uintptr_t)(aiStack_f8))->SetData_Actor((int)(uVar1));
-    stub_ObserverEventManager_OnTriggerEvent(**(uint32_t **)(iRam00687da4 + 0x687d54), ("Actor.RemoveBuff"), aiStack_f8);
+    stub_ObserverEventManager_OnTriggerEvent(**(uint32_t **)((uintptr_t)iRam00687da4), ("Actor.RemoveBuff"), aiStack_f8);
     aiStack_f8[0] = iVar3 + 8;
     0;
   }
@@ -7596,7 +7596,7 @@ void ClientMonster::transToNewSavage() {
   int iStack_30;
   uint32_t uStack_2c;
 
-  iVar6 = iRam00687fd0 + 0x687dc8;
+  iVar6 = (uintptr_t)iRam00687fd0;
   iVar7 = *__ptr<int *>(fld_0x210_u32());
   if (iVar7 == iRam00687fd4) {
     uVar3 = 0xc80;
@@ -7692,7 +7692,7 @@ void ClientMonster::ResetBTree() {
 
   if (fld_0x2c0_u32() != 0) {
     fld_0x9c_u32() = 0;
-    if (*(FnPtr_t *)(fld_0x0_u32() + 0x10) == *(FnPtr_t *)(iRam006880ac + 0x688042)) {
+    if (*(FnPtr_t *)(fld_0x0_u32() + 0x10) == *(FnPtr_t *)((uintptr_t)iRam006880ac)) {
       uVar1 = (fld_0x98_u32() & 0x1ffU) >> 8;
     }
     else {
@@ -7701,8 +7701,8 @@ void ClientMonster::ResetBTree() {
     if (uVar1 == 0) {
       if (fld_0x98_u32() << 0x16 < 0) {
         fld_0x98_u32() = fld_0x98_u32() & uRam006880b0;
-        iVar2 = stub_func_0x00a37b90(this,*(uint32_t *)(iRam006880b4 + 0x688094),
-                                *(uint32_t *)(iRam006880b8 + 0x688096),0);
+        iVar2 = stub_func_0x00a37b90(this,*(uint32_t *)((uintptr_t)iRam006880b4),
+                                *(uint32_t *)((uintptr_t)iRam006880b8),0);
         if (iVar2 != 0) {
           stub_ActorVillager_standUp();
         }
@@ -7726,7 +7726,7 @@ bool ClientMonster::OpenBTreeForTest(uint32_t v1, uint32_t v2, uint32_t v3) {
   bVar2 = fld_0x2c0_i32() != 0;
   if (bVar2) {
     uVar1 = stub_ScriptVM_game();
-    stub_ScriptVM_callFunction(uVar1, ("OpenBTreeForTest"), iRam006880ec + 0x6880dc, *(uint32_t *)(fld_0x2c0_i32() + 4), v3);
+    stub_ScriptVM_callFunction(uVar1, ("OpenBTreeForTest"), (uintptr_t)iRam006880ec, *(uint32_t *)(fld_0x2c0_i32() + 4), v3);
   }
   return bVar2;
 }
@@ -7863,7 +7863,7 @@ LAB_006897e2:
   iVar7 = fld_0x24c_u32();
   iVar8 = fld_0x228_u32();
   uVar15 = *(uint32_t *)(fld_0xb0_u32() + 0xa4);
-  if (*(FnPtr_t *)(fld_0x0_u32() + 0x13c) == *(FnPtr_t *)(iRam006898fc + 0x689848)) {
+  if (*(FnPtr_t *)(fld_0x0_u32() + 0x13c) == *(FnPtr_t *)((uintptr_t)iRam006898fc)) {
     iStack_168 = fld_0x1f4_u32();
   }
   else {
@@ -7935,7 +7935,7 @@ void ClientMonster::initBreedItem() {
   uint32_t uStack_104;
   uint8_t uStack_100;
 
-  iVar3 = *(int *)(iRam00689f50 + 0x689f06);
+  iVar3 = *(int *)((uintptr_t)iRam00689f50);
   iVar1 = *(int *)(iVar3 + 8);
   while (iVar1 != 0) {
     stub_func_0x00689edc(iVar3,*(uint32_t *)(iVar1 + 0xc));
@@ -7948,12 +7948,12 @@ void ClientMonster::initBreedItem() {
   *(uint32_t *)(iVar3 + 8) = 0;
   *(uint32_t *)(iVar3 + 0x14) = 0;
   uStack_110 = *(uint32_t *)(("InitBreedingItem"));
-  uStack_10c = *(uint32_t *)(iRam00689f54 + 0x689f38);
-  uStack_108 = *(uint32_t *)(iRam00689f54 + 0x689f3c);
-  uStack_104 = *(uint32_t *)(iRam00689f54 + 0x689f40);
-  uStack_100 = *(uint8_t *)(iRam00689f54 + 0x689f44);
+  uStack_10c = *(uint32_t *)((uintptr_t)iRam00689f54);
+  uStack_108 = *(uint32_t *)((uintptr_t)iRam00689f54);
+  uStack_104 = *(uint32_t *)((uintptr_t)iRam00689f54);
+  uStack_100 = *(uint8_t *)((uintptr_t)iRam00689f54);
   uVar2 = stub_ScriptVM_game();
-  stub_ScriptVM_callFunction(uVar2, &uStack_110, iRam00689f58 + 0x689f4a);
+  stub_ScriptVM_callFunction(uVar2, &uStack_110, (uintptr_t)iRam00689f58);
   return;
 }
 
@@ -8014,7 +8014,7 @@ uintptr_t ClientMonster::ParseAvatarInfo(uintptr_t v1) {
   else {
     bVar22 = **(int **)(iVar1 + 0x14) == 4;
   }
-  iVar1 = *(int *)(iRam0068a0fc + 0x68a09a);
+  iVar1 = *(int *)((uintptr_t)iRam0068a0fc);
   iVar21 = iStack_44 + -0xc;
   if ((iVar21 != iVar1) && (iVar15 = stub_func_0x00a3795c(iStack_44 + -4,0xffffffff), iVar15 < 1)) {
     stub_func_0x00a3796c(iVar21,&iStack_60);
@@ -8027,7 +8027,7 @@ uintptr_t ClientMonster::ParseAvatarInfo(uintptr_t v1) {
     if ((iVar21 != iVar1) && (iVar15 = stub_func_0x00a3795c(iStack_44 + -4,0xffffffff), iVar15 < 1)) {
       stub_func_0x00a3796c(iVar21,&iStack_60);
     }
-    iVar21 = iRam0068a104 + 0x68a0f6;
+    iVar21 = (uintptr_t)iRam0068a104;
     for (uStack_108 = 0; uVar4 = stub_Array_size(auStack_a0), uStack_108 < uVar4;
         uStack_108 = uStack_108 + 1) {
       uVar2 = stub_Array_get(auStack_a0, uStack_108);
@@ -8048,7 +8048,7 @@ uintptr_t ClientMonster::ParseAvatarInfo(uintptr_t v1) {
         }
       }
       if (bVar22) {
-        stub_func_0x00a37978(&iStack_cc,iRam0068a4b0 + 0x68a3c0,aiStack_88);
+        stub_func_0x00a37978(&iStack_cc,(uintptr_t)iRam0068a4b0,aiStack_88);
         uVar2 = stub_Object_get(auStack_7c, &iStack_cc);
         stub_Object_Object_2(&iStack_44, uVar2);
         iVar15 = iStack_cc + -0xc;
@@ -8348,7 +8348,7 @@ LAB_0069bae6:
           0;
         }
         else {
-          ((GameEventQue*)(uintptr_t)(**(uint32_t **)(iRam0069bc10 + 0x69bb8e)))->postClosePlotDialogue();
+          ((GameEventQue*)(uintptr_t)(**(uint32_t **)((uintptr_t)iRam0069bc10)))->postClosePlotDialogue();
         }
       }
       puVar6 = puVar6 + 1;
@@ -8398,7 +8398,7 @@ uintptr_t ClientMonster::triggerActorAttribChunk() {
 
   puVar7 = (uint32_t *)(uintptr_t)fld_0x2a0_u32();
   iVar4 = fld_0xb0_u32();
-  iVar8 = iRam0069c014 + 0x69bc90;
+  iVar8 = (uintptr_t)iRam0069c014;
   if (puVar7 == (uint32_t *)0x0) {
   return 0;
   }
@@ -8896,7 +8896,7 @@ LAB_0069c6ca:
     ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x124)))(this,("NPC_talk"),1);
   }
   if (fld_0x210_u32() != 0) {
-    puVar12 = *(uint32_t **)(iRam0069c864 + 0x69c6e2);
+    puVar12 = *(uint32_t **)((uintptr_t)iRam0069c864);
     iVar7 = stub_DefManager_getNpcPlotDefNum(*puVar12);
     piVar1 = (int *)stub_DefManager_getNpcPlotIds(*puVar12);
     if (0 < iVar7) {
@@ -8909,7 +8909,7 @@ LAB_0069c6ca:
           stub_ObserverEvent_SetData_EventObj(auStack_f8, extraout_r1, iStack_fc, iStack_fc >> 0x1f);
           stub_ObserverEvent_SetData_ToObj(auStack_f8, extraout_r1_00, fld_0xe0_u32(), fld_0xe4_u32());
           ((ObserverEvent*)(uintptr_t)(auStack_f8))->SetData_Plot((int)(*puVar2));
-          if (*(FnPtr_t *)(fld_0x0_u32() + 0x240) == *(FnPtr_t *)(iRam0069c868 + 0x69c75a)) {
+          if (*(FnPtr_t *)(fld_0x0_u32() + 0x240) == *(FnPtr_t *)((uintptr_t)iRam0069c868)) {
             if ((uint32_t *)(uintptr_t)fld_0x210_u32() == (uint32_t *)0x0) {
               uVar4 = 0;
             }
@@ -8921,7 +8921,7 @@ LAB_0069c6ca:
             uVar4 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x240)))(this);
           }
           ((ObserverEvent*)(uintptr_t)(auStack_f8))->SetData_TargetActorID((int)(uVar4));
-          stub_ObserverEventManager_OnTriggerEvent(**(uint32_t **)(iRam0069c86c + 0x69c77a), ("Plot.begin"), auStack_f8);
+          stub_ObserverEventManager_OnTriggerEvent(**(uint32_t **)((uintptr_t)iRam0069c86c), ("Plot.begin"), auStack_f8);
           0;
           return;
         }
@@ -8966,7 +8966,7 @@ void ClientMonster::removeOpenDialogueUIN(int n1) {
     ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x128)))(this,("NPC_talk"),1);
   }
   if (fld_0x210_u32() != 0) {
-    puVar8 = *(uint32_t **)(iRam0069c9c4 + 0x69c8e6);
+    puVar8 = *(uint32_t **)((uintptr_t)iRam0069c9c4);
     iVar2 = stub_DefManager_getNpcPlotDefNum(*puVar8);
     piVar3 = (int *)stub_DefManager_getNpcPlotIds(*puVar8);
     if (0 < iVar2) {
@@ -8979,7 +8979,7 @@ void ClientMonster::removeOpenDialogueUIN(int n1) {
           stub_ObserverEvent_SetData_EventObj(auStack_f8, extraout_r1, iStack_fc, iStack_fc >> 0x1f);
           stub_ObserverEvent_SetData_ToObj(auStack_f8, extraout_r1_00, fld_0xe0_u32(), fld_0xe4_u32());
           ((ObserverEvent*)(uintptr_t)(auStack_f8))->SetData_Plot((int)(*puVar4));
-          if (*(FnPtr_t *)(fld_0x0_u32() + 0x240) == *(FnPtr_t *)(iRam0069c9c8 + 0x69c968)) {
+          if (*(FnPtr_t *)(fld_0x0_u32() + 0x240) == *(FnPtr_t *)((uintptr_t)iRam0069c9c8)) {
             if ((uint32_t *)(uintptr_t)fld_0x210_u32() == (uint32_t *)0x0) {
               uVar5 = 0;
             }
@@ -8991,7 +8991,7 @@ void ClientMonster::removeOpenDialogueUIN(int n1) {
             uVar5 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x240)))(this);
           }
           ((ObserverEvent*)(uintptr_t)(auStack_f8))->SetData_TargetActorID((int)(uVar5));
-          stub_ObserverEventManager_OnTriggerEvent(**(uint32_t **)(iRam0069c9cc + 0x69c988), ("Plot.end"), auStack_f8);
+          stub_ObserverEventManager_OnTriggerEvent(**(uint32_t **)((uintptr_t)iRam0069c9cc), ("Plot.end"), auStack_f8);
           0;
           return;
         }
@@ -9014,7 +9014,7 @@ void ClientMonster::mobAdult() {
   FnPtr_t pcVar8;
 
   if ((fld_0x210_u32() != 0) && (*(int *)(fld_0x210_u32() + 8) != 0)) {
-    puVar6 = *(uint32_t **)(iRam0069cd48 + 0x69cc4c);
+    puVar6 = *(uint32_t **)((uintptr_t)iRam0069cd48);
     iVar1 = stub_DefManager_getHorseDef(*puVar6);
     if (iVar1 == 0) {
       iVar5 = fld_0x90_u32();
@@ -9031,7 +9031,7 @@ void ClientMonster::mobAdult() {
       updateModelName();
       pcVar8 = *(FnPtr_t *)(fld_0x0_u32() + 300);
       uVar2 = stub_func_0x00a37cf4(*(uint32_t *)(fld_0x210_u32() + iRam0069cd4c),fld_0x24c_u32());
-      if (pcVar8 == (FnPtr_t)(iRam0069cd50 + 0x69cd16)) {
+      if (pcVar8 == (FnPtr_t)((uintptr_t)iRam0069cd50)) {
         stub_ActorLiving_setScale();
         updateBound();
       }
@@ -9195,7 +9195,7 @@ LAB_0069cec4:
     if (0 < iVar7) goto LAB_0069cece;
   }
   else {
-    if (*(FnPtr_t *)(fld_0x0_u32() + 0x240) == *(FnPtr_t *)(iRam0069d0d4 + 0x69cfe4)) {
+    if (*(FnPtr_t *)(fld_0x0_u32() + 0x240) == *(FnPtr_t *)((uintptr_t)iRam0069d0d4)) {
       if ((int *)(uintptr_t)fld_0x210_u32() != (int *)0x0) {
         iVar7 = *(int *)(uintptr_t)fld_0x210_u32();
         goto LAB_0069cff4;
@@ -9261,7 +9261,7 @@ LAB_0069cee8:
       stub_func_0x00642448(auStack_a0,("F%d_SetCurNeedItemId"),aiStack_f0[0]);
       stub_func_0x00642448(auStack_60,("F%d_SetCurNeedItemCount"),aiStack_f0[0]);
       uVar4 = stub_ScriptVM_game();
-      iVar1 = iRam0069d278 + 0x69d16c;
+      iVar1 = (uintptr_t)iRam0069d278;
       stub_ScriptVM_callFunction(uVar4, auStack_a0, iVar1, 0);
       uVar4 = stub_ScriptVM_game();
       stub_ScriptVM_callFunction(uVar4, auStack_60, iVar1, 0);
@@ -9374,9 +9374,9 @@ void ClientMonster::notifyVillagerChange(int n1, uint32_t v2, uintptr_t o3) {
     uStack_40 = uStack_40 | 0xf;
     uStack_30 = v2;
     uStack_24 = n1;
-    if (piStack_28 == (int *)**(int **)(iRam0069d52c + 0x69d4d6)) {
+    if (piStack_28 == (int *)**(int **)((uintptr_t)iRam0069d52c)) {
       piStack_28 = (int *)stub_func_0x00a37a0c(4);
-      *piStack_28 = *(int *)(iRam0069d534 + 0x69d51a) + 0xc;
+      *piStack_28 = *(int *)((uintptr_t)iRam0069d534) + 0xc;
     }
     stub_func_0x00a37a18(piStack_28,__b_o3);
     stub_MpActorManager_sendMsgToTrackingPlayers(*(uint32_t *)(fld_0x90_i32() + 0x5b8), uRam0069d530, auStack_48, this, 0, 3);
@@ -9426,12 +9426,12 @@ void ClientMonster::setRandWildmanName(uintptr_t o1) {
   uint8_t auStack_18 [4];
   int iStack_14;
 
-  iVar2 = iRam0069df44 + 0x69ded2;
+  iVar2 = (uintptr_t)iRam0069df44;
   iVar1 = stub_func_0x00a37b3c(((uintptr_t)this) + 0x2b8,iVar2);
   if ((iVar1 == 0) && (iVar1 = stub_func_0x00a37b3c(__b_o1,iVar2), iVar1 != 0)) {
     stub_func_0x00a37990(&iStack_14,__b_o1);
     setDisplayName((uintptr_t)(&iStack_14));
-    if ((iStack_14 + -0xc != *(int *)(iRam0069df48 + 0x69df0c)) &&
+    if ((iStack_14 + -0xc != *(int *)((uintptr_t)iRam0069df48)) &&
        (iVar1 = stub_func_0x00a3795c(iStack_14 + -4,0xffffffff), iVar1 < 1)) {
       stub_func_0x00a3796c(iStack_14 + -0xc,auStack_18);
     }
@@ -9457,9 +9457,9 @@ void ClientMonster::notifyVillagerClothChange(uintptr_t o1, bool b2) {
     uStack_24 = fld_0xe4_u32();
     uStack_30 = uStack_30 | 7;
     uStack_1c = b2;
-    if (piStack_20 == (int *)**(int **)(iRam0069dfe4 + 0x69df92)) {
+    if (piStack_20 == (int *)**(int **)((uintptr_t)iRam0069dfe4)) {
       piStack_20 = (int *)stub_func_0x00a37a0c(4);
-      *piStack_20 = *(int *)(iRam0069dfec + 0x69dfd0) + 0xc;
+      *piStack_20 = *(int *)((uintptr_t)iRam0069dfec) + 0xc;
     }
     stub_func_0x00a37a18(piStack_20,__b_o1);
     stub_MpActorManager_sendMsgToTrackingPlayers(*(uint32_t *)(fld_0x90_i32() + 0x5b8), uRam0069dfe8, auStack_38, this, 0, 3);
@@ -9553,14 +9553,14 @@ void ClientMonster::syscActorDisplayNameToClient(bool b1) {
     stub_func_0x00642448(auStack_a0,("F%d_GetCurNeedItemCount"),*__ptr<uint32_t *>(fld_0x210_u32()));
     stub_func_0x00642448(auStack_60,("F%d_GetCurAnimId"),*__ptr<uint32_t *>(fld_0x210_u32()));
     uVar1 = stub_ScriptVM_game();
-    stub_ScriptVM_callFunction(uVar1, auStack_e0, iRam0069e7d0 + 0x69e742, &uStack_110);
+    stub_ScriptVM_callFunction(uVar1, auStack_e0, (uintptr_t)iRam0069e7d0, &uStack_110);
     if (b1 != 0) {
       uStack_110 = 0;
     }
     uVar1 = stub_ScriptVM_game();
-    stub_ScriptVM_callFunction(uVar1, auStack_a0, iRam0069e7d4 + 0x69e75e, &uStack_10c, &uStack_108);
+    stub_ScriptVM_callFunction(uVar1, auStack_a0, (uintptr_t)iRam0069e7d4, &uStack_10c, &uStack_108);
     uVar1 = stub_ScriptVM_game();
-    stub_ScriptVM_callFunction(uVar1, auStack_60, iRam0069e7d8 + 0x69e76e, &uStack_104);
+    stub_ScriptVM_callFunction(uVar1, auStack_60, (uintptr_t)iRam0069e7d8, &uStack_104);
     uStack_ec = uStack_110;
     uStack_f0 = *__ptr<uint32_t *>(fld_0x210_u32());
     uStack_e8 = uStack_10c;

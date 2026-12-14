@@ -12,14 +12,14 @@ static int32_t iRam00f80254 = 0;
 // ---- XMLHollowShadeParser @ 0x00f80220
 XMLHollowShadeParser::XMLHollowShadeParser() : XMLFrameParser()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam00f80238 + 0xf80230) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam00f80238) + 8U;
   return;
 }
 
 // ---- ~XMLHollowShadeParser @ 0x00f8023c
 XMLHollowShadeParser::~XMLHollowShadeParser()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam00f80254 + 0xf80246) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam00f80254) + 8U;
   XMLFrameParser::~XMLFrameParser();
   return;
 }

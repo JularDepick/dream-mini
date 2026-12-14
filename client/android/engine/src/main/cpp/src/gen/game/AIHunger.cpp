@@ -14,7 +14,7 @@ AIHunger::AIHunger()
 // ---- ~AIHunger @ 006b0ae8
 AIHunger::~AIHunger()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006b0b00 + 0x6b0af2) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006b0b00) + 8U;
   AIBase::~AIBase();
   return;
 }

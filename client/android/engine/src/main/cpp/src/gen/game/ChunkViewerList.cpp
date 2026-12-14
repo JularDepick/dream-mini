@@ -28,7 +28,7 @@ void ChunkViewerList::addViewer(ChunkViewer*)
 void ChunkViewerList::clearDirtyWatchers()
 {
   /* 原库经全局槽取待清理表(首/尾两个 32 位指针槽), 元素个数非零时把尾指针拉回首. */
-  int32_t *table = *(int32_t **)(iRam0099f6a8 + 0x99f69a);
+  int32_t *table = *(int32_t **)((uintptr_t)iRam0099f6a8);
   if (((table[1] - table[0]) >> 2) != 0) {
     table[1] = table[0];
   }

@@ -18,7 +18,7 @@ AITakeItem::AITakeItem()
 // ---- ~AITakeItem @ 0x006bb570
 AITakeItem::~AITakeItem()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006bb588 + 0x6bb57a) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006bb588) + 8U;
   AIBase::~AIBase();
   return;
 }

@@ -92,7 +92,7 @@ undefined4 XMLWebFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, 
   int iVar4;
   uint32_t uStack_14;
 
-  iVar4 = iRam00f51924 + 0xf518ec;
+  iVar4 = (uintptr_t)iRam00f51924;
   uStack_14 = __b_v2;
   reinterpret_cast<XMLFrameParser *>(this)->LoadUIObjectParam((UIObject *)(uintptr_t)(__b_p1), (*(Ogre::XMLNode *)(void *)ui01_zero), 0);
   iVar1 = stub_stub_XMLNode_attribToString(&uStack_14, iVar4);

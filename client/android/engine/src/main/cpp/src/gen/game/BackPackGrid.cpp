@@ -190,7 +190,7 @@ undefined4 BackPackGrid::addEnchant(int n1, bool b2)
   if (4 < (*(int32_t *)((char *)this + 0xc))) {
     return 0;
   }
-  puVar4 = *(uint32_t **)(iRam006f8394 + 0x6f827c);
+  puVar4 = *(uint32_t **)((uintptr_t)iRam006f8394);
   iVar1 = reinterpret_cast<DefManager *>(*puVar4)->getEnchantDef(0);
   if (iVar1 == 0) {
     return 0;
@@ -293,7 +293,7 @@ uint BackPackGrid::addNum(int n1)
 // ---- clear @ 006f85bc
 void BackPackGrid::clear()
 {
-  this->setItem(0,0,0xffffffff,0,1,0,(char const *)(uintptr_t)(iRam006f85e4 + 0x6f85ce),(char const *)(uintptr_t)(iRam006f85e4 + 0x6f85ce));
+  this->setItem(0,0,0xffffffff,0,1,0,(char const *)(uintptr_t)((uintptr_t)iRam006f85e4),(char const *)(uintptr_t)((uintptr_t)iRam006f85e4));
   return;
 }
 
@@ -318,7 +318,7 @@ undefined4 BackPackGrid::getDurationEnchant()
   if (0 < iVar2) {
     do {
       if (0 < *piVar3) {
-        iVar2 = reinterpret_cast<DefManager *>(**(uint32_t **)(iRam006f8114 + 0x6f80ec))->getEnchantDef(0);
+        iVar2 = reinterpret_cast<DefManager *>(**(uint32_t **)((uintptr_t)iRam006f8114))->getEnchantDef(0);
         if ((iVar2 != 0) && (*(int *)(iVar2 + 0x44) == 8)) {
           uVar1 = r53_f2iz(*(uint32_t *)(iVar2 + 0x4c));
           return (undefined4)(uVar1);
@@ -408,7 +408,7 @@ int BackPackGrid::getMaxDuration()
 
   puVar3 = ui01_ptr<uint32_t *>((*(uint32_t *)((char *)this + 0x24)));
   if ((puVar3 == 0) ||
-     (iVar1 = reinterpret_cast<DefManager *>(**(uint32_t **)(iRam006f814c + 0x6f8128))->getToolDef(*puVar3), iVar1 == 0)) {
+     (iVar1 = reinterpret_cast<DefManager *>(**(uint32_t **)((uintptr_t)iRam006f814c))->getToolDef(*puVar3), iVar1 == 0)) {
     uVar2 = 0;
   }
   else {
@@ -499,7 +499,7 @@ void BackPackGrid::load(FBSave::ItemGrid const* p1)
       uVar6 = (uint32_t)((iVar4 >> 0x1f) - iVar4) >> 0x1f;
     }
   }
-  iVar2 = (int)reinterpret_cast<DefManager *>(*(uint32_t *)(iRam006f8884 + 0x6f8634))->getItemDef(iVar4, uVar6 != 0);
+  iVar2 = (int)reinterpret_cast<DefManager *>(*(uint32_t *)((uintptr_t)iRam006f8884))->getItemDef(iVar4, uVar6 != 0);
   iVar4 = iRam006f8888;
   (*(int32_t *)((char *)this + 0x24)) = iVar2;
   if (uRam006f888c < (uint32_t)((*(uint32_t *)((char *)this + 0x0)) + (uint32_t)iVar4)) {
@@ -659,7 +659,7 @@ void BackPackGrid::onEnchantChange(int n1)
   if ((*(int32_t *)((char *)this + 0x24)) == 0) {
     return;
   }
-  puSlot = *(uint32_t **)(iRam006f8244 + 0x6f81a4);
+  puSlot = *(uint32_t **)((uintptr_t)iRam006f8244);
   puTable = (uint32_t *)(uintptr_t)reinterpret_cast<DefManager *>(*puSlot)->getToolTable();
   iVar6 = **(int **)((char *)this + 0x24);
   if (puTable[3] == 0) {
@@ -777,7 +777,7 @@ undefined4 BackPackGrid::removeEnchant(int n1)
 void BackPackGrid::reset(int n1)
 {
   (*(uint32_t *)((char *)this + 0x0)) = n1;
-  this->setItem(0,0,0xffffffff,0,1,0,(char const *)(uintptr_t)(iRam006f85b8 + 0x6f85a4),(char const *)(uintptr_t)(iRam006f85b8 + 0x6f85a4));
+  this->setItem(0,0,0xffffffff,0,1,0,(char const *)(uintptr_t)((uintptr_t)iRam006f85b8),(char const *)(uintptr_t)((uintptr_t)iRam006f85b8));
   return;
 }
 

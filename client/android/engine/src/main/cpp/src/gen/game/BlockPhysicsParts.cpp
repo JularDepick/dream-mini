@@ -77,7 +77,7 @@ BlockPhysicsParts::BlockPhysicsParts()
 // ---- ~BlockPhysicsParts @ 006d2178
 BlockPhysicsParts::~BlockPhysicsParts()
 {
-    __m<uint8_t>(this) = *(intptr_t *)((uintptr_t)iRam006d2190 + 0x6d2182) + 8;
+    __m<uint8_t>(this) = *(intptr_t *)((uintptr_t)(uintptr_t)iRam006d2190) + 8;
     stub_BlockPhysicsParts_ModelBlockMaterial_ModelBlockMaterial();
     return;
 }
@@ -94,7 +94,7 @@ void BlockPhysicsParts::init(int n1)
 // ---- getClassName @ 006d1ce4
 int BlockPhysicsParts::getClassName() const
 {
-    return (int)(iRam006d1cec + 0x6d1cea);
+    return (int)((uintptr_t)iRam006d1cec);
 }
 
 void BlockPhysicsParts::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
@@ -126,8 +126,8 @@ undefined4 BlockPhysicsParts::createContainer(World* p1, WCoord const& p2)
     uintptr_t uVar2;
 
     if ((p1 == 0) ||
-       (iVar1 = stub_BlockPhysicsParts_func_0x00a37b90(p1,*(uintptr_t *)((uintptr_t)iRam006d2170 + 0x6d2124),
-                                *(uintptr_t *)((uintptr_t)iRam006d2174 + 0x6d2126),0,(uint32_t)0), iVar1 == 0)) {
+       (iVar1 = stub_BlockPhysicsParts_func_0x00a37b90(p1,*(uintptr_t *)((uintptr_t)(uintptr_t)iRam006d2170),
+                                *(uintptr_t *)((uintptr_t)(uintptr_t)iRam006d2174),0,(uint32_t)0), iVar1 == 0)) {
       uVar2 = stub_BlockPhysicsParts_func_0x00a37a0c(0x80);
       stub_BlockPhysicsParts_ContainerMecha_ContainerMecha(uVar2, p2);
       __obj<ContainerMecha *>((void *)(uintptr_t)(uVar2))->setFuel(__sc<intptr_t>(0));

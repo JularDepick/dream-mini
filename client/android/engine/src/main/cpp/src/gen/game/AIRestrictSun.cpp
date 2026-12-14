@@ -15,7 +15,7 @@ AIRestrictSun::AIRestrictSun()
 // ---- ~AIRestrictSun @ 0x006b93d8
 AIRestrictSun::~AIRestrictSun()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006b93f0 + 0x6b93e2) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006b93f0) + 8U;
   AIBase::~AIBase();
   return;
 }

@@ -18,7 +18,7 @@ AIStoreItem::AIStoreItem()
 // ---- ~AIStoreItem @ 0x006bac28
 AIStoreItem::~AIStoreItem()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006bac40 + 0x6bac32) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006bac40) + 8U;
   AIBase::~AIBase();
   return;
 }

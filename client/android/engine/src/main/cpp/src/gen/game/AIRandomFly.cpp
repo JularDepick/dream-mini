@@ -17,7 +17,7 @@ AIRandomFly::AIRandomFly()
 // ---- ~AIRandomFly @ 0x006b8fcc
 AIRandomFly::~AIRandomFly()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006b8fe4 + 0x6b8fd6) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006b8fe4) + 8U;
   AIBase::~AIBase();
   return;
 }

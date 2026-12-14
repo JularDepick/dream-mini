@@ -418,7 +418,7 @@ uint32_t ActorLocoMotion::isOnAirWall() {
   int iVar3 = __idiv(iVar6, 100);
   World *w = fld_0xa0_world();
   // 原库方块偏移表指针: GOT 双重基址, 运行期地址无法静态解析, 见 gp10_globals.h
-  int *piVar7 = *(int **)(uintptr_t)(iRam00d03b34 + 0xd03ad2);
+  int *piVar7 = *(int **)(uintptr_t)((uintptr_t)iRam00d03b34);
   int *piVar9 = piVar7 + 12;
   while (true) {
     int iStack_34 = piVar7[0] + iVar1 + ((iVar8 + iVar1 * -100) >> 31);
@@ -994,7 +994,7 @@ void ActorLocoMotion::tick() {
         }
         int iVar1f = fld_0xf0_i32();
         fld_0xf0_i32() = iVar1f + 1;
-        int **pg = *(int ***)(uintptr_t)(iRam00d047fc + 0xd04614);
+        int **pg = *(int ***)(uintptr_t)((uintptr_t)iRam00d047fc);
         if (((pg != nullptr && *pg != 0) && (9 < iVar1f + 1)) && (__fldd((uintptr_t)*pg, 0x18) != 0)) {
           fld_0xf0_i32() = 0;
           int iVar1g = __idiv(fld_0x3c_i32(), 100);
@@ -1550,7 +1550,7 @@ int ActorLocoMotion::pushOutOfBlocks(WCoord const& p1) {
   int iVar5 = (int)w->isBoxCollide((uintptr_t)box);
   if (iVar5 != 0) {
     // 原库方块偏移表指针: GOT 双重基址, 运行期地址无法静态解析, 见 gp10_globals.h
-    int *piVar13 = *(int **)(uintptr_t)(iRam00d06334 + 0xd061a6);
+    int *piVar13 = *(int **)(uintptr_t)((uintptr_t)iRam00d06334);
     int *piVar15 = piVar13;
     uint8_t abStack_54[8];
     int iVar16 = 0;
@@ -1773,7 +1773,7 @@ uint32_t ActorLocoMotion::isBlockInsideOxygen(int n1, WCoord p2) {
   uint32_t uVar1;
   if (stub_BlockMaterial_isNormalCube(n1) == 0) {
     // 原库方块偏移表指针: GOT 双重基址, 运行期地址无法静态解析, 见 gp10_globals.h
-    int *piVar3 = *(int **)(uintptr_t)(iRam00d06998 + 0xd0694c);
+    int *piVar3 = *(int **)(uintptr_t)((uintptr_t)iRam00d06998);
     int *piVar4 = piVar3 + 12;
     do {
       int coord[3];

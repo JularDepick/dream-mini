@@ -381,7 +381,7 @@ void HttpFileTask::uploadByStep()
   iVar16 = __unres() + 0x200;
   iVar7 = __unres() + 0x200;
   iVar4 = __unres() + 0x200;
-  // 未还原: *(int *)(&uStack00000008 + iRam0084bcac) = iRam0084bca8 + 0x84b99c;
+  // 未还原: *(int *)(&uStack00000008 + iRam0084bcac) = (uintptr_t)iRam0084bca8;
   if (__nf<int8_t>(this, 0xa) != '\0') {
   return;
   }

@@ -16,7 +16,7 @@ AISpecialAct::AISpecialAct()
 // ---- ~AISpecialAct @ 0x006baa84
 AISpecialAct::~AISpecialAct()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006baa9c + 0x6baa8e) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006baa9c) + 8U;
   AIBase::~AIBase();
   return;
 }

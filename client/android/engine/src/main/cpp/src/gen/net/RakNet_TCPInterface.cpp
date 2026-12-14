@@ -351,14 +351,14 @@ int RakNet::TCPInterface::AllocatePacket(unsigned int n1)
   iVar3 = __unres(0x38);
   __unres();
   __unres(iVar3 + 0x18);
-  // 未还原: uVar4 = (*(code *)**(undefined4 **)(iRam0102c714 + 0x102c6ce)) (param_2,iRam0102c718 + 0x102c6d2,uRam0102c71c, (code *)**(undefined4 **)(iRam0102c714 + 0x102c6ce),param_4);
+  // 未还原: uVar4 = (*(code *)**(undefined4 **)((uintptr_t)iRam0102c714)) (param_2,(uintptr_t)iRam0102c718,uRam0102c71c, (code *)**(undefined4 **)((uintptr_t)iRam0102c714),param_4);
   // 未还原: *(int *)(iVar3 + 0x28) = param_2;
   // 未还原: *(undefined4 *)(iVar3 + 0x30) = uVar4;
   // 未还原: *(int *)(iVar3 + 0x2c) = param_2 << 3;
   // 未还原: *(undefined1 *)(iVar3 + 0x34) = 0;
   iVar1 = __unres();
   uVar4 = ((uint32_t)__unres());
-  // 未还原: *(undefined4 *)(iVar3 + 0x18) = *(undefined4 *)(iRam0102c720 + 0x102c6ec);
+  // 未还原: *(undefined4 *)(iVar3 + 0x18) = *(undefined4 *)((uintptr_t)iRam0102c720);
   // 未还原: *(undefined4 *)(iVar3 + 0x1c) = uVar4;
   iVar2 = __unres();
   // 未还原: *(undefined2 *)(iVar3 + 0x20) = *(undefined2 *)(iVar1 + 0x102c6f4);

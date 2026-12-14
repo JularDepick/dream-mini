@@ -30,7 +30,7 @@ BlockMusicUncoil::BlockMusicUncoil()
 // ---- ~BlockMusicUncoil @ 006cfcd8
 BlockMusicUncoil::~BlockMusicUncoil()
 {
-    __m<uint8_t>(this) = *(intptr_t *)((uintptr_t)iRam006cfcf0 + 0x6cfce2) + 8;
+    __m<uint8_t>(this) = *(intptr_t *)((uintptr_t)(uintptr_t)iRam006cfcf0) + 8;
     stub_BlockMusicUncoil_BasicBlockMaterial_BasicBlockMaterial();
     return;
 }
@@ -38,7 +38,7 @@ BlockMusicUncoil::~BlockMusicUncoil()
 // ---- getClassName @ 006cfa78
 int BlockMusicUncoil::getClassName() const
 {
-    return (int)(iRam006cfa80 + 0x6cfa7e);
+    return (int)((uintptr_t)iRam006cfa80);
 }
 
 void BlockMusicUncoil::onNotify(World*, WCoord const&, int)

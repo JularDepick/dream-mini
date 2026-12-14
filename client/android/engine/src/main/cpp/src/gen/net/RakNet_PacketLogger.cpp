@@ -79,7 +79,7 @@ void RakNet::PacketLogger::OnDirectSocketSend(char const* p1, unsigned int n2, R
   __unres((uintptr_t)logTarget);
   uVar2 = __unres();
   __unres();
-  // 未还原: (*pcVar3)(param_1,auStack_128,iRam01014db8 + 0x1014daa,iRam01014dbc + 0x1014dac,0,0,uVar1, param_3,uVar2,0,auStack_13c,&uStack_4,0xffffffff,0xffffffff,0xffffffff,0xffffffff);
+  // 未还原: (*pcVar3)(param_1,auStack_128,(uintptr_t)iRam01014db8,(uintptr_t)iRam01014dbc,0,0,uVar1, param_3,uVar2,0,auStack_13c,&uStack_4,0xffffffff,0xffffffff,0xffffffff,0xffffffff);
   uVar4 = __unres();
   }
   // 未还原: /* WARNING: Could not recover jumptable at 0x01014d44. Too many branches */
@@ -109,7 +109,7 @@ void RakNet::PacketLogger::OnDirectSocketReceive(char const* p1, unsigned int n2
   __unres((uintptr_t)logTarget);
   uVar3 = __unres();
   __unres();
-  // 未还原: (*pcVar2)(param_1,auStack_130,iRam01014e7c + 0x1014e68,iRam01014e80 + 0x1014e6a,0,0,uVar1, param_3,uVar3,auStack_144,&uStack_4,0xffffffff,0xffffffff,0xffffffff,0xffffffff);
+  // 未还原: (*pcVar2)(param_1,auStack_130,(uintptr_t)iRam01014e7c,(uintptr_t)iRam01014e80,0,0,uVar1, param_3,uVar3,auStack_144,&uStack_4,0xffffffff,0xffffffff,0xffffffff,0xffffffff);
   uVar3 = __unres();
   }
   // 未还原: /* WARNING: Could not recover jumptable at 0x01014dea. Too many branches */
@@ -158,12 +158,12 @@ void RakNet::PacketLogger::OnReliabilityLayerNotification(char const* p1, unsign
   piVar5 = (uintptr_t)__nf<uint32_t>(this, 0x4);
   iVar4 = ((uint32_t)__unres());
   // 未还原: *(undefined4 *)((int)auStack_7ffffffc + iVar3 + 0x7fffffe0) = 0;
-  // 未还原: *(undefined4 *)((int)auStack_7ffffffc + iVar1) = *(undefined4 *)(iRam01014f4c + 0x1014ece);
-  // 未还原: *(undefined4 *)((int)auStack_7ffffffc + iVar3 + 0x7fffffd8) = *(undefined4 *)(iRam01014f4c + 0x1014ed2);
-  // 未还原: *(undefined4 *)((int)auStack_7ffffffc + iVar3 + 0x7fffffdc) = *(undefined4 *)(iRam01014f4c + 0x1014ed6);
+  // 未还原: *(undefined4 *)((int)auStack_7ffffffc + iVar1) = *(undefined4 *)((uintptr_t)iRam01014f4c);
+  // 未还原: *(undefined4 *)((int)auStack_7ffffffc + iVar3 + 0x7fffffd8) = *(undefined4 *)((uintptr_t)iRam01014f4c);
+  // 未还原: *(undefined4 *)((int)auStack_7ffffffc + iVar3 + 0x7fffffdc) = *(undefined4 *)((uintptr_t)iRam01014f4c);
   __unres();
   // 未还原: *(undefined1 **)((int)aiStack_8 + iVar3 + -8) = &param_10 + iVar3;
-  // 未还原: *(int *)((int)auStack_7ffffffc + iVar3 + 0x7fffffdc) = iRam01014f50 + 0x1014eee;
+  // 未还原: *(int *)((int)auStack_7ffffffc + iVar3 + 0x7fffffdc) = (uintptr_t)iRam01014f50;
   // 未还原: *(undefined4 *)((int)auStack_7ffffffc + iVar3 + 0x7fffffe0) = param_3;
   uVar7 = ((uint32_t)__unres());
   // 未还原: *(undefined4 *)((int)aiStack_8 + iVar3 + -0x10) = *(undefined4 *)(&param_7 + iVar3);
@@ -270,10 +270,10 @@ void RakNet::PacketLogger::OnAck(unsigned int n1, RakNet::SystemAddress n2, unsi
   // 未还原: *(undefined4 *)((int)register0x00000054 + iRam010152b0 + 0x224) = param_4;
   // 未还原: *(undefined4 *)((int)register0x00000054 + iRam010152b0 + 0x220) = param_3;
   iVar4 = ((uint32_t)__unres());
-  // 未还原: *(undefined4 *)((int)auStack_7ffffffc + iRam010152b0 + 0x7fffffdc) = *(undefined4 *)((int)register0x00000054 + iRam010152b0 + 0x228);
+  // 未还原: *(undefined4 *)((int)auStack_7ffffffc + (uintptr_t)iRam010152b0) = *(undefined4 *)((int)register0x00000054 + iRam010152b0 + 0x228);
   iVar2 = __unres() + -6;
-  // 未还原: *(undefined4 *)((int)auStack_7ffffffc + iRam010152b0 + 0x7fffffe0) = *(undefined4 *)((int)register0x00000054 + iRam010152b0 + 0x22c);
-  // 未还原: *(undefined4 *)((int)auStack_7ffffffc + iRam010152b0 + 0x7fffffe4) = *(undefined4 *)((int)register0x00000054 + iRam010152b0 + 0x230);
+  // 未还原: *(undefined4 *)((int)auStack_7ffffffc + (uintptr_t)iRam010152b0) = *(undefined4 *)((int)register0x00000054 + iRam010152b0 + 0x22c);
+  // 未还原: *(undefined4 *)((int)auStack_7ffffffc + (uintptr_t)iRam010152b0) = *(undefined4 *)((int)register0x00000054 + iRam010152b0 + 0x230);
   __unres();
   __unres(((uintptr_t)auStack_6) + iVar2,1,((uintptr_t)&uStack00000048 + iVar3),0x7c);
   __unres((int)__reg_00000054 + iVar3 + 0x220,1,((uintptr_t)&x6 + iVar3),0x7c) ;
@@ -320,10 +320,10 @@ void RakNet::PacketLogger::OnPushBackPacket(char const* p1, unsigned int n2, Rak
   // 未还原: *(undefined4 *)((int)register0x00000054 + iRam01015364 + 0x22c) = param_4;
   iVar8 = ((uint32_t)__unres());
   uVar7 = ((uint32_t)__unres());
-  // 未还原: *(undefined4 *)((int)auStack_7ffffffc + iRam01015364 + 0x7fffffd4) = *(undefined4 *)((int)register0x00000054 + iRam01015364 + 0x234);
+  // 未还原: *(undefined4 *)((int)auStack_7ffffffc + (uintptr_t)iRam01015364) = *(undefined4 *)((int)register0x00000054 + iRam01015364 + 0x234);
   iVar2 = __unres() + 0x22c;
-  // 未还原: *(undefined4 *)((int)auStack_7ffffffc + iRam01015364 + 0x7fffffd8) = *(undefined4 *)((int)register0x00000054 + iRam01015364 + 0x238);
-  // 未还原: *(undefined4 *)((int)auStack_7ffffffc + iRam01015364 + 0x7fffffdc) = *(undefined4 *)((int)register0x00000054 + iRam01015364 + 0x23c);
+  // 未还原: *(undefined4 *)((int)auStack_7ffffffc + (uintptr_t)iRam01015364) = *(undefined4 *)((int)register0x00000054 + iRam01015364 + 0x238);
+  // 未还原: *(undefined4 *)((int)auStack_7ffffffc + (uintptr_t)iRam01015364) = *(undefined4 *)((int)register0x00000054 + iRam01015364 + 0x23c);
   iVar3 = __unres() + -6;
   __unres();
   __unres(((uintptr_t)auStack_6) + iVar3,1,((uintptr_t)&uStack00000048 + iVar4),0x7c);
@@ -428,9 +428,9 @@ void RakNet::PacketLogger::WriteMiscellaneous(char const* p1, char const* p2)
   iVar3 = __unres() + 0x200;
   iVar5 = ((uint32_t)__unres());
   // 未还原: *(undefined4 *)((int)aiStack_220 + iRam01015400 + 0x20c) = 0;
-  // 未还原: *(undefined4 *)((int)aiStack_220 + iRam01015400 + 0x200) = *(undefined4 *)(iRam01015404 + 0x1015396);
-  // 未还原: *(undefined4 *)((int)aiStack_220 + iRam01015400 + 0x204) = *(undefined4 *)(iRam01015404 + 0x101539a);
-  // 未还原: *(undefined4 *)((int)aiStack_220 + iRam01015400 + 0x208) = *(undefined4 *)(iRam01015404 + 0x101539e);
+  // 未还原: *(undefined4 *)((int)aiStack_220 + iRam01015400 + 0x200) = *(undefined4 *)((uintptr_t)iRam01015404);
+  // 未还原: *(undefined4 *)((int)aiStack_220 + iRam01015400 + 0x204) = *(undefined4 *)((uintptr_t)iRam01015404);
+  // 未还原: *(undefined4 *)((int)aiStack_220 + iRam01015400 + 0x208) = *(undefined4 *)((uintptr_t)iRam01015404);
   iVar1 = (int)((uintptr_t)aiStack_220) + __unres() + 0x214;
 // 编译降级: puVar2 = ((uintptr_t)&uStack00000008 + __unres)();
   __unres();
@@ -573,7 +573,7 @@ int RakNet::PacketLogger::IDTOString(unsigned char n1)
   __unres(n1,iVar1,10);
   }
   else {
-  // 未还原: iVar1 = (*pcVar2)(param_1,param_2,(code *)(iRam010150b4 + 0x1015098),pcVar2,param_4);
+  // 未还原: iVar1 = (*pcVar2)(param_1,param_2,(code *)((uintptr_t)iRam010150b4),pcVar2,param_4);
   }
   }
   return iVar1;

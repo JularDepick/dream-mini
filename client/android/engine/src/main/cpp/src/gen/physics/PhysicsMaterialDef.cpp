@@ -49,7 +49,7 @@ PhysicsMaterialDef::~PhysicsMaterialDef()
     intptr_t iVar3;
     uint8_t auStack_14 [4];
 
-    iVar2 = *(intptr_t *)((uintptr_t)iRam007a9368 + 0x7a9296);
+    iVar2 = *(intptr_t *)((uintptr_t)(uintptr_t)iRam007a9368);
     iVar3 = __m<uint32_t>(&this->f0040_u32) + -0xc;
     if ((iVar3 != iVar2) &&
        (iVar1 = cowRefDec(__m<uint32_t>(&this->f0040_u32) + -4,0xffffffff), iVar1 < 1)) {

@@ -17,7 +17,7 @@ AIFleeSun::AIFleeSun()
 // ---- ~AIFleeSun @ 006add70
 AIFleeSun::~AIFleeSun()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006add88 + 0x6add7a) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006add88) + 8U;
   AIBase::~AIBase();
   return;
 }

@@ -126,7 +126,7 @@ undefined4 XMLScrollFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v
   int iStack_30;
   int aiStack_2c [2];
 
-  iVar4 = iRam00f81ec4 + 0xf81b88;
+  iVar4 = (uintptr_t)iRam00f81ec4;
   auStack_44[0] = __b_v2;
   reinterpret_cast<XMLFrameParser *>(this)->LoadUIObjectParam((UIObject *)(uintptr_t)(__b_p1), (*(Ogre::XMLNode *)(uintptr_t)(__b_v2)), 0);
   (*(int32_t *)((char *)this + 0xc)) = __b_p1;
@@ -136,8 +136,8 @@ undefined4 XMLScrollFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v
   if (iVar6 == 0) {
     uVar7 = **(uint32_t **)(iVar4 + iRam00f81ee4);
     stub_func_0x01871e10(aiStack_2c,&iStack_38,iVar4,*(uint32_t *)(iVar4 + iRam00f81ec8));
-    stub_func_0x01871b44(aiStack_2c,iRam00f81ee8 + 0xf81dc4,10);
-    uVar7 = reinterpret_cast<FrameManager *>(uVar7)->CreateObject((char const *)(uintptr_t)(iRam00f81eec + 0xf81dd0), (char const *)(uintptr_t)(aiStack_2c[0]), 0);
+    stub_func_0x01871b44(aiStack_2c,(uintptr_t)iRam00f81ee8,10);
+    uVar7 = reinterpret_cast<FrameManager *>(uVar7)->CreateObject((char const *)(uintptr_t)((uintptr_t)iRam00f81eec), (char const *)(uintptr_t)(aiStack_2c[0]), 0);
     *(uint32_t *)(iVar5 + 0x168) = uVar7;
     iVar4 = *(int *)(iVar4 + iRam00f81ec8);
     iVar5 = aiStack_2c[0] + -0xc;
@@ -145,7 +145,7 @@ undefined4 XMLScrollFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v
       stub_func_0x01871148(iVar5,&iStack_30);
     }
     stub_stub_operator_FixedString_assign(*(int *)((*(int32_t *)((char *)this + 0xc)) + 0x168) + 0x68,iStack_38);
-    reinterpret_cast<UIObject *>(*(uint32_t *)((*(int32_t *)((char *)this + 0xc)) + 0x168))->SetName((char const *)(uintptr_t)(iRam00f81ef0 + 0xf81e12));
+    reinterpret_cast<UIObject *>(*(uint32_t *)((*(int32_t *)((char *)this + 0xc)) + 0x168))->SetName((char const *)(uintptr_t)((uintptr_t)iRam00f81ef0));
     iVar5 = *(int *)((*(int32_t *)((char *)this + 0xc)) + 0x168);
     *(uint8_t *)(iVar5 + 0xac) = 200;
     *(uint8_t *)(iVar5 + 0xad) = 200;
@@ -154,14 +154,14 @@ undefined4 XMLScrollFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v
   }
   else {
     stub_func_0x01871e10(&iStack_34,&iStack_38,iVar4,*(uint32_t *)(iVar4 + iRam00f81ec8));
-    stub_func_0x01871b44(&iStack_34,iRam00f81ecc + 0xf81bce,10);
+    stub_func_0x01871b44(&iStack_34,(uintptr_t)iRam00f81ecc,10);
     reinterpret_cast<UIObject *>(iVar6)->SetName((char const *)(uintptr_t)(iStack_34));
     iVar4 = *(int *)(iVar4 + iRam00f81ec8);
     if ((iStack_34 + -0xc != iVar4) &&
        (iVar5 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_34 + -4)),-1,__ATOMIC_SEQ_CST), iVar5 < 1)) {
       stub_func_0x01871148(iStack_34 + -0xc,aiStack_2c);
     }
-    stub_stub_operator_FixedString_assign(*(int *)((*(int32_t *)((char *)this + 0xc)) + 0x168) + 0x68,iRam00f81ed0 + 0xf81bfc);
+    stub_stub_operator_FixedString_assign(*(int *)((*(int32_t *)((char *)this + 0xc)) + 0x168) + 0x68,(uintptr_t)iRam00f81ed0);
   }
   iVar5 = *(int *)((*(int32_t *)((char *)this + 0xc)) + 0x168);
   *(uint8_t *)(iVar5 + 0x58) = *(uint8_t *)(__b_p1 + 0x58);
@@ -177,18 +177,18 @@ undefined4 XMLScrollFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v
        *(uint32_t *)((*(int32_t *)((char *)this + 0xc)) + 0x1c);
   iStack_30 = stub_stub_XMLNode_iterateChild(auStack_44);
   if (iStack_30 != 0) {
-    iVar5 = iRam00f81ed4 + 0xf81c6a;
+    iVar5 = (uintptr_t)iRam00f81ed4;
 LAB_00f81c72:
     do {
       aiStack_2c[0] = iVar4 + 0xc;
       iVar6 = stub_stub_XMLNode_attribToString(&iStack_30, iVar5);
       if (iVar6 != 0) {
-        uVar7 = stub_stub_XMLNode_attribToString(&iStack_30, iRam00f81ed8 + 0xf81c8a);
+        uVar7 = stub_stub_XMLNode_attribToString(&iStack_30, (uintptr_t)iRam00f81ed8);
         uVar1 = r53_strlen(uVar7);
         stub_func_0x0187157c(aiStack_2c,uVar7,uVar1);
       }
       uVar7 = stub_stub_XMLNode_getName(&iStack_30);
-      iVar6 = r53_strcasecmp(uVar7,iRam00f81edc + 0xf81ca8);
+      iVar6 = r53_strcasecmp(uVar7,(uintptr_t)iRam00f81edc);
       if (iVar6 == 0) {
         puVar2 = (uint32_t *)(uintptr_t)::operator new(0xc);
         ((void)0);
@@ -212,7 +212,7 @@ LAB_00f81d5c:
       }
 LAB_00f81cf0:
       uVar7 = stub_stub_XMLNode_getName(&iStack_30);
-      iVar6 = r53_strcasecmp(uVar7,iRam00f81ee0 + 0xf81cfc);
+      iVar6 = r53_strcasecmp(uVar7,(uintptr_t)iRam00f81ee0);
       if ((iVar6 == 0) &&
          (iVar6 = reinterpret_cast<XMLFrameParser *>(this)->FrameParserRecursive((Frame *)(uintptr_t)((*(uint32_t *)((char *)this + 0xc))), (*(Ogre::XMLNode *)(uintptr_t)(iStack_30))), iVar6 == 0))
       goto LAB_00f81d5c;

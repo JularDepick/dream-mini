@@ -16,7 +16,7 @@ static int32_t iRam006afd60 = 0;
 // ---- AIGhostIceAttack @ 006afd2c
 AIGhostIceAttack::AIGhostIceAttack() : AIWizardProjectileAttack()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006afd60 + 0x6afd58) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006afd60) + 8U;
   return;
 }
 
@@ -26,13 +26,13 @@ AIGhostIceAttack::AIGhostIceAttack(ClientMob* mob, float fArg, int iReg, int iSt
              float fUnused, int iA, float fB, int iC, int iD)
   : AIWizardProjectileAttack(mob, fArg, iReg, iStack, fUnused, iA, fB, iC, iD)
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(int32_t)(iRam006afd60 + 0x6afd58) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(int32_t)((uintptr_t)iRam006afd60) + 8U;
 }
 
 // ---- ~AIGhostIceAttack @ 006afcf0
 AIGhostIceAttack::~AIGhostIceAttack()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006afd08 + 0x6afcfa) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006afd08) + 8U;
   AIWizardProjectileAttack::~AIWizardProjectileAttack();
   return;
 }

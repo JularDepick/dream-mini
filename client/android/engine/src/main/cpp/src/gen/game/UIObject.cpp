@@ -134,7 +134,7 @@ int * UIObject::CreateClone()
   uint32_t uStack_14;
 
   piVar1 = (int *)(uintptr_t)::operator new(0x1c);
-  *piVar1 = *(int *)(iRam00f06a9c + 0xf06a28) + 8;
+  *piVar1 = *(int *)((uintptr_t)iRam00f06a9c) + 8;
   *(uint8_t *)(piVar1 + 1) = 0;
   *(uint8_t *)((int)(uintptr_t)piVar1 + 5) = 0;
   *(uint8_t *)((int)(uintptr_t)piVar1 + 6) = 0;
@@ -150,7 +150,7 @@ int * UIObject::CreateClone()
   *(uint8_t *)((int)(uintptr_t)piVar1 + 0xd) = 0;
   *(uint8_t *)((int)(uintptr_t)piVar1 + 0xe) = 0;
   *(uint8_t *)((int)(uintptr_t)piVar1 + 0xf) = 0;
-  uStack_14 = r51_fs_insert(iRam00f06aa0 + 0xf06a5c, 0xffffffff);
+  uStack_14 = r51_fs_insert((uintptr_t)iRam00f06aa0, 0xffffffff);
   r51_fs_assign_slot(piVar1 + 4,&uStack_14);
   r51_fs_release(uStack_14);
   this->CopyMembers((UIObject *)(uintptr_t)(piVar1));
@@ -160,7 +160,7 @@ int * UIObject::CreateClone()
 // ---- GetTypeName @ 00f06704
 int UIObject::GetTypeName()
 {
-  return (int)(iRam00f0670c + 0xf0670a);
+  return (int)((uintptr_t)iRam00f0670c);
 }
 
 // ---- isFrame @ 00f06710
@@ -173,7 +173,7 @@ undefined4 UIObject::isFrame()
 undefined4 UIObject::AssignHUIRes(void* p1)
 {
   uintptr_t __b_p1 = (uintptr_t)p1;
-  ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f06ad0 + 0xf06ac2) + thVSlot<0x68>()))))();
+  ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)((uintptr_t)iRam00f06ad0) + thVSlot<0x68>()))))();
   return (undefined4)(__b_p1);
 }
 

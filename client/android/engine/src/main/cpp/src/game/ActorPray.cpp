@@ -54,7 +54,7 @@ void ActorPray::save(uintptr_t p1) {
   int iStack_30;
   int iStack_2c;
 
-  iVar1 = ((HomeLandMgr*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iRam00d10920 + 0xd106c6)))->GetPrayStage();
+  iVar1 = ((HomeLandMgr*)(uintptr_t)(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00d10920)))->GetPrayStage();
   iVar2 = (ClientMonster::saveMob(__b_p1), 0);
   *(uint8_t *)(uintptr_t)(__b_p1 + 0x20) = 1;
   iVar6 = *(int *)(uintptr_t)(__b_p1 + 8);
@@ -251,7 +251,7 @@ void ActorPray::tick() {
     }
     if (iVar2 == 0) {
     }
-    if (**(int **)(uintptr_t)(iRam00d10c34 + 0xd10bf0) == 0) {
+    if (**(int **)(uintptr_t)((uintptr_t)iRam00d10c34) == 0) {
     }
     iVar3 = *(int *)(uintptr_t)(fld_0x70_i32() + 0x120);
     *(int *)(uintptr_t)(iVar3 + 0x150) = iVar2;
@@ -280,11 +280,11 @@ uint32_t ActorPray::interact(uintptr_t p1, bool b2, bool b3) {
   uint32_t uVar1;
   uint32_t uVar2;
 
-  if ((__b_p1 == 0) || (**(int **)(uintptr_t)(iRam00d103f0 + 0xd103cc) == 0)) {
+  if ((__b_p1 == 0) || (**(int **)(uintptr_t)((uintptr_t)iRam00d103f0) == 0)) {
     uVar1 = 0;
   }
   else {
-    uVar2 = **(uint32_t **)(uintptr_t)(iRam00d103f4 + 0xd103da);
+    uVar2 = **(uint32_t **)(uintptr_t)((uintptr_t)iRam00d103f4);
     uVar1 = stub_ClientPlayer_getUin(__b_p1);
     stub_HomeLandMgr_InteractPrayTree(uVar2, uVar1);
     uVar1 = 1;
@@ -321,12 +321,12 @@ uint32_t ActorPray::attackActor(uintptr_t p1) {
   int iVar1;
   int *piVar2;
 
-  iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)**(uint32_t **)(uintptr_t)(iRam00d10c8c + 0xd10c4a) + 0xbc)))());
+  iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)**(uint32_t **)(uintptr_t)((uintptr_t)iRam00d10c8c) + 0xbc)))());
   if ((iVar1 == 0) || (fld_0x2cc_i32() != 4)) {
     iVar1 = ClientLiving::attackActor(__b_p1);
   }
   else {
-    piVar2 = (int *)(uintptr_t)**(int **)(uintptr_t)(iRam00d10c90 + 0xd10c78);
+    piVar2 = (int *)(uintptr_t)**(int **)(uintptr_t)((uintptr_t)iRam00d10c90);
     if (piVar2 != (int *)(uintptr_t)0x0) {
       ((FnPtr_t)(*(void **)(uintptr_t)(*piVar2 + iRam00d10c94)))(piVar2,7);
     }
@@ -343,7 +343,7 @@ uint32_t ActorPray::init(int n1) {
   int iVar5;
   uint32_t uVar6;
 
-  iVar1 = stub_DefManager_getMonsterDef(**(uint32_t **)(uintptr_t)(iRam00d103b8 + 0xd102f0), n1, 0);
+  iVar1 = stub_DefManager_getMonsterDef(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00d103b8), n1, 0);
   fld_0x210_u32() = iVar1;
   iVar1 = (uintptr_t)(this->newLocoMotion());
   fld_0xa8_u32() = iVar1;
@@ -426,7 +426,7 @@ int * ActorPray::getToFinalPosition() {
   iStack_30 = iVar3 + (((iVar3 * -100 + iVar5 + -100 )>> 0x1f));
   puVar4 = (uint16_t *)(uintptr_t)
            ((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x240_u32()) + 0x34)))(__ptr<int *>(fld_0x240_u32()),&iStack_34);
-  puVar6 = (decltype(puVar6))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00d106b0 + 0xd1056e));
+  puVar6 = (decltype(puVar6))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00d106b0));
   piVar1 = (int *)(uintptr_t)stub_BlockMaterialMgr_getMaterial(*puVar6, *puVar4 & 0xfff);
   if (piVar1 == (int *)(uintptr_t)0x0) {
     if ((*puVar4 & 0xfff) != 0) {
@@ -510,7 +510,7 @@ void ActorPray::createPrayIcon() {
   int aiStack_24 [2];
 
   iVar3 = iRam00d10b04;
-  stub_func_0x018722e4(&iStack_28, iRam00d10b00 + 0xd109dc, aiStack_24);
+  stub_func_0x018722e4(&iStack_28, (uintptr_t)iRam00d10b00, aiStack_24);
   iVar3 = iVar3 + 0xd109ee;
   puVar4 = (decltype(puVar4))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar3 + iRam00d10b08));
   iVar1 = stub_FileManager_isFileExist(*puVar4, iStack_28);
@@ -531,7 +531,7 @@ void ActorPray::createPrayIcon() {
       }
     }
   }
-  stub_func_0x0187157c(&iStack_28, iRam00d10b10 + 0xd10a40, 0x13);
+  stub_func_0x0187157c(&iStack_28, (uintptr_t)iRam00d10b10, 0x13);
   iVar1 = stub_FileManager_isFileExist(*puVar4, iStack_28);
   if ((iVar1 != 0) && (piVar2 = (int *)(uintptr_t)**(int **)(uintptr_t)(iVar3 + iRam00d10b0c), piVar2 != (int *)(uintptr_t)0x0)) {
     aiStack_24[0] = ((FnPtr_t)(*(void **)(uintptr_t)(*piVar2 + 0x4c)))(piVar2,iStack_28,0,0,1,0,0);

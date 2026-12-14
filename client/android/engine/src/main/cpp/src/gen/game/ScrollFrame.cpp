@@ -182,7 +182,7 @@ int * ScrollFrame::CreateClone()
 // ---- GetTypeName @ 00f3801c
 int ScrollFrame::GetTypeName()
 {
-  return (int)(iRam00f38024 + 0xf38022);
+  return (int)((uintptr_t)iRam00f38024);
 }
 
 // ---- CalAbsRectSelf @ 00f38bb8
@@ -210,20 +210,20 @@ void ScrollFrame::UpdateSelf(float f1)
     }
     if (((*(int32_t *)((char *)thAt<0x198>(this))) != 0) &&
        (iVar1 = (int32_t)reinterpret_cast<Frame *>(this)->hasScriptsEvent(0x2f), iVar1 != 0)) {
-      reinterpret_cast<Frame *>(this)->CallScript(0x2f, (char const *)(uintptr_t)(iRam00f38d54 + 0xf38d2a),
+      reinterpret_cast<Frame *>(this)->CallScript(0x2f, (char const *)(uintptr_t)((uintptr_t)iRam00f38d54),
           (*(uint32_t *)((char *)thAt<0x198>(this))));
       (*(uint32_t *)((char *)thAt<0x198>(this))) = 0;
     }
     if (((*(int32_t *)((char *)thAt<0x194>(this))) != 0) &&
        (iVar1 = (int32_t)reinterpret_cast<Frame *>(this)->hasScriptsEvent(0x12), iVar1 != 0)) {
-      reinterpret_cast<Frame *>(this)->CallScript(0x12, (char const *)(uintptr_t)(iRam00f38d50 + 0xf38d0a),
+      reinterpret_cast<Frame *>(this)->CallScript(0x12, (char const *)(uintptr_t)((uintptr_t)iRam00f38d50),
           (*(uint32_t *)((char *)thAt<0x194>(this))));
       (*(uint32_t *)((char *)thAt<0x194>(this))) = 0;
     }
     if ((*(int32_t *)((char *)thAt<0x190>(this))) != (*(int32_t *)((char *)thAt<0x184>(this)))) {
       iVar1 = (int32_t)reinterpret_cast<Frame *>(this)->hasScriptsEvent(0x25);
       if (iVar1 != 0) {
-        reinterpret_cast<Frame *>(this)->CallScript(0x25, (char const *)(uintptr_t)(iRam00f38d58 + 0xf38d46),
+        reinterpret_cast<Frame *>(this)->CallScript(0x25, (char const *)(uintptr_t)((uintptr_t)iRam00f38d58),
             (*(uint32_t *)((char *)thAt<0x184>(this))));
       }
       (*(uint32_t *)((char *)thAt<0x190>(this))) = (*(uint32_t *)((char *)thAt<0x184>(this)));
@@ -231,7 +231,7 @@ void ScrollFrame::UpdateSelf(float f1)
     if ((*(int32_t *)((char *)thAt<0x18c>(this))) != (*(int32_t *)((char *)thAt<0x17c>(this)))) {
       iVar1 = (int32_t)reinterpret_cast<Frame *>(this)->hasScriptsEvent(0x25);
       if (iVar1 != 0) {
-        reinterpret_cast<Frame *>(this)->CallScript(0x25, (char const *)(uintptr_t)(iRam00f38d4c + 0xf38cee),
+        reinterpret_cast<Frame *>(this)->CallScript(0x25, (char const *)(uintptr_t)((uintptr_t)iRam00f38d4c),
             (*(uint32_t *)((char *)thAt<0x17c>(this))));
       }
       (*(uint32_t *)((char *)thAt<0x18c>(this))) = (*(uint32_t *)((char *)thAt<0x17c>(this)));
@@ -275,7 +275,7 @@ int ScrollFrame::Save(tinyxml2::XMLElement* p1, bool b2)
     iVar1 = 0;
   }
   else if ((*(int32_t *)((char *)thAt<0xec>(this))) != (*(int32_t *)((char *)thAt<0xf0>(this)))) {
-    uVar2 = r53xml_new_element(*(uint32_t *)(iVar1 + 4), iRam00f38b94 + 0xf38b34);
+    uVar2 = r53xml_new_element(*(uint32_t *)(iVar1 + 4), (uintptr_t)iRam00f38b94);
     r53xml_insert_end_child(iVar1, uVar2);
     iVar4 = (*(int32_t *)((char *)thAt<0xec>(this)));
     if ((*(int32_t *)((char *)thAt<0xf0>(this))) - iVar4 >> 2 != 0) {
@@ -309,7 +309,7 @@ undefined4 ScrollFrame::OnInputMessage(Ogre::InputEvent const& p1)
       (*(uint32_t *)((char *)thAt<0xe0>(this))) = (*(uint32_t *)((char *)thAt<0xe0>(this))) & 0xfffffffd;
       iVar2 = reinterpret_cast<Frame *>(this)->hasScriptsEvent(4);
       if (iVar2 != 0) {
-        reinterpret_cast<Frame *>(this)->CallScript(4, (char const *)(uintptr_t)(iRam00f38c34 + 0xf38c2a));
+        reinterpret_cast<Frame *>(this)->CallScript(4, (char const *)(uintptr_t)((uintptr_t)iRam00f38c34));
         return 0;
       }
     }
@@ -373,8 +373,8 @@ void ScrollFrame::AdjustChildren()
   iVar6 = (*(int32_t *)((char *)thAt<0xf0>(this))) - iVar11;
   if (3 < iVar6) {
     iVar15 = 0;
-    puVar7 = *(uint32_t **)(iRam00f38990 + 0xf3889e);
-    iVar8 = iRam00f38994 + 0xf388ae;
+    puVar7 = *(uint32_t **)((uintptr_t)iRam00f38990);
+    iVar8 = (uintptr_t)iRam00f38994;
     while( true ) {
       iVar14 = *(int *)(iVar11 + iVar15);
       iVar9 = (*(int32_t *)((char *)thAt<0x2c>(this)));
@@ -560,7 +560,7 @@ bool ScrollFrame::CanDraw(_cg_tmpl_Ogre_TRect_int_const p1)
   bool bVar4;
 
   bVar4 = false;
-  puVar1 = (uint32_t *)((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f38278 + 0xf3821c) + thVSlot<0xa8>()))))();
+  puVar1 = (uint32_t *)((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)((uintptr_t)iRam00f38278) + thVSlot<0xa8>()))))();
   uVar2 = ui01_fb((float)(int32_t)ui01_w32(ui01_fldd((uintptr_t)__b_p1, (3) * 4)));
   iVar3 = (ui01_asf(uVar2) <= ui01_asf(puVar1[1]));
   if (iVar3 == 0) {

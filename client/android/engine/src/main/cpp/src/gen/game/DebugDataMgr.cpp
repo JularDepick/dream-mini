@@ -173,7 +173,7 @@ void DebugDataMgr::toggleRenderDraw()
   /* 原库把 +0x1b 的字节开关取反写回, 再把同一取值同步到经全局槽取得的渲染开关字节(+0x10). */
   uint8_t v = (uint8_t)(f001b_u8 ^ 1);
   f001b_u8 = v;
-  (*(uint8_t *)((char *)(uintptr_t)(*(int32_t **)(iRam00a348dc + 0xa348d6)) + 0x10)) = v;
+  (*(uint8_t *)((char *)(uintptr_t)(*(int32_t **)((uintptr_t)iRam00a348dc)) + 0x10)) = v;
   return;
 }
 

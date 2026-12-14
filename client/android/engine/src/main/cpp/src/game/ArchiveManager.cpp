@@ -22,7 +22,7 @@ byte ArchiveManager::getNeedSyncArchive(void)
   int *piVar5;
   bool bVar6;
   
-  piVar5 = *(int **)(uintptr_t)(iRam00a5f0d4 + 0xa5f04c);
+  piVar5 = *(int **)(uintptr_t)((uintptr_t)iRam00a5f0d4);
   if ((*piVar5 == 0) || (iVar1 = *(int *)(intptr_t)(*piVar5 + 0x18), iVar1 == 0)) {
     return 0;
   }
@@ -30,7 +30,7 @@ byte ArchiveManager::getNeedSyncArchive(void)
   iVar1 = __aeabi_f2iz();
   iVar2 = ((WorldManager*)(uintptr_t)(*piVar5))->isRemote();
   if (iVar2 == 0) {
-    if (**(int **)(uintptr_t)(iRam00a5f0d8 + 0xa5f074) == 0) {
+    if (**(int **)(uintptr_t)((uintptr_t)iRam00a5f0d8) == 0) {
       return 0;
     }
     iVar2 = stub_ClientAccountMgr_getCurWorldDesc();
@@ -74,7 +74,7 @@ undefined4 ArchiveManager::getNeedSyncPlayerAttr(int param_2)
   iVar1 = this->getNeedSyncArchive();
   uVar2 = 0;
   if (iVar1 != 0) {
-    iVar1 = *(int *)(intptr_t)(**(int **)(uintptr_t)(iRam00a5f104 + 0xa5f0ee) + 0x20);
+    iVar1 = *(int *)(intptr_t)(**(int **)(uintptr_t)((uintptr_t)iRam00a5f104) + 0x20);
     if (iVar1 == 0) {
       uVar2 = 0;
     }
@@ -140,8 +140,8 @@ undefined4 ArchiveManager::checkItemCanGet(undefined4 param_1, uint *param_2, un
       if (((6 < *(ushort *)((uintptr_t)piVar3 - *piVar3)) &&
           (uVar2 = (uint)((ushort *)((uintptr_t)piVar3 - *piVar3))[3], uVar2 != 0)) &&
          (iVar1 = *(int *)((uintptr_t)piVar3 + uVar2), 0 < iVar1)) {
-        iVar1 = stub_DefManager_getItemDef(**(undefined4 **)(uintptr_t)(iRam00a5f194 + 0xa5f178),iVar1,0,
-                           *(undefined4 **)(uintptr_t)(iRam00a5f194 + 0xa5f178),param_4);
+        iVar1 = stub_DefManager_getItemDef(**(undefined4 **)(uintptr_t)((uintptr_t)iRam00a5f194),iVar1,0,
+                           *(undefined4 **)(uintptr_t)((uintptr_t)iRam00a5f194),param_4);
         if (iVar1 == 0) {
           return 1;
         }
@@ -241,7 +241,7 @@ ArchiveManager::~ArchiveManager(void)
     do {
       iVar4 = *(int *)(uintptr_t)(iVar2 + uVar5 * 4);
       if (iVar4 != 0) {
-        iVar3 = *(int *)(uintptr_t)(iRam00a609a8 + 0xa60902);
+        iVar3 = *(int *)(uintptr_t)((uintptr_t)iRam00a609a8);
         iVar2 = *(int *)(intptr_t)(iVar4 + 0x18) + -0xc;
         if ((iVar2 != iVar3) &&
            (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(intptr_t)(iVar4 + 0x18) + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
@@ -271,7 +271,7 @@ ArchiveManager::~ArchiveManager(void)
   if (SELF->f_0004 != 0) {
     stub_operator_delete();
   }
-  **(undefined4 **)(uintptr_t)(iRam00a609ac + 0xa60966) = 0;
+  **(undefined4 **)(uintptr_t)((uintptr_t)iRam00a609ac) = 0;
 }
 //@END
 
@@ -333,7 +333,7 @@ LAB_00a62bb4:
     goto LAB_00a62bc6;
   }
   apuStack_1c[0] = &uStack_28;
-  iVar4 = func_0x00a61f34(param_1 + 0x10,iVar5,iRam00a62be8 + 0xa62bda,apuStack_1c,auStack_20);
+  iVar4 = func_0x00a61f34(param_1 + 0x10,iVar5,(uintptr_t)iRam00a62be8,apuStack_1c,auStack_20);
 LAB_00a62bc6:
   return *(undefined4 *)(iVar4 + 0x18);
 }
@@ -395,12 +395,12 @@ bool ArchiveManager::checkArchiveMd5(intptr_t param_1,undefined4 param_2,uint pa
   iStack_44 = param_4;
   iVar2 = func_0x00a60a54(param_1 + 0x10,&uStack_48);
   iVar5 = param_1 + 0x14;
-  iVar6 = iRam00a62dac + 0xa62c54;
+  iVar6 = (uintptr_t)iRam00a62dac;
   if (iVar5 == iVar2) {
     return false;
   }
   func_0x018722e4(&iStack_30,param_5,auStack_40);
-  func_0x018722e4(apuStack_2c,iRam00a62db0 + 0xa62c6e,auStack_3c);
+  func_0x018722e4(apuStack_2c,(uintptr_t)iRam00a62db0,auStack_3c);
   gFunc_getSmallFileMd5(&iStack_34,&iStack_30,apuStack_2c,1);
   puVar7 = *(uint **)(iVar6 + iRam00a62db4);
   puVar4 = apuStack_2c[0] + -3;
@@ -435,7 +435,7 @@ LAB_00a62cc4:
     goto LAB_00a62ce4;
   }
   apuStack_2c[0] = &uStack_48;
-  iVar3 = func_0x00a61f34(param_1 + 0x10,iVar5,iRam00a62db8 + 0xa62ce0,apuStack_2c,&iStack_30);
+  iVar3 = func_0x00a61f34(param_1 + 0x10,iVar5,(uintptr_t)iRam00a62db8,apuStack_2c,&iStack_30);
 LAB_00a62ce4:
   bVar8 = false;
   iVar5 = *(int *)(intptr_t)(*(int *)(iVar3 + 0x18) + 0x18);
@@ -485,7 +485,7 @@ int ArchiveManager::loadRoleArchData(int param_1,intptr_t param_2,int param_3,in
   undefined4 uStack_12c;
   undefined1 auStack_128 [260];
   
-  iVar13 = iRam00a62e08 + 0xa62dd2;
+  iVar13 = (uintptr_t)iRam00a62e08;
   *(undefined1 *)(intptr_t)(param_1 + 0x28) = 0;
   if ((param_2 == 0 || param_3 == 0 && param_4 == 0) || (iVar2 = stub_m_getNeedSyncArchive(), iVar2 == 0))
   {
@@ -506,7 +506,7 @@ int ArchiveManager::loadRoleArchData(int param_1,intptr_t param_2,int param_3,in
     return 0;
   }
   uVar4 = stub_ClientPlayer_getUin(param_2);
-  func_0x00642448(auStack_128,iRam00a63014 + 0xa62e5c,uVar4,auStack_128,param_3,param_4);
+  func_0x00642448(auStack_128,(uintptr_t)iRam00a63014,uVar4,auStack_128,param_3,param_4);
   iVar2 = stub_m_checkArchiveMd5(param_1,extraout_r1,param_3,param_4,auStack_128);
   if (iVar2 == 0) {
     return 0;
@@ -793,7 +793,7 @@ int ArchiveManager::addArchDataByJson(intptr_t param_1,undefined4 param_2,uint p
   stub_jsonxx_Object_Object(auStack_3c);
   func_0x018722e4(&iStack_44,param_5,auStack_48);
   iVar2 = stub_jsonxx_Object_parse(auStack_3c,&iStack_44);
-  if ((iStack_44 + -0xc != *(int *)(uintptr_t)(iRam00a63518 + 0xa633ee)) &&
+  if ((iStack_44 + -0xc != *(int *)(uintptr_t)((uintptr_t)iRam00a63518)) &&
      (iVar6 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_44 + -4),-1,__ATOMIC_SEQ_CST), iVar6 < 1)) {
     func_0x01871148(iStack_44 + -0xc,&puStack_40);
   }
@@ -824,7 +824,7 @@ int ArchiveManager::addArchDataByJson(intptr_t param_1,undefined4 param_2,uint p
   if (*(int *)(param_1 + 0x18) == 0) {
 LAB_00a63478:
     puStack_40 = &uStack_50;
-    iVar4 = func_0x00a61f34(param_1 + 0x10,iVar6,iRam00a6351c + 0xa6348a,&puStack_40,auStack_48);
+    iVar4 = func_0x00a61f34(param_1 + 0x10,iVar6,(uintptr_t)iRam00a6351c,&puStack_40,auStack_48);
   }
   else {
     iVar3 = iVar6;

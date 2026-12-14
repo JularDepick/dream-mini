@@ -120,7 +120,7 @@ void WorldContainer::convertRotateByBluePrint(int) {}
 undefined4 WorldContainer::doOpenContainer() { return 1; }
 
 // ---- getContainerName @ 006fba00
-int WorldContainer::getContainerName() const { return iRam006fba08 + 0x6fba06; }
+int WorldContainer::getContainerName() const { return (uintptr_t)iRam006fba08; }
 
 // ---- non-virtual ----
 void WorldContainer::dropOneItem(uintptr_t) {}

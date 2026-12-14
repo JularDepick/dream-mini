@@ -17,7 +17,7 @@ AIFollowOwner::AIFollowOwner()
 // ---- ~AIFollowOwner @ 006af210
 AIFollowOwner::~AIFollowOwner()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006af228 + 0x6af21a) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006af228) + 8U;
   AIBase::~AIBase();
   return;
 }

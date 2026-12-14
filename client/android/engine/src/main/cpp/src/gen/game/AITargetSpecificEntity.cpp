@@ -18,7 +18,7 @@ AITargetSpecificEntity::AITargetSpecificEntity()
 // ---- ~AITargetSpecificEntity @ 006bcfac
 AITargetSpecificEntity::~AITargetSpecificEntity()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006bcfc4 + 0x6bcfb6) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006bcfc4) + 8U;
   AIBase::~AIBase();
   return;
 }

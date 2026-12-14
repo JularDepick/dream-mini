@@ -30,7 +30,7 @@ ActorContainerMob::ActorContainerMob(int n1) : ClientMonster(), BaseContainer() 
 
   fld_0x2d0_u32() = n1;
   fld_0x2d4_u8() = 0;
-  iVar1 = *(int *)(uintptr_t)(iRam00ce6b28 + 0xce6b02);
+  iVar1 = *(int *)(uintptr_t)((uintptr_t)iRam00ce6b28);
   fld_0x2cc_u32() = iVar1 + 0x324;
   *(uint8_t *)(uintptr_t)((int)((uintptr_t)this) + iRam00ce6b2c) = 0;
   fld_0x2d8_u32() = 0;
@@ -90,7 +90,7 @@ void ActorContainerMob::leaveWorld(bool b1) {
       (iVar1 = ((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 8)))(), iVar1 == 0)) &&
      ((((int)(uintptr_t)puVar5 - (int)(uintptr_t)puVar12 )>> 2) != 0)) {
     pcVar9 = (decltype(pcVar9))(uintptr_t)(*(FnPtr_t *)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0xa8));
-    pcVar10 = (uintptr_t)(*(FnPtr_t *)(uintptr_t)(iRam00ce6e10 + 0xce6d16));
+    pcVar10 = (uintptr_t)(*(FnPtr_t *)(uintptr_t)((uintptr_t)iRam00ce6e10));
     if ((uintptr_t)pcVar9 == (uintptr_t)pcVar10) {
       iVar1 = (__ptr<int *>(fld_0x90_u32()))[0x168];
     }
@@ -110,7 +110,7 @@ void ActorContainerMob::leaveWorld(bool b1) {
         piVar3 = (int *)(uintptr_t)stub_ClientActorMgr_findPlayerByUin(iVar1, *puVar11);
         if (piVar3 != (int *)(uintptr_t)0x0) {
           ((FnPtr_t)(*(void **)(uintptr_t)(*piVar3 + 0x388)))();
-          if (((uintptr_t)(*(FnPtr_t *)(uintptr_t)(*piVar3 + 0x300)) == (uintptr_t)(*(FnPtr_t *)(uintptr_t)(iRam00ce6e18 + 0xce6db4))) ||
+          if (((uintptr_t)(*(FnPtr_t *)(uintptr_t)(*piVar3 + 0x300)) == (uintptr_t)(*(FnPtr_t *)(uintptr_t)((uintptr_t)iRam00ce6e18))) ||
              (iVar4 = ((FnPtr_t)(*(void **)(uintptr_t)(*piVar3 + 0x300)))(piVar3), iVar4 == 0)) {
             uStack_2c = fld_0x2d0_u32();
             uStack_34 = uStack_34 | 1;
@@ -118,7 +118,7 @@ void ActorContainerMob::leaveWorld(bool b1) {
             stub_GameNetManager_sendToClient(uVar2, *puVar11, uRam00ce6e14, auStack_3c, 0, 1, 3, 1, 0);
           }
           else {
-            ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iRam00ce6e1c + 0xce6dc6)))->postCloseContainer((int)(fld_0x2d0_u32()));
+            ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00ce6e1c)))->postCloseContainer((int)(fld_0x2d0_u32()));
           }
         }
       }
@@ -173,7 +173,7 @@ void ActorContainerMob::afterChangeGrid(int n1) {
     for (puVar5 = __ptr<uint32_t *>(fld_0x2d8_u32()); puVar5 != puVar4; puVar5 = puVar5 + 1) {
       while(true) {
         pcVar3 = (decltype(pcVar3))(uintptr_t)(*(FnPtr_t *)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0xa8));
-        if ((uintptr_t)(pcVar3) == (uintptr_t)(*(FnPtr_t *)(uintptr_t)(iRam00ce6ac0 + 0xce6a06))) {
+        if ((uintptr_t)(pcVar3) == (uintptr_t)(*(FnPtr_t *)(uintptr_t)((uintptr_t)iRam00ce6ac0))) {
           iVar1 = (__ptr<int *>(fld_0x90_u32()))[0x168];
         }
         else {
@@ -192,7 +192,7 @@ void ActorContainerMob::afterChangeGrid(int n1) {
         }
       }
       iVar1 = *piVar2;
-      if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(iVar1 + 0x300)) == (uintptr_t)(*(FnPtr_t *)(uintptr_t)(iRam00ce6ac4 + 0xce6a7c))) {
+      if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(iVar1 + 0x300)) == (uintptr_t)(*(FnPtr_t *)(uintptr_t)((uintptr_t)iRam00ce6ac4))) {
 LAB_00ce6a80:
         ((FnPtr_t)(*(void **)(uintptr_t)(iVar1 + iRam00ce6ac8)))(piVar2,n1);
       }
@@ -202,7 +202,7 @@ LAB_00ce6a80:
           iVar1 = *piVar2;
           goto LAB_00ce6a80;
         }
-        ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iRam00ce6acc + 0xce6aa8)))->postBackpackChange((int)(n1));
+        ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00ce6acc)))->postBackpackChange((int)(n1));
       }
       puVar4 = __ptr<uint32_t *>(fld_0x2dc_u32());
     }

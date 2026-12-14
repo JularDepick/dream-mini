@@ -81,7 +81,8 @@ public abstract class AbsSplashScreenActivity extends Activity {
             viewFindViewById.setVisibility(4);
         }
         ActivityUtils.addActivity(this);
-        if (!SimplePreference.getBoolean("privacy_agreement", false, getApplicationContext())) {
+        // 本项目自用构建: 跳过隐私协议弹窗, 直接进入权限与游戏启动流程.
+        if (false) {
             final PrivacyDialog privacyDialog = new PrivacyDialog(this);
             privacyDialog.setCancelable(false);
             privacyDialog.setEventAgree(new PrivacyDialog.Event() { // from class: com.minitech.miniworld.AbsSplashScreenActivity.2
@@ -107,11 +108,8 @@ public abstract class AbsSplashScreenActivity extends Activity {
     }
 
     public void handlePermissions(Intent intent) {
-        if (Build.VERSION.SDK_INT >= 23 && (PermissionsChecker.lacksPermissions(this, "android.permission.READ_EXTERNAL_STORAGE") || PermissionsChecker.lacksPermissions(this, "android.permission.WRITE_EXTERNAL_STORAGE") || PermissionsChecker.lacksPermissions(this, "android.permission.READ_PHONE_STATE"))) {
-            PermissionsActivity.startActivityForResult(this, 123, "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_PHONE_STATE");
-        } else {
-            postStartMiniWorldActivityDelay(intent);
-        }
+        // 本项目自用构建: 权限由安装脚本预先授予, 直接进入游戏.
+        postStartMiniWorldActivityDelay(intent);
     }
 
     @Override // android.app.Activity

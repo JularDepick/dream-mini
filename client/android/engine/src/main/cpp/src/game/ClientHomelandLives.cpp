@@ -236,12 +236,12 @@ void ClientHomelandLives::load(uintptr_t p1, int n2) {
       puVar1 = (uint32_t *)(uintptr_t)ClientActor::getPosition();
       uVar6 = puVar1[2];
       uVar9 = *puVar1;
-      if (**(int **)(uintptr_t)(iRam00d76468 + 0xd763fe) == 0) {
+      if (**(int **)(uintptr_t)((uintptr_t)iRam00d76468) == 0) {
       }
       iVar5 = stub_WorldManager_isRemote();
       if (iVar5 != 0) {
       }
-      uVar11 = **(uint32_t **)(uintptr_t)(iRam00d7646c + 0xd76414);
+      uVar11 = **(uint32_t **)(uintptr_t)((uintptr_t)iRam00d7646c);
       iVar5 = __idiv(uVar9, 100);
       iVar7 =(( (int)(((uint)(iVar5 >> 0x1f) >> 0x1c) + iVar5) )>> 4);
       iVar2 = __idiv(uVar6, 100);
@@ -285,7 +285,7 @@ uint32_t ClientHomelandLives::interact(uintptr_t p1, bool b2, bool b3) {
   int iVar9;
   uint8_t auStack_98 [128];
 
-  iVar7 = iRam00d75ed4 + 0xd75d4c;
+  iVar7 = (uintptr_t)iRam00d75ed4;
   piVar8 = (decltype(piVar8))(uintptr_t)(*(int **)(uintptr_t)(iVar7 + iRam00d75ed8));
   iVar1 = ((ClientManager*)(uintptr_t)(*piVar8))->getCurGame();
   if (iVar1 != 0) {
@@ -307,30 +307,30 @@ uint32_t ClientHomelandLives::interact(uintptr_t p1, bool b2, bool b3) {
              iVar7 != 0)) {
             if (iVar9 != *(int *)(uintptr_t)(iVar7 + 0xc)) {
               uVar4 = stub_ScriptVM_game();
-              stub_ScriptVM_callFunction(uVar4, iRam00d75f04 + 0xd75eca, iRam00d75f08 + 0xd75ecc, uRam00d75f0c, iVar9, *(uint32_t *)(uintptr_t)(iVar7 + 0xc));
+              stub_ScriptVM_callFunction(uVar4, (uintptr_t)iRam00d75f04, (uintptr_t)iRam00d75f08, uRam00d75f0c, iVar9, *(uint32_t *)(uintptr_t)(iVar7 + 0xc));
               return iVar1;
             }
             if (__ptr<int *>(fld_0x90_u32()) != (int *)(uintptr_t)0x0) {
               uVar4 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0x20)))());
               uVar5 = ClientActor::getPosition();
-              stub_EffectManager_playSound_2(uVar4, uVar5, iRam00d75ef8 + 0xd75e8a, 0x3f800000, 0x3f800000, 6, 0xffffffff);
+              stub_EffectManager_playSound_2(uVar4, uVar5, (uintptr_t)iRam00d75ef8, 0x3f800000, 0x3f800000, 6, 0xffffffff);
             }
             uVar4 = stub_ScriptVM_game();
-            stub_ScriptVM_callFunction(uVar4, iRam00d75efc + 0xd75eb2, iRam00d75f00 + 0xd75eb4, fld_0x2c8_u32(), iVar9, 1, fld_0xe0_u32(), fld_0xe4_u32());
+            stub_ScriptVM_callFunction(uVar4, (uintptr_t)iRam00d75efc, (uintptr_t)iRam00d75f00, fld_0x2c8_u32(), iVar9, 1, fld_0xe0_u32(), fld_0xe4_u32());
             return iVar1;
           }
         }
         else if ((fld_0x2d8_i32() == 3) &&
                 (iVar7 = stub_HomeLandMgr_getHomeLandLivingData(**(uint32_t **)(uintptr_t)(iVar7 + iRam00d75ee0), ((uintptr_t)this) + 0x2c8),
                 iVar7 != 0)) {
-          stub_func_0x00642448(auStack_98, iRam00d75ee4 + 0xd75dd4, fld_0xe0_u32(), fld_0xe4_u32());
+          stub_func_0x00642448(auStack_98, (uintptr_t)iRam00d75ee4, fld_0xe0_u32(), fld_0xe4_u32());
           if (__ptr<int *>(fld_0x90_u32()) != (int *)(uintptr_t)0x0) {
             uVar4 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0x20)))());
             uVar5 = ClientActor::getPosition();
-            stub_EffectManager_playSound_2(uVar4, uVar5, iRam00d75ee8 + 0xd75e08, 0x3f800000, 0x3f800000, 6, 0xffffffff);
+            stub_EffectManager_playSound_2(uVar4, uVar5, (uintptr_t)iRam00d75ee8, 0x3f800000, 0x3f800000, 6, 0xffffffff);
           }
           uVar4 = stub_ScriptVM_game();
-          stub_ScriptVM_callFunction(uVar4, iRam00d75eec + 0xd75e20, iRam00d75ef0 + 0xd75e22, fld_0x2c8_u32(), auStack_98);
+          stub_ScriptVM_callFunction(uVar4, (uintptr_t)iRam00d75eec, (uintptr_t)iRam00d75ef0, fld_0x2c8_u32(), auStack_98);
           return iVar1;
         }
       }
@@ -378,8 +378,8 @@ void ClientHomelandLives::updateHomeLandLivesDropData(int n1, int64_t v2) {
       if (piVar10 == piVar3) goto LAB_00d75f92;
     }
     if (n1 == 2) {
-      if (**(int **)(uintptr_t)(iRam00d760fc + 0xd75fe2) != 0) {
-        iVar4 = ((WorldManager*)(uintptr_t)(**(int **)(uintptr_t)(iRam00d760fc + 0xd75fe2)))->findActorByWID((int64_t)(piVar3),(uintptr_t)(v2),(uintptr_t)(v3));
+      if (**(int **)(uintptr_t)((uintptr_t)iRam00d760fc) != 0) {
+        iVar4 = ((WorldManager*)(uintptr_t)(**(int **)(uintptr_t)((uintptr_t)iRam00d760fc)))->findActorByWID((int64_t)(piVar3),(uintptr_t)(v2),(uintptr_t)(v3));
         if (iVar4 != 0) {
           stub_ClientActor_setNeedClear(iVar4, 0);
         }
@@ -482,7 +482,7 @@ void ClientHomelandLives::setHomelandLifeStage(int n1) {
   uintptr_t v3 = 0;
   fld_0x2d8_i32() = n1;
   if (n1 == 3) {
-    stub_ActorBody_playMotion(fld_0x70_u32(), iRam00d76124 + 0xd7611c, 0, 0, v3);
+    stub_ActorBody_playMotion(fld_0x70_u32(), (uintptr_t)iRam00d76124, 0, 0, v3);
   }
 }
 
@@ -542,7 +542,7 @@ void ClientHomelandLives::setHomeLivesProgress() {
   iVar1 = iRam00d766f4 + 0x200;
   iVar17 = iRam00d766f4 + 0x200;
   iVar2 = iRam00d766f4 + 0x200;
-  iVar15 = iRam00d766f8 + 0xd7649c;
+  iVar15 = (uintptr_t)iRam00d766f8;
   if ((fld_0x70_i32() != 0) &&
      (iVar7 = *(int *)(uintptr_t)(fld_0x70_i32() + 0x120), iVar7 != 0)) {
     piVar18 = (decltype(piVar18))(uintptr_t)(*(int **)(uintptr_t)(iVar15 + iRam00d766fc));
@@ -602,7 +602,7 @@ void ClientHomelandLives::setHomeLivesProgress() {
           iVar12 = ClientMonster::getMonsterDef();
           iVar12 = *(int *)(uintptr_t)(iVar12 + 0x10);
           if (iVar12 == 0) {
-            stub_func_0x0187157c(iVar17 + 0x114, iRam00d76aa0 + 0xd76a06, 0);
+            stub_func_0x0187157c(iVar17 + 0x114, (uintptr_t)iRam00d76aa0, 0);
           }
           else {
             uVar8 = stub_func_0x00642430(iVar12);
@@ -661,11 +661,11 @@ void ClientHomelandLives::setHomeLivesProgress() {
             *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_224 + iVar3 + 0x204) = 1;
             stub_GameNetManager_sendToHost(uVar5, uRam00d76a8c, puVar19, 0);
           }
-          stub_func_0x00642448(puVar19, iRam00d76a90 + 0xd769c4, fld_0xe0_u32(), fld_0xe4_u32());
+          stub_func_0x00642448(puVar19, (uintptr_t)iRam00d76a90, fld_0xe0_u32(), fld_0xe4_u32());
           uVar5 = stub_ScriptVM_game();
           uVar8 = fld_0x2c8_u32();
           *(uint8_t **)(uintptr_t)((int)(uintptr_t)aiStack_224 + iVar1) = (uint8_t *)(uintptr_t)(puVar19);
-          stub_ScriptVM_callFunction(uVar5, iRam00d76a94 + 0xd769dc, iRam00d76a98 + 0xd769de, uVar8);
+          stub_ScriptVM_callFunction(uVar5, (uintptr_t)iRam00d76a94, (uintptr_t)iRam00d76a98, uVar8);
           fld_0x2d8_u32() = 2;
         }
         if (iVar7 == 3) {
@@ -708,8 +708,8 @@ void ClientHomelandLives::setHomeLivesProgress() {
             *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_224 + iVar3 + 0x204) = 1;
             stub_GameNetManager_sendToHost(uVar5, uRam00d76c10, puVar19, 0);
           }
-          stub_func_0x0187157c(*(int *)(uintptr_t)(fld_0x70_i32() + 0x120) + 0x114, iRam00d76c14 + 0xd76b4a, 0);
-          stub_func_0x00642448(puVar19, iRam00d76c18 + 0xd76b5a, fld_0xe0_u32(), fld_0xe4_u32());
+          stub_func_0x0187157c(*(int *)(uintptr_t)(fld_0x70_i32() + 0x120) + 0x114, (uintptr_t)iRam00d76c14, 0);
+          stub_func_0x00642448(puVar19, (uintptr_t)iRam00d76c18, fld_0xe0_u32(), fld_0xe4_u32());
           uVar5 = stub_ScriptVM_game();
           uVar9 = fld_0x2c8_u32();
           puVar4 = (uint32_t *)(uintptr_t)ClientActor::getPosition();
@@ -721,7 +721,7 @@ void ClientHomelandLives::setHomeLivesProgress() {
           *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_224 + iVar3 + 0x208) = uVar10;
           *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_224 + iVar3 + 0x204) = uVar8;
           *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_224 + iVar3 + 0x20c) = *(uint32_t *)(uintptr_t)(iVar12 + 8);
-          stub_ScriptVM_callFunction(uVar5, iRam00d76c1c + 0xd76b9c, iRam00d76c20 + 0xd76b98, uVar9);
+          stub_ScriptVM_callFunction(uVar5, (uintptr_t)iRam00d76c1c, (uintptr_t)iRam00d76c20, uVar9);
           fld_0x2d8_u32() = 3;
         }
         if (iVar7 != 1) {
@@ -741,7 +741,7 @@ void ClientHomelandLives::setHomeLivesProgress() {
         *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_224 + iVar12) = 4;
         *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_224 + iVar3 + 0x204) = 2;
         *(uint8_t **)(uintptr_t)((int)(uintptr_t)aiStack_224 + iVar3 + 0x208) = (uint8_t *)(uintptr_t)(puVar19);
-        stub_ScriptVM_callFunction(uVar5, iRam00d76a60 + 0xd7675a, iRam00d76a64 + 0xd7675e, *(uint32_t *)(uintptr_t)(&uStack00000000 + iVar3));
+        stub_ScriptVM_callFunction(uVar5, (uintptr_t)iRam00d76a60, (uintptr_t)iRam00d76a64, *(uint32_t *)(uintptr_t)(&uStack00000000 + iVar3));
         stub_func_0x018722e4(&uStack00000018 + iVar3, puVar19, &uStack00000014 + iVar3);
         stub_Text3D_setTextColor(*(uint32_t *)(uintptr_t)(fld_0x70_i32() + 0x120), 0xff, 0xff, 0xff)
         ;
@@ -788,7 +788,7 @@ void ClientHomelandLives::setHomeLivesProgress() {
     *(uint32_t *)(uintptr_t)(iVar12 + 0x15c) = 0xffffffff;
     *(uint32_t *)(uintptr_t)(iVar12 + 0x160) = 0x3e;
     *(uint32_t *)(uintptr_t)(iVar12 + 0x164) = 0x3e;
-    stub_func_0x0187157c(*(int *)(uintptr_t)(fld_0x70_i32() + 0x120) + 0x114, iRam00d7670c + 0xd76648, 0);
+    stub_func_0x0187157c(*(int *)(uintptr_t)(fld_0x70_i32() + 0x120) + 0x114, (uintptr_t)iRam00d7670c, 0);
     if (fld_0x2e0_i8() != '\0') {
       stub_func_0x01871e10(&uStack0000001c + iVar3, ((uintptr_t)this) + 0x2c8);
       stub_HomeLandMgr_updateViewAnimal(**(uint32_t **)(uintptr_t)(iVar15 + iRam00d76704), &uStack0000001c + iVar3, 0);

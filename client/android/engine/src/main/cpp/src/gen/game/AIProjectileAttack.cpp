@@ -69,7 +69,7 @@ AIProjectileAttack::AIProjectileAttack(ClientMob* mob, float fArg, int iReg, int
 // ---- ~AIProjectileAttack @ 0x006b8724
 AIProjectileAttack::~AIProjectileAttack()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006b873c + 0x6b872e) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006b873c) + 8U;
   AIBase::~AIBase();
   return;
 }

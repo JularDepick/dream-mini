@@ -120,7 +120,7 @@ int * LayoutBox::CreateClone()
 // ---- GetTypeName @ 00f21924
 int LayoutBox::GetTypeName()
 {
-  return (int)(iRam00f2192c + 0xf2192a);
+  return (int)((uintptr_t)iRam00f2192c);
 }
 
 // ---- isFrame @ 00f21930
@@ -253,7 +253,7 @@ undefined4 LayoutBox::String2Style(char const* p1)
     iVar4 = iVar4 + 1;
   }
   uVar2 = this->Int2Style(iVar4);
-  if ((iStack_1c + -0xc != *(int *)(iRam00f21b18 + 0xf21abe)) &&
+  if ((iStack_1c + -0xc != *(int *)((uintptr_t)iRam00f21b18)) &&
      (iVar3 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_1c + -4)),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
     stub_func_0x01871148(iStack_1c + -0xc,auStack_20);
   }
@@ -263,7 +263,7 @@ undefined4 LayoutBox::String2Style(char const* p1)
 // ---- UpdateLayout @ 00f21f40
 void LayoutBox::UpdateLayout(bool b1)
 {
-  this->UpdateLayout((char const *)(uintptr_t)(*(uint32_t *)((*(int32_t *)((char *)thAt<0x164>(this))) * 4 + iRam00f21f6c + 0xf21f50)), (*(uint32_t *)((char *)thAt<0x16c>(this))), (*(uint32_t *)((char *)thAt<0x170>(this))), b1);
+  this->UpdateLayout((char const *)(uintptr_t)(*(uint32_t *)((*(int32_t *)((char *)thAt<0x164>(this))) * 4 + (uintptr_t)iRam00f21f6c)), (*(uint32_t *)((char *)thAt<0x16c>(this))), (*(uint32_t *)((char *)thAt<0x170>(this))), b1);
   return;
 }
 

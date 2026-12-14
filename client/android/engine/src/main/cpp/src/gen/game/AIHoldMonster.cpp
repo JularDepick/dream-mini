@@ -16,7 +16,7 @@ AIHoldMonster::AIHoldMonster()
 // ---- ~AIHoldMonster @ 006b0338
 AIHoldMonster::~AIHoldMonster()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006b0350 + 0x6b0342) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006b0350) + 8U;
   AIBase::~AIBase();
   return;
 }

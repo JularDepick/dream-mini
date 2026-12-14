@@ -30,7 +30,7 @@ BlockMusicNote::BlockMusicNote()
 // ---- ~BlockMusicNote @ 006cfc9c
 BlockMusicNote::~BlockMusicNote()
 {
-    __m<uint8_t>(this) = *(intptr_t *)((uintptr_t)iRam006cfcb4 + 0x6cfca6) + 8;
+    __m<uint8_t>(this) = *(intptr_t *)((uintptr_t)(uintptr_t)iRam006cfcb4) + 8;
     stub_BlockMusicNote_BasicBlockMaterial_BasicBlockMaterial();
     return;
 }
@@ -38,7 +38,7 @@ BlockMusicNote::~BlockMusicNote()
 // ---- getClassName @ 006cfa84
 int BlockMusicNote::getClassName() const
 {
-    return (int)(iRam006cfa8c + 0x6cfa8a);
+    return (int)((uintptr_t)iRam006cfa8c);
 }
 
 void BlockMusicNote::onNotify(World*, WCoord const&, int)

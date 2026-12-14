@@ -516,7 +516,7 @@ static const uint8_t kRcon[60] = {
 namespace {
 
 /* 原库各块函数都拿同一个静态空串地址做占位比较
- * (iRam00f03538 + 0xf0325e 等), 语义是 in/out 不得指向空串静态区. */
+ * ((uintptr_t)iRam00f03538 等), 语义是 in/out 不得指向空串静态区. */
 const char kAesEmptyStr = 0;
 
 inline bool isAesSentinel(const void* p) { return p == (const void*)&kAesEmptyStr; }

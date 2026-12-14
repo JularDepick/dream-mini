@@ -21,7 +21,7 @@ return fld_0xac_i32() - fld_0xa8_i32() >> 2;
 
 // ---- getTypeName @ 00a9117c  (_ZN13MpGameSurvive11getTypeNameEv)
 int MpGameSurvive::getTypeName() {
-return iRam00a91184 + 0xa91182;
+return (uintptr_t)iRam00a91184;
 }
 
 // ---- findPlayerInfoByUin @ 00a91188  (_ZN13MpGameSurvive19findPlayerInfoByUinEi)
@@ -121,9 +121,9 @@ uint uVar1;
   int iVar2;
   int *piVar3;
 
-  if ((**(int **)(iRam00a91514 + 0xa914da) == 0) ||
+  if ((**(int **)((uintptr_t)iRam00a91514) == 0) ||
      (uVar1 = stub_WorldManager_IsRentServerHost(), uVar1 == 0)) {
-    piVar3 = *(int **)(iRam00a91518 + 0xa914ee);
+    piVar3 = *(int **)((uintptr_t)iRam00a91518);
     iVar2 = stub_ClientManager_getRoomHostType(*piVar3);
     if ((iVar2 == 2) || (iVar2 = *(int *)(*piVar3 + 0xb4), iVar2 == 0)) {
       uVar1 = 0;
@@ -440,7 +440,7 @@ int *piVar1;
       }
       uVar2 = ((FnPtr_t)(*(void **)(*piVar1 + 0xa8)))();
       stub_ClientActorMgr_spawnPlayerAddRef(uVar2, fld_0x6c_u32());
-      stub_GameEventQue_postBackpackChange(**(uint32_t **)(iRam00a9249c + 0xa9248a), 0xffffffff);
+      stub_GameEventQue_postBackpackChange(**(uint32_t **)((uintptr_t)iRam00a9249c), 0xffffffff);
       this->setOperateUI(0);
     }
   }
@@ -494,7 +494,7 @@ int iVar1;
   iVar1 = stub_ScriptVM_game();
   if (iVar1 != 0) {
     uVar2 = stub_ScriptVM_game();
-    stub_ScriptVM_setUserTypePointer(uVar2, iRam00a93670 + 0xa9365c, iRam00a93674 + 0xa9365e, fld_0xa4_u32());
+    stub_ScriptVM_setUserTypePointer(uVar2, (uintptr_t)iRam00a93670, (uintptr_t)iRam00a93674, fld_0xa4_u32());
   }
   if (fld_0xa4_i32() != 0) {
     *(uint32_t *)(fld_0xa4_i32() + 0x18) = fld_0x6c_u32();
@@ -618,8 +618,8 @@ uint32_t *puVar1;
     (**(FnPtr_t *)*puVar1)(puVar1);
   }
   __pfldw<uint32_t *>(fld_0x104_u32()) = puVar3;
-  *(uint32_t *)(**(int **)(iRam00a97e5c + 0xa97e4e) + 0xa8) =
-       *(uint32_t *)(*(int *)(**(int **)(iRam00a97e58 + 0xa97e3e) + 0xb4) + 0x8c);
+  *(uint32_t *)(**(int **)((uintptr_t)iRam00a97e5c) + 0xa8) =
+       *(uint32_t *)(*(int *)(**(int **)((uintptr_t)iRam00a97e58) + 0xb4) + 0x8c);
   return;
 }
 
@@ -648,8 +648,8 @@ fld_0x98_u32() = 0xffffffff;
 
 // ---- onClientConnectionLost @ 00a97f48  (_ZN13MpGameSurvive22onClientConnectionLostEv)
 void MpGameSurvive::onClientConnectionLost() {
-stub_Ogre_LogSetCurParam(iRam00a97f74 + 0xa97f56, 0x6a, 2);
-  stub_Ogre_LogMessage(iRam00a97f78 + 0xa97f5e);
+stub_Ogre_LogSetCurParam((uintptr_t)iRam00a97f74, 0x6a, 2);
+  stub_Ogre_LogMessage((uintptr_t)iRam00a97f78);
   fld_0x98_u32() = 0xffffffff;
   terminateMPGame((uintptr_t)this, 1, 0);
   return;
@@ -766,10 +766,10 @@ int iVar1;
   ;
   iVar1 = objId2ActorOnClient(extraout_r1, uStack_40, uStack_3c);
   if ((iVar1 != 0) &&
-     (iVar1 = __dynamic_cast(iVar1,*(uint32_t *)(iRam00a9aaa4 + 0xa9aa48),
-                             *(uint32_t *)(iRam00a9aaa8 + 0xa9aa4a),0), iVar1 != 0)) {
+     (iVar1 = __dynamic_cast(iVar1,*(uint32_t *)((uintptr_t)iRam00a9aaa4),
+                             *(uint32_t *)((uintptr_t)iRam00a9aaa8),0), iVar1 != 0)) {
     if (iStack_18 == 0) {
-      iStack_18 = *(int *)(**(int **)(iRam00a9aaac + 0xa9aa94) + 0x38);
+      iStack_18 = *(int *)(**(int **)((uintptr_t)iRam00a9aaac) + 0x38);
     }
     uStack_5c = *(uint32_t *)(iStack_18 + 0x10);
     uStack_58 = *(uint32_t *)(iStack_18 + 0x14);
@@ -800,7 +800,7 @@ int iVar1;
   if (((iVar1 != 0) && (iStack_38 == *(int *)(iVar1 + 0xe0))) &&
      (iStack_34 == *(int *)(iVar1 + 0xe4))) {
     if (iStack_20 == 0) {
-      iStack_20 = *(int *)(**(int **)(iRam00a9ab68 + 0xa9ab56) + 0x28);
+      iStack_20 = *(int *)(**(int **)((uintptr_t)iRam00a9ab68) + 0x28);
     }
     onPlayerTeleport((uintptr_t)this, iVar1, uStack_30);
     stub_ActorLocoMotion_setRotateRaw(*(uint32_t *)(fld_0x6c_i32() + 0xa8), uStack_28);
@@ -828,7 +828,7 @@ int iVar1;
   if (((iVar1 != 0) && (iStack_20 == *(int *)(iVar1 + 0xe0))) &&
      (iStack_1c == *(int *)(iVar1 + 0xe4))) {
     if (iStack_18 == 0) {
-      iStack_18 = *(int *)(**(int **)(iRam00a9abf8 + 0xa9abe6) + 0x18);
+      iStack_18 = *(int *)(**(int **)((uintptr_t)iRam00a9abf8) + 0x18);
     }
     onPlayerTeleport((uintptr_t)this, iVar1, uStack_14);
   }
@@ -884,8 +884,8 @@ int iVar1;
   ;
   iVar1 = objId2ActorOnClient(extraout_r1, uStack_20, uStack_1c);
   if ((iVar1 != 0) &&
-     (iVar1 = __dynamic_cast(iVar1,*(uint32_t *)(iRam00a9acf8 + 0xa9acd0),
-                             *(uint32_t *)(iRam00a9acfc + 0xa9acd2),0), iVar1 != 0)) {
+     (iVar1 = __dynamic_cast(iVar1,*(uint32_t *)((uintptr_t)iRam00a9acf8),
+                             *(uint32_t *)((uintptr_t)iRam00a9acfc),0), iVar1 != 0)) {
     stub_ActorMechaUnit_setMotionFromServer(iVar1, uStack_18, uStack_14);
   }
   reinterpret_cast<game::hc::PB_MechaMotionHC*>(reinterpret_cast<void*>(auStack_30))->~PB_MechaMotionHC();
@@ -952,7 +952,7 @@ uint32_t uVar1;
     ((FnPtr_t)(*(void **)(*piVar3 + 0x28)))(piVar3,uVar1);
     iVar2 = __fb((float)(int32_t)__w32(uStack_14));
     piVar3[0x29] = iVar2;
-    stub_GameEventQue_postPlayerAttrChange(**(uint32_t **)(iRam00a9aef0 + 0xa9aed4));
+    stub_GameEventQue_postPlayerAttrChange(**(uint32_t **)((uintptr_t)iRam00a9aef0));
   }
   reinterpret_cast<game::hc::PB_PlayerAttrChangeHC*>(reinterpret_cast<void*>(auStack_30))->~PB_PlayerAttrChangeHC();
   return;
@@ -975,7 +975,7 @@ uint8_t auStack_34 [16];
   stub_PB_ChatHC_PB_ChatHC(auStack_34);
   reinterpret_cast<game::hc::PB_ChatHC*>(reinterpret_cast<void*>(auStack_34))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  stub_GameEventQue_postChatEvent(**(uint32_t **)(iRam00a9b1b4 + 0xa9b18a), uStack_24, *puStack_1c, *puStack_18, uStack_20, uStack_14);
+  stub_GameEventQue_postChatEvent(**(uint32_t **)((uintptr_t)iRam00a9b1b4), uStack_24, *puStack_1c, *puStack_18, uStack_20, uStack_14);
   reinterpret_cast<game::hc::PB_ChatHC*>(reinterpret_cast<void*>(auStack_34))->~PB_ChatHC();
   return;
 }
@@ -1004,7 +1004,7 @@ int iVar1;
   *(uint32_t *)(iVar1 + 0x6c) = uStack_18;
   *(uint32_t *)(iVar1 + 0x70) = uStack_14;
   uVar2 = stub_ScriptVM_game();
-  stub_ScriptVM_callFunction(uVar2, iRam00a9b23c + 0xa9b21a, iRam00a9b240 + 0xa9b21c);
+  stub_ScriptVM_callFunction(uVar2, (uintptr_t)iRam00a9b23c, (uintptr_t)iRam00a9b240);
   reinterpret_cast<game::hc::PB_YMVoiceHC*>(reinterpret_cast<void*>(auStack_34))->~PB_YMVoiceHC();
   return;
 }
@@ -1156,7 +1156,7 @@ int *piVar1;
       if (iStack_30 == 0) {
         if (iVar2 != 0) {
           if (iStack_1c == 0) {
-            iStack_1c = *(int *)(**(int **)(iRam00a9c350 + 0xa9c340) + 0x24);
+            iStack_1c = *(int *)(**(int **)((uintptr_t)iRam00a9c350) + 0x24);
           }
           uStack_4c = *(uint32_t *)(iStack_1c + 0x10);
           uStack_48 = *(uint32_t *)(iStack_1c + 0x14);
@@ -1198,11 +1198,11 @@ int iVar1;
   ;
   iVar1 = objId2ActorOnClient(extraout_r1, uStack_20, uStack_1c);
   if ((iVar1 != 0) &&
-     (piVar2 = (int *)__dynamic_cast(iVar1,*(uint32_t *)(iRam00a9c3f8 + 0xa9c3a0),
-                                     *(uint32_t *)(iRam00a9c3fc + 0xa9c3a2),0),
+     (piVar2 = (int *)__dynamic_cast(iVar1,*(uint32_t *)((uintptr_t)iRam00a9c3f8),
+                                     *(uint32_t *)((uintptr_t)iRam00a9c3fc),0),
      piVar2 != 0)) {
     if (iStack_18 == 0) {
-      iStack_18 = *(int *)(**(int **)(iRam00a9c400 + 0xa9c3e6) + 0x18);
+      iStack_18 = *(int *)(**(int **)((uintptr_t)iRam00a9c400) + 0x18);
     }
     uStack_48 = *(uint32_t *)(iStack_18 + 0x10);
     uStack_44 = *(uint32_t *)(iStack_18 + 0x14);
@@ -1238,11 +1238,11 @@ int iVar1;
   ;
   iVar1 = objId2ActorOnClient(extraout_r1, uStack_28, uStack_24);
   if ((iVar1 != 0) &&
-     (piVar2 = (int *)__dynamic_cast(iVar1,*(uint32_t *)(iRam00a9c4a4 + 0xa9c450),
-                                     *(uint32_t *)(iRam00a9c4a8 + 0xa9c452),0),
+     (piVar2 = (int *)__dynamic_cast(iVar1,*(uint32_t *)((uintptr_t)iRam00a9c4a4),
+                                     *(uint32_t *)((uintptr_t)iRam00a9c4a8),0),
      piVar2 != 0)) {
     if (iStack_18 == 0) {
-      iStack_18 = *(int *)(**(int **)(iRam00a9c4ac + 0xa9c492) + 0x20);
+      iStack_18 = *(int *)(**(int **)((uintptr_t)iRam00a9c4ac) + 0x20);
     }
     uStack_44 = *(uint32_t *)(iStack_18 + 0x10);
     uStack_40 = *(uint32_t *)(iStack_18 + 0x14);
@@ -1270,8 +1270,8 @@ int iVar1;
   ;
   iVar1 = objId2ActorOnClient(extraout_r1, uStack_20, uStack_1c);
   if ((iVar1 != 0) &&
-     (uVar2 = __dynamic_cast(iVar1,*(uint32_t *)(iRam00a9c528 + 0xa9c4fc),
-                             *(uint32_t *)(iRam00a9c52c + 0xa9c4fe),0), (int)uVar2 != 0)) {
+     (uVar2 = __dynamic_cast(iVar1,*(uint32_t *)((uintptr_t)iRam00a9c528),
+                             *(uint32_t *)((uintptr_t)iRam00a9c52c),0), (int)uVar2 != 0)) {
     stub_ClientPlayer_setHookObj((int)uVar2, (int)((uint64_t)uVar2 >> 0x20), uStack_18, uStack_14, 1);
   }
   reinterpret_cast<game::hc::PB_SetHookHC*>(reinterpret_cast<void*>(auStack_30))->~PB_SetHookHC();
@@ -1296,8 +1296,8 @@ int iVar1;
   ;
   iVar1 = objId2ActorOnClient(extraout_r1, uStack_28, uStack_24);
   if ((iVar1 != 0) &&
-     (piVar2 = (int *)__dynamic_cast(iVar1,*(uint32_t *)(iRam00a9c5b4 + 0xa9c57c),
-                                     *(uint32_t *)(iRam00a9c5b8 + 0xa9c57e),0),
+     (piVar2 = (int *)__dynamic_cast(iVar1,*(uint32_t *)((uintptr_t)iRam00a9c5b4),
+                                     *(uint32_t *)((uintptr_t)iRam00a9c5b8),0),
      piVar2 != 0)) {
     ((FnPtr_t)(*(void **)(*piVar2 + 0x3c0)))(piVar2,uStack_20,uStack_1c,iStack_18 == 1);
   }
@@ -1326,8 +1326,8 @@ int iVar1;
   ;
   iVar1 = objId2ActorOnClient(extraout_r1, uStack_28, uStack_24);
   if ((iVar1 != 0) &&
-     (piVar2 = (int *)__dynamic_cast(iVar1,*(uint32_t *)(iRam00a9c68c + 0xa9c608),
-                                     *(uint32_t *)(iRam00a9c690 + 0xa9c60a),0),
+     (piVar2 = (int *)__dynamic_cast(iVar1,*(uint32_t *)((uintptr_t)iRam00a9c68c),
+                                     *(uint32_t *)((uintptr_t)iRam00a9c690),0),
      piVar2 != 0)) {
     aiStack_74[0] = 0;
     aiStack_74[1] = 0;
@@ -1371,7 +1371,7 @@ uint32_t uVar1;
   reinterpret_cast<game::hc::PB_JruisdicTionHC*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   uVar1 = stub_ScriptVM_game();
-  stub_ScriptVM_callFunction(uVar1, iRam00a9c810 + 0xa9c7f8, iRam00a9c814 + 0xa9c7fa, uStack_14);
+  stub_ScriptVM_callFunction(uVar1, (uintptr_t)iRam00a9c810, (uintptr_t)iRam00a9c814, uStack_14);
   reinterpret_cast<game::hc::PB_JruisdicTionHC*>(reinterpret_cast<void*>(auStack_24))->~PB_JruisdicTionHC();
   return;
 }
@@ -1416,8 +1416,8 @@ int iVar1;
   ;
   iVar1 = objId2ActorOnClient(extraout_r1, uStack_28, uStack_24);
   if (((iVar1 != 0) &&
-      (uVar3 = __dynamic_cast(iVar1,*(uint32_t *)(iRam00a9c914 + 0xa9c8d0),
-                              *(uint32_t *)(iRam00a9c918 + 0xa9c8d2),0), piVar2 = (int *)uVar3,
+      (uVar3 = __dynamic_cast(iVar1,*(uint32_t *)((uintptr_t)iRam00a9c914),
+                              *(uint32_t *)((uintptr_t)iRam00a9c918),0), piVar2 = (int *)uVar3,
       piVar2 != 0)) &&
      (iVar1 = objId2ActorOnClient((int)((uint64_t)uVar3 >> 0x20), uStack_20, uStack_1c),
      iVar1 != 0)) {
@@ -1528,7 +1528,7 @@ int *piVar1;
   if ((iStack_30 != 0 || iStack_2c != 0) &&
      (piVar1 = (int *)objId2ActorOnClient((uintptr_t)this, 0, 0), piVar1 != 0)) {
     if (iStack_20 == 0) {
-      iStack_20 = *(int *)(**(int **)(iRam00a9cb30 + 0xa9cb1e) + 0x20);
+      iStack_20 = *(int *)(**(int **)((uintptr_t)iRam00a9cb30) + 0x20);
     }
     uStack_48 = *(uint32_t *)(iStack_20 + 0x14);
     uStack_4c = *(uint32_t *)(iStack_20 + 0x10);
@@ -1560,8 +1560,8 @@ int iVar1;
   ;
   iVar1 = objId2ActorOnClient(extraout_r1, uStack_20, uStack_1c);
   if ((iVar1 != 0) &&
-     (iVar1 = __dynamic_cast(iVar1,*(uint32_t *)(iRam00a9cce4 + 0xa9ccb0),
-                             *(uint32_t *)(iRam00a9cce8 + 0xa9ccb2),0), iVar1 != 0)) {
+     (iVar1 = __dynamic_cast(iVar1,*(uint32_t *)((uintptr_t)iRam00a9cce4),
+                             *(uint32_t *)((uintptr_t)iRam00a9cce8),0), iVar1 != 0)) {
     stub_ClientMob_setColor(iVar1, uStack_18);
     stub_ClientMob_setSheared(iVar1, iStack_14 != 0);
   }
@@ -1663,7 +1663,7 @@ uint8_t auStack_28 [20];
   stub_PB_HomeNpcOpenHC_PB_HomeNpcOpenHC(auStack_28);
   reinterpret_cast<game::hc::PB_HomeNpcOpenHC*>(reinterpret_cast<void*>(auStack_28))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  stub_GameEventQue_postOpenHomeNpc(**(uint32_t **)(iRam00a9cfd0 + 0xa9cfb6), uStack_14);
+  stub_GameEventQue_postOpenHomeNpc(**(uint32_t **)((uintptr_t)iRam00a9cfd0), uStack_14);
   reinterpret_cast<game::hc::PB_HomeNpcOpenHC*>(reinterpret_cast<void*>(auStack_28))->~PB_HomeNpcOpenHC();
   return;
 }
@@ -1682,12 +1682,12 @@ uint8_t auStack_24 [16];
   reinterpret_cast<game::hc::PB_CloseContainerHC*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if (iStack_14 == -1) {
-    stub_GameEventQue_postCloseEditActorModel(**(uint32_t **)(iRam00a9d2c8 + 0xa9d2b2));
+    stub_GameEventQue_postCloseEditActorModel(**(uint32_t **)((uintptr_t)iRam00a9d2c8));
   }
   else if ((fld_0xa4_i32() != 0) && (iStack_14 == *(int *)(fld_0xa4_i32() + 4)))
   {
     stub_MpPlayerControl_onCloseContainer(fld_0x6c_u32());
-    stub_GameEventQue_postCloseContainer(**(uint32_t **)(iRam00a9d2c4 + 0xa9d2a4), iStack_14);
+    stub_GameEventQue_postCloseContainer(**(uint32_t **)((uintptr_t)iRam00a9d2c4), iStack_14);
   }
   reinterpret_cast<game::hc::PB_CloseContainerHC*>(reinterpret_cast<void*>(auStack_24))->~PB_CloseContainerHC();
   return;
@@ -1711,7 +1711,7 @@ int iVar1;
   ;
   iVar1 = fld_0xa4_i32();
   if (iStack_28 == 0) {
-    iStack_28 = *(int *)(**(int **)(iRam00a9d360 + 0xa9d350) + 0x20);
+    iStack_28 = *(int *)(**(int **)((uintptr_t)iRam00a9d360) + 0x20);
   }
   if ((((*(int *)(iVar1 + 0x1c) == *(int *)(iStack_28 + 0x10)) &&
        (*(int *)(iStack_28 + 0x14) == *(int *)(iVar1 + 0x20))) &&
@@ -1736,7 +1736,7 @@ uint8_t auStack_24 [16];
   stub_PB_EnchantItemSuccessHC_PB_EnchantItemSuccessHC(auStack_24);
   reinterpret_cast<game::hc::PB_EnchantItemSuccessHC*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  stub_GameEventQue_postEnchantResult(**(uint32_t **)(iRam00a9d4ec + 0xa9d4d2), uStack_14);
+  stub_GameEventQue_postEnchantResult(**(uint32_t **)((uintptr_t)iRam00a9d4ec), uStack_14);
   reinterpret_cast<game::hc::PB_EnchantItemSuccessHC*>(reinterpret_cast<void*>(auStack_24))->~PB_EnchantItemSuccessHC();
   return;
 }
@@ -1750,7 +1750,7 @@ uint8_t auStack_24 [16];
   stub_PB_RepairItemSuccessHC_PB_RepairItemSuccessHC(auStack_24);
   reinterpret_cast<game::hc::PB_RepairItemSuccessHC*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  stub_GameEventQue_postRepairResult(**(uint32_t **)(iRam00a9d544 + 0xa9d52a), uStack_14);
+  stub_GameEventQue_postRepairResult(**(uint32_t **)((uintptr_t)iRam00a9d544), uStack_14);
   reinterpret_cast<game::hc::PB_RepairItemSuccessHC*>(reinterpret_cast<void*>(auStack_24))->~PB_RepairItemSuccessHC();
   return;
 }
@@ -1780,7 +1780,7 @@ int *piVar1;
     pcVar3 = *(FnPtr_t *)(*piVar1 + 0x400);
     stub_func_0x01871e10((uintptr_t)&iStack_3c,uStack_20);
     (*pcVar3)(piVar1,uStack_24,(uintptr_t)&iStack_3c);
-    if ((iStack_3c + -0xc != *(int *)(iRam00a9d68c + 0xa9d640)) &&
+    if ((iStack_3c + -0xc != *(int *)((uintptr_t)iRam00a9d68c)) &&
        (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_3c + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
       stub_func_0x01871148(iStack_3c + -0xc,auStack_40);
     }
@@ -1824,7 +1824,7 @@ uint32_t uVar1;
   reinterpret_cast<game::hc::PB_InviteJoinRoomHC*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   uVar1 = stub_ScriptVM_game();
-  stub_ScriptVM_callFunction(uVar1, iRam00a9d84c + 0xa9d82a, iRam00a9d850 + 0xa9d82c, uStack_14, *puStack_1c, *puStack_18);
+  stub_ScriptVM_callFunction(uVar1, (uintptr_t)iRam00a9d84c, (uintptr_t)iRam00a9d850, uStack_14, *puStack_1c, *puStack_18);
   reinterpret_cast<game::hc::PB_InviteJoinRoomHC*>(reinterpret_cast<void*>(auStack_2c))->~PB_InviteJoinRoomHC();
   return;
 }
@@ -1837,7 +1837,7 @@ int iVar1;
   uint8_t auStack_24 [16];
   uint32_t uStack_14;
 
-  piVar2 = *(int **)(iRam00a9d8bc + 0xa9d872);
+  piVar2 = *(int **)((uintptr_t)iRam00a9d8bc);
   if (*piVar2 != 0) {
     stub_PB_YMChangeRoleHC_PB_YMChangeRoleHC(auStack_24);
     reinterpret_cast<game::hc::PB_YMChangeRoleHC*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4));
@@ -1868,7 +1868,7 @@ int iVar1;
   iVar1 = uin2Player(uStack_18);
   if (iVar1 != 0) {
     stub_ClientPlayer_setSpectatorType(iVar1, uStack_14);
-    if ((**(int **)(iRam00a9dac8 + 0xa9daa0) != 0) && (iVar1 == **(int **)(iRam00a9dac8 + 0xa9daa0))
+    if ((**(int **)((uintptr_t)iRam00a9dac8) != 0) && (iVar1 == **(int **)((uintptr_t)iRam00a9dac8))
        ) {
       stub_PlayerControl_CheckSpectatorPlayerShow(iVar1);
     }
@@ -1889,7 +1889,7 @@ int iVar1;
   stub_PB_SetSpectatorPlayerHC_PB_SetSpectatorPlayerHC(auStack_28);
   reinterpret_cast<game::hc::PB_SetSpectatorPlayerHC*>(reinterpret_cast<void*>(auStack_28))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  piVar2 = *(int **)(iRam00a9db3c + 0xa9db06);
+  piVar2 = *(int **)((uintptr_t)iRam00a9db3c);
   if (((*piVar2 != 0) && (iVar1 = uin2Player(uStack_14), iVar1 != 0)) && (iVar1 == *piVar2))
   {
     *(uint32_t *)(iVar1 + 0x468) = uStack_18;
@@ -1915,7 +1915,7 @@ int extraout_r2;
   stub_PB_SetPlayerModelAniHC_PB_SetPlayerModelAniHC(auStack_30);
   reinterpret_cast<game::hc::PB_SetPlayerModelAniHC*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  piVar2 = *(int **)(iRam00a9dc44 + 0xa9db78);
+  piVar2 = *(int **)((uintptr_t)iRam00a9dc44);
   puVar3 = auStack_30;
   if ((((*piVar2 != 0) &&
        (uVar4 = stub_ClientPlayer_getUin(), puVar3 = auStack_30, (int)uVar4 == iStack_20)) &&
@@ -1942,7 +1942,7 @@ int iVar1;
   stub_PB_SendMyViewmodeToSpectatorHC_PB_SendMyViewmodeToSpectatorHC(auStack_2c);
   reinterpret_cast<game::hc::PB_SendMyViewmodeToSpectatorHC*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  piVar2 = *(int **)(iRam00a9dcd0 + 0xa9dc84);
+  piVar2 = *(int **)((uintptr_t)iRam00a9dcd0);
   if ((((*piVar2 != 0) && (iVar1 = stub_ClientPlayer_getUin(), iVar1 == iStack_1c)) &&
       (iVar1 = *piVar2, *(int *)(iVar1 + 0x460) != 0)) && (*(int *)(iVar1 + iRam00a9dcd4) == 1)) {
     *(uint32_t *)(iVar1 + iRam00a9dcd8) = uStack_14;
@@ -1964,7 +1964,7 @@ int iVar1;
   stub_PB_SetBobbingToSpectatorHC_PB_SetBobbingToSpectatorHC(auStack_2c);
   reinterpret_cast<game::hc::PB_SetBobbingToSpectatorHC*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  piVar2 = *(int **)(iRam00a9dd5c + 0xa9dd14);
+  piVar2 = *(int **)((uintptr_t)iRam00a9dd5c);
   if ((((*piVar2 != 0) && (iVar1 = stub_ClientPlayer_getUin(), iVar1 == iStack_1c)) &&
       (iVar1 = *piVar2, *(int *)(iVar1 + 0x460) != 0)) && (*(int *)(iVar1 + iRam00a9dd60) == 1)) {
     stub_GameCamera_setBobbing(*(uint32_t *)(iVar1 + iRam00a9dd64), iStack_14 != 0);
@@ -2064,7 +2064,7 @@ uint32_t uVar1;
       uVar1 = uStack_40;
     }
     if (iStack_38 == 0) {
-      iStack_38 = *(int *)(**(int **)(iRam00a9e070 + 0xa9df2a) + 0x28);
+      iStack_38 = *(int *)(**(int **)((uintptr_t)iRam00a9e070) + 0x28);
     }
     uStack_6c = *(uint32_t *)(iStack_38 + 0x10);
     uStack_68 = *(uint32_t *)(iStack_38 + 0x14);
@@ -2186,8 +2186,8 @@ int iVar1;
   ;
   iVar1 = objId2ActorOnClient(extraout_r1, uStack_20, uStack_1c);
   if ((iVar1 != 0) &&
-     (iVar1 = __dynamic_cast(iVar1,*(uint32_t *)(iRam00a9e1d4 + 0xa9e194),
-                             *(uint32_t *)(iRam00a9e1d8 + 0xa9e196),0), iVar1 != 0)) {
+     (iVar1 = __dynamic_cast(iVar1,*(uint32_t *)((uintptr_t)iRam00a9e1d4),
+                             *(uint32_t *)((uintptr_t)iRam00a9e1d8),0), iVar1 != 0)) {
     if (iStack_18 != -1) {
       stub_ActorRocket_changeState(iVar1, iStack_18, 0, 1);
     }
@@ -2215,8 +2215,8 @@ int iVar1;
   ;
   iVar1 = objId2ActorOnClient(extraout_r1, uStack_20, uStack_1c);
   if ((iVar1 != 0) &&
-     (iVar1 = __dynamic_cast(iVar1,*(uint32_t *)(iRam00a9e260 + 0xa9e228),
-                             *(uint32_t *)(iRam00a9e264 + 0xa9e22a),0), iVar1 != 0)) {
+     (iVar1 = __dynamic_cast(iVar1,*(uint32_t *)((uintptr_t)iRam00a9e260),
+                             *(uint32_t *)((uintptr_t)iRam00a9e264),0), iVar1 != 0)) {
     if (iStack_18 != -1) {
       *(int *)(iVar1 + 0x240) = iStack_18;
     }
@@ -2268,8 +2268,8 @@ int iVar1;
     reinterpret_cast<game::hc::PB_HorseFlyStateHC*>(reinterpret_cast<void*>(auStack_28))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4));
     iVar1 = stub_ClientActor_getRidingActor(fld_0x6c_u32());
     if ((iVar1 != 0) &&
-       (iVar1 = __dynamic_cast(iVar1,*(uint32_t *)(iRam00a9e528 + 0xa9e4f4),
-                               *(uint32_t *)(iRam00a9e52c + 0xa9e4f6),0), iVar1 != 0)) {
+       (iVar1 = __dynamic_cast(iVar1,*(uint32_t *)((uintptr_t)iRam00a9e528),
+                               *(uint32_t *)((uintptr_t)iRam00a9e52c),0), iVar1 != 0)) {
       *(uint32_t *)(iVar1 + 0x310) = uStack_18;
       *(char *)(iVar1 + 0x314) = '\x01' - (iStack_14 == 0);
     }
@@ -2295,8 +2295,8 @@ int iVar1;
   ;
   iVar1 = objId2ActorOnClient(extraout_r1, uStack_30, uStack_2c);
   if ((iVar1 == 0) ||
-     (iVar1 = __dynamic_cast(iVar1,*(uint32_t *)(iRam00a9e5cc + 0xa9e57c),
-                             *(uint32_t *)(iRam00a9e5d0 + 0xa9e57e),0), iVar1 == 0)) {
+     (iVar1 = __dynamic_cast(iVar1,*(uint32_t *)((uintptr_t)iRam00a9e5cc),
+                             *(uint32_t *)((uintptr_t)iRam00a9e5d0),0), iVar1 == 0)) {
     if (iStack_18 == 0) goto LAB_00a9e5a6;
     piVar2 = __ptr<int *>(fld_0x6c_u32());
     iVar1 = 0;
@@ -2323,7 +2323,7 @@ uint8_t auStack_20 [16];
   ;
   if (fld_0x6c_i32() != 0) {
     stub_MpPlayerControl_onCloseDialogue();
-    stub_GameEventQue_postClosePlotDialogue(**(uint32_t **)(iRam00a9e634 + 0xa9e618));
+    stub_GameEventQue_postClosePlotDialogue(**(uint32_t **)((uintptr_t)iRam00a9e634));
   }
   reinterpret_cast<game::hc::PB_CloseDialogueHC*>(reinterpret_cast<void*>(auStack_20))->~PB_CloseDialogueHC();
   return;
@@ -2373,8 +2373,8 @@ int iVar1;
   stub_PB_CompleteTaskHC_PB_CompleteTaskHC(auStack_24);
   reinterpret_cast<game::hc::PB_CompleteTaskHC*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  if ((**(int **)(iRam00a9e748 + 0xa9e71c) != 0) &&
-     (iVar1 = *(int *)(**(int **)(iRam00a9e748 + 0xa9e71c) + 0x2ec), iVar1 != 0)) {
+  if ((**(int **)((uintptr_t)iRam00a9e748) != 0) &&
+     (iVar1 = *(int *)(**(int **)((uintptr_t)iRam00a9e748) + 0x2ec), iVar1 != 0)) {
     stub_PlayerTaskManager_completeTask(iVar1, uStack_14);
   }
   reinterpret_cast<game::hc::PB_CompleteTaskHC*>(reinterpret_cast<void*>(auStack_24))->~PB_CompleteTaskHC();
@@ -2481,7 +2481,7 @@ uint32_t uVar1;
   ;
   uVar1 = stub_WorldManager_getWorld(fld_0x68_u32(), uStack_30);
   if (iStack_2c == 0) {
-    iStack_2c = *(int *)(**(int **)(iRam00a9ee30 + 0xa9ee1e) + 0x18);
+    iStack_2c = *(int *)(**(int **)((uintptr_t)iRam00a9ee30) + 0x18);
   }
   uStack_5c = *(uint32_t *)(iStack_2c + 0x10);
   iVar3 = 0;
@@ -2575,8 +2575,8 @@ uint8_t auStack_30 [36];
   stub_PB_CustomModelClassHC_PB_CustomModelClassHC(auStack_30);
   reinterpret_cast<game::hc::PB_CustomModelClassHC*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  if (**(int **)(iRam00aa02e4 + 0xaa02c0) != 0) {
-    stub_ResourceCenter_setClassInfoByHost(**(int **)(iRam00aa02e4 + 0xaa02c0), auStack_30, 0);
+  if (**(int **)((uintptr_t)iRam00aa02e4) != 0) {
+    stub_ResourceCenter_setClassInfoByHost(**(int **)((uintptr_t)iRam00aa02e4), auStack_30, 0);
   }
   reinterpret_cast<game::hc::PB_CustomModelClassHC*>(reinterpret_cast<void*>(auStack_30))->~PB_CustomModelClassHC();
   return;
@@ -2591,9 +2591,9 @@ uint8_t auStack_2c [20];
   stub_PB_TransferRecordHC_PB_TransferRecordHC(auStack_2c);
   reinterpret_cast<game::hc::PB_TransferRecordHC*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  if (**(int **)(iRam00aa0350 + 0xaa0320) != 0) {
+  if (**(int **)((uintptr_t)iRam00aa0350) != 0) {
     if (cStack_18 == '\0') {
-      stub_TransferMgr_deleteTransferDataByOthers(**(int **)(iRam00aa0350 + 0xaa0320), auStack_2c, 1);
+      stub_TransferMgr_deleteTransferDataByOthers(**(int **)((uintptr_t)iRam00aa0350), auStack_2c, 1);
     }
     else {
       stub_TransferMgr_updateTransferDataByOthers();
@@ -2611,8 +2611,8 @@ uint8_t auStack_48 [60];
   stub_PB_TransferAddDelHC_PB_TransferAddDelHC(auStack_48);
   reinterpret_cast<game::hc::PB_TransferAddDelHC*>(reinterpret_cast<void*>(auStack_48))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  if (**(int **)(iRam00aa03ac + 0xaa038c) != 0) {
-    stub_TransferMgr_addOrDelTransferDefByHost(**(int **)(iRam00aa03ac + 0xaa038c), auStack_48);
+  if (**(int **)((uintptr_t)iRam00aa03ac) != 0) {
+    stub_TransferMgr_addOrDelTransferDefByHost(**(int **)((uintptr_t)iRam00aa03ac), auStack_48);
   }
   reinterpret_cast<game::hc::PB_TransferAddDelHC*>(reinterpret_cast<void*>(auStack_48))->~PB_TransferAddDelHC();
   return;
@@ -2626,8 +2626,8 @@ uint8_t auStack_34 [40];
   stub_PB_TransferNameTipHC_PB_TransferNameTipHC(auStack_34);
   reinterpret_cast<game::hc::PB_TransferNameTipHC*>(reinterpret_cast<void*>(auStack_34))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  if (**(int **)(iRam00aa0408 + 0xaa03e8) != 0) {
-    stub_TransferMgr_updateTransferStatusByHost(**(int **)(iRam00aa0408 + 0xaa03e8), auStack_34);
+  if (**(int **)((uintptr_t)iRam00aa0408) != 0) {
+    stub_TransferMgr_updateTransferStatusByHost(**(int **)((uintptr_t)iRam00aa0408), auStack_34);
   }
   reinterpret_cast<game::hc::PB_TransferNameTipHC*>(reinterpret_cast<void*>(auStack_34))->~PB_TransferNameTipHC();
   return;
@@ -2641,8 +2641,8 @@ uint8_t auStack_60 [84];
   stub_PB_TransferDataHC_PB_TransferDataHC(auStack_60);
   reinterpret_cast<game::hc::PB_TransferDataHC*>(reinterpret_cast<void*>(auStack_60))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  if (**(int **)(iRam00aa0464 + 0xaa0444) != 0) {
-    stub_TransferMgr_loadTransferDataByHost(**(int **)(iRam00aa0464 + 0xaa0444), auStack_60);
+  if (**(int **)((uintptr_t)iRam00aa0464) != 0) {
+    stub_TransferMgr_loadTransferDataByHost(**(int **)((uintptr_t)iRam00aa0464), auStack_60);
   }
   reinterpret_cast<game::hc::PB_TransferDataHC*>(reinterpret_cast<void*>(auStack_60))->~PB_TransferDataHC();
   return;
@@ -2656,8 +2656,8 @@ uint8_t auStack_2c [32];
   stub_PB_OpenUIHC_PB_OpenUIHC(auStack_2c);
   reinterpret_cast<game::hc::PB_OpenUIHC*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  if (**(int **)(iRam00aa04c0 + 0xaa04a0) != 0) {
-    stub_TransferMgr_notifyTransferUIByHost(**(int **)(iRam00aa04c0 + 0xaa04a0), auStack_2c);
+  if (**(int **)((uintptr_t)iRam00aa04c0) != 0) {
+    stub_TransferMgr_notifyTransferUIByHost(**(int **)((uintptr_t)iRam00aa04c0), auStack_2c);
   }
   reinterpret_cast<game::hc::PB_OpenUIHC*>(reinterpret_cast<void*>(auStack_2c))->~PB_OpenUIHC();
   return;
@@ -2674,12 +2674,12 @@ int *piVar1;
   uint8_t auStack_24 [16];
   int iStack_14;
 
-  piVar1 = *(int **)(iRam00aa062c + 0xaa05de);
+  piVar1 = *(int **)((uintptr_t)iRam00aa062c);
   if (*piVar1 != 0) {
     stub_PB_RespNpcShopInfoHC_PB_RespNpcShopInfoHC(auStack_24);
     reinterpret_cast<game::hc::PB_RespNpcShopInfoHC*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4));
     if (iStack_14 == 0) {
-      iStack_14 = *(int *)(**(int **)(iRam00aa0630 + 0xaa061a) + 0x10);
+      iStack_14 = *(int *)(**(int **)((uintptr_t)iRam00aa0630) + 0x10);
     }
     stub_PlayerControl_respNpcShopInfo(*piVar1, iStack_14);
     reinterpret_cast<game::hc::PB_RespNpcShopInfoHC*>(reinterpret_cast<void*>(auStack_24))->~PB_RespNpcShopInfoHC();
@@ -2702,12 +2702,12 @@ int iVar1;
   int iStack_18;
   uint32_t uStack_14;
 
-  piVar2 = *(int **)(iRam00aa06bc + 0xaa0652);
+  piVar2 = *(int **)((uintptr_t)iRam00aa06bc);
   if (*piVar2 != 0) {
     stub_PB_NotifyNpcShopBuySkuHC_PB_NotifyNpcShopBuySkuHC(auStack_3c);
     reinterpret_cast<game::hc::PB_NotifyNpcShopBuySkuHC*>(reinterpret_cast<void*>(auStack_3c))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4));
     if (iStack_2c == 0) {
-      iVar1 = stub_ClientAccountMgr_getUin(**(uint32_t **)(iRam00aa06c0 + 0xaa06a2));
+      iVar1 = stub_ClientAccountMgr_getUin(**(uint32_t **)((uintptr_t)iRam00aa06c0));
       bVar3 = iStack_18 == iVar1;
     }
     else {
@@ -2731,13 +2731,13 @@ int *piVar1;
   ;
   if (((fld_0x68_i32() != 0) &&
       (piVar1 = (int *)stub_WorldManager_getWorld(fld_0x68_i32(), uStack_14),
-      piVar1 != 0)) && (**(int **)(iRam00aa0774 + 0xaa070e) != 0)) {
+      piVar1 != 0)) && (**(int **)((uintptr_t)iRam00aa0774) != 0)) {
     piVar1 = (int *)((FnPtr_t)(*(void **)(*piVar1 + 0xa4)))();
     piVar1 = (int *)((FnPtr_t)(*(void **)(*piVar1 + 0x14)))();
     if (piVar1 != 0) {
-      ((FnPtr_t)(*(void **)(*piVar1 + 0x58)))(piVar1,**(uint32_t **)(iRam00aa0778 + 0xaa0742));
+      ((FnPtr_t)(*(void **)(*piVar1 + 0x58)))(piVar1,**(uint32_t **)((uintptr_t)iRam00aa0778));
     }
-    stub_GameEventQue_postOpenEditActorModel(**(uint32_t **)(iRam00aa077c + 0xaa074e));
+    stub_GameEventQue_postOpenEditActorModel(**(uint32_t **)((uintptr_t)iRam00aa077c));
   }
   reinterpret_cast<game::hc::PB_OpenEditActorModelHC*>(reinterpret_cast<void*>(auStack_28))->~PB_OpenEditActorModelHC();
   return;
@@ -2769,8 +2769,8 @@ uint8_t auStack_2c [16];
   stub_PB_VehicleItemIdHC_PB_VehicleItemIdHC(auStack_2c);
   reinterpret_cast<game::hc::PB_VehicleItemIdHC*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  if ((fld_0x68_i32() != 0) && (**(int **)(iRam00aa1508 + 0xaa14e4) != 0)) {
-    stub_VehicleMgr_syncPlayerOneVehicleItemidByHost(**(int **)(iRam00aa1508 + 0xaa14e4), *puStack_1c);
+  if ((fld_0x68_i32() != 0) && (**(int **)((uintptr_t)iRam00aa1508) != 0)) {
+    stub_VehicleMgr_syncPlayerOneVehicleItemidByHost(**(int **)((uintptr_t)iRam00aa1508), *puStack_1c);
   }
   reinterpret_cast<game::hc::PB_VehicleItemIdHC*>(reinterpret_cast<void*>(auStack_2c))->~PB_VehicleItemIdHC();
   return;
@@ -2789,8 +2789,8 @@ uint8_t auStack_30 [32];
   reinterpret_cast<game::hc::PB_WorkshopItemInfoHC*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if (fld_0x68_i32() != 0) {
-    if (**(int **)(iRam00aa16c0 + 0xaa16a0) != 0) {
-      stub_VehicleMgr_setWorkShopItemInfoByHost(**(int **)(iRam00aa16c0 + 0xaa16a0), auStack_30);
+    if (**(int **)((uintptr_t)iRam00aa16c0) != 0) {
+      stub_VehicleMgr_setWorkShopItemInfoByHost(**(int **)((uintptr_t)iRam00aa16c0), auStack_30);
     }
   }
   reinterpret_cast<game::hc::PB_WorkshopItemInfoHC*>(reinterpret_cast<void*>(auStack_30))->~PB_WorkshopItemInfoHC();
@@ -2823,8 +2823,8 @@ int iVar1;
   reinterpret_cast<game::hc::PB_GameRuleHC*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if (((((uStack_24 & 3) == 3) && ((int)(uStack_24 << 0x1d) < 0)) &&
-      (**(int **)(iRam00aa1ac0 + 0xaa1a96) != 0)) &&
-     (iVar1 = *(int *)(**(int **)(iRam00aa1ac0 + 0xaa1a96) + 0x18), iVar1 != 0)) {
+      (**(int **)((uintptr_t)iRam00aa1ac0) != 0)) &&
+     (iVar1 = *(int *)(**(int **)((uintptr_t)iRam00aa1ac0) + 0x18), iVar1 != 0)) {
     stub_GameMakerManager_setGameRule(iVar1, uStack_1c, uStack_18, uStack_14);
   }
   reinterpret_cast<game::hc::PB_GameRuleHC*>(reinterpret_cast<void*>(auStack_2c))->~PB_GameRuleHC();
@@ -2841,8 +2841,8 @@ uint8_t auStack_28 [16];
   stub_PB_PlayerCameraRotateHC_PB_PlayerCameraRotateHC(auStack_28);
   reinterpret_cast<game::hc::PB_PlayerCameraRotateHC*>(reinterpret_cast<void*>(auStack_28))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  if (**(int **)(iRam00aa1b20 + 0xaa1afc) != 0) {
-    stub_ClientPlayer_rotateCamera(**(int **)(iRam00aa1b20 + 0xaa1afc), uStack_14, uStack_18);
+  if (**(int **)((uintptr_t)iRam00aa1b20) != 0) {
+    stub_ClientPlayer_rotateCamera(**(int **)((uintptr_t)iRam00aa1b20), uStack_14, uStack_18);
   }
   reinterpret_cast<game::hc::PB_PlayerCameraRotateHC*>(reinterpret_cast<void*>(auStack_28))->~PB_PlayerCameraRotateHC();
   return;
@@ -2861,13 +2861,13 @@ int iVar1;
   stub_PB_PlayerChangeViewModeHC_PB_PlayerChangeViewModeHC(auStack_28);
   reinterpret_cast<game::hc::PB_PlayerChangeViewModeHC*>(reinterpret_cast<void*>(auStack_28))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  iVar2 = **(int **)(iRam00aa1ba8 + 0xaa1b5c);
+  iVar2 = **(int **)((uintptr_t)iRam00aa1ba8);
   if (iVar2 != 0) {
     if (cStack_13 == '\0') {
       stub_ClientPlayer_changeViewMode(iVar2, uStack_18, uStack_14, 0);
     }
     else {
-      iVar1 = stub_ClientManager_getGameData(**(uint32_t **)(iRam00aa1bac + 0xaa1b70), iRam00aa1bb0 + 0xaa1b74);
+      iVar1 = stub_ClientManager_getGameData(**(uint32_t **)((uintptr_t)iRam00aa1bac), (uintptr_t)iRam00aa1bb0);
       stub_ClientPlayer_changeViewMode(iVar2, iVar1 + -1, uStack_14, 1);
     }
   }
@@ -2885,7 +2885,7 @@ int *piVar1;
   stub_PB_PlayerCanMoveHC_PB_PlayerCanMoveHC(auStack_24);
   reinterpret_cast<game::hc::PB_PlayerCanMoveHC*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  piVar1 = (int *)**(int **)(iRam00aa1c14 + 0xaa1bec);
+  piVar1 = (int *)**(int **)((uintptr_t)iRam00aa1c14);
   if (piVar1 != 0) {
     ((FnPtr_t)(*(void **)(*piVar1 + 0x1a8)))(piVar1,1,uStack_14);
   }
@@ -2903,7 +2903,7 @@ int *piVar1;
   stub_PB_PlayerCanControlHC_PB_PlayerCanControlHC(auStack_24);
   reinterpret_cast<game::hc::PB_PlayerCanControlHC*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  piVar1 = (int *)**(int **)(iRam00aa1c78 + 0xaa1c50);
+  piVar1 = (int *)**(int **)((uintptr_t)iRam00aa1c78);
   if (piVar1 != 0) {
     ((FnPtr_t)(*(void **)(*piVar1 + 0x24c)))(piVar1,uStack_14);
   }
@@ -2930,11 +2930,11 @@ int iVar1;
   stub_PB_PlayerLevelModeHC_PB_PlayerLevelModeHC(auStack_2c);
   reinterpret_cast<game::hc::PB_PlayerLevelModeHC*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  piVar3 = *(int **)(iRam00aa1ddc + 0xaa1d98);
+  piVar3 = *(int **)((uintptr_t)iRam00aa1ddc);
   iVar1 = *piVar3;
   if ((iVar1 != 0) &&
      (stub_ClientPlayer_SetLevelMode(iVar1, uStack_1c, uStack_14, iStack_18), 0 < iStack_18)) {
-    uVar4 = **(uint32_t **)(iRam00aa1de0 + 0xaa1db6);
+    uVar4 = **(uint32_t **)((uintptr_t)iRam00aa1de0);
     uVar2 = stub_ClientPlayer_getUin(*piVar3);
     stub_GameEventQue_postPlayerGainLevelExp(uVar4, 1, uVar2);
   }
@@ -2951,8 +2951,8 @@ uint8_t auStack_24 [16];
   stub_PB_ActionAttrStateHC_PB_ActionAttrStateHC(auStack_24);
   reinterpret_cast<game::hc::PB_ActionAttrStateHC*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  if (**(int **)(iRam00aa1e3c + 0xaa1e1c) != 0) {
-    stub_ClientActor_setAllActionAttrState(**(int **)(iRam00aa1e3c + 0xaa1e1c), uStack_14);
+  if (**(int **)((uintptr_t)iRam00aa1e3c) != 0) {
+    stub_ClientActor_setAllActionAttrState(**(int **)((uintptr_t)iRam00aa1e3c), uStack_14);
   }
   reinterpret_cast<game::hc::PB_ActionAttrStateHC*>(reinterpret_cast<void*>(auStack_24))->~PB_ActionAttrStateHC();
   return;
@@ -2967,8 +2967,8 @@ uint8_t auStack_24 [16];
   stub_PB_PlayerFreezingHC_PB_PlayerFreezingHC(auStack_24);
   reinterpret_cast<game::hc::PB_PlayerFreezingHC*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  if (**(int **)(iRam00aa1e98 + 0xaa1e78) != 0) {
-    stub_ClientPlayer_setFreezing(**(int **)(iRam00aa1e98 + 0xaa1e78), uStack_14);
+  if (**(int **)((uintptr_t)iRam00aa1e98) != 0) {
+    stub_ClientPlayer_setFreezing(**(int **)((uintptr_t)iRam00aa1e98), uStack_14);
   }
   reinterpret_cast<game::hc::PB_PlayerFreezingHC*>(reinterpret_cast<void*>(auStack_24))->~PB_PlayerFreezingHC();
   return;
@@ -3013,10 +3013,10 @@ int *piVar1;
   stub_PB_PlayerNavigateHC_PB_PlayerNavigateHC(auStack_2c);
   reinterpret_cast<game::hc::PB_PlayerNavigateHC*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  piVar1 = (int *)**(int **)(iRam00aa20fc + 0xaa20b0);
+  piVar1 = (int *)**(int **)((uintptr_t)iRam00aa20fc);
   if (piVar1 != 0) {
     if (iStack_1c == 0) {
-      iStack_1c = *(int *)(**(int **)(iRam00aa2100 + 0xaa20ec) + 0x10);
+      iStack_1c = *(int *)(**(int **)((uintptr_t)iRam00aa2100) + 0x10);
     }
     ((FnPtr_t)(*(void **)(*piVar1 + 0x1ac)))
               (piVar1,*(uint32_t *)(iStack_1c + 0x10),*(uint32_t *)(iStack_1c + 0x14),
@@ -3035,8 +3035,8 @@ uint8_t auStack_28 [20];
   stub_PB_PlayerCommonSetHC_PB_PlayerCommonSetHC(auStack_28);
   reinterpret_cast<game::hc::PB_PlayerCommonSetHC*>(reinterpret_cast<void*>(auStack_28))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  if (**(int **)(iRam00aa2160 + 0xaa213c) != 0) {
-    stub_ClientActor_setFaceYaw(**(int **)(iRam00aa2160 + 0xaa213c), uStack_14, 0);
+  if (**(int **)((uintptr_t)iRam00aa2160) != 0) {
+    stub_ClientActor_setFaceYaw(**(int **)((uintptr_t)iRam00aa2160), uStack_14, 0);
   }
   reinterpret_cast<game::hc::PB_PlayerCommonSetHC*>(reinterpret_cast<void*>(auStack_28))->~PB_PlayerCommonSetHC();
   return;
@@ -3082,8 +3082,8 @@ uint8_t auStack_24 [16];
   stub_PB_PreOpenEditFCMUIHC_PB_PreOpenEditFCMUIHC(auStack_24);
   reinterpret_cast<game::hc::PB_PreOpenEditFCMUIHC*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  if (**(int **)(iRam00aa25d8 + 0xaa25b0) != 0) {
-    stub_GameEventQue_postPreOpenEditFCMUI(**(uint32_t **)(iRam00aa25dc + 0xaa25be), uStack_14);
+  if (**(int **)((uintptr_t)iRam00aa25d8) != 0) {
+    stub_GameEventQue_postPreOpenEditFCMUI(**(uint32_t **)((uintptr_t)iRam00aa25dc), uStack_14);
   }
   reinterpret_cast<game::hc::PB_PreOpenEditFCMUIHC*>(reinterpret_cast<void*>(auStack_24))->~PB_PreOpenEditFCMUIHC();
   return;
@@ -3097,7 +3097,7 @@ uint8_t auStack_48 [60];
   stub_PB_CSPlayerPermitHC_PB_CSPlayerPermitHC(auStack_48);
   reinterpret_cast<game::hc::PB_CSPlayerPermitHC*>(reinterpret_cast<void*>(auStack_48))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  stub_PermitsManager_onCSReset_2(**(uint32_t **)(iRam00aa2634 + 0xaa261a), auStack_48);
+  stub_PermitsManager_onCSReset_2(**(uint32_t **)((uintptr_t)iRam00aa2634), auStack_48);
   reinterpret_cast<game::hc::PB_CSPlayerPermitHC*>(reinterpret_cast<void*>(auStack_48))->~PB_CSPlayerPermitHC();
   return;
 }
@@ -3110,7 +3110,7 @@ uint8_t auStack_34 [40];
   stub_PB_CSAuthorityHC_PB_CSAuthorityHC(auStack_34);
   reinterpret_cast<game::hc::PB_CSAuthorityHC*>(reinterpret_cast<void*>(auStack_34))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  stub_PermitsManager_onCSAuthorityReset_3(**(uint32_t **)(iRam00aa268c + 0xaa2672), auStack_34);
+  stub_PermitsManager_onCSAuthorityReset_3(**(uint32_t **)((uintptr_t)iRam00aa268c), auStack_34);
   reinterpret_cast<game::hc::PB_CSAuthorityHC*>(reinterpret_cast<void*>(auStack_34))->~PB_CSAuthorityHC();
   return;
 }
@@ -3127,7 +3127,7 @@ uint32_t uVar1;
   reinterpret_cast<game::hc::PB_SSTaskHC*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   uVar1 = stub_ScriptVM_game();
-  stub_ScriptVM_callFunction(uVar1, iRam00aa26f0 + 0xaa26d2, iRam00aa26f4 + 0xaa26d4, uStack_18, *puStack_14);
+  stub_ScriptVM_callFunction(uVar1, (uintptr_t)iRam00aa26f0, (uintptr_t)iRam00aa26f4, uStack_18, *puStack_14);
   reinterpret_cast<game::hc::PB_SSTaskHC*>(reinterpret_cast<void*>(auStack_2c))->~PB_SSTaskHC();
   return;
 }
@@ -3158,8 +3158,8 @@ LAB_00aa27b4:
     uVar3 = ((FnPtr_t)(*(void **)(**(int **)(fld_0x6c_i32() + 0x90) + 0xa8)))();
     iVar2 = stub_ClientActorMgr_findActorByWID((int)uVar3, (int)((uint64_t)uVar3 >> 0x20), iStack_28, iStack_24);
     if (iVar2 == 0) goto LAB_00aa27b4;
-    iVar2 = __dynamic_cast(iVar2,*(uint32_t *)(iRam00aa27c4 + 0xaa2772),
-                           *(uint32_t *)(iRam00aa27c8 + 0xaa2774),0);
+    iVar2 = __dynamic_cast(iVar2,*(uint32_t *)((uintptr_t)iRam00aa27c4),
+                           *(uint32_t *)((uintptr_t)iRam00aa27c8),0);
   }
   if (iVar2 != 0) {
     stub_ActorVehicleAssemble_addBlockLines(iVar2, (int)uStack_20 >> 10, (int)uStack_20 >> 5 & 0x1f, uStack_20 & 0x1f, (int)uStack_1c >> 10, (int)uStack_1c >> 5 & 0x1f, uStack_1c & 0x1f);
@@ -3191,7 +3191,7 @@ uint32_t uVar1;
   reinterpret_cast<game::hc::PB_VehicleBindActorHC*>(reinterpret_cast<void*>(auStack_48))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if (iStack_28 == 0) {
-    iStack_28 = *(int *)(**(int **)(iRam00aa2968 + 0xaa2956) + 0x20);
+    iStack_28 = *(int *)(**(int **)((uintptr_t)iRam00aa2968) + 0x20);
   }
   uVar1 = *(uint32_t *)(iStack_28 + 0x10);
   uVar2 = *(uint32_t *)(iStack_28 + 0x14);
@@ -3219,7 +3219,7 @@ uint32_t uVar1;
   reinterpret_cast<game::hc::PB_CloudServerChangeHC*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   uVar1 = stub_ScriptVM_game();
-  stub_ScriptVM_callFunction(uVar1, iRam00aa29c4 + 0xaa29ac, iRam00aa29c8 + 0xaa29ae, uStack_14);
+  stub_ScriptVM_callFunction(uVar1, (uintptr_t)iRam00aa29c4, (uintptr_t)iRam00aa29c8, uStack_14);
   reinterpret_cast<game::hc::PB_CloudServerChangeHC*>(reinterpret_cast<void*>(auStack_24))->~PB_CloudServerChangeHC();
   return;
 }
@@ -3233,8 +3233,8 @@ uint8_t auStack_24 [16];
   stub_PB_UsePackingFcmItemHC_PB_UsePackingFcmItemHC(auStack_24);
   reinterpret_cast<game::hc::PB_UsePackingFcmItemHC*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  if (**(int **)(iRam00aa2a24 + 0xaa2a04) != 0) {
-    stub_PackingFullyCustomModelMgr_handlePackingFcmItemUseResult(**(int **)(iRam00aa2a24 + 0xaa2a04), uStack_14);
+  if (**(int **)((uintptr_t)iRam00aa2a24) != 0) {
+    stub_PackingFullyCustomModelMgr_handlePackingFcmItemUseResult(**(int **)((uintptr_t)iRam00aa2a24), uStack_14);
   }
   reinterpret_cast<game::hc::PB_UsePackingFcmItemHC*>(reinterpret_cast<void*>(auStack_24))->~PB_UsePackingFcmItemHC();
   return;
@@ -3254,7 +3254,7 @@ int iVar1;
   iVar1 = stub_ScriptVM_game();
   if (iVar1 != 0) {
     uVar2 = stub_ScriptVM_game();
-    stub_ScriptVM_callFunction(uVar2, iRam00aa2a88 + 0xaa2a70, iRam00aa2a8c + 0xaa2a72, uStack_14);
+    stub_ScriptVM_callFunction(uVar2, (uintptr_t)iRam00aa2a88, (uintptr_t)iRam00aa2a8c, uStack_14);
   }
   reinterpret_cast<game::hc::PB_CreatePackingCMHC*>(reinterpret_cast<void*>(auStack_24))->~PB_CreatePackingCMHC();
   return;
@@ -3309,8 +3309,8 @@ int iVar1;
   ;
   iVar1 = objId2ActorOnClient(extraout_r1, iStack_20, iStack_20 >> 0x1f);
   if ((iVar1 != 0) &&
-     (piVar2 = (int *)__dynamic_cast(iVar1,*(uint32_t *)(iRam00aa31c8 + 0xaa3152),
-                                     *(uint32_t *)(iRam00aa31cc + 0xaa3154),0),
+     (piVar2 = (int *)__dynamic_cast(iVar1,*(uint32_t *)((uintptr_t)iRam00aa31c8),
+                                     *(uint32_t *)((uintptr_t)iRam00aa31cc),0),
      piVar2 != 0)) {
     if ((iStack_24 < 1) && ((iStack_24 != 0 || (iStack_28 == 0)))) {
       uVar3 = 0;
@@ -3351,8 +3351,8 @@ int *piVar1;
     uVar3 = ((FnPtr_t)(*(void **)(*piVar1 + 0xa8)))();
     iVar2 = stub_ClientActorMgr_findActorByWID((int)uVar3, (int)((uint64_t)uVar3 >> 0x20), uStack_28, iStack_24);
     if ((iVar2 != 0) &&
-       (iVar2 = __dynamic_cast(iVar2,*(uint32_t *)(iRam00aa341c + 0xaa33f4),
-                               *(uint32_t *)(iRam00aa3420 + 0xaa33f6),0), iVar2 != 0)) {
+       (iVar2 = __dynamic_cast(iVar2,*(uint32_t *)((uintptr_t)iRam00aa341c),
+                               *(uint32_t *)((uintptr_t)iRam00aa3420),0), iVar2 != 0)) {
       stub_ClientMob_setTamedOwnerUin(iVar2, uStack_20);
     }
   }
@@ -3379,8 +3379,8 @@ int iVar1;
   reinterpret_cast<game::hc::PB_ActorHeadDisplayIconHC*>(reinterpret_cast<void*>(auStack_38))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   if ((((int)(((iStack_24 >> 0x1f) - iStack_24) - (uint)((uint)(iStack_24 >> 0x1f) < uStack_28)) < 0
-       ) && (**(int **)(iRam00aa35a8 + 0xaa3570) != 0)) &&
-     (iVar1 = stub_WorldManager_findActorByWID(**(int **)(iRam00aa35a8 + 0xaa3570), extraout_r1, uStack_28, iStack_24),
+       ) && (**(int **)((uintptr_t)iRam00aa35a8) != 0)) &&
+     (iVar1 = stub_WorldManager_findActorByWID(**(int **)((uintptr_t)iRam00aa35a8), extraout_r1, uStack_28, iStack_24),
      iVar1 != 0)) {
     stub_ClientActor_setHeadDisplayIcon(iVar1, uStack_20, uStack_1c);
   }
@@ -3433,10 +3433,10 @@ int *piVar1;
   stub_PB_VillageTotemActiveHC_PB_VillageTotemActiveHC(auStack_30);
   reinterpret_cast<game::hc::PB_VillageTotemActiveHC*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  piVar1 = *(int **)(iRam00aa3784 + 0xaa372c);
+  piVar1 = *(int **)((uintptr_t)iRam00aa3784);
   if (*piVar1 != 0) {
     if (iStack_20 == 0) {
-      iStack_20 = *(int *)(**(int **)(iRam00aa3788 + 0xaa3772) + 0x10);
+      iStack_20 = *(int *)(**(int **)((uintptr_t)iRam00aa3788) + 0x10);
     }
     uStack_3c = *(uint32_t *)(iStack_20 + 0x10);
     uStack_38 = *(uint32_t *)(iStack_20 + 0x14);
@@ -3466,7 +3466,7 @@ uint8_t auStack_24 [16];
   stub_PB_PrayTreeStageHC_PB_PrayTreeStageHC(auStack_24);
   reinterpret_cast<game::hc::PB_PrayTreeStageHC*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  stub_HomeLandMgr_SetPrayStage(**(uint32_t **)(iRam00aa3b6c + 0xaa3b52), uStack_14);
+  stub_HomeLandMgr_SetPrayStage(**(uint32_t **)((uintptr_t)iRam00aa3b6c), uStack_14);
   reinterpret_cast<game::hc::PB_PrayTreeStageHC*>(reinterpret_cast<void*>(auStack_24))->~PB_PrayTreeStageHC();
   return;
 }
@@ -3486,7 +3486,7 @@ int iVar1;
   iVar1 = stub_ScriptVM_game();
   if (iVar1 != 0) {
     uVar2 = stub_ScriptVM_game();
-    stub_ScriptVM_callFunction(uVar2, iRam00aa3bd8 + 0xaa3bba, iRam00aa3bdc + 0xaa3bbc, uStack_14, *puStack_18);
+    stub_ScriptVM_callFunction(uVar2, (uintptr_t)iRam00aa3bd8, (uintptr_t)iRam00aa3bdc, uStack_14, *puStack_18);
   }
   reinterpret_cast<game::hc::PB_PrayTreeTimeUpdateHC*>(reinterpret_cast<void*>(auStack_28))->~PB_PrayTreeTimeUpdateHC();
   return;
@@ -3507,7 +3507,7 @@ int iVar1;
   iVar1 = stub_ScriptVM_game();
   if (iVar1 != 0) {
     uVar2 = stub_ScriptVM_game();
-    stub_ScriptVM_callFunction(uVar2, iRam00aa3c48 + 0xaa3c2e, iRam00aa3c4c + 0xaa3c30, *puStack_14, uStack_1c);
+    stub_ScriptVM_callFunction(uVar2, (uintptr_t)iRam00aa3c48, (uintptr_t)iRam00aa3c4c, *puStack_14, uStack_1c);
   }
   reinterpret_cast<game::hc::PB_PrayTreeReqHC*>(reinterpret_cast<void*>(auStack_2c))->~PB_PrayTreeReqHC();
   return;
@@ -3541,7 +3541,7 @@ int iVar1;
     else {
       stub_ClientPlayer_saveArchDataByTicks(iVar1, uStack_24, uStack_1c);
     }
-    if ((iStack_3c + -0xc != *(int *)(iRam00aa3d9c + 0xaa3d48)) &&
+    if ((iStack_3c + -0xc != *(int *)((uintptr_t)iRam00aa3d9c)) &&
        (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_3c + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
       stub_func_0x01871148(iStack_3c + -0xc,auStack_40);
     }
@@ -3562,7 +3562,7 @@ uint32_t uVar1;
   reinterpret_cast<game::hc::PB_Open_HomeCloset_HC*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
   uVar1 = stub_ScriptVM_game();
-  stub_ScriptVM_callFunction(uVar1, iRam00aa3e04 + 0xaa3de8, iRam00aa3e08 + 0xaa3dee, *puStack_1c, *puStack_18);
+  stub_ScriptVM_callFunction(uVar1, (uintptr_t)iRam00aa3e04, (uintptr_t)iRam00aa3e08, *puStack_1c, *puStack_18);
   reinterpret_cast<game::hc::PB_Open_HomeCloset_HC*>(reinterpret_cast<void*>(auStack_2c))->~PB_Open_HomeCloset_HC();
   return;
 }
@@ -3584,11 +3584,11 @@ int iVar1;
   stub_PB_LightningHC_PB_LightningHC(auStack_24);
   reinterpret_cast<game::hc::PB_LightningHC*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  if (((**(int **)(iRam00aa3f58 + 0xaa3f0c) != 0) &&
-      (iVar1 = *(int *)(**(int **)(iRam00aa3f58 + 0xaa3f0c) + 0x90), iVar1 != 0)) &&
+  if (((**(int **)((uintptr_t)iRam00aa3f58) != 0) &&
+      (iVar1 = *(int *)(**(int **)((uintptr_t)iRam00aa3f58) + 0x90), iVar1 != 0)) &&
      (iVar1 = *(int *)(iVar1 + 0x10), iVar1 != 0)) {
     if (iStack_14 == 0) {
-      iStack_14 = *(int *)(**(int **)(iRam00aa3f5c + 0xaa3f48) + 0x10);
+      iStack_14 = *(int *)(**(int **)((uintptr_t)iRam00aa3f5c) + 0x10);
     }
     uStack_30 = *(uint32_t *)(iStack_14 + 0x10);
     uStack_2c = *(uint32_t *)(iStack_14 + 0x14);
@@ -3636,7 +3636,7 @@ int *piVar1;
           iVar2 = iVar2 + 1;
         } while (iVar2 < iStack_24);
       }
-      stub_GameEventQue_postBackpackChange(**(uint32_t **)(iRam00aa4134 + 0xaa4114), uRam00aa4138);
+      stub_GameEventQue_postBackpackChange(**(uint32_t **)((uintptr_t)iRam00aa4134), uRam00aa4138);
     }
   }
   reinterpret_cast<game::hc::PB_UpdateMobBackpackHC*>(reinterpret_cast<void*>(auStack_40))->~PB_UpdateMobBackpackHC();
@@ -3721,10 +3721,10 @@ int iVar1;
   ;
   iVar1 = stub_ScriptVM_game();
   if (iVar1 != 0) {
-    piVar3 = *(int **)(iRam00aa45f4 + 0xaa45c0);
+    piVar3 = *(int **)((uintptr_t)iRam00aa45f4);
     if (*piVar3 != 0) {
       uVar2 = stub_ScriptVM_game();
-      stub_ScriptVM_callFunction(uVar2, iRam00aa45f8 + 0xaa45d8, iRam00aa45fc + 0xaa45de, *piVar3, uStack_18, uStack_14);
+      stub_ScriptVM_callFunction(uVar2, (uintptr_t)iRam00aa45f8, (uintptr_t)iRam00aa45fc, *piVar3, uStack_18, uStack_14);
     }
   }
   reinterpret_cast<game::hc::PB_UseItemByHomelandHC*>(reinterpret_cast<void*>(auStack_28))->~PB_UseItemByHomelandHC();
@@ -3742,8 +3742,8 @@ int iVar1;
   stub_PB_GodTempleCreateHC_PB_GodTempleCreateHC(auStack_28);
   reinterpret_cast<game::hc::PB_GodTempleCreateHC*>(reinterpret_cast<void*>(auStack_28))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  if ((**(int **)(iRam00aa4664 + 0xaa463c) != 0) &&
-     (iVar1 = stub_WorldManager_getWorld(**(int **)(iRam00aa4664 + 0xaa463c), uStack_14), iVar1 != 0)) {
+  if ((**(int **)((uintptr_t)iRam00aa4664) != 0) &&
+     (iVar1 = stub_WorldManager_getWorld(**(int **)((uintptr_t)iRam00aa4664), uStack_14), iVar1 != 0)) {
     *(uint8_t *)(iVar1 + iRam00aa4668) = uStack_18;
   }
   reinterpret_cast<game::hc::PB_GodTempleCreateHC*>(reinterpret_cast<void*>(auStack_28))->~PB_GodTempleCreateHC();
@@ -3760,7 +3760,7 @@ int iVar1;
   stub_PB_HomelandRanchInfoHC_PB_HomelandRanchInfoHC(auStack_58);
   reinterpret_cast<game::hc::PB_HomelandRanchInfoHC*>(reinterpret_cast<void*>(auStack_58))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  iVar1 = **(int **)(iRam00aa46e0 + 0xaa46a4);
+  iVar1 = **(int **)((uintptr_t)iRam00aa46e0);
   if (iVar1 != 0) {
     reinterpret_cast<game::hc::PB_HomelandRanchInfoHC*>(reinterpret_cast<void*>(auStack_34))->~PB_HomelandRanchInfoHC();
   reinterpret_cast<game::hc::PB_HomelandRanchInfoHC*>(reinterpret_cast<void*>(auStack_58))->~PB_HomelandRanchInfoHC();
@@ -3783,8 +3783,8 @@ int iVar1;
   stub_PB_CustomBaseModelHC_PB_CustomBaseModelHC(auStack_2c);
   reinterpret_cast<game::hc::PB_CustomBaseModelHC*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4))
   ;
-  if ((**(int **)(iRam00aa4760 + 0xaa471e) != 0) &&
-     (iVar1 = *(int *)(**(int **)(iRam00aa4760 + 0xaa471e) + 0x20), iVar1 != 0)) {
+  if ((**(int **)((uintptr_t)iRam00aa4760) != 0) &&
+     (iVar1 = *(int *)(**(int **)((uintptr_t)iRam00aa4760) + 0x20), iVar1 != 0)) {
     stub_BaseSettingManager_setPlayerBaseModelData(iVar1, *puStack_14, uStack_18);
     iVar1 = uin2Player(uStack_1c);
     if (iVar1 != 0) {
@@ -3823,7 +3823,7 @@ int iVar1;
       while( true ) {
         stub_func_0x01871e10((uintptr_t)&iStack_58,*(uint32_t *)(iStack_40 + iVar3 * 4));
         stub_func_0x01871e10((uintptr_t)&iStack_54,*(uint32_t *)(iStack_30 + iVar3 * 4));
-        iVar2 = *(int *)(iRam00aa49d4 + 0xaa4958);
+        iVar2 = *(int *)((uintptr_t)iRam00aa49d4);
         iVar4 = iStack_54 + -0xc;
         if ((iVar4 != iVar2) && (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_54 + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
           stub_func_0x01871148(iVar4,auStack_5c);
@@ -3953,7 +3953,7 @@ int iVar1;
   }
   else {
     uVar2 = stub_ScriptVM_game();
-    stub_ScriptVM_callFunction(uVar2, iRam00aa5598 + 0xaa5584, iRam00aa559c + 0xaa5586, n1, v3);
+    stub_ScriptVM_callFunction(uVar2, (uintptr_t)iRam00aa5598, (uintptr_t)iRam00aa559c, n1, v3);
   }
   return;
 }
@@ -3996,8 +3996,8 @@ void MpGameSurvive::handleCloudRoomOnwerStartGame2Host(int n1, uintptr_t p2, uin
   uintptr_t __b_p2 = (uintptr_t)p2;
 int iVar1;
 
-  stub_Ogre_LogSetCurParam(iRam00aa5688 + 0xaa5648, uRam00aa568c, 2, v3, v3);
-  stub_Ogre_LogMessage(iRam00aa5690 + 0xaa5650);
+  stub_Ogre_LogSetCurParam((uintptr_t)iRam00aa5688, uRam00aa568c, 2, v3, v3);
+  stub_Ogre_LogMessage((uintptr_t)iRam00aa5690);
   iVar1 = uin2Player(n1);
   if (iVar1 == 0) {
     sendError2Client(n1, 0x10);
@@ -4206,7 +4206,7 @@ int *piVar1;
     stub_PB_BlockPunchCH_PB_BlockPunchCH(auStack_30);
     reinterpret_cast<game::ch::PB_BlockPunchCH*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     if (iStack_18 == 0) {
-      iStack_18 = *(int *)(**(int **)(iRam00aa6f74 + 0xaa6f64) + 0x18);
+      iStack_18 = *(int *)(**(int **)((uintptr_t)iRam00aa6f74) + 0x18);
     }
     uStack_3c = *(uint32_t *)(iStack_18 + 0x10);
     uStack_38 = *(uint32_t *)(iStack_18 + 0x14);
@@ -4240,7 +4240,7 @@ int *piVar1;
     stub_PB_ItemUseCH_PB_ItemUseCH(auStack_54);
     reinterpret_cast<game::ch::PB_ItemUseCH*>(reinterpret_cast<void*>(auStack_54))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     if (iStack_2c == 0) {
-      iStack_2c = *(int *)(**(int **)(iRam00aa7040 + 0xaa7030) + 0x28);
+      iStack_2c = *(int *)(**(int **)((uintptr_t)iRam00aa7040) + 0x28);
     }
     uVar2 = __fb((float)(int32_t)__w32(*(uint32_t *)(iStack_2c + 0x10)));
     uVar3 = __fb((float)(int32_t)__w32(*(uint32_t *)(iStack_2c + 0x14)));
@@ -4271,8 +4271,8 @@ int iVar1;
   ;
   iVar1 = objId2ActorOnClient(extraout_r1, uStack_20, uStack_1c);
   if ((iVar1 != 0) &&
-     (uVar2 = __dynamic_cast(iVar1,*(uint32_t *)(iRam00aa70bc + 0xaa7090),
-                             *(uint32_t *)(iRam00aa70c0 + 0xaa7092),0), (int)uVar2 != 0)) {
+     (uVar2 = __dynamic_cast(iVar1,*(uint32_t *)((uintptr_t)iRam00aa70bc),
+                             *(uint32_t *)((uintptr_t)iRam00aa70c0),0), (int)uVar2 != 0)) {
     stub_ClientPlayer_setHookObj((int)uVar2, (int)((uint64_t)uVar2 >> 0x20), uStack_18, uStack_14, 0);
   }
   reinterpret_cast<game::ch::PB_SetHookCH*>(reinterpret_cast<void*>(auStack_30))->~PB_SetHookCH();
@@ -4337,7 +4337,7 @@ int *piVar1;
     if (iVar2 != 0) {
       iVar5 = iStack_30;
       if (iStack_30 == 0) {
-        iVar5 = *(int *)(**(int **)(iRam00aa7664 + 0xaa7652) + 0x28);
+        iVar5 = *(int *)(**(int **)((uintptr_t)iRam00aa7664) + 0x28);
       }
       uVar3 = __fb((float)(int32_t)__w32(*(uint32_t *)(iVar5 + 0x10)));
       uVar4 = __fb((float)(int32_t)__w32(*(uint32_t *)(iVar5 + 0x14)));
@@ -4372,7 +4372,7 @@ int *piVar1;
     reinterpret_cast<game::ch::PB_AccountHorseCH*>(reinterpret_cast<void*>(auStack_34))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     if (iStack_20 == 1) {
       uVar2 = stub_ScriptVM_game();
-      stub_ScriptVM_callFunction(uVar2, iRam00aa7994 + 0xaa797c, iRam00aa7998 + 0xaa7980, n1, uStack_24, 0);
+      stub_ScriptVM_callFunction(uVar2, (uintptr_t)iRam00aa7994, (uintptr_t)iRam00aa7998, n1, uStack_24, 0);
     }
     else if (iStack_20 == 2) {
       ((FnPtr_t)(*(void **)(*piVar1 + iRam00aa7990)))(piVar1);
@@ -4443,7 +4443,7 @@ int iVar1;
     stub_PB_BackPackSetItemCH_PB_BackPackSetItemCH(auStack_2c);
     reinterpret_cast<game::ch::PB_BackPackSetItemCH*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     uVar3 = stub_ClientPlayer_getBackPack(iVar1);
-    stub_BackPack_setItem(uVar3, uStack_1c, uStack_18, uStack_14, iRam00aa7cdc + 0xaa7cb6);
+    stub_BackPack_setItem(uVar3, uStack_1c, uStack_18, uStack_14, (uintptr_t)iRam00aa7cdc);
     reinterpret_cast<game::ch::PB_BackPackSetItemCH*>(reinterpret_cast<void*>(auStack_2c))->~PB_BackPackSetItemCH();
   }
   return;
@@ -4465,7 +4465,7 @@ int iVar1;
     stub_PB_BackPackSetItemWithoutLimitCH_PB_BackPackSetItemWithoutLimitCH(auStack_30);
     reinterpret_cast<game::ch::PB_BackPackSetItemWithoutLimitCH*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     uVar2 = stub_ClientPlayer_getBackPack(iVar1);
-    stub_BackPack_setItemWithoutLimit(uVar2, uStack_20, uStack_1c, uStack_14, *puStack_18, iRam00aa7d54 + 0xaa7d3a);
+    stub_BackPack_setItemWithoutLimit(uVar2, uStack_20, uStack_1c, uStack_14, *puStack_18, (uintptr_t)iRam00aa7d54);
     reinterpret_cast<game::ch::PB_BackPackSetItemWithoutLimitCH*>(reinterpret_cast<void*>(auStack_30))->~PB_BackPackSetItemWithoutLimitCH();
   }
   return;
@@ -4697,7 +4697,7 @@ int iVar1;
     stub_PB_GunInfoCH_PB_GunInfoCH(auStack_48);
     reinterpret_cast<game::ch::PB_GunInfoCH*>(reinterpret_cast<void*>(auStack_48))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     if (iStack_30 == 0) {
-      iStack_30 = *(int *)(**(int **)(iRam00aa8e08 + 0xaa8df8) + 0x18);
+      iStack_30 = *(int *)(**(int **)((uintptr_t)iRam00aa8e08) + 0x18);
     }
     uVar2 = __fb((float)(int32_t)__w32(*(uint32_t *)(iStack_30 + 0x10)));
     uVar3 = __fb((float)(int32_t)__w32(*(uint32_t *)(iStack_30 + 0x14)));
@@ -4772,7 +4772,7 @@ int iVar1;
     stub_PB_YMChangeRoleCH_PB_YMChangeRoleCH(auStack_24);
     reinterpret_cast<game::ch::PB_YMChangeRoleCH*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     uVar2 = stub_ScriptVM_game();
-    stub_ScriptVM_callFunction(uVar2, iRam00aa9178 + 0xaa9154, iRam00aa917c + 0xaa9156, uStack_14);
+    stub_ScriptVM_callFunction(uVar2, (uintptr_t)iRam00aa9178, (uintptr_t)iRam00aa917c, uStack_14);
     reinterpret_cast<game::ch::PB_YMChangeRoleCH*>(reinterpret_cast<void*>(auStack_24))->~PB_YMChangeRoleCH();
   }
   return;
@@ -4990,7 +4990,7 @@ uint32_t uVar1;
       uVar1 = uStack_40;
     }
     if (iStack_38 == 0) {
-      iStack_38 = *(int *)(**(int **)(iRam00aa9a9c + 0xaa9946) + 0x28);
+      iStack_38 = *(int *)(**(int **)((uintptr_t)iRam00aa9a9c) + 0x28);
     }
     uStack_6c = *(uint32_t *)(iStack_38 + 0x10);
     uStack_68 = *(uint32_t *)(iStack_38 + 0x14);
@@ -5182,7 +5182,7 @@ int *piVar1;
     sendError2Client(n1, 0x10);
   }
   else {
-    uVar3 = **(uint32_t **)(iRam00aaa324 + 0xaaa2e6);
+    uVar3 = **(uint32_t **)((uintptr_t)iRam00aaa324);
     uVar2 = ((FnPtr_t)(*(void **)(*piVar1 + iRam00aaa328)))();
     uVar2 = stub_DefManager_getRoleSkinDef(uVar3, uVar2);
     ((FnPtr_t)(*(void **)(*piVar1 + iRam00aaa32c)))(piVar1,uVar2);
@@ -5212,8 +5212,8 @@ int iVar1;
     uVar3 = ((FnPtr_t)(*(void **)(**(int **)(iVar1 + 0x90) + 0xa8)))();
     iVar1 = stub_ClientActorMgr_findActorByWID((int)uVar3, (int)((uint64_t)uVar3 >> 0x20), uStack_28, uStack_24);
     if ((iVar1 != 0) &&
-       (piVar2 = (int *)__dynamic_cast(iVar1,*(uint32_t *)(iRam00aaa3cc + 0xaaa394),
-                                       *(uint32_t *)(iRam00aaa3d0 + 0xaaa396),0),
+       (piVar2 = (int *)__dynamic_cast(iVar1,*(uint32_t *)((uintptr_t)iRam00aaa3cc),
+                                       *(uint32_t *)((uintptr_t)iRam00aaa3d0),0),
        piVar2 != 0)) {
       ((FnPtr_t)(*(void **)(*piVar2 + 0x470)))(piVar2,2);
     }
@@ -5262,7 +5262,7 @@ int iVar1;
   }
   else {
     if (iStack_1c == 0) {
-      iStack_1c = *(int *)(**(int **)(iRam00aaa4fc + 0xaaa4d8) + 0x10);
+      iStack_1c = *(int *)(**(int **)((uintptr_t)iRam00aaa4fc) + 0x10);
     }
     uStack_38 = *(uint32_t *)(iStack_1c + 0x10);
     uStack_34 = *(uint32_t *)(iStack_1c + 0x14);
@@ -5270,8 +5270,8 @@ int iVar1;
     piVar2 = (int *)((FnPtr_t)(*(void **)(**(int **)(iVar1 + 0x90) + 0xa4)))();
     iVar1 = ((FnPtr_t)(*(void **)(*piVar2 + 0x14)))(piVar2,&uStack_38);
     if ((iVar1 != 0) &&
-       (iVar1 = __dynamic_cast(iVar1,*(uint32_t *)(iRam00aaa4f4 + 0xaaa4b6),
-                               *(uint32_t *)(iRam00aaa4f8 + 0xaaa4b8),0), iVar1 != 0)) {
+       (iVar1 = __dynamic_cast(iVar1,*(uint32_t *)((uintptr_t)iRam00aaa4f4),
+                               *(uint32_t *)((uintptr_t)iRam00aaa4f8),0), iVar1 != 0)) {
       stub_ContainerBuildBluePrint_syncPreBlocks(iVar1, n1);
     }
   }
@@ -5304,7 +5304,7 @@ int iVar1;
   }
   else {
     if (iStack_28 == 0) {
-      iStack_28 = *(int *)(**(int **)(iRam00aaa5bc + 0xaaa59e) + 0x10);
+      iStack_28 = *(int *)(**(int **)((uintptr_t)iRam00aaa5bc) + 0x10);
     }
     uStack_44 = *(uint32_t *)(iStack_28 + 0x10);
     uStack_40 = *(uint32_t *)(iStack_28 + 0x14);
@@ -5346,7 +5346,7 @@ int iVar1;
   reinterpret_cast<game::ch::PB_SelectMobSpawnerCH*>(reinterpret_cast<void*>(auStack_4c))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4))
   ;
   if (iStack_3c == 0) {
-    iStack_3c = *(int *)(**(int **)(iRam00aaa6a0 + 0xaaa682) + 0x10);
+    iStack_3c = *(int *)(**(int **)((uintptr_t)iRam00aaa6a0) + 0x10);
   }
   uStack_58 = *(uint32_t *)(iStack_3c + 0x10);
   uStack_54 = *(uint32_t *)(iStack_3c + 0x14);
@@ -5378,9 +5378,9 @@ uint8_t auStack_2c [20];
   stub_PB_TransferRecordHC_PB_TransferRecordHC(auStack_2c);
   reinterpret_cast<game::hc::PB_TransferRecordHC*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4))
   ;
-  if (**(int **)(iRam00aaa70c + 0xaaa6dc) != 0) {
+  if (**(int **)((uintptr_t)iRam00aaa70c) != 0) {
     if (cStack_18 == '\0') {
-      stub_TransferMgr_deleteTransferDataByOthers(**(int **)(iRam00aaa70c + 0xaaa6dc), auStack_2c, 0);
+      stub_TransferMgr_deleteTransferDataByOthers(**(int **)((uintptr_t)iRam00aaa70c), auStack_2c, 0);
     }
     else {
       stub_TransferMgr_updateTransferDataByOthers();
@@ -5398,8 +5398,8 @@ uint8_t auStack_34 [40];
   stub_PB_TransferNameTipHC_PB_TransferNameTipHC(auStack_34);
   reinterpret_cast<game::hc::PB_TransferNameTipHC*>(reinterpret_cast<void*>(auStack_34))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4))
   ;
-  if (**(int **)(iRam00aaa768 + 0xaaa748) != 0) {
-    stub_TransferMgr_updateTransferStatusByClient(**(int **)(iRam00aaa768 + 0xaaa748), auStack_34);
+  if (**(int **)((uintptr_t)iRam00aaa768) != 0) {
+    stub_TransferMgr_updateTransferStatusByClient(**(int **)((uintptr_t)iRam00aaa768), auStack_34);
   }
   reinterpret_cast<game::hc::PB_TransferNameTipHC*>(reinterpret_cast<void*>(auStack_34))->~PB_TransferNameTipHC();
   return;
@@ -5413,8 +5413,8 @@ uint8_t auStack_2c [32];
   stub_PB_TransferTargetHC_PB_TransferTargetHC(auStack_2c);
   reinterpret_cast<game::hc::PB_TransferTargetHC*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4))
   ;
-  if (**(int **)(iRam00aaa7c4 + 0xaaa7a4) != 0) {
-    stub_TransferMgr_transferTargetByClient(**(int **)(iRam00aaa7c4 + 0xaaa7a4), auStack_2c);
+  if (**(int **)((uintptr_t)iRam00aaa7c4) != 0) {
+    stub_TransferMgr_transferTargetByClient(**(int **)((uintptr_t)iRam00aaa7c4), auStack_2c);
   }
   reinterpret_cast<game::hc::PB_TransferTargetHC*>(reinterpret_cast<void*>(auStack_2c))->~PB_TransferTargetHC();
   return;
@@ -5485,7 +5485,7 @@ int iVar1;
   }
   else {
     if (iStack_1c == 0) {
-      iStack_1c = *(int *)(**(int **)(iRam00aab584 + 0xaab55e) + 0x10);
+      iStack_1c = *(int *)(**(int **)((uintptr_t)iRam00aab584) + 0x10);
     }
     uStack_38 = *(uint32_t *)(iStack_1c + 0x10);
     uStack_34 = *(uint32_t *)(iStack_1c + 0x14);
@@ -5493,8 +5493,8 @@ int iVar1;
     piVar2 = (int *)((FnPtr_t)(*(void **)(**(int **)(iVar1 + 0x90) + 0xa4)))();
     iVar1 = ((FnPtr_t)(*(void **)(*piVar2 + 0x14)))(piVar2,&uStack_38);
     if ((iVar1 != 0) &&
-       (piVar2 = (int *)__dynamic_cast(iVar1,*(uint32_t *)(iRam00aab57c + 0xaab532),
-                                       *(uint32_t *)(iRam00aab580 + 0xaab534),0),
+       (piVar2 = (int *)__dynamic_cast(iVar1,*(uint32_t *)((uintptr_t)iRam00aab57c),
+                                       *(uint32_t *)((uintptr_t)iRam00aab580),0),
        piVar2 != 0)) {
       ((FnPtr_t)(*(void **)(*piVar2 + 0xdc)))();
       stub_ContainerWorkshop_syncPreBlocks(piVar2, n1);
@@ -5523,10 +5523,10 @@ int iVar1;
   ;
   iVar1 = checkPlayerByMsg2Host(n1, 0);
   if (iVar1 != 0) {
-    piVar2 = *(int **)(iRam00aab62c + 0xaab5d2);
+    piVar2 = *(int **)((uintptr_t)iRam00aab62c);
     if (*piVar2 != 0) {
       if (iStack_38 == 0) {
-        iStack_38 = *(int *)(**(int **)(iRam00aab630 + 0xaab614) + 0x18);
+        iStack_38 = *(int *)(**(int **)((uintptr_t)iRam00aab630) + 0x18);
       }
       stub_PB_Vector3_PB_Vector3_2(auStack_34, iStack_38);
       stub_VehicleMgr_createVehicleWithItem(*piVar2, iVar1, uStack_24, uStack_20, uStack_1c, uStack_3c, uStack_40);
@@ -5557,7 +5557,7 @@ int iVar1;
   }
   else {
     if (iStack_1c == 0) {
-      iStack_1c = *(int *)(**(int **)(iRam00aab6f0 + 0xaab6cc) + 0x10);
+      iStack_1c = *(int *)(**(int **)((uintptr_t)iRam00aab6f0) + 0x10);
     }
     uStack_38 = *(uint32_t *)(iStack_1c + 0x10);
     uStack_34 = *(uint32_t *)(iStack_1c + 0x14);
@@ -5565,8 +5565,8 @@ int iVar1;
     piVar2 = (int *)((FnPtr_t)(*(void **)(**(int **)(iVar1 + 0x90) + 0xa4)))();
     iVar1 = ((FnPtr_t)(*(void **)(*piVar2 + 0x14)))(piVar2,&uStack_38);
     if ((iVar1 != 0) &&
-       (iVar1 = __dynamic_cast(iVar1,*(uint32_t *)(iRam00aab6e8 + 0xaab6aa),
-                               *(uint32_t *)(iRam00aab6ec + 0xaab6ac),0), iVar1 != 0)) {
+       (iVar1 = __dynamic_cast(iVar1,*(uint32_t *)((uintptr_t)iRam00aab6e8),
+                               *(uint32_t *)((uintptr_t)iRam00aab6ec),0), iVar1 != 0)) {
       stub_ContainerWorkshop_startBlocksByClient(iVar1, n1);
     }
   }
@@ -5609,8 +5609,8 @@ int *piVar1;
       iVar2 = stub_ClientActorMgr_findActorByWID((int)uVar4, (int)((uint64_t)uVar4 >> 0x20), iStack_20, iStack_1c);
       if ((iVar2 != 0) &&
          ((iVar3 = ((FnPtr_t)(*(void **)(*piVar1 + 0xb4)))(piVar1), iVar3 == 0 &&
-          (iVar2 = __dynamic_cast(iVar2,*(uint32_t *)(iRam00aaba30 + 0xaab9f2),
-                                  *(uint32_t *)(iRam00aaba34 + 0xaab9f4),0), iVar2 != 0)))) {
+          (iVar2 = __dynamic_cast(iVar2,*(uint32_t *)((uintptr_t)iRam00aaba30),
+                                  *(uint32_t *)((uintptr_t)iRam00aaba34),0), iVar2 != 0)))) {
         stub_ActorVehicleAssemble_reset();
       }
     }
@@ -5875,7 +5875,7 @@ int iVar1;
   else {
     stub_PB_CSPlayerPermitCH_PB_CSPlayerPermitCH(auStack_30);
     reinterpret_cast<game::ch::PB_CSPlayerPermitCH*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
-    stub_PermitsManager_updateCSPermitMsgByClient(**(uint32_t **)(iRam00aac5d0 + 0xaac5a6), n1, auStack_30);
+    stub_PermitsManager_updateCSPermitMsgByClient(**(uint32_t **)((uintptr_t)iRam00aac5d0), n1, auStack_30);
     reinterpret_cast<game::ch::PB_CSPlayerPermitCH*>(reinterpret_cast<void*>(auStack_30))->~PB_CSPlayerPermitCH();
   }
   return;
@@ -5895,7 +5895,7 @@ int iVar1;
   else {
     stub_PB_CSAuthorityHC_PB_CSAuthorityHC(auStack_34);
     reinterpret_cast<game::hc::PB_CSAuthorityHC*>(reinterpret_cast<void*>(auStack_34))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
-    stub_PermitsManager_onCSAuthorityReset_3(**(uint32_t **)(iRam00aac658 + 0xaac61a), auStack_34);
+    stub_PermitsManager_onCSAuthorityReset_3(**(uint32_t **)((uintptr_t)iRam00aac658), auStack_34);
     uVar2 = stub_GameNetManager_getInstance();
     stub_GameNetManager_sendBroadCast(uVar2, uRam00aac65c, auStack_34, 0, 1, 3);
     reinterpret_cast<game::hc::PB_CSAuthorityHC*>(reinterpret_cast<void*>(auStack_34))->~PB_CSAuthorityHC();
@@ -5920,7 +5920,7 @@ int iVar1;
     stub_PB_SSTaskHC_PB_SSTaskHC(auStack_2c);
     reinterpret_cast<game::hc::PB_SSTaskHC*>(reinterpret_cast<void*>(auStack_2c))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     uVar2 = stub_ScriptVM_game();
-    stub_ScriptVM_callFunction(uVar2, iRam00aac6dc + 0xaac6b0, iRam00aac6e0 + 0xaac6b2, n1, uStack_18, *puStack_14);
+    stub_ScriptVM_callFunction(uVar2, (uintptr_t)iRam00aac6dc, (uintptr_t)iRam00aac6e0, n1, uStack_18, *puStack_14);
     reinterpret_cast<game::hc::PB_SSTaskHC*>(reinterpret_cast<void*>(auStack_2c))->~PB_SSTaskHC();
   }
   return;
@@ -5959,7 +5959,7 @@ int iVar1;
     stub_PB_CSChangePlayerTeamCH_PB_CSChangePlayerTeamCH(auStack_28);
     reinterpret_cast<game::ch::PB_CSChangePlayerTeamCH*>(reinterpret_cast<void*>(auStack_28))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     uVar2 = stub_ScriptVM_game();
-    stub_ScriptVM_callFunction(uVar2, iRam00aacc00 + 0xaacbda, iRam00aacc04 + 0xaacbdc, uStack_18, uStack_14);
+    stub_ScriptVM_callFunction(uVar2, (uintptr_t)iRam00aacc00, (uintptr_t)iRam00aacc04, uStack_18, uStack_14);
     reinterpret_cast<game::ch::PB_CSChangePlayerTeamCH*>(reinterpret_cast<void*>(auStack_28))->~PB_CSChangePlayerTeamCH();
   }
   return;
@@ -5992,10 +5992,10 @@ int iVar1;
     stub_PB_MapEditRevokeCH_PB_MapEditRevokeCH(auStack_24);
     reinterpret_cast<game::ch::PB_MapEditRevokeCH*>(reinterpret_cast<void*>(auStack_24))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     if (cStack_14 == '\0') {
-      stub_MapEditManager_RecoverCmdByClient(**(uint32_t **)(iRam00aacfa0 + 0xaacf68), n1);
+      stub_MapEditManager_RecoverCmdByClient(**(uint32_t **)((uintptr_t)iRam00aacfa0), n1);
     }
     else {
-      stub_MapEditManager_RevokeCmdByClient(**(uint32_t **)(iRam00aacfa4 + 0xaacf80), n1);
+      stub_MapEditManager_RevokeCmdByClient(**(uint32_t **)((uintptr_t)iRam00aacfa4), n1);
     }
     reinterpret_cast<game::ch::PB_MapEditRevokeCH*>(reinterpret_cast<void*>(auStack_24))->~PB_MapEditRevokeCH();
   }
@@ -6022,7 +6022,7 @@ int *piVar1;
     stub_PB_UsePackingFCMItemCH_PB_UsePackingFCMItemCH(auStack_30);
     reinterpret_cast<game::ch::PB_UsePackingFCMItemCH*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     if (iStack_20 == 0) {
-      iStack_20 = *(int *)(**(int **)(iRam00aad140 + 0xaad122) + 0x10);
+      iStack_20 = *(int *)(**(int **)((uintptr_t)iRam00aad140) + 0x10);
     }
     ((FnPtr_t)(*(void **)(*piVar1 + 0x3c4)))
               (piVar1,uStack_1c,*(uint32_t *)(iStack_20 + 0x10),*(uint32_t *)(iStack_20 + 0x14),
@@ -6054,7 +6054,7 @@ int iVar1;
     reinterpret_cast<game::ch::PB_InputContentCH*>(reinterpret_cast<void*>(auStack_38))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     stub_func_0x01871e10((uintptr_t)&iStack_3c,uStack_20);
     stub_ClientPlayer_onInputContent(iVar1, (uintptr_t)&iStack_3c, 0);
-    if ((iStack_3c + -0xc != *(int *)(iRam00aad468 + 0xaad414)) &&
+    if ((iStack_3c + -0xc != *(int *)((uintptr_t)iRam00aad468)) &&
        (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_3c + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
       stub_func_0x01871148(iStack_3c + -0xc,auStack_40);
     }
@@ -6082,7 +6082,7 @@ int iVar1;
     reinterpret_cast<game::ch::PB_InputKeyCH*>(reinterpret_cast<void*>(auStack_38))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     stub_func_0x01871e10((uintptr_t)&iStack_3c,uStack_20);
     stub_ClientPlayer_triggerInputEvent(iVar1, uStack_1c, iStack_3c);
-    if ((iStack_3c + -0xc != *(int *)(iRam00aad520 + 0xaad4cc)) &&
+    if ((iStack_3c + -0xc != *(int *)((uintptr_t)iRam00aad520)) &&
        (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_3c + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
       stub_func_0x01871148(iStack_3c + -0xc,auStack_40);
     }
@@ -6123,7 +6123,7 @@ int *piVar1;
       uVar3 = stub_ClientActorMgr_findActorByWID((int)uVar4, (int)((uint64_t)uVar4 >> 0x20), iStack_28, iStack_24);
     }
     if (iStack_20 == 0) {
-      iStack_20 = *(int *)(**(int **)(iRam00aad7c0 + 0xaad7ae) + 0x18);
+      iStack_20 = *(int *)(**(int **)((uintptr_t)iRam00aad7c0) + 0x18);
     }
     ((FnPtr_t)(*(void **)(*piVar1 + 0x2e4)))
               (piVar1,uVar3,*(uint32_t *)(iStack_20 + 0x10),*(uint32_t *)(iStack_20 + 0x14),
@@ -6153,7 +6153,7 @@ int iVar1;
     stub_PB_CustomModelPrepareCH_PB_CustomModelPrepareCH(auStack_30);
     reinterpret_cast<game::ch::PB_CustomModelPrepareCH*>(reinterpret_cast<void*>(auStack_30))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
     *(bool *)(iVar1 + iRam00aad9a8) = iStack_1c != 0;
-    stub_CustomModelMgr_syncCustomModelData(**(uint32_t **)(iRam00aad9ac + 0xaad978), iVar1, uStack_20, 0, iStack_1c == 0);
+    stub_CustomModelMgr_syncCustomModelData(**(uint32_t **)((uintptr_t)iRam00aad9ac), iVar1, uStack_20, 0, iStack_1c == 0);
     reinterpret_cast<game::ch::PB_CustomModelPrepareCH*>(reinterpret_cast<void*>(auStack_30))->~PB_CustomModelPrepareCH();
   }
   return;
@@ -6227,7 +6227,7 @@ int *piVar1;
     pcVar3 = *(FnPtr_t *)(*piVar1 + 0x478);
     stub_func_0x01871e10((uintptr_t)&iStack_40,uStack_2c);
     (*pcVar3)(piVar1,uStack_28,(uintptr_t)&iStack_40,uStack_24,uStack_20,uStack_1c);
-    if ((iStack_40 + -0xc != *(int *)(iRam00aadf9c + 0xaadf4e)) &&
+    if ((iStack_40 + -0xc != *(int *)((uintptr_t)iRam00aadf9c)) &&
        (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_40 + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
       stub_func_0x01871148(iStack_40 + -0xc,auStack_44);
     }
@@ -6250,7 +6250,7 @@ int iVar1;
   else {
     stub_PB_HomeLandRanchUpdateAnimalStateCH_PB_HomeLandRanchUpdateAnimalStateCH(auStack_50);
     reinterpret_cast<game::ch::PB_HomeLandRanchUpdateAnimalStateCH*>(reinterpret_cast<void*>(auStack_50))->ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
-    iVar1 = **(int **)(iRam00aae030 + 0xaadfe8);
+    iVar1 = **(int **)((uintptr_t)iRam00aae030);
     if (iVar1 != 0) {
       reinterpret_cast<game::ch::PB_HomeLandRanchUpdateAnimalStateCH*>(reinterpret_cast<void*>(auStack_30))->~PB_HomeLandRanchUpdateAnimalStateCH();
   reinterpret_cast<game::ch::PB_HomeLandRanchUpdateAnimalStateCH*>(reinterpret_cast<void*>(auStack_50))->~PB_HomeLandRanchUpdateAnimalStateCH();

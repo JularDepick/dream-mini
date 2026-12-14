@@ -13,7 +13,7 @@ AITransfiguration::AITransfiguration()
 // ---- ~AITransfiguration @ 006be078
 AITransfiguration::~AITransfiguration()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006be090 + 0x6be082) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006be090) + 8U;
   AIBase::~AIBase();
   return;
 }

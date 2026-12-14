@@ -91,7 +91,7 @@ BlockHonorFrame::~BlockHonorFrame()
 // ---- getClassName @ 00dc06c0
 int BlockHonorFrame::getClassName() const
 {
-  return (int)(iRam00dc06c8 + 0xdc06c6);
+  return (int)((uintptr_t)iRam00dc06c8);
 }
 
 // ---- getGeomName @ 00dc06d0
@@ -142,10 +142,10 @@ undefined4 BlockHonorFrame::onTrigger(World* p1, WCoord const& p2, DirectionType
   int iVar1 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)p1, 0) + 8)))(p1);
   if (iVar1 == 0) {
     uint32_t uin = (uint32_t)(uintptr_t)p4->getUin();
-    uint32_t accUin = reinterpret_cast<ClientAccountMgr *>(**(uint32_t **)(iRam00dc0820 + 0xdc07fa))->getUin();
+    uint32_t accUin = reinterpret_cast<ClientAccountMgr *>(**(uint32_t **)((uintptr_t)iRam00dc0820))->getUin();
     if (uin == accUin) {
       Ogre::ScriptVM *vm = Ogre::ScriptVM::game();
-      vm->callFunction((char const *)(iRam00dc0824 + 0xdc0816), (char const *)(iRam00dc0828 + 0xdc081c),
+      vm->callFunction((char const *)((uintptr_t)iRam00dc0824), (char const *)((uintptr_t)iRam00dc0828),
         ui01_fldd((uintptr_t)&p2, 0), ui01_fldd((uintptr_t)&p2, 4), ui01_fldd((uintptr_t)&p2, 8));
     }
   }
@@ -171,8 +171,8 @@ void BlockHonorFrame::onNotify(World* p1, WCoord const& p2, int n3)
     uVar3 = 0;
   }
   else {
-    uVar3 = stub___dynamic_cast(iVar1,*(uint32_t *)(iRam00dc072c + 0xdc070a),
-                           *(uint32_t *)(iRam00dc0730 + 0xdc070c),0);
+    uVar3 = stub___dynamic_cast(iVar1,*(uint32_t *)((uintptr_t)iRam00dc072c),
+                           *(uint32_t *)((uintptr_t)iRam00dc0730),0);
   }
   reinterpret_cast<HonorFrameContainer *>(uVar3)->refresh();
   return;

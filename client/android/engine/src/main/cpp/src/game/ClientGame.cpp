@@ -23,7 +23,7 @@ bool ClientGame::onInputEvent(uintptr_t p1) {
   uintptr_t __b_p1 = (uintptr_t)p1;
 int iVar1;
 
-  iVar1 = (*(FnPtr_t)**(uint32_t **)**(uint32_t **)(iRam00a2b744 + 0xa2b734))();
+  iVar1 = (*(FnPtr_t)**(uint32_t **)**(uint32_t **)((uintptr_t)iRam00a2b744))();
   return iVar1 != 0;
 }
 
@@ -150,7 +150,7 @@ return;
 
 // ---- getTypeName @ 00a2b7a8  (_ZN10ClientGame11getTypeNameEv)
 int ClientGame::getTypeName() {
-return iRam00a2b7b0 + 0xa2b7ae;
+return (uintptr_t)iRam00a2b7b0;
 }
 
 // ---- getLoadStep @ 00a2b7b4  (_ZN10ClientGame11getLoadStepEv)

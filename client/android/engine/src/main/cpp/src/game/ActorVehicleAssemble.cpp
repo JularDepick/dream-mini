@@ -403,7 +403,7 @@ ActorVehicleAssemble::~ActorVehicleAssemble() {
     ::operator delete((void *)(uintptr_t)0);
   }
   iVar7 = *(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00d42738) + -0xc;
-  iVar6 = *(int *)(uintptr_t)(iRam00d4273c + 0xd42630);
+  iVar6 = *(int *)(uintptr_t)((uintptr_t)iRam00d4273c);
   if (iVar7 != iVar6) {
     stub_func_0x00d208a8(iVar7, auStack_2c);
   }
@@ -566,7 +566,7 @@ ActorVehicleAssemble::ActorVehicleAssemble() : ClientMonster() {
   uint32_t *puVar12;
   int iVar13;
 
-  iVar4 = iRam00d4175c + 0xd41392;
+  iVar4 = (uintptr_t)iRam00d4175c;
   iVar6 = iRam00d41764;
   *(uint32_t *)(uintptr_t)((int)((uintptr_t)this) + iVar6) = 0;
   *(uint32_t *)(uintptr_t)((int)((uintptr_t)this) + iVar6 + 4) = 0;
@@ -822,8 +822,8 @@ ActorVehicleAssemble::ActorVehicleAssemble() : ClientMonster() {
   *(uint32_t *)(uintptr_t)((int)((uintptr_t)this) + iRam00d4186c) = 0;
   *(uint32_t *)(uintptr_t)((int)((uintptr_t)this) + iRam00d41874) = 0;
   stub_func_0x0187157c((int)((uintptr_t)this) + iRam00d417ac, iVar6 + 0xd416e2, 0);
-  stub_func_0x0187157c((int)((uintptr_t)this) + iRam00d417c4, iRam00d41878 + 0xd416f8, 0);
-  stub_func_0x0187157c((int)((uintptr_t)this) + iRam00d417c8, iRam00d4187c + 0xd41706, 0);
+  stub_func_0x0187157c((int)((uintptr_t)this) + iRam00d417c4, (uintptr_t)iRam00d41878, 0);
+  stub_func_0x0187157c((int)((uintptr_t)this) + iRam00d417c8, (uintptr_t)iRam00d4187c, 0);
   puVar12 = (uint32_t *)(uintptr_t)(iRam00d41880 + (int)(uintptr_t)this);
   puVar11 = (uint32_t *)(uintptr_t)(iRam00d41884 + (int)(uintptr_t)this);
   do {
@@ -1106,7 +1106,7 @@ LAB_00d31082:
   *(uint8_t *)(uintptr_t)(__b_p1 + 0x20) = 0;
   uVar4 = stub_func_0x0068842c(__b_p1, iVar3);
   uVar29 = 0;
-  if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(fld_0x0_u32() + 0x204)) == (uintptr_t)(iRam00d312c4 + 0xd31192)) {
+  if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(fld_0x0_u32() + 0x204)) == (uintptr_t)((uintptr_t)iRam00d312c4)) {
     iVar3 = (((*(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00d312c8) - *(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00d312cc) )>> 3)) + 1
     ;
   }
@@ -1119,7 +1119,7 @@ LAB_00d31082:
     puStack_34 = (uint32_t *)(uintptr_t)0x0;
     puStack_30 = (uint32_t *)(uintptr_t)0x0;
     iVar27 = 0;
-    pcVar18 = (uintptr_t)((FnPtr_t)(iRam00d312d0 + 0xd311be));
+    pcVar18 = (uintptr_t)((FnPtr_t)((uintptr_t)iRam00d312d0));
     iVar3 = 1;
     while(true) {
       if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(fld_0x0_u32() + 0x204)) == pcVar18) {
@@ -1166,7 +1166,7 @@ LAB_00d31082:
   aiStack_60[2] = 0;
   if (((*(int **)(uintptr_t)((int)((uintptr_t)this) + iRam00d312d4) != (int *)(uintptr_t)0x0) &&
       (iVar7 = ((FnPtr_t)(*(void **)(uintptr_t)(**(int **)(uintptr_t)((int)((uintptr_t)this) + iRam00d312d4) + 0xa4)))(), iVar7 != 0)) &&
-     (iVar7 = __dynamic_cast(iVar7, *(uint32_t *)(uintptr_t)(iRam00d312d8 + 0xd31286), *(uint32_t *)(uintptr_t)(iRam00d312dc + 0xd31288), 0), iVar7 != 0)) {
+     (iVar7 = __dynamic_cast(iVar7, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d312d8), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d312dc), 0), iVar7 != 0)) {
     stub_VehicleContainerMgr_getContainersVec(iVar7, aiStack_60);
   }
   uVar8 = CreateContainerVec(__b_p1, aiStack_60);
@@ -1440,7 +1440,7 @@ LAB_00d31690:
   uStack_44 = 0;
   uVar7 = stub_func_0x0068842c(auStack_64, iVar20);
   piStack_bc = (int *)(uintptr_t)0x0;
-  if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(fld_0x0_u32() + 0x204)) == (uintptr_t)(iRam00d3180c + 0xd316e6)) {
+  if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(fld_0x0_u32() + 0x204)) == (uintptr_t)((uintptr_t)iRam00d3180c)) {
     iVar20 = (((*(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00d31810) - *(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00d31814) )>> 3)) + 1;
   }
   else {
@@ -1452,7 +1452,7 @@ LAB_00d31690:
     puStack_70 = (uint32_t *)(uintptr_t)0x0;
     puStack_6c = (uint32_t *)(uintptr_t)0x0;
     iVar21 = 0;
-    pcVar22 = (uintptr_t)((FnPtr_t)(iRam00d31818 + 0xd31716));
+    pcVar22 = (uintptr_t)((FnPtr_t)((uintptr_t)iRam00d31818));
     iVar20 = 1;
     while(true) {
       if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(fld_0x0_u32() + 0x204)) == pcVar22) {
@@ -1494,7 +1494,7 @@ LAB_00d31690:
   uStack_84 = 0;
   if (((*(int **)(uintptr_t)((int)((uintptr_t)this) + iRam00d3181c) != (int *)(uintptr_t)0x0) &&
       (iVar20 = ((FnPtr_t)(*(void **)(uintptr_t)(**(int **)(uintptr_t)((int)((uintptr_t)this) + iRam00d3181c) + 0xa4)))(), iVar20 != 0)) &&
-     (iVar20 = __dynamic_cast(iVar20, *(uint32_t *)(uintptr_t)(iRam00d31820 + 0xd317c2), *(uint32_t *)(uintptr_t)(iRam00d31824 + 0xd317c4), 0), iVar20 != 0)) {
+     (iVar20 = __dynamic_cast(iVar20, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d31820), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d31824), 0), iVar20 != 0)) {
     stub_VehicleContainerMgr_getContainersVec(iVar20, &iStack_8c);
   }
   uVar9 = CreateContainerVec(auStack_64, &iStack_8c);
@@ -1739,7 +1739,7 @@ void ActorVehicleAssemble::load(uintptr_t p1, int n2) {
   uint uStack_30;
   uint uStack_2c;
 
-  iVar12 = iRam00d2e62c + 0xd2e31a;
+  iVar12 = (uintptr_t)iRam00d2e62c;
   iVar5 = 0;
   if ((4 < *(uint16_t *)(uintptr_t)((intptr_t)__b_p1 - __fldd((uintptr_t)__b_p1, 0))) &&
      (uVar9 = (uint)((uint16_t *)(uintptr_t)((intptr_t)__b_p1 - __fldd((uintptr_t)__b_p1, 0)))[2],
@@ -2225,7 +2225,7 @@ void ActorVehicleAssemble::loadFromNet(uintptr_t p1, int n2) {
   uint uStack_30;
   uint uStack_2c;
 
-  iVar12 = iRam00d375dc + 0xd37598;
+  iVar12 = (uintptr_t)iRam00d375dc;
   puVar8 = (uint16_t *)(uintptr_t)((intptr_t)__b_p1 - __fldd((uintptr_t)__b_p1, 0));
   if ((*puVar8 < 5) || (piVar13 = (int *)(uintptr_t)((intptr_t)__b_p1 + (uint)(uintptr_t)puVar8[2]), puVar8[2] == 0))
   goto LAB_00d37940;
@@ -2244,8 +2244,8 @@ void ActorVehicleAssemble::loadFromNet(uintptr_t p1, int n2) {
   }
   iVar3 = stub_CompressTool_decompress(auStack_38, piVar13, uVar20, puVar24 + 1, uVar22);
   if (iVar3 == 0) {
-    stub_Ogre_LogSetCurParam(iRam00d37c40 + 0xd37ade, uRam00d37c44, 4);
-    stub_Ogre_LogMessage(iRam00d37c48 + 0xd37ae6);
+    stub_Ogre_LogSetCurParam((uintptr_t)iRam00d37c40, uRam00d37c44, 4);
+    stub_Ogre_LogMessage((uintptr_t)iRam00d37c48);
     delete__(piVar13);
   }
   iVar5 = 0;
@@ -2598,8 +2598,8 @@ void ActorVehicleAssemble::enterWorld(uintptr_t p1) {
 
   __fldd((uintptr_t)__b_p1, (0x17a) * 4) = __fldd((uintptr_t)__b_p1, (0x17a) * 4) + 1;
   ClientActor::enterWorld((uintptr_t)this);
-  stub_Ogre_LogSetCurParam(iRam00d440b8 + 0xd43ee0, uRam00d440bc, 2);
-  stub_Ogre_LogMessage(iRam00d440c0 + 0xd43eec, this);
+  stub_Ogre_LogSetCurParam((uintptr_t)iRam00d440b8, uRam00d440bc, 2);
+  stub_Ogre_LogMessage((uintptr_t)iRam00d440c0, this);
   puVar2 = (uint32_t *)(uintptr_t)stub_MiniCodeManager_getInstance();
   iVar3 = (uintptr_t)((**(FnPtr_t *)(uintptr_t)*puVar2)());
   if (iVar3 != 0) {
@@ -2623,7 +2623,7 @@ void ActorVehicleAssemble::enterWorld(uintptr_t p1) {
   }
   if ((((*(char *)(uintptr_t)((int)(uintptr_t)piVar4 + iRam00d440c8) == '\0') &&
        (iVar3 = ((FnPtr_t)(*(void **)(uintptr_t)(*piVar4 + 0xa4)))(), iVar3 != 0)) &&
-      (piVar4 = (int *)(uintptr_t)__dynamic_cast(iVar3, *(uint32_t *)(uintptr_t)(iRam00d440cc + 0xd43f26), *(uint32_t *)(uintptr_t)(iRam00d440d0 + 0xd43f28), 0),
+      (piVar4 = (int *)(uintptr_t)__dynamic_cast(iVar3, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d440cc), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d440d0), 0),
       iVar1 = iRam00d440d8, iVar3 = iRam00d440d4, piVar4 != (int *)(uintptr_t)0x0)) &&
      (iVar6 = *(int *)(uintptr_t)(((uintptr_t)this) + iRam00d440d4), 3 < *(int *)(uintptr_t)(((uintptr_t)this) + iRam00d440d8) - iVar6)) {
     iVar7 = 0;
@@ -2643,7 +2643,7 @@ LAB_00d43f66:
   }
   if (((0 < fld_0x44_i32()) ||
       ((fld_0x44_i32() == 0 && (fld_0x40_i32() != 0)))) &&
-     (iVar3 = ClientActor::getRiddenByActor(0), iVar3 == **(int **)(uintptr_t)(iRam00d440e0 + 0xd43fa4)
+     (iVar3 = ClientActor::getRiddenByActor(0), iVar3 == **(int **)(uintptr_t)((uintptr_t)iRam00d440e0)
      )) {
     stub_VehicleAssembleLocoMotion_setFocus(piVar4);
   }
@@ -2681,15 +2681,15 @@ void ActorVehicleAssemble::leaveWorld(bool b1) {
   int iStack_34;
   int iStack_30;
 
-  iVar6 = iRam00d44448 + 0xd44102;
+  iVar6 = (uintptr_t)iRam00d44448;
   iVar5 = fld_0x90_i32();
   if ((iVar5 != 0) && (0 < *(int *)(uintptr_t)(iVar5 + 0x5e8))) {
     *(int *)(uintptr_t)(iVar5 + 0x5e8) = *(int *)(uintptr_t)(iVar5 + 0x5e8) + -1;
   }
   detachAllPhysActor();
   onEnterOrLeaveWorld(0);
-  stub_Ogre_LogSetCurParam(iRam00d4444c + 0xd44138, uRam00d44450, 2);
-  stub_Ogre_LogMessage(iRam00d44454 + 0xd44144, this);
+  stub_Ogre_LogSetCurParam((uintptr_t)iRam00d4444c, uRam00d44450, 2);
+  stub_Ogre_LogMessage((uintptr_t)iRam00d44454, this);
   ((World*)(uintptr_t)(fld_0x90_u32()))->removeSpecialUnit((uintptr_t)(this));
   ((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0xa8_u32()) + 0x68)))();
   puVar1 = (uint32_t *)(uintptr_t)stub_MiniCodeManager_getInstance();
@@ -2949,7 +2949,7 @@ void ActorVehicleAssemble::tick() {
   int *apiStack_ac [34];
 
   iVar2 = iRam00d46190;
-  iVar12 = iRam00d4618c + 0xd45e6a;
+  iVar12 = (uintptr_t)iRam00d4618c;
   ((FnPtr_t)(*(void **)(uintptr_t)(**(int **)(uintptr_t)((int)((uintptr_t)this) + iRam00d46190) + 0xd4)))();
   ClientActor::tick();
   *(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00d46194) = *(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00d46194) + 1;
@@ -2974,7 +2974,7 @@ void ActorVehicleAssemble::tick() {
     iVar6 = *(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00d461a8);
     iVar2 = 0;
     iVar10 = iRam00d461ac + (int)(uintptr_t)this;
-    iVar18 = iRam00d461b0 + 0xd45f00;
+    iVar18 = (uintptr_t)iRam00d461b0;
 LAB_00d45f04:
     iVar16 = iVar6;
     if (iVar6 != iVar10) {
@@ -3355,7 +3355,7 @@ LAB_00d461fc:
   }
   if ((iVar2 == 0) && (iVar2 = isInAir(), iVar2 == 0)) {
     stub_func_0x0064240c(&iStack_d0, 0, 0x80);
-    stub_func_0x00642448(&iStack_d0, iRam00d469f0 + 0xd46830, uVar8);
+    stub_func_0x00642448(&iStack_d0, (uintptr_t)iRam00d469f0, uVar8);
     iVar2 = **(int **)(uintptr_t)((int)((uintptr_t)this) + iRam00d469f4);
     if (((((*(int **)(uintptr_t)((int)((uintptr_t)this) + iRam00d469f4))[1] - iVar2 )>> 3)) * -0x33333333 != 0) {
       iVar6 = *(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00d469f8);
@@ -3739,14 +3739,14 @@ void ActorVehicleAssemble::update(float f1) {
         iVar13 = *(int *)(uintptr_t)(*(int *)(uintptr_t)(((uintptr_t)this) + iRam00d43d8c) + iVar17);
         if (iVar13 == 0) {
           stub_func_0x0064240c(&uStack_a8, 0, 0x80);
-          uStack_a8 = *(uint32_t *)(uintptr_t)(iRam00d43ea8 + 0xd43e00);
-          uStack_a4 = *(uint32_t *)(uintptr_t)(iRam00d43ea8 + 0xd43e04);
-          uStack_a0 = *(uint32_t *)(uintptr_t)(iRam00d43ea8 + 0xd43e08);
-          uStack_9c = *(uint32_t *)(uintptr_t)(iRam00d43ea8 + 0xd43e0c);
-          uStack_98 = *(uint32_t *)(uintptr_t)(iRam00d43ea8 + 0xd43e10);
-          uStack_94 = *(uint32_t *)(uintptr_t)(iRam00d43ea8 + 0xd43e14);
-          uStack_90 = *(uint16_t *)(uintptr_t)(iRam00d43ea8 + 0xd43e18);
-          uStack_8e = *(uint8_t *)(uintptr_t)(iRam00d43ea8 + 0xd43e1a);
+          uStack_a8 = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d43ea8);
+          uStack_a4 = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d43ea8);
+          uStack_a0 = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d43ea8);
+          uStack_9c = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d43ea8);
+          uStack_98 = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d43ea8);
+          uStack_94 = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d43ea8);
+          uStack_90 = *(uint16_t *)(uintptr_t)((uintptr_t)iRam00d43ea8);
+          uStack_8e = *(uint8_t *)(uintptr_t)((uintptr_t)iRam00d43ea8);
           uVar6 = (uintptr_t)::operator new(0x24);
           iVar13 = iRam00d43eb0;
           *(uint32_t *)(uintptr_t)(*(int *)(uintptr_t)(((uintptr_t)this) + iRam00d43eb0) + iVar17) = uVar6;
@@ -3770,7 +3770,7 @@ void ActorVehicleAssemble::update(float f1) {
   }
   if (((*(int **)(uintptr_t)(((uintptr_t)this) + iRam00d43e98) != (int *)(uintptr_t)0x0) &&
       (iVar13 = ((FnPtr_t)(*(void **)(uintptr_t)(**(int **)(uintptr_t)(((uintptr_t)this) + iRam00d43e98) + 0xa4)))(), iVar13 != 0)) &&
-     (piVar12 = (int *)(uintptr_t)__dynamic_cast(iVar13, *(uint32_t *)(uintptr_t)(iRam00d43e9c + 0xd43dbe), *(uint32_t *)(uintptr_t)(iRam00d43ea0 + 0xd43dc0), 0),
+     (piVar12 = (int *)(uintptr_t)__dynamic_cast(iVar13, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d43e9c), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d43ea0), 0),
      piVar12 != (int *)(uintptr_t)0x0)) {
     ((FnPtr_t)(*(void **)(uintptr_t)(*piVar12 + 4)))(piVar12,__v_f1);
   }
@@ -3843,7 +3843,7 @@ uint32_t ActorVehicleAssemble::attackedVehicleFrom(uintptr_t p1, uintptr_t p2, u
   int iStack_b4;
   int aiStack_b0 [35];
 
-  iVar11 = iRam00d360fc + 0xd35f88;
+  iVar11 = (uintptr_t)iRam00d360fc;
   iVar4 = canBeHurt();
   if (iVar4 == 0) {
     return 0;
@@ -3932,10 +3932,10 @@ uint32_t ActorVehicleAssemble::attackedVehicleFrom(uintptr_t p1, uintptr_t p2, u
               }
               stub_func_0x0185d3c8(aiStack_e4, 0x18);
               uVar5 = stub_func_0x0185af7c(aiStack_e4 + 2, iVar4);
-              uVar5 = stub_func_0x0185acdc(uVar5, iRam00d37104 + 0xd36dc2);
-              uVar5 = stub_func_0x0185acdc(uVar5, iRam00d37108 + 0xd36dca);
+              uVar5 = stub_func_0x0185acdc(uVar5, (uintptr_t)iRam00d37104);
+              uVar5 = stub_func_0x0185acdc(uVar5, (uintptr_t)iRam00d37108);
               uVar5 = stub_func_0x0185af7c(uVar5, iVar22);
-              uVar5 = stub_func_0x0185acdc(uVar5, iRam00d3710c + 0xd36dd8);
+              uVar5 = stub_func_0x0185acdc(uVar5, (uintptr_t)iRam00d3710c);
               stub_func_0x0185af7c(uVar5, iVar14);
               iVar9 = *(int *)(uintptr_t)(iVar11 + iRam00d37110);
               iStack_108 = iVar9 + 0xc;
@@ -4089,10 +4089,10 @@ LAB_00d36906:
                     }
                     stub_func_0x0185d3c8(piStack_14c, 0x18);
                     uVar5 = stub_func_0x0185af7c(aiStack_e4 + 2, iVar20);
-                    uVar5 = stub_func_0x0185acdc(uVar5, iRam00d37118 + 0xd36eca);
-                    uVar5 = stub_func_0x0185acdc(uVar5, iRam00d3711c + 0xd36ed2);
+                    uVar5 = stub_func_0x0185acdc(uVar5, (uintptr_t)iRam00d37118);
+                    uVar5 = stub_func_0x0185acdc(uVar5, (uintptr_t)iRam00d3711c);
                     uVar5 = stub_func_0x0185af7c(uVar5, iVar4);
-                    uVar5 = stub_func_0x0185acdc(uVar5, iRam00d37120 + 0xd36ee2);
+                    uVar5 = stub_func_0x0185acdc(uVar5, (uintptr_t)iRam00d37120);
                     stub_func_0x0185af7c(uVar5, iVar14);
                     iVar22 = *(int *)(uintptr_t)(iVar11 + iRam00d37110);
                     iStack_108 = iVar22 + 0xc;
@@ -4209,10 +4209,10 @@ LAB_00d36118:
               if ((uVar1 & 0xfff) != 0) {
                 stub_func_0x0185d3c8(aiStack_e4, 0x18);
                 uVar5 = stub_func_0x0185af7c(aiStack_e4 + 2, iVar20);
-                stub_func_0x0185a8a0(uVar5, iRam00d363cc + 0xd36140, 1);
-                stub_func_0x0185a8a0(uVar5, iRam00d363d0 + 0xd3614c, 0);
+                stub_func_0x0185a8a0(uVar5, (uintptr_t)iRam00d363cc, 1);
+                stub_func_0x0185a8a0(uVar5, (uintptr_t)iRam00d363d0, 0);
                 uVar5 = stub_func_0x0185af7c(uVar5, iVar15);
-                stub_func_0x0185a8a0(uVar5, iRam00d363d4 + 0xd36160, 1);
+                stub_func_0x0185a8a0(uVar5, (uintptr_t)iRam00d363d4, 1);
                 stub_func_0x0185af7c(uVar5, iVar14);
                 iVar4 = *(int *)(uintptr_t)(iVar11 + iRam00d363d8);
                 iStack_10c = iVar4 + 0xc;
@@ -4385,7 +4385,7 @@ void ActorVehicleAssemble::onCull(uintptr_t p1, uintptr_t p2, uintptr_t v3) {
   iVar10 = iRam00d330ec;
   if (((iVar4 != 0) &&
       (((*(int *)(uintptr_t)(((uintptr_t)this) + iRam00d330e8) - *(int *)(uintptr_t)(((uintptr_t)this) + iRam00d330ec) )>> 2) != 0)) &&
-     (iVar4 = stub_SceneManager_isShadowmapEnable(**(uint32_t **)(uintptr_t)(iRam00d33118 + 0xd32fa2)),
+     (iVar4 = stub_SceneManager_isShadowmapEnable(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00d33118)),
      iVar4 == 0)) {
     piVar14 = (int *)(uintptr_t)**(uint32_t **)(uintptr_t)(((uintptr_t)this) + iVar10);
     if ((char)(uintptr_t)piVar14[0x30] != '\0') {
@@ -4393,7 +4393,7 @@ void ActorVehicleAssemble::onCull(uintptr_t p1, uintptr_t p2, uintptr_t v3) {
     }
     iVar9 = fld_0xa8_i32();
     uVar6 = *(uint32_t *)(uintptr_t)(iVar9 + 0x24);
-    puVar11 = (uint32_t *)(uintptr_t)(iRam00d3311c + 0xd32fc6);
+    puVar11 = (uint32_t *)(uintptr_t)((uintptr_t)iRam00d3311c);
     uVar7 = *(uint32_t *)(uintptr_t)(((uintptr_t)this) + iRam00d33120);
     uVar8 = *(uint32_t *)(uintptr_t)(((uintptr_t)this) + iRam00d33124);
     iVar10 = ((int32_t)__asf((uint32_t)(uintptr_t)uVar7));
@@ -4431,7 +4431,7 @@ void ActorVehicleAssemble::onCull(uintptr_t p1, uintptr_t p2, uintptr_t v3) {
   }
   iVar10 = iRam00d33114;
   if ((*(char *)(uintptr_t)(((uintptr_t)this) + iRam00d3310c) != '\0') &&
-     (iVar4 = **(int **)(uintptr_t)(iRam00d33110 + 0xd32f3c), iVar4 != 0)) {
+     (iVar4 = **(int **)(uintptr_t)((uintptr_t)iRam00d33110), iVar4 != 0)) {
     iVar9 = *(int *)(uintptr_t)(iVar4 + 0xc0);
     iVar4 = *(int *)(uintptr_t)(iVar4 + 0xc4);
     if ((iVar9 == 0 && iVar4 == 0) ||
@@ -4458,11 +4458,11 @@ void ActorVehicleAssemble::onClear() {
   uint8_t auStack_1c [12];
 
   if (((fld_0xa8_i32() != 0) &&
-      (iVar1 = __dynamic_cast(fld_0xa8_i32(), *(uint32_t *)(uintptr_t)(iRam00d25464 + 0xd25406), *(uint32_t *)(uintptr_t)(iRam00d25468 + 0xd25408), 0), iVar1 != 0)) &&
+      (iVar1 = __dynamic_cast(fld_0xa8_i32(), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d25464), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d25468), 0), iVar1 != 0)) &&
      (*(char *)(uintptr_t)(iVar1 + 0x16c) != '\0')) {
     uVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0x20)))());
     getMassCenterWcoord();
-    stub_EffectManager_playParticleEffect(uVar2, iRam00d2546c + 0xd2545c, auStack_1c, 0x3c, 0, 0, 1, 0x10, 0, 0xffffffff, 0);
+    stub_EffectManager_playParticleEffect(uVar2, (uintptr_t)iRam00d2546c, auStack_1c, 0x3c, 0, 0, 1, 0x10, 0, 0xffffffff, 0);
   }
 }
 
@@ -4520,7 +4520,7 @@ uint32_t ActorVehicleAssemble::interact(uintptr_t p1, bool b2, bool b3) {
   int iStack_124;
   int iStack_120;
 
-  iVar7 = iRam00d44ae4 + 0xd447ea;
+  iVar7 = (uintptr_t)iRam00d44ae4;
   uVar1 = stub_ClientPlayer_getCurToolID(__b_p1);
   if (uVar1 == uRam00d44ae8) {
     return 0;
@@ -4560,8 +4560,8 @@ uint32_t ActorVehicleAssemble::interact(uintptr_t p1, bool b2, bool b3) {
       }
     }
     else if ((iVar6 == 722u) && (iVar13 << 0x1d < 0)) {
-      stub_Ogre_LogSetCurParam(iRam00d44b20 + 0xd449b4, uRam00d44b24, 2);
-      stub_Ogre_LogMessage(iRam00d44b28 + 0xd449c0, iStack_140, iStack_13c, iStack_138);
+      stub_Ogre_LogSetCurParam((uintptr_t)iRam00d44b20, uRam00d44b24, 2);
+      stub_Ogre_LogMessage((uintptr_t)iRam00d44b28, iStack_140, iStack_13c, iStack_138);
       if ((((((((uVar1 & 0xfffffffd) + iRam00d44b2c != 0) && (6 < uVar1 + iRam00d44b30)) &&
              (uVar1 != uRam00d44b34)) &&
             ((uVar1 + iRam00d44b38 != 0 && (uVar1 + iRam00d44b3c != 0)))) &&
@@ -4612,7 +4612,7 @@ LAB_00d44920:
   if (-1 < fld_0x18_u32()) {
     return 0;
   }
-  if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(fld_0x0_u32() + 0x204)) == (uintptr_t)(iRam00d44b10 + 0xd44946)) {
+  if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(fld_0x0_u32() + 0x204)) == (uintptr_t)((uintptr_t)iRam00d44b10)) {
     iVar6 = (((*(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00d44b14) - *(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00d44b18) )>> 3)) + 1
     ;
   }
@@ -4777,7 +4777,7 @@ LAB_00d44e2a:
   if (*piVar14 != 0) {
     uVar4 = stub_ClientPlayer_getUin(__b_p1);
     uVar5 = stub_func_0x0064249c(0);
-    stub_func_0x00642448(&iStack_128, iRam00d44f20 + 0xd44e64, uVar4, uVar5);
+    stub_func_0x00642448(&iStack_128, (uintptr_t)iRam00d44f20, uVar4, uVar5);
     iVar11 = iRam00d44f24 + (int)(uintptr_t)this;
     uVar4 = stub_func_0x00642430(&iStack_128);
     stub_func_0x0187157c(iVar11, &iStack_128, uVar4);
@@ -4893,7 +4893,7 @@ uint32_t ActorVehicleAssemble::canBeRided(uintptr_t p1) {
         iStack_3c = iStack_48;
         iVar4 = getBlockID((uintptr_t)(&iStack_40));
         if ((iVar4 != 1089u) && (iVar4 != iRam00d2ddc4)) {
-          piVar5 = (int *)(uintptr_t)stub_BlockMaterialMgr_getMaterial(**(uint32_t **)(uintptr_t)(iRam00d2ddc8 + 0xd2dcc8), iVar4);
+          piVar5 = (int *)(uintptr_t)stub_BlockMaterialMgr_getMaterial(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00d2ddc8), iVar4);
           if ((piVar5 == (int *)(uintptr_t)0x0) ||
              (iVar6 = ((BlockMaterial*)(uintptr_t)(piVar5))->getBlockSettingAttState((int)(2)), iVar6 < 1)) {
             bVar12 = false;
@@ -4963,7 +4963,7 @@ void ActorVehicleAssemble::getRiderPosition(uintptr_t p1) {
   uStack_38 = 0;
   uStack_34 = 0;
   uStack_30 = 0;
-  if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(fld_0x0_u32() + 0x204)) == (uintptr_t)(iRam00d20a18 + 0xd20910)) {
+  if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(fld_0x0_u32() + 0x204)) == (uintptr_t)((uintptr_t)iRam00d20a18)) {
     iVar4 = (((*(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00d20a1c) - *(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00d20a20) )>> 3)) + 1
     ;
   }
@@ -5056,7 +5056,7 @@ uint32_t ActorVehicleAssemble::isBurning() {
         piVar12 = piStack_68;
         do {
           if (((*(int *)(uintptr_t)(*piVar12 + 8) != 0) && (uVar1 = *(uint16_t *)(uintptr_t)(*piVar12 + 4), uVar1 != 0)) &&
-             (iVar3 = stub_DefManager_getPhysicsPartsDef(**(uint32_t **)(uintptr_t)(iRam00d23b7c + 0xd2389a), uVar1 & 0xfff),
+             (iVar3 = stub_DefManager_getPhysicsPartsDef(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00d23b7c), uVar1 & 0xfff),
              iVar3 != 0)) {
             psVar8 = (decltype(psVar8))(uintptr_t)(*(short **)(uintptr_t)(iVar3 + 0x3c));
             iStack_2c = iVar11;
@@ -5212,7 +5212,7 @@ void ActorVehicleAssemble::setRiddenByActor(uintptr_t p1, int n2) {
   uint32_t uStack_3c;
   uint8_t auStack_34 [16];
 
-  iVar7 = iRam00d4845c + 0xd4820c;
+  iVar7 = (uintptr_t)iRam00d4845c;
   if (((*(int *)(uintptr_t)(((uintptr_t)this) + iRam00d48454) - *(int *)(uintptr_t)(((uintptr_t)this) + iRam00d48458) )>> 2) == 0) {
     if (__b_p1 != 0) goto LAB_00d48338;
 LAB_00d4849c:
@@ -5282,8 +5282,8 @@ LAB_00d4833e:
           uVar10 = *(uint *)(uintptr_t)(((uintptr_t)this) + iRam00d48480);
           uVar1 = stub_ScriptVM_game();
           uVar10 = uVar10 & 0xffff;
-          iVar2 = iRam00d48484 + 0xd4837a;
-          iVar12 = iRam00d48488 + 0xd4837c;
+          iVar2 = (uintptr_t)iRam00d48484;
+          iVar12 = (uintptr_t)iRam00d48488;
           stub_ScriptVM_callFunction(uVar1, iVar2, iVar12, uRam00d4848c, n2, uVar10);
           uVar1 = stub_ScriptVM_game();
           stub_ScriptVM_callFunction(uVar1, iVar2, iVar12, uRam00d48490, n2, uVar10);
@@ -5428,7 +5428,7 @@ uint32_t * ActorVehicleAssemble::getRiddenBindPos(uintptr_t p1) {
   uint32_t uStack_30;
   uint32_t uStack_2c;
 
-  if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(fld_0x0_u32() + 0x204)) == (uintptr_t)(iRam00d25bb0 + 0xd258bc)) {
+  if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(fld_0x0_u32() + 0x204)) == (uintptr_t)((uintptr_t)iRam00d25bb0)) {
     iVar8 = (((*(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00d25bb4) - *(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00d25bb8) )>> 3)) + 1
     ;
   }
@@ -5452,7 +5452,7 @@ uint32_t * ActorVehicleAssemble::getRiddenBindPos(uintptr_t p1) {
     uStack_54 = uVar3;
   }
   getRiddenBindSeatPos((uintptr_t)(&iStack_50));
-  uVar3 = **(uint32_t **)(uintptr_t)(iRam00d25bc4 + 0xd25950);
+  uVar3 = **(uint32_t **)(uintptr_t)((uintptr_t)iRam00d25bc4);
   uVar2 = getBlockID((uintptr_t)(&iStack_50));
   iVar8 = stub_DefManager_getPhysicsPartsDef(uVar3, uVar2);
   if (iVar8 != 0) {
@@ -5499,7 +5499,7 @@ LAB_00d259b2:
       uStack_2c = *(uint32_t *)(uintptr_t)(iVar8 + 0x110);
     }
     else {
-      puVar13 = (decltype(puVar13))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00d25be0 + 0xd25b70));
+      puVar13 = (decltype(puVar13))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00d25be0));
       uVar2 = __fb(__asf(*(uint32_t *)(uintptr_t)(iVar4 + 0x38)) - __asf(*puVar13));
       uVar2 = __fb(__asf((uint32_t)(uintptr_t)uVar2) / __asf((uint32_t)(uintptr_t)uRam00d25be4));
       uVar3 = __fb(__asf(*(uint32_t *)(uintptr_t)(iVar4 + 0x3c)) - __asf(puVar13[1]));
@@ -5606,7 +5606,7 @@ uint32_t ActorVehicleAssemble::getRiddenChangeFPSView() {
 
   iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0xa0)))());
   if (iVar1 != 0) {
-    uVar2 = stub_GameMakerManager_getRuleOptionVal(*(uint32_t *)(uintptr_t)(**(int **)(uintptr_t)(iRam00d20864 + 0xd2084e) + 0x18), 9);
+    uVar2 = stub_GameMakerManager_getRuleOptionVal(*(uint32_t *)(uintptr_t)(**(int **)(uintptr_t)((uintptr_t)iRam00d20864) + 0x18), 9);
     iVar1 = (__asf((uint32_t)(uintptr_t)uVar2) < __asf((uint32_t)(uintptr_t)uRam00d20868));
     if (iVar1 == 0) {
       return 0;
@@ -5750,7 +5750,7 @@ LAB_00d3fd2e:
         uStack_48 = 0x640;
         uStack_5c = uVar7;
         uStack_60 = 0x23c;
-        iVar4 = iRam00d3ffe0 + 0xd3fd6e;
+        iVar4 = (uintptr_t)iRam00d3ffe0;
         uStack_64 = __b_p1;
         iStack_58 = unaff_r11;
         iStack_4c = (int)(uintptr_t)this;
@@ -6275,7 +6275,7 @@ uint32_t ActorVehicleAssemble::isFunction(int n1, int n2) {
   int iVar2;
   short *psVar3;
 
-  iVar2 = stub_DefManager_getPhysicsPartsDef(**(uint32_t **)(uintptr_t)(iRam00d21120 + 0xd210d2));
+  iVar2 = stub_DefManager_getPhysicsPartsDef(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00d21120));
   if (iVar2 != 0) {
     psVar3 = (decltype(psVar3))(uintptr_t)(*(short **)(uintptr_t)(iVar2 + 0x3c));
     if (0 < ((((int)(uintptr_t)(*(short **)(uintptr_t)(iVar2 + 0x40)) - (int)(uintptr_t)psVar3 )>> 4)) * -0x33333333) {
@@ -7228,7 +7228,7 @@ uintptr_t ActorVehicleAssemble::getContainers(bool b1) {
       iStack_1c = b1;
       iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(**(int **)(uintptr_t)(((uintptr_t)this) + iRam00d2219c) + 0xa4)))());
       if ((iVar1 != 0) &&
-         (iVar1 = __dynamic_cast(iVar1, *(uint32_t *)(uintptr_t)(iRam00d221a0 + 0xd220fe), *(uint32_t *)(uintptr_t)(iRam00d221a4 + 0xd22100), 0), iVar1 != 0)) {
+         (iVar1 = __dynamic_cast(iVar1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d221a0), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d221a4), 0), iVar1 != 0)) {
         stub_VehicleContainerMgr_getContainersVec(iVar1, &iStack_24);
       }
     }
@@ -7295,7 +7295,7 @@ int * ActorVehicleAssemble::getRiddenBindSeatPos(uintptr_t p1) {
   *__sret = 0;
   __sret[1] = 0;
   __sret[2] = 0;
-  if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(fld_0x0_u32() + 0x204)) == (uintptr_t)(iRam00d22254 + 0xd221d2)) {
+  if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(fld_0x0_u32() + 0x204)) == (uintptr_t)((uintptr_t)iRam00d22254)) {
     iVar1 = (((*(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00d22258) - *(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00d2225c) )>> 3)) + 1
     ;
   }
@@ -7337,7 +7337,7 @@ uint32_t ActorVehicleAssemble::getRiddenBindSeatDir(uintptr_t p1) {
   int iVar4;
   int extraout_r3;
 
-  if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(fld_0x0_u32() + 0x204)) == (uintptr_t)(iRam00d22368 + 0xd22330)) {
+  if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(fld_0x0_u32() + 0x204)) == (uintptr_t)((uintptr_t)iRam00d22368)) {
     iVar4 =(( *(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00d2236c) - *(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00d22370) )>> 3);
     iVar1 = iVar4 + 1;
     iVar2 = iRam00d22370;
@@ -7381,8 +7381,8 @@ int ActorVehicleAssemble::getSeatIndex(uintptr_t v1) {
     iVar6 = 0;
     iVar1 = *(int *)(uintptr_t)(((uintptr_t)this) + iRam00d2246c);
     if (0xb < *(int *)(uintptr_t)(((uintptr_t)this) + iRam00d22470) - iVar1) {
-      iVar3 = iRam00d22474 + 0xd223c8;
-      iVar4 = iRam00d22478 + 0xd223d0;
+      iVar3 = (uintptr_t)iRam00d22474;
+      iVar4 = (uintptr_t)iRam00d22478;
       do {
         piVar2 = (int *)(uintptr_t)(iVar1 + iVar6 * 0xc);
         iVar1 = *piVar2;
@@ -7408,7 +7408,7 @@ int ActorVehicleAssemble::findEmptyRiddenIndexInOrder() {
   int iVar2;
   int iVar3;
 
-  if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(fld_0x0_u32() + 0x204)) == (uintptr_t)(iRam00d224cc + 0xd22492)) {
+  if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(fld_0x0_u32() + 0x204)) == (uintptr_t)((uintptr_t)iRam00d224cc)) {
     iVar3 = (((*(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00d224d0) - *(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00d224d4) )>> 3)) + 1
     ;
   }
@@ -7513,7 +7513,7 @@ void ActorVehicleAssemble::detachAllPhysActor() {
       uVar7 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0xa8)))());
       iVar2 = stub_ClientActorMgr_findActorByWID((int)(uintptr_t)uVar7, (int)((uint64_t)uVar7 >> 0x20), *(uint32_t *)(uintptr_t)(iVar5 + 0x18), *(uint32_t *)(uintptr_t)(iVar5 + 0x1c));
       if ((iVar2 != 0) &&
-         (iVar2 = __dynamic_cast(iVar2, *(uint32_t *)(uintptr_t)(iRam00d226a8 + 0xd2264e), *(uint32_t *)(uintptr_t)(iRam00d226ac + 0xd22650), 0), iVar2 != 0)) {
+         (iVar2 = __dynamic_cast(iVar2, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d226a8), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d226ac), 0), iVar2 != 0)) {
         *(uint8_t *)(uintptr_t)(iVar2 + iVar1) = 1;
         if (*(char *)(uintptr_t)(((uintptr_t)this) + iRam00d226b0) == '\0') {
           iVar4 = *(int *)(uintptr_t)(((uintptr_t)this) + iRam00d226a4) + 2;
@@ -7549,7 +7549,7 @@ uint64_t ActorVehicleAssemble::getRootFatherVehilcID() {
       iVar1 = stub_ClientActorMgr_findActorByWID((int)(uintptr_t)uVar5, (int)((uint64_t)uVar5 >> 0x20), iVar4, iVar3)
       ;
       if ((iVar1 == 0) ||
-         (iVar1 = __dynamic_cast(iVar1, *(uint32_t *)(uintptr_t)(iRam00d22728 + 0xd226e0), *(uint32_t *)(uintptr_t)(iRam00d2272c + 0xd226e2), 0), iVar1 == 0)) break;
+         (iVar1 = __dynamic_cast(iVar1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d22728), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d2272c), 0), iVar1 == 0)) break;
       iVar2 = *(int *)(uintptr_t)(iVar1 + iRam00d22724);
       iVar1 = ((int *)(uintptr_t)(iVar1 + iRam00d22724))[1];
       if (iVar2 == 0 && iVar1 == 0) break;
@@ -7605,7 +7605,7 @@ void ActorVehicleAssemble::onEnterOrLeaveWorld(bool b1) {
   int iStack_30;
   int iStack_2c;
 
-  iVar4 = iRam00d228d8 + 0xd22796;
+  iVar4 = (uintptr_t)iRam00d228d8;
   if (b1 == 0) {
     puStack_3c = (decltype(puStack_3c))(uintptr_t)(*(uint8_t **)(uintptr_t)(iVar4 + iRam00d228dc));
   }
@@ -7673,9 +7673,9 @@ uint32_t ActorVehicleAssemble::canBeHurt() {
   int iVar1;
   uint32_t uVar2;
 
-  iVar1 = *(int *)(uintptr_t)(**(int **)(uintptr_t)(iRam00d22920 + 0xd228fc) + 0x18);
+  iVar1 = *(int *)(uintptr_t)(**(int **)(uintptr_t)((uintptr_t)iRam00d22920) + 0x18);
   if (iVar1 != 0) {
-    uVar2 = stub_GameMakerManager_getRuleOptionVal(iVar1, 0x2d, v2, **(int **)(uintptr_t)(iRam00d22920 + 0xd228fc), v3);
+    uVar2 = stub_GameMakerManager_getRuleOptionVal(iVar1, 0x2d, v2, **(int **)(uintptr_t)((uintptr_t)iRam00d22920), v3);
     iVar1 = (__asf((uint32_t)(uintptr_t)uVar2) == __asf(0));
     if (iVar1 != 0) {
       return 0;
@@ -7709,7 +7709,7 @@ LAB_00d22962:
         uVar5 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0xa8)))());
         iVar1 = stub_ClientActorMgr_findActorByWID((int)(uintptr_t)uVar5, (int)((uint64_t)uVar5 >> 0x20), *(uint32_t *)(uintptr_t)(iVar3 + 0x18), *(uint32_t *)(uintptr_t)(iVar3 + 0x1c));
         if (iVar1 != 0) {
-          uVar5 = __dynamic_cast(iVar1, *(uint32_t *)(uintptr_t)(iRam00d229c4 + 0xd22984), *(uint32_t *)(uintptr_t)(iRam00d229c8 + 0xd22986), 0);
+          uVar5 = __dynamic_cast(iVar1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d229c4), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d229c8), 0);
           if (((int)(uintptr_t)uVar5 != 0) &&
              (iVar1 = stub_ClientActorMgr_findActorByWID((int)(uintptr_t)uVar5,(int)((uint64_t)uVar5 >> 0x20), v2, v3),
              iVar1 != 0)) goto LAB_00d2299c;
@@ -7732,16 +7732,16 @@ void ActorVehicleAssemble::getDirVec3(int n1) {
   uint32_t uVar2;
 
   if (n1 == 2) {
-    puVar1 = (uint32_t *)(uintptr_t)(iRam00d22dbc + 0xd22db0);
+    puVar1 = (uint32_t *)(uintptr_t)((uintptr_t)iRam00d22dbc);
   }
   else if (n1 == 3) {
-    puVar1 = (uint32_t *)(uintptr_t)(iRam00d22db8 + 0xd22daa);
+    puVar1 = (uint32_t *)(uintptr_t)((uintptr_t)iRam00d22db8);
   }
   else if (n1 == 0) {
-    puVar1 = (uint32_t *)(uintptr_t)(iRam00d22db4 + 0xd22da4);
+    puVar1 = (uint32_t *)(uintptr_t)((uintptr_t)iRam00d22db4);
   }
   else {
-    puVar1 = (uint32_t *)(uintptr_t)(iRam00d22db0 + 0xd22d8c);
+    puVar1 = (uint32_t *)(uintptr_t)((uintptr_t)iRam00d22db0);
   }
   puVar1 = (uint32_t *)(uintptr_t)*puVar1;
   *__sret = *puVar1;
@@ -8374,7 +8374,7 @@ uint32_t ActorVehicleAssemble::intersect(uintptr_t p1, uintptr_t p2, uintptr_t p
   else {
     iStack_154 = 0;
     uStack_130 = 0;
-    piVar16 = (decltype(piVar16))(uintptr_t)(*(int **)(uintptr_t)(iRam00d23f7c + 0xd23be2));
+    piVar16 = (decltype(piVar16))(uintptr_t)(*(int **)(uintptr_t)((uintptr_t)iRam00d23f7c));
     do {
       stub_Matrix4_Matrix4_2(auStack_d8, *(int *)(uintptr_t)(iVar17 + iRam00d23f80) + iStack_154 * 0x40);
       stub_Matrix4_quickInverse(auStack_d8);
@@ -8475,7 +8475,7 @@ LAB_00d23ea6:
       bVar20 = (uVar2 & 0xfff) == 0;
       uVar1 = (uint)(uintptr_t)bVar20;
       if ((uVar1 != 0) || (*(int *)(uintptr_t)(iVar15 + 8) < 1)) goto LAB_00d2411a;
-      iVar15 = stub_BlockMaterialMgr_getMaterial(**(uint32_t **)(uintptr_t)(iRam00d23f98 + 0xd23f22));
+      iVar15 = stub_BlockMaterialMgr_getMaterial(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00d23f98));
       uStack_30 = 0;
       uStack_2c = 0;
       uStack_94 = uVar1;
@@ -8695,7 +8695,7 @@ LAB_00d2447a:
         uVar10 = 0;
         do {
           while ((((iVar6 = *piVar5, iVar6 == 0 ||
-                   (iVar2 = __dynamic_cast(iVar6, *(uint32_t *)(uintptr_t)(iRam00d24514 + 0xd2449a), *(uint32_t *)(uintptr_t)(iRam00d24518 + 0xd2449c), 0), iVar2 == 0))
+                   (iVar2 = __dynamic_cast(iVar6, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d24514), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d24518), 0), iVar2 == 0))
                   || (iVar6 = *(int *)(uintptr_t)(iVar6 + 0x10), iVar6 == 0)) ||
                  (*(short *)(uintptr_t)(iVar6 + 0x14) != 1))) {
             piVar5 = (decltype(piVar5))(uintptr_t)(piVar5 + 1);
@@ -8747,7 +8747,7 @@ int ActorVehicleAssemble::checkFuel(uintptr_t p1, uintptr_t p2) {
   int iVar13;
   short *psVar14;
 
-  iVar9 = iRam00d24698 + 0xd24534;
+  iVar9 = (uintptr_t)iRam00d24698;
   if (__b_p1 == 0) {
     iVar4 = 0;
   }
@@ -8759,8 +8759,8 @@ int ActorVehicleAssemble::checkFuel(uintptr_t p1, uintptr_t p2) {
       iVar12 = 0;
       iVar4 = *(int *)(uintptr_t)(((uintptr_t)this) + iRam00d246a4);
       if (3 < *(int *)(uintptr_t)(((uintptr_t)this) + iRam00d246a8) - iVar4) {
-        iVar5 = iRam00d246ac + 0xd2457a;
-        iVar6 = iRam00d246b0 + 0xd24580;
+        iVar5 = (uintptr_t)iRam00d246ac;
+        iVar6 = (uintptr_t)iRam00d246b0;
         do {
           iVar2 = iRam00d246a4;
           iVar13 = iVar12 * 4;
@@ -8813,7 +8813,7 @@ uint32_t ActorVehicleAssemble::getCurActualSpeed() {
   uint32_t uVar2;
 
   if ((fld_0xa8_i32() == 0) ||
-     (iVar1 = __dynamic_cast(fld_0xa8_i32(), *(uint32_t *)(uintptr_t)(iRam00d246f8 + 0xd246e0), *(uint32_t *)(uintptr_t)(iRam00d246fc + 0xd246e2), 0, v3), iVar1 == 0)) {
+     (iVar1 = __dynamic_cast(fld_0xa8_i32(), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d246f8), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d246fc), 0, v3), iVar1 == 0)) {
     uVar2 = 0;
   }
   else {
@@ -8830,7 +8830,7 @@ uint32_t ActorVehicleAssemble::getCurSpeedShow() {
   iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 8)))());
   if (iVar1 == 0) {
     if ((fld_0xa8_i32() == 0) ||
-       (iVar1 = __dynamic_cast(fld_0xa8_i32(), *(uint32_t *)(uintptr_t)(iRam00d24754 + 0xd24724), *(uint32_t *)(uintptr_t)(iRam00d24758 + 0xd24726), 0), iVar1 == 0)) {
+       (iVar1 = __dynamic_cast(fld_0xa8_i32(), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d24754), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d24758), 0), iVar1 == 0)) {
       uVar2 = 0x3f000000;
     }
     else {
@@ -8854,7 +8854,7 @@ uint32_t ActorVehicleAssemble::getEngineRotationSpeed() {
   iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 8)))());
   if (iVar1 == 0) {
     if ((fld_0xa8_i32() == 0) ||
-       (iVar1 = __dynamic_cast(fld_0xa8_i32(), *(uint32_t *)(uintptr_t)(iRam00d247a4 + 0xd24788), *(uint32_t *)(uintptr_t)(iRam00d247a8 + 0xd2478a), 0), iVar1 == 0)) {
+       (iVar1 = __dynamic_cast(fld_0xa8_i32(), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d247a4), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d247a8), 0), iVar1 == 0)) {
       uVar2 = 0;
     }
     else {
@@ -9080,7 +9080,7 @@ void ActorVehicleAssemble::playWheelLoopSnd(uintptr_t v1) {
   uint32_t uStack_1a4;
   uint32_t uStack_1a0;
 
-  stub_VehicleConfig_VehicleConfig_2(auStack_1d0, *(int *)(uintptr_t)(**(int **)(uintptr_t)(iRam00d24bfc + 0xd24a52) + 0x48) + 0x240);
+  stub_VehicleConfig_VehicleConfig_2(auStack_1d0, *(int *)(uintptr_t)(**(int **)(uintptr_t)((uintptr_t)iRam00d24bfc) + 0x48) + 0x240);
   uVar1 = getCurSpeedShow();
   uVar1 = __fb(__asf((uint32_t)(uintptr_t)uVar1) * __asf((uint32_t)(uintptr_t)uRam00d24c00));
   uVar1 = __fb(__asf((uint32_t)(uintptr_t)uVar1) / __asf((uint32_t)(uintptr_t)uStack_1a0));
@@ -9100,7 +9100,7 @@ void ActorVehicleAssemble::playWheelLoopSnd(uintptr_t v1) {
   iVar4 = iVar4 + piVar3[2];
   iStack_1f4 = ((int32_t)__asf((uint32_t)(uintptr_t)uVar6));
   iStack_1f4 = iStack_1f4 + *piVar3;
-  iVar5 = **(int **)(uintptr_t)(iRam00d24c08 + 0xd24af0);
+  iVar5 = **(int **)(uintptr_t)((uintptr_t)iRam00d24c08);
   iStack_1f0 = iVar2;
   iStack_1ec = iVar4;
   if ((iVar5 != 0) && (*(int *)(uintptr_t)(iVar5 + 0x38) == fld_0xe0_i32())) {
@@ -9190,7 +9190,7 @@ void ActorVehicleAssemble::playEngineLoopSnd(uintptr_t v1) {
   iVar8 = iRam00d24f2c + 0x200;
   iVar2 = iRam00d24f2c + 0x200;
   puVar1 = (uint8_t *)(uintptr_t)((intptr_t)&v17 + (intptr_t)iRam00d24f2c);
-  stub_VehicleConfig_VehicleConfig_2(puVar1, *(int *)(uintptr_t)(**(int **)(uintptr_t)(iRam00d24f28 + 0xd24c22) + 0x48) + 0x240);
+  stub_VehicleConfig_VehicleConfig_2(puVar1, *(int *)(uintptr_t)(**(int **)(uintptr_t)((uintptr_t)iRam00d24f28) + 0x48) + 0x240);
   uVar12 = *(uint32_t *)(uintptr_t)(((intptr_t)&uStack00000094 + (intptr_t)iVar3));
   uVar13 = *(uint32_t *)(uintptr_t)(((intptr_t)&uStack00000098 + (intptr_t)iVar3));
   uVar4 = getCurSpeedShow();
@@ -9214,7 +9214,7 @@ void ActorVehicleAssemble::playEngineLoopSnd(uintptr_t v1) {
   uVar12 = *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_224 + iVar3 + 0x214);
   *(int *)(uintptr_t)(((intptr_t)&v8 + (intptr_t)iVar3)) = iVar7 + iVar10;
   *(uint32_t *)(uintptr_t)(((intptr_t)&v10 + (intptr_t)iVar3)) = uVar12;
-  iVar6 = **(int **)(uintptr_t)(iRam00d24f38 + 0xd24cbc);
+  iVar6 = **(int **)(uintptr_t)((uintptr_t)iRam00d24f38);
   if (((iVar6 != 0) && (*(int *)(uintptr_t)(iVar6 + 0x38) == fld_0xe0_i32())) &&
      (*(int *)(uintptr_t)(iVar6 + 0x3c) == fld_0xe4_i32())) {
     getRiddenBindSeatPos((uintptr_t)(((intptr_t)&v14 + (intptr_t)iVar3)));
@@ -9294,7 +9294,7 @@ void ActorVehicleAssemble::playThrusterLoopSnd(int n1, uintptr_t p2) {
   uint32_t uStack_16c;
   uint32_t uStack_168;
 
-  stub_VehicleConfig_VehicleConfig_2(auStack_1d0, *(int *)(uintptr_t)(**(int **)(uintptr_t)(iRam00d250b8 + 0xd24f5e) + 0x48) + 0x240);
+  stub_VehicleConfig_VehicleConfig_2(auStack_1d0, *(int *)(uintptr_t)(**(int **)(uintptr_t)((uintptr_t)iRam00d250b8) + 0x48) + 0x240);
   uVar1 = getCurSpeedShow();
   uVar5 = *(uint32_t *)(uintptr_t)(((uintptr_t)this) + iRam00d250bc);
   uVar9 = *(uint32_t *)(uintptr_t)(((uintptr_t)this) + iRam00d250bc + 4);
@@ -9369,7 +9369,7 @@ void ActorVehicleAssemble::playSThrusterLoopSnd(int n1, uintptr_t p2, float f3) 
   uint32_t uStack_16c;
   uint32_t uStack_168;
 
-  stub_VehicleConfig_VehicleConfig_2(auStack_1d0, *(int *)(uintptr_t)(**(int **)(uintptr_t)(iRam00d25220 + 0xd250e0) + 0x48) + 0x240);
+  stub_VehicleConfig_VehicleConfig_2(auStack_1d0, *(int *)(uintptr_t)(**(int **)(uintptr_t)((uintptr_t)iRam00d25220) + 0x48) + 0x240);
   uVar2 = getCurSpeedShow();
   uVar6 = *(uint32_t *)(uintptr_t)(((uintptr_t)this) + iRam00d25224);
   uVar9 = *(uint32_t *)(uintptr_t)(((uintptr_t)this) + iRam00d25224 + 4);
@@ -9569,7 +9569,7 @@ uint32_t ActorVehicleAssemble::inInLava() {
         piVar11 = piStack_64;
         do {
           if (((*(int *)(uintptr_t)(*piVar11 + 8) != 0) && (uVar1 = *(uint16_t *)(uintptr_t)(*piVar11 + 4), uVar1 != 0)) &&
-             (iVar3 = stub_DefManager_getPhysicsPartsDef(**(uint32_t **)(uintptr_t)(iRam00d257a4 + 0xd254dc), uVar1 & 0xfff),
+             (iVar3 = stub_DefManager_getPhysicsPartsDef(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00d257a4), uVar1 & 0xfff),
              iVar3 != 0)) {
             psVar7 = (decltype(psVar7))(uintptr_t)(*(short **)(uintptr_t)(iVar3 + 0x3c));
             if (((((int)(uintptr_t)(*(short **)(uintptr_t)(iVar3 + 0x40)) - (int)(uintptr_t)psVar7 )>> 4)) * -0x33333333 < 1) {
@@ -9816,7 +9816,7 @@ uint8_t ActorVehicleAssemble::checkifOverheatPartCanWork(uintptr_t v1) {
       if ((*(short **)(uintptr_t)(iVar1 + 0x10) != (short *)(uintptr_t)0x0) && (**(short **)(uintptr_t)(iVar1 + 0x10) == 6)) {
         if ((__b_v1 == *(int *)(uintptr_t)(iVar1 + 4)) &&
            (((*(int *)(uintptr_t)(iVar1 + 8) == v2 && (*(int *)(uintptr_t)(iVar1 + 0xc) == v3)) &&
-            (iVar1 = __dynamic_cast(iVar1, *(uint32_t *)(uintptr_t)(iRam00d25d88 + 0xd25d60), *(uint32_t *)(uintptr_t)(iRam00d25d8c + 0xd25d62), 0), iVar1 != 0)))) {
+            (iVar1 = __dynamic_cast(iVar1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d25d88), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d25d8c), 0), iVar1 != 0)))) {
           return (uint8_t)(*(uint8_t *)(uintptr_t)(iVar1 + 0x18) ^ 1);
         }
       }
@@ -9845,7 +9845,7 @@ uintptr_t ActorVehicleAssemble::hasThrusterActive(int n1) {
     do {
       iVar4 = *(int *)(uintptr_t)(iVar5 * 4 + iVar4);
       if ((((iVar4 != 0) &&
-           (iVar4 = __dynamic_cast(iVar4, *(uint32_t *)(uintptr_t)(iRam00d25e54 + 0xd25dd4), *(uint32_t *)(uintptr_t)(iRam00d25e58 + 0xd25dd6), 0), iVar4 != 0)) &&
+           (iVar4 = __dynamic_cast(iVar4, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d25e54), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d25e58), 0), iVar4 != 0)) &&
           (*(short **)(uintptr_t)(iVar4 + 0x10) != (short *)(uintptr_t)0x0)) && (**(short **)(uintptr_t)(iVar4 + 0x10) == 6)) {
         uStack_24 = *(uint32_t *)(uintptr_t)(iVar4 + 4);
         uStack_20 = *(uint32_t *)(uintptr_t)(iVar4 + 8);
@@ -9916,7 +9916,7 @@ uintptr_t ActorVehicleAssemble::renderBlockLines(uintptr_t v1) {
   uint32_t uStack_30;
   uint32_t uStack_2c;
 
-  iVar7 = iRam00d261e0 + 0xd25e7e;
+  iVar7 = (uintptr_t)iRam00d261e0;
   piVar8 = (decltype(piVar8))(uintptr_t)(*(int **)(uintptr_t)(iVar7 + iRam00d261e4));
   if (*piVar8 != 0) {
     puVar14 = (decltype(puVar14))(uintptr_t)(*(uint **)(uintptr_t)(((uintptr_t)this) + iRam00d261e8));
@@ -10035,7 +10035,7 @@ bool ActorVehicleAssemble::checkPlayerIsInRange(int n1) {
   uint32_t uVar4;
   int *piVar5;
 
-  piVar5 = (decltype(piVar5))(uintptr_t)(*(int **)(uintptr_t)(iRam00d262d8 + 0xd26262));
+  piVar5 = (decltype(piVar5))(uintptr_t)(*(int **)(uintptr_t)((uintptr_t)iRam00d262d8));
   if ((*piVar5 == 0) || (iVar1 = stub_ClientPlayer_getCurToolID(), iVar1 != 11101u)) {
     *(uint8_t *)(uintptr_t)(((uintptr_t)this) + iRam00d262e0) = 0;
     return false;
@@ -10128,14 +10128,14 @@ LAB_00d26392:
     } while (piVar7 != piVar2);
   }
 LAB_00d2639a:
-  puVar6 = (decltype(puVar6))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00d26430 + 0xd263a2));
+  puVar6 = (decltype(puVar6))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00d26430));
   iVar5 = stub_DefManager_getPhysicsPartsDef(*puVar6, n2);
   if ((iVar5 != 0) &&
      (iVar5 = stub_DefManager_getPhysicsPartsTypeDef(*puVar6, (int)*(short *)(uintptr_t)(iVar5 + 0xc), (int)*(short *)(uintptr_t)(iVar5 + 0xe)),
      iVar5 != 0)) {
     if (*(int *)(uintptr_t)(iVar5 + 0x10) <= iVar3) {
       uVar1 = stub_ScriptVM_game();
-      stub_ScriptVM_callFunction(uVar1, iRam00d26440 + 0xd26418, iRam00d26444 + 0xd2641a, uRam00d26448, *(uint32_t *)(uintptr_t)(iVar5 + 0x10));
+      stub_ScriptVM_callFunction(uVar1, (uintptr_t)iRam00d26440, (uintptr_t)iRam00d26444, uRam00d26448, *(uint32_t *)(uintptr_t)(iVar5 + 0x10));
       return 0;
     }
     iVar3 = stub_DefManager_getPhysicsPartsDef(*puVar6, n4);
@@ -10146,7 +10146,7 @@ LAB_00d2639a:
         return 1;
       }
       uVar1 = stub_ScriptVM_game(1);
-      stub_ScriptVM_callFunction(uVar1, iRam00d26434 + 0xd263fc, iRam00d26438 + 0xd263fe, uRam00d2643c, *(uint32_t *)(uintptr_t)(iVar3 + 0x14));
+      stub_ScriptVM_callFunction(uVar1, (uintptr_t)iRam00d26434, (uintptr_t)iRam00d26438, uRam00d2643c, *(uint32_t *)(uintptr_t)(iVar3 + 0x14));
     }
   }
   return 0;
@@ -10172,7 +10172,7 @@ uint32_t ActorVehicleAssemble::GetPartOverheatPercent(uintptr_t v1) {
     do {
       iVar4 = *piVar5;
       if ((iVar4 != 0) &&
-         (iVar1 = __dynamic_cast(iVar4, *(uint32_t *)(uintptr_t)(iRam00d264ec + 0xd26494), *(uint32_t *)(uintptr_t)(iRam00d264f0 + 0xd26496), 0), iVar1 != 0)) {
+         (iVar1 = __dynamic_cast(iVar4, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d264ec), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d264f0), 0), iVar1 != 0)) {
         if ((__b_v1 == *(int *)(uintptr_t)(iVar4 + 4)) &&
            ((v2 == *(int *)(uintptr_t)(iVar4 + 8) && (*(int *)(uintptr_t)(iVar4 + 0xc) == v3)))) {
           uVar2 = __fb((float)(int32_t)__w32(*(uint32_t *)(uintptr_t)(iVar1 + 0x14)));
@@ -10246,7 +10246,7 @@ uint ActorVehicleAssemble::GetKeyBindPartState(uintptr_t v1) {
   uint32_t uStack_18;
   uint32_t uStack_14;
 
-  uVar4 = **(uint32_t **)(uintptr_t)(iRam00d26640 + 0xd265f6);
+  uVar4 = **(uint32_t **)(uintptr_t)((uintptr_t)iRam00d26640);
   uStack_1c = __b_v1;
   uStack_18 = v2;
   uStack_14 = v3;
@@ -10284,7 +10284,7 @@ void ActorVehicleAssemble::UpdateKeyBindUIState(uintptr_t v1, bool b2) {
 
   iVar1 = iRam00d2669c;
   if (*(int *)(uintptr_t)(((uintptr_t)this) + iRam00d2669c) != 0) {
-    uVar4 = **(uint32_t **)(uintptr_t)(iRam00d266a0 + 0xd26664);
+    uVar4 = **(uint32_t **)(uintptr_t)((uintptr_t)iRam00d266a0);
     uStack_34 = __b_v1;
     uStack_30 = b2;
     uStack_2c = v3;
@@ -10384,7 +10384,7 @@ uint32_t ActorVehicleAssemble::getFatherVehicleDynamicActor() {
     uVar6 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0xa8)))());
     iVar1 = stub_ClientActorMgr_findActorByWID((int)(uintptr_t)uVar6, (int)((uint64_t)uVar6 >> 0x20), *piVar4, piVar4[1], v3);
     if ((((iVar1 != 0) &&
-         (iVar1 = __dynamic_cast(iVar1, *(uint32_t *)(uintptr_t)(iRam00d26840 + 0xd267ea), *(uint32_t *)(uintptr_t)(iRam00d26844 + 0xd267ec), 0), iVar1 != 0)) &&
+         (iVar1 = __dynamic_cast(iVar1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d26840), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d26844), 0), iVar1 != 0)) &&
         (iVar5 = *(int *)(uintptr_t)(iVar1 + 0xa8), iVar5 != 0)) &&
        (((*(int *)(uintptr_t)(iVar5 + 0x1b8) - *(int *)(uintptr_t)(iVar5 + 0x1b4) )>> 2) != 0)) {
       uVar2 = getPartGroupIdWithPos(iVar1);
@@ -10413,7 +10413,7 @@ uint32_t ActorVehicleAssemble::getFatherVehicleArticulation() {
     uVar3 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0xa8)))());
     iVar1 = stub_ClientActorMgr_findActorByWID((int)(uintptr_t)uVar3, (int)((uint64_t)uVar3 >> 0x20), *piVar2, piVar2[1], v3);
     if (((iVar1 != 0) &&
-        (iVar1 = __dynamic_cast(iVar1, *(uint32_t *)(uintptr_t)(iRam00d268a0 + 0xd2687c), *(uint32_t *)(uintptr_t)(iRam00d268a4 + 0xd2687e), 0), iVar1 != 0)) &&
+        (iVar1 = __dynamic_cast(iVar1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d268a0), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d268a4), 0), iVar1 != 0)) &&
        (*(int *)(uintptr_t)(iVar1 + 0xa8) != 0)) {
       return *(uint32_t *)(uintptr_t)(*(int *)(uintptr_t)(iVar1 + 0xa8) + 0x224);
     }
@@ -10454,7 +10454,7 @@ LAB_00d26972:
         }
         if ((uVar3 & 0xfff) != uVar1) {
           if (((uVar3 & 0xfff) + iRam00d269e4 & uRam00d269e8) == 0) {
-            piVar4 = (int *)(uintptr_t)(((int)(uintptr_t)uVar3 >> 0xc & 7U) * 0xc + *(int *)(uintptr_t)(iRam00d269ec + 0xd2691c));
+            piVar4 = (int *)(uintptr_t)(((int)(uintptr_t)uVar3 >> 0xc & 7U) * 0xc + *(int *)(uintptr_t)((uintptr_t)iRam00d269ec));
             if ((((iVar6 + *piVar4 < 0x14) && (piVar4[1] + iVar9 < 0x14)) &&
                 (piVar4[2] + iVar8 < 0x14)) &&
                ((iVar2 = *(int *)(uintptr_t)(((piVar4[1] + iVar9) * 0x14 + (iVar6 + *piVar4) * 400 +
@@ -10521,7 +10521,7 @@ void ActorVehicleAssemble::refreshVehicleExtentForInit() {
   if (0x17 < *(int *)(uintptr_t)(((uintptr_t)this) + iRam00d26ad4) - *(int *)(uintptr_t)(((uintptr_t)this) + iRam00d26ad8)) {
     iVar4 = 0;
     iVar5 = 0;
-    piVar6 = (decltype(piVar6))(uintptr_t)(*(int **)(uintptr_t)(iRam00d26adc + 0xd26a60));
+    piVar6 = (decltype(piVar6))(uintptr_t)(*(int **)(uintptr_t)((uintptr_t)iRam00d26adc));
     do {
       iVar3 = *piVar6;
       if (iVar3 != 0) {
@@ -10576,7 +10576,7 @@ void ActorVehicleAssemble::TransferActionerDataToVehicle(uintptr_t p1, uintptr_t
   int iStack_30;
   int iStack_2c;
 
-  iVar2 = iRam00d26ce4 + 0xd26b20;
+  iVar2 = (uintptr_t)iRam00d26ce4;
   if (__b_p1 == 0) {
   }
   if (__b_p2 == 0) {
@@ -11018,14 +11018,14 @@ uint32_t ActorVehicleAssemble::GetUserdataStr(uintptr_t p1) {
   int aiStack_224 [128];
 
   iVar4 = iRam00d27b38;
-  iVar11 = iRam00d27b3c + 0xd277d8;
+  iVar11 = (uintptr_t)iRam00d27b3c;
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_224 + iRam00d27b38 + 0x204) = (uint32_t)(uintptr_t)this;
   uVar5 = stub_ClientPlayer_getUin(v2);
   uVar6 = stub_func_0x0064249c(0);
   puVar1 = (uint8_t *)(uintptr_t)((intptr_t)&v61 + (intptr_t)iVar4);
-  stub_func_0x00642448(((intptr_t)&uStack0000013c + (intptr_t)iVar4), iRam00d27b40 + 0xd277f2, uVar5, uVar6);
+  stub_func_0x00642448(((intptr_t)&uStack0000013c + (intptr_t)iVar4), (uintptr_t)iRam00d27b40, uVar5, uVar6);
   *(uint32_t *)(uintptr_t)(((intptr_t)&v13 + (intptr_t)iVar4)) = 6;
-  stub_func_0x018722e4(((intptr_t)&v6 + (intptr_t)iVar4), iRam00d27b44 + 0xd2780e, (int)(uintptr_t)aiStack_224 + iVar4 + 0x210);
+  stub_func_0x018722e4(((intptr_t)&v6 + (intptr_t)iVar4), (uintptr_t)iRam00d27b44, (int)(uintptr_t)aiStack_224 + iVar4 + 0x210);
   puVar2 = (uint8_t *)(uintptr_t)((intptr_t)&v13 + (intptr_t)iVar4);
   stub_Value_reset(puVar2);
   *(uint32_t *)(uintptr_t)(((intptr_t)&v13 + (intptr_t)iVar4)) = 1;
@@ -11050,7 +11050,7 @@ uint32_t ActorVehicleAssemble::GetUserdataStr(uintptr_t p1) {
   stub_jsonxx_Object_operatorShiftLeft(puVar1,((intptr_t)&v41 + (intptr_t)iVar4));
   stub_Value_reset(((intptr_t)&v41 + (intptr_t)iVar4));
   *(uint32_t *)(uintptr_t)(((intptr_t)&v17 + (intptr_t)iVar4)) = 6;
-  stub_func_0x018722e4(((intptr_t)&v7 + (intptr_t)iVar4), iRam00d27b50 + 0xd278a0, (int)(uintptr_t)aiStack_224 + iVar4 + 0x214);
+  stub_func_0x018722e4(((intptr_t)&v7 + (intptr_t)iVar4), (uintptr_t)iRam00d27b50, (int)(uintptr_t)aiStack_224 + iVar4 + 0x214);
   puVar2 = (uint8_t *)(uintptr_t)((intptr_t)&v17 + (intptr_t)iVar4);
   stub_Value_reset(puVar2);
   *(uint32_t *)(uintptr_t)(((intptr_t)&v17 + (intptr_t)iVar4)) = 1;
@@ -11074,7 +11074,7 @@ uint32_t ActorVehicleAssemble::GetUserdataStr(uintptr_t p1) {
   stub_jsonxx_Object_operatorShiftLeft(puVar1,puVar2);
   stub_Value_reset(puVar2);
   *(uint32_t *)(uintptr_t)(((intptr_t)&v21 + (intptr_t)iVar4)) = 6;
-  stub_func_0x018722e4(((intptr_t)&v8 + (intptr_t)iVar4), iRam00d27b54 + 0xd27918, (int)(uintptr_t)aiStack_224 + iVar4 + 0x218);
+  stub_func_0x018722e4(((intptr_t)&v8 + (intptr_t)iVar4), (uintptr_t)iRam00d27b54, (int)(uintptr_t)aiStack_224 + iVar4 + 0x218);
   puVar2 = (uint8_t *)(uintptr_t)((intptr_t)&v21 + (intptr_t)iVar4);
   stub_Value_reset(puVar2);
   *(uint32_t *)(uintptr_t)(((intptr_t)&v21 + (intptr_t)iVar4)) = 1;
@@ -11106,7 +11106,7 @@ uint32_t ActorVehicleAssemble::GetUserdataStr(uintptr_t p1) {
   stub_jsonxx_Object_operatorShiftLeft(puVar1,puVar2);
   stub_Value_reset(puVar2);
   *(uint32_t *)(uintptr_t)(((intptr_t)&v29 + (intptr_t)iVar4)) = 6;
-  stub_func_0x018722e4(((intptr_t)&v10 + (intptr_t)iVar4), iRam00d27b58 + 0xd279b4, (int)(uintptr_t)aiStack_224 + iVar4 + 0x220);
+  stub_func_0x018722e4(((intptr_t)&v10 + (intptr_t)iVar4), (uintptr_t)iRam00d27b58, (int)(uintptr_t)aiStack_224 + iVar4 + 0x220);
   puVar2 = (uint8_t *)(uintptr_t)((intptr_t)&v29 + (intptr_t)iVar4);
   stub_Value_reset(puVar2);
   *(uint32_t *)(uintptr_t)(((intptr_t)&v29 + (intptr_t)iVar4)) = 1;
@@ -11133,7 +11133,7 @@ uint32_t ActorVehicleAssemble::GetUserdataStr(uintptr_t p1) {
   stub_jsonxx_Object_operatorShiftLeft(puVar1,puVar2);
   stub_Value_reset(puVar2);
   *(uint32_t *)(uintptr_t)(((intptr_t)&v33 + (intptr_t)iVar4)) = 6;
-  stub_func_0x018722e4(((intptr_t)&v11 + (intptr_t)iVar4), iRam00d27b60 + 0xd27a3a, ((intptr_t)&v4 + (intptr_t)iVar4));
+  stub_func_0x018722e4(((intptr_t)&v11 + (intptr_t)iVar4), (uintptr_t)iRam00d27b60, ((intptr_t)&v4 + (intptr_t)iVar4));
   puVar2 = (uint8_t *)(uintptr_t)((intptr_t)&v33 + (intptr_t)iVar4);
   stub_Value_reset(puVar2);
   *(uint32_t *)(uintptr_t)(((intptr_t)&v33 + (intptr_t)iVar4)) = 1;
@@ -11216,7 +11216,7 @@ LAB_00d27b7c:
     stub_func_0x018722e4(puVar2, iVar13);
     *(uint32_t *)(uintptr_t)(((intptr_t)&v37 + (intptr_t)iVar4)) = 6;
     *(uint8_t **)(uintptr_t)((int)(uintptr_t)aiStack_224 + iVar4 + 0x20c) = (uint8_t *)(uintptr_t)(((intptr_t)&v12 + (intptr_t)iVar4));
-    stub_func_0x018722e4(((intptr_t)&v12 + (intptr_t)iVar4), iRam00d27e64 + 0xd27bde, ((intptr_t)&v5 + (intptr_t)iVar4));
+    stub_func_0x018722e4(((intptr_t)&v12 + (intptr_t)iVar4), (uintptr_t)iRam00d27e64, ((intptr_t)&v5 + (intptr_t)iVar4));
     puVar10 = (uint8_t *)(uintptr_t)((intptr_t)&v37 + (intptr_t)iVar4);
     stub_Value_reset(puVar10);
     *(uint32_t *)(uintptr_t)(((intptr_t)&v37 + (intptr_t)iVar4)) = 1;
@@ -11413,7 +11413,7 @@ void ActorVehicleAssemble::createWheelMesh(uintptr_t p1, uintptr_t p2, uintptr_t
   iVar3 = new__(iVar3);
   __fldd((uintptr_t)__b_p2, (2) * 4) = iVar3;
   stub_func_0x0064240c(iVar3, 0, iVar16);
-  __fldd((uintptr_t)__b_p2, 0) = iRam00d29b30 + 0xd297e4;
+  __fldd((uintptr_t)__b_p2, 0) = (uintptr_t)iRam00d29b30;
   __fldd((uintptr_t)__b_p2, (3) * 4) = 0;
   __fldd((uintptr_t)__b_p2, (4) * 4) = 0;
   __fldd((uintptr_t)__b_p2, (5) * 4) = 0;
@@ -11784,7 +11784,7 @@ void ActorVehicleAssemble::createChassisEntity(uintptr_t p1, uintptr_t p2) {
       uVar6 = auStack_34[0];
     }
   }
-  iVar3 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00d29fac + 0xd29f40), *(uint32_t *)(uintptr_t)(iRam00d29fb0 + 0xd29f42), 0);
+  iVar3 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d29fac), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d29fb0), 0);
   if (iVar3 != 0) {
     stub_MechaSectionMesh_setLight(iVar3, uVar10, uVar6);
   }
@@ -11845,7 +11845,7 @@ uintptr_t ActorVehicleAssemble::getSingleModeMesh(uintptr_t p1, int n2, int n3, 
   uint32_t uStack_30;
   uint32_t uStack_2c;
 
-  piVar3 = (int *)(uintptr_t)stub_BlockMaterialMgr_getMaterial(**(uint32_t **)(uintptr_t)(iRam00d2a5a4 + 0xd2a422), n2);
+  piVar3 = (int *)(uintptr_t)stub_BlockMaterialMgr_getMaterial(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00d2a5a4), n2);
   if ((piVar3 != (int *)(uintptr_t)0x0) &&
      (n3 <(( *(int *)(uintptr_t)(((uintptr_t)this) + iRam00d2a5a8) - *(int *)(uintptr_t)(((uintptr_t)this) + iRam00d2a5ac) )>> 2))) {
     iStack_54 = 0;
@@ -12010,14 +12010,14 @@ LAB_00d2a66c:
               uStack_3c = __fb(__asf((uint32_t)(uintptr_t)uVar6) * __asf(0x3f000000));
               uVar6 = __fb(__asf((uint32_t)(uintptr_t)uVar9) * __asf((uint32_t)(uintptr_t)uStack_98));
               uStack_38 = __fb(__asf((uint32_t)(uintptr_t)uVar6) * __asf(0x3f000000));
-              stub_Ogre_LogSetCurParam(iRam00d2a998 + 0xd2a786, uRam00d2a99c, 2);
+              stub_Ogre_LogSetCurParam((uintptr_t)iRam00d2a998, uRam00d2a99c, 2);
               uVar22 = __db((double)__asf((uint32_t)(uintptr_t)uStack_48));
               uVar23 = __db((double)__asf((uint32_t)(uintptr_t)uStack_4c));
               uVar24 = __db((double)__asf((uint32_t)(uintptr_t)uStack_44));
               uVar25 = __db((double)__asf((uint32_t)(uintptr_t)uStack_40));
               uVar26 = __db((double)__asf((uint32_t)(uintptr_t)uStack_3c));
               uVar27 = __db((double)__asf((uint32_t)(uintptr_t)uStack_38));
-              stub_Ogre_LogMessage(iRam00d2a9a0 + 0xd2a7d6, (int)((uint64_t)uVar27 >> 0x20), (int)(uintptr_t)uVar22, (int)((uint64_t)uVar22 >> 0x20), uVar23, uVar24, uVar25, uVar26, uVar27);
+              stub_Ogre_LogMessage((uintptr_t)iRam00d2a9a0, (int)((uint64_t)uVar27 >> 0x20), (int)(uintptr_t)uVar22, (int)((uint64_t)uVar22 >> 0x20), uVar23, uVar24, uVar25, uVar26, uVar27);
               puVar16 = (decltype(puVar16))(uintptr_t)(*(uint32_t **)(uintptr_t)(__b_p1 + 4));
               if (puVar16 == *(uint32_t **)(uintptr_t)(__b_p1 + 8)) {
                 stub_func_0x00d29fe8(__b_p1, &uStack_4c);
@@ -12205,8 +12205,8 @@ void ActorVehicleAssemble::createRopeBoxMesh(int n1, uintptr_t v2, int n3, uintp
   uint32_t *puStack_40;
   int aiStack_3c [4];
 
-  stub_Ogre_LogSetCurParam(iRam00d2abe4 + 0xd2aa94, uRam00d2abe8, 2);
-  stub_Ogre_LogMessage(iRam00d2abec + 0xd2aaaa, __b_v2, n3, __b_p4);
+  stub_Ogre_LogSetCurParam((uintptr_t)iRam00d2abe4, uRam00d2abe8, 2);
+  stub_Ogre_LogMessage((uintptr_t)iRam00d2abec, __b_v2, n3, __b_p4);
   uVar1 = __fb((float)(int32_t)__w32(n3 * 100 + 0x32));
   __fb(__asf(uVar1) - __asf(((uint32_t *)(uintptr_t)v6)[1]));
   uVar1 = __fb((float)(int32_t)__w32(__b_p4 * 100));
@@ -12516,7 +12516,7 @@ uintptr_t ActorVehicleAssemble::createChassisBoxMesh(int n1, uintptr_t p2) {
   uint32_t uStack_30;
   uint32_t uStack_2c;
 
-  piVar15 = (int *)(uintptr_t)(iRam00d2b1d4 + 0xd2ae54);
+  piVar15 = (int *)(uintptr_t)((uintptr_t)iRam00d2b1d4);
   piStack_dc = (int *)(uintptr_t)(((uintptr_t)this) + iRam00d2b1d8);
   stub_func_0x0064240c(piStack_dc, 0, 8000);
   stub_func_0x0064240c(((uintptr_t)this) + iRam00d2b1dc, 0, 0x7d000);
@@ -14081,10 +14081,10 @@ int ActorVehicleAssemble::intersect(uintptr_t p1, uintptr_t p2, uintptr_t p3, ui
     iStack_90 = iStack_6c;
   }
   uVar6 = *(uint32_t *)(uintptr_t)(__fldd((uintptr_t)__b_p1, (0x2a) * 4) + 0xc);
-  uVar8 = *(uint32_t *)(uintptr_t)(iRam00d2db94 + 0xd2d928);
+  uVar8 = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d2db94);
   uVar7 = *(uint32_t *)(uintptr_t)(__fldd((uintptr_t)__b_p1, (0x2a) * 4) + 0x10);
-  iVar2 = __dynamic_cast(__b_p1, uVar8, *(uint32_t *)(uintptr_t)(iRam00d2db98 + 0xd2d934), 0);
-  iVar3 = __dynamic_cast(__b_p1, uVar8, *(uint32_t *)(uintptr_t)(iRam00d2db9c + 0xd2d946), 0);
+  iVar2 = __dynamic_cast(__b_p1, uVar8, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d2db98), 0);
+  iVar3 = __dynamic_cast(__b_p1, uVar8, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d2db9c), 0);
   iVar1 = iRam00d2dba4;
   if (iVar2 == 0) {
     PitchYaw2Direction(&uStack_68, uVar6, uVar7);
@@ -14113,7 +14113,7 @@ int ActorVehicleAssemble::intersect(uintptr_t p1, uintptr_t p2, uintptr_t p3, ui
     }
     return iStack_5c;
   }
-  piVar5 = (decltype(piVar5))(uintptr_t)(*(int **)(uintptr_t)(iRam00d2dba0 + 0xd2d95e));
+  piVar5 = (decltype(piVar5))(uintptr_t)(*(int **)(uintptr_t)((uintptr_t)iRam00d2dba0));
   iVar4 = *piVar5;
   if ((iVar3 == iVar4) && (iVar3 != 0)) {
     iVar2 = *(int *)(uintptr_t)(iVar4 + iRam00d2dba4);
@@ -14330,7 +14330,7 @@ uintptr_t ActorVehicleAssemble::UpdateActionerInfo(uintptr_t p1, uintptr_t p2) {
   uint32_t uStack_2c;
 
   piVar9 = (int *)(uintptr_t)__fldd((uintptr_t)__b_p1, 0);
-  iVar6 = iRam00d2e1fc + 0xd2e03a;
+  iVar6 = (uintptr_t)iRam00d2e1fc;
   if (piVar9 < (int *)(uintptr_t)__fldd((uintptr_t)__b_p1, (1) * 4)) {
     do {
       puStack_58 = (uint32_t *)(uintptr_t)0x0;
@@ -14490,7 +14490,7 @@ uintptr_t ActorVehicleAssemble::autoMakeLines(uintptr_t o1) {
   if (*(int *)(uintptr_t)(((uintptr_t)this) + iRam00d2eec8) == 0) {
   return 0;
   }
-  piVar15 = (decltype(piVar15))(uintptr_t)(*(int **)(uintptr_t)(iRam00d2eecc + 0xd2ebc6));
+  piVar15 = (decltype(piVar15))(uintptr_t)(*(int **)(uintptr_t)((uintptr_t)iRam00d2eecc));
   iVar23 = *piVar15;
   if (iVar23 == 0) {
   return 0;
@@ -14933,7 +14933,7 @@ LAB_00d2f3b6:
       iVar2 = iRam00d2f51c;
       puVar10 = puStack_3c;
       if (puStack_3c != puStack_40) {
-        puVar7 = (decltype(puVar7))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00d2f518 + 0xd2f3ca));
+        puVar7 = (decltype(puVar7))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00d2f518));
         puVar10 = puStack_40;
         do {
           uVar8 = puVar10[1];
@@ -14991,7 +14991,7 @@ void ActorVehicleAssemble::addBlockLines(uintptr_t v1, uintptr_t v2) {
   int iStack_30;
   int iStack_2c;
 
-  iVar7 = iRam00d2f850 + 0xd2f540;
+  iVar7 = (uintptr_t)iRam00d2f850;
   iStack_44 = __b_v1;
   iStack_40 = __b_v2;
   iStack_3c = v3;
@@ -15194,8 +15194,8 @@ uint32_t ActorVehicleAssemble::getActionerLineNode(uintptr_t p1) {
   uint32_t auStack_48 [2];
   uint32_t uStack_40;
 
-  iVar4 = iRam00d2fcd4 + 0xd2f93a;
-  stub_func_0x018722e4(__sret, iRam00d2fcd8 + 0xd2f93e, auStack_48);
+  iVar4 = (uintptr_t)iRam00d2fcd4;
+  stub_func_0x018722e4(__sret, (uintptr_t)iRam00d2fcd8, auStack_48);
   stub_Array_Array_2(auStack_114);
   iVar5 = __fldd((uintptr_t)__b_p1, 0);
   iVar6 = __fldd((uintptr_t)__b_p1, (1) * 4);
@@ -15218,7 +15218,7 @@ uint32_t ActorVehicleAssemble::getActionerLineNode(uintptr_t p1) {
       uStack_b4 = (int)(uintptr_t)uStack_b0 >> 5 & 0x1f;
       uStack_b0 = uStack_b0 & 0x1f;
       auStack_f8[0] = 6;
-      stub_func_0x018722e4(&iStack_124, iRam00d2fce8 + 0xd2f9d0, auStack_138);
+      stub_func_0x018722e4(&iStack_124, (uintptr_t)iRam00d2fce8, auStack_138);
       stub_Value_reset(auStack_f8);
       auStack_f8[0] = 1;
       piStack_f0 = (int *)(uintptr_t)::operator new(4);
@@ -15242,7 +15242,7 @@ uint32_t ActorVehicleAssemble::getActionerLineNode(uintptr_t p1) {
       stub_jsonxx_Object_operatorShiftLeft(auStack_48,auStack_a8);
       stub_Value_reset(auStack_a8);
       auStack_e8[0] = 6;
-      stub_func_0x018722e4(&iStack_120, iRam00d2fcec + 0xd2fa5e, auStack_134);
+      stub_func_0x018722e4(&iStack_120, (uintptr_t)iRam00d2fcec, auStack_134);
       stub_Value_reset(auStack_e8);
       auStack_e8[0] = 1;
       piStack_e0 = (int *)(uintptr_t)::operator new(4);
@@ -15266,7 +15266,7 @@ uint32_t ActorVehicleAssemble::getActionerLineNode(uintptr_t p1) {
       stub_jsonxx_Object_operatorShiftLeft(auStack_48,auStack_98);
       stub_Value_reset(auStack_98);
       auStack_d8[0] = 6;
-      stub_func_0x018722e4(&iStack_11c, iRam00d2fcf0 + 0xd2faf0, auStack_130);
+      stub_func_0x018722e4(&iStack_11c, (uintptr_t)iRam00d2fcf0, auStack_130);
       stub_Value_reset(auStack_d8);
       auStack_d8[0] = 1;
       piStack_d0 = (int *)(uintptr_t)::operator new(4);
@@ -15290,7 +15290,7 @@ uint32_t ActorVehicleAssemble::getActionerLineNode(uintptr_t p1) {
       stub_jsonxx_Object_operatorShiftLeft(auStack_48,auStack_88);
       stub_Value_reset(auStack_88);
       auStack_c8[0] = 6;
-      stub_func_0x018722e4(&iStack_118, iRam00d2fcf4 + 0xd2fb80, auStack_12c);
+      stub_func_0x018722e4(&iStack_118, (uintptr_t)iRam00d2fcf4, auStack_12c);
       stub_Value_reset(auStack_c8);
       auStack_c8[0] = 1;
       piStack_c0 = (int *)(uintptr_t)::operator new(4);
@@ -15402,14 +15402,14 @@ int * ActorVehicleAssemble::getDriverSeatKeyData(int n1) {
   uint32_t auStack_48 [2];
   uint32_t uStack_40;
 
-  iVar6 = iRam00d2ff44 + 0xd2fe96;
+  iVar6 = (uintptr_t)iRam00d2ff44;
   iVar2 = ((WorldManager*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar6 + iRam00d2ff48)))->getPlayerByUin((int)(n1));
   iVar4 = iRam00d2ff4c;
   if (iVar2 == 0) {
-    stub_func_0x018722e4(__sret, iRam00d30624 + 0xd304b4, auStack_48);
+    stub_func_0x018722e4(__sret, (uintptr_t)iRam00d30624, auStack_48);
   }
   else if (*(int *)(uintptr_t)(((uintptr_t)this) + iRam00d2ff4c) == 0) {
-    stub_func_0x018722e4(__sret, iRam00d30620 + 0xd304a6, auStack_48);
+    stub_func_0x018722e4(__sret, (uintptr_t)iRam00d30620, auStack_48);
   }
   else {
     getRiddenBindSeatPos((uintptr_t)(auStack_140));
@@ -15417,11 +15417,11 @@ int * ActorVehicleAssemble::getDriverSeatKeyData(int n1) {
     iVar4 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar3 + 0x14)))(piVar3,auStack_140));
     if ((iVar4 == 0) ||
        (iVar4 = __dynamic_cast(iVar4, *(uint32_t *)(uintptr_t)(iVar6 + iRam00d2ff50), *(uint32_t *)(uintptr_t)(iVar6 + iRam00d2ff54), 0), iVar4 == 0)) {
-      stub_func_0x018722e4(__sret, iRam00d30628 + 0xd304c2, auStack_48);
+      stub_func_0x018722e4(__sret, (uintptr_t)iRam00d30628, auStack_48);
     }
     else {
       stub_ContainerDriverSeat_RefreshSeatBindKeys();
-      stub_func_0x018722e4(&iStack_16c, iRam00d2ff58 + 0xd2ff02, auStack_48);
+      stub_func_0x018722e4(&iStack_16c, (uintptr_t)iRam00d2ff58, auStack_48);
       stub_Array_Array_2(auStack_134);
       iStack_194 = *(int *)(uintptr_t)(iVar4 + 0x5c);
       if (iStack_194 == iVar4 + 0x54) {
@@ -15434,7 +15434,7 @@ int * ActorVehicleAssemble::getDriverSeatKeyData(int n1) {
           if (puVar7 != *(uint32_t **)(uintptr_t)(iStack_194 + 0x18)) {
             do {
               auStack_98[0] = 6;
-              stub_func_0x018722e4(&iStack_144, iRam00d30364 + 0xd302aa, auStack_170);
+              stub_func_0x018722e4(&iStack_144, (uintptr_t)iRam00d30364, auStack_170);
               stub_Value_reset(auStack_98);
               auStack_98[0] = 1;
               piStack_90 = (int *)(uintptr_t)::operator new(4);
@@ -15456,7 +15456,7 @@ int * ActorVehicleAssemble::getDriverSeatKeyData(int n1) {
               uStack_70 = uVar8;
               stub_jsonxx_Object_operatorShiftLeft(auStack_48,auStack_78);
               stub_Value_reset(auStack_78);
-              stub_func_0x018722e4(&iStack_168, iRam00d30344 + 0xd2ffaa, auStack_88);
+              stub_func_0x018722e4(&iStack_168, (uintptr_t)iRam00d30344, auStack_88);
               uVar8 = __db((double)(int32_t)__w32(*puVar7));
               auStack_128[0] = 6;
               stub_Value_reset(auStack_128);
@@ -15471,7 +15471,7 @@ int * ActorVehicleAssemble::getDriverSeatKeyData(int n1) {
                   stub_func_0x01871148(iVar2, auStack_78);
                 }
               }
-              stub_func_0x018722e4(&iStack_164, iRam00d30348 + 0xd2fffc, auStack_88);
+              stub_func_0x018722e4(&iStack_164, (uintptr_t)iRam00d30348, auStack_88);
               uVar8 = __db((double)(int32_t)__w32((uintptr_t)puVar7[1]));
               auStack_118[0] = 6;
               stub_Value_reset(auStack_118);
@@ -15486,7 +15486,7 @@ int * ActorVehicleAssemble::getDriverSeatKeyData(int n1) {
                   stub_func_0x01871148(iVar2, auStack_78);
                 }
               }
-              stub_func_0x018722e4(&iStack_160, iRam00d3034c + 0xd3004e, auStack_88);
+              stub_func_0x018722e4(&iStack_160, (uintptr_t)iRam00d3034c, auStack_88);
               uVar8 = __db((double)(int32_t)__w32((uintptr_t)puVar7[2]));
               auStack_108[0] = 6;
               stub_Value_reset(auStack_108);
@@ -15501,7 +15501,7 @@ int * ActorVehicleAssemble::getDriverSeatKeyData(int n1) {
                   stub_func_0x01871148(iVar2, auStack_78);
                 }
               }
-              stub_func_0x018722e4(&iStack_15c, iRam00d30350 + 0xd300a0, auStack_88);
+              stub_func_0x018722e4(&iStack_15c, (uintptr_t)iRam00d30350, auStack_88);
               getBlockID((uintptr_t)(puVar7));
               uVar8 = __aeabi_i2d();
               auStack_f8[0] = 6;
@@ -15517,7 +15517,7 @@ int * ActorVehicleAssemble::getDriverSeatKeyData(int n1) {
                   stub_func_0x01871148(iVar2, auStack_78);
                 }
               }
-              stub_func_0x018722e4(&iStack_158, iRam00d30354 + 0xd300f8, auStack_88);
+              stub_func_0x018722e4(&iStack_158, (uintptr_t)iRam00d30354, auStack_88);
               uVar8 = __db((double)(int32_t)__w32((uintptr_t)puVar7[3]));
               auStack_e8[0] = 6;
               stub_Value_reset(auStack_e8);
@@ -15532,7 +15532,7 @@ int * ActorVehicleAssemble::getDriverSeatKeyData(int n1) {
                   stub_func_0x01871148(iVar2, auStack_78);
                 }
               }
-              stub_func_0x018722e4(&iStack_154, iRam00d30358 + 0xd3014a, auStack_88);
+              stub_func_0x018722e4(&iStack_154, (uintptr_t)iRam00d30358, auStack_88);
               GetPartOverheatPercent((uintptr_t)(this));
               uVar8 = __aeabi_f2d();
               auStack_d8[0] = 6;
@@ -15548,7 +15548,7 @@ int * ActorVehicleAssemble::getDriverSeatKeyData(int n1) {
                   stub_func_0x01871148(iVar2, auStack_78);
                 }
               }
-              stub_func_0x018722e4(&iStack_150, iRam00d3035c + 0xd301a6, auStack_88);
+              stub_func_0x018722e4(&iStack_150, (uintptr_t)iRam00d3035c, auStack_88);
               bVar1 = checkifOverheatPartCanWork((uintptr_t)(this));
               auStack_c8[0] = 6;
               stub_Value_reset(auStack_c8);
@@ -15563,7 +15563,7 @@ int * ActorVehicleAssemble::getDriverSeatKeyData(int n1) {
                   stub_func_0x01871148(iVar2, auStack_78);
                 }
               }
-              stub_func_0x018722e4(&iStack_14c, iRam00d30360 + 0xd301fc, auStack_88);
+              stub_func_0x018722e4(&iStack_14c, (uintptr_t)iRam00d30360, auStack_88);
               GetPartSThrusterPowerPercent((uintptr_t)(this));
               uVar8 = __aeabi_f2d();
               auStack_b8[0] = 6;
@@ -15701,7 +15701,7 @@ void ActorVehicleAssemble::renderBlockNodes(uintptr_t v1) {
   int iStack_30;
   int iStack_2c;
 
-  piVar12 = (decltype(piVar12))(uintptr_t)(*(int **)(uintptr_t)(iRam00d31dd0 + 0xd31da4));
+  piVar12 = (decltype(piVar12))(uintptr_t)(*(int **)(uintptr_t)((uintptr_t)iRam00d31dd0));
   iVar13 = *piVar12;
   if ((iVar13 == 0) || (*(int *)(uintptr_t)(iVar13 + iRam00d31dd4) == 0)) {
   }
@@ -15721,7 +15721,7 @@ joined_r0x00d31dca:
       uStack_bc = uVar10;
       uStack_b8 = uVar15;
       if ((*(int *)(uintptr_t)(((uintptr_t)this) + iRam00d321c4) < 0) ||
-         (piVar19 = *(int **)(uintptr_t)(iRam00d321c8 + 0xd31e2a), *piVar19 == 0)) {
+         (piVar19 = *(int **)(uintptr_t)((uintptr_t)iRam00d321c8), *piVar19 == 0)) {
         if (((v2 == 0 && __b_v1 == 0) && (v3 == 0)) ||
            ((iVar11 == __b_v1 && uVar15 == v3 && (v2 == uVar10)))) {
 LAB_00d31e7c:
@@ -16009,7 +16009,7 @@ LAB_00d32292:
         }
       }
       else {
-        uVar16 = **(uint32_t **)(uintptr_t)(iRam00d321cc + 0xd31e3a);
+        uVar16 = **(uint32_t **)(uintptr_t)((uintptr_t)iRam00d321cc);
         uVar2 = getBlockID((uintptr_t)(&iStack_c0));
         iVar20 = stub_DefManager_getPhysicsPartsDef(uVar16, uVar2);
         if (iVar20 != 0) {
@@ -16110,12 +16110,12 @@ uintptr_t ActorVehicleAssemble::renderVehicleActionerBlockNumber(uintptr_t v1) {
   uint32_t uStack_30;
   uint32_t uStack_2c;
 
-  piVar15 = (decltype(piVar15))(uintptr_t)(*(int **)(uintptr_t)(iRam00d32790 + 0xd32642));
+  piVar15 = (decltype(piVar15))(uintptr_t)(*(int **)(uintptr_t)((uintptr_t)iRam00d32790));
   if ((((*piVar15 != 0) && (iVar3 = stub_ClientPlayer_getCurToolID(*piVar15), iVar3 == iRam00d32794)) &&
       (*(int **)(uintptr_t)(((uintptr_t)this) + iRam00d32798) != (int *)(uintptr_t)0x0)) &&
      (iVar3 = ((FnPtr_t)(*(void **)(uintptr_t)(**(int **)(uintptr_t)(((uintptr_t)this) + iRam00d32798) + 0xa4)))(), iVar3 != 0)) {
     piVar17 = &iStack_d8;
-    iVar3 = **(int **)(uintptr_t)(iRam00d3279c + 0xd32690);
+    iVar3 = **(int **)(uintptr_t)((uintptr_t)iRam00d3279c);
     iStack_d8 = *(int *)(uintptr_t)(iVar3 + 200);
     iStack_d4 = *(int *)(uintptr_t)(iVar3 + 0xcc);
     iStack_d0 = *(int *)(uintptr_t)(iVar3 + 0xd0);
@@ -16151,7 +16151,7 @@ uintptr_t ActorVehicleAssemble::renderVehicleActionerBlockNumber(uintptr_t v1) {
       piVar17 = (int *)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(**(int **)(uintptr_t)(((uintptr_t)this) + iRam00d32798) + 0xa4)))();
       iVar4 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar17 + 0x14)))(piVar17,&iStack_cc));
       if ((iVar4 != 0) &&
-         ((iVar4 = __dynamic_cast(iVar4, *(uint32_t *)(uintptr_t)(iRam00d327ac + 0xd3274e), *(uint32_t *)(uintptr_t)(iRam00d327b0 + 0xd32750), 0), iVar4 != 0 &&
+         ((iVar4 = __dynamic_cast(iVar4, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d327ac), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d327b0), 0), iVar4 != 0 &&
           (iVar1 = (((*(int *)(uintptr_t)(iVar4 + 0x54) - *(int *)(uintptr_t)(iVar4 + 0x50) )>> 3)) * -0x6eb3e453, 0 < iVar1))
          )) {
         iVar18 = 0;
@@ -16428,7 +16428,7 @@ void ActorVehicleAssemble::refreshAllSeatBindKeys() {
   uint uStack_30;
   uint uStack_2c;
 
-  iVar5 = iRam00d33424 + 0xd33146;
+  iVar5 = (uintptr_t)iRam00d33424;
   piVar1 = (int *)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(**(int **)(uintptr_t)(((uintptr_t)this) + iRam00d33428) + 0xa4)))();
   iVar9 = iRam00d3342c + ((uintptr_t)this);
   iVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar1 + 0x14)))(piVar1,iVar9));
@@ -16936,7 +16936,7 @@ uintptr_t ActorVehicleAssemble::initBlocks(uintptr_t p1, uintptr_t v2, uintptr_t
             piVar4 = (int *)(uintptr_t)((World *)__b_p1)->getContainerMgr();
             iVar5 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar4 + 0x14)))(piVar4,&iStack_3c));
             if ((((iVar5 != 0) &&
-                 (iVar5 = __dynamic_cast(iVar5, *(uint32_t *)(uintptr_t)(iRam00d33ee8 + 0xd33bce), *(uint32_t *)(uintptr_t)(iRam00d33eec + 0xd33bd0), 0), iVar5 != 0))
+                 (iVar5 = __dynamic_cast(iVar5, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d33ee8), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d33eec), 0), iVar5 != 0))
                 && (iVar5 = stub_ContainerMecha_getBindUnit(), iVar5 != 0)) &&
                (*(int *)(uintptr_t)(iVar5 + 0x1f8) == 3)) break;
 LAB_00d33b98:
@@ -17265,7 +17265,7 @@ void ActorVehicleAssemble::changeDistortionmesh(uintptr_t v1) {
         aiStack_4c[6] = 0;
         aiStack_4c[7] = 0;
         aiStack_4c[8] = 0;
-        puVar6 = (decltype(puVar6))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00d3459c + 0xd3448c));
+        puVar6 = (decltype(puVar6))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00d3459c));
         uStack_58 = *puVar6;
         uStack_54 = puVar6[1];
         uStack_50 = puVar6[2];
@@ -17328,7 +17328,7 @@ LAB_00d347d4:
   if (*(int *)(uintptr_t)(((uintptr_t)this) + iRam00d348a0) == 0) {
 LAB_00d34824:
     apuStack_1c[0] = &uStack_24;
-    iVar3 = stub_func_0x00d34628(iVar6, iVar5, iRam00d348a4 + 0xd34830, apuStack_1c, auStack_20);
+    iVar3 = stub_func_0x00d34628(iVar6, iVar5, (uintptr_t)iRam00d348a4, apuStack_1c, auStack_20);
   }
   else {
     iVar2 = iVar5;
@@ -17368,7 +17368,7 @@ LAB_00d3485e:
     if ((bVar7) && (*(int *)(uintptr_t)(iVar4 + 0x10) <= (int)(uintptr_t)uStack_28)) goto LAB_00d34880;
   }
   apuStack_1c[0] = &uStack_28;
-  iVar4 = stub_func_0x00a3844c(iVar3 + 0x14, iVar5, iRam00d348a8 + 0xd3487a, apuStack_1c, auStack_20);
+  iVar4 = stub_func_0x00a3844c(iVar3 + 0x14, iVar5, (uintptr_t)iRam00d348a8, apuStack_1c, auStack_20);
 LAB_00d34880:
   *__sret = *(uint32_t *)(uintptr_t)(iVar4 + 0x14);
   __sret[1] = *(uint32_t *)(uintptr_t)(iVar4 + 0x18);
@@ -17421,7 +17421,7 @@ LAB_00d348fe:
       if ((iVar6 == iVar2) || (n1 < *(int *)(uintptr_t)(iVar2 + 0x10))) {
         apiStack_1c[0] = &iStack_24;
         iStack_24 = n1;
-        iVar2 = stub_func_0x00a3844c(((uintptr_t)this) + iRam00d3494c, iVar2, iRam00d34950 + 0xd34930, apiStack_1c, auStack_20);
+        iVar2 = stub_func_0x00a3844c(((uintptr_t)this) + iRam00d3494c, iVar2, (uintptr_t)iRam00d34950, apiStack_1c, auStack_20);
       }
       *__sret = *(uint32_t *)(uintptr_t)(iVar2 + 0x14);
       __sret[1] = *(uint32_t *)(uintptr_t)(iVar2 + 0x18);
@@ -17467,7 +17467,7 @@ uint32_t ActorVehicleAssemble::check_sepcial_block_destroyed(int n1) {
   int iStack_b4;
   int aiStack_b0 [35];
 
-  iVar10 = iRam00d350ec + 0xd34dac;
+  iVar10 = (uintptr_t)iRam00d350ec;
   puVar11 = (decltype(puVar11))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar10 + iRam00d350f0));
   iVar5 = stub_DefManager_getPhysicsPartsDef(*puVar11);
   if (iVar5 == 0) {
@@ -17547,9 +17547,9 @@ LAB_00d34f00:
           *(uint32_t *)(uintptr_t)(iVar15 + 8) = 0;
           stub_func_0x0185d3c8(aiStack_e4, 0x18);
           uVar7 = stub_func_0x0185af7c(aiStack_e4 + 2, iVar5);
-          stub_func_0x0185a8a0(uVar7, iRam00d35118 + 0xd34f78, 1);
+          stub_func_0x0185a8a0(uVar7, (uintptr_t)iRam00d35118, 1);
           uVar7 = stub_func_0x0185af7c(uVar7, iVar18);
-          stub_func_0x0185a8a0(uVar7, iRam00d3511c + 0xd34f8c, 1);
+          stub_func_0x0185a8a0(uVar7, (uintptr_t)iRam00d3511c, 1);
           stub_func_0x0185af7c(uVar7, iVar6);
           iVar15 = *(int *)(uintptr_t)(iVar10 + iRam00d35120);
           iStack_e8 = iVar15 + 0xc;
@@ -17687,7 +17687,7 @@ void ActorVehicleAssemble::check_link_core() {
   iVar28 = 0;
   *(int *)(uintptr_t)((int)(uintptr_t)auStack_224 + iVar10 + 0x220) = ((uintptr_t)this) + 0x2cc;
   *(int *)(uintptr_t)((int)(uintptr_t)auStack_224 + iVar10 + 0x204) = ((uintptr_t)this) + 0x2cc;
-  iVar25 = iRam00d351f4 + 0xd351dc;
+  iVar25 = (uintptr_t)iRam00d351f4;
   do {
     *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_224 + iVar22) = *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_224 + iVar10 + 0x204);
     iVar15 = *(int *)(uintptr_t)((int)(uintptr_t)auStack_224 + iVar10 + 0x208);
@@ -17780,9 +17780,9 @@ LAB_00d3523e:
                 piVar1 = (int *)(uintptr_t)(((intptr_t)&uStack00000018 + (intptr_t)iVar10));
                 stub_func_0x0185d3c8(piVar1, 0x18);
                 uVar12 = stub_func_0x0185af7c(((intptr_t)&uStack00000020 + (intptr_t)iVar10), *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_224 + iVar10 + 0x204));
-                stub_func_0x0185a8a0(uVar12, iRam00d355bc + 0xd3539e, 1);
+                stub_func_0x0185a8a0(uVar12, (uintptr_t)iRam00d355bc, 1);
                 uVar12 = stub_func_0x0185af7c(uVar12, iVar16);
-                stub_func_0x0185a8a0(uVar12, iRam00d355c0 + 0xd353b2, 1);
+                stub_func_0x0185a8a0(uVar12, (uintptr_t)iRam00d355c0, 1);
                 stub_func_0x0185af7c(uVar12, iVar17);
                 piVar2 = (int *)(uintptr_t)(((intptr_t)&uStack0000000c + (intptr_t)iVar10));
                 iVar20 = *(int *)(uintptr_t)(iVar25 + iRam00d355c4);
@@ -17939,7 +17939,7 @@ void ActorVehicleAssemble::onContact(uintptr_t v1, uintptr_t v2, uintptr_t p3) {
   int iStack_124;
   uint32_t auStack_120 [63];
 
-  iVar19 = iRam00d3561c + 0xd35608;
+  iVar19 = (uintptr_t)iRam00d3561c;
   if (0 < *(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00d35618)) {
   }
   *(uint32_t *)(uintptr_t)((int)((uintptr_t)this) + iRam00d35618) = 1;
@@ -18123,7 +18123,7 @@ LAB_00d35888:
     uVar24 = __db((double)__asf((uint32_t)(uintptr_t)uVar12));
     uVar25 = __db((double)__asf((uint32_t)(uintptr_t)uVar9));
     uVar7 = ((int32_t)__asf((uint32_t)(uintptr_t)uStack_184));
-    stub_func_0x00642448(&iStack_128, iRam00d35e28 + 0xd35ce4, (int)(uintptr_t)uVar22, (int)((uint64_t)uVar22 >> 0x20)
+    stub_func_0x00642448(&iStack_128, (uintptr_t)iRam00d35e28, (int)(uintptr_t)uVar22, (int)((uint64_t)uVar22 >> 0x20)
                     ,uVar23,uVar24,uVar25,uVar7);
     piVar11 = (int *)(uintptr_t)((ClientManager*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar19 + iRam00d35e08)))->getCurGame();
     ((FnPtr_t)(*(void **)(uintptr_t)(*piVar11 + 0x94)))(piVar11,&iStack_128,0,0,1);
@@ -18205,10 +18205,10 @@ LAB_00d359b2:
             *(uint32_t *)(uintptr_t)(__fldd((uintptr_t)this, (iVar16 + 0xb3) * 4) + 8) = 0;
             stub_func_0x0185d3c8(&iStack_128, 0x18);
             uVar12 = stub_func_0x0185af7c(auStack_120, uStack_168);
-            uVar12 = stub_func_0x0185acdc(uVar12, iRam00d35f54 + 0xd35e58);
-            uVar12 = stub_func_0x0185acdc(uVar12, iRam00d35f58 + 0xd35e60);
+            uVar12 = stub_func_0x0185acdc(uVar12, (uintptr_t)iRam00d35f54);
+            uVar12 = stub_func_0x0185acdc(uVar12, (uintptr_t)iRam00d35f58);
             uVar12 = stub_func_0x0185af7c(uVar12, uStack_164);
-            uVar12 = stub_func_0x0185acdc(uVar12, iRam00d35f5c + 0xd35e6e);
+            uVar12 = stub_func_0x0185acdc(uVar12, (uintptr_t)iRam00d35f5c);
             stub_func_0x0185af7c(uVar12, uStack_160);
             iVar6 = *(int *)(uintptr_t)(iVar19 + iRam00d35f60);
             iStack_150 = iVar6 + 0xc;
@@ -18311,7 +18311,7 @@ uintptr_t ActorVehicleAssemble::updateChassisEntity(uintptr_t p1) {
   int *piStack_30;
   uint32_t uStack_2c;
 
-  iVar10 = iRam00d380a0 + 0xd37da8;
+  iVar10 = (uintptr_t)iRam00d380a0;
   iVar9 = fld_0xa8_i32();
   if ((*(int *)(uintptr_t)(iVar9 + 0xf4) != 0) &&
      (pcVar11 = *(char **)(uintptr_t)(iVar10 + iRam00d380a4), *pcVar11 == '\0')) {
@@ -18874,7 +18874,7 @@ void ActorVehicleAssemble::resetVehicleLine() {
   puVar9 = (decltype(puVar9))(uintptr_t)(*(uint **)(uintptr_t)(((uintptr_t)this) + iRam00d39254));
   iVar14 = iRam00d3924c + ((uintptr_t)this);
   iVar15 = iRam00d39250 + ((uintptr_t)this);
-  iVar13 = iRam00d39258 + 0xd38f7a;
+  iVar13 = (uintptr_t)iRam00d39258;
   puStack_34 = &uStack_3c;
   puStack_30 = &uStack_3c;
   while (puVar11 != puVar9) {
@@ -18969,7 +18969,7 @@ LAB_00d391ba:
 LAB_00d391bc:
                 puStack_60 = puVar11;
                 puVar8 = (uint32_t *)(uintptr_t)
-                         stub_func_0x00d38e48(auStack_40, puVar8, iRam00d3926c + 0xd391ca, &puStack_60, auStack_64);
+                         stub_func_0x00d38e48(auStack_40, puVar8, (uintptr_t)iRam00d3926c, &puStack_60, auStack_64);
                 puVar9 = (uint *)(uintptr_t)puVar8[6];
                 if (puVar9 != (uint *)(uintptr_t)puVar8[7]) goto LAB_00d3909a;
               }
@@ -19482,21 +19482,21 @@ uintptr_t ActorVehicleAssemble::create(uintptr_t p1, bool b2) {
   iVar45 = iRam00d3a158;
   iVar14 = iRam00d3a150;
   iVar12 = iRam00d39da4;
-  iVar17 = iRam00d39da4 + 0x7fffffd8;
-  iVar28 = iRam00d39da4 + 0x7fffffd8;
-  iVar26 = iRam00d39da4 + 0x7fffffd8;
-  iVar35 = iRam00d39da4 + 0x7fffffd8;
-  iVar37 = iRam00d39da4 + 0x7fffffd8;
-  iVar27 = iRam00d39da4 + 0x7fffffd8;
-  iVar20 = iRam00d39da4 + 0x7fffffd8;
-  iVar5 = iRam00d39da4 + 0x7fffffd8;
-  iVar6 = iRam00d39da4 + 0x7fffffd8;
-  iVar7 = iRam00d39da4 + 0x7fffffd8;
-  iVar8 = iRam00d39da4 + 0x7fffffd8;
-  iVar9 = iRam00d39da4 + 0x7fffffd8;
-  iVar10 = iRam00d39da4 + 0x7fffffd8;
-  iVar11 = iRam00d39da4 + 0x7fffffd8;
-  *(int *)(uintptr_t)(((intptr_t)&v6 + (intptr_t)iRam00d39da4)) = iRam00d39da0 + 0xd39d84;
+  iVar17 = (uintptr_t)iRam00d39da4;
+  iVar28 = (uintptr_t)iRam00d39da4;
+  iVar26 = (uintptr_t)iRam00d39da4;
+  iVar35 = (uintptr_t)iRam00d39da4;
+  iVar37 = (uintptr_t)iRam00d39da4;
+  iVar27 = (uintptr_t)iRam00d39da4;
+  iVar20 = (uintptr_t)iRam00d39da4;
+  iVar5 = (uintptr_t)iRam00d39da4;
+  iVar6 = (uintptr_t)iRam00d39da4;
+  iVar7 = (uintptr_t)iRam00d39da4;
+  iVar8 = (uintptr_t)iRam00d39da4;
+  iVar9 = (uintptr_t)iRam00d39da4;
+  iVar10 = (uintptr_t)iRam00d39da4;
+  iVar11 = (uintptr_t)iRam00d39da4;
+  *(int *)(uintptr_t)(((intptr_t)&v6 + (intptr_t)iRam00d39da4)) = (uintptr_t)iRam00d39da0;
   if (*(int *)(uintptr_t)(((uintptr_t)this) + iRam00d39da8) < 1) {
     *(uint32_t *)(uintptr_t)(((intptr_t)&uStack00000070 + (intptr_t)iRam00d39da4)) = b2;
     uVar22 = *(uint32_t *)(uintptr_t)(((uintptr_t)this) + iRam00d3a14c);
@@ -19520,8 +19520,8 @@ uintptr_t ActorVehicleAssemble::create(uintptr_t p1, bool b2) {
     iVar14 = ((ClientManager*)(uintptr_t)(**(uint32_t **)(uintptr_t)(*(int *)(uintptr_t)(((intptr_t)&v6 + (intptr_t)iVar12)) + iRam00d3a16c)))->getApiId();
     if (iVar14 == 0x139) {
       stub_Ogre_OppoHyperBoostGameActionBurst(800);
-      stub_Ogre_LogSetCurParam(iRam00d3a170 + 0xd39e32, uRam00d3a174, 2);
-      stub_Ogre_LogMessage(iRam00d3a178 + 0xd39e3a);
+      stub_Ogre_LogSetCurParam((uintptr_t)iRam00d3a170, uRam00d3a174, 2);
+      stub_Ogre_LogMessage((uintptr_t)iRam00d3a178);
     }
     *(uint32_t *)(uintptr_t)(((uintptr_t)this) + iRam00d3a17c) = 0;
     *(uint32_t *)(uintptr_t)(((uintptr_t)this) + iRam00d3a180) = 0;
@@ -19825,7 +19825,7 @@ LAB_00d3a34c:
                     uVar22 = *(uint32_t *)(uintptr_t)(((intptr_t)&v8 + (intptr_t)iVar12));
                     *(uint32_t *)(uintptr_t)(((intptr_t)&uStack00000140 + (intptr_t)iVar12)) = *(uint32_t *)(uintptr_t)(((intptr_t)&v7 + (intptr_t)iVar12));
                     *(uint8_t **)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar17) = (uint8_t *)(uintptr_t)(((intptr_t)&uStack000000d0 + (intptr_t)iVar12));
-                    iVar25 = stub_func_0x00d34628(uVar22, iVar25, iRam00d3a524 + 0xd3a368, ((intptr_t)&uStack00000140 + (intptr_t)iVar12));
+                    iVar25 = stub_func_0x00d34628(uVar22, iVar25, (uintptr_t)iRam00d3a524, ((intptr_t)&uStack00000140 + (intptr_t)iVar12));
                   }
                   *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar12 + 0x270) = 1;
                   iVar23 = iVar25 + 0x18;
@@ -20178,7 +20178,7 @@ LAB_00d3a692:
                     uVar22 = *(uint32_t *)(uintptr_t)(((intptr_t)&v8 + (intptr_t)iVar12));
                     *(uint32_t *)(uintptr_t)(((intptr_t)&uStack00000170 + (intptr_t)iVar12)) = *(uint32_t *)(uintptr_t)(((intptr_t)&v7 + (intptr_t)iVar12));
                     *(uint8_t **)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar28) = (uint8_t *)(uintptr_t)(((intptr_t)&uStack00000100 + (intptr_t)iVar12));
-                    iVar25 = stub_func_0x00d34628(uVar22, iVar25, iRam00d3a7f0 + 0xd3a6ae, ((intptr_t)&uStack00000170 + (intptr_t)iVar12));
+                    iVar25 = stub_func_0x00d34628(uVar22, iVar25, (uintptr_t)iRam00d3a7f0, ((intptr_t)&uStack00000170 + (intptr_t)iVar12));
                   }
                   *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar12 + 0x270) = 4;
                   iVar23 = iVar25 + 0x18;
@@ -20187,7 +20187,7 @@ LAB_00d3a692:
 LAB_00d3add2:
                     *(uint32_t *)(uintptr_t)(((intptr_t)&uStack00000174 + (intptr_t)iVar12)) = *(uint32_t *)(uintptr_t)(((intptr_t)&v5 + (intptr_t)iVar12));
                     *(uint8_t **)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar20) = (uint8_t *)(uintptr_t)(((intptr_t)&uStack00000104 + (intptr_t)iVar12));
-                    iVar16 = stub_func_0x00d34954(iVar25 + 0x14, iVar16, iRam00d3aff8 + 0xd3ade6, ((intptr_t)&uStack00000174 + (intptr_t)iVar12));
+                    iVar16 = stub_func_0x00d34954(iVar25 + 0x14, iVar16, (uintptr_t)iRam00d3aff8, ((intptr_t)&uStack00000174 + (intptr_t)iVar12));
                   }
                   else {
                     iVar33 = iVar23;
@@ -20231,7 +20231,7 @@ LAB_00d3a71e:
                       *(uint32_t *)(uintptr_t)(((intptr_t)&uStack00000178 + (intptr_t)iVar12)) = *(uint32_t *)(uintptr_t)(((intptr_t)&v7 + (intptr_t)iVar12))
                       ;
                       *(uint8_t **)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar26) = (uint8_t *)(uintptr_t)(((intptr_t)&uStack00000108 + (intptr_t)iVar12));
-                      iVar25 = stub_func_0x00d34628(uVar22, iVar25, iRam00d3a7f4 + 0xd3a73a, ((intptr_t)&uStack00000178 + (intptr_t)iVar12));
+                      iVar25 = stub_func_0x00d34628(uVar22, iVar25, (uintptr_t)iRam00d3a7f4, ((intptr_t)&uStack00000178 + (intptr_t)iVar12));
                     }
                     *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar12 + 0x270) = 4;
                     iVar23 = *(int *)(uintptr_t)(iVar25 + 0x1c);
@@ -20290,7 +20290,7 @@ LAB_00d3a7b4:
                     uVar22 = *(uint32_t *)(uintptr_t)(((intptr_t)&v8 + (intptr_t)iVar12));
                     *(uint32_t *)(uintptr_t)(((intptr_t)&uStack000001a8 + (intptr_t)iVar12)) = *(uint32_t *)(uintptr_t)(((intptr_t)&v7 + (intptr_t)iVar12));
                     *(uint8_t **)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar35) = (uint8_t *)(uintptr_t)(((intptr_t)&uStack00000110 + (intptr_t)iVar12));
-                    iVar25 = stub_func_0x00d34628(uVar22, iVar25, iRam00d3a7f8 + 0xd3a7d0, ((intptr_t)&uStack000001a8 + (intptr_t)iVar12));
+                    iVar25 = stub_func_0x00d34628(uVar22, iVar25, (uintptr_t)iRam00d3a7f8, ((intptr_t)&uStack000001a8 + (intptr_t)iVar12));
                   }
                   *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar12 + 0x270) = 5;
                   iVar23 = iVar25 + 0x18;
@@ -20299,7 +20299,7 @@ LAB_00d3a7b4:
 LAB_00d3adec:
                     *(uint32_t *)(uintptr_t)(((intptr_t)&uStack000001b4 + (intptr_t)iVar12)) = *(uint32_t *)(uintptr_t)(((intptr_t)&v5 + (intptr_t)iVar12));
                     *(uint8_t **)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar5) = (uint8_t *)(uintptr_t)(((intptr_t)&uStack00000114 + (intptr_t)iVar12));
-                    iVar16 = stub_func_0x00d34954(iVar25 + 0x14, iVar16, iRam00d3affc + 0xd3ae04, ((intptr_t)&uStack000001b4 + (intptr_t)iVar12));
+                    iVar16 = stub_func_0x00d34954(iVar25 + 0x14, iVar16, (uintptr_t)iRam00d3affc, ((intptr_t)&uStack000001b4 + (intptr_t)iVar12));
                   }
                   else {
                     iVar33 = iVar23;
@@ -20325,7 +20325,7 @@ LAB_00d3ad7a:
                       *(uint32_t *)(uintptr_t)(((intptr_t)&uStack000001c0 + (intptr_t)iVar12)) = *(uint32_t *)(uintptr_t)(((intptr_t)&v7 + (intptr_t)iVar12))
                       ;
                       *(uint8_t **)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar27) = (uint8_t *)(uintptr_t)(((intptr_t)&uStack00000118 + (intptr_t)iVar12));
-                      iVar25 = stub_func_0x00d34628(uVar22, iVar25, iRam00d3aff4 + 0xd3ad8a, ((intptr_t)&uStack000001c0 + (intptr_t)iVar12));
+                      iVar25 = stub_func_0x00d34628(uVar22, iVar25, (uintptr_t)iRam00d3aff4, ((intptr_t)&uStack000001c0 + (intptr_t)iVar12));
                     }
                     else {
                       iVar23 = iVar42;
@@ -20355,7 +20355,7 @@ LAB_00d3b0e2:
                       *(uint32_t *)(uintptr_t)(((intptr_t)&uStack000001cc + (intptr_t)iVar12)) = *(uint32_t *)(uintptr_t)(((intptr_t)&v5 + (intptr_t)iVar12))
                       ;
                       *(uint8_t **)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar6) = (uint8_t *)(uintptr_t)(((intptr_t)&uStack0000011c + (intptr_t)iVar12));
-                      iVar15 = stub_func_0x00d34954(iVar25 + 0x14, iVar42, iRam00d3b2c0 + 0xd3b0f2, ((intptr_t)&uStack000001cc + (intptr_t)iVar12));
+                      iVar15 = stub_func_0x00d34954(iVar25 + 0x14, iVar42, (uintptr_t)iRam00d3b2c0, ((intptr_t)&uStack000001cc + (intptr_t)iVar12));
                     }
                     else {
                       do {
@@ -20428,12 +20428,12 @@ LAB_00d3adb4:
               *(uint32_t *)(uintptr_t)(((intptr_t)&uStack000001bc + (intptr_t)iVar12)) = *(uint32_t *)(uintptr_t)(((intptr_t)&v4 + (intptr_t)iVar12));
               iVar17 = *piVar46;
               if ((iVar17 != -4) && (*(short *)(uintptr_t)(iVar17 + 4) != 0)) {
-                stub_Ogre_LogSetCurParam(iRam00d3ac34 + 0xd3a8fa, uRam00d3ac38, 2);
+                stub_Ogre_LogSetCurParam((uintptr_t)iRam00d3ac34, uRam00d3ac38, 2);
                 uVar31 = *(uint *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar12 + 0x7ffffff8);
                 *(uint *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar37) = *(uint16_t *)(uintptr_t)(iVar17 + 4) & 0xfff;
                 *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar12 + 0x7fffffdc) =
                      *(uint32_t *)(uintptr_t)(*piVar46 + 0x14);
-                stub_Ogre_LogMessage(iRam00d3ac3c + 0xd3a910, uVar19, uVar31, *(uint32_t *)(uintptr_t)(((intptr_t)&v4 + (intptr_t)iVar12)));
+                stub_Ogre_LogMessage((uintptr_t)iRam00d3ac3c, uVar19, uVar31, *(uint32_t *)(uintptr_t)(((intptr_t)&v4 + (intptr_t)iVar12)));
                 if ((((((((int)*(uint *)(uintptr_t)(((intptr_t)&v9 + (intptr_t)iVar12)) )>> 0x1f)) - ((int)(uintptr_t)uVar31 >> 0x1f)) +
                       (uint)(uVar31 <= *(uint *)(uintptr_t)(((intptr_t)&v9 + (intptr_t)iVar12))) |
                      (((((int)*(uint *)(uintptr_t)(((intptr_t)&v10 + (intptr_t)iVar12)) )>> 0x1f)) - ((int)(uintptr_t)uVar19 >> 0x1f)) +
@@ -21059,7 +21059,7 @@ LAB_00d3b778:
     iVar17 = iRam00d3bd28;
     piVar13 = (decltype(piVar13))(uintptr_t)(*(int **)(uintptr_t)(((intptr_t)&v10 + (intptr_t)iVar12)));
     if (0 < iVar28) {
-      iVar35 = iRam00d3bd2c + 0xd3ba20;
+      iVar35 = (uintptr_t)iRam00d3bd2c;
       do {
         *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar12 + 0x7ffffff8) = piVar13[1];
         *(uint *)(uintptr_t)(((intptr_t)&v4 + (intptr_t)iVar12)) = (uint)*(uint8_t *)(uintptr_t)(piVar13 + 2);
@@ -21279,7 +21279,7 @@ void ActorVehicleAssemble::reCreateVehicleAssemble(bool b1) {
   uint32_t uStack_2c;
 
   uVar23 = CONCAT44(b1, (uint32_t)(uintptr_t)this);
-  iVar10 = iRam00d3ffe0 + 0xd3fd6e;
+  iVar10 = (uintptr_t)iRam00d3ffe0;
   if (*(char *)(uintptr_t)(((uintptr_t)this) + iRam00d3ffe4) != '\0') {
     uVar23 = stub_func_0x00d40678();
   }
@@ -21840,7 +21840,7 @@ uintptr_t ActorVehicleAssemble::syncAllBlock(uintptr_t p1, int n2) {
       piVar18 = (int *)(uintptr_t)0x0;
     }
     else {
-      piVar18 = (int *)(uintptr_t)__dynamic_cast(iVar21, *(uint32_t *)(uintptr_t)(iRam00d40b50 + 0xd40994), *(uint32_t *)(uintptr_t)(iRam00d40b54 + 0xd40996), 0);
+      piVar18 = (int *)(uintptr_t)__dynamic_cast(iVar21, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d40b50), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d40b54), 0);
     }
     *(uint32_t *)(uintptr_t)(((intptr_t)&v6 + (intptr_t)iVar6)) = 0;
     *(uint32_t *)(uintptr_t)(((intptr_t)&v7 + (intptr_t)iVar6)) = 0;
@@ -21959,7 +21959,7 @@ uint32_t ActorVehicleAssemble::initWithItem(uintptr_t p1, int n2, int n3) {
   uint32_t *puStack_30;
   uint32_t uStack_2c;
 
-  iVar7 = iRam00d40edc + 0xd40b70;
+  iVar7 = (uintptr_t)iRam00d40edc;
   if (__b_p1 != 0) {
     uVar1 = stub_ClientPlayer_getBackPack(__b_p1);
     iVar2 = stub_BackPack_index2Grid(uVar1, n3);
@@ -22129,7 +22129,7 @@ uint32_t ActorVehicleAssemble::initWithUserdata(uintptr_t p1, uintptr_t p2) {
   uint32_t *puStack_30;
   uint32_t uStack_2c;
 
-  iVar6 = iRam00d412bc + 0xd40f64;
+  iVar6 = (uintptr_t)iRam00d412bc;
   if (__b_p1 == 0) {
     uVar8 = 0;
   }
@@ -22299,7 +22299,7 @@ int * ActorVehicleAssemble::create(uintptr_t p1, uintptr_t v2, uintptr_t v3, int
   ((FnPtr_t)(*(void **)(uintptr_t)(*piVar1 + 0x304)))(piVar1, __b_p1, __b_v2, __b_v3, n4, __b_p5);
   if (((*(int *)(uintptr_t)((int)(uintptr_t)piVar1 + iRam00d42bf0) < 1) || (*(int *)(uintptr_t)((int)(uintptr_t)piVar1 + iRam00d42bf4) < 1)) ||
      (0x9f < *(int *)(uintptr_t)((int)(uintptr_t)piVar1 + iRam00d42bf8))) {
-    if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(*piVar1 + 0x26c)) == (uintptr_t)(iRam00d42bfc + 0xd429f2)) {
+    if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(*piVar1 + 0x26c)) == (uintptr_t)((uintptr_t)iRam00d42bfc)) {
       ((ActorVehicleAssemble *)(uintptr_t)(piVar1))->~ActorVehicleAssemble();
       ::operator delete((void *)(uintptr_t)piVar1);
       return (int *)(uintptr_t)0x0;
@@ -22343,7 +22343,7 @@ LAB_00d42a80:
   iVar5 = __b_v3 * 100 + 0x32;
   stub_ClientActorMgr_spawnActor_3(uVar7, piVar1, iVar6, iVar4, iVar5, 0, 0);
   refreshVehicleExtentForInit();
-  iVar2 = **(int **)(uintptr_t)(iRam00d42c04 + 0xd42ac8);
+  iVar2 = **(int **)(uintptr_t)((uintptr_t)iRam00d42c04);
   if (iVar2 != 0) {
     uVar7 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0xac)))(this));
     stub_TransferMgr_updateTransferVehicle(iVar2, uVar7, piVar1);
@@ -22355,7 +22355,7 @@ LAB_00d42a80:
   iStack_1dc = iStack_1dc + iVar6;
   iStack_1d8 = iVar4 + iVar3;
   iStack_1d4 = iVar5 + iVar2;
-  stub_VehicleConfig_VehicleConfig_2(auStack_1d0, *(int *)(uintptr_t)(**(int **)(uintptr_t)(iRam00d42c0c + 0xd42b1e) + 0x48) + 0x240);
+  stub_VehicleConfig_VehicleConfig_2(auStack_1d0, *(int *)(uintptr_t)(**(int **)(uintptr_t)((uintptr_t)iRam00d42c0c) + 0x48) + 0x240);
   uVar7 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x20)))(this));
   stub_EffectManager_playParticleEffect(uVar7, uStack_cc, &iStack_1dc, 0x28, 0, 0, 1, uStack_c8, 0, 0xffffffff, 0)
   ;
@@ -22398,7 +22398,7 @@ int * ActorVehicleAssemble::createWithItem(uintptr_t p1, int n2, int n3, int n4,
   if ((((iVar2 == 0) || (*(int *)(uintptr_t)((int)(uintptr_t)piVar1 + iRam00d42e40) < 1)) ||
       (*(int *)(uintptr_t)((int)(uintptr_t)piVar1 + iRam00d42e44) < 1)) || (0x9f < *(int *)(uintptr_t)((int)(uintptr_t)piVar1 + iRam00d42e48)))
   {
-    if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(*piVar1 + 0x26c)) == (uintptr_t)(iRam00d42e4c + 0xd42c6e)) {
+    if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(*piVar1 + 0x26c)) == (uintptr_t)((uintptr_t)iRam00d42e4c)) {
       ((ActorVehicleAssemble *)(uintptr_t)(piVar1))->~ActorVehicleAssemble();
       ::operator delete((void *)(uintptr_t)piVar1);
       return (int *)(uintptr_t)0x0;
@@ -22448,7 +22448,7 @@ int * ActorVehicleAssemble::createWithItem(uintptr_t p1, int n2, int n3, int n4,
   iStack_1f4 = iStack_1f4 + iVar7;
   iStack_1f0 = iVar6 + iVar3;
   iStack_1ec = iVar5 + iVar2;
-  stub_VehicleConfig_VehicleConfig_2(auStack_1d0, *(int *)(uintptr_t)(**(int **)(uintptr_t)(iRam00d42e58 + 0xd42d76) + 0x48) + 0x240);
+  stub_VehicleConfig_VehicleConfig_2(auStack_1d0, *(int *)(uintptr_t)(**(int **)(uintptr_t)((uintptr_t)iRam00d42e58) + 0x48) + 0x240);
   uVar4 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0x20)))());
   stub_EffectManager_playParticleEffect(uVar4, uStack_cc, &iStack_1f4, 0x28, 0, 0, 1, uStack_c8, 0, 0xffffffff, 0)
   ;
@@ -22500,7 +22500,7 @@ void ActorVehicleAssemble::createWithUserdata(uintptr_t p1, uintptr_t p2, uintpt
   if ((((iVar1 == 0) || (*(int *)(uintptr_t)((int)(uintptr_t)piVar3 + iRam00d4308c) < 1)) ||
       (*(int *)(uintptr_t)((int)(uintptr_t)piVar3 + iRam00d43090) < 1)) || (0x9f < *(int *)(uintptr_t)((int)(uintptr_t)piVar3 + iRam00d43094)))
   {
-    if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(*piVar3 + 0x26c)) == (uintptr_t)(iRam00d43098 + 0xd42eba)) {
+    if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(*piVar3 + 0x26c)) == (uintptr_t)((uintptr_t)iRam00d43098)) {
       ((ActorVehicleAssemble *)(uintptr_t)(piVar3))->~ActorVehicleAssemble();
       ::operator delete((void *)(uintptr_t)piVar3);
       piVar3 = (int *)(uintptr_t)0x0;
@@ -22558,7 +22558,7 @@ LAB_00d42f2a:
   iStack_1fc = iStack_1fc + iVar7;
   iStack_1f8 = iVar6 + iVar4;
   iStack_1f4 = iVar5 + iVar1;
-  stub_VehicleConfig_VehicleConfig_2(auStack_1d8, *(int *)(uintptr_t)(**(int **)(uintptr_t)(iRam00d430a4 + 0xd42fc6) + 0x48) + 0x240);
+  stub_VehicleConfig_VehicleConfig_2(auStack_1d8, *(int *)(uintptr_t)(**(int **)(uintptr_t)((uintptr_t)iRam00d430a4) + 0x48) + 0x240);
   uVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x20)))(this));
   stub_EffectManager_playParticleEffect(uVar2, uStack_d4, &iStack_1fc, 0x28, 0, 0, 1, uStack_d0, 0, 0xffffffff, 0)
   ;
@@ -22629,8 +22629,8 @@ void ActorVehicleAssemble::unbindOneSonVehicle(int n1, int n2, int n3) {
       uVar10 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0xa8)))());
       iVar2 = stub_ClientActorMgr_findActorByWID((int)(uintptr_t)uVar10, (int)((uint64_t)uVar10 >> 0x20), *(uint32_t *)(uintptr_t)(iVar8 + 0x18), *(uint32_t *)(uintptr_t)(iVar8 + 0x1c));
       if (iVar2 != 0) {
-        uVar5 = *(uint32_t *)(uintptr_t)(iRam00d432ec + 0xd431a2);
-        uVar6 = *(uint32_t *)(uintptr_t)(iRam00d432f0 + 0xd431b0);
+        uVar5 = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d432ec);
+        uVar6 = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d432f0);
         iVar3 = __dynamic_cast(iVar2, uVar5, uVar6, 0);
         if (iVar3 != 0) {
           uVar10 = getRootFatherVehilcID();
@@ -22691,7 +22691,7 @@ uint32_t ActorVehicleAssemble::setBlockAll(uintptr_t p1, int n2, int n3, int n4)
   int iVar9;
   uint uVar10;
 
-  iVar9 = iRam00d43580 + 0xd43320;
+  iVar9 = (uintptr_t)iRam00d43580;
   if (*(int *)(uintptr_t)(((uintptr_t)this) + iRam00d43584) == 0) {
     return 0;
   }
@@ -22827,7 +22827,7 @@ uintptr_t ActorVehicleAssemble::syncBlock(uintptr_t p1, uintptr_t p2, uintptr_t 
     piVar10 = (int *)(uintptr_t)0x0;
   }
   else {
-    piVar10 = (int *)(uintptr_t)__dynamic_cast(iVar11, *(uint32_t *)(uintptr_t)(iRam00d4390c + 0xd43606), *(uint32_t *)(uintptr_t)(iRam00d43910 + 0xd43608), 0);
+    piVar10 = (int *)(uintptr_t)__dynamic_cast(iVar11, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d4390c), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d43910), 0);
   }
   if (iVar7 >> 2 < 1) {
     iStack_74 = 0;
@@ -22970,7 +22970,7 @@ void ActorVehicleAssemble::updateVehicleBlock(uintptr_t p1, int n2, int n3, int 
     setBlockAll(__b_p1, 0, 0, 3);
   }
   else {
-    iVar1 = stub_DefManager_getPhysicsPartsDef(**(uint32_t **)(uintptr_t)(iRam00d439d4 + 0xd43956), n2);
+    iVar1 = stub_DefManager_getPhysicsPartsDef(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00d439d4), n2);
     if (iVar1 != 0) {
       setBlockAll(__b_p1, n2, n3, 3);
       *(uint32_t *)(uintptr_t)
@@ -23006,7 +23006,7 @@ void ActorVehicleAssemble::setFuelWithIndex(int n1, int n2, bool b3, bool b4) {
   if ((((-1 < n2) &&
        (n2 <(( *(int *)(uintptr_t)(((uintptr_t)this) + iRam00d447b4) - *(int *)(uintptr_t)(((uintptr_t)this) + iRam00d447b0) )>> 2))) &&
       (iVar5 = *(int *)(uintptr_t)(n2 * 4 + *(int *)(uintptr_t)(((uintptr_t)this) + iRam00d447b0)), iVar5 != 0)) &&
-     (iVar1 = __dynamic_cast(iVar5, *(uint32_t *)(uintptr_t)(iRam00d447bc + 0xd445e6), *(uint32_t *)(uintptr_t)(iRam00d447b8 + 0xd445e8), 0), iVar1 != 0)) {
+     (iVar1 = __dynamic_cast(iVar5, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d447bc), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d447b8), 0), iVar1 != 0)) {
     iStack_74 = *(int *)(uintptr_t)(iVar5 + 4);
     iStack_70 = *(int *)(uintptr_t)(iVar5 + 8);
     iStack_6c = *(int *)(uintptr_t)(iVar5 + 0xc);
@@ -23061,7 +23061,7 @@ void ActorVehicleAssemble::setFuelWithIndex(int n1, int n2, bool b3, bool b4) {
       uStack_60 = uVar4;
       iVar5 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar3 + 0x14)))());
       if ((iVar5 != 0) &&
-         (iVar5 = __dynamic_cast(iVar5, *(uint32_t *)(uintptr_t)(iRam00d447c8 + 0xd446f6), *(uint32_t *)(uintptr_t)(iRam00d447cc + 0xd446f8), 0), iVar5 != 0)) {
+         (iVar5 = __dynamic_cast(iVar5, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d447c8), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d447cc), 0), iVar5 != 0)) {
         uVar2 = ((int32_t)__asf(*(uint32_t *)(uintptr_t)(iVar1 + 0x14)));
         ((VehicleContainerMecha*)(uintptr_t)(iVar5))->setFuel((int)(uVar2));
       }
@@ -23090,8 +23090,8 @@ void ActorVehicleAssemble::setFuelWithBlockPos(int n1, uintptr_t p2, bool b3, bo
   iVar3 = __fldd((uintptr_t)__b_p2, (1) * 4);
   iVar4 = __fldd((uintptr_t)__b_p2, (2) * 4);
   iVar6 = 0;
-  uVar8 = *(uint32_t *)(uintptr_t)(iRam00d451d4 + 0xd45166);
-  uVar7 = *(uint32_t *)(uintptr_t)(iRam00d451d8 + 0xd45168);
+  uVar8 = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d451d4);
+  uVar7 = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d451d8);
   do {
     if ((*piVar5 != 0) && (iVar1 = __dynamic_cast(*piVar5, uVar8, uVar7, 0), iVar1 != 0)) {
       if ((*(int *)(uintptr_t)(iVar1 + 4) == iVar2) &&
@@ -23129,7 +23129,7 @@ LAB_00d45228:
       do {
         iVar4 = *(int *)(uintptr_t)(iVar7 * 4 + iVar4);
         if ((**(short **)(uintptr_t)(iVar4 + 0x10) == 5) &&
-           (iVar4 = __dynamic_cast(iVar4, *(uint32_t *)(uintptr_t)(iRam00d45318 + 0xd45240), *(uint32_t *)(uintptr_t)(iRam00d4531c + 0xd45242), 0), iVar4 != 0)) {
+           (iVar4 = __dynamic_cast(iVar4, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d45318), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d4531c), 0), iVar4 != 0)) {
           iVar6 = *(int *)(uintptr_t)(((uintptr_t)this) + ((*(int *)(uintptr_t)(iVar4 + 4) * 4 + *(int *)(uintptr_t)(iVar4 + 4)) * 0x50 +
                                       *(int *)(uintptr_t)(iVar4 + 8) * 0x14 + *(int *)(uintptr_t)(iVar4 + 0xc) + 0xb2) * 4
                           + 4);
@@ -23206,7 +23206,7 @@ LAB_00d45370:
   do {
     iVar1 = *(int *)(uintptr_t)(iVar8 * 4 + iVar1);
     if ((((iVar1 != 0) &&
-         (iVar1 = __dynamic_cast(iVar1, *(uint32_t *)(uintptr_t)(iRam00d4557c + 0xd453ac), *(uint32_t *)(uintptr_t)(iRam00d45580 + 0xd453ae), 0), iVar1 != 0)) &&
+         (iVar1 = __dynamic_cast(iVar1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d4557c), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00d45580), 0), iVar1 != 0)) &&
         (iVar10 = *(int *)(uintptr_t)(((uintptr_t)this) + (*(int *)(uintptr_t)(iVar1 + 8) * 0x14 +
                                       (*(int *)(uintptr_t)(iVar1 + 4) * 4 + *(int *)(uintptr_t)(iVar1 + 4)) * 0x50 +
                                       *(int *)(uintptr_t)(iVar1 + 0xc) + 0xb2) * 4 + 4), iVar10 != -4)) &&
@@ -23254,11 +23254,11 @@ LAB_00d4547c:
   iVar4 = *(int *)(uintptr_t)(iVar5 + 0x2c);
   iVar8 = (int)*(short *)(uintptr_t)(iVar5 + 0x20);
   if (iVar8 <= iVar4) goto LAB_00d4552e;
-  piVar6 = (decltype(piVar6))(uintptr_t)(*(int **)(uintptr_t)(iRam00d45588 + 0xd4549a));
+  piVar6 = (decltype(piVar6))(uintptr_t)(*(int **)(uintptr_t)((uintptr_t)iRam00d45588));
   if (*piVar6 != 0) {
     iVar4 = ClientActor::isVehicleDriver();
     if (iVar4 != 0) {
-      puVar7 = (decltype(puVar7))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00d4558c + 0xd454b0));
+      puVar7 = (decltype(puVar7))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00d4558c));
       iVar4 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)*puVar7 + 0xc0)))());
       if (iVar4 == 0) {
         iVar4 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)*puVar7 + 0xbc)))());
@@ -23448,7 +23448,7 @@ void ActorVehicleAssemble::sendChunkUpdateToPlayers() {
   iVar12 = iRam00d45ab0 + 0x200;
   iVar18 = iRam00d45ab0 + 0x200;
   iVar21 = iRam00d45ab0 + 0x200;
-  *(int *)(uintptr_t)(((intptr_t)&uStack00000008 + (intptr_t)iRam00d45ab0)) = iRam00d45aac + 0xd457a4;
+  *(int *)(uintptr_t)(((intptr_t)&uStack00000008 + (intptr_t)iRam00d45ab0)) = (uintptr_t)iRam00d45aac;
   iVar14 = *(int *)(uintptr_t)(((uintptr_t)this) + iRam00d45ab4);
   if (iVar14 == 0) {
   }
@@ -23811,7 +23811,7 @@ void ActorVehicleAssemble::uiInteractBlock(int n1, uintptr_t v2, int n3, bool b4
   uint32_t uStack_8;
   uint32_t uStack_4;
 
-  iVar8 = iRam00d47b70 + 0xd4788e;
+  iVar8 = (uintptr_t)iRam00d47b70;
   uStack_8 = __b_v2;
   uStack_4 = n3;
   if ((__ptr<int *>(fld_0x90_u32()) != (int *)(uintptr_t)0x0) &&
@@ -23967,7 +23967,7 @@ uintptr_t ActorVehicleAssemble::TriggerControlKeys(int n1, int n2, int n3, bool 
   int *piStack_38;
   uint8_t auStack_34 [16];
 
-  iVar15 = iRam00d47e6c + 0xd47bca;
+  iVar15 = (uintptr_t)iRam00d47e6c;
   aiStack_44[0] = n2;
   uVar22 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0xa8)))());
   iVar3 = stub_ClientActorMgr_findActorByWID((int)(uintptr_t)uVar22, (int)((uint64_t)uVar22 >> 0x20), n1, n1 >> 0x1f);
@@ -24024,7 +24024,7 @@ LAB_00d47c76:
 LAB_00d47c9c:
   if ((iVar16 == iVar8) || (aiStack_44[0] < *(int *)(uintptr_t)(iVar8 + 0x10))) {
     piStack_38 = aiStack_44;
-    iVar8 = stub_func_0x006fcee8(iVar3 + 0x50, iVar8, iRam00d47e90 + 0xd47dd6, &piStack_38, auStack_3c);
+    iVar8 = stub_func_0x006fcee8(iVar3 + 0x50, iVar8, (uintptr_t)iRam00d47e90, &piStack_38, auStack_3c);
   }
   if (((*(int *)(uintptr_t)(iVar8 + 0x18) - *(int *)(uintptr_t)(iVar8 + 0x14) )>> 4) == 0) {
     return 0;
@@ -24074,7 +24074,7 @@ LAB_00d47cec:
     if ((iVar16 != iVar6) && (*(int *)(uintptr_t)(iVar6 + 0x10) <= aiStack_44[0])) goto LAB_00d47d12;
   }
   piStack_38 = aiStack_44;
-  iVar6 = stub_func_0x006fcee8(iVar3 + 0x50, iVar6, iRam00d47e84 + 0xd47d0a, &piStack_38, auStack_3c);
+  iVar6 = stub_func_0x006fcee8(iVar3 + 0x50, iVar6, (uintptr_t)iRam00d47e84, &piStack_38, auStack_3c);
   iVar12 = *(int *)(uintptr_t)(iVar3 + 0x58);
 LAB_00d47d12:
   piVar5 = (decltype(piVar5))(uintptr_t)(*(int **)(uintptr_t)(iVar6 + 0x14));
@@ -24099,7 +24099,7 @@ LAB_00d47d40:
   }
   do {
     piStack_38 = aiStack_44;
-    iVar8 = stub_func_0x006fcee8(iVar3 + 0x50, iVar8, iRam00d47e88 + 0xd47d5c, &piStack_38, auStack_3c);
+    iVar8 = stub_func_0x006fcee8(iVar3 + 0x50, iVar8, (uintptr_t)iRam00d47e88, &piStack_38, auStack_3c);
     piVar18 = piVar9;
 LAB_00d47d62:
     if (*(int **)(uintptr_t)(iVar8 + 0x18) == piVar5) {

@@ -211,7 +211,7 @@ uint32_t ClientSouvenir::leftClickInteract(uintptr_t p1) {
 
   uStack_11 = 0;
   uVar1 = stub_ScriptVM_game();
-  stub_ScriptVM_callFunction(uVar1, iRam00d487f4 + 0xd487e4, iRam00d487f8 + 0xd487de, this, __b_p1, &uStack_11);
+  stub_ScriptVM_callFunction(uVar1, (uintptr_t)iRam00d487f4, (uintptr_t)iRam00d487f8, this, __b_p1, &uStack_11);
   ClientActor::setNeedClear(0);
   return 1;
 }
@@ -231,7 +231,7 @@ uint32_t ClientSouvenir::newLocoMotion() {
   int *piVar1;
 
   piVar1 = (int *)(uintptr_t)::operator new(0x120);
-  *piVar1 = *(int *)(uintptr_t)(iRam00d48830 + 0xd48818) + 8;
+  *piVar1 = *(int *)(uintptr_t)((uintptr_t)iRam00d48830) + 8;
   piVar1[0x47] = 0;
   return (uint32_t)(uintptr_t)(piVar1);
 }

@@ -121,12 +121,12 @@ void BlockRepairTable::init(int n1)
   uint32_t uVar3;
 
   reinterpret_cast<ModelBlockMaterial *>(this)->init(n1);
-  uVar1 = *(uint32_t *)(uintptr_t)(iRam006da5cc + 0x6da58c);
+  uVar1 = *(uint32_t *)(uintptr_t)((uintptr_t)iRam006da5cc);
   if (*(uint8_t *)(uintptr_t)uVar1 != 0) {
     return;
   }
   uVar2 = (*(uint32_t *)((char *)thAt<0xc>(this)));
-  uVar3 = *(uint32_t *)(uintptr_t)(iRam006da5d0 + 0x6da598);
+  uVar3 = *(uint32_t *)(uintptr_t)((uintptr_t)iRam006da5d0);
   stub_BlockMaterialMgr_createRenderMaterialStages(
       (void *)(uintptr_t)(*(uint32_t *)(uintptr_t)uVar3), (void *)((char *)thAt<0xa8>(this)), 3,
       (void *)(uintptr_t)(*(uint32_t *)((char *)uVar2 + 0x1c4)),
@@ -140,13 +140,13 @@ void BlockRepairTable::init(int n1)
 // ---- getClassName @ 006da228
 int BlockRepairTable::getClassName() const
 {
-  return (int)(iRam006da230 + 0x6da22e);
+  return (int)((uintptr_t)iRam006da230);
 }
 
 // ---- getGeomName @ 006da234
 int BlockRepairTable::getGeomName()
 {
-  return (int)(iRam006da23c + 0x6da23a);
+  return (int)((uintptr_t)iRam006da23c);
 }
 
 // ---- createBlockMesh @ 006da3e0
@@ -215,7 +215,7 @@ void BlockRepairTable::createBlockMesh(BaseSection* p1, WCoord const& p2, Sectio
   uint32_t uStack_30;
   uint32_t uStack_2c;
 
-  if (*(ui01_Fn *)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x14) == *(ui01_Fn *)(iRam006da540 + 0x6da3fa)) {
+  if (*(ui01_Fn *)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x14) == *(ui01_Fn *)((uintptr_t)iRam006da540)) {
     if (ui01_fldd((uintptr_t)__b_p1, (6) * 4) == 0) {
       puVar3 = (uint16_t *)(__b_p1 + 0x94);
     }

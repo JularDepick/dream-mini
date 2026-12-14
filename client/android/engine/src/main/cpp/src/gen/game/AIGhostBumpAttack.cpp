@@ -16,14 +16,14 @@ static int32_t iRam006afcec = 0;
 // ---- AIGhostBumpAttack @ 006afcb8
 AIGhostBumpAttack::AIGhostBumpAttack() : AIBumpAttack()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006afcec + 0x6afce4) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006afcec) + 8U;
   return;
 }
 
 // ---- ~AIGhostBumpAttack @ 006afc04
 AIGhostBumpAttack::~AIGhostBumpAttack()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006afc1c + 0x6afc0e) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006afc1c) + 8U;
   AIBase::~AIBase();
   return;
 }

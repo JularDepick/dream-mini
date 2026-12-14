@@ -286,9 +286,9 @@ void FloatingTextMgr::updateById(int n1, char const* p2)
   if (iVar9 != 0) {
     do {
       if (iVar6 == iVar9) {
-        stub_stub_func_0x018702cc(iRam00e46f90 + 0xe46f5c,iVar6,iVar6);
+        stub_stub_func_0x018702cc((uintptr_t)iRam00e46f90,iVar6,iVar6);
         iVar4 = iStack_24 + -0xc;
-        if (iVar4 != *(int *)(iRam00e46f94 + 0xe46f6a)) goto LAB_00e46f74;
+        if (iVar4 != *(int *)((uintptr_t)iRam00e46f94)) goto LAB_00e46f74;
         do {
           stub_stub_cxa();
           iStack_24 = extraout_r2;
@@ -313,7 +313,7 @@ LAB_00e46f74:
       if ((iVar8 != 0) && (*(int *)(iVar8 + 0x164) == n1)) {
         stub_func_0x018722e4(&iStack_24,__b_p2,auStack_2c);
         stub_stub_OnlyText3D_setString(iVar8, &iStack_24);
-        if (iStack_24 + -0xc == *(int *)(iRam00e46f8c + 0xe46f2c)) {
+        if (iStack_24 + -0xc == *(int *)((uintptr_t)iRam00e46f8c)) {
           return;
         }
         iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_24 + -4)),-1,__ATOMIC_SEQ_CST);

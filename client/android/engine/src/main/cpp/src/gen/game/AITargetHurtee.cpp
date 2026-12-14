@@ -27,7 +27,7 @@ AITargetHurtee::AITargetHurtee(ClientMob* p1, bool p2, bool p3) : AITarget(p1, f
 // ---- ~AITargetHurtee @ 0x006bc678
 AITargetHurtee::~AITargetHurtee()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006bc690 + 0x6bc682) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006bc690) + 8U;
   AIBase::~AIBase();
   return;
 }

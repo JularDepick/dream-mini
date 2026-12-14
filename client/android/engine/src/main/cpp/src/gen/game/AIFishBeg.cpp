@@ -22,7 +22,7 @@ AIFishBeg::AIFishBeg()
 // ---- ~AIFishBeg @ 006ad798
 AIFishBeg::~AIFishBeg()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006ad7b0 + 0x6ad7a2) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006ad7b0) + 8U;
   AIBase::~AIBase();
   return;
 }

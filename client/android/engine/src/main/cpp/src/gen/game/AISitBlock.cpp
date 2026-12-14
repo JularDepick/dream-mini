@@ -16,7 +16,7 @@ AISitBlock::AISitBlock()
 // ---- ~AISitBlock @ 0x006ba17c
 AISitBlock::~AISitBlock()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006ba194 + 0x6ba186) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006ba194) + 8U;
   AIBase::~AIBase();
   return;
 }

@@ -66,8 +66,8 @@ FontInstance::FontInstance()
   uint32_t uVar1;
   int iVar2;
 
-  uVar1 = *(uint32_t *)(iRam00f0c7f0 + 0xf0c7be);
-  iVar2 = *(int *)(iRam00f0c7ec + 0xf0c7ba) + 0xc;
+  uVar1 = *(uint32_t *)((uintptr_t)iRam00f0c7f0);
+  iVar2 = *(int *)((uintptr_t)iRam00f0c7ec) + 0xc;
   (*(int32_t *)((char *)this + 0x14)) = iVar2;
   (*(int32_t *)((char *)this + 0x18)) = iVar2;
   (*(int32_t *)((char *)this + 0x1c)) = iVar2;
@@ -94,7 +94,7 @@ FontInstance::FontInstance(FontInstance const& p1)
   uintptr_t __b_p1 = (uintptr_t)&p1;
   int iVar1;
 
-  iVar1 = *(int *)(iRam00f0c898 + 0xf0c7fe) + 0xc;
+  iVar1 = *(int *)((uintptr_t)iRam00f0c898) + 0xc;
   (*(int32_t *)((char *)this + 0x14)) = iVar1;
   (*(int32_t *)((char *)this + 0x18)) = iVar1;
   (*(int32_t *)((char *)this + 0x1c)) = iVar1;
@@ -127,7 +127,7 @@ FontInstance::~FontInstance()
   int iVar3;
   uint8_t auStack_14 [4];
 
-  iVar2 = *(int *)(iRam00f0c914 + 0xf0c8aa);
+  iVar2 = *(int *)((uintptr_t)iRam00f0c914);
   iVar3 = (*(int32_t *)((char *)this + 0x1c)) + -0xc;
   if ((iVar3 != iVar2) &&
      (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>((*(int32_t *)((char *)this + 0x1c)) + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {

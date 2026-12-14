@@ -99,7 +99,7 @@ BlockPhotoFrame::~BlockPhotoFrame()
 // ---- getClassName @ 006d1b20
 int BlockPhotoFrame::getClassName() const
 {
-  return (int)(iRam006d1b28 + 0x6d1b26);
+  return (int)((uintptr_t)iRam006d1b28);
 }
 
 // ---- hasContainer @ 006d1b2c
@@ -152,8 +152,8 @@ undefined4 BlockPhotoFrame::onTrigger(World* p1, WCoord const& p2, DirectionType
     piVar2 = (int *)((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0xa4)))(__b_p1);
     iVar1 = ((ui01_Fn)(*(void **)(*piVar2 + 0x14)))(piVar2,__b_p2);
     if (((iVar1 != 0) &&
-        (iVar1 = stub_stub_func_0x00a37b90(iVar1,*(uint32_t *)(iRam006d1cd0 + 0x6d1c54),
-                                 *(uint32_t *)(iRam006d1cd4 + 0x6d1c56),0), iVar1 != 0)) &&
+        (iVar1 = stub_stub_func_0x00a37b90(iVar1,*(uint32_t *)((uintptr_t)iRam006d1cd0),
+                                 *(uint32_t *)((uintptr_t)iRam006d1cd4),0), iVar1 != 0)) &&
        (iVar3 = reinterpret_cast<BackPackGrid *>(iVar1 + 0x54)->isEmpty(), iVar3 != 0)) {
       uVar4 = stub_stub_ClientPlayer_getBackPack(__b_p4);
       iVar5 = stub_stub_ClientPlayer_getCurShortcut(__b_p4);
@@ -162,7 +162,7 @@ undefined4 BlockPhotoFrame::onTrigger(World* p1, WCoord const& p2, DirectionType
       uVar4 = reinterpret_cast<BackPack *>(uVar4)->index2Grid(iVar5 + iVar6);
       iVar5 = reinterpret_cast<BackPackGrid *>((uintptr_t)uVar4)->isEmpty();
       if (iVar5 == 0) {
-        piVar2 = *(int **)(iRam006d1cd8 + 0x6d1c9c);
+        piVar2 = *(int **)((uintptr_t)iRam006d1cd8);
         iVar5 = *piVar2;
         if (iVar5 != 0) {
           uVar7 = *(uint32_t *)(iVar5 + iRam006d1cdc);
@@ -189,9 +189,9 @@ bool BlockPhotoFrame::canPutOntoFace(WorldProxy* p1, WCoord const& p2, int n3)
   int iStack_18;
   int iStack_14;
 
-  iVar1 = *(int *)(iRam006d1ba8 + 0x6d1b68) + n3 * 0xc;
+  iVar1 = *(int *)((uintptr_t)iRam006d1ba8) + n3 * 0xc;
   iStack_18 = ui01_fldd((uintptr_t)__b_p2, (1) * 4) + *(int *)(iVar1 + 4);
-  iStack_1c = ui01_fldd((uintptr_t)__b_p2, 0) + *(int *)(n3 * 0xc + *(int *)(iRam006d1ba8 + 0x6d1b68));
+  iStack_1c = ui01_fldd((uintptr_t)__b_p2, 0) + *(int *)(n3 * 0xc + *(int *)((uintptr_t)iRam006d1ba8));
   iStack_14 = *(int *)(iVar1 + 8) + ui01_fldd((uintptr_t)__b_p2, (2) * 4);
   puVar2 = (uint16_t *)((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x14)))(__b_p1,&iStack_1c);
   return (bool)reinterpret_cast<BlockMaterial *>(*puVar2 & 0xfff)->isNormalCube(0);

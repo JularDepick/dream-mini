@@ -191,7 +191,7 @@ int * TreeFrame::CreateClone()
 // ---- GetTypeName @ 00f49100
 int TreeFrame::GetTypeName()
 {
-  return (int)(iRam00f49108 + 0xf49106);
+  return (int)((uintptr_t)iRam00f49108);
 }
 
 // ---- Draw @ 00f4a838
@@ -200,12 +200,12 @@ void TreeFrame::Draw()
   Frame::Draw();
   this->Normalize();
   if ((*thAt<0xdc, int32_t>(this)) << 0x1c < 0) {
-    ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f4a888 + 0xf4a876) + thVSlot<0xa4>()))))
-              ((int *)**(uint32_t **)(iRam00f4a888 + 0xf4a876),(uintptr_t)thAt<0x3c>(this));
+    ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)((uintptr_t)iRam00f4a888) + thVSlot<0xa4>()))))
+              ((int *)**(uint32_t **)((uintptr_t)iRam00f4a888),(uintptr_t)thAt<0x3c>(this));
   }
   this->DrawTree();
   if ((*thAt<0xdc, int32_t>(this)) << 0x1c < 0) {
-    ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f4a884 + 0xf4a862) + thVSlot<0xac>()))))();
+    ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)((uintptr_t)iRam00f4a884) + thVSlot<0xac>()))))();
   }
   return;
 }
@@ -299,13 +299,13 @@ int TreeFrame::DelNode(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_a
   int iStack_30;
   int aiStack_2c [2];
 
-  iVar5 = *(int *)(iRam00f49d88 + 0xf49a64);
+  iVar5 = *(int *)((uintptr_t)iRam00f49d88);
   piVar7 = 0;
   uVar8 = 0;
   while (iStack_34 = iVar5 + 0xc, uVar2 = stub_stub_func_0x01870b58(__b_p1,0x2e,uVar8), uVar2 != 0xffffffff)
   {
     if (*(uint *)(ui01_fldd((uintptr_t)__b_p1, 0) + -0xc) < uVar8) {
-      stub_stub_func_0x018702cc(iRam00f49d8c + 0xf49d58,iRam00f49d90 + 0xf49d5a,uVar8,
+      stub_stub_func_0x018702cc((uintptr_t)iRam00f49d8c,(uintptr_t)iRam00f49d90,uVar8,
                       *(uint *)(ui01_fldd((uintptr_t)__b_p1, 0) + -0xc));
       goto LAB_00f49d5e;
     }
@@ -343,7 +343,7 @@ joined_r0x00f49b06:
   piVar6 = piVar7;
   if (*(uint *)(ui01_fldd((uintptr_t)__b_p1, 0) + -0xc) < uVar8) {
     do {
-      iVar3 = stub_stub_func_0x018702cc(iRam00f49d98 + 0xf49d84,iRam00f49d9c + 0xf49d86,uVar8);
+      iVar3 = stub_stub_func_0x018702cc((uintptr_t)iRam00f49d98,(uintptr_t)iRam00f49d9c,uVar8);
       iVar4 = *piVar6;
       piVar7 = piVar6 + 2;
       *(short *)(extraout_r3 + 0x2a) = (int)(uintptr_t)piVar7;
@@ -360,7 +360,7 @@ LAB_00f49d5e:
       }
       stub_stub_cxa();
 LAB_00f49d70:
-      stub_stub_func_0x018702cc(iRam00f49d94 + 0xf49d78,uVar2);
+      stub_stub_func_0x018702cc((uintptr_t)iRam00f49d94,uVar2);
       piVar6 = piVar7;
     } while( true );
   }
@@ -496,7 +496,7 @@ void TreeFrame::DrawTree()
   uStack_28 = uVar1;
   uVar2 = ui01_aeabi_i2f((*(int32_t *)((char *)thAt<0x30>(this))));
   uStack_24 = ui01_fb(ui01_asf(uVar2) + ui01_asf(uVar3));
-  uVar2 = ui01_aeabi_i2f((*(int32_t *)(**(int **)(iRam00f497ec + 0xf497a6) + 8)));
+  uVar2 = ui01_aeabi_i2f((*(int32_t *)(**(int **)((uintptr_t)iRam00f497ec) + 8)));
   uStack_20 = ui01_fb(ui01_asf(uVar1) + ui01_asf(uVar2));
   uVar1 = ui01_aeabi_i2f((*(int32_t *)((char *)thAt<0x38>(this))));
   uStack_1c = ui01_fb(ui01_asf(uVar3) + ui01_asf(uVar1));
@@ -531,7 +531,7 @@ int * TreeFrame::GetInfoByKey(_cg_tmpl_std_basic_string_char_std_char_traits_cha
       return (int *)(uintptr_t)(piVar8);
     }
     while( true ) {
-      iVar6 = *(int *)(iRam00f49a0c + 0xf498c0);
+      iVar6 = *(int *)((uintptr_t)iRam00f49a0c);
       iStack_34 = iVar6 + 0xc;
       iVar2 = stub_stub_func_0x01870b58(__b_p1,0x2e,uVar7);
       if (iVar2 == -1) {
@@ -547,7 +547,7 @@ int * TreeFrame::GetInfoByKey(_cg_tmpl_std_basic_string_char_std_char_traits_cha
       }
       else {
         if (*(uint *)(ui01_fldd((uintptr_t)__b_p1, 0) + -0xc) < uVar7) {
-          stub_stub_func_0x018702cc(iRam00f49a10 + 0xf499bc,iRam00f49a14 + 0xf499be,uVar7,
+          stub_stub_func_0x018702cc((uintptr_t)iRam00f49a10,(uintptr_t)iRam00f49a14,uVar7,
                           *(uint *)(ui01_fldd((uintptr_t)__b_p1, 0) + -0xc));
           goto LAB_00f499c2;
         }
@@ -581,7 +581,7 @@ int * TreeFrame::GetInfoByKey(_cg_tmpl_std_basic_string_char_std_char_traits_cha
           if ((int)uVar5 < (int)uVar1) {
             if (uVar1 <= uVar5) {
               do {
-                stub_stub_func_0x018702cc(iRam00f49a20 + 0xf499e8);
+                stub_stub_func_0x018702cc((uintptr_t)iRam00f49a20);
                 if (iStack_30 + -0xc != iVar6) {
                   stub_stub_func_0x00646234(iStack_30 + -0xc,aiStack_2c);
                 }
@@ -591,7 +591,7 @@ LAB_00f499c2:
                 }
                 stub_stub_cxa();
 LAB_00f499d4:
-                stub_stub_func_0x018702cc(iRam00f49a18 + 0xf499de,iRam00f49a1c + 0xf499e0,uVar7);
+                stub_stub_func_0x018702cc((uintptr_t)iRam00f49a18,(uintptr_t)iRam00f49a1c,uVar7);
               } while( true );
             }
             piVar8 = (int *)(*piVar8 + uVar5 * 0x28);
@@ -639,7 +639,7 @@ undefined4 TreeFrame::IsNeedShow(_cg_tmpl_std_basic_string_char_std_char_traits_
     uVar6 = (*(uint32_t *)((char *)thAt<0x1a0>(this)));
     uVar2 = ui01_aeabi_i2f((*(int32_t *)((char *)thAt<0x30>(this))));
     iVar4 = ui01_fb(ui01_asf(uVar2) + ui01_asf(uVar6));
-    uVar2 = ui01_aeabi_i2f((*(int32_t *)(**(int **)(iRam00f49eb4 + 0xf49e68) + 8)));
+    uVar2 = ui01_aeabi_i2f((*(int32_t *)(**(int **)((uintptr_t)iRam00f49eb4) + 8)));
     uVar2 = ui01_fb(ui01_asf(iVar3) + ui01_asf(uVar2));
     uVar2 = (uint32_t)r53_fsub(uVar2, iVar3);
     uVar5 = ui01_aeabi_i2f((*(int32_t *)((char *)thAt<0x38>(this))));

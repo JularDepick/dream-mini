@@ -81,7 +81,7 @@ undefined4 XMLLineFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2,
   int iVar3;
   uint32_t uStack_14;
 
-  iVar3 = iRam00f80a94 + 0xf80a6c;
+  iVar3 = (uintptr_t)iRam00f80a94;
   uStack_14 = __b_v2;
   XMLFrameParser::LoadUIObjectParam(p1, v2, b3);
   iVar1 = stub_stub_XMLNode_hasAttrib(&uStack_14, iVar3);

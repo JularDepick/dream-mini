@@ -362,7 +362,7 @@ RichText::RichText()
 
   ((void)0);
   (*(uint16_t *)((char *)thAt<0x164>(this))) = 0;
-  iVar1 = *(int *)(iRam00f34f50 + 0xf34dda);
+  iVar1 = *(int *)((uintptr_t)iRam00f34f50);
   (*(uint32_t *)((char *)thAt<0x180>(this))) = (int)(reinterpret_cast<uintptr_t>(thAt<0x180>(this)));
   (*(uint32_t *)((char *)thAt<0x184>(this))) = (int)(reinterpret_cast<uintptr_t>(thAt<0x180>(this)));
   (*(uint32_t *)((char *)thAt<0x188>(this))) = iVar1 + 0xc;
@@ -398,7 +398,7 @@ RichText::RichText()
   *(uint16_t *)(reinterpret_cast<uintptr_t>(thAt<0x166>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x19c>(this))) = 0x3f800000;
   (*(uint32_t *)((char *)thAt<0x17c>(this))) = 100;
-  **(int **)(iRam00f34f54 + 0xf34e9c) = **(int **)(iRam00f34f54 + 0xf34e9c) + 1;
+  **(int **)((uintptr_t)iRam00f34f54) = **(int **)((uintptr_t)iRam00f34f54) + 1;
   (*(uint32_t *)((char *)thAt<0x1e0>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x1e4>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x1e8>(this))) = 0;
@@ -434,7 +434,7 @@ RichText::RichText(RichText const& p1)
   uint32_t *pSrc;
 
   ((void)0);
-  iVar7 = *(int *)(iRam00f34f50 + 0xf34dda);
+  iVar7 = *(int *)((uintptr_t)iRam00f34f50);
   (*(uint32_t *)((char *)thAt<0x180>(this))) = (uint32_t)(reinterpret_cast<uintptr_t>(thAt<0x180>(this)));
   (*(uint32_t *)((char *)thAt<0x184>(this))) = (uint32_t)(reinterpret_cast<uintptr_t>(thAt<0x180>(this)));
   (*(uint32_t *)((char *)thAt<0x188>(this))) = (uint32_t)(iVar7 + 0xc);
@@ -532,7 +532,7 @@ int * RichText::CreateClone()
 // ---- GetTypeName @ 00f3205c
 int RichText::GetTypeName()
 {
-  return (int)(iRam00f32064 + 0xf32062);
+  return (int)((uintptr_t)iRam00f32064);
 }
 
 // ---- CalAbsRectSelf @ 00f35b88
@@ -591,7 +591,7 @@ void RichText::UpdateSelf(float f1)
     (*(uint32_t *)((char *)thAt<0x1e8>(this))) = uVar3;
     (*(uint32_t *)((char *)thAt<0x1e4>(this))) = uVar2;
     (*(uint32_t *)((char *)thAt<0x1ec>(this))) = uVar4;
-    piVar7 = *(int **)(iRam00f35d28 + 0xf35cbc);
+    piVar7 = *(int **)((uintptr_t)iRam00f35d28);
     if ((*(int32_t *)((char *)thAt<0x1f4>(this))) != *(int *)(*piVar7 + 0x130)) {
       this->Resize();
       (*(uint32_t *)((char *)thAt<0x1f4>(this))) = *(uint32_t *)(*piVar7 + 0x130);
@@ -606,7 +606,7 @@ void RichText::UpdateSelf(float f1)
       iVar6 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(uVar2) / ui01_asf(uRam00f35d2c)));
       if (iVar1 != iVar6) {
         ui01_db((double)ui01_asf(uVar4));
-        reinterpret_cast<Frame *>(this)->CallScript((char const *)(uintptr_t)(0x34), (char const *)(uintptr_t)(iRam00f35d30 + 0xf35d1e));
+        reinterpret_cast<Frame *>(this)->CallScript((char const *)(uintptr_t)(0x34), (char const *)(uintptr_t)((uintptr_t)iRam00f35d30));
       }
     }
   }
@@ -646,23 +646,23 @@ int RichText::Save(tinyxml2::XMLElement* p1, bool b2)
   int aiStack_a0 [32];
 
   iVar2 = Frame::Save(p1, b2);
-  iVar10 = iRam00f3606c + 0xf35d50;
+  iVar10 = (uintptr_t)iRam00f3606c;
   if (iVar2 == 0) {
     stub_stub_func_0x00f35fd0(0);
 SUB_00f36d10:
     uVar6 = r53xml_findorcreateattr(iVar2, b2);
-    r53xml_setattr_str(uVar6, iRam00f36e54 + 0xf36d1e);
+    r53xml_setattr_str(uVar6, (uintptr_t)iRam00f36e54);
     goto SUB_00f36476;
   }
   if (b2 == 0) {
-    iVar9 = iRam00f366a4 + 0xf363bc;
+    iVar9 = (uintptr_t)iRam00f366a4;
     iVar3 = r53xml_attr_value(iVar2, iVar9);
     if (iVar3 == 0) {
       pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       if ((pcVar5 == 0) || (*pcVar5 == '\0')) {
         sVar8 = (*(int16_t *)((char *)thAt<0x166>(this)));
         if (sVar8 != 0) {
-          uVar6 = r53xml_findorcreateattr(iVar2, iRam00f36a70 + 0xf367ac);
+          uVar6 = r53xml_findorcreateattr(iVar2, (uintptr_t)iRam00f36a70);
           r53xml_setattr_int(uVar6, (int)sVar8);
         }
       }
@@ -682,14 +682,14 @@ LAB_00f363ce:
       uVar6 = r53xml_findorcreateattr(iVar2, iVar9);
       r53xml_setattr_int(uVar6, iVar3);
     }
-    iVar9 = iRam00f366a8 + 0xf363e4;
+    iVar9 = (uintptr_t)iRam00f366a8;
     iVar3 = r53xml_attr_value(iVar2, iVar9);
     if (iVar3 == 0) {
       pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       if ((pcVar5 == 0) || (*pcVar5 == '\0')) {
         if ((*(int8_t *)((char *)thAt<0x1a0>(this))) != '\0') {
-          uVar6 = r53xml_findorcreateattr(iVar2, iRam00f36e18 + 0xf36b68);
-          r53xml_setattr_str(uVar6, iRam00f36e1c + 0xf36b70);
+          uVar6 = r53xml_findorcreateattr(iVar2, (uintptr_t)iRam00f36e18);
+          r53xml_setattr_str(uVar6, (uintptr_t)iRam00f36e1c);
         }
       }
       else if ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0') {
@@ -700,28 +700,28 @@ LAB_00f363ce:
         if (((*(int8_t *)((char *)thAt<0x1a0>(this))) != *(char *)(*(int *)(iVar3 + 0x14) + 0x1a0)) &&
            ((*(int8_t *)((char *)thAt<0x1a0>(this))) != '\0')) {
           uVar6 = r53xml_findorcreateattr(iVar2, iVar9);
-          r53xml_setattr_str(uVar6, iRam00f36e14 + 0xf36b50);
+          r53xml_setattr_str(uVar6, (uintptr_t)iRam00f36e14);
         }
       }
     }
     else {
       if ((*(int8_t *)((char *)thAt<0x1a0>(this))) == '\0') {
-        iVar3 = iRam00f366ac + 0xf36402;
+        iVar3 = (uintptr_t)iRam00f366ac;
       }
       else {
-        iVar3 = iRam00f36a74 + 0xf3680e;
+        iVar3 = (uintptr_t)iRam00f36a74;
       }
-      uVar6 = r53xml_findorcreateattr(iVar2, iRam00f366b0 + 0xf36408);
+      uVar6 = r53xml_findorcreateattr(iVar2, (uintptr_t)iRam00f366b0);
       r53xml_setattr_str(uVar6, iVar3);
     }
-    iVar9 = iRam00f366b4 + 0xf36418;
+    iVar9 = (uintptr_t)iRam00f366b4;
     iVar3 = r53xml_attr_value(iVar2, iVar9);
     if (iVar3 == 0) {
       pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       if ((pcVar5 == 0) || (*pcVar5 == '\0')) {
         iVar3 = (*(int32_t *)((char *)thAt<0x17c>(this)));
         if (iVar3 != 100) {
-          uVar6 = r53xml_findorcreateattr(iVar2, iRam00f36a78 + 0xf3687a);
+          uVar6 = r53xml_findorcreateattr(iVar2, (uintptr_t)iRam00f36a78);
           stub_stub_XMLAttribute_SetAttribute_4(uVar6, iVar3);
         }
       }
@@ -741,7 +741,7 @@ LAB_00f3642c:
       uVar6 = r53xml_findorcreateattr(iVar2, iVar9);
       stub_stub_XMLAttribute_SetAttribute_4(uVar6, iVar3);
     }
-    b2 = iRam00f366b8 + 0xf36442;
+    b2 = (uintptr_t)iRam00f366b8;
     iVar3 = r53xml_attr_value(iVar2, b2);
     if (iVar3 == 0) {
       pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
@@ -752,19 +752,19 @@ LAB_00f3642c:
           sVar8 = extraout_r3;
         }
         if (sVar8 == 1) {
-          uVar6 = r53xml_findorcreateattr(iVar2, iRam00f36e60 + 0xf36d92);
-          r53xml_setattr_str(uVar6, iRam00f36e64 + 0xf36d9a);
+          uVar6 = r53xml_findorcreateattr(iVar2, (uintptr_t)iRam00f36e60);
+          r53xml_setattr_str(uVar6, (uintptr_t)iRam00f36e64);
         }
         else if (sVar8 == 2) {
-          uVar6 = r53xml_findorcreateattr(iVar2, iRam00f36e68 + 0xf36da8);
-          r53xml_setattr_str(uVar6, iRam00f36e6c + 0xf36db0);
+          uVar6 = r53xml_findorcreateattr(iVar2, (uintptr_t)iRam00f36e68);
+          r53xml_setattr_str(uVar6, (uintptr_t)iRam00f36e6c);
         }
         else {
           if (sVar8 != 3) {
             stub_stub_func_0x00f36476();
           }
-          uVar6 = r53xml_findorcreateattr(iVar2, iRam00f36e24 + 0xf36c1a);
-          r53xml_setattr_str(uVar6, iRam00f36e28 + 0xf36c22);
+          uVar6 = r53xml_findorcreateattr(iVar2, (uintptr_t)iRam00f36e24);
+          r53xml_setattr_str(uVar6, (uintptr_t)iRam00f36e28);
         }
       }
       else if ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0') {
@@ -776,29 +776,29 @@ LAB_00f3642c:
         if ((*(short *)(*(int *)(iVar3 + 0x14) + 0x164) != sVar8) && (sVar8 != 0)) {
           if (sVar8 == 1) {
             uVar6 = r53xml_findorcreateattr(iVar2, b2);
-            r53xml_setattr_str(uVar6, iRam00f36e74 + 0xf36dd8);
+            r53xml_setattr_str(uVar6, (uintptr_t)iRam00f36e74);
           }
           else if (sVar8 == 2) {
             uVar6 = r53xml_findorcreateattr(iVar2, b2);
-            r53xml_setattr_str(uVar6, iRam00f36e70 + 0xf36dc4);
+            r53xml_setattr_str(uVar6, (uintptr_t)iRam00f36e70);
           }
           else if (sVar8 == 3) {
             uVar6 = r53xml_findorcreateattr(iVar2, b2);
-            r53xml_setattr_str(uVar6, iRam00f36e20 + 0xf36be6);
+            r53xml_setattr_str(uVar6, (uintptr_t)iRam00f36e20);
           }
         }
       }
     }
     else if ((*(int16_t *)((char *)thAt<0x164>(this))) == 0) {
       uVar6 = r53xml_findorcreateattr(iVar2, b2);
-      r53xml_setattr_str(uVar6, iRam00f36a90 + 0xf369f0);
+      r53xml_setattr_str(uVar6, (uintptr_t)iRam00f36a90);
     }
     else {
       iVar3 = (int)(*(int16_t *)((char *)thAt<0x164>(this)));
       if (iVar3 == 1) {
 SUB_00f36ce2:
         uVar6 = r53xml_findorcreateattr(iVar2, b2);
-        r53xml_setattr_str(uVar6, iRam00f36e4c + 0xf36cf0);
+        r53xml_setattr_str(uVar6, (uintptr_t)iRam00f36e4c);
       }
       else {
         if (iVar3 == 2) {
@@ -809,7 +809,7 @@ SUB_00f36ce2:
       }
     }
 SUB_00f36476:
-    iVar9 = iRam00f366bc + 0xf3647e;
+    iVar9 = (uintptr_t)iRam00f366bc;
     iVar3 = r53xml_attr_value(iVar2, iVar9);
     if (iVar3 == 0) {
       pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
@@ -819,9 +819,9 @@ SUB_00f36476:
         if (iVar3 == 0) {
           r53_memset(aiStack_a0,0,0x80);
           uVar11 = ui01_db((double)ui01_asf(uVar6));
-          sprintf(aiStack_a0,iRam00f36a88 + 0xf369cc,(int)uVar11,
+          sprintf(aiStack_a0,(uintptr_t)iRam00f36a88,(int)uVar11,
                           (int)((uint64_t)uVar11 >> 0x20));
-          uVar6 = r53xml_findorcreateattr(iVar2, iRam00f36a8c + 0xf369d8);
+          uVar6 = r53xml_findorcreateattr(iVar2, (uintptr_t)iRam00f36a8c);
           r53xml_setattr_str(uVar6, aiStack_a0);
         }
         goto LAB_00f364be;
@@ -836,25 +836,25 @@ SUB_00f36476:
       if ((iVar3 != 0) || (iVar3 = (ui01_asf(uVar6) == ui01_asf(0x3f800000)), iVar3 != 0)) goto LAB_00f364be;
       r53_memset(aiStack_a0,0,0x80);
       uVar11 = ui01_db((double)ui01_asf(uVar6));
-      iVar3 = iRam00f36a84 + 0xf36996;
+      iVar3 = (uintptr_t)iRam00f36a84;
     }
     else {
       r53_memset(aiStack_a0,0,0x80);
       uVar11 = ui01_db((double)ui01_asf((*(uint32_t *)((char *)thAt<0x19c>(this)))));
-      iVar3 = iRam00f366c0 + 0xf364ae;
+      iVar3 = (uintptr_t)iRam00f366c0;
     }
     sprintf(aiStack_a0,iVar3,(int)uVar11,(int)((uint64_t)uVar11 >> 0x20));
     uVar6 = r53xml_findorcreateattr(iVar2, iVar9);
     r53xml_setattr_str(uVar6, aiStack_a0);
 LAB_00f364be:
-    iVar9 = iRam00f366c4 + 0xf364c6;
+    iVar9 = (uintptr_t)iRam00f366c4;
     iVar3 = r53xml_attr_value(iVar2, iVar9);
     if (iVar3 == 0) {
       pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       if ((pcVar5 == 0) || (*pcVar5 == '\0')) {
         iVar3 = (*(int32_t *)((char *)thAt<0x188>(this)));
         if (*(int *)(iVar3 + -0xc) != 0) {
-          uVar6 = r53xml_findorcreateattr(iVar2, iRam00f36a80 + 0xf3690c);
+          uVar6 = r53xml_findorcreateattr(iVar2, (uintptr_t)iRam00f36a80);
           r53xml_setattr_str(uVar6, iVar3);
         }
       }
@@ -868,7 +868,7 @@ LAB_00f364be:
         iVar3 = *(int *)(*(int *)(iVar3 + 0x14) + 0x188);
         if (((iVar7 != *(int *)(iVar3 + -0xc)) ||
             (iVar3 = memcmp(iVar9,iVar3,iVar7), iVar3 != 0)) && (iVar7 != 0)) {
-          uVar6 = r53xml_findorcreateattr(iVar2, iRam00f36a7c + 0xf368e8);
+          uVar6 = r53xml_findorcreateattr(iVar2, (uintptr_t)iRam00f36a7c);
           r53xml_setattr_str(uVar6, iVar9);
         }
       }
@@ -880,8 +880,8 @@ LAB_00f364be:
     }
     if ((*(int32_t *)((char *)thAt<0x170>(this))) != -0x1000000) {
       uStack_a4 = 0;
-      stub_func_0x018722e4(aiStack_a0,iRam00f366c8 + 0xf36502,auStack_ac);
-      iVar3 = stub_GetNodePointerByName(iVar2,iRam00f366cc + 0xf36510,&uStack_a4,aiStack_a0);
+      stub_func_0x018722e4(aiStack_a0,(uintptr_t)iRam00f366c8,auStack_ac);
+      iVar3 = stub_GetNodePointerByName(iVar2,(uintptr_t)iRam00f366cc,&uStack_a4,aiStack_a0);
       iVar9 = aiStack_a0[0] + -0xc;
       if ((iVar9 != *(int *)(iVar10 + iRam00f366d0)) &&
          (iVar7 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_a0[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar7 < 1)) {
@@ -896,29 +896,29 @@ LAB_00f364be:
           r51_fs_release(aiStack_a0[0]);
           if ((*(int *)(*(int *)(iVar3 + 0x14) + 0x170) * 0x100 != (*(int32_t *)((char *)thAt<0x170>(this))) * 0x100
               ) && ((*(int32_t *)((char *)thAt<0x170>(this))) != -0x1000000)) {
-            uVar6 = r53xml_new_element(*(uint32_t *)(iVar2 + 4), iRam00f36a60 + 0xf36748);
+            uVar6 = r53xml_new_element(*(uint32_t *)(iVar2 + 4), (uintptr_t)iRam00f36a60);
             r53xml_insert_end_child(iVar2, uVar6);
             uVar1 = (*(uint32_t *)((char *)thAt<0x172>(this)));
-            uVar4 = r53xml_findorcreateattr(uVar6, iRam00f36a64 + 0xf36764);
+            uVar4 = r53xml_findorcreateattr(uVar6, (uintptr_t)iRam00f36a64);
             r53xml_setattr_int(uVar4, uVar1);
             uVar1 = (*(uint32_t *)((char *)thAt<0x171>(this)));
-            uVar4 = r53xml_findorcreateattr(uVar6, iRam00f36a68 + 0xf3677c);
+            uVar4 = r53xml_findorcreateattr(uVar6, (uintptr_t)iRam00f36a68);
             r53xml_setattr_int(uVar4, uVar1);
             uVar1 = (*(uint32_t *)((char *)thAt<0x170>(this)));
-            uVar6 = r53xml_findorcreateattr(uVar6, iRam00f36a6c + 0xf3678e);
+            uVar6 = r53xml_findorcreateattr(uVar6, (uintptr_t)iRam00f36a6c);
             r53xml_setattr_int(uVar6, uVar1);
           }
         }
       }
       else {
         uVar1 = (*(uint32_t *)((char *)thAt<0x172>(this)));
-        uVar6 = r53xml_findorcreateattr(uStack_a4, iRam00f36e38 + 0xf36c7c);
+        uVar6 = r53xml_findorcreateattr(uStack_a4, (uintptr_t)iRam00f36e38);
         r53xml_setattr_int(uVar6, uVar1);
         uVar1 = (*(uint32_t *)((char *)thAt<0x171>(this)));
-        uVar6 = r53xml_findorcreateattr(uStack_a4, iRam00f36e3c + 0xf36c92);
+        uVar6 = r53xml_findorcreateattr(uStack_a4, (uintptr_t)iRam00f36e3c);
         r53xml_setattr_int(uVar6, uVar1);
         uVar1 = (*(uint32_t *)((char *)thAt<0x170>(this)));
-        uVar6 = r53xml_findorcreateattr(uStack_a4, iRam00f36e40 + 0xf36ca8);
+        uVar6 = r53xml_findorcreateattr(uStack_a4, (uintptr_t)iRam00f36e40);
         r53xml_setattr_int(uVar6, uVar1);
       }
     }
@@ -926,8 +926,8 @@ LAB_00f364be:
       return (int)(iVar2);
     }
     uStack_a4 = 0;
-    stub_func_0x018722e4(aiStack_a0,iRam00f366d8 + 0xf36562,auStack_ac);
-    iVar3 = stub_GetNodePointerByName(iVar2,iRam00f366dc + 0xf36570,&uStack_a4,aiStack_a0);
+    stub_func_0x018722e4(aiStack_a0,(uintptr_t)iRam00f366d8,auStack_ac);
+    iVar3 = stub_GetNodePointerByName(iVar2,(uintptr_t)iRam00f366dc,&uStack_a4,aiStack_a0);
     iVar9 = aiStack_a0[0] + -0xc;
     if ((iVar9 != *(int *)(iVar10 + iRam00f366d0)) &&
        (iVar7 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_a0[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar7 < 1)) {
@@ -935,13 +935,13 @@ LAB_00f364be:
     }
     if (iVar3 != 0) {
       uVar1 = (*(uint32_t *)((char *)thAt<0x17a>(this)));
-      uVar6 = r53xml_findorcreateattr(uStack_a4, iRam00f36e2c + 0xf36c36);
+      uVar6 = r53xml_findorcreateattr(uStack_a4, (uintptr_t)iRam00f36e2c);
       r53xml_setattr_int(uVar6, uVar1);
       uVar1 = (*(uint32_t *)((char *)thAt<0x179>(this)));
-      uVar6 = r53xml_findorcreateattr(uStack_a4, iRam00f36e30 + 0xf36c4c);
+      uVar6 = r53xml_findorcreateattr(uStack_a4, (uintptr_t)iRam00f36e30);
       r53xml_setattr_int(uVar6, uVar1);
       uVar1 = (*(uint32_t *)((char *)thAt<0x178>(this)));
-      uVar6 = r53xml_findorcreateattr(uStack_a4, iRam00f36e34 + 0xf36c62);
+      uVar6 = r53xml_findorcreateattr(uStack_a4, (uintptr_t)iRam00f36e34);
       r53xml_setattr_int(uVar6, uVar1);
       return (int)(iVar2);
     }
@@ -965,16 +965,16 @@ LAB_00f364be:
     if (iRam00f366d4 == (*(int32_t *)((char *)thAt<0x178>(this)))) {
       return (int)(iVar2);
     }
-    uVar6 = r53xml_new_element(*(uint32_t *)(iVar2 + 4), iRam00f366e4 + 0xf365f8);
+    uVar6 = r53xml_new_element(*(uint32_t *)(iVar2 + 4), (uintptr_t)iRam00f366e4);
     r53xml_insert_end_child(iVar2, uVar6);
     uVar1 = (*(uint32_t *)((char *)thAt<0x17a>(this)));
-    uVar4 = r53xml_findorcreateattr(uVar6, iRam00f366e8 + 0xf36614);
+    uVar4 = r53xml_findorcreateattr(uVar6, (uintptr_t)iRam00f366e8);
     r53xml_setattr_int(uVar4, uVar1);
     uVar1 = (*(uint32_t *)((char *)thAt<0x179>(this)));
-    uVar4 = r53xml_findorcreateattr(uVar6, iRam00f366ec + 0xf3662c);
+    uVar4 = r53xml_findorcreateattr(uVar6, (uintptr_t)iRam00f366ec);
     r53xml_setattr_int(uVar4, uVar1);
     uVar1 = (*(uint32_t *)((char *)thAt<0x178>(this)));
-    uVar6 = r53xml_findorcreateattr(uVar6, iRam00f366f0 + 0xf3663e);
+    uVar6 = r53xml_findorcreateattr(uVar6, (uintptr_t)iRam00f366f0);
     r53xml_setattr_int(uVar6, uVar1);
     return (int)(iVar2);
   }
@@ -983,7 +983,7 @@ LAB_00f364be:
     sVar8 = (*(int16_t *)((char *)thAt<0x166>(this)));
     if (sVar8 != 0) {
 LAB_00f35d7a:
-      uVar6 = r53xml_findorcreateattr(iVar2, iRam00f36070 + 0xf35d82);
+      uVar6 = r53xml_findorcreateattr(iVar2, (uintptr_t)iRam00f36070);
       r53xml_setattr_int(uVar6, (int)sVar8);
       pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
 LAB_00f35d90:
@@ -991,8 +991,8 @@ LAB_00f35d90:
     }
     if ((*(int8_t *)((char *)thAt<0x1a0>(this))) != '\0') {
 LAB_00f35dac:
-      uVar6 = r53xml_findorcreateattr(iVar2, iRam00f36074 + 0xf35db4);
-      r53xml_setattr_str(uVar6, iRam00f36078 + 0xf35dbc);
+      uVar6 = r53xml_findorcreateattr(iVar2, (uintptr_t)iRam00f36074);
+      r53xml_setattr_str(uVar6, (uintptr_t)iRam00f36078);
       pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
 LAB_00f35dc0:
       if (pcVar5 != 0) goto LAB_00f35dc6;
@@ -1000,7 +1000,7 @@ LAB_00f35dc0:
     iVar3 = (*(int32_t *)((char *)thAt<0x17c>(this)));
     if (iVar3 != 100) {
 LAB_00f35ddc:
-      uVar6 = r53xml_findorcreateattr(iVar2, iRam00f3607c + 0xf35de4);
+      uVar6 = r53xml_findorcreateattr(iVar2, (uintptr_t)iRam00f3607c);
       stub_stub_XMLAttribute_SetAttribute_4(uVar6, iVar3);
       pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       goto LAB_00f35dee;
@@ -1015,8 +1015,8 @@ LAB_00f35e08:
         iVar3 = extraout_r3_00;
       }
       if (iVar3 == 2) {
-        uVar6 = r53xml_findorcreateattr(iVar2, iRam00f36e44 + 0xf36cbc);
-        r53xml_setattr_str(uVar6, iRam00f36e48 + 0xf36cc4);
+        uVar6 = r53xml_findorcreateattr(iVar2, (uintptr_t)iRam00f36e44);
+        r53xml_setattr_str(uVar6, (uintptr_t)iRam00f36e48);
         pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       }
       else if (iVar3 == 3) {
@@ -1031,9 +1031,9 @@ LAB_00f360e8:
 LAB_00f36024:
       r53_memset(aiStack_a0,0,0x80);
       uVar11 = ui01_db((double)ui01_asf(uVar6));
-      sprintf(aiStack_a0,iRam00f360a8 + 0xf36040,(int)uVar11,
+      sprintf(aiStack_a0,(uintptr_t)iRam00f360a8,(int)uVar11,
                       (int)((uint64_t)uVar11 >> 0x20));
-      uVar6 = r53xml_findorcreateattr(iVar2, iRam00f360ac + 0xf3604c);
+      uVar6 = r53xml_findorcreateattr(iVar2, (uintptr_t)iRam00f360ac);
       r53xml_setattr_str(uVar6, aiStack_a0);
       pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       goto LAB_00f35e4c;
@@ -1042,7 +1042,7 @@ LAB_00f360fe:
     iVar3 = (*(int32_t *)((char *)thAt<0x188>(this)));
     if (*(int *)(iVar3 + -0xc) != 0) {
 LAB_00f36058:
-      uVar6 = r53xml_findorcreateattr(iVar2, iRam00f360b0 + 0xf36060);
+      uVar6 = r53xml_findorcreateattr(iVar2, (uintptr_t)iRam00f360b0);
       r53xml_setattr_str(uVar6, iVar3);
       pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       goto SUB_00f35e6e;
@@ -1050,16 +1050,16 @@ LAB_00f36058:
 LAB_00f3610e:
     if ((*(int32_t *)((char *)thAt<0x170>(this))) == -0x1000000) goto LAB_00f36180;
 LAB_00f3611c:
-    uVar6 = r53xml_new_element(*(uint32_t *)(iVar2 + 4), iRam00f3637c + 0xf36124);
+    uVar6 = r53xml_new_element(*(uint32_t *)(iVar2 + 4), (uintptr_t)iRam00f3637c);
     r53xml_insert_end_child(iVar2, uVar6);
     uVar1 = (*(uint32_t *)((char *)thAt<0x172>(this)));
-    uVar4 = r53xml_findorcreateattr(uVar6, iRam00f36380 + 0xf36140);
+    uVar4 = r53xml_findorcreateattr(uVar6, (uintptr_t)iRam00f36380);
     r53xml_setattr_int(uVar4, uVar1);
     uVar1 = (*(uint32_t *)((char *)thAt<0x171>(this)));
-    uVar4 = r53xml_findorcreateattr(uVar6, iRam00f36384 + 0xf36158);
+    uVar4 = r53xml_findorcreateattr(uVar6, (uintptr_t)iRam00f36384);
     r53xml_setattr_int(uVar4, uVar1);
     uVar1 = (*(uint32_t *)((char *)thAt<0x170>(this)));
-    uVar6 = r53xml_findorcreateattr(uVar6, iRam00f36388 + 0xf36170);
+    uVar6 = r53xml_findorcreateattr(uVar6, (uintptr_t)iRam00f36388);
     r53xml_setattr_int(uVar6, uVar1);
     pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
   }
@@ -1100,7 +1100,7 @@ LAB_00f35dee:
       r51_fs_release(aiStack_a0[0]);
       iVar9 = (*(int32_t *)((char *)thAt<0x17c>(this)));
       if ((iVar9 != *(int *)(*(int *)(iVar3 + 0x14) + 0x17c)) && (iVar9 != 100)) {
-        uVar6 = r53xml_findorcreateattr(iVar2, iRam00f363a4 + 0xf362a0);
+        uVar6 = r53xml_findorcreateattr(iVar2, (uintptr_t)iRam00f363a4);
         stub_stub_XMLAttribute_SetAttribute_4(uVar6, iVar9);
       }
       pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
@@ -1128,8 +1128,8 @@ SUB_00f35e24:
           iVar3 = extraout_r3_02;
         }
         if (iVar3 == 3) {
-          uVar6 = r53xml_findorcreateattr(iVar2, iRam00f363a8 + 0xf36308);
-          r53xml_setattr_str(uVar6, iRam00f363ac + 0xf36310);
+          uVar6 = r53xml_findorcreateattr(iVar2, (uintptr_t)iRam00f363a8);
+          r53xml_setattr_str(uVar6, (uintptr_t)iRam00f363ac);
         }
       }
       pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
@@ -1176,7 +1176,7 @@ SUB_00f35e6e:
         goto SUB_00f36ce2;
       }
       if (iVar7 != 0) {
-        uVar6 = r53xml_findorcreateattr(iVar2, iRam00f363b0 + 0xf36370);
+        uVar6 = r53xml_findorcreateattr(iVar2, (uintptr_t)iRam00f363b0);
         r53xml_setattr_str(uVar6, iVar9);
       }
       pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
@@ -1198,16 +1198,16 @@ SUB_00f35e6e:
       if (iVar3 == -0x1000000) {
         stub_stub_func_0x00f369f4();
       }
-      uVar6 = r53xml_new_element(*(uint32_t *)(iVar2 + 4), iRam00f36084 + 0xf35ed6);
+      uVar6 = r53xml_new_element(*(uint32_t *)(iVar2 + 4), (uintptr_t)iRam00f36084);
       r53xml_insert_end_child(iVar2, uVar6);
       uVar1 = (*(uint32_t *)((char *)thAt<0x172>(this)));
-      uVar4 = r53xml_findorcreateattr(uVar6, iRam00f36088 + 0xf35ef2);
+      uVar4 = r53xml_findorcreateattr(uVar6, (uintptr_t)iRam00f36088);
       r53xml_setattr_int(uVar4, uVar1);
       uVar1 = (*(uint32_t *)((char *)thAt<0x171>(this)));
-      uVar4 = r53xml_findorcreateattr(uVar6, iRam00f3608c + 0xf35f0a);
+      uVar4 = r53xml_findorcreateattr(uVar6, (uintptr_t)iRam00f3608c);
       r53xml_setattr_int(uVar4, uVar1);
       uVar1 = (*(uint32_t *)((char *)thAt<0x170>(this)));
-      uVar6 = r53xml_findorcreateattr(uVar6, iRam00f36090 + 0xf35f1c);
+      uVar6 = r53xml_findorcreateattr(uVar6, (uintptr_t)iRam00f36090);
       r53xml_setattr_int(uVar6, uVar1);
       pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
     }
@@ -1226,31 +1226,31 @@ SUB_00f35e6e:
     if (iRam00f36094 == (*(int32_t *)((char *)thAt<0x178>(this)))) {
       return (int)(iVar2);
     }
-    uVar6 = r53xml_new_element(*(uint32_t *)(iVar2 + 4), iRam00f36098 + 0xf35f80);
+    uVar6 = r53xml_new_element(*(uint32_t *)(iVar2 + 4), (uintptr_t)iRam00f36098);
     r53xml_insert_end_child(iVar2, uVar6);
     uVar1 = (*(uint32_t *)((char *)thAt<0x17a>(this)));
-    uVar4 = r53xml_findorcreateattr(uVar6, iRam00f3609c + 0xf35f9c);
+    uVar4 = r53xml_findorcreateattr(uVar6, (uintptr_t)iRam00f3609c);
     r53xml_setattr_int(uVar4, uVar1);
     uVar1 = (*(uint32_t *)((char *)thAt<0x179>(this)));
-    uVar4 = r53xml_findorcreateattr(uVar6, iRam00f360a0 + 0xf35fb4);
+    uVar4 = r53xml_findorcreateattr(uVar6, (uintptr_t)iRam00f360a0);
     r53xml_setattr_int(uVar4, uVar1);
     uVar1 = (*(uint32_t *)((char *)thAt<0x178>(this)));
-    uVar6 = r53xml_findorcreateattr(uVar6, iRam00f360a4 + 0xf35fc6);
+    uVar6 = r53xml_findorcreateattr(uVar6, (uintptr_t)iRam00f360a4);
     r53xml_setattr_int(uVar6, uVar1);
     return (int)(iVar2);
   }
 LAB_00f36180:
   if (iRam00f3638c != (*(int32_t *)((char *)thAt<0x178>(this)))) {
-    uVar6 = r53xml_new_element(*(uint32_t *)(iVar2 + 4), iRam00f36390 + 0xf36196);
+    uVar6 = r53xml_new_element(*(uint32_t *)(iVar2 + 4), (uintptr_t)iRam00f36390);
     r53xml_insert_end_child(iVar2, uVar6);
     uVar1 = (*(uint32_t *)((char *)thAt<0x17a>(this)));
-    uVar4 = r53xml_findorcreateattr(uVar6, iRam00f36394 + 0xf361ae);
+    uVar4 = r53xml_findorcreateattr(uVar6, (uintptr_t)iRam00f36394);
     r53xml_setattr_int(uVar4, uVar1);
     uVar1 = (*(uint32_t *)((char *)thAt<0x179>(this)));
-    uVar4 = r53xml_findorcreateattr(uVar6, iRam00f36398 + 0xf361c4);
+    uVar4 = r53xml_findorcreateattr(uVar6, (uintptr_t)iRam00f36398);
     r53xml_setattr_int(uVar4, uVar1);
     uVar1 = (*(uint32_t *)((char *)thAt<0x178>(this)));
-    uVar6 = r53xml_findorcreateattr(uVar6, iRam00f3639c + 0xf361da);
+    uVar6 = r53xml_findorcreateattr(uVar6, (uintptr_t)iRam00f3639c);
     r53xml_setattr_int(uVar6, uVar1);
   }
   return (int)(iVar2);
@@ -1347,14 +1347,14 @@ void RichText::AddRenderText(char const* p1, Ogre::ColorQuad const& p2)
 
   if (__b_p1 != 0) {
     uStack_44 = 0;
-    iVar2 = *(int *)(iRam00f324a8 + 0xf3242e);
+    iVar2 = *(int *)((uintptr_t)iRam00f324a8);
     uStack_40 = 0;
     iStack_24 = iVar2 + 0xc;
     iStack_1c = 0;
     uStack_18 = 0;
     uStack_14 = 0;
     reinterpret_cast<RRichTextBuilder *>(auStack_48)->BuildText((char const *)(uintptr_t)(__b_p1), this, (*(Ogre::ColorQuad *)(uintptr_t)(__b_p2)));
-    (*(uint32_t *)((char *)thAt<0x1f4>(this))) = *(uint32_t *)(**(int **)(iRam00f324ac + 0xf32450) + 0x130);
+    (*(uint32_t *)((char *)thAt<0x1f4>(this))) = *(uint32_t *)(**(int **)((uintptr_t)iRam00f324ac) + 0x130);
     if (iStack_1c != 0) {
       ::operator delete((void *)0);
     }
@@ -1379,7 +1379,7 @@ void RichText::AddText(char const* p1, int n2, int n3, int n4)
   int iStack_30;
   int iStack_2c;
 
-  iVar3 = iRam00f34cf8 + 0xf34b5c;
+  iVar3 = (uintptr_t)iRam00f34cf8;
   if (__b_p1 != 0) {
     piVar1 = (int *)(*(uint32_t *)((char *)thAt<0x1bc>(this)));
     if ((uint)((((*(uint32_t *)((char *)thAt<0x1d8>(this))) - (*(uint32_t *)((char *)thAt<0x1c8>(this))) >> 2) + -1) * 0x40 +
@@ -1648,7 +1648,7 @@ void RichText::FinishDrawNormalText(RichTextText const* p1, RFPoint const& p2, _
   uint32_t uStack_30;
   uint32_t uStack_2c;
 
-  iVar5 = iRam00f33c70 + 0xf33b12;
+  iVar5 = (uintptr_t)iRam00f33c70;
   uStack_3c = *(uint32_t *)(__b_p1 + 0x1c);
   this->calculateNormalTextColor((*(Ogre::ColorQuad *)(uintptr_t)(&uStack_3c)), (RichTextText const *)(uintptr_t)(__b_p1), v4);
   iVar6 = (*(int32_t *)((char *)thAt<0xdc>(this))) << 0x1c;
@@ -1903,9 +1903,9 @@ void RichText::GetTextExtentHeight(char const* p1)
   uint8_t auStack_18 [4];
   uint32_t auStack_14 [2];
 
-  iVar1 = reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f3386c + 0xf33832))->getUIFontByIndex((*(uint32_t *)((char *)thAt<0x168>(this))));
-  ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f33870 + 0xf3384c) + thVSlot<0x38>()))))
-            ((int *)**(uint32_t **)(iRam00f33870 + 0xf3384c),*(uint32_t *)(iVar1 + 0x14),__b_p1
+  iVar1 = reinterpret_cast<FrameManager *>(**(uint32_t **)((uintptr_t)iRam00f3386c))->getUIFontByIndex((*(uint32_t *)((char *)thAt<0x168>(this))));
+  ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)((uintptr_t)iRam00f33870) + thVSlot<0x38>()))))
+            ((int *)**(uint32_t **)((uintptr_t)iRam00f33870),*(uint32_t *)(iVar1 + 0x14),__b_p1
              ,auStack_18,auStack_14,0);
   stub_FloatToInt(auStack_14[0]);
   return;
@@ -1919,9 +1919,9 @@ void RichText::GetTextExtentWidth(char const* p1)
   uint32_t uStack_18;
   uint8_t auStack_14 [8];
 
-  iVar1 = reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f33820 + 0xf337e6))->getUIFontByIndex((*(uint32_t *)((char *)thAt<0x168>(this))));
-  ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f33824 + 0xf33800) + thVSlot<0x38>()))))
-            ((int *)**(uint32_t **)(iRam00f33824 + 0xf33800),*(uint32_t *)(iVar1 + 0x14),__b_p1
+  iVar1 = reinterpret_cast<FrameManager *>(**(uint32_t **)((uintptr_t)iRam00f33820))->getUIFontByIndex((*(uint32_t *)((char *)thAt<0x168>(this))));
+  ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)((uintptr_t)iRam00f33824) + thVSlot<0x38>()))))
+            ((int *)**(uint32_t **)((uintptr_t)iRam00f33824),*(uint32_t *)(iVar1 + 0x14),__b_p1
              ,&uStack_18,auStack_14,0);
   stub_FloatToInt(uStack_18);
   return;
@@ -1955,7 +1955,7 @@ undefined4 RichText::GetTotalHeight()
     uVar1 = 0;
   }
   else {
-    puVar6 = (uint32_t *)**(uint32_t **)(iRam00f336c4 + 0xf3366a);
+    puVar6 = (uint32_t *)**(uint32_t **)((uintptr_t)iRam00f336c4);
     uVar1 = ui01_fb(ui01_asf(*(uint32_t *)(*(int *)((*(int32_t *)((char *)thAt<0x184>(this))) + 8) + 0xc)) - ui01_asf(*(uint32_t *)(*(int *)((*(int32_t *)((char *)thAt<0x180>(this))) + 8) + 4)));
     uVar2 = ui01_fb((float)(int32_t)ui01_w32((int)(*(int16_t *)((char *)thAt<0x166>(this)))));
     uVar3 = ui01_fb(ui01_asf(*puVar6) * ui01_asf(puVar6[5]));
@@ -2031,11 +2031,11 @@ undefined1 RichText::OnClickOneRichObject(Ogre::InputEvent const& p1, RichTextOb
   if (iVar1 == 0) {
     if (*(char *)(__b_p2 + 0x18) != '\0') {
       if (ui01_fldd((uintptr_t)__b_p1, 0) == 3) {
-        reinterpret_cast<Frame *>(this)->CallScript((char const *)(uintptr_t)(4), (char const *)(uintptr_t)(iRam00f3296c + 0xf3291c), *(uint32_t *)(__b_p2 + 0x20), *(uint32_t *)(__b_p2 + 0x24), iRam00f32968 + 0xf32914);
+        reinterpret_cast<Frame *>(this)->CallScript((char const *)(uintptr_t)(4), (char const *)(uintptr_t)((uintptr_t)iRam00f3296c), *(uint32_t *)(__b_p2 + 0x20), *(uint32_t *)(__b_p2 + 0x24), (uintptr_t)iRam00f32968);
         return 0;
       }
       if (ui01_fldd((uintptr_t)__b_p1, 0) == 6) {
-        reinterpret_cast<Frame *>(this)->CallScript((char const *)(uintptr_t)(4), (char const *)(uintptr_t)(iRam00f32940 + 0xf32888), *(uint32_t *)(__b_p2 + 0x20), *(uint32_t *)(__b_p2 + 0x24), iRam00f3293c + 0xf32880);
+        reinterpret_cast<Frame *>(this)->CallScript((char const *)(uintptr_t)(4), (char const *)(uintptr_t)((uintptr_t)iRam00f32940), *(uint32_t *)(__b_p2 + 0x20), *(uint32_t *)(__b_p2 + 0x24), (uintptr_t)iRam00f3293c);
         return 0;
       }
       return 0;
@@ -2043,26 +2043,26 @@ undefined1 RichText::OnClickOneRichObject(Ogre::InputEvent const& p1, RichTextOb
   }
   else {
     if (iVar1 == 1) {
-      reinterpret_cast<Frame *>(this)->CallScript((char const *)(uintptr_t)(4), (char const *)(uintptr_t)(iRam00f32944 + 0xf328b2), *(uint32_t *)(__b_p2 + 0x28));
+      reinterpret_cast<Frame *>(this)->CallScript((char const *)(uintptr_t)(4), (char const *)(uintptr_t)((uintptr_t)iRam00f32944), *(uint32_t *)(__b_p2 + 0x28));
       return 0;
     }
     if (iVar1 == 2) {
       if (ui01_fldd((uintptr_t)__b_p1, 0) == 3) {
-        reinterpret_cast<Frame *>(this)->CallScript((char const *)(uintptr_t)(4), (char const *)(uintptr_t)(iRam00f32974 + 0xf32936), *(uint32_t *)(__b_p2 + 0x2c), iRam00f32970 + 0xf3292a, 0);
+        reinterpret_cast<Frame *>(this)->CallScript((char const *)(uintptr_t)(4), (char const *)(uintptr_t)((uintptr_t)iRam00f32974), *(uint32_t *)(__b_p2 + 0x2c), (uintptr_t)iRam00f32970, 0);
         return 0;
       }
       if (ui01_fldd((uintptr_t)__b_p1, 0) == 6) {
-        reinterpret_cast<Frame *>(this)->CallScript((char const *)(uintptr_t)(4), (char const *)(uintptr_t)(iRam00f3294c + 0xf328d6), *(uint32_t *)(__b_p2 + 0x2c), iRam00f32948 + 0xf328d0, 0);
+        reinterpret_cast<Frame *>(this)->CallScript((char const *)(uintptr_t)(4), (char const *)(uintptr_t)((uintptr_t)iRam00f3294c), *(uint32_t *)(__b_p2 + 0x2c), (uintptr_t)iRam00f32948, 0);
         return 0;
       }
       return 0;
     }
   }
   if (ui01_fldd((uintptr_t)__b_p1, 0) == 3) {
-    reinterpret_cast<Frame *>(this)->CallScript((char const *)(uintptr_t)(4), (char const *)(uintptr_t)(iRam00f32954 + 0xf328ec), iRam00f32958 + 0xf328ee, iRam00f32950 + 0xf328e4);
+    reinterpret_cast<Frame *>(this)->CallScript((char const *)(uintptr_t)(4), (char const *)(uintptr_t)((uintptr_t)iRam00f32954), (uintptr_t)iRam00f32958, (uintptr_t)iRam00f32950);
   }
   else if (ui01_fldd((uintptr_t)__b_p1, 0) == 6) {
-    reinterpret_cast<Frame *>(this)->CallScript((char const *)(uintptr_t)(4), (char const *)(uintptr_t)(iRam00f32960 + 0xf32904), iRam00f32964 + 0xf32906, iRam00f3295c + 0xf328fc);
+    reinterpret_cast<Frame *>(this)->CallScript((char const *)(uintptr_t)(4), (char const *)(uintptr_t)((uintptr_t)iRam00f32960), (uintptr_t)iRam00f32964, (uintptr_t)iRam00f3295c);
   }
   return (undefined1)((*(uint32_t *)((char *)thAt<0x2a>(this))));
 }
@@ -2171,13 +2171,13 @@ LAB_00f32cd6:
                         if (iVar13 == 2) {
                           return;
                         }
-                        reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f32f1c + 0xf32f00))->setCursor((char const *)(uintptr_t)(iRam00f32f20 + 0xf32f04));
+                        reinterpret_cast<FrameManager *>(**(uint32_t **)((uintptr_t)iRam00f32f1c))->setCursor((char const *)(uintptr_t)((uintptr_t)iRam00f32f20));
                         return;
                       }
                     }
                     else if (*(int *)(iVar15 + 4) == 1) {
                       (*(int32_t *)((char *)thAt<0x174>(this))) = iVar15;
-                      reinterpret_cast<Frame *>(this)->CallScript((char const *)(uintptr_t)(10), (char const *)(uintptr_t)(iRam00f32f10 + 0xf32eae), *(uint32_t *)(iVar15 + 0x28), iVar16 + 0xf32ea2);
+                      reinterpret_cast<Frame *>(this)->CallScript((char const *)(uintptr_t)(10), (char const *)(uintptr_t)((uintptr_t)iRam00f32f10), *(uint32_t *)(iVar15 + 0x28), iVar16 + 0xf32ea2);
                       return;
                     }
                   }
@@ -2196,7 +2196,7 @@ LAB_00f32cd6:
   }
   iVar13 = stub_GetCurrentCursorLevel();
   if (iVar13 == 1) {
-    reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f32f14 + 0xf32ede))->setCursor((char const *)(uintptr_t)(iRam00f32f18 + 0xf32ee2));
+    reinterpret_cast<FrameManager *>(**(uint32_t **)((uintptr_t)iRam00f32f14))->setCursor((char const *)(uintptr_t)((uintptr_t)iRam00f32f18));
   }
   return;
 }
@@ -2218,8 +2218,8 @@ void RichText::RenderFaces(Ogre::DrawRect* p1, int n2)
   int iVar11;
   int iVar12;
 
-  puVar6 = *(uint32_t **)(iRam00f32640 + 0xf3252a);
-  piVar7 = *(int **)(iRam00f32644 + 0xf32540);
+  puVar6 = *(uint32_t **)((uintptr_t)iRam00f32640);
+  piVar7 = *(int **)((uintptr_t)iRam00f32644);
   ((ui01_Fn)(*(void **)(*(int *)*puVar6 + thVSlot<0x70>())))((int *)*puVar6,*(uint32_t *)(*piVar7 + 0x140),2,0,0,0,0);
   if (0 < n2) {
     iVar12 = 0;
@@ -2264,10 +2264,10 @@ void RichText::RenderPictures(Ogre::DrawRect* p1, int n2)
   uint32_t uVar8;
   uint32_t uVar9;
 
-  puVar2 = *(uint32_t **)(iRam00f32734 + 0xf3265a);
+  puVar2 = *(uint32_t **)((uintptr_t)iRam00f32734);
   ((ui01_Fn)(*(void **)(*(int *)*puVar2 + thVSlot<0x70>())))
             ((int *)*puVar2,
-             *(uint32_t *)(*(int *)(**(int **)(iRam00f32738 + 0xf3266c) + 0x170) + 8),2,0,0,0,0);
+             *(uint32_t *)(*(int *)(**(int **)((uintptr_t)iRam00f32738) + 0x170) + 8),2,0,0,0,0);
   if (0 < n2) {
     iVar7 = 0;
     do {
@@ -2537,7 +2537,7 @@ void RichText::SetFaceTexture(char const* p1)
       uVar2 = strlen(__b_p1);
       stub_func_0x0187157c(((uintptr_t)this) + 0x1fc,__b_p1,uVar2);
       uVar4 = (*(uint32_t *)((char *)thAt<0x200>(this)));
-      puVar5 = *(uint32_t **)(iRam00f32fd4 + 0xf32fac);
+      puVar5 = *(uint32_t **)((uintptr_t)iRam00f32fd4);
       piVar3 = (int *)*puVar5;
       uVar2 = ((ui01_Fn)(*(void **)(*piVar3 + 0x4c)))(piVar3,__b_p1,((uintptr_t)this) + 0x204,((uintptr_t)this) + 0x208,1,0,0);
       (*(uint32_t *)((char *)thAt<0x200>(this))) = uVar2;
@@ -2569,9 +2569,9 @@ void RichText::SetLangScale(char const* p1)
 
   iVar1 = LayoutFrame::GetParent();
   if ((iVar1 != 0) && (iVar1 = reinterpret_cast<LayoutFrame *>(this)->GetParentFrame(), iVar1 != 0)) {
-    iVar4 = iRam00f33928 + 0xf338c6;
-    iVar6 = iRam00f3392c + 0xf338ca;
-    iVar7 = iRam00f33930 + 0xf338cc;
+    iVar4 = (uintptr_t)iRam00f33928;
+    iVar6 = (uintptr_t)iRam00f3392c;
+    iVar7 = (uintptr_t)iRam00f33930;
     do {
       iVar2 = reinterpret_cast<LayoutFrame *>(iVar1)->GetParent();
       if (iVar2 == 0) {
@@ -2636,7 +2636,7 @@ void RichText::SetRenderText(char const* p1, Ogre::ColorQuad const& p2)
   int iStack_28;
   uint32_t uStack_24;
 
-  iVar3 = iRam00f35310 + 0xf35186;
+  iVar3 = (uintptr_t)iRam00f35310;
   if (__b_p1 != 0) {
     this->Clear();
     this->clearHistory();
@@ -2846,7 +2846,7 @@ void RichText::calculateOneFaceXViewportAndUVRect(RFPoint& p1, RFPoint& p2, RFSi
   uint32_t *puVar4;
   int32_t iVar2;
 
-  puVar4 = (uint32_t *)*(uint32_t *)(iRam00f33f20 + 0xf33e32);
+  puVar4 = (uint32_t *)*(uint32_t *)((uintptr_t)iRam00f33f20);
   uVar5 = *(uint32_t *)(__b_p1);
   uVar1 = ui01_fb(ui01_asf(uVar5) + (float)(int32_t)ui01_w32(reinterpret_cast<LayoutFrame *>(puVar4[0x51])->GetLeft()));
   uVar3 = (*(uint32_t *)((char *)thAt<0x1e0>(this)));
@@ -2890,7 +2890,7 @@ void RichText::calculateOneFaceYViewportAndUVRect(RFPoint& p1, RFPoint& p2, RFSi
   uint32_t *puVar4;
   uint32_t uVar5;
 
-  puVar4 = (uint32_t *)**(uint32_t **)(iRam00f34030 + 0xf33f3a);
+  puVar4 = (uint32_t *)**(uint32_t **)((uintptr_t)iRam00f34030);
   uVar5 = *(uint32_t *)(__b_p1 + 4);
   uVar1 = ui01_fb((float)(int32_t)ui01_w32(puVar4[0x52]));
   uVar2 = ui01_fb(ui01_asf(*puVar4) * ui01_asf(puVar4[5]));
@@ -2933,7 +2933,7 @@ void RichText::calculateOnePictureXViewportAndUVRect(RFPoint& p1, RFPoint& p2, R
   int32_t iVar3;
   uint32_t *puVar5;
 
-  puVar5 = (uint32_t *)**(uint32_t **)(iRam00f34528 + 0xf34458);
+  puVar5 = (uint32_t *)**(uint32_t **)((uintptr_t)iRam00f34528);
   uVar4 = (*(uint32_t *)(uintptr_t)&p1);
   uVar1 = ui01_aeabi_i2f((*(int32_t *)((uintptr_t)p5 + 0x18)));
   uVar2 = ui01_fb(ui01_asf(*puVar5) * ui01_asf(puVar5[5]));
@@ -2978,7 +2978,7 @@ void RichText::calculateOnePictureYViewportAndUVRect(RFPoint& p1, RFPoint& p2, R
   uint32_t uVar4;
   uint32_t *puVar5;
 
-  puVar5 = (uint32_t *)**(uint32_t **)(iRam00f34618 + 0xf34540);
+  puVar5 = (uint32_t *)**(uint32_t **)((uintptr_t)iRam00f34618);
   uVar4 = *(uint32_t *)(__b_p1 + 4);
   uVar1 = ui01_fb((float)(int32_t)ui01_w32(*(uint32_t *)(__b_p5 + 0x1c)));
   uVar2 = ui01_fb(ui01_asf(*puVar5) * ui01_asf(puVar5[5]));
@@ -3333,7 +3333,7 @@ void RichText::setCursorNormal()
 
   iVar1 = stub_GetCurrentCursorLevel();
   if (iVar1 == 1) {
-    reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f33894 + 0xf33888))->setCursor((char const *)(uintptr_t)(iRam00f33898 + 0xf3388c));
+    reinterpret_cast<FrameManager *>(**(uint32_t **)((uintptr_t)iRam00f33894))->setCursor((char const *)(uintptr_t)((uintptr_t)iRam00f33898));
   }
   return;
 }

@@ -26,7 +26,7 @@ AISwimming::AISwimming(ClientMob* param_2)
 // ---- ~AISwimming @ 0x006bb4d0
 AISwimming::~AISwimming()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006bb4e8 + 0x6bb4da) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006bb4e8) + 8U;
   AIBase::~AIBase();
   return;
 }

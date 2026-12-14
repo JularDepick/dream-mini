@@ -10,14 +10,14 @@ static int32_t iRam00f4c538 = 0;
 // ---- XMLModelViewParser @ 0x00f4c504
 XMLModelViewParser::XMLModelViewParser() : XMLFrameParser()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam00f4c51c + 0xf4c514) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam00f4c51c) + 8U;
   return;
 }
 
 // ---- ~XMLModelViewParser @ 0x00f4c520
 XMLModelViewParser::~XMLModelViewParser()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam00f4c538 + 0xf4c52a) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam00f4c538) + 8U;
   XMLFrameParser::~XMLFrameParser();
   return;
 }

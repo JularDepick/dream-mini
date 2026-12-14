@@ -50,7 +50,7 @@ ClientActorPet::ClientActorPet() {
   fld_0x2d8_u32() = 0;
   fld_0x2dc_u32() = 0;
   stub_func_0x018722e4(((uintptr_t)this) + 0xb8, iVar1 + 0xd6c9a2, auStack_14);
-  stub_func_0x018722e4(((uintptr_t)this) + 0xb9, iRam00d6c9e8 + 0xd6c9b2, auStack_14);
+  stub_func_0x018722e4(((uintptr_t)this) + 0xb9, (uintptr_t)iRam00d6c9e8, auStack_14);
 }
 
 // ---- save @ 00d6cce0  (_ZN14ClientActorPet4saveERN11flatbuffers17FlatBufferBuilderE)
@@ -167,7 +167,7 @@ void ClientActorPet::load(uintptr_t p1, int n2) {
     }
     iVar8 = stub_ClientMob_load(this, iVar8, n2, puVar6, v3);
     if (iVar8 != 0) {
-      if ((**(int **)(uintptr_t)(iRam00d6cfc4 + 0xd6cf62) != 0) &&
+      if ((**(int **)(uintptr_t)((uintptr_t)iRam00d6cfc4) != 0) &&
          (iVar3 = stub_WorldManager_isRemote(), iVar3 == 0)) {
         ClientActor::setNeedClear(0);
       }
@@ -216,7 +216,7 @@ void ClientActorPet::tick() {
 
   ClientMonster::tick();
   iVar2 = fld_0x2cc_i32();
-  iVar3 = iRam00d6cf1c + 0xd6ce5a;
+  iVar3 = (uintptr_t)iRam00d6cf1c;
   if (0x1e < iVar2) {
     fld_0x2cc_u32() = 0;
     stub_func_0x01871e10(&iStack_20, ((uintptr_t)this) + 0x2c8);
@@ -279,7 +279,7 @@ void ClientActorPet::setPetData(uint32_t v1, uint32_t v2, uint32_t v3) {
   fld_0x2d4_u32() = v1;
   fld_0x2d8_u32() = v2;
   fld_0x2dc_u32() = v3;
-  iVar2 = iRam00d6cb04 + 0xd6ca20;
+  iVar2 = (uintptr_t)iRam00d6cb04;
   if (*(int *)(uintptr_t)(fld_0x2e0_u32() + -0xc) != 0) {
     ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x128)))(this,fld_0x2e0_u32(),1);
     v2 = fld_0x2d8_u32();
@@ -290,11 +290,11 @@ void ClientActorPet::setPetData(uint32_t v1, uint32_t v2, uint32_t v3) {
   if (iVar1 != 0) {
     stub_func_0x01871e84(((uintptr_t)this) + 0xb8, iVar1 + 0x30);
     if (*(int *)(uintptr_t)(*(int *)(uintptr_t)(iVar1 + 0x34) + -0xc) == 0) {
-      stub_func_0x0187157c(((uintptr_t)this) + 0xb9, iRam00d6cb14 + 0xd6cab2, 0);
+      stub_func_0x0187157c(((uintptr_t)this) + 0xb9, (uintptr_t)iRam00d6cb14, 0);
     }
     else {
       stub_func_0x01871e10(&iStack_1c, iVar1 + 0x34);
-      stub_func_0x01871b44(&iStack_1c, iRam00d6cb0c + 0xd6ca62, 4);
+      stub_func_0x01871b44(&iStack_1c, (uintptr_t)iRam00d6cb0c, 4);
       stub_func_0x01870a48(((uintptr_t)this) + 0xb9, &iStack_1c);
       if ((iStack_1c + -0xc != *(int *)(uintptr_t)(iVar2 + iRam00d6cb10)) &&
          (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_1c + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {

@@ -71,7 +71,7 @@ void AIBananaFanTamed::reset()
   f0024_u16 = 0xa0;
   f0026_u16 = 0xffff;
   f0028_u8 = 0;
-  f002c_u32 = **(uint32_t **)(iRam006a46fc + 0x6a46f4);
+  f002c_u32 = **(uint32_t **)((uintptr_t)iRam006a46fc);
 }
 
 // ---- update @ 0x006a4738 ----

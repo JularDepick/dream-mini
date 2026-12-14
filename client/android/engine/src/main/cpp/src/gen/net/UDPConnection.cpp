@@ -177,7 +177,7 @@ UDPConnection::~UDPConnection()
   int32_t iVar2 = 0;
   int32_t iVar3 = 0;
   uint8_t auStack_1c[8];
-  // 未还原: *param_1 = *(int *)(iRam00864a08 + 0x864916) + 8;
+  // 未还原: *param_1 = *(int *)((uintptr_t)iRam00864a08) + 8;
   __unres(__unres() + 0x864922);
   __unres(((uintptr_t)this));
   __unres(((uintptr_t)((uintptr_t)this) + 0xe4));

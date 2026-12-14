@@ -47,7 +47,7 @@ ActorGiant::ActorGiant() {
   int iVar1;
   int *piVar2;
 
-  piVar2 = (int *)(uintptr_t)(iRam00cf7d50 + 0xcf7b2a);
+  piVar2 = (int *)(uintptr_t)((uintptr_t)iRam00cf7d50);
   fld_0x22c_u32() = 0;
   fld_0x248_u32() = 0;
   fld_0x24c_u32() = 0;
@@ -279,7 +279,7 @@ void ActorGiant::enterWorld(uintptr_t p1) {
   stub_LivingAttrib_addBuff(fld_0xb0_u32(), 0xce, 2, 0xffffffff, 0);
   stub_LivingAttrib_addBuff(fld_0xb0_u32(), 0xcf, 2, 0xffffffff, 0);
   stub_LivingAttrib_addBuff(fld_0xb0_u32(), 0xd0, 2, 0xffffffff, 0);
-  uVar8 = **(uint32_t **)(uintptr_t)(iRam00cf8a48 + 0xcf8990);
+  uVar8 = **(uint32_t **)(uintptr_t)((uintptr_t)iRam00cf8a48);
   piVar1 = (int *)(uintptr_t)ClientActor::getPosition();
   iVar7 = *piVar1;
   iVar6 = __idiv(iVar7, 100);
@@ -322,7 +322,7 @@ void ActorGiant::tick() {
   uint8_t auStack_128 [260];
 
   ClientLiving::tick();
-  iVar9 = iRam00cfab58 + 0xcfa7fe;
+  iVar9 = (uintptr_t)iRam00cfab58;
   iVar1 = (uintptr_t)(this->isDead());
   if (iVar1 != 0) {
   }
@@ -385,8 +385,8 @@ LAB_00cfa86e:
       stub_LivingAttrib_addBuff(fld_0xb0_u32(), 0xd0, 2, 0xffffffff, 0);
       ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x124)))(this,**(uint32_t **)(uintptr_t)(iVar9 + iRam00cfab74),1);
       ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x128)))(this,**(uint32_t **)(uintptr_t)(iVar9 + iRam00cfab78),1);
-      stub_func_0x00642448(auStack_128, iRam00cfab80 + 0xcfaa08, **(uint32_t **)(uintptr_t)(iVar9 + iRam00cfab7c));
-      this->changeBodyTex((uintptr_t)(auStack_128), (uintptr_t)(iRam00cfab84 + 0xcfaa20), (bool)(1));
+      stub_func_0x00642448(auStack_128, (uintptr_t)iRam00cfab80, **(uint32_t **)(uintptr_t)(iVar9 + iRam00cfab7c));
+      this->changeBodyTex((uintptr_t)(auStack_128), (uintptr_t)((uintptr_t)iRam00cfab84), (bool)(1));
       fld_0x324_u8() = 1;
       *(uint8_t *)(uintptr_t)((int)((uintptr_t)this) + iVar1) = 0;
       *(uint8_t *)(uintptr_t)((int)((uintptr_t)this) + iRam00cfab88) = 0;
@@ -594,7 +594,7 @@ uint32_t ActorGiant::attackedFrom(uintptr_t p1, uintptr_t p2) {
     if (iVar1 != 0) {
       uVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)fld_0x90_u32() + 0x20)))());
       uVar3 = ClientActor::getPosition();
-      stub_EffectManager_playSound_2(uVar2, uVar3, iRam00cf76d0 + 0xcf76cc, 0x3f800000, 0x3f800000, 6, 0xffffffff);
+      stub_EffectManager_playSound_2(uVar2, uVar3, (uintptr_t)iRam00cf76d0, 0x3f800000, 0x3f800000, 6, 0xffffffff);
       return iVar1;
     }
   }
@@ -619,7 +619,7 @@ void ActorGiant::onClear() {
   int iStack_28;
   int iStack_24;
 
-  ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x124)))(this,**(uint32_t **)(uintptr_t)(iRam00cf7b08 + 0xcf79a0),1);
+  ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x124)))(this,**(uint32_t **)(uintptr_t)((uintptr_t)iRam00cf7b08),1);
   iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)fld_0x90_u32() + 8)))());
   if (iVar1 == 0) {
     iVar7 = fld_0x2b0_u32();
@@ -640,7 +640,7 @@ void ActorGiant::onClear() {
     iStack_28 = iStack_34 + 3;
     iStack_24 = iStack_30;
     ((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)fld_0x90_u32() + 0x44)))((int *)(uintptr_t)fld_0x90_u32(),&iStack_2c,uRam00cf7b0c,8,2,0);
-    uVar8 = **(uint32_t **)(uintptr_t)(iRam00cf7b10 + 0xcf7aa8);
+    uVar8 = **(uint32_t **)(uintptr_t)((uintptr_t)iRam00cf7b10);
     uVar3 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)fld_0x90_u32() + 0xac)))());
     iVar1 = stub_WorldManager_getMapData(uVar8, uVar3, 0);
     if ((iVar1 != 0) && (*(int *)(uintptr_t)(iVar1 + 0x38) != *(int *)(uintptr_t)(iVar1 + 0x3c))) {
@@ -648,7 +648,7 @@ void ActorGiant::onClear() {
     }
     iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)fld_0x90_u32() + 0x18)))());
     if ((iVar1 != 0) &&
-       (iVar1 = __dynamic_cast(iVar1, *(uint32_t *)(uintptr_t)(iRam00cf7b14 + 0xcf7ae2), *(uint32_t *)(uintptr_t)(iRam00cf7b18 + 0xcf7ae4), 0), iVar1 != 0)) {
+       (iVar1 = __dynamic_cast(iVar1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00cf7b14), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00cf7b18), 0), iVar1 != 0)) {
       *(uint32_t *)(uintptr_t)(iVar1 + 0x11c) = 0;
       *(uint32_t *)(uintptr_t)(iVar1 + 0x120) = 0;
       *(uint32_t *)(uintptr_t)(iVar1 + 0x124) = 0;
@@ -670,7 +670,7 @@ void ActorGiant::onDie() {
   uint32_t uVar10;
   uint64_t uVar11;
 
-  iVar7 = iRam00cf795c + 0xcf76e6;
+  iVar7 = (uintptr_t)iRam00cf795c;
   iVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)fld_0x90_u32() + 8)))());
   piVar9 = (decltype(piVar9))(uintptr_t)(*(int **)(uintptr_t)(iVar7 + iRam00cf7960));
   if (iVar2 == 0) {
@@ -826,9 +826,9 @@ void ActorGiant::init(int n1) {
   int iVar8;
   uint8_t auStack_128 [260];
 
-  iVar1 = stub_DefManager_getMonsterDef(**(uint32_t **)(uintptr_t)(iRam00cf7f44 + 0xcf7d92), n1, 0);
+  iVar1 = stub_DefManager_getMonsterDef(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00cf7f44), n1, 0);
   fld_0x328_u32() = iVar1;
-  if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(fld_0x0_u32() + 0x2b8)) == (uintptr_t)(*(FnPtr_t *)(uintptr_t)(iRam00cf7f4c + 0xcf7db6))) {
+  if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(fld_0x0_u32() + 0x2b8)) == (uintptr_t)(*(FnPtr_t *)(uintptr_t)((uintptr_t)iRam00cf7f4c))) {
     fld_0x1c4_u32() = *(int *)(uintptr_t)(iVar1 + iRam00cf7f48);
     fld_0x208_u8() = 1;
   }
@@ -875,10 +875,10 @@ void ActorGiant::init(int n1) {
   stub_ClientMob_initMobBody(iVar1, fld_0x328_u32(), 0);
   ((ActorBody*)(uintptr_t)(fld_0x70_u32()))->setNeedUpdateAnim((bool)(0));
   *(uint8_t *)(uintptr_t)(fld_0x70_u32() + 0x234) = 1;
-  stub_ActorBody_playMotion(fld_0x70_u32(), **(uint32_t **)(uintptr_t)(iRam00cf7f54 + 0xcf7eee), 0, 0);
-  stub_func_0x00642460(auStack_128, 0x100, iRam00cf7f58 + 0xcf7f04, *(uint32_t *)(uintptr_t)fld_0x328_u32());
+  stub_ActorBody_playMotion(fld_0x70_u32(), **(uint32_t **)(uintptr_t)((uintptr_t)iRam00cf7f54), 0, 0);
+  stub_func_0x00642460(auStack_128, 0x100, (uintptr_t)iRam00cf7f58, *(uint32_t *)(uintptr_t)fld_0x328_u32());
   uVar3 = stub_ScriptVM_game();
-  stub_ScriptVM_callFunction(uVar3, auStack_128, iRam00cf7f5c + 0xcf7f14, this);
+  stub_ScriptVM_callFunction(uVar3, auStack_128, (uintptr_t)iRam00cf7f5c, this);
 }
 
 // ---- setSpawnPoint @ 00cf7ff0  (_ZN10ActorGiant13setSpawnPointERK6WCoord)
@@ -922,28 +922,28 @@ void ActorGiant::setTransformState(uintptr_t v1) {
   int iStack_12c;
   uint8_t auStack_128 [260];
 
-  iVar4 = iRam00cf83b4 + 0xcf804c;
+  iVar4 = (uintptr_t)iRam00cf83b4;
   if (fld_0x230_u32() != __b_v1) {
     fld_0x230_u32() = __b_v1;
     if (__b_v1 == 1) {
       ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x124)))(this,**(uint32_t **)(uintptr_t)(iVar4 + iRam00cf83b8),1);
-      stub_func_0x00642448(auStack_128, iRam00cf83d4 + 0xcf8352, **(uint32_t **)(uintptr_t)(iVar4 + iRam00cf83c4));
+      stub_func_0x00642448(auStack_128, (uintptr_t)iRam00cf83d4, **(uint32_t **)(uintptr_t)(iVar4 + iRam00cf83c4));
     }
     else if (__b_v1 == 2) {
       ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x124)))(this,**(uint32_t **)(uintptr_t)(iVar4 + iRam00cf8474),1);
-      stub_func_0x00642448(auStack_128, iRam00cf847c + 0xcf845a, **(uint32_t **)(uintptr_t)(iVar4 + iRam00cf8478));
+      stub_func_0x00642448(auStack_128, (uintptr_t)iRam00cf847c, **(uint32_t **)(uintptr_t)(iVar4 + iRam00cf8478));
     }
     else if (__b_v1 == 3) {
       ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x124)))(this,**(uint32_t **)(uintptr_t)(iVar4 + iRam00cf83c0),1);
-      stub_func_0x00642448(auStack_128, iRam00cf83d0 + 0xcf8328, **(uint32_t **)(uintptr_t)(iVar4 + iRam00cf83c4));
+      stub_func_0x00642448(auStack_128, (uintptr_t)iRam00cf83d0, **(uint32_t **)(uintptr_t)(iVar4 + iRam00cf83c4));
     }
     else {
       ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x128)))(this,**(uint32_t **)(uintptr_t)(iVar4 + iRam00cf83b8),1);
       ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x128)))(this,**(uint32_t **)(uintptr_t)(iVar4 + iRam00cf83bc),1);
       ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x128)))(this,**(uint32_t **)(uintptr_t)(iVar4 + iRam00cf83c0),1);
-      stub_func_0x00642448(auStack_128, iRam00cf83c8 + 0xcf80bc, **(uint32_t **)(uintptr_t)(iVar4 + iRam00cf83c4));
+      stub_func_0x00642448(auStack_128, (uintptr_t)iRam00cf83c8, **(uint32_t **)(uintptr_t)(iVar4 + iRam00cf83c4));
     }
-    this->changeBodyTex((uintptr_t)(auStack_128), (uintptr_t)(iRam00cf83cc + 0xcf80d2), (bool)(1));
+    this->changeBodyTex((uintptr_t)(auStack_128), (uintptr_t)((uintptr_t)iRam00cf83cc), (bool)(1));
     if ((char)fld_0x298_u32() == '\0') {
       if (fld_0x230_u32() == 0) {
         piVar7 = (decltype(piVar7))(uintptr_t)(((uintptr_t)this) + 0x92);
@@ -1094,7 +1094,7 @@ void ActorGiant::randomPlaceTotem() {
   fld_0x274_i32() = iVar4 + iStack_38;
   piVar9 = (int *)(uintptr_t)(((uintptr_t)this) + 0x248);
   piStack_50 = (int *)(uintptr_t)(((uintptr_t)this) + 0x24c);
-  puVar5 = (decltype(puVar5))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00cf870c + 0xcf861e));
+  puVar5 = (decltype(puVar5))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00cf870c));
   puVar11 = (uint32_t *)(uintptr_t)(((uintptr_t)this) + 0x238);
   do {
     piVar6 = (int *)(uintptr_t)*puVar11;
@@ -1165,7 +1165,7 @@ void ActorGiant::placeTotem() {
   fld_0x274_i32() = iStack_38;
   piVar9 = (int *)(uintptr_t)(((uintptr_t)this) + 0x248);
   piStack_50 = (int *)(uintptr_t)(((uintptr_t)this) + 0x24c);
-  puVar5 = (decltype(puVar5))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00cf8924 + 0xcf8836));
+  puVar5 = (decltype(puVar5))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00cf8924));
   puVar11 = (uint32_t *)(uintptr_t)(((uintptr_t)this) + 0x238);
   do {
     piVar6 = (int *)(uintptr_t)*puVar11;
@@ -1222,7 +1222,7 @@ void ActorGiant::removeTotem() {
   iVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0x28)))(__ptr<int *>(fld_0x90_u32()),&iStack_40));
   piVar9 = (int *)(uintptr_t)(((uintptr_t)this) + 0x248);
   puVar11 = (uint32_t *)(uintptr_t)(((uintptr_t)this) + 0x238);
-  puVar6 = (decltype(puVar6))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00cf8bbc + 0xcf8b10));
+  puVar6 = (decltype(puVar6))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00cf8bbc));
   do {
     uVar7 = *puVar11;
     puVar11 = (decltype(puVar11))(uintptr_t)(puVar11 + 1);
@@ -1305,7 +1305,7 @@ void ActorGiant::checkTotemState() {
 void ActorGiant::tickStun() {
   int iVar1;
 
-  iVar1 = iRam00cf8e84 + 0xcf8cc8;
+  iVar1 = (uintptr_t)iRam00cf8e84;
   if (fld_0x2ac_u32() == 1) {
     ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x128)))(this,**(uint32_t **)(uintptr_t)(iVar1 + iRam00cf8e98),1);
     ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x128)))(this,**(uint32_t **)(uintptr_t)(iVar1 + iRam00cf8e9c),1);
@@ -1445,10 +1445,10 @@ void ActorGiant::tickAttackGround() {
     ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x2ac)))(this,0x3f,0,0x7f);
   }
   else if (iVar4 == 0xf) {
-    ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x124)))(this,**(uint32_t **)(uintptr_t)(iRam00cf9184 + 0xcf909c),1);
+    ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x124)))(this,**(uint32_t **)(uintptr_t)((uintptr_t)iRam00cf9184),1);
     uVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)fld_0x90_u32() + 0x20)))());
     uVar3 = ClientActor::getPosition();
-    stub_EffectManager_playSound_2(uVar2, uVar3, **(uint32_t **)(uintptr_t)(iRam00cf9188 + 0xcf90c6), 0x3f800000, 0x3f800000, 6, 0xffffffff);
+    stub_EffectManager_playSound_2(uVar2, uVar3, **(uint32_t **)(uintptr_t)((uintptr_t)iRam00cf9188), 0x3f800000, 0x3f800000, 6, 0xffffffff);
     if (piVar1 != (int *)(uintptr_t)0x0) {
       uVar6 = ClientActor::getSquareDistToActor((uintptr_t)(piVar1));
       iVar4 = __aeabi_dcmplt((int)(uintptr_t)uVar6, (int)((uint64_t)uVar6 >> 0x20),uRam00cf9178,uRam00cf917c);
@@ -1547,16 +1547,16 @@ void ActorGiant::tickAttackRevengeroar() {
   iVar4 = fld_0x2ac_u32();
   if (iVar4 == 1) {
     ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x2ac)))(this,0x44,0,0x7f);
-    ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x124)))(this,**(uint32_t **)(uintptr_t)(iRam00cf9394 + 0xcf933a),1);
+    ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x124)))(this,**(uint32_t **)(uintptr_t)((uintptr_t)iRam00cf9394),1);
     uVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)fld_0x90_u32() + 0x20)))());
     uVar3 = ClientActor::getPosition();
-    stub_EffectManager_playSound_2(uVar2, uVar3, **(uint32_t **)(uintptr_t)(iRam00cf9398 + 0xcf9362), 0x3f800000, 0x3f800000, 6, 0xffffffff);
+    stub_EffectManager_playSound_2(uVar2, uVar3, **(uint32_t **)(uintptr_t)((uintptr_t)iRam00cf9398), 0x3f800000, 0x3f800000, 6, 0xffffffff);
     removeTotem();
   }
   else if (iVar4 == 0xf) {
     if (*(char *)(uintptr_t)((int)((uintptr_t)this) + iRam00cf9384) == '\0') {
-      stub_func_0x00642448(auStack_118, iRam00cf938c + 0xcf92f0, **(uint32_t **)(uintptr_t)(iRam00cf9388 + 0xcf92ec));
-      this->changeBodyTex((uintptr_t)(auStack_118), (uintptr_t)(iRam00cf9390 + 0xcf930a), (bool)(1));
+      stub_func_0x00642448(auStack_118, (uintptr_t)iRam00cf938c, **(uint32_t **)(uintptr_t)((uintptr_t)iRam00cf9388));
+      this->changeBodyTex((uintptr_t)(auStack_118), (uintptr_t)((uintptr_t)iRam00cf9390), (bool)(1));
       *(uint8_t *)(uintptr_t)((int)((uintptr_t)this) + iVar1) = 1;
     }
   }
@@ -1750,7 +1750,7 @@ void ActorGiant::tickAttackLaser(int n1, bool b2) {
   int iVar4;
 
   iVar1 = ClientActor::getToAttackTarget();
-  iVar4 = iRam00cf985c + 0xcf972e;
+  iVar4 = (uintptr_t)iRam00cf985c;
   if (iVar1 == 0) {
     iVar3 = fld_0x2ac_u32();
 LAB_00cf9746:
@@ -1819,7 +1819,7 @@ void ActorGiant::tickAttackRockwave(int n1, bool b2) {
   int iVar5;
   int iVar6;
 
-  iVar3 = iRam00cf9a0c + 0xcf9892;
+  iVar3 = (uintptr_t)iRam00cf9a0c;
   uVar1 = ClientActor::getToAttackTarget();
   iVar5 = fld_0x2ac_u32();
   if (iVar5 == n1 + 1) {
@@ -1910,8 +1910,8 @@ LAB_00cf9ac6:
     if (iVar2 != 1) goto LAB_00cf9a98;
 LAB_00cf9af6:
     ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x2ac)))(this,2,0,0x7f);
-    ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x124)))(this,**(uint32_t **)(uintptr_t)(iRam00cf9be4 + 0xcf9b1a),1);
-    ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x124)))(this,**(uint32_t **)(uintptr_t)(iRam00cf9be8 + 0xcf9b2e),1);
+    ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x124)))(this,**(uint32_t **)(uintptr_t)((uintptr_t)iRam00cf9be4),1);
+    ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x124)))(this,**(uint32_t **)(uintptr_t)((uintptr_t)iRam00cf9be8),1);
     doProjectileAttack(iVar1, uRam00cf9bec, 0x3f800000, 0, fld_0x2e4_u32(), 0x32, 0x14);
     if (fld_0x2ac_u32() != iVar3 + fld_0x314_u32()) goto LAB_00cf9ad2;
   }
@@ -1956,7 +1956,7 @@ uint8_t ActorGiant::isSuitableTarget(uintptr_t p1) {
     bVar1 = 0;
   }
   else {
-    iVar2 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00cf9cd8 + 0xcf9caa), *(uint32_t *)(uintptr_t)(iRam00cf9cdc + 0xcf9cac), 0, v3);
+    iVar2 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00cf9cd8), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00cf9cdc), 0, v3);
     if (iVar2 == 0) {
       bVar1 = 1;
     }
@@ -2055,7 +2055,7 @@ LAB_00cf9ef8:
               iVar6 = ((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0xb4)))
                                 (__ptr<int *>(fld_0x90_u32()),iVar2,iVar11,uVar12);
               if (iVar6 != 0) {
-                iVar6 = stub_DefManager_getBlockDef(**(uint32_t **)(uintptr_t)(iRam00cfa048 + 0xcf9f1a), iVar6, 1);
+                iVar6 = stub_DefManager_getBlockDef(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00cfa048), iVar6, 1);
                 if ((iVar6 == 0) ||
                    (iVar6 = (__asf(*(uint32_t *)(uintptr_t)(iVar6 + 0x2c)) >= __asf(0)), iVar6 == 0)) {
                   uStack_70 = 1;
@@ -2098,7 +2098,7 @@ LAB_00cf9ef8:
       iStack_30 = GenRandomInt_2(__fldd((uintptr_t)__b_p1, (1) * 4), __fldd((uintptr_t)__b_p1, (1) * 4) + __fldd((uintptr_t)__b_p1, (4) * 4));
       uStack_2c = GenRandomInt_2(__fldd((uintptr_t)__b_p1, (2) * 4), __fldd((uintptr_t)__b_p1, (2) * 4) + __fldd((uintptr_t)__b_p1, (5) * 4));
       uVar7 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0x20)))());
-      stub_EffectManager_playParticleEffect(uVar7, iRam00cfa04c + 0xcfa02a, &iStack_34, 100, 0, 0, 1, 0x10, 0, 0xffffffff, 0);
+      stub_EffectManager_playParticleEffect(uVar7, (uintptr_t)iRam00cfa04c, &iStack_34, 100, 0, 0, 1, 0x10, 0, 0xffffffff, 0);
     }
   }
   return uStack_70;
@@ -2146,7 +2146,7 @@ void ActorGiant::tickWalk(bool b1) {
   if (extraout_r1 == 0) {
     uVar8 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0x20)))());
     uVar9 = ClientActor::getPosition();
-    stub_EffectManager_playSound_2(uVar8, uVar9, **(uint32_t **)(uintptr_t)(iRam00cfa6d4 + 0xcfa6a6), 0x3f800000, 0x3f800000, 6, 0xffffffff);
+    stub_EffectManager_playSound_2(uVar8, uVar9, **(uint32_t **)(uintptr_t)((uintptr_t)iRam00cfa6d4), 0x3f800000, 0x3f800000, 6, 0xffffffff);
   }
   iVar10 = fld_0xa8_i32();
   iVar2 = ClientActor::getToAttackTarget();

@@ -13,7 +13,7 @@ AIFollowDirection::AIFollowDirection()
 // ---- ~AIFollowDirection @ 006aeb60
 AIFollowDirection::~AIFollowDirection()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006aeb78 + 0x6aeb6a) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006aeb78) + 8U;
   AIBase::~AIBase();
   return;
 }

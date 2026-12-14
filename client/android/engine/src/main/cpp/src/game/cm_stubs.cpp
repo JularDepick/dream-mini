@@ -9,6 +9,7 @@
 #include "gen/render/Ogre_ScriptVM.h"
 #include "gen/gnustl_abi.h"
 #include <cstdarg>
+#include <android/log.h>
 #include <cstdlib>
 #include <cstring>
 #include <cstdio>
@@ -515,7 +516,21 @@ extern "C" int stub_func_0x00a3796c(...)
   gnustl_abi::dispose_rep(repBase);
   return 0;
 }
-extern "C" int stub_func_0x00a37978(...) { return 0; }
+extern "C" int stub_func_0x00a37978(...)
+{
+  // COW string 构造: (dst_slot, cstr[, allocator]). 槽在构造前没有有效 rep,
+  // 因此就地新建 rep, 不读取也不释放旧值.
+  va_list ap;
+  va_start(ap, 0);
+  uint32_t dstSlot = (uint32_t)va_arg(ap, int);
+  const char *src = (const char *)(uintptr_t)(uint32_t)va_arg(ap, int);
+  va_end(ap);
+  gnustl_abi::construct_cstr(*(uint32_t *)(uintptr_t)dstSlot, src);
+  __android_log_print(ANDROID_LOG_INFO, "appplay.lib", "cstr-ctor dst=%08x src=%08x out=%08x",
+                      (unsigned)dstSlot, (unsigned)(uintptr_t)src,
+                      (unsigned)*(uint32_t *)(uintptr_t)dstSlot);
+  return 0;
+}
 extern "C" int stub_func_0x00a37984(...) { return 0; }
 extern "C" int stub_func_0x00a37990(...)
 {

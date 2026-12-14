@@ -112,14 +112,14 @@ undefined4 XMLListViewParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, 
   reinterpret_cast<XMLSlidingFrameParser *>(this)->LoadUIObjectParam((UIObject *)(uintptr_t)(__b_p1), (*(Ogre::XMLNode *)(void *)ui01_zero), 0);
   (*(int32_t *)((char *)this + 0xc)) = __b_p1;
   stub_func_0x018722e4(&iStack_2c,*(uint32_t *)(__b_p1 + 0x10),&iStack_24);
-  iVar6 = iRam00f80e70 + 0xf80d24;
-  iVar1 = stub_stub_XMLNode_hasAttrib(&uStack_34, iRam00f80e74 + 0xf80d28);
+  iVar6 = (uintptr_t)iRam00f80e70;
+  iVar1 = stub_stub_XMLNode_hasAttrib(&uStack_34, (uintptr_t)iRam00f80e74);
   if (iVar1 == 0) {
     iVar1 = *(int *)(iVar6 + iRam00f80e78);
   }
   else {
     iVar1 = (*(int32_t *)((char *)this + 0xc));
-    uVar3 = stub_stub_XMLNode_attribToString(&uStack_34, iRam00f80e84 + 0xf80dd2);
+    uVar3 = stub_stub_XMLNode_attribToString(&uStack_34, (uintptr_t)iRam00f80e84);
     stub_func_0x018722e4(&iStack_24,uVar3,auStack_30);
     stub_func_0x01871e84(iVar1 + 0x270,&iStack_24);
     iVar1 = *(int *)(iVar6 + iRam00f80e78);
@@ -130,13 +130,13 @@ undefined4 XMLListViewParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, 
   }
   iStack_28 = stub_stub_XMLNode_iterateChild(&uStack_34);
   if (iStack_28 != 0) {
-    iVar6 = iRam00f80e7c + 0xf80d4e;
+    iVar6 = (uintptr_t)iRam00f80e7c;
     do {
       while( true ) {
         iStack_24 = iVar1 + 0xc;
         iVar2 = stub_stub_XMLNode_attribToString(&iStack_28, iVar6);
         if (iVar2 != 0) {
-          uVar3 = stub_stub_XMLNode_attribToString(&iStack_28, iRam00f80e80 + 0xf80d6e);
+          uVar3 = stub_stub_XMLNode_attribToString(&iStack_28, (uintptr_t)iRam00f80e80);
           uVar4 = r53_strlen(uVar3);
           stub_func_0x0187157c(&iStack_24,uVar3,uVar4);
         }

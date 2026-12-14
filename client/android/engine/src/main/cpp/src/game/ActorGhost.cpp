@@ -191,7 +191,7 @@ uint32_t ActorGhost::attackedFrom(uintptr_t p1, uintptr_t p2) {
       if (iVar1 == 0) {
         return uVar2;
       }
-      piVar3 = (int *)(uintptr_t)__dynamic_cast(iVar1, *(uint32_t *)(uintptr_t)(iRam00cf712c + 0xcf70ec), *(uint32_t *)(uintptr_t)(iRam00cf7130 + 0xcf70ee), 0);
+      piVar3 = (int *)(uintptr_t)__dynamic_cast(iVar1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00cf712c), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00cf7130), 0);
       uVar4 = (uint)(uintptr_t)(fld_0xb6_u8() & (piVar3 != (int *)(uintptr_t)0x0));
       if (uVar4 == 0) {
         return uVar2;

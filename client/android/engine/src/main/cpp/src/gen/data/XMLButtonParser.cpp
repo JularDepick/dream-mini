@@ -94,9 +94,9 @@ int XMLButtonParser::ParserTextureRegion(Texture* p1, Ogre::XMLNode v2, bool b3)
   auStack_2c[0] = __b_v2;
   (::new ((void *)(auStack_24)) XMLTextureParser());
   if ((__b_p1 == 0) ||
-     (iVar1 = stub_stub_XMLNode_hasAttrib(auStack_2c, iRam00f7e734 + 0xf7e6e8), iVar1 != 0)) {
-    uVar2 = stub_stub_XMLNode_attribToString(auStack_2c, iRam00f7e738 + 0xf7e6f6);
-    __b_p1 = (uintptr_t) reinterpret_cast<XMLManager *>(iRam00f7e73c + 0xf7e702)->CreateUIObjectFromXML((char const *)(uintptr_t)(uVar2), (char const *)(uintptr_t)(auStack_2c[0]), (*(Ogre::XMLNode *)(void *)ui01_zero));
+     (iVar1 = stub_stub_XMLNode_hasAttrib(auStack_2c, (uintptr_t)iRam00f7e734), iVar1 != 0)) {
+    uVar2 = stub_stub_XMLNode_attribToString(auStack_2c, (uintptr_t)iRam00f7e738);
+    __b_p1 = (uintptr_t) reinterpret_cast<XMLManager *>((uintptr_t)iRam00f7e73c)->CreateUIObjectFromXML((char const *)(uintptr_t)(uVar2), (char const *)(uintptr_t)(auStack_2c[0]), (*(Ogre::XMLNode *)(void *)ui01_zero));
     if (__b_p1 != 0) goto LAB_00f7e708;
   }
   else {

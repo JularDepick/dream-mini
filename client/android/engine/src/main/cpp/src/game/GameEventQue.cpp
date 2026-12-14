@@ -84,7 +84,7 @@ char const *gq_defString(int nId)
 // g13_stubs.h 里同签名声明; 这里重复一次省掉整包依赖 (C++ 允许重复声明)。
 extern "C" intptr_t MyStringCpy(...);
 
-// 原库单例槽: 构造函数把 this 写进该槽 (** (int **)(iRam00afd35c + 0xafd2ba) = param_1),
+// 原库单例槽: 构造函数把 this 写进该槽 (** (int **)((uintptr_t)iRam00afd35c) = param_1),
 // 忽略 this 的 postXxx 都从槽里取队列。构造函数体属容器初始化, 本批未落地, 槽初值 0。
 GameEventQue *g_GameEventQue = 0;
 

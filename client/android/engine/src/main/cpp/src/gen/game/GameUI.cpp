@@ -120,7 +120,7 @@ GameUI::GameUI()
   int32_t iVar3;
 
   iVar2 = iRam00f1db6c;
-  iVar3 = iRam00f1db64 + 0xf1daa4;
+  iVar3 = (uintptr_t)iRam00f1db64;
   (**(int **)(iVar3 + iRam00f1db68)) = (int)(uintptr_t)this;
   (*(uint32_t *)((char *)this)) = (*(uint32_t *)(iVar3 + iVar2)) + 8;
   (*(uint32_t *)((char *)thAt<0x4>(this))) = 0;
@@ -150,7 +150,7 @@ GameUI::~GameUI()
   int *piVar6;
   uint8_t auStack_24 [4];
 
-  iVar2 = iRam00f1d198 + 0xf1d030;
+  iVar2 = (uintptr_t)iRam00f1d198;
   iVar3 = (*(uint32_t *)((char *)thAt<0x1c>(this)));
   if (iVar3 != 0) {
     (::new ((void *)(iVar3)) XMLManager());
@@ -161,7 +161,7 @@ GameUI::~GameUI()
     (::new ((void *)(iVar3)) FrameManager());
     ::operator delete((void *)iVar3);
   }
-  stub_stub_ScriptVM_setUserTypePointer(**(uint32_t **)(iVar2 + iRam00f1d1a4), iRam00f1d1a8 + 0xf1d080, iRam00f1d1ac + 0xf1d084, 0);
+  stub_stub_ScriptVM_setUserTypePointer(**(uint32_t **)(iVar2 + iRam00f1d1a4), (uintptr_t)iRam00f1d1a8, (uintptr_t)iRam00f1d1ac, 0);
   if ((int *)**(int **)(iVar2 + iRam00f1d1b0) != 0) {
     ((ui01_Fn)(*(void **)(*(int *)(**(int **)(iVar2 + iRam00f1d1b0) + thVSlot<0x4>()))))();
   }
@@ -244,20 +244,20 @@ int GameUI::AppendTOCFile(char const* p1)
   int iVar3;
   int iVar4;
 
-  iVar4 = iRam00f1d448 + 0xf1d3d6;
+  iVar4 = (uintptr_t)iRam00f1d448;
   stub_Ogre_LogSetCurParam(iVar4, 0x1c4, 2, 0, 0);
-  stub_Ogre_LogMessage(iRam00f1d44c + 0xf1d3e6, (uint32_t)(uintptr_t)p1);
+  stub_Ogre_LogMessage((uintptr_t)iRam00f1d44c, (uint32_t)(uintptr_t)p1);
   iVar1 = Ogre::Timer::getSystemTick();
   iVar2 = reinterpret_cast<XMLManager *>((uintptr_t)(*(uint32_t *)((char *)thAt<0x1c>(this))))->LoadTOCFile(p1);
   if (iVar2 != 0) {
     iVar3 = Ogre::Timer::getSystemTick();
     stub_Ogre_LogSetCurParam(iVar4, 0x1cc, 2);
-    stub_Ogre_LogMessage(iRam00f1d450 + 0xf1d414, (uint32_t)(iVar3 - iVar1));
-    (*(uint8_t *)(uintptr_t)(**(int **)(iRam00f1d454 + 0xf1d41e) + 0xfc)) = 1;
-    reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f1d454 + 0xf1d41e))->InitRootFrames();
+    stub_Ogre_LogMessage((uintptr_t)iRam00f1d450, (uint32_t)(iVar3 - iVar1));
+    (*(uint8_t *)(uintptr_t)(**(int **)((uintptr_t)iRam00f1d454) + 0xfc)) = 1;
+    reinterpret_cast<FrameManager *>(**(uint32_t **)((uintptr_t)iRam00f1d454))->InitRootFrames();
     iVar1 = Ogre::Timer::getSystemTick();
     stub_Ogre_LogSetCurParam(iVar4, 0x1d1, 2);
-    stub_Ogre_LogMessage(iRam00f1d458 + 0xf1d442, (uint32_t)(iVar1 - iVar3));
+    stub_Ogre_LogMessage((uintptr_t)iRam00f1d458, (uint32_t)(iVar1 - iVar3));
   }
   return iVar2;
 }
@@ -270,14 +270,14 @@ void GameUI::Create(char const*, int, int, int, int, Ogre::UIRenderer*, Ogre::Sc
 // ---- ForceUpdateUIEditFramePos @ 00f1d338
 void GameUI::ForceUpdateUIEditFramePos()
 {
-  *(uint8_t *)(**(int **)(iRam00f1d348 + 0xf1d340) + 0xfc) = 1;
+  *(uint8_t *)(**(int **)((uintptr_t)iRam00f1d348) + 0xfc) = 1;
   return;
 }
 
 // ---- GetEditMode @ 00f1d3ac
 uint GameUI::GetEditMode()
 {
-  uintptr_t const obj = *(uint32_t *)(uintptr_t)*(uint32_t *)(iRam00f1d3c4 + 0xf1d3b4);
+  uintptr_t const obj = *(uint32_t *)(uintptr_t)*(uint32_t *)((uintptr_t)iRam00f1d3c4);
 
   return (uint)(*(int32_t *)(obj + 0x174) > 0);
 }
@@ -285,7 +285,7 @@ uint GameUI::GetEditMode()
 // ---- GetFrameManagerPtr @ 00f1d370
 undefined4 GameUI::GetFrameManagerPtr()
 {
-  return (undefined4)*(uint32_t *)(uintptr_t)*(uint32_t *)(iRam00f1d37c + 0xf1d376);
+  return (undefined4)*(uint32_t *)(uintptr_t)*(uint32_t *)((uintptr_t)iRam00f1d37c);
 }
 
 // ---- HideAllRootFrame @ 00f1d2e8
@@ -297,7 +297,7 @@ void GameUI::HideAllRootFrame()
   int *piVar4;
 
   uVar3 = 0;
-  piVar4 = *(int **)(iRam00f1d31c + 0xf1d2f2);
+  piVar4 = *(int **)((uintptr_t)iRam00f1d31c);
   iVar2 = *piVar4;
   iVar1 = *(int *)(iVar2 + 0x68);
   if (*(int *)(iVar2 + 0x6c) - iVar1 >> 2 != 0) {
@@ -323,7 +323,7 @@ void GameUI::HideUIPanel(char const* p)
 // ---- InitUIEditRootFrames @ 00f1d34c
 void GameUI::InitUIEditRootFrames()
 {
-  reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f1d35c + 0xf1d354))->InitRootFrames();
+  reinterpret_cast<FrameManager *>(**(uint32_t **)((uintptr_t)iRam00f1d35c))->InitRootFrames();
   return;
 }
 
@@ -334,7 +334,7 @@ int GameUI::LoadXMLFile(char const* p1)
   int *piVar2;
 
   if (p1 != 0) {
-    piVar2 = *(int **)(iRam00f1d540 + 0xf1d520);
+    piVar2 = *(int **)((uintptr_t)iRam00f1d540);
     iVar1 = *piVar2;
     (*(uint32_t *)(uintptr_t)(iVar1 + 0x78)) = (*(uint32_t *)(uintptr_t)(iVar1 + 0x74));
     iVar1 = (int)stub_XMLManager_LoadUIFromXml((*(uint32_t *)((char *)thAt<0x1c>(this))),
@@ -354,7 +354,7 @@ int GameUI::LoadXMLString(char const* p1)
   int *piVar2;
 
   if (p1 != 0) {
-    piVar2 = *(int **)(iRam00f1d570 + 0xf1d550);
+    piVar2 = *(int **)((uintptr_t)iRam00f1d570);
     iVar1 = *piVar2;
     (*(uint32_t *)(uintptr_t)(iVar1 + 0x78)) = (*(uint32_t *)(uintptr_t)(iVar1 + 0x74));
     iVar1 = (int)stub_XMLManager_LoadUIFromXml((*(uint32_t *)((char *)thAt<0x1c>(this))),
@@ -376,7 +376,7 @@ undefined4 GameUI::NewXMLFile(char const*)
 // ---- Render @ 00f1d248
 void GameUI::Render()
 {
-  reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f1d258 + 0xf1d250))->Render();
+  reinterpret_cast<FrameManager *>(**(uint32_t **)((uintptr_t)iRam00f1d258))->Render();
   return;
 }
 
@@ -400,7 +400,7 @@ void GameUI::SendEvent(char const* p1)
 {
   uintptr_t __b_p1 = (uintptr_t)p1;
   if (__b_p1 != 0) {
-    reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f1d270 + 0xf1d268))->SendEvent(0);
+    reinterpret_cast<FrameManager *>(**(uint32_t **)((uintptr_t)iRam00f1d270))->SendEvent(0);
   }
   return;
 }
@@ -409,14 +409,14 @@ void GameUI::SendEvent(char const* p1)
 void GameUI::SetCurrentCursor(char const* p1)
 {
   uintptr_t __b_p1 = (uintptr_t)p1;
-  reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f1d284 + 0xf1d27c))->setCursor(0);
+  reinterpret_cast<FrameManager *>(**(uint32_t **)((uintptr_t)iRam00f1d284))->setCursor(0);
   return;
 }
 
 // ---- SetEditMode @ 00f1d380
 void GameUI::SetEditMode(bool b1)
 {
-  *(uint32_t *)(**(int **)(iRam00f1d394 + 0xf1d388) + 0x174) = 1;
+  *(uint32_t *)(**(int **)((uintptr_t)iRam00f1d394) + 0x174) = 1;
   return;
 }
 
@@ -424,28 +424,28 @@ void GameUI::SetEditMode(bool b1)
 void GameUI::SetEditingFrame(char const* p1)
 {
   uintptr_t __b_p1 = (uintptr_t)p1;
-  reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f1d3a8 + 0xf1d3a0))->SetEditFrame(0);
+  reinterpret_cast<FrameManager *>(**(uint32_t **)((uintptr_t)iRam00f1d3a8))->SetEditFrame(0);
   return;
 }
 
 // ---- SetGameStringFunc @ 00f1d320
 void GameUI::SetGameStringFunc(void *p1)
 {
-  *(uint32_t *)(uintptr_t)*(uint32_t *)(iRam00c9cbda + 0xf1d326) = (uint32_t)(uintptr_t)p1;
+  *(uint32_t *)(uintptr_t)*(uint32_t *)((uintptr_t)iRam00c9cbda) = (uint32_t)(uintptr_t)p1;
   return;
 }
 
 // ---- SetXMLReload @ 00f1d360
 void GameUI::SetXMLReload(bool p1)
 {
-  *(uint8_t *)(uintptr_t)*(uint32_t *)(iRam00c9cb9e + 0xf1d366) = (uint8_t)p1;
+  *(uint8_t *)(uintptr_t)*(uint32_t *)((uintptr_t)iRam00c9cb9e) = (uint8_t)p1;
   return;
 }
 
 // ---- ShowCursor @ 00f1d288
 void GameUI::ShowCursor(bool p1)
 {
-  *(uint8_t *)(uintptr_t)*(uint32_t *)(iRam00c9cc6e + 0xf1d28e) = (uint8_t)p1;
+  *(uint8_t *)(uintptr_t)*(uint32_t *)((uintptr_t)iRam00c9cc6e) = (uint8_t)p1;
   return;
 }
 
@@ -460,7 +460,7 @@ void GameUI::ShowUIPanel(char const* p)
 // ---- Tick @ 00f1d220
 void GameUI::Tick()
 {
-  reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f1d230 + 0xf1d228))->Tick();
+  reinterpret_cast<FrameManager *>(**(uint32_t **)((uintptr_t)iRam00f1d230))->Tick();
   return;
 }
 
@@ -474,21 +474,21 @@ void GameUI::UIReceiveMessage(bool b1)
 // ---- Update @ 00f1d234
 void GameUI::Update(float p1)
 {
-  reinterpret_cast<FrameManager *>((uintptr_t)*(uint32_t *)(uintptr_t)*(uint32_t *)(iRam00c995dc + 0xf1d23c))->Update(p1);
+  reinterpret_cast<FrameManager *>((uintptr_t)*(uint32_t *)(uintptr_t)*(uint32_t *)((uintptr_t)iRam00c995dc))->Update(p1);
   return;
 }
 
 // ---- getCurrentCursor @ 00f1d2b0
 void GameUI::getCurrentCursor()
 {
-  reinterpret_cast<UICursor *>(*(uint32_t *)(**(int **)(iRam00f1d2c4 + 0xf1d2b8) + 0xcc))->getCursor();
+  reinterpret_cast<UICursor *>(*(uint32_t *)(**(int **)((uintptr_t)iRam00f1d2c4) + 0xcc))->getCursor();
   return;
 }
 
 // ---- isCursorDrag @ 00f1d298
 void GameUI::isCursorDrag()
 {
-  reinterpret_cast<UICursor *>(*(uint32_t *)(**(int **)(iRam00f1d2ac + 0xf1d2a0) + 0xcc))->IsInDragState();
+  reinterpret_cast<UICursor *>(*(uint32_t *)(**(int **)((uintptr_t)iRam00f1d2ac) + 0xcc))->IsInDragState();
   return;
 }
 
@@ -500,8 +500,8 @@ undefined4 GameUI::parseSingleTOCFile(int n1)
   uVar1 = (undefined4)stub_XMLManager_parseSingleTOCFile((*(uint32_t *)((char *)thAt<0x1c>(this))),
       (uint32_t)(*(int32_t *)((char *)thAt<0x4>(this)) + n1 * 4));
   if (n1 == ((*(int32_t *)((char *)thAt<0x8>(this)) - *(int32_t *)((char *)thAt<0x4>(this))) >> 2) + -1) {
-    (*(uint8_t *)(uintptr_t)(**(int **)(iRam00f1d510 + 0xf1d502) + 0xfc)) = 1;
-    reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f1d510 + 0xf1d502))->InitRootFrames();
+    (*(uint8_t *)(uintptr_t)(**(int **)((uintptr_t)iRam00f1d510) + 0xfc)) = 1;
+    reinterpret_cast<FrameManager *>(**(uint32_t **)((uintptr_t)iRam00f1d510))->InitRootFrames();
   }
   return uVar1;
 }
@@ -521,7 +521,7 @@ undefined4 GameUI::readTOCList(char const* p1)
   piVar2 = ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x4>(this))));
   piVar6 = ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x8>(this))));
   if (piVar2 != piVar6) {
-    iVar5 = *(int *)(iRam00f1d4d0 + 0xf1d482);
+    iVar5 = *(int *)((uintptr_t)iRam00f1d4d0);
     piVar3 = piVar2;
     do {
       while( true ) {
@@ -546,13 +546,13 @@ void GameUI::resetScreenSize(int n1, int n2)
 {
   int *piVar1;
 
-  piVar1 = *(int **)(iRam00f1d20c + 0xf1d1cc);
+  piVar1 = *(int **)((uintptr_t)iRam00f1d20c);
   if (*piVar1 != 0) {
     stub_stub_FrameManager_setScreenParam();
     *(uint8_t *)(*piVar1 + 0xfc) = 1;
   }
-  if (**(int **)(iRam00f1d214 + 0xf1d1f0) != 0) {
-    stub_stub_ScriptVM_callFunction(**(int **)(iRam00f1d214 + 0xf1d1f0), iRam00f1d218 + 0xf1d200, iRam00f1d21c + 0xf1d202, n1, n2);
+  if (**(int **)((uintptr_t)iRam00f1d214) != 0) {
+    stub_stub_ScriptVM_callFunction(**(int **)((uintptr_t)iRam00f1d214), (uintptr_t)iRam00f1d218, (uintptr_t)iRam00f1d21c, n1, n2);
   }
   return;
 }
@@ -560,7 +560,7 @@ void GameUI::resetScreenSize(int n1, int n2)
 // ---- setApiId @ 00f1d588
 void GameUI::setApiId(int p1)
 {
-  uintptr_t const obj = *(uint32_t *)(uintptr_t)*(uint32_t *)(iRam00c9928a + 0xf1d58e);
+  uintptr_t const obj = *(uint32_t *)(uintptr_t)*(uint32_t *)((uintptr_t)iRam00c9928a);
 
   if (obj != 0) {
     *(int32_t *)(obj + 0x180) = p1;

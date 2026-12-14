@@ -55,7 +55,7 @@ undefined4 BTBlackboard::DestroyData(char const *name)
 void BTBlackboard::GetDataLua(char const* name, BTLuaData*& out)
 {
   if (out == 0) {
-    out = (BTLuaData *)((uintptr_t)(iRam00fbaca4 + 0xfbac9e));
+    out = (BTLuaData *)((uintptr_t)((uintptr_t)iRam00fbaca4));
   }
   reinterpret_cast<BTLuaDataGroup *>((char *)thAt<0x1c>(this))->GetData(name, out);
   return;
@@ -111,8 +111,8 @@ void BTBlackboard::Release()
 {
   DestroyAllData();
   Ogre::ScriptVM *vm = reinterpret_cast<Ogre::ScriptVM *>(*thAt<0x18, uintptr_t>(this));
-  vm->callFunction((char const *)(uintptr_t)(iRam00fbac6c + 0xfbac64),
-                   (char const *)(uintptr_t)(iRam00fbac70 + 0xfbac66),
+  vm->callFunction((char const *)(uintptr_t)((uintptr_t)iRam00fbac6c),
+                   (char const *)(uintptr_t)((uintptr_t)iRam00fbac70),
                    *thAt<0x4, uint32_t>(this));
   return;
 }

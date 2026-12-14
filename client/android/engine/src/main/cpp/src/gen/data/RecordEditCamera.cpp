@@ -34,7 +34,7 @@ RecordEditCamera::RecordEditCamera(CameraManager *pMgr) : TPSCamera(pMgr)
 // ---- ~RecordEditCamera @ 0x0072d264
 RecordEditCamera::~RecordEditCamera()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam0072d27c + 0x72d26e) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam0072d27c) + 8U;
   TPSCamera::~TPSCamera();
   return;
 }

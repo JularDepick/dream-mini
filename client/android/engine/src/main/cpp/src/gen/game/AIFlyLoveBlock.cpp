@@ -14,7 +14,7 @@ AIFlyLoveBlock::AIFlyLoveBlock()
 // ---- ~AIFlyLoveBlock @ 006ae944
 AIFlyLoveBlock::~AIFlyLoveBlock()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006ae95c + 0x6ae94e) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006ae95c) + 8U;
   AIBase::~AIBase();
   return;
 }

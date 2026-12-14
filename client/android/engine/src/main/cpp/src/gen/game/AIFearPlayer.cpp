@@ -16,7 +16,7 @@ AIFearPlayer::AIFearPlayer()
 // ---- ~AIFearPlayer @ 006ad254
 AIFearPlayer::~AIFearPlayer()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006ad26c + 0x6ad25e) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006ad26c) + 8U;
   AIBase::~AIBase();
   return;
 }

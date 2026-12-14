@@ -29,7 +29,7 @@ ActorTrader::~ActorTrader() {
   int iVar5;
   uint8_t auStack_24 [8];
 
-  iVar2 = *(int *)(uintptr_t)(iRam00d1979c + 0xd19644);
+  iVar2 = *(int *)(uintptr_t)((uintptr_t)iRam00d1979c);
   fld_0x2cc_u32() = iVar2 + 0x330;
   if (fld_0x2f8_u32() != 0) {
     ::operator delete((void *)(uintptr_t)0);
@@ -37,7 +37,7 @@ ActorTrader::~ActorTrader() {
   iVar2 = fld_0x2ec_u32();
   iVar4 = fld_0x2f0_u32();
   if (iVar2 != iVar4) {
-    iVar3 = *(int *)(uintptr_t)(iRam00d197a0 + 0xd19688);
+    iVar3 = *(int *)(uintptr_t)((uintptr_t)iRam00d197a0);
 LAB_00d196ba:
     do {
       iVar5 = *(int *)(uintptr_t)(iVar2 + 0x74) + -0xc;
@@ -84,7 +84,7 @@ LAB_00d196a6:
   if (iVar4 != 0) {
     ::operator delete((void *)(uintptr_t)iVar4);
   }
-  iVar2 = *(int *)(uintptr_t)(iRam00d197a4 + 0xd19766);
+  iVar2 = *(int *)(uintptr_t)((uintptr_t)iRam00d197a4);
   fld_0x2cc_u32() = iVar2 + 0x324;
   if (fld_0x2d8_u32() != 0) {
     ::operator delete((void *)(uintptr_t)0);
@@ -94,7 +94,7 @@ LAB_00d196a6:
 // ---- ActorTrader @ 00d19b48  (_ZN11ActorTraderC1Ev)
 ActorTrader::ActorTrader() : ActorContainerMob((int)uRam00d19b98) {
   int iVar1;
-  iVar1 = *(int *)(uintptr_t)(iRam00d19b9c + 0xd19b5a);
+  iVar1 = *(int *)(uintptr_t)((uintptr_t)iRam00d19b9c);
   fld_0x2cc_u32() = iVar1 + 0x330;
   fld_0x2e4_u32() = 0;
   fld_0x2e8_u32() = 0;
@@ -260,7 +260,7 @@ void ActorTrader::load(uintptr_t p1, int n2) {
   int iStack_30;
   int iStack_2c;
 
-  iVar6 = iRam00d19adc + 0xd197fa;
+  iVar6 = (uintptr_t)iRam00d19adc;
   uVar3 = 0;
   if ((6 < *(uint16_t *)(uintptr_t)((intptr_t)__b_p1 - __fldd((uintptr_t)__b_p1, 0))) &&
      (uVar7 = (uint)((uint16_t *)(uintptr_t)((intptr_t)__b_p1 - __fldd((uintptr_t)__b_p1, 0)))[3], uVar7 != 0)) {
@@ -309,7 +309,7 @@ void ActorTrader::load(uintptr_t p1, int n2) {
            ((*(int *)(uintptr_t)((int)(uintptr_t)piVar8 + (uint)(uintptr_t)puVar11[3]) == 0x2b40 &&
             (((10 < *puVar11 && (puVar11[5] != 0)) &&
              (*(short *)(uintptr_t)((int)(uintptr_t)piVar8 + (uint)(uintptr_t)puVar11[5]) != 0)))))) {
-          stub_ActorBody_playMotion(fld_0x70_u32(), iRam00d19ae8 + 0xd1992e, 1, 0);
+          stub_ActorBody_playMotion(fld_0x70_u32(), (uintptr_t)iRam00d19ae8, 1, 0);
         }
         uVar16 = uVar16 + 1;
         puVar15 = (decltype(puVar15))(uintptr_t)(puVar15 + 2);
@@ -410,7 +410,7 @@ void ActorTrader::tick() {
   int iVar1;
 
   ClientMonster::tick();
-  iVar1 = *(int *)(uintptr_t)(**(int **)(uintptr_t)(iRam00d191ec + 0xd1919e) + 0x134);
+  iVar1 = *(int *)(uintptr_t)(**(int **)(uintptr_t)((uintptr_t)iRam00d191ec) + 0x134);
   if (fld_0x2e4_i32() == 1) {
     if (fld_0x2e8_i32() + 60000u < iVar1) {
       ClientActor::setNeedClear(0);
@@ -460,7 +460,7 @@ uint32_t ActorTrader::init(int n1) {
   if (iVar1 == 0) {
     return 0;
   }
-  iVar4 = **(int **)(uintptr_t)(iRam00d1b21c + 0xd1b062);
+  iVar4 = **(int **)(uintptr_t)((uintptr_t)iRam00d1b21c);
   if (iVar4 == 0) {
     return 0;
   }
@@ -488,7 +488,7 @@ LAB_00d1b152:
   else if (iVar4 != -6) {
     iVar4 = iVar3 + 0x2d0;
     if (iVar5 != iVar4) {
-      iVar6 = *(int *)(uintptr_t)(iRam00d1b228 + 0xd1b0cc);
+      iVar6 = *(int *)(uintptr_t)((uintptr_t)iRam00d1b228);
       iVar3 = iVar4;
       do {
         iVar8 = *(int *)(uintptr_t)(iVar3 + 0x74) + -0xc;
@@ -576,7 +576,7 @@ void ActorTrader::onAttachUI() {
   if ((((fld_0x2f0_i32() - iVar2 )>> 3)) * 0x11111111 != 0) {
     iVar4 = 0;
     uVar5 = 0;
-    puVar6 = (decltype(puVar6))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00d192f0 + 0xd1929a));
+    puVar6 = (decltype(puVar6))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00d192f0));
     do {
       uVar3 = *puVar6;
       uVar5 = uVar5 + 1;
@@ -925,7 +925,7 @@ int ActorTrader::enchantRandom(uintptr_t p1) {
 
   stub_BackPackGrid_setEnchants(__b_p1, 0, 0);
   if (*(int *)(uintptr_t)(__b_p1 + 0x24) != 0) {
-    puVar16 = (decltype(puVar16))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00d19f20 + 0xd19caa));
+    puVar16 = (decltype(puVar16))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00d19f20));
     piVar2 = (int *)(uintptr_t)stub_DefManager_getToolTable(*puVar16);
     iVar10 = **(int **)(uintptr_t)(__b_p1 + 0x24);
     if (piVar2[3] != 0) {
@@ -1169,7 +1169,7 @@ void ActorTrader::SetOneGrid(int n1, int n2, int n3) {
   int *piStack_3c;
   int *piStack_38;
 
-  puVar19 = (decltype(puVar19))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00d1a3cc + 0xd1a0d6));
+  puVar19 = (decltype(puVar19))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00d1a3cc));
   iVar1 = stub_DefManager_getNpcTradeNum(*puVar19);
   if (0 < iVar1) {
     piStack_3c = (int *)(uintptr_t)0x0;
@@ -1188,12 +1188,12 @@ LAB_00d1a0fc:
       iVar3 = stub_DefManager_getItemDef(*puVar19, *(uint32_t *)(uintptr_t)(iVar2 + 8), 0);
       if ((iVar3 != 0) && (iVar8 = *(int *)(uintptr_t)(iVar3 + 0x34), iVar8 != 0)) {
         if (0 < iVar8) {
-          if (**(int **)(uintptr_t)(iRam00d1a3d0 + 0xd1a12a) == 0) goto LAB_00d1a13e;
+          if (**(int **)(uintptr_t)((uintptr_t)iRam00d1a3d0) == 0) goto LAB_00d1a13e;
           iVar8 = stub_WorldManager_isUnlockItem();
           if (iVar8 == 0) goto LAB_00d1a0fc;
           iVar8 = *(int *)(uintptr_t)(iVar3 + 0x34);
         }
-        if (((iVar8 == -1) && (**(int **)(uintptr_t)(iRam00d1a3d4 + 0xd1a1a8) != 0)) &&
+        if (((iVar8 == -1) && (**(int **)(uintptr_t)((uintptr_t)iRam00d1a3d4) != 0)) &&
            (iVar3 = stub_ClientPlayer_isUnlockItem(), iVar3 == 0)) goto LAB_00d1a0fc;
       }
 LAB_00d1a13e:
@@ -1369,8 +1369,8 @@ LAB_00d1a486:
           fld_0x2fc_u32() = iVar2 + 4;
         }
         n1 = n1 * 0x78;
-        stub_BackPackGrid_setItem_2(fld_0x2ec_u32() + n1, uVar14, iVar1 % 0x100, 0xffffffff,(( (int)(iVar1 + ((uint)(iVar1 >> 0x1f) >> 0x18)) )>> 8), 1, 0, iRam00d1a3d8 + 0xd1a2f6, iRam00d1a3d8 + 0xd1a2f6);
-        stub_BackPackGrid_setItem_2(fld_0x2ec_u32() + n1 + 0x3c, uStack_44, uVar5, ((uint32_t *)(uintptr_t)*piVar9)[0xb], *(uint32_t *)(uintptr_t)*piVar9, 1, 0, iRam00d1a3dc + 0xd1a32a, iRam00d1a3dc + 0xd1a32a);
+        stub_BackPackGrid_setItem_2(fld_0x2ec_u32() + n1, uVar14, iVar1 % 0x100, 0xffffffff,(( (int)(iVar1 + ((uint)(iVar1 >> 0x1f) >> 0x18)) )>> 8), 1, 0, (uintptr_t)iRam00d1a3d8, (uintptr_t)iRam00d1a3d8);
+        stub_BackPackGrid_setItem_2(fld_0x2ec_u32() + n1 + 0x3c, uStack_44, uVar5, ((uint32_t *)(uintptr_t)*piVar9)[0xb], *(uint32_t *)(uintptr_t)*piVar9, 1, 0, (uintptr_t)iRam00d1a3dc, (uintptr_t)iRam00d1a3dc);
         pcVar17 = (decltype(pcVar17))(uintptr_t)(*(FnPtr_t *)(uintptr_t)(fld_0x0_u32() + 0x304));
         uVar14 = stub_BackPackGrid_getIndex(fld_0x2ec_u32() + n1);
         (*pcVar17)(this,uVar14);
@@ -1388,7 +1388,7 @@ LAB_00d1a486:
                *(int *)(uintptr_t)(fld_0x2ec_u32() + n1 + 0x28);
         }
         if ((n3 == 0) && (*(int *)(uintptr_t)(*piVar9 + 8) == 0x2b40)) {
-          ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x124)))(this,iRam00d1a3e0 + 0xd1a3a0,1);
+          ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x124)))(this,(uintptr_t)iRam00d1a3e0,1);
         }
       }
 LAB_00d1a26e:
@@ -1429,7 +1429,7 @@ LAB_00d1a5a2:
 LAB_00d1a5cc:
       uVar6 = 0;
       do {
-        iVar4 = iRam00d1a714 + 0xd1a5e2;
+        iVar4 = (uintptr_t)iRam00d1a714;
         iVar2 = iVar2 + uVar6 * 0x78;
         stub_BackPackGrid_setItem_2(iVar2, 0, 0, 0xffffffff, 0, 1, 0, iVar4, iVar4);
         stub_BackPackGrid_setItem_2(iVar2 + 0x3c, 0, 0, 0xffffffff, 0, 1, 0, iVar4, iVar4);
@@ -1462,7 +1462,7 @@ LAB_00d1a6ba:
     if (iVar4 * 0x11111111 != 0) goto LAB_00d1a5cc;
     fld_0x2fc_u32() = fld_0x2f8_u32();
   }
-  ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x128)))(this,iRam00d1a718 + 0xd1a710,1);
+  ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x128)))(this,(uintptr_t)iRam00d1a718,1);
 LAB_00d1a680:
   uVar6 = 0;
   if (uStack_30 != 0) {

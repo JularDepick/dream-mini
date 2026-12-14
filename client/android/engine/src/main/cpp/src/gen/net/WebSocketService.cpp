@@ -26,7 +26,7 @@ typedef std::deque<std::string> WsDeque;
 // (0x00f8badc), 0x18/0x1c 指向 +0x10 的树头, 末字节 0x54 是 f0054_u8.
 WebSocketService::WebSocketService()
 {
-  // 未还原: *param_1 = *(int *)(iRam00f8bc1c + 0xf8bb9a) + 8;
+  // 未还原: *param_1 = *(int *)((uintptr_t)iRam00f8bc1c) + 8;
   __unres(raw_at(this, 0x8));
   this->f0010_u32 = 0;
   this->f0014_u32 = 0;
@@ -58,7 +58,7 @@ WebSocketService::~WebSocketService()
 {
   int32_t iVar1 = 0;
   int32_t iVar2 = 0;
-  // 未还原: *param_1 = *(int *)(iRam00f8b968 + 0xf8b916) + 8;
+  // 未还原: *param_1 = *(int *)((uintptr_t)iRam00f8b968) + 8;
   this->f0054_u8 = 0;
   if (this->f0050_u32 != 0) {
   delete reinterpret_cast<Ogre::OSThread *>(this->f0050_u32);

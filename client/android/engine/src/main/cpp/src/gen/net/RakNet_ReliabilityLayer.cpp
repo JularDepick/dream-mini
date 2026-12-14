@@ -531,7 +531,7 @@ int RakNet::ReliabilityLayer::BuildPacketFromSplitPacketList(RakNet::SplitPacket
   } while (uVar6 < __nf<uint32_t>(p1, 0xc));
   uVar2 = uVar2 + 7 >> 3;
   }
-  // 未还原: uVar3 = (*(code *)**(undefined4 **)(iRam010273b0 + 0x10272d8)) (uVar2,iRam010273b4 + 0x10272dc,uRam010273b8);
+  // 未还原: uVar3 = (*(code *)**(undefined4 **)((uintptr_t)iRam010273b0)) (uVar2,(uintptr_t)iRam010273b4,uRam010273b8);
   // 未还原: *(undefined4 *)(iVar1 + 0x44) = uVar3;
   // 未还原: *(undefined4 *)(iVar1 + 0x48) = 0;
   uVar2 = __nf<uint32_t>(p1, 0xc);
@@ -1522,9 +1522,9 @@ void RakNet::ReliabilityLayer::HandleSocketReceiveFromConnectedPlayer(char const
   iVar25 = __unres() + 0x7fffffd8;
   piVar37 = ((uint32_t)__unres());
   // 未还原: *(uint *)(&param_13 + iRam0102a46c) = param_3;
-  // 未还原: *(uint *)((int)auStack_7ffffffc + iRam0102a46c + 0x7fffffd8) = param_3;
-  // 未还原: *(undefined4 *)((int)auStack_7ffffffc + iRam0102a46c + 0x7fffffdc) = 0;
-  // 未还原: *(int *)(&param_14 + iRam0102a46c) = iRam0102a470 + 0x102a192;
+  // 未还原: *(uint *)((int)auStack_7ffffffc + (uintptr_t)iRam0102a46c) = param_3;
+  // 未还原: *(undefined4 *)((int)auStack_7ffffffc + (uintptr_t)iRam0102a46c) = 0;
+  // 未还原: *(int *)(&param_14 + iRam0102a46c) = (uintptr_t)iRam0102a470;
 // 编译降级: puVar36 = ((uintptr_t)&uStack0000010c + __unres)();
   // 未还原: *(undefined1 **)(&param_18 + iRam0102a46c) = puVar36;
   __unres(puVar36,p1,((uint32_t)__unres()), ((uint32_t)__unres()));
@@ -3274,7 +3274,7 @@ if (0) {
   uVar11 = __unres(((uintptr_t)this));
   iStack_3c = (int)uVar11;
   if (iStack_3c == 0) {
-  // 未还原: (*(code *)**(undefined4 **)(iRam01028cf8 + 0x1028cb8))(iRam01028cfc + 0x1028cbc,uRam01028d00);
+  // 未还原: (*(code *)**(undefined4 **)((uintptr_t)iRam01028cf8))((uintptr_t)iRam01028cfc,uRam01028d00);
   return;
   }
   uVar3 = n2 + 7U >> 3;
@@ -3538,7 +3538,7 @@ void RakNet::ReliabilityLayer::SplitPacket(RakNet::InternalPacket* p1)
   piStack_60 = (uintptr_t)(((uintptr_t)auStack_70) + iVar2 + 8);
   }
   else {
-  // 未还原: piStack_60 = (int *)(*(code *)**(undefined4 **)(iRam01028a4c + 0x1028a00)) (uVar3,iRam01028a50 + 0x1028a04,uRam01028a54);
+  // 未还原: piStack_60 = (int *)(*(code *)**(undefined4 **)((uintptr_t)iRam01028a4c)) (uVar3,(uintptr_t)iRam01028a50,uRam01028a54);
   iVar1 = __nf<uint32_t>(p1, 0x14);
   }
   uStack_68 = (uint)(uVar3 <= uVar8);
@@ -3686,7 +3686,7 @@ void RakNet::ReliabilityLayer::SplitPacket(RakNet::InternalPacket* p1)
   }
   __unres(((uintptr_t)this),p1);
   if (uStack_68 == 0) {
-  // 未还原: (*(code *)**(undefined4 **)(iRam01028a38 + 0x102899a)) (piStack_60,iRam01028a3c + 0x102899e,uRam01028a40);
+  // 未还原: (*(code *)**(undefined4 **)((uintptr_t)iRam01028a38)) (piStack_60,(uintptr_t)iRam01028a3c,uRam01028a40);
   }
   return;
   }

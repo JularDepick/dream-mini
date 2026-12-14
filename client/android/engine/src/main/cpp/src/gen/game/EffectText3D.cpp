@@ -116,7 +116,7 @@ EffectText3D::EffectText3D()
 
   (*(uint8_t *)((char *)thAt<0x4>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x8>(this))) = 0;
-  puVar6 = *(uint32_t **)(iRam009a6108 + 0x9a5fe8);
+  puVar6 = *(uint32_t **)((uintptr_t)iRam009a6108);
   uStack_34 = *puVar6;
   uStack_30 = puVar6[1];
   uStack_2c = puVar6[2];
@@ -131,7 +131,7 @@ EffectText3D::EffectText3D()
   ((ui01_Fn)(*(void **)(*piVar1 + 0x44)))(piVar1);
   iVar5 = (*(uint32_t *)((char *)thAt<0x8>(this)));
   if (__b_p2 == 0) {
-    stub_func_0x0187157c(iVar5 + 0x114,iRam009a6120 + 0x9a60e0,0);
+    stub_func_0x0187157c(iVar5 + 0x114,(uintptr_t)iRam009a6120,0);
   }
   else {
     uVar2 = r52_strlen(__b_p2);
@@ -176,7 +176,7 @@ EffectText3D::EffectText3D(World* p1, char const* p2, WCoord const& p3, int n4, 
 
   (*(uint8_t *)((char *)thAt<0x4>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x8>(this))) = 0;
-  puVar6 = *(uint32_t **)(iRam009a6108 + 0x9a5fe8);
+  puVar6 = *(uint32_t **)((uintptr_t)iRam009a6108);
   uStack_34 = *puVar6;
   uStack_30 = puVar6[1];
   uStack_2c = puVar6[2];
@@ -191,7 +191,7 @@ EffectText3D::EffectText3D(World* p1, char const* p2, WCoord const& p3, int n4, 
   ((ui01_Fn)(*(void **)(*piVar1 + 0x44)))(piVar1);
   iVar5 = (*(uint32_t *)((char *)thAt<0x8>(this)));
   if (__b_p2 == 0) {
-    stub_func_0x0187157c(iVar5 + 0x114,iRam009a6120 + 0x9a60e0,0);
+    stub_func_0x0187157c(iVar5 + 0x114,(uintptr_t)iRam009a6120,0);
   }
   else {
     uVar2 = r52_strlen(__b_p2);

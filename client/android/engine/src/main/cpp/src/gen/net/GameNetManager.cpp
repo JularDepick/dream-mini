@@ -705,7 +705,7 @@ GameNetManager::GameNetManager()
   __nf<uint32_t>(this, 0x64) = ((uint32_t)__unres());
   __unres(((uintptr_t)((uintptr_t)this) + 0x1a),x1 + 0x10);
   __nf<uint32_t>(this, 0x6c) = ((uint32_t)__unres());
-  // 未还原: *(int **)(iRam00849c14 + 0x849b1a) = param_1;
+  // 未还原: *(int **)((uintptr_t)iRam00849c14) = param_1;
   return;
 }
 
@@ -727,7 +727,7 @@ GameNetManager::~GameNetManager()
   uintptr_t puVar8 = 0;
   uintptr_t puVar9 = 0;
   uint8_t auStack_2c[8];
-  // 未还原: *param_1 = *(int *)(iRam0084926c + 0x84909a) + 8;
+  // 未还原: *param_1 = *(int *)((uintptr_t)iRam0084926c) + 8;
   if ((uintptr_t)__nf<uint32_t>(this, 0x70) != 0) {
   __unres();
   __nf<uint32_t>(this, 0x70) = 0;

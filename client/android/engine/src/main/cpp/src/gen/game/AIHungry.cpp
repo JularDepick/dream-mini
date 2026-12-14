@@ -20,7 +20,7 @@ AIHungry::AIHungry()
 // ---- ~AIHungry @ 006b0d0c
 AIHungry::~AIHungry()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006b0d24 + 0x6b0d16) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006b0d24) + 8U;
   AIBase::~AIBase();
   return;
 }
@@ -62,7 +62,7 @@ void AIHungry::update()
     uVar2 = (uintptr_t)f0008_ptr;
     uVar3 = *(uintptr_t *)(uVar2 + 0x0);
     ((ui01_Fn)(*(void **)(uVar3 + 0x148)))(uVar2,0x25);
-    stub_stub_ClientActor_playSound(uVar2,(uintptr_t)(iRam006b0dc8 + 0x6b0dc0),1.0f,1.0f,3);
+    stub_stub_ClientActor_playSound(uVar2,(uintptr_t)((uintptr_t)iRam006b0dc8),1.0f,1.0f,3);
   }
   return;
 }

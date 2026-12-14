@@ -20,7 +20,7 @@ BlockMusicTone::BlockMusicTone()
 // ---- ~BlockMusicTone @ 006cfc60
 BlockMusicTone::~BlockMusicTone()
 {
-    __m<uint8_t>(this) = *(intptr_t *)((uintptr_t)iRam006cfc78 + 0x6cfc6a) + 8;
+    __m<uint8_t>(this) = *(intptr_t *)((uintptr_t)(uintptr_t)iRam006cfc78) + 8;
     stub_BlockMusicTone_BasicBlockMaterial_BasicBlockMaterial();
     return;
 }
@@ -36,7 +36,7 @@ void BlockMusicTone::init(int n1)
 // ---- getClassName @ 006cfa90
 int BlockMusicTone::getClassName() const
 {
-    return (int)(iRam006cfa98 + 0x6cfa96);
+    return (int)((uintptr_t)iRam006cfa98);
 }
 
 undefined4 BlockMusicTone::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

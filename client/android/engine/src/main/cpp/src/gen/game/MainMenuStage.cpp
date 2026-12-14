@@ -99,7 +99,7 @@ undefined4 MainMenuStage::getMaxFPS()
 // ---- getName @ 00a2b7fc
 int MainMenuStage::getName()
 {
-  return (int)(iRam00a2b804 + 0xa2b802);
+  return (int)((uintptr_t)iRam00a2b804);
 }
 
 // ---- getSelectRoleIndex @ 00a2caec
@@ -111,7 +111,7 @@ undefined4 MainMenuStage::getSelectRoleIndex()
 // ---- getTypeName @ 00a2b808
 int MainMenuStage::getTypeName()
 {
-  return (int)(iRam00a2b810 + 0xa2b80e);
+  return (int)((uintptr_t)iRam00a2b810);
 }
 
 // ---- isInGame @ 00a2b83c

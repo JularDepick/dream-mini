@@ -113,9 +113,9 @@ ARInterface::ARInterface()
 void ARInterface::addBodyAR3DRenderer()
 {
   JavaMethodInvokerBuilder *uVar1 = JavaMethodInvokerFactory::obtain();
-  uVar1 = uVar1->setClassName((const char *)(uintptr_t)(uint32_t)(iRam00e39420 + 0xe39404));
-  uVar1 = uVar1->setMethodName((const char *)(uintptr_t)(uint32_t)(iRam00e39424 + 0xe3940c));
-  uVar1 = uVar1->setSignature((const char *)(uintptr_t)(uint32_t)(iRam00e39428 + 0xe39414));
+  uVar1 = uVar1->setClassName((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e39420));
+  uVar1 = uVar1->setMethodName((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e39424));
+  uVar1 = uVar1->setSignature((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e39428));
   uVar1->call();
   return;
 }
@@ -124,9 +124,9 @@ void ARInterface::addBodyAR3DRenderer()
 void ARInterface::addWorldARRenderer()
 {
   JavaMethodInvokerBuilder *uVar1 = JavaMethodInvokerFactory::obtain();
-  uVar1 = uVar1->setClassName((const char *)(uintptr_t)(uint32_t)(iRam00e3945c + 0xe39440));
-  uVar1 = uVar1->setMethodName((const char *)(uintptr_t)(uint32_t)(iRam00e39460 + 0xe39448));
-  uVar1 = uVar1->setSignature((const char *)(uintptr_t)(uint32_t)(iRam00e39464 + 0xe39450));
+  uVar1 = uVar1->setClassName((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e3945c));
+  uVar1 = uVar1->setMethodName((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e39460));
+  uVar1 = uVar1->setSignature((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e39464));
   uVar1->call();
   return;
 }
@@ -135,9 +135,9 @@ void ARInterface::addWorldARRenderer()
 void ARInterface::addWorldBodyARRenderer()
 {
   JavaMethodInvokerBuilder *uVar1 = JavaMethodInvokerFactory::obtain();
-  uVar1 = uVar1->setClassName((const char *)(uintptr_t)(uint32_t)(iRam00e39498 + 0xe3947c));
-  uVar1 = uVar1->setMethodName((const char *)(uintptr_t)(uint32_t)(iRam00e3949c + 0xe39484));
-  uVar1 = uVar1->setSignature((const char *)(uintptr_t)(uint32_t)(iRam00e394a0 + 0xe3948c));
+  uVar1 = uVar1->setClassName((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e39498));
+  uVar1 = uVar1->setMethodName((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e3949c));
+  uVar1 = uVar1->setSignature((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e394a0));
   uVar1->call();
   return;
 }
@@ -146,9 +146,9 @@ void ARInterface::addWorldBodyARRenderer()
 void ARInterface::disableOrientationListener()
 {
   JavaMethodInvokerBuilder *uVar1 = JavaMethodInvokerFactory::obtain();
-  uVar1 = uVar1->setClassName((const char *)(uintptr_t)(uint32_t)(iRam00e396d4 + 0xe396b8));
-  uVar1 = uVar1->setMethodName((const char *)(uintptr_t)(uint32_t)(iRam00e396d8 + 0xe396c0));
-  uVar1 = uVar1->setSignature((const char *)(uintptr_t)(uint32_t)(iRam00e396dc + 0xe396c8));
+  uVar1 = uVar1->setClassName((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e396d4));
+  uVar1 = uVar1->setMethodName((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e396d8));
+  uVar1 = uVar1->setSignature((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e396dc));
   uVar1->call();
   return;
 }
@@ -157,9 +157,9 @@ void ARInterface::disableOrientationListener()
 void ARInterface::enableOrientationListener()
 {
   JavaMethodInvokerBuilder *uVar1 = JavaMethodInvokerFactory::obtain();
-  uVar1 = uVar1->setClassName((const char *)(uintptr_t)(uint32_t)(iRam00e39698 + 0xe3967c));
-  uVar1 = uVar1->setMethodName((const char *)(uintptr_t)(uint32_t)(iRam00e3969c + 0xe39684));
-  uVar1 = uVar1->setSignature((const char *)(uintptr_t)(uint32_t)(iRam00e396a0 + 0xe3968c));
+  uVar1 = uVar1->setClassName((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e39698));
+  uVar1 = uVar1->setMethodName((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e3969c));
+  uVar1 = uVar1->setSignature((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e396a0));
   uVar1->call();
   return;
 }
@@ -172,9 +172,9 @@ void ARInterface::isSupportable()
 void ARInterface::removeRenderer()
 {
   JavaMethodInvokerBuilder *uVar1 = JavaMethodInvokerFactory::obtain();
-  uVar1 = uVar1->setClassName((const char *)(uintptr_t)(uint32_t)(iRam00e394d4 + 0xe394b8));
-  uVar1 = uVar1->setMethodName((const char *)(uintptr_t)(uint32_t)(iRam00e394d8 + 0xe394c0));
-  uVar1 = uVar1->setSignature((const char *)(uintptr_t)(uint32_t)(iRam00e394dc + 0xe394c8));
+  uVar1 = uVar1->setClassName((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e394d4));
+  uVar1 = uVar1->setMethodName((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e394d8));
+  uVar1 = uVar1->setSignature((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e394dc));
   uVar1->call();
   return;
 }
@@ -183,9 +183,9 @@ void ARInterface::removeRenderer()
 void ARInterface::set2D()
 {
   JavaMethodInvokerBuilder *uVar1 = JavaMethodInvokerFactory::obtain();
-  uVar1 = uVar1->setClassName((const char *)(uintptr_t)(uint32_t)(iRam00e39594 + 0xe39574));
-  uVar1 = uVar1->setMethodName((const char *)(uintptr_t)(uint32_t)(iRam00e39598 + 0xe3957c));
-  uVar1 = uVar1->setSignature((const char *)(uintptr_t)(uint32_t)(iRam00e3959c + 0xe39584));
+  uVar1 = uVar1->setClassName((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e39594));
+  uVar1 = uVar1->setMethodName((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e39598));
+  uVar1 = uVar1->setSignature((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e3959c));
   uVar1->call();
   uVar1->getBoolean();
   return;
@@ -195,9 +195,9 @@ void ARInterface::set2D()
 void ARInterface::set3D()
 {
   JavaMethodInvokerBuilder *uVar1 = JavaMethodInvokerFactory::obtain();
-  uVar1 = uVar1->setClassName((const char *)(uintptr_t)(uint32_t)(iRam00e395d4 + 0xe395b4));
-  uVar1 = uVar1->setMethodName((const char *)(uintptr_t)(uint32_t)(iRam00e395d8 + 0xe395bc));
-  uVar1 = uVar1->setSignature((const char *)(uintptr_t)(uint32_t)(iRam00e395dc + 0xe395c4));
+  uVar1 = uVar1->setClassName((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e395d4));
+  uVar1 = uVar1->setMethodName((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e395d8));
+  uVar1 = uVar1->setSignature((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e395dc));
   uVar1->call();
   uVar1->getBoolean();
   return;
@@ -211,9 +211,9 @@ void ARInterface::setFrontCamera()
 void ARInterface::setMaskThreshold(float p1)
 {
   JavaMethodInvokerBuilder *uVar1 = JavaMethodInvokerFactory::obtain();
-  uVar1 = uVar1->setClassName((const char *)(uintptr_t)(uint32_t)(iRam00e39754 + 0xe39732));
-  uVar1 = uVar1->setMethodName((const char *)(uintptr_t)(uint32_t)(iRam00e39758 + 0xe3973a));
-  uVar1 = uVar1->setSignature((const char *)(uintptr_t)(uint32_t)(iRam00e3975c + 0xe39742));
+  uVar1 = uVar1->setClassName((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e39754));
+  uVar1 = uVar1->setMethodName((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e39758));
+  uVar1 = uVar1->setSignature((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e3975c));
   uVar1->addFloat(p1);
   uVar1->call();
   return;
@@ -223,9 +223,9 @@ void ARInterface::setMaskThreshold(float p1)
 void ARInterface::setMaxGradientBottom(float p1)
 {
   JavaMethodInvokerBuilder *uVar1 = JavaMethodInvokerFactory::obtain();
-  uVar1 = uVar1->setClassName((const char *)(uintptr_t)(uint32_t)(iRam00e39798 + 0xe39776));
-  uVar1 = uVar1->setMethodName((const char *)(uintptr_t)(uint32_t)(iRam00e3979c + 0xe3977e));
-  uVar1 = uVar1->setSignature((const char *)(uintptr_t)(uint32_t)(iRam00e397a0 + 0xe39786));
+  uVar1 = uVar1->setClassName((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e39798));
+  uVar1 = uVar1->setMethodName((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e3979c));
+  uVar1 = uVar1->setSignature((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e397a0));
   uVar1->addFloat(p1);
   uVar1->call();
   return;
@@ -243,9 +243,9 @@ void ARInterface::setRearCamera()
 void ARInterface::setRenderCameraBg(bool p1)
 {
   JavaMethodInvokerBuilder *uVar1 = JavaMethodInvokerFactory::obtain();
-  uVar1 = uVar1->setClassName((const char *)(uintptr_t)(uint32_t)(iRam00e39618 + 0xe395f6));
-  uVar1 = uVar1->setMethodName((const char *)(uintptr_t)(uint32_t)(iRam00e3961c + 0xe395fe));
-  uVar1 = uVar1->setSignature((const char *)(uintptr_t)(uint32_t)(iRam00e39620 + 0xe39606));
+  uVar1 = uVar1->setClassName((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e39618));
+  uVar1 = uVar1->setMethodName((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e3961c));
+  uVar1 = uVar1->setSignature((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e39620));
   uVar1->addBoolean(p1);
   uVar1->call();
   return;
@@ -255,9 +255,9 @@ void ARInterface::setRenderCameraBg(bool p1)
 void ARInterface::setSaveSDKData(bool p1)
 {
   JavaMethodInvokerBuilder *uVar1 = JavaMethodInvokerFactory::obtain();
-  uVar1 = uVar1->setClassName((const char *)(uintptr_t)(uint32_t)(iRam00e3965c + 0xe3963a));
-  uVar1 = uVar1->setMethodName((const char *)(uintptr_t)(uint32_t)(iRam00e39660 + 0xe39642));
-  uVar1 = uVar1->setSignature((const char *)(uintptr_t)(uint32_t)(iRam00e39664 + 0xe3964a));
+  uVar1 = uVar1->setClassName((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e3965c));
+  uVar1 = uVar1->setMethodName((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e39660));
+  uVar1 = uVar1->setSignature((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e39664));
   uVar1->addBoolean(p1);
   uVar1->call();
   return;
@@ -267,9 +267,9 @@ void ARInterface::setSaveSDKData(bool p1)
 void ARInterface::setShowDebugDrawing(bool p1)
 {
   JavaMethodInvokerBuilder *uVar1 = JavaMethodInvokerFactory::obtain();
-  uVar1 = uVar1->setClassName((const char *)(uintptr_t)(uint32_t)(iRam00e393a8 + 0xe39386));
-  uVar1 = uVar1->setMethodName((const char *)(uintptr_t)(uint32_t)(iRam00e393ac + 0xe3938e));
-  uVar1 = uVar1->setSignature((const char *)(uintptr_t)(uint32_t)(iRam00e393b0 + 0xe39396));
+  uVar1 = uVar1->setClassName((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e393a8));
+  uVar1 = uVar1->setMethodName((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e393ac));
+  uVar1 = uVar1->setSignature((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e393b0));
   uVar1->addBoolean(p1);
   uVar1->call();
   return;
@@ -279,9 +279,9 @@ void ARInterface::setShowDebugDrawing(bool p1)
 void ARInterface::setShowSpecialBg(bool p1)
 {
   JavaMethodInvokerBuilder *uVar1 = JavaMethodInvokerFactory::obtain();
-  uVar1 = uVar1->setClassName((const char *)(uintptr_t)(uint32_t)(iRam00e397dc + 0xe397ba));
-  uVar1 = uVar1->setMethodName((const char *)(uintptr_t)(uint32_t)(iRam00e397e0 + 0xe397c2));
-  uVar1 = uVar1->setSignature((const char *)(uintptr_t)(uint32_t)(iRam00e397e4 + 0xe397ca));
+  uVar1 = uVar1->setClassName((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e397dc));
+  uVar1 = uVar1->setMethodName((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e397e0));
+  uVar1 = uVar1->setSignature((const char *)(uintptr_t)(uint32_t)((uintptr_t)iRam00e397e4));
   uVar1->addBoolean(p1);
   uVar1->call();
   return;

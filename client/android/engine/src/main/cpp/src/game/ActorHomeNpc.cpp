@@ -283,13 +283,13 @@ uint32_t ActorHomeNpc::interact(uintptr_t p1, bool b2, bool b3) {
   uint uStack_20;
   uint32_t uStack_14;
 
-  if ((__b_p1 == 0) || (**(int **)(uintptr_t)(iRam00cfd6ac + 0xcfd606) == 0)) {
+  if ((__b_p1 == 0) || (**(int **)(uintptr_t)((uintptr_t)iRam00cfd6ac) == 0)) {
     uVar2 = 0;
   }
   else {
-    iVar4 = *(int *)(uintptr_t)(*(int *)(uintptr_t)(**(int **)(uintptr_t)(iRam00cfd6b0 + 0xcfd614) + 0xb4) + 0x8c);
+    iVar4 = *(int *)(uintptr_t)(*(int *)(uintptr_t)(**(int **)(uintptr_t)((uintptr_t)iRam00cfd6b0) + 0xb4) + 0x8c);
     iVar1 = stub_ClientPlayer_getUin(__b_p1);
-    if ((iVar4 != iVar1) && (*(int *)(uintptr_t)(**(int **)(uintptr_t)(iRam00cfd6b4 + 0xcfd630) + 0xd4) != 0)) {
+    if ((iVar4 != iVar1) && (*(int *)(uintptr_t)(**(int **)(uintptr_t)((uintptr_t)iRam00cfd6b4) + 0xd4) != 0)) {
       uStack_14 = fld_0x2cc_u32();
       uStack_20 = uStack_20 | 2;
       uVar2 = stub_GameNetManager_getInstance();
@@ -297,7 +297,7 @@ uint32_t ActorHomeNpc::interact(uintptr_t p1, bool b2, bool b3) {
       stub_GameNetManager_sendToClient(uVar2, uVar3, uRam00cfd6b8, auStack_28, 0, 1, 3, 1, 0);
       return 1;
     }
-    ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iRam00cfd6bc + 0xcfd68a)))->postOpenHomeNpc((int)(fld_0x2cc_u32()));
+    ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00cfd6bc)))->postOpenHomeNpc((int)(fld_0x2cc_u32()));
     uVar2 = 1;
   }
   return uVar2;
@@ -356,7 +356,7 @@ uint32_t ActorHomeNpc::init(int n1) {
   if (iVar3 == 0) {
     return 0;
   }
-  piVar4 = (int *)(uintptr_t)((DefManager*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iRam00cfd59c + 0xcfd48e)))->getMonsters();
+  piVar4 = (int *)(uintptr_t)((DefManager*)(uintptr_t)(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00cfd59c)))->getMonsters();
   if (piVar4[3] != 0) {
     iVar7 = piVar4[1];
     __uidivmod(n1, iVar7);
@@ -373,7 +373,7 @@ uint32_t ActorHomeNpc::init(int n1) {
             iVar8 = *(int *)(uintptr_t)(fld_0x70_i32() + 0x120);
             iVar10 = *(int *)(uintptr_t)(iVar7 + iRam00cfd5a0);
             if (iVar10 == 0) {
-              stub_func_0x0187157c(iVar8 + 0x118, iRam00cfd5a8 + 0xcfd594, 0);
+              stub_func_0x0187157c(iVar8 + 0x118, (uintptr_t)iRam00cfd5a8, 0);
             }
             else {
               uVar5 = stub_func_0x00642430(iVar10);
@@ -431,7 +431,7 @@ void ActorHomeNpc::initMobBody(uintptr_t p1, uintptr_t p2) {
   pcVar1 = (decltype(pcVar1))(uintptr_t)(*(char **)(uintptr_t)(__b_p1 + 0x18));
   if ((pcVar1 == (char *)(uintptr_t)0x0) || (*pcVar1 != 'p')) {
     uVar2 = stub_func_0x0064243c();
-    stub_func_0x00642448(auStack_110, iRam00cfd01c + 0xcfcfa4, uVar2);
+    stub_func_0x00642448(auStack_110, (uintptr_t)iRam00cfd01c, uVar2);
     stub_ActorBody_initMonster(this, auStack_110, 0x3f800000, 0, 0, 0, 0);
   }
   else {
@@ -485,7 +485,7 @@ void ActorHomeNpc::initHomeFruitEffect() {
 
   piVar6 = __ptr<int *>(fld_0x2d0_u32());
   if (piVar6 == (int *)(uintptr_t)0x0) {
-    puVar5 = (decltype(puVar5))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00cfd184 + 0xcfd0c4));
+    puVar5 = (decltype(puVar5))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00cfd184));
     uStack_2c = *puVar5;
     uStack_28 = puVar5[1];
     uStack_24 = puVar5[2];

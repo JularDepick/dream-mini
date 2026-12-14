@@ -19,7 +19,7 @@ AITargetNonTamed::AITargetNonTamed()
 // ---- ~AITargetNonTamed @ 0x006bcaa4
 AITargetNonTamed::~AITargetNonTamed()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006bcabc + 0x6bcaae) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006bcabc) + 8U;
   AIBase::~AIBase();
   return;
 }

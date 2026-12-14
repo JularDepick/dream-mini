@@ -16,7 +16,7 @@ AIWizardFly::AIWizardFly()
 // ---- ~AIWizardFly @ 006bf0b4
 AIWizardFly::~AIWizardFly()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006bf0cc + 0x6bf0be) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006bf0cc) + 8U;
   AIBase::~AIBase();
   return;
 }

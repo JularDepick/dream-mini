@@ -59,7 +59,7 @@ TriggerText::TriggerText()
   int iVar1;
 
   ((void)0);
-  iVar1 = *(int *)(iRam00e46e00 + 0xe46dba);
+  iVar1 = *(int *)((uintptr_t)iRam00e46e00);
   (*(uint32_t *)((char *)this + 0xe0)) = iVar1 + 0x88;
   (*(uint32_t *)((char *)this + 0x1cc)) = 0;
   (*(uint32_t *)((char *)this + 0x1d0)) = 0;
@@ -78,7 +78,7 @@ TriggerText::~TriggerText()
 {
   int iVar1;
 
-  iVar1 = *(int *)(iRam00e46c60 + 0xe46c48);
+  iVar1 = *(int *)((uintptr_t)iRam00e46c60);
   (*(uint32_t *)((char *)this + 0xe0)) = iVar1 + 0x88;
   ((void)0);
   return;

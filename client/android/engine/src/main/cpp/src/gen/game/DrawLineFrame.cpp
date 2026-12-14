@@ -93,8 +93,8 @@ DrawLineFrame::~DrawLineFrame()
   *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xa1>(this))) = 0xff;
   (*(uint8_t *)((char *)thAt<0xa0>(this))) = 0xff;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0xa3>(this))) = 0xff;
-  ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f7deec + 0xf7deac) + thVSlot<0x6c>()))))
-            ((int *)**(uint32_t **)(iRam00f7deec + 0xf7deac),(*(uint32_t *)((char *)thAt<0xa4>(this))));
+  ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)((uintptr_t)iRam00f7deec) + thVSlot<0x6c>()))))
+            ((int *)**(uint32_t **)((uintptr_t)iRam00f7deec),(*(uint32_t *)((char *)thAt<0xa4>(this))));
   puVar3 = (uint32_t *)(*(uint32_t *)((char *)thAt<0xd0>(this)));
   iVar4 = (*(uint32_t *)((char *)thAt<0xe0>(this)));
   iVar1 = (*(uint32_t *)((char *)thAt<0xbc>(this)));
@@ -123,7 +123,7 @@ int * DrawLineFrame::CreateClone()
 
   piVar1 = (int *)(uintptr_t)::operator new(0xe8);
   ((void)0);
-  *piVar1 = *(int *)(iRam00f7e250 + 0xf7e162) + 8;
+  *piVar1 = *(int *)((uintptr_t)iRam00f7e250) + 8;
   *(uint8_t *)(piVar1 + 0x28) = 0xff;
   *(uint8_t *)((int)(uintptr_t)piVar1 + 0xa1) = 0xff;
   *(uint8_t *)((int)(uintptr_t)piVar1 + 0xa2) = 0xff;
@@ -166,7 +166,7 @@ int * DrawLineFrame::CreateClone()
 // ---- GetTypeName @ 00f7de74
 int DrawLineFrame::GetTypeName()
 {
-  return (int)(iRam00f7de7c + 0xf7de7a);
+  return (int)((uintptr_t)iRam00f7de7c);
 }
 
 // ---- UpdateSelf @ 0x00f7de80 ----
@@ -199,7 +199,7 @@ void DrawLineFrame::Draw()
   if ((*(int32_t *)((char *)thAt<0xd4>(this))) != (*(int32_t *)((char *)thAt<0xc4>(this)))) {
     iVar6 = (*(int32_t *)((char *)thAt<0x2c>(this)));
     iVar7 = (*(int32_t *)((char *)thAt<0x30>(this)));
-    puVar8 = *(uint32_t **)(iRam00f7e060 + 0xf7df32);
+    puVar8 = *(uint32_t **)((uintptr_t)iRam00f7e060);
     ((ui01_Fn)(*(void **)(*(int *)*puVar8 + thVSlot<0x70>())))((int *)*puVar8,(*(uint32_t *)((char *)thAt<0xa4>(this))),2,0,0,0,0);
     puStack_38 = ui01_ptr<uint32_t *>((*(uint32_t *)((char *)thAt<0xcc>(this))));
     puStack_2c = ui01_ptr<uint32_t *>((*(uint32_t *)((char *)thAt<0xd0>(this))));
@@ -207,7 +207,7 @@ void DrawLineFrame::Draw()
     puVar13 = ui01_ptr<uint32_t *>((*(uint32_t *)((char *)thAt<0xc4>(this))));
     while (puVar9 != puVar13) {
       piVar10 = (int *)*puVar8;
-      puVar12 = *(uint32_t **)(iRam00f7e064 + 0xf7df7c);
+      puVar12 = *(uint32_t **)((uintptr_t)iRam00f7e064);
       pcVar11 = *(ui01_Fn *)(*piVar10 + 0x80);
       puVar14 = (uint32_t *)*puVar12;
       uVar1 = ui01_fb((float)(int32_t)ui01_w32(*puVar13));
@@ -292,7 +292,7 @@ void DrawLineFrame::CopyMembers(DrawLineFrame* p1)
     *(uint32_t *)(__b_p1 + 0xa0) = uVar1;
     stub_stub_func_0x00f743cc(__b_p1 + 0xbc,((uintptr_t)this) + 0xbc,uVar1,0xa0,v3);
     *(uint32_t *)(__b_p1 + 0xa4) = (*(uint32_t *)((char *)thAt<0xa4>(this)));
-    ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)(iRam00f7e140 + 0xf7e11c) + thVSlot<0x68>()))))();
+    ((ui01_Fn)(*(void **)(*(int *)(**(uint32_t **)((uintptr_t)iRam00f7e140) + thVSlot<0x68>()))))();
     *(uint32_t *)(__b_p1 + 0xa8) = (*(uint32_t *)((char *)thAt<0xa8>(this)));
     *(uint32_t *)(__b_p1 + 0xac) = (*(uint32_t *)((char *)thAt<0xac>(this)));
     *(uint32_t *)(__b_p1 + 0xb0) = (*(uint32_t *)((char *)thAt<0xb0>(this)));

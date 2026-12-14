@@ -83,7 +83,7 @@ int * SafeEditBox::CreateClone()
 // ---- GetTypeName @ 00f062d4
 int SafeEditBox::GetTypeName()
 {
-  return (int)(iRam00f062dc + 0xf062da);
+  return (int)((uintptr_t)iRam00f062dc);
 }
 
 // ---- OnInputMessage @ 00f064cc

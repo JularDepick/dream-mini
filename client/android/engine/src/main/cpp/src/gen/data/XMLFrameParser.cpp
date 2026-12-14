@@ -187,22 +187,22 @@ undefined4 XMLFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, boo
   uStack_34 = __b_v2;
   reinterpret_cast<XMLLayoutFrameParser *>(this)->LoadUIObjectParam(0, (*(Ogre::XMLNode *)(void *)ui01_zero), 0);
   (*thAt<0x8, uint32_t>(this)) = __b_p1;
-  iVar6 = iRam00f4b764 + 0xf4b4f0;
-  iVar7 = iRam00f4b768 + 0xf4b4f6;
+  iVar6 = (uintptr_t)iRam00f4b764;
+  iVar7 = (uintptr_t)iRam00f4b768;
   iVar2 = stub_stub_XMLNode_attribToString(&uStack_34, iVar6);
   if (iVar2 != 0) {
     uVar5 = (*thAt<0x8, uint32_t>(this));
     uVar3 = stub_stub_XMLNode_attribToInt(&uStack_34, iVar6);
     reinterpret_cast<Frame *>(uVar5)->SetClientID(uVar3);
   }
-  iVar6 = iRam00f4b76c + 0xf4b518;
+  iVar6 = (uintptr_t)iRam00f4b76c;
   iVar2 = stub_stub_XMLNode_attribToString(&uStack_34, iVar6);
   if (iVar2 != 0) {
     iVar2 = (*thAt<0x8, int32_t>(this));
     uVar1 = stub_stub_XMLNode_attribToBool(&uStack_34, iVar6);
     *(uint8_t *)(iVar2 + 0xb0) = uVar1;
   }
-  iVar6 = iRam00f4b770 + 0xf4b53a;
+  iVar6 = (uintptr_t)iRam00f4b770;
   iVar2 = stub_stub_XMLNode_attribToString(&uStack_34, iVar6);
   if (iVar2 == 0) {
     reinterpret_cast<LayoutFrame *>((*thAt<0x8, uint32_t>(this)))->SetFrameStrata((*(FRAMESTRATA_T *)(void *)ui01_zero));
@@ -211,7 +211,7 @@ undefined4 XMLFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, boo
     uVar3 = stub_stub_XMLNode_attribToString(&uStack_34, iVar6);
     reinterpret_cast<XMLLayoutFrameParser *>(this)->FrameStrataParser((char const *)(uintptr_t)(uVar3));
   }
-  iVar6 = iRam00f4b774 + 0xf4b55c;
+  iVar6 = (uintptr_t)iRam00f4b774;
   iVar2 = stub_stub_XMLNode_attribToString(&uStack_34, iVar6);
   if (iVar2 != 0) {
     iVar2 = (*thAt<0x8, int32_t>(this));
@@ -225,28 +225,28 @@ undefined4 XMLFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, boo
     }
     *(int *)(iVar4 + 0x1c) = iVar2;
   }
-  iVar6 = iRam00f4b77c + 0xf4b592;
+  iVar6 = (uintptr_t)iRam00f4b77c;
   iVar2 = stub_stub_XMLNode_attribToString(&uStack_34, iVar6);
   if (iVar2 != 0) {
     iVar2 = (*thAt<0x8, int32_t>(this));
     uVar1 = stub_stub_XMLNode_attribToBool(&uStack_34, iVar6);
     *(uint8_t *)(iVar2 + 0xb6) = uVar1;
   }
-  iVar6 = iRam00f4b780 + 0xf4b5b4;
+  iVar6 = (uintptr_t)iRam00f4b780;
   iVar2 = stub_stub_XMLNode_attribToString(&uStack_34, iVar6);
   if (iVar2 != 0) {
     uVar5 = (*thAt<0x8, uint32_t>(this));
     uVar3 = stub_stub_XMLNode_attribToBool(&uStack_34, iVar6);
     reinterpret_cast<Frame *>(uVar5)->SetClipState(uVar3);
   }
-  iVar6 = iRam00f4b784 + 0xf4b5d8;
+  iVar6 = (uintptr_t)iRam00f4b784;
   iVar2 = stub_stub_XMLNode_attribToString(&uStack_34, iVar6);
   if (iVar2 != 0) {
     uVar5 = (*thAt<0x8, uint32_t>(this));
     uVar3 = stub_stub_XMLNode_attribToBool(&uStack_34, iVar6);
     reinterpret_cast<Frame *>(uVar5)->SetClipByParentState(uVar3);
   }
-  iVar6 = iRam00f4b788 + 0xf4b5fc;
+  iVar6 = (uintptr_t)iRam00f4b788;
   iVar2 = stub_stub_XMLNode_attribToString(&uStack_34, iVar6);
   if (iVar2 != 0) {
     uVar3 = stub_stub_XMLNode_attribToString(&uStack_34, iVar6);
@@ -259,7 +259,7 @@ undefined4 XMLFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, boo
       stub_func_0x01871148(aiStack_2c[0] + -0xc,auStack_30);
     }
   }
-  iVar6 = iRam00f4b790 + 0xf4b63e;
+  iVar6 = (uintptr_t)iRam00f4b790;
   iVar2 = stub_stub_XMLNode_attribToString(&uStack_34, iVar6);
   if (iVar2 != 0) {
     iVar2 = (*thAt<0x8, int32_t>(this));
@@ -268,8 +268,8 @@ undefined4 XMLFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, boo
   }
   aiStack_2c[0] = stub_stub_XMLNode_iterateChild(&uStack_34);
   if (aiStack_2c[0] != 0) {
-    iVar2 = iRam00f4b794 + 0xf4b668;
-    iVar6 = iRam00f4b798 + 0xf4b66e;
+    iVar2 = (uintptr_t)iRam00f4b794;
+    iVar6 = (uintptr_t)iRam00f4b798;
     do {
       uVar3 = stub_stub_XMLNode_getName(aiStack_2c);
       iVar7 = r53_strcasecmp(uVar3,iVar2);
@@ -287,7 +287,7 @@ undefined4 XMLFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, boo
         *(uint8_t *)((*thAt<0x8, int32_t>(this)) + 7) = 1;
       }
       uVar3 = stub_stub_XMLNode_getName(aiStack_2c);
-      iVar7 = r53_strcasecmp(uVar3,iRam00f4b79c + 0xf4b6c0);
+      iVar7 = r53_strcasecmp(uVar3,(uintptr_t)iRam00f4b79c);
       if (iVar7 == 0) {
         iVar7 = this->FrameParserRecursive((Frame *)(uintptr_t)((*thAt<0x8, uint32_t>(this))), (*(Ogre::XMLNode *)(uintptr_t)(aiStack_2c[0])));
         if (iVar7 == 0) {
@@ -296,7 +296,7 @@ undefined4 XMLFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, boo
         *(uint8_t *)((*thAt<0x8, int32_t>(this)) + 8) = 1;
       }
       uVar3 = stub_stub_XMLNode_getName(aiStack_2c);
-      iVar7 = r53_strcasecmp(uVar3,iRam00f4b7a0 + 0xf4b6e6);
+      iVar7 = r53_strcasecmp(uVar3,(uintptr_t)iRam00f4b7a0);
       if (iVar7 == 0) {
         iVar7 = this->LoadFrameScript((Frame *)(uintptr_t)((*thAt<0x8, uint32_t>(this))), (*(Ogre::XMLNode *)(uintptr_t)(aiStack_2c[0])));
         if (iVar7 == 0) {
@@ -329,26 +329,26 @@ undefined4 XMLFrameParser::BackDropParser(Frame* p1, Ogre::XMLNode v2)
   int iStack_30;
   int aiStack_2c [2];
 
-  iVar8 = iRam00f4b0ac + 0xf4ae1e;
+  iVar8 = (uintptr_t)iRam00f4b0ac;
   uStack_34 = __b_v2;
   iVar3 = stub_stub_XMLNode_attribToString(&uStack_34, iVar8);
   if (iVar3 != 0) {
-    piVar9 = (int *)**(uint32_t **)(iRam00f4b0b0 + 0xf4ae38);
+    piVar9 = (int *)**(uint32_t **)((uintptr_t)iRam00f4b0b0);
     pcVar10 = *(ui01_Fn *)(*piVar9 + 0x4c);
     uVar4 = stub_stub_XMLNode_attribToString(&uStack_34, iVar8);
     uVar4 = (*pcVar10)(piVar9,uVar4,0,0,1,0,0);
     *(uint32_t *)(__b_p1 + 0x124) = uVar4;
   }
-  iVar8 = iRam00f4b0b4 + 0xf4ae64;
+  iVar8 = (uintptr_t)iRam00f4b0b4;
   iVar3 = stub_stub_XMLNode_attribToString(&uStack_34, iVar8);
   if (iVar3 != 0) {
-    piVar9 = (int *)**(uint32_t **)(iRam00f4b0b8 + 0xf4ae78);
+    piVar9 = (int *)**(uint32_t **)((uintptr_t)iRam00f4b0b8);
     pcVar10 = *(ui01_Fn *)(*piVar9 + 0x4c);
     uVar4 = stub_stub_XMLNode_attribToString(&uStack_34, iVar8);
     uVar4 = (*pcVar10)(piVar9,uVar4,0,0,1,0,0);
     *(uint32_t *)(__b_p1 + 0x120) = uVar4;
   }
-  iVar8 = iRam00f4b0bc + 0xf4aea4;
+  iVar8 = (uintptr_t)iRam00f4b0bc;
   iVar3 = stub_stub_XMLNode_attribToString(&uStack_34, iVar8);
   if (iVar3 != 0) {
     uVar1 = stub_stub_XMLNode_attribToBool(&uStack_34, iVar8);
@@ -356,14 +356,14 @@ undefined4 XMLFrameParser::BackDropParser(Frame* p1, Ogre::XMLNode v2)
   }
   iStack_30 = stub_stub_XMLNode_iterateChild(&uStack_34);
   if (iStack_30 != 0) {
-    iVar3 = iRam00f4b0c0 + 0xf4aed2;
-    iVar8 = iRam00f4b0c4 + 0xf4aed8;
+    iVar3 = (uintptr_t)iRam00f4b0c0;
+    iVar8 = (uintptr_t)iRam00f4b0c4;
     do {
       uVar4 = stub_stub_XMLNode_getName(&iStack_30);
       iVar5 = r53_strcasecmp(uVar4,iVar3);
       if ((iVar5 == 0) &&
          (aiStack_2c[0] = stub_stub_XMLNode_iterateChild(&iStack_30), aiStack_2c[0] != 0)) {
-        iVar5 = iRam00f4b0d0 + 0xf4af36;
+        iVar5 = (uintptr_t)iRam00f4b0d0;
         do {
           uVar4 = stub_stub_XMLNode_getName(aiStack_2c);
           iVar6 = r53_strcasecmp(uVar4,iVar8);
@@ -376,15 +376,15 @@ undefined4 XMLFrameParser::BackDropParser(Frame* p1, Ogre::XMLNode v2)
         } while (aiStack_2c[0] != 0);
       }
       uVar4 = stub_stub_XMLNode_getName(&iStack_30);
-      iVar5 = r53_strcasecmp(uVar4,iRam00f4b0c8 + 0xf4aee6);
+      iVar5 = r53_strcasecmp(uVar4,(uintptr_t)iRam00f4b0c8);
       if (iVar5 == 0) {
         aiStack_2c[0] = stub_stub_XMLNode_iterateChild(&iStack_30);
         if (aiStack_2c[0] == 0) {
           aiStack_2c[0] = 0;
         }
         else {
-          iVar5 = iRam00f4b0e8 + 0xf4b05a;
-          iVar6 = iRam00f4b0ec + 0xf4b060;
+          iVar5 = (uintptr_t)iRam00f4b0e8;
+          iVar6 = (uintptr_t)iRam00f4b0ec;
           do {
             uVar4 = stub_stub_XMLNode_getName(aiStack_2c);
             iVar7 = r53_strcasecmp(uVar4,iVar6);
@@ -399,10 +399,10 @@ undefined4 XMLFrameParser::BackDropParser(Frame* p1, Ogre::XMLNode v2)
         }
       }
       uVar4 = stub_stub_XMLNode_getName(&iStack_30);
-      iVar5 = r53_strcasecmp(uVar4,iRam00f4b0cc + 0xf4aefa);
+      iVar5 = r53_strcasecmp(uVar4,(uintptr_t)iRam00f4b0cc);
       if ((iVar5 == 0) &&
          (aiStack_2c[0] = stub_stub_XMLNode_iterateChild(&iStack_30), aiStack_2c[0] != 0)) {
-        iVar5 = iRam00f4b0d4 + 0xf4af8a;
+        iVar5 = (uintptr_t)iRam00f4b0d4;
         do {
           uVar4 = stub_stub_XMLNode_getName(aiStack_2c);
           iVar6 = r53_strcasecmp(uVar4,iVar5);
@@ -411,25 +411,25 @@ undefined4 XMLFrameParser::BackDropParser(Frame* p1, Ogre::XMLNode v2)
             *(uint32_t *)(__b_p1 + 0x104) = 6;
             *(uint32_t *)(__b_p1 + 0x108) = 6;
             *(uint32_t *)(__b_p1 + 0x10c) = 5;
-            iVar7 = iRam00f4b0d8 + 0xf4afcc;
+            iVar7 = (uintptr_t)iRam00f4b0d8;
             iVar6 = stub_stub_XMLNode_attribToString(aiStack_2c, iVar7);
             if (iVar6 != 0) {
               uVar4 = stub_stub_XMLNode_attribToInt(aiStack_2c, iVar7);
               *(uint32_t *)(__b_p1 + 0x100) = uVar4;
             }
-            iVar7 = iRam00f4b0dc + 0xf4afea;
+            iVar7 = (uintptr_t)iRam00f4b0dc;
             iVar6 = stub_stub_XMLNode_attribToString(aiStack_2c, iVar7);
             if (iVar6 != 0) {
               uVar4 = stub_stub_XMLNode_attribToInt(aiStack_2c, iVar7);
               *(uint32_t *)(__b_p1 + 0x108) = uVar4;
             }
-            iVar7 = iRam00f4b0e0 + 0xf4b00a;
+            iVar7 = (uintptr_t)iRam00f4b0e0;
             iVar6 = stub_stub_XMLNode_attribToString(aiStack_2c, iVar7);
             if (iVar6 != 0) {
               uVar4 = stub_stub_XMLNode_attribToInt(aiStack_2c, iVar7);
               *(uint32_t *)(__b_p1 + 0x104) = uVar4;
             }
-            iVar7 = iRam00f4b0e4 + 0xf4b02a;
+            iVar7 = (uintptr_t)iRam00f4b0e4;
             iVar6 = stub_stub_XMLNode_attribToString(aiStack_2c, iVar7);
             if (iVar6 != 0) {
               uVar4 = stub_stub_XMLNode_attribToInt(aiStack_2c, iVar7);
@@ -473,8 +473,8 @@ undefined4 XMLFrameParser::FrameParserRecursive(Frame* p1, Ogre::XMLNode v2)
 
   uStack_34 = __b_v2;
   iStack_30 = stub_stub_XMLNode_iterateChild(&uStack_34);
-  iVar5 = iRam00f4adf4 + 0xf4ac90;
-  iVar4 = iRam00f4adf8 + 0xf4ac94;
+  iVar5 = (uintptr_t)iRam00f4adf4;
+  iVar4 = (uintptr_t)iRam00f4adf8;
   while (iStack_30 != 0) {
     iVar2 = stub_IsUsedForCurPlatform(&iStack_30);
     if ((iVar2 != 0) && (iVar2 = stub_IsUsedForCurLangVer(&iStack_30), iVar2 != 0)) {
@@ -507,7 +507,7 @@ undefined4 XMLFrameParser::FrameParserRecursive(Frame* p1, Ogre::XMLNode v2)
         }
         else {
           reinterpret_cast<FrameManager *>((uintptr_t)(*(uint32_t *)(uintptr_t)(iVar5 + iRam00f4ae00)))
-              ->RegisterObject(pObj, (char const *)(uintptr_t)(iRam00f4ae04 + 0xf4ad36));
+              ->RegisterObject(pObj, (char const *)(uintptr_t)((uintptr_t)iRam00f4ae04));
         }
         iStack_30 = stub_stub_XMLNode_iterateChild_2(&uStack_34, iStack_30);
         ui01_release(pObj);
@@ -547,8 +547,8 @@ undefined4 XMLFrameParser::LayersParser(Ogre::XMLNode v1, bool b2)
   uStack_4c = __b_v1;
   iStack_3c = stub_stub_XMLNode_iterateChild(&uStack_4c);
   while (iStack_3c != 0) {
-    iVar5 = iRam00f4b460 + 0xf4b11e;
-    iVar6 = iRam00f4b464 + 0xf4b124;
+    iVar5 = (uintptr_t)iRam00f4b460;
+    iVar6 = (uintptr_t)iRam00f4b464;
     uVar1 = stub_stub_XMLNode_getName(&iStack_3c);
     iVar2 = r53_strcasecmp(uVar1, iVar5);
     if (iVar2 == 0) {
@@ -556,8 +556,8 @@ undefined4 XMLFrameParser::LayersParser(Ogre::XMLNode v1, bool b2)
       iVar7 = 0;
       iVar2 = stub_stub_XMLNode_attribToString(&iStack_3c, iVar6);
       if (iVar2 != 0) {
-        iVar3 = iRam00f4b468 + 0xf4b150;
-        iVar4 = iRam00f4b46c + 0xf4b152;
+        iVar3 = (uintptr_t)iRam00f4b468;
+        iVar4 = (uintptr_t)iRam00f4b46c;
         do {
           uVar1 = stub_stub_XMLNode_attribToString(&iStack_3c, iVar3);
           iVar2 = r53_strcasecmp(uVar1, (*(uint32_t *)(uintptr_t)(iVar7 * 4 + iVar4)));
@@ -577,8 +577,8 @@ undefined4 XMLFrameParser::LayersParser(Ogre::XMLNode v1, bool b2)
         if ((iVar2 != 0) && (iVar2 = stub_IsUsedForCurLangVer(&iStack_38), iVar2 != 0)) {
           pObj = (UIObject *)0;
           pParser = (XMLUIObjectParser *)0;
-          std::string typeName((char const *)(uintptr_t)(iRam00f4b470 + 0xf4b20c));
-          reinterpret_cast<XMLManager *>((uintptr_t)(iRam00f4b474 + 0xf4b22a))
+          std::string typeName((char const *)(uintptr_t)((uintptr_t)iRam00f4b470));
+          reinterpret_cast<XMLManager *>((uintptr_t)((uintptr_t)iRam00f4b474))
               ->CreateObjectByType((*(Ogre::XMLNode *)(uintptr_t)(iStack_38)), pObj, pParser, typeName);
           if (pObj == (UIObject *)0) {
             if (pParser != (XMLUIObjectParser *)0) {
@@ -588,7 +588,7 @@ undefined4 XMLFrameParser::LayersParser(Ogre::XMLNode v1, bool b2)
             return (undefined4)0;
           }
           uVar1 = stub_stub_XMLNode_getName(&iStack_38);
-          iVar2 = r53_strcasecmp(uVar1, iRam00f4b478 + 0xf4b246);
+          iVar2 = r53_strcasecmp(uVar1, (uintptr_t)iRam00f4b478);
           if ((iVar2 == 0) && (iVar2 = stub_IsUsedForCurPlatform(&iStack_38), iVar2 != 0)) {
             XMLTextureParser *pTexture = new XMLTextureParser();
             *reinterpret_cast<int32_t *>(reinterpret_cast<char *>(pObj) + 0x164) = iVar7;
@@ -603,7 +603,7 @@ undefined4 XMLFrameParser::LayersParser(Ogre::XMLNode v1, bool b2)
           }
           else {
             uVar1 = stub_stub_XMLNode_getName(&iStack_38);
-            iVar2 = r53_strcasecmp(uVar1, iRam00f4b47c + 0xf4b258);
+            iVar2 = r53_strcasecmp(uVar1, (uintptr_t)iRam00f4b47c);
             if (iVar2 == 0) {
               XMLDrawLineFrameParser *pLine = new XMLDrawLineFrameParser();
               *reinterpret_cast<int32_t *>(reinterpret_cast<char *>(pObj) + 0xb8) = iVar7;
@@ -618,7 +618,7 @@ undefined4 XMLFrameParser::LayersParser(Ogre::XMLNode v1, bool b2)
             }
             else {
               uVar1 = stub_stub_XMLNode_getName(&iStack_38);
-              iVar2 = r53_strcasecmp(uVar1, iRam00f4b480 + 0xf4b26a);
+              iVar2 = r53_strcasecmp(uVar1, (uintptr_t)iRam00f4b480);
               if (iVar2 == 0) {
                 XMLLineShapeParser *pShape = new XMLLineShapeParser();
                 *reinterpret_cast<int32_t *>(reinterpret_cast<char *>(pObj) + 0xb0) = iVar7;
@@ -633,7 +633,7 @@ undefined4 XMLFrameParser::LayersParser(Ogre::XMLNode v1, bool b2)
               }
               else {
                 uVar1 = stub_stub_XMLNode_getName(&iStack_38);
-                iVar2 = r53_strcasecmp(uVar1, iRam00f4b484 + 0xf4b318);
+                iVar2 = r53_strcasecmp(uVar1, (uintptr_t)iRam00f4b484);
                 if (iVar2 == 0) {
                   XMLFontStringParser *pFont = new XMLFontStringParser();
                   *reinterpret_cast<int32_t *>(reinterpret_cast<char *>(pObj) + 0x10c) = iVar7;
@@ -648,7 +648,7 @@ undefined4 XMLFrameParser::LayersParser(Ogre::XMLNode v1, bool b2)
                 }
                 else {
                   uVar1 = stub_stub_XMLNode_getName(&iStack_38);
-                  iVar2 = r53_strcasecmp(uVar1, iRam00f4b488 + 0xf4b3ac);
+                  iVar2 = r53_strcasecmp(uVar1, (uintptr_t)iRam00f4b488);
                   if (iVar2 == 0) {
                     XMLModelViewParser *pModel = new XMLModelViewParser();
                     *reinterpret_cast<int32_t *>(reinterpret_cast<char *>(pObj) + 0x168) = iVar7;
@@ -663,10 +663,10 @@ undefined4 XMLFrameParser::LayersParser(Ogre::XMLNode v1, bool b2)
                   }
                   else {
                     uVar1 = stub_stub_XMLNode_getName(&iStack_38);
-                    iVar2 = r53_strcasecmp(uVar1, iRam00f4b48c + 0xf4b3fe);
+                    iVar2 = r53_strcasecmp(uVar1, (uintptr_t)iRam00f4b48c);
                     if (iVar2 != 0) {
                       uVar1 = stub_stub_XMLNode_getName(&iStack_38);
-                      iVar2 = r53_strcasecmp(uVar1, iRam00f4b490 + 0xf4b44a);
+                      iVar2 = r53_strcasecmp(uVar1, (uintptr_t)iRam00f4b490);
                       if (iVar2 != 0) {
                         goto LAB_00f4b1b6;
                       }
@@ -717,7 +717,7 @@ undefined4 XMLFrameParser::LoadFrameScript(Frame* p1, Ogre::XMLNode v2)
   auStack_2c[0] = __b_v2;
   aiStack_24[0] = stub_stub_XMLNode_iterateChild(auStack_2c);
   if (aiStack_24[0] != 0) {
-    iVar5 = iRam00f4ac68 + 0xf4abe8;
+    iVar5 = (uintptr_t)iRam00f4ac68;
     do {
       uVar1 = stub_stub_XMLNode_getName(aiStack_24);
       iVar6 = 0;

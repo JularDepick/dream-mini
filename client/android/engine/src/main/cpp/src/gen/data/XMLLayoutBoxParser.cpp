@@ -92,7 +92,7 @@ undefined4 XMLLayoutBoxParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2,
   uint8_t auStack_20 [4];
   int iStack_1c;
 
-  iVar3 = iRam00f80a10 + 0xf8091a;
+  iVar3 = (uintptr_t)iRam00f80a10;
   uStack_24 = __b_v2;
   reinterpret_cast<XMLFrameParser *>(this)->LoadUIObjectParam(0, (*(Ogre::XMLNode *)(void *)ui01_zero), 0);
   (*(uint32_t *)((char *)this + 0xc)) = __b_p1;
@@ -101,24 +101,24 @@ undefined4 XMLLayoutBoxParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2,
     uVar2 = stub_stub_XMLNode_attribToString(&uStack_24, iVar3);
     stub_func_0x018722e4(&iStack_1c,uVar2,auStack_20);
     reinterpret_cast<LayoutBox *>((*(uint32_t *)((char *)this + 0xc)))->setStyle((char const *)(uintptr_t)(iStack_1c));
-    if ((iStack_1c + -0xc != *(int *)(iRam00f80a14 + 0xf80956)) &&
+    if ((iStack_1c + -0xc != *(int *)((uintptr_t)iRam00f80a14)) &&
        (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_1c + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
       stub_func_0x01871148(iStack_1c + -0xc,auStack_20);
     }
   }
-  iVar3 = iRam00f80a18 + 0xf80964;
+  iVar3 = (uintptr_t)iRam00f80a18;
   iVar1 = stub_stub_XMLNode_hasAttrib(&uStack_24, iVar3);
   if (iVar1 != 0) {
     uVar2 = stub_stub_XMLNode_attribToInt(&uStack_24, iVar3);
     reinterpret_cast<LayoutBox *>((*(uint32_t *)((char *)this + 0xc)))->setSpaceX(uVar2);
   }
-  iVar3 = iRam00f80a1c + 0xf80974;
+  iVar3 = (uintptr_t)iRam00f80a1c;
   iVar1 = stub_stub_XMLNode_hasAttrib(&uStack_24, iVar3);
   if (iVar1 != 0) {
     uVar2 = stub_stub_XMLNode_attribToInt(&uStack_24, iVar3);
     reinterpret_cast<LayoutBox *>((*(uint32_t *)((char *)this + 0xc)))->setSpaceY(uVar2);
   }
-  iVar3 = iRam00f80a20 + 0xf80984;
+  iVar3 = (uintptr_t)iRam00f80a20;
   iVar1 = stub_stub_XMLNode_hasAttrib(&uStack_24, iVar3);
   if (iVar1 != 0) {
     uVar2 = stub_stub_XMLNode_attribToBool(&uStack_24, iVar3);

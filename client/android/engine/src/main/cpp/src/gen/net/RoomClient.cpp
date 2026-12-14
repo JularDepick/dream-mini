@@ -99,7 +99,7 @@ RoomClient::RoomClient()
   int32_t iVar3 = 0;
   int32_t iVar4 = 0;
   uint8_t auStack_2c[8];
-  // 未还原: *param_1 = *(int *)(iRam00851ad0 + 0x85178a) + 8;
+  // 未还原: *param_1 = *(int *)((uintptr_t)iRam00851ad0) + 8;
   __nf<uint32_t>(this, 0x4) = 0;
   __nf<uint32_t>(this, 0x8) = 0;
   __nf<uint8_t>(this, 0x3) = 0;
@@ -223,7 +223,7 @@ RoomClient::~RoomClient()
   int32_t iVar4 = 0;
   int32_t iVar5 = 0;
   uint8_t auStack_24[4];
-  // 未还原: *param_1 = *(int *)(iRam00851edc + 0x851bcc) + 8;
+  // 未还原: *param_1 = *(int *)((uintptr_t)iRam00851edc) + 8;
   __unres();
   iVar3 = __nf<uint32_t>(this, 0x680);
   if (iVar3 != 0) {
@@ -2319,9 +2319,9 @@ void RoomClient::reqCreateRoom(tagRoomInfo const& p1, int n2, bool b3, _cg_tmpl_
   iVar2 = __unres();
   iVar13 = __unres() + 0x7fffffd8;
   iVar7 = __unres() + 0x7fffffd8;
-  // 未还原: *(undefined4 *)((int)aiStack_7ffffffc + iRam0085f7dc + 0x7fffffe4) = param_4;
+  // 未还原: *(undefined4 *)((int)aiStack_7ffffffc + (uintptr_t)iRam0085f7dc) = param_4;
   iVar9 = __unres() + 0x85f7b0;
-  // 未还原: *(undefined4 *)((int)aiStack_7ffffffc + iRam0085f7dc + 0x7fffffe0) = param_3;
+  // 未还原: *(undefined4 *)((int)aiStack_7ffffffc + (uintptr_t)iRam0085f7dc) = param_3;
   iVar3 = __unres();
   if ((iVar3 == 0) || (iVar3 = __unres(), -1 < ((uint32_t)__unres()) << 0x1f)) {
   return;
@@ -2373,7 +2373,7 @@ void RoomClient::reqCreateRoom(tagRoomInfo const& p1, int n2, bool b3, _cg_tmpl_
   puVar11 = ((uint32_t)__unres());
   __unres(((uint32_t)__unres()));
   iVar5 = __unres(((uint32_t)__unres()));
-  // 未还原: *(uint *)((int)aiStack_7ffffffc + iVar2 + 0x7ffffff4) = (uint)(iVar5 != iRam0085fba0 + 0x85f8ba && iVar5 != 0);
+  // 未还原: *(uint *)((int)aiStack_7ffffffc + iVar2 + 0x7ffffff4) = (uint)(iVar5 != (uintptr_t)iRam0085fba0 && iVar5 != 0);
   // 未还原: *(int *)(&param_14 + iVar2) = iVar3 + 0xc;
   // 未还原: *(int *)(&param_13 + iVar2) = iVar3 + 0xc;
   uVar4 = ((uint32_t)__unres());
@@ -3332,10 +3332,10 @@ void RoomClient::reqHotRoomList(int n1, int n2, int n3)
   iVar10 = __unres();
   iVar4 = __unres();
   iVar11 = __unres() + 0x7fffffd8;
-  // 未还原: *(undefined4 *)((int)aiStack_7ffffffc + iRam00853260 + 0x7fffffe4) = param_2;
+  // 未还原: *(undefined4 *)((int)aiStack_7ffffffc + (uintptr_t)iRam00853260) = param_2;
 // 编译降级: puVar1 = ((uintptr_t)&uStack00000190 + __unres)();
-  // 未还原: *(undefined4 *)((int)aiStack_7ffffffc + iRam00853260 + 0x7fffffe0) = param_1;
-  // 未还原: *(undefined1 **)((int)aiStack_7ffffffc + iRam00853260 + 0x7fffffe8) = &param_6 + iRam00853260;
+  // 未还原: *(undefined4 *)((int)aiStack_7ffffffc + (uintptr_t)iRam00853260) = param_1;
+  // 未还原: *(undefined1 **)((int)aiStack_7ffffffc + (uintptr_t)iRam00853260) = &param_6 + iRam00853260;
 // 编译降级: __unres(((uintptr_t)&x5 + __unres)(),__unres() + 0x85302a,puVar1);
   iVar10 = iVar10 + 0x853036;
   puVar6 = ((uint32_t)__unres());
@@ -3537,8 +3537,8 @@ void RoomClient::reqJoinRoom(int n1, int n2, char const* p3, int n4)
   iVar3 = __unres();
   iVar11 = __unres() + 0x7fffffd8;
   iVar6 = __unres() + 0x7fffffd8;
-  // 未还原: *(undefined4 *)((int)auStack_7ffffffc + iRam008539d4 + 0x7fffffe8) = param_2;
-  // 未还原: *(undefined4 *)((int)auStack_7ffffffc + iRam008539d4 + 0x7fffffe4) = param_3;
+  // 未还原: *(undefined4 *)((int)auStack_7ffffffc + (uintptr_t)iRam008539d4) = param_2;
+  // 未还原: *(undefined4 *)((int)auStack_7ffffffc + (uintptr_t)iRam008539d4) = param_3;
   __unres(__unres() + 0x85365c,__unres(),2);
   iVar12 = __unres() + 0x85366e;
   __unres(__unres() + 0x85366c);
@@ -4188,7 +4188,7 @@ void RoomClient::reqReportRoomMembers(int n1, int n2)
   iVar2 = __unres();
   iVar13 = __unres() + 0x7fffffd8;
   iVar6 = __unres() + 0x854a24;
-  // 未还原: *(undefined4 *)((int)auStack_7ffffffc + iRam00854d80 + 0x7fffffe4) = param_3;
+  // 未还原: *(undefined4 *)((int)auStack_7ffffffc + (uintptr_t)iRam00854d80) = param_3;
   __unres(__unres() + 0x854a2a,__unres(),2);
   puVar1 = ((uintptr_t)&x11 + iVar2);
   __unres(__unres() + 0x854a38);
@@ -7937,7 +7937,7 @@ void RoomClient::updateNearbyLanRoom(tagRoomInfo const& p1)
   iVar8 = __unres() + 0x200;
   iVar9 = __unres() + 0x200;
   iVar10 = __unres() + 0x200;
-  // 未还原: *(int *)((int)auStack_224 + iRam0085f44c + 0x200) = iRam0085f448 + 0x85f102;
+  // 未还原: *(int *)((int)auStack_224 + iRam0085f44c + 0x200) = (uintptr_t)iRam0085f448;
   puVar16 = ((uint32_t)__unres());
   iVar13 = __unres(((uint32_t)__unres()));
   uVar17 = 0;

@@ -80,13 +80,13 @@ BlockEnchantTable::~BlockEnchantTable()
 // ---- getClassName @ 00da88f0
 int BlockEnchantTable::getClassName() const
 {
-  return (int)(iRam00da88f8 + 0xda88f6);
+  return (int)((uintptr_t)iRam00da88f8);
 }
 
 // ---- getGeomName @ 00da88fc
 int BlockEnchantTable::getGeomName()
 {
-  return (int)(iRam00da8904 + 0xda8902);
+  return (int)((uintptr_t)iRam00da8904);
 }
 
 // ---- onPlayRandEffect @ 00da8954
@@ -99,7 +99,7 @@ void BlockEnchantTable::onPlayRandEffect(World* p1, WCoord const& p2)
   int iStack_18;
   int iStack_14;
 
-  if (*(ui01_Fn *)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x20) == *(ui01_Fn *)(iRam00da89c0 + 0xda8964)) {
+  if (*(ui01_Fn *)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x20) == *(ui01_Fn *)((uintptr_t)iRam00da89c0)) {
     iVar1 = ui01_fldd((uintptr_t)__b_p1, (0x16a) * 4);
   }
   else {
@@ -108,7 +108,7 @@ void BlockEnchantTable::onPlayRandEffect(World* p1, WCoord const& p2)
   iStack_18 = ui01_fldd((uintptr_t)__b_p2, (1) * 4) * 100;
   iStack_14 = ui01_fldd((uintptr_t)__b_p2, (2) * 4) * 100 + 0x32;
   iStack_1c = ui01_fldd((uintptr_t)__b_p2, 0) * 100 + 0x32;
-  reinterpret_cast<EffectManager *>(iVar1)->playParticleEffect((char const *)(uintptr_t)(iRam00da89c4 + 0xda89b0), (*(WCoord *)(uintptr_t)(&iStack_1c)), 0x14, 0, 0, 0, 0x10, 0, (*(Ogre::ColorQuad *)(uintptr_t)(0xffffffff)), 0);
+  reinterpret_cast<EffectManager *>(iVar1)->playParticleEffect((char const *)(uintptr_t)((uintptr_t)iRam00da89c4), (*(WCoord *)(uintptr_t)(&iStack_1c)), 0x14, 0, 0, 0, 0x10, 0, (*(Ogre::ColorQuad *)(uintptr_t)(0xffffffff)), 0);
   return;
 }
 

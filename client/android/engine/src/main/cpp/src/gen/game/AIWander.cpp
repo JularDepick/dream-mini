@@ -20,7 +20,7 @@ AIWander::AIWander()
 // ---- ~AIWander @ 006be134
 AIWander::~AIWander()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006be14c + 0x6be13e) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006be14c) + 8U;
   AIBase::~AIBase();
   return;
 }

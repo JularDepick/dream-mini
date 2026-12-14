@@ -416,7 +416,7 @@ void AbsBodyAR::onCompleteLoadingRecordedKeyFrames(_cg_tmpl_std_vector_LoadedBon
 // ---- onLoadRecordedKeyFramesFail @ 0x00fa8d54 ----
 void AbsBodyAR::onLoadRecordedKeyFramesFail()
 {
-  showGameTips((char const *)(uintptr_t)(iRam00fa8d6c + 0xfa8d5c));
+  showGameTips((char const *)(uintptr_t)((uintptr_t)iRam00fa8d6c));
   f01d8_u8 = 0;
   return;
 }
@@ -493,7 +493,7 @@ void AbsBodyAR::recordKeyframe(IBodyARSDKData*)
 // ---- resetPlayDemo @ 0x00fa7924 ----
 void AbsBodyAR::resetPlayDemo()
 {
-  showGameTips((char const *)(uintptr_t)(iRam00fa7940 + 0xfa792c));
+  showGameTips((char const *)(uintptr_t)((uintptr_t)iRam00fa7940));
   rbPtrCast<AbsBodyARDemo>(f0084_u32)->setIndex((int32_t)0xffffffff);
   return;
 }
@@ -675,10 +675,10 @@ void AbsBodyAR::setUseWorldCenter(bool arg1)
 {
   f01d0_u8 = (unsigned char)arg1;
   if (!arg1) {
-    showGameTips((char const *)(uintptr_t)(iRam00fa7f38 + 0xfa7f2a));
+    showGameTips((char const *)(uintptr_t)((uintptr_t)iRam00fa7f38));
   }
   else {
-    showGameTips((char const *)(uintptr_t)(iRam00fa7f3c + 0xfa7f34));
+    showGameTips((char const *)(uintptr_t)((uintptr_t)iRam00fa7f3c));
   }
   return;
 }
@@ -709,7 +709,7 @@ void AbsBodyAR::stopPlayingDemo()
   f0064_u32 = 0;
   if (f007c_u8 != '\0') {
     f007c_u8 = 0;
-    showGameTips((char const *)(uintptr_t)(iRam00fa7920 + 0xfa791c));
+    showGameTips((char const *)(uintptr_t)((uintptr_t)iRam00fa7920));
   }
   return;
 }

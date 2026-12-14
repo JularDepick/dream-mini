@@ -131,7 +131,7 @@ void ClientFlyMob::load(uintptr_t p1, int n2) {
   iVar3 =(ClientMonster::load((uintptr_t)(iVar3), 0), 0);
   if (iVar3 != 0) {
     iVar3 = fld_0xa8_i32();
-    puVar5 = *(uint32_t **)(uintptr_t)(uint32_t)(iRam00d75c9c + 0xd75c48);
+    puVar5 = *(uint32_t **)(uintptr_t)(uint32_t)((uintptr_t)iRam00d75c9c);
     *(uint32_t *)(uintptr_t)(uint32_t)(iVar3 + 0x7c) = *puVar5;
     uVar6 = puVar5[2];
     *(uint32_t *)(uintptr_t)(uint32_t)(iVar3 + 0x80) = puVar5[1];
@@ -187,7 +187,7 @@ void ClientFlyMob::tick() {
   }
   if ((iVar3 < 1) || (fld_0x1c8_u32() = iVar3 + -1, iVar3 + -1 != 0)) goto LAB_00d75810;
   pcVar2 = *(FnPtr_t *)(uintptr_t)(uint32_t)(*(int *)(uintptr_t)fld_0x90_u32() + 0xa8);
-  if (pcVar2 == *(FnPtr_t *)(uintptr_t)(uint32_t)(iRam00d75890 + 0xd75846)) {
+  if (pcVar2 == *(FnPtr_t *)(uintptr_t)(uint32_t)((uintptr_t)iRam00d75890)) {
     uVar4 = CONCAT44(uVar1,((int *)(uintptr_t)fld_0x90_u32())[0x168]);
   }
   else {

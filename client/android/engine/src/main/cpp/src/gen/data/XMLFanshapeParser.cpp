@@ -13,14 +13,14 @@ static int32_t iRam00f7fa20 = 0;
 // ---- XMLFanshapeParser @ 0x00f7f9ec
 XMLFanshapeParser::XMLFanshapeParser() : XMLFrameParser()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam00f7fa04 + 0xf7f9fc) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam00f7fa04) + 8U;
   return;
 }
 
 // ---- ~XMLFanshapeParser @ 0x00f7fa08
 XMLFanshapeParser::~XMLFanshapeParser()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam00f7fa20 + 0xf7fa12) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam00f7fa20) + 8U;
   XMLFrameParser::~XMLFrameParser();
   return;
 }

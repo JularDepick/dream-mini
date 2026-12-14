@@ -23,7 +23,7 @@ void Block::clear()
 uint Block::clickCollide()
 {
   uint32_t const id = *(uint16_t *)((uintptr_t)this) & 0xfff;
-  DefManager *dm = reinterpret_cast<DefManager *>((uintptr_t)**(uint32_t **)(iRam011eed98 + 0x9c7960));
+  DefManager *dm = reinterpret_cast<DefManager *>((uintptr_t)**(uint32_t **)((uintptr_t)iRam011eed98));
 
   return (uint)*(uint32_t *)((uintptr_t)dm->getBlockDef((int)id, true) + 0xc);
 }
@@ -31,7 +31,7 @@ uint Block::clickCollide()
 float Block::getHeight()
 {
   uint32_t const id = *(uint16_t *)((uintptr_t)this) & 0xfff;
-  DefManager *dm = reinterpret_cast<DefManager *>((uintptr_t)**(uint32_t **)(iRam011eed98 + 0x9c7960));
+  DefManager *dm = reinterpret_cast<DefManager *>((uintptr_t)**(uint32_t **)((uintptr_t)iRam011eed98));
 
   return (float)*(int32_t *)((uintptr_t)dm->getBlockDef((int)id, true) + 0x50);
 }
@@ -39,7 +39,7 @@ float Block::getHeight()
 uint Block::gravityEffect()
 {
   uint32_t const id = *(uint16_t *)((uintptr_t)this) & 0xfff;
-  DefManager *dm = reinterpret_cast<DefManager *>((uintptr_t)**(uint32_t **)(iRam011eed98 + 0x9c7960));
+  DefManager *dm = reinterpret_cast<DefManager *>((uintptr_t)**(uint32_t **)((uintptr_t)iRam011eed98));
 
   return (uint)*(uint32_t *)((uintptr_t)dm->getBlockDef((int)id, true) + 0x20);
 }
@@ -54,7 +54,7 @@ undefined1 Block::lightAtten()
 {
   uint32_t const id = *(uint16_t *)((uintptr_t)this) & 0xfff;
 
-  return (undefined1)*(uint8_t *)(uintptr_t)((uintptr_t)*(uint32_t *)(iRam011ef52c + 0x9c79c8) + id);
+  return (undefined1)*(uint8_t *)(uintptr_t)((uintptr_t)*(uint32_t *)((uintptr_t)iRam011ef52c) + id);
 }
 
 void Block::lightSource()
@@ -65,7 +65,7 @@ void Block::lightSource()
 float Block::moveCollide()
 {
   uint32_t const id = *(uint16_t *)((uintptr_t)this) & 0xfff;
-  DefManager *dm = reinterpret_cast<DefManager *>((uintptr_t)**(uint32_t **)(iRam011eed98 + 0x9c7960));
+  DefManager *dm = reinterpret_cast<DefManager *>((uintptr_t)**(uint32_t **)((uintptr_t)iRam011eed98));
 
   return *(float *)((uintptr_t)dm->getBlockDef((int)id, true) + 0x10);
 }
@@ -74,7 +74,7 @@ float Block::moveCollide()
 undefined4 Block::placeDir()
 {
   uint32_t const id = *(uint16_t *)((uintptr_t)this) & 0xfff;
-  DefManager *dm = reinterpret_cast<DefManager *>((uintptr_t)**(uint32_t **)(iRam011eecf4 + 0x9c7a04));
+  DefManager *dm = reinterpret_cast<DefManager *>((uintptr_t)**(uint32_t **)((uintptr_t)iRam011eecf4));
 
   return (undefined4)*(uint32_t *)((uintptr_t)dm->getBlockDef((int)id, true) + 0x8);
 }

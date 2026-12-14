@@ -28,7 +28,7 @@ AIFollowParent::AIFollowParent(ClientMob* param_2, float param_3)
 // ---- ~AIFollowParent @ 006af738
 AIFollowParent::~AIFollowParent()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006af750 + 0x6af742) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006af750) + 8U;
   AIBase::~AIBase();
   return;
 }

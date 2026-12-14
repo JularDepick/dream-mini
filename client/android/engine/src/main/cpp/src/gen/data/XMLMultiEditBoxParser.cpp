@@ -129,7 +129,7 @@ undefined4 XMLMultiEditBoxParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode 
   uint32_t auStack_34 [2];
   int aiStack_2c [2];
 
-  iVar8 = iRam00f811dc + 0xf80edc;
+  iVar8 = (uintptr_t)iRam00f811dc;
   auStack_34[0] = __b_v2;
   reinterpret_cast<XMLFrameParser *>(this)->LoadUIObjectParam(0, (*(Ogre::XMLNode *)(void *)ui01_zero), 0);
   (*(uint32_t *)((char *)this + 0xc)) = __b_p1;
@@ -140,7 +140,7 @@ undefined4 XMLMultiEditBoxParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode 
     uVar4 = r53_strlen(uVar3);
     stub_func_0x0187157c(iVar2 + 0x164,uVar3,uVar4);
   }
-  iVar8 = iRam00f811e0 + 0xf80f14;
+  iVar8 = (uintptr_t)iRam00f811e0;
   iVar2 = stub_stub_XMLNode_attribToString(auStack_34, iVar8);
   if (iVar2 != 0) {
     iVar9 = (*(int32_t *)((char *)this + 0xc));
@@ -151,18 +151,18 @@ undefined4 XMLMultiEditBoxParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode 
       *(int *)((*(int32_t *)((char *)this + 0xc)) + 0x168) = *(int *)((*(int32_t *)((char *)this + 0xc)) + 0x168) << 1;
     }
   }
-  iVar8 = iRam00f811e8 + 0xf80f42;
+  iVar8 = (uintptr_t)iRam00f811e8;
   iVar2 = stub_stub_XMLNode_attribToString(auStack_34, iVar8);
   if (iVar2 != 0) {
     iVar2 = (*(int32_t *)((char *)this + 0xc));
     uVar3 = stub_stub_XMLNode_attribToInt(auStack_34, iVar8);
     *(uint32_t *)(iVar2 + 0x180) = uVar3;
   }
-  iVar8 = iRam00f811ec + 0xf80f62;
+  iVar8 = (uintptr_t)iRam00f811ec;
   iVar2 = stub_stub_XMLNode_attribToString(auStack_34, iVar8);
   if (iVar2 != 0) {
     uVar3 = stub_stub_XMLNode_attribToString(auStack_34, iVar8);
-    iVar2 = r53_strcasecmp(uVar3,iRam00f811f0 + 0xf80f78);
+    iVar2 = r53_strcasecmp(uVar3,(uintptr_t)iRam00f811f0);
     if (iVar2 == 0) {
       *(uint8_t *)((*(int32_t *)((char *)this + 0xc)) + 0x18c) = 0;
     }
@@ -170,10 +170,10 @@ undefined4 XMLMultiEditBoxParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode 
       *(uint8_t *)((*(int32_t *)((char *)this + 0xc)) + 0x18c) = 1;
     }
   }
-  iVar8 = iRam00f811f4 + 0xf80f90;
+  iVar8 = (uintptr_t)iRam00f811f4;
   iVar2 = stub_stub_XMLNode_hasAttrib(auStack_34, iVar8);
   if ((iVar2 != 0) &&
-     (piVar6 = *(int **)(iRam00f811f8 + 0xf80fa4),
+     (piVar6 = *(int **)((uintptr_t)iRam00f811f8),
      0x23 < *(int *)(*piVar6 + 0xd4) - *(int *)(*piVar6 + 0xd0))) {
     iVar9 = 0;
     iVar2 = 0;
@@ -194,9 +194,9 @@ undefined4 XMLMultiEditBoxParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode 
   }
   aiStack_2c[0] = stub_stub_XMLNode_iterateChild(auStack_34);
   if (aiStack_2c[0] != 0) {
-    iVar2 = iRam00f811fc + 0xf8104a;
-    iVar9 = iRam00f81200 + 0xf81050;
-    iVar8 = iRam00f81204 + 0xf81052;
+    iVar2 = (uintptr_t)iRam00f811fc;
+    iVar9 = (uintptr_t)iRam00f81200;
+    iVar8 = (uintptr_t)iRam00f81204;
     do {
       while( true ) {
         uVar3 = stub_stub_XMLNode_getName(aiStack_2c);
@@ -214,7 +214,7 @@ undefined4 XMLMultiEditBoxParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode 
             uVar1 = stub_stub_XMLNode_attribToInt(aiStack_2c, iVar8);
             *(uint8_t *)(iVar5 + 0x171) = uVar1;
           }
-          iVar7 = iRam00f81214 + 0xf810f6;
+          iVar7 = (uintptr_t)iRam00f81214;
           iVar5 = stub_stub_XMLNode_attribToString(aiStack_2c, iVar7);
           if (iVar5 != 0) {
             iVar5 = (*(int32_t *)((char *)this + 0xc));
@@ -223,23 +223,23 @@ undefined4 XMLMultiEditBoxParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode 
           }
         }
         uVar3 = stub_stub_XMLNode_getName(aiStack_2c);
-        iVar5 = r53_strcasecmp(uVar3,iRam00f81208 + 0xf81060);
+        iVar5 = r53_strcasecmp(uVar3,(uintptr_t)iRam00f81208);
         if (iVar5 == 0) {
-          iVar7 = iRam00f81338 + 0xf812a6;
+          iVar7 = (uintptr_t)iRam00f81338;
           iVar5 = stub_stub_XMLNode_attribToString(aiStack_2c, iVar7);
           if (iVar5 != 0) {
             iVar5 = (*(int32_t *)((char *)this + 0xc));
             uVar1 = stub_stub_XMLNode_attribToInt(aiStack_2c, iVar7);
             *(uint8_t *)(iVar5 + 0x176) = uVar1;
           }
-          iVar7 = iRam00f8133c + 0xf812cc;
+          iVar7 = (uintptr_t)iRam00f8133c;
           iVar5 = stub_stub_XMLNode_attribToString(aiStack_2c, iVar7);
           if (iVar5 != 0) {
             iVar5 = (*(int32_t *)((char *)this + 0xc));
             uVar1 = stub_stub_XMLNode_attribToInt(aiStack_2c, iVar7);
             *(uint8_t *)(iVar5 + 0x175) = uVar1;
           }
-          iVar7 = iRam00f81340 + 0xf812f2;
+          iVar7 = (uintptr_t)iRam00f81340;
           iVar5 = stub_stub_XMLNode_attribToString(aiStack_2c, iVar7);
           if (iVar5 != 0) {
             iVar5 = (*(int32_t *)((char *)this + 0xc));
@@ -248,23 +248,23 @@ undefined4 XMLMultiEditBoxParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode 
           }
         }
         uVar3 = stub_stub_XMLNode_getName(aiStack_2c);
-        iVar5 = r53_strcasecmp(uVar3,iRam00f8120c + 0xf81074);
+        iVar5 = r53_strcasecmp(uVar3,(uintptr_t)iRam00f8120c);
         if (iVar5 == 0) {
-          iVar7 = iRam00f8132c + 0xf81230;
+          iVar7 = (uintptr_t)iRam00f8132c;
           iVar5 = stub_stub_XMLNode_attribToString(aiStack_2c, iVar7);
           if (iVar5 != 0) {
             iVar5 = (*(int32_t *)((char *)this + 0xc));
             uVar1 = stub_stub_XMLNode_attribToInt(aiStack_2c, iVar7);
             *(uint8_t *)(iVar5 + 0x17a) = uVar1;
           }
-          iVar7 = iRam00f81330 + 0xf81256;
+          iVar7 = (uintptr_t)iRam00f81330;
           iVar5 = stub_stub_XMLNode_attribToString(aiStack_2c, iVar7);
           if (iVar5 != 0) {
             iVar5 = (*(int32_t *)((char *)this + 0xc));
             uVar1 = stub_stub_XMLNode_attribToInt(aiStack_2c, iVar7);
             *(uint8_t *)(iVar5 + 0x179) = uVar1;
           }
-          iVar7 = iRam00f81334 + 0xf8127c;
+          iVar7 = (uintptr_t)iRam00f81334;
           iVar5 = stub_stub_XMLNode_attribToString(aiStack_2c, iVar7);
           if (iVar5 != 0) {
             iVar5 = (*(int32_t *)((char *)this + 0xc));
@@ -273,7 +273,7 @@ undefined4 XMLMultiEditBoxParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode 
           }
         }
         uVar3 = stub_stub_XMLNode_getName(aiStack_2c);
-        iVar5 = r53_strcasecmp(uVar3,iRam00f81210 + 0xf81088);
+        iVar5 = r53_strcasecmp(uVar3,(uintptr_t)iRam00f81210);
         if (iVar5 == 0) break;
 LAB_00f8108e:
         aiStack_2c[0] = stub_stub_XMLNode_iterateChild_2(auStack_34, aiStack_2c[0]);
@@ -282,28 +282,28 @@ LAB_00f8108e:
         }
       }
       *(uint8_t *)((*(int32_t *)((char *)this + 0xc)) + 0x19c) = 1;
-      iVar7 = iRam00f81218 + 0xf81128;
+      iVar7 = (uintptr_t)iRam00f81218;
       iVar5 = stub_stub_XMLNode_attribToString(aiStack_2c, iVar7);
       if (iVar5 != 0) {
         iVar5 = (*(int32_t *)((char *)this + 0xc));
         uVar3 = stub_stub_XMLNode_attribToInt(aiStack_2c, iVar7);
         *(uint32_t *)(iVar5 + 0x194) = uVar3;
       }
-      iVar7 = iRam00f8121c + 0xf8114e;
+      iVar7 = (uintptr_t)iRam00f8121c;
       iVar5 = stub_stub_XMLNode_attribToString(aiStack_2c, iVar7);
       if (iVar5 != 0) {
         iVar5 = (*(int32_t *)((char *)this + 0xc));
         uVar1 = stub_stub_XMLNode_attribToInt(aiStack_2c, iVar7);
         *(uint8_t *)(iVar5 + 0x19a) = uVar1;
       }
-      iVar7 = iRam00f81220 + 0xf81174;
+      iVar7 = (uintptr_t)iRam00f81220;
       iVar5 = stub_stub_XMLNode_attribToString(aiStack_2c, iVar7);
       if (iVar5 != 0) {
         iVar5 = (*(int32_t *)((char *)this + 0xc));
         uVar1 = stub_stub_XMLNode_attribToInt(aiStack_2c, iVar7);
         *(uint8_t *)(iVar5 + 0x199) = uVar1;
       }
-      iVar7 = iRam00f81224 + 0xf8119a;
+      iVar7 = (uintptr_t)iRam00f81224;
       iVar5 = stub_stub_XMLNode_attribToString(aiStack_2c, iVar7);
       if (iVar5 == 0) goto LAB_00f8108e;
       iVar5 = (*(int32_t *)((char *)this + 0xc));

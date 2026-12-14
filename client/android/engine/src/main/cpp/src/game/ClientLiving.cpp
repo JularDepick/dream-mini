@@ -90,7 +90,7 @@ void ClientLiving::tick() {
   uint uStack_30;
   uint uStack_2c;
 
-  iVar6 = iRam00d652c0 + 0xd64fdc;
+  iVar6 = (uintptr_t)iRam00d652c0;
   if (0 < fld_0x1ec_u32()) {
     __fb(__asf(fld_0x1e4_u32()) - __asf(*(uint32_t *)(fld_0xa8_u32() + 0xc)));
     uVar1 = WrapAngleTo180();
@@ -227,7 +227,7 @@ LAB_00d65168:
         iVar9 = GenRandomInt(100);
         uStack_2c = (iVar3 - iVar9) + uStack_2c;
         uVar1 = ((FnPtr_t)(*(void **)(*(int *)(uintptr_t)fld_0x90_u32() + 0x20)))();
-        stub_EffectManager_playParticleEffect(uVar1, iRam00d6563c + 0xd653de, &uStack_34, 0x28, 0, 0, 1, 0x10, 0, 0xffffffff, 0);
+        stub_EffectManager_playParticleEffect(uVar1, (uintptr_t)iRam00d6563c, &uStack_34, 0x28, 0, 0, 1, 0x10, 0, 0xffffffff, 0);
       }
       if ((fld_0x38_u32() != 0 || fld_0x3c_u32() != 0) &&
          (iVar3 = ClientActor::getRidingActor(), iVar3 != 0)) {
@@ -398,7 +398,7 @@ uint32_t ClientLiving::attackedFrom(uintptr_t p1, uintptr_t p2) {
   uint32_t uStack_30;
   uint32_t uStack_2c;
 
-  iVar14 = iRam00d64984 + 0xd6464c;
+  iVar14 = (uintptr_t)iRam00d64984;
   iVar2 = ((FnPtr_t)(*(void **)(*(int *)(uintptr_t)fld_0x90_u32() + 8)))();
   if (iVar2 != 0) {
     return 0;
@@ -545,11 +545,11 @@ void ClientLiving::moveToPosition(uintptr_t p1, float f2, float f3, int n4) {
   int iVar1;
   uint32_t *puVar2;
 
-  puVar2 = *(uint32_t **)(iRam00d6346c + 0xd633f8);
+  puVar2 = *(uint32_t **)((uintptr_t)iRam00d6346c);
   iVar1 = ((ClientManager*)(uintptr_t)(*puVar2))->getCurGame();
   if (((iVar1 != 0) && (iVar1 = ((ClientManager*)(uintptr_t)(*puVar2))->getCurGame(), iVar1 != 0)) &&
-     (iVar1 = __dynamic_cast(iVar1,*(uint32_t *)(iRam00d63470 + 0xd6341e),
-                             *(uint32_t *)(iRam00d63474 + 0xd63420),0), iVar1 != 0)) {
+     (iVar1 = __dynamic_cast(iVar1,*(uint32_t *)((uintptr_t)iRam00d63470),
+                             *(uint32_t *)((uintptr_t)iRam00d63474),0), iVar1 != 0)) {
     n4 = n4 + *(int *)(iVar1 + 0xf8);
   }
   fld_0x1d8_u32() = __fldd((uintptr_t)__b_p1, 0);
@@ -790,7 +790,7 @@ void ClientLiving::addHPEffect(float f1) {
   if (iVar2 == 0) {
     return;
   }
-  iVar2 = stub_ClientManager_getGameData(*puVar10, iRam00d64c24 + 0xd64a58);
+  iVar2 = stub_ClientManager_getGameData(*puVar10, (uintptr_t)iRam00d64c24);
   if (iVar2 == 0) {
     return;
   }
@@ -984,7 +984,7 @@ LAB_00d64aee:
       uVar13 = __db((double)__asf(__v_f1));
       __db(__asd((uint64_t)CONCAT44((int)((uint64_t)uVar13 >> 0x20), (int)uVar13)) - __asd((uint64_t)CONCAT44(uRam00d64c14, uRam00d64c10)));
       uVar6 = __aeabi_d2iz();
-      stub_func_0x00642448(auStack_8c,iRam00d64c64 + 0xd64bd6,uVar6);
+      stub_func_0x00642448(auStack_8c,(uintptr_t)iRam00d64c64,uVar6);
       if (*(char *)((int)((uintptr_t)this) + iRam00d64c68) == '\0') {
         if (bVar12) {
           uStack_8e = *(uint8_t *)(iVar5 + iRam00d64f8c);
@@ -1005,7 +1005,7 @@ LAB_00d64aee:
       uVar13 = __db((double)__asf(__v_f1));
       __aeabi_dadd((int)uVar13,(int)((uint64_t)uVar13 >> 0x20),uRam00d64c10,uRam00d64c14);
       uVar6 = __aeabi_d2iz();
-      stub_func_0x00642448(auStack_8c,iRam00d64c50 + 0xd64b62,uVar6);
+      stub_func_0x00642448(auStack_8c,(uintptr_t)iRam00d64c50,uVar6);
       uStack_8e = *(uint8_t *)(iVar5 + iRam00d64c54);
       uStack_8f = *(uint8_t *)(iVar5 + iRam00d64c58);
       uStack_90 = *(uint8_t *)(iVar5 + iRam00d64c5c);
@@ -1028,7 +1028,7 @@ void ClientLiving::playHurtSound() {
   int iVar3;
 
   iVar3 = fld_0x0_u32();
-  if (*(FnPtr_t *)(iVar3 + 0x290) == (FnPtr_t)(iRam00d636c4 + 0xd63696)) {
+  if (*(FnPtr_t *)(iVar3 + 0x290) == (FnPtr_t)((uintptr_t)iRam00d636c4)) {
     uVar2 = uRam00d636c8;
   }
   else {
@@ -1036,7 +1036,7 @@ void ClientLiving::playHurtSound() {
     iVar3 = fld_0x0_u32();
   }
   uVar1 = ((FnPtr_t)(*(void **)(iVar3 + 0x294)))(this);
-  ClientActor::playSound(iRam00d636cc + 0xd636b4, uVar2, uVar1, 3);
+  ClientActor::playSound((uintptr_t)iRam00d636cc, uVar2, uVar1, 3);
   return;
 }
 
@@ -1047,7 +1047,7 @@ void ClientLiving::playDeathSound() {
   int iVar3;
 
   iVar3 = fld_0x0_u32();
-  if (*(FnPtr_t *)(iVar3 + 0x290) == (FnPtr_t)(iRam00d63710 + 0xd636e2)) {
+  if (*(FnPtr_t *)(iVar3 + 0x290) == (FnPtr_t)((uintptr_t)iRam00d63710)) {
     uVar2 = uRam00d63714;
   }
   else {
@@ -1055,7 +1055,7 @@ void ClientLiving::playDeathSound() {
     iVar3 = fld_0x0_u32();
   }
   uVar1 = ((FnPtr_t)(*(void **)(iVar3 + 0x294)))(this);
-  ClientActor::playSound(iRam00d63718 + 0xd63700, uVar2, uVar1, 3);
+  ClientActor::playSound((uintptr_t)iRam00d63718, uVar2, uVar1, 3);
   return;
 }
 
@@ -1073,7 +1073,7 @@ void ClientLiving::playStepSound() {
   __idiv(uVar3, 100);
   iVar1 = ((FnPtr_t)(*(void **)(*__ptr<int *>(fld_0x90_u32()) + 0x3c)))();
   if ((0 < iVar1) &&
-     (iVar1 = stub_DefManager_getBlockDef(**(uint32_t **)(iRam00d637c4 + 0xd637a6), iVar1, 1),
+     (iVar1 = stub_DefManager_getBlockDef(**(uint32_t **)((uintptr_t)iRam00d637c4), iVar1, 1),
      iVar1 != 0)) {
     stub_ClientActor_playSound_2(iVar1 + 0xb8, 4);
   }
@@ -1102,7 +1102,7 @@ void ClientLiving::playClimbStepSound() {
   iVar5 = __idiv(iVar8, 100);
   iVar1 = __idiv(iVar4, 100);
   iVar2 = __idiv(iVar6, 100);
-  piVar7 = *(int **)(iRam00d638b4 + 0xd63850);
+  piVar7 = *(int **)((uintptr_t)iRam00d638b4);
   piVar9 = piVar7 + 0xc;
   while( true ) {
     iStack_30 = iVar1 + (iVar4 + iVar1 * -100 >> 0x1f) + piVar7[1];
@@ -1115,7 +1115,7 @@ void ClientLiving::playClimbStepSound() {
       return;
     }
   }
-  iVar5 = stub_DefManager_getBlockDef(**(uint32_t **)(iRam00d638b8 + 0xd63898), iVar3, 1);
+  iVar5 = stub_DefManager_getBlockDef(**(uint32_t **)((uintptr_t)iRam00d638b8), iVar3, 1);
   ClientActor::playSound(iVar5 + 0xb8, 0x3f800000, 0x3f800000, 3);
   return;
 }
@@ -1273,7 +1273,7 @@ void ClientLiving::doActualItemSkillAttack(uintptr_t p1, uintptr_t v2, int n3) {
 
   if ((__b_p1 != 0) && (iVar1 = ((ClientActor *)__b_p1)->isDead(), iVar1 == 0)) {
     iVar1 = __fldd((uintptr_t)__b_p1, 0);
-    if (*(FnPtr_t *)(iVar1 + 0x44) != *(FnPtr_t *)(iRam00d63678 + 0xd635b0)) {
+    if (*(FnPtr_t *)(iVar1 + 0x44) != *(FnPtr_t *)((uintptr_t)iRam00d63678)) {
       iVar1 = ((FnPtr_t)(*(void **)(iVar1 + 0x44)))(__b_p1);
       if (iVar1 == 0) {
         return;
@@ -1296,8 +1296,8 @@ void ClientLiving::doActualItemSkillAttack(uintptr_t p1, uintptr_t v2, int n3) {
        (*(char *)(fld_0xa8_i32() + 0xa9) == '\0')) {
       uStack_4c = fld_0x38_i32() == 0 && fld_0x3c_i32() == 0;
     }
-    uStack_28 = __dynamic_cast(this,*(uint32_t *)(iRam00d6367c + 0xd6360c),
-                               *(uint32_t *)(iRam00d63680 + 0xd63610),0);
+    uStack_28 = __dynamic_cast(this,*(uint32_t *)((uintptr_t)iRam00d6367c),
+                               *(uint32_t *)((uintptr_t)iRam00d63680),0);
     ((ClientActor *)__b_p1)->attackedFrom((uintptr_t)(&uStack_5c), (uintptr_t)(this));
   }
   return;
@@ -1323,9 +1323,9 @@ void ClientLiving::livingHPtick() {
   uint32_t uStack_20;
   uint32_t uStack_1c;
 
-  iVar1 = stub_ClientManager_getGameData(**(uint32_t **)(iRam00d63a60 + 0xd6397c), iRam00d63a64 + 0xd63986);
+  iVar1 = stub_ClientManager_getGameData(**(uint32_t **)((uintptr_t)iRam00d63a60), (uintptr_t)iRam00d63a64);
   uStack_20 = 0;
-  piVar4 = *(int **)(iRam00d63a68 + 0xd63998);
+  piVar4 = *(int **)((uintptr_t)iRam00d63a68);
   iVar3 = *piVar4;
   uStack_1c = 0x3f800000;
   if ((iVar3 == 0) || (*(int *)(iVar3 + 0x90) == 0)) {
@@ -1390,8 +1390,8 @@ void ClientLiving::attachUIModelView(uintptr_t p1, int n2) {
   if (iVar2 == 0) {
     iVar2 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x2a4)))();
     fld_0x1d4_u32() = iVar2;
-    stub_Ogre_LogSetCurParam(iRam00d63b28 + 0xd63b06, 0x1ae, 2);
-    stub_Ogre_LogMessage(iRam00d63b2c + 0xd63b12, fld_0x1d4_u32());
+    stub_Ogre_LogSetCurParam((uintptr_t)iRam00d63b28, 0x1ae, 2);
+    stub_Ogre_LogMessage((uintptr_t)iRam00d63b2c, fld_0x1d4_u32());
     iVar2 = fld_0x1d4_u32();
     if (iVar2 == 0) {
       return;
@@ -1400,8 +1400,8 @@ void ClientLiving::attachUIModelView(uintptr_t p1, int n2) {
   uVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x2cc)))(this);
   stub_ActorBody_setScale(iVar2, uVar1);
   stub_LivingAttrib_applyEquips(fld_0xb0_u32(), fld_0x1d4_u32(), 6);
-  stub_Ogre_LogSetCurParam(iRam00d63b20 + 0xd63ab6, 0x1b4, 2);
-  stub_Ogre_LogMessage(iRam00d63b24 + 0xd63ac2, fld_0x1d4_u32(), __b_p1, n2);
+  stub_Ogre_LogSetCurParam((uintptr_t)iRam00d63b20, 0x1b4, 2);
+  stub_Ogre_LogMessage((uintptr_t)iRam00d63b24, fld_0x1d4_u32(), __b_p1, n2);
   stub_ActorBody_attachUIModelView(fld_0x1d4_u32(), __b_p1, n2, 1);
   ((FnPtr_t)(*(void **)(*(int *)(uintptr_t)fld_0xb0_u32() + 0x4c)))((int *)(uintptr_t)fld_0xb0_u32(),fld_0x1d4_u32());
   stub_ActorBody_playAnim(fld_0x1d4_u32(), 0);
@@ -1410,8 +1410,8 @@ void ClientLiving::attachUIModelView(uintptr_t p1, int n2) {
 
 // ---- detachUIModelView @ 00d63b30  (_ZN11ActorLiving17detachUIModelViewEi)
 void ClientLiving::detachUIModelView(int n1, uint32_t v2, uint32_t v3) {
-  stub_Ogre_LogSetCurParam(iRam00d63b60 + 0xd63b42, 0x1be, 2, v3, v3);
-  stub_Ogre_LogMessage(iRam00d63b64 + 0xd63b4e, fld_0x1d4_u32());
+  stub_Ogre_LogSetCurParam((uintptr_t)iRam00d63b60, 0x1be, 2, v3, v3);
+  stub_Ogre_LogMessage((uintptr_t)iRam00d63b64, fld_0x1d4_u32());
   if (fld_0x1d4_i32() != 0) {
     stub_ActorBody_detachUIModelView(fld_0x1d4_i32(), 0, 0);
   }
@@ -1438,8 +1438,8 @@ void ClientLiving::setAtkingTarget(uintptr_t p1) {
   }
   iVar1 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x140)))(__b_p1);
   if (((iVar1 == 5) &&
-      (iVar1 = __dynamic_cast(__b_p1,*(uint32_t *)(iRam00d63be4 + 0xd63bb0),
-                              *(uint32_t *)(iRam00d63be8 + 0xd63bb2),0), iVar1 != 0)) &&
+      (iVar1 = __dynamic_cast(__b_p1,*(uint32_t *)((uintptr_t)iRam00d63be4),
+                              *(uint32_t *)((uintptr_t)iRam00d63be8),0), iVar1 != 0)) &&
      (lVar2 = stub_ClientPlayer_getRidingVehicle(), lVar2 != 0)) {
     uVar3 = stub_ClientPlayer_getRidingVehicle(iVar1);
   }
@@ -1463,8 +1463,8 @@ uint32_t ClientLiving::getAtkingTarget() {
     uVar2 = 0;
   }
   else {
-    uVar2 = __dynamic_cast(iVar1,*(uint32_t *)(iRam00d63cbc + 0xd63cae),
-                           *(uint32_t *)(iRam00d63cc0 + 0xd63cb0),0);
+    uVar2 = __dynamic_cast(iVar1,*(uint32_t *)((uintptr_t)iRam00d63cbc),
+                           *(uint32_t *)((uintptr_t)iRam00d63cc0),0);
   }
   return uVar2;
 }
@@ -1591,8 +1591,8 @@ uint32_t ClientLiving::isNeedAddOxygenBuff() {
   if ((iVar1 == 5) && (1 < fld_0x94_u16())) {
     iVar1 = ClientActor::getRidingActor();
     if ((iVar1 == 0) ||
-       ((iVar1 = __dynamic_cast(iVar1,*(uint32_t *)(iRam00d63f30 + 0xd63f0c),
-                                *(uint32_t *)(iRam00d63f34 + 0xd63f0e),0), iVar1 == 0 ||
+       ((iVar1 = __dynamic_cast(iVar1,*(uint32_t *)((uintptr_t)iRam00d63f30),
+                                *(uint32_t *)((uintptr_t)iRam00d63f34),0), iVar1 == 0 ||
         ((*(uint *)(iVar1 + 0x1c4) & 0xfffffffb) == 0)))) {
       uVar2 = isApplyOxyPack();
     }
@@ -1635,7 +1635,7 @@ uintptr_t ClientLiving::isInsideTotem() {
   uint32_t uStack_2c;
 
   iVar1 = ((LivingAttrib*)(uintptr_t)(fld_0xb0_u32()))->isNewStatus();
-  iVar9 = iRam00d6422c + 0xd63f58;
+  iVar9 = (uintptr_t)iRam00d6422c;
   puVar6 = *(uint32_t **)(iVar9 + iRam00d64230);
   if (iVar1 == 0) {
     iVar1 = stub_DefManager_getBuffDef(*puVar6, 0x43, 1);
@@ -1765,7 +1765,7 @@ int ClientLiving::hasActivatedFurnaceOxy() {
   iStack_64 = 0;
   iStack_60 = 0;
   uStack_5c = 0;
-  iVar1 = stub_LuaInterface_get_lua_const(**(uint32_t **)(iRam00d643b4 + 0xd64264));
+  iVar1 = stub_LuaInterface_get_lua_const(**(uint32_t **)((uintptr_t)iRam00d643b4));
   iVar7 = *(int *)(iVar1 + 0x80);
   iVar4 = fld_0xa8_i32();
   iVar6 = *(int *)(iVar4 + 0x3c);
@@ -1822,7 +1822,7 @@ uint ClientLiving::isMineTool(int n1, uintptr_t p2, float f3) {
   int iVar2;
   uint uVar3;
 
-  iVar1 = stub_DefManager_getBlockDef(**(uint32_t **)(iRam00d64414 + 0xd643c4), n1, 1);
+  iVar1 = stub_DefManager_getBlockDef(**(uint32_t **)((uintptr_t)iRam00d64414), n1, 1);
   iVar2 = (__asf(*(uint32_t *)(iVar1 + 0x2c)) >= __asf(__v_f3));
   uVar3 = 0;
   if (iVar2 == 0) {
@@ -1854,10 +1854,10 @@ uint32_t ClientLiving::getMineBlockTicks(int n1, int n2, int n3, uintptr_t p4) {
   }
   iVar1 = ((FnPtr_t)(*(void **)(*__ptr<int *>(fld_0x90_u32()) + 0x6c)))();
   if ((iVar1 == 0) &&
-     (piVar2 = (int *)stub_BlockMaterialMgr_getMaterial(**(uint32_t **)(iRam00d645e8 + 0xd6445a), n2),
+     (piVar2 = (int *)stub_BlockMaterialMgr_getMaterial(**(uint32_t **)((uintptr_t)iRam00d645e8), n2),
      piVar2 != (int *)0x0)) {
-    iVar1 = __dynamic_cast(this,*(uint32_t *)(iRam00d645ec + 0xd64470),
-                           *(uint32_t *)(iRam00d645f0 + 0xd64472),0);
+    iVar1 = __dynamic_cast(this,*(uint32_t *)((uintptr_t)iRam00d645ec),
+                           *(uint32_t *)((uintptr_t)iRam00d645f0),0);
     uVar3 = ((FnPtr_t)(*(void **)(*piVar2 + 0xf8)))(piVar2,n3,iVar1);
     iVar4 = (__asf(uVar3) < __asf(0));
     if (iVar4 != 0) {
@@ -1866,7 +1866,7 @@ uint32_t ClientLiving::getMineBlockTicks(int n1, int n2, int n3, uintptr_t p4) {
     if (n1 == 0) {
       n1 = iRam00d645f4;
     }
-    iVar4 = stub_DefManager_getToolDef(**(uint32_t **)(iRam00d645f8 + 0xd644ac), n1);
+    iVar4 = stub_DefManager_getToolDef(**(uint32_t **)((uintptr_t)iRam00d645f8), n1);
     iVar5 = isMineTool((int)(uintptr_t)(n2), (uintptr_t)(iVar4), (float)(uintptr_t)(uRam00d645fc));
     iVar8 = 1;
     if (iVar5 != 0) {

@@ -34,7 +34,7 @@ BlockMusicLoop::BlockMusicLoop()
 // ---- ~BlockMusicLoop @ 006cfd14
 BlockMusicLoop::~BlockMusicLoop()
 {
-    __m<uint8_t>(this) = *(intptr_t *)((uintptr_t)iRam006cfd2c + 0x6cfd1e) + 8;
+    __m<uint8_t>(this) = *(intptr_t *)((uintptr_t)(uintptr_t)iRam006cfd2c) + 8;
     stub_BlockMusicLoop_BasicBlockMaterial_BasicBlockMaterial();
     return;
 }
@@ -42,7 +42,7 @@ BlockMusicLoop::~BlockMusicLoop()
 // ---- getClassName @ 006cfa68
 int BlockMusicLoop::getClassName() const
 {
-    return (int)(iRam006cfa70 + 0x6cfa6e);
+    return (int)((uintptr_t)iRam006cfa70);
 }
 
 void BlockMusicLoop::blockTick(World*, WCoord const&)
@@ -65,8 +65,8 @@ undefined4 BlockMusicLoop::getActivateSound()
 {
     intptr_t iVar1;
 
-    iVar1 = iRam006cfc04 + 0x6cfbf6;
-    stub_BlockMusicLoop_func_0x00642448(iVar1,iRam006cfc08 + 0x6cfbfc,*(uintptr_t *)((uintptr_t)__m<uint32_t>(&((BlockMaterial *)(uintptr_t)this)->f000c_u32) + 0xb4));
+    iVar1 = (uintptr_t)iRam006cfc04;
+    stub_BlockMusicLoop_func_0x00642448(iVar1,(uintptr_t)iRam006cfc08,*(uintptr_t *)((uintptr_t)__m<uint32_t>(&((BlockMaterial *)(uintptr_t)this)->f000c_u32) + 0xb4));
     return (undefined4)(iVar1);
 }
 

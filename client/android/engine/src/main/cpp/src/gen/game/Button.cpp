@@ -208,7 +208,7 @@ Button::Button()
   iVar2 = iRam00f74944;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x19f>(this))) = 0;
   stub_func_0x0187157c(reinterpret_cast<uintptr_t>(thAt<0x1c4>(this)),iVar2 + 0xf748e2,0);
-  stub_func_0x0187157c(reinterpret_cast<uintptr_t>(thAt<0x1cc>(this)),iRam00f74948 + 0xf748f2,0);
+  stub_func_0x0187157c(reinterpret_cast<uintptr_t>(thAt<0x1cc>(this)),(uintptr_t)iRam00f74948,0);
   (*(uint32_t *)((char *)thAt<0x1d4>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x1d0>(this))) = 0;
   return;
@@ -227,7 +227,7 @@ Button::Button(Button const& p1)
   Frame *pFrame;
 
   ((void)0);
-  iVar1 = *(int *)(iRam00f74bd8 + 0xf7497c) + 0xc;
+  iVar1 = *(int *)((uintptr_t)iRam00f74bd8) + 0xc;
   (*(uint32_t *)((char *)thAt<0x1c4>(this))) = (uint32_t)iVar1;
   (*(uint32_t *)((char *)thAt<0x1cc>(this))) = (uint32_t)iVar1;
   if ((*(uint32_t *)(__b_p1 + 0x164)) == 0) {
@@ -377,7 +377,7 @@ int * Button::CreateClone()
 // ---- GetTypeName @ 00f74728
 int Button::GetTypeName()
 {
-  return (int)(iRam00f74730 + 0xf7472e);
+  return (int)((uintptr_t)iRam00f74730);
 }
 
 // ---- isFrame @ 00f74734
@@ -407,7 +407,7 @@ void Button::UpdateSelf(float f1)
       iVar3 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(uVar1) / ui01_asf(uRam00f78164)));
       if (iVar2 != iVar3) {
         ui01_db((double)ui01_asf(uVar1));
-        reinterpret_cast<Frame *>(this)->CallScript((char const *)(uintptr_t)(0x34), (char const *)(uintptr_t)(iRam00f78168 + 0xf7809c));
+        reinterpret_cast<Frame *>(this)->CallScript((char const *)(uintptr_t)(0x34), (char const *)(uintptr_t)((uintptr_t)iRam00f78168));
       }
     }
     uVar4 = (*(uint32_t *)((char *)thAt<0x1bc>(this)));
@@ -420,7 +420,7 @@ void Button::UpdateSelf(float f1)
       iVar3 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(uVar5) / ui01_asf(uRam00f78164)));
       if ((iVar2 != iVar3) && (iVar2 = reinterpret_cast<Frame *>(this)->hasScriptsEvent(0x35), iVar2 != 0)) {
         ui01_db((double)ui01_asf(uVar5));
-        reinterpret_cast<Frame *>(this)->CallScript((char const *)(uintptr_t)(0x35), (char const *)(uintptr_t)(iRam00f7816c + 0xf78154));
+        reinterpret_cast<Frame *>(this)->CallScript((char const *)(uintptr_t)(0x35), (char const *)(uintptr_t)((uintptr_t)iRam00f7816c));
       }
     }
     iVar2 = (*(int32_t *)((char *)thAt<0xe0>(this)));
@@ -685,7 +685,7 @@ void Button::DrawCooldown()
   }
   uVar5 = ui01_fb((float)(int32_t)ui01_w32((*(int32_t *)((char *)thAt<0x34>(this))) - (*(int32_t *)((char *)thAt<0x2c>(this)))));
   uVar6 = ui01_fb((float)(int32_t)ui01_w32((*(int32_t *)((char *)thAt<0x38>(this))) - (*(int32_t *)((char *)thAt<0x30>(this)))));
-  puVar8 = (uint32_t *)(iRam00f762fc + 0xf762a0);
+  puVar8 = (uint32_t *)((uintptr_t)iRam00f762fc);
   this->DrawCooldownLastTriangle((Ogre::Vector2 *)(uintptr_t)(uVar4), iVar7, uVar5, uVar6, uVar1);
   puVar8 = (uint32_t *)*puVar8;
   piVar10 = (int *)*puVar8;
@@ -722,7 +722,7 @@ void Button::DrawCooldownBaseTriangle(Ogre::Vector2* p1, int n2, float f3, float
     else {
       ui01_aeabi_i2f((int32_t)ui01_w32(iVar8));
       __v_f4 = ui01_fb((float)(int32_t)ui01_w32(iVar8));
-      uVar1 = ui01_fb(ui01_asf(*(uint32_t *)**(uint32_t **)(iRam00f75348 + 0xf75012)) * ui01_asf(((uint32_t *)**(uint32_t **)(iRam00f75348 + 0xf75012))[5]));
+      uVar1 = ui01_fb(ui01_asf(*(uint32_t *)**(uint32_t **)((uintptr_t)iRam00f75348)) * ui01_asf(((uint32_t *)**(uint32_t **)((uintptr_t)iRam00f75348))[5]));
     }
     if (n2 - 2U < 7) {
       uVar9 = stub_stub___gnu_thumb1_case_uhi();
@@ -792,7 +792,7 @@ void Button::DrawCooldownLastTriangle(Ogre::Vector2* p1, int n2, float f3, float
     else {
       __v_f3 = ui01_aeabi_i2f((int32_t)ui01_w32(iVar7));
       __v_f4 = ui01_fb((float)(int32_t)ui01_w32(iVar7));
-      uVar1 = ui01_fb(ui01_asf(*(uint32_t *)**(uint32_t **)(iRam00f75a90 + 0xf757ae)) * ui01_asf(((uint32_t *)**(uint32_t **)(iRam00f75a90 + 0xf757ae))[5]));
+      uVar1 = ui01_fb(ui01_asf(*(uint32_t *)**(uint32_t **)((uintptr_t)iRam00f75a90)) * ui01_asf(((uint32_t *)**(uint32_t **)((uintptr_t)iRam00f75a90))[5]));
     }
     if (n2 - 1U < 8) {
       stub_stub___gnu_thumb1_case_uhi();
@@ -877,7 +877,7 @@ void Button::DrawFade()
     }
     uVar4 = ui01_fb((float)(int32_t)ui01_w32((*(int32_t *)((char *)thAt<0x34>(this))) - (*(int32_t *)((char *)thAt<0x2c>(this)))));
     uVar5 = ui01_fb((float)(int32_t)ui01_w32((*(int32_t *)((char *)thAt<0x38>(this))) - (*(int32_t *)((char *)thAt<0x30>(this)))));
-    puVar7 = (uint32_t *)(iRam00f77624 + 0xf775c6);
+    puVar7 = (uint32_t *)((uintptr_t)iRam00f77624);
     this->DrawFadeLastTriangle((Ogre::Vector2 *)(uintptr_t)(uVar3), iVar2, uVar4, uVar5, uVar1);
     puVar7 = (uint32_t *)*puVar7;
     piVar9 = (int *)*puVar7;
@@ -912,7 +912,7 @@ void Button::DrawFadeBaseTriangle(Ogre::Vector2* p1, int n2, float f3, float f4)
     else {
       ui01_aeabi_i2f((int32_t)ui01_w32(iVar6));
       __v_f4 = ui01_fb((float)(int32_t)ui01_w32(iVar6));
-      uVar1 = ui01_fb(ui01_asf(*(uint32_t *)**(uint32_t **)(iRam00f76698 + 0xf76342)) * ui01_asf(((uint32_t *)**(uint32_t **)(iRam00f76698 + 0xf76342))[5]));
+      uVar1 = ui01_fb(ui01_asf(*(uint32_t *)**(uint32_t **)((uintptr_t)iRam00f76698)) * ui01_asf(((uint32_t *)**(uint32_t **)((uintptr_t)iRam00f76698))[5]));
     }
     if (n2 - 1U < 7) {
       uVar2 = stub_stub___gnu_thumb1_case_uhi();
@@ -982,7 +982,7 @@ void Button::DrawFadeLastTriangle(Ogre::Vector2* p1, int n2, float f3, float f4,
     else {
       __v_f3 = ui01_aeabi_i2f((int32_t)ui01_w32(iVar6));
       __v_f4 = ui01_fb((float)(int32_t)ui01_w32(iVar6));
-      uVar1 = ui01_fb(ui01_asf(*(uint32_t *)**(uint32_t **)(iRam00f76da8 + 0xf76af6)) * ui01_asf(((uint32_t *)**(uint32_t **)(iRam00f76da8 + 0xf76af6))[5]));
+      uVar1 = ui01_fb(ui01_asf(*(uint32_t *)**(uint32_t **)((uintptr_t)iRam00f76da8)) * ui01_asf(((uint32_t *)**(uint32_t **)((uintptr_t)iRam00f76da8))[5]));
     }
     if (n2 - 1U < 8) {
       stub_stub___gnu_thumb1_case_uhi();
@@ -1079,7 +1079,7 @@ int Button::GetText()
   int iVar1;
 
   if ((*(int32_t *)((char *)thAt<0x188>(this))) == 0) {
-    iVar1 = iRam00f74dc4 + 0xf74dc4;
+    iVar1 = (uintptr_t)iRam00f74dc4;
   }
   else {
     iVar1 = reinterpret_cast<FontString *>((uintptr_t)(*(uint32_t *)((char *)thAt<0x188>(this))))->GetText();
@@ -1201,7 +1201,7 @@ void Button::SetAngle(float f1)
   iVar2 = (*(int32_t *)((char *)thAt<0xa0>(this)));
   uVar4 = 0;
   if ((*(int32_t *)((char *)thAt<0xa4>(this))) - iVar2 >> 3 != 0) {
-    iVar3 = iRam00f77a04 + 0xf779b4;
+    iVar3 = (uintptr_t)iRam00f77a04;
     do {
       while( true ) {
         uVar1 = ((ui01_Fn)(*(void **)(**(int **)(iVar2 + uVar4 * 8) + 4)))();
@@ -1287,18 +1287,18 @@ void Button::SetGray(bool b1)
       while (piVar5 = (int *)*puVar4, piVar5 != 0) {
         uVar1 = ((ui01_Fn)(*(void **)(*piVar5 + 4)))(piVar5);
         stub_func_0x018722e4(aiStack_24,uVar1,auStack_28);
-        iVar2 = stub_func_0x01870f5c(aiStack_24,iRam00f77714 + 0xf776ae);
+        iVar2 = stub_func_0x01870f5c(aiStack_24,(uintptr_t)iRam00f77714);
         if (iVar2 == 0) {
           reinterpret_cast<Texture *>(piVar5)->SetGray(b1);
         }
         else {
-          iVar2 = stub_func_0x01870f5c(aiStack_24,iRam00f77718 + 0xf776bc);
+          iVar2 = stub_func_0x01870f5c(aiStack_24,(uintptr_t)iRam00f77718);
           if (iVar2 == 0) {
             reinterpret_cast<FontString *>(piVar5)->SetGray(b1);
           }
         }
         iVar2 = aiStack_24[0] + -0xc;
-        if ((iVar2 == *(int *)(iRam00f77710 + 0xf7767e)) ||
+        if ((iVar2 == *(int *)((uintptr_t)iRam00f77710)) ||
            (iVar3 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_24[0] + -4)),-1,__ATOMIC_SEQ_CST), 0 < iVar3)) break;
         stub_func_0x01871148(iVar2,auStack_28);
         puVar4 = puVar4 + 2;
@@ -1343,7 +1343,7 @@ void Button::SetText(char const* p1, char const* p2)
   int iStack_28;
   int iStack_24;
 
-  iVar5 = iRam00f77c38 + 0xf77a26;
+  iVar5 = (uintptr_t)iRam00f77c38;
   if (__b_p1 == 0) {
     return;
   }
@@ -1354,7 +1354,7 @@ void Button::SetText(char const* p1, char const* p2)
   stub_func_0x0187157c(((uintptr_t)this) + 0x1c4,__b_p1,uVar1);
   uVar1 = r53_strlen(__b_p2);
   stub_func_0x0187157c(((uintptr_t)this) + 0x1cc,__b_p2,uVar1);
-  stub_func_0x018722e4(&iStack_28,iRam00f77c3c + 0xf77a6c,&iStack_24);
+  stub_func_0x018722e4(&iStack_28,(uintptr_t)iRam00f77c3c,&iStack_24);
   iVar2 = reinterpret_cast<Frame *>(this)->GetChildFrame((char const *)(uintptr_t)(iStack_28));
   if ((iVar2 == 0) ||
      (piVar4 = (int *)stub___dynamic_cast(iVar2,*(uint32_t *)(iVar5 + iRam00f77c40),
@@ -1363,7 +1363,7 @@ void Button::SetText(char const* p1, char const* p2)
     uVar1 = reinterpret_cast<UIObject *>(this)->GetName();
     uVar3 = r53_strlen(uVar1);
     stub_func_0x0187157c(&iStack_28,uVar1,uVar3);
-    stub_func_0x01871b44(&iStack_28,iRam00f77c58 + 0xf77b88,4);
+    stub_func_0x01871b44(&iStack_28,(uintptr_t)iRam00f77c58,4);
     iVar2 = reinterpret_cast<Frame *>(this)->GetChildFrame((char const *)(uintptr_t)(iStack_28));
     if ((iVar2 != 0) &&
        (piVar4 = (int *)stub___dynamic_cast(iVar2,*(uint32_t *)(iVar5 + iRam00f77c40),
@@ -1381,7 +1381,7 @@ LAB_00f77a9a:
     iVar5 = *(int *)(iVar5 + iRam00f77c54);
     goto LAB_00f77b1e;
   }
-  stub_func_0x018722e4(&iStack_24,iRam00f77c48 + 0xf77adc,auStack_2c);
+  stub_func_0x018722e4(&iStack_24,(uintptr_t)iRam00f77c48,auStack_2c);
   iVar2 = reinterpret_cast<Frame *>((*(uint32_t *)((char *)thAt<0x1c8>(this))))->findDrawRegion((char const *)(uintptr_t)(iStack_24));
   if ((iVar2 == 0) ||
      (iVar2 = stub___dynamic_cast(iVar2,*(uint32_t *)(iVar5 + iRam00f77c4c),
@@ -1389,7 +1389,7 @@ LAB_00f77a9a:
     uVar1 = reinterpret_cast<UIObject *>((*(uint32_t *)((char *)thAt<0x1c8>(this))))->GetName();
     uVar3 = r53_strlen(uVar1);
     stub_func_0x0187157c(&iStack_24,uVar1,uVar3);
-    stub_func_0x01871b44(&iStack_24,iRam00f77c5c + 0xf77bd8,4);
+    stub_func_0x01871b44(&iStack_24,(uintptr_t)iRam00f77c5c,4);
     iVar2 = reinterpret_cast<Frame *>((*(uint32_t *)((char *)thAt<0x1c8>(this))))->findDrawRegion((char const *)(uintptr_t)(iStack_24));
     if ((iVar2 != 0) &&
        (iVar2 = stub___dynamic_cast(iVar2,*(uint32_t *)(iVar5 + iRam00f77c4c),

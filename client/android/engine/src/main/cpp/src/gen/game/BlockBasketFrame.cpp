@@ -102,7 +102,7 @@ void BlockBasketFrame::init(int n1)
 // ---- getClassName @ 00d941b0
 int BlockBasketFrame::getClassName() const
 {
-  return (int)(iRam00d941b8 + 0xd941b6);
+  return (int)((uintptr_t)iRam00d941b8);
 }
 
 // ---- isSolid @ 00d941c0
@@ -221,7 +221,7 @@ void BlockBasketFrame::onNotify(World* p1, WCoord const& p2, int n3)
     iVar4 = (*(int32_t *)((char *)thAt<0x8>(this)));
   }
   ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x54)))(__b_p1,__b_p2,iVar4);
-  piVar5 = *(int **)(iRam00d944d8 + 0xd9447c);
+  piVar5 = *(int **)((uintptr_t)iRam00d944d8);
   piVar6 = piVar5 + 0x12;
   do {
     piVar1 = piVar5 + 1;
@@ -300,8 +300,8 @@ undefined4 BlockBasketFrame::calculatePower(World* p1, WCoord const& p2, int n3)
     piVar3 = (int *)((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0xa4)))(__b_p1);
     iVar4 = ((ui01_Fn)(*(void **)(*piVar3 + 0x14)))(piVar3,__b_p2);
     if ((((iVar4 == 0) ||
-         (iVar4 = stub___dynamic_cast(iVar4,*(uint32_t *)(iRam00d94438 + 0xd943ee),
-                                 *(uint32_t *)(iRam00d9443c + 0xd943f0),0), iVar4 == 0)) ||
+         (iVar4 = stub___dynamic_cast(iVar4,*(uint32_t *)((uintptr_t)iRam00d94438),
+                                 *(uint32_t *)((uintptr_t)iRam00d9443c),0), iVar4 == 0)) ||
         (*(char *)(iVar4 + 0x5c) != '\0')) ||
        (iVar4 = ((ui01_Fn)(*(void **)((*(uint32_t *)((char *)this + 0x0)) + 0x108)))(this,__b_p1,__b_p2,1), iVar4 == 0))
     goto LAB_00d943b6;
@@ -317,7 +317,7 @@ LAB_00d942f2:
 LAB_00d943b6:
     uStack_44 = 0;
   }
-  piVar3 = *(int **)(iRam00d94434 + 0xd9430a);
+  piVar3 = *(int **)((uintptr_t)iRam00d94434);
   piVar7 = piVar3 + 0x12;
   uVar6 = 0;
   do {
@@ -453,7 +453,7 @@ void BlockBasketFrame::onNotifyByActor(World* p1, WCoord const& p2, int n3, Clie
   int iStack_30;
   int iStack_2c;
 
-  iVar6 = iRam00d95010 + 0xd94dfc;
+  iVar6 = (uintptr_t)iRam00d95010;
   iVar7 = *(int *)(**(int **)(iVar6 + iRam00d95014) + 0x18);
   if ((iVar7 != 0) && (iVar3 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0xa0)))(__b_p1), iVar3 != 0)) {
     uVar4 = *(uint32_t *)(__b_p4 + 0xe4);
@@ -506,12 +506,12 @@ LAB_00d94e92:
     iStack_3c = ui01_fldd((uintptr_t)__b_p2, (1) * 4) * 100 + 0x32;
     iStack_40 = ui01_fldd((uintptr_t)__b_p2, 0) * 100 + 0x32;
     uVar4 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x20)))(__b_p1);
-    reinterpret_cast<EffectManager *>(uVar4)->playParticleEffect((char const *)(uintptr_t)(iRam00d9501c + 0xd94fc2), (*(WCoord *)(uintptr_t)(&iStack_40)), 200, 0, 0, 1, 0x50, 0, (*(Ogre::ColorQuad *)(uintptr_t)(0xffffffff)), 0);
+    reinterpret_cast<EffectManager *>(uVar4)->playParticleEffect((char const *)(uintptr_t)((uintptr_t)iRam00d9501c), (*(WCoord *)(uintptr_t)(&iStack_40)), 200, 0, 0, 1, 0x50, 0, (*(Ogre::ColorQuad *)(uintptr_t)(0xffffffff)), 0);
     uVar4 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x20)))(__b_p1);
     iStack_30 = ui01_fldd((uintptr_t)__b_p2, (1) * 4) * 100 + 0x32;
     iStack_2c = ui01_fldd((uintptr_t)__b_p2, (2) * 4) * 100 + 0x32;
     iStack_34 = ui01_fldd((uintptr_t)__b_p2, 0) * 100 + 0x32;
-    stub_stub_EffectManager_playSound_2(uVar4, &iStack_34, iRam00d95020 + 0xd9500a, 0x3f800000, 0x3f800000, 6, 0xffffffff);
+    stub_stub_EffectManager_playSound_2(uVar4, &iStack_34, (uintptr_t)iRam00d95020, 0x3f800000, 0x3f800000, 6, 0xffffffff);
   }
   return;
 }

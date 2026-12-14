@@ -15,7 +15,7 @@ AIRanchWander::AIRanchWander()
 // ---- ~AIRanchWander @ 0x006b8b1c
 AIRanchWander::~AIRanchWander()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006b8b34 + 0x6b8b26) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006b8b34) + 8U;
   AIBase::~AIBase();
   return;
 }

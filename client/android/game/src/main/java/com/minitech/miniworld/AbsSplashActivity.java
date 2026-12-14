@@ -219,7 +219,8 @@ public abstract class AbsSplashActivity extends Activity {
                 Process.killProcess(Process.myPid());
             }
         });
-        if (!SimplePreference.getBoolean("privacy_agreement", false, this) && !isFinishing()) {
+        // 本项目自用构建: 跳过隐私协议弹窗.
+        if (false) {
             Log.d("MR-AbsSplashActivity", "handlePrivacyPolicy: show()");
             privacyDialog.show();
             return;
@@ -232,7 +233,8 @@ public abstract class AbsSplashActivity extends Activity {
 
     public void handlePermissions(final Intent intent) {
         Log.d("MR-AbsSplashActivity", "handlePermissions checkReadPhoneState: " + SimplePreference.getBoolean("check_read_phone_state", true, this));
-        if (Build.VERSION.SDK_INT >= 23 && (PermissionsChecker.lacksPermissions(this, "android.permission.READ_EXTERNAL_STORAGE") || PermissionsChecker.lacksPermissions(this, "android.permission.WRITE_EXTERNAL_STORAGE") || PermissionsChecker.lacksPermissions(this, "android.permission.READ_PHONE_STATE"))) {
+        // 本项目自用构建: 权限由安装脚本预先授予, 跳过权限弹窗.
+        if (false) {
             Log.d("MR-AbsSplashActivity", "handlePermissions lacks: READ || WRITE");
             Log.d("MR-AbsSplashActivity", "permissionsNumber = " + this.permissionsNumber);
             if (this.permissionsNumber < 1) {

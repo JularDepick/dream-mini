@@ -216,7 +216,7 @@ void ActorDragon::tick() {
   uint32_t uStack_60;
   uint32_t uStack_50;
 
-  iVar5 = iRam00ceb268 + 0xceaf24;
+  iVar5 = (uintptr_t)iRam00ceb268;
   ClientLiving::tick();
   iVar1 = (uintptr_t)(this->isDead());
   if (iVar1 != 0) {
@@ -392,7 +392,7 @@ LAB_00ceb0a6:
       if (iVar5 == 0x28) {
         uVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)fld_0x90_u32() + 0x20)))());
         uVar4 = ClientActor::getPosition();
-        stub_EffectManager_playSound_2(uVar2, uVar4, iRam00ceb710 + 0xceb640, 0x3f800000, 0x3f800000, 6, 0xffffffff);
+        stub_EffectManager_playSound_2(uVar2, uVar4, (uintptr_t)iRam00ceb710, 0x3f800000, 0x3f800000, 6, 0xffffffff);
         if ((char)fld_0x238_u32() == '\0') {
           if ((*(int *)(uintptr_t)fld_0x268_u32() == 0xdb0) && (iVar5 = GenRandomInt(100), iVar5 < 0xf)) {
             iVar5 = 3;
@@ -535,7 +535,7 @@ uint32_t ActorDragon::attackedFrom(uintptr_t p1, uintptr_t p2) {
     if (iVar1 != 0) {
       uVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)fld_0x90_u32() + 0x20)))());
       uVar3 = ClientActor::getPosition();
-      stub_EffectManager_playSound_2(uVar2, uVar3, iRam00ce95d0 + 0xce95cc, 0x3f800000, 0x3f800000, 6, 0xffffffff);
+      stub_EffectManager_playSound_2(uVar2, uVar3, (uintptr_t)iRam00ce95d0, 0x3f800000, 0x3f800000, 6, 0xffffffff);
       return iVar1;
     }
   }
@@ -560,7 +560,7 @@ void ActorDragon::onDie() {
   int iStack_28;
   int iStack_24;
 
-  iVar8 = iRam00ce9940 + 0xce95ec;
+  iVar8 = (uintptr_t)iRam00ce9940;
   iVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)fld_0x90_u32() + 8)))());
   piVar10 = (decltype(piVar10))(uintptr_t)(*(int **)(uintptr_t)(iVar8 + iRam00ce9944));
   if (iVar2 == 0) {
@@ -659,7 +659,7 @@ LAB_00ce9662:
     ((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)fld_0x90_u32() + 0x44)))((int *)(uintptr_t)fld_0x90_u32(),&iStack_2c,iVar2,0,3,0);
     uVar4 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)fld_0x90_u32() + 0x20)))());
     uVar5 = ClientActor::getPosition();
-    stub_EffectManager_playSound_2(uVar4, uVar5, iRam00ce9978 + 0xce98b8, 0x3f800000, 0x3f800000, 6, 0xffffffff);
+    stub_EffectManager_playSound_2(uVar4, uVar5, (uintptr_t)iRam00ce9978, 0x3f800000, 0x3f800000, 6, 0xffffffff);
     if (*(int *)(uintptr_t)fld_0x268_u32() == iRam00ce9950) {
       ActorBoss::addMissionFlags(2);
     }
@@ -709,7 +709,7 @@ void ActorDragon::init(int n1) {
   int iVar7;
   int iVar8;
 
-  uVar1 = stub_DefManager_getMonsterDef(**(uint32_t **)(uintptr_t)(iRam00ce9c04 + 0xce9ace), n1, 0);
+  uVar1 = stub_DefManager_getMonsterDef(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00ce9c04), n1, 0);
   fld_0x268_u32() = uVar1;
   iVar2 = (uintptr_t)::operator new(0xf4);
   fld_0xa8_i32() = iVar2;
@@ -1002,7 +1002,7 @@ LAB_00cea110:
     GetNearMobSpawnPos(auStack_34, piVar1);
     uVar9 = uVar9 + 1;
     uVar3 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0x20)))());
-    stub_EffectManager_playParticleEffect(uVar3, iRam00cea1bc + 0xcea182, auStack_34, 0x14, 0, 0, 1, 0x10, 0, 0xffffffff, 0);
+    stub_EffectManager_playParticleEffect(uVar3, (uintptr_t)iRam00cea1bc, auStack_34, 0x14, 0, 0, 1, 0x10, 0, 0xffffffff, 0);
     uVar3 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0xa8)))());
     stub_ClientActorMgr_spawnMob(uVar3, auStack_34, n1, 0, 0, uRam00cea1c0, 0);
   } while(true);
@@ -1102,7 +1102,7 @@ LAB_00cea3d8:
               iVar6 = ((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0xb4)))
                                 (__ptr<int *>(fld_0x90_u32()),iVar2,iVar11,uVar12);
               if (iVar6 != 0) {
-                iVar6 = stub_DefManager_getBlockDef(**(uint32_t **)(uintptr_t)(iRam00cea528 + 0xcea3fa), iVar6, 1);
+                iVar6 = stub_DefManager_getBlockDef(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00cea528), iVar6, 1);
                 if ((iVar6 == 0) ||
                    (iVar6 = (__asf(*(uint32_t *)(uintptr_t)(iVar6 + 0x2c)) >= __asf(0)), iVar6 == 0)) {
                   uStack_70 = 1;
@@ -1145,7 +1145,7 @@ LAB_00cea3d8:
       iStack_30 = GenRandomInt_2(__fldd((uintptr_t)__b_p1, (1) * 4), __fldd((uintptr_t)__b_p1, (1) * 4) + __fldd((uintptr_t)__b_p1, (4) * 4));
       uStack_2c = GenRandomInt_2(__fldd((uintptr_t)__b_p1, (2) * 4), __fldd((uintptr_t)__b_p1, (2) * 4) + __fldd((uintptr_t)__b_p1, (5) * 4));
       uVar7 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0x20)))());
-      stub_EffectManager_playParticleEffect(uVar7, iRam00cea52c + 0xcea50a, &iStack_34, 100, 0, 0, 1, 0x10, 0, 0xffffffff, 0);
+      stub_EffectManager_playParticleEffect(uVar7, (uintptr_t)iRam00cea52c, &iStack_34, 100, 0, 0, 1, 0x10, 0, 0xffffffff, 0);
     }
   }
   return uStack_70;
@@ -1195,7 +1195,7 @@ void ActorDragon::tickFly(bool b1) {
   if (extraout_r1 == 0) {
     uVar8 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0x20)))());
     uVar9 = ClientActor::getPosition();
-    stub_EffectManager_playSound_2(uVar8, uVar9, iRam00cead34 + 0xceacf4, 0x3f800000, 0x3f800000, 6, 0xffffffff);
+    stub_EffectManager_playSound_2(uVar8, uVar9, (uintptr_t)iRam00cead34, 0x3f800000, 0x3f800000, 6, 0xffffffff);
   }
   iVar10 = fld_0xa8_i32();
   iVar2 = ClientActor::getToAttackTarget();

@@ -17,7 +17,7 @@ AIToppleOver::AIToppleOver()
 // ---- ~AIToppleOver @ 006bdf70
 AIToppleOver::~AIToppleOver()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006bdf88 + 0x6bdf7a) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006bdf88) + 8U;
   AIBase::~AIBase();
   return;
 }

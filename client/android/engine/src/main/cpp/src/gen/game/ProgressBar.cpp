@@ -190,7 +190,7 @@ ProgressBar::ProgressBar()
   (*(uint32_t *)((char *)thAt<0x164>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x168>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x16c>(this))) = 1;
-  (*(uint32_t *)((char *)thAt<0x180>(this))) = *(int *)(iRam00f317a4 + 0xf31782) + 0xc;
+  (*(uint32_t *)((char *)thAt<0x180>(this))) = *(int *)((uintptr_t)iRam00f317a4) + 0xc;
   (*(uint32_t *)((char *)thAt<0x170>(this))) = -1;
   (*(uint32_t *)((char *)thAt<0x174>(this))) = -1;
   (*(uint32_t *)((char *)thAt<0x178>(this))) = -1;
@@ -205,7 +205,7 @@ ProgressBar::ProgressBar(ProgressBar const& p1)
   int iVar1;
 
   stub_stub_Frame_Frame_2();
-  iVar1 = *(int *)(iRam00f31858 + 0xf317c0);
+  iVar1 = *(int *)((uintptr_t)iRam00f31858);
   (*(uint32_t *)((char *)thAt<0x180>(this))) = iVar1 + 0xc;
   if (*(int *)(__b_p1 + 0x164) == 0) {
     (*(uint32_t *)((char *)thAt<0x164>(this))) = 0;
@@ -230,7 +230,7 @@ ProgressBar::~ProgressBar()
   uint8_t auStack_14 [8];
 
   iVar2 = (*(uint32_t *)((char *)thAt<0x180>(this))) + -0xc;
-  if ((iVar2 != *(int *)(iRam00f31734 + 0xf31706)) &&
+  if ((iVar2 != *(int *)((uintptr_t)iRam00f31734)) &&
      (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>((*(uint32_t *)((char *)thAt<0x180>(this))) + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     stub_func_0x01871148(iVar2,auStack_14);
   }
@@ -252,7 +252,7 @@ int * ProgressBar::CreateClone()
 // ---- GetTypeName @ 00f316bc
 int ProgressBar::GetTypeName()
 {
-  return (int)(iRam00f316c4 + 0xf316c2);
+  return (int)((uintptr_t)iRam00f316c4);
 }
 
 // ---- UpdateSelf @ 00f32048
@@ -360,19 +360,19 @@ int ProgressBar::Save(tinyxml2::XMLElement* p1, bool b2)
   uint32_t auStack_a0 [33];
 
   iVar1 = Frame::Save(p1, b2);
-  iVar8 = iRam00f31dc8 + 0xf31ac2;
+  iVar8 = (uintptr_t)iRam00f31dc8;
   if (iVar1 == 0) {
     return 0;
   }
   if (b2 == 0) {
-    iVar6 = iRam00f31ddc + 0xf31c0e;
+    iVar6 = (uintptr_t)iRam00f31ddc;
     iVar2 = r53xml_attr_value(iVar1, iVar6);
     if (iVar2 == 0) {
       pcVar3 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       if ((pcVar3 == 0) || (*pcVar3 == '\0')) {
         iVar2 = (*(int32_t *)((char *)thAt<0x180>(this)));
         if (*(int *)(iVar2 + -0xc) != 0) {
-          uVar5 = r53xml_findorcreateattr(iVar1, iRam00f31e04 + 0xf31db6);
+          uVar5 = r53xml_findorcreateattr(iVar1, (uintptr_t)iRam00f31e04);
           r53xml_setattr_str(uVar5, iVar2);
         }
       }
@@ -386,7 +386,7 @@ int ProgressBar::Save(tinyxml2::XMLElement* p1, bool b2)
         iVar2 = *(int *)(*(int *)(iVar2 + 0x14) + 0x180);
         if (((iVar7 != *(int *)(iVar2 + -0xc)) ||
             (iVar2 = memcmp(iVar6,iVar2,iVar7), iVar2 != 0)) && (iVar7 != 0)) {
-          uVar5 = r53xml_findorcreateattr(iVar1, iRam00f31e00 + 0xf31d92);
+          uVar5 = r53xml_findorcreateattr(iVar1, (uintptr_t)iRam00f31e00);
           r53xml_setattr_str(uVar5, iVar6);
         }
       }
@@ -396,14 +396,14 @@ int ProgressBar::Save(tinyxml2::XMLElement* p1, bool b2)
       uVar5 = r53xml_findorcreateattr(iVar1, iVar6);
       r53xml_setattr_str(uVar5, uVar4);
     }
-    iVar6 = iRam00f31de0 + 0xf31c36;
+    iVar6 = (uintptr_t)iRam00f31de0;
     iVar2 = r53xml_attr_value(iVar1, iVar6);
     if (iVar2 == 0) {
       pcVar3 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       if ((pcVar3 == 0) || (*pcVar3 == '\0')) {
         if ((*(int32_t *)((char *)thAt<0x16c>(this))) == 2) {
-          uVar5 = r53xml_findorcreateattr(iVar1, iRam00f32038 + 0xf31fba);
-          r53xml_setattr_str(uVar5, iRam00f3203c + 0xf31fc2);
+          uVar5 = r53xml_findorcreateattr(iVar1, (uintptr_t)iRam00f32038);
+          r53xml_setattr_str(uVar5, (uintptr_t)iRam00f3203c);
         }
       }
       else if ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0') {
@@ -414,23 +414,23 @@ int ProgressBar::Save(tinyxml2::XMLElement* p1, bool b2)
         if (((*(int32_t *)((char *)thAt<0x16c>(this))) != *(int *)(*(int *)(iVar2 + 0x14) + 0x16c)) &&
            ((*(int32_t *)((char *)thAt<0x16c>(this))) == 2)) {
           uVar5 = r53xml_findorcreateattr(iVar1, iVar6);
-          r53xml_setattr_str(uVar5, iRam00f32034 + 0xf31fa2);
+          r53xml_setattr_str(uVar5, (uintptr_t)iRam00f32034);
         }
       }
     }
     else if ((*(int32_t *)((char *)thAt<0x16c>(this))) == 2) {
       uVar5 = r53xml_findorcreateattr(iVar1, iVar6);
-      r53xml_setattr_str(uVar5, iRam00f32040 + 0xf31fe6);
+      r53xml_setattr_str(uVar5, (uintptr_t)iRam00f32040);
     }
     else if ((*(int32_t *)((char *)thAt<0x16c>(this))) == 1) {
       uVar5 = r53xml_findorcreateattr(iVar1, iVar6);
-      r53xml_setattr_str(uVar5, iRam00f32044 + 0xf31ff8);
+      r53xml_setattr_str(uVar5, (uintptr_t)iRam00f32044);
     }
-    iVar6 = iRam00f31de4 + 0xf31c5c;
+    iVar6 = (uintptr_t)iRam00f31de4;
     iVar2 = r53xml_attr_value(iVar1, iVar6);
     if (iVar2 != 0) {
       uVar9 = ui01_db((double)ui01_asf((*(uint32_t *)((char *)thAt<0x168>(this)))));
-      sprintf(auStack_a0,iRam00f31de8 + 0xf31c7c,(int)uVar9,(int)((uint64_t)uVar9 >> 0x20))
+      sprintf(auStack_a0,(uintptr_t)iRam00f31de8,(int)uVar9,(int)((uint64_t)uVar9 >> 0x20))
       ;
       uVar5 = r53xml_findorcreateattr(iVar1, iVar6);
       r53xml_setattr_str(uVar5, auStack_a0);
@@ -444,8 +444,8 @@ int ProgressBar::Save(tinyxml2::XMLElement* p1, bool b2)
       iVar8 = ui01_aeabi_dcmpge(uVar5, uVar4, uRam00f32010, uRam00f32014);
       if ((iVar8 == 0) ||
          (iVar8 = ui01_aeabi_dcmple(uVar5, uVar4, uRam00f32010, uRam00f32014), iVar8 == 0)) {
-        sprintf(auStack_a0,iRam00f32024 + 0xf31f18,uVar5,uVar4);
-        uVar5 = r53xml_findorcreateattr(iVar1, iRam00f32028 + 0xf31f22);
+        sprintf(auStack_a0,(uintptr_t)iRam00f32024,uVar5,uVar4);
+        uVar5 = r53xml_findorcreateattr(iVar1, (uintptr_t)iRam00f32028);
         r53xml_setattr_str(uVar5, auStack_a0);
         return (int)(iVar1);
       }
@@ -469,8 +469,8 @@ int ProgressBar::Save(tinyxml2::XMLElement* p1, bool b2)
     iVar8 = ui01_aeabi_dcmpge(uVar5, uVar4, uRam00f32010, uRam00f32014);
     if ((iVar8 == 0) || (iVar8 = ui01_aeabi_dcmple(uVar5, uVar4, uRam00f32010, uRam00f32014), iVar8 == 0))
     {
-      sprintf(auStack_a0,iRam00f3201c + 0xf31ecc,uVar5,uVar4);
-      uVar5 = r53xml_findorcreateattr(iVar1, iRam00f32020 + 0xf31ed6);
+      sprintf(auStack_a0,(uintptr_t)iRam00f3201c,uVar5,uVar4);
+      uVar5 = r53xml_findorcreateattr(iVar1, (uintptr_t)iRam00f32020);
       r53xml_setattr_str(uVar5, auStack_a0);
       return (int)(iVar1);
     }
@@ -481,7 +481,7 @@ int ProgressBar::Save(tinyxml2::XMLElement* p1, bool b2)
     iVar2 = (*(int32_t *)((char *)thAt<0x180>(this)));
     if (*(int *)(iVar2 + -0xc) != 0) {
 LAB_00f31caa:
-      uVar5 = r53xml_findorcreateattr(iVar1, iRam00f31dec + 0xf31cb2);
+      uVar5 = r53xml_findorcreateattr(iVar1, (uintptr_t)iRam00f31dec);
       r53xml_setattr_str(uVar5, iVar2);
       pcVar3 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
 LAB_00f31cbc:
@@ -489,8 +489,8 @@ LAB_00f31cbc:
     }
     if ((*(int32_t *)((char *)thAt<0x16c>(this))) != 2) goto LAB_00f31ccc;
 LAB_00f31d18:
-    uVar5 = r53xml_findorcreateattr(iVar1, iRam00f31df8 + 0xf31d20);
-    r53xml_setattr_str(uVar5, iRam00f31dfc + 0xf31d28);
+    uVar5 = r53xml_findorcreateattr(iVar1, (uintptr_t)iRam00f31df8);
+    r53xml_setattr_str(uVar5, (uintptr_t)iRam00f31dfc);
     pcVar3 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
 LAB_00f31b06:
     if (pcVar3 == 0) goto LAB_00f31ccc;
@@ -514,8 +514,8 @@ LAB_00f31aee:
           pcVar3 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
         }
         else {
-          uVar5 = r53xml_findorcreateattr(iVar1, iRam00f3202c + 0xf31f34);
-          r53xml_setattr_str(uVar5, iRam00f32030 + 0xf31f3c);
+          uVar5 = r53xml_findorcreateattr(iVar1, (uintptr_t)iRam00f3202c);
+          r53xml_setattr_str(uVar5, (uintptr_t)iRam00f32030);
           pcVar3 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
         }
       }
@@ -535,7 +535,7 @@ LAB_00f31aee:
       }
       else {
         if (iVar7 != 0) {
-          uVar5 = r53xml_findorcreateattr(iVar1, iRam00f31dd8 + 0xf31bfa);
+          uVar5 = r53xml_findorcreateattr(iVar1, (uintptr_t)iRam00f31dd8);
           r53xml_setattr_str(uVar5, iVar6);
         }
         pcVar3 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
@@ -563,8 +563,8 @@ LAB_00f31b0e:
     iVar8 = ui01_aeabi_dcmpge(uVar5, uVar4, uRam00f31dc0, uRam00f31dc4);
     if ((iVar8 == 0) || (iVar8 = ui01_aeabi_dcmple(uVar5, uVar4, uRam00f31dc0, uRam00f31dc4), iVar8 == 0))
     {
-      sprintf(auStack_a0,iRam00f31dd0 + 0xf31b90,uVar5,uVar4);
-      uVar5 = r53xml_findorcreateattr(iVar1, iRam00f31dd4 + 0xf31b9c);
+      sprintf(auStack_a0,(uintptr_t)iRam00f31dd0,uVar5,uVar4);
+      uVar5 = r53xml_findorcreateattr(iVar1, (uintptr_t)iRam00f31dd4);
       r53xml_setattr_str(uVar5, auStack_a0);
       return (int)(iVar1);
     }
@@ -576,8 +576,8 @@ LAB_00f31ccc:
   uVar5 = (uint32_t)uVar9;
   iVar8 = ui01_aeabi_dcmpge(uVar5, uVar4, uRam00f31dc0, uRam00f31dc4);
   if ((iVar8 == 0) || (iVar8 = ui01_aeabi_dcmple(uVar5, uVar4, uRam00f31dc0, uRam00f31dc4), iVar8 == 0)) {
-    sprintf(auStack_a0,iRam00f31df0 + 0xf31d00,uVar5,uVar4);
-    uVar5 = r53xml_findorcreateattr(iVar1, iRam00f31df4 + 0xf31d0c);
+    sprintf(auStack_a0,(uintptr_t)iRam00f31df0,uVar5,uVar4);
+    uVar5 = r53xml_findorcreateattr(iVar1, (uintptr_t)iRam00f31df4);
     r53xml_setattr_str(uVar5, auStack_a0);
     return (int)(iVar1);
   }
@@ -630,7 +630,7 @@ void ProgressBar::SetValue(float f)
   if (!reinterpret_cast<Frame *>(this)->hasScriptsEvent(0x2e)) {
     return;
   }
-  reinterpret_cast<Frame *>(this)->CallScript(0x2e, (char const *)(uintptr_t)(iRam00f318dc + 0xf318d2),
+  reinterpret_cast<Frame *>(this)->CallScript(0x2e, (char const *)(uintptr_t)((uintptr_t)iRam00f318dc),
                                               (double)f);
   return;
 }

@@ -121,12 +121,12 @@ undefined4 XMLDrawLineFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode
   *(uint32_t *)((*(int32_t *)((char *)this + 0x8)) + 0xac) = 0;
   *(uint32_t *)((*(int32_t *)((char *)this + 0x8)) + 0xb0) = 0;
   *(uint32_t *)((*(int32_t *)((char *)this + 0x8)) + 0xb4) = 0;
-  iVar2 = stub_stub_XMLNode_attribToString(auStack_4c, iRam00f7f474 + 0xf7f31a);
+  iVar2 = stub_stub_XMLNode_attribToString(auStack_4c, (uintptr_t)iRam00f7f474);
   if (iVar2 != 0) {
-    iVar6 = *(int *)(iRam00f7f478 + 0xf7f32a);
+    iVar6 = *(int *)((uintptr_t)iRam00f7f478);
     iStack_3c = iVar6 + 0xc;
     iVar2 = (*(int32_t *)((char *)this + 0x8));
-    uVar3 = stub_stub_XMLManager_loadTextureTile_2(**(uint32_t **)(iRam00f7f47c + 0xf7f33c), auStack_4c[0], iVar2 + 0xb0, iVar2 + 0xb4, &uStack_38, &iStack_3c);
+    uVar3 = stub_stub_XMLManager_loadTextureTile_2(**(uint32_t **)((uintptr_t)iRam00f7f47c), auStack_4c[0], iVar2 + 0xb0, iVar2 + 0xb4, &uStack_38, &iStack_3c);
     *(uint32_t *)(iVar2 + 0xa4) = uVar3;
     *(uint32_t *)((*(int32_t *)((char *)this + 0x8)) + 0xa8) = uStack_38;
     *(uint32_t *)((*(int32_t *)((char *)this + 0x8)) + 0xac) = uStack_34;
@@ -138,9 +138,9 @@ undefined4 XMLDrawLineFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode
     }
   }
   if (iStack_40 != 0) {
-    iVar2 = iRam00f7f480 + 0xf7f38e;
-    iVar7 = iRam00f7f484 + 0xf7f394;
-    iVar6 = iRam00f7f488 + 0xf7f396;
+    iVar2 = (uintptr_t)iRam00f7f480;
+    iVar7 = (uintptr_t)iRam00f7f484;
+    iVar6 = (uintptr_t)iRam00f7f488;
     do {
       while( true ) {
         uVar3 = stub_stub_XMLNode_getName(&iStack_40);
@@ -158,7 +158,7 @@ undefined4 XMLDrawLineFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode
           uVar1 = stub_stub_XMLNode_attribToInt(&iStack_40, iVar6);
           *(uint8_t *)(iVar4 + 0xa1) = uVar1;
         }
-        iVar5 = iRam00f7f48c + 0xf7f3fa;
+        iVar5 = (uintptr_t)iRam00f7f48c;
         iVar4 = stub_stub_XMLNode_attribToString(&iStack_40, iVar5);
         if (iVar4 == 0) break;
         iVar4 = (*(int32_t *)((char *)this + 0x8));

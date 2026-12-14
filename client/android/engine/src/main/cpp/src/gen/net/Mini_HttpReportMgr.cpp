@@ -357,7 +357,7 @@ Mini::HttpReportMgr::~HttpReportMgr()
   piVar2 = piVar5;
   if (((uintptr_t)this) == piVar5) goto LAB_00f9273c;
   }
-  // 未还原: *piVar5 = *(int *)(iRam00f928d8 + 0xf9270a) + 8;
+  // 未还原: *piVar5 = *(int *)((uintptr_t)iRam00f928d8) + 8;
   __unres(piVar2 + -2);
   iVar4 = ((uint32_t)__unres()) + -0xc;
   if ((iVar4 != iVar3) && (iVar1 = __unres(((uint32_t)__unres()) + -4,0xffffffff), iVar1 < 1)) {
@@ -2765,7 +2765,7 @@ void Mini::HttpReportMgr::standReport(Mini::MiniStandInData* p1)
   if (iVar6 != 0) {
   __unres();
   }
-  // 未还原: *(int *)(iRam00f969e0 + 0xf96946) = *(int *)(iRam00f969e0 + 0xf96946) + 1;
+  // 未还原: *(int *)((uintptr_t)iRam00f969e0) = *(int *)((uintptr_t)iRam00f969e0) + 1;
 // 编译降级: __unres()<int>(((uintptr_t)&x46 + iVar1));
   piVar8 = (uintptr_t)__unres(((uintptr_t)&x46 + iVar1),0,((uint32_t)__unres()), ((uint32_t)__unres()));
   // 未还原: *(int *)((int)register0x00000054 + iVar1 + 0x594) = *piVar8;

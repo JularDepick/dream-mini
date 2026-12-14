@@ -25,7 +25,7 @@ AIFlyBeg::AIFlyBeg()
 // ---- ~AIFlyBeg @ 006ae344
 AIFlyBeg::~AIFlyBeg()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006ae35c + 0x6ae34e) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006ae35c) + 8U;
   AIBase::~AIBase();
   return;
 }

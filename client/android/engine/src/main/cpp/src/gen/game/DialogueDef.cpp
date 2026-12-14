@@ -187,7 +187,7 @@ DialogueDef::~DialogueDef()
   int *piVar5;
   uint8_t auStack_24 [8];
 
-  iVar4 = *(int *)(iRam007e05dc + 0x7e04cc);
+  iVar4 = *(int *)((uintptr_t)iRam007e05dc);
   iVar2 = (*(int32_t *)((char *)this + 0x20)) + -0xc;
   if ((iVar2 != iVar4) &&
      (iVar1 = stub_func_0x00a3795c((*(int32_t *)((char *)this + 0x20)) + -4,0xffffffff), iVar1 < 1)) {

@@ -11,7 +11,7 @@ google::protobuf::DescriptorBuilder::OptionInterpreter::AggregateOptionFinder::A
 // ---- ~AggregateOptionFinder @ 0x01640794
 google::protobuf::DescriptorBuilder::OptionInterpreter::AggregateOptionFinder::~AggregateOptionFinder()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam016407ac + 0x164079c) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam016407ac) + 8U;
   google::protobuf::TextFormat::Finder::~Finder();
   return;
 }

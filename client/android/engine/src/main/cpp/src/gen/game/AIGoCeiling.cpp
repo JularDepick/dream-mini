@@ -13,7 +13,7 @@ AIGoCeiling::AIGoCeiling()
 // ---- ~AIGoCeiling @ 006afddc
 AIGoCeiling::~AIGoCeiling()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006afdf4 + 0x6afde6) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006afdf4) + 8U;
   AIBase::~AIBase();
   return;
 }

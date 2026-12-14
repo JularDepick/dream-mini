@@ -174,7 +174,7 @@ ListViewFrame::ListViewFrame()
   (*(uint32_t *)((char *)thAt<0x264>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x268>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x26c>(this))) = 0;
-  stub_func_0x018722e4(((uintptr_t)this) + 0x270,iRam00f2993c + 0xf29894,auStack_24);
+  stub_func_0x018722e4(((uintptr_t)this) + 0x270,(uintptr_t)iRam00f2993c,auStack_24);
   this->reset();
   return;
 }
@@ -202,7 +202,7 @@ ListViewFrame::ListViewFrame(ListViewFrame const& p1)
   (*(uint32_t *)((char *)thAt<0x234>(this))) = 0;
   (::new ((void *)(((uintptr_t)this) + 0x238)) LayoutDim());
   (::new ((void *)(((uintptr_t)this) + 0x244)) LayoutDim());
-  (*(uint32_t *)((char *)thAt<0x270>(this))) = *(int *)(iRam00f29648 + 0xf295ce) + 0xc;
+  (*(uint32_t *)((char *)thAt<0x270>(this))) = *(int *)((uintptr_t)iRam00f29648) + 0xc;
   return;
 }
 
@@ -214,7 +214,7 @@ ListViewFrame::~ListViewFrame()
   uint8_t auStack_1c [8];
 
   iVar1 = (*(uint32_t *)((char *)thAt<0x270>(this))) + -0xc;
-  if ((iVar1 != *(int *)(iRam00f29710 + 0xf2966a)) &&
+  if ((iVar1 != *(int *)((uintptr_t)iRam00f29710)) &&
      (iVar2 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>((*(uint32_t *)((char *)thAt<0x270>(this))) + -4)),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
     stub_func_0x01871148(iVar1,auStack_1c);
   }
@@ -258,7 +258,7 @@ int * ListViewFrame::CreateClone()
 // ---- GetTypeName @ 00f28928
 int ListViewFrame::GetTypeName()
 {
-  return (int)(iRam00f28930 + 0xf2892e);
+  return (int)((uintptr_t)iRam00f28930);
 }
 
 // ---- PostInit @ 00f2aad0
@@ -317,7 +317,7 @@ void ListViewFrame::touchBegan(int n1, int n2, int n3, int n4, int n5)
   if (((*(uint32_t *)((char *)thAt<0xe0>(this))) & 8) == 0) {
     (*(uint32_t *)((char *)thAt<0xe0>(this))) = (*(uint32_t *)((char *)thAt<0xe0>(this))) | 2;
     (*(uint32_t *)((char *)thAt<0x1e8>(this))) = 0;
-    iVar1 = stub_stub_FrameManager_FindUIObjectOnPoint_2(**(uint32_t **)(iRam00f28eac + 0xf28e64), n3, n4, 0);
+    iVar1 = stub_stub_FrameManager_FindUIObjectOnPoint_2(**(uint32_t **)((uintptr_t)iRam00f28eac), n3, n4, 0);
     iVar2 = (*(int32_t *)((char *)thAt<0x220>(this)));
     while (iVar2 != ((uintptr_t)this) + 0x218) {
       if (iVar1 == *(int *)(iVar2 + 0x14)) {
@@ -908,9 +908,9 @@ undefined4 ListViewFrame::numberOfCellsInTableView()
 
   uStack_18 = 0;
   stub_func_0x01871e10(&iStack_14,((uintptr_t)this) + 0x270);
-  iVar2 = iRam00f28aac + 0xf28a46;
-  stub_func_0x01871b44(&iStack_14,iRam00f28aa8 + 0xf28a42,0x19);
-  stub_stub_ScriptVM_callFunction(**(uint32_t **)(iVar2 + iRam00f28ab0), iStack_14, iRam00f28ab4 + 0xf28a54, this, &uStack_18);
+  iVar2 = (uintptr_t)iRam00f28aac;
+  stub_func_0x01871b44(&iStack_14,(uintptr_t)iRam00f28aa8,0x19);
+  stub_stub_ScriptVM_callFunction(**(uint32_t **)(iVar2 + iRam00f28ab0), iStack_14, (uintptr_t)iRam00f28ab4, this, &uStack_18);
   uVar1 = uStack_18;
   if ((iStack_14 + -0xc != *(int *)(iVar2 + iRam00f28ab8)) &&
      (iVar2 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_14 + -4)),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
@@ -1058,9 +1058,9 @@ void ListViewFrame::scrollViewDidScrollForUsers()
   int iStack_14;
 
   stub_func_0x01871e10(&iStack_14,((uintptr_t)this) + 0x270);
-  iVar1 = iRam00f29058 + 0xf28ffa;
-  stub_func_0x01871b44(&iStack_14,iRam00f29054 + 0xf28ff6,0x14);
-  stub_stub_ScriptVM_callFunction(**(uint32_t **)(iVar1 + iRam00f2905c), iStack_14, iRam00f29060 + 0xf29008, this);
+  iVar1 = (uintptr_t)iRam00f29058;
+  stub_func_0x01871b44(&iStack_14,(uintptr_t)iRam00f29054,0x14);
+  stub_stub_ScriptVM_callFunction(**(uint32_t **)(iVar1 + iRam00f2905c), iStack_14, (uintptr_t)iRam00f29060, this);
   if ((iStack_14 + -0xc != *(int *)(iVar1 + iRam00f29064)) &&
      (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_14 + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     stub_func_0x01871148(iStack_14 + -0xc,auStack_18);
@@ -1100,9 +1100,9 @@ undefined1 ListViewFrame::tableCellDifferentMixingAll(int n1)
 
   uStack_1d = 0;
   stub_func_0x01871e10(&iStack_1c,((uintptr_t)this) + 0x270);
-  iVar2 = iRam00f28cdc + 0xf28c70;
-  stub_func_0x01871b44(&iStack_1c,iRam00f28cd8 + 0xf28c6c,0x1c);
-  stub_stub_ScriptVM_callFunction(**(uint32_t **)(iVar2 + iRam00f28ce0), iStack_1c, iRam00f28ce4 + 0xf28c7e, this, n1, &uStack_1d);
+  iVar2 = (uintptr_t)iRam00f28cdc;
+  stub_func_0x01871b44(&iStack_1c,(uintptr_t)iRam00f28cd8,0x1c);
+  stub_stub_ScriptVM_callFunction(**(uint32_t **)(iVar2 + iRam00f28ce0), iStack_1c, (uintptr_t)iRam00f28ce4, this, n1, &uStack_1d);
   uVar1 = uStack_1d;
   if ((iStack_1c + -0xc != *(int *)(iVar2 + iRam00f28ce8)) &&
      (iVar2 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_1c + -4)),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
@@ -1120,9 +1120,9 @@ void ListViewFrame::tableCellHighlight(Frame* p1)
   int aiStack_1c [2];
 
   stub_func_0x01871e10(aiStack_1c,((uintptr_t)this) + 0x270);
-  iVar1 = iRam00f28e30 + 0xf28dd0;
-  stub_func_0x01871b44(aiStack_1c,iRam00f28e2c + 0xf28dcc,0x13);
-  stub_stub_ScriptVM_callFunction(**(uint32_t **)(iVar1 + iRam00f28e34), aiStack_1c[0], iRam00f28e38 + 0xf28dde, this, __b_p1);
+  iVar1 = (uintptr_t)iRam00f28e30;
+  stub_func_0x01871b44(aiStack_1c,(uintptr_t)iRam00f28e2c,0x13);
+  stub_stub_ScriptVM_callFunction(**(uint32_t **)(iVar1 + iRam00f28e34), aiStack_1c[0], (uintptr_t)iRam00f28e38, this, __b_p1);
   if ((aiStack_1c[0] + -0xc != *(int *)(iVar1 + iRam00f28e3c)) &&
      (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_1c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     stub_func_0x01871148(aiStack_1c[0] + -0xc,auStack_20);
@@ -1144,9 +1144,9 @@ undefined4 * ListViewFrame::tableCellSizeForIndex(int n1)
   int iStack_1c;
 
   stub_func_0x01871e10(&iStack_1c,n1 + 0x270);
-  iVar2 = iRam00f28c2c + 0xf28ba6;
-  stub_func_0x01871b44(&iStack_1c,iRam00f28c28 + 0xf28ba2,0x16);
-  stub_stub_ScriptVM_callFunction(**(uint32_t **)(iVar2 + iRam00f28c30), iStack_1c, iRam00f28c34 + 0xf28bb4, n1, v2, &uStack_2c, &uStack_28, &uStack_24, &uStack_20);
+  iVar2 = (uintptr_t)iRam00f28c2c;
+  stub_func_0x01871b44(&iStack_1c,(uintptr_t)iRam00f28c28,0x16);
+  stub_stub_ScriptVM_callFunction(**(uint32_t **)(iVar2 + iRam00f28c30), iStack_1c, (uintptr_t)iRam00f28c34, n1, v2, &uStack_2c, &uStack_28, &uStack_24, &uStack_20);
   iVar1 = iRam00f28c38;
   (*(uint32_t *)((char *)this + 0x0)) = uStack_2c;
   (*(uint32_t *)((char *)thAt<0x4>(this))) = uStack_28;
@@ -1168,9 +1168,9 @@ void ListViewFrame::tableCellTouched(Frame* p1)
   int aiStack_1c [2];
 
   stub_func_0x01871e10(aiStack_1c,((uintptr_t)this) + 0x270);
-  iVar1 = iRam00f28d70 + 0xf28d10;
-  stub_func_0x01871b44(aiStack_1c,iRam00f28d6c + 0xf28d0c,0x11);
-  stub_stub_ScriptVM_callFunction(**(uint32_t **)(iVar1 + iRam00f28d74), aiStack_1c[0], iRam00f28d78 + 0xf28d1e, this, __b_p1);
+  iVar1 = (uintptr_t)iRam00f28d70;
+  stub_func_0x01871b44(aiStack_1c,(uintptr_t)iRam00f28d6c,0x11);
+  stub_stub_ScriptVM_callFunction(**(uint32_t **)(iVar1 + iRam00f28d74), aiStack_1c[0], (uintptr_t)iRam00f28d78, this, __b_p1);
   if ((aiStack_1c[0] + -0xc != *(int *)(iVar1 + iRam00f28d7c)) &&
      (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_1c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     stub_func_0x01871148(aiStack_1c[0] + -0xc,auStack_20);
@@ -1187,9 +1187,9 @@ void ListViewFrame::tableCellUnhighlight(Frame* p1)
   int aiStack_1c [2];
 
   stub_func_0x01871e10(aiStack_1c,((uintptr_t)this) + 0x270);
-  iVar1 = iRam00f28f34 + 0xf28ed4;
-  stub_func_0x01871b44(aiStack_1c,iRam00f28f30 + 0xf28ed0,0x15);
-  stub_stub_ScriptVM_callFunction(**(uint32_t **)(iVar1 + iRam00f28f38), aiStack_1c[0], iRam00f28f3c + 0xf28ee2, this, __b_p1);
+  iVar1 = (uintptr_t)iRam00f28f34;
+  stub_func_0x01871b44(aiStack_1c,(uintptr_t)iRam00f28f30,0x15);
+  stub_stub_ScriptVM_callFunction(**(uint32_t **)(iVar1 + iRam00f28f38), aiStack_1c[0], (uintptr_t)iRam00f28f3c, this, __b_p1);
   if ((aiStack_1c[0] + -0xc != *(int *)(iVar1 + iRam00f28f40)) &&
      (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_1c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     stub_func_0x01871148(aiStack_1c[0] + -0xc,auStack_20);
@@ -1206,9 +1206,9 @@ void ListViewFrame::tableCellWillRecycle(Frame* p1)
   int aiStack_1c [2];
 
   stub_func_0x01871e10(aiStack_1c,((uintptr_t)this) + 0x270);
-  iVar1 = iRam00f28fc8 + 0xf28f68;
-  stub_func_0x01871b44(aiStack_1c,iRam00f28fc4 + 0xf28f64,0x15);
-  stub_stub_ScriptVM_callFunction(**(uint32_t **)(iVar1 + iRam00f28fcc), aiStack_1c[0], iRam00f28fd0 + 0xf28f76, this, __b_p1);
+  iVar1 = (uintptr_t)iRam00f28fc8;
+  stub_func_0x01871b44(aiStack_1c,(uintptr_t)iRam00f28fc4,0x15);
+  stub_stub_ScriptVM_callFunction(**(uint32_t **)(iVar1 + iRam00f28fcc), aiStack_1c[0], (uintptr_t)iRam00f28fd0, this, __b_p1);
   if ((aiStack_1c[0] + -0xc != *(int *)(iVar1 + iRam00f28fd4)) &&
      (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_1c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     stub_func_0x01871148(aiStack_1c[0] + -0xc,auStack_20);

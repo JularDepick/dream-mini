@@ -69,7 +69,7 @@ AIWizardProjectileAttack::AIWizardProjectileAttack(ClientMob* mob, float fArg, i
 // ---- ~AIWizardProjectileAttack @ 006bf314
 AIWizardProjectileAttack::~AIWizardProjectileAttack()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006bf32c + 0x6bf31e) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006bf32c) + 8U;
   AIBase::~AIBase();
   return;
 }

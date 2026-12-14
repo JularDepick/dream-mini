@@ -79,7 +79,7 @@ BlockHomelandTeaTable::~BlockHomelandTeaTable()
 // ---- getClassName @ 00dc0078
 int BlockHomelandTeaTable::getClassName() const
 {
-  return (int)(iRam00dc0080 + 0xdc007e);
+  return (int)((uintptr_t)iRam00dc0080);
 }
 
 // ---- createBlockMesh @ 00dc01dc
@@ -90,7 +90,7 @@ void BlockHomelandTeaTable::createBlockMesh(BaseSection* p1, WCoord const& p2, S
   uintptr_t __b_p3 = (uintptr_t)p3;
   uint16_t *puVar1;
 
-  if (*(ui01_Fn *)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x14) == *(ui01_Fn *)(iRam00dc0240 + 0xdc01f8)) {
+  if (*(ui01_Fn *)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x14) == *(ui01_Fn *)((uintptr_t)iRam00dc0240)) {
     if (ui01_fldd((uintptr_t)__b_p1, (6) * 4) == 0) {
       puVar1 = (uint16_t *)(__b_p1 + 0x25);
     }
@@ -136,7 +136,7 @@ void BlockHomelandTeaTable::onNotify(World* p1, WCoord const& p2, int n3)
 
   uVar1 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x40)))(__b_p1,__b_p2);
   uVar4 = uVar1 & 3;
-  iVar5 = iRam00dc01d0 + 0xdc0128;
+  iVar5 = (uintptr_t)iRam00dc01d0;
   if ((uVar4 == 0) || ((uVar4 != 1 && (uVar4 != 2)))) {
     if ((uVar1 & 4) != 0) {
       pcVar3 = *(ui01_Fn *)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x3c);

@@ -9,14 +9,14 @@ static int32_t iRam00f7ef3c = 0;
 // ---- XMLCustomViewParser @ 0x00f7ef08
 XMLCustomViewParser::XMLCustomViewParser() : XMLFrameParser()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam00f7ef20 + 0xf7ef18) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam00f7ef20) + 8U;
   return;
 }
 
 // ---- ~XMLCustomViewParser @ 0x00f7ef24
 XMLCustomViewParser::~XMLCustomViewParser()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam00f7ef3c + 0xf7ef2e) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam00f7ef3c) + 8U;
   XMLFrameParser::~XMLFrameParser();
   return;
 }

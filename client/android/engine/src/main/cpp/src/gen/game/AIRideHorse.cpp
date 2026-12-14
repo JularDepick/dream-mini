@@ -13,7 +13,7 @@ AIRideHorse::AIRideHorse()
 // ---- ~AIRideHorse @ 0x006b943c
 AIRideHorse::~AIRideHorse()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006b9454 + 0x6b9446) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006b9454) + 8U;
   AIBase::~AIBase();
   return;
 }

@@ -87,7 +87,7 @@ BlockSimpleTable::~BlockSimpleTable()
 // ---- getClassName @ 006e4368
 int BlockSimpleTable::getClassName() const
 {
-  return (int)(iRam006e4370 + 0x6e436e);
+  return (int)((uintptr_t)iRam006e4370);
 }
 
 // ---- getGeomName @ 006e4d00

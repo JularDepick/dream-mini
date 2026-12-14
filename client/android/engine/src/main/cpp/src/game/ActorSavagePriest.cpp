@@ -289,7 +289,7 @@ void ActorSavagePriest::onDie() {
   int iVar13;
   int aiStack_f8 [54];
 
-  iVar13 = iRam00d14f14 + 0xd14d0c;
+  iVar13 = (uintptr_t)iRam00d14f14;
   if ((char)fld_0x2e8_u32() == '\0') {
     ClientFlyMob::onDie();
   }
@@ -302,7 +302,7 @@ void ActorSavagePriest::onDie() {
       iVar5 = (*pcVar6)();
     }
     uVar1 = ClientActor::getPosition();
-    stub_EffectManager_playParticleEffect(iVar5, iRam00d14f1c + 0xd14d58, uVar1, 0x28, 0, 0, 1, 0x10, 0, 0xffffffff, 0);
+    stub_EffectManager_playParticleEffect(iVar5, (uintptr_t)iRam00d14f1c, uVar1, 0x28, 0, 0, 1, 0x10, 0, 0xffffffff, 0);
     if (((int *)(uintptr_t)fld_0x90_u32() != (int *)(uintptr_t)0x0) &&
        (iVar5 = ((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)fld_0x90_u32() + 8)))(), iVar5 == 0)) {
       iVar9 = fld_0xe4_u32();
@@ -337,7 +337,7 @@ void ActorSavagePriest::onDie() {
       uVar3 = __fb((float)(int32_t)__w32(iVar9 + (((iVar9 * -100 + iVar11 )>> 0x1f))));
       uVar4 = __fb((float)(int32_t)__w32(iVar10 + (((iVar10 * -100 + iVar8 )>> 0x1f))));
       stub_ObserverEvent_SetData_Position(aiStack_f8, uVar1, uVar3, uVar4);
-      stub_ObserverEventManager_OnTriggerEvent(**(uint32_t **)(uintptr_t)(iVar13 + iRam00d14f28), iRam00d14f2c + 0xd14e6e, aiStack_f8);
+      stub_ObserverEventManager_OnTriggerEvent(**(uint32_t **)(uintptr_t)(iVar13 + iRam00d14f28), (uintptr_t)iRam00d14f2c, aiStack_f8);
       aiStack_f8[0] = iVar5 + 8;
     }
     ((ActorLocoMotion*)(uintptr_t)(fld_0xa8_u32()))->onDie();
@@ -459,7 +459,7 @@ void ActorSavagePriest::cloneSelf() {
   ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x2ac)))(this,0,0,0xffffffff);
   piVar1 = (int *)(uintptr_t)::operator new(0x2f8);
   ActorSavagePriest();
-  if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(*piVar1 + 0x2d4)) == (uintptr_t)(iRam00d147dc + 0xd1464e)) {
+  if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(*piVar1 + 0x2d4)) == (uintptr_t)((uintptr_t)iRam00d147dc)) {
     piVar1[0xb4] = fld_0x2d0_u32();
     uVar10 = ClientFlyMob::init((uintptr_t)(piVar1));
   }
@@ -467,7 +467,7 @@ void ActorSavagePriest::cloneSelf() {
     uVar10 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar1 + 0x2d4)))(piVar1));
   }
   if ((int)(uintptr_t)uVar10 == 0) {
-    if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(*piVar1 + 0x26c)) == (uintptr_t)(iRam00d147e0 + 0xd14672)) {
+    if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(*piVar1 + 0x26c)) == (uintptr_t)((uintptr_t)iRam00d147e0)) {
       ((ActorSavagePriest *)(uintptr_t)(piVar1))->~ActorSavagePriest();
       ::operator delete((void *)(uintptr_t)piVar1);
     }
@@ -478,7 +478,7 @@ void ActorSavagePriest::cloneSelf() {
   else {
     iVar9 = fld_0x2d0_u32();
     uVar2 = 0x2a;
-    if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(*piVar1 + 0x140)) != (uintptr_t)(*(FnPtr_t *)(uintptr_t)(iRam00d147e4 + 0xd146a4))) {
+    if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(*piVar1 + 0x140)) != (uintptr_t)(*(FnPtr_t *)(uintptr_t)((uintptr_t)iRam00d147e4))) {
       uVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar1 + 0x140)))(piVar1,(int)((uint64_t)uVar10 >> 0x20),0x2a));
     }
     stub_ClientActor_ActorCreateOnTrigger(piVar1, iVar9, uVar2);
@@ -501,7 +501,7 @@ void ActorSavagePriest::cloneSelf() {
     iVar5 = __idiv(iVar7, 0x640);
     stub_World_syncLoadChunk_2(iVar6, iVar9 + (((iVar8 + iVar9 * -0x640 )>> 0x1f)), iVar5 + (((iVar5 * -0x640 + iVar7 )>> 0x1f)));
     pcVar4 = (decltype(pcVar4))(uintptr_t)(*(FnPtr_t *)(uintptr_t)(*(int *)(uintptr_t)fld_0x90_u32() + 0xa8));
-    if ((uintptr_t)(pcVar4) == (uintptr_t)(*(FnPtr_t *)(uintptr_t)(iRam00d147e8 + 0xd14764))) {
+    if ((uintptr_t)(pcVar4) == (uintptr_t)(*(FnPtr_t *)(uintptr_t)((uintptr_t)iRam00d147e8))) {
       iVar9 = ((int *)(uintptr_t)fld_0x90_u32())[0x168];
     }
     else {
@@ -509,13 +509,13 @@ void ActorSavagePriest::cloneSelf() {
     }
     stub_ClientActorMgr_spawnActor(iVar9, piVar1);
     pcVar4 = (decltype(pcVar4))(uintptr_t)(*(FnPtr_t *)(uintptr_t)(*(int *)(uintptr_t)fld_0x90_u32() + 0x20));
-    if ((uintptr_t)(pcVar4) == (uintptr_t)(*(FnPtr_t *)(uintptr_t)(iRam00d147ec + 0xd14782))) {
+    if ((uintptr_t)(pcVar4) == (uintptr_t)(*(FnPtr_t *)(uintptr_t)((uintptr_t)iRam00d147ec))) {
       iVar9 = ((int *)(uintptr_t)fld_0x90_u32())[0x16a];
     }
     else {
       iVar9 = (*pcVar4)();
     }
-    stub_EffectManager_playParticleEffect(iVar9, iRam00d147f0 + 0xd147ac, ((uintptr_t)this) + 0xb6, 0x14, 0, 0, 1, 0x10, 0, 0xffffffff, 0);
+    stub_EffectManager_playParticleEffect(iVar9, (uintptr_t)iRam00d147f0, ((uintptr_t)this) + 0xb6, 0x14, 0, 0, 1, 0x10, 0, 0xffffffff, 0);
   }
 }
 
@@ -570,7 +570,7 @@ LAB_00d14980:
                ((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0x34)))
                          (__ptr<int *>(fld_0x90_u32()),&iStack_34);
       if ((puVar4 != (uint16_t *)(uintptr_t)0x0) &&
-         (iVar5 = stub_BlockMaterialMgr_getMaterial(**(uint32_t **)(uintptr_t)(iRam00d149cc + 0xd14932), *puVar4 & 0xfff), iVar5 != 0
+         (iVar5 = stub_BlockMaterialMgr_getMaterial(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00d149cc), *puVar4 & 0xfff), iVar5 != 0
          )) {
         if ((*puVar4 & 0xfff) == 0) {
           iVar5 = iStack_30;

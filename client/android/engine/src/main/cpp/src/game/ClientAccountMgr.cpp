@@ -79,7 +79,7 @@ ClientAccountMgr::~ClientAccountMgr() {
   clearRecentlyOpenedOwnerRoomList();
   clearHotRoomList();
   clearNearbyRoomList();
-  iVar4 = *(int *)(uintptr_t)(iRam00a0364c + 0xa03428);
+  iVar4 = *(int *)(uintptr_t)((uintptr_t)iRam00a0364c);
   iVar3 = *(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00a03648) + -0xc;
   if ((iVar3 != iVar4) &&
      (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00a03648) + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
@@ -187,7 +187,7 @@ ClientAccountMgr::ClientAccountMgr() {
   int *piVar4;
   uint8_t auStack_2c [8];
 
-  piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)(iRam00a04458 + 0xa04138));
+  piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)((uintptr_t)iRam00a04458));
   iVar2 = *piVar4;
   iVar3 = iVar2 + 0xc;
   fld_0x4_u32() = 0;
@@ -267,12 +267,12 @@ ClientAccountMgr::ClientAccountMgr() {
   iVar1 = (uintptr_t)::operator new(0x1c);
   fld_0xc4_u32() = iVar1;
   iVar1 = iRam00a0447c;
-  **(int **)(uintptr_t)(iRam00a04478 + 0xa04292) = (int)(uintptr_t)this;
+  **(int **)(uintptr_t)((uintptr_t)iRam00a04478) = (int)(uintptr_t)this;
   fld_0x40_u32() = -1;
   fld_0x4c_u32() = 0;
   fld_0xd4_u32() = 0;
   stub_Ogre_LogSetCurParam(iVar1 + 0xa042a4, 0x43, 2);
-  stub_Ogre_LogMessage(iRam00a04480 + 0xa042b6, fld_0xd4_u32());
+  stub_Ogre_LogMessage((uintptr_t)iRam00a04480, fld_0xd4_u32());
   stub_func_0x0064240c(((uintptr_t)this) + 0x4c, 0, 0x578);
   iVar1 = (uintptr_t)::operator new(0x110);
   fld_0xac_u32() = iVar1;
@@ -310,16 +310,16 @@ ClientAccountMgr::ClientAccountMgr() {
   iVar1 = iRam00a0449c;
   fld_0x124_u32() = 0;
   stub_func_0x0187157c((int)((uintptr_t)this) + iRam00a04470, iVar1 + 0xa0437a);
-  stub_func_0x0187157c((int)((uintptr_t)this) + iRam00a04474, iRam00a044a0 + 0xa0438a, 0);
+  stub_func_0x0187157c((int)((uintptr_t)this) + iRam00a04474, (uintptr_t)iRam00a044a0, 0);
   return;
 }
 
 // ---- enterGame2New @ 009ff058  (_ZN16ClientAccountMgr13enterGame2NewEv)
 void ClientAccountMgr::enterGame2New() {
-  fld_0x10_i32() = (uint32_t)(uintptr_t)(**(int **)(uintptr_t)(iRam009ff098 + 0x9ff064) + iRam009ff094);
+  fld_0x10_i32() = (uint32_t)(uintptr_t)(**(int **)(uintptr_t)((uintptr_t)iRam009ff098) + iRam009ff094);
   stub_AccountData_init(fld_0xac_u32());
   if (fld_0x2c_i32() == 1) {
-    ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iRam009ff09c + 0x9ff088)))->postEnterGame2New((bool)(0),(int)(0));
+    ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)((uintptr_t)iRam009ff09c)))->postEnterGame2New((bool)(0),(int)(0));
   }
   fld_0x2c_u32() = (uint32_t)(uintptr_t)(1);
   return;
@@ -354,8 +354,8 @@ uint32_t ClientAccountMgr::getRoleIcon(int n1) {
   uint32_t uStack_11c;
   uint8_t auStack_118 [260];
 
-  stub_func_0x00642448(auStack_118, iRam009ff180 + 0x9ff0ce, n1);
-  iVar3 = iRam009ff184 + 0x9ff0de;
+  stub_func_0x00642448(auStack_118, (uintptr_t)iRam009ff180, n1);
+  iVar3 = (uintptr_t)iRam009ff184;
   puVar2 = (decltype(puVar2))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar3 + iRam009ff188));
   uVar4 = *puVar2;
   uStack_11c = stub_FixedString_insert(auStack_118, 0xffffffff);
@@ -363,7 +363,7 @@ uint32_t ClientAccountMgr::getRoleIcon(int n1) {
   stub_FixedString_release(uStack_11c);
   if (piVar1 == (int *)(uintptr_t)0x0) {
     uVar4 = *puVar2;
-    uStack_11c = stub_FixedString_insert(iRam009ff190 + 0x9ff134, 0xffffffff);
+    uStack_11c = stub_FixedString_insert((uintptr_t)iRam009ff190, 0xffffffff);
     piVar1 = (decltype(piVar1))(uintptr_t)((int *)(uintptr_t)stub_ResourceManager_blockLoad(uVar4, &uStack_11c, 0));
     stub_FixedString_release(uStack_11c);
     uVar4 = ((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)**(uint32_t **)(uintptr_t)(iVar3 + iRam009ff18c) + 0x50)))
@@ -403,7 +403,7 @@ int ClientAccountMgr::getNickName() {
   int iVar1;
 
   if (fld_0x10_i32() == 0) {
-    iVar1 = iRam009ff1c0 + 0x9ff1c0;
+    iVar1 = (uintptr_t)iRam009ff1c0;
   }
   else {
     iVar1 = fld_0x10_i32() + 0x41;
@@ -416,11 +416,11 @@ int ClientAccountMgr::getAccountName() {
   int iVar1;
 
   if (fld_0x10_i32() == 0) {
-    iVar1 = iRam009ff1fc + 0x9ff1f4;
+    iVar1 = (uintptr_t)iRam009ff1fc;
   }
   else {
-    stub_Ogre_LogSetCurParam(iRam009ff1f4 + 0x9ff1da, 0x118, 2);
-    stub_Ogre_LogMessage(iRam009ff1f8 + 0x9ff1e6, fld_0x10_i32() + 8);
+    stub_Ogre_LogSetCurParam((uintptr_t)iRam009ff1f4, 0x118, 2);
+    stub_Ogre_LogMessage((uintptr_t)iRam009ff1f8, fld_0x10_i32() + 8);
     iVar1 = fld_0x10_i32() + 8;
   }
   return iVar1;
@@ -444,7 +444,7 @@ int ClientAccountMgr::getRoleCustomSkin() {
   int iVar1;
 
   if (fld_0x10_i32() == 0) {
-    iVar1 = iRam009ff224 + 0x9ff224;
+    iVar1 = (uintptr_t)iRam009ff224;
   }
   else {
     iVar1 = fld_0x10_i32() + 0x62;
@@ -566,7 +566,7 @@ uint32_t ClientAccountMgr::toggleWorldType(int64_t v1) {
     iVar2 = *(int *)(uintptr_t)((int)(uintptr_t)uVar3 + 0x10);
     uVar1 = 0;
     if (iVar2 - 4U < 2) {
-      uVar1 = stub_ClientCSMgr_alterWorldType(**(uint32_t **)(uintptr_t)(iRam009ff358 + 0x9ff340), (int)((uint64_t)uVar3 >> 0x20), v2, v3, 5 - (uint)(iVar2 != 4), 0);
+      uVar1 = stub_ClientCSMgr_alterWorldType(**(uint32_t **)(uintptr_t)((uintptr_t)iRam009ff358), (int)((uint64_t)uVar3 >> 0x20), v2, v3, 5 - (uint)(iVar2 != 4), 0);
     }
   }
   return uVar1;
@@ -613,7 +613,7 @@ LAB_009ff3bc:
         }
       }
       *(uint8_t *)(uintptr_t)(puVar2 + 0x4e) = v4;
-      puVar3 = (decltype(puVar3))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam009ff430 + 0x9ff3f6));
+      puVar3 = (decltype(puVar3))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam009ff430));
       uVar5 = stub_ClientCSMgr_findWorldDesc(*puVar3, (int)((uint64_t)uVar5 >> 0x20), *puVar2, puVar2[1]);
       if ((int)(uintptr_t)uVar5 == 0) goto LAB_009ff3bc;
       iVar4 = iVar4 + 1;
@@ -641,10 +641,10 @@ int ClientAccountMgr::requestEnterGame2New() {
   int iStack_28;
   uint32_t uStack_24;
 
-  piVar6 = (decltype(piVar6))(uintptr_t)(*(int **)(uintptr_t)(iRam009ff5cc + 0x9ff448));
+  piVar6 = (decltype(piVar6))(uintptr_t)(*(int **)(uintptr_t)((uintptr_t)iRam009ff5cc));
   iVar1 = stub_ClientCSMgr_init(*piVar6);
   if (iVar1 != 0) {
-    iVar7 = *(int *)(uintptr_t)(iRam009ff5d0 + 0x9ff46e);
+    iVar7 = *(int *)(uintptr_t)((uintptr_t)iRam009ff5d0);
     iStack_38 = iVar7 + 0xc;
     iVar4 = *piVar6;
     iStack_30 = iStack_38;
@@ -655,12 +655,12 @@ int ClientAccountMgr::requestEnterGame2New() {
     uStack_2c = *(uint32_t *)(uintptr_t)(iVar4 + 0x3c);
     stub_func_0x01871e84(&iStack_28, iVar4 + 0x40);
     uStack_24 = *(uint32_t *)(uintptr_t)(iVar4 + 0x44);
-    piVar5 = (decltype(piVar5))(uintptr_t)(*(int **)(uintptr_t)(iRam009ff5d4 + 0x9ff4b2));
+    piVar5 = (decltype(piVar5))(uintptr_t)(*(int **)(uintptr_t)((uintptr_t)iRam009ff5d4));
     if (*(int *)(uintptr_t)(*piVar5 + 0xb4) == 0) {
       uVar2 = (uintptr_t)::operator new(uRam009ff5e0);
       *(uint32_t *)(uintptr_t)(*piVar5 + 0xb4) = uVar2;
     }
-    stub_HttpReportMgr_setLoginUid(**(uint32_t **)(uintptr_t)(iRam009ff5d8 + 0x9ff4ca), *(uint32_t *)(uintptr_t)(*piVar6 + iRam009ff5dc));
+    stub_HttpReportMgr_setLoginUid(**(uint32_t **)(uintptr_t)((uintptr_t)iRam009ff5d8), *(uint32_t *)(uintptr_t)(*piVar6 + iRam009ff5dc));
     fld_0x2c_u32() = 0;
     iVar4 = iStack_28 + -0xc;
     if ((iVar4 != iVar7) && (iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_28 + -4),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
@@ -687,15 +687,15 @@ void ClientAccountMgr::createSelectRoleWorld() {
 
   iVar2 = iRam009ff680;
   iVar3 = iRam009ff67c;
-  stub_ClientCSMgr_checkOWorldDirs(**(uint32_t **)(uintptr_t)(iRam009ff678 + 0x9ff5f0), v1, uRam009ff670, uRam009ff674, 0);
+  stub_ClientCSMgr_checkOWorldDirs(**(uint32_t **)(uintptr_t)((uintptr_t)iRam009ff678), v1, uRam009ff670, uRam009ff674, 0);
   iVar3 = iVar3 + 0x9ff60a;
   iVar2 = iVar2 + 0x9ff60c;
-  iVar1 = stub_func_0x009fee7c(iVar3, iVar2, iRam009ff684 + 0x9ff612);
-  if ((((iVar1 != 0) && (iVar1 = stub_func_0x009fee7c(iVar3, iVar2, iRam009ff688 + 0x9ff626), iVar1 != 0))
-      && (iVar1 = stub_func_0x009fee7c(iVar3, iVar2, iRam009ff68c + 0x9ff636), iVar1 != 0)) &&
-     ((iVar1 = stub_func_0x009fee7c(iVar3, iVar2, iRam009ff690 + 0x9ff646), iVar1 != 0 &&
-      (iVar1 = stub_func_0x009fee7c(iVar3, iVar2, iRam009ff694 + 0x9ff656), iVar1 != 0)))) {
-    stub_func_0x009fee7c(iVar3, iVar2, iRam009ff698 + 0x9ff666);
+  iVar1 = stub_func_0x009fee7c(iVar3, iVar2, (uintptr_t)iRam009ff684);
+  if ((((iVar1 != 0) && (iVar1 = stub_func_0x009fee7c(iVar3, iVar2, (uintptr_t)iRam009ff688), iVar1 != 0))
+      && (iVar1 = stub_func_0x009fee7c(iVar3, iVar2, (uintptr_t)iRam009ff68c), iVar1 != 0)) &&
+     ((iVar1 = stub_func_0x009fee7c(iVar3, iVar2, (uintptr_t)iRam009ff690), iVar1 != 0 &&
+      (iVar1 = stub_func_0x009fee7c(iVar3, iVar2, (uintptr_t)iRam009ff694), iVar1 != 0)))) {
+    stub_func_0x009fee7c(iVar3, iVar2, (uintptr_t)iRam009ff698);
   }
   return;
 }
@@ -711,17 +711,17 @@ void ClientAccountMgr::createNewbieWorld(int n1) {
 
   iVar4 = iRam009ff750;
   iVar5 = iRam009ff74c;
-  puVar2 = (decltype(puVar2))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam009ff748 + 0x9ff6b6));
+  puVar2 = (decltype(puVar2))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam009ff748));
   stub_ClientCSMgr_checkOWorldDirs(*puVar2, n1, uRam009ff740, uRam009ff744, 0);
   iVar5 = iVar5 + 0x9ff6c8;
   iVar4 = iVar4 + 0x9ff6ca;
-  iVar1 = stub_func_0x009fee7c(iVar5, iVar4, iRam009ff754 + 0x9ff6d0);
-  if ((((iVar1 != 0) && (iVar1 = stub_func_0x009fee7c(iVar5, iVar4, iRam009ff758 + 0x9ff6e8), iVar1 != 0))
-      && (iVar1 = stub_func_0x009fee7c(iVar5, iVar4, iRam009ff75c + 0x9ff6f8), iVar1 != 0)) &&
-     (iVar5 = stub_func_0x009fee7c(iVar5, iVar4, iRam009ff760 + 0x9ff708), iVar5 != 0)) {
+  iVar1 = stub_func_0x009fee7c(iVar5, iVar4, (uintptr_t)iRam009ff754);
+  if ((((iVar1 != 0) && (iVar1 = stub_func_0x009fee7c(iVar5, iVar4, (uintptr_t)iRam009ff758), iVar1 != 0))
+      && (iVar1 = stub_func_0x009fee7c(iVar5, iVar4, (uintptr_t)iRam009ff75c), iVar1 != 0)) &&
+     (iVar5 = stub_func_0x009fee7c(iVar5, iVar4, (uintptr_t)iRam009ff760), iVar5 != 0)) {
     uVar3 = *puVar2;
-    uVar6 = stub_DefManager_getStringDef(**(uint32_t **)(uintptr_t)(iRam009ff764 + 0x9ff716), 0x5c);
-    stub_ClientCSMgr_createSavedWorld(uVar3, (int)((uint64_t)uVar6 >> 0x20), uRam009ff740, uRam009ff744, (int)(uintptr_t)uVar6, 0, 0, iRam009ff768 + 0x9ff728, n1);
+    uVar6 = stub_DefManager_getStringDef(**(uint32_t **)(uintptr_t)((uintptr_t)iRam009ff764), 0x5c);
+    stub_ClientCSMgr_createSavedWorld(uVar3, (int)((uint64_t)uVar6 >> 0x20), uRam009ff740, uRam009ff744, (int)(uintptr_t)uVar6, 0, 0, (uintptr_t)iRam009ff768, n1);
   }
   return;
 }
@@ -735,9 +735,9 @@ uint64_t ClientAccountMgr::preCreateWorldByTemp(int64_t v1) {
   uint64_t uVar5;
   uint8_t auStack_120 [260];
 
-  puVar2 = (decltype(puVar2))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam009ff7d4 + 0x9ff77c));
-  iVar3 = iRam009ff7d8 + 0x9ff78e;
-  puVar4 = (decltype(puVar4))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam009ff7dc + 0x9ff794));
+  puVar2 = (decltype(puVar2))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam009ff7d4));
+  iVar3 = (uintptr_t)iRam009ff7d8;
+  puVar4 = (decltype(puVar4))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam009ff7dc));
   do {
     stub_func_0x0064240c(auStack_120, 0, 0x100);
     uVar5 = stub_ClientCSMgr_getUinOWID(*puVar2);
@@ -762,7 +762,7 @@ void ClientAccountMgr::requestCreateWorldByTempAsync(int64_t v1, uintptr_t p2) {
 
   uVar4 = getUin();
   if (((int)(uintptr_t)uVar4 < 1) || (v4 == 0)) {
-    stub_GameEventQue_postCreateWorldByTmp(**(uint32_t **)(uintptr_t)(iRam009ff8d0 + 0x9ff86a), (int)((uint64_t)uVar4 >> 0x20), __b_p2, v3, 0, 0, 0xffffffff);
+    stub_GameEventQue_postCreateWorldByTmp(**(uint32_t **)(uintptr_t)((uintptr_t)iRam009ff8d0), (int)((uint64_t)uVar4 >> 0x20), __b_p2, v3, 0, 0, 0xffffffff);
   }
   else {
     piVar2 = (int *)(uintptr_t)::operator new(0x20);
@@ -797,7 +797,7 @@ uint32_t ClientAccountMgr::createWorldTools(int64_t v1, uintptr_t p2) {
 void ClientAccountMgr::isExistMod(int64_t v1) {
   uintptr_t v2 = 0;
   uintptr_t v3 = 0;
-  stub_ModManager_isExistMod(**(uint32_t **)(uintptr_t)(iRam009ff8f4 + 0x9ff8e4), v1, v2, v3, 0);
+  stub_ModManager_isExistMod(**(uint32_t **)(uintptr_t)((uintptr_t)iRam009ff8f4), v1, v2, v3, 0);
   return;
 }
 
@@ -808,7 +808,7 @@ char ClientAccountMgr::canEditMod(int64_t v1) {
   int iVar1;
   int iVar2;
 
-  iVar1 = stub_ClientCSMgr_findWorldDesc(**(uint32_t **)(uintptr_t)(iRam009ff940 + 0x9ff904), v1, v2, v3, v3);
+  iVar1 = stub_ClientCSMgr_findWorldDesc(**(uint32_t **)(uintptr_t)((uintptr_t)iRam009ff940), v1, v2, v3, v3);
   if ((iVar1 != 0) && ((uint16_t)(*(short *)(uintptr_t)(iVar1 + 0xd0) - 4U) < 3)) {
     iVar2 = *(int *)(uintptr_t)(iVar1 + 0xa0);
     iVar1 = getUin();
@@ -828,7 +828,7 @@ void ClientAccountMgr::setCurWorldRecordButton(bool b1) {
   uint32_t uVar2;
   uint32_t *puVar3;
 
-  puVar3 = (decltype(puVar3))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam009ff99c + 0x9ff958));
+  puVar3 = (decltype(puVar3))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam009ff99c));
   iVar1 = stub_ClientCSMgr_findWorldDesc(*puVar3, b1, fld_0x30_u32(), fld_0x34_u32());
   if (iVar1 != 0) {
     *(char *)(uintptr_t)(iVar1 + 0x370) = (char)(uintptr_t)b1;
@@ -851,7 +851,7 @@ uint8_t ClientAccountMgr::getCurWorldRecordButton() {
   uint8_t uVar1;
   int iVar2;
 
-  iVar2 = stub_ClientCSMgr_findWorldDesc(**(uint32_t **)(uintptr_t)(iRam009ff9c4 + 0x9ff9a8), **(uint32_t **)(uintptr_t)(iRam009ff9c4 + 0x9ff9a8), fld_0x30_u32(), fld_0x34_u32(), v3);
+  iVar2 = stub_ClientCSMgr_findWorldDesc(**(uint32_t **)(uintptr_t)((uintptr_t)iRam009ff9c4), **(uint32_t **)(uintptr_t)((uintptr_t)iRam009ff9c4), fld_0x30_u32(), fld_0x34_u32(), v3);
   if (iVar2 == 0) {
     uVar1 = 1;
   }
@@ -871,7 +871,7 @@ void ClientAccountMgr::setSupportLang(int64_t v1, int n2) {
   uint32_t *puVar4;
   uint64_t uVar5;
 
-  puVar4 = (decltype(puVar4))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam009ffa1c + 0x9ff9d4));
+  puVar4 = (decltype(puVar4))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam009ffa1c));
   uVar5 = stub_ClientCSMgr_findWorldDesc(*puVar4);
   uVar3 = (uint32_t)((uint64_t)uVar5 >> 0x20);
   iVar1 = (int)(uintptr_t)uVar5;
@@ -901,9 +901,9 @@ uint32_t ClientAccountMgr::getWorldSupportLang(int64_t v1) {
     v2 = fld_0x30_i32();
     iVar2 = fld_0x34_i32();
   }
-  iVar2 = stub_ClientCSMgr_findWorldDesc(**(uint32_t **)(uintptr_t)(iRam009ffa78 + 0x9ffa32), *(uint32_t **)(uintptr_t)(iRam009ffa78 + 0x9ffa32), v2, iVar2, v3);
+  iVar2 = stub_ClientCSMgr_findWorldDesc(**(uint32_t **)(uintptr_t)((uintptr_t)iRam009ffa78), *(uint32_t **)(uintptr_t)((uintptr_t)iRam009ffa78), v2, iVar2, v3);
   if (iVar2 == 0) {
-    stub_ClientManager_getGameData(**(uint32_t **)(uintptr_t)(iRam009ffa7c + 0x9ffa4c), iRam009ffa80 + 0x9ffa50);
+    stub_ClientManager_getGameData(**(uint32_t **)(uintptr_t)((uintptr_t)iRam009ffa7c), (uintptr_t)iRam009ffa80);
     uVar3 = __aeabi_i2d();
     stub_func_0x00642550(uRam009ffa70, uRam009ffa74, (int)(uintptr_t)uVar3, (int)((uint64_t)uVar3 >> 0x20));
     uVar1 = __aeabi_d2iz();
@@ -924,7 +924,7 @@ void ClientAccountMgr::setArchiveLang(int64_t v1, int n2) {
   uint32_t *puVar4;
   uint64_t uVar5;
 
-  puVar4 = (decltype(puVar4))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam009ffadc + 0x9ffa94));
+  puVar4 = (decltype(puVar4))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam009ffadc));
   uVar5 = stub_ClientCSMgr_findWorldDesc(*puVar4);
   uVar3 = (uint32_t)((uint64_t)uVar5 >> 0x20);
   iVar1 = (int)(uintptr_t)uVar5;
@@ -949,7 +949,7 @@ void ClientAccountMgr::setMultiLangName(int64_t v1, uintptr_t p2) {
   uint32_t *puVar2;
   uint32_t in_stack_00000000;
 
-  puVar2 = (decltype(puVar2))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam009ffb0c + 0x9ffae8));
+  puVar2 = (decltype(puVar2))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam009ffb0c));
   iVar1 = stub_ClientCSMgr_findWorldDesc(*puVar2);
   if (iVar1 != 0) {
     MyStringCpy(iVar1 + 0x380, 1000, in_stack_00000000, 0x380, in_r3);
@@ -966,7 +966,7 @@ void ClientAccountMgr::setMultiLangDesc(int64_t v1, uintptr_t p2) {
   uint32_t *puVar2;
   uint32_t in_stack_00000000;
 
-  puVar2 = (decltype(puVar2))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam009ffb3c + 0x9ffb18));
+  puVar2 = (decltype(puVar2))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam009ffb3c));
   iVar1 = stub_ClientCSMgr_findWorldDesc(*puVar2);
   if (iVar1 != 0) {
     MyStringCpy(iVar1 + 0x768, 0x4000, in_stack_00000000, 0x768, in_r3);
@@ -1008,19 +1008,19 @@ uint32_t ClientAccountMgr::requestConnectWorld(int n1, uintptr_t p2, int n3, int
   iVar1 = stub_GameNetManager_getInstance();
   iVar2 = iRam009ffbfc;
   if (iVar1 == 0) {
-    stub_func_0x00642460(auStack_a0, 0x80, iRam009ffc10 + 0x9ffbdc, uRam009ffc14, iRam009ffc0c + 0x9ffbd8);
+    stub_func_0x00642460(auStack_a0, 0x80, (uintptr_t)iRam009ffc10, uRam009ffc14, (uintptr_t)iRam009ffc0c);
     uVar3 = stub_ScriptVM_game();
-    stub_ScriptVM_callFunction(uVar3, iRam009ffc18 + 0x9ffbf2, iRam009ffc1c + 0x9ffbf4, auStack_a0);
+    stub_ScriptVM_callFunction(uVar3, (uintptr_t)iRam009ffc18, (uintptr_t)iRam009ffc1c, auStack_a0);
     uVar3 = 0;
   }
   else {
     fld_0xd4_u32() = 2;
     stub_Ogre_LogSetCurParam(iVar2 + 0x9ffb84, uRam009ffc00, 2);
-    stub_Ogre_LogMessage(iRam009ffc04 + 0x9ffb90, fld_0xd4_u32());
+    stub_Ogre_LogMessage((uintptr_t)iRam009ffc04, fld_0xd4_u32());
     iVar2 = stub_GameNetManager_startClient(iVar1, *__ptr<uint32_t *>(fld_0x10_u32()), n1, __b_p2, n4, n3, n5);
     uVar3 = 0;
     if (iVar2 != 0) {
-      stub_DownloadManager_BreakAllLoad(**(uint32_t **)(uintptr_t)(iRam009ffc08 + 0x9ffbc4));
+      stub_DownloadManager_BreakAllLoad(**(uint32_t **)(uintptr_t)((uintptr_t)iRam009ffc08));
       uVar3 = 1;
     }
   }
@@ -1035,24 +1035,24 @@ int ClientAccountMgr::requestJoinWorld(int n1) {
 
   iVar1 = stub_GameNetManager_getInstance();
   if (iVar1 == 0) {
-    stub_func_0x00642460(auStack_90, 0x80, iRam009ffcd4 + 0x9ffc94, uRam009ffcd8, iRam009ffcd0 + 0x9ffc90);
+    stub_func_0x00642460(auStack_90, 0x80, (uintptr_t)iRam009ffcd4, uRam009ffcd8, (uintptr_t)iRam009ffcd0);
     uVar2 = stub_ScriptVM_game();
-    stub_ScriptVM_callFunction(uVar2, iRam009ffcdc + 0x9ffcaa, iRam009ffce0 + 0x9ffcac, auStack_90);
+    stub_ScriptVM_callFunction(uVar2, (uintptr_t)iRam009ffcdc, (uintptr_t)iRam009ffce0, auStack_90);
     iVar1 = 0;
   }
   else {
     iVar1 = stub_GameNetManager_afterJoinRoom(iVar1, n1);
     if (iVar1 == 0) {
-      stub_func_0x00642460(auStack_90, 0x80, iRam009ffcc0 + 0x9ffc6c, uRam009ffcc4, iRam009ffcbc + 0x9ffc66);
+      stub_func_0x00642460(auStack_90, 0x80, (uintptr_t)iRam009ffcc0, uRam009ffcc4, (uintptr_t)iRam009ffcbc);
       uVar2 = stub_ScriptVM_game();
-      stub_ScriptVM_callFunction(uVar2, iRam009ffcc8 + 0x9ffc80, iRam009ffccc + 0x9ffc82, auStack_90)
+      stub_ScriptVM_callFunction(uVar2, (uintptr_t)iRam009ffcc8, (uintptr_t)iRam009ffccc, auStack_90)
       ;
     }
     else {
       fld_0x30_u32() = 0;
       fld_0x34_u32() = 0;
       fld_0x3c_u32() = 0;
-      stub_ClientManager_gotoGame(**(uint32_t **)(uintptr_t)(iRam009ffcb4 + 0x9ffc4e), iRam009ffcb8 + 0x9ffc52);
+      stub_ClientManager_gotoGame(**(uint32_t **)(uintptr_t)((uintptr_t)iRam009ffcb4), (uintptr_t)iRam009ffcb8);
     }
   }
   return iVar1;
@@ -1062,7 +1062,7 @@ int ClientAccountMgr::requestJoinWorld(int n1) {
 void ClientAccountMgr::requestLockOWorld(int64_t v1) {
   uintptr_t v2 = 0;
   uintptr_t v3 = 0;
-  stub_ClientCSMgr_lockOWorld(**(uint32_t **)(uintptr_t)(iRam009ffcf8 + 0x9ffcee), v1, v2, v3, v3);
+  stub_ClientCSMgr_lockOWorld(**(uint32_t **)(uintptr_t)((uintptr_t)iRam009ffcf8), v1, v2, v3, v3);
   return;
 }
 
@@ -1080,7 +1080,7 @@ void ClientAccountMgr::requestOpenOWorld(int64_t v1, int n2, int n3, uintptr_t p
   uint32_t *puVar3;
   uint64_t uVar4;
 
-  puVar3 = (decltype(puVar3))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam009ffd9c + 0x9ffd12));
+  puVar3 = (decltype(puVar3))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam009ffd9c));
   uVar4 = stub_ClientCSMgr_findWorldDesc(*puVar3, v1, n2, n3);
   iVar2 = (int)((uint64_t)uVar4 >> 0x20);
   iVar1 = (int)(uintptr_t)uVar4;
@@ -1100,7 +1100,7 @@ void ClientAccountMgr::requestOpenOWorld(int64_t v1, int n2, int n3, uintptr_t p
 void ClientAccountMgr::requestPauseOpenWorld(int64_t v1) {
   uintptr_t v2 = 0;
   uintptr_t v3 = 0;
-  stub_ClientCSMgr_pauseOpenWorld(**(uint32_t **)(uintptr_t)(iRam009ffdb8 + 0x9ffdae), v1, v2, v3, v3);
+  stub_ClientCSMgr_pauseOpenWorld(**(uint32_t **)(uintptr_t)((uintptr_t)iRam009ffdb8), v1, v2, v3, v3);
   return;
 }
 
@@ -1108,7 +1108,7 @@ void ClientAccountMgr::requestPauseOpenWorld(int64_t v1) {
 void ClientAccountMgr::requestContinueOpenWorld(int64_t v1) {
   uintptr_t v2 = 0;
   uintptr_t v3 = 0;
-  stub_ClientCSMgr_continueOpenWorld(**(uint32_t **)(uintptr_t)(iRam009ffdd0 + 0x9ffdc6), v1, v2, v3, v3);
+  stub_ClientCSMgr_continueOpenWorld(**(uint32_t **)(uintptr_t)((uintptr_t)iRam009ffdd0), v1, v2, v3, v3);
   return;
 }
 
@@ -1116,7 +1116,7 @@ void ClientAccountMgr::requestContinueOpenWorld(int64_t v1) {
 void ClientAccountMgr::requestAbortOpenWorld(int64_t v1) {
   uintptr_t v2 = 0;
   uintptr_t v3 = 0;
-  stub_ClientCSMgr_abortOpenWorld(**(uint32_t **)(uintptr_t)(iRam009ffde8 + 0x9ffdde), v1, v2, v3, v3);
+  stub_ClientCSMgr_abortOpenWorld(**(uint32_t **)(uintptr_t)((uintptr_t)iRam009ffde8), v1, v2, v3, v3);
   return;
 }
 
@@ -1124,74 +1124,74 @@ void ClientAccountMgr::requestAbortOpenWorld(int64_t v1) {
 void ClientAccountMgr::isGradeOW(int64_t v1) {
   uintptr_t v2 = 0;
   uintptr_t v3 = 0;
-  stub_ClientCSMgr_isGradedOW(**(uint32_t **)(uintptr_t)(iRam009ffe00 + 0x9ffdf6), v1, v2, v3, v3);
+  stub_ClientCSMgr_isGradedOW(**(uint32_t **)(uintptr_t)((uintptr_t)iRam009ffe00), v1, v2, v3, v3);
   return;
 }
 
 // ---- addFeedBack @ 009ffe04  (_ZN16ClientAccountMgr11addFeedBackEv)
 void ClientAccountMgr::addFeedBack() {
-  stub_ClientCSMgr_addFeedBack(**(uint32_t **)(uintptr_t)(iRam009ffe14 + 0x9ffe0c));
+  stub_ClientCSMgr_addFeedBack(**(uint32_t **)(uintptr_t)((uintptr_t)iRam009ffe14));
   return;
 }
 
 // ---- getFeedBack @ 009ffe18  (_ZN16ClientAccountMgr11getFeedBackEv)
 void ClientAccountMgr::getFeedBack() {
-  stub_ClientCSMgr_getFeedBack(**(uint32_t **)(uintptr_t)(iRam009ffe28 + 0x9ffe20));
+  stub_ClientCSMgr_getFeedBack(**(uint32_t **)(uintptr_t)((uintptr_t)iRam009ffe28));
   return;
 }
 
 // ---- getWater @ 009ffe2c  (_ZN16ClientAccountMgr8getWaterEi)
 void ClientAccountMgr::getWater(int n1) {
-  stub_ClientCSMgr_getFriendChestWater(**(uint32_t **)(uintptr_t)(iRam009ffe3c + 0x9ffe34));
+  stub_ClientCSMgr_getFriendChestWater(**(uint32_t **)(uintptr_t)((uintptr_t)iRam009ffe3c));
   return;
 }
 
 // ---- getWorms @ 009ffe40  (_ZN16ClientAccountMgr8getWormsEi)
 void ClientAccountMgr::getWorms(int n1) {
-  stub_ClientCSMgr_getFriendChestWorms(**(uint32_t **)(uintptr_t)(iRam009ffe50 + 0x9ffe48));
+  stub_ClientCSMgr_getFriendChestWorms(**(uint32_t **)(uintptr_t)((uintptr_t)iRam009ffe50));
   return;
 }
 
 // ---- addWater @ 009ffe54  (_ZN16ClientAccountMgr8addWaterEii)
 void ClientAccountMgr::addWater(int n1, int n2) {
-  stub_ClientCSMgr_addFriendChestWater(**(uint32_t **)(uintptr_t)(iRam009ffe64 + 0x9ffe5c));
+  stub_ClientCSMgr_addFriendChestWater(**(uint32_t **)(uintptr_t)((uintptr_t)iRam009ffe64));
   return;
 }
 
 // ---- addWorms @ 009ffe68  (_ZN16ClientAccountMgr8addWormsEii)
 void ClientAccountMgr::addWorms(int n1, int n2) {
-  stub_ClientCSMgr_addFriendChestWorms(**(uint32_t **)(uintptr_t)(iRam009ffe78 + 0x9ffe70));
+  stub_ClientCSMgr_addFriendChestWorms(**(uint32_t **)(uintptr_t)((uintptr_t)iRam009ffe78));
   return;
 }
 
 // ---- addMyChat @ 009ffe7c  (_ZN16ClientAccountMgr9addMyChatEiPc)
 void ClientAccountMgr::addMyChat(int n1, uintptr_t p2) {
   uintptr_t __b_p2 = (uintptr_t)p2;
-  stub_ClientCSMgr_addFriendChat(**(uint32_t **)(uintptr_t)(iRam009ffe8c + 0x9ffe84));
+  stub_ClientCSMgr_addFriendChat(**(uint32_t **)(uintptr_t)((uintptr_t)iRam009ffe8c));
   return;
 }
 
 // ---- getFansMsgNum @ 009ffe90  (_ZN16ClientAccountMgr13getFansMsgNumEv)
 void ClientAccountMgr::getFansMsgNum() {
-  stub_ClientCSMgr_getFansMsgNum(**(uint32_t **)(uintptr_t)(iRam009ffea0 + 0x9ffe98));
+  stub_ClientCSMgr_getFansMsgNum(**(uint32_t **)(uintptr_t)((uintptr_t)iRam009ffea0));
   return;
 }
 
 // ---- getFansInfo @ 009ffea4  (_ZN16ClientAccountMgr11getFansInfoEii)
 void ClientAccountMgr::getFansInfo(int n1, int n2) {
-  stub_ClientCSMgr_getFansInfo(**(uint32_t **)(uintptr_t)(iRam009ffeb4 + 0x9ffeac));
+  stub_ClientCSMgr_getFansInfo(**(uint32_t **)(uintptr_t)((uintptr_t)iRam009ffeb4));
   return;
 }
 
 // ---- removeFans @ 009ffeb8  (_ZN16ClientAccountMgr10removeFansEi)
 void ClientAccountMgr::removeFans(int n1) {
-  stub_ClientCSMgr_removeFans(**(uint32_t **)(uintptr_t)(iRam009ffec8 + 0x9ffec0));
+  stub_ClientCSMgr_removeFans(**(uint32_t **)(uintptr_t)((uintptr_t)iRam009ffec8));
   return;
 }
 
 // ---- getSvrTime @ 009ffecc  (_ZN16ClientAccountMgr10getSvrTimeEv)
 void ClientAccountMgr::getSvrTime() {
-  stub_ClientCSMgr_getSvrTime(**(uint32_t **)(uintptr_t)(iRam009ffedc + 0x9ffed4));
+  stub_ClientCSMgr_getSvrTime(**(uint32_t **)(uintptr_t)((uintptr_t)iRam009ffedc));
   return;
 }
 
@@ -1200,7 +1200,7 @@ void ClientAccountMgr::requestMemoOWorld(int64_t v1, uintptr_t p2) {
   uintptr_t __b_p2 = (uintptr_t)p2;
   uintptr_t v3 = 0;
   uintptr_t v4 = 0;
-  stub_ClientBuddyMgr_memoOWorld(**(uint32_t **)(uintptr_t)(iRam009ffefc + 0x9ffeec), v1, __b_p2, v3, v4);
+  stub_ClientBuddyMgr_memoOWorld(**(uint32_t **)(uintptr_t)((uintptr_t)iRam009ffefc), v1, __b_p2, v3, v4);
   return;
 }
 
@@ -1209,7 +1209,7 @@ void ClientAccountMgr::requestChangeOWorldName(int64_t v1, uintptr_t p2) {
   uintptr_t __b_p2 = (uintptr_t)p2;
   uintptr_t v3 = 0;
   uintptr_t v4 = 0;
-  stub_ClientCSMgr_changeOWorldName(**(uint32_t **)(uintptr_t)(iRam009fff1c + 0x9fff0c), v1, __b_p2, v3, v4);
+  stub_ClientCSMgr_changeOWorldName(**(uint32_t **)(uintptr_t)((uintptr_t)iRam009fff1c), v1, __b_p2, v3, v4);
   return;
 }
 
@@ -1228,7 +1228,7 @@ uint32_t ClientAccountMgr::requestDownWorld(int64_t v1, int n2) {
   uint uVar9;
   uint64_t uVar10;
 
-  iVar2 = iRam00a0014c + 0x9fff3a;
+  iVar2 = (uintptr_t)iRam00a0014c;
   if (v4 == 1) {
     uVar10 = ((ClientBuddyMgr*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar2 + iRam00a0015c)))->getWatchBuddyInfo();
     if (((int)(uintptr_t)uVar10 != 0) &&
@@ -1317,7 +1317,7 @@ uint32_t ClientAccountMgr::requestDownWorld(int64_t v1, int n2) {
 
 // ---- isFreeze @ 00a00168  (_ZN16ClientAccountMgr8isFreezeEv)
 void ClientAccountMgr::isFreeze() {
-  stub_ClientCSMgr_isFreeze(**(uint32_t **)(uintptr_t)(iRam00a00178 + 0xa00170));
+  stub_ClientCSMgr_isFreeze(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a00178));
   return;
 }
 
@@ -1333,7 +1333,7 @@ uint32_t ClientAccountMgr::getFansNum() {
 
 // ---- getBlueVipIconStr @ 00a0018c  (_ZN16ClientAccountMgr17getBlueVipIconStrEi)
 uint32_t ClientAccountMgr::getBlueVipIconStr(int n1) {
-  stub_ClientCSMgr_getBlueVipIconStr(this, **(uint32_t **)(uintptr_t)(iRam00a001a0 + 0xa00196));
+  stub_ClientCSMgr_getBlueVipIconStr(this, **(uint32_t **)(uintptr_t)((uintptr_t)iRam00a001a0));
   return (uint32_t)(uintptr_t)(this);
 }
 
@@ -1348,9 +1348,9 @@ void ClientAccountMgr::updateMyWorld(int64_t v1) {
   uVar2 = getMyWorldList();
   uVar2 = stub_WorldList_findWorldDesc((int)(uintptr_t)uVar2, (int)((uint64_t)uVar2 >> 0x20), v2, v3);
   if (((int)(uintptr_t)uVar2 != 0) &&
-     (iVar1 = stub_ClientCSMgr_findWorldDesc(**(uint32_t **)(uintptr_t)(iRam00a00200 + 0xa001c4), (int)((uint64_t)uVar2 >> 0x20), v2, v3), iVar1 != 0)) {
+     (iVar1 = stub_ClientCSMgr_findWorldDesc(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a00200), (int)((uint64_t)uVar2 >> 0x20), v2, v3), iVar1 != 0)) {
     CopyMyWorldData((int)(uintptr_t)uVar2, iVar1);
-    stub_GameEventQue_postWorldChange(**(uint32_t **)(uintptr_t)(iRam00a00204 + 0xa001de), extraout_r1, v2, v3, *(uint32_t *)(uintptr_t)(iVar1 + 200), *(uint32_t *)(uintptr_t)(iVar1 + 0xcc), *(uint32_t *)(uintptr_t)(iVar1 + iRam00a00208));
+    stub_GameEventQue_postWorldChange(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a00204), extraout_r1, v2, v3, *(uint32_t *)(uintptr_t)(iVar1 + 200), *(uint32_t *)(uintptr_t)(iVar1 + 0xcc), *(uint32_t *)(uintptr_t)(iVar1 + iRam00a00208));
   }
   return;
 }
@@ -1360,9 +1360,9 @@ void ClientAccountMgr::updateMyWorldList(bool b1) {
   uint32_t uVar1;
 
   uVar1 = getMyWorldList();
-  stub_WorldList_initMy(uVar1, **(int **)(uintptr_t)(iRam00a0023c + 0xa0021a) + 0x98);
+  stub_WorldList_initMy(uVar1, **(int **)(uintptr_t)((uintptr_t)iRam00a0023c) + 0x98);
   if (b1 != 0) {
-    ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iRam00a00240 + 0xa00230)))->postWorldListChange((bool)(1),(int)(0));
+    ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a00240)))->postWorldListChange((bool)(1),(int)(0));
   }
   return;
 }
@@ -1398,9 +1398,9 @@ uintptr_t ClientAccountMgr::doCreateWorld(uintptr_t p1, int64_t v2, uintptr_t p3
   int aiStack_7ffffffc [536870902];
 
   iVar6 = iRam00a0041c;
-  puVar10 = (decltype(puVar10))(uintptr_t)((uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam00a00420 + iRam00a0041c + 0x7fffffe0));
+  puVar10 = (decltype(puVar10))(uintptr_t)((uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam00a00420 + (uintptr_t)iRam00a0041c));
   pcVar8 = (decltype(pcVar8))(uintptr_t)((char *)(uintptr_t)*puVar10);
-  *(uint *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam00a0041c + 0x7fffffdc) = (uint32_t)(uintptr_t)((uint)*(uint8_t *)(uintptr_t)(puVar10 + 1));
+  *(uint *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam00a0041c) = (uint32_t)(uintptr_t)((uint)*(uint8_t *)(uintptr_t)(puVar10 + 1));
   if (((__b_p1 == 0) ||
       (iVar5 = (findWorldDesc((uintptr_t)(this)), 0), iVar5 == 0)) ||
      (pcVar8 == (char *)(uintptr_t)0x0)) {
@@ -1456,16 +1456,16 @@ uintptr_t ClientAccountMgr::doCreateWorld(uintptr_t p1, int64_t v2, uintptr_t p3
       MyStringCpy(puVar13, 0x40, *(uint32_t *)(uintptr_t)(iVar5 + 0x14));
       MyStringCpy((int)(uintptr_t)register0x00000054 + iVar6 + 0x254, 0x100, *(uint32_t *)(uintptr_t)(iVar5 + 0x48));
     }
-    lVar16 = stub_ClientCSMgr_createWorld(**(uint32_t **)(uintptr_t)(iRam00a0043c + 0xa00356), puVar1, v2, __b_p3);
+    lVar16 = stub_ClientCSMgr_createWorld(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a0043c), puVar1, v2, __b_p3);
     if (lVar16 < 1) {
-      stub_Ogre_LogSetCurParam(iRam00a00454 + 0xa00404, uRam00a00458, 2);
-      stub_Ogre_LogMessage(iRam00a0045c + 0xa0040c);
+      stub_Ogre_LogSetCurParam((uintptr_t)iRam00a00454, uRam00a00458, 2);
+      stub_Ogre_LogMessage((uintptr_t)iRam00a0045c);
       lVar16 = 0;
     }
     else {
       if (*(int *)(uintptr_t)(iVar5 + 0x10) == 0) {
-        iVar5 = iRam00a00444 + 0xa0037a;
-        uVar12 = **(uint32_t **)(uintptr_t)(iRam00a00440 + 0xa00376);
+        iVar5 = (uintptr_t)iRam00a00444;
+        uVar12 = **(uint32_t **)(uintptr_t)((uintptr_t)iRam00a00440);
         iVar6 = ((ClientManager*)(uintptr_t)(uVar12))->getStatistics((uintptr_t)(iVar5));
         ((ClientManager*)(uintptr_t)(uVar12))->setStatistics((uintptr_t)(iVar5),(int)(iVar6 + 1),(bool)(0));
       }
@@ -1491,7 +1491,7 @@ void ClientAccountMgr::updateHGWorld(int64_t v1) {
   uVar2 = getHGWorldList();
   uVar2 = stub_WorldList_findWorldDesc((int)(uintptr_t)uVar2, (int)((uint64_t)uVar2 >> 0x20), v2, v3);
   if (((int)(uintptr_t)uVar2 != 0) &&
-     (iVar1 = stub_ClientCSMgr_findHGWorldDesc(**(uint32_t **)(uintptr_t)(iRam00a004a8 + 0xa00492), (int)((uint64_t)uVar2 >> 0x20), v2, v3), iVar1 != 0)) {
+     (iVar1 = stub_ClientCSMgr_findHGWorldDesc(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a004a8), (int)((uint64_t)uVar2 >> 0x20), v2, v3), iVar1 != 0)) {
     CopyMyWorldData((int)(uintptr_t)uVar2);
   }
   return;
@@ -1504,7 +1504,7 @@ void ClientAccountMgr::updateHGWorldList() {
   uint32_t in_r3;
 
   uVar1 = getHGWorldList();
-  stub_WorldList_initMy(uVar1, **(int **)(uintptr_t)(iRam00a004c8 + 0xa004b8) + iRam00a004cc, extraout_r2, iRam00a004cc, in_r3);
+  stub_WorldList_initMy(uVar1, **(int **)(uintptr_t)((uintptr_t)iRam00a004c8) + iRam00a004cc, extraout_r2, iRam00a004cc, in_r3);
   return;
 }
 
@@ -1512,7 +1512,7 @@ void ClientAccountMgr::updateHGWorldList() {
 void ClientAccountMgr::performResumeUpdateMyWorldList() {
   int *piVar1;
 
-  piVar1 = (decltype(piVar1))(uintptr_t)(*(int **)(uintptr_t)(iRam00a004f4 + 0xa004da));
+  piVar1 = (decltype(piVar1))(uintptr_t)(*(int **)(uintptr_t)((uintptr_t)iRam00a004f4));
   if (*piVar1 != 0) {
     stub_ClientCSMgr_performScanOwId();
     stub_ClientCSMgr_performScanHGOwId(*piVar1);
@@ -1641,7 +1641,7 @@ void ClientAccountMgr::initHistoryData() {
   int iVar3;
   uint32_t *puVar4;
 
-  puVar4 = (decltype(puVar4))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00a006d4 + 0xa00696));
+  puVar4 = (decltype(puVar4))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00a006d4));
   uVar1 = stub_ClientCSMgr_getHistoryResetTime(*puVar4);
   uVar2 = stub_ClientCSMgr_getSvrTime(*puVar4);
   iVar3 = isSameDay((uintptr_t)(this), uVar1, uVar2);
@@ -1757,7 +1757,7 @@ uint32_t ClientAccountMgr::checkLoadWorld(int64_t v1) {
 void ClientAccountMgr::pauseDownloadWorld(int64_t v1) {
   uintptr_t v2 = 0;
   uintptr_t v3 = 0;
-  stub_ClientCSMgr_pauseDownloadOWorld(**(uint32_t **)(uintptr_t)(iRam00a0086c + 0xa00862), v1, v2, v3, v3);
+  stub_ClientCSMgr_pauseDownloadOWorld(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a0086c), v1, v2, v3, v3);
   return;
 }
 
@@ -1765,7 +1765,7 @@ void ClientAccountMgr::pauseDownloadWorld(int64_t v1) {
 void ClientAccountMgr::continueDownloadWorld(int64_t v1) {
   uintptr_t v2 = 0;
   uintptr_t v3 = 0;
-  stub_ClientCSMgr_continueDownloadOWorld(**(uint32_t **)(uintptr_t)(iRam00a00884 + 0xa0087a), v1, v2, v3, v3);
+  stub_ClientCSMgr_continueDownloadOWorld(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a00884), v1, v2, v3, v3);
   return;
 }
 
@@ -1782,22 +1782,22 @@ void ClientAccountMgr::addLoadWorldData(int64_t v1, int64_t v2, int n3) {
   uint32_t uStack_a4;
   uint32_t auStack_a0 [32];
 
-  puVar1 = (decltype(puVar1))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00a0094c + 0xa00898));
+  puVar1 = (decltype(puVar1))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00a0094c));
   auStack_a0[0] = stub_XMLData_getRootNode(*puVar1);
-  iStack_ac = stub_XMLNode_getChild(auStack_a0, iRam00a00950 + 0xa008ae);
+  iStack_ac = stub_XMLNode_getChild(auStack_a0, (uintptr_t)iRam00a00950);
   if (iStack_ac != 0) {
-    iVar2 = iRam00a00954 + 0xa008c4;
+    iVar2 = (uintptr_t)iRam00a00954;
     iStack_a8 = stub_XMLNode_getChild(&iStack_ac, iVar2);
     if (iStack_a8 == 0) {
       iStack_a8 = stub_XMLNode_addChild(&iStack_ac, iVar2);
-      stub_XMLNode_setAttribInt(&iStack_a8, iRam00a00968 + 0xa00948, 0);
+      stub_XMLNode_setAttribInt(&iStack_a8, (uintptr_t)iRam00a00968, 0);
     }
-    iVar3 = iRam00a00958 + 0xa008dc;
+    iVar3 = (uintptr_t)iRam00a00958;
     iVar2 = stub_XMLNode_attribToInt(&iStack_a8, iVar3);
-    stub_func_0x00642448(auStack_a0, iRam00a0095c + 0xa008ec, v2, n3);
+    stub_func_0x00642448(auStack_a0, (uintptr_t)iRam00a0095c, v2, n3);
     uStack_a4 = stub_XMLNode_addChild(&iStack_a8, auStack_a0);
-    stub_XMLNode_setAttribInt64(&uStack_a4, iRam00a00960 + 0xa00906, v4, v5);
-    stub_XMLNode_setAttribInt(&uStack_a4, iRam00a00964 + 0xa00912, v6);
+    stub_XMLNode_setAttribInt64(&uStack_a4, (uintptr_t)iRam00a00960, v4, v5);
+    stub_XMLNode_setAttribInt(&uStack_a4, (uintptr_t)iRam00a00964, v6);
     stub_XMLNode_setAttribInt(&iStack_a8, iVar3, iVar2 + 1);
     stub_Root_saveFile(*puVar1);
   }
@@ -1815,16 +1815,16 @@ void ClientAccountMgr::delLoadWorldData(int64_t v1) {
   int iStack_9c;
   uint32_t auStack_98 [33];
 
-  puVar2 = (decltype(puVar2))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00a009e8 + 0xa00978));
+  puVar2 = (decltype(puVar2))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00a009e8));
   auStack_98[0] = stub_XMLData_getRootNode(*puVar2);
-  iStack_a0 = stub_XMLNode_getChild(auStack_98, iRam00a009ec + 0xa0098a);
+  iStack_a0 = stub_XMLNode_getChild(auStack_98, (uintptr_t)iRam00a009ec);
   if (iStack_a0 != 0) {
-    iStack_9c = stub_XMLNode_getChild(&iStack_a0, iRam00a009f0 + 0xa0099c);
+    iStack_9c = stub_XMLNode_getChild(&iStack_a0, (uintptr_t)iRam00a009f0);
     if (iStack_9c != 0) {
-      stub_func_0x00642448(auStack_98, iRam00a009f4 + 0xa009ac, v2, v3);
+      stub_func_0x00642448(auStack_98, (uintptr_t)iRam00a009f4, v2, v3);
       iVar1 = stub_XMLNode_getChild(&iStack_9c, auStack_98);
       if (iVar1 != 0) {
-        iVar3 = iRam00a009f8 + 0xa009c8;
+        iVar3 = (uintptr_t)iRam00a009f8;
         stub_XMLNode_eraseChild(&iStack_9c);
         iVar1 = stub_XMLNode_attribToInt(&iStack_9c, iVar3);
         stub_XMLNode_setAttribInt(&iStack_9c, iVar3, iVar1 + -1);
@@ -1847,16 +1847,16 @@ uint32_t ClientAccountMgr::isInMyWorld(int64_t v1, int64_t v2, int n3) {
   int iStack_9c;
   uint32_t auStack_98 [32];
 
-  auStack_98[0] = stub_XMLData_getRootNode(**(uint32_t **)(uintptr_t)(iRam00a00a8c + 0xa00a16));
-  iStack_a4 = stub_XMLNode_getChild(auStack_98, iRam00a00a90 + 0xa00a26);
+  auStack_98[0] = stub_XMLData_getRootNode(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a00a8c));
+  iStack_a4 = stub_XMLNode_getChild(auStack_98, (uintptr_t)iRam00a00a90);
   if ((iStack_a4 != 0) &&
-     (iStack_a0 = stub_XMLNode_getChild(&iStack_a4, iRam00a00a94 + 0xa00a36), iStack_a0 != 0)) {
-    stub_func_0x00642448(auStack_98, iRam00a00a98 + 0xa00a46, v2, n3);
+     (iStack_a0 = stub_XMLNode_getChild(&iStack_a4, (uintptr_t)iRam00a00a94), iStack_a0 != 0)) {
+    stub_func_0x00642448(auStack_98, (uintptr_t)iRam00a00a98, v2, n3);
     iStack_9c = stub_XMLNode_getChild(&iStack_a0, auStack_98);
     if (iStack_9c != 0) {
-      lVar2 = stub_XMLNode_attribToInt64(&iStack_9c, iRam00a00a9c + 0xa00a64);
+      lVar2 = stub_XMLNode_attribToInt64(&iStack_9c, (uintptr_t)iRam00a00a9c);
       if ((lVar2 == CONCAT44(v5, v4)) &&
-         (iVar1 = stub_XMLNode_attribToInt(&iStack_9c, iRam00a00aa0 + 0xa00a80), iVar1 == v6))
+         (iVar1 = stub_XMLNode_attribToInt(&iStack_9c, (uintptr_t)iRam00a00aa0), iVar1 == v6))
       {
         return 1;
       }
@@ -2013,7 +2013,7 @@ LAB_00a00bca:
     }
   }
 LAB_00a00bfe:
-  stub_ClientCSMgr_setUinCollectionDirty(**(uint32_t **)(uintptr_t)(iRam00a00cf8 + 0xa00c04));
+  stub_ClientCSMgr_setUinCollectionDirty(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a00cf8));
   return;
 }
 
@@ -2068,13 +2068,13 @@ uint32_t ClientAccountMgr::getNoviceGuideState(uintptr_t p1) {
   int iStack_20;
   int aiStack_1c [2];
 
-  aiStack_1c[0] = stub_XMLData_getRootNode(**(uint32_t **)(uintptr_t)(iRam00a00dc8 + 0xa00d64));
-  iStack_20 = stub_XMLNode_getChild(aiStack_1c, iRam00a00dcc + 0xa00d78);
+  aiStack_1c[0] = stub_XMLData_getRootNode(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a00dc8));
+  iStack_20 = stub_XMLNode_getChild(aiStack_1c, (uintptr_t)iRam00a00dcc);
   if (iStack_20 == 0) {
     uVar1 = 1;
   }
   else {
-    iVar2 = iRam00a00dd0 + 0xa00d8a;
+    iVar2 = (uintptr_t)iRam00a00dd0;
     aiStack_1c[0] = stub_XMLNode_getChild(&iStack_20, iVar2);
     if (aiStack_1c[0] == 0) {
       aiStack_1c[0] = stub_XMLNode_addChild(&iStack_20, iVar2);
@@ -2096,13 +2096,13 @@ uint32_t ClientAccountMgr::getNoviceGuideStateInt(uintptr_t p1) {
   int iStack_20;
   int aiStack_1c [2];
 
-  aiStack_1c[0] = stub_XMLData_getRootNode(**(uint32_t **)(uintptr_t)(iRam00a00e40 + 0xa00ddc));
-  iStack_20 = stub_XMLNode_getChild(aiStack_1c, iRam00a00e44 + 0xa00df0);
+  aiStack_1c[0] = stub_XMLData_getRootNode(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a00e40));
+  iStack_20 = stub_XMLNode_getChild(aiStack_1c, (uintptr_t)iRam00a00e44);
   if (iStack_20 == 0) {
     uVar1 = 0;
   }
   else {
-    iVar2 = iRam00a00e48 + 0xa00e02;
+    iVar2 = (uintptr_t)iRam00a00e48;
     aiStack_1c[0] = stub_XMLNode_getChild(&iStack_20, iVar2);
     if (aiStack_1c[0] == 0) {
       aiStack_1c[0] = stub_XMLNode_addChild(&iStack_20, iVar2);
@@ -2123,11 +2123,11 @@ void ClientAccountMgr::setNoviceGuideState(uintptr_t p1, bool b2) {
   int iStack_20;
   int aiStack_1c [2];
 
-  puVar1 = (decltype(puVar1))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00a00e98 + 0xa00e58));
+  puVar1 = (decltype(puVar1))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00a00e98));
   aiStack_1c[0] = stub_XMLData_getRootNode(*puVar1);
-  iStack_20 = stub_XMLNode_getChild(aiStack_1c, iRam00a00e9c + 0xa00e6a);
+  iStack_20 = stub_XMLNode_getChild(aiStack_1c, (uintptr_t)iRam00a00e9c);
   if (iStack_20 != 0) {
-    aiStack_1c[0] = stub_XMLNode_getChild(&iStack_20, iRam00a00ea0 + 0xa00e7c);
+    aiStack_1c[0] = stub_XMLNode_getChild(&iStack_20, (uintptr_t)iRam00a00ea0);
     if (aiStack_1c[0] != 0) {
       stub_XMLNode_setAttribBool(aiStack_1c, __b_p1, b2);
       stub_Root_saveFile(*puVar1);
@@ -2143,11 +2143,11 @@ void ClientAccountMgr::setNoviceGuideStateInt(uintptr_t p1, int n2) {
   int iStack_20;
   int aiStack_1c [2];
 
-  puVar1 = (decltype(puVar1))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00a00ef0 + 0xa00eb0));
+  puVar1 = (decltype(puVar1))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00a00ef0));
   aiStack_1c[0] = stub_XMLData_getRootNode(*puVar1);
-  iStack_20 = stub_XMLNode_getChild(aiStack_1c, iRam00a00ef4 + 0xa00ec2);
+  iStack_20 = stub_XMLNode_getChild(aiStack_1c, (uintptr_t)iRam00a00ef4);
   if (iStack_20 != 0) {
-    aiStack_1c[0] = stub_XMLNode_getChild(&iStack_20, iRam00a00ef8 + 0xa00ed4);
+    aiStack_1c[0] = stub_XMLNode_getChild(&iStack_20, (uintptr_t)iRam00a00ef8);
     if (aiStack_1c[0] != 0) {
       stub_XMLNode_setAttribInt(aiStack_1c, __b_p1, n2);
       stub_Root_saveFile(*puVar1);
@@ -2164,23 +2164,23 @@ uint32_t ClientAccountMgr::getCurNoviceGuideTask() {
   int iStack_18;
   int iStack_14;
 
-  iStack_14 = stub_XMLData_getRootNode(**(uint32_t **)(uintptr_t)(iRam00a00f6c + 0xa00f04));
-  iStack_18 = stub_XMLNode_getChild(&iStack_14, iRam00a00f70 + 0xa00f18);
+  iStack_14 = stub_XMLData_getRootNode(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a00f6c));
+  iStack_18 = stub_XMLNode_getChild(&iStack_14, (uintptr_t)iRam00a00f70);
   if (iStack_18 == 0) {
     uVar1 = 1;
   }
   else {
-    iVar2 = iRam00a00f74 + 0xa00f28;
+    iVar2 = (uintptr_t)iRam00a00f74;
     iStack_14 = stub_XMLNode_getChild(&iStack_18, iVar2);
     if (iStack_14 == 0) {
       iStack_14 = stub_XMLNode_addChild(&iStack_18, iVar2);
     }
-    iVar3 = iRam00a00f78 + 0xa00f3a;
+    iVar3 = (uintptr_t)iRam00a00f78;
     iVar2 = stub_XMLNode_hasAttrib(&iStack_14, iVar3);
     if (iVar2 == 0) {
       stub_XMLNode_setAttribInt(&iStack_14, iVar3, 1);
     }
-    uVar1 = stub_XMLNode_attribToInt(&iStack_14, iRam00a00f7c + 0xa00f4a);
+    uVar1 = stub_XMLNode_attribToInt(&iStack_14, (uintptr_t)iRam00a00f7c);
   }
   return uVar1;
 }
@@ -2191,13 +2191,13 @@ void ClientAccountMgr::setCurNoviceGuideTask(int n1) {
   int iStack_18;
   int iStack_14;
 
-  puVar1 = (decltype(puVar1))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00a00fcc + 0xa00f8c));
+  puVar1 = (decltype(puVar1))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00a00fcc));
   iStack_14 = stub_XMLData_getRootNode(*puVar1);
-  iStack_18 = stub_XMLNode_getChild(&iStack_14, iRam00a00fd0 + 0xa00f9e);
+  iStack_18 = stub_XMLNode_getChild(&iStack_14, (uintptr_t)iRam00a00fd0);
   if (iStack_18 != 0) {
-    iStack_14 = stub_XMLNode_getChild(&iStack_18, iRam00a00fd4 + 0xa00fae);
+    iStack_14 = stub_XMLNode_getChild(&iStack_18, (uintptr_t)iRam00a00fd4);
     if (iStack_14 != 0) {
-      stub_XMLNode_setAttribInt(&iStack_14, iRam00a00fd8 + 0xa00fbe, n1);
+      stub_XMLNode_setAttribInt(&iStack_14, (uintptr_t)iRam00a00fd8, n1);
       stub_Root_saveFile(*puVar1);
     }
   }
@@ -2219,7 +2219,7 @@ uint32_t ClientAccountMgr::requestDeleteWorld(int64_t v1) {
   int *piVar3;
   uint64_t uVar4;
 
-  piVar3 = (decltype(piVar3))(uintptr_t)(*(int **)(uintptr_t)(iRam00a010a0 + 0xa00ff2));
+  piVar3 = (decltype(piVar3))(uintptr_t)(*(int **)(uintptr_t)((uintptr_t)iRam00a010a0));
   uVar4 = stub_ClientCSMgr_findWorldDesc(*piVar3);
   iVar1 = (int)(uintptr_t)uVar4;
   if (iVar1 == 0) {
@@ -2258,7 +2258,7 @@ uint32_t ClientAccountMgr::getCurWorldSeed() {
 
   iVar1 = (getCurWorldDesc(), 0);
   if (iVar1 == 0) {
-    iVar1 = iRam00a010d0 + 0xa010d0;
+    iVar1 = (uintptr_t)iRam00a010d0;
   }
   else {
     iVar1 = iVar1 + 0xb5;
@@ -2297,7 +2297,7 @@ uint ClientAccountMgr::isBindTPAccount() {
 void ClientAccountMgr::setOWSnapLock(int64_t v1, bool b2) {
   uintptr_t v3 = 0;
   uintptr_t v4 = 0;
-  stub_ClientCSMgr_setOWSnapLock(**(uint32_t **)(uintptr_t)(iRam00a01120 + 0xa0110e), v1, b2, v3, v4);
+  stub_ClientCSMgr_setOWSnapLock(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a01120), v1, b2, v3, v4);
   return;
 }
 
@@ -2305,7 +2305,7 @@ void ClientAccountMgr::setOWSnapLock(int64_t v1, bool b2) {
 void ClientAccountMgr::isOWSnapLocked(int64_t v1) {
   uintptr_t v2 = 0;
   uintptr_t v3 = 0;
-  stub_ClientCSMgr_isOWSnapLocked(**(uint32_t **)(uintptr_t)(iRam00a01138 + 0xa0112e), v1, v2, v3, v3);
+  stub_ClientCSMgr_isOWSnapLocked(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a01138), v1, v2, v3, v3);
   return;
 }
 
@@ -2362,7 +2362,7 @@ void ClientAccountMgr::delOwComment(int n1) {
     puVar8 = (decltype(puVar8))(uintptr_t)(__ptr<uint32_t *>(fld_0x954_u32()));
   }
   __pfldw<uint32_t >(fld_0x954_u32()) = (uint32_t)(uintptr_t)(puVar8 + -8);
-  iVar4 = *(int *)(uintptr_t)(iRam00a01258 + 0xa01202);
+  iVar4 = *(int *)(uintptr_t)((uintptr_t)iRam00a01258);
   iVar7 = puVar8[-4] + -0xc;
   if ((iVar7 != iVar4) && (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(puVar8[-4] + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     stub_func_0x01871148(iVar7, auStack_1c);
@@ -2463,7 +2463,7 @@ LAB_00a012e8:
       if (iVar6 == 0) {
         return 0;
       }
-      ((ClientManager*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar8 + iRam00a01538)))->gotoGame((uintptr_t)(iRam00a01574 + 0xa01504),(uintptr_t)(0));
+      ((ClientManager*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar8 + iRam00a01538)))->gotoGame((uintptr_t)((uintptr_t)iRam00a01574),(uintptr_t)(0));
       uVar11 = stub_RecordPkgManager_getInstance();
       stub_RecordPkgManager_recordPlay((int)(uintptr_t)uVar11, (int)((uint64_t)uVar11 >> 0x20), *puVar1, puVar1[1]);
       stub_ModManager_loadWorldMods(**(uint32_t **)(uintptr_t)(iVar8 + iRam00a01578), extraout_r1_01, b2, n3, 0xffffffff);
@@ -2471,9 +2471,9 @@ LAB_00a012e8:
     }
   }
   if ((v4 != '\0') && (iVar6 = stub_GameNetManager_getInstance(), iVar6 == 0)) {
-    stub_func_0x00642460(auStack_a8, 0x80, iRam00a01564 + 0xa014b2, uRam00a01568, iRam00a01560 + 0xa014ae);
+    stub_func_0x00642460(auStack_a8, 0x80, (uintptr_t)iRam00a01564, uRam00a01568, (uintptr_t)iRam00a01560);
     uVar2 = stub_ScriptVM_game();
-    stub_ScriptVM_callFunction(uVar2, iRam00a0156c + 0xa014c8, iRam00a01570 + 0xa014ca, auStack_a8);
+    stub_ScriptVM_callFunction(uVar2, (uintptr_t)iRam00a0156c, (uintptr_t)iRam00a01570, auStack_a8);
     return 0;
   }
   puVar3 = (decltype(puVar3))(uintptr_t)((uint32_t *)(uintptr_t)stub_MiniCodeManager_getInstance());
@@ -2493,8 +2493,8 @@ LAB_00a012e8:
   if (v4 == '\0') {
     fld_0xd4_u32() = 0;
     stub_Ogre_LogSetCurParam(iVar6 + 0xa0158e, uRam00a01724, 2);
-    stub_Ogre_LogMessage(iRam00a01728 + 0xa0159a, fld_0xd4_u32());
-    ((ClientManager*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar8 + iRam00a0172c)))->gotoGame((uintptr_t)(iRam00a01730 + 0xa015a8),(uintptr_t)(0));
+    stub_Ogre_LogMessage((uintptr_t)iRam00a01728, fld_0xd4_u32());
+    ((ClientManager*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar8 + iRam00a0172c)))->gotoGame((uintptr_t)((uintptr_t)iRam00a01730),(uintptr_t)(0));
     stub_PermitsManager_onReset(**(uint32_t **)(uintptr_t)(iVar8 + iRam00a01734), 1, 0);
     uVar2 = extraout_r1_02;
   }
@@ -2517,13 +2517,13 @@ LAB_00a012e8:
     iVar7 = iRam00a0153c;
     fld_0xd4_u32() = 3;
     stub_Ogre_LogSetCurParam(iVar7 + 0xa01394, 0x470, 2);
-    stub_Ogre_LogMessage(iRam00a01540 + 0xa013a0, fld_0xd4_u32());
+    stub_Ogre_LogMessage((uintptr_t)iRam00a01540, fld_0xd4_u32());
     if ((*(int *)(uintptr_t)(iVar6 + 0xc) < 1) && ((*(int *)(uintptr_t)(iVar6 + 0xc) != 0 || (*(int *)(uintptr_t)(iVar6 + 8) == 0))))
     {
-      stub_func_0x00642448(auStack_a8, iRam00a01754 + 0xa016d6, b2, n3);
+      stub_func_0x00642448(auStack_a8, (uintptr_t)iRam00a01754, b2, n3);
     }
     else {
-      stub_func_0x00642448(auStack_a8, iRam00a01544 + 0xa013ba);
+      stub_func_0x00642448(auStack_a8, (uintptr_t)iRam00a01544);
     }
     uVar2 = stub_GameNetManager_getInstance();
     uVar10 = *__ptr<uint32_t *>(fld_0x10_u32());
@@ -2542,10 +2542,10 @@ LAB_00a012e8:
       uVar2 = uRam00a01558;
       fld_0xd4_u32() = 0;
       stub_Ogre_LogSetCurParam(iVar8 + 0xa01476, uVar2, 2);
-      stub_Ogre_LogMessage(iRam00a0155c + 0xa01484, fld_0xd4_u32());
+      stub_Ogre_LogMessage((uintptr_t)iRam00a0155c, fld_0xd4_u32());
       return 0;
     }
-    ((ClientManager*)(uintptr_t)(*puVar9))->gotoGame((uintptr_t)(iRam00a0154c + 0xa01428),(uintptr_t)(0));
+    ((ClientManager*)(uintptr_t)(*puVar9))->gotoGame((uintptr_t)((uintptr_t)iRam00a0154c),(uintptr_t)(0));
     stub_DownloadManager_BreakAllLoad(**(uint32_t **)(uintptr_t)(iVar8 + iRam00a01550));
     uVar2 = extraout_r1_00;
   }
@@ -2557,14 +2557,14 @@ LAB_00a012e8:
   }
   if (puVar1 != (uint32_t *)(uintptr_t)0x0) {
     if ((0 < (int)(uintptr_t)puVar1[3]) || ((puVar1[3] == 0 && (puVar1[2] != 0)))) {
-      stub_func_0x00642448(auStack_a8, iRam00a0173c + 0xa01624);
+      stub_func_0x00642448(auStack_a8, (uintptr_t)iRam00a0173c);
       goto LAB_00a01626;
     }
   }
-  stub_func_0x00642448(auStack_a8, iRam00a01750 + 0xa0165a, b2, n3);
+  stub_func_0x00642448(auStack_a8, (uintptr_t)iRam00a01750, b2, n3);
 LAB_00a01626:
   uVar2 = stub_ScriptVM_game();
-  stub_ScriptVM_callFunction(uVar2, iRam00a01740 + 0xa01634, iRam00a01744 + 0xa01636, auStack_a8);
+  stub_ScriptVM_callFunction(uVar2, (uintptr_t)iRam00a01740, (uintptr_t)iRam00a01744, auStack_a8);
   if ((b2 == iRam00a01748) && (n3 == 0)) {
     setCurGuideStep(1);
   }
@@ -2617,21 +2617,21 @@ uintptr_t ClientAccountMgr::requestCreateWorld(int n1, uintptr_t p2, int n3, uin
   int aiStack_7ffffffc [536870902];
 
   iVar5 = iRam00a01a08;
-  iVar15 = iRam00a01a08 + 0x7fffffd8;
-  iVar12 = iRam00a01a08 + 0x7fffffd8;
-  iVar1 = iRam00a01a08 + 0x7fffffd8;
-  iVar2 = iRam00a01a08 + 0x7fffffd8;
-  iVar3 = iRam00a01a08 + 0x7fffffd8;
-  stub_Ogre_LogSetCurParam(iRam00a01a0c + 0xa0177e, 0x1d1, 2);
+  iVar15 = (uintptr_t)iRam00a01a08;
+  iVar12 = (uintptr_t)iRam00a01a08;
+  iVar1 = (uintptr_t)iRam00a01a08;
+  iVar2 = (uintptr_t)iRam00a01a08;
+  iVar3 = (uintptr_t)iRam00a01a08;
+  stub_Ogre_LogSetCurParam((uintptr_t)iRam00a01a0c, 0x1d1, 2);
   *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar15) = n3;
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar5 + 0x7fffffdc) =
        *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam00a01a10 + iVar5 + -0x1c + 0x7ffffffc);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar5 + 0x7fffffe0) =
        *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam00a01a18 + iVar5 + -0x1c + 0x7ffffffc);
-  stub_Ogre_LogMessage(iRam00a01a14 + 0xa0179a, n1, __b_p2, __b_p2);
+  stub_Ogre_LogMessage((uintptr_t)iRam00a01a14, n1, __b_p2, __b_p2);
   stub_func_0x0064240c(&uStack0000007c + iVar5, 0, uRam00a01a1c);
-  puVar11 = (decltype(puVar11))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00a01a20 + 0xa017c4));
-  iVar15 = iRam00a01a24 + 0xa017c8;
+  puVar11 = (decltype(puVar11))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00a01a20));
+  iVar15 = (uintptr_t)iRam00a01a24;
   uVar7 = *puVar11;
   *(uint8_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x3ec) = 1;
   stub_ClientManager_getGameData(uVar7, iVar15);
@@ -2678,7 +2678,7 @@ uintptr_t ClientAccountMgr::requestCreateWorld(int n1, uintptr_t p2, int n3, uin
   uVar7 = puVar13[1];
   *(uint32_t *)(uintptr_t)(&uStack0000004c + iVar5) = (uint32_t)(uintptr_t)(*puVar13);
   *(uint32_t *)(uintptr_t)(&uStack00000050 + iVar5) = uVar7;
-  puVar13 = (decltype(puVar13))(uintptr_t)((uint32_t *)(uintptr_t)(iRam00a01a40 + 0xa0189e));
+  puVar13 = (decltype(puVar13))(uintptr_t)((uint32_t *)(uintptr_t)((uintptr_t)iRam00a01a40));
   *(uint32_t *)(uintptr_t)(&uStack00000054 + iVar5) =
        *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam00a01a44 + iVar4 + 0x7ffffffc);
   uVar6 = WriteWorldCreateData(iVar15, &uStack00000156 + iVar5);
@@ -2688,8 +2688,8 @@ uintptr_t ClientAccountMgr::requestCreateWorld(int n1, uintptr_t p2, int n3, uin
   uVar9 = (uint32_t)((uint64_t)lVar17 >> 0x20);
   uVar7 = (uint32_t)(uintptr_t)lVar17;
   if (lVar17 < 1) {
-    stub_Ogre_LogSetCurParam(iRam00a01a58 + 0xa019ee, uRam00a01a5c, 2);
-    stub_Ogre_LogMessage(iRam00a01a60 + 0xa019f6);
+    stub_Ogre_LogSetCurParam((uintptr_t)iRam00a01a58, uRam00a01a5c, 2);
+    stub_Ogre_LogMessage((uintptr_t)iRam00a01a60);
     return 0;
   }
   iVar15 = iVar5 + -0x1c;
@@ -2705,7 +2705,7 @@ LAB_00a018dc:
     stub_ClientCSMgr_saveTerrainTypeFile(uVar8, uVar14, uVar7, uVar9);
     if (n1 == 0) {
       uVar14 = *puVar11;
-      iVar12 = iRam00a01a50 + 0xa0195c;
+      iVar12 = (uintptr_t)iRam00a01a50;
       iVar15 = ((ClientManager*)(uintptr_t)(uVar14))->getStatistics((uintptr_t)(iVar12));
       ((ClientManager*)(uintptr_t)(uVar14))->setStatistics((uintptr_t)(iVar12),(int)(iVar15 + 1),(bool)(0));
       iVar15 = *(int *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x4bfc);
@@ -2713,7 +2713,7 @@ LAB_00a018dc:
     }
   }
   else {
-    puVar10 = (decltype(puVar10))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00a01a54 + 0xa01988));
+    puVar10 = (decltype(puVar10))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00a01a54));
     uVar14 = *puVar10;
     uVar8 = *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x4bfc);
     *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar2) = uVar8;
@@ -2805,13 +2805,13 @@ uintptr_t ClientAccountMgr::requestCreateWorld(int n1, uintptr_t p2, int n3, uin
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_224 + iRam00a01d40 + 0x218) = n1;
   *(uint *)(uintptr_t)((int)(uintptr_t)auStack_224 + iRam00a01d40 + 0x220) =
        (uint)*(uint8_t *)(uintptr_t)((int)(uintptr_t)auStack_224 + iRam00a01d50 + iVar12 + 0x224);
-  stub_Ogre_LogSetCurParam(iRam00a01d48 + 0xa01a9a, uRam00a01d54, 2);
+  stub_Ogre_LogSetCurParam((uintptr_t)iRam00a01d48, uRam00a01d54, 2);
   *(int *)(uintptr_t)((int)(uintptr_t)auStack_224 + iVar9) = n3;
   *(char **)(uintptr_t)((int)(uintptr_t)auStack_224 + iVar5 + 0x204) = (char *)(uintptr_t)(pcVar13);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_224 + iVar5 + 0x208) = uVar18;
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_224 + iVar5 + 0x20c) =
        *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_224 + iRam00a01d58 + iVar5 + 0x220);
-  stub_Ogre_LogMessage(iRam00a01d5c + 0xa01ac0, n1, __b_p2, __b_p2);
+  stub_Ogre_LogMessage((uintptr_t)iRam00a01d5c, n1, __b_p2, __b_p2);
   *(uint8_t **)(uintptr_t)((int)(uintptr_t)auStack_224 + iVar5 + 0x214) = (uint8_t *)(uintptr_t)(&uStack0000009c + iVar5);
   stub_func_0x0064240c(&uStack0000009c + iVar5, 0, uRam00a01d60);
   if (__fldd((uintptr_t)__b_p2, 0) == '\0') {
@@ -2852,14 +2852,14 @@ uintptr_t ClientAccountMgr::requestCreateWorld(int n1, uintptr_t p2, int n3, uin
   uVar6 = WriteWorldCreateData(&v9 + iVar5, &uStack00000176 + iVar5);
   iVar9 = *(int *)(uintptr_t)((int)(uintptr_t)auStack_224 + iVar5 + 0x214);
   *(uint16_t *)(uintptr_t)(iVar9 + 0xd8) = uVar6;
-  puVar11 = (decltype(puVar11))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00a01d7c + 0xa01b72));
+  puVar11 = (decltype(puVar11))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00a01d7c));
   lVar20 = stub_ClientCSMgr_createWorld(*puVar11, iVar9, 0, 0);
   uVar10 = (uint32_t)((uint64_t)lVar20 >> 0x20);
   uVar18 = (uint32_t)(uintptr_t)lVar20;
   if (lVar20 < 1) {
     return 0;
   }
-  puVar19 = (decltype(puVar19))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00a01d80 + 0xa01b8e));
+  puVar19 = (decltype(puVar19))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00a01d80));
   uVar21 = ((ModManager*)(uintptr_t)(*puVar19))->getSelecedMods();
   uVar8 = (uint32_t)((uint64_t)uVar21 >> 0x20);
   if (((((int *)(uintptr_t)uVar21)[1] - *(int *)(uintptr_t)uVar21 )>> 2) != 0) {
@@ -2869,7 +2869,7 @@ uintptr_t ClientAccountMgr::requestCreateWorld(int n1, uintptr_t p2, int n3, uin
     iVar9 = *piVar7;
     if (piVar7[1] != iVar9) {
       *(uint8_t **)(uintptr_t)(&n5 + iVar5) = (uint8_t *)(uintptr_t)(&n7 + iVar5);
-      iVar12 = *(int *)(uintptr_t)(iRam00a01d90 + 0xa01c76);
+      iVar12 = *(int *)(uintptr_t)((uintptr_t)iRam00a01d90);
       *(int *)(uintptr_t)(&n6 + iVar5) = iVar12;
       puVar16 = (decltype(puVar16))(uintptr_t)(&v8+ iVar5);
       *(uint32_t **)(uintptr_t)(&__b_p4 + iVar5) = (uint32_t *)(uintptr_t)(puVar11);
@@ -2923,8 +2923,8 @@ joined_r0x00a01ce6:
          *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_224 + iRam00a01d58 + iVar5 + 0x220);
     stub_ClientCSMgr_saveTerrainTypeFile(uVar15, uVar8, uVar18, uVar10);
     if (*(int *)(uintptr_t)((int)(uintptr_t)auStack_224 + iVar5 + 0x218) == 0) {
-      iVar14 = iRam00a01d88 + 0xa01bda;
-      uVar8 = **(uint32_t **)(uintptr_t)(iRam00a01d84 + 0xa01bd6);
+      iVar14 = (uintptr_t)iRam00a01d88;
+      uVar8 = **(uint32_t **)(uintptr_t)((uintptr_t)iRam00a01d84);
       iVar9 = ((ClientManager*)(uintptr_t)(uVar8))->getStatistics((uintptr_t)(iVar14));
       ((ClientManager*)(uintptr_t)(uVar8))->setStatistics((uintptr_t)(iVar14),(int)(iVar9 + 1),(bool)(0));
     }
@@ -2971,10 +2971,10 @@ uintptr_t ClientAccountMgr::requestCreateWorldMap(int n1, uintptr_t p2, int n3, 
   iVar7 = iRam00a01ee4 + 0x200;
   iVar1 = iRam00a01ee4 + 0x200;
   uVar8 = *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_21c + iRam00a01ee8 + iRam00a01ee4 + 0x200);
-  stub_Ogre_LogSetCurParam(iRam00a01eec + 0xa01db4, uRam00a01ef0, 2);
+  stub_Ogre_LogSetCurParam((uintptr_t)iRam00a01eec, uRam00a01ef0, 2);
   *(int *)(uintptr_t)((int)(uintptr_t)aiStack_21c + iVar4) = n3;
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_21c + iVar2 + 0x204) = uVar8;
-  stub_Ogre_LogMessage(iRam00a01ef4 + 0xa01dc2, n1, __b_p2, __b_p2);
+  stub_Ogre_LogMessage((uintptr_t)iRam00a01ef4, n1, __b_p2, __b_p2);
   stub_func_0x0064240c(&uStack00000074 + iVar2, 0, uRam00a01ef8);
   if (__fldd((uintptr_t)__b_p2, 0) == '\0') {
     *(uint32_t *)(uintptr_t)(&uStack0000007c + iVar2) = uRam00a01efc;
@@ -3004,7 +3004,7 @@ uintptr_t ClientAccountMgr::requestCreateWorldMap(int n1, uintptr_t p2, int n3, 
   *(uint32_t *)(uintptr_t)(&uStack00000048 + iVar2) = uVar8;
   uVar3 = WriteWorldCreateData(iVar4, &uStack0000014e + iVar2);
   *(uint16_t *)(uintptr_t)(&uStack0000014c + iVar2) = uVar3;
-  puVar6 = (decltype(puVar6))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00a01f10 + 0xa01e46));
+  puVar6 = (decltype(puVar6))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00a01f10));
   lVar9 = stub_ClientCSMgr_createWorld(*puVar6, &uStack00000074 + iVar2, 0, 0);
   uVar8 = (uint32_t)((uint64_t)lVar9 >> 0x20);
   if (lVar9 < 1) {
@@ -3016,8 +3016,8 @@ uintptr_t ClientAccountMgr::requestCreateWorldMap(int n1, uintptr_t p2, int n3, 
     *(int *)(uintptr_t)((int)(uintptr_t)aiStack_21c + iVar7) = n3;
     stub_ClientCSMgr_saveTerrainTypeFile(uVar5, uVar8, (int)(uintptr_t)lVar9, uVar8);
     if (n1 == 0) {
-      iVar7 = iRam00a01f1c + 0xa01ebe;
-      uVar5 = **(uint32_t **)(uintptr_t)(iRam00a01f18 + 0xa01eba);
+      iVar7 = (uintptr_t)iRam00a01f1c;
+      uVar5 = **(uint32_t **)(uintptr_t)((uintptr_t)iRam00a01f18);
       iVar4 = ((ClientManager*)(uintptr_t)(uVar5))->getStatistics((uintptr_t)(iVar7));
       ((ClientManager*)(uintptr_t)(uVar5))->setStatistics((uintptr_t)(iVar7),(int)(iVar4 + 1),(bool)(0));
     }
@@ -3066,15 +3066,15 @@ uintptr_t ClientAccountMgr::requestCreateWorldByEducation(int n1, int n2, int n3
   uint16_t auStack_7ffffffe [1073741805];
 
   iVar3 = iRam00a020cc;
-  iVar6 = iRam00a020cc + 0x7fffffda;
-  iVar1 = iRam00a020cc + 0x7fffffda;
-  iVar2 = iRam00a020cc + 0x7fffffda;
-  stub_Ogre_LogSetCurParam(iRam00a020d0 + 0xa01f3c, uRam00a020d4, 2);
+  iVar6 = (uintptr_t)iRam00a020cc;
+  iVar1 = (uintptr_t)iRam00a020cc;
+  iVar2 = (uintptr_t)iRam00a020cc;
+  stub_Ogre_LogSetCurParam((uintptr_t)iRam00a020d0, uRam00a020d4, 2);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffe + iVar6) =
        *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffe + iRam00a020d8 + iVar3 + 0x7fffffda);
   *(uint *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffe + iVar3 + 0x7fffffde) = n1;
   uVar7 = *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffe + iRam00a020e0 + iVar3 + 0x7fffffda);
-  stub_Ogre_LogMessage(iRam00a020dc + 0xa01f52, n3, uVar7, uVar7);
+  stub_Ogre_LogMessage((uintptr_t)iRam00a020dc, n3, uVar7, uVar7);
   stub_func_0x0064240c(&uStack0000006c + iVar3, 0, uRam00a020e4);
   if (**(char **)(uintptr_t)((int)(uintptr_t)auStack_7ffffffe + iRam00a020e0 + iVar3 + 0x7fffffda) == '\0') {
     *(uint32_t *)(uintptr_t)(&uStack00000074 + iVar3) = uRam00a020e8;
@@ -3102,7 +3102,7 @@ uintptr_t ClientAccountMgr::requestCreateWorldByEducation(int n1, int n2, int n3
   uVar7 = *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffe + iRam00a020f8 + iVar3 + 0x7fffffda);
   *(uint32_t *)(uintptr_t)(&uStack00000044 + iVar3) = uVar8;
   *(short *)(uintptr_t)(&uStack00000034 + iVar3) = (short)(uintptr_t)uVar7;
-  puVar11 = (decltype(puVar11))(uintptr_t)((uint32_t *)(uintptr_t)(iRam00a020fc + 0xa01ff0));
+  puVar11 = (decltype(puVar11))(uintptr_t)((uint32_t *)(uintptr_t)((uintptr_t)iRam00a020fc));
   *(uint32_t *)(uintptr_t)(&uStack0000003c + iVar3) =
        *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffe + iRam00a02100 + iVar3 + 0x7fffffda);
   uVar4 = WriteWorldCreateData(iVar6, &uStack00000146 + iVar3);
@@ -3120,8 +3120,8 @@ uintptr_t ClientAccountMgr::requestCreateWorldByEducation(int n1, int n2, int n3
     stub_MiniCodeManager_createModForEdu((int)(uintptr_t)uVar14, (int)((uint64_t)uVar14 >> 0x20), uVar7, uVar8);
     uVar10 = extraout_r1;
     if (n3 == 0) {
-      iVar12 = iRam00a0210c + 0xa020a4;
-      uVar10 = **(uint32_t **)(uintptr_t)(iRam00a02108 + 0xa020a0);
+      iVar12 = (uintptr_t)iRam00a0210c;
+      uVar10 = **(uint32_t **)(uintptr_t)((uintptr_t)iRam00a02108);
       iVar6 = ((ClientManager*)(uintptr_t)(uVar10))->getStatistics((uintptr_t)(iVar12));
       ((ClientManager*)(uintptr_t)(uVar10))->setStatistics((uintptr_t)(iVar12),(int)(iVar6 + 1),(bool)(0));
       uVar10 = extraout_r1_02;
@@ -3168,7 +3168,7 @@ uint32_t ClientAccountMgr::getHeadModel() {
 
   iVar1 = getRoleSkinModel();
   if ((iVar1 < 1) ||
-     (iVar1 = stub_DefManager_getRoleSkinDef(**(uint32_t **)(uintptr_t)(iRam00a02168 + 0xa02152)), iVar1 == 0)) {
+     (iVar1 = stub_DefManager_getRoleSkinDef(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a02168)), iVar1 == 0)) {
     uVar2 = getRoleModel();
   }
   else {
@@ -3188,14 +3188,14 @@ void ClientAccountMgr::GetNotDefaultModMaterialUUID(int64_t v1, uintptr_t p2, ui
   uintptr_t __b_p3 = (uintptr_t)p3;
   uintptr_t v4 = 0;
   uintptr_t v5 = 0;
-  stub_ModManager_GetNotDefaultModMaterialUUID(**(uint32_t **)(uintptr_t)(iRam00a02190 + 0xa0217c), v1, __b_p2, __b_p3, v4, v5);
+  stub_ModManager_GetNotDefaultModMaterialUUID(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a02190), v1, __b_p2, __b_p3, v4, v5);
   return;
 }
 
 // ---- getModDescByUUID @ 00a02194  (_ZN16ClientAccountMgr16getModDescByUUIDEPKc)
 void ClientAccountMgr::getModDescByUUID(uintptr_t p1) {
   uintptr_t __b_p1 = (uintptr_t)p1;
-  stub_ModManager_getModDescByUUID(**(uint32_t **)(uintptr_t)(iRam00a021a4 + 0xa0219c));
+  stub_ModManager_getModDescByUUID(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a021a4));
   return;
 }
 
@@ -3225,7 +3225,7 @@ int * ClientAccountMgr::getOneMapPath(int64_t v1, int n2) {
   uint8_t auStack_120 [260];
 
   uVar6 = CONCAT44(v3, n2);
-  iVar3 = iRam00a022c4 + 0xa021cc;
+  iVar3 = (uintptr_t)iRam00a022c4;
   uVar5 = stub_ClientManager_isEducationLiteGame(**(uint32_t **)(uintptr_t)(iVar3 + iRam00a022c8));
   if ((int)(uintptr_t)uVar5 == 0) {
     puVar4 = (decltype(puVar4))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar3 + iRam00a022cc));
@@ -3238,12 +3238,12 @@ int * ClientAccountMgr::getOneMapPath(int64_t v1, int n2) {
   else {
     stub_ClientCSMgr_checkOWorldDirs(**(uint32_t **)(uintptr_t)(iVar3 + iRam00a022cc), (int)((uint64_t)uVar5 >> 0x20), n2, v3, 0);
   }
-  stub_func_0x018722e4(&iStack_124, iRam00a022d0 + 0xa02214, auStack_120);
+  stub_func_0x018722e4(&iStack_124, (uintptr_t)iRam00a022d0, auStack_120);
   if (v4 == 1) {
-    stub_func_0x01871b44(&iStack_124, iRam00a022e0 + 0xa0227c, 0x1a);
+    stub_func_0x01871b44(&iStack_124, (uintptr_t)iRam00a022e0, 0x1a);
     v4 = extraout_r3;
   }
-  stub_func_0x00642448(auStack_120, iRam00a022d4 + 0xa02228, iStack_124, v4, uVar6);
+  stub_func_0x00642448(auStack_120, (uintptr_t)iRam00a022d4, iStack_124, v4, uVar6);
   iVar1 = *(int *)(uintptr_t)(iVar3 + iRam00a022d8);
   fld_0x0_u32() = iVar1 + 0xc;
   stub_FileManager_gamePath2StdioPath(**(uint32_t **)(uintptr_t)(iVar3 + iRam00a022dc), this, auStack_120)
@@ -3267,12 +3267,12 @@ int * ClientAccountMgr::getMapPath(int64_t v1, int n2) {
   uint8_t auStack_120 [260];
 
   iVar1 = iRam00a023a0;
-  stub_func_0x018722e4(&iStack_124, iRam00a0239c + 0xa02304, auStack_120);
+  stub_func_0x018722e4(&iStack_124, (uintptr_t)iRam00a0239c, auStack_120);
   if (v4 == 1) {
-    stub_func_0x01871b44(&iStack_124, iRam00a023b0 + 0xa02358, 0x1a);
+    stub_func_0x01871b44(&iStack_124, (uintptr_t)iRam00a023b0, 0x1a);
     v4 = extraout_r3;
   }
-  stub_func_0x00642448(auStack_120, iRam00a023a4 + 0xa0231c, iStack_124, v4, n2, v3);
+  stub_func_0x00642448(auStack_120, (uintptr_t)iRam00a023a4, iStack_124, v4, n2, v3);
   iVar2 = *(int *)(uintptr_t)(iVar1 + 0xa02310 + iRam00a023a8);
   fld_0x0_u32() = iVar2 + 0xc;
   stub_FileManager_gamePath2StdioPath(**(uint32_t **)(uintptr_t)(iVar1 + 0xa02310 + iRam00a023ac), this, auStack_120);
@@ -3300,7 +3300,7 @@ uint64_t ClientAccountMgr::saveWorldForNewMap() {
   int aiStack_220 [128];
 
   iVar3 = iRam00a024bc;
-  iVar6 = iRam00a024b8 + 0xa023c6;
+  iVar6 = (uintptr_t)iRam00a024b8;
   iVar4 = iRam00a024bc + 0x200;
   iVar7 = iRam00a024bc + 0x200;
   iVar10 = iRam00a024bc + 0x200;
@@ -3311,15 +3311,15 @@ uint64_t ClientAccountMgr::saveWorldForNewMap() {
   else {
     puVar1 = (decltype(puVar1))(uintptr_t)(&uStack000000f8+ iRam00a024bc);
     iVar2 = (int)(uintptr_t)aiStack_220 + iRam00a024bc + 0x214;
-    stub_func_0x018722e4(iVar2, iRam00a024c0 + 0xa023de, puVar1);
+    stub_func_0x018722e4(iVar2, (uintptr_t)iRam00a024c0, puVar1);
     if (fld_0x3c_i32() == 1) {
-      stub_func_0x01871b44(iVar2, iRam00a024d8 + 0xa02480, 0x1a);
+      stub_func_0x01871b44(iVar2, (uintptr_t)iRam00a024d8, 0x1a);
     }
     iVar2 = (int)(uintptr_t)aiStack_220 + iVar3 + 0x218;
     uVar8 = fld_0x34_u32();
     *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_220 + iVar4) = fld_0x30_u32();
     *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_220 + iVar3 + 0x204) = uVar8;
-    stub_func_0x00642448(iVar2, iRam00a024c4 + 0xa023fe, *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_220 + iVar3 + 0x214))
+    stub_func_0x00642448(iVar2, (uintptr_t)iRam00a024c4, *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_220 + iVar3 + 0x214))
     ;
     puVar9 = (decltype(puVar9))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar6 + iRam00a024c8));
     do {
@@ -3332,7 +3332,7 @@ uint64_t ClientAccountMgr::saveWorldForNewMap() {
     uVar8 = *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_220 + iVar3 + 0x214);
     *(int *)(uintptr_t)((int)(uintptr_t)aiStack_220 + iVar10) = (int)(uintptr_t)uVar11;
     *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_220 + iVar3 + 0x204) = uVar5;
-    stub_func_0x00642448(puVar1, iRam00a024cc + 0xa0242c, uVar8);
+    stub_func_0x00642448(puVar1, (uintptr_t)iRam00a024cc, uVar8);
     stub_FileManager_copyStdioDir(**(uint32_t **)(uintptr_t)(iVar6 + iRam00a024d0), iVar2, puVar1);
     iVar7 = *(int *)(uintptr_t)((int)(uintptr_t)aiStack_220 + iVar3 + 0x214);
     iVar10 = iVar7 + -0xc;
@@ -3353,7 +3353,7 @@ uint32_t ClientAccountMgr::setCurWorldName(uintptr_t p1) {
 
   if (((fld_0x34_i32() < 1) &&
       ((fld_0x34_i32() != 0 || (fld_0x30_i32() == 0)))) ||
-     (iVar1 = stub_ClientCSMgr_findWorldDesc(**(uint32_t **)(uintptr_t)(iRam00a02514 + 0xa024ee)), iVar1 == 0)) {
+     (iVar1 = stub_ClientCSMgr_findWorldDesc(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a02514)), iVar1 == 0)) {
     uVar2 = 0;
   }
   else {
@@ -3375,10 +3375,10 @@ uint32_t ClientAccountMgr::requestConnectRentWorld(int n1, uintptr_t p2, int n3,
   if (iVar1 != 0) {
     fld_0xd4_u32() = (uint32_t)(uintptr_t)(2);
     stub_Ogre_LogSetCurParam(iVar2 + 0xa02540, uRam00a02590, 2);
-    stub_Ogre_LogMessage(iRam00a02594 + 0xa0254c, fld_0xd4_u32());
+    stub_Ogre_LogMessage((uintptr_t)iRam00a02594, fld_0xd4_u32());
     iVar2 = stub_GameNetManager_startRentClient(iVar1, *__ptr<uint32_t *>(fld_0x10_u32()), n1, __b_p2, n4, n3, n5, __b_p6);
     if (iVar2 != 0) {
-      stub_DownloadManager_BreakAllLoad(**(uint32_t **)(uintptr_t)(iRam00a02598 + 0xa02582));
+      stub_DownloadManager_BreakAllLoad(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a02598));
       return 1;
     }
   }
@@ -3398,7 +3398,7 @@ int ClientAccountMgr::requestJoinRentWorld(int n1, uintptr_t p2) {
     fld_0x30_u32() = (uint32_t)(uintptr_t)(0);
     fld_0x34_u32() = (uint32_t)(uintptr_t)(0);
     fld_0x3c_u32() = (uint32_t)(uintptr_t)(0);
-    stub_ClientManager_gotoGame(**(uint32_t **)(uintptr_t)(iRam00a025dc + 0xa025d2), iRam00a025e0 + 0xa025d6);
+    stub_ClientManager_gotoGame(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a025dc), (uintptr_t)iRam00a025e0);
   }
   return iVar1;
 }
@@ -3480,8 +3480,8 @@ void ClientAccountMgr::respSearchMap(int n1, uintptr_t p2) {
   uint32_t *puStack_30;
   uint32_t *puStack_2c;
 
-  stub_Ogre_LogSetCurParam(iRam00a0293c + 0xa026ca, uRam00a02940, 2);
-  stub_Ogre_LogMessage(iRam00a02944 + 0xa026d8, n1);
+  stub_Ogre_LogSetCurParam((uintptr_t)iRam00a0293c, uRam00a02940, 2);
+  stub_Ogre_LogMessage((uintptr_t)iRam00a02944, n1);
   fld_0x98_i32() = n1;
   if (n1 == 0) {
     iVar2 = __fldd((uintptr_t)__b_p2, 0);
@@ -3665,7 +3665,7 @@ uintptr_t ClientAccountMgr::requestCreateWorldByTemp(int64_t v1, int64_t v2, uin
   int iStack_b4;
   int aiStack_b0 [35];
 
-  iVar10 = iRam00a02e4c + 0xa02b1c;
+  iVar10 = (uintptr_t)iRam00a02e4c;
   puVar8 = (decltype(puVar8))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar10 + iRam00a02e50));
   uStack_100 = v2;
   uStack_fc = __b_p3;
@@ -3687,7 +3687,7 @@ uintptr_t ClientAccountMgr::requestCreateWorldByTemp(int64_t v1, int64_t v2, uin
       uVar14 = stub_func_0x0185af7c(aiStack_dc, v7);
       uVar14 = stub_func_0x0185b3c0((int)(uintptr_t)uVar14, (int)((uint64_t)uVar14 >> 0x20),uVar13,uVar12);
       uVar13 = stub_func_0x0185b3c0((int)(uintptr_t)uVar14, (int)((uint64_t)uVar14 >> 0x20),n4,__b_p5);
-      stub_func_0x0185a8a0(uVar13, iRam00a02e58 + 0xa02b82, 9);
+      stub_func_0x0185a8a0(uVar13, (uintptr_t)iRam00a02e58, 9);
       stub_func_0x0185c90c(&iStack_f4, aiStack_dc + 1);
       stub_func_0x018722e4(&iStack_ec, iStack_f4, &iStack_e4);
       gFunc_getmd5(&iStack_f0, &iStack_ec);
@@ -3704,7 +3704,7 @@ uintptr_t ClientAccountMgr::requestCreateWorldByTemp(int64_t v1, int64_t v2, uin
         }
         else {
           stub_func_0x00a02958(&iStack_e8, &n4);
-          piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e8, 0, iRam00a02e74 + 0xa02c84, 6));
+          piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e8, 0, (uintptr_t)iRam00a02e74, 6));
           iVar4 = *piVar2;
           *piVar2 = iVar11 + 0xc;
           if (iStack_e8 + -0xc != iVar11) {
@@ -3714,7 +3714,7 @@ uintptr_t ClientAccountMgr::requestCreateWorldByTemp(int64_t v1, int64_t v2, uin
             }
           }
           stub_func_0x00a02958(&iStack_e4, &uStack_100);
-          piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e4, 0, iRam00a02e78 + 0xa02cb8, 6));
+          piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e4, 0, (uintptr_t)iRam00a02e78, 6));
           iVar6 = *piVar2;
           *piVar2 = iVar11 + 0xc;
           if (iStack_e4 + -0xc != iVar11) {
@@ -3835,12 +3835,12 @@ uint32_t ClientAccountMgr::SaveWorldToolsInfoFile(int64_t v1) {
   uint64_t uStack_48;
   int aiStack_3c [8];
 
-  iVar4 = iRam00a032d8 + 0xa0300e;
+  iVar4 = (uintptr_t)iRam00a032d8;
   uStack_88 = v2;
   uStack_84 = v3;
   uVar1 = getUin();
   stub_func_0x00a02958(aiStack_3c, &uStack_88);
-  piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_3c, 0, iRam00a032e0 + 0xa0302e, 6));
+  piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_3c, 0, (uintptr_t)iRam00a032e0, 6));
   iStack_74 = *piVar2;
   iVar5 = *(int *)(uintptr_t)(iVar4 + iRam00a032e4);
   *piVar2 = iVar5 + 0xc;
@@ -3849,9 +3849,9 @@ uint32_t ClientAccountMgr::SaveWorldToolsInfoFile(int64_t v1) {
     stub_func_0x01871148(aiStack_3c[0] + -0xc, aiStack_50);
   }
   stub_func_0x01871e10(&iStack_70, &iStack_74);
-  stub_func_0x01871b44(&iStack_70, iRam00a032e8 + 0xa03060, 0x10);
+  stub_func_0x01871b44(&iStack_70, (uintptr_t)iRam00a032e8, 0x10);
   aiStack_64[1] = 6;
-  stub_func_0x018722e4(aiStack_64, iRam00a032ec + 0xa03076, auStack_78);
+  stub_func_0x018722e4(aiStack_64, (uintptr_t)iRam00a032ec, auStack_78);
   piVar2 = (decltype(piVar2))(uintptr_t)(aiStack_64 + 1);
   stub_Value_reset(piVar2);
   aiStack_64[1] = 1;
@@ -3870,7 +3870,7 @@ uint32_t ClientAccountMgr::SaveWorldToolsInfoFile(int64_t v1) {
   uStack_48 = __db((double)(int32_t)__w32(uVar1));
   stub_jsonxx_Object_operator__(aiStack_3c, aiStack_50);
   stub_Value_reset(aiStack_50);
-  iVar4 = stub_FileManager_openStdioFile(**(uint32_t **)(uintptr_t)(iVar4 + iRam00a032f0), iStack_70, iRam00a032f4 + 0xa030ee);
+  iVar4 = stub_FileManager_openStdioFile(**(uint32_t **)(uintptr_t)(iVar4 + iRam00a032f0), iStack_70, (uintptr_t)iRam00a032f4);
   if (iVar4 != 0) {
     stub_Object_json(&iStack_6c, aiStack_3c);
     iVar3 = iStack_6c;
@@ -4031,7 +4031,7 @@ void ClientAccountMgr::updateFromAccInfo() {
   iVar1 = fld_0x10_i32();
   if (((*(int *)(uintptr_t)(iVar1 + 4) )<< 0x1e) < 0) {
     stub_AccountData_loadAccountDataFromBillData(fld_0xac_u32(), iVar1 + iRam00a03818, 0, iRam00a03818, v3);
-    ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iRam00a0381c + 0xa037f8)))->postPokedexChange();
+    ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a0381c)))->postPokedexChange();
     iVar1 = fld_0x10_i32();
   }
   iVar1 = stub_AccountData_getSkinTime(fld_0xac_u32(), (int)*(char *)(uintptr_t)(iVar1 + 0x61));
@@ -4064,7 +4064,7 @@ void ClientAccountMgr::enterGame() {
 
   uVar2 = uRam00a03894;
   iVar1 = iRam00a0388c + 0x80;
-  iVar4 = **(int **)(uintptr_t)(iRam00a03890 + 0xa03830);
+  iVar4 = **(int **)(uintptr_t)((uintptr_t)iRam00a03890);
   fld_0x10_i32() = iVar4 + iRam00a03898;
   fld_0x20_i32() = iVar4 + iRam00a0389c;
   iVar3 = iRam00a038a4;
@@ -4075,7 +4075,7 @@ void ClientAccountMgr::enterGame() {
   stub_ClientBuddyMgr_setBuddyDetail(uVar6, *(uint32_t *)(uintptr_t)(iVar4 + iRam00a038a0), *(uint32_t *)(uintptr_t)(iVar5 + 4), *(uint32_t *)(uintptr_t)(iVar5 + 8));
   updateFromAccInfo();
   fld_0x2c_u32() = 1;
-  ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iRam00a038ac + 0xa03876)))->postEnterGame((bool)(*(char *)(uintptr_t)(fld_0x10_i32() + 0x41) == '\0'),(int)(0));
+  ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a038ac)))->postEnterGame((bool)(*(char *)(uintptr_t)(fld_0x10_i32() + 0x41) == '\0'),(int)(0));
   return;
 }
 
@@ -4136,7 +4136,7 @@ uint32_t ClientAccountMgr::addAttentionIds(int64_t v1) {
       puVar4[1] = uVar6;
     } while (iVar3 != iVar1);
   }
-  stub_ClientCSMgr_setUinCollectionDirty(**(uint32_t **)(uintptr_t)(iRam00a03980 + 0xa03934));
+  stub_ClientCSMgr_setUinCollectionDirty(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a03980));
   return 1;
 }
 
@@ -4161,7 +4161,7 @@ uint32_t ClientAccountMgr::getArchiveLang() {
   uint8_t auStack_44 [4];
   uint8_t auStack_40 [28];
 
-  iVar5 = iRam00a03ca0 + 0xa0399e;
+  iVar5 = (uintptr_t)iRam00a03ca0;
   puVar6 = (decltype(puVar6))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar5 + iRam00a03ca4));
   uVar11 = ((ClientManager*)(uintptr_t)(*puVar6))->getCurGame();
   uVar7 = (uint32_t)((uint64_t)uVar11 >> 0x20);
@@ -4169,7 +4169,7 @@ uint32_t ClientAccountMgr::getArchiveLang() {
 LAB_00a03b12:
     iVar5 = stub_ClientCSMgr_findWorldDesc(**(uint32_t **)(uintptr_t)(iVar5 + iRam00a03cbc), uVar7, fld_0x30_u32(), fld_0x34_u32());
     if ((iVar5 == 0) || (*(int *)(uintptr_t)(iVar5 + 0x48) == *(int *)(uintptr_t)(iVar5 + 0xa0))) {
-      uVar7 = stub_ClientManager_getGameData(*puVar6, iRam00a03cc4 + 0xa03b9c);
+      uVar7 = stub_ClientManager_getGameData(*puVar6, (uintptr_t)iRam00a03cc4);
     }
     else {
       uVar7 = *(uint32_t *)(uintptr_t)(iVar5 + 0x37c);
@@ -4181,10 +4181,10 @@ LAB_00a03b12:
   uVar7 = (uint32_t)((uint64_t)uVar11 >> 0x20);
   if (((int)(uintptr_t)uVar11 == 0) || ((int)fld_0xd4_u32() < 1)) goto LAB_00a03b12;
   if ((fld_0xd4_u32() & 0xfffffffd) == 1) {
-    uVar7 = stub_ClientManager_getGameData(*puVar6, iRam00a03cc0 + 0xa03b3e);
+    uVar7 = stub_ClientManager_getGameData(*puVar6, (uintptr_t)iRam00a03cc0);
     return uVar7;
   }
-  uVar7 = stub_ClientManager_getGameData(*puVar6, iRam00a03ca8 + 0xa039da);
+  uVar7 = stub_ClientManager_getGameData(*puVar6, (uintptr_t)iRam00a03ca8);
   iVar2 = (int)(uintptr_t)(getCurHostRoom());
   if (iVar2 == 0) {
     return uVar7;
@@ -4202,7 +4202,7 @@ LAB_00a03b12:
     uVar9 = 0;
   }
   else {
-    stub_func_0x018722e4(&iStack_54, iRam00a03cb0 + 0xa03a24, &iStack_4c);
+    stub_func_0x018722e4(&iStack_54, (uintptr_t)iRam00a03cb0, &iStack_4c);
     puVar3 = (decltype(puVar3))(uintptr_t)((uint8_t *)(uintptr_t)stub_func_0x00676918(auStack_44, &iStack_54));
     if (auStack_40 == puVar3) {
       bVar10 = false;
@@ -4216,7 +4216,7 @@ LAB_00a03b12:
       stub_func_0x01871148(iStack_54 + -0xc, &iStack_48);
     }
     if (bVar10) {
-      stub_func_0x018722e4(&iStack_50, iRam00a03cb4 + 0xa03a6c, &iStack_4c);
+      stub_func_0x018722e4(&iStack_50, (uintptr_t)iRam00a03cb4, &iStack_4c);
       puVar6 = (decltype(puVar6))(uintptr_t)((uint32_t *)(uintptr_t)stub_func_0x00676a20(auStack_44, &iStack_50));
       uVar8 = __aeabi_d2iz(*puVar6, puVar6[1]);
       if ((iStack_50 + -0xc != iVar5) &&
@@ -4227,7 +4227,7 @@ LAB_00a03b12:
     else {
       uVar8 = 0;
     }
-    stub_func_0x018722e4(&iStack_4c, iRam00a03cb8 + 0xa03a9a, &iStack_50);
+    stub_func_0x018722e4(&iStack_4c, (uintptr_t)iRam00a03cb8, &iStack_50);
     puVar3 = (decltype(puVar3))(uintptr_t)((uint8_t *)(uintptr_t)stub_func_0x00676918(auStack_44, &iStack_4c));
     if (auStack_40 == puVar3) {
       bVar10 = false;
@@ -4241,7 +4241,7 @@ LAB_00a03b12:
     }
     uVar9 = 0;
     if (bVar10) {
-      stub_func_0x018722e4(&iStack_48, iRam00a03cc8 + 0xa03bb4, &iStack_50);
+      stub_func_0x018722e4(&iStack_48, (uintptr_t)iRam00a03cc8, &iStack_50);
       puVar6 = (decltype(puVar6))(uintptr_t)((uint32_t *)(uintptr_t)stub_func_0x00676a20(auStack_44, &iStack_48));
       uVar9 = __aeabi_d2iz(*puVar6, puVar6[1]);
       if ((iStack_48 + -0xc != iVar5) &&
@@ -4306,11 +4306,11 @@ uint32_t ClientAccountMgr::GetUinFromWorldToolsInfoFile(int64_t v1) {
   iVar7 = iRam00a03fe8;
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_220 + iRam00a03fe8 + 0x208) = v2;
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_220 + iRam00a03fe8 + 0x20c) = v3;
-  iVar9 = iRam00a03fec + 0xa03cea;
+  iVar9 = (uintptr_t)iRam00a03fec;
   puVar13 = (decltype(puVar13))(uintptr_t)(&uStack00000030+ iRam00a03fe8);
   getUin();
   stub_func_0x00a02958(puVar13, (int)(uintptr_t)aiStack_220 + iVar7 + 0x208);
-  piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(puVar13, 0, iRam00a03ff4 + 0xa03d06, 6));
+  piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(puVar13, 0, (uintptr_t)iRam00a03ff4, 6));
   *(int *)(uintptr_t)((int)(uintptr_t)aiStack_220 + iVar7 + 0x218) = (uint32_t)(uintptr_t)(*piVar4);
   iVar8 = *(int *)(uintptr_t)(iVar9 + iRam00a03ff8);
   *piVar4 = iVar8 + 0xc;
@@ -4321,12 +4321,12 @@ uint32_t ClientAccountMgr::GetUinFromWorldToolsInfoFile(int64_t v1) {
   }
   iVar11 = (int)(uintptr_t)aiStack_220 + iVar7 + 0x21c;
   stub_func_0x01871e10(iVar11, (int)(uintptr_t)aiStack_220 + iVar7 + 0x218);
-  stub_func_0x01871b44(iVar11, iRam00a03ffc + 0xa03d36, 0x10);
+  stub_func_0x01871b44(iVar11, (uintptr_t)iRam00a03ffc, 0x10);
   puVar12 = (decltype(puVar12))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar9 + iRam00a04000));
   iVar9 = stub_FileManager_isStdioFileExist(*puVar12, *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_220 + iVar7 + 0x21c));
   uVar10 = 0;
   if (iVar9 != 0) {
-    iVar9 = stub_FileManager_openStdioFile(*puVar12, *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_220 + iVar7 + 0x21c), iRam00a04008 + 0xa03d7e);
+    iVar9 = stub_FileManager_openStdioFile(*puVar12, *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_220 + iVar7 + 0x21c), (uintptr_t)iRam00a04008);
     uVar10 = 0;
     if (iVar9 != 0) {
       stub_func_0x0064240c(puVar13, 0, 0x1000);
@@ -4351,7 +4351,7 @@ uint32_t ClientAccountMgr::GetUinFromWorldToolsInfoFile(int64_t v1) {
          (iVar11 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(uintptr_t)(&v6 + iVar7) + -4),-1,__ATOMIC_SEQ_CST), iVar11 < 1)) {
         stub_func_0x01871148(iVar9, &v8 + iVar7);
       }
-      stub_func_0x018722e4(puVar3, iRam00a04010 + 0xa03e0c, puVar2);
+      stub_func_0x018722e4(puVar3, (uintptr_t)iRam00a04010, puVar2);
       puVar5 = (decltype(puVar5))(uintptr_t)((uint8_t *)(uintptr_t)stub_func_0x00676918(puVar1, puVar3));
       if ((uintptr_t)(puVar5) == (uintptr_t)(&v10 + iVar7)){
         bVar14 = false;
@@ -4365,7 +4365,7 @@ uint32_t ClientAccountMgr::GetUinFromWorldToolsInfoFile(int64_t v1) {
         stub_func_0x01871148(iVar9, &v8 + iVar7);
       }
       if (bVar14) {
-        stub_func_0x018722e4(&v8 + iVar7, iRam00a04014 + 0xa03e46, puVar2);
+        stub_func_0x018722e4(&v8 + iVar7, (uintptr_t)iRam00a04014, puVar2);
         puVar12 = (decltype(puVar12))(uintptr_t)((uint32_t *)(uintptr_t)stub_func_0x00676a20(puVar1, &v8 + iVar7));
         uVar10 = __aeabi_d2iz(*puVar12, puVar12[1]);
         iVar9 = *(int *)(uintptr_t)(&v8 + iVar7) + -0xc;
@@ -4407,14 +4407,14 @@ bool ClientAccountMgr::CanOpenContainerForCopiedMap(int64_t v1, int n2) {
   uint32_t *puVar4;
   uint64_t uVar5;
 
-  puVar4 = (decltype(puVar4))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00a04098 + 0xa04024));
+  puVar4 = (decltype(puVar4))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00a04098));
   iVar1 = ((ClientManager*)(uintptr_t)(*puVar4))->getCurGame();
   if (iVar1 != 0) {
     piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)((ClientManager*)(uintptr_t)(*puVar4))->getCurGame());
     iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar2 + 0x18)))());
     if ((iVar1 != 0) &&
        ((uRam00a0409c < fld_0xd4_i32() - 2U || (fld_0xd4_i32() == 3)))) {
-      uVar5 = stub_ClientCSMgr_findWorldDesc(**(uint32_t **)(uintptr_t)(iRam00a040a0 + 0xa04064), uRam00a0409c, fld_0x30_u32(), fld_0x34_u32());
+      uVar5 = stub_ClientCSMgr_findWorldDesc(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a040a0), uRam00a0409c, fld_0x30_u32(), fld_0x34_u32());
       iVar1 = (int)(uintptr_t)uVar5;
       if ((iVar1 != 0) &&
          ((*(int *)(uintptr_t)(iVar1 + 0xa0) == v4 &&
@@ -4461,7 +4461,7 @@ void ClientAccountMgr::updateOwCommentList(uintptr_t v1) {
   if (0 < v4) {
     iVar7 = 0;
     puVar6 = (decltype(puVar6))(uintptr_t)(&uStack00000014);
-    iVar3 = *(int *)(uintptr_t)(iRam00a04914 + 0xa047ac);
+    iVar3 = *(int *)(uintptr_t)((uintptr_t)iRam00a04914);
     do {
       uStack_34 = *(uint32_t *)(uintptr_t)(puVar6 + 0x228);
       uStack_38 = *(uint32_t *)(uintptr_t)(puVar6 + 0x224);
@@ -4564,7 +4564,7 @@ LAB_00a04a96:
   puStack_14 = (decltype(puStack_14))(uintptr_t)(&uStack_20);
   uStack_20 = n2;
   iStack_1c = v3;
-  iVar3 = stub_func_0x00a04918(((uintptr_t)this) + 0x960, iVar5, iRam00a04adc + 0xa04ab6, &puStack_14, auStack_18);
+  iVar3 = stub_func_0x00a04918(((uintptr_t)this) + 0x960, iVar5, (uintptr_t)iRam00a04adc, &puStack_14, auStack_18);
 LAB_00a04abc:
   *(uint32_t *)(uintptr_t)(iVar3 + 0x18) = v4;
   return;
@@ -4573,7 +4573,7 @@ LAB_00a04abc:
 // ---- setForeRoomUin @ 00a04d58  (_ZN16ClientAccountMgr14setForeRoomUinEi)
 void ClientAccountMgr::setForeRoomUin(int n1) {
   fld_0x6c0_u32() = (uint32_t)(uintptr_t)(n1);
-  *(uint32_t *)(uintptr_t)(iRam00a04d68 + 0xa04d64) = (uint32_t)(uintptr_t)(n1);
+  *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a04d68) = (uint32_t)(uintptr_t)(n1);
   return;
 }
 
@@ -4614,26 +4614,26 @@ int ClientAccountMgr::loginRoomServer(bool b1, int n2) {
   int iVar3;
   uint8_t auStack_98 [132];
 
-  iVar3 = iRam00a04e58 + 0xa04db4;
+  iVar3 = (uintptr_t)iRam00a04e58;
   stub_Ogre_LogSetCurParam(iVar3, 0x44, 2);
-  stub_Ogre_LogMessage(iRam00a04e5c + 0xa04dc4, b1, n2);
+  stub_Ogre_LogMessage((uintptr_t)iRam00a04e5c, b1, n2);
   iVar1 = stub_GameNetManager_getInstance();
   if (iVar1 == 0) {
-    stub_func_0x00642460(auStack_98, 0x80, iRam00a04e78 + 0xa04e38, 0x46, iRam00a04e74 + 0xa04e34);
+    stub_func_0x00642460(auStack_98, 0x80, (uintptr_t)iRam00a04e78, 0x46, (uintptr_t)iRam00a04e74);
     uVar2 = stub_ScriptVM_game();
-    stub_ScriptVM_callFunction(uVar2, iRam00a04e7c + 0xa04e4e, iRam00a04e80 + 0xa04e50, auStack_98);
+    stub_ScriptVM_callFunction(uVar2, (uintptr_t)iRam00a04e7c, (uintptr_t)iRam00a04e80, auStack_98);
     iVar1 = 0;
   }
   else {
     uVar2 = stub_GameNetManager_getInstance();
     iVar1 = stub_GameNetManager_loginRoomServer(uVar2, b1, this, n2);
     if (iVar1 == 0) {
-      stub_func_0x00642460(auStack_98, 0x80, iRam00a04e64 + 0xa04dfc, 0x4b, iRam00a04e60 + 0xa04df6);
+      stub_func_0x00642460(auStack_98, 0x80, (uintptr_t)iRam00a04e64, 0x4b, (uintptr_t)iRam00a04e60);
       uVar2 = stub_ScriptVM_game();
-      stub_ScriptVM_callFunction(uVar2, iRam00a04e68 + 0xa04e10, iRam00a04e6c + 0xa04e12, auStack_98)
+      stub_ScriptVM_callFunction(uVar2, (uintptr_t)iRam00a04e68, (uintptr_t)iRam00a04e6c, auStack_98)
       ;
       stub_Ogre_LogSetCurParam(iVar3, 0x4c, 2);
-      stub_Ogre_LogMessage(iRam00a04e70 + 0xa04e26, b1);
+      stub_Ogre_LogMessage((uintptr_t)iRam00a04e70, b1);
     }
     else {
       fld_0xd8_i8() = (char)(uintptr_t)b1;
@@ -4684,8 +4684,8 @@ int ClientAccountMgr::requestHotRoomList(int n1, int n2, int n3) {
   uint32_t uVar2;
   int iVar3;
 
-  stub_Ogre_LogSetCurParam(iRam00a04f28 + 0xa04eec, 0x78, 2, n3, n3);
-  stub_Ogre_LogMessage(iRam00a04f2c + 0xa04efc);
+  stub_Ogre_LogSetCurParam((uintptr_t)iRam00a04f28, 0x78, 2, n3, n3);
+  stub_Ogre_LogMessage((uintptr_t)iRam00a04f2c);
   iVar1 = checkRoomServerLogin();
   if (iVar1 != 0) {
     uVar2 = stub_GameNetManager_getInstance();
@@ -4706,9 +4706,9 @@ int ClientAccountMgr::requestManorRoomInfoByUin(int n1) {
 
   iVar1 = checkRoomServerLogin();
   if (iVar1 == 0) {
-    stub_func_0x00642460(auStack_90, 0x80, iRam00a04f84 + 0xa04f64, 0x8a, iRam00a04f80 + 0xa04f5e);
+    stub_func_0x00642460(auStack_90, 0x80, (uintptr_t)iRam00a04f84, 0x8a, (uintptr_t)iRam00a04f80);
     uVar2 = stub_ScriptVM_game();
-    stub_ScriptVM_callFunction(uVar2, iRam00a04f88 + 0xa04f78, iRam00a04f8c + 0xa04f7a, auStack_90);
+    stub_ScriptVM_callFunction(uVar2, (uintptr_t)iRam00a04f88, (uintptr_t)iRam00a04f8c, auStack_90);
   }
   else {
     uVar2 = stub_GameNetManager_getInstance();
@@ -4731,9 +4731,9 @@ int ClientAccountMgr::requestRoomList(int n1, int n2, uintptr_t o3, int n4, uint
   int iStack_30;
   int aiStack_2c [2];
 
-  stub_Ogre_LogSetCurParam(iRam00a050ec + 0xa04fa8, 0x5f, 2);
+  stub_Ogre_LogSetCurParam((uintptr_t)iRam00a050ec, 0x5f, 2);
   iVar5 = iRam00a050f4;
-  stub_Ogre_LogMessage(iRam00a050f0 + 0xa04fba);
+  stub_Ogre_LogMessage((uintptr_t)iRam00a050f0);
   iVar1 = checkRoomServerLogin();
   if (iVar1 != 0) {
     uVar2 = stub_GameNetManager_getInstance();
@@ -4774,7 +4774,7 @@ int * ClientAccountMgr::getCurHostRoom() {
   uint32_t *puVar2;
   int iVar3;
 
-  iVar1 = ((ClientManager*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iRam00a05148 + 0xa0510a)))->getRoomHostType();
+  iVar1 = ((ClientManager*)(uintptr_t)(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a05148)))->getRoomHostType();
   if (iVar1 != 2) {
     puVar2 = (decltype(puVar2))(uintptr_t)(__ptr<uint32_t *>(fld_0xdc_u32()));
     iVar1 =(( fld_0xe0_i32() - (int)(uintptr_t)puVar2 )>> 2);
@@ -4818,13 +4818,13 @@ uint32_t * ClientAccountMgr::getRoomServerUrl() {
 
   iVar1 = stub_GameNetManager_getInstance();
   if (iVar1 == 0) {
-    stub_func_0x018722e4(this, iRam00a051b0 + 0xa0519c, &uStack_c);
+    stub_func_0x018722e4(this, (uintptr_t)iRam00a051b0, &uStack_c);
   }
   else {
     uVar2 = stub_GameNetManager_getInstance();
     iVar1 = ((GameNetManager*)(uintptr_t)(uVar2))->getRoomClient((int)(0));
     if (iVar1 == 0) {
-      stub_func_0x018722e4(this, iRam00a051b4 + 0xa051aa, &uStack_c);
+      stub_func_0x018722e4(this, (uintptr_t)iRam00a051b4, &uStack_c);
     }
     else {
       ((RoomClient*)(uintptr_t)(&uStack_c))->getRoomServer();
@@ -4867,7 +4867,7 @@ uintptr_t ClientAccountMgr::requestRoomListByCollect() {
         do {
           do {
             __cxa_end_cleanup();
-          } while (aiStack_24[0] + -0xc == *(int *)(uintptr_t)(iRam00a052bc + 0xa052a0));
+          } while (aiStack_24[0] + -0xc == *(int *)(uintptr_t)((uintptr_t)iRam00a052bc));
           stub_func_0x006448ac(aiStack_24[0] + -0xc, auStack_28);
         } while(true);
       }
@@ -4884,9 +4884,9 @@ uintptr_t ClientAccountMgr::requestRoomListByCollect() {
     }
     uVar3 = ((AccountData*)(uintptr_t)(fld_0xac_u32()))->getCollectUinNum();
     uVar8 = *__ptr<uint32_t *>(fld_0x10_u32());
-    stub_func_0x018722e4(aiStack_24, iRam00a052b0 + 0xa05226, auStack_2c);
+    stub_func_0x018722e4(aiStack_24, (uintptr_t)iRam00a052b0, auStack_2c);
     stub_RoomClient_getRoomsByUins(uVar2, uVar8, puVar10, uVar3, 0, aiStack_24);
-    if ((aiStack_24[0] + -0xc != *(int *)(uintptr_t)(iRam00a052b4 + 0xa0524a)) &&
+    if ((aiStack_24[0] + -0xc != *(int *)(uintptr_t)((uintptr_t)iRam00a052b4)) &&
        (iVar7 = __atomic_fetch_add((int32_t *)(uintptr_t)(aiStack_24[0] + -4),-1,__ATOMIC_SEQ_CST), iVar7 < 1)) {
       stub_func_0x01871148(aiStack_24[0] + -0xc, auStack_28);
     }
@@ -5003,7 +5003,7 @@ void ClientAccountMgr::clearHotRoomList() {
     do {
       piVar4 = (decltype(piVar4))(uintptr_t)(*(int **)(uintptr_t)(iVar2 + uVar5 * 4));
       if (piVar4 != (int *)(uintptr_t)0x0) {
-        iVar2 = *(int *)(uintptr_t)(iRam00a054bc + 0xa053f4);
+        iVar2 = *(int *)(uintptr_t)((uintptr_t)iRam00a054bc);
         iVar6 = piVar4[5] + -0xc;
         if ((iVar6 != iVar2) && (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(piVar4[5] + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
           stub_func_0x01871148(iVar6, auStack_2c);
@@ -5074,7 +5074,7 @@ int ClientAccountMgr::requestRoomListByUin(int n1, uintptr_t o2) {
   uStack_24 = n1;
   iVar1 = checkRoomServerLogin();
   if (iVar1 != 0) {
-    iVar2 = stub_func_0x01870f5c(__b_o2, iRam00a055e0 + 0xa05550);
+    iVar2 = stub_func_0x01870f5c(__b_o2, (uintptr_t)iRam00a055e0);
     if (iVar2 != 0) {
       clearRoomList();
       clearRecentlyOpenedOwnerRoomList();
@@ -5086,7 +5086,7 @@ int ClientAccountMgr::requestRoomListByUin(int n1, uintptr_t o2) {
     uVar4 = *__ptr<uint32_t *>(fld_0x10_u32());
     stub_func_0x01871e10(&iStack_1c, __b_o2);
     stub_RoomClient_getRoomsByUins(uVar3, uVar4, &uStack_24, 1, 0, &iStack_1c);
-    if ((iStack_1c + -0xc != *(int *)(uintptr_t)(iRam00a055e4 + 0xa0559c)) &&
+    if ((iStack_1c + -0xc != *(int *)(uintptr_t)((uintptr_t)iRam00a055e4)) &&
        (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_1c + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
       stub_func_0x01871148(iStack_1c + -0xc, auStack_20);
     }
@@ -5102,8 +5102,8 @@ void ClientAccountMgr::createRoom(int n1, uintptr_t p2, int n3, uintptr_t p4, ui
   uintptr_t __b_p6 = (uintptr_t)p6;
   uint32_t uVar1;
 
-  stub_Ogre_LogSetCurParam(iRam00a0570c + 0xa0560a, 0x133, 2);
-  stub_Ogre_LogMessage(iRam00a05710 + 0xa05620, n1, __fldd((uintptr_t)__b_p4, 0), n8, b9);
+  stub_Ogre_LogSetCurParam((uintptr_t)iRam00a0570c, 0x133, 2);
+  stub_Ogre_LogMessage((uintptr_t)iRam00a05710, n1, __fldd((uintptr_t)__b_p4, 0), n8, b9);
   stub_func_0x0064240c(((uintptr_t)this) + 0x130, 0, 0x578);
   fld_0x130_u32() = (uint32_t)(uintptr_t)(*__ptr<uint32_t *>(fld_0x10_u32()));
   fld_0x138_i16() = (uint32_t)(uintptr_t)((short)(uintptr_t)n1);
@@ -5115,14 +5115,14 @@ void ClientAccountMgr::createRoom(int n1, uintptr_t p2, int n3, uintptr_t p4, ui
   MyStringCpy(((uintptr_t)this) + 0x18a, 0x32, fld_0x10_i32() + 0x41);
   MyStringCpy(((uintptr_t)this) + 0x290, 1000, __fldd((uintptr_t)__b_p6, 0));
   *(short *)(uintptr_t)(((uintptr_t)this) + iRam00a05714) = (short)(uintptr_t)n7;
-  uVar1 = ((ClientManager*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iRam00a05718 + 0xa056b0)))->getApiId();
+  uVar1 = ((ClientManager*)(uintptr_t)(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a05718)))->getApiId();
   *(uint32_t *)(uintptr_t)(((uintptr_t)this) + iRam00a0571c) = (uint32_t)(uintptr_t)(uVar1);
   fld_0x690_u32() = (uint32_t)(uintptr_t)(0);
   fld_0x698_u32() = (uint32_t)(uintptr_t)(n10);
   *(uint32_t *)(uintptr_t)(((uintptr_t)this) + iRam00a05720) = (uint32_t)(uintptr_t)(n11);
-  stub_PermitsManager_onReset(**(uint32_t **)(uintptr_t)(iRam00a05724 + 0xa056d8), 1, n8);
+  stub_PermitsManager_onReset(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a05724), 1, n8);
   uVar1 = stub_StatisticsTools_getInstance();
-  stub_StatisticsTools_createRoom(uVar1, b9, n7, *(int *)(uintptr_t)(__fldd((uintptr_t)__b_p4, 0) + -0xc) != 0, n8, 0, iRam00a05728 + 0xa056fa, iRam00a05728 + 0xa056fa);
+  stub_StatisticsTools_createRoom(uVar1, b9, n7, *(int *)(uintptr_t)(__fldd((uintptr_t)__b_p4, 0) + -0xc) != 0, n8, 0, (uintptr_t)iRam00a05728, (uintptr_t)iRam00a05728);
   return;
 }
 
@@ -5146,7 +5146,7 @@ void ClientAccountMgr::onRoomThumbnailUploaded() {
   uint32_t uVar1;
 
   uVar1 = stub_ScriptVM_game();
-  stub_ScriptVM_callFunction(uVar1, iRam00a05768 + 0xa05762, iRam00a0576c + 0xa05764);
+  stub_ScriptVM_callFunction(uVar1, (uintptr_t)iRam00a05768, (uintptr_t)iRam00a0576c);
   return;
 }
 
@@ -5156,7 +5156,7 @@ void ClientAccountMgr::onRoomModsUploaded(int n1, uintptr_t o2) {
   uint32_t uVar1;
 
   uVar1 = stub_ScriptVM_game();
-  stub_ScriptVM_callFunction(uVar1, iRam00a05794 + 0xa05788, iRam00a05798 + 0xa0578a, n1, __fldd((uintptr_t)__b_o2, 0));
+  stub_ScriptVM_callFunction(uVar1, (uintptr_t)iRam00a05794, (uintptr_t)iRam00a05798, n1, __fldd((uintptr_t)__b_o2, 0));
   return;
 }
 
@@ -5166,7 +5166,7 @@ void ClientAccountMgr::onRoomIntrosUploaded(int n1, uintptr_t o2) {
   uint32_t uVar1;
 
   uVar1 = stub_ScriptVM_game();
-  stub_ScriptVM_callFunction(uVar1, iRam00a0585c + 0xa05850, iRam00a05860 + 0xa05852, n1, __fldd((uintptr_t)__b_o2, 0));
+  stub_ScriptVM_callFunction(uVar1, (uintptr_t)iRam00a0585c, (uintptr_t)iRam00a05860, n1, __fldd((uintptr_t)__b_o2, 0));
   return;
 }
 
@@ -5203,19 +5203,19 @@ void ClientAccountMgr::uploadRoomIntros(int64_t v1, int n2) {
   uint32_t auStack_7ffffffc [536870904];
 
   iVar2 = iRam00a05c34;
-  iVar3 = iRam00a05c34 + 0x7fffffe0;
-  iVar9 = iRam00a05c34 + 0x7fffffe0;
-  iVar10 = iRam00a05c34 + 0x7fffffe0;
-  stub_Ogre_LogSetCurParam(iRam00a05c38 + 0xa0591c, 0x1b0, 2);
+  iVar3 = (uintptr_t)iRam00a05c34;
+  iVar9 = (uintptr_t)iRam00a05c34;
+  iVar10 = (uintptr_t)iRam00a05c34;
+  stub_Ogre_LogSetCurParam((uintptr_t)iRam00a05c38, 0x1b0, 2);
   iVar6 = iRam00a05c40;
-  stub_Ogre_LogMessage(iRam00a05c3c + 0xa05928, extraout_r1, n2, v3);
+  stub_Ogre_LogMessage((uintptr_t)iRam00a05c3c, extraout_r1, n2, v3);
   iVar6 = iVar6 + 0xa05934;
   puVar8 = (decltype(puVar8))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar6 + iRam00a05c44));
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar3) =
        *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar2 + 0x244);
   iVar3 = stub_SnapshotForGame_isExistIntroImg(*puVar8, extraout_r1_00, n2, v3);
   if (iVar3 == 0) {
-    stub_func_0x018722e4(&uStack00000124 + iVar2, iRam00a05c58 + 0xa05a16, &v9 + iVar2);
+    stub_func_0x018722e4(&uStack00000124 + iVar2, (uintptr_t)iRam00a05c58, &v9 + iVar2);
     onRoomIntrosUploaded(0, (uintptr_t)(&uStack00000124 + iVar2));
     iVar9 = *(int *)(uintptr_t)(&uStack00000124 + iVar2);
     iVar3 = *(int *)(uintptr_t)(iVar6 + iRam00a05c54);
@@ -5233,7 +5233,7 @@ void ClientAccountMgr::uploadRoomIntros(int64_t v1, int n2) {
     uVar5 = stub_Ogre_GetTimeStamp();
     uVar4 = getUin();
     puVar1 = (decltype(puVar1))(uintptr_t)(&v13+ iVar2);
-    stub_func_0x00642448(puVar1, iRam00a05c48 + 0xa0596e, uVar4, uVar5);
+    stub_func_0x00642448(puVar1, (uintptr_t)iRam00a05c48, uVar4, uVar5);
     *(uint32_t *)(uintptr_t)(&uStack00000124 + iVar2) = uRam00a05c4c;
     *(uint32_t *)(uintptr_t)(&uStack00000128 + iVar2) = 0x6f;
     stub_func_0x0064240c(&uStack0000012c + iVar2, 0, 0xf8);
@@ -5258,8 +5258,8 @@ void ClientAccountMgr::uploadRoomIntros(int64_t v1, int n2) {
         puVar8 = (uint32_t *)(uintptr_t)::operator new(4);
         *puVar8 = (uint32_t)(uintptr_t)(this);
         *(uint32_t **)(uintptr_t)(&v9 + iVar2) = (uint32_t *)(uintptr_t)(puVar8);
-        *(int *)(uintptr_t)(&v12 + iVar2) = iRam00a05c64 + 0xa05a98;
-        *(int *)(uintptr_t)(&v11 + iVar2) = iRam00a05c68 + 0xa05aa0;
+        *(int *)(uintptr_t)(&v12 + iVar2) = (uintptr_t)iRam00a05c64;
+        *(int *)(uintptr_t)(&v11 + iVar2) = (uintptr_t)iRam00a05c68;
         stub_ClientCSOWorld_uploadTempFile(uVar5, 4, &v5 + iVar2, puVar1);
         if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(&v11 + iVar2)) != 0) {
           ((FnPtr_t)(*(void **)(uintptr_t)(&v11 + iVar2)))(puVar1,puVar1,3);
@@ -5301,7 +5301,7 @@ void ClientAccountMgr::uploadRoomIntros(int64_t v1, int n2) {
         }
         return;
       }
-      stub_func_0x018722e4(&v4 + iVar2, iRam00a05c6c + 0xa05b3e, &v5 + iVar2);
+      stub_func_0x018722e4(&v4 + iVar2, (uintptr_t)iRam00a05c6c, &v5 + iVar2);
       onRoomIntrosUploaded(0xffffffef, (uintptr_t)(&v4 + iVar2));
       iVar3 = *(int *)(uintptr_t)(&v4 + iVar2) + -0xc;
       if ((iVar3 != iVar9) &&
@@ -5316,7 +5316,7 @@ void ClientAccountMgr::uploadRoomIntros(int64_t v1, int n2) {
     }
     else {
       iVar9 = (int)(uintptr_t)auStack_7ffffffc + iVar2 + 0x7ffffff8;
-      stub_func_0x018722e4(iVar9, iRam00a05c50 + 0xa059b4, &v5 + iVar2);
+      stub_func_0x018722e4(iVar9, (uintptr_t)iRam00a05c50, &v5 + iVar2);
       onRoomIntrosUploaded(iVar3, iVar9);
       iVar3 = *(int *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar2 + 0x7ffffff8);
       iVar9 = *(int *)(uintptr_t)(iVar6 + iRam00a05c54);
@@ -5437,7 +5437,7 @@ uint32_t ClientAccountMgr::requestRoomKickPlayer(int n1) {
   FnPtr_t pcVar3;
   uint32_t *puVar4;
 
-  puVar4 = (decltype(puVar4))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00a05e18 + 0xa05dfa));
+  puVar4 = (decltype(puVar4))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00a05e18));
   iVar1 = ((ClientManager*)(uintptr_t)(*puVar4))->getCurGame();
   if (iVar1 != 0) {
     piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)((ClientManager*)(uintptr_t)(*puVar4))->getCurGame());
@@ -5474,13 +5474,13 @@ void ClientAccountMgr::onRSLoginRes(uintptr_t p1) {
     fld_0x6b8_u32() = (uint32_t)(uintptr_t)(uVar1);
     uVar2 = *(uint32_t *)(uintptr_t)(__b_p1 + 0x24);
     *(uint32_t *)(uintptr_t)(((uintptr_t)this) + iRam00a05eb0) = (uint32_t)(uintptr_t)(uVar2);
-    *(uint32_t *)(uintptr_t)(iRam00a05eb4 + 0xa05e84) = (uint32_t)(uintptr_t)(uVar1);
-    *(uint32_t *)(uintptr_t)(iRam00a05eb8 + 0xa05e8c) = (uint32_t)(uintptr_t)(uVar2);
-    ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iRam00a05ebc + 0xa05e96)))->postRSConnect((int)(3),(int)(0xffffffff));
+    *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a05eb4) = (uint32_t)(uintptr_t)(uVar1);
+    *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a05eb8) = (uint32_t)(uintptr_t)(uVar2);
+    ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a05ebc)))->postRSConnect((int)(3),(int)(0xffffffff));
   }
   else {
-    stub_Ogre_LogSetCurParam(iRam00a05ea0 + 0xa05e4c, uRam00a05ea4, 2);
-    stub_Ogre_LogMessage(iRam00a05ea8 + 0xa05e56, *(uint32_t *)(uintptr_t)(__b_p1 + 0x10));
+    stub_Ogre_LogSetCurParam((uintptr_t)iRam00a05ea0, uRam00a05ea4, 2);
+    stub_Ogre_LogMessage((uintptr_t)iRam00a05ea8, *(uint32_t *)(uintptr_t)(__b_p1 + 0x10));
   }
   return;
 }
@@ -5492,28 +5492,28 @@ void ClientAccountMgr::onJoinRoomReqRes(uintptr_t p1) {
   int iVar2;
 
   iVar2 = *(int *)(uintptr_t)(__b_p1 + 0x10);
-  iVar1 = iRam00a05f50 + 0xa05ecc;
+  iVar1 = (uintptr_t)iRam00a05f50;
   if (iVar2 == 0) {
     ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar1 + iRam00a05f64)))->postRSConnect((int)(9),(int)(0xffffffff));
-    iVar1 = iRam00a05f68 + 0xa05f0e;
+    iVar1 = (uintptr_t)iRam00a05f68;
   }
   else if (iVar2 == 2) {
     ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar1 + iRam00a05f64)))->postRSConnect((int)(0xb),(int)(0xffffffff));
-    iVar1 = iRam00a05f70 + 0xa05f3a;
+    iVar1 = (uintptr_t)iRam00a05f70;
   }
   else if (iVar2 == 1) {
     ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar1 + iRam00a05f64)))->postRSConnect((int)(10),(int)(0xffffffff));
-    iVar1 = iRam00a05f74 + 0xa05f50;
+    iVar1 = (uintptr_t)iRam00a05f74;
   }
   else if (iVar2 == 3) {
     ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar1 + iRam00a05f64)))->postRSConnect((int)(0xc),(int)(0xffffffff));
-    iVar1 = iRam00a05f6c + 0xa05f24;
+    iVar1 = (uintptr_t)iRam00a05f6c;
   }
   else {
-    iVar1 = iRam00a05f54 + 0xa05ee0;
+    iVar1 = (uintptr_t)iRam00a05f54;
   }
-  iVar2 = iRam00a05f58 + 0xa05ee8;
-  stub_Ogre_OnStatisticsGameEvent(iRam00a05f5c + 0xa05ef0, iRam00a05f60 + 0xa05ef2, iVar1, iVar2, iVar2, iVar2, iVar2);
+  iVar2 = (uintptr_t)iRam00a05f58;
+  stub_Ogre_OnStatisticsGameEvent((uintptr_t)iRam00a05f5c, (uintptr_t)iRam00a05f60, iVar1, iVar2, iVar2, iVar2, iVar2);
   return;
 }
 
@@ -5526,10 +5526,10 @@ void ClientAccountMgr::onGetServerInfoHttp(int n1, int n2, int n3, int n4, int n
   fld_0x6b0_u32() = (uint32_t)(uintptr_t)(n3);
   fld_0x6b8_u32() = (uint32_t)(uintptr_t)(n4);
   *(uint32_t *)(uintptr_t)(((uintptr_t)this) + iRam00a05fbc) = (uint32_t)(uintptr_t)(n5);
-  *(uint32_t *)(uintptr_t)(iRam00a05fc0 + 0xa05f9e) = (uint32_t)(uintptr_t)(n4);
-  *(uint32_t *)(uintptr_t)(iRam00a05fc4 + 0xa05fa4) = (uint32_t)(uintptr_t)(n5);
+  *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a05fc0) = (uint32_t)(uintptr_t)(n4);
+  *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a05fc4) = (uint32_t)(uintptr_t)(n5);
   uVar1 = stub_ScriptVM_game();
-  stub_ScriptVM_callFunction(uVar1, iRam00a05fc8 + 0xa05fb0, iRam00a05fcc + 0xa05fb2);
+  stub_ScriptVM_callFunction(uVar1, (uintptr_t)iRam00a05fc8, (uintptr_t)iRam00a05fcc);
   return;
 }
 
@@ -5541,52 +5541,52 @@ void ClientAccountMgr::onRespJoinRoomHttp(int n1) {
   int iStack_11c;
   uint8_t auStack_118 [260];
 
-  iVar3 = iRam00a061b8 + 0xa05fe8;
-  stub_func_0x018722e4(&iStack_11c, iRam00a061b4 + 0xa05fe4, auStack_118);
+  iVar3 = (uintptr_t)iRam00a061b8;
+  stub_func_0x018722e4(&iStack_11c, (uintptr_t)iRam00a061b4, auStack_118);
   if (n1 == 0) {
-    stub_func_0x0187157c(&iStack_11c, iRam00a061c4 + 0xa06054, 7);
+    stub_func_0x0187157c(&iStack_11c, (uintptr_t)iRam00a061c4, 7);
     ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar3 + iRam00a061c0)))->postRSConnect((int)(9),(int)(0xffffffff));
   }
   else if (n1 == 0x10) {
-    stub_func_0x0187157c(&iStack_11c, iRam00a061e0 + 0xa060f0, 9);
+    stub_func_0x0187157c(&iStack_11c, (uintptr_t)iRam00a061e0, 9);
     ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar3 + iRam00a061c0)))->postRSConnect((int)(0xb),(int)(0xffffffff));
   }
   else if (n1 == 0xd) {
-    stub_func_0x0187157c(&iStack_11c, iRam00a061e4 + 0xa0610e, 4);
+    stub_func_0x0187157c(&iStack_11c, (uintptr_t)iRam00a061e4, 4);
     ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar3 + iRam00a061c0)))->postRSConnect((int)(10),(int)(0xffffffff));
   }
   else if ((n1 & 0xfffffff7) == 3) {
-    stub_func_0x0187157c(&iStack_11c, iRam00a061d8 + 0xa0609c, 0xf);
+    stub_func_0x0187157c(&iStack_11c, (uintptr_t)iRam00a061d8, 0xf);
     ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar3 + iRam00a061c0)))->postRSConnect((int)(0xc),(int)(0xffffffff));
   }
   else if (n1 == 0x14) {
-    stub_func_0x0187157c(&iStack_11c, iRam00a061e8 + 0xa0612c, 0xb);
+    stub_func_0x0187157c(&iStack_11c, (uintptr_t)iRam00a061e8, 0xb);
     ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar3 + iRam00a061c0)))->postRSConnect((int)(0xe),(int)(0xffffffff));
   }
   else if (n1 == 0x15) {
-    stub_func_0x0187157c(&iStack_11c, iRam00a061ec + 0xa0614a, 0xb);
+    stub_func_0x0187157c(&iStack_11c, (uintptr_t)iRam00a061ec, 0xb);
     ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar3 + iRam00a061c0)))->postRSConnect((int)(0xf),(int)(0xffffffff));
   }
   else if (n1 == 0x16) {
-    stub_func_0x0187157c(&iStack_11c, iRam00a061f0 + 0xa06168, 0xc);
+    stub_func_0x0187157c(&iStack_11c, (uintptr_t)iRam00a061f0, 0xc);
     ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar3 + iRam00a061c0)))->postRSConnect((int)(0x10),(int)(0xffffffff));
   }
   else if (n1 == 0x19) {
-    stub_func_0x0187157c(&iStack_11c, iRam00a061f4 + 0xa06186, 0xe);
+    stub_func_0x0187157c(&iStack_11c, (uintptr_t)iRam00a061f4, 0xe);
     ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar3 + iRam00a061c0)))->postRSConnect((int)(0x11),(int)(0xffffffff));
   }
   else if (n1 == 0x1a) {
-    stub_func_0x0187157c(&iStack_11c, iRam00a061dc + 0xa060ba, 0x10);
+    stub_func_0x0187157c(&iStack_11c, (uintptr_t)iRam00a061dc, 0x10);
     ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar3 + iRam00a061c0)))->postRSConnect((int)(0x12),(int)(0xffffffff));
   }
   else {
-    stub_func_0x00642448(auStack_118, iRam00a061bc + 0xa06028, n1);
+    stub_func_0x00642448(auStack_118, (uintptr_t)iRam00a061bc, n1);
     uVar1 = stub_func_0x00642430(auStack_118);
     stub_func_0x0187157c(&iStack_11c, auStack_118, uVar1);
     ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar3 + iRam00a061c0)))->postRSConnect((int)(0xd),(int)(n1));
   }
-  iVar2 = iRam00a061c8 + 0xa06072;
-  stub_Ogre_OnStatisticsGameEvent(iRam00a061cc + 0xa0607a, iRam00a061d0 + 0xa0607c, iStack_11c, iVar2, iVar2, iVar2, iVar2);
+  iVar2 = (uintptr_t)iRam00a061c8;
+  stub_Ogre_OnStatisticsGameEvent((uintptr_t)iRam00a061cc, (uintptr_t)iRam00a061d0, iStack_11c, iVar2, iVar2, iVar2, iVar2);
   if ((iStack_11c + -0xc != *(int *)(uintptr_t)(iVar3 + iRam00a061d4)) &&
      (iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_11c + -4),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
     stub_func_0x01871148(iStack_11c + -0xc, auStack_118);
@@ -5615,7 +5615,7 @@ void ClientAccountMgr::onLastPing(int n1, bool b2) {
       (*(int *)(uintptr_t)(((uintptr_t)this) + iRam00a0627c) = n1, b2 != 0)) &&
      (iVar2 = fld_0xdc_i32(),(( fld_0xe0_i32() - iVar2 )>> 2) != 0)) {
     uVar4 = 0;
-    puVar5 = (decltype(puVar5))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00a06280 + 0xa06246));
+    puVar5 = (decltype(puVar5))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00a06280));
     while(true) {
       puVar3 = (decltype(puVar3))(uintptr_t)(*(uint32_t **)(uintptr_t)(uVar4 * 4 + iVar2));
       uVar4 = uVar4 + 1;
@@ -5705,7 +5705,7 @@ void ClientAccountMgr::onGetManorRoom(int n1, uintptr_t v2) {
   uint32_t uVar1;
 
   uVar1 = stub_ScriptVM_game();
-  stub_ScriptVM_callFunction(uVar1, iRam00a06398 + 0xa0638e, iRam00a0639c + 0xa06390, n1, __b_v2);
+  stub_ScriptVM_callFunction(uVar1, (uintptr_t)iRam00a06398, (uintptr_t)iRam00a0639c, n1, __b_v2);
   return;
 }
 
@@ -5751,46 +5751,46 @@ void ClientAccountMgr::onRespJoinRentRoomHttp(int n1, uintptr_t p2) {
   int iStack_3c;
   uint8_t auStack_38 [32];
 
-  iVar2 = iRam00a065c0 + 0xa06406;
-  stub_func_0x018722e4(&iStack_3c, iRam00a065bc + 0xa06402, auStack_38);
+  iVar2 = (uintptr_t)iRam00a065c0;
+  stub_func_0x018722e4(&iStack_3c, (uintptr_t)iRam00a065bc, auStack_38);
   if (n1 == 0) {
-    stub_func_0x0187157c(&iStack_3c, iRam00a065cc + 0xa06472, 7);
+    stub_func_0x0187157c(&iStack_3c, (uintptr_t)iRam00a065cc, 7);
     stub_GameEventQue_postRSRentConnect(**(uint32_t **)(uintptr_t)(iVar2 + iRam00a065c8), 9, __b_p2);
   }
   else if (n1 == 0x10) {
-    stub_func_0x0187157c(&iStack_3c, iRam00a065e4 + 0xa064f8, 9);
-    stub_GameEventQue_postRSRentConnect(**(uint32_t **)(uintptr_t)(iVar2 + iRam00a065c8), 0xb, iRam00a065e8 + 0xa06508);
+    stub_func_0x0187157c(&iStack_3c, (uintptr_t)iRam00a065e4, 9);
+    stub_GameEventQue_postRSRentConnect(**(uint32_t **)(uintptr_t)(iVar2 + iRam00a065c8), 0xb, (uintptr_t)iRam00a065e8);
   }
   else if (n1 == 0xd) {
-    stub_func_0x0187157c(&iStack_3c, iRam00a065ec + 0xa06516, 4);
-    stub_GameEventQue_postRSRentConnect(**(uint32_t **)(uintptr_t)(iVar2 + iRam00a065c8), 10, iRam00a065f0 + 0xa06526);
+    stub_func_0x0187157c(&iStack_3c, (uintptr_t)iRam00a065ec, 4);
+    stub_GameEventQue_postRSRentConnect(**(uint32_t **)(uintptr_t)(iVar2 + iRam00a065c8), 10, (uintptr_t)iRam00a065f0);
   }
   else if ((n1 & 0xfffffff7) == 3) {
-    stub_func_0x0187157c(&iStack_3c, iRam00a065d4 + 0xa064a4, 0xf);
-    stub_GameEventQue_postRSRentConnect(**(uint32_t **)(uintptr_t)(iVar2 + iRam00a065c8), 0xc, iRam00a065d8 + 0xa064b4);
+    stub_func_0x0187157c(&iStack_3c, (uintptr_t)iRam00a065d4, 0xf);
+    stub_GameEventQue_postRSRentConnect(**(uint32_t **)(uintptr_t)(iVar2 + iRam00a065c8), 0xc, (uintptr_t)iRam00a065d8);
   }
   else if (n1 == 0x14) {
-    stub_func_0x0187157c(&iStack_3c, iRam00a065f4 + 0xa06534, 0xb);
-    stub_GameEventQue_postRSRentConnect(**(uint32_t **)(uintptr_t)(iVar2 + iRam00a065c8), 0xe, iRam00a065f8 + 0xa06544);
+    stub_func_0x0187157c(&iStack_3c, (uintptr_t)iRam00a065f4, 0xb);
+    stub_GameEventQue_postRSRentConnect(**(uint32_t **)(uintptr_t)(iVar2 + iRam00a065c8), 0xe, (uintptr_t)iRam00a065f8);
   }
   else if (n1 == 0x15) {
-    stub_func_0x0187157c(&iStack_3c, iRam00a065fc + 0xa06552, 0xb);
-    stub_GameEventQue_postRSRentConnect(**(uint32_t **)(uintptr_t)(iVar2 + iRam00a065c8), 0xf, iRam00a06600 + 0xa06562);
+    stub_func_0x0187157c(&iStack_3c, (uintptr_t)iRam00a065fc, 0xb);
+    stub_GameEventQue_postRSRentConnect(**(uint32_t **)(uintptr_t)(iVar2 + iRam00a065c8), 0xf, (uintptr_t)iRam00a06600);
   }
   else if (n1 == 0x16) {
-    stub_func_0x0187157c(&iStack_3c, iRam00a06604 + 0xa06570, 0xc);
-    stub_GameEventQue_postRSRentConnect(**(uint32_t **)(uintptr_t)(iVar2 + iRam00a065c8), 0x10, iRam00a06608 + 0xa06580);
+    stub_func_0x0187157c(&iStack_3c, (uintptr_t)iRam00a06604, 0xc);
+    stub_GameEventQue_postRSRentConnect(**(uint32_t **)(uintptr_t)(iVar2 + iRam00a065c8), 0x10, (uintptr_t)iRam00a06608);
   }
   else if (n1 == 0x19) {
-    stub_func_0x0187157c(&iStack_3c, iRam00a0660c + 0xa0658e, 0xe);
-    stub_GameEventQue_postRSRentConnect(**(uint32_t **)(uintptr_t)(iVar2 + iRam00a065c8), 0x11, iRam00a06610 + 0xa0659e);
+    stub_func_0x0187157c(&iStack_3c, (uintptr_t)iRam00a0660c, 0xe);
+    stub_GameEventQue_postRSRentConnect(**(uint32_t **)(uintptr_t)(iVar2 + iRam00a065c8), 0x11, (uintptr_t)iRam00a06610);
   }
   else if (n1 == 0x1a) {
-    stub_func_0x0187157c(&iStack_3c, iRam00a065dc + 0xa064c2, 0x10);
-    stub_GameEventQue_postRSRentConnect(**(uint32_t **)(uintptr_t)(iVar2 + iRam00a065c8), 0x12, iRam00a065e0 + 0xa064d2);
+    stub_func_0x0187157c(&iStack_3c, (uintptr_t)iRam00a065dc, 0x10);
+    stub_GameEventQue_postRSRentConnect(**(uint32_t **)(uintptr_t)(iVar2 + iRam00a065c8), 0x12, (uintptr_t)iRam00a065e0);
   }
   else {
-    stub_func_0x00642448(auStack_38, iRam00a065c4 + 0xa06446, n1);
+    stub_func_0x00642448(auStack_38, (uintptr_t)iRam00a065c4, n1);
     uVar1 = stub_func_0x00642430(auStack_38);
     stub_func_0x0187157c(&iStack_3c, auStack_38, uVar1);
     stub_GameEventQue_postRSRentConnect(**(uint32_t **)(uintptr_t)(iVar2 + iRam00a065c8), 0xd, auStack_38);
@@ -5814,19 +5814,19 @@ uint32_t ClientAccountMgr::requestRoomKickAll(bool b1) {
   int iStack_28;
   uint32_t uStack_24;
 
-  iVar1 = ((ClientManager*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iRam00a066e0 + 0xa06622)))->getCurGame();
-  if ((iVar1 != 0) && (**(int **)(uintptr_t)(iRam00a066e4 + 0xa06636) != 0)) {
+  iVar1 = ((ClientManager*)(uintptr_t)(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a066e0)))->getCurGame();
+  if ((iVar1 != 0) && (**(int **)(uintptr_t)((uintptr_t)iRam00a066e4) != 0)) {
     iStack_28 = 0;
     uStack_24 = 0;
     iStack_2c = 0;
     stub_WorldManager_getAllPlayers();
     uVar5 = 0;
     if (((iStack_28 - iStack_2c )>> 2) != 0) {
-      iVar1 = iRam00a066e8 + 0xa0665e;
-      iVar4 = iRam00a066ec + 0xa06664;
+      iVar1 = (uintptr_t)iRam00a066e8;
+      iVar4 = (uintptr_t)iRam00a066ec;
       do {
         while ((uVar3 = stub_ClientPlayer_getUin(*(uint32_t *)(uintptr_t)(uVar5 * 4 + iStack_2c)), b1 == 0
-               && (stub_PermitsManager_getCSAuthority(aiStack_34, **(uint32_t **)(uintptr_t)(iRam00a066f0 + 0xa066a2), uVar3),
+               && (stub_PermitsManager_getCSAuthority(aiStack_34, **(uint32_t **)(uintptr_t)((uintptr_t)iRam00a066f0), uVar3),
                   aiStack_34[0] < 3))) {
           uVar5 = uVar5 + 1;
           if ((uint)(((iStack_28 - iStack_2c )>> 2)) <= uVar5) goto LAB_00a066be;
@@ -6021,24 +6021,24 @@ void ClientAccountMgr::uploadRoomMods(int64_t v1, int n2) {
   int aiStack_7ffffffc [536870902];
 
   iVar5 = iRam00a06c88;
-  iVar8 = iRam00a06c84 + 0xa069ac;
-  iVar7 = iRam00a06c88 + 0x7fffffd8;
-  iVar9 = iRam00a06c88 + 0x7fffffd8;
-  iVar10 = iRam00a06c88 + 0x7fffffd8;
-  iVar16 = iRam00a06c88 + 0x7fffffd8;
-  iVar2 = iRam00a06c88 + 0x7fffffd8;
-  iVar3 = iRam00a06c88 + 0x7fffffd8;
-  iVar4 = iRam00a06c88 + 0x7fffffd8;
-  *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam00a06c88 + 0x7fffffe4) = iVar8;
-  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam00a06c88 + 0x7fffffe8) = n2;
-  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iRam00a06c88 + 0x7fffffec) = v3;
-  stub_Ogre_LogSetCurParam(iRam00a06c8c + 0xa069b8, 0x15f, 2);
-  stub_Ogre_LogMessage(iRam00a06c90 + 0xa069c8, extraout_r1, n2, v3);
+  iVar8 = (uintptr_t)iRam00a06c84;
+  iVar7 = (uintptr_t)iRam00a06c88;
+  iVar9 = (uintptr_t)iRam00a06c88;
+  iVar10 = (uintptr_t)iRam00a06c88;
+  iVar16 = (uintptr_t)iRam00a06c88;
+  iVar2 = (uintptr_t)iRam00a06c88;
+  iVar3 = (uintptr_t)iRam00a06c88;
+  iVar4 = (uintptr_t)iRam00a06c88;
+  *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam00a06c88) = iVar8;
+  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam00a06c88) = n2;
+  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + (uintptr_t)iRam00a06c88) = v3;
+  stub_Ogre_LogSetCurParam((uintptr_t)iRam00a06c8c, 0x15f, 2);
+  stub_Ogre_LogMessage((uintptr_t)iRam00a06c90, extraout_r1, n2, v3);
   puVar11 = (decltype(puVar11))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar8 + iRam00a06c94));
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar7) = 1;
   uVar17 = stub_ModManager_isExistMod(*puVar11, extraout_r1_00, n2, v3);
   if ((int)(uintptr_t)uVar17 == 0) {
-    stub_func_0x018722e4((int)(uintptr_t)register0x00000054 + iVar5 + 0x32c, iRam00a06cb4 + 0xa06b6c, &uStack0000012c + iVar5);
+    stub_func_0x018722e4((int)(uintptr_t)register0x00000054 + iVar5 + 0x32c, (uintptr_t)iRam00a06cb4, &uStack0000012c + iVar5);
     onRoomModsUploaded(0, (int)(uintptr_t)register0x00000054 + iVar5 + 0x32c);
     iVar9 = *(int *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x32c);
     iVar7 = *(int *)(uintptr_t)(*(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar5 + 0x7fffffe4) + iRam00a06cb0);
@@ -6096,21 +6096,21 @@ void ClientAccountMgr::uploadRoomMods(int64_t v1, int n2) {
   uVar6 = stub_Ogre_GetTimeStamp();
   iVar7 = (int)(uintptr_t)aiStack_7ffffffc + iVar5 + 0x7ffffff8;
   iVar9 = (int)(uintptr_t)register0x00000054 + iVar5 + 0x32c;
-  stub_func_0x018722e4(iVar7, iRam00a06c98 + 0xa06a72, iVar9);
+  stub_func_0x018722e4(iVar7, (uintptr_t)iRam00a06c98, iVar9);
   if (*(int *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x454) == 1) {
-    stub_func_0x01871b44(iVar7, iRam00a06cc0 + 0xa06bf2, 0x1a);
+    stub_func_0x01871b44(iVar7, (uintptr_t)iRam00a06cc0, 0x1a);
   }
   uVar13 = *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar5 + 0x7fffffe8);
   uVar15 = *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar5 + 0x7fffffec);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar16) = uVar13;
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar5 + 0x7fffffdc) = uVar15;
-  stub_func_0x00642448(&v15 + iVar5, iRam00a06c9c + 0xa06a9c, *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar5 + 0x7ffffff8));
+  stub_func_0x00642448(&v15 + iVar5, (uintptr_t)iRam00a06c9c, *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar5 + 0x7ffffff8));
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar2) = uVar13;
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar5 + 0x7fffffdc) = uVar15;
-  stub_func_0x00642448(&uStack0000012c + iVar5, iRam00a06ca0 + 0xa06ab6, *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar5 + 0x7ffffff8));
+  stub_func_0x00642448(&uStack0000012c + iVar5, (uintptr_t)iRam00a06ca0, *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar5 + 0x7ffffff8));
   uVar13 = getUin();
   iVar7 = (int)(uintptr_t)register0x00000054 + iVar5 + 0x22c;
-  stub_func_0x00642448(iVar7, iRam00a06ca4 + 0xa06aca, uVar13, uVar6);
+  stub_func_0x00642448(iVar7, (uintptr_t)iRam00a06ca4, uVar13, uVar6);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x32c) = uRam00a06ca8;
   stub_func_0x0064240c((int)(uintptr_t)register0x00000054 + iVar5 + 0x330, 0, 0xfc);
   *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar3) = iVar9;
@@ -6135,8 +6135,8 @@ void ClientAccountMgr::uploadRoomMods(int64_t v1, int n2) {
         puVar11 = (uint32_t *)(uintptr_t)::operator new(4);
         *puVar11 = (uint32_t)(uintptr_t)(this);
         *(uint32_t **)(uintptr_t)(&v11 + iVar5) = (uint32_t *)(uintptr_t)(puVar11);
-        *(int *)(uintptr_t)(&v14 + iVar5) = iRam00a06ecc + 0xa06cfc;
-        *(int *)(uintptr_t)(&v13 + iVar5) = iRam00a06ed0 + 0xa06d04;
+        *(int *)(uintptr_t)(&v14 + iVar5) = (uintptr_t)iRam00a06ecc;
+        *(int *)(uintptr_t)(&v13 + iVar5) = (uintptr_t)iRam00a06ed0;
         stub_ClientCSOWorld_uploadTempFile(uVar6, 2, &v7 + iVar5, puVar1);
         if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(&v13 + iVar5)) != 0) {
           ((FnPtr_t)(*(void **)(uintptr_t)(&v13 + iVar5)))(puVar1,puVar1,3);
@@ -6175,7 +6175,7 @@ void ClientAccountMgr::uploadRoomMods(int64_t v1, int n2) {
         ::operator delete((void *)(uintptr_t)piVar12);
         return;
       }
-      stub_func_0x018722e4(&v6 + iVar5, iRam00a06cc4 + 0xa06c26, &v7 + iVar5);
+      stub_func_0x018722e4(&v6 + iVar5, (uintptr_t)iRam00a06cc4, &v7 + iVar5);
       onRoomModsUploaded(0xffffffef, (uintptr_t)(&v6 + iVar5));
       iVar7 = *(int *)(uintptr_t)(&v6 + iVar5) + -0xc;
       if ((iVar7 != iVar16) &&
@@ -6189,12 +6189,12 @@ void ClientAccountMgr::uploadRoomMods(int64_t v1, int n2) {
       }
       goto LAB_00a06b20;
     }
-    stub_func_0x018722e4(&v5 + iVar5, iRam00a06cbc + 0xa06bc0, &v7 + iVar5);
+    stub_func_0x018722e4(&v5 + iVar5, (uintptr_t)iRam00a06cbc, &v7 + iVar5);
     onRoomModsUploaded(iVar10, (uintptr_t)(&v5 + iVar5));
     iVar7 = *(int *)(uintptr_t)(&v5 + iVar5);
   }
   else {
-    stub_func_0x018722e4(&v4 + iVar5, iRam00a06cac + 0xa06b00, &v7 + iVar5);
+    stub_func_0x018722e4(&v4 + iVar5, (uintptr_t)iRam00a06cac, &v7 + iVar5);
     onRoomModsUploaded(iVar10, (uintptr_t)(&v4 + iVar5));
     iVar7 = *(int *)(uintptr_t)(&v4 + iVar5);
   }
@@ -6310,7 +6310,7 @@ LAB_00a07330:
         piVar1 = (int *)(uintptr_t)::operator new(0x18);
         piVar1[2] = 0;
         piVar1[3] = 0;
-        iVar4 = *(int *)(uintptr_t)(iRam00a0754c + 0xa0735e) + 0xc;
+        iVar4 = *(int *)(uintptr_t)((uintptr_t)iRam00a0754c) + 0xc;
         *piVar1 = iVar4;
         piVar1[1] = iVar4;
         piVar1[4] = iVar4;
@@ -6380,7 +6380,7 @@ LAB_00a0740e:
     piStack_38 = (decltype(piStack_38))(uintptr_t)((int *)(uintptr_t)0x0);
   }
   uVar2 = stub_ScriptVM_game();
-  stub_ScriptVM_callFunction(uVar2, iRam00a07550 + 0xa073d6, iRam00a07554 + 0xa073d8, n1, n4);
+  stub_ScriptVM_callFunction(uVar2, (uintptr_t)iRam00a07550, (uintptr_t)iRam00a07554, n1, n4);
   if (piStack_38 != (int *)(uintptr_t)0x0) {
     ::operator delete((void *)(uintptr_t)piStack_38);
   }
@@ -6705,7 +6705,7 @@ LAB_00a07c1e:
                 iVar5 = *(int *)(uintptr_t)(iVar6 + 0x10);
                 iVar4 = getUin();
                 if (((iVar5 != iVar4) &&
-                    (iVar4 = stub_ClientManager_getGameData(**(uint32_t **)(uintptr_t)(iRam00a07e08 + 0xa07c36), iRam00a07e0c + 0xa07c3a), iVar4 == *(int *)(uintptr_t)(iVar6 + 0x78)))
+                    (iVar4 = stub_ClientManager_getGameData(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a07e08), (uintptr_t)iRam00a07e0c), iVar4 == *(int *)(uintptr_t)(iVar6 + 0x78)))
                    && (iVar6 = gFunc_IsHomeGardenWorldType(piVar3[0x12], piVar3[0x13]), iVar6 == 0))
                 {
                   piStack_48 = (decltype(piStack_48))(uintptr_t)(piVar3);
@@ -6739,8 +6739,8 @@ LAB_00a07c52:
     stub_func_0x00a04d24(&iStack_38, &uStack_30);
   }
   else {
-    stub_Ogre_LogSetCurParam(iRam00a07df8 + 0xa07bb2, uRam00a07dfc, 2);
-    stub_Ogre_LogMessage(iRam00a07e00 + 0xa07bbc, *(uint32_t *)(uintptr_t)(__b_p1 + 0x20));
+    stub_Ogre_LogSetCurParam((uintptr_t)iRam00a07df8, uRam00a07dfc, 2);
+    stub_Ogre_LogMessage((uintptr_t)iRam00a07e00, *(uint32_t *)(uintptr_t)(__b_p1 + 0x20));
   }
   return;
 }
@@ -6761,9 +6761,9 @@ void ClientAccountMgr::onGetRoomListHttp(int n1, uintptr_t p2, int n3, uintptr_t
   int *piStack_30;
   int *piStack_2c;
 
-  iVar5 = iRam00a0842c + 0xa080e8;
+  iVar5 = (uintptr_t)iRam00a0842c;
   if (n1 == 0) {
-    iVar2 = stub_func_0x01870f5c(__b_o4, iRam00a08440 + 0xa0813c);
+    iVar2 = stub_func_0x01870f5c(__b_o4, (uintptr_t)iRam00a08440);
     if (iVar2 != 0) {
       clearRoomList();
       clearRecentlyOpenedOwnerRoomList();
@@ -6852,7 +6852,7 @@ LAB_00a08314:
       } while (iVar2 != n3);
     }
 LAB_00a0832e:
-    iVar2 = stub_func_0x01870f5c(__b_o4, iRam00a08444 + 0xa08336);
+    iVar2 = stub_func_0x01870f5c(__b_o4, (uintptr_t)iRam00a08444);
     if (iVar2 == 0) {
       stub_func_0x00a06f7c(((uintptr_t)this) + 0xe8, fld_0xec_u32(), iStack_34, piStack_30, 0);
       cVar1 = fld_0xd8_i8();
@@ -6861,12 +6861,12 @@ LAB_00a0832e:
       stub_func_0x00a06f7c(((uintptr_t)this) + 0xdc, fld_0xe0_u32(), iStack_34, piStack_30, 0);
       cVar1 = fld_0xd8_i8();
     }
-    if (((cVar1 == '\0') && (iVar2 = stub_func_0x01870f5c(__b_o4, iRam00a08454 + 0xa083c8), iVar2 != 0))
-       && (iVar2 = stub_func_0x01870f5c(__b_o4, iRam00a08458 + 0xa083d6), iVar2 != 0)) {
+    if (((cVar1 == '\0') && (iVar2 = stub_func_0x01870f5c(__b_o4, (uintptr_t)iRam00a08454), iVar2 != 0))
+       && (iVar2 = stub_func_0x01870f5c(__b_o4, (uintptr_t)iRam00a08458), iVar2 != 0)) {
       handelNearByRoomList();
     }
     if ((fld_0x120_i32() != 3) &&
-       (iVar2 = stub_func_0x01870f5c(__b_o4, iRam00a08448 + 0xa0836c), iVar2 != 0)) {
+       (iVar2 = stub_func_0x01870f5c(__b_o4, (uintptr_t)iRam00a08448), iVar2 != 0)) {
       iVar7 = fld_0xdc_i32();
       iVar2 = fld_0xe0_i32();
       if (iVar7 != iVar2) {
@@ -6885,12 +6885,12 @@ LAB_00a0832e:
         }
       }
     }
-    iVar2 = stub_func_0x01870f5c(__b_o4, iRam00a0844c + 0xa0837c);
+    iVar2 = stub_func_0x01870f5c(__b_o4, (uintptr_t)iRam00a0844c);
     if (iVar2 == 0) {
       ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar5 + iRam00a08450)))->postUpdateRoom((int)(3),(int)(0xffffffff));
     }
     else {
-      iVar2 = stub_func_0x01870f5c(__b_o4, iRam00a0845c + 0xa08412);
+      iVar2 = stub_func_0x01870f5c(__b_o4, (uintptr_t)iRam00a0845c);
       if (iVar2 == 0) {
         ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar5 + iRam00a08450)))->postUpdateRoom((int)(4),(int)(0xffffffff));
       }
@@ -6903,16 +6903,16 @@ LAB_00a0832e:
     }
   }
   else {
-    iVar2 = stub_func_0x01870f5c(__b_o4, iRam00a08430 + 0xa080f8);
-    if ((iVar2 != 0) && (iVar2 = stub_func_0x01870f5c(__b_o4, iRam00a08530 + 0xa0848a), iVar2 != 0)) {
+    iVar2 = stub_func_0x01870f5c(__b_o4, (uintptr_t)iRam00a08430);
+    if ((iVar2 != 0) && (iVar2 = stub_func_0x01870f5c(__b_o4, (uintptr_t)iRam00a08530), iVar2 != 0)) {
       ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar5 + iRam00a0852c)))->postUpdateRoom((int)(2),(int)(n1));
     }
-    iVar2 = stub_func_0x01870f5c(__b_o4, iRam00a08434 + 0xa08108);
+    iVar2 = stub_func_0x01870f5c(__b_o4, (uintptr_t)iRam00a08434);
     if (iVar2 == 0) {
       ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar5 + iRam00a0852c)))->postUpdateRoom((int)(4),(int)(0xffffffff));
     }
-    stub_Ogre_LogSetCurParam(iRam00a08438 + 0xa0811c, 0x354, 2);
-    stub_Ogre_LogMessage(iRam00a0843c + 0xa08126, n1);
+    stub_Ogre_LogSetCurParam((uintptr_t)iRam00a08438, 0x354, 2);
+    stub_Ogre_LogMessage((uintptr_t)iRam00a0843c, n1);
   }
   return;
 }
@@ -7003,7 +7003,7 @@ LAB_00a0866e:
     iVar7 = fld_0xe0_i32();
     if (iVar7 == iVar4) goto LAB_00a086e0;
     iVar3 = __clzsi2(((iVar7 - iVar4 )>> 2));
-    uVar6 = *(uint32_t *)(uintptr_t)(iRam00a08800 + 0xa08798);
+    uVar6 = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a08800);
     stub_func_0x00a07f78(iVar4, iVar7, (0x1f - iVar3) * 2, uVar6);
     if (0x43 < iVar7 - iVar4) {
       iVar3 = iVar4 + 0x40;
@@ -7018,7 +7018,7 @@ LAB_00a0866e:
     iVar7 = fld_0xe0_i32();
     if (iVar7 == iVar4) goto LAB_00a086e0;
     iVar3 = __clzsi2(((iVar7 - iVar4 )>> 2));
-    uVar6 = *(uint32_t *)(uintptr_t)(iRam00a087f4 + 0xa086b0);
+    uVar6 = *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a087f4);
     stub_func_0x00a07f78(iVar4, iVar7, (0x1f - iVar3) * 2, uVar6);
     if (0x43 < iVar7 - iVar4) {
       iVar3 = iVar4 + 0x40;
@@ -7031,7 +7031,7 @@ LAB_00a0866e:
   }
   stub_func_0x00a07e34(iVar4, iVar7, uVar6);
 LAB_00a086e0:
-  puVar5 = (decltype(puVar5))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00a087f8 + 0xa086ea));
+  puVar5 = (decltype(puVar5))(uintptr_t)(*(uint32_t **)(uintptr_t)((uintptr_t)iRam00a087f8));
   ((GameEventQue*)(uintptr_t)(*puVar5))->postUpdateRoom((int)(1),(int)(0xffffffff));
   iVar4 = iRam00a087fc;
   iVar7 = 0;
@@ -7055,9 +7055,9 @@ void ClientAccountMgr::onRSGetRoomsRes(uintptr_t p1) {
     onGetRoomList(__b_p1 + 0x10);
   }
   else {
-    stub_Ogre_LogSetCurParam(iRam00a08840 + 0xa08816, uRam00a08844, 2);
-    stub_Ogre_LogMessage(iRam00a08848 + 0xa08822, *(uint32_t *)(uintptr_t)(__b_p1 + 0x20));
-    ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iRam00a0884c + 0xa0882e)))->postUpdateRoom((int)(2),(int)(0xffffffff));
+    stub_Ogre_LogSetCurParam((uintptr_t)iRam00a08840, uRam00a08844, 2);
+    stub_Ogre_LogMessage((uintptr_t)iRam00a08848, *(uint32_t *)(uintptr_t)(__b_p1 + 0x20));
+    ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)((uintptr_t)iRam00a0884c)))->postUpdateRoom((int)(2),(int)(0xffffffff));
   }
   return;
 }

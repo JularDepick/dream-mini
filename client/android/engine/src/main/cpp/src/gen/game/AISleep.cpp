@@ -15,7 +15,7 @@ AISleep::AISleep()
 // ---- ~AISleep @ 0x006ba8c8
 AISleep::~AISleep()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006ba8e0 + 0x6ba8d2) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006ba8e0) + 8U;
   AIBase::~AIBase();
   return;
 }

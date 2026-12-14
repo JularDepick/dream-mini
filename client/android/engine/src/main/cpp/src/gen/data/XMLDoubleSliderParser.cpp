@@ -133,15 +133,15 @@ undefined4 XMLDoubleSliderParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode 
   auStack_3c[0] = __b_v2;
   reinterpret_cast<XMLFrameParser *>(this)->LoadUIObjectParam(0, (*(Ogre::XMLNode *)(void *)ui01_zero), 0);
   (*(uint32_t *)((char *)this + 0xc)) = __b_p1;
-  iVar6 = iRam00f7f250 + 0xf7efc4;
-  iVar5 = iRam00f7f254 + 0xf7efca;
+  iVar6 = (uintptr_t)iRam00f7f250;
+  iVar5 = (uintptr_t)iRam00f7f254;
   iVar1 = stub_stub_XMLNode_attribToString(auStack_3c, iVar6);
   if (iVar1 != 0) {
     uVar7 = (*(uint32_t *)((char *)this + 0xc));
     uVar2 = stub_stub_XMLNode_attribToFloat(auStack_3c, iVar6);
     reinterpret_cast<DoubleSlider *>(uVar7)->SetMinValue(uVar2);
   }
-  iVar6 = iRam00f7f258 + 0xf7efec;
+  iVar6 = (uintptr_t)iRam00f7f258;
   iVar1 = stub_stub_XMLNode_attribToString(auStack_3c, iVar6);
   if (iVar1 != 0) {
     uVar7 = (*(uint32_t *)((char *)this + 0xc));
@@ -151,26 +151,26 @@ undefined4 XMLDoubleSliderParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode 
   iVar6 = (*(int32_t *)((char *)this + 0xc));
   iVar1 = *(int *)(iVar6 + 0x164);
   if (iVar1 == 0) {
-    uVar2 = reinterpret_cast<FrameManager *>(**(uint32_t **)(iVar5 + iRam00f7f280))->CreateObject((char const *)(uintptr_t)(iRam00f7f284 + 0xf7f1de), (char const *)(uintptr_t)(iRam00f7f288 + 0xf7f1e0), 0);
+    uVar2 = reinterpret_cast<FrameManager *>(**(uint32_t **)(iVar5 + iRam00f7f280))->CreateObject((char const *)(uintptr_t)((uintptr_t)iRam00f7f284), (char const *)(uintptr_t)((uintptr_t)iRam00f7f288), 0);
     *(uint32_t *)(iVar6 + 0x164) = uVar2;
-    stub_stub_operator_FixedString_assign(*(int *)((*(int32_t *)((char *)this + 0xc)) + 0x164) + 0x68,iRam00f7f28c + 0xf7f1f2);
+    stub_stub_operator_FixedString_assign(*(int *)((*(int32_t *)((char *)this + 0xc)) + 0x164) + 0x68,(uintptr_t)iRam00f7f28c);
   }
   else {
-    reinterpret_cast<UIObject *>(iVar1)->SetName((char const *)(uintptr_t)(iRam00f7f25c + 0xf7f01a));
-    stub_stub_operator_FixedString_assign(*(int *)((*(int32_t *)((char *)this + 0xc)) + 0x164) + 0x68,iRam00f7f260 + 0xf7f026);
+    reinterpret_cast<UIObject *>(iVar1)->SetName((char const *)(uintptr_t)((uintptr_t)iRam00f7f25c));
+    stub_stub_operator_FixedString_assign(*(int *)((*(int32_t *)((char *)this + 0xc)) + 0x164) + 0x68,(uintptr_t)iRam00f7f260);
   }
   *(uint32_t *)(*(int *)((*(int32_t *)((char *)this + 0xc)) + 0x164) + 0x1c) =
        *(uint32_t *)((*(int32_t *)((char *)this + 0xc)) + 0x1c);
   iVar6 = (*(int32_t *)((char *)this + 0xc));
   iVar1 = *(int *)(iVar6 + 0x168);
   if (iVar1 == 0) {
-    uVar2 = reinterpret_cast<FrameManager *>(**(uint32_t **)(iVar5 + iRam00f7f280))->CreateObject((char const *)(uintptr_t)(iRam00f7f290 + 0xf7f204), (char const *)(uintptr_t)(iRam00f7f294 + 0xf7f206), 0);
+    uVar2 = reinterpret_cast<FrameManager *>(**(uint32_t **)(iVar5 + iRam00f7f280))->CreateObject((char const *)(uintptr_t)((uintptr_t)iRam00f7f290), (char const *)(uintptr_t)((uintptr_t)iRam00f7f294), 0);
     *(uint32_t *)(iVar6 + 0x168) = uVar2;
-    stub_stub_operator_FixedString_assign(*(int *)((*(int32_t *)((char *)this + 0xc)) + 0x168) + 0x68,iRam00f7f298 + 0xf7f218);
+    stub_stub_operator_FixedString_assign(*(int *)((*(int32_t *)((char *)this + 0xc)) + 0x168) + 0x68,(uintptr_t)iRam00f7f298);
   }
   else {
-    reinterpret_cast<UIObject *>(iVar1)->SetName((char const *)(uintptr_t)(iRam00f7f264 + 0xf7f04a));
-    stub_stub_operator_FixedString_assign(*(int *)((*(int32_t *)((char *)this + 0xc)) + 0x168) + 0x68,iRam00f7f268 + 0xf7f056);
+    reinterpret_cast<UIObject *>(iVar1)->SetName((char const *)(uintptr_t)((uintptr_t)iRam00f7f264));
+    stub_stub_operator_FixedString_assign(*(int *)((*(int32_t *)((char *)this + 0xc)) + 0x168) + 0x68,(uintptr_t)iRam00f7f268);
   }
   *(uint32_t *)(*(int *)((*(int32_t *)((char *)this + 0xc)) + 0x168) + 0x1c) =
        *(uint32_t *)((*(int32_t *)((char *)this + 0xc)) + 0x1c);
@@ -179,17 +179,17 @@ undefined4 XMLDoubleSliderParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode 
     return (undefined4)(1);
   }
   iVar1 = *(int *)(iVar5 + iRam00f7f26c);
-  iVar5 = iRam00f7f270 + 0xf7f08a;
+  iVar5 = (uintptr_t)iRam00f7f270;
   do {
     aiStack_2c[0] = iVar1 + 0xc;
     iVar6 = stub_stub_XMLNode_attribToString(&iStack_30, iVar5);
     if (iVar6 != 0) {
-      uVar2 = stub_stub_XMLNode_attribToString(&iStack_30, iRam00f7f274 + 0xf7f0ac);
+      uVar2 = stub_stub_XMLNode_attribToString(&iStack_30, (uintptr_t)iRam00f7f274);
       uVar7 = r53_strlen(uVar2);
       stub_func_0x0187157c(aiStack_2c,uVar2,uVar7);
     }
     uVar2 = stub_stub_XMLNode_getName(&iStack_30);
-    iVar6 = r53_strcasecmp(uVar2,iRam00f7f278 + 0xf7f0ca);
+    iVar6 = r53_strcasecmp(uVar2,(uintptr_t)iRam00f7f278);
     if (iVar6 == 0) {
       puVar3 = (uint32_t *)(uintptr_t)::operator new(0xc);
       ((void)0);
@@ -201,7 +201,7 @@ undefined4 XMLDoubleSliderParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode 
       ::operator delete((void *)puVar3);
     }
     uVar2 = stub_stub_XMLNode_getName(&iStack_30);
-    iVar6 = r53_strcasecmp(uVar2,iRam00f7f27c + 0xf7f11e);
+    iVar6 = r53_strcasecmp(uVar2,(uintptr_t)iRam00f7f27c);
     if (iVar6 == 0) {
       puVar3 = (uint32_t *)(uintptr_t)::operator new(0xc);
       ((void)0);

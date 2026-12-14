@@ -14,7 +14,7 @@ AIWizardAttack::AIWizardAttack()
 // ---- ~AIWizardAttack @ 006beb58
 AIWizardAttack::~AIWizardAttack()
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006beb70 + 0x6beb62) + 8U;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)((uintptr_t)iRam006beb70) + 8U;
   AIBase::~AIBase();
   return;
 }

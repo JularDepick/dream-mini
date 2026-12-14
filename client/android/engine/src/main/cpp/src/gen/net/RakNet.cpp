@@ -327,7 +327,7 @@ void RakNet::ProcessOfflineNetworkPacket(RakNet::SystemAddress n1, char const* p
   // 未还原: *(undefined4 *)((int)register0x00000054 + iRam0101be58 + 0x450) = param_4;
   piVar26 = ((uint32_t)__unres());
 // 编译降级: puVar1 = ((uintptr_t)&uStack0000009c + __unres)();
-  // 未还原: *(int *)(&uStack00000020 + iRam0101be58) = iRam0101be5c + 0x101bb22;
+  // 未还原: *(int *)(&uStack00000020 + iRam0101be58) = (uintptr_t)iRam0101be5c;
   __unres((int)__reg_00000054 + __unres() + 0x444,0,puVar1,0x7c);
   iVar12 = __unres();
   if (iVar12 != 0) {
@@ -363,8 +363,8 @@ void RakNet::ProcessOfflineNetworkPacket(RakNet::SystemAddress n1, char const* p
   // 未还原: *puVar1 = 0x17;
   __unres(iVar16,puVar1,8,1);
   __unres(((uint32_t)__unres()),__unres() + 0x101bbde,0x10);
-  // 未还原: *(undefined4 *)((int)auStack_7ffffffc + iVar15) = *(undefined4 *)(iRam0101be68 + 0x101bbf4);
-  // 未还原: *(undefined4 *)((int)auStack_7ffffffc + iVar10 + 0x7fffffcc) = *(undefined4 *)(iRam0101be68 + 0x101bbf8);
+  // 未还原: *(undefined4 *)((int)auStack_7ffffffc + iVar15) = *(undefined4 *)((uintptr_t)iRam0101be68);
+  // 未还原: *(undefined4 *)((int)auStack_7ffffffc + iVar10 + 0x7fffffcc) = *(undefined4 *)((uintptr_t)iRam0101be68);
   uVar14 = __unres();
   iVar16 = __unres();
   if (iVar16 == 0) {
@@ -606,8 +606,8 @@ if (0) {
   else {
   __unres(((uint32_t)__unres()), ((uint32_t)__unres()),0x10,1);
   }
-  // 未还原: *(undefined4 *)((int)auStack_7ffffffc + iVar7) = *(undefined4 *)(iRam0101cd2c + 0x101c9a6);
-  // 未还原: *(undefined4 *)((int)auStack_7ffffffc + iVar10 + 0x7fffffcc) = *(undefined4 *)(iRam0101cd2c + 0x101c9aa);
+  // 未还原: *(undefined4 *)((int)auStack_7ffffffc + iVar7) = *(undefined4 *)((uintptr_t)iRam0101cd2c);
+  // 未还原: *(undefined4 *)((int)auStack_7ffffffc + iVar10 + 0x7fffffcc) = *(undefined4 *)((uintptr_t)iRam0101cd2c);
   uVar14 = __unres();
   iVar15 = __unres();
   if (iVar15 == 0) {
@@ -1032,7 +1032,7 @@ undefined4 RakNet::UpdateTCPInterfaceLoop(void* p1)
   uint32_t auStack_128[32];
   uint32_t auStack_a8[32];
   puVar10 = ((uint32_t)__unres());
-  // 未还原: uVar2 = (*(code *)*puVar10)(0x100000,iRam0102eda8 + 0x102ea72,0x3b4);
+  // 未还原: uVar2 = (*(code *)*puVar10)(0x100000,(uintptr_t)iRam0102eda8,0x3b4);
 // 编译降级: __unres(((uintptr_t)((uintptr_t)this) + 28));
   uVar1 = __unres();
   uStack_1d8 = 0x10;
@@ -1185,7 +1185,7 @@ if (0) {
   __unres(iVar6);
   __unres(iVar6 + 0x18);
   }
-  // 未还原: uVar7 = (*(code *)*puVar10)(iVar11 + 1,iRam0102efb0 + 0x102ee28,uRam0102efb4);
+  // 未还原: uVar7 = (*(code *)*puVar10)(iVar11 + 1,(uintptr_t)iRam0102efb0,uRam0102efb4);
   // 未还原: *(undefined4 *)(iVar6 + 0x30) = uVar7;
   memcpy((void *)uVar7,(void const *)uVar2,iVar11);
   // 未还原: *(undefined1 *)(*(int *)(iVar6 + 0x30) + iVar11) = 0;
@@ -1236,7 +1236,7 @@ if (0) {
 } while (0);
   }
 // 编译降级: __unres(((uintptr_t)((uintptr_t)this) + 28));
-  // 未还原: (*(code *)**(undefined4 **)(iRam0102efcc + 0x102ef86)) (uVar2,iRam0102efd0 + 0x102ef8a,uRam0102efd4);
+  // 未还原: (*(code *)**(undefined4 **)((uintptr_t)iRam0102efcc)) (uVar2,(uintptr_t)iRam0102efd0,uRam0102efd4);
   return 0;
 }
 

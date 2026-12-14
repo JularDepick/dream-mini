@@ -90,7 +90,7 @@ void ActorBoss::updateChunkView() {
 // ---- addMissionFlags @ 00ce4e68  (_ZN9ActorBoss15addMissionFlagsEi)
 void ActorBoss::addMissionFlags(int n1) {
   fld_0x22c_u32() = n1 | fld_0x22c_u32();
-  ((WorldManager*)(uintptr_t)(**(uint32_t **)(uintptr_t)(uint32_t)(iRam00ce4e84 + 0xce4e7a)))->saveGlobalAndPlayers();
+  ((WorldManager*)(uintptr_t)(**(uint32_t **)(uintptr_t)(uint32_t)((uintptr_t)iRam00ce4e84)))->saveGlobalAndPlayers();
   return;
 }
 

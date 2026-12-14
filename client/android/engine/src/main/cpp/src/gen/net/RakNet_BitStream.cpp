@@ -40,7 +40,7 @@ RakNet::BitStream::BitStream(unsigned int n1)
   this->f0004_u32 = 0x800;
   }
   else {
-  // 未还原: uVar1 = (*(code *)**(undefined4 **)(iRam010111d8 + 0x10111c4)) (param_2,iRam010111dc + 0x10111ce,0x5a, (code *)**(undefined4 **)(iRam010111d8 + 0x10111c4),param_4);
+  // 未还原: uVar1 = (*(code *)**(undefined4 **)((uintptr_t)iRam010111d8)) (param_2,(uintptr_t)iRam010111dc,0x5a, (code *)**(undefined4 **)((uintptr_t)iRam010111d8),param_4);
   this->setDataPtr((uintptr_t)(uVar1));
   this->f0004_u32 = n1 << 3;
   }
@@ -69,7 +69,7 @@ RakNet::BitStream::BitStream(unsigned char* p1, unsigned int n2, bool b3)
   this->f0004_u32 = 0x800;
   }
   else {
-  // 未还原: iVar1 = (*(code *)**(undefined4 **)(iRam01011238 + 0x101122a)) (param_3,iRam0101123c + 0x101122e,0x76);
+  // 未还原: iVar1 = (*(code *)**(undefined4 **)((uintptr_t)iRam01011238)) (param_3,(uintptr_t)iRam0101123c,0x76);
   this->setDataPtr((uintptr_t)(iVar1));
   }
   __unres(iVar1,p1,n2);
@@ -93,6 +93,14 @@ void RakNet::BitStream::AddBitsAndReallocate(unsigned int n1)
 {
   // 反编译体 @010114e0: need = n + bitsUsed; 仅当 (alloc-1)>>3 < (need-1)>>3 才扩容;
   // need<0x100001 翻倍, 否则 +0x100000. data 等于内联缓冲首址时走 "内联转堆" 分支.
+  /* 重建里存在未经构造函数即被写入的 BitStream 实例(成员或静态对象), 其
+     f000c_ptr/f0004_u32 为 0, 直接走扩容会算出巨大 bytes 并 memcpy 到
+     失败的分配上. 这里按未初始化状态自愈回内联缓冲. */
+  if (this->f000c_ptr == nullptr) {
+    this->setDataPtr((uintptr_t)this->f0011_u8x256);
+    this->f0004_u32 = 0x800;
+    this->f0000_u32 = 0;
+  }
   uint32_t need = n1 + this->f0000_u32;
   if (need == 0) {
     return;
@@ -106,6 +114,9 @@ void RakNet::BitStream::AddBitsAndReallocate(unsigned int n1)
       if (0x100U < bytes) {
         // 原库经 rakMalloc_Ex 钩子 (镜像 0x01bba71c, 行 0x2cf), 默认实现即 malloc.
         unsigned char *fresh = (unsigned char *)rakMalloc_Ex(bytes, "BitStream.cpp", 0x2cf);
+        if (fresh == nullptr) {
+          return;
+        }
         this->f000c_ptr = fresh;
         ::memcpy(fresh, old, (alloc + 7U) >> 3);
       }

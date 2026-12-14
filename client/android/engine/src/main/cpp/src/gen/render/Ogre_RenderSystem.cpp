@@ -12,7 +12,7 @@ static intptr_t iRam00e7c0b0 = 0;
 namespace Ogre {
 
 // 构造函数 0x00e7c05c 与析构函数 0x00e7c0b8 写的是全局单例槽
-// (iRam00e7c0b0+0xe7c066 一类的绝对取址), 属 lead 正在统一改写的那批, 本批不动.
+// ((uintptr_t)iRam00e7c0b0 一类的绝对取址), 属 lead 正在统一改写的那批, 本批不动.
 RenderSystem::RenderSystem()
 {
 }

@@ -1227,9 +1227,9 @@ void RakNet::NatPunchthroughClient::OnGetMostRecentPort(RakNet::Packet* p1)
   __unres(puVar3);
   __unres(((uintptr_t)&x9 + iVar6));
   uVar12 = ((uint32_t)__unres());
-  // 未还原: *(undefined4 *)(&param_6 + iVar6) = *(undefined4 *)(iRam010130e8 + 0x1012fd6);
+  // 未还原: *(undefined4 *)(&param_6 + iVar6) = *(undefined4 *)((uintptr_t)iRam010130e8);
   // 未还原: *(undefined4 *)(&param_7 + iVar6) = uVar12;
-  // 未还原: *(undefined2 *)(&param_8 + iVar6) = *(undefined2 *)(iRam010130e8 + 0x1012fde);
+  // 未还原: *(undefined2 *)(&param_8 + iVar6) = *(undefined2 *)((uintptr_t)iRam010130e8);
   __unres(((uintptr_t)&x9 + iVar6),p1);
   // 未还原: *(undefined1 **)((int)auStack_224 + iVar6 + 0x204) = puVar3;
   // 未还原: *(undefined4 *)((int)auStack_224 + iVar5) = 0;
@@ -1753,10 +1753,10 @@ void RakNet::NatPunchthroughClient::SendOutOfBand(RakNet::SystemAddress n1, unsi
   __unres();
   __unres(((uintptr_t)&uStack0000001c + iVar11));
   uVar14 = ((uint32_t)__unres());
-  // 未还原: *(undefined4 *)(&uStack0000000c + iVar11) = *(undefined4 *)(iRam01012db4 + 0x1012c7e);
+  // 未还原: *(undefined4 *)(&uStack0000000c + iVar11) = *(undefined4 *)((uintptr_t)iRam01012db4);
   // 未还原: *(undefined4 *)(&uStack00000010 + iVar11) = uVar14;
   uVar14 = ((uint32_t)__unres());
-  // 未还原: *(undefined2 *)(&uStack00000014 + iVar11) = *(undefined2 *)(iRam01012db4 + 0x1012c86);
+  // 未还原: *(undefined2 *)(&uStack00000014 + iVar11) = *(undefined2 *)((uintptr_t)iRam01012db4);
   __unres(((uintptr_t)&uStack0000001c + iVar11),uVar14);
   lVar21 = __unres();
   lVar22 = __unres();

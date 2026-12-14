@@ -82,7 +82,7 @@ static int32_t iRam00f4a924 = 0;
 WebFrame::WebFrame()
 {
   ((void)0);
-  (*(uint32_t *)((char *)thAt<0x164>(this))) = *(int *)(iRam00f4a924 + 0xf4a91a) + 0xc;
+  (*(uint32_t *)((char *)thAt<0x164>(this))) = *(int *)((uintptr_t)iRam00f4a924) + 0xc;
   return;
 }
 
@@ -94,7 +94,7 @@ WebFrame::~WebFrame()
   uint8_t auStack_14 [8];
 
   iVar2 = (*(uint32_t *)((char *)thAt<0x164>(this))) + -0xc;
-  if ((iVar2 != *(int *)(iRam00f4a8e4 + 0xf4a8b6)) &&
+  if ((iVar2 != *(int *)((uintptr_t)iRam00f4a8e4)) &&
      (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>((*(uint32_t *)((char *)thAt<0x164>(this))) + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     stub_func_0x01871148(iVar2,auStack_14);
   }
@@ -116,7 +116,7 @@ int * WebFrame::CreateClone()
 // ---- GetTypeName @ 00f4a88c
 int WebFrame::GetTypeName()
 {
-  return (int)(iRam00f4a894 + 0xf4a892);
+  return (int)((uintptr_t)iRam00f4a894);
 }
 
 // ---- Show @ 00f4a9e8
@@ -139,7 +139,7 @@ void WebFrame::Show()
   // 未还原: LoadUrl(param_1,*(undefined4 *)(param_1 + 0x164));
   __unres(&uStack_38,this);
   uVar7 = ((uint32_t)__unres());
-  // 未还原: uVar8 = __aeabi_i2d(*(undefined4 *)(**(int **)(iRam00f4aac8 + 0xf4aa18) + 0x60));
+  // 未还原: uVar8 = __aeabi_i2d(*(undefined4 *)(**(int **)((uintptr_t)iRam00f4aac8) + 0x60));
   uVar6 = (undefined4)((ulonglong)uVar8 >> 0x20);
   // 未还原: iVar1 = __aeabi_f2iz(uStack_38);
   // 未还原: iVar2 = __aeabi_f2iz(uStack_30);
