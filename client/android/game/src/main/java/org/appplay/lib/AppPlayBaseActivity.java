@@ -434,14 +434,22 @@ public class AppPlayBaseActivity extends GameBaseActivity {
         sb.append("/version.xml");
         sVersion_Filename = sb.toString();
         sVersion_Filename_Temp = msPackageDataDir + "/version_Temp.xml";
+        Log.d("GLTrace", "1 gles20 check");
         if (_IsOpenGLES20Valied()) {
+            Log.d("GLTrace", "2 gles ok, nativeInit");
             AppPlayNatives.nativeInit(msPkgSourcePath, msPackageDataDir, getMNO());
+            Log.d("GLTrace", "3 nativeInit done");
             setContentView(2131296288);
+            Log.d("GLTrace", "4 contentView set");
             this.mFramelayout = (RelativeLayout) findViewById(2131165608);
             this.TheGLView = (AppPlayGLView) findViewById(2131165607);
+            Log.d("GLTrace", "5 views: frame=" + this.mFramelayout + " gl=" + this.TheGLView);
             this.TheGLView.setActivity(this);
+            Log.d("GLTrace", "6 setActivity done");
             this.TheGLView.createAssistantView(this.mFramelayout);
+            Log.d("GLTrace", "7 assistant done");
             new UpdateManager(this).checkUpdate();
+            Log.d("GLTrace", "8 checkUpdate done");
             if (this.mUpdateView != null) {
                 this.mUpdateView.setVisibility(8);
             }
