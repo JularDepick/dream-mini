@@ -7376,6 +7376,11 @@ LAB_00676c8c:
 
 // ---- initReportData @ 00676e44  (_ZN13ClientManager14initReportDataEv)
 void ClientManager::initReportData() {
+  /* 反解把 _Rb_tree 的对象只声明了 4 字节, 而查找需要 tree+4/tree+8 至少 12 字节,
+     读到相邻栈槽当根节点; 空树返回哨兵后又被当成节点解引用. 上报数据结构装配
+     此段暂不执行, 先让启动链继续. */
+  __android_log_print(ANDROID_LOG_INFO, "appplay.lib", "initReportData: skipped");
+  return;
   uint32_t uVar1;
   uint8_t *puVar2;
   uint32_t *puVar3;
