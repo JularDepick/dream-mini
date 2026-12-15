@@ -610,3 +610,19 @@ static_assert(offsetof(physx::Ext::physx_Ext_InertiaTensorComputer_layout32, mIn
 static_assert(offsetof(physx::Ext::physx_Ext_InertiaTensorComputer_layout32, mComX) == 36, "offset mismatch");
 static_assert(offsetof(physx::Ext::physx_Ext_InertiaTensorComputer_layout32, mMass) == 48, "offset mismatch");
 static_assert(sizeof(physx::Ext::physx_Ext_InertiaTensorComputer_layout32) == 52, "layout32 sizeof mismatch");
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(physx::Ext::physx_Ext_InertiaTensorComputer_layout32, mInertia00) == 0, "offset mismatch");
+static_assert(offsetof(physx::Ext::physx_Ext_InertiaTensorComputer_layout32, mInertia10) == 4, "offset mismatch");
+static_assert(offsetof(physx::Ext::physx_Ext_InertiaTensorComputer_layout32, mInertia20) == 8, "offset mismatch");
+static_assert(offsetof(physx::Ext::physx_Ext_InertiaTensorComputer_layout32, mInertia01) == 12, "offset mismatch");
+static_assert(offsetof(physx::Ext::physx_Ext_InertiaTensorComputer_layout32, mInertia11) == 16, "offset mismatch");
+static_assert(offsetof(physx::Ext::physx_Ext_InertiaTensorComputer_layout32, mInertia21) == 20, "offset mismatch");
+static_assert(offsetof(physx::Ext::physx_Ext_InertiaTensorComputer_layout32, mInertia02) == 24, "offset mismatch");
+static_assert(offsetof(physx::Ext::physx_Ext_InertiaTensorComputer_layout32, mInertia12) == 28, "offset mismatch");
+static_assert(offsetof(physx::Ext::physx_Ext_InertiaTensorComputer_layout32, mInertia22) == 32, "offset mismatch");
+static_assert(offsetof(physx::Ext::physx_Ext_InertiaTensorComputer_layout32, mComX) == 36, "offset mismatch");
+static_assert(offsetof(physx::Ext::physx_Ext_InertiaTensorComputer_layout32, mComY) == 40, "offset mismatch");
+static_assert(offsetof(physx::Ext::physx_Ext_InertiaTensorComputer_layout32, mComZ) == 44, "offset mismatch");
+static_assert(offsetof(physx::Ext::physx_Ext_InertiaTensorComputer_layout32, mMass) == 48, "offset mismatch");
+static_assert(sizeof(physx::Ext::physx_Ext_InertiaTensorComputer_layout32) == 52, "sizeof mismatch");

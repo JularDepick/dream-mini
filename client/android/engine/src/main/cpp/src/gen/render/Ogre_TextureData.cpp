@@ -2005,3 +2005,22 @@ static_assert(offsetof(Ogre::Ogre_TextureData_layout32, mUnk54) == 0x54, "offset
 static_assert(offsetof(Ogre::Ogre_TextureData_layout32, mpAlphaTexture) == 0x58, "offset mismatch");
 
 }  // namespace Ogre
+
+/* 布局断言: 偏移取自结构注释里的 +0xNN. */
+static_assert(offsetof(Ogre::Ogre_TextureData_layout32, refCount) == 4, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_TextureData_layout32, name) == 8, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_TextureData_layout32, flag0c) == 12, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_TextureData_layout32, mUnk10) == 16, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_TextureData_layout32, mDebugVptr) == 20, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_TextureData_layout32, mType) == 24, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_TextureData_layout32, mWidth) == 28, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_TextureData_layout32, mHeight) == 32, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_TextureData_layout32, mDepth) == 36, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_TextureData_layout32, mMipmapCount) == 40, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_TextureData_layout32, mFormat) == 44, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_TextureData_layout32, mUnk30) == 48, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_TextureData_layout32, mSurfaces) == 52, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_TextureData_layout32, mHardwareBuffer) == 64, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_TextureData_layout32, mMipmapGranularity) == 72, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_TextureData_layout32, mLockState) == 80, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_TextureData_layout32, mpAlphaTexture) == 88, "offset mismatch");

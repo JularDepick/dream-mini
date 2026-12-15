@@ -237,3 +237,12 @@ static_assert(offsetof(Ogre::Ogre_TextureDataToLoad_layout32, mConvertBit16Bpp) 
 static_assert(offsetof(Ogre::Ogre_TextureDataToLoad_layout32, mResName) == 0x74, "offset mismatch");
 
 }  // namespace Ogre
+
+/* 布局断言: 偏移取自结构注释里的 +0xNN. */
+static_assert(offsetof(Ogre::Ogre_TextureDataToLoad_layout32, mpLoaded) == 92, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_TextureDataToLoad_layout32, mLoadRecord) == 96, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_TextureDataToLoad_layout32, mGenMipmapArg0) == 100, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_TextureDataToLoad_layout32, mGenMipmapArg2) == 104, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_TextureDataToLoad_layout32, mGenMipmapLevel) == 108, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_TextureDataToLoad_layout32, mConvertBit16Bpp) == 112, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_TextureDataToLoad_layout32, mResName) == 116, "offset mismatch");

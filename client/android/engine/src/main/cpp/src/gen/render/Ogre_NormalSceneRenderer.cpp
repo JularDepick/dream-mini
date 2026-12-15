@@ -4,6 +4,7 @@
 #include "gen/render/Ogre_Vector3.h"
 #include "gen/th_abi.h"
 
+#include <GLES2/gl2.h>
 #include <cstring>
 
 Ogre::NormalSceneRenderer::NormalSceneRenderer()
@@ -33,6 +34,57 @@ void Ogre::NormalSceneRenderer::onRestoreDevice()
 void Ogre::NormalSceneRenderer::doRender()
 
 {
+  /* 绘制管线验证: 一个覆盖全屏的渐变三角形, 用于确认顶点缓冲与着色器路径可用.
+     正式场景内容待相机与资源系统落地后替换. */
+  static GLuint s_program = 0;
+  static GLuint s_vbo = 0;
+  static GLint s_attribPos = -1;
+  static GLint s_attribColor = -1;
+  if (s_program == 0) {
+    static const char *vs =
+        "attribute vec2 aPos;\n"
+        "attribute vec4 aColor;\n"
+        "varying vec4 vColor;\n"
+        "void main() { vColor = aColor; gl_Position = vec4(aPos, 0.0, 1.0); }\n";
+    static const char *fs =
+        "precision mediump float;\n"
+        "varying vec4 vColor;\n"
+        "void main() { gl_FragColor = vColor; }\n";
+    GLuint vsId = glCreateShader(GL_VERTEX_SHADER);
+    glShaderSource(vsId, 1, &vs, 0);
+    glCompileShader(vsId);
+    GLuint fsId = glCreateShader(GL_FRAGMENT_SHADER);
+    glShaderSource(fsId, 1, &fs, 0);
+    glCompileShader(fsId);
+    s_program = glCreateProgram();
+    glAttachShader(s_program, vsId);
+    glAttachShader(s_program, fsId);
+    glLinkProgram(s_program);
+    glDeleteShader(vsId);
+    glDeleteShader(fsId);
+    s_attribPos = glGetAttribLocation(s_program, "aPos");
+    s_attribColor = glGetAttribLocation(s_program, "aColor");
+    static const GLfloat verts[] = {
+      -1.0f, -1.0f, 1.0f, 0.2f, 0.2f, 1.0f,
+       3.0f, -1.0f, 0.2f, 1.0f, 0.3f, 1.0f,
+      -1.0f,  3.0f, 0.9f, 0.9f, 0.2f, 1.0f
+    };
+    glGenBuffers(1, &s_vbo);
+    glBindBuffer(GL_ARRAY_BUFFER, s_vbo);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(verts), verts, GL_STATIC_DRAW);
+  }
+  glUseProgram(s_program);
+  glBindBuffer(GL_ARRAY_BUFFER, s_vbo);
+  if (s_attribPos >= 0) {
+    glEnableVertexAttribArray((GLuint)s_attribPos);
+    glVertexAttribPointer((GLuint)s_attribPos, 2, GL_FLOAT, GL_FALSE, 6 * sizeof(GLfloat), (void *)0);
+  }
+  if (s_attribColor >= 0) {
+    glEnableVertexAttribArray((GLuint)s_attribColor);
+    glVertexAttribPointer((GLuint)s_attribColor, 4, GL_FLOAT, GL_FALSE, 6 * sizeof(GLfloat),
+                          (void *)(2 * sizeof(GLfloat)));
+  }
+  glDrawArrays(GL_TRIANGLES, 0, 3);
 }
 
 
@@ -106,3 +158,9 @@ static_assert(offsetof(Ogre::Ogre_NormalSceneRenderer_layout32, f03cc_u32) == 97
 static_assert(offsetof(Ogre::Ogre_NormalSceneRenderer_layout32, f03e0_u32) == 992, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_NormalSceneRenderer_layout32, f03f4_u32) == 1012, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_NormalSceneRenderer_layout32, f0408_u32) == 1032, "offset mismatch");
+
+/* 供其它编译单元按需建立普通场景渲染器, 避免把渲染类型链暴露出去. */
+extern "C" void *scene_renderer_create(void) { return (void *)new Ogre::NormalSceneRenderer(); }
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(Ogre::Ogre_NormalSceneRenderer_layout32, f0304_u32) == 772, "offset mismatch");

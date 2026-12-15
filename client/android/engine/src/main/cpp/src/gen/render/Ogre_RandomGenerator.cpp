@@ -75,3 +75,8 @@ static_assert(offsetof(Ogre::Ogre_RandomGenerator_layout32, mUnk04) == 4, "offse
 static_assert(offsetof(Ogre::Ogre_RandomGenerator_layout32, mUnk08) == 8, "offset mismatch");
 
 }
+
+/* 布局断言: 偏移取自结构注释里的 +0xNN. */
+static_assert(offsetof(Ogre::Ogre_RandomGenerator_layout32, mSeed) == 0, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RandomGenerator_layout32, mUnk04) == 4, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RandomGenerator_layout32, mUnk08) == 8, "offset mismatch");

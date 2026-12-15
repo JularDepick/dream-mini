@@ -13,7 +13,7 @@ static FrameManager *g_frameManager = 0;
 static XMLManager *g_xmlManagerInstance = 0;
 
 // ---- XMLManager @ 0x00f4d700
-XMLManager::XMLManager()
+__attribute__((noinline)) XMLManager::XMLManager()
 {
   // 原镜像全局槽 (转写侧持有零初值副本): 构造时登记本实例.
   g_xmlManagerInstance = this;

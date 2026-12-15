@@ -42,3 +42,8 @@ undefined4 physx::PxDefaultFileOutputStream::write(void const* param_1, unsigned
 
 static_assert(sizeof(physx::physx_PxDefaultFileOutputStream_layout32) == 8, "sizeof mismatch");
 static_assert(offsetof(physx::physx_PxDefaultFileOutputStream_layout32, mFile) == 4, "offset mismatch");
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(physx::physx_PxDefaultFileOutputStream_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(physx::physx_PxDefaultFileOutputStream_layout32, mFile) == 4, "offset mismatch");
+static_assert(sizeof(physx::physx_PxDefaultFileOutputStream_layout32) == 8, "sizeof mismatch");

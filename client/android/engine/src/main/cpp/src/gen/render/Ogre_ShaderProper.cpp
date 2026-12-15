@@ -38,3 +38,6 @@ static_assert(sizeof(Ogre::Ogre_ShaderProper_layout32) == 24, "sizeof mismatch f
 static_assert(offsetof(Ogre::Ogre_ShaderProper_layout32, f0008_u64) == 8, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_ShaderProper_layout32, f0010_u32) == 16, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_ShaderProper_layout32, f0014_u32) == 20, "offset mismatch");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(Ogre::Ogre_ShaderProper_layout32, f0000_u64) == 0, "offset mismatch");

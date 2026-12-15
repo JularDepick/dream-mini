@@ -123,3 +123,16 @@ static_assert(offsetof(Ogre::Ogre_BlendMode_layout32, mAlphaDst) == 5, "offset m
 static_assert(offsetof(Ogre::Ogre_BlendMode_layout32, mModeType) == 10, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_BlendMode_layout32, mBlendOp) == 12, "offset mismatch");
 static_assert(sizeof(Ogre::Ogre_BlendMode_layout32) == 16, "sizeof mismatch");
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(Ogre::Ogre_BlendMode_layout32, mColorMask) == 0, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_BlendMode_layout32, mSrcFactor) == 1, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_BlendMode_layout32, mDstFactor) == 2, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_BlendMode_layout32, mAlphaBlend) == 3, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_BlendMode_layout32, mAlphaSrc) == 4, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_BlendMode_layout32, mAlphaDst) == 5, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_BlendMode_layout32, _pad_0006) == 6, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_BlendMode_layout32, mModeType) == 10, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_BlendMode_layout32, _pad_000b) == 11, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_BlendMode_layout32, mBlendOp) == 12, "offset mismatch");
+static_assert(sizeof(Ogre::Ogre_BlendMode_layout32) == 16, "sizeof mismatch");

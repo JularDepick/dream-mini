@@ -45,3 +45,8 @@ static_assert(offsetof(Ogre::Ogre_LerpFun_layout32, mB) == 4, "offset mismatch")
 static_assert(offsetof(Ogre::Ogre_LerpFun_layout32, mC) == 8, "offset mismatch");
 
 }
+
+/* 布局断言: 偏移取自结构注释里的 +0xNN. */
+static_assert(offsetof(Ogre::Ogre_LerpFun_layout32, mA) == 0, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_LerpFun_layout32, mB) == 4, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_LerpFun_layout32, mC) == 8, "offset mismatch");

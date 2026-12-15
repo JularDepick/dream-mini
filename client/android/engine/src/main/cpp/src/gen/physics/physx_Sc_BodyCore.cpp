@@ -417,3 +417,19 @@ void physx::Sc::BodyCore::setInverseInertia(physx::PxVec3 const&)
 void physx::Sc::BodyCore::setInverseMass(float)
 {
 }
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(physx::Sc::physx_Sc_BodyCore_layout32, mSimSlot) == 0, "offset mismatch");
+static_assert(offsetof(physx::Sc::physx_Sc_BodyCore_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(physx::Sc::physx_Sc_BodyCore_layout32, mSolverIterationCounts) == 46, "offset mismatch");
+static_assert(offsetof(physx::Sc::physx_Sc_BodyCore_layout32, _pad_0030) == 48, "offset mismatch");
+static_assert(offsetof(physx::Sc::physx_Sc_BodyCore_layout32, mMaxAngVelSq) == 112, "offset mismatch");
+static_assert(offsetof(physx::Sc::physx_Sc_BodyCore_layout32, mMaxLinVelSq) == 116, "offset mismatch");
+static_assert(offsetof(physx::Sc::physx_Sc_BodyCore_layout32, mLinearDamping) == 120, "offset mismatch");
+static_assert(offsetof(physx::Sc::physx_Sc_BodyCore_layout32, mAngularDamping) == 124, "offset mismatch");
+static_assert(offsetof(physx::Sc::physx_Sc_BodyCore_layout32, mInverseInertia) == 128, "offset mismatch");
+static_assert(offsetof(physx::Sc::physx_Sc_BodyCore_layout32, mInverseMass) == 140, "offset mismatch");
+static_assert(offsetof(physx::Sc::physx_Sc_BodyCore_layout32, _pad_0090) == 144, "offset mismatch");
+static_assert(offsetof(physx::Sc::physx_Sc_BodyCore_layout32, mLLBodySlot) == 176, "offset mismatch");
+static_assert(offsetof(physx::Sc::physx_Sc_BodyCore_layout32, _pad_00b4) == 180, "offset mismatch");
+static_assert(sizeof(physx::Sc::physx_Sc_BodyCore_layout32) == 192, "sizeof mismatch");

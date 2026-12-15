@@ -29,3 +29,4 @@ static_assert(offsetof(ConstraintProjectionTask_layout32, f001c_u32) == 28, "off
 static_assert(offsetof(ConstraintProjectionTask_layout32, f0020_u32) == 32, "offset mismatch");
 static_assert(offsetof(ConstraintProjectionTask_layout32, f0024_ptr) == 36, "offset mismatch");
 static_assert(offsetof(ConstraintProjectionTask_layout32, f0028_u32) == 40, "offset mismatch");
+static_assert(offsetof(ConstraintProjectionTask_layout32, _pad_0004) == 4, "offset mismatch");

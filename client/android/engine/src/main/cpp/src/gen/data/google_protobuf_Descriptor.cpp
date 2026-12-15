@@ -207,3 +207,19 @@ static_assert(offsetof(google::protobuf::Descriptor, nested_types_) == 0x2c, "ne
 static_assert(offsetof(google::protobuf::Descriptor, extension_ranges_) == 0x3c, "extension_ranges_ 偏移应为 0x3c");
 static_assert(offsetof(google::protobuf::Descriptor, extensions_) == 0x44, "extensions_ 偏移应为 0x44");
 #endif
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(google::protobuf::google_protobuf_Descriptor_layout32, f0000_name) == 0, "offset mismatch");
+static_assert(offsetof(google::protobuf::google_protobuf_Descriptor_layout32, f0004_full_name) == 4, "offset mismatch");
+static_assert(offsetof(google::protobuf::google_protobuf_Descriptor_layout32, f0008_file) == 8, "offset mismatch");
+static_assert(offsetof(google::protobuf::google_protobuf_Descriptor_layout32, f000c_containing_type) == 12, "offset mismatch");
+static_assert(offsetof(google::protobuf::google_protobuf_Descriptor_layout32, f0010_options) == 16, "offset mismatch");
+static_assert(offsetof(google::protobuf::google_protobuf_Descriptor_layout32, f0014_unk) == 20, "offset mismatch");
+static_assert(offsetof(google::protobuf::google_protobuf_Descriptor_layout32, f0020_oneof_decl_count) == 32, "offset mismatch");
+static_assert(offsetof(google::protobuf::google_protobuf_Descriptor_layout32, f0024_oneof_decls) == 36, "offset mismatch");
+static_assert(offsetof(google::protobuf::google_protobuf_Descriptor_layout32, f0028_nested_type_count) == 40, "offset mismatch");
+static_assert(offsetof(google::protobuf::google_protobuf_Descriptor_layout32, f002c_nested_types) == 44, "offset mismatch");
+static_assert(offsetof(google::protobuf::google_protobuf_Descriptor_layout32, f0030_enum_type_count) == 48, "offset mismatch");
+static_assert(offsetof(google::protobuf::google_protobuf_Descriptor_layout32, f0034_enum_types) == 52, "offset mismatch");
+static_assert(offsetof(google::protobuf::google_protobuf_Descriptor_layout32, f0040_extension_count) == 64, "offset mismatch");
+static_assert(offsetof(google::protobuf::google_protobuf_Descriptor_layout32, f0044_extensions) == 68, "offset mismatch");

@@ -4,6 +4,20 @@
 #include "gen/physics/physx_ptr_slot.h"
 
 #include "game/AIBase.h"
+#include <algorithm>
+#include <vector>
+
+namespace {
+/* AITask 的任务条目: 任务对象指针 + 标志字, 共 8 字节.
+   原库存量比较只比指针与标志的低字节. */
+struct AITaskEntryView {
+  AIBase *base;
+  uint32_t flag;
+  bool operator==(const AITaskEntryView &other) const {
+    return base == other.base && (flag & 0xffu) == (other.flag & 0xffu);
+  }
+};
+}
 
 AITask::AITask()
 {
@@ -38,8 +52,16 @@ AITask::~AITask()
 {
 }
 
-void AITask::addTask(int, AIBase*)
+void AITask::addTask(int a1, AIBase* a2)
 {
+  /* 原库把 (a2 的任务对象, a1 的低字节标志) 组成 8 字节条目压入 +0x0 的向量. */
+  std::vector<AITaskEntryView> *const v =
+      reinterpret_cast<std::vector<AITaskEntryView> *>(this);
+  AITaskEntryView entry;
+  entry.base = a2;
+  entry.flag = static_cast<uint32_t>(static_cast<unsigned char>(a1));
+  v->push_back(entry);
+  return;
 }
 
 // ---- areTasksCompatible @ 0x006bd13c
@@ -94,8 +116,36 @@ void AITask::onUpdateTasks()
 {
 }
 
-void AITask::removeTask(AIBase*)
+void AITask::removeTask(AIBase* a1)
 {
+  /* 原库在 +0x0 与 +0xc 两个任务条目向量里摘除任务: 先按指针在第一个向量里找,
+     命中后在第二个向量里按 (指针, 标志低字节) 查同项, 找到就对另一侧对象调虚表槽 0x18 并删项;
+     随后对第一个向量里的对象调虚表槽 4 并清空指针, 再把该条目擦掉. */
+  std::vector<AITaskEntryView> *const v1 =
+      reinterpret_cast<std::vector<AITaskEntryView> *>(this);
+  std::vector<AITaskEntryView> *const v2 =
+      reinterpret_cast<std::vector<AITaskEntryView> *>(reinterpret_cast<char *>(this) + 0x0c);
+  for (std::vector<AITaskEntryView>::iterator it = v1->begin(); it != v1->end();) {
+    if (it->base == a1) {
+      std::vector<AITaskEntryView>::iterator hit = std::find(v2->begin(), v2->end(), *it);
+      if (hit != v2->end()) {
+        reinterpret_cast<void (*)(void *)>(
+            *reinterpret_cast<uintptr_t *>(*reinterpret_cast<uintptr_t *>(hit->base) + 0x18))(
+            hit->base);
+        v2->erase(hit);
+      }
+      if (it->base != 0) {
+        reinterpret_cast<void (*)(void *)>(
+            *reinterpret_cast<uintptr_t *>(*reinterpret_cast<uintptr_t *>(it->base) + 0x04))(
+            it->base);
+        it->base = 0;
+      }
+      it = v1->erase(it);
+    } else {
+      ++it;
+    }
+  }
+  return;
 }
 
 static_assert(sizeof(AITask_layout32) == 48, "sizeof mismatch for AITask");
@@ -110,3 +160,5 @@ static_assert(offsetof(AITask_layout32, f0020_u32) == 32, "offset mismatch");
 static_assert(offsetof(AITask_layout32, f0024_u32) == 36, "offset mismatch");
 static_assert(offsetof(AITask_layout32, f0028_u32) == 40, "offset mismatch");
 static_assert(offsetof(AITask_layout32, f002c_u32) == 44, "offset mismatch");
+static_assert(offsetof(AITask_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(AITask_layout32, _pad_0003) == 3, "offset mismatch");

@@ -75,3 +75,13 @@ void Ogre::FeatureGroup::setFeature(unsigned char bit,
   word[0] = lo | word[0];
   word[1] = hi | word[1];
 }
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(Ogre::Ogre_FeatureGroup_layout32, f0008_u32) == 8, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_FeatureGroup_layout32, f000c_u32) == 12, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_FeatureGroup_layout32, f0010_u32) == 16, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_FeatureGroup_layout32, f0014_u32) == 20, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_FeatureGroup_layout32, f0018_u8) == 24, "offset mismatch");
+
+/* 布局断言: sizeof 由最后一个带偏移的字段推出. */
+static_assert(sizeof(Ogre::Ogre_FeatureGroup_layout32) == 32, "sizeof mismatch");

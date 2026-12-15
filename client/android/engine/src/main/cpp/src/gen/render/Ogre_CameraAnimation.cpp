@@ -110,3 +110,6 @@ static_assert(offsetof(Ogre::Ogre_CameraAnimation_layout32, f00c4_ptr) == 196, "
 static_assert(offsetof(Ogre::Ogre_CameraAnimation_layout32, f00c8_ptr) == 200, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_CameraAnimation_layout32, f00cc_ptr) == 204, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_CameraAnimation_layout32, f00d0_ptr) == 208, "offset mismatch");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(Ogre::Ogre_CameraAnimation_layout32, f0000_ptr) == 0, "offset mismatch");

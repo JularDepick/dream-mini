@@ -625,3 +625,19 @@ physx::PxVehicleWheelsSimData::getFlags() const
 {
   return mFlags;
 }
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(physx::physx_PxVehicleWheelsSimData_layout32, mNormalisedLoadFilter) == 0, "offset mismatch");
+static_assert(offsetof(physx::physx_PxVehicleWheelsSimData_layout32, mWheels4SimData) == 32, "offset mismatch");
+static_assert(offsetof(physx::physx_PxVehicleWheelsSimData_layout32, mNbWheels4) == 36, "offset mismatch");
+static_assert(offsetof(physx::physx_PxVehicleWheelsSimData_layout32, mNbActiveWheels) == 40, "offset mismatch");
+static_assert(offsetof(physx::physx_PxVehicleWheelsSimData_layout32, mActiveAntiRollBars) == 44, "offset mismatch");
+static_assert(offsetof(physx::physx_PxVehicleWheelsSimData_layout32, mMaxNbAntiRollBars) == 48, "offset mismatch");
+static_assert(offsetof(physx::physx_PxVehicleWheelsSimData_layout32, mNbActiveAntiRollBars) == 52, "offset mismatch");
+static_assert(offsetof(physx::physx_PxVehicleWheelsSimData_layout32, mWheelEnabledState) == 56, "offset mismatch");
+static_assert(offsetof(physx::physx_PxVehicleWheelsSimData_layout32, mThresholdLongSpeed) == 76, "offset mismatch");
+static_assert(offsetof(physx::physx_PxVehicleWheelsSimData_layout32, mLowForwardSpeedSubStepCount) == 80, "offset mismatch");
+static_assert(offsetof(physx::physx_PxVehicleWheelsSimData_layout32, mHighForwardSpeedSubStepCount) == 84, "offset mismatch");
+static_assert(offsetof(physx::physx_PxVehicleWheelsSimData_layout32, mMinLongSlipDenominator) == 88, "offset mismatch");
+static_assert(offsetof(physx::physx_PxVehicleWheelsSimData_layout32, mFlagsBits) == 92, "offset mismatch");
+static_assert(sizeof(physx::physx_PxVehicleWheelsSimData_layout32) == 96, "sizeof mismatch");

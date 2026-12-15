@@ -350,3 +350,10 @@ static_assert(offsetof(Ogre::Ogre_ColourValue_layout32, mB) == 8, "offset mismat
 static_assert(offsetof(Ogre::Ogre_ColourValue_layout32, mA) == 12, "offset mismatch");
 
 }  // namespace Ogre
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(Ogre::Ogre_ColourValue_layout32, mR) == 0, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ColourValue_layout32, mG) == 4, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ColourValue_layout32, mB) == 8, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ColourValue_layout32, mA) == 12, "offset mismatch");
+static_assert(sizeof(Ogre::Ogre_ColourValue_layout32) == 16, "sizeof mismatch");

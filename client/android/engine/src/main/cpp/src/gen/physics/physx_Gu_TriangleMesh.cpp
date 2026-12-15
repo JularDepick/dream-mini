@@ -206,3 +206,20 @@ void physx::Gu::TriangleMesh::importExtraData(physx::PxDeserializationContext& p
   *thAt<0x60, uint32_t>(this) = 0;
   return;
 }
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(physx::Gu::physx_Gu_TriangleMesh_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_TriangleMesh_layout32, mUnk0004) == 4, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_TriangleMesh_layout32, mUnk0008) == 8, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_TriangleMesh_layout32, mReferenceCount) == 12, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_TriangleMesh_layout32, mNbVertices) == 16, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_TriangleMesh_layout32, mNbTriangles) == 20, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_TriangleMesh_layout32, mVertices) == 24, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_TriangleMesh_layout32, mTriangles) == 28, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_TriangleMesh_layout32, mUnk0020) == 32, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_TriangleMesh_layout32, mFlags) == 64, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_TriangleMesh_layout32, mUnk0041) == 65, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_TriangleMesh_layout32, mMaterialIndices) == 68, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_TriangleMesh_layout32, mTrianglesRemap) == 72, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_TriangleMesh_layout32, mUnk004c) == 76, "offset mismatch");
+static_assert(sizeof(physx::Gu::physx_Gu_TriangleMesh_layout32) == 100, "sizeof mismatch");

@@ -120,3 +120,15 @@ void Ogre::LeastSquaresFitQuaternion::polyFit(int, bool)
 }
 
 static_assert(sizeof(Ogre::Ogre_LeastSquaresFitQuaternion_layout32) == 244, "sizeof mismatch for Ogre::LeastSquaresFitQuaternion");
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(Ogre::Ogre_LeastSquaresFitQuaternion_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_LeastSquaresFitQuaternion_layout32, _pad_0001) == 1, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_LeastSquaresFitQuaternion_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_LeastSquaresFitQuaternion_layout32, _pad_0010) == 16, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_LeastSquaresFitQuaternion_layout32, _pad_001f) == 31, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_LeastSquaresFitQuaternion_layout32, _pad_002e) == 46, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_LeastSquaresFitQuaternion_layout32, _pad_0040) == 64, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_LeastSquaresFitQuaternion_layout32, _pad_007c) == 124, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_LeastSquaresFitQuaternion_layout32, _pad_00b8) == 184, "offset mismatch");
+static_assert(sizeof(Ogre::Ogre_LeastSquaresFitQuaternion_layout32) == 244, "sizeof mismatch");

@@ -319,3 +319,14 @@ static_assert(offsetof(Ogre::Ogre_ShaderMacroKey_layout32, mUsageHex) == 272, "o
 static_assert(offsetof(Ogre::Ogre_ShaderMacroKey_layout32, mDirty) == 280, "offset mismatch");
 
 }  // namespace Ogre
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(Ogre::Ogre_ShaderMacroKey_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ShaderMacroKey_layout32, mKeywordBits) == 8, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ShaderMacroKey_layout32, mUsageMask) == 24, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ShaderMacroKey_layout32, mPad1c) == 28, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ShaderMacroKey_layout32, mPad20) == 32, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ShaderMacroKey_layout32, mUsageSlots) == 36, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ShaderMacroKey_layout32, mUsageHex) == 272, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ShaderMacroKey_layout32, mDirty) == 280, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ShaderMacroKey_layout32, mTail) == 281, "offset mismatch");
+static_assert(sizeof(Ogre::Ogre_ShaderMacroKey_layout32) == 284, "sizeof mismatch");

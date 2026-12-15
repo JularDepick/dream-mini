@@ -26,3 +26,8 @@ static_assert(sizeof(Ogre::CGif::Ogre_CGif_CGifFrame_layout32) == 24, "sizeof mi
 static_assert(offsetof(Ogre::CGif::Ogre_CGif_CGifFrame_layout32, mBuffer) == 4, "offset mismatch");
 static_assert(offsetof(Ogre::CGif::Ogre_CGif_CGifFrame_layout32, mFrameIndex) == 16, "offset mismatch");
 static_assert(offsetof(Ogre::CGif::Ogre_CGif_CGifFrame_layout32, mUnk14) == 20, "offset mismatch");
+
+/* 布局断言: 偏移取自结构注释里的 +0xNN. */
+static_assert(offsetof(Ogre::CGif::Ogre_CGif_CGifFrame_layout32, mBuffer) == 4, "offset mismatch");
+static_assert(offsetof(Ogre::CGif::Ogre_CGif_CGifFrame_layout32, mFrameIndex) == 16, "offset mismatch");
+static_assert(offsetof(Ogre::CGif::Ogre_CGif_CGifFrame_layout32, mUnk14) == 20, "offset mismatch");

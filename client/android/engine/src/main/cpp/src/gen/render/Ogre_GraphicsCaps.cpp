@@ -33,3 +33,6 @@ static_assert(offsetof(Ogre::Ogre_GraphicsCaps_layout32, f01b0_u32) == 432, "off
 static_assert(offsetof(Ogre::Ogre_GraphicsCaps_layout32, f01ba_u8) == 442, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_GraphicsCaps_layout32, f01c5_u8) == 453, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_GraphicsCaps_layout32, f01cc_u32) == 460, "offset mismatch");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(Ogre::Ogre_GraphicsCaps_layout32, f0000_u32) == 0, "offset mismatch");

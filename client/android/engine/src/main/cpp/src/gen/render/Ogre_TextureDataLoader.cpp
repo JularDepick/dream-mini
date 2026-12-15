@@ -50,3 +50,6 @@ static_assert(sizeof(Ogre::Ogre_TextureDataLoader_layout32) == 0x24, "sizeof mis
 static_assert(offsetof(Ogre::Ogre_TextureDataLoader_layout32, mpModel) == 0x20, "offset mismatch");
 
 }  // namespace Ogre
+
+/* 布局断言: 偏移取自结构注释里的 +0xNN. */
+static_assert(offsetof(Ogre::Ogre_TextureDataLoader_layout32, mpModel) == 32, "offset mismatch");

@@ -74,3 +74,6 @@ static_assert(offsetof(Ogre::Ogre_CullFrustum_layout32, f0210_u32) == 528, "offs
 static_assert(offsetof(Ogre::Ogre_CullFrustum_layout32, f0214_u32) == 532, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_CullFrustum_layout32, f0218_u32) == 536, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_CullFrustum_layout32, f021c_u32) == 540, "offset mismatch");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(Ogre::Ogre_CullFrustum_layout32, f0000_f32) == 0, "offset mismatch");

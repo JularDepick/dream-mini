@@ -40,3 +40,4 @@ static_assert(offsetof(CapsuleTraceSegmentReport_layout32, f0014_u32) == 20, "of
 static_assert(offsetof(CapsuleTraceSegmentReport_layout32, f0018_u32) == 24, "offset mismatch");
 static_assert(offsetof(CapsuleTraceSegmentReport_layout32, f001c_u32) == 28, "offset mismatch");
 static_assert(offsetof(CapsuleTraceSegmentReport_layout32, f0020_u32) == 32, "offset mismatch");
+static_assert(offsetof(CapsuleTraceSegmentReport_layout32, _pad_000e) == 14, "offset mismatch");

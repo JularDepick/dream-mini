@@ -198,3 +198,16 @@ static_assert(offsetof(Ogre::Ogre_SubMeshData_layout32, mpMaterial) == 0x28, "of
 static_assert(offsetof(Ogre::Ogre_SubMeshData_layout32, mSkinPatches) == 0x2c, "offset mismatch");
 
 }  // namespace Ogre
+
+/* 布局断言: 偏移取自结构注释里的 +0xNN. */
+static_assert(offsetof(Ogre::Ogre_SubMeshData_layout32, refCount) == 4, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SubMeshData_layout32, name) == 8, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SubMeshData_layout32, flag0c) == 12, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SubMeshData_layout32, mUnk10) == 16, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SubMeshData_layout32, mPrimitiveType) == 20, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SubMeshData_layout32, mPrimitiveCount) == 24, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SubMeshData_layout32, mUnk1c) == 28, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SubMeshData_layout32, mpIndexData) == 32, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SubMeshData_layout32, mpVertexData) == 36, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SubMeshData_layout32, mpMaterial) == 40, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SubMeshData_layout32, mSkinPatches) == 44, "offset mismatch");

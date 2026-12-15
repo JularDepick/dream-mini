@@ -35,7 +35,7 @@ SmartCropper / zxing 同一处置方式. 二进制不入库, 只入源码与许�
 
 ### 2.2 布局复算(用 \`clang -c\` + \`llvm-nm -S\` 量符号尺寸)
 
-\`temp/codec_ver/probe_jpeg2.c\` 把 \`sizeof\`/\`offsetof\` 编码成全局数组长度, 再用
+离线探针程序(不随仓库保留)把 \`sizeof\`/\`offsetof\` 编码成全局数组长度, 再用
 \`llvm-nm -S\` 读出实际数值. 9a 到 9f 六个 tag 在 armv7 上完全一致:
 
 |:---:|:---:|:---:|

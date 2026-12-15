@@ -13,3 +13,8 @@ Ogre::CSVParser::TableLine::TableLine()
 static_assert(sizeof(Ogre_CSVParser_TableLine_layout32) == 8, "sizeof mismatch for Ogre::CSVParser::TableLine");
 static_assert(offsetof(Ogre_CSVParser_TableLine_layout32, mOwnerSlot) == 0, "offset mismatch");
 static_assert(offsetof(Ogre_CSVParser_TableLine_layout32, mIndex) == 4, "offset mismatch");
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(Ogre_CSVParser_TableLine_layout32, mOwnerSlot) == 0, "offset mismatch");
+static_assert(offsetof(Ogre_CSVParser_TableLine_layout32, mIndex) == 4, "offset mismatch");
+static_assert(sizeof(Ogre_CSVParser_TableLine_layout32) == 8, "sizeof mismatch");

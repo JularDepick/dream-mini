@@ -81,3 +81,14 @@ static_assert(offsetof(physx::Sc::physx_Sc_ArticulationJointSim_layout32, mParen
 static_assert(offsetof(physx::Sc::physx_Sc_ArticulationJointSim_layout32, mChildSimSlot) == 0x04, "offset mismatch");
 static_assert(offsetof(physx::Sc::physx_Sc_ArticulationJointSim_layout32, mStateFlags) == 0x15, "offset mismatch");
 static_assert(offsetof(physx::Sc::physx_Sc_ArticulationJointSim_layout32, mCoreSlot) == 0x18, "offset mismatch");
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(physx::Sc::physx_Sc_ArticulationJointSim_layout32, mParentSimSlot) == 0, "offset mismatch");
+static_assert(offsetof(physx::Sc::physx_Sc_ArticulationJointSim_layout32, mChildSimSlot) == 4, "offset mismatch");
+static_assert(offsetof(physx::Sc::physx_Sc_ArticulationJointSim_layout32, _pad_0008) == 8, "offset mismatch");
+static_assert(offsetof(physx::Sc::physx_Sc_ArticulationJointSim_layout32, _pad_0014) == 20, "offset mismatch");
+static_assert(offsetof(physx::Sc::physx_Sc_ArticulationJointSim_layout32, mStateFlags) == 21, "offset mismatch");
+static_assert(offsetof(physx::Sc::physx_Sc_ArticulationJointSim_layout32, _pad_0016) == 22, "offset mismatch");
+static_assert(offsetof(physx::Sc::physx_Sc_ArticulationJointSim_layout32, mCoreSlot) == 24, "offset mismatch");
+static_assert(offsetof(physx::Sc::physx_Sc_ArticulationJointSim_layout32, _pad_001c) == 28, "offset mismatch");
+static_assert(sizeof(physx::Sc::physx_Sc_ArticulationJointSim_layout32) == 32, "sizeof mismatch");

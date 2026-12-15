@@ -366,3 +366,15 @@ static_assert(sizeof(Ogre::CGif::Ogre_CGif_CGifAnimate_layout32) == 84, "sizeof 
 static_assert(offsetof(Ogre::CGif::Ogre_CGif_CGifAnimate_layout32, mDeviceSlot) == 4, "offset mismatch");
 static_assert(offsetof(Ogre::CGif::Ogre_CGif_CGifAnimate_layout32, mFrameA) == 36, "offset mismatch");
 static_assert(offsetof(Ogre::CGif::Ogre_CGif_CGifAnimate_layout32, mFrameB) == 60, "offset mismatch");
+
+/* 布局断言: 偏移取自结构注释里的 +0xNN. */
+static_assert(offsetof(Ogre::CGif::Ogre_CGif_CGifAnimate_layout32, mDeviceSlot) == 4, "offset mismatch");
+static_assert(offsetof(Ogre::CGif::Ogre_CGif_CGifAnimate_layout32, mWidth) == 8, "offset mismatch");
+static_assert(offsetof(Ogre::CGif::Ogre_CGif_CGifAnimate_layout32, mHeight) == 12, "offset mismatch");
+static_assert(offsetof(Ogre::CGif::Ogre_CGif_CGifAnimate_layout32, mFrameCount) == 16, "offset mismatch");
+static_assert(offsetof(Ogre::CGif::Ogre_CGif_CGifAnimate_layout32, mTotalDuration) == 20, "offset mismatch");
+static_assert(offsetof(Ogre::CGif::Ogre_CGif_CGifAnimate_layout32, mDurationBegin) == 24, "offset mismatch");
+static_assert(offsetof(Ogre::CGif::Ogre_CGif_CGifAnimate_layout32, mDurationEnd) == 28, "offset mismatch");
+static_assert(offsetof(Ogre::CGif::Ogre_CGif_CGifAnimate_layout32, mDurationCap) == 32, "offset mismatch");
+static_assert(offsetof(Ogre::CGif::Ogre_CGif_CGifAnimate_layout32, mFrameA) == 36, "offset mismatch");
+static_assert(offsetof(Ogre::CGif::Ogre_CGif_CGifAnimate_layout32, mFrameB) == 60, "offset mismatch");

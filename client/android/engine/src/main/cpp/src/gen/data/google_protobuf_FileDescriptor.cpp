@@ -68,3 +68,7 @@ static_assert(offsetof(google::protobuf::google_protobuf_FileDescriptor_layout32
 static_assert(offsetof(google::protobuf::google_protobuf_FileDescriptor_layout32, f003c_u32) == 60, "offset mismatch");
 static_assert(offsetof(google::protobuf::google_protobuf_FileDescriptor_layout32, f0044_u32) == 68, "offset mismatch");
 static_assert(offsetof(google::protobuf::google_protobuf_FileDescriptor_layout32, f0048_u32) == 72, "offset mismatch");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(google::protobuf::google_protobuf_FileDescriptor_layout32, f0000_u32) == 0, "offset mismatch");
+static_assert(offsetof(google::protobuf::google_protobuf_FileDescriptor_layout32, f0050_i32) == 80, "offset mismatch");

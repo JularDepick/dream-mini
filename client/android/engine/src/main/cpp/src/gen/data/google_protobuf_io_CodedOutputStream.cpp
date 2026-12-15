@@ -455,3 +455,12 @@ static_assert(offsetof(google::protobuf::io::CodedOutputStream, aliasing_enabled
 }
 }
 }
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(google::protobuf::io::google_protobuf_io_CodedOutputStream_layout32, f0000_output) == 0, "offset mismatch");
+static_assert(offsetof(google::protobuf::io::google_protobuf_io_CodedOutputStream_layout32, f0004_buffer) == 4, "offset mismatch");
+static_assert(offsetof(google::protobuf::io::google_protobuf_io_CodedOutputStream_layout32, f0008_buffer_size) == 8, "offset mismatch");
+static_assert(offsetof(google::protobuf::io::google_protobuf_io_CodedOutputStream_layout32, f000c_total_bytes) == 12, "offset mismatch");
+static_assert(offsetof(google::protobuf::io::google_protobuf_io_CodedOutputStream_layout32, f0010_had_error) == 16, "offset mismatch");
+static_assert(offsetof(google::protobuf::io::google_protobuf_io_CodedOutputStream_layout32, f0011_aliasing_enabled) == 17, "offset mismatch");
+static_assert(offsetof(google::protobuf::io::google_protobuf_io_CodedOutputStream_layout32, f0012_pad) == 18, "offset mismatch");

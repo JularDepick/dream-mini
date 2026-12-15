@@ -126,3 +126,26 @@ static_assert(offsetof(Ogre::Ogre_RenderSystem_layout32, mStretchScreen) == 89, 
 // 字段的物理偏移位移由差分 spec 的 classes.*.rebuilt_offsets 声明并逐字节比对.
 static_assert(sizeof(void*) == 8 ? sizeof(Ogre::RenderSystem) == 96 : sizeof(Ogre::RenderSystem) == 92,
               "host sizeof must follow vptr width");
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(Ogre::Ogre_RenderSystem_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSystem_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSystem_layout32, mLastStat) == 12, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSystem_layout32, mFrameStat) == 32, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSystem_layout32, mUnk34) == 52, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSystem_layout32, _pad_0035) == 53, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSystem_layout32, mCurRenderTargetSlot) == 56, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSystem_layout32, mUnk3c) == 60, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSystem_layout32, mUnk40) == 64, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSystem_layout32, mUnk44) == 68, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSystem_layout32, mUnk45) == 69, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSystem_layout32, mUnk46) == 70, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSystem_layout32, _pad_0047) == 71, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSystem_layout32, mUnk48) == 72, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSystem_layout32, mUnk4c) == 76, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSystem_layout32, _pad_004d) == 77, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSystem_layout32, mUnk54) == 84, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSystem_layout32, mUnk58) == 88, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSystem_layout32, mStretchScreen) == 89, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSystem_layout32, _pad_005a) == 90, "offset mismatch");
+static_assert(sizeof(Ogre::Ogre_RenderSystem_layout32) == 92, "sizeof mismatch");

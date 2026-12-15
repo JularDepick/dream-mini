@@ -33,3 +33,6 @@ google::protobuf::LogSilencer::~LogSilencer()
 
 static_assert(sizeof(google::protobuf::google_protobuf_LogSilencer_layout32) == 1, "sizeof mismatch for google::protobuf::LogSilencer");
 static_assert(sizeof(google::protobuf::LogSilencer) == 1, "LogSilencer 为空类, sizeof 应为 1");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(google::protobuf::google_protobuf_LogSilencer_layout32, f0000_empty) == 0, "offset mismatch");

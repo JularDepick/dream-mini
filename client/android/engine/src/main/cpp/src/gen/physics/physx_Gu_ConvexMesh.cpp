@@ -179,3 +179,16 @@ int physx::Gu::ConvexMesh::load(physx::PxInputStream&)
 {
   return 0;
 }
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(physx::Gu::physx_Gu_ConvexMesh_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_ConvexMesh_layout32, mUnk0004) == 4, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_ConvexMesh_layout32, mUnk0008) == 8, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_ConvexMesh_layout32, mReferenceCount) == 12, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_ConvexMesh_layout32, mUnk0010) == 16, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_ConvexMesh_layout32, mFlags) == 52, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_ConvexMesh_layout32, mNbVertices) == 54, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_ConvexMesh_layout32, mNbPolygons) == 55, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_ConvexMesh_layout32, mData) == 56, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_ConvexMesh_layout32, mUnk003c) == 60, "offset mismatch");
+static_assert(sizeof(physx::Gu::physx_Gu_ConvexMesh_layout32) == 132, "sizeof mismatch");

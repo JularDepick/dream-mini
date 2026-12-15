@@ -110,3 +110,14 @@ static_assert(offsetof(physx::Cct::physx_Cct_ObstacleContext_layout32, mControll
 
 static_assert(sizeof(physx::Cct::ObstacleContext) == (sizeof(void*) == 4 ? 0x44u : 0x48u),
               "ObstacleContext sizeof mismatch (vptr 4 -> 8)");
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(physx::Cct::physx_Cct_ObstacleContext_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(physx::Cct::physx_Cct_ObstacleContext_layout32, mUnk0004) == 4, "offset mismatch");
+static_assert(offsetof(physx::Cct::physx_Cct_ObstacleContext_layout32, mNbObstacles0) == 8, "offset mismatch");
+static_assert(offsetof(physx::Cct::physx_Cct_ObstacleContext_layout32, mUnk000c) == 12, "offset mismatch");
+static_assert(offsetof(physx::Cct::physx_Cct_ObstacleContext_layout32, mNbObstacles1) == 20, "offset mismatch");
+static_assert(offsetof(physx::Cct::physx_Cct_ObstacleContext_layout32, mUnk0018) == 24, "offset mismatch");
+static_assert(offsetof(physx::Cct::physx_Cct_ObstacleContext_layout32, mControllerManager) == 56, "offset mismatch");
+static_assert(offsetof(physx::Cct::physx_Cct_ObstacleContext_layout32, mUnk003c) == 60, "offset mismatch");
+static_assert(sizeof(physx::Cct::physx_Cct_ObstacleContext_layout32) == 68, "sizeof mismatch");

@@ -318,3 +318,15 @@ static_assert(offsetof(Ogre::Ogre_GaussGenerator_layout32, mCachedB) == 0x1c, "o
 static_assert(offsetof(Ogre::Ogre_GaussGenerator_layout32, mHasCache) == 0x20, "offset mismatch");
 
 }
+
+/* 布局断言: 偏移取自结构注释里的 +0xNN. */
+static_assert(offsetof(Ogre::Ogre_GaussGenerator_layout32, mSeed) == 0, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_GaussGenerator_layout32, mMean) == 4, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_GaussGenerator_layout32, mStdDev) == 8, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_GaussGenerator_layout32, mMin) == 12, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_GaussGenerator_layout32, mMax) == 16, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_GaussGenerator_layout32, mCurrent) == 20, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_GaussGenerator_layout32, mCachedA) == 24, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_GaussGenerator_layout32, mCachedB) == 28, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_GaussGenerator_layout32, mHasCache) == 32, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_GaussGenerator_layout32, _pad_0021) == 33, "offset mismatch");

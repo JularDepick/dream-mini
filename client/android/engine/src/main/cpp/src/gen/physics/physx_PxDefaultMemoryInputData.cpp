@@ -60,3 +60,10 @@ static_assert(sizeof(physx::physx_PxDefaultMemoryInputData_layout32) == 16, "siz
 static_assert(offsetof(physx::physx_PxDefaultMemoryInputData_layout32, mLength) == 4, "offset mismatch");
 static_assert(offsetof(physx::physx_PxDefaultMemoryInputData_layout32, mData) == 8, "offset mismatch");
 static_assert(offsetof(physx::physx_PxDefaultMemoryInputData_layout32, mOffset) == 12, "offset mismatch");
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(physx::physx_PxDefaultMemoryInputData_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(physx::physx_PxDefaultMemoryInputData_layout32, mLength) == 4, "offset mismatch");
+static_assert(offsetof(physx::physx_PxDefaultMemoryInputData_layout32, mData) == 8, "offset mismatch");
+static_assert(offsetof(physx::physx_PxDefaultMemoryInputData_layout32, mOffset) == 12, "offset mismatch");
+static_assert(sizeof(physx::physx_PxDefaultMemoryInputData_layout32) == 16, "sizeof mismatch");

@@ -98,3 +98,6 @@ void cv::Mutex::unlock()
 
 static_assert(sizeof(CvMutexImpl) == 8, "origin impl is new(8) bytes");
 static_assert(sizeof(cv::cv_Mutex_layout32) == 4, "sizeof mismatch for cv::Mutex");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(cv::cv_Mutex_layout32, f0000_u32) == 0, "offset mismatch");

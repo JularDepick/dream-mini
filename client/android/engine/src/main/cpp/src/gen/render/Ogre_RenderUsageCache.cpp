@@ -29,3 +29,6 @@ Ogre::RenderUsageCache& Ogre::RenderUsageCache::operator=(Ogre::RenderUsageCache
 static_assert(sizeof(Ogre::Ogre_RenderUsageCache_layout32) == 24, "sizeof mismatch for Ogre::RenderUsageCache");
 static_assert(offsetof(Ogre::Ogre_RenderUsageCache_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_RenderUsageCache_layout32, f0008_u32) == 8, "offset mismatch");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(Ogre::Ogre_RenderUsageCache_layout32, f0000_u8) == 0, "offset mismatch");

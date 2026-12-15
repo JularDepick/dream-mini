@@ -85,3 +85,9 @@ static_assert(sizeof(physx::AdjTriangle) == 12, "sizeof mismatch for physx::AdjT
 static_assert(offsetof(physx::physx_AdjTriangle_layout32, mRef0) == 0, "offset mismatch");
 static_assert(offsetof(physx::physx_AdjTriangle_layout32, mRef1) == 4, "offset mismatch");
 static_assert(offsetof(physx::physx_AdjTriangle_layout32, mRef2) == 8, "offset mismatch");
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(physx::physx_AdjTriangle_layout32, mRef0) == 0, "offset mismatch");
+static_assert(offsetof(physx::physx_AdjTriangle_layout32, mRef1) == 4, "offset mismatch");
+static_assert(offsetof(physx::physx_AdjTriangle_layout32, mRef2) == 8, "offset mismatch");
+static_assert(sizeof(physx::physx_AdjTriangle_layout32) == 12, "sizeof mismatch");

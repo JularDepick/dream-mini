@@ -105,3 +105,9 @@ void* physx::NpMaterialManager::materialAt(unsigned int index)
 static_assert(sizeof(physx::physx_NpMaterialManager_layout32) == 24, "sizeof mismatch for physx::NpMaterialManager");
 static_assert(offsetof(physx::physx_NpMaterialManager_layout32, mMaterialPtrs) == 16, "offset mismatch");
 static_assert(offsetof(physx::physx_NpMaterialManager_layout32, mNbMaterials) == 20, "offset mismatch");
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(physx::physx_NpMaterialManager_layout32, mUnk0000) == 0, "offset mismatch");
+static_assert(offsetof(physx::physx_NpMaterialManager_layout32, mMaterialPtrs) == 16, "offset mismatch");
+static_assert(offsetof(physx::physx_NpMaterialManager_layout32, mNbMaterials) == 20, "offset mismatch");
+static_assert(sizeof(physx::physx_NpMaterialManager_layout32) == 24, "sizeof mismatch");

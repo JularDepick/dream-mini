@@ -14,3 +14,8 @@ Ogre::CSVParser::TableItem::TableItem(const char* value)
 
 static_assert(sizeof(Ogre_CSVParser_TableItem_layout32) == 52, "sizeof mismatch for Ogre::CSVParser::TableItem");
 static_assert(offsetof(Ogre_CSVParser_TableItem_layout32, mValueSlot) == 0, "offset mismatch");
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(Ogre_CSVParser_TableItem_layout32, mValueSlot) == 0, "offset mismatch");
+static_assert(offsetof(Ogre_CSVParser_TableItem_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(sizeof(Ogre_CSVParser_TableItem_layout32) == 52, "sizeof mismatch");

@@ -333,3 +333,25 @@ static_assert(offsetof(Ogre::MovableObject, mpAnchor) == (sizeof(void*) == 8 ? 0
 void Ogre::MovableObject::setLiuGuangTexture(Ogre::TextureData*)
 {
 }
+
+/* 布局断言: 偏移取自结构注释里的 +0xNN. */
+static_assert(offsetof(Ogre::Ogre_MovableObject_layout32, refCount) == 4, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MovableObject_layout32, mSize) == 8, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MovableObject_layout32, mQuat) == 20, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MovableObject_layout32, mPosition) == 36, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MovableObject_layout32, mScale) == 48, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MovableObject_layout32, mMatrix) == 60, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MovableObject_layout32, _pad_007c) == 124, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MovableObject_layout32, mCachedPos) == 152, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MovableObject_layout32, mCachedExtra) == 164, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MovableObject_layout32, mpSRTFather) == 180, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MovableObject_layout32, mFatherMode) == 184, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MovableObject_layout32, mpTransparentFather) == 188, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MovableObject_layout32, mWorldDirty) == 192, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MovableObject_layout32, mUpdateDirty) == 193, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MovableObject_layout32, mInScene) == 194, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MovableObject_layout32, mUnkC3) == 195, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MovableObject_layout32, mUpdateFlag) == 196, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MovableObject_layout32, mTransparent) == 200, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MovableObject_layout32, mpAnchor) == 204, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MovableObject_layout32, mUnkD0) == 208, "offset mismatch");

@@ -148,7 +148,13 @@ LUA_API const char *lua_setlocal (lua_State *L, const lua_Debug *ar, int n) {
 
 
 static void funcinfo (lua_Debug *ar, Closure *cl) {
-  if (cl->c.isC) {
+  if (cl == NULL) {  /* 取不到函数对象时给出占位信息, 避免解引用空指针 */
+    ar->source = "=?";
+    ar->linedefined = -1;
+    ar->lastlinedefined = -1;
+    ar->what = "?";
+  }
+  else if (cl->c.isC) {
     ar->source = "=[C]";
     ar->linedefined = -1;
     ar->lastlinedefined = -1;
@@ -233,6 +239,9 @@ LUA_API int lua_getinfo (lua_State *L, const char *what, lua_Debug *ar) {
   int status;
   Closure *f = NULL;
   CallInfo *ci = NULL;
+  /* 调用方给出的调试结构可能未初始化; 先放一个可用的来源名,
+     后续分支若未覆盖也能安全拼接. */
+  ar->source = "=?";
   lua_lock(L);
   if (*what == '>') {
     StkId func = L->top - 1;

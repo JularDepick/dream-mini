@@ -1047,3 +1047,8 @@ void physx::NpScene::visualize()
 }
 
 static_assert(sizeof(physx::physx_NpScene_layout32) == 0x104, "sizeof mismatch for physx::NpScene");
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(physx::physx_NpScene_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(physx::physx_NpScene_layout32, _opaque) == 4, "offset mismatch");
+static_assert(sizeof(physx::physx_NpScene_layout32) == 260, "sizeof mismatch");

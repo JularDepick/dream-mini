@@ -97,3 +97,7 @@ static_assert(sizeof(void*) == 8 ? sizeof(Ogre::BaseObject) == 16 : sizeof(Ogre:
 static_assert(offsetof(Ogre::Ogre_BaseObject_layout32, mRefCount) == 4, "offset mismatch");
 
 }  // namespace Ogre
+
+/* 布局断言: 偏移取自结构注释里的 +0xNN. */
+static_assert(offsetof(Ogre::Ogre_BaseObject_layout32, mVfptr) == 0, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_BaseObject_layout32, mRefCount) == 4, "offset mismatch");

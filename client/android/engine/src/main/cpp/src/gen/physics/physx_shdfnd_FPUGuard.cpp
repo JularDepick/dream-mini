@@ -20,3 +20,9 @@ physx::shdfnd::FPUGuard::~FPUGuard()
 }
 
 static_assert(sizeof(physx::shdfnd::FPUGuard) == 1, "sizeof mismatch for physx::shdfnd::FPUGuard");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(physx::shdfnd::physx_shdfnd_FPUGuard_layout32, f0000_u8) == 0, "offset mismatch");
+
+/* 布局断言: sizeof 由最后一个带偏移的字段推出. */
+static_assert(sizeof(physx::shdfnd::physx_shdfnd_FPUGuard_layout32) == 1, "sizeof mismatch");

@@ -509,3 +509,6 @@ static_assert(offsetof(google::protobuf::internal::RepeatedPtrFieldBase, current
 static_assert(offsetof(google::protobuf::internal::RepeatedPtrFieldBase, allocated_size_) == 8, "allocated_size_ 偏移应为 8");
 static_assert(offsetof(google::protobuf::internal::RepeatedPtrFieldBase, total_size_) == 12, "total_size_ 偏移应为 12");
 #endif
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(google::protobuf::internal::google_protobuf_internal_RepeatedPtrFieldBase_layout32, f0000_elements) == 0, "offset mismatch");

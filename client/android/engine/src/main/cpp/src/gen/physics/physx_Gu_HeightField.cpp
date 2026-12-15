@@ -241,3 +241,21 @@ static_assert(offsetof(physx::Gu::physx_Gu_HeightField_layout32, mConvexEdgeThre
 static_assert(offsetof(physx::Gu::physx_Gu_HeightField_layout32, mFlags) == 0x44, "offset mismatch");
 static_assert(offsetof(physx::Gu::physx_Gu_HeightField_layout32, mFormat) == 0x48, "offset mismatch");
 static_assert(offsetof(physx::Gu::physx_Gu_HeightField_layout32, mTimestamp) == 0x5c, "offset mismatch");
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(physx::Gu::physx_Gu_HeightField_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_HeightField_layout32, mRefCountBaseSlot) == 8, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_HeightField_layout32, mRefCount) == 12, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_HeightField_layout32, _pad_0010) == 16, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_HeightField_layout32, mNbRows) == 40, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_HeightField_layout32, mNbColumns) == 44, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_HeightField_layout32, _pad_0030) == 48, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_HeightField_layout32, mSamplesSlot) == 60, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_HeightField_layout32, mConvexEdgeThreshold) == 64, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_HeightField_layout32, mFlags) == 68, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_HeightField_layout32, _pad_0046) == 70, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_HeightField_layout32, mFormat) == 72, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_HeightField_layout32, _pad_004c) == 76, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_HeightField_layout32, mTimestamp) == 92, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_HeightField_layout32, _pad_0060) == 96, "offset mismatch");
+static_assert(sizeof(physx::Gu::physx_Gu_HeightField_layout32) == 112, "sizeof mismatch");

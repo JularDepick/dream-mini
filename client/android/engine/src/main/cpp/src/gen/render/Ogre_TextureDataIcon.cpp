@@ -70,3 +70,6 @@ static_assert(sizeof(void*) == 8 ? sizeof(Ogre::TextureDataIcon) == 136 : sizeof
 static_assert(offsetof(Ogre::Ogre_TextureDataIcon_layout32, mpTextureRelated) == 0x5c, "offset mismatch");
 
 }  // namespace Ogre
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(Ogre::Ogre_TextureDataIcon_layout32, f0014_u32) == 20, "offset mismatch");

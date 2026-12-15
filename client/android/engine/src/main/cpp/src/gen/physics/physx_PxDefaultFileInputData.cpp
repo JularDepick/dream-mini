@@ -68,3 +68,9 @@ bool physx::PxDefaultFileInputData::isValid()
 static_assert(sizeof(physx::physx_PxDefaultFileInputData_layout32) == 12, "sizeof mismatch");
 static_assert(offsetof(physx::physx_PxDefaultFileInputData_layout32, mFile) == 4, "offset mismatch");
 static_assert(offsetof(physx::physx_PxDefaultFileInputData_layout32, mLength) == 8, "offset mismatch");
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(physx::physx_PxDefaultFileInputData_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(physx::physx_PxDefaultFileInputData_layout32, mFile) == 4, "offset mismatch");
+static_assert(offsetof(physx::physx_PxDefaultFileInputData_layout32, mLength) == 8, "offset mismatch");
+static_assert(sizeof(physx::physx_PxDefaultFileInputData_layout32) == 12, "sizeof mismatch");

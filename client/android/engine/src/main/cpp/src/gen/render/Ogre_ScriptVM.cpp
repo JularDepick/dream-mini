@@ -4,11 +4,16 @@
 
 extern "C" {
 #include "../../../third_party/lua/src/lua.h"
+#include <cstdlib>
 }
+
+#include <android/log.h>
 
 // tolua++.h 内部以裸 "lua.h" 引用解释器头, 在当前 -I 口径下不可达;
 // 本翻译单元只用 tolua_pushusertype, 直接给出其原型 (TOLUA_API 即 extern).
 extern "C" void tolua_pushusertype(lua_State* L, void* value, const char* type);
+/* 同上: tolua 运行时的状态初始化入口, 建立 usertype 元表所依赖的注册项. */
+extern "C" void tolua_open(lua_State* L);
 
 #include "gen/render/render_ptr_slot.h"
 #include "ogre/utils/OgreLockSection.h"
@@ -160,9 +165,57 @@ void Ogre::ScriptVM::luagc()
   }
 }
 
+namespace {
+
+/* Lua 触发不可恢复错误时进入这里; 把原始消息打出来, 便于定位是哪一步出错. */
+int ScriptStatePanic(lua_State* L)
+{
+  const char* msg = lua_tostring(L, -1);
+  __android_log_print(ANDROID_LOG_ERROR, "appplay.lib", "lua panic: %s", msg != 0 ? msg : "(null)");
+  return 0;
+}
+
+/* 脚本状态的堆分配器: 转调标准堆函数.
+ * 尺寸参数用 size_t: lua_Alloc 在 64 位 ABI 上按 8 字节传, 写成 unsigned int 只有
+ * armeabi-v7a 能匹配, arm64 会因函数指针类型不符而编译失败. */
+void* ScriptStateAlloc(void* ud, void* ptr, size_t osize, size_t nsize)
+{
+  (void)ud;
+  (void)osize;
+  if (nsize == 0) {
+    std::free(ptr);
+    return 0;
+  }
+  return std::realloc(ptr, nsize);
+}
+
+}  // namespace
+
+/* ---- preInitLuaState @ 00ee6b58 ----
+   原库在此建立 game 与 developer 两个脚本虚拟机实例, 并各自持有 lua_State.
+   注册序列(tolua)由调用方取得状态后执行, 这里只负责实例与状态本身. */
 void Ogre::ScriptVM::preInitLuaState()
 
 {
+  /* 幂等: 实例与状态各自独立补齐, 避免实例已存在时状态被整段跳过. */
+  if (Ogre::ScriptVM::s_ScriptVM == 0) {
+    Ogre::ScriptVM::s_ScriptVM = new Ogre::ScriptVM();
+    Ogre::ScriptVM::s_ScriptVM->f0000_u32 = 0;
+  }
+  if (Ogre::ScriptVM::s_ScriptVM->f0000_u32 == 0) {
+    /* 本工程只编译 Lua 核心, 标准库辅助头不在源码树内, 故直接用核心入口建立状态. */
+    lua_State *state = lua_newstate(&ScriptStateAlloc, 0);
+    if (state != 0) {
+      /* 裸状态初始栈很小, 而注册序列会连续压栈; 这里预留足够槽位. */
+      lua_checkstack(state, 256);
+      lua_atpanic(state, &ScriptStatePanic);
+      tolua_open(state);
+    }
+    Ogre::ScriptVM::s_ScriptVM->f0000_u32 = (unsigned int)(uintptr_t)state;
+  }
+  if (Ogre::ScriptVM::s_DeveloperScriptVM == 0) {
+    Ogre::ScriptVM::s_DeveloperScriptVM = new Ogre::ScriptVM();
+  }
 }
 
 // ---- setUserTypePointer @ 00ee6ac0 ----

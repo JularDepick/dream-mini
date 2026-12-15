@@ -40,3 +40,12 @@ physx::PxVehicleAckermannGeometryDataGeneratedValues::PxVehicleAckermannGeometry
 
 static_assert(sizeof(physx::PxVehicleAckermannGeometryDataGeneratedValues) == 0x100, "sizeof kept");
 static_assert(offsetof(physx::PxVehicleAckermannGeometryDataGeneratedValues, f000c_u32) == 0x0c, "f000c offset");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(physx::physx_PxVehicleAckermannGeometryDataGeneratedValues_layout32, f0000_u32) == 0, "offset mismatch");
+static_assert(offsetof(physx::physx_PxVehicleAckermannGeometryDataGeneratedValues_layout32, f0004_u32) == 4, "offset mismatch");
+static_assert(offsetof(physx::physx_PxVehicleAckermannGeometryDataGeneratedValues_layout32, f0008_u32) == 8, "offset mismatch");
+static_assert(offsetof(physx::physx_PxVehicleAckermannGeometryDataGeneratedValues_layout32, f000c_u32) == 12, "offset mismatch");
+
+/* 布局断言: sizeof 由最后一个带偏移的字段推出. */
+static_assert(sizeof(physx::physx_PxVehicleAckermannGeometryDataGeneratedValues_layout32) == 256, "sizeof mismatch");

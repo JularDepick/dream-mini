@@ -249,3 +249,6 @@ static_assert(offsetof(physx::Sc::physx_Sc_BodySim_layout32, mSleepLinVelSq) == 
 static_assert(offsetof(physx::Sc::physx_Sc_BodySim_layout32, mSleepAngVelSq) == 0x80, "offset mismatch");
 static_assert(offsetof(physx::Sc::physx_Sc_BodySim_layout32, mBodyFlags) == 0x94, "offset mismatch");
 static_assert(offsetof(physx::Sc::physx_Sc_BodySim_layout32, mFlagChangePending) == 0x96, "offset mismatch");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(physx::Sc::physx_Sc_BodySim_layout32, f0090_u32) == 144, "offset mismatch");

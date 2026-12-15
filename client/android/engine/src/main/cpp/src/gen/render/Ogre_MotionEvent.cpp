@@ -85,3 +85,6 @@ void Ogre::MotionEvent::TriggerMe(Ogre::Entity* entity)
 static_assert(sizeof(Ogre::Ogre_MotionEvent_layout32) == 20, "sizeof mismatch for Ogre::MotionEvent");
 static_assert(offsetof(Ogre::Ogre_MotionEvent_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_MotionEvent_layout32, f0010_u8) == 16, "offset mismatch");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(Ogre::Ogre_MotionEvent_layout32, f0000_u32) == 0, "offset mismatch");

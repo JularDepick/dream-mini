@@ -402,3 +402,20 @@ static_assert(offsetof(czy_LeastSquaresFit_layout32, mRMSE) == 0x2c, "offset mis
 static_assert(offsetof(czy_LeastSquaresFit_layout32, mFittenYs_b) == 0x30, "offset mismatch mFittenYs");
 
 }
+
+/* 布局断言: 偏移取自结构注释里的 +0xNN. */
+static_assert(offsetof(czy::czy_LeastSquaresFit_layout32, mXs_b) == 0, "offset mismatch");
+static_assert(offsetof(czy::czy_LeastSquaresFit_layout32, mXs_e) == 4, "offset mismatch");
+static_assert(offsetof(czy::czy_LeastSquaresFit_layout32, mXs_c) == 8, "offset mismatch");
+static_assert(offsetof(czy::czy_LeastSquaresFit_layout32, mYs_b) == 12, "offset mismatch");
+static_assert(offsetof(czy::czy_LeastSquaresFit_layout32, mYs_e) == 16, "offset mismatch");
+static_assert(offsetof(czy::czy_LeastSquaresFit_layout32, mYs_c) == 20, "offset mismatch");
+static_assert(offsetof(czy::czy_LeastSquaresFit_layout32, mFactors_b) == 24, "offset mismatch");
+static_assert(offsetof(czy::czy_LeastSquaresFit_layout32, mFactors_e) == 28, "offset mismatch");
+static_assert(offsetof(czy::czy_LeastSquaresFit_layout32, mFactors_c) == 32, "offset mismatch");
+static_assert(offsetof(czy::czy_LeastSquaresFit_layout32, mSSR) == 36, "offset mismatch");
+static_assert(offsetof(czy::czy_LeastSquaresFit_layout32, mSSE) == 40, "offset mismatch");
+static_assert(offsetof(czy::czy_LeastSquaresFit_layout32, mRMSE) == 44, "offset mismatch");
+static_assert(offsetof(czy::czy_LeastSquaresFit_layout32, mFittenYs_b) == 48, "offset mismatch");
+static_assert(offsetof(czy::czy_LeastSquaresFit_layout32, mFittenYs_e) == 52, "offset mismatch");
+static_assert(offsetof(czy::czy_LeastSquaresFit_layout32, mFittenYs_c) == 56, "offset mismatch");

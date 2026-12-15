@@ -41,3 +41,25 @@ static_assert(offsetof(Ogre::Ogre_RenderSurfaceSetUp_layout32, mUnk2d) == 0x2d, 
 static_assert(offsetof(Ogre::Ogre_RenderSurfaceSetUp_layout32, mUnk2e) == 0x2e, "offset mismatch");
 
 }
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(Ogre::Ogre_RenderSurfaceSetUp_layout32, mUnk00) == 0, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSurfaceSetUp_layout32, _pad_0001) == 1, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSurfaceSetUp_layout32, mUnk04) == 4, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSurfaceSetUp_layout32, mUnk08) == 8, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSurfaceSetUp_layout32, mUnk0c) == 12, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSurfaceSetUp_layout32, mUnk10) == 16, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSurfaceSetUp_layout32, mUnk14) == 20, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSurfaceSetUp_layout32, mUnk18) == 24, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSurfaceSetUp_layout32, mUnk1c) == 28, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSurfaceSetUp_layout32, mUnk20) == 32, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSurfaceSetUp_layout32, mUnk24) == 36, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSurfaceSetUp_layout32, mUnk28) == 40, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSurfaceSetUp_layout32, mUnk29) == 41, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSurfaceSetUp_layout32, mUnk2a) == 42, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSurfaceSetUp_layout32, mUnk2b) == 43, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSurfaceSetUp_layout32, mUnk2c) == 44, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSurfaceSetUp_layout32, mUnk2d) == 45, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSurfaceSetUp_layout32, mUnk2e) == 46, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderSurfaceSetUp_layout32, _pad_002f) == 47, "offset mismatch");
+static_assert(sizeof(Ogre::Ogre_RenderSurfaceSetUp_layout32) == 48, "sizeof mismatch");

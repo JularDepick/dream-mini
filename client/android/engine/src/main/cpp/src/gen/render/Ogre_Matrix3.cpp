@@ -206,3 +206,6 @@ static_assert(offsetof(Ogre::Ogre_Matrix3_layout32, f0014_f32) == 20, "offset mi
 static_assert(offsetof(Ogre::Ogre_Matrix3_layout32, f0018_f32) == 24, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_Matrix3_layout32, f001c_f32) == 28, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_Matrix3_layout32, f0020_f32) == 32, "offset mismatch");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(Ogre::Ogre_Matrix3_layout32, f0000_f32) == 0, "offset mismatch");

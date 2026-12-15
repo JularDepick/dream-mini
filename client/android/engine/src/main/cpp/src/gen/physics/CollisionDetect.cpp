@@ -519,3 +519,4 @@ static_assert(offsetof(CollisionDetect_layout32, f0030_u32) == 48, "offset misma
 static_assert(offsetof(CollisionDetect_layout32, f0034_ptr) == 52, "offset mismatch");
 static_assert(offsetof(CollisionDetect_layout32, f0038_ptr) == 56, "offset mismatch");
 static_assert(offsetof(CollisionDetect_layout32, f003c_ptr) == 60, "offset mismatch");
+static_assert(offsetof(CollisionDetect_layout32, _pad_0000) == 0, "offset mismatch");

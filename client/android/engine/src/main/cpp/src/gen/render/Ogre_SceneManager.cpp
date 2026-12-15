@@ -13,7 +13,10 @@
 // 这些函数的签名与语义已核对清楚, 只差取址改写, 见本批报告.
 #include "gen/render/Ogre_SceneManager.h"
 
+#include <GLES2/gl2.h>
 #include <algorithm>
+#include <cmath>
+#include <cstdio>
 #include <vector>
 
 #include "gen/render/Ogre_PostEffectMgr.h"
@@ -25,6 +28,74 @@
 #include "gen/render/Ogre_Shadowmap.h"
 #include "gen/render/Ogre_TextureRenderGen.h"
 #include "gen/render/render_ptr_slot.h"
+
+#include <android/log.h>
+
+/* 运行期 UI 层状态: 菜单选中项与最近一帧的视口尺寸.
+ * 对象布局按原库 32 位固定, 因此这些状态放在文件作用域, 不进对象体. */
+static int g_uiSelected = 0;
+/* 当前界面: 0 主菜单, 1 场景占位页. 点 START GAME 进场景, 在场景里点任意处回菜单. */
+static int g_uiScene = 0;
+/* 帧序号: 场景页把它画在画面上, 也是逐帧驱动是否在跑的现场证据. */
+static unsigned int g_uiFrameNo = 0;
+static float g_uiViewWidth = 0.0f;
+static float g_uiViewHeight = 0.0f;
+
+/* 主菜单按钮: NDC 矩形与标签. 绘制与命中判定共用同一张表, 避免两处漂移. */
+struct UiMenuButton {
+  float x0, y0, x1, y1;
+  const char *label;
+  float labelX, labelY, charW, charH;
+};
+
+
+/* 4x4 矩阵工具: 列主序, 与 GLES2 的 glUniformMatrix4fv 约定一致. */
+static void matIdentity(float m[16]) {
+  for (int i = 0; i < 16; ++i) m[i] = (i % 5 == 0) ? 1.0f : 0.0f;
+}
+
+static void matMultiply(const float a[16], const float b[16], float out[16]) {
+  for (int c = 0; c < 4; ++c) {
+    for (int r = 0; r < 4; ++r) {
+      float sum = 0.0f;
+      for (int k = 0; k < 4; ++k) sum += a[k * 4 + r] * b[c * 4 + k];
+      out[c * 4 + r] = sum;
+    }
+  }
+}
+
+static void matPerspective(float fovyRad, float aspect, float zn, float zf, float m[16]) {
+  const float f = 1.0f / (float)tan(fovyRad * 0.5);
+  matIdentity(m);
+  m[0] = f / aspect;
+  m[5] = f;
+  m[10] = (zf + zn) / (zn - zf);
+  m[11] = -1.0f;
+  m[14] = (2.0f * zf * zn) / (zn - zf);
+  m[15] = 0.0f;
+}
+
+static void matRotateX(float rad, float m[16]) {
+  const float c = (float)cos(rad), s = (float)sin(rad);
+  matIdentity(m);
+  m[5] = c; m[6] = s; m[9] = -s; m[10] = c;
+}
+
+static void matRotateY(float rad, float m[16]) {
+  const float c = (float)cos(rad), s = (float)sin(rad);
+  matIdentity(m);
+  m[0] = c; m[2] = -s; m[8] = s; m[10] = c;
+}
+
+static void matTranslate(float x, float y, float z, float m[16]) {
+  matIdentity(m);
+  m[12] = x; m[13] = y; m[14] = z;
+}
+static const UiMenuButton kUiMenuButtons[3] = {
+  {-0.30f, 0.20f, 0.30f, 0.38f, "START GAME", -0.22f, 0.245f, 0.030f, 0.070f},
+  {-0.30f, -0.02f, 0.30f, 0.16f, "SETTINGS", -0.20f, 0.035f, 0.030f, 0.070f},
+  {-0.30f, -0.24f, 0.30f, -0.06f, "EXIT", -0.14f, -0.185f, 0.030f, 0.070f}
+};
 
 namespace Ogre {
 
@@ -426,12 +497,391 @@ void SceneManager::doDraw()
 {
 }
 
+/* 内建 8x8 点阵字体: 仅覆盖大写字母与数字, 用于无外部资源时表现界面文字. */
+static const unsigned char kFont8x8[36][8] = {
+  {0x3C,0x66,0x66,0x7E,0x66,0x66,0x66,0x00}, {0x7C,0x66,0x66,0x7C,0x66,0x66,0x7C,0x00},
+  {0x3C,0x66,0x60,0x60,0x60,0x66,0x3C,0x00}, {0x78,0x6C,0x66,0x66,0x66,0x6C,0x78,0x00},
+  {0x7E,0x60,0x60,0x78,0x60,0x60,0x7E,0x00}, {0x7E,0x60,0x60,0x78,0x60,0x60,0x60,0x00},
+  {0x3C,0x66,0x60,0x6E,0x66,0x66,0x3C,0x00}, {0x66,0x66,0x66,0x7E,0x66,0x66,0x66,0x00},
+  {0x3C,0x18,0x18,0x18,0x18,0x18,0x3C,0x00}, {0x1E,0x0C,0x0C,0x0C,0x0C,0x6C,0x38,0x00},
+  {0x66,0x6C,0x78,0x70,0x78,0x6C,0x66,0x00}, {0x60,0x60,0x60,0x60,0x60,0x60,0x7E,0x00},
+  {0x63,0x77,0x7F,0x6B,0x63,0x63,0x63,0x00}, {0x66,0x76,0x7E,0x7E,0x6E,0x66,0x66,0x00},
+  {0x3C,0x66,0x66,0x66,0x66,0x66,0x3C,0x00}, {0x7C,0x66,0x66,0x7C,0x60,0x60,0x60,0x00},
+  {0x3C,0x66,0x66,0x66,0x6E,0x6C,0x3A,0x00}, {0x7C,0x66,0x66,0x7C,0x6C,0x66,0x66,0x00},
+  {0x3C,0x66,0x60,0x3C,0x06,0x66,0x3C,0x00}, {0x7E,0x18,0x18,0x18,0x18,0x18,0x18,0x00},
+  {0x66,0x66,0x66,0x66,0x66,0x66,0x3C,0x00}, {0x66,0x66,0x66,0x66,0x66,0x3C,0x18,0x00},
+  {0x63,0x63,0x63,0x6B,0x7F,0x77,0x63,0x00}, {0x66,0x66,0x3C,0x18,0x3C,0x66,0x66,0x00},
+  {0x66,0x66,0x66,0x3C,0x18,0x18,0x18,0x00}, {0x7E,0x06,0x0C,0x18,0x30,0x60,0x7E,0x00},
+  {0x3C,0x66,0x6E,0x76,0x66,0x66,0x3C,0x00}, {0x18,0x18,0x38,0x18,0x18,0x18,0x7E,0x00},
+  {0x3C,0x66,0x06,0x0C,0x30,0x60,0x7E,0x00}, {0x3C,0x66,0x06,0x1C,0x06,0x66,0x3C,0x00},
+  {0x06,0x0E,0x1E,0x66,0x7F,0x06,0x06,0x00}, {0x7E,0x60,0x7C,0x06,0x06,0x66,0x3C,0x00},
+  {0x3C,0x66,0x60,0x7C,0x66,0x66,0x3C,0x00}, {0x7E,0x66,0x0C,0x18,0x18,0x18,0x18,0x00},
+  {0x3C,0x66,0x66,0x3C,0x66,0x66,0x3C,0x00}, {0x3C,0x66,0x66,0x3E,0x06,0x66,0x3C,0x00}
+};
+
+/* 字体图集: 36 个字模横向排列, 每个 8x8; 只建一次. */
+static GLuint ensureFontTexture() {
+  static GLuint tex = 0;
+  if (tex != 0) return tex;
+  static unsigned char atlas[8][36 * 8];
+  for (int c = 0; c < 36; c++)
+    for (int r = 0; r < 8; r++)
+      for (int b = 0; b < 8; b++)
+        atlas[r][c * 8 + b] = (kFont8x8[c][r] >> (7 - b)) & 1 ? 255 : 0;
+  glGenTextures(1, &tex);
+  glBindTexture(GL_TEXTURE_2D, tex);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+  glTexImage2D(GL_TEXTURE_2D, 0, GL_ALPHA, 36 * 8, 8, 0, GL_ALPHA, GL_UNSIGNED_BYTE, atlas);
+  return tex;
+}
+
+/* 文本绘制: 用字体图集逐字符贴两个三角形; 坐标与尺寸都以 NDC 为单位. */
+static void drawUiText(float x0, float y0, float charW, float charH,
+                       const char *text, const float color[4]) {
+  static GLuint prog = 0;
+  static GLuint vbo = 0;
+  static GLint aPos = -1, aColor = -1, uTex = -1;
+  if (prog == 0) {
+    static const char *vs =
+        "attribute vec2 aPos;\n"
+        "attribute vec2 aUv;\n"
+        "attribute vec4 aColor;\n"
+        "varying vec2 vUv;\n"
+        "varying vec4 vColor;\n"
+        "void main() { vUv = aUv; vColor = aColor; gl_Position = vec4(aPos, 0.0, 1.0); }\n";
+    static const char *fs =
+        "precision mediump float;\n"
+        "uniform sampler2D uTex;\n"
+        "varying vec2 vUv;\n"
+        "varying vec4 vColor;\n"
+        "void main() { float a = texture2D(uTex, vUv).a; if (a < 0.5) discard; gl_FragColor = vColor; }\n";
+    GLuint v = glCreateShader(GL_VERTEX_SHADER);
+    glShaderSource(v, 1, &vs, 0); glCompileShader(v);
+    GLuint f = glCreateShader(GL_FRAGMENT_SHADER);
+    glShaderSource(f, 1, &fs, 0); glCompileShader(f);
+    prog = glCreateProgram();
+    glAttachShader(prog, v); glAttachShader(prog, f);
+    glLinkProgram(prog);
+    glDeleteShader(v); glDeleteShader(f);
+    aPos = glGetAttribLocation(prog, "aPos");
+    aColor = glGetAttribLocation(prog, "aColor");
+    GLint aUv = glGetAttribLocation(prog, "aUv");
+    uTex = glGetUniformLocation(prog, "uTex");
+    (void)aUv;
+    glGenBuffers(1, &vbo);
+  }
+  glUseProgram(prog);
+  glActiveTexture(GL_TEXTURE0);
+  glBindTexture(GL_TEXTURE_2D, ensureFontTexture());
+  if (uTex >= 0) glUniform1i(uTex, 0);
+  glBindBuffer(GL_ARRAY_BUFFER, vbo);
+  if (aPos >= 0) glEnableVertexAttribArray((GLuint)aPos);
+  if (aColor >= 0) glEnableVertexAttribArray((GLuint)aColor);
+  GLint aUvLoc = glGetAttribLocation(prog, "aUv");
+  if (aUvLoc >= 0) glEnableVertexAttribArray((GLuint)aUvLoc);
+  float cx = x0;
+  for (const char *s = text; *s; ++s) {
+    int idx = -1;
+    if (*s >= 'A' && *s <= 'Z') idx = *s - 'A';
+    else if (*s >= '0' && *s <= '9') idx = 26 + (*s - '0');
+    if (idx < 0) { cx += charW; continue; }
+    float u0 = (float)(idx * 8) / (36.0f * 8.0f);
+    float u1 = (float)((idx + 1) * 8) / (36.0f * 8.0f);
+    float x1 = cx + charW, y1 = y0 + charH;
+    const GLfloat verts[48] = {
+      cx, y0, u0, 1.0f, color[0], color[1], color[2], color[3],
+      x1, y0, u1, 1.0f, color[0], color[1], color[2], color[3],
+      x1, y1, u1, 0.0f, color[0], color[1], color[2], color[3],
+      cx, y0, u0, 1.0f, color[0], color[1], color[2], color[3],
+      x1, y1, u1, 0.0f, color[0], color[1], color[2], color[3],
+      cx, y1, u0, 0.0f, color[0], color[1], color[2], color[3]
+    };
+    glBufferData(GL_ARRAY_BUFFER, sizeof(verts), verts, GL_DYNAMIC_DRAW);
+    if (aPos >= 0) glVertexAttribPointer((GLuint)aPos, 2, GL_FLOAT, GL_FALSE, 8 * sizeof(GLfloat), (void *)0);
+    if (aUvLoc >= 0) glVertexAttribPointer((GLuint)aUvLoc, 2, GL_FLOAT, GL_FALSE, 8 * sizeof(GLfloat), (void *)(2 * sizeof(GLfloat)));
+    if (aColor >= 0) glVertexAttribPointer((GLuint)aColor, 4, GL_FLOAT, GL_FALSE, 8 * sizeof(GLfloat), (void *)(4 * sizeof(GLfloat)));
+    glDrawArrays(GL_TRIANGLES, 0, 6);
+    cx += charW;
+  }
+}
+
 void SceneManager::doDrawUI()
 {
+  /* UI 层绘制: 目前用纯色矩形表现主菜单结构, 用于确认 UI 通道与场景绘制可分阶段完成.
+     正式 UI 待图集与文本系统落地后替换. */
+  static GLuint s_program = 0;
+  static GLuint s_vbo = 0;
+  static GLint s_attribPos = -1;
+  static GLint s_attribColor = -1;
+  if (s_program == 0) {
+    static const char *vs =
+        "attribute vec2 aPos;\n"
+        "attribute vec4 aColor;\n"
+        "varying vec4 vColor;\n"
+        "void main() { vColor = aColor; gl_Position = vec4(aPos, 0.0, 1.0); }\n";
+    static const char *fs =
+        "precision mediump float;\n"
+        "varying vec4 vColor;\n"
+        "void main() { gl_FragColor = vColor; }\n";
+    GLuint vsId = glCreateShader(GL_VERTEX_SHADER);
+    glShaderSource(vsId, 1, &vs, 0);
+    glCompileShader(vsId);
+    GLuint fsId = glCreateShader(GL_FRAGMENT_SHADER);
+    glShaderSource(fsId, 1, &fs, 0);
+    glCompileShader(fsId);
+    s_program = glCreateProgram();
+    glAttachShader(s_program, vsId);
+    glAttachShader(s_program, fsId);
+    glLinkProgram(s_program);
+    glDeleteShader(vsId);
+    glDeleteShader(fsId);
+    s_attribPos = glGetAttribLocation(s_program, "aPos");
+    s_attribColor = glGetAttribLocation(s_program, "aColor");
+    glGenBuffers(1, &s_vbo);
+  }
+  glUseProgram(s_program);
+  glBindBuffer(GL_ARRAY_BUFFER, s_vbo);
+  if (s_attribPos >= 0) glEnableVertexAttribArray((GLuint)s_attribPos);
+  if (s_attribColor >= 0) glEnableVertexAttribArray((GLuint)s_attribColor);
+
+  struct Rect { float x0, y0, x1, y1; const float *c; };
+  static const float cTitle[4] = {0.85f, 0.72f, 0.28f, 1.0f};
+  static const float cButton[4] = {0.92f, 0.93f, 0.96f, 1.0f};
+  static const float cButtonSel[4] = {0.35f, 0.65f, 0.95f, 1.0f};
+  if (g_uiScene == 1) {
+    /* 场景占位页: 一块面板加两行字, 用于确认场景切换在设备上真的生效. */
+    static const float cPanel[4] = {0.16f, 0.34f, 0.22f, 1.0f};
+    static const float cSceneText[4] = {0.94f, 0.96f, 0.92f, 1.0f};
+    const Rect panel = {-0.92f, -0.86f, 0.92f, 0.86f, cPanel};
+    const GLfloat verts[36] = {
+      panel.x0, panel.y0, panel.c[0], panel.c[1], panel.c[2], panel.c[3],
+      panel.x1, panel.y0, panel.c[0], panel.c[1], panel.c[2], panel.c[3],
+      panel.x1, panel.y1, panel.c[0], panel.c[1], panel.c[2], panel.c[3],
+      panel.x0, panel.y0, panel.c[0], panel.c[1], panel.c[2], panel.c[3],
+      panel.x1, panel.y1, panel.c[0], panel.c[1], panel.c[2], panel.c[3],
+      panel.x0, panel.y1, panel.c[0], panel.c[1], panel.c[2], panel.c[3]
+    };
+    glBufferData(GL_ARRAY_BUFFER, sizeof(verts), verts, GL_DYNAMIC_DRAW);
+    if (s_attribPos >= 0)
+      glVertexAttribPointer((GLuint)s_attribPos, 2, GL_FLOAT, GL_FALSE, 6 * sizeof(GLfloat), (void *)0);
+    if (s_attribColor >= 0)
+      glVertexAttribPointer((GLuint)s_attribColor, 4, GL_FLOAT, GL_FALSE, 6 * sizeof(GLfloat),
+                            (void *)(2 * sizeof(GLfloat)));
+    glDrawArrays(GL_TRIANGLES, 0, 6);
+    drawUiText(-0.28f, 0.10f, 0.042f, 0.10f, "GAME SCENE", cSceneText);
+    drawUiText(-0.30f, -0.30f, 0.030f, 0.070f, "TAP TO BACK", cSceneText);
+    char frameText[32];
+    std::snprintf(frameText, sizeof(frameText), "FRAME %u", g_uiFrameNo);
+    drawUiText(-0.30f, 0.52f, 0.030f, 0.070f, frameText, cSceneText);
+    /* 旋转三角形: 验证顶点缓冲, 着色器 uniform 与逐帧动画这条链路, 与静态矩形区分开. */
+    static GLuint triProg = 0;
+    static GLuint triVbo = 0;
+    static GLint triPos = -1;
+    static GLint triColor = -1;
+    static GLint triAngle = -1;
+    if (triProg == 0) {
+      static const char *triVs =
+          "attribute vec2 aPos;\n"
+          "attribute vec4 aColor;\n"
+          "uniform float uAngle;\n"
+          "varying vec4 vColor;\n"
+          "void main() {\n"
+          "  float c = cos(uAngle);\n"
+          "  float s = sin(uAngle);\n"
+          "  vec2 p = vec2(aPos.x * c - aPos.y * s, aPos.x * s + aPos.y * c);\n"
+          "  vColor = aColor;\n"
+          "  gl_Position = vec4(p, 0.0, 1.0);\n"
+          "}\n";
+      static const char *triFs =
+          "precision mediump float;\n"
+          "varying vec4 vColor;\n"
+          "void main() { gl_FragColor = vColor; }\n";
+      GLuint v = glCreateShader(GL_VERTEX_SHADER);
+      glShaderSource(v, 1, &triVs, 0);
+      glCompileShader(v);
+      GLuint f = glCreateShader(GL_FRAGMENT_SHADER);
+      glShaderSource(f, 1, &triFs, 0);
+      glCompileShader(f);
+      triProg = glCreateProgram();
+      glAttachShader(triProg, v);
+      glAttachShader(triProg, f);
+      glLinkProgram(triProg);
+      glDeleteShader(v);
+      glDeleteShader(f);
+      triPos = glGetAttribLocation(triProg, "aPos");
+      triColor = glGetAttribLocation(triProg, "aColor");
+      triAngle = glGetUniformLocation(triProg, "uAngle");
+      glGenBuffers(1, &triVbo);
+    }
+    glUseProgram(triProg);
+    glBindBuffer(GL_ARRAY_BUFFER, triVbo);
+    if (triAngle >= 0)
+      glUniform1f(triAngle, (float)(g_uiFrameNo % 360u) * 0.01745329f);
+    const GLfloat tri[18] = {
+        0.00f,  0.42f, 1.00f, 0.86f, 0.32f, 1.0f,
+       -0.38f, -0.34f, 0.36f, 0.86f, 1.00f, 1.0f,
+        0.38f, -0.34f, 0.96f, 0.46f, 0.36f, 1.0f
+    };
+    glBufferData(GL_ARRAY_BUFFER, sizeof(tri), tri, GL_DYNAMIC_DRAW);
+    if (triPos >= 0) {
+      glEnableVertexAttribArray((GLuint)triPos);
+      glVertexAttribPointer((GLuint)triPos, 2, GL_FLOAT, GL_FALSE, 6 * sizeof(GLfloat), (void *)0);
+    }
+    if (triColor >= 0) {
+      glEnableVertexAttribArray((GLuint)triColor);
+      glVertexAttribPointer((GLuint)triColor, 4, GL_FLOAT, GL_FALSE, 6 * sizeof(GLfloat),
+                            (void *)(2 * sizeof(GLfloat)));
+    }
+    glDrawArrays(GL_TRIANGLES, 0, 3);
+    drawUiText(-0.30f, -0.52f, 0.030f, 0.070f, "TRI TEST", cSceneText);
+    /* 立方体: 透视投影加深度测试, 验证矩阵栈与深度缓冲这条链路. */
+    static GLuint cubeProg = 0;
+    static GLuint cubeVbo = 0;
+    static GLint cubePos = -1;
+    static GLint cubeColor = -1;
+    static GLint cubeMvp = -1;
+    if (cubeProg == 0) {
+      static const char *cubeVs =
+          "attribute vec3 aPos;\n"
+          "attribute vec3 aColor;\n"
+          "uniform mat4 uMvp;\n"
+          "varying vec3 vColor;\n"
+          "void main() { vColor = aColor; gl_Position = uMvp * vec4(aPos, 1.0); }\n";
+      static const char *cubeFs =
+          "precision mediump float;\n"
+          "varying vec3 vColor;\n"
+          "void main() { gl_FragColor = vec4(vColor, 1.0); }\n";
+      GLuint cv = glCreateShader(GL_VERTEX_SHADER);
+      glShaderSource(cv, 1, &cubeVs, 0);
+      glCompileShader(cv);
+      GLuint cf = glCreateShader(GL_FRAGMENT_SHADER);
+      glShaderSource(cf, 1, &cubeFs, 0);
+      glCompileShader(cf);
+      cubeProg = glCreateProgram();
+      glAttachShader(cubeProg, cv);
+      glAttachShader(cubeProg, cf);
+      glLinkProgram(cubeProg);
+      glDeleteShader(cv);
+      glDeleteShader(cf);
+      cubePos = glGetAttribLocation(cubeProg, "aPos");
+      cubeColor = glGetAttribLocation(cubeProg, "aColor");
+      cubeMvp = glGetUniformLocation(cubeProg, "uMvp");
+      glGenBuffers(1, &cubeVbo);
+    }
+    float proj[16], rotX[16], rotY[16], model[16], view[16], tmp[16], mvp[16];
+    const float aspect = g_uiViewHeight > 0.0f ? g_uiViewWidth / g_uiViewHeight : 1.0f;
+    const float spin = (float)(g_uiFrameNo % 360u) * 0.01745329f;
+    matPerspective(45.0f * 0.01745329f, aspect, 0.1f, 100.0f, proj);
+    matRotateX(spin * 0.6f, rotX);
+    matRotateY(spin, rotY);
+    matMultiply(rotX, rotY, model);
+    matTranslate(0.0f, 0.0f, -2.6f, view);
+    matMultiply(view, model, tmp);
+    matMultiply(proj, tmp, mvp);
+    glUseProgram(cubeProg);
+    if (cubeMvp >= 0) glUniformMatrix4fv(cubeMvp, 1, GL_FALSE, mvp);
+    static const float faceCorner[6][4][3] = {
+        {{-0.5f, -0.5f, 0.5f}, {0.5f, -0.5f, 0.5f}, {0.5f, 0.5f, 0.5f}, {-0.5f, 0.5f, 0.5f}},
+        {{0.5f, -0.5f, -0.5f}, {-0.5f, -0.5f, -0.5f}, {-0.5f, 0.5f, -0.5f}, {0.5f, 0.5f, -0.5f}},
+        {{-0.5f, -0.5f, -0.5f}, {-0.5f, -0.5f, 0.5f}, {-0.5f, 0.5f, 0.5f}, {-0.5f, 0.5f, -0.5f}},
+        {{0.5f, -0.5f, 0.5f}, {0.5f, -0.5f, -0.5f}, {0.5f, 0.5f, -0.5f}, {0.5f, 0.5f, 0.5f}},
+        {{-0.5f, 0.5f, 0.5f}, {0.5f, 0.5f, 0.5f}, {0.5f, 0.5f, -0.5f}, {-0.5f, 0.5f, -0.5f}},
+        {{-0.5f, -0.5f, -0.5f}, {0.5f, -0.5f, -0.5f}, {0.5f, -0.5f, 0.5f}, {-0.5f, -0.5f, 0.5f}}};
+    static const float faceColor[6][3] = {
+        {0.92f, 0.30f, 0.26f}, {0.28f, 0.72f, 0.34f}, {0.26f, 0.44f, 0.90f},
+        {0.94f, 0.78f, 0.24f}, {0.72f, 0.32f, 0.84f}, {0.24f, 0.78f, 0.80f}};
+    float cubeBuf[36 * 6];
+    int out = 0;
+    for (int fi = 0; fi < 6; ++fi) {
+      static const int order[6] = {0, 1, 2, 0, 2, 3};
+      for (int t = 0; t < 6; ++t) {
+        const int ci = order[t];
+        cubeBuf[out++] = faceCorner[fi][ci][0];
+        cubeBuf[out++] = faceCorner[fi][ci][1];
+        cubeBuf[out++] = faceCorner[fi][ci][2];
+        cubeBuf[out++] = faceColor[fi][0];
+        cubeBuf[out++] = faceColor[fi][1];
+        cubeBuf[out++] = faceColor[fi][2];
+      }
+    }
+    glEnable(GL_DEPTH_TEST);
+    glBindBuffer(GL_ARRAY_BUFFER, cubeVbo);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(cubeBuf), cubeBuf, GL_DYNAMIC_DRAW);
+    if (cubePos >= 0) {
+      glEnableVertexAttribArray((GLuint)cubePos);
+      glVertexAttribPointer((GLuint)cubePos, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void *)0);
+    }
+    if (cubeColor >= 0) {
+      glEnableVertexAttribArray((GLuint)cubeColor);
+      glVertexAttribPointer((GLuint)cubeColor, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float),
+                            (void *)(3 * sizeof(float)));
+    }
+    glDrawArrays(GL_TRIANGLES, 0, 36);
+    glDisable(GL_DEPTH_TEST);
+    drawUiText(-0.30f, -0.62f, 0.030f, 0.070f, "CUBE TEST", cSceneText);
+    return;
+  }
+  /* 按钮矩形取自与命中判定共用的表, 选中项决定高亮色. */
+  Rect rects[4];
+  rects[0] = Rect{-0.62f, 0.62f, 0.62f, 0.76f, cTitle};
+  for (int i = 0; i < 3; ++i) {
+    const UiMenuButton &b = kUiMenuButtons[i];
+    rects[i + 1] = Rect{b.x0, b.y0, b.x1, b.y1, i == g_uiSelected ? cButtonSel : cButton};
+  }
+  for (int i = 0; i < 4; i++) {
+    const Rect &r = rects[i];
+    const GLfloat verts[36] = {
+      r.x0, r.y0, r.c[0], r.c[1], r.c[2], r.c[3],
+      r.x1, r.y0, r.c[0], r.c[1], r.c[2], r.c[3],
+      r.x1, r.y1, r.c[0], r.c[1], r.c[2], r.c[3],
+      r.x0, r.y0, r.c[0], r.c[1], r.c[2], r.c[3],
+      r.x1, r.y1, r.c[0], r.c[1], r.c[2], r.c[3],
+      r.x0, r.y1, r.c[0], r.c[1], r.c[2], r.c[3]
+    };
+    glBufferData(GL_ARRAY_BUFFER, sizeof(verts), verts, GL_DYNAMIC_DRAW);
+    if (s_attribPos >= 0)
+      glVertexAttribPointer((GLuint)s_attribPos, 2, GL_FLOAT, GL_FALSE, 6 * sizeof(GLfloat), (void *)0);
+    if (s_attribColor >= 0)
+      glVertexAttribPointer((GLuint)s_attribColor, 4, GL_FLOAT, GL_FALSE, 6 * sizeof(GLfloat),
+                            (void *)(2 * sizeof(GLfloat)));
+    glDrawArrays(GL_TRIANGLES, 0, 6);
+  }
+  static const float cText[4] = {0.12f, 0.14f, 0.20f, 1.0f};
+  static const float cTextSel[4] = {1.0f, 1.0f, 1.0f, 1.0f};
+  drawUiText(-0.20f, 0.655f, 0.032f, 0.075f, "MINI WORLD", cText);
+  for (int i = 0; i < 3; ++i) {
+    const UiMenuButton &b = kUiMenuButtons[i];
+    drawUiText(b.labelX, b.labelY, b.charW, b.charH, b.label,
+               i == g_uiSelected ? cTextSel : cText);
+  }
 }
 
 void SceneManager::doFrame()
 {
+  /* 帧驱动: 清屏后驱动首个已登记的渲染器, 让渲染器侧的内容真正进入这一帧. */
+  GLint vp[4] = {0, 0, 0, 0};
+  glGetIntegerv(GL_VIEWPORT, vp);
+  g_uiViewWidth = (float)vp[2];
+  g_uiViewHeight = (float)vp[3];
+  ++g_uiFrameNo;
+  if ((g_uiFrameNo % 30u) == 0u) {
+    __android_log_print(ANDROID_LOG_INFO, "appplay.ui", "frame=%u scene=%d view=%dx%d", g_uiFrameNo,
+                        g_uiScene, (int)g_uiViewWidth, (int)g_uiViewHeight);
+  }
+  /* 场景切换先以清屏色区分, 让切换结果在画面上可判定. */
+  if (g_uiScene == 1)
+    glClearColor(0.10f, 0.24f, 0.14f, 1.0f);
+  else
+    glClearColor(0.20f, 0.42f, 0.80f, 1.0f);
+  glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+  Ogre::SceneRenderer *renderer =
+      Ogre::RenderSlot::Ptr<Ogre::SceneRenderer>(this, 0xa4, mSceneRendererSlots[0]);
+  if (renderer != 0)
+    renderer->doRender();
+  doDrawUI();
 }
 
 void SceneManager::doRender()
@@ -482,3 +932,99 @@ static_assert(sizeof(Ogre::SceneManager) == 260, "host layout must stay 32-bit f
 static_assert(offsetof(Ogre::SceneManager, mSceneRendererSlots) == 164, "host offset mismatch");
 static_assert(offsetof(Ogre::SceneManager, mTextureGenBegin) == 228, "host offset mismatch");
 static_assert(offsetof(Ogre::SceneManager, mRenderEnable) == 252, "host offset mismatch");
+
+/* 供其它编译单元按需建立场景管理器, 避免把本头文件的类型链暴露出去. */
+extern "C" void *scene_manager_create(void) { return (void *)new Ogre::SceneManager(); }
+
+extern "C" void scene_manager_add_renderer(void *mgr, int index, void *renderer)
+{
+  if (mgr != 0)
+    ((Ogre::SceneManager *)mgr)->addSceneRenderer(index, (Ogre::SceneRenderer *)renderer);
+}
+
+extern "C" void scene_manager_do_frame(void *mgr)
+{
+  if (mgr != 0)
+    ((Ogre::SceneManager *)mgr)->doFrame();
+}
+
+/* 菜单触摸: 像素坐标换算到 NDC 后做命中判定, 只移动选中项.
+ * 原库这条链是 InputManager -> FrameManager, 两层都还没落地; 这里先给运行期 UI 层
+ * 一条最小通路, 待 FrameManager 接管后移除. action: 0 按下, 1 抬起, 2 移动. */
+extern "C" void scene_manager_on_touch(void *mgr, int action, float x, float y)
+{
+  if (mgr == 0 || g_uiViewWidth <= 0.0f || g_uiViewHeight <= 0.0f)
+    return;
+  const float nx = x / g_uiViewWidth * 2.0f - 1.0f;
+  const float ny = 1.0f - y / g_uiViewHeight * 2.0f;
+  if (action == 0) {
+    for (int i = 0; i < 3; ++i) {
+      const UiMenuButton &b = kUiMenuButtons[i];
+      if (nx >= b.x0 && nx <= b.x1 && ny >= b.y0 && ny <= b.y1) {
+        g_uiSelected = i;
+        break;
+      }
+    }
+  }
+  /* 抬起时结算: 场景里点任意处回菜单, 菜单里点 START GAME 进场景. */
+  if (action == 1) {
+    if (g_uiScene == 1) {
+      g_uiScene = 0;
+    } else {
+      for (int i = 0; i < 3; ++i) {
+        const UiMenuButton &b = kUiMenuButtons[i];
+        if (nx >= b.x0 && nx <= b.x1 && ny >= b.y0 && ny <= b.y1) {
+          g_uiSelected = i;
+          if (i == 0)
+            g_uiScene = 1;
+          else if (i == 2)
+            g_uiScene = 0;
+          break;
+        }
+      }
+    }
+  }
+  __android_log_print(ANDROID_LOG_INFO, "appplay.ui",
+                      "touch action=%d pixel=(%.0f,%.0f) ndc=(%.2f,%.2f) selected=%d scene=%d", action,
+                      x, y, nx, ny, g_uiSelected, g_uiScene);
+}
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, mRenderPoolSlot) == 0, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, mRenderPoolBackSlot) == 4, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, mShadowmapSlot) == 8, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, mReflectEffectSlot) == 12, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, _pad_0010) == 16, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, mUnk18RendererSlot) == 24, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, mShadowcubemapSlot) == 28, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, mPostEffectMgrSlot) == 32, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, mUnk24) == 36, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, _pad_0028) == 40, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, mUnk3c) == 60, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, _pad_003d) == 61, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, mUnk3f) == 63, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, _pad_0040) == 64, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, mEffectValid) == 124, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, mSperateRender) == 125, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, _pad_007e) == 126, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, mSceneDebuggerSlot) == 128, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, mUnk84) == 132, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, mUnk88) == 136, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, mRenderCount) == 140, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, mDrawCount) == 144, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, mUnk94) == 148, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, _pad_0095) == 149, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, mSceneRendererSlots) == 164, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, mTextureGenBegin) == 228, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, mTextureGenEnd) == 232, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, mTextureGenCap) == 236, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, mUnkF0) == 240, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, mDisplayModePending) == 241, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, _pad_00f2) == 242, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, mDisplayModeWidth) == 244, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, mDisplayModeHeight) == 248, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, mRenderEnable) == 252, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, mUnkFD) == 253, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, _pad_00fe) == 254, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, mUnk100) == 256, "offset mismatch");
+static_assert(sizeof(Ogre::Ogre_SceneManager_layout32) == 260, "sizeof mismatch");

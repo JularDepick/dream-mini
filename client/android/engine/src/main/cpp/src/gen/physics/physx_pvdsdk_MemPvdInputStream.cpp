@@ -47,3 +47,11 @@ static_assert(sizeof(physx::pvdsdk::MemPvdInputStream) >= sizeof(physx::pvdsdk::
 static_assert(offsetof(physx::pvdsdk::physx_pvdsdk_MemPvdInputStream_layout32, mData) == 4, "offset mismatch");
 static_assert(offsetof(physx::pvdsdk::physx_pvdsdk_MemPvdInputStream_layout32, mEnd) == 8, "offset mismatch");
 static_assert(offsetof(physx::pvdsdk::physx_pvdsdk_MemPvdInputStream_layout32, mOpen) == 12, "offset mismatch");
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(physx::pvdsdk::physx_pvdsdk_MemPvdInputStream_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(physx::pvdsdk::physx_pvdsdk_MemPvdInputStream_layout32, mData) == 4, "offset mismatch");
+static_assert(offsetof(physx::pvdsdk::physx_pvdsdk_MemPvdInputStream_layout32, mEnd) == 8, "offset mismatch");
+static_assert(offsetof(physx::pvdsdk::physx_pvdsdk_MemPvdInputStream_layout32, mOpen) == 12, "offset mismatch");
+static_assert(offsetof(physx::pvdsdk::physx_pvdsdk_MemPvdInputStream_layout32, _pad_000d) == 13, "offset mismatch");
+static_assert(sizeof(physx::pvdsdk::physx_pvdsdk_MemPvdInputStream_layout32) == 16, "sizeof mismatch");

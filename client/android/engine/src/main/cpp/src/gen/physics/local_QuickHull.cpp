@@ -352,3 +352,6 @@ static_assert(offsetof(local::local_QuickHull_layout32, f0130_u32) == 304, "offs
 static_assert(offsetof(local::local_QuickHull_layout32, f0134_u32) == 308, "offset mismatch");
 static_assert(offsetof(local::local_QuickHull_layout32, f0138_u32) == 312, "offset mismatch");
 static_assert(offsetof(local::local_QuickHull_layout32, f013c_u32) == 316, "offset mismatch");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(local::local_QuickHull_layout32, f0000_u32) == 0, "offset mismatch");

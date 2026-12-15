@@ -199,3 +199,7 @@ uint Ogre::CharacterCodingUtf8::ToUniqueID(unsigned char const* text)
 }
 
 static_assert(sizeof(Ogre::Ogre_CharacterCodingUtf8_layout32) == 16, "sizeof mismatch for Ogre::CharacterCodingUtf8");
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(Ogre::Ogre_CharacterCodingUtf8_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(sizeof(Ogre::Ogre_CharacterCodingUtf8_layout32) == 16, "sizeof mismatch");

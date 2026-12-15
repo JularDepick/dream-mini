@@ -390,3 +390,13 @@ static_assert(offsetof(ozcollide::ozcollide_DataIn_layout32, mBufferSlot) == 12,
 static_assert(offsetof(ozcollide::ozcollide_DataIn_layout32, mSize) == 16, "offset mismatch");
 static_assert(offsetof(ozcollide::ozcollide_DataIn_layout32, mPos) == 20, "offset mismatch");
 static_assert(offsetof(ozcollide::ozcollide_DataIn_layout32, mFileNameSlot) == 24, "offset mismatch");
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(ozcollide::ozcollide_DataIn_layout32, vptr_slot) == 0, "offset mismatch");
+static_assert(offsetof(ozcollide::ozcollide_DataIn_layout32, mSourceType) == 4, "offset mismatch");
+static_assert(offsetof(ozcollide::ozcollide_DataIn_layout32, mFileSlot) == 8, "offset mismatch");
+static_assert(offsetof(ozcollide::ozcollide_DataIn_layout32, mBufferSlot) == 12, "offset mismatch");
+static_assert(offsetof(ozcollide::ozcollide_DataIn_layout32, mSize) == 16, "offset mismatch");
+static_assert(offsetof(ozcollide::ozcollide_DataIn_layout32, mPos) == 20, "offset mismatch");
+static_assert(offsetof(ozcollide::ozcollide_DataIn_layout32, mFileNameSlot) == 24, "offset mismatch");
+static_assert(sizeof(ozcollide::ozcollide_DataIn_layout32) == 28, "sizeof mismatch");

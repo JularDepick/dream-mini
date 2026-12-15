@@ -65,3 +65,6 @@ static_assert(offsetof(Ogre::Ogre_FontCacheTexture_layout32, f001c_u32) == 28, "
 static_assert(offsetof(Ogre::Ogre_FontCacheTexture_layout32, f0024_u32) == 36, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_FontCacheTexture_layout32, f0028_u32) == 40, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_FontCacheTexture_layout32, f002c_u32) == 44, "offset mismatch");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(Ogre::Ogre_FontCacheTexture_layout32, f0000_u32) == 0, "offset mismatch");

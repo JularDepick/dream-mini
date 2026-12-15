@@ -93,16 +93,20 @@ file(GLOB ENGINE_LUA_CORE CONFIGURE_DEPENDS "third_party/lua/src/*.c")
 list(FILTER ENGINE_LUA_CORE EXCLUDE REGEX ".*/(lua|luac|print)\\.c$")
 file(GLOB ENGINE_TOLUA_LIB CONFIGURE_DEPENDS "third_party/lua/tolua/src/*.c")
 
-# 构建开关要先于 add_library 定义: 关闭 ffmpeg 时必须先把录像链路的翻译单元从源文件
-# 列表里摘掉, 否则它们会因 ffmpeg 头不存在而编译失败(ffmpeg_compat.h 在关闭时只给
-# 不完整类型, 不允许解引用).
+# 构建开关要先于 add_library 定义: 关闭 ffmpeg 时必须先把真正解引用 ffmpeg 类型的
+# 翻译单元从源文件列表里摘掉(ffmpeg_compat.h 在关闭时只给不完整类型), 再补上编码
+# 封装的空实现, 否则录像包管理引用到的 MCIWrap 方法会成为未定义符号.
 option(FFMPEG_ENABLED "链接预编译 FFmpeg 4.4.4 (client/android/vendor/ffmpeg/<abi>)" OFF)
 if(NOT FFMPEG_ENABLED)
     # 录像链路三个翻译单元: 采集线程 / 编码封装 / 录像包管理.
     list(FILTER ENGINE_SRC_OGRE EXCLUDE REGEX "src/ogre/render/OgreMCIWrap\\.cpp$")
     list(FILTER ENGINE_SRC_OGRE EXCLUDE REGEX "src/ogre/render/OgreRecordScreenThread\\.cpp$")
-    list(FILTER ENGINE_SRC_OTHER EXCLUDE REGEX "src/data/RecordPkgManager\\.cpp$")
-    message(STATUS "FFmpeg 录像后端关闭: MCIWrap / RecordScreenThread / RecordPkgManager 不参与构建")
+    # 录像包管理不直接依赖 ffmpeg, 照常参与构建; 编码封装换成空实现, 否则它的方法
+    # 会以未定义符号的形式卡住 --no-undefined 链接(Lua 绑定侧仍在引用).
+    message(STATUS "FFmpeg 录像后端关闭: MCIWrap 与采集线程换成 OgreMCIWrapOff 空实现")
+else()
+    # 开启 ffmpeg 时用真实编码封装, 空实现必须摘掉, 否则同名符号重复定义.
+    list(FILTER ENGINE_SRC_OGRE EXCLUDE REGEX "src/ogre/render/OgreMCIWrapOff\\.cpp$")
 endif()
 
 add_library(AppPlayJNI SHARED

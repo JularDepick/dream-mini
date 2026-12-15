@@ -23,3 +23,6 @@ undefined4 Ogre::ShaderCacheMgr::loadFromFile(char const*)
 
 static_assert(sizeof(Ogre::Ogre_ShaderCacheMgr_layout32) == 32, "sizeof mismatch for Ogre::ShaderCacheMgr");
 static_assert(offsetof(Ogre::Ogre_ShaderCacheMgr_layout32, f0004_u32) == 4, "offset mismatch");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(Ogre::Ogre_ShaderCacheMgr_layout32, f001c_u32) == 28, "offset mismatch");

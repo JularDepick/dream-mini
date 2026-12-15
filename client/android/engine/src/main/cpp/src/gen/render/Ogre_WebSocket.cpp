@@ -184,3 +184,27 @@ void Ogre::WebSocket::tick()
 }
 
 static_assert(sizeof(Ogre::Ogre_WebSocket_layout32) == 92, "sizeof mismatch for Ogre::WebSocket");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(Ogre::Ogre_WebSocket_layout32, f0004_ptr) == 4, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_WebSocket_layout32, f0008_u32) == 8, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_WebSocket_layout32, f000c_u32) == 12, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_WebSocket_layout32, f0010_u32) == 16, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_WebSocket_layout32, f0014_u32) == 20, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_WebSocket_layout32, f0018_ptr) == 24, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_WebSocket_layout32, f001c_u32) == 28, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_WebSocket_layout32, f0020_u32) == 32, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_WebSocket_layout32, f0024_u32) == 36, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_WebSocket_layout32, f0028_ptr) == 40, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_WebSocket_layout32, f002c_ptr) == 44, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_WebSocket_layout32, f0030_ptr) == 48, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_WebSocket_layout32, f0034_u32) == 52, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_WebSocket_layout32, f0038_u32) == 56, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_WebSocket_layout32, f003c_ptr) == 60, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_WebSocket_layout32, f0040_u32) == 64, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_WebSocket_layout32, f0044_u32) == 68, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_WebSocket_layout32, f0048_ptr) == 72, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_WebSocket_layout32, f004c_ptr) == 76, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_WebSocket_layout32, f0050_u32) == 80, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_WebSocket_layout32, f0054_u32) == 84, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_WebSocket_layout32, f0058_u32) == 88, "offset mismatch");

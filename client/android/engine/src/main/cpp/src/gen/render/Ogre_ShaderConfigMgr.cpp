@@ -346,3 +346,21 @@ static_assert(offsetof(Ogre::Ogre_ShaderConfigMgr_layout32, mFeatureGroups) == 4
 static_assert(offsetof(Ogre::Ogre_ShaderConfigMgr_layout32, mFeatureBits) == 56, "offset mismatch");
 
 }  // namespace Ogre
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(Ogre::Ogre_ShaderConfigMgr_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ShaderConfigMgr_layout32, mKeywordBucketCount) == 4, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ShaderConfigMgr_layout32, mKeywordCount) == 8, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ShaderConfigMgr_layout32, mKeywordHashBase) == 12, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ShaderConfigMgr_layout32, mKeywordBuckets) == 16, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ShaderConfigMgr_layout32, mKeywordBucketEnd) == 20, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ShaderConfigMgr_layout32, mKeywordBucketCap) == 24, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ShaderConfigMgr_layout32, _pad_001c) == 28, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ShaderConfigMgr_layout32, mParamBuckets) == 32, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ShaderConfigMgr_layout32, mParamBucketCount) == 36, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ShaderConfigMgr_layout32, mParamCount) == 40, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ShaderConfigMgr_layout32, mFeatureGroups) == 44, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ShaderConfigMgr_layout32, mFeatureGroupEnd) == 48, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ShaderConfigMgr_layout32, mFeatureGroupCap) == 52, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ShaderConfigMgr_layout32, mFeatureBits) == 56, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ShaderConfigMgr_layout32, _pad_0040) == 64, "offset mismatch");
+static_assert(sizeof(Ogre::Ogre_ShaderConfigMgr_layout32) == 72, "sizeof mismatch");

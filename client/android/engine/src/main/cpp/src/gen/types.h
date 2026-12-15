@@ -3535,7 +3535,7 @@ class GameInitItem { public: unsigned char _opaque[0x40]; };
 class GameRuleMod { public: unsigned char _opaque[0x40]; };
 class GenerateItemDesc { public: unsigned char _opaque[0x40]; };
 class GeomRawVertex { public: unsigned char _opaque[0x40]; };
-class GetGeomDesc { public: unsigned char _opaque[0x40]; };
+class GetGeomDesc { public: unsigned char _opaque[0x6c]; };
 class GifColorType { public: unsigned char _opaque[0x40]; };
 class HorseDef { public: unsigned char _opaque[0x40]; };
 class HuffmanEncodingTreeNode { public: unsigned char _opaque[0x40]; };

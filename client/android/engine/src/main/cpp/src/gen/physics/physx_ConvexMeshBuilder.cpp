@@ -83,3 +83,6 @@ static_assert(offsetof(physx::physx_ConvexMeshBuilder_layout32, f0088_u32) == 13
 static_assert(offsetof(physx::physx_ConvexMeshBuilder_layout32, f008c_u32) == 140, "offset mismatch");
 static_assert(offsetof(physx::physx_ConvexMeshBuilder_layout32, f0090_u32) == 144, "offset mismatch");
 static_assert(offsetof(physx::physx_ConvexMeshBuilder_layout32, f0094_u32) == 148, "offset mismatch");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(physx::physx_ConvexMeshBuilder_layout32, f0000_u32) == 0, "offset mismatch");

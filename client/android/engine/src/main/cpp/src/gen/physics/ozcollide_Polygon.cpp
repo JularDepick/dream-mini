@@ -61,3 +61,11 @@ static_assert(offsetof(ozcollide::ozcollide_Polygon_layout32, mIndices) == 4, "o
 static_assert(offsetof(ozcollide::ozcollide_Polygon_layout32, mAux14) == 20, "offset mismatch");
 static_assert(offsetof(ozcollide::ozcollide_Polygon_layout32, mAux18) == 24, "offset mismatch");
 static_assert(offsetof(ozcollide::ozcollide_Polygon_layout32, mAux1c) == 28, "offset mismatch");
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(ozcollide::ozcollide_Polygon_layout32, mNbIndices) == 0, "offset mismatch");
+static_assert(offsetof(ozcollide::ozcollide_Polygon_layout32, mIndices) == 4, "offset mismatch");
+static_assert(offsetof(ozcollide::ozcollide_Polygon_layout32, mAux14) == 20, "offset mismatch");
+static_assert(offsetof(ozcollide::ozcollide_Polygon_layout32, mAux18) == 24, "offset mismatch");
+static_assert(offsetof(ozcollide::ozcollide_Polygon_layout32, mAux1c) == 28, "offset mismatch");
+static_assert(sizeof(ozcollide::ozcollide_Polygon_layout32) == 32, "sizeof mismatch");

@@ -165,6 +165,8 @@ void AccountDataNotifyServerClearCharge();
 
 // ---------- 渠道与设备 ----------
 bool ChannelListIsCollapsableDevice();
+// 渠道包名判定: 包名在允许表内即通过, matchPackage 与 matchPackage_2 共用此判定.
+bool ChannelListIsAcceptedPackage(const char* packageName);
 bool ChannelListMatchPackage(const char* packageName);
 // 原库 nativeVerifyPackage 走 ChannelList::matchPackage_2, 与 matchPackage 是两套判定.
 bool ChannelListMatchPackageEx(const char* packageName);

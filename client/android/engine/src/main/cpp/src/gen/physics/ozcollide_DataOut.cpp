@@ -256,3 +256,10 @@ static_assert(sizeof(ozcollide::ozcollide_DataOut_layout32) == 16, "sizeof misma
 static_assert(offsetof(ozcollide::ozcollide_DataOut_layout32, mFileSlot) == 4, "offset mismatch");
 static_assert(offsetof(ozcollide::ozcollide_DataOut_layout32, mReserved0008) == 8, "offset mismatch");
 static_assert(offsetof(ozcollide::ozcollide_DataOut_layout32, mFileNameSlot) == 12, "offset mismatch");
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(ozcollide::ozcollide_DataOut_layout32, vptr_slot) == 0, "offset mismatch");
+static_assert(offsetof(ozcollide::ozcollide_DataOut_layout32, mFileSlot) == 4, "offset mismatch");
+static_assert(offsetof(ozcollide::ozcollide_DataOut_layout32, mReserved0008) == 8, "offset mismatch");
+static_assert(offsetof(ozcollide::ozcollide_DataOut_layout32, mFileNameSlot) == 12, "offset mismatch");
+static_assert(sizeof(ozcollide::ozcollide_DataOut_layout32) == 16, "sizeof mismatch");

@@ -34,3 +34,4 @@ static_assert(offsetof(ScKinematicShapeUpdateTask_layout32, mBodies) == 28, "off
 static_assert(offsetof(ScKinematicShapeUpdateTask_layout32, mNbBodies) == 32, "offset mismatch");
 static_assert(offsetof(ScKinematicShapeUpdateTask_layout32, mTransformCache) == 36, "offset mismatch");
 static_assert(offsetof(ScKinematicShapeUpdateTask_layout32, mBoundsArray) == 40, "offset mismatch");
+static_assert(offsetof(ScKinematicShapeUpdateTask_layout32, f0000_vfptr) == 0, "offset mismatch");

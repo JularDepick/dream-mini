@@ -87,3 +87,9 @@ static_assert(offsetof(Ogre::Ogre_Texture_layout32, mUnk10) == 0x10, "offset mis
 static_assert(offsetof(Ogre::Ogre_Texture_layout32, mDebugVptr) == 0x14, "offset mismatch");
 
 }  // namespace Ogre
+
+/* 布局断言: 偏移取自结构注释里的 +0xNN. */
+static_assert(offsetof(Ogre::Ogre_Texture_layout32, refCount) == 4, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Texture_layout32, name) == 8, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Texture_layout32, flag0c) == 12, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Texture_layout32, mDebugVptr) == 20, "offset mismatch");

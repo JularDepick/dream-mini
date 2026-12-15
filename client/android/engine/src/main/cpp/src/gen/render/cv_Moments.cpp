@@ -166,3 +166,6 @@ static_assert(offsetof(cv::cv_Moments_layout32, f00b0_u32) == 176, "offset misma
 static_assert(offsetof(cv::cv_Moments_layout32, f00b4_u32) == 180, "offset mismatch");
 static_assert(offsetof(cv::cv_Moments_layout32, f00b8_u32) == 184, "offset mismatch");
 static_assert(offsetof(cv::cv_Moments_layout32, f00bc_u32) == 188, "offset mismatch");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(cv::cv_Moments_layout32, f0000_u32) == 0, "offset mismatch");

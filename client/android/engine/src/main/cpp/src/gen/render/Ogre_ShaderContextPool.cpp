@@ -377,3 +377,14 @@ static_assert(offsetof(Ogre::Ogre_ShaderContextPool_layout32, f08f0_u32) == 2288
 Ogre::ShaderContextPool::ShaderContextPool(unsigned int)
 {
 }
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(Ogre::Ogre_ShaderContextPool_layout32, f0838_u32) == 2104, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ShaderContextPool_layout32, f083c_u32) == 2108, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ShaderContextPool_layout32, f0840_u32) == 2112, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ShaderContextPool_layout32, f0844_u32) == 2116, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ShaderContextPool_layout32, f0848_u32) == 2120, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ShaderContextPool_layout32, f084c_u32) == 2124, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ShaderContextPool_layout32, f0850_u32) == 2128, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ShaderContextPool_layout32, f0854_u32) == 2132, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ShaderContextPool_layout32, f0858_u32) == 2136, "offset mismatch");

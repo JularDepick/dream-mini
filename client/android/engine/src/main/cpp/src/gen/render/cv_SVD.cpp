@@ -51,3 +51,6 @@ static_assert(offsetof(cv::cv_SVD_layout32, f008c_u32) == 140, "offset mismatch"
 static_assert(offsetof(cv::cv_SVD_layout32, f0090_u32) == 144, "offset mismatch");
 static_assert(offsetof(cv::cv_SVD_layout32, f0098_u32) == 152, "offset mismatch");
 static_assert(offsetof(cv::cv_SVD_layout32, f009c_u32) == 156, "offset mismatch");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(cv::cv_SVD_layout32, f0000_ptr) == 0, "offset mismatch");

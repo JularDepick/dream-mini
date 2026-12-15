@@ -345,3 +345,11 @@ int TextureDataGif::loadFromGif(std::string const& name, Ogre::DataStream* strea
 static_assert(sizeof(Ogre::Ogre_TextureDataGif_layout32) == 112, "sizeof mismatch");
 static_assert(offsetof(Ogre::Ogre_TextureDataGif_layout32, mpAnimate) == 92, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_TextureDataGif_layout32, mTickMode) == 100, "offset mismatch");
+
+/* 布局断言: 偏移取自结构注释里的 +0xNN. */
+static_assert(offsetof(Ogre::Ogre_TextureDataGif_layout32, mBase) == 0, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_TextureDataGif_layout32, mpAnimate) == 92, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_TextureDataGif_layout32, mPixelFormat) == 96, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_TextureDataGif_layout32, mTickMode) == 100, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_TextureDataGif_layout32, mTickBegin) == 104, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_TextureDataGif_layout32, mTickLast) == 108, "offset mismatch");

@@ -159,3 +159,19 @@ static_assert(offsetof(Ogre::Ogre_SceneRenderer_layout32, mClearParams) == 620, 
 // 多态类: 宿主 vptr 8 字节时整类比原库大 4 字节(ARM32 目标下与逻辑布局相等).
 static_assert(sizeof(void*) == 8 ? sizeof(Ogre::SceneRenderer) == 640 : sizeof(Ogre::SceneRenderer) == 636,
               "host sizeof must follow vptr width");
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(Ogre::Ogre_SceneRenderer_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneRenderer_layout32, mFlag04) == 4, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneRenderer_layout32, _pad_0005) == 5, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneRenderer_layout32, _pad_0007) == 7, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneRenderer_layout32, mRenderLayer) == 12, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneRenderer_layout32, _pad_0010) == 16, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneRenderer_layout32, mShaderContextPoolSlot) == 572, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneRenderer_layout32, mDynamicBufferPoolSlot) == 576, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneRenderer_layout32, mUnk244) == 580, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneRenderer_layout32, mRenderTargetSlot) == 608, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneRenderer_layout32, mUnk264) == 612, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneRenderer_layout32, mUnk268) == 616, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SceneRenderer_layout32, mClearParams) == 620, "offset mismatch");
+static_assert(sizeof(Ogre::Ogre_SceneRenderer_layout32) == 636, "sizeof mismatch");

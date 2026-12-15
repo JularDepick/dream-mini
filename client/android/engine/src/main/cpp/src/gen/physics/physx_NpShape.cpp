@@ -368,6 +368,19 @@ int physx::NpShape::createObject(unsigned char*&, physx::PxDeserializationContex
 
 void physx::NpShape::decMeshRefCount()
 {
+  /* 原库: getMeshRefCountable 为 0 时返回; 否则对 +4 的计数原子减 1,
+     归零时经对象自身虚表槽 8 走一次析构. */
+  int* mesh = reinterpret_cast<int*>(getMeshRefCountable());
+  if (mesh == 0)
+  {
+    return;
+  }
+  if (physx::shdfnd::atomicDecrement(reinterpret_cast<int volatile*>(mesh + 1)) != 0)
+  {
+    return;
+  }
+  uintptr_t vtbl = *reinterpret_cast<uintptr_t*>(mesh);
+  reinterpret_cast<void (*)(void*)>(*reinterpret_cast<uintptr_t*>(vtbl + 8))(mesh);
 }
 
 int physx::NpShape::getAPIScene()
@@ -502,3 +515,29 @@ static_assert(offsetof(physx::physx_NpShape_layout32, mTorsionalPatchRadius) == 
 static_assert(offsetof(physx::physx_NpShape_layout32, mMinTorsionalPatchRadius) == 0xb8, "offset mismatch");
 static_assert(offsetof(physx::physx_NpShape_layout32, mNameSlot) == 0xc0, "offset mismatch");
 static_assert(offsetof(physx::physx_NpShape_layout32, mExclusiveFlags) == 0xc4, "offset mismatch");
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(physx::physx_NpShape_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(physx::physx_NpShape_layout32, mBaseFlags) == 6, "offset mismatch");
+static_assert(offsetof(physx::physx_NpShape_layout32, _pad_0008) == 8, "offset mismatch");
+static_assert(offsetof(physx::physx_NpShape_layout32, mRefCountBaseSlot) == 12, "offset mismatch");
+static_assert(offsetof(physx::physx_NpShape_layout32, mRefCount) == 16, "offset mismatch");
+static_assert(offsetof(physx::physx_NpShape_layout32, mActorSlot) == 20, "offset mismatch");
+static_assert(offsetof(physx::physx_NpShape_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(physx::physx_NpShape_layout32, mCoreFlags) == 36, "offset mismatch");
+static_assert(offsetof(physx::physx_NpShape_layout32, mSharedDescSlot) == 40, "offset mismatch");
+static_assert(offsetof(physx::physx_NpShape_layout32, _pad_002c) == 44, "offset mismatch");
+static_assert(offsetof(physx::physx_NpShape_layout32, _pad_0030) == 48, "offset mismatch");
+static_assert(offsetof(physx::physx_NpShape_layout32, mContactOffset) == 108, "offset mismatch");
+static_assert(offsetof(physx::physx_NpShape_layout32, mFlags) == 112, "offset mismatch");
+static_assert(offsetof(physx::physx_NpShape_layout32, _pad_0071) == 113, "offset mismatch");
+static_assert(offsetof(physx::physx_NpShape_layout32, mGeometryType) == 116, "offset mismatch");
+static_assert(offsetof(physx::physx_NpShape_layout32, _pad_0078) == 120, "offset mismatch");
+static_assert(offsetof(physx::physx_NpShape_layout32, mRestOffset) == 176, "offset mismatch");
+static_assert(offsetof(physx::physx_NpShape_layout32, mTorsionalPatchRadius) == 180, "offset mismatch");
+static_assert(offsetof(physx::physx_NpShape_layout32, mMinTorsionalPatchRadius) == 184, "offset mismatch");
+static_assert(offsetof(physx::physx_NpShape_layout32, _pad_00bc) == 188, "offset mismatch");
+static_assert(offsetof(physx::physx_NpShape_layout32, mNameSlot) == 192, "offset mismatch");
+static_assert(offsetof(physx::physx_NpShape_layout32, mExclusiveFlags) == 196, "offset mismatch");
+static_assert(offsetof(physx::physx_NpShape_layout32, _pad_00c8) == 200, "offset mismatch");
+static_assert(sizeof(physx::physx_NpShape_layout32) == 224, "sizeof mismatch");

@@ -43,3 +43,9 @@ static_assert(offsetof(CustomModelBGLoadTask_layout32, f0028_u8) == 40, "offset 
 static_assert(offsetof(CustomModelBGLoadTask_layout32, f002c_ptr) == 44, "offset mismatch");
 static_assert(offsetof(CustomModelBGLoadTask_layout32, f0030_u8) == 48, "offset mismatch");
 static_assert(offsetof(CustomModelBGLoadTask_layout32, f003c_u32) == 60, "offset mismatch");
+static_assert(offsetof(CustomModelBGLoadTask_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(CustomModelBGLoadTask_layout32, _pad_0005) == 5, "offset mismatch");
+static_assert(offsetof(CustomModelBGLoadTask_layout32, _pad_0007) == 7, "offset mismatch");
+static_assert(offsetof(CustomModelBGLoadTask_layout32, _pad_0029) == 41, "offset mismatch");
+static_assert(offsetof(CustomModelBGLoadTask_layout32, _pad_0031) == 49, "offset mismatch");
+static_assert(offsetof(CustomModelBGLoadTask_layout32, _pad_0034) == 52, "offset mismatch");

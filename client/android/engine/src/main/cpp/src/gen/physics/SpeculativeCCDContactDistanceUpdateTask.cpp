@@ -42,3 +42,4 @@ static_assert(offsetof(SpeculativeCCDContactDistanceUpdateTask_layout32, mContac
 static_assert(offsetof(SpeculativeCCDContactDistanceUpdateTask_layout32, mBodies) == 36, "offset mismatch");
 static_assert(offsetof(SpeculativeCCDContactDistanceUpdateTask_layout32, mNbBodies) == 548, "offset mismatch");
 static_assert(offsetof(SpeculativeCCDContactDistanceUpdateTask_layout32, mBoundsArray) == 552, "offset mismatch");
+static_assert(offsetof(SpeculativeCCDContactDistanceUpdateTask_layout32, f0000_vfptr) == 0, "offset mismatch");

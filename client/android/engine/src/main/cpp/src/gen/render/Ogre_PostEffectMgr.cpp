@@ -198,3 +198,17 @@ static_assert(offsetof(Ogre::Ogre_PostEffectMgr_layout32, mInputTextureSlot) == 
 static_assert(offsetof(Ogre::Ogre_PostEffectMgr_layout32, mScaleDPIEffectSlot) == 40, "offset mismatch");
 static_assert(sizeof(void*) == 8 ? sizeof(Ogre::PostEffectMgr) == 48 : sizeof(Ogre::PostEffectMgr) == 44,
               "host sizeof must follow vptr width");
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(Ogre::Ogre_PostEffectMgr_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_PostEffectMgr_layout32, mUnk04) == 4, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_PostEffectMgr_layout32, mUnk08) == 8, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_PostEffectMgr_layout32, mUnk0cSlot) == 12, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_PostEffectMgr_layout32, mUnk10Slot) == 16, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_PostEffectMgr_layout32, mEffectBegin) == 20, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_PostEffectMgr_layout32, mEffectEnd) == 24, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_PostEffectMgr_layout32, mEffectCap) == 28, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_PostEffectMgr_layout32, mInputTextureSlot) == 32, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_PostEffectMgr_layout32, mUnk24) == 36, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_PostEffectMgr_layout32, mScaleDPIEffectSlot) == 40, "offset mismatch");
+static_assert(sizeof(Ogre::Ogre_PostEffectMgr_layout32) == 44, "sizeof mismatch");

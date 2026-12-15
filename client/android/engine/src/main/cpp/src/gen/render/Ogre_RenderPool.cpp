@@ -65,3 +65,8 @@ static_assert(sizeof(Ogre::Ogre_RenderPool_layout32) == 8, "sizeof mismatch for 
 static_assert(offsetof(Ogre::Ogre_RenderPool_layout32, mShaderContextPoolSlot) == 0, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_RenderPool_layout32, mDynamicBufferPoolSlot) == 4, "offset mismatch");
 static_assert(sizeof(Ogre::RenderPool) == 8, "host layout must stay 32-bit faithful");
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(Ogre::Ogre_RenderPool_layout32, mShaderContextPoolSlot) == 0, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderPool_layout32, mDynamicBufferPoolSlot) == 4, "offset mismatch");
+static_assert(sizeof(Ogre::Ogre_RenderPool_layout32) == 8, "sizeof mismatch");

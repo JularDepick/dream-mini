@@ -2294,3 +2294,6 @@ static_assert(offsetof(physx::Sc::physx_Sc_Scene_layout32, f1274_ptr) == 4724, "
 static_assert(offsetof(physx::Sc::physx_Sc_Scene_layout32, f1278_u32) == 4728, "offset mismatch");
 static_assert(offsetof(physx::Sc::physx_Sc_Scene_layout32, f1280_ptr) == 4736, "offset mismatch");
 static_assert(offsetof(physx::Sc::physx_Sc_Scene_layout32, f1284_u32) == 4740, "offset mismatch");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(physx::Sc::physx_Sc_Scene_layout32, f0000_ptr) == 0, "offset mismatch");

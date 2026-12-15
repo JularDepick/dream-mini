@@ -766,18 +766,34 @@ bool ChannelListIsCollapsableDevice()
     return false;
 }
 
+bool ChannelListIsAcceptedPackage(const char* packageName)
+{
+    /* 允许的包名表: 原版渠道包名用于对照原库行为, 自建包名是本项目自用构建的入口. */
+    static const char* const kAcceptedPackages[] = {
+        "com.minitech.miniworld",
+        "io.github.julardepick.dream.mini",
+    };
+    if (packageName == nullptr) {
+        return false;
+    }
+    for (const char* accepted : kAcceptedPackages) {
+        if (strcmp(packageName, accepted) == 0) {
+            return true;
+        }
+    }
+    return false;
+}
+
 bool ChannelListMatchPackage(const char* packageName)
 {
-    (void)packageName;
     ReportOnce(&g_onceMisc, "ChannelList::matchPackage");
-    return false;
+    return ChannelListIsAcceptedPackage(packageName);
 }
 
 bool ChannelListMatchPackageEx(const char* packageName)
 {
-    (void)packageName;
     ReportOnce(&g_onceMisc, "ChannelList::matchPackage_2");
-    return false;
+    return ChannelListIsAcceptedPackage(packageName);
 }
 
 const char* SnapshotGetShareParam(int index)

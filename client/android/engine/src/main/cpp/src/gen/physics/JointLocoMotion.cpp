@@ -26,3 +26,4 @@ void JointLocoMotion::tick()
 
 static_assert(sizeof(JointLocoMotion_layout32) == 8, "sizeof mismatch for JointLocoMotion");
 static_assert(offsetof(JointLocoMotion_layout32, mJoint) == 4, "offset mismatch");
+static_assert(offsetof(JointLocoMotion_layout32, f0000_vfptr) == 0, "offset mismatch");

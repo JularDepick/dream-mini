@@ -372,3 +372,19 @@ static_assert(offsetof(Ogre::Ogre_SubMeshInstance_layout32, mStaticLightMode) ==
 static_assert(offsetof(Ogre::Ogre_SubMeshInstance_layout32, mUnk35) == 0x35, "offset mismatch");
 
 }  // namespace Ogre
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(Ogre::Ogre_SubMeshInstance_layout32, mpSubMeshData) == 0, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SubMeshInstance_layout32, mpMaterial) == 4, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SubMeshInstance_layout32, mpIndexData) == 8, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SubMeshInstance_layout32, mpVertexData) == 12, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SubMeshInstance_layout32, mPrimitiveCount) == 16, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SubMeshInstance_layout32, mStaticLightIndices) == 20, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SubMeshInstance_layout32, mpBakedVertexData) == 32, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SubMeshInstance_layout32, mUnk24) == 36, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SubMeshInstance_layout32, mUnk28) == 40, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SubMeshInstance_layout32, _pad0029) == 41, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SubMeshInstance_layout32, mStaticLightMode) == 52, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SubMeshInstance_layout32, mUnk35) == 53, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SubMeshInstance_layout32, _pad0036) == 54, "offset mismatch");
+static_assert(sizeof(Ogre::Ogre_SubMeshInstance_layout32) == 56, "sizeof mismatch");

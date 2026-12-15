@@ -105,3 +105,9 @@ long long google::protobuf::io::StringOutputStream::ByteCount() const
 #if defined(__SIZEOF_POINTER__) && __SIZEOF_POINTER__ == 4
 static_assert(sizeof(google::protobuf::io::StringOutputStream) == 8, "SIZE32_IO_STRINGOUTPUTSTREAM: 32 位 sizeof 应为 8");
 #endif
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(google::protobuf::io::google_protobuf_io_StringOutputStream_layout32, f0004_ptr) == 4, "offset mismatch");
+
+/* 布局断言: sizeof 由最后一个带偏移的字段推出. */
+static_assert(sizeof(google::protobuf::io::google_protobuf_io_StringOutputStream_layout32) == 8, "sizeof mismatch");

@@ -129,3 +129,7 @@ static_assert(sizeof(Ogre::Ogre_AnimOjbectMotion_layout32) == 60,
 static_assert(sizeof(void*) == 8 ? sizeof(Ogre::AnimOjbectMotion) == 64
                                  : sizeof(Ogre::AnimOjbectMotion) == 60,
               "host sizeof must follow vptr width and class alignment");
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(Ogre::Ogre_AnimOjbectMotion_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(sizeof(Ogre::Ogre_AnimOjbectMotion_layout32) == 60, "sizeof mismatch");

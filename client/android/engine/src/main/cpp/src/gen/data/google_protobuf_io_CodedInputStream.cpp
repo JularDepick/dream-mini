@@ -780,3 +780,22 @@ static_assert(offsetof(google::protobuf::io::CodedInputStream, extension_factory
 }
 }
 }
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(google::protobuf::io::google_protobuf_io_CodedInputStream_layout32, f0000_input) == 0, "offset mismatch");
+static_assert(offsetof(google::protobuf::io::google_protobuf_io_CodedInputStream_layout32, f0004_buffer) == 4, "offset mismatch");
+static_assert(offsetof(google::protobuf::io::google_protobuf_io_CodedInputStream_layout32, f0008_buffer_end) == 8, "offset mismatch");
+static_assert(offsetof(google::protobuf::io::google_protobuf_io_CodedInputStream_layout32, f000c_total_bytes_read) == 12, "offset mismatch");
+static_assert(offsetof(google::protobuf::io::google_protobuf_io_CodedInputStream_layout32, f0010_overflow_bytes) == 16, "offset mismatch");
+static_assert(offsetof(google::protobuf::io::google_protobuf_io_CodedInputStream_layout32, f0014_last_tag) == 20, "offset mismatch");
+static_assert(offsetof(google::protobuf::io::google_protobuf_io_CodedInputStream_layout32, f0018_legitimate_message_end) == 24, "offset mismatch");
+static_assert(offsetof(google::protobuf::io::google_protobuf_io_CodedInputStream_layout32, f0019_aliasing_enabled) == 25, "offset mismatch");
+static_assert(offsetof(google::protobuf::io::google_protobuf_io_CodedInputStream_layout32, f001a_pad) == 26, "offset mismatch");
+static_assert(offsetof(google::protobuf::io::google_protobuf_io_CodedInputStream_layout32, f001c_current_limit) == 28, "offset mismatch");
+static_assert(offsetof(google::protobuf::io::google_protobuf_io_CodedInputStream_layout32, f0020_buffer_size_after_limit) == 32, "offset mismatch");
+static_assert(offsetof(google::protobuf::io::google_protobuf_io_CodedInputStream_layout32, f0024_total_bytes_limit) == 36, "offset mismatch");
+static_assert(offsetof(google::protobuf::io::google_protobuf_io_CodedInputStream_layout32, f0028_total_bytes_warning_threshold) == 40, "offset mismatch");
+static_assert(offsetof(google::protobuf::io::google_protobuf_io_CodedInputStream_layout32, f002c_recursion_depth) == 44, "offset mismatch");
+static_assert(offsetof(google::protobuf::io::google_protobuf_io_CodedInputStream_layout32, f0030_recursion_limit) == 48, "offset mismatch");
+static_assert(offsetof(google::protobuf::io::google_protobuf_io_CodedInputStream_layout32, f0034_extension_pool) == 52, "offset mismatch");
+static_assert(offsetof(google::protobuf::io::google_protobuf_io_CodedInputStream_layout32, f0038_extension_factory) == 56, "offset mismatch");

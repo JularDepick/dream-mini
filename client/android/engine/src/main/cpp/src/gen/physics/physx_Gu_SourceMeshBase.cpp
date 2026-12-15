@@ -31,3 +31,8 @@ static_assert(sizeof(physx::Gu::SourceMeshBase) == 12, "sizeof mismatch for phys
 static_assert(sizeof(physx::Gu::physx_Gu_SourceMeshBase_layout32) == 12, "sizeof mismatch layout32");
 static_assert(offsetof(physx::Gu::SourceMeshBase, f0004_vertices) == 4, "f0004 offset");
 static_assert(offsetof(physx::Gu::SourceMeshBase, f0008_triangles) == 8, "f0008 offset");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(physx::Gu::physx_Gu_SourceMeshBase_layout32, f0000_u32) == 0, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_SourceMeshBase_layout32, f0004_u32) == 4, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_SourceMeshBase_layout32, f0008_u32) == 8, "offset mismatch");

@@ -155,3 +155,22 @@ static_assert(offsetof(physx::Cm::physx_Cm_RenderBuffer_layout32, mTextsCapacity
 static_assert(offsetof(physx::Cm::physx_Cm_RenderBuffer_layout32, mUnk0034Data) == 52, "offset mismatch");
 static_assert(offsetof(physx::Cm::physx_Cm_RenderBuffer_layout32, mUnk0038Count) == 56, "offset mismatch");
 static_assert(offsetof(physx::Cm::physx_Cm_RenderBuffer_layout32, mUnk003cCapacity) == 60, "offset mismatch");
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(physx::Cm::physx_Cm_RenderBuffer_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(physx::Cm::physx_Cm_RenderBuffer_layout32, mPointsData) == 4, "offset mismatch");
+static_assert(offsetof(physx::Cm::physx_Cm_RenderBuffer_layout32, mNbPoints) == 8, "offset mismatch");
+static_assert(offsetof(physx::Cm::physx_Cm_RenderBuffer_layout32, mPointsCapacity) == 12, "offset mismatch");
+static_assert(offsetof(physx::Cm::physx_Cm_RenderBuffer_layout32, mLinesData) == 16, "offset mismatch");
+static_assert(offsetof(physx::Cm::physx_Cm_RenderBuffer_layout32, mNbLines) == 20, "offset mismatch");
+static_assert(offsetof(physx::Cm::physx_Cm_RenderBuffer_layout32, mLinesCapacity) == 24, "offset mismatch");
+static_assert(offsetof(physx::Cm::physx_Cm_RenderBuffer_layout32, mTrianglesData) == 28, "offset mismatch");
+static_assert(offsetof(physx::Cm::physx_Cm_RenderBuffer_layout32, mNbTriangles) == 32, "offset mismatch");
+static_assert(offsetof(physx::Cm::physx_Cm_RenderBuffer_layout32, mTrianglesCapacity) == 36, "offset mismatch");
+static_assert(offsetof(physx::Cm::physx_Cm_RenderBuffer_layout32, mTextsData) == 40, "offset mismatch");
+static_assert(offsetof(physx::Cm::physx_Cm_RenderBuffer_layout32, mNbTexts) == 44, "offset mismatch");
+static_assert(offsetof(physx::Cm::physx_Cm_RenderBuffer_layout32, mTextsCapacity) == 48, "offset mismatch");
+static_assert(offsetof(physx::Cm::physx_Cm_RenderBuffer_layout32, mUnk0034Data) == 52, "offset mismatch");
+static_assert(offsetof(physx::Cm::physx_Cm_RenderBuffer_layout32, mUnk0038Count) == 56, "offset mismatch");
+static_assert(offsetof(physx::Cm::physx_Cm_RenderBuffer_layout32, mUnk003cCapacity) == 60, "offset mismatch");
+static_assert(sizeof(physx::Cm::physx_Cm_RenderBuffer_layout32) == 64, "sizeof mismatch");

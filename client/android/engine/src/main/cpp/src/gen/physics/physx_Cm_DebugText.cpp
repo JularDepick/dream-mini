@@ -63,3 +63,11 @@ static_assert(offsetof(physx::Cm::DebugText, f03f0_posX) == 0x3f0, "f03f0 offset
 static_assert(offsetof(physx::Cm::DebugText, f03f4_posY) == 0x3f4, "f03f4 offset");
 static_assert(offsetof(physx::Cm::DebugText, f03f8_posZ) == 0x3f8, "f03f8 offset");
 static_assert(offsetof(physx::Cm::DebugText, f03fc_size) == 0x3fc, "f03fc offset");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(physx::Cm::physx_Cm_DebugText_layout32, f0000_text) == 0, "offset mismatch");
+static_assert(offsetof(physx::Cm::physx_Cm_DebugText_layout32, f03ef_u8) == 1007, "offset mismatch");
+static_assert(offsetof(physx::Cm::physx_Cm_DebugText_layout32, f03f0_u32) == 1008, "offset mismatch");
+static_assert(offsetof(physx::Cm::physx_Cm_DebugText_layout32, f03f4_u32) == 1012, "offset mismatch");
+static_assert(offsetof(physx::Cm::physx_Cm_DebugText_layout32, f03f8_u32) == 1016, "offset mismatch");
+static_assert(offsetof(physx::Cm::physx_Cm_DebugText_layout32, f03fc_u32) == 1020, "offset mismatch");

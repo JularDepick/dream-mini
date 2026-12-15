@@ -196,3 +196,7 @@ unsigned char* CGifPixelBuffer::pixelData()
 static_assert(sizeof(Ogre::CGif::Ogre_CGif_CGifPixelBuffer_layout32) == 12, "sizeof mismatch");
 static_assert(offsetof(Ogre::CGif::Ogre_CGif_CGifPixelBuffer_layout32, mDataSlot) == 4, "offset mismatch");
 static_assert(offsetof(Ogre::CGif::Ogre_CGif_CGifPixelBuffer_layout32, mByteSize) == 8, "offset mismatch");
+
+/* 布局断言: 偏移取自结构注释里的 +0xNN. */
+static_assert(offsetof(Ogre::CGif::Ogre_CGif_CGifPixelBuffer_layout32, mDataSlot) == 4, "offset mismatch");
+static_assert(offsetof(Ogre::CGif::Ogre_CGif_CGifPixelBuffer_layout32, mByteSize) == 8, "offset mismatch");

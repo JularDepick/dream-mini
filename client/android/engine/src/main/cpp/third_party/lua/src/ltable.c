@@ -398,7 +398,10 @@ static Node *getfreepos (Table *t) {
 */
 static TValue *newkey (lua_State *L, Table *t, const TValue *key) {
   Node *mp = mainposition(t, key);
-  if (!ttisnil(gval(mp)) || mp == dummynode) {
+  /* 空表共用一个只含单个节点的只读节点区, 而 sizenode 仍算作 1, 于是 mainposition
+     可能算出该节点区之后的地址; 那种地址既不是只读节点区本身, 其 value 也恰为 nil,
+     会绕过扩容直接写入只读页. 这里按"表尚无节点数组"判断, 保证先扩容再插入. */
+  if (!ttisnil(gval(mp)) || t->node == dummynode) {
     Node *othern;
     Node *n = getfreepos(t);  /* get a free place */
     if (n == NULL) {  /* cannot find a free place? */

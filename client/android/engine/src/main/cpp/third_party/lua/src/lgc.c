@@ -164,8 +164,12 @@ static int traversetable (global_State *g, Table *h) {
     markobject(g, h->metatable);
   mode = gfasttm(g, h->metatable, TM_MODE);
   if (mode && ttisstring(mode)) {  /* is there a weak mode? */
-    weakkey = (strchr(svalue(mode), 'k') != NULL);
-    weakvalue = (strchr(svalue(mode), 'v') != NULL);
+    /* 字符串数据是柔性数组成员, 其长度由 TString::len 给出; 按长度扫描而不是
+       依赖终止符, 既避免越界读取, 也不受缓冲区检查实现影响. */
+    const char *modeStr = svalue(mode);
+    const size_t modeLen = tsvalue(mode)->len;
+    weakkey = (memchr(modeStr, 'k', modeLen) != NULL);
+    weakvalue = (memchr(modeStr, 'v', modeLen) != NULL);
     if (weakkey || weakvalue) {  /* is really weak? */
       h->marked &= ~(KEYWEAK | VALUEWEAK);  /* clear bits */
       h->marked |= cast_byte((weakkey << KEYWEAKBIT) |

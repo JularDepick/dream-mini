@@ -138,3 +138,12 @@ static_assert(offsetof(Ogre::Ogre_EntityData_layout32, mMotionDatas) == 0x18, "o
 static_assert(offsetof(Ogre::Ogre_EntityData_layout32, mExtraReses) == 0x24, "offset mismatch");
 
 }  // namespace Ogre
+
+/* 布局断言: 偏移取自结构注释里的 +0xNN. */
+static_assert(offsetof(Ogre::Ogre_EntityData_layout32, refCount) == 4, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_EntityData_layout32, name) == 8, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_EntityData_layout32, flag0c) == 12, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_EntityData_layout32, mCollectionArg) == 16, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_EntityData_layout32, mpMainRes) == 20, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_EntityData_layout32, mMotionDatas) == 24, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_EntityData_layout32, mExtraReses) == 36, "offset mismatch");

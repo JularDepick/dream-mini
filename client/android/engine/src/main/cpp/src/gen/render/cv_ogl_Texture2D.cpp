@@ -45,3 +45,6 @@ static_assert(offsetof(cv::ogl::cv_ogl_Texture2D_layout32, f0004_u32) == 4, "off
 static_assert(offsetof(cv::ogl::cv_ogl_Texture2D_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(cv::ogl::cv_ogl_Texture2D_layout32, f000c_u32) == 12, "offset mismatch");
 static_assert(offsetof(cv::ogl::cv_ogl_Texture2D_layout32, f0010_u32) == 16, "offset mismatch");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(cv::ogl::cv_ogl_Texture2D_layout32, f0000_u32) == 0, "offset mismatch");

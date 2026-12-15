@@ -156,3 +156,6 @@ void jsonxx::Array::xml(unsigned int, _cg_tmpl_std_basic_string_char_std_char_tr
 static_assert(sizeof(jsonxx::jsonxx_Array_layout32) == 12, "sizeof mismatch for jsonxx::Array");
 static_assert(offsetof(jsonxx::jsonxx_Array_layout32, f0004_ptr) == 4, "offset mismatch");
 static_assert(offsetof(jsonxx::jsonxx_Array_layout32, f0008_ptr) == 8, "offset mismatch");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(jsonxx::jsonxx_Array_layout32, f0000_u32) == 0, "offset mismatch");

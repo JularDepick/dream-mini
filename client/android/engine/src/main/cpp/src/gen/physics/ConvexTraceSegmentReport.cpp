@@ -114,3 +114,15 @@ static_assert(offsetof(ConvexTraceSegmentReport_layout32, f016c_f32) == 364, "of
 static_assert(offsetof(ConvexTraceSegmentReport_layout32, f0170_f32) == 368, "offset mismatch");
 static_assert(offsetof(ConvexTraceSegmentReport_layout32, f0174_f32) == 372, "offset mismatch");
 static_assert(offsetof(ConvexTraceSegmentReport_layout32, f0178_u32) == 376, "offset mismatch");
+static_assert(offsetof(ConvexTraceSegmentReport_layout32, _pad_0008) == 8, "offset mismatch");
+static_assert(offsetof(ConvexTraceSegmentReport_layout32, _pad_000e) == 14, "offset mismatch");
+static_assert(offsetof(ConvexTraceSegmentReport_layout32, _pad_001c) == 28, "offset mismatch");
+static_assert(offsetof(ConvexTraceSegmentReport_layout32, _pad_002c) == 44, "offset mismatch");
+static_assert(offsetof(ConvexTraceSegmentReport_layout32, _pad_003c) == 60, "offset mismatch");
+static_assert(offsetof(ConvexTraceSegmentReport_layout32, _pad_004c) == 76, "offset mismatch");
+static_assert(offsetof(ConvexTraceSegmentReport_layout32, _pad_006c) == 108, "offset mismatch");
+static_assert(offsetof(ConvexTraceSegmentReport_layout32, _pad_007c) == 124, "offset mismatch");
+static_assert(offsetof(ConvexTraceSegmentReport_layout32, _pad_011e) == 286, "offset mismatch");
+static_assert(offsetof(ConvexTraceSegmentReport_layout32, _pad_013c) == 316, "offset mismatch");
+static_assert(offsetof(ConvexTraceSegmentReport_layout32, _pad_0140) == 320, "offset mismatch");
+static_assert(offsetof(ConvexTraceSegmentReport_layout32, _pad_0154) == 340, "offset mismatch");

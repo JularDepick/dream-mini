@@ -4,6 +4,7 @@
 ** See Copyright Notice in lua.h
 */
 
+#include <android/log.h>
 #include <ctype.h>
 #include <stdarg.h>
 #include <stdio.h>
@@ -110,6 +111,10 @@ static void pushstr (lua_State *L, const char *str) {
 /* this function handles only `%d', `%c', %f, %p, and `%s' formats */
 const char *luaO_pushvfstring (lua_State *L, const char *fmt, va_list argp) {
   int n = 1;
+  if (fmt == NULL) {
+    __android_log_print(ANDROID_LOG_WARN, "lua.dbg", "pushvfstring: null fmt");
+    fmt = "(null)";
+  }
   pushstr(L, "");
   for (;;) {
     const char *e = strchr(fmt, '%');
@@ -180,6 +185,15 @@ const char *luaO_pushfstring (lua_State *L, const char *fmt, ...) {
 
 
 void luaO_chunkid (char *out, const char *source, size_t bufflen) {
+  if (source == NULL) {
+    /* 无来源信息时给出占位名, 避免对空指针做字符串扫描. */
+    __android_log_print(ANDROID_LOG_WARN, "lua.dbg", "chunkid: null source");
+    if (bufflen > 0) {
+      out[0] = '?';
+      out[bufflen - 1] = '\0';
+    }
+    return;
+  }
   if (*source == '=') {
     strncpy(out, source+1, bufflen);  /* remove first char */
     out[bufflen-1] = '\0';  /* ensures null termination */

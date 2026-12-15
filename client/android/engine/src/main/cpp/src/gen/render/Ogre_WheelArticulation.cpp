@@ -41,3 +41,6 @@ void Ogre::WheelArticulation::setVelocity(float)
 
 static_assert(sizeof(Ogre::Ogre_WheelArticulation_layout32) == 20, "sizeof mismatch for Ogre::WheelArticulation");
 static_assert(offsetof(Ogre::Ogre_WheelArticulation_layout32, f0004_ptr) == 4, "offset mismatch");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(Ogre::Ogre_WheelArticulation_layout32, f0010_u8) == 16, "offset mismatch");

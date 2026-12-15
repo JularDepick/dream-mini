@@ -171,3 +171,17 @@ static_assert(offsetof(Ogre::Ogre_ObjectMotion_layout32, mLodLevel) == 56, "offs
 // 宿主 vptr 8 字节时字段整体后移 4 字节, 再按类对齐补到 0x40.
 static_assert(sizeof(void*) == 8 ? sizeof(Ogre::ObjectMotion) == 64 : sizeof(Ogre::ObjectMotion) == 60,
               "host sizeof must follow vptr width and class alignment");
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(Ogre::Ogre_ObjectMotion_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ObjectMotion_layout32, mState) == 4, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ObjectMotion_layout32, mLifeCtrlSlot) == 8, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ObjectMotion_layout32, mElementDataSlot) == 12, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ObjectMotion_layout32, mAnimDataSlot) == 16, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ObjectMotion_layout32, mFlag14) == 20, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ObjectMotion_layout32, _pad0015) == 21, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ObjectMotion_layout32, mFlag24) == 36, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ObjectMotion_layout32, _pad0025) == 37, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ObjectMotion_layout32, mRate34) == 52, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ObjectMotion_layout32, mLodLevel) == 56, "offset mismatch");
+static_assert(sizeof(Ogre::Ogre_ObjectMotion_layout32) == 60, "sizeof mismatch");

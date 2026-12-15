@@ -132,3 +132,9 @@ static_assert(offsetof(physx::Gu::physx_Gu_BV32Tree_layout32, mMeshSlot) == 0x00
 static_assert(offsetof(physx::Gu::physx_Gu_BV32Tree_layout32, mNbNodes) == 0x14, "offset mismatch");
 static_assert(offsetof(physx::Gu::physx_Gu_BV32Tree_layout32, mNodesSlot) == 0x1c, "offset mismatch");
 static_assert(offsetof(physx::Gu::physx_Gu_BV32Tree_layout32, mUpdate) == 0x28, "offset mismatch");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(physx::Gu::physx_Gu_BV32Tree_layout32, f0004_u32) == 4, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_BV32Tree_layout32, f0008_u32) == 8, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_BV32Tree_layout32, f000c_u32) == 12, "offset mismatch");
+static_assert(offsetof(physx::Gu::physx_Gu_BV32Tree_layout32, f0010_u32) == 16, "offset mismatch");

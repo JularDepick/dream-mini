@@ -33,7 +33,7 @@
 libc++ 编出来是 `std::__ndk1::basic_string`. 直接比 mangled 名字会得到 43 个假差异,
 必须先 `c++filt` 反解再把 `std::__ndk1::` 与 `std::basic_string<...>` 归一化再比.
 
-数据来源: `temp/legacy32/apk/lib/armeabi-v7a/libAppPlayJNI.so`, 脚本在 `temp/mmkv-up/`.
+数据来源: 原版 32 位主库 libAppPlayJNI.so 与离线比对脚本, 两者都不随仓库保留.
 
 ### 2.2 判据
 

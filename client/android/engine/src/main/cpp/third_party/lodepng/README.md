@@ -23,7 +23,7 @@
 
 ### 2.1 从原库只读数据直接读到版本号
 
-原库镜像 \`temp/trials/engine-p0-impl/patch/in/native_image_full.bin\` 偏移 0x1a6d5bc 附近
+原库镜像(不随仓库保留)偏移 0x1a6d5bc 附近
 是 lodepng 错误文案表的尾部, 紧接着就是版本字符串:
 
 \`\`\`

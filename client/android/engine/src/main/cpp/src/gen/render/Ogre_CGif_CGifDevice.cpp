@@ -594,3 +594,9 @@ static_assert(offsetof(Ogre::CGif::Ogre_CGif_CGifDevice_layout32, mGifSlot) == 4
 static_assert(offsetof(Ogre::CGif::Ogre_CGif_CGifDevice_layout32, mAnimateBegin) == 8, "offset mismatch");
 static_assert(offsetof(Ogre::CGif::Ogre_CGif_CGifDevice_layout32, mAnimateEnd) == 12, "offset mismatch");
 static_assert(offsetof(Ogre::CGif::Ogre_CGif_CGifDevice_layout32, mAnimateCap) == 16, "offset mismatch");
+
+/* 布局断言: 偏移取自结构注释里的 +0xNN. */
+static_assert(offsetof(Ogre::CGif::Ogre_CGif_CGifDevice_layout32, mGifSlot) == 4, "offset mismatch");
+static_assert(offsetof(Ogre::CGif::Ogre_CGif_CGifDevice_layout32, mAnimateBegin) == 8, "offset mismatch");
+static_assert(offsetof(Ogre::CGif::Ogre_CGif_CGifDevice_layout32, mAnimateEnd) == 12, "offset mismatch");
+static_assert(offsetof(Ogre::CGif::Ogre_CGif_CGifDevice_layout32, mAnimateCap) == 16, "offset mismatch");

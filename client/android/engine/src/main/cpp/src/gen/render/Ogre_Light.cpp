@@ -285,3 +285,20 @@ static_assert(offsetof(Ogre::Ogre_Light_layout32, mAttenuation) == 0x120, "offse
 static_assert(offsetof(Ogre::Ogre_Light_layout32, mRange) == 0x124, "offset mismatch");
 
 }  // namespace Ogre
+
+/* 布局断言: 偏移取自结构注释里的 +0xNN. */
+static_assert(offsetof(Ogre::Ogre_Light_layout32, refCount) == 4, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Light_layout32, _pad_0008) == 8, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Light_layout32, mUnkDD) == 221, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Light_layout32, mLightType) == 224, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Light_layout32, mShadow) == 228, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Light_layout32, mSpotFlag) == 229, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Light_layout32, mUnkE6) == 230, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Light_layout32, mEnabled) == 231, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Light_layout32, mUnkE8) == 232, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Light_layout32, mColorA) == 236, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Light_layout32, mColorB) == 252, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Light_layout32, mSpotParams) == 268, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Light_layout32, mSpotParamCached) == 284, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Light_layout32, mAttenuation) == 288, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Light_layout32, mRange) == 292, "offset mismatch");

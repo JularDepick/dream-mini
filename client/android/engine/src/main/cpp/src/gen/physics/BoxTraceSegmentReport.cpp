@@ -24,3 +24,4 @@ static_assert(offsetof(BoxTraceSegmentReport_layout32, f0000_vfptr) == 0, "offse
 static_assert(offsetof(BoxTraceSegmentReport_layout32, f0030_u32) == 48, "offset mismatch");
 static_assert(offsetof(BoxTraceSegmentReport_layout32, f0034_u32) == 52, "offset mismatch");
 static_assert(offsetof(BoxTraceSegmentReport_layout32, f0038_u32) == 56, "offset mismatch");
+static_assert(offsetof(BoxTraceSegmentReport_layout32, _pad_0004) == 4, "offset mismatch");

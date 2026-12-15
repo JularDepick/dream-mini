@@ -150,3 +150,6 @@ static_assert(sizeof(ozcollide::ozcollide_AABBTreePolyBuilder_layout32) == 16, "
 static_assert(offsetof(ozcollide::ozcollide_AABBTreePolyBuilder_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(ozcollide::ozcollide_AABBTreePolyBuilder_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(ozcollide::ozcollide_AABBTreePolyBuilder_layout32, f000c_ptr) == 12, "offset mismatch");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(ozcollide::ozcollide_AABBTreePolyBuilder_layout32, f0000_u32) == 0, "offset mismatch");

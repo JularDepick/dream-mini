@@ -19,9 +19,9 @@
 
 ## 二 版本判定依据
 
-数据来源: 原库镜像 `temp/trials/ghidra/native_image_full.bin`(35,387,500 字节,
+数据来源: 原库镜像(35,387,500 字节,
 sha256 `f8efe8a90a8aafe35365d9a60490c67f8e70aadd4a5ff87a94895dd4ac8c2db2`)与
-`temp/trials/ghidra/symbols.tsv`(72,775 条符号), 由 `temp/lua02/` 下的脚本复算。
+导出的符号表(72,775 条符号), 由离线脚本复算;镜像与符号表都不随仓库保留。
 
 ### 2.1 导出符号面
 

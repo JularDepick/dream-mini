@@ -34,3 +34,8 @@ static_assert(sizeof(JointSphericalLocoMotion_layout32) == 40, "sizeof mismatch 
 static_assert(offsetof(JointSphericalLocoMotion_layout32, mQuatX) == 20, "offset mismatch");
 static_assert(offsetof(JointSphericalLocoMotion_layout32, mQuatW) == 32, "offset mismatch");
 static_assert(offsetof(JointSphericalLocoMotion_layout32, mLimit) == 36, "offset mismatch");
+static_assert(offsetof(JointSphericalLocoMotion_layout32, f0000_vfptr) == 0, "offset mismatch");
+static_assert(offsetof(JointSphericalLocoMotion_layout32, f0004_u32) == 4, "offset mismatch");
+static_assert(offsetof(JointSphericalLocoMotion_layout32, _pad_0008) == 8, "offset mismatch");
+static_assert(offsetof(JointSphericalLocoMotion_layout32, mQuatY) == 24, "offset mismatch");
+static_assert(offsetof(JointSphericalLocoMotion_layout32, mQuatZ) == 28, "offset mismatch");

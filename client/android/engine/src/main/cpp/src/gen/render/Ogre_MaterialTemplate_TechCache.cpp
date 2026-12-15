@@ -105,3 +105,29 @@ static_assert(offsetof(Ogre::Ogre_MaterialTemplate_TechCache_layout32, mState170
 static_assert(offsetof(Ogre::Ogre_MaterialTemplate_TechCache_layout32, mTransparentFlag) == 80, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_MaterialTemplate_TechCache_layout32, mMacroEnums) == 84, "offset mismatch");
 static_assert(sizeof(Ogre::MaterialTemplate::TechCache) >= 0x60, "下界: 原库 32 位布局 0x60");
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(Ogre::Ogre_MaterialTemplate_TechCache_layout32, mLod) == 0, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MaterialTemplate_TechCache_layout32, mUsage) == 4, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MaterialTemplate_TechCache_layout32, mName) == 8, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MaterialTemplate_TechCache_layout32, mShaderName) == 12, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MaterialTemplate_TechCache_layout32, mFallback) == 16, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MaterialTemplate_TechCache_layout32, mParamId) == 20, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MaterialTemplate_TechCache_layout32, mBuckets) == 24, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MaterialTemplate_TechCache_layout32, mBucketCount) == 28, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MaterialTemplate_TechCache_layout32, mShaderCount) == 32, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MaterialTemplate_TechCache_layout32, mBlendMode) == 36, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MaterialTemplate_TechCache_layout32, mCullMode) == 52, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MaterialTemplate_TechCache_layout32, mDepthBias) == 56, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MaterialTemplate_TechCache_layout32, mUnk3c) == 60, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MaterialTemplate_TechCache_layout32, mZWrite) == 64, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MaterialTemplate_TechCache_layout32, mZFunc) == 65, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MaterialTemplate_TechCache_layout32, mZTest) == 66, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MaterialTemplate_TechCache_layout32, _pad_0043) == 67, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MaterialTemplate_TechCache_layout32, mState170) == 68, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MaterialTemplate_TechCache_layout32, mTransparentFlag) == 80, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MaterialTemplate_TechCache_layout32, mUnk51) == 81, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MaterialTemplate_TechCache_layout32, mUnk52) == 82, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MaterialTemplate_TechCache_layout32, mUnk53) == 83, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MaterialTemplate_TechCache_layout32, mMacroEnums) == 84, "offset mismatch");
+static_assert(sizeof(Ogre::Ogre_MaterialTemplate_TechCache_layout32) == 96, "sizeof mismatch");

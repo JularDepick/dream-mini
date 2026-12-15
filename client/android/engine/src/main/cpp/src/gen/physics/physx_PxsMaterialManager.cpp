@@ -67,3 +67,6 @@ void physx::PxsMaterialManager::resize(unsigned int count)
 
 static_assert(sizeof(physx::physx_PxsMaterialManager_layout32) == 8, "sizeof mismatch for physx::PxsMaterialManager");
 static_assert(offsetof(physx::physx_PxsMaterialManager_layout32, f0004_u32) == 4, "offset mismatch");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(physx::physx_PxsMaterialManager_layout32, f0000_u32) == 0, "offset mismatch");

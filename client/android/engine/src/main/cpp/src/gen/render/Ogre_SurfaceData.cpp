@@ -181,3 +181,14 @@ static_assert(offsetof(Ogre::Ogre_SurfaceData_layout32, mElemBytes) == 0x18, "of
 static_assert(offsetof(Ogre::Ogre_SurfaceData_layout32, mRowPitch) == 0x1c, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_SurfaceData_layout32, mLayerPitch) == 0x20, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_SurfaceData_layout32, mData) == 0x24, "offset mismatch");
+
+/* 布局断言: 偏移取自结构注释里的 +0xNN. */
+static_assert(offsetof(Ogre::Ogre_SurfaceData_layout32, refCount) == 4, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SurfaceData_layout32, mFormat) == 8, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SurfaceData_layout32, mWidth) == 12, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SurfaceData_layout32, mHeight) == 16, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SurfaceData_layout32, mDepth) == 20, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SurfaceData_layout32, mElemBytes) == 24, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SurfaceData_layout32, mRowPitch) == 28, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SurfaceData_layout32, mLayerPitch) == 32, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SurfaceData_layout32, mData) == 36, "offset mismatch");

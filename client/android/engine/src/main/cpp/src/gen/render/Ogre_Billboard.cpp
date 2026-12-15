@@ -606,3 +606,21 @@ static_assert(offsetof(Ogre::Ogre_Billboard_layout32, mUV) == 0x184, "offset mis
 static_assert(offsetof(Ogre::Ogre_Billboard_layout32, mUV2) == 0x1a4, "offset mismatch");
 
 }  // namespace Ogre
+
+/* 布局断言: 偏移取自结构注释里的 +0xNN. */
+static_assert(offsetof(Ogre::Ogre_Billboard_layout32, mDebugVptr) == 224, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Billboard_layout32, mUnkFC) == 252, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Billboard_layout32, mUnk100) == 256, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Billboard_layout32, mAnimType) == 260, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Billboard_layout32, mUnk108) == 264, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Billboard_layout32, mBlendMode) == 268, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Billboard_layout32, mUnk110) == 272, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Billboard_layout32, mUnk111) == 273, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Billboard_layout32, mpBillboardData) == 276, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Billboard_layout32, mFrame) == 280, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Billboard_layout32, mDurationMs) == 284, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Billboard_layout32, mCorners) == 296, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Billboard_layout32, mpMaterial) == 320, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Billboard_layout32, mMatrix) == 324, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Billboard_layout32, mUV) == 388, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Billboard_layout32, mUV2) == 420, "offset mismatch");

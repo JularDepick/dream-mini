@@ -86,3 +86,10 @@ static_assert(offsetof(Ogre::Ogre_Resource_layout32, mFlag0c) == 12, "offset mis
 static_assert(offsetof(Ogre::Ogre_Resource_layout32, mCollectionArg) == 16, "offset mismatch");
 
 }  // namespace Ogre
+
+/* 布局断言: 偏移取自结构注释里的 +0xNN. */
+static_assert(offsetof(Ogre::Ogre_Resource_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Resource_layout32, mRefCount) == 4, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Resource_layout32, mName) == 8, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Resource_layout32, mFlag0c) == 12, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Resource_layout32, mCollectionArg) == 16, "offset mismatch");

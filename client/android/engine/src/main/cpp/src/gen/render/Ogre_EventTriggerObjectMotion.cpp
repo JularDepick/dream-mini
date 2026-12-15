@@ -395,3 +395,10 @@ static_assert(offsetof(Ogre::Ogre_EventTriggerObjectMotion_layout32, mEventsCap)
 static_assert(sizeof(void*) == 8 ? sizeof(Ogre::EventTriggerObjectMotion) == 80
                                  : sizeof(Ogre::EventTriggerObjectMotion) == 72,
               "host sizeof must follow vptr width and class alignment");
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(Ogre::Ogre_EventTriggerObjectMotion_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_EventTriggerObjectMotion_layout32, mEventsBegin) == 60, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_EventTriggerObjectMotion_layout32, mEventsEnd) == 64, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_EventTriggerObjectMotion_layout32, mEventsCap) == 68, "offset mismatch");
+static_assert(sizeof(Ogre::Ogre_EventTriggerObjectMotion_layout32) == 72, "sizeof mismatch");

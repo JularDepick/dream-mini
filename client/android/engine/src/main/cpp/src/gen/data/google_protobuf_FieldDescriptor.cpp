@@ -173,3 +173,17 @@ static_assert(offsetof(google::protobuf::FieldDescriptor, enum_type_) == 0x38, "
 static_assert(offsetof(google::protobuf::FieldDescriptor, options_) == 0x40, "options_ 偏移应为 0x40");
 static_assert(offsetof(google::protobuf::FieldDescriptor, has_default_value_) == 0x44, "has_default_value_ 偏移应为 0x44");
 #endif
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(google::protobuf::google_protobuf_FieldDescriptor_layout32, f0000_name) == 0, "offset mismatch");
+static_assert(offsetof(google::protobuf::google_protobuf_FieldDescriptor_layout32, f0004_full_name) == 4, "offset mismatch");
+static_assert(offsetof(google::protobuf::google_protobuf_FieldDescriptor_layout32, f0008_unk) == 8, "offset mismatch");
+static_assert(offsetof(google::protobuf::google_protobuf_FieldDescriptor_layout32, f0009_unk) == 9, "offset mismatch");
+static_assert(offsetof(google::protobuf::google_protobuf_FieldDescriptor_layout32, f0010_file) == 16, "offset mismatch");
+static_assert(offsetof(google::protobuf::google_protobuf_FieldDescriptor_layout32, f0021_unk) == 33, "offset mismatch");
+static_assert(offsetof(google::protobuf::google_protobuf_FieldDescriptor_layout32, f0028_containing_type) == 40, "offset mismatch");
+static_assert(offsetof(google::protobuf::google_protobuf_FieldDescriptor_layout32, f002c_containing_oneof) == 44, "offset mismatch");
+static_assert(offsetof(google::protobuf::google_protobuf_FieldDescriptor_layout32, f0030_extension_scope) == 48, "offset mismatch");
+static_assert(offsetof(google::protobuf::google_protobuf_FieldDescriptor_layout32, f0034_unk) == 52, "offset mismatch");
+static_assert(offsetof(google::protobuf::google_protobuf_FieldDescriptor_layout32, f0035_unk) == 53, "offset mismatch");
+static_assert(offsetof(google::protobuf::google_protobuf_FieldDescriptor_layout32, f0045_unk) == 69, "offset mismatch");

@@ -60,8 +60,9 @@ extern "C" {
 #define DREAM_MINI_HAS_FFMPEG 1
 #else
 /* 未启用 ffmpeg 时(默认配置), ffmpeg 类型退化为不完整类型, 只允许以指针形式出现在
- * 声明里; 真正使用这些类型的翻译单元(录像链路)由 CMake 在关闭时从源文件列表排除,
- * 因此不会有对不完整类型解引用的情况. 这样默认构建不需要任何 ffmpeg 产物. */
+ * 声明里; 真正解引用这些类型的翻译单元(OgreMCIWrap 与采集线程)由 CMake 在关闭时
+ * 从源文件列表排除, 编码封装改由 OgreMCIWrapOff.cpp 顶替, 因此不会有对不完整类型
+ * 解引用的情况. 这样默认构建不需要任何 ffmpeg 产物. */
 struct AVFormatContext; struct AVStream; struct AVCodecContext;
 struct AVFrame; struct AVPacket; struct AVIOContext; struct SwsContext;
 #define DREAM_MINI_HAS_FFMPEG 0

@@ -42,3 +42,8 @@ static_assert(sizeof(physx::BigConvexDataBuilder) == 12, "sizeof mismatch for ph
 static_assert(sizeof(physx::physx_BigConvexDataBuilder_layout32) == 12, "sizeof mismatch layout32");
 static_assert(offsetof(physx::BigConvexDataBuilder, f0004_bigConvex) == 4, "f0004 offset");
 static_assert(offsetof(physx::BigConvexDataBuilder, f0008_vertices) == 8, "f0008 offset");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(physx::physx_BigConvexDataBuilder_layout32, f0000_ptr) == 0, "offset mismatch");
+static_assert(offsetof(physx::physx_BigConvexDataBuilder_layout32, f0004_ptr) == 4, "offset mismatch");
+static_assert(offsetof(physx::physx_BigConvexDataBuilder_layout32, f0008_ptr) == 8, "offset mismatch");

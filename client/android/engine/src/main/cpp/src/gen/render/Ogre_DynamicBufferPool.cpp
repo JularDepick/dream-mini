@@ -99,3 +99,6 @@ static_assert(offsetof(Ogre::Ogre_DynamicBufferPool_layout32, f002c_ptr) == 44, 
 static_assert(offsetof(Ogre::Ogre_DynamicBufferPool_layout32, f0030_u32) == 48, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_DynamicBufferPool_layout32, f0034_u32) == 52, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_DynamicBufferPool_layout32, f0038_u32) == 56, "offset mismatch");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(Ogre::Ogre_DynamicBufferPool_layout32, f0000_u32) == 0, "offset mismatch");

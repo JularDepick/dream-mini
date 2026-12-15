@@ -38,3 +38,4 @@ void ScKinematicPoseUpdateTask::runInternal()
 static_assert(sizeof(ScKinematicPoseUpdateTask_layout32) == 36, "sizeof mismatch");
 static_assert(offsetof(ScKinematicPoseUpdateTask_layout32, mBodies) == 28, "offset mismatch");
 static_assert(offsetof(ScKinematicPoseUpdateTask_layout32, mNbBodies) == 32, "offset mismatch");
+static_assert(offsetof(ScKinematicPoseUpdateTask_layout32, f0000_vfptr) == 0, "offset mismatch");

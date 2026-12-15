@@ -41,3 +41,6 @@ static_assert(sizeof(Ogre::Ogre_VertexElement_layout32) == 4, "sizeof mismatch f
 static_assert(sizeof(Ogre::VertexElement) == 4, "rebuilt VertexElement must stay a 4-byte bitfield word");
 
 }
+
+/* 布局断言: 偏移取自结构注释里的 +0xNN. */
+static_assert(offsetof(Ogre::Ogre_VertexElement_layout32, mPacked) == 0, "offset mismatch");

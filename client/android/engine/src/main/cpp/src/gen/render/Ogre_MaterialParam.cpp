@@ -130,3 +130,12 @@ static_assert(offsetof(Ogre::Ogre_MaterialParam_layout32, mParamId) == 12, "offs
 static_assert(offsetof(Ogre::Ogre_MaterialParam_layout32, mValueSize) == 16, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_MaterialParam_layout32, mBytes) == 20, "offset mismatch");
 static_assert(sizeof(Ogre::Ogre_MaterialParam_layout32) == 0x54, "sizeof mismatch");
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(Ogre::Ogre_MaterialParam_layout32, mType) == 0, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MaterialParam_layout32, mName) == 4, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MaterialParam_layout32, mIndex) == 8, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MaterialParam_layout32, mParamId) == 12, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MaterialParam_layout32, mValueSize) == 16, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_MaterialParam_layout32, mBytes) == 20, "offset mismatch");
+static_assert(sizeof(Ogre::Ogre_MaterialParam_layout32) == 84, "sizeof mismatch");

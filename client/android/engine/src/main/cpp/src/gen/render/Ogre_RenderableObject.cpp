@@ -144,3 +144,9 @@ static_assert(offsetof(Ogre::RenderableObject, mLayer) == (sizeof(void*) == 8 ? 
               "mLayer 偏移不符");
 
 }  // namespace Ogre
+
+/* 布局断言: 偏移取自结构注释里的 +0xNN. */
+static_assert(offsetof(Ogre::Ogre_RenderableObject_layout32, mDebugVptr) == 224, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderableObject_layout32, mLayer) == 260, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderableObject_layout32, mRenderUsageBits) == 268, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RenderableObject_layout32, mCanSel) == 272, "offset mismatch");

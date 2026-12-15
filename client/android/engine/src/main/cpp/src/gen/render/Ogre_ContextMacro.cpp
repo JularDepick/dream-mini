@@ -133,3 +133,11 @@ static_assert(sizeof(Ogre::ContextMacro) >= 0x18, "layout below decompiled lower
 static_assert(sizeof(Ogre::Ogre_ContextMacro_layout32) == 24, "sizeof mismatch after layout extend");
 
 }  // namespace Ogre
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(Ogre::Ogre_ContextMacro_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ContextMacro_layout32, mName) == 4, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ContextMacro_layout32, mKeywordLo) == 8, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ContextMacro_layout32, mKeywordHi) == 12, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ContextMacro_layout32, mUnk10) == 16, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ContextMacro_layout32, mHash) == 20, "offset mismatch");
+static_assert(sizeof(Ogre::Ogre_ContextMacro_layout32) == 24, "sizeof mismatch");

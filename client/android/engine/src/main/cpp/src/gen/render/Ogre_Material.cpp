@@ -760,3 +760,26 @@ void Material::_serialize(Ogre::Archive& archive, int version)
   }
 }
 }  /* namespace Ogre */
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(Ogre::Ogre_Material_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Material_layout32, mMacroKey) == 24, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Material_layout32, _pad_012c) == 300, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Material_layout32, mName) == 304, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Material_layout32, mTemplateName) == 308, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Material_layout32, mTechName) == 312, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Material_layout32, mTemplate) == 316, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Material_layout32, mTransparent) == 320, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Material_layout32, mUnk141) == 321, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Material_layout32, mUnk142) == 322, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Material_layout32, _pad_0143) == 323, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Material_layout32, mParams) == 324, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Material_layout32, mBlendMode) == 336, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Material_layout32, mCullMode) == 352, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Material_layout32, mDepthBias) == 356, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Material_layout32, mUnk168) == 360, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Material_layout32, mZWrite) == 364, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Material_layout32, mZFunc) == 365, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Material_layout32, mZTest) == 366, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Material_layout32, _pad_016f) == 367, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Material_layout32, mState170) == 368, "offset mismatch");
+static_assert(sizeof(Ogre::Ogre_Material_layout32) == 380, "sizeof mismatch");

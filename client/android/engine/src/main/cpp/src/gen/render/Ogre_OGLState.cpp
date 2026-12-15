@@ -233,3 +233,6 @@ static_assert(offsetof(Ogre::Ogre_OGLState_layout32, f0054_u32) == 84, "offset m
 static_assert(offsetof(Ogre::Ogre_OGLState_layout32, f0058_u32) == 88, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_OGLState_layout32, f005c_u8) == 92, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_OGLState_layout32, f0068_u8) == 104, "offset mismatch");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(Ogre::Ogre_OGLState_layout32, f0000_u32) == 0, "offset mismatch");

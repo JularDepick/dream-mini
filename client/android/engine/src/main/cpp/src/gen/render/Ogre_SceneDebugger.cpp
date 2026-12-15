@@ -71,3 +71,6 @@ static_assert(offsetof(Ogre::Ogre_SceneDebugger_layout32, f0048_u32) == 72, "off
 static_assert(offsetof(Ogre::Ogre_SceneDebugger_layout32, f004c_u32) == 76, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_SceneDebugger_layout32, f0050_u32) == 80, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_SceneDebugger_layout32, f0054_u32) == 84, "offset mismatch");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(Ogre::Ogre_SceneDebugger_layout32, f0000_ptr) == 0, "offset mismatch");

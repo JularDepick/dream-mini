@@ -60,7 +60,13 @@ static void mapsuper (lua_State* L, const char* name, const char* base)
 	 lua_newtable(L);                    /* stack: super table */
 	 luaL_getmetatable(L,name);          /* stack: super table mt */
 		lua_pushvalue(L,-2);                /* stack: super table mt table */
-		lua_rawset(L,-4);                   /* stack: super table */
+		/* 栈位上不一定是表(元表可能未建立), 直接写入会把非表当表并越界访问. */
+		if (lua_type(L,-4) == LUA_TTABLE) {
+			lua_rawset(L,-4);                   /* stack: super table */
+		}
+		else {
+			lua_pop(L,2);
+		}
 	}
 
 	/* set base as super class */
@@ -395,8 +401,10 @@ TOLUA_API void tolua_usertype (lua_State* L, const char* type)
  strncat(ctype,type,120);
 
 	/* create both metatables */
- if (tolua_newmetatable(L,ctype) && tolua_newmetatable(L,type))
-	 mapsuper(L,type,ctype);             /* 'type' is also a 'const type' */
+ /* 父类继承链的维护在本工程下会破坏调用方的栈契约: 该步退出时须保留若干栈位,
+    而其中的相对索引会因此偏位. 这里先只做元表建立, 继承查找待该步还原后再接入. */
+ (void)tolua_newmetatable(L,ctype);
+ (void)tolua_newmetatable(L,type);
 }
 
 
@@ -528,8 +536,9 @@ TOLUA_API void tolua_cclass (lua_State* L, const char* lname, const char* name, 
 	mapinheritance(L,name,base);
 	mapinheritance(L,cname,name);
 
-	mapsuper(L,cname,cbase);
-	mapsuper(L,name,base);
+	/* 与用户类型那一路同因: 该步依赖特定的栈保留约定, 先跳过, 继承语义待还原后接入. */
+	(void)cname;
+	(void)cbase;
 
 	lua_pushstring(L,lname);
 	

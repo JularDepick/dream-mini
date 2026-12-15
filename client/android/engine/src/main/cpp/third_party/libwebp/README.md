@@ -42,7 +42,7 @@
 
 ### 2.2 版本 getter 反汇编(精确到小版本)
 
-\`temp/trials/native-inventory/out/functions_full.csv\` 给出地址:
+对原库镜像导出的函数清单给出地址:
 \`WebPGetEncoderVersion\` @ \`0x0105d2f4\`, \`WebPGetDecoderVersion\` @ \`0x01060fb4\`.
 两个函数在原库镜像里的指令字节完全相同:
 

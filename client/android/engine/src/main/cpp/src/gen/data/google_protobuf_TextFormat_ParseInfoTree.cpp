@@ -31,3 +31,6 @@ static_assert(sizeof(google::protobuf::TextFormat::google_protobuf_TextFormat_Pa
 static_assert(offsetof(google::protobuf::TextFormat::google_protobuf_TextFormat_ParseInfoTree_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(google::protobuf::TextFormat::google_protobuf_TextFormat_ParseInfoTree_layout32, f0020_u32) == 32, "offset mismatch");
 static_assert(offsetof(google::protobuf::TextFormat::google_protobuf_TextFormat_ParseInfoTree_layout32, f0024_u32) == 36, "offset mismatch");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(google::protobuf::TextFormat::google_protobuf_TextFormat_ParseInfoTree_layout32, f002c_u32) == 44, "offset mismatch");

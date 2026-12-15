@@ -43,3 +43,10 @@ static_assert(offsetof(Ogre::Ogre_RuntimeClass_layout32, mpFactory) == 12, "offs
 static_assert(offsetof(Ogre::Ogre_RuntimeClass_layout32, mpNext) == 16, "offset mismatch");
 
 }
+
+/* 布局断言: 偏移取自结构注释里的 +0xNN. */
+static_assert(offsetof(Ogre::Ogre_RuntimeClass_layout32, mName) == 0, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RuntimeClass_layout32, mpParent) == 4, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RuntimeClass_layout32, mKind) == 8, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RuntimeClass_layout32, mpFactory) == 12, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RuntimeClass_layout32, mpNext) == 16, "offset mismatch");

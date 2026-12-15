@@ -98,3 +98,11 @@ static_assert(sizeof(google::protobuf::io::ArrayInputStream) == 24 || sizeof(voi
 #if defined(__SIZEOF_POINTER__) && __SIZEOF_POINTER__ == 4
 static_assert(sizeof(google::protobuf::io::ArrayInputStream) == 24, "SIZE32_IO_ARRAYINPUTSTREAM: 32 位 sizeof 应为 24");
 #endif
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(google::protobuf::io::google_protobuf_io_ArrayInputStream_layout32, f0008_u32) == 8, "offset mismatch");
+static_assert(offsetof(google::protobuf::io::google_protobuf_io_ArrayInputStream_layout32, f0010_u32) == 16, "offset mismatch");
+static_assert(offsetof(google::protobuf::io::google_protobuf_io_ArrayInputStream_layout32, f0014_u32) == 20, "offset mismatch");
+
+/* 布局断言: sizeof 由最后一个带偏移的字段推出. */
+static_assert(sizeof(google::protobuf::io::google_protobuf_io_ArrayInputStream_layout32) == 24, "sizeof mismatch");

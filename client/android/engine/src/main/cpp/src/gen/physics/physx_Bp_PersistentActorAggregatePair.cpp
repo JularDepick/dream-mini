@@ -30,3 +30,8 @@ void physx::Bp::PersistentActorAggregatePair::_vt3()
 }
 
 static_assert(sizeof(physx::Bp::physx_Bp_PersistentActorAggregatePair_layout32) == 4, "sizeof mismatch for physx::Bp::PersistentActorAggregatePair");
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(physx::Bp::physx_Bp_PersistentActorAggregatePair_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(physx::Bp::physx_Bp_PersistentActorAggregatePair_layout32, _pad_0002) == 2, "offset mismatch");
+static_assert(sizeof(physx::Bp::physx_Bp_PersistentActorAggregatePair_layout32) == 4, "sizeof mismatch");

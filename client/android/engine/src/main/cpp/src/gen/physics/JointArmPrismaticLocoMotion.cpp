@@ -97,3 +97,4 @@ static_assert(offsetof(JointArmPrismaticLocoMotion_layout32, f002c_u32) == 44, "
 static_assert(offsetof(JointArmPrismaticLocoMotion_layout32, f0030_u32) == 48, "offset mismatch");
 static_assert(offsetof(JointArmPrismaticLocoMotion_layout32, f0034_u32) == 52, "offset mismatch");
 static_assert(offsetof(JointArmPrismaticLocoMotion_layout32, f0038_f32) == 56, "offset mismatch");
+static_assert(offsetof(JointArmPrismaticLocoMotion_layout32, _pad_0008) == 8, "offset mismatch");

@@ -39,3 +39,5 @@ static_assert(offsetof(DirtyShapeUpdatesTask_layout32, mTransformCache) == 28, "
 static_assert(offsetof(DirtyShapeUpdatesTask_layout32, mBoundsArray) == 32, "offset mismatch");
 static_assert(offsetof(DirtyShapeUpdatesTask_layout32, mShapes) == 36, "offset mismatch");
 static_assert(offsetof(DirtyShapeUpdatesTask_layout32, mNbShapes) == 1060, "offset mismatch");
+static_assert(offsetof(DirtyShapeUpdatesTask_layout32, f0000_vfptr) == 0, "offset mismatch");
+static_assert(offsetof(DirtyShapeUpdatesTask_layout32, _pad_0004) == 4, "offset mismatch");

@@ -37,3 +37,4 @@ static_assert(sizeof(ScKinematicUpdateTask_layout32) == 40, "sizeof mismatch for
 static_assert(offsetof(ScKinematicUpdateTask_layout32, mBodies) == 28, "offset mismatch");
 static_assert(offsetof(ScKinematicUpdateTask_layout32, mNbBodies) == 32, "offset mismatch");
 static_assert(offsetof(ScKinematicUpdateTask_layout32, mElapsedTime) == 36, "offset mismatch");
+static_assert(offsetof(ScKinematicUpdateTask_layout32, f0000_vfptr) == 0, "offset mismatch");

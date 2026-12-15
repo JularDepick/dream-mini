@@ -1296,3 +1296,6 @@ static_assert(offsetof(google::protobuf::internal::google_protobuf_internal_Gene
 }
 }
 }
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(google::protobuf::internal::google_protobuf_internal_GeneratedMessageReflection_layout32, f000c_unk) == 12, "offset mismatch");

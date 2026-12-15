@@ -165,3 +165,16 @@ static_assert(offsetof(physx::Bp::physx_Bp_BroadPhaseSap_layout32, mCreatedPairs
 static_assert(offsetof(physx::Bp::physx_Bp_BroadPhaseSap_layout32, mNbCreatedPairs) == 0x104, "offset mismatch");
 static_assert(offsetof(physx::Bp::physx_Bp_BroadPhaseSap_layout32, mDeletedPairs) == 0x10c, "offset mismatch");
 static_assert(offsetof(physx::Bp::physx_Bp_BroadPhaseSap_layout32, mNbDeletedPairs) == 0x110, "offset mismatch");
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(physx::Bp::physx_Bp_BroadPhaseSap_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(physx::Bp::physx_Bp_BroadPhaseSap_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(physx::Bp::physx_Bp_BroadPhaseSap_layout32, mBroadPhasePairs) == 236, "offset mismatch");
+static_assert(offsetof(physx::Bp::physx_Bp_BroadPhaseSap_layout32, _pad_00f0) == 240, "offset mismatch");
+static_assert(offsetof(physx::Bp::physx_Bp_BroadPhaseSap_layout32, mCreatedPairs) == 256, "offset mismatch");
+static_assert(offsetof(physx::Bp::physx_Bp_BroadPhaseSap_layout32, mNbCreatedPairs) == 260, "offset mismatch");
+static_assert(offsetof(physx::Bp::physx_Bp_BroadPhaseSap_layout32, _pad_0108) == 264, "offset mismatch");
+static_assert(offsetof(physx::Bp::physx_Bp_BroadPhaseSap_layout32, mDeletedPairs) == 268, "offset mismatch");
+static_assert(offsetof(physx::Bp::physx_Bp_BroadPhaseSap_layout32, mNbDeletedPairs) == 272, "offset mismatch");
+static_assert(offsetof(physx::Bp::physx_Bp_BroadPhaseSap_layout32, _pad_0114) == 276, "offset mismatch");
+static_assert(sizeof(physx::Bp::physx_Bp_BroadPhaseSap_layout32) == 448, "sizeof mismatch");

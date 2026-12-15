@@ -117,3 +117,6 @@ static_assert(offsetof(physx::Sq::physx_Sq_SceneQueryManager_layout32, f0070_u32
 static_assert(offsetof(physx::Sq::physx_Sq_SceneQueryManager_layout32, f0074_u32) == 116, "offset mismatch");
 static_assert(offsetof(physx::Sq::physx_Sq_SceneQueryManager_layout32, f007c_u32) == 124, "offset mismatch");
 static_assert(offsetof(physx::Sq::physx_Sq_SceneQueryManager_layout32, f008c_u8) == 140, "offset mismatch");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(physx::Sq::physx_Sq_SceneQueryManager_layout32, f0000_ptr) == 0, "offset mismatch");

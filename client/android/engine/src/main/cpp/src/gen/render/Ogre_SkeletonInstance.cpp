@@ -60,3 +60,6 @@ static_assert(offsetof(Ogre::Ogre_SkeletonInstance_layout32, f0018_u32) == 24, "
 static_assert(offsetof(Ogre::Ogre_SkeletonInstance_layout32, f001c_u32) == 28, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_SkeletonInstance_layout32, f0020_u32) == 32, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_SkeletonInstance_layout32, f0024_u32) == 36, "offset mismatch");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(Ogre::Ogre_SkeletonInstance_layout32, f0000_ptr) == 0, "offset mismatch");

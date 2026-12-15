@@ -97,3 +97,5 @@ static_assert(offsetof(JointRevoluteLocoMotion_layout32, f0004_ptr) == 4, "offse
 static_assert(offsetof(JointRevoluteLocoMotion_layout32, f0028_f32) == 40, "offset mismatch");
 static_assert(offsetof(JointRevoluteLocoMotion_layout32, f002c_u8) == 44, "offset mismatch");
 static_assert(offsetof(JointRevoluteLocoMotion_layout32, f0030_u32) == 48, "offset mismatch");
+static_assert(offsetof(JointRevoluteLocoMotion_layout32, _pad_0008) == 8, "offset mismatch");
+static_assert(offsetof(JointRevoluteLocoMotion_layout32, _pad_002d) == 45, "offset mismatch");
