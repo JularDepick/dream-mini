@@ -4,6 +4,7 @@
 #include "gen/th_abi.h"
 #include "gen/game/BaseSection.h"
 #include "game/ClientActor.h"
+#include "gen/game/WCoord.h"
 
 BlockElectricResist::BlockElectricResist()
 {
@@ -28,8 +29,21 @@ undefined4 BlockElectricResist::canProvidePower()
   return 1;
 }
 
-void BlockElectricResist::onBlockAdded(World*, WCoord const&)
+void BlockElectricResist::onBlockAdded(World* a1, WCoord const& a2)
 {
+  /* 原库先 updateAndPropagatePower(world,&pos), 再对六个邻接偏移逐一
+     notifyWireNeighborsOfNeighborChange(world,&neighbor). */
+  updateAndPropagatePower(a1, a2);
+  static const int kNeighbor[6][3] = {
+      {1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1}};
+  for (int i = 0; i < 6; i++) {
+    WCoord c;
+    c.x = a2.x + kNeighbor[i][0];
+    c.y = a2.y + kNeighbor[i][1];
+    c.z = a2.z + kNeighbor[i][2];
+    notifyWireNeighborsOfNeighborChange(a1, c);
+  }
+  return;
 }
 
 void BlockElectricResist::onBlockRemoved(World*, WCoord const&, int, int)

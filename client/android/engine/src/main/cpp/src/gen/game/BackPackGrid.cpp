@@ -4,6 +4,7 @@
 extern "C" int stub_func_0x00a37a18(...);
 extern "C" int stub_func_0x00a37b14(...);
 #include <cstring>
+#include <string>
 #include "gen/types.h"
 #include "gen/gnustl_abi.h"
 #include "gen/game/DefManager.h"
@@ -855,8 +856,12 @@ void BackPackGrid::setSidStr(char const* p1)
 }
 
 // ---- setUserdataStr @ 006f7fe4
-void BackPackGrid::setUserdataStr(char const*)
+void BackPackGrid::setUserdataStr(char const* a1)
 {
+  /* 原库取串长, 把 +0x34 的字符串成员赋值为该串. */
+  const size_t len = std::strlen(a1);
+  reinterpret_cast<std::string *>(reinterpret_cast<char *>(this) + 0x34)->assign(a1, len);
+  return;
 }
 
 static_assert(sizeof(BackPackGrid_layout32) == 60, "sizeof mismatch for BackPackGrid");
