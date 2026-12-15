@@ -2,6 +2,7 @@
 // class: ActorMoonMount
 #include "gen/game/ActorMoonMount.h"
 #include "gen/th_abi.h"
+#include "gen/render/Ogre_ScriptVM.h"
 
 
 static intptr_t iRam00d0e6d8 = 0;
@@ -109,6 +110,18 @@ void ActorMoonMount::OnActorMoonDismounted()
 
 void ActorMoonMount::OnActorMoonMounted()
 {
+  // 原库: +0x210 指针非空且其首字技能号在 {3479,3480} 内、+0x430 未置位时,
+  // 置位并调用 Lua 回调 onActorMoonMounted.
+  uint32_t obj = *thAt<0x210, uint32_t>(this);
+  if (*thAt<0x430, uint8_t>(this) == 0 && obj != 0) {
+    int32_t skill = *reinterpret_cast<int32_t *>((uintptr_t)obj);
+    if ((uint32_t)(skill + 0xfffff269u) < 2) {
+      *thAt<0x430, uint8_t>(this) = 1;
+      Ogre::ScriptVM *vm = Ogre::ScriptVM::game();
+      vm->callFunction("onActorMoonMounted", (const char *)0);
+    }
+  }
+  return;
 }
 
 void ActorMoonMount::doStarFireSkill()

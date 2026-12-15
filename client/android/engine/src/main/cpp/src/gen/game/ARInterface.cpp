@@ -166,6 +166,15 @@ void ARInterface::enableOrientationListener()
 
 void ARInterface::isSupportable()
 {
+  // 原库: 反射调用 org/appplay/lib/RendererManager.isAREngineSupportableJNI, 缓存布尔结果.
+  JavaMethodInvokerBuilder *uVar2 = JavaMethodInvokerFactory::obtain();
+  uVar2 = uVar2->setClassName("org/appplay/lib/RendererManager");
+  uVar2 = uVar2->setMethodName("isAREngineSupportableJNI");
+  uVar2 = uVar2->setSignature("()Z");
+  uVar2->call();
+  s_IsAREngineSupportable = (unsigned char)uVar2->getBoolean();
+  s_HasCheckAREngineSupportable = 1;
+  return;
 }
 
 // ---- removeRenderer @ 00e394a4
@@ -205,6 +214,14 @@ void ARInterface::set3D()
 
 void ARInterface::setFrontCamera()
 {
+  // 原库: 反射调用 org/appplay/lib/RendererManager.setFrontCameraJNI, 返回 bool.
+  JavaMethodInvokerBuilder *uVar1 = JavaMethodInvokerFactory::obtain();
+  uVar1 = uVar1->setClassName("org/appplay/lib/RendererManager");
+  uVar1 = uVar1->setMethodName("setFrontCameraJNI");
+  uVar1 = uVar1->setSignature("()Z");
+  uVar1->call();
+  uVar1->getBoolean();
+  return;
 }
 
 // ---- setMaskThreshold @ 0x00e3971c ----
@@ -233,10 +250,25 @@ void ARInterface::setMaxGradientBottom(float p1)
 
 void ARInterface::setPortrait()
 {
+  // 原库: 反射调用 org/appplay/lib/RendererManager.setPortraitJNI (void).
+  JavaMethodInvokerBuilder *uVar1 = JavaMethodInvokerFactory::obtain();
+  uVar1 = uVar1->setClassName("org/appplay/lib/RendererManager");
+  uVar1 = uVar1->setMethodName("setPortraitJNI");
+  uVar1 = uVar1->setSignature("()V");
+  uVar1->call();
+  return;
 }
 
 void ARInterface::setRearCamera()
 {
+  // 原库: 反射调用 org/appplay/lib/RendererManager.setRearCameraJNI, 返回 bool.
+  JavaMethodInvokerBuilder *uVar1 = JavaMethodInvokerFactory::obtain();
+  uVar1 = uVar1->setClassName("org/appplay/lib/RendererManager");
+  uVar1 = uVar1->setMethodName("setRearCameraJNI");
+  uVar1 = uVar1->setSignature("()Z");
+  uVar1->call();
+  uVar1->getBoolean();
+  return;
 }
 
 // ---- setRenderCameraBg @ 0x00e395e0 ----
@@ -289,6 +321,13 @@ void ARInterface::setShowSpecialBg(bool p1)
 
 void ARInterface::switchShowDebugDrawing()
 {
+  // 原库: 反射调用 org/appplay/lib/RendererManager.switchShowDebugDrawingJNI (void).
+  JavaMethodInvokerBuilder *uVar1 = JavaMethodInvokerFactory::obtain();
+  uVar1 = uVar1->setClassName("org/appplay/lib/RendererManager");
+  uVar1 = uVar1->setMethodName("switchShowDebugDrawingJNI");
+  uVar1 = uVar1->setSignature("()V");
+  uVar1->call();
+  return;
 }
 
 unsigned char ARInterface::s_HasCheckAREngineSupportable = 0;

@@ -189,8 +189,19 @@ void CBuffer::WriteUint32(unsigned int arg1)
   return;
 }
 
-void CBuffer::WriteUint64(unsigned long long)
+void CBuffer::WriteUint64(unsigned long long arg1)
 {
+  /* 原库 +0x0 字节为 0 时按大端序写出, 即 8 字节整体反转. */
+  unsigned long long v = arg1;
+  if ((*(unsigned char *)((char *)(const void *)this + 0x0)) == 0) {
+    unsigned char const *const src = reinterpret_cast<unsigned char const *>(&arg1);
+    unsigned char *const dst = reinterpret_cast<unsigned char *>(&v);
+    for (int i = 0; i < 8; i++) {
+      dst[i] = src[7 - i];
+    }
+  }
+  WriteData((char const *)&v, 8);
+  return;
 }
 
 // ---- WriteUint8 @ 00eb4034 ----

@@ -2,6 +2,7 @@
 // class: CSameToneSingleToken
 #include "gen/game/CSameToneSingleToken.h"
 #include "gen/th_abi.h"
+#include <cstring>
 
 CSameToneSingleToken::CSameToneSingleToken()
 {
@@ -41,12 +42,33 @@ undefined4 CSameToneSingleToken::getWord()
   return (*(unsigned short *)((char *)thAt<0x8>(this)));
 }
 
-void CSameToneSingleToken::Creat(unsigned short, char*, char*)
+void CSameToneSingleToken::Creat(unsigned short a1, char* a2, char* a3)
 {
+  /* 原库记录编号与名称指针, 按串长拷贝令牌到分配缓冲. */
+  char *const base = reinterpret_cast<char *>(this);
+  *reinterpret_cast<uint16_t *>(base + 8) = a1;
+  if (a3 != 0) {
+    const size_t len = std::strlen(a3);
+    char *const buf = new char[len + 1];
+    *reinterpret_cast<char **>(base + 0xc) = buf;
+    std::memcpy(buf, a3, len + 1);
+  }
+  *reinterpret_cast<char **>(base + 4) = a2;
+  return;
 }
 
-void CSameToneSingleToken::setDivideToken(char*)
+void CSameToneSingleToken::setDivideToken(char* a1)
 {
+  /* 原库按串长加一分配缓冲, 存到 +0xc 后拷贝字符串. */
+  const size_t len = a1 != 0 ? std::strlen(a1) : 0;
+  char *const copy = new char[len + 1];
+  *reinterpret_cast<char **>(reinterpret_cast<char *>(this) + 0xc) = copy;
+  if (a1 != 0) {
+    std::memcpy(copy, a1, len + 1);
+  } else {
+    copy[0] = '\0';
+  }
+  return;
 }
 
 static_assert(sizeof(CSameToneSingleToken_layout32) == 16, "sizeof mismatch for CSameToneSingleToken");

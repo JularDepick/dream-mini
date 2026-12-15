@@ -4,6 +4,19 @@
 #include "gen/game/_rebuild32.h"
 #include "gen/render/Ogre_ScriptVM.h"
 #include "gen/game/WCoord.h"
+#include "gen/gnustl_abi.h"
+#include "gen/game/Ogre.h"
+#include <cstring>
+#include <vector>
+
+namespace {
+/* 原库条目 0x20 字节: 前 0x1c 为普通字段, 末 4 字节为 COW 字符串槽. */
+struct GameItemEntry {
+  unsigned char head[0x1c];
+  uint32_t nameRep;
+};
+static_assert(sizeof(GameItemEntry) == 0x20, "GameItemEntry layout");
+}  // namespace
 
 GameMakerManager::GameMakerManager()
 {
@@ -390,20 +403,51 @@ GameMakerManager::~GameMakerManager()
 {
 }
 
-void GameMakerManager::addGameInitItem(GameInitItem const&)
+void GameMakerManager::addGameInitItem(GameInitItem const& a1)
 {
+  /* 原库把 0x20 字节的条目(前 0x1c 字段 + 末 4 字节 COW 字符串)压入 +0x30 的 vector. */
+  std::vector<GameItemEntry>& vec =
+      *reinterpret_cast<std::vector<GameItemEntry> *>(reinterpret_cast<char *>(this) + 0x30);
+  char const *const src = reinterpret_cast<char const *>(&a1);
+  GameItemEntry entry;
+  std::memcpy(entry.head, src, 0x1c);
+  entry.nameRep = 0;
+  gnustl_abi::assign_share(entry.nameRep, *reinterpret_cast<uint32_t const *>(src + 0x1c));
+  vec.push_back(entry);
+  return;
 }
 
-void GameMakerManager::addGameReviveItem(GameInitItem const&)
+void GameMakerManager::addGameReviveItem(GameInitItem const& a1)
 {
+  /* 原库把 0x20 字节的条目(前 0x1c 字段 + 末 4 字节 COW 字符串)压入 +0x3c 的 vector. */
+  std::vector<GameItemEntry>& vec =
+      *reinterpret_cast<std::vector<GameItemEntry> *>(reinterpret_cast<char *>(this) + 0x3c);
+  char const *const src = reinterpret_cast<char const *>(&a1);
+  GameItemEntry entry;
+  std::memcpy(entry.head, src, 0x1c);
+  entry.nameRep = 0;
+  gnustl_abi::assign_share(entry.nameRep, *reinterpret_cast<uint32_t const *>(src + 0x1c));
+  vec.push_back(entry);
+  return;
 }
 
 void GameMakerManager::addRuleMod(GameRuleMod const&)
 {
 }
 
-void GameMakerManager::addTeamDieTimes(int)
+void GameMakerManager::addTeamDieTimes(int p1)
 {
+  uint32_t team = (uint32_t)p1;
+  if (team == 999u) return;
+  if (team < 7u) {
+    // 原库: this + 0xaf8 起 7 个 0x10 字节的统计项, 对 team 项的计数加一.
+    *(int32_t *)((char *)this + 0xaf8 + team * 0x10) += 1;
+  } else {
+    // 原库日志: 源文件名, 行号 0x949, 附加参数 8.
+    Ogre::LogSetCurParam("F:/trunk/env2/client/miniGame/iworld/mod/GameMakerManager.cpp", 0x949, 8);
+    Ogre::LogMessage("GameMakerManager::addTeamDieTimes_int error! teamid=%d", team);
+  }
+  return;
 }
 
 void GameMakerManager::addTeamScore(int, int)

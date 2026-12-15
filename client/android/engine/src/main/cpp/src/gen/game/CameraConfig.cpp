@@ -49,6 +49,13 @@ CameraConfig::copyFrom(CameraConfig const* arg1)
 
 Ogre::Vector3 CameraConfig::getCameraLookDir()
 {
+  /* 原库把 this+0x28/0x2c/0x30 的三个浮点拷到隐藏的返回槽. */
+  char const *const base = reinterpret_cast<char const *>(this);
+  Ogre::Vector3 out;
+  out.x = *reinterpret_cast<float const *>(base + 0x28);
+  out.y = *reinterpret_cast<float const *>(base + 0x2c);
+  out.z = *reinterpret_cast<float const *>(base + 0x30);
+  return out;
 }
 
 Ogre::Vector3 CameraConfig::getCameraPosition()

@@ -9,13 +9,22 @@ extern "C" unsigned lodepng_decode_memory(unsigned char **out, unsigned *w, unsi
                                           unsigned char const *in, size_t insize, int colortype,
                                           unsigned bitdepth);
 extern "C" size_t lodepng_get_raw_size(unsigned w, unsigned h, void const *color);
+extern "C" unsigned lodepng_decode(unsigned char **out, unsigned *w, unsigned *h,
+                                    void *state, unsigned char const *in, size_t insize);
+extern "C" unsigned lodepng_encode(unsigned char **out, unsigned *outsize,
+                                    unsigned char const *in, unsigned w, unsigned h, void *state);
 extern "C" unsigned lodepng_zlib_compress(unsigned char **out, size_t *outsize,
                                           unsigned char const *in, size_t insize, void const *settings);
 extern "C" unsigned lodepng_zlib_decompress(unsigned char **out, size_t *outsize,
                                             unsigned char const *in, size_t insize, void const *settings);
 
-void lodepng::compress(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char&, _cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char_const const&, LodePNGCompressSettings const&)
+void lodepng::compress(std::vector<unsigned char>& a1, std::vector<unsigned char> const& a2,
+                       LodePNGCompressSettings const& a3)
 {
+  /* 原库把输入向量摊成 (数据指针, 字节数), 空向量传空指针, 转调字节串重载. */
+  unsigned char const* const in = a2.empty() ? 0 : &a2[0];
+  lodepng::compress(a1, in, static_cast<unsigned int>(a2.size()), a3);
+  return;
 }
 
 undefined4 lodepng::compress(std::vector<unsigned char>& a1, unsigned char const* a2,
@@ -32,21 +41,42 @@ undefined4 lodepng::compress(std::vector<unsigned char>& a1, unsigned char const
   return err;
 }
 
-void lodepng::decode(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char, unsigned int&, unsigned int&, lodepng::State&, _cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char_const)
+void lodepng::decode(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char a1, unsigned int& a2, unsigned int& a3, lodepng::State& a4, _cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char_const a5)
 {
+  /* 原库把输入向量摊成 (首指针, 字节数), 转调字节串重载. */
+  std::vector<unsigned char> const& src = reinterpret_cast<std::vector<unsigned char> const&>(a5);
+  unsigned char const* const in = src.empty() ? 0 : &src[0];
+  lodepng::decode(a1, a2, a3, a4, in, static_cast<unsigned int>(src.size()));
+  return;
 }
 
-int lodepng::decode(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char, unsigned int&, unsigned int&, lodepng::State&, unsigned char const*, unsigned int)
+int lodepng::decode(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char a1, unsigned int& a2, unsigned int& a3, lodepng::State& a4, unsigned char const* a5, unsigned int a6)
 {
-  return (int)0;
+  /* 原库经 C 入口解出像素, 按 info_raw 颜色模式算字节数后接到出参向量末尾. */
+  unsigned char* data = 0;
+  const unsigned err = lodepng_decode(&data, &a2, &a3, &a4, a5, a6);
+  if (err == 0 && data != 0) {
+    struct ColorHead { int colortype; unsigned bitdepth; };
+    ColorHead head = {0, 0};
+    const size_t size = lodepng_get_raw_size(a2, a3, &head);
+    reinterpret_cast<std::vector<unsigned char>&>(a1).insert(
+        reinterpret_cast<std::vector<unsigned char>&>(a1).end(), data, data + size);
+    std::free(data);
+  }
+  return static_cast<int>(err);
 }
 
 void lodepng::decode(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char, unsigned int&, unsigned int&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, LodePNGColorType, unsigned int)
 {
 }
 
-void lodepng::decode(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char, unsigned int&, unsigned int&, _cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char_const, LodePNGColorType, unsigned int)
+void lodepng::decode(std::vector<unsigned char>& a1, unsigned int& a2, unsigned int& a3,
+                     std::vector<unsigned char> const& a4, LodePNGColorType a5, unsigned int a6)
 {
+  /* 原库把输入向量摊成 (数据指针, 字节数), 空向量传空指针, 转调字节串重载. */
+  unsigned char const* const in = a4.empty() ? 0 : &a4[0];
+  lodepng::decode(a1, a2, a3, in, static_cast<unsigned int>(a4.size()), a5, a6);
+  return;
 }
 
 int lodepng::decode(std::vector<unsigned char>& a1, unsigned int& a2, unsigned int& a3,
@@ -71,8 +101,13 @@ int lodepng::decode(std::vector<unsigned char>& a1, unsigned int& a2, unsigned i
   return static_cast<int>(err);
 }
 
-void lodepng::decompress(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char&, _cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char_const const&, LodePNGDecompressSettings const&)
+void lodepng::decompress(std::vector<unsigned char>& a1, std::vector<unsigned char> const& a2,
+                         LodePNGDecompressSettings const& a3)
 {
+  /* 原库把输入向量摊成 (数据指针, 字节数), 空向量传空指针, 转调字节串重载. */
+  unsigned char const* const in = a2.empty() ? 0 : &a2[0];
+  lodepng::decompress(a1, in, static_cast<unsigned int>(a2.size()), a3);
+  return;
 }
 
 undefined4 lodepng::decompress(std::vector<unsigned char>& a1, unsigned char const* a2,
@@ -99,8 +134,18 @@ int lodepng::encode(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_cha
   return (int)0;
 }
 
-void lodepng::encode(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char, unsigned char const*, unsigned int, unsigned int, lodepng::State&)
+void lodepng::encode(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char a1, unsigned char const* a2, unsigned int a3, unsigned int a4, lodepng::State& a5)
 {
+  /* 原库经 C 入口编码, 成功后接到出参向量末尾并释放缓冲. */
+  unsigned char* data = 0;
+  unsigned size = 0;
+  lodepng_encode(&data, &size, a2, a3, a4, &a5);
+  if (data != 0) {
+    reinterpret_cast<std::vector<unsigned char>&>(a1).insert(
+        reinterpret_cast<std::vector<unsigned char>&>(a1).end(), data, data + size);
+    std::free(data);
+  }
+  return;
 }
 
 void lodepng::load_file(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)

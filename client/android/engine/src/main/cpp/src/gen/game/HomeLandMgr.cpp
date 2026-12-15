@@ -513,8 +513,27 @@ void HomeLandMgr::setSummonPet()
 {
 }
 
-void HomeLandMgr::setTranverseChunkSwitch(bool)
+void HomeLandMgr::setTranverseChunkSwitch(bool a1)
 {
+  /* 原库记录开关; 开启时清空遍历列表并释放每个节点, 再把首尾哨兵指回自身. */
+  char *const base = reinterpret_cast<char *>(this);
+  *reinterpret_cast<char *>(base + 0xd4) = static_cast<char>(a1);
+  if (a1) {
+    *reinterpret_cast<uint32_t *>(base + 0xd0) = 0;
+    *reinterpret_cast<uint32_t *>(base + 0xcc) = 0;
+    *reinterpret_cast<uint8_t *>(base + 0xd5) = 0;
+    void *node = *reinterpret_cast<void **>(base + 0xe0);
+    while (node != 0) {
+      void *const next = *reinterpret_cast<void **>(reinterpret_cast<char *>(node) + 8);
+      ::operator delete(node);
+      node = next;
+    }
+    *reinterpret_cast<char **>(base + 0xe4) = base + 0xdc;
+    *reinterpret_cast<uint32_t *>(base + 0xe0) = 0;
+    *reinterpret_cast<char **>(base + 0xe8) = base + 0xdc;
+    *reinterpret_cast<uint32_t *>(base + 0xec) = 0;
+  }
+  return;
 }
 
 void HomeLandMgr::showUnEditTip(World*, int)

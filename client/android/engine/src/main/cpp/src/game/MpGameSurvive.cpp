@@ -1757,6 +1757,18 @@ uint8_t auStack_24 [16];
 
 // ---- handleHeartBeat2Client @ 00a9d55c  (_ZN13MpGameSurvive22handleHeartBeat2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleHeartBeat2Client(uintptr_t p1) {
+  uintptr_t __b_p1 = (uintptr_t)p1;
+  game::ch::PB_HeartBeatCH pb;
+  pb.ParseFromArray(reinterpret_cast<const void *>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4));
+  if ((uint32_t)pb.BeatCode_ != 0) {
+    // 原库两次取 SystemTick, 第二次与 BeatCode 低 32 位求差, 按千分率折算成 ping 值写 +0xf8.
+    stub_Timer_getSystemTick();
+    uint32_t now = (uint32_t)stub_Timer_getSystemTick();
+    float f = (float)(uint32_t)(now - (uint32_t)pb.BeatCode_) / 1000.0f;
+    f = f * 20.0f;
+    fld_0xf8_u32() = (f < 0.0f) ? 0u : (uint32_t)(int32_t)f;
+  }
+  return;
 }
 
 // ---- handleSyncGridUserData2Client @ 00a9d5e8  (_ZN13MpGameSurvive29handleSyncGridUserData2ClientERK11tagPackData)

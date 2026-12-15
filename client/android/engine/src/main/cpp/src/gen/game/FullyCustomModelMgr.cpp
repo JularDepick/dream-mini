@@ -5,6 +5,8 @@
 #include "gen/game/ActorBody.h"
 #include "gen/game/WCoord.h"
 #include "gen/game/PackingFullyCustomModelMgr.h"
+#include "gen/game/FullyCustomModel.h"
+#include "gen/render/Ogre_Entity.h"
 
 FullyCustomModelMgr::FullyCustomModelMgr()
 {
@@ -431,6 +433,17 @@ void FullyCustomModelMgr::setCustomKeyFrame(int, _cg_tmpl_std_basic_string_char_
 
 void FullyCustomModelMgr::setCustomSequenceEndtime(int a1, int a2)
 {
+  /* 原库在角色实体与模型均存在时, 同时设置两者的自定义序列结束时间. */
+  if (f0000_u32 != 0 && f0004_u32 != 0) {
+    ActorBody *const body = reinterpret_cast<ActorBody *>(static_cast<uintptr_t>(f0000_u32));
+    Ogre::Entity *const entity = reinterpret_cast<Ogre::Entity *>(body->getEntity());
+    if (entity != 0) {
+      entity->setCustomSequenceEndtime(a1, a2);
+    }
+    reinterpret_cast<FullyCustomModel *>(static_cast<uintptr_t>(f0004_u32))
+        ->setCustomSequenceEndtime(a1, a2, 0);
+  }
+  return;
 }
 
 void FullyCustomModelMgr::setModelOverlayColor(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool)

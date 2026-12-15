@@ -8,6 +8,7 @@
 #include "gen/physics/physx_BigConvexData.h"
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
 #include "gen/render/Ogre_PhysXScene.h"
+#include "gen/render/cv_RNG.h"
 
 void cv::Canny(cv::_InputArray const&, cv::_OutputArray const&, double, double, int, bool)
 {
@@ -587,6 +588,8 @@ void cv::getTextSize(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_all
 
 undefined4 cv::getThreadNum()
 {
+  /* 原库直接返回固定线程数 0. */
+  return 0;
 }
 
 longlong cv::getTickCount()
@@ -613,10 +616,16 @@ void cv::hconcat(cv::_InputArray const&, cv::_OutputArray const&)
 
 void cv::idct(cv::_InputArray const &src, cv::_OutputArray const &dst, int flags)
 {
+  /* 原库对 dct 置逆变换位后转调. */
+  cv::dct(src, dst, flags | 1);
+  return;
 }
 
 void cv::idft(cv::_InputArray const &src, cv::_OutputArray const &dst, int flags, int nonzeroRows)
 {
+  /* 原库对 dft 置逆变换位后转调. */
+  cv::dft(src, dst, flags | 1, nonzeroRows);
+  return;
 }
 
 void cv::inRange(cv::_InputArray const&, cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&)
@@ -631,7 +640,7 @@ void cv::insertImageCOI(cv::_InputArray const&, void*, int)
 {
 }
 
-void cv::integral(cv::_InputArray const& a1, cv::_OutputArray const& a2, cv::_OutputArray const& a3, int a4)
+void cv::integral(cv::_InputArray const&, cv::_OutputArray const&, cv::_OutputArray const&, int)
 {
 }
 
@@ -949,10 +958,18 @@ void cv::randShuffle_(cv::_OutputArray const &dst, double iterFactor)
 
 void cv::randn(cv::_OutputArray const& a1, cv::_InputArray const& a2, cv::_InputArray const& a3)
 {
+  /* 原库取全局随机数发生器, 以正态分布方式填充. */
+  void *const rng = cv::theRNG();
+  reinterpret_cast<cv::RNG *>(rng)->fill(a1, 1, a2, a3, false);
+  return;
 }
 
 void cv::randu(cv::_OutputArray const& a1, cv::_InputArray const& a2, cv::_InputArray const& a3)
 {
+  /* 原库取全局随机数发生器, 以均匀分布方式填充. */
+  void *const rng = cv::theRNG();
+  reinterpret_cast<cv::RNG *>(rng)->fill(a1, 0, a2, a3, false);
+  return;
 }
 
 void cv::read(cv::FileNode const&, cv::Mat&, cv::Mat const&)
@@ -1119,8 +1136,27 @@ void cv::sum(cv::_InputArray const&)
 {
 }
 
-void cv::swap(cv::Mat&, cv::Mat&)
+void cv::swap(cv::Mat& a1, cv::Mat& a2)
 {
+  /* 原库逐字交换两个 Mat 的前 14 个 32 位字段, 再修正互指的数据指针. */
+  uint32_t *const p1 = reinterpret_cast<uint32_t *>(&a1);
+  uint32_t *const p2 = reinterpret_cast<uint32_t *>(&a2);
+  for (int i = 0; i < 14; i++) {
+    const uint32_t t = p1[i];
+    p1[i] = p2[i];
+    p2[i] = t;
+  }
+  const uint32_t self1 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&a1));
+  const uint32_t self2 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&a2));
+  if (p1[0xb] == self2 + 0xc) {
+    p1[0xb] = self1 + 0xc;
+    p1[10] = self1 + 2;
+  }
+  if (p2[0xb] == self1 + 0xc) {
+    p2[0xb] = self2 + 0xc;
+    p2[10] = self2 + 2;
+  }
+  return;
 }
 
 int * cv::tempfile(char const*)
