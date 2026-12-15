@@ -8,12 +8,12 @@
 
 | 项 | 值 |
 |:---:|:---:|
-| 原始文件 | assets/proto_comm.meta, proto_cs.meta, proto_hc.meta, proto_room.meta, proto_tconn.meta |
+| 原始文件 | client/android/app/src/main/assets/proto_comm.meta、proto_cs.meta、proto_hc.meta、proto_room.meta、proto_tconn.meta |
 | 加密算法 | ChunkedXor16 |
 | 密钥 | d6020800f4feff3f01000000d0ca0100 (16 字节周期) |
 | 明文编码 | GBK 编码 XML, 根标签 metalib |
 | 可读性 | 解密后为 GBK 编码的结构化文本, 已转 UTF-8 存档 |
-| 还原产物 | client/android/src/protos/decoded/*.meta.xml (已转 UTF-8) |
+| 还原产物 | 解密产物未随仓库保留; 解密方法见下段 |
 
 ChunkedXor16 的结构: 循环读取 u32 大端分块长度, 随后是该长度的密文; 密文逐字节异或 16 字节周期密钥, 每个分块起点重新对齐密钥。5 个文件的分块链累加长度与文件长度精确吻合。
 
@@ -43,7 +43,7 @@ metalib 是腾讯系 MMORPG 框架使用的接口定义语言, 不是 protobuf�
 | proto_tconn.meta | 1 | 16 | 2 | 2 | 17 | 50 |
 | 合计 | 7 | 847 | 20 | 77 | 1051 | 3715 |
 
-以上数字由 `scripts/parse_metalib.py` 按 XML 解析得出, 产物为 `client/android/src/decoded/proto/` 下的三张表。
+以上数字由 `scripts/parse_metalib.py` 按 XML 解析得出; 解析产物未随仓库保留。
 早先按文本出现次数统计会得到字段 3730, 多出的 15 处是被 XML 注释掉的 `<entry>`, 例如被注释的 `UinLocalBillDataList` 与 `LogData` 与 `CDKeyGiftUin`; 统计必须走 XML 解析而不是文本计数。
 同理, 后文「字段类型体系」的出现次数也不含这些注释条目。
 
@@ -176,12 +176,12 @@ proto_comm 的 macrosgroup 直接给出业务枚举取值, 例如:
 字段的二进制布局由 metalib 的 type 与 count 直接决定, 不需要额外推断。
 ## 与 .proto 的交叉对照
 
-`client/android/src/protos` 下的 4 个 `.proto` 与本文的 metalib 定义是**两套不同的编码体系**, 不是同一份 schema 的两种写法:
+`client/android/game/src/main/proto/` 下的 4 个 `.proto`(ch.proto、common.proto、hc.proto、room.proto) 与本文的 metalib 定义是**两套不同的编码体系**, 不是同一份 schema 的两种写法:
 
 | 项 | .proto | metalib |
 |:---:|:---:|:---:|
 | 命名 | 全部 `PB_` 前缀加渠道后缀 (`CH` `HC` `CS`) | 裸名, 无前缀 |
-| 数量 | 372 个 message | 611 个定义 (跨文件去重后 595 个结构体) |
+| 数量 | 378 个 message | 611 个定义 (跨文件去重后 595 个结构体) |
 | 用途 | 网络协议的 protobuf 编码 | 面向二进制序列化的 IDL |
 
 直接按名字比对**交集为 0**。剥掉 `PB_` 前缀与渠道后缀后, 有 28 组名字对应。对这 28 组做字段级比对, 结果:
@@ -197,4 +197,4 @@ proto_comm 的 macrosgroup 直接给出业务枚举取值, 例如:
 
 比对时需要注意一处统计口径: `proto_cs.meta` 内嵌了 `proto_comm` 与 `proto_tconn` 的完整拷贝, 同一结构会出现两次且字段完全相同, 必须先按结构名去重, 否则字段数会翻倍并得出错误的「不匹配」结论。
 
-产物: `client/android/src/decoded/proto/cross_proto_metalib.csv`, 由 `scripts/cross_proto_metalib.py` 生成。
+该对照的明细产物与生成脚本未随仓库保留。

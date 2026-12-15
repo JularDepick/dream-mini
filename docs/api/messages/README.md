@@ -14,6 +14,6 @@
 | 玩法与经营 | gameplay.md | 19 | 由消息名关键词聚类得到, 仅作导航 |
 | 其他消息 | other.md | 125 | 由消息名关键词聚类得到, 仅作导航 |
 
-说明: 模块划分由消息名关键词推断, 同一消息只归入第一个命中的模块, 因此各模块消息数之和等于总数 378, 与 `client/android/src/protos/messages.csv` 的行数一致。
+说明: 模块划分由消息名关键词推断, 同一消息只归入第一个命中的模块, 因此各模块消息数之和等于总数 378, 与 docs/api/protocol.md 第 6 节全量消息表的条数一致。
 
 口径: 378 条里 5 条为空气消息 (描述符里有消息定义但没有任何 field 项, 依次是 `PB_CloseDialogueCH` 与 `PB_CloseDialogueHC` 与 `PB_CloudRoomOwnerStartGameCH` 与 `PB_PlayerRestoreTransformSkinCH` 与 `PB_ResetRoundHC`), 另有 1 条不带 `PB_` 前缀的 `AssembleBlockInfo` (描述符里有定义但符号表里没有对应的类)。

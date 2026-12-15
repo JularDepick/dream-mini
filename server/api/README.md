@@ -1,6 +1,6 @@
 # 服务端 API 复现实现
 
-本目录是 迷你世界(MiniWorld) 0.53.0 客户端服务端的 Node 实现, 以 HTTP JSON 接口承载账号, 房间, 邮件, 地图与文本审核业务, 并在独立模块里实现会话层 PDU 帧与握手状态机. 接口事实全部来自 [docs/api](../../docs/api) 与 [client/android/src/protos](../../client/android/src/protos), 文档标为未能证实的内容一律不发明字段.
+本目录是 迷你世界(MiniWorld) 0.53.0 客户端服务端的 Node 实现, 以 HTTP JSON 接口承载账号, 房间, 邮件, 地图与文本审核业务, 并在独立模块里实现会话层 PDU 帧与握手状态机. 接口事实全部来自 [docs/api](../../docs/api) 与 [client/android/game/src/main/proto](../../client/android/game/src/main/proto), 文档标为未能证实的内容一律不发明字段.
 
 ## 技术栈
 
@@ -13,7 +13,7 @@
 | 测试 | node:test 与 node:assert, 不引入测试框架 |
 | 存储 | PostgreSQL 仓储为部署默认; 内存仓储仅用于单元测试 |
 
-运行时依赖为 fastify, dotenv, pg, embedded-postgres 四项; 平台二进制包 (如 Windows 的 `@embedded-postgres/windows-x64`) 放在可选依赖, 由 npm 按平台自动筛选, 解包约 114 MB. 平台包依赖 postinstall 建立符号链接, 若安装时跳过了脚本, 可执行 `npm rebuild @embedded-postgres/windows-x64` 补齐.
+运行时依赖为 fastify, dotenv, pg, embedded-postgres, ws 五项, 其中 ws 只服务 conn 长连接; 平台二进制包 (如 Windows 的 `@embedded-postgres/windows-x64`) 放在可选依赖, 由 npm 按平台自动筛选, 解包约 114 MB. 平台包依赖 postinstall 建立符号链接, 若安装时跳过了脚本, 可执行 `npm rebuild @embedded-postgres/windows-x64` 补齐.
 
 ## 目录结构
 
@@ -22,8 +22,9 @@ api/
 ├── .env.example        # 环境变量样例
 ├── .gitignore          # 忽略依赖, 环境变量实例与数据目录
 ├── package.json        # 包描述与脚本
+├── pnpm-lock.yaml      # 依赖锁定
+├── pnpm-workspace.yaml # pnpm 构建脚本放行清单
 ├── README.md           # 本文件
-├── var/                # 运行期数据目录, 内嵌 PostgreSQL 的 pgdata 与日志
 └── src/                # 全部源码
     ├── index.js            # 进程入口, 读配置并启动运行时
     ├── runtime.js          # 运行时生命周期: 启动与关闭顺序
@@ -106,11 +107,11 @@ api/
 全部项都有代码内默认值, .env 缺省时按默认值运行.
 
 | 变量 | 默认值 | 作用 |
-|:---:|:---:|:---|
+|:---:|:---:|:---:|
 | PORT | 61127 | HTTP 监听端口 |
 | HOST | 127.0.0.1 | HTTP 监听地址 |
 | LOG_LEVEL | info | fastify 日志级别 |
-| DATA_DIR | var | 运行期数据根目录, 相对路径以包根目录为基准 |
+| DATA_DIR | 包根目录下的数据目录 | 运行期数据根目录, 相对路径以包根目录为基准 |
 | API_PREFIX | /api/v1 | HTTP 路由统一前缀 |
 | SERVICE_VERSION | 0.1.0 | 健康检查与版本接口回报的服务版本 |
 | BODY_LIMIT_BYTES | 262144 | 请求体上限 |
@@ -135,7 +136,7 @@ api/
 | DB_USER | postgres | 数据库用户 |
 | DB_PASSWORD | postgres | 数据库口令 |
 | DB_NAME | dream_mini | 数据库名, 只允许字母, 数字与下划线 |
-| PGDATA_DIR | var/pgdata | 内嵌模式数据目录, 相对路径以包根目录为基准 |
+| PGDATA_DIR | 数据目录下的 pgdata 子目录 | 内嵌模式数据目录, 相对路径以包根目录为基准 |
 | DB_POOL_MAX | 10 | 连接池上限 |
 | DB_SSL | false | 是否要求数据库 TLS |
 | NODE_ENV | development | 运行环境标识 |
@@ -170,7 +171,7 @@ npm start
 ### 模式
 
 | 模式 | 触发条件 | 行为 |
-|:---:|:---:|:---|
+|:---:|:---:|:---:|
 | embedded | `DB_MODE=embedded` | 由 embedded-postgres 使用平台二进制在 `PGDATA_DIR` 初始化并启动实例, 端口取 `DB_PORT` |
 | external | `DB_MODE=external` | 不启动内嵌实例; 优先使用 `DATABASE_URL`, 否则用 `DB_HOST` 与 `DB_PORT` 组合连接 |
 
@@ -181,7 +182,7 @@ npm start
 时间为 unix 秒整数; 库侧使用下划线命名, 仓储层与 API 的 PascalCase 字段互转.
 
 | 表 | 主键 | 关键列 | 对应领域对象 |
-|:---:|:---:|:---|:---|
+|:---:|:---:|:---:|:---:|
 | schema_migrations | version | name, applied_at | 迁移版本记录 |
 | accounts | uin | account_name 唯一, passwd_hash, salt, uin_flag, account_create_time, last_login_time, silence_end_time | 账号与口令摘要 |
 | tickets | sig | uin 外键, sig_len, issued_at, expires_at | 登录票据 |
@@ -207,8 +208,8 @@ Uin 由 `account_uin_seq` 序列分配, 起点 1000, 取序列值与现有最大
 启动与停止都不用 embedded-postgres 自带的 start 与 stop, 原因是两者在 Windows 下依赖等待子进程输出里的就绪行或进程句柄, 本项目实测会一直挂住.
 
 | 阶段 | 做法 |
-|:---:|:---|
-| 启动 | 直接拉起平台包里的 postgres 二进制, 日志写到 `var/postgres.log`, 再用 TCP 探测端口直到就绪, 超时 `DB_START_TIMEOUT_MS` 则报错退出 |
+|:---:|:---:|
+| 启动 | 直接拉起平台包里的 postgres 二进制, 日志写到数据目录下的 postgres.log, 再用 TCP 探测端口直到就绪, 超时 `DB_START_TIMEOUT_MS` 则报错退出 |
 | 停止 | 优先 `pg_ctl -m fast -w -t 15 stop`, 失败回退强杀子进程, 最后清理可能残留的 postmaster.pid |
 | 陈旧 pid | 每次启动前检查 postmaster.pid: `pg_ctl status` 判定实例确实没在跑就删除该文件, 避免断电或强杀后无法再启动 |
 
@@ -219,7 +220,7 @@ Uin 由 `account_uin_seq` 序列分配, 起点 1000, 取序列值与现有最大
 ### 备份
 
 | 方式 | 做法 | 说明 |
-|:---:|:---|:---|
+|:---:|:---:|:---:|
 | 逻辑备份 | `pg_dump -h 127.0.0.1 -p 55432 -U postgres -Fc dream_mini > backup.dump` | 推荐, 与版本无关, 可跨平台恢复 |
 | 逻辑恢复 | `pg_restore -h 127.0.0.1 -p 55432 -U postgres -d dream_mini backup.dump` | 恢复前先建空库 |
 | 冷备 | 停服后整目录复制 `PGDATA_DIR` | 只允许在同一 PostgreSQL 大版本上恢复 |
@@ -231,14 +232,14 @@ Uin 由 `account_uin_seq` 序列分配, 起点 1000, 取序列值与现有最大
 全部接口挂在 `/api/v1` 前缀下, 请求与响应均为 JSON.
 
 | 路径 | 方法 | 语义来源 |
-|:---:|:---:|:---|
-| /health | GET | 本项目自定义, 回报服务标识, 运行时长与内存表计数 |
+|:---:|:---:|:---:|
+| /health | GET | 本项目自定义, 回报服务标识, 运行时长, 存储后端与各表记录数 |
 | /version | GET | docs/api/design.md 第 4 节版本闸门, 字段取自 PB_LoginRoomServerRes 的 MinVersion, MaxVersion, LatestVersion |
 | /account/register | POST | docs/api/design.md 第 3 节认证分支, 字段取 AuthInfo 的 AccountName 与 AccountPasswd |
 | /account/login | POST | 同上, 应答按 AuthJC{Uin, SigLen, Sig} 形态签发票据 |
 | /account/verify | POST | 同上, 校验 AuthJC 票据 |
 | /account/logout | POST | 同上, 注销票据 |
-| /account/profile | GET | client/android/src/protos/decoded/proto_comm.meta.xml 的 Account 结构与 proto_tconn 的 SigInfo.UinFlag |
+| /account/profile | GET | docs/api/design.md 第 3 节认证分支的 AuthJC 与 SigInfo.UinFlag |
 | /room/login | POST | docs/api/design.md 第 4 节, PB_LoginRoomServerReq{Uin} 与 PB_LoginRoomServerRes |
 | /room/list | POST | PB_GetRoomsInfoRes{ResultCode, RoomInfoList} 与 PB_RoomInfo 24 字段; 游标取 CSGetRoomsInfoReq.LastTimestamp, 应答补 RoomNum |
 | /room/join | POST | PB_JoinRoomRes{Result} 与 ePBJoinRoomResCode, 请求键取 CSJoinRoomReq{OwnerUin, Password} |
@@ -251,7 +252,7 @@ Uin 由 `account_uin_seq` 序列分配, 起点 1000, 取序列值与现有最大
 | /mail/send | POST | docs/api/servers.md 的 HttpMail 端点存在性; 字段为本项目自定义 |
 | /mail/list | GET | 同上 |
 | /mail/read | POST | 同上 |
-| /map/chunk | POST | docs/api/servers.md 的 HttpMap 端点与 client/android/src/protos/common.proto 的 PB_ChunkSaveDB |
+| /map/chunk | POST | docs/api/servers.md 的 HttpMap 端点与 client/android/game/src/main/proto/common.proto 的 PB_ChunkSaveDB |
 | /map/chunk | GET | 同上 |
 | /map/summary | GET | 同上, 汇总区块数量与地图编号 |
 | /check-string | POST | docs/api/servers.md 的 HttpCheckString 端点; 判定字段为本项目自定义 |
@@ -295,14 +296,14 @@ curl -s -X POST $B/map/chunk -H 'Content-Type: application/json' \
 协议事实与证据行号见 [client-rpc.md](../../docs/api/client-rpc.md), 本文件只讲实现与用法.
 
 | 入口 | 端点 | 帧封装 | 应答 |
-|:---:|:---|:---|:---|
+|:---:|:---:|:---:|:---:|
 | conn | WebSocket, 默认路径 / | MessagePack, 按开关整体 XXTEA | MessagePack 数组 |
 | HTTP RPC | GET 或 POST /<服务>/<方法> | MessagePack + 可选压缩 + XXTEA + URL 安全 base64, 附 sign | JSON 数组 [code, result] |
 
 ### conn 帧形态
 
 | 类别 | 数组形态 | 说明 |
-|:---:|:---|:---|
+|:---:|:---:|:---:|
 | 业务请求 | {0, 服务名, 方法名, seq, ts, 参数数组} | 6 元素 |
 | 业务应答 | {1, 服务名, 方法名, seq, ts, {code, result}} | 6 元素 |
 | 心跳与认证 | {0, seq} 或 {0, seq, token} | 3 元素 |
@@ -314,7 +315,7 @@ curl -s -X POST $B/map/chunk -H 'Content-Type: application/json' \
 ### 已实现的方法
 
 | 服务.方法 | 入参 | 出参 | 说明 |
-|:---:|:---|:---|:---|
+|:---:|:---:|:---:|:---:|
 | login.reg | {AccountName, Passwd, ...}, RoleInfo, 版本号 | authinfo | 注册并直接登录, 复用 account.register 与 login |
 | login.auth | {Uin, Passwd, ...}, 版本号 | authinfo | 按迷你号登录, 复用新增的 loginByUin |
 | login.test | 无 | {ok: 1} | 连通性自检 |
@@ -327,7 +328,7 @@ authinfo 的字段是 Uin, token, sign, isnewuser, other. 其中 sign 形如 `<s
 ### 与 REST 的关系
 
 | 项 | REST | 客户端通道 |
-|:---:|:---|:---|
+|:---:|:---:|:---:|
 | 前缀 | /api/v1 | conn 的 / 与 HTTP 的 /<服务>/<方法> |
 | 入参 | JSON | MessagePack |
 | 出参 | JSON 对象 | conn 为 MessagePack 数组, HTTP 为 JSON 数组 |
@@ -337,7 +338,7 @@ authinfo 的字段是 Uin, token, sign, isnewuser, other. 其中 sign 形如 `<s
 
 ### 部署要点
 
-客户端构建期已把服务端地址注入为 127.0.0.1, conn 端口沿用 4000, HTTP 沿用 8080 系列;
+客户端 conn 地址取 `config.lua` 的 `conn` 项, 端口沿用 4000, HTTP 沿用 8080 系列, 主机地址由打包环节写入, 本文未核实;
 部署时用 `adb reverse tcp:4000 tcp:61127` 一类映射把这些设备端口折到本服务端口.
 路径必须与客户端 config.lua 的 conn 地址一致, 该地址不带路径, 因此 `CHANNEL_WS_PATH=/`.
 
@@ -345,8 +346,8 @@ authinfo 的字段是 Uin, token, sign, isnewuser, other. 其中 sign 形如 `<s
 
 ```bash
 cd server/api
-npm test                 # 含 src/test/channels 下全部通道用例
-pnpm test:channels    # 只跑通道用例
+npm test                          # 含 src/test/channels 下全部通道用例
+pnpm test:channels                # 只跑通道用例
 node src/scripts/channel-demo.js   # 对已启动的服务跑 注册 -> 登录 -> 票据 -> 房间列表
 ```
 
@@ -355,7 +356,7 @@ node src/scripts/channel-demo.js   # 对已启动的服务跑 注册 -> 登录 -
 
 ## 协议层说明
 
-帧结构来自 `client/android/src/protos/decoded/proto_tconn.meta.xml`:
+帧结构来自 [docs/api/metalib.md](../../docs/api/metalib.md) 的传输帧层 (proto_tconn):
 
 ```text
 PDUFrame = PDUHead + Body
@@ -365,7 +366,7 @@ HeadLen  = 6 + 扩展头长度
 ```
 
 | 命令 | 值 | 扩展头字段 |
-|:---:|:---:|:---|
+|:---:|:---:|:---:|
 | PDU_CMD_NONE | 0 | 无 |
 | PDU_CMD_CHGSKEY | 1 | Type, Len, EncryptSkey |
 | PDU_CMD_QUEINFO | 2 | Pos, Max |
@@ -384,7 +385,7 @@ HeadLen  = 6 + 扩展头长度
 ## 已知边界
 
 | 项 | 状态 |
-|:---:|:---|
+|:---:|:---:|
 | 应用消息层 | 377 条 PB_* 消息未实现, PLAIN 载荷只记录字节数 |
 | 世界实时层 | RakNet 主机-客户端通道未实现 |
 | 加密算法 | AUTH 签名生成, CHGSKEY 会话密钥加密, SYN 随机串加密均未能证实, 当前按不透明字节处理 |
@@ -404,7 +405,7 @@ HeadLen  = 6 + 扩展头长度
 | 受限运行环境 | 内嵌模式需要创建子进程; 禁止派生子进程的容器或沙箱里只能使用 external 模式 |
 | 与官方客户端互通 | REST 不做互通. 客户端登录通道按客户端 Lua 代码实现, 但 XXTEA 密钥与 encrypt_zip 压缩算法只有原生侧常量, 需抓包核对后才能与真实客户端互解, 见 docs/api/client-rpc.md 第 5 节 |
 | 通道会话表 | 会话保存在进程内, 多实例部署时同一 uin 的 s2 不会跨实例共享, 需要粘性路由或改为共享存储 |
-| 账号数据来源 | 官方账号数据由主干 tools/ 下的数据迁移工具导出后导入本服务, 不在服务端直连官方接口 |
+| 账号数据来源 | 官方账号数据需由主干 tools/ 下的数据迁移工具导出后导入本服务, 该工具仍在规划中; 本服务不直连官方接口 |
 
 ## 测试与自检
 
@@ -429,9 +430,9 @@ conn 未认证心跳, 注册到登录到票据到房间列表全链路, 口令�
 ## 缺口处置路线
 
 | 缺口 | 处置方式 | 前置 | 完成判据 |
-|:---:|:---|:---|:---|
+|:---:|:---:|:---:|:---:|
 | 内嵌模式实机联调 | 在允许创建子进程的环境执行 npm start, 观察 initialise 与 start 日志 | 运行环境允许派生子进程 | 默认 embedded 模式可启动并返回 200 |
-| 应用消息层 377 条 PB_* 消息 | 以 client/android/src/protos/*.proto 为源生成无依赖的线格式编解码表, 按业务上线顺序补齐 | 需要 PLAIN 信封格式的证据 | 选定消息的往返与字段号一致 |
+| 应用消息层 377 条 PB_* 消息 | 以 client/android/game/src/main/proto/*.proto 为源生成无依赖的线格式编解码表, 按业务上线顺序补齐 | 需要 PLAIN 信封格式的证据 | 选定消息的往返与字段号一致 |
 | PLAIN 信封与消息码映射 | 先记录真实握手与业务帧, 再按帧结构反推 | 客户端真实流量 | 能解出一条真实业务帧 |
 | 房间通道与 protobuf 通道并存 | 以 CS* 结构实现房间侧, protobuf 侧暂只做透传 | 通道归属证据 | 两个通道不互相污染 |
 | RakNet 世界实时层 | 不在本服务端范围, 如需探活只做未连接 ping 应答 | 明确需求 | 房间存活探测可用 |

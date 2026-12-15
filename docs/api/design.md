@@ -6,9 +6,9 @@
 
 | 层 | 载体 | 证据 |
 |:---:|:---:|:---:|
-| 名称解析 | 腾讯 HTTPDNS | [已证实]client/android/src/assets/dnsconfig.ini 明文配置, 含 HTTP_DNS / HTTP_DNS_COOPERATOR 与 DNS_ID/DNS_KEY |
-| 传输帧层 | 自建 TCP PDU | [已证实]client/android/src/protos/decoded/proto_tconn.meta.xml 完整定义 PDUFrame/PDUHead/PDUBase/PDUExt |
-| 应用消息层 | protobuf 2.x, PB_ 前缀 | [已证实]377 条消息、1305 个字段名来自 .so 符号 |
+| 名称解析 | 腾讯 HTTPDNS | [已证实]client/android/app/src/main/assets/dnsconfig.ini 明文配置, 含 HTTP_DNS / HTTP_DNS_COOPERATOR 与 DNS_ID/DNS_KEY |
+| 传输帧层 | 自建 TCP PDU | [已证实]client/android/app/src/main/assets/proto_tconn.meta 解密后完整定义 PDUFrame/PDUHead/PDUBase/PDUExt |
+| 应用消息层 | protobuf 2.x, PB_ 前缀 | [已证实]378 条消息、1308 个字段名来自 .so 符号与描述符 |
 | 房间服层 | game::room 的 Req/Res 消息 | [已证实]PB_LoginRoomServerReq/Res、PB_GetRoomsInfoRes、PB_JoinRoomRes |
 | 世界实时层 | RakNet 承载的房主-客户端通道 | [已证实]RakNet 命名空间 823 个符号, RoomClient 102 个, GameNetClientMsgHandler 189 个 |
 
@@ -27,7 +27,7 @@
 
 ## 2. 传输帧格式(已证实)
 
-proto_tconn.meta.xml 给出的定义(原文为 metalib 描述语言):
+proto_tconn.meta 解密后给出的定义(原文为 metalib 描述语言):
 
 | 结构 | 成员 | 说明 |
 |:---:|:---:|:---:|
@@ -143,7 +143,7 @@ proto_tconn.meta.xml 给出的定义(原文为 metalib 描述语言):
 | 加密方式 | 密文与 16 字节固定密钥逐字节异或, 每个分块起点密钥重新对齐到 key[0] |
 | 自检结果 | 5 个文件全部逐字节自检通过, 分块链刚好吃满文件无余数 |
 | 明文格式 | GBK 编码的 metalib XML, 根标签 metalib, 内含 macro / macrosgroup / struct / union / entry |
-| 产物 | client/android/src/protos/decoded/ 下 5 个 .meta.xml(已转 UTF-8) |
+| 产物 | 解密产物未随仓库保留; 原始密文为 client/android/app/src/main/assets/proto_*.meta |
 | 分块明细 | proto_tconn 1 块 4953;proto_hc 1 块 47631;proto_room 1 块 16925;proto_comm 1 块 115464;proto_cs 3 块 |
 | proto_cs 特殊之处 | 第 1 块 115464 字节即 proto_comm 全文, 第 2 块 4953 字节即 proto_tconn 全文, 第 3 块 69974 字节为 cs 专属增量, 合计 190391 字节有效数据 |
 | 与 serverlist 的关系 | serverlist*.data 不适用这把密钥, 已实测排除, 见 docs/api/servers.md |

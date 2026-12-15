@@ -1,7 +1,7 @@
 # 连接与登录管理端 (dream-mini-mgr)
 
 基于 Next.js 的纯前端管理界面, 覆盖服务概览, 账号, 房间, 站内信与文本审核.
-本目录与 `api` 平级, 只通过 HTTP 调用 api, 不引用 api 源码, 不读写 api 的 `var/` 目录与数据库.
+本目录与 `api` 平级, 只通过 HTTP 调用 api, 不引用 api 源码, 不读写 api 的数据目录与数据库.
 
 ## 技术栈
 
@@ -20,8 +20,8 @@ mgr/
 ├── .gitignore                      # 忽略依赖, 构建产物与 .env
 ├── README.md                       # 本文件
 ├── next.config.ts                  # 构建期把环境变量写成字面量
-├── next-env.d.ts                   # Next.js 生成的类型声明
 ├── package.json                    # 包描述与脚本
+├── pnpm-lock.yaml                  # 依赖锁定
 ├── tsconfig.json                   # TypeScript 配置
 └── src/
     ├── app/
@@ -61,12 +61,12 @@ mgr/
 
 ## 环境变量
 
-全部变量都是构建期读取: `next.config.ts` 读取环境变量后生成 `src/lib/build-config.generated.ts`, 该文件是编译进产物的常量, 因此运行期改环境变量不生效。该生成文件被 `.gitignore` 忽略, 每次 `pnpm build` 或 `pnpm dev` 都会重新生成。
+全部变量都是构建期读取: `next.config.ts` 读取环境变量后在 `src/lib` 下生成构建期配置快照模块, 该模块是编译进产物的常量, 因此运行期改环境变量不生效。该生成文件被 `.gitignore` 忽略, 每次 `pnpm build` 或 `pnpm dev` 都会重新生成, `pnpm start` 不重新生成。
 
 | 变量 | 默认值 | 说明 |
-|:---:|:---:|:---|
+|:---:|:---:|:---:|
 | NEXT_PUBLIC_API_BASE | http://127.0.0.1:61127/api/v1 | api 地址, 必须带 `/api/v1` 前缀, 不要以斜杠结尾 |
-| NEXT_PUBLIC_API_TIMEOUT_MS | 8000 | 单次 http 请求超时, 单位毫秒, 页面请求与代理转发共用 |
+| NEXT_PUBLIC_API_TIMEOUT_MS | 8000 | 单次 http 请求超时, 单位毫秒, 上限 120000, 页面请求与代理转发共用 |
 | NEXT_PUBLIC_SERVICE_NAME | 连接与登录管理端 | 浏览器标题与页头品牌使用的服务名 |
 | NEXT_PUBLIC_SHOW_DEBUG_PANEL | false | 是否显示调试面板, 取 `true` 或 `false` |
 | - | 构建时自动生成 | 构建时间, 由 `next.config.ts` 写入生成的配置快照, 不需要手工配置 |
@@ -84,9 +84,9 @@ cp .env.example .env
 ## 与 api 的边界
 
 | 项 | 做法 |
-|:---:|:---|
+|:---:|:---:|
 | 源码 | 不 import `../api` 的任何模块, 本目录自带依赖与配置 |
-| 数据 | 不读写 api 的 `var/` 目录, 不连接 api 的数据库 |
+| 数据 | 不读写 api 的数据目录, 不连接 api 的数据库 |
 | 通信 | 只通过 HTTP; 浏览器侧请求 `/api/proxy/*`, 该路由由本项目的服务端转到 `NEXT_PUBLIC_API_BASE` |
 | 跨域 | 转发路由让浏览器只与同源通信, 不需要 api 开启 CORS |
 | 地址 | 转发目标只来自构建期配置, 不接受客户端传入地址, 页面没有地址输入框 |
@@ -101,13 +101,13 @@ pnpm build
 pnpm start
 ```
 
-默认地址为 http://127.0.0.1:3000 , 换端口用 `pnpm start -- -p 61200`.
+默认地址为 http://127.0.0.1:3000, 换端口用 `pnpm start -- -p 61200`.
 开发模式用 `pnpm dev`, 同样先复制 `.env`.
 
 ## 页面清单
 
 | 路由 | 页面 | 调用的接口 |
-|:---:|:---:|:---|
+|:---:|:---:|:---:|
 | / | 服务概览 | GET /health, GET /version |
 | /account | 账号 | POST /account/register, POST /account/login, POST /account/verify, POST /account/logout, GET /account/profile |
 | /rooms | 房间 | POST /room/list, POST /room/create, POST /room/update, POST /room/delete, POST /room/join |

@@ -2,7 +2,7 @@
 
 > 本文档只描述接口语义与报文字段, 不绑定服务端实现技术栈。文中出现的编码格式名是对客户端既有实现的**观测结果**, 用于说明线上字节长什么样; 实现方可以用任意能产生等价字节的库, 也可以自行实现编解码。
 
-本文件的消息名与字段名由客户端原生库的调试符号反推得到, 字段的二进制编号与类型则由同一库只读数据段里的序列化 FileDescriptorProto 恢复。两条信源互相独立, 逐字段比对 1308/1308 一致, 复现命令 `python scripts/extract_proto_fields.py`。
+本文件的消息名与字段名由客户端原生库的调试符号反推得到, 字段的二进制编号与类型则由同一库只读数据段里的序列化 FileDescriptorProto 恢复。两条信源互相独立, 逐字段比对 1308/1308 一致。
 
 ## 1. 统计
 
@@ -18,7 +18,7 @@
 
 ### 1.1 协议枚举面
 
-8 个枚举全部为文件级枚举, 无消息内嵌枚举, 因此不存在跨描述符同名合并的问题; 数值范围 0 到 102410, 本批 0 条别名与 0 条负值。清单位于 `client/android/src/decoded/proto/enums.csv` (407 行, 8 列, 后两列记录描述符字节的虚拟地址可逐条回溯), 复现命令 `python scripts/extract_proto_enums.py` (重跑幂等)。
+8 个枚举全部为文件级枚举, 无消息内嵌枚举, 因此不存在跨描述符同名合并的问题; 数值范围 0 到 102410, 本批 0 条别名与 0 条负值。枚举清单共 407 行 8 列, 后两列记录描述符字节的虚拟地址, 可逐条回溯; 清单文件与生成脚本未随仓库保留。
 
 | 枚举 (全限定名) | 条数 | 所属描述符 |
 |:---:|:---:|:---:|
@@ -37,7 +37,7 @@
 
 调用约定与实参位置 [代码推出]: `sendToHost(ePBMsgCode, Message const&, int, PacketReliability, PacketPriority)` 前 4 参走寄存器, 可靠性与优先级走调用方栈; 逐调用点回溯栈实参的立即数, 158 个 sendToHost 调用点中 156 个是 (可靠性 3, 优先级 1), 1 个 (3, 0), 1 个 (1, 1)。`sendToClient(ePBMsgCode 重载)` 的可靠性实测 1 为主 (142 个) 与 0 (12 个) 与 2 (2 个); `sendBroadCast` 的可靠性全部为 3 (81 个)。可靠性取值 3 的语义 (RELIABLE_ORDERED) 属 RakNet 头文件惯例, 镜像内无该枚举的描述符与校验函数, 不能标注为实测。
 
-发送链收口 [代码推出]: 6 个发送函数全部收口到 `sendToPartner`, 它读 `this+0x80` 的 `RakPeerInterface` 指针并按目标是否为房主分流到两个 RakNet Send 包装 (0x863660 与 0x862DB8); 发送函数不是虚函数, 不在任何虚表里。早期一轮设想的「低地址区函数指针登记表分发」不成立, 该表实为 ELF 重定位残留; `.data` 段还原 (vaddr 0x1B53848 至 0x1BF83A7, 脚本 `scripts/extract_native_data.py`) 后此点已核实, GameNetManager 虚表槽位 12/12 与符号对号。单实例样例: `leaveRoom` 在 0x0084a412 以消息码 1003 (`game.common.ePBMsgCode.PB_ROLE_LEAVE_WORLD_CH`) 与可靠性 3 与优先级 1 调用 `sendToHost`, 同函数构造的消息类正是 `game::ch::PB_RoleLeaveWorldCH`; 另一样例 `MapEditManager::RecoverCmd` 在 0x00792ba6 以消息码 6075 与可靠性 3 与优先级 1 调用 `sendToHost`。
+发送链收口 [代码推出]: 6 个发送函数全部收口到 `sendToPartner`, 它读 `this+0x80` 的 `RakPeerInterface` 指针并按目标是否为房主分流到两个 RakNet Send 包装 (0x863660 与 0x862DB8); 发送函数不是虚函数, 不在任何虚表里。早期一轮设想的「低地址区函数指针登记表分发」不成立, 该表实为 ELF 重定位残留; `.data` 段还原 (vaddr 0x1B53848 至 0x1BF83A7) 后此点已核实, GameNetManager 虚表槽位 12/12 与符号对号。单实例样例: `leaveRoom` 在 0x0084a412 以消息码 1003 (`game.common.ePBMsgCode.PB_ROLE_LEAVE_WORLD_CH`) 与可靠性 3 与优先级 1 调用 `sendToHost`, 同函数构造的消息类正是 `game::ch::PB_RoleLeaveWorldCH`; 另一样例 `MapEditManager::RecoverCmd` 在 0x00792ba6 以消息码 6075 与可靠性 3 与优先级 1 调用 `sendToHost`。
 
 口径说明: 描述符里是 378 个消息, 符号表里是 377 个 `PB_*` 类。差额一个是 `game.hc.AssembleBlockInfo`, 它出现在描述符中但没有对应的类符号, 旧目录因此漏收一条, 现按描述符补齐。旧口径的「372 条消息与 1305 个字段」作废。
 
@@ -73,13 +73,13 @@
 
 - backpack : 背包与物品, 54 条
 - room : 房间与世界, 43 条
-- cloudroom : 云房间与云存档, 5 条
+- cloudroom : 云房间与云存档, 6 条
 - login : 登录与账号, 15 条
-- chat : 聊天与语音, 7 条
+- chat : 聊天与语音, 9 条
 - guild : 公会与队伍, 1 条
-- entity : 实体与战斗, 105 条
-- gameplay : 玩法与经营, 18 条
-- other : 其他, 124 条
+- entity : 实体与战斗, 106 条
+- gameplay : 玩法与经营, 19 条
+- other : 其他, 125 条
 
 ## 6. 全量消息表
 
@@ -487,4 +487,4 @@ proto_cs / proto_comm / proto_hc / proto_room / proto_tconn 这 5 个 .meta 文�
 | proto_hc.meta | 主机-客户端 | metalib XML |
 | proto_room.meta | 房间服 | metalib XML |
 
-本文件第 1 至 6 节的消息目录来自 libAppPlayJNI.so 的 C++ 符号与描述符, 与上述 metalib 描述属于同一系统的不同层, 二者不冲突也不能互相替代: metalib 给出 PDU 帧结构与命令号, 以及结构体的字段名与类型族; protobuf 描述符给出消息的字段号与精确类型。两者仅在名称层面对照, 字段集合完全相同的只有 15 组, 见 `client/android/src/decoded/proto/cross_proto_metalib.csv`。
+本文件第 1 至 6 节的消息目录来自 libAppPlayJNI.so 的 C++ 符号与描述符, 与上述 metalib 描述属于同一系统的不同层, 二者不冲突也不能互相替代: metalib 给出 PDU 帧结构与命令号, 以及结构体的字段名与类型族; protobuf 描述符给出消息的字段号与精确类型。两者仅在名称层面对照, 字段集合完全相同的有 13 组, 字段重合不少于 3 个的有 15 组, 见 metalib.md 的交叉对照一节。
