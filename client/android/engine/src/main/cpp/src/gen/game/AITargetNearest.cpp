@@ -53,6 +53,17 @@ undefined4 AITargetNearest::canInterruptedByInteract()
   return 0;
 }
 
+AITargetNearest::AITargetNearest(ClientMob* a1, int a2, bool a3, float a4, float a5)
+{
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x14) = a3;
+  std::memcpy(reinterpret_cast<char *>(this) + 0x18, &a5, sizeof(a5));
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x28) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 1;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x20) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x24) = 0;
+  return;
+}
+
 static_assert(sizeof(AITargetNearest_layout32) == 44, "sizeof mismatch for AITargetNearest");
 static_assert(offsetof(AITargetNearest_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AITargetNearest_layout32, f0008_ptr) == 8, "offset mismatch");

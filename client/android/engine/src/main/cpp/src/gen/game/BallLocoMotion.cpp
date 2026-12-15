@@ -4,6 +4,12 @@
 #include "gen/render/Ogre_PhysXScene.h"
 #include "gen/th_abi.h"
 #include "game/World.h"
+#include "gen/render/Ogre_RigidBaseActor.h"
+#include "ogre/core/OgreVector3.h"
+#include "gen/render/Ogre_Quaternion.h"
+
+extern "C" void rigidActorSetPos(void *, Ogre::Vector3 const &, Ogre::Quaternion const &)
+    __asm__("_ZN4Ogre14RigidBaseActor6SetPosERKNS_7Vector3ERKNS_10QuaternionE");
 
 BallLocoMotion::BallLocoMotion()
 {
@@ -36,8 +42,27 @@ void BallLocoMotion::update(float)
 {
 }
 
-void BallLocoMotion::setPosition(int, int, int)
+void BallLocoMotion::setPosition(int a1, int a2, int a3)
 {
+  /* 原库把旧位置存到 +0x48/0x4c/0x50, 更新 +0x3c/0x40/0x44; 若 +0xf4 有物理体,
+     把新位置按 int 转 float 后连同 +0x128 的姿态一并传给物理体. */
+  char *const base = reinterpret_cast<char *>(this);
+  const int32_t oldX = *reinterpret_cast<int32_t *>(base + 0x3c);
+  const int32_t oldY = *reinterpret_cast<int32_t *>(base + 0x40);
+  const int32_t oldZ = *reinterpret_cast<int32_t *>(base + 0x44);
+  *reinterpret_cast<int32_t *>(base + 0x3c) = a1;
+  *reinterpret_cast<int32_t *>(base + 0x40) = a2;
+  *reinterpret_cast<int32_t *>(base + 0x44) = a3;
+  *reinterpret_cast<int32_t *>(base + 0x48) = oldX;
+  *reinterpret_cast<int32_t *>(base + 0x4c) = oldY;
+  *reinterpret_cast<int32_t *>(base + 0x50) = oldZ;
+  void *const rigid = *reinterpret_cast<void **>(base + 0xf4);
+  if (rigid != 0) {
+    Ogre::Vector3 pos(static_cast<float>(a1), static_cast<float>(a2), static_cast<float>(a3));
+    Ogre::Quaternion const &rot = *reinterpret_cast<Ogre::Quaternion *>(base + 0x128);
+    rigidActorSetPos(rigid, pos, rot);
+  }
+  return;
 }
 
 void BallLocoMotion::doPickThrough(ClientActor*)

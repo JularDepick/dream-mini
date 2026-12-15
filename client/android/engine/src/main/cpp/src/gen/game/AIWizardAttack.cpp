@@ -88,6 +88,27 @@ byte AIWizardAttack::isSuitableTarget(ClientActor*)
   return (byte)0;
 }
 
+AIWizardAttack::AIWizardAttack(ClientMob* a1, float a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10)
+{
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x10) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x14) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x1c) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x2c) = a4;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x38) = a6;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x24) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x28) = a3;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x44) = a9;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x30) = a5;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x34) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x48) = a10;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4c) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 3;
+  *reinterpret_cast<uint8_t *>(reinterpret_cast<char *>(this) + 0x8) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x18) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x30) = 0;
+  return;
+}
+
 static_assert(sizeof(AIWizardAttack_layout32) == 76, "sizeof mismatch for AIWizardAttack");
 static_assert(offsetof(AIWizardAttack_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AIWizardAttack_layout32, f0004_u32) == 4, "offset mismatch");

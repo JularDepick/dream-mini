@@ -98,6 +98,20 @@ bool AIFlyAttack::atkDist(ClientActor*)
   return (bool)0;
 }
 
+AIFlyAttack::AIFlyAttack(ClientMob* a1, bool a2, float a3, int a4, int a5)
+{
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0xc) = a4;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x20) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x24) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x8) = a2;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x28) = a5;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x2c) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 3;
+  std::memcpy(reinterpret_cast<char *>(this) + 0x7, &a3, sizeof(a3));
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x10) = 0;
+  return;
+}
+
 static_assert(sizeof(AIFlyAttack_layout32) == 48, "sizeof mismatch for AIFlyAttack");
 static_assert(offsetof(AIFlyAttack_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AIFlyAttack_layout32, f0008_ptr) == 8, "offset mismatch");

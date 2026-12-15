@@ -58,6 +58,20 @@ undefined4 AIPanicBuff::getMotionType()
   return 9;
 }
 
+AIPanicBuff::AIPanicBuff(ClientMob* a1, float a2, int a3)
+{
+  std::memcpy(reinterpret_cast<char *>(this) + 0x8, &a2, sizeof(a2));
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x18) = a3;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0xc) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x10) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x14) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x20) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x24) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x28) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 1;
+  return;
+}
+
 static_assert(sizeof(AIPanicBuff_layout32) == 44, "sizeof mismatch for AIPanicBuff");
 static_assert(offsetof(AIPanicBuff_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AIPanicBuff_layout32, f0004_u32) == 4, "offset mismatch");

@@ -46,8 +46,23 @@ void ClientActorAttract::update(float)
 {
 }
 
-void ClientActorAttract::onCollideWithPlayer(ClientPlayer*)
+void ClientActorAttract::onCollideWithPlayer(ClientPlayer* a1)
 {
+  /* 原库按自身状态与玩家是否处于目标坐标, 决定触发回调或攻击. */
+  const uintptr_t player = reinterpret_cast<uintptr_t>(a1);
+  const int32_t px = player != 0 ? *reinterpret_cast<int32_t *>(player + 0xe0) : 0;
+  const int32_t pz = player != 0 ? *reinterpret_cast<int32_t *>(player + 0xe4) : 0;
+  const bool atTarget = (px == static_cast<int32_t>(f01f8_u32) &&
+                         pz == static_cast<int32_t>(f01fc_u32));
+  const uint32_t state = f0240_u32;
+  if (state - 1U < 2U) {
+    if (player != 0 && atTarget) {
+      this->callBack();
+    }
+  } else if (state == 0 && !atTarget && player != 0) {
+    this->onAttackActor(reinterpret_cast<ClientActor *>(a1));
+  }
+  return;
 }
 
 void ClientActorAttract::onCull(Ogre::CullResult*, Ogre::CullFrustum*)

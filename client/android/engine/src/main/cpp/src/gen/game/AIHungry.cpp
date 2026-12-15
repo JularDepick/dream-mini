@@ -67,6 +67,14 @@ void AIHungry::update()
   return;
 }
 
+AIHungry::AIHungry(ClientMob* a1, int a2)
+{
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x8) = a2;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0xc) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 7;
+  return;
+}
+
 static_assert(sizeof(AIHungry_layout32) == 16, "sizeof mismatch for AIHungry");
 static_assert(offsetof(AIHungry_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AIHungry_layout32, f0004_u32) == 4, "offset mismatch");

@@ -35,6 +35,13 @@ void AISit::reset()
   return;
 }
 
+AISit::AISit(ClientMob* a1)
+{
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x8) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 5;
+  return;
+}
+
 static_assert(sizeof(AISit_layout32) == 12, "sizeof mismatch for AISit");
 static_assert(offsetof(AISit_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AISit_layout32, f0004_u32) == 4, "offset mismatch");

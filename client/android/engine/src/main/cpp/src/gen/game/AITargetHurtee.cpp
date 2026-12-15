@@ -54,6 +54,7 @@ undefined4 AITargetHurtee::canInterruptedByInteract()
   return 0;
 }
 
+
 static_assert(sizeof(AITargetHurtee_layout32) == 28, "sizeof mismatch for AITargetHurtee");
 static_assert(offsetof(AITargetHurtee_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AITargetHurtee_layout32, f0008_ptr) == 8, "offset mismatch");

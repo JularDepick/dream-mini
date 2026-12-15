@@ -75,6 +75,21 @@ undefined4 AIFlyLoveBlock::getMotionType()
   return 0xf;
 }
 
+AIFlyLoveBlock::AIFlyLoveBlock(ClientMob* a1, int a2, int a3, float a4, int a5)
+{
+  std::memcpy(reinterpret_cast<char *>(this) + 0x24, &a4, sizeof(a4));
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 3;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x20) = a3;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x28) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x2c) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0xc) = a5;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x8) = a2;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x10) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x14) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x18) = 0;
+  return;
+}
+
 static_assert(sizeof(AIFlyLoveBlock_layout32) == 52, "sizeof mismatch for AIFlyLoveBlock");
 static_assert(offsetof(AIFlyLoveBlock_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AIFlyLoveBlock_layout32, f0008_u32) == 8, "offset mismatch");

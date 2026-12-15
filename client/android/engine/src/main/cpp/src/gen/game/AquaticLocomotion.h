@@ -28,7 +28,7 @@ public:
   undefined4 * flee(WCoord const&);  // 0x00d4df40
   undefined4 getGravityFactor(bool);  // 0x00d4de38
   void moveEntityWithDirection();  // 0x00d4e844
-  void obstacleAvoidance();  // 0x00d4e2d4
+  Ogre::Vector3 obstacleAvoidance();  // 0x00d4e2d4 (原库经 sret 返回三字)
   undefined4 pursuit(ClientActor&);  // 0x00d4e040
   undefined4 * seek(WCoord const&);  // 0x00d4de40
   undefined4 * surfaceAvoidance();  // 0x00d4e2f0

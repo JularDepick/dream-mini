@@ -102,6 +102,17 @@ undefined4 AIBananaFanTamed::getMotionType()
   return 0x13;
 }
 
+AIBananaFanTamed::AIBananaFanTamed(ClientMob* a1, float a2, int a3)
+{
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x20) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x18) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x1c) = 0;
+  std::memcpy(reinterpret_cast<char *>(this) + 0x8, &a2, sizeof(a2));
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0xc) = a3;
+  return;
+}
+
 static_assert(sizeof(AIBananaFanTamed_layout32) == 48, "sizeof mismatch for AIBananaFanTamed");
 static_assert(offsetof(AIBananaFanTamed_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AIBananaFanTamed_layout32, f0004_u32) == 4, "offset mismatch");

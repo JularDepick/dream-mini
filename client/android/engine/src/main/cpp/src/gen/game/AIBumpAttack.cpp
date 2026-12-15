@@ -47,6 +47,34 @@ undefined4 AIBumpAttack::canInterruptedByInteract()
   return 0;
 }
 
+AIBumpAttack::AIBumpAttack(ClientMob* a1, int a2, int a3, int a4, int a5, float a6, float a7, float a8, int a9)
+{
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0xc) = a3;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x20) = a4;
+  std::memcpy(reinterpret_cast<char *>(this) + 0x10, &a7, sizeof(a7));
+  std::memcpy(reinterpret_cast<char *>(this) + 0x28, &a6, sizeof(a6));
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x30) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x34) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x50) = 0;
+  std::memcpy(reinterpret_cast<char *>(this) + 0x38, &a8, sizeof(a8));
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 3;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x3c) = a9;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x18) = a5;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x8) = a2;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x40) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x44) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x48) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x54) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x58) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x5c) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x14) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x2c) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x24) = 200;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4c) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x1c) = 0;
+  return;
+}
+
 static_assert(sizeof(AIBumpAttack_layout32) == 96, "sizeof mismatch for AIBumpAttack");
 static_assert(offsetof(AIBumpAttack_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AIBumpAttack_layout32, f0008_ptr) == 8, "offset mismatch");

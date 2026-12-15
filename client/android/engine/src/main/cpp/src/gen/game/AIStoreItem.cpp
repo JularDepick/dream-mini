@@ -61,6 +61,26 @@ undefined4 AIStoreItem::canStoreItem(ClientActor*, WCoord&, int, _cg_tmpl_std_ba
   return (undefined4)0;
 }
 
+AIStoreItem::AIStoreItem(ClientMob* a1, int a2, int a3, int a4, int a5, int a6, int a7, float a8, int a9, int a10, float a11)
+{
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x14) = a4;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x10) = a3;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x18) = a5;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x8) = a2;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x1c) = a6;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x20) = a7;
+  std::memcpy(reinterpret_cast<char *>(this) + 0x24, &a8, sizeof(a8));
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x28) = a10;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0xc) = a9;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x38) = -1;
+  std::memcpy(reinterpret_cast<char *>(this) + 0x2c, &a11, sizeof(a11));
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x30) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x34) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x3c) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 7;
+  return;
+}
+
 static_assert(sizeof(AIStoreItem_layout32) == 72, "sizeof mismatch for AIStoreItem");
 static_assert(offsetof(AIStoreItem_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AIStoreItem_layout32, f0008_ptr) == 8, "offset mismatch");

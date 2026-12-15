@@ -63,6 +63,14 @@ undefined4 AISeparate::spawnMob()
 {
 }
 
+AISeparate::AISeparate(ClientMob* a1, int a2)
+{
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x8) = a2;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0xc) = 0;
+  return;
+}
+
 static_assert(sizeof(AISeparate_layout32) == 16, "sizeof mismatch for AISeparate");
 static_assert(offsetof(AISeparate_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AISeparate_layout32, f0004_u32) == 4, "offset mismatch");

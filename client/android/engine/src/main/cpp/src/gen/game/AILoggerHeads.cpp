@@ -78,6 +78,17 @@ void AILoggerHeads::update()
 {
 }
 
+AILoggerHeads::AILoggerHeads(ClientMob* a1, float a2, int a3)
+{
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x1c) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0xc) = a3;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 3;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x8) = a2;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x10) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x14) = 0;
+  return;
+}
+
 static_assert(sizeof(AILoggerHeads_layout32) == 32, "sizeof mismatch for AILoggerHeads");
 static_assert(offsetof(AILoggerHeads_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AILoggerHeads_layout32, f0004_u32) == 4, "offset mismatch");

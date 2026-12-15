@@ -2,6 +2,7 @@
 // class: AquaticLocomotion
 #include "gen/game/AquaticLocomotion.h"
 #include "gen/game/_rebuild32.h"
+#include "ogre/core/OgreVector3.h"
 
 AquaticLocomotion::AquaticLocomotion()
 {
@@ -92,8 +93,10 @@ void AquaticLocomotion::moveEntityWithDirection()
 {
 }
 
-void AquaticLocomotion::obstacleAvoidance()
+Ogre::Vector3 AquaticLocomotion::obstacleAvoidance()
 {
+  // 原库把全局 Ogre::Vector3::ZERO 的三字拷贝到返回槽 (隐藏 sret 入参), 即返回零向量.
+  return Ogre::Vector3(0.0f, 0.0f, 0.0f);
 }
 
 undefined4 AquaticLocomotion::pursuit(ClientActor&)

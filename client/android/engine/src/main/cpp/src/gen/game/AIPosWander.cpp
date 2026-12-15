@@ -83,6 +83,23 @@ undefined4 AIPosWander::getMotionType()
   return 2;
 }
 
+AIPosWander::AIPosWander(ClientMob* a1, int a2, int a3, int a4, float a5, int a6)
+{
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x28) = a4;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x8) = a2;
+  std::memcpy(reinterpret_cast<char *>(this) + 0x2c, &a5, sizeof(a5));
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x20) = a3;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 1;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0xc) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x10) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x14) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x18) = a6;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x1c) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x24) = -1;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x30) = 200;
+  return;
+}
+
 static_assert(sizeof(AIPosWander_layout32) == 52, "sizeof mismatch for AIPosWander");
 static_assert(offsetof(AIPosWander_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AIPosWander_layout32, f0008_u32) == 8, "offset mismatch");

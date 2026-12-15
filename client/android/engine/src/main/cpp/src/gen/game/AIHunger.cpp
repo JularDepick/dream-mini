@@ -47,6 +47,19 @@ void AIHunger::update()
 {
 }
 
+AIHunger::AIHunger(ClientMob* a1, int a2, int a3, float a4, int a5, int a6)
+{
+  std::memcpy(reinterpret_cast<char *>(this) + 0x10, &a4, sizeof(a4));
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x8) = a2;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x14) = a5;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x18) = a6;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x1c) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x20) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0xc) = a3;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 7;
+  return;
+}
+
 static_assert(sizeof(AIHunger_layout32) == 36, "sizeof mismatch for AIHunger");
 static_assert(offsetof(AIHunger_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AIHunger_layout32, f0004_u32) == 4, "offset mismatch");

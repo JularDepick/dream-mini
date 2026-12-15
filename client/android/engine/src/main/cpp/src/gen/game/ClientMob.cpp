@@ -18,6 +18,104 @@
 #include "gen/game/ActorLiving.h"
 #include "game/AIBase.h"
 #include "gen/physics/AITask.h"
+#include "gen/game/AIBegEx.h"
+#include "gen/game/AIFishBeg.h"
+#include "gen/game/AIFlyAttack.h"
+#include "gen/game/AIFlyBeg.h"
+#include "gen/game/AIMate.h"
+#include "gen/game/AIPanic.h"
+#include "gen/game/AIRandomFly.h"
+#include "gen/game/AIRandomSwim.h"
+#include "gen/game/AIWizardAttack.h"
+#include "gen/game/AIWizardFly.h"
+#include "gen/game/AIAtk.h"
+#include "gen/game/AIAttractBlock.h"
+#include "gen/game/AIBananaFan.h"
+#include "gen/game/AIBananaFanTamed.h"
+#include "gen/game/AIBeg.h"
+#include "gen/game/AIBreakDoor.h"
+#include "gen/game/AIBumpAttack.h"
+#include "gen/game/AICeilingAtk.h"
+#include "gen/game/AIClimbTree.h"
+#include "gen/game/AIClosestDance.h"
+#include "gen/game/AICombine.h"
+#include "gen/game/AICraftItem.h"
+#include "gen/game/AIDigBlock.h"
+#include "gen/game/AIDissolvedByItem.h"
+#include "gen/game/AIEatFeedBlock.h"
+#include "gen/game/AIEatFlower.h"
+#include "gen/game/AIEatFood.h"
+#include "gen/game/AIEatLeaf.h"
+#include "gen/game/AIEatThenMutate.h"
+#include "gen/game/AIEvade.h"
+#include "gen/game/AIFearItem.h"
+#include "gen/game/AIFearPlayer.h"
+#include "gen/game/AIFishAttack.h"
+#include "gen/game/AIFlyLoveBlock.h"
+#include "gen/game/AIFollowDirection.h"
+#include "gen/game/AIFollowOwner.h"
+#include "gen/game/AIGetSpecialAttackattr.h"
+#include "gen/game/AIHatch.h"
+#include "gen/game/AIHoldMonster.h"
+#include "gen/game/AIHunger.h"
+#include "gen/game/AIItemPanic.h"
+#include "gen/game/AIKickAway.h"
+#include "gen/game/AILayEggInNest.h"
+#include "gen/game/AILeapAtTarget.h"
+#include "gen/game/AILeopardAtk.h"
+#include "gen/game/AILookIdle.h"
+#include "gen/game/AILoveBlock.h"
+#include "gen/game/AIMakeTrouble.h"
+#include "gen/game/AIMutateFly.h"
+#include "gen/game/AIMutateTarget.h"
+#include "gen/game/AINpcSleep.h"
+#include "gen/game/AIPanicBuff.h"
+#include "gen/game/AIPatrolOnBlock.h"
+#include "gen/game/AIPetDanceToPlayer.h"
+#include "gen/game/AIPetFollowOwner.h"
+#include "gen/game/AIPetPlayToPlayer.h"
+#include "gen/game/AIPetWander.h"
+#include "gen/game/AIPickupItem.h"
+#include "gen/game/AIPlant.h"
+#include "gen/game/AIPlayerPanic.h"
+#include "gen/game/AIPosWander.h"
+#include "gen/game/AIRanchWander.h"
+#include "gen/game/AISeparatePanic.h"
+#include "gen/game/AISitBlock.h"
+#include "gen/game/AISitbyItem.h"
+#include "gen/game/AISpecialAct.h"
+#include "gen/game/AIStoreItem.h"
+#include "gen/game/AITakeItem.h"
+#include "gen/game/AITargetFollowingPlayer.h"
+#include "gen/game/AITargetHurtee.h"
+#include "gen/game/AITargetNearest.h"
+#include "gen/game/AITargetNonTamed.h"
+#include "gen/game/AITargetOwnerHurtee.h"
+#include "gen/game/AITargetOwnerHurter.h"
+#include "gen/game/AITargetSpecificEntity.h"
+#include "gen/game/AIThief.h"
+#include "gen/game/AIWander.h"
+#include "gen/game/AIWarning.h"
+#include "gen/game/AIWatchClosest.h"
+#include "gen/game/AIBoom.h"
+#include "gen/game/AIEatGrass.h"
+#include "gen/game/AIFleeSun.h"
+#include "gen/game/AIFollowParent.h"
+#include "gen/game/AIGoCeiling.h"
+#include "gen/game/AIHungry.h"
+#include "gen/game/AILoggerHeads.h"
+#include "gen/game/AIMilking.h"
+#include "gen/game/AIMoveTowardsRestriction.h"
+#include "gen/game/AIRestrictSun.h"
+#include "gen/game/AIRideHorse.h"
+#include "gen/game/AISavageSleep.h"
+#include "gen/game/AISeparate.h"
+#include "gen/game/AISit.h"
+#include "gen/game/AISleep.h"
+#include "gen/game/AISwimming.h"
+#include "gen/game/AITargetScream.h"
+#include "gen/game/AIToppleOver.h"
+#include "gen/game/AITransfiguration.h"
 #include "gen/game/BTreeIns.h"
 #include "gen/game/BackPackGrid.h"
 #include "game/ClientActorMgr.h"
@@ -479,180 +577,488 @@ void ClientMob::ResetBTree()
 {
 }
 
-void ClientMob::addAIAttractBlock(int, int, int, float, int)
+void ClientMob::addAIAttractBlock(int a1, int a2, int a3, float a4, int a5)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIAttractBlock(this, a2, a3, a4, a5));
+  return;
 }
 
-void ClientMob::addAIBananaFan(int, float, int)
+void ClientMob::addAIBananaFan(int a1, float a2, int a3)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIBananaFan(this, a2, a3));
+  return;
 }
 
-void ClientMob::addAIBananaFanTamed(int, float, int)
+void ClientMob::addAIBananaFanTamed(int a1, float a2, int a3)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIBananaFanTamed(this, a2, a3));
+  return;
 }
 
-void ClientMob::addAICeilingAtk(int, int)
+void ClientMob::addAICeilingAtk(int a1, int a2)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AICeilingAtk(this, a2));
+  return;
 }
 
-void ClientMob::addAIClimbTree(int, float, int)
+void ClientMob::addAIClimbTree(int a1, float a2, int a3)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIClimbTree(this, a2, a3));
+  return;
 }
 
-void ClientMob::addAICraftItem(int, int, int, float, int, float)
+void ClientMob::addAICraftItem(int a1, int a2, int a3, float a4, int a5, float a6)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AICraftItem(this, a2, a3, a4, a5, a6));
+  return;
 }
 
-void ClientMob::addAIDigBlock(int, int, int, int, float, int, int, float)
+void ClientMob::addAIDigBlock(int a1, int a2, int a3, int a4, float a5, int a6, int a7, float a8)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIDigBlock(this, a2, a3, a4, a5, a6, a7, a8));
+  return;
 }
 
-void ClientMob::addAIEatFood(int, int, int, int, int, int)
+void ClientMob::addAIEatFood(int a1, int a2, int a3, int a4, int a5, int a6)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIEatFood(this, a2, a3, a4, a5, a6));
+  return;
 }
 
-void ClientMob::addAIEatThenMutate(int, int, int, float, int, int, int, int)
+void ClientMob::addAIEatThenMutate(int a1, int a2, int a3, float a4, int a5, int a6, int a7, int a8)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIEatThenMutate(this, a2, a3, a4, a5, a6, a7, a8));
+  return;
 }
 
-void ClientMob::addAIEvade(int, float, int, int)
+void ClientMob::addAIEvade(int a1, float a2, int a3, int a4)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIEvade(this, a2, a3, a4));
+  return;
 }
 
-void ClientMob::addAIGetSpecialAttackattr(int, int, int, float)
+void ClientMob::addAIGetSpecialAttackattr(int a1, int a2, int a3, float a4)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIGetSpecialAttackattr(this, a2, a3, a4));
+  return;
 }
 
-void ClientMob::addAIGoCeiling(int, int)
+void ClientMob::addAIGoCeiling(int a1, int a2)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIGoCeiling(this, a2));
+  return;
 }
 
-void ClientMob::addAIHoldMonster(int, int, int)
+void ClientMob::addAIHoldMonster(int a1, int a2, int a3)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIHoldMonster(this, a2, a3));
+  return;
 }
 
-void ClientMob::addAIHomeRankWander(int, float, int)
+void ClientMob::addAIHomeRankWander(int a1, float a2, int a3)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIRanchWander(this, a2, a3));
+  return;
 }
 
-void ClientMob::addAIHunger(int, int, int, float, int, int)
+void ClientMob::addAIHunger(int a1, int a2, int a3, float a4, int a5, int a6)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIHunger(this, a2, a3, a4, a5, a6));
+  return;
 }
 
-void ClientMob::addAILeopardAtk(int, bool, int, int, int, float, float, float)
+void ClientMob::addAILeopardAtk(int a1, bool a2, int a3, int a4, int a5, float a6, float a7, float a8)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AILeopardAtk(this, a2, a3, a4, a5, a6, a7, a8));
+  return;
 }
 
-void ClientMob::addAILoveBlock(int, int, int, float)
+void ClientMob::addAILoveBlock(int a1, int a2, int a3, float a4)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AILoveBlock(this, a2, a3, a4));
+  return;
 }
 
-void ClientMob::addAIMutateFly(int, int, int, float)
+void ClientMob::addAIMutateFly(int a1, int a2, int a3, float a4)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIMutateFly(this, a2, a3, a4));
+  return;
 }
 
-void ClientMob::addAINpcSleep(int, int, int, float, int, float, int)
+void ClientMob::addAINpcSleep(int a1, int a2, int a3, float a4, int a5, float a6, int a7)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AINpcSleep(this, a2, a3, a4, a5, a6, a7));
+  return;
 }
 
-void ClientMob::addAIPatrolOnBlock(int, int, int, float)
+void ClientMob::addAIPatrolOnBlock(int a1, int a2, int a3, float a4)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIPatrolOnBlock(this, a2, a3, a4));
+  return;
 }
 
-void ClientMob::addAIPickupItem(int, int, int, int, int, float, int, int, float)
+void ClientMob::addAIPickupItem(int a1, int a2, int a3, int a4, int a5, float a6, int a7, int a8, float a9)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIPickupItem(this, a2, a3, a4, a5, a6, a7, a8, a9));
+  return;
 }
 
-void ClientMob::addAIPlant(int, int, int, int, int, float, int, int, float)
+void ClientMob::addAIPlant(int a1, int a2, int a3, int a4, int a5, float a6, int a7, int a8, float a9)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIPlant(this, a2, a3, a4, a5, a6, a7, a8, a9));
+  return;
 }
 
-void ClientMob::addAIPosWander(int, int, int, int, float, int)
+void ClientMob::addAIPosWander(int a1, int a2, int a3, int a4, float a5, int a6)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIPosWander(this, a2, a3, a4, a5, a6));
+  return;
 }
 
-void ClientMob::addAISavageSleep(int)
+void ClientMob::addAISavageSleep(int a1)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AISavageSleep(this));
+  return;
 }
 
-void ClientMob::addAISitBlock(int, int, int, float, int)
+void ClientMob::addAISitBlock(int a1, int a2, int a3, float a4, int a5)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AISitBlock(this, a2, a3, a4, a5));
+  return;
 }
 
-void ClientMob::addAIStoreItem(int, int, int, int, int, int, int, float, int, int, float)
+void ClientMob::addAIStoreItem(int a1, int a2, int a3, int a4, int a5, int a6, int a7, float a8, int a9, int a10, float a11)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIStoreItem(this, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11));
+  return;
 }
 
-void ClientMob::addAITakeItem(int, int, int, int, int, int, int, float, int, int, float)
+void ClientMob::addAITakeItem(int a1, int a2, int a3, int a4, int a5, int a6, int a7, float a8, int a9, int a10, float a11)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AITakeItem(this, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11));
+  return;
 }
 
-void ClientMob::addAITargetFollowingPlayer(int, int, bool, int)
+void ClientMob::addAITargetFollowingPlayer(int a1, int a2, bool a3, int a4)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AITargetFollowingPlayer(this, a2, a3, a4));
+  return;
 }
 
-void ClientMob::addAITargetPanicBuff(int, float, int)
+void ClientMob::addAITargetPanicBuff(int a1, float a2, int a3)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIPanicBuff(this, a2, a3));
+  return;
 }
 
-void ClientMob::addAITargetScream(int, int)
+void ClientMob::addAITargetScream(int a1, int a2)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AITargetScream(this, a2));
+  return;
 }
 
-void ClientMob::addAITaskBumpAttack(int, int, int, int, int, float, float, float, int)
+void ClientMob::addAITaskBumpAttack(int a1, int a2, int a3, int a4, int a5, float a6, float a7, float a8, int a9)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIBumpAttack(this, a2, a3, a4, a5, a6, a7, a8, a9));
+  return;
 }
 
-void ClientMob::addAITaskDissolvedByItem(int, float, int)
+void ClientMob::addAITaskDissolvedByItem(int a1, float a2, int a3)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIDissolvedByItem(this, a2, a3));
+  return;
 }
 
-void ClientMob::addAITaskEatFlower(int, int, int)
+void ClientMob::addAITaskEatFlower(int a1, int a2, int a3)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIEatFlower(this, a2, a3));
+  return;
 }
 
-void ClientMob::addAITaskFearItem(int, float, int, int)
+void ClientMob::addAITaskFearItem(int a1, float a2, int a3, int a4)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIFearItem(this, a2, a3, a4));
+  return;
 }
 
-void ClientMob::addAITaskHungry(int, int)
+void ClientMob::addAITaskHungry(int a1, int a2)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIHungry(this, a2));
+  return;
 }
 
-void ClientMob::addAITaskSitbyItem(int, float)
+void ClientMob::addAITaskSitbyItem(int a1, float a2)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AISitbyItem(this, a2));
+  return;
 }
 
-void ClientMob::addAITaskSpecialAct(int, int, int, int, int)
+void ClientMob::addAITaskSpecialAct(int a1, int a2, int a3, int a4, int a5)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AISpecialAct(this, a2, a3, a4, a5));
+  return;
 }
 
-void ClientMob::addAITaskToppleOver(int)
+void ClientMob::addAITaskToppleOver(int a1)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIToppleOver(this));
+  return;
 }
 
-void ClientMob::addAIThief(int, float, int)
+void ClientMob::addAIThief(int a1, float a2, int a3)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIThief(this, a2, a3));
+  return;
 }
 
-void ClientMob::addAIWarning(int, int, int, int)
+void ClientMob::addAIWarning(int a1, int a2, int a3, int a4)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIWarning(this, a2, a3, a4));
+  return;
 }
 
-void ClientMob::addAiLeapAtTarget(int, float, int, int)
+void ClientMob::addAiLeapAtTarget(int a1, float a2, int a3, int a4)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AILeapAtTarget(this, a2, a3, a4));
+  return;
 }
 
-void ClientMob::addAiLoggerHeads(int, float, int)
+void ClientMob::addAiLoggerHeads(int a1, float a2, int a3)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AILoggerHeads(this, a2, a3));
+  return;
 }
 
-void ClientMob::addAiMate(int, float, int, int)
+void ClientMob::addAiMate(int a1, float a2, int a3, int a4)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIMate(this, a2, a3, a4));
+  return;
 }
 
-void ClientMob::addAiTargetMutate(int, int, int, int, bool, int)
+void ClientMob::addAiTargetMutate(int a1, int a2, int a3, int a4, bool a5, int a6)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 600);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 600) = taskList;
+  }
+  taskList->addTask(a1, new AIMutateTarget(this, a2, a3, a4, a5, a6));
+  return;
 }
 
 void ClientMob::addAiTaskArrowAttack(int arg1, float arg2, int arg3, int arg4, int arg5, bool arg6)
@@ -671,84 +1077,224 @@ void ClientMob::addAiTaskArrowAttack(int arg1, float arg2, int arg3, int arg4, i
   reinterpret_cast<AITask *>((uintptr_t)task)->addTask(arg1, atk);
 }
 
-void ClientMob::addAiTaskAtk(int, int, bool, float)
+void ClientMob::addAiTaskAtk(int a1, int a2, bool a3, float a4)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIAtk(this, a2, a3, a4));
+  return;
 }
 
-void ClientMob::addAiTaskBeg(int, int, int)
+void ClientMob::addAiTaskBeg(int a1, int a2, int a3)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIBeg(this, a2, a3));
+  return;
 }
 
-void ClientMob::addAiTaskBegEx(int, char*, int)
+void ClientMob::addAiTaskBegEx(int a1, char* a2, int a3)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIBegEx(this, a2, a3));
+  return;
 }
 
-void ClientMob::addAiTaskBoomAtk(int)
+void ClientMob::addAiTaskBoomAtk(int a1)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIBoom(this));
+  return;
 }
 
-void ClientMob::addAiTaskBreakDoor(int)
+void ClientMob::addAiTaskBreakDoor(int a1)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIBreakDoor(this));
+  return;
 }
 
-void ClientMob::addAiTaskClosestDance(int, int, int, float, int, int, int, int)
+void ClientMob::addAiTaskClosestDance(int a1, int a2, int a3, float a4, int a5, int a6, int a7, int a8)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 600);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 600) = taskList;
+  }
+  taskList->addTask(a1, new AIClosestDance(this, a2, a3, a4, a5, a6, a7, a8));
+  return;
 }
 
-void ClientMob::addAiTaskCombine(int, float, int, int, int, float, float)
+void ClientMob::addAiTaskCombine(int a1, float a2, int a3, int a4, int a5, float a6, float a7)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AICombine(this, a2, a3, a4, a5, a6, a7));
+  return;
 }
 
-void ClientMob::addAiTaskEatFeedBlock(int, int, int)
+void ClientMob::addAiTaskEatFeedBlock(int a1, int a2, int a3)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIEatFeedBlock(this, a2, a3));
+  return;
 }
 
-void ClientMob::addAiTaskEatGrass(int)
+void ClientMob::addAiTaskEatGrass(int a1)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIEatGrass(this));
+  return;
 }
 
-void ClientMob::addAiTaskEatLeaf(int, int, int)
+void ClientMob::addAiTaskEatLeaf(int a1, int a2, int a3)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIEatLeaf(this, a2, a3));
+  return;
 }
 
-void ClientMob::addAiTaskFearPlayer(int, int, float)
+void ClientMob::addAiTaskFearPlayer(int a1, int a2, float a3)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIFearPlayer(this, a2, a3));
+  return;
 }
 
-void ClientMob::addAiTaskFishAttack(int, bool, float)
+void ClientMob::addAiTaskFishAttack(int a1, bool a2, float a3)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIFishAttack(this, a2, a3));
+  return;
 }
 
-void ClientMob::addAiTaskFishBeg(int, int, int, bool)
+void ClientMob::addAiTaskFishBeg(int a1, int a2, int a3, bool a4)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIFishBeg(this, a2, a3, a4));
+  return;
 }
 
-void ClientMob::addAiTaskFleeSun(int, float)
+void ClientMob::addAiTaskFleeSun(int a1, float a2)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIFleeSun(this, a2));
+  return;
 }
 
-void ClientMob::addAiTaskFlyAttack(int, bool, float, int, int)
+void ClientMob::addAiTaskFlyAttack(int a1, bool a2, float a3, int a4, int a5)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIFlyAttack(this, a2, a3, a4, a5));
+  return;
 }
 
-void ClientMob::addAiTaskFlyBeg(int, int, int, bool)
+void ClientMob::addAiTaskFlyBeg(int a1, int a2, int a3, bool a4)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIFlyBeg(this, a2, a3, a4));
+  return;
 }
 
-void ClientMob::addAiTaskFlyLoveBlock(int, int, int, float, int)
+void ClientMob::addAiTaskFlyLoveBlock(int a1, int a2, int a3, float a4, int a5)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIFlyLoveBlock(this, a2, a3, a4, a5));
+  return;
 }
 
-void ClientMob::addAiTaskFollowDirection(int, float)
+void ClientMob::addAiTaskFollowDirection(int a1, float a2)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIFollowDirection(this, a2));
+  return;
 }
 
-void ClientMob::addAiTaskFollowOwner(int, float, int, int, int)
+void ClientMob::addAiTaskFollowOwner(int a1, float a2, int a3, int a4, int a5)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIFollowOwner(this, a2, a3, a4, a5));
+  return;
 }
 
-void ClientMob::addAiTaskFollowParent(int, float)
+void ClientMob::addAiTaskFollowParent(int a1, float a2)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIFollowParent(this, a2));
+  return;
 }
 
 void ClientMob::addAiTaskGhostBombAttack(int arg1, float arg2, int arg3, int arg4, int arg5, int arg6, float arg7, int arg8, int arg9)
@@ -787,64 +1333,162 @@ void ClientMob::addAiTaskGhostIceAttack(int arg1, float arg2, int arg3, int arg4
   reinterpret_cast<AITask *>((uintptr_t)task)->addTask(arg1, atk);
 }
 
-void ClientMob::addAiTaskHatch(int, int, int)
+void ClientMob::addAiTaskHatch(int a1, int a2, int a3)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIHatch(this, a2, a3));
+  return;
 }
 
-void ClientMob::addAiTaskItemPanic(int, float, int, int, int, int, int)
+void ClientMob::addAiTaskItemPanic(int a1, float a2, int a3, int a4, int a5, int a6, int a7)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIItemPanic(this, a2, a3, a4, a5, a6, a7));
+  return;
 }
 
-void ClientMob::addAiTaskKickAway(int, int, int, int)
+void ClientMob::addAiTaskKickAway(int a1, int a2, int a3, int a4)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIKickAway(this, a2, a3, a4));
+  return;
 }
 
-void ClientMob::addAiTaskLayEggInNest(int, int, int, int)
+void ClientMob::addAiTaskLayEggInNest(int a1, int a2, int a3, int a4)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AILayEggInNest(this, a2, a3, a4));
+  return;
 }
 
 void ClientMob::addAiTaskLayEggs(int, int, char const*, int, int, int, int, int, int)
 {
 }
 
-void ClientMob::addAiTaskLookIdle(int, int)
+void ClientMob::addAiTaskLookIdle(int a1, int a2)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AILookIdle(this, a2));
+  return;
 }
 
-void ClientMob::addAiTaskMakeTrouble(int, int, int, float, float, bool)
+void ClientMob::addAiTaskMakeTrouble(int a1, int a2, int a3, float a4, float a5, bool a6)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIMakeTrouble(this, a2, a3, a4, a5, a6));
+  return;
 }
 
-void ClientMob::addAiTaskMilking(int)
+void ClientMob::addAiTaskMilking(int a1)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIMilking(this));
+  return;
 }
 
-void ClientMob::addAiTaskMoveTowardsRestriction(int, float)
+void ClientMob::addAiTaskMoveTowardsRestriction(int a1, float a2)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIMoveTowardsRestriction(this, a2));
+  return;
 }
 
-void ClientMob::addAiTaskPanic(int, float, float)
+void ClientMob::addAiTaskPanic(int a1, float a2, float a3)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIPanic(this, a2, a3));
+  return;
 }
 
-void ClientMob::addAiTaskPetDanceToPlayer(int, int, int, int, int, float)
+void ClientMob::addAiTaskPetDanceToPlayer(int a1, int a2, int a3, int a4, int a5, float a6)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIPetDanceToPlayer(this, a2, a3, a4, a5, a6));
+  return;
 }
 
-void ClientMob::addAiTaskPetFollowOwner(int, float, int, int)
+void ClientMob::addAiTaskPetFollowOwner(int a1, float a2, int a3, int a4)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIPetFollowOwner(this, a2, a3, a4));
+  return;
 }
 
-void ClientMob::addAiTaskPetPlayToPlayer(int, int, int, int, int, int, float, char const*)
+void ClientMob::addAiTaskPetPlayToPlayer(int a1, int a2, int a3, int a4, int a5, int a6, float a7, char const* a8)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIPetPlayToPlayer(this, a2, a3, a4, a5, a6, a7, a8));
+  return;
 }
 
-void ClientMob::addAiTaskPetWander(int, float, int)
+void ClientMob::addAiTaskPetWander(int a1, float a2, int a3)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIPetWander(this, a2, a3));
+  return;
 }
 
-void ClientMob::addAiTaskPlayerPanic(int, float, int, int, int)
+void ClientMob::addAiTaskPlayerPanic(int a1, float a2, int a3, int a4, int a5)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIPlayerPanic(this, a2, a3, a4, a5));
+  return;
 }
 
 void ClientMob::addAiTaskProjectileAttack(int arg1, float arg2, int arg3, int arg4, int arg5, int arg6, float arg7, int arg8, int arg9)
@@ -863,88 +1507,228 @@ void ClientMob::addAiTaskProjectileAttack(int arg1, float arg2, int arg3, int ar
   reinterpret_cast<AITask *>((uintptr_t)task)->addTask(arg1, atk);
 }
 
-void ClientMob::addAiTaskRandFly(int, int, int, int)
+void ClientMob::addAiTaskRandFly(int a1, int a2, int a3, int a4)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIRandomFly(this, a2, a3, a4));
+  return;
 }
 
-void ClientMob::addAiTaskRandSwim(int, int)
+void ClientMob::addAiTaskRandSwim(int a1, int a2)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIRandomSwim(this, a2));
+  return;
 }
 
-void ClientMob::addAiTaskRestrictSun(int)
+void ClientMob::addAiTaskRestrictSun(int a1)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIRestrictSun(this));
+  return;
 }
 
-void ClientMob::addAiTaskRide(int, int, int)
+void ClientMob::addAiTaskRide(int a1, int a2, int a3)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIRideHorse(this, a2, a3));
+  return;
 }
 
-void ClientMob::addAiTaskSeparate(int, int)
+void ClientMob::addAiTaskSeparate(int a1, int a2)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AISeparate(this, a2));
+  return;
 }
 
-void ClientMob::addAiTaskSeparatePanic(int, float, int)
+void ClientMob::addAiTaskSeparatePanic(int a1, float a2, int a3)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AISeparatePanic(this, a2, a3));
+  return;
 }
 
-void ClientMob::addAiTaskSit(int)
+void ClientMob::addAiTaskSit(int a1)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AISit(this));
+  return;
 }
 
-void ClientMob::addAiTaskSleep(int, int, int)
+void ClientMob::addAiTaskSleep(int a1, int a2, int a3)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AISleep(this, a2, a3));
+  return;
 }
 
-void ClientMob::addAiTaskSwimming(int)
+void ClientMob::addAiTaskSwimming(int a1)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AISwimming(this));
+  return;
 }
 
-void ClientMob::addAiTaskTargetHurtee(int, bool, bool)
+void ClientMob::addAiTaskTargetHurtee(int a1, bool a2, bool a3)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 600);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 600) = taskList;
+  }
+  taskList->addTask(a1, new AITargetHurtee(this, a2, a3));
+  return;
 }
 
-void ClientMob::addAiTaskTargetNearest(int, int, bool, float, float)
+void ClientMob::addAiTaskTargetNearest(int a1, int a2, bool a3, float a4, float a5)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 600);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 600) = taskList;
+  }
+  taskList->addTask(a1, new AITargetNearest(this, a2, a3, a4, a5));
+  return;
 }
 
-void ClientMob::addAiTaskTargetNonTamed(int, int, int)
+void ClientMob::addAiTaskTargetNonTamed(int a1, int a2, int a3)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 600);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 600) = taskList;
+  }
+  taskList->addTask(a1, new AITargetNonTamed(this, a2, a3));
+  return;
 }
 
-void ClientMob::addAiTaskTargetOnwnerHurtee(int)
+void ClientMob::addAiTaskTargetOnwnerHurtee(int a1)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 600);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 600) = taskList;
+  }
+  taskList->addTask(a1, new AITargetOwnerHurtee(this));
+  return;
 }
 
-void ClientMob::addAiTaskTargetOnwnerHurter(int)
+void ClientMob::addAiTaskTargetOnwnerHurter(int a1)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 600);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 600) = taskList;
+  }
+  taskList->addTask(a1, new AITargetOwnerHurter(this));
+  return;
 }
 
-void ClientMob::addAiTaskTargetSpecificEntity(int, int, int)
+void ClientMob::addAiTaskTargetSpecificEntity(int a1, int a2, int a3)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 600);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 600) = taskList;
+  }
+  taskList->addTask(a1, new AITargetSpecificEntity(this, a2, a3));
+  return;
 }
 
 void ClientMob::addAiTaskTempt(int, float, int, bool)
 {
 }
 
-void ClientMob::addAiTaskTransfiguration(int, int, int)
+void ClientMob::addAiTaskTransfiguration(int a1, int a2, int a3)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AITransfiguration(this, a2, a3));
+  return;
 }
 
-void ClientMob::addAiTaskWander(int, float, int, bool)
+void ClientMob::addAiTaskWander(int a1, float a2, int a3, bool a4)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIWander(this, a2, a3, a4));
+  return;
 }
 
-void ClientMob::addAiTaskWatchClosest(int, int, int)
+void ClientMob::addAiTaskWatchClosest(int a1, int a2, int a3)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIWatchClosest(this, a2, a3));
+  return;
 }
 
-void ClientMob::addAiTaskWizardAttack(int, float, int, int, int, int, int, int, int, int)
+void ClientMob::addAiTaskWizardAttack(int a1, float a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIWizardAttack(this, a2, a3, a4, a5, a6, a7, a8, a9, a10));
+  return;
 }
 
-void ClientMob::addAiTaskWizardFly(int, int, int, int, int)
+void ClientMob::addAiTaskWizardFly(int a1, int a2, int a3, int a4, int a5)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(a1, new AIWizardFly(this, a2, a3, a4, a5));
+  return;
 }
 
 void ClientMob::addAiTaskWizardProjectileAttack(int arg1, float arg2, int arg3, int arg4, int arg5, int arg6, float arg7, int arg8, int arg9)

@@ -54,6 +54,24 @@ void AIItemPanic::update()
   f0014_u32 = f0014_u32 - 1;
 }
 
+AIItemPanic::AIItemPanic(ClientMob* a1, float a2, int a3, int a4, int a5, int a6, int a7)
+{
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x10) = a4;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x24) = a7;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x14) = a5;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x18) = a5;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x1c) = a6;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x20) = a6;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x2c) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x30) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x34) = 0;
+  std::memcpy(reinterpret_cast<char *>(this) + 0x8, &a2, sizeof(a2));
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0xc) = a3;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x28) = 0;
+  return;
+}
+
 static_assert(sizeof(AIItemPanic_layout32) == 56, "sizeof mismatch for AIItemPanic");
 static_assert(offsetof(AIItemPanic_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AIItemPanic_layout32, f0008_ptr) == 8, "offset mismatch");

@@ -48,6 +48,19 @@ undefined4 AILeapAtTarget::canInterruptedByInteract()
   return 0;
 }
 
+AILeapAtTarget::AILeapAtTarget(ClientMob* a1, float a2, int a3, int a4)
+{
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x1c) = a4;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0xc) = a3;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x20) = 0;
+  std::memcpy(reinterpret_cast<char *>(this) + 0x8, &a2, sizeof(a2));
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x10) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x14) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x18) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 5;
+  return;
+}
+
 static_assert(sizeof(AILeapAtTarget_layout32) == 36, "sizeof mismatch for AILeapAtTarget");
 static_assert(offsetof(AILeapAtTarget_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AILeapAtTarget_layout32, f0004_u32) == 4, "offset mismatch");

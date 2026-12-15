@@ -73,6 +73,14 @@ undefined4 AISavageSleep::canInterruptedByInteract()
   return 0;
 }
 
+AISavageSleep::AISavageSleep(ClientMob* a1)
+{
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x8) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0xc) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 7;
+  return;
+}
+
 static_assert(sizeof(AISavageSleep_layout32) == 20, "sizeof mismatch for AISavageSleep");
 static_assert(offsetof(AISavageSleep_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AISavageSleep_layout32, f0004_u8) == 4, "offset mismatch");

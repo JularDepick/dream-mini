@@ -92,6 +92,22 @@ undefined4 AISitBlock::goTargetBlock()
   return (undefined4)0;
 }
 
+AISitBlock::AISitBlock(ClientMob* a1, int a2, int a3, float a4, int a5)
+{
+  std::memcpy(reinterpret_cast<char *>(this) + 0x28, &a4, sizeof(a4));
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x24) = a3;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x2c) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x30) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0xc) = a5;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 3;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x14) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x18) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x1c) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x8) = a2;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x10) = 0;
+  return;
+}
+
 static_assert(sizeof(AISitBlock_layout32) == 52, "sizeof mismatch for AISitBlock");
 static_assert(offsetof(AISitBlock_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AISitBlock_layout32, f0008_ptr) == 8, "offset mismatch");

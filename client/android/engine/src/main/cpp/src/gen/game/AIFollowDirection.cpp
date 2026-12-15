@@ -52,6 +52,25 @@ undefined4 * AIFollowDirection::getDirectionByBlockData(int)
   return (undefined4 *)0;
 }
 
+AIFollowDirection::AIFollowDirection(ClientMob* a1, float a2)
+{
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0xc) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 3;
+  std::memcpy(reinterpret_cast<char *>(this) + 0x8, &a2, sizeof(a2));
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x3c) = 0x3f4;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x14) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x18) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x1c) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x20) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x24) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x28) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x48) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x30) = 0x3fc00000;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x40) = 200;
+  *reinterpret_cast<uint8_t *>(reinterpret_cast<char *>(this) + 0x11) = 0;
+  return;
+}
+
 static_assert(sizeof(AIFollowDirection_layout32) == 76, "sizeof mismatch for AIFollowDirection");
 static_assert(offsetof(AIFollowDirection_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AIFollowDirection_layout32, f0004_u32) == 4, "offset mismatch");

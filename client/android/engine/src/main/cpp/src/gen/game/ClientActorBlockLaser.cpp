@@ -5,6 +5,9 @@
 #include "gen/th_abi.h"
 #include "game/ClientActor.h"
 
+/* 原库全局随机函数, 声明在通用运行库. */
+extern "C" float GenRandomFloat();
+
 ClientActorBlockLaser::ClientActorBlockLaser()
 {
 }
@@ -128,6 +131,10 @@ undefined4 ClientActorBlockLaser::getBlockLaserPre()
 // GenRandomFloat 全库无声明且 src/game 不参与构建, 故整函数留空(未加题头).
 void ClientActorBlockLaser::initFlySound()
 {
+  /* 原库取一次随机浮点并刷新自身位置(用于飞行音效参数). */
+  GenRandomFloat();
+  this->getPosition();
+  return;
 }
 
 void ClientActorBlockLaser::onImpactWithBlockInner(WCoord const*, int)

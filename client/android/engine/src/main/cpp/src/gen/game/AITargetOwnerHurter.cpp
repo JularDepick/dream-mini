@@ -76,6 +76,7 @@ undefined4 AITargetOwnerHurter::canInterruptedByInteract()
   return 0;
 }
 
+
 static_assert(sizeof(AITargetOwnerHurter_layout32) == 24, "sizeof mismatch for AITargetOwnerHurter");
 static_assert(offsetof(AITargetOwnerHurter_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AITargetOwnerHurter_layout32, f0004_u32) == 4, "offset mismatch");

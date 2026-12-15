@@ -78,6 +78,24 @@ void AIEatThenMutate::update()
 {
 }
 
+AIEatThenMutate::AIEatThenMutate(ClientMob* a1, int a2, int a3, float a4, int a5, int a6, int a7, int a8)
+{
+  std::memcpy(reinterpret_cast<char *>(this) + 0x14, &a4, sizeof(a4));
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x18) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x30) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x34) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x38) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x10) = a3;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x3c) = a5;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x1c) = a6;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x8) = a2;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x20) = a7;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x28) = a8;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x2c) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 7;
+  return;
+}
+
 static_assert(sizeof(AIEatThenMutate_layout32) == 64, "sizeof mismatch for AIEatThenMutate");
 static_assert(offsetof(AIEatThenMutate_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AIEatThenMutate_layout32, f0008_ptr) == 8, "offset mismatch");

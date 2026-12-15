@@ -4,6 +4,7 @@
 #include "gen/fullrt.h"
 #include "game/World.h"
 #include "gen/th_abi.h"
+#include "gen/game/WCoord.h"
 
 // ---- ClientActorHook @ 00d5fdd8 ----
 ClientActorHook::ClientActorHook()
@@ -168,6 +169,13 @@ void ClientActorHook::onImpactWithActor(ClientActor *arg1)
 
 void ClientActorHook::onImpactWithBlock(WCoord const* a1, int a2)
 {
+  /* 原库记录碰撞坐标, 存在射击玩家时把状态置为二. */
+  f0244_u32 = *reinterpret_cast<uint32_t const *>(&a1->x);
+  f0248_u32 = *reinterpret_cast<uint32_t const *>(&a1->y);
+  f024c_u32 = *reinterpret_cast<uint32_t const *>(&a1->z);
+  this->getShootingPlayer();
+  f0240_u32 = 2;
+  return;
 }
 
 void ClientActorHook::getShootingPlayer()

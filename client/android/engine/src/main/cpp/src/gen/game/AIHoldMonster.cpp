@@ -70,6 +70,22 @@ undefined4 AIHoldMonster::holdTarget()
   return (undefined4)0;
 }
 
+AIHoldMonster::AIHoldMonster(ClientMob* a1, int a2, int a3)
+{
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x10) = a3;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x20) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x2c) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x18) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x1c) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x30) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x34) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x8) = a2;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 7;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x24) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x28) = 0;
+  return;
+}
+
 static_assert(sizeof(AIHoldMonster_layout32) == 56, "sizeof mismatch for AIHoldMonster");
 static_assert(offsetof(AIHoldMonster_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AIHoldMonster_layout32, f0004_u32) == 4, "offset mismatch");

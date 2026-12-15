@@ -54,6 +54,25 @@ undefined4 AINpcSleep::canSleep(ClientActor*, WCoord&, int, _cg_tmpl_std_basic_s
   return (undefined4)0;
 }
 
+AINpcSleep::AINpcSleep(ClientMob* a1, int a2, int a3, float a4, int a5, float a6, int a7)
+{
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x10) = a3;
+  std::memcpy(reinterpret_cast<char *>(this) + 0x18, &a4, sizeof(a4));
+  std::memcpy(reinterpret_cast<char *>(this) + 0x14, &a6, sizeof(a6));
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x1c) = a5;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x24) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x2c) = -1;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x8) = a2;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x20) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x28) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x30) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0xc) = a7;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x38) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 7;
+  *reinterpret_cast<uint8_t *>(reinterpret_cast<char *>(this) + 0xd) = 0;
+  return;
+}
+
 static_assert(sizeof(AINpcSleep_layout32) == 64, "sizeof mismatch for AINpcSleep");
 static_assert(offsetof(AINpcSleep_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AINpcSleep_layout32, f0008_ptr) == 8, "offset mismatch");

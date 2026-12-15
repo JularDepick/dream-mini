@@ -30,6 +30,18 @@ int AITargetFollowingPlayer::continueRun()
 
 void AITargetFollowingPlayer::start()
 {
+  /* 原库清零目标缓存, 给宿主的避让标志置位并触发一个行为槽. */
+  typedef uintptr_t (*BehaviorFn)(...);
+  f0020_u32 = 0;
+  f0024_u32 = 0;
+  uintptr_t const actor = static_cast<uintptr_t>(f0018_ptr);
+  if (actor != 0) {
+    uint32_t *const flags = reinterpret_cast<uint32_t *>(actor + 0x98);
+    *flags |= 0x80000;
+    uintptr_t const vptr = *reinterpret_cast<uintptr_t *>(actor);
+    reinterpret_cast<BehaviorFn>(*reinterpret_cast<void **>(vptr + 0x148))(actor, 0x20);
+  }
+  return;
 }
 
 void AITargetFollowingPlayer::reset()
@@ -48,6 +60,24 @@ int AITargetFollowingPlayer::isSuitableTarget(ClientActor*)
 int * AITargetFollowingPlayer::selectAllMobs(int, int, int, CollideAABB&)
 {
   return 0;
+}
+
+AITargetFollowingPlayer::AITargetFollowingPlayer(ClientMob* a1, int a2, bool a3, int a4)
+{
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x28) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x2c) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x30) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x34) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x38) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x3c) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x8) = a3;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 1;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0xc) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x18) = a2;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x10) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x14) = 0;
+  *reinterpret_cast<uint8_t *>(reinterpret_cast<char *>(this) + 0x7) = a4;
+  return;
 }
 
 static_assert(sizeof(AITargetFollowingPlayer_layout32) == 64, "sizeof mismatch for AITargetFollowingPlayer");

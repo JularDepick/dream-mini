@@ -75,6 +75,16 @@ undefined4 AIBoom::getMotionType()
   return 0xd;
 }
 
+AIBoom::AIBoom(ClientMob* a1)
+{
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x8) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x10) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x14) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x18) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 1;
+  return;
+}
+
 static_assert(sizeof(AIBoom_layout32) == 28, "sizeof mismatch for AIBoom");
 static_assert(offsetof(AIBoom_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AIBoom_layout32, f0004_u32) == 4, "offset mismatch");

@@ -83,6 +83,18 @@ undefined4 AIBananaFan::getMotionType()
   return 0x13;
 }
 
+AIBananaFan::AIBananaFan(ClientMob* a1, float a2, int a3)
+{
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x24) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 3;
+  std::memcpy(reinterpret_cast<char *>(this) + 0x8, &a2, sizeof(a2));
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0xc) = a3;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x28) = 100;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x18) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x1c) = 0;
+  return;
+}
+
 static_assert(sizeof(AIBananaFan_layout32) == 44, "sizeof mismatch for AIBananaFan");
 static_assert(offsetof(AIBananaFan_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AIBananaFan_layout32, f0004_u32) == 4, "offset mismatch");

@@ -56,6 +56,21 @@ uint AIBegEx::targetPlayerHasBegItem(ClientPlayer*)
   return (uint)0;
 }
 
+AIBegEx::AIBegEx(ClientMob* a1, char* a2, int a3)
+{
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x10) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x14) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x18) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x1c) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x20) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 2;
+  std::memcpy(reinterpret_cast<char *>(this) + 0x8, &a2, sizeof(a2));
+  std::memcpy(reinterpret_cast<char *>(this) + 0xc, &a2, sizeof(a2));
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x28) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x2c) = 0;
+  return;
+}
+
 static_assert(sizeof(AIBegEx_layout32) == 48, "sizeof mismatch for AIBegEx");
 static_assert(offsetof(AIBegEx_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AIBegEx_layout32, f0004_u32) == 4, "offset mismatch");

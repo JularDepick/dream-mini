@@ -2,6 +2,8 @@
 // class: AIMilking
 #include "gen/game/AIMilking.h"
 #include "gen/game/ClientActor.h"
+#include "game/mps_stubs.h"
+#include "gen/game/NavigationPath.h"
 
 AIMilking::AIMilking()
 {
@@ -40,6 +42,24 @@ int AIMilking::continueRun()
 
 void AIMilking::start()
 {
+  /* 原库清理宿主寻路, 置避让标志, 触发一个行为槽, 并写入计时与随机目标. */
+  typedef uintptr_t (*BehaviorFn)(...);
+  uintptr_t const owner = static_cast<uintptr_t>(f0008_ptr);
+  if (owner == 0) {
+    return;
+  }
+  NavigationPath *const path =
+      reinterpret_cast<NavigationPath *>(*reinterpret_cast<uintptr_t *>(owner + 0xbc));
+  if (path != 0) {
+    path->clearPathEntity();
+  }
+  uint32_t *const flags = reinterpret_cast<uint32_t *>(owner + 0x98);
+  *flags |= 0x8000;
+  uintptr_t const vptr = *reinterpret_cast<uintptr_t *>(owner);
+  reinterpret_cast<BehaviorFn>(*reinterpret_cast<void **>(vptr + 0x148))(owner, 0x1b);
+  *reinterpret_cast<uint32_t *>(owner + 0x23c) = 200;
+  *reinterpret_cast<int *>(owner + 0x268) = GenRandomInt(3, 5);
+  return;
 }
 
 void AIMilking::reset()
@@ -50,6 +70,14 @@ void AIMilking::reset()
 void AIMilking::update()
 {
   return;
+  return;
+}
+
+AIMilking::AIMilking(ClientMob* a1)
+{
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x8) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0xc) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 7;
   return;
 }
 

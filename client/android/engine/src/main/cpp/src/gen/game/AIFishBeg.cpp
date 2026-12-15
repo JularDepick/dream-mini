@@ -69,6 +69,22 @@ undefined4 AIFishBeg::canAttrackMe(ClientPlayer*)
   return (undefined4)0;
 }
 
+AIFishBeg::AIFishBeg(ClientMob* a1, int a2, int a3, bool a4)
+{
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 3;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x8) = a2;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x1c) = a3;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x28) = -1;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x2c) = -1;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x24) = 0;
+  *reinterpret_cast<uint8_t *>(reinterpret_cast<char *>(this) + 0x5) = 0;
+  *reinterpret_cast<uint8_t *>(reinterpret_cast<char *>(this) + 0x8) = 0;
+  *reinterpret_cast<uint8_t *>(reinterpret_cast<char *>(this) + 0xd) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x18) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x10) = 0;
+  return;
+}
+
 static_assert(sizeof(AIFishBeg_layout32) == 56, "sizeof mismatch for AIFishBeg");
 static_assert(offsetof(AIFishBeg_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AIFishBeg_layout32, f0008_u32) == 8, "offset mismatch");

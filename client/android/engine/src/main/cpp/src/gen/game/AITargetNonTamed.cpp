@@ -40,6 +40,16 @@ void AITargetNonTamed::start()
   AITarget::start();
 }
 
+AITargetNonTamed::AITargetNonTamed(ClientMob* a1, int a2, int a3)
+{
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x20) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x24) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x14) = a3;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x18) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 1;
+  return;
+}
+
 static_assert(sizeof(AITargetNonTamed_layout32) == 40, "sizeof mismatch for AITargetNonTamed");
 static_assert(offsetof(AITargetNonTamed_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AITargetNonTamed_layout32, f0004_u32) == 4, "offset mismatch");

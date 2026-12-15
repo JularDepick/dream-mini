@@ -60,6 +60,20 @@ void AIMutateFly::update()
   return;
 }
 
+AIMutateFly::AIMutateFly(ClientMob* a1, int a2, int a3, float a4)
+{
+  std::memcpy(reinterpret_cast<char *>(this) + 0x10, &a4, sizeof(a4));
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x24) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0xc) = a3;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x18) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x1c) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x20) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x8) = a2;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 7;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x2c) = 0;
+  return;
+}
+
 static_assert(sizeof(AIMutateFly_layout32) == 48, "sizeof mismatch for AIMutateFly");
 static_assert(offsetof(AIMutateFly_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AIMutateFly_layout32, f0004_u32) == 4, "offset mismatch");

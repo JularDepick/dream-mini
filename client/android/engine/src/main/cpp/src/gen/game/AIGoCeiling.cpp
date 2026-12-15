@@ -23,6 +23,14 @@ undefined4 AIGoCeiling::willRun()
   return (undefined4)0;
 }
 
+AIGoCeiling::AIGoCeiling(ClientMob* a1, int a2)
+{
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x8) = a2;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0xc) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 3;
+  return;
+}
+
 static_assert(sizeof(AIGoCeiling_layout32) == 16, "sizeof mismatch for AIGoCeiling");
 static_assert(offsetof(AIGoCeiling_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AIGoCeiling_layout32, f0004_u32) == 4, "offset mismatch");

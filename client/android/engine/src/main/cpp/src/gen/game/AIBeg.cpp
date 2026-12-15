@@ -64,6 +64,19 @@ uint AIBeg::targetPlayerHasBegItem(ClientPlayer *player)
   return ok;
 }
 
+AIBeg::AIBeg(ClientMob* a1, int a2, int a3)
+{
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x10) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x14) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x18) = a3;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 2;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x8) = a2;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0xc) = a2;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x20) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x24) = 0;
+  return;
+}
+
 static_assert(sizeof(AIBeg_layout32) == 40, "sizeof mismatch for AIBeg");
 static_assert(offsetof(AIBeg_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AIBeg_layout32, f0004_u32) == 4, "offset mismatch");

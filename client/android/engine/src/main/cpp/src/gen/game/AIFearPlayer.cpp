@@ -84,6 +84,16 @@ undefined4 AIFearPlayer::canInterruptedByInteract()
   return 0;
 }
 
+AIFearPlayer::AIFearPlayer(ClientMob* a1, int a2, float a3)
+{
+  std::memcpy(reinterpret_cast<char *>(this) + 0x14, &a3, sizeof(a3));
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x8) = a2;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 3;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x18) = 0;
+  *reinterpret_cast<uint8_t *>(reinterpret_cast<char *>(this) + 0x4) = 0;
+  return;
+}
+
 static_assert(sizeof(AIFearPlayer_layout32) == 28, "sizeof mismatch for AIFearPlayer");
 static_assert(offsetof(AIFearPlayer_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AIFearPlayer_layout32, f0004_u8) == 4, "offset mismatch");

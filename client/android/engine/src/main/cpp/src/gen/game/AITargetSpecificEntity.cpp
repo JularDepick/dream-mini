@@ -39,6 +39,16 @@ void AITargetSpecificEntity::start()
   return;
 }
 
+AITargetSpecificEntity::AITargetSpecificEntity(ClientMob* a1, int a2, int a3)
+{
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x20) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x24) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x14) = a3;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x18) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 1;
+  return;
+}
+
 static_assert(sizeof(AITargetSpecificEntity_layout32) == 40, "sizeof mismatch for AITargetSpecificEntity");
 static_assert(offsetof(AITargetSpecificEntity_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AITargetSpecificEntity_layout32, f0008_ptr) == 8, "offset mismatch");

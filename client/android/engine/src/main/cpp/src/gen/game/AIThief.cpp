@@ -33,6 +33,29 @@ void AIThief::start()
 
 void AIThief::reset()
 {
+  /* 原库清理宿主寻路并清除避让标志; 计数指针递减, 归零时释放并清空. */
+  uintptr_t const owner = static_cast<uintptr_t>(f0008_ptr);
+  if (owner != 0) {
+    NavigationPath *const path =
+        reinterpret_cast<NavigationPath *>(*reinterpret_cast<uintptr_t *>(owner + 0xbc));
+    if (path != 0) {
+      path->clearPathEntity();
+    }
+    uint32_t *const flags = reinterpret_cast<uint32_t *>(owner + 0x98);
+    *flags &= 0x7fffffff;
+  }
+  int32_t *const counter = reinterpret_cast<int32_t *>(static_cast<uintptr_t>(f0028_ptr));
+  if (counter != 0) {
+    const int32_t left = (*counter)-- - 1;
+    if (left < 1) {
+      if (*counter != 0) {
+        ::operator delete(reinterpret_cast<void *>(static_cast<uintptr_t>(*counter)));
+      }
+      ::operator delete(counter);
+    }
+    f0028_ptr = 0;
+  }
+  return;
 }
 
 // ---- update @ 006bdf58
@@ -52,6 +75,23 @@ undefined4 AIThief::getMotionType()
 
 undefined4 AIThief::FollowTarget()
 {
+}
+
+AIThief::AIThief(ClientMob* a1, float a2, int a3)
+{
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x10) = a3;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x18) = 0;
+  std::memcpy(reinterpret_cast<char *>(this) + 0x8, &a2, sizeof(a2));
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x20) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x24) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0xc) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x14) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x28) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x2c) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x30) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x34) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 1;
+  return;
 }
 
 static_assert(sizeof(AIThief_layout32) == 56, "sizeof mismatch for AIThief");

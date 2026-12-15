@@ -43,6 +43,15 @@ void AITransfiguration::update()
 {
 }
 
+AITransfiguration::AITransfiguration(ClientMob* a1, int a2, int a3)
+{
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x4) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x8) = a2;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0x10) = 0;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + 0xc) = a3;
+  return;
+}
+
 static_assert(sizeof(AITransfiguration_layout32) == 24, "sizeof mismatch for AITransfiguration");
 static_assert(offsetof(AITransfiguration_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AITransfiguration_layout32, f0004_u32) == 4, "offset mismatch");
