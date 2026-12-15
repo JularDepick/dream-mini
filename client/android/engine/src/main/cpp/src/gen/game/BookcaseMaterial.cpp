@@ -4,6 +4,7 @@
 #include "common/stubs.h"
 #include "game/ClientActor.h"
 #include "game/ClientPlayer.h"
+#include <cstring>
 #include "game/World.h"
 #include "gen/th_abi.h"
 
@@ -56,8 +57,12 @@ undefined4 BookcaseMaterial::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-void BookcaseMaterial::getBaseTexName(char*, BlockDef const*, int&)
+void BookcaseMaterial::getBaseTexName(char* a1, BlockDef const* a2, int& a3)
 {
+  /* 原库把方块定义的材质名拷到输出缓冲并把计数置一. */
+  a3 = 1;
+  std::strcpy(a1, *reinterpret_cast<char *const *>(reinterpret_cast<char const *>(a2) + 0xb0));
+  return;
 }
 
 undefined4 BookcaseMaterial::newObject()

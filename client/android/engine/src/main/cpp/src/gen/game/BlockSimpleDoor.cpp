@@ -2,6 +2,7 @@
 // class: BlockSimpleDoor
 #include "gen/game/BlockSimpleDoor.h"
 #include "gen/th_abi.h"
+#include <cstring>
 
 BlockSimpleDoor::BlockSimpleDoor()
 {
@@ -31,8 +32,12 @@ int BlockSimpleDoor::getGeomName()
   return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)thAt<0xc>(this))) + 0xb4));
 }
 
-void BlockSimpleDoor::getBaseTexName(char*, BlockDef const*, int&)
+void BlockSimpleDoor::getBaseTexName(char* a1, BlockDef const* a2, int& a3)
 {
+  /* 原库把方块定义的材质名拷到输出缓冲并把计数置一. */
+  a3 = 1;
+  std::strcpy(a1, *reinterpret_cast<char *const *>(reinterpret_cast<char const *>(a2) + 0xb0));
+  return;
 }
 
 // ---- newObject @ 006c4480 ----

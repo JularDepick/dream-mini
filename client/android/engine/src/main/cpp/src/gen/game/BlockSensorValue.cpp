@@ -4,6 +4,7 @@
 #include "gen/th_abi.h"
 #include "gen/game/BaseSection.h"
 #include "game/World.h"
+#include "gen/game/BlockTickMgr.h"
 
 // ---- BlockSensorValue @ 006e1a34 ----
 BlockSensorValue::BlockSensorValue()
@@ -74,6 +75,14 @@ void BlockSensorValue::blockTick(World*, WCoord const&)
 
 void BlockSensorValue::onBlockAdded(World* a1, WCoord const& a2)
 {
+  /* 原库读方块数据, 保留低三位写回, 再登记一次方块更新. */
+  const uintptr_t pos = reinterpret_cast<uintptr_t>(&a2);
+  const uint32_t data = static_cast<uint32_t>(a1->getBlockData(pos));
+  a1->setBlockData(pos, static_cast<int>(data & 7), 3);
+  BlockTickMgr *const bt =
+      reinterpret_cast<BlockTickMgr *>(static_cast<uintptr_t>(a1->getBlockTickMgr()));
+  bt->scheduleBlockUpdate(a2, static_cast<int>(f0008_u32), 10, -1);
+  return;
 }
 
 void BlockSensorValue::onBlockRemoved(World*, WCoord const&, int, int)

@@ -4,6 +4,7 @@
 #include "gen/th_abi.h"
 #include "gen/game/BaseSection.h"
 #include "game/ClientActor.h"
+#include "game/World.h"
 
 BlockReborn::BlockReborn()
 {
@@ -25,6 +26,13 @@ int BlockReborn::getClassName() const
 
 void BlockReborn::blockTick(World* a1, WCoord const& a2)
 {
+  /* 原库读该位置方块数据, 若特定标志位置位则按存储字段重写方块. */
+  const uintptr_t pos = reinterpret_cast<uintptr_t>(&a2);
+  const uint32_t data = static_cast<uint32_t>(a1->getBlockData(pos));
+  if ((data & 4) != 0) {
+    a1->setBlockAll(pos, static_cast<int>(f0008_u32), static_cast<int>(data & 3), 3, false);
+  }
+  return;
 }
 
 // ---- onBlockPlacedBy @ 0x006d7ea0

@@ -5,6 +5,7 @@
 #include "gen/th_abi.h"
 #include "gen/game/RandomColorMaterial.h"
 #include "gen/render/Ogre_FixedString.h"
+#include "gen/game/RenderBlockMaterial.h"
 
 BlockMaterialMgr::BlockMaterialMgr()
 {
@@ -85,6 +86,20 @@ void BlockMaterialMgr::createRenderMaterialStages(RenderBlockMaterial**, int, Ga
 
 void BlockMaterialMgr::gcRenderMaterials()
 {
+  /* 原库遍历 +0x110 起的侵入式链表(到 +0x108 结束), 对每个节点 +0x14 的非空材质调 gcResource(false).
+     节点经 0x00a37a00 递增(next 指针). */
+  char *const base = reinterpret_cast<char *>(this);
+  char *node = *reinterpret_cast<char **>(base + 0x110);
+  char *const end = base + 0x108;
+  while (node != end) {
+    RenderBlockMaterial *const mat =
+        *reinterpret_cast<RenderBlockMaterial **>(node + 0x14);
+    if (mat != 0) {
+      mat->gcResource(false);
+    }
+    node = *reinterpret_cast<char **>(node);
+  }
+  return;
 }
 
 // ---- genBlockIcon @ 006c5f9c

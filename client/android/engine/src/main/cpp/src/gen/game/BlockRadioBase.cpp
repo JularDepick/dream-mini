@@ -2,6 +2,9 @@
 // class: BlockRadioBase
 #include "gen/game/BlockRadioBase.h"
 #include "gen/th_abi.h"
+#include "game/World.h"
+#include "gen/game/Chunk.h"
+#include "gen/game/WCoord.h"
 
 BlockRadioBase::BlockRadioBase()
 {
@@ -32,8 +35,19 @@ void BlockRadioBase::blockTick(World*, WCoord const&)
 {
 }
 
-void BlockRadioBase::onBlockAdded(World*, WCoord const&)
+void BlockRadioBase::onBlockAdded(World* a1, WCoord const& a2)
 {
+  /* 原库在非载具世界取该位置区块, 非空时按相对坐标登记搜索方块. */
+  if (a1->isVehicleWorld() == 0) {
+    Chunk *const chunk = reinterpret_cast<Chunk *>(a1->getChunk(reinterpret_cast<uintptr_t>(&a2)));
+    if (chunk != 0) {
+      chunk->addSearchBlock(a2.x - *reinterpret_cast<int *>(reinterpret_cast<char *>(chunk) + 0x110),
+                            a2.y - *reinterpret_cast<int *>(reinterpret_cast<char *>(chunk) + 0x114),
+                            a2.z - *reinterpret_cast<int *>(reinterpret_cast<char *>(chunk) + 0x118),
+                            static_cast<int>(f0008_u32));
+    }
+  }
+  return;
 }
 
 void BlockRadioBase::onBlockRemoved(World*, WCoord const&, int, int)

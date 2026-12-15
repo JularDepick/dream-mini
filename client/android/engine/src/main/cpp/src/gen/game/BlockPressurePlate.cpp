@@ -8,6 +8,10 @@
 #include "gen/physics/CollisionDetect.h"
 #include "game/World.h"
 
+/* 原库经虚槽调用的放置判定, 按原始符号绑定. */
+extern "C" uint32_t pressurePlateCanPutOntoPos(void *self, void *proxy, WCoord const &pos)
+    __asm__("_ZN18BlockPressurePlate13canPutOntoPosEP10WorldProxyRK6WCoord");
+
 BlockPressurePlate::BlockPressurePlate()
 {
   *(uint32_t *)((char *)this + 0xa8) = 0;
@@ -119,6 +123,13 @@ undefined4 BlockPressurePlate::onActorCollidedWithBlock(World*, WCoord const&, C
 
 void BlockPressurePlate::onNotify(World* a1, WCoord const& a2, int a3)
 {
+  /* 原库经放置判定, 不可放置时掉落方块并置该位置为空气. */
+  void *const proxy = reinterpret_cast<void *>(a1->getWorldProxy());
+  if (pressurePlateCanPutOntoPos(this, proxy, a2) == 0) {
+    BlockMaterial::dropBlockAsItem(a1, a2, 0, static_cast<BLOCK_MINE_TYPE>(1), 1.0f);
+    a1->setBlockAir(reinterpret_cast<uintptr_t>(&a2), 3);
+  }
+  return;
 }
 
 uint BlockPressurePlate::canPutOntoPos(WorldProxy*, WCoord const&)

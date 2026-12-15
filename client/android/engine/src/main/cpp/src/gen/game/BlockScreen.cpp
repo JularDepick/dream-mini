@@ -68,8 +68,14 @@ undefined4 BlockScreen::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-void BlockScreen::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float)
+void BlockScreen::dropBlockAsItem(World* a1, WCoord const& a2, int a3,
+                                  BLOCK_MINE_TYPE a4, float a5)
 {
+  /* 原库在挖掘方式非负时转调基类掉落处理. */
+  if (static_cast<int32_t>(a4) >= 0) {
+    BlockMaterial::dropBlockAsItem(a1, a2, a3, a4, a5);
+  }
+  return;
 }
 
 // ---- getDrawType @ 006de6dc

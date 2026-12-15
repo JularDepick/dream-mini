@@ -6,6 +6,8 @@
 #include "gen/game/EffectManager.h"
 #include "gen/game/EffectParticle.h"
 #include "gen/render/Ogre_ScriptVM.h"
+#include "game/World.h"
+#include "game/ClientPlayer.h"
 #include "src/game/ClientActor.h"
 #include "src/game/ClientPlayer.h"
 #include "gen/fullrt.h"
@@ -60,8 +62,14 @@ void BlockMusicBox::onBlockRemoved(World*, WCoord const&, int, int)
 {
 }
 
-void BlockMusicBox::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+void BlockMusicBox::onBlockPlacedBy(World* a1, WCoord const& a2, ClientPlayer* a3)
 {
+  /* 原库读规则 0x19, 按该值是否大于零决定是否置数据位 8, 再并入玩家朝向写回方块. */
+  const uint32_t rule = a1->getRuleOptionVal(0x19);
+  const int dir = a3 != 0 ? a3->getCurPlaceDir() : 0;
+  const int data = (static_cast<float>(rule) > 0.0f ? 8 : 0) | dir;
+  a1->setBlockData(reinterpret_cast<uintptr_t>(&a2), data, 3);
+  return;
 }
 
 undefined4 BlockMusicBox::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

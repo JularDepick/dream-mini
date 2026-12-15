@@ -6,6 +6,7 @@
 #include "game/ClientActor.h"
 #include "game/ClientPlayer.h"
 #include "game/World.h"
+#include "gen/game/BlockTickMgr.h"
 
 // ---- BlockSelectMobSpawner @ 006dfd1c ----
 BlockSelectMobSpawner::BlockSelectMobSpawner()
@@ -53,6 +54,14 @@ void BlockSelectMobSpawner::blockTick(World*, WCoord const&)
 
 void BlockSelectMobSpawner::onBlockPlacedBy(World* a1, WCoord const& a2, ClientPlayer* a3)
 {
+  /* 原库转调基类放置处理, 按玩家朝向重写方块数据, 再登记一次方块更新. */
+  BlockMaterial::onBlockPlacedBy(a1, a2, a3);
+  const int dir = a3 != 0 ? a3->getCurPlaceDir() : 0;
+  a1->setBlockData(reinterpret_cast<uintptr_t>(&a2), dir, 3);
+  BlockTickMgr *const bt =
+      reinterpret_cast<BlockTickMgr *>(static_cast<uintptr_t>(a1->getBlockTickMgr()));
+  bt->scheduleBlockUpdate(a2, static_cast<int>(f0008_u32), 10, -1);
+  return;
 }
 
 undefined4 BlockSelectMobSpawner::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
@@ -62,6 +71,15 @@ undefined4 BlockSelectMobSpawner::onTrigger(World*, WCoord const&, DirectionType
 
 void BlockSelectMobSpawner::onNotify(World* a1, WCoord const& a2, int a3)
 {
+  /* 原库在非载具世界读一次方块数据, 再登记一次方块更新. */
+  if (a1->isVehicleWorld() == 0) {
+    const uintptr_t pos = reinterpret_cast<uintptr_t>(&a2);
+    a1->getBlockData(pos);
+    BlockTickMgr *const bt =
+        reinterpret_cast<BlockTickMgr *>(static_cast<uintptr_t>(a1->getBlockTickMgr()));
+    bt->scheduleBlockUpdate(a2, static_cast<int>(f0008_u32), 10, -1);
+  }
+  return;
 }
 
 undefined4 BlockSelectMobSpawner::outputStrongEnergy(World* p1, WCoord const& p2, DirectionType p3)

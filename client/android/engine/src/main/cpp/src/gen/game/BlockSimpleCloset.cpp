@@ -76,8 +76,14 @@ undefined4 BlockSimpleCloset::convertDataByRotate(int arg1, int arg2)
   return (arg1 & 0xf);
 }
 
-void BlockSimpleCloset::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float)
+void BlockSimpleCloset::dropBlockAsItem(World* a1, WCoord const& a2, int a3, BLOCK_MINE_TYPE a4, float a5)
 {
+  /* 原库按挖掘方式的标志位决定是否转调基类掉落处理. */
+  if (static_cast<uint32_t>(a4) < 0x80000000u &&
+      (static_cast<uint32_t>(a4) >> 3 & 1) != 0) {
+    BlockMaterial::dropBlockAsItem(a1, a2, a3, a4, a5);
+  }
+  return;
 }
 
 // ---- getBlockGeomID @ 0x006e2df4

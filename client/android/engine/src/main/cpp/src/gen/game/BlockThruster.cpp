@@ -64,8 +64,18 @@ void BlockThruster::onBlockPlacedBy(World* world, WCoord const& pos, ClientPlaye
   ((void (*)(void *, void const *, int32_t, int32_t))(*(uintptr_t *)(*(uintptr_t *)world + thVSlot<0x50>())))((void *)world, &pos, dir, 6);
 }
 
-void BlockThruster::onNotify(World*, WCoord const&, int)
+void BlockThruster::onNotify(World* a1, WCoord const& a2, int a3)
 {
+  /* 原库按间接供能判定结果, 以低三位加可选标志位重写方块数据. */
+  const uintptr_t pos = reinterpret_cast<uintptr_t>(&a2);
+  const uint32_t data = static_cast<uint32_t>(a1->getBlockData(pos));
+  const int base = static_cast<int>(data & 7);
+  if (this->isIndirectlyPowered(a1, a2, base) == 0) {
+    a1->setBlockData(pos, base, 6);
+  } else {
+    a1->setBlockData(pos, base | 8, 6);
+  }
+  return;
 }
 
 undefined4 BlockThruster::convertDataByRotate(int, int)

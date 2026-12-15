@@ -68,8 +68,13 @@ undefined4 BlockSimpleDesk::convertDataByRotate(int arg1, int arg2)
   return (arg1 & 0xf);
 }
 
-void BlockSimpleDesk::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float)
+void BlockSimpleDesk::dropBlockAsItem(World* a1, WCoord const& a2, int a3, BLOCK_MINE_TYPE a4, float a5)
 {
+  /* 原库按挖掘方式的标志位决定是否转调基类掉落处理. */
+  if (static_cast<int32_t>(a4) >= 0) {
+    BlockMaterial::dropBlockAsItem(a1, a2, a3, a4, a5);
+  }
+  return;
 }
 
 // ---- getBlockGeomID @ 0x006e38f4
