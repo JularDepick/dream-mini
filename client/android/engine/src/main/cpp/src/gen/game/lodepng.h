@@ -7,14 +7,14 @@
 
 namespace lodepng {
 void compress(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char&, _cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char_const const&, LodePNGCompressSettings const&);  // 0x00e8cd94
-undefined4 compress(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char, unsigned char const*, unsigned int, LodePNGCompressSettings const&);  // 0x00e8cd50
+undefined4 compress(std::vector<unsigned char>&, unsigned char const*, unsigned int, LodePNGCompressSettings const&);  // 0x00e8cd50
 void decode(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char, unsigned int&, unsigned int&, lodepng::State&, _cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char_const);  // 0x00e8cf0c
 int decode(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char, unsigned int&, unsigned int&, lodepng::State&, unsigned char const*, unsigned int);  // 0x00e8ceac
 void decode(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char, unsigned int&, unsigned int&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, LodePNGColorType, unsigned int);  // 0x00e8ce54
 void decode(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char, unsigned int&, unsigned int&, _cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char_const, LodePNGColorType, unsigned int);  // 0x00e8ce2c
 int decode(std::vector<unsigned char>&, unsigned int&, unsigned int&, unsigned char const*, unsigned int, LodePNGColorType, unsigned int);  // 0x00e8cdb0
 void decompress(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char&, _cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char_const const&, LodePNGDecompressSettings const&);  // 0x00e8cd34
-undefined4 decompress(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char, unsigned char const*, unsigned int, LodePNGDecompressSettings const&);  // 0x00e8ccf0
+undefined4 decompress(std::vector<unsigned char>&, unsigned char const*, unsigned int, LodePNGDecompressSettings const&);  // 0x00e8ccf0
 void encode(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char_const, unsigned int, unsigned int, LodePNGColorType, unsigned int);  // 0x00e8d018
 int encode(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, unsigned char const*, unsigned int, unsigned int, LodePNGColorType, unsigned int);  // 0x00e8cfcc
 void encode(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char, _cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char_const, unsigned int, unsigned int, LodePNGColorType, unsigned int);  // 0x00e8cf78

@@ -9,14 +9,27 @@ extern "C" unsigned lodepng_decode_memory(unsigned char **out, unsigned *w, unsi
                                           unsigned char const *in, size_t insize, int colortype,
                                           unsigned bitdepth);
 extern "C" size_t lodepng_get_raw_size(unsigned w, unsigned h, void const *color);
+extern "C" unsigned lodepng_zlib_compress(unsigned char **out, size_t *outsize,
+                                          unsigned char const *in, size_t insize, void const *settings);
+extern "C" unsigned lodepng_zlib_decompress(unsigned char **out, size_t *outsize,
+                                            unsigned char const *in, size_t insize, void const *settings);
 
 void lodepng::compress(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char&, _cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char_const const&, LodePNGCompressSettings const&)
 {
 }
 
-undefined4 lodepng::compress(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char, unsigned char const*, unsigned int, LodePNGCompressSettings const&)
+undefined4 lodepng::compress(std::vector<unsigned char>& a1, unsigned char const* a2,
+                             unsigned int a3, LodePNGCompressSettings const& a4)
 {
-  return (undefined4)0;
+  /* 原库走 C 入口的 zlib 压缩: 成功后把结果接到出参向量末尾并释放缓冲. */
+  unsigned char* data = 0;
+  size_t size = 0;
+  const unsigned err = lodepng_zlib_compress(&data, &size, a2, a3, &a4);
+  if (data != 0) {
+    a1.insert(a1.end(), data, data + size);
+    std::free(data);
+  }
+  return err;
 }
 
 void lodepng::decode(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char, unsigned int&, unsigned int&, lodepng::State&, _cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char_const)
@@ -62,9 +75,18 @@ void lodepng::decompress(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigne
 {
 }
 
-undefined4 lodepng::decompress(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char, unsigned char const*, unsigned int, LodePNGDecompressSettings const&)
+undefined4 lodepng::decompress(std::vector<unsigned char>& a1, unsigned char const* a2,
+                               unsigned int a3, LodePNGDecompressSettings const& a4)
 {
-  return (undefined4)0;
+  /* 原库走 C 入口的 zlib 解压: 成功后把结果接到出参向量末尾并释放缓冲. */
+  unsigned char* data = 0;
+  size_t size = 0;
+  const unsigned err = lodepng_zlib_decompress(&data, &size, a2, a3, &a4);
+  if (data != 0) {
+    a1.insert(a1.end(), data, data + size);
+    std::free(data);
+  }
+  return err;
 }
 
 int lodepng::encode(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, unsigned char const*, unsigned int, unsigned int, LodePNGColorType, unsigned int)
