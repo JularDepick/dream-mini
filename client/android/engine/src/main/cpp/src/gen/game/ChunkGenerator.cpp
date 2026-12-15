@@ -185,3 +185,5 @@ static_assert(offsetof(ChunkGenerator_layout32, f0028_u32) == 40, "offset mismat
 static_assert(offsetof(ChunkGenerator_layout32, f002c_ptr) == 44, "offset mismatch");
 static_assert(offsetof(ChunkGenerator_layout32, f0030_ptr) == 48, "offset mismatch");
 static_assert(offsetof(ChunkGenerator_layout32, f0034_ptr) == 52, "offset mismatch");
+static_assert(offsetof(ChunkGenerator_layout32, _pad_0010) == 16, "offset mismatch");
+static_assert(offsetof(ChunkGenerator_layout32, _pad_0038) == 56, "offset mismatch");

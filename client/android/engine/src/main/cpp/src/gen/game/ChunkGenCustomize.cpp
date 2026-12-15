@@ -71,3 +71,4 @@ void ChunkGenCustomize::createChunkData(unsigned short*&, unsigned char*&, unsig
 
 static_assert(sizeof(ChunkGenCustomize_layout32) == 80, "sizeof mismatch for ChunkGenCustomize");
 static_assert(offsetof(ChunkGenCustomize_layout32, f0000_vfptr) == 0, "offset mismatch");
+static_assert(offsetof(ChunkGenCustomize_layout32, _pad_0004) == 4, "offset mismatch");

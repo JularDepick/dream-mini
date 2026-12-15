@@ -3,6 +3,25 @@
 #include "gen/game/AccountData.h"
 #include "gen/th_abi.h"
 #include "gen/game/GameEventQue.h"
+#include "gen/game/VipInfo.h"
+#include <cstring>
+#include <vector>
+
+namespace {
+/* 账号数据里三类 8 字节条目: 两个 32 位字的平凡结构. */
+struct AccountItemEntry { int32_t first; int32_t second; };
+struct UnlockHorseEntry { int32_t first; int32_t second; };
+struct UnlockRoleEntry { int32_t first; int32_t second; };
+/* 16 字节的 OW 分数条目: 64 位键 + 浮点值 + 保留字. */
+struct OWScoreEntry {
+  long long key;
+  float value;
+  uint32_t reserved;
+};
+}
+
+/* 原库的向量扩容辅助, 本仓库尚未建模, 与 ca_stubs.h 中的同名桩同源. */
+extern "C" intptr_t stub_func_0x006a8958(...);
 
 static intptr_t uRam009fc534 = 0;
 static intptr_t uRam009fc56c = 0;
@@ -44,20 +63,58 @@ AccountData::~AccountData()
 {
 }
 
-void AccountData::OperationAccountItem(int, int)
+void AccountData::OperationAccountItem(int a1, int a2)
 {
+  /* 原库把 (a1, a2) 组成 8 字节条目压入 +0x0 的向量. */
+  std::vector<AccountItemEntry> *const v =
+      reinterpret_cast<std::vector<AccountItemEntry> *>(this);
+  AccountItemEntry item;
+  item.first = a1;
+  item.second = a2;
+  v->push_back(item);
+  return;
 }
 
-void AccountData::OperationUnlockHorse(int, int)
+void AccountData::OperationUnlockHorse(int a1, int a2)
 {
+  /* 原库把 (a1, a2) 组成 8 字节条目压入 +0x18 的向量. */
+  std::vector<UnlockHorseEntry> *const v =
+      reinterpret_cast<std::vector<UnlockHorseEntry> *>(reinterpret_cast<char *>(this) + 0x18);
+  UnlockHorseEntry item;
+  item.first = a1;
+  item.second = a2;
+  v->push_back(item);
+  return;
 }
 
-void AccountData::OperationUnlockItemFlag(int)
+void AccountData::OperationUnlockItemFlag(int a1)
 {
+  /* 原库把标记压进 0x54 起的向量: 尾指针等于容量指针时走扩容辅助, 否则原地写入并推进尾指针. */
+  uint32_t* end = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(f0058_ptr));
+  uint32_t* cap = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(f005c_ptr));
+  if (end == cap) {
+    stub_func_0x006a8958(reinterpret_cast<char*>(this) + 0x54, &a1);
+  } else {
+    uint32_t next = 0;
+    if (end != 0) {
+      *end = static_cast<uint32_t>(a1);
+      next = f0058_ptr;
+    }
+    f0058_ptr = next + 4;
+  }
+  return;
 }
 
-void AccountData::OperationUnlockRole(char, int)
+void AccountData::OperationUnlockRole(char a1, int a2)
 {
+  /* 原库把 (角色, 值) 组成 8 字节条目压入 +0xc 的向量. */
+  std::vector<UnlockRoleEntry> *const v =
+      reinterpret_cast<std::vector<UnlockRoleEntry> *>(reinterpret_cast<char *>(this) + 0x0c);
+  UnlockRoleEntry item;
+  item.first = static_cast<int32_t>(static_cast<unsigned char>(a1));
+  item.second = a2;
+  v->push_back(item);
+  return;
 }
 
 // ---- OperationVipInfo @ 009f9d7c
@@ -69,16 +126,67 @@ void AccountData::OperationVipInfo(int arg1, int arg2, int arg3)
   return;
 }
 
-void AccountData::addAccountItem(int, int)
+void AccountData::addAccountItem(int a1, int a2)
 {
+  /* 原库在 +0x0 的 8 字节条目向量里按键 a1 查找: 找到则条目值加 a2, 加后小于 1 就删掉该条目;
+     没找到则追加 (a1, a2); 最后存盘. */
+  std::vector<AccountItemEntry> *const v =
+      reinterpret_cast<std::vector<AccountItemEntry> *>(this);
+  for (size_t i = 0; i < v->size(); i++) {
+    if ((*v)[i].first == a1) {
+      (*v)[i].second += a2;
+      if ((*v)[i].second < 1) {
+        v->erase(v->begin() + static_cast<long>(i));
+      }
+      save();
+      return;
+    }
+  }
+  AccountItemEntry item;
+  item.first = a1;
+  item.second = a2;
+  v->push_back(item);
+  save();
+  return;
 }
 
-void AccountData::addAlreadyBuyNum(int, int)
+void AccountData::addAlreadyBuyNum(int a1, int a2)
 {
+  /* 原库在 +0x30 的 8 字节条目向量里按键 a1 查找: 找到则条目值加 a2, 否则追加 (a1, a2); 随后存盘. */
+  std::vector<AccountItemEntry> *const v =
+      reinterpret_cast<std::vector<AccountItemEntry> *>(reinterpret_cast<char *>(this) + 0x30);
+  for (size_t i = 0; i < v->size(); i++) {
+    if ((*v)[i].first == a1) {
+      (*v)[i].second += a2;
+      save();
+      return;
+    }
+  }
+  AccountItemEntry item;
+  item.first = a1;
+  item.second = a2;
+  v->push_back(item);
+  save();
+  return;
 }
 
-void AccountData::addCollectUin(int)
+void AccountData::addCollectUin(int a1)
 {
+  /* 与解锁标记同形, 向量在 0x24 起, 压入后立刻存盘. */
+  uint32_t* end = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(f0028_ptr));
+  uint32_t* cap = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(f002c_ptr));
+  if (end == cap) {
+    stub_func_0x006a8958(reinterpret_cast<char*>(this) + 0x24, &a1);
+  } else {
+    uint32_t next = 0;
+    if (end != 0) {
+      *end = static_cast<uint32_t>(a1);
+      next = f0028_ptr;
+    }
+    f0028_ptr = next + 4;
+  }
+  save();
+  return;
 }
 
 // ---- addMiniBean @ 0x009fc53c ----
@@ -113,8 +221,25 @@ void AccountData::addNickModify()
   return;
 }
 
-void AccountData::addOWScore(long long, float)
+void AccountData::addOWScore(long long a1, float a2)
 {
+  /* 原库在 +0x48 的 16 字节条目向量里按 64 位键查找: 找到则浮点值加 a2, 否则追加 (键, a2); 最后存盘. */
+  std::vector<OWScoreEntry> *const v =
+      reinterpret_cast<std::vector<OWScoreEntry> *>(reinterpret_cast<char *>(this) + 0x48);
+  for (size_t i = 0; i < v->size(); i++) {
+    if ((*v)[i].key == a1) {
+      (*v)[i].value += a2;
+      save();
+      return;
+    }
+  }
+  OWScoreEntry entry;
+  entry.key = a1;
+  entry.value = a2;
+  entry.reserved = 0;
+  v->push_back(entry);
+  save();
+  return;
 }
 
 void AccountData::buyRoleSkin(int, int)
@@ -139,12 +264,62 @@ void AccountData::clearRole()
   return;
 }
 
-void AccountData::delCollectUin(int)
+void AccountData::delCollectUin(int a1)
 {
+  /* 原库在 +0x24 的向量里找到 a1 后, 把后续元素前移覆盖并缩短尾指针, 最后存盘. */
+  uint32_t* cur = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(f0024_ptr));
+  uint32_t* const end = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(f0028_ptr));
+  if (cur == end) {
+    return;
+  }
+  while (*cur != static_cast<uint32_t>(a1)) {
+    cur++;
+    if (cur == end) {
+      return;
+    }
+  }
+  uint32_t* last = end;
+  if (cur + 1 != last && ((reinterpret_cast<uintptr_t>(last) - reinterpret_cast<uintptr_t>(cur + 1)) >> 2) != 0) {
+    std::memmove(reinterpret_cast<void*>(cur), reinterpret_cast<void*>(cur + 1),
+                 reinterpret_cast<uintptr_t>(last) - reinterpret_cast<uintptr_t>(cur + 1));
+    last = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(f0028_ptr));
+  }
+  f0028_ptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(last) - 4);
+  save();
+  return;
 }
 
-void AccountData::delOWScore(long long)
+void AccountData::delOWScore(long long a1)
 {
+  /* 原库在 +0x48 的 16 字节条目向量里按 64 位键查找: 命中且条目值小于当前最高分时,
+     把后续条目前移覆盖, 尾指针减 16, 再存盘. */
+  const uint32_t low = static_cast<uint32_t>(a1);
+  const uint32_t high = static_cast<uint32_t>(static_cast<unsigned long long>(a1) >> 32);
+  uintptr_t cur = f0048_ptr;
+  if (cur == f004c_ptr) {
+    return;
+  }
+  do {
+    const uint32_t keyLow = *reinterpret_cast<const uint32_t *>(cur);
+    const uint32_t keyHigh = *reinterpret_cast<const uint32_t *>(cur + 4);
+    if (keyLow == low && keyHigh == high) {
+      const int value = *reinterpret_cast<const int *>(cur + 8);
+      const float highest = static_cast<float>(static_cast<int>(getOWHighestScore()));
+      if (static_cast<float>(value) < highest) {
+        const uintptr_t next = cur + 0x10;
+        uintptr_t newEnd = f004c_ptr;
+        if (next != newEnd && ((newEnd - next) >> 4) != 0) {
+          std::memmove(reinterpret_cast<void *>(cur), reinterpret_cast<void *>(next), newEnd - next);
+          newEnd = f004c_ptr;
+        }
+        f004c_ptr = static_cast<uint32_t>(newEnd - 0x10);
+        save();
+        return;
+      }
+    }
+    cur += 0x10;
+  } while (cur != f004c_ptr);
+  return;
 }
 
 // ---- getAccountItem @ 0x009f9a6c
@@ -450,8 +625,14 @@ void AccountData::loadShopInfo(tagAccountShopTbl const&)
 {
 }
 
-void AccountData::loadVipData(tagQQLoginInfo*)
+void AccountData::loadVipData(tagQQLoginInfo* a1)
 {
+  /* 原库把 a1 的 0x40 字节拷到 +0xc4, 再用 a1 构造 VipInfo (12 字节) 并保存到 +0xb8..+0xc0. */
+  char *const self = reinterpret_cast<char *>(this);
+  std::memcpy(self + 0xc4, a1, 0x40);
+  VipInfo vip(*a1);
+  std::memcpy(self + 0xb8, &vip, 12);
+  return;
 }
 
 // ---- notifyServerClearCharge @ 009f9bb8
@@ -486,16 +667,53 @@ void AccountData::setMiniBean(int p1)
   return;
 }
 
-void AccountData::setPayExtendParamsToServer(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void AccountData::setPayExtendParamsToServer(int a1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a2)
 {
+  /* 原库把传入的参数串拷进 (a1 + 0x24) * 4 处的字符串成员. */
+  *reinterpret_cast<std::string *>(reinterpret_cast<char *>(this) + (a1 + 0x24) * 4) = a2;
+  return;
 }
 
-void AccountData::unlockRole(char)
+void AccountData::unlockRole(char a1)
 {
+  /* 原库把 (角色, 0) 组成 8 字节条目压入 +0xc 的向量, 随后存盘. */
+  std::vector<UnlockRoleEntry> *const v =
+      reinterpret_cast<std::vector<UnlockRoleEntry> *>(reinterpret_cast<char *>(this) + 0x0c);
+  UnlockRoleEntry item;
+  item.first = static_cast<int32_t>(static_cast<unsigned char>(a1));
+  item.second = 0;
+  v->push_back(item);
+  save();
+  return;
 }
 
-void AccountData::upgradeGenuisLv(char, int)
+void AccountData::upgradeGenuisLv(char a1, int a2)
 {
+  /* 原库在 +0xc 起的 8 字节条目表里按键 a1 查找: 找到则把条目 +4 的值加 a2 并钳到非负, 最后存盘. */
+  char* cur = reinterpret_cast<char*>(static_cast<uintptr_t>(f000c_ptr));
+  const uintptr_t end = static_cast<uintptr_t>(f0010_ptr);
+  const int count = static_cast<int>((end - reinterpret_cast<uintptr_t>(cur)) >> 3);
+  if (count == 0) {
+    return;
+  }
+  int idx = 0;
+  if (*cur != a1) {
+    do {
+      cur += 8;
+      idx++;
+      if (idx == count) {
+        return;
+      }
+    } while (*cur != a1);
+  }
+  *reinterpret_cast<int*>(cur + 4) += a2;
+  const uintptr_t base = static_cast<uintptr_t>(f000c_ptr);
+  int* value = reinterpret_cast<int*>(base + static_cast<uintptr_t>(idx) * 8 + 4);
+  if (*value < 0) {
+    *value = 0;
+  }
+  save();
+  return;
 }
 
 static_assert(sizeof(AccountData_layout32) == 272, "sizeof mismatch for AccountData");
@@ -550,3 +768,8 @@ static_assert(offsetof(AccountData_layout32, f00c0_u32) == 192, "offset mismatch
 static_assert(offsetof(AccountData_layout32, f0104_u8) == 260, "offset mismatch");
 static_assert(offsetof(AccountData_layout32, f0108_u32) == 264, "offset mismatch");
 static_assert(offsetof(AccountData_layout32, f010c_u32) == 268, "offset mismatch");
+static_assert(offsetof(AccountData_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(AccountData_layout32, _pad_0003) == 3, "offset mismatch");
+static_assert(offsetof(AccountData_layout32, _pad_0075) == 117, "offset mismatch");
+static_assert(offsetof(AccountData_layout32, _pad_00c4) == 196, "offset mismatch");
+static_assert(offsetof(AccountData_layout32, _pad_0105) == 261, "offset mismatch");

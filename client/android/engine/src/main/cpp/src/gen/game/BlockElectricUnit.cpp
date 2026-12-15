@@ -50,8 +50,12 @@ void BlockElectricUnit::onBlockAdded(World* a1, WCoord const& a2)
   notifyOutputBlocks(a1, a2);
 }
 
-void BlockElectricUnit::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+void BlockElectricUnit::onBlockPlacedBy(World* a1, WCoord const& a2, ClientPlayer* a3)
 {
+  /* 原库只经虚表槽 0x170 通知相邻输出方块, 两个实参原样转发. */
+  (void)a3;
+  notifyOutputBlocks(a1, a2);
+  return;
 }
 
 void BlockElectricUnit::onBlockDestroyedBy(World*, WCoord const&, int, BLOCK_DESTROY_REASON_T, ClientActor*)
@@ -143,3 +147,19 @@ static_assert(offsetof(BlockElectricUnit_layout32, f000c_u32) == 12, "offset mis
 static_assert(offsetof(BlockElectricUnit_layout32, f002a_u8) == 42, "offset mismatch");
 static_assert(offsetof(BlockElectricUnit_layout32, f00a8_u32) == 168, "offset mismatch");
 static_assert(offsetof(BlockElectricUnit_layout32, f00ac_u32) == 172, "offset mismatch");
+static_assert(offsetof(BlockElectricUnit_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BlockElectricUnit_layout32, _pad_0010) == 16, "offset mismatch");
+static_assert(offsetof(BlockElectricUnit_layout32, _pad_002b) == 43, "offset mismatch");
+static_assert(offsetof(BlockElectricUnit_layout32, _pad_002c) == 44, "offset mismatch");
+static_assert(offsetof(BlockElectricUnit_layout32, _pad_0031) == 49, "offset mismatch");
+static_assert(offsetof(BlockElectricUnit_layout32, _pad_0038) == 56, "offset mismatch");
+static_assert(offsetof(BlockElectricUnit_layout32, _pad_003f) == 63, "offset mismatch");
+static_assert(offsetof(BlockElectricUnit_layout32, _pad_00b0) == 176, "offset mismatch");
+static_assert(offsetof(BlockElectricUnit_layout32, _pad_00cc) == 204, "offset mismatch");
+static_assert(offsetof(BlockElectricUnit_layout32, _pad_00f0) == 240, "offset mismatch");
+static_assert(offsetof(BlockElectricUnit_layout32, _pad_0150) == 336, "offset mismatch");
+static_assert(offsetof(BlockElectricUnit_layout32, _pad_0154) == 340, "offset mismatch");
+static_assert(offsetof(BlockElectricUnit_layout32, _pad_015c) == 348, "offset mismatch");
+static_assert(offsetof(BlockElectricUnit_layout32, _pad_0168) == 360, "offset mismatch");
+static_assert(offsetof(BlockElectricUnit_layout32, _pad_0178) == 376, "offset mismatch");
+static_assert(offsetof(BlockElectricUnit_layout32, _pad_017c) == 380, "offset mismatch");

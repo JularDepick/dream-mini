@@ -111,7 +111,7 @@ static inline uint64_t ui01_llsl(uint64_t a, uint32_t b) { return a << (b & 63);
 static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (a > b ? 1 : 0); }
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
-static int32_t iRam00f7c5cc = 0;
+static UICursor *g_uiCursorInstance = 0;
 static int32_t iRam00f7c650 = 0;
 static int32_t iRam00f7c654 = 0;
 static int32_t iRam00f7c778 = 0;
@@ -141,14 +141,12 @@ static inline int32_t ui01_aeabi_f2iz(uint32_t fb) {
 }
 static inline uint32_t ui01_aeabi_i2f(int32_t v) { return ui01_fb((float)v); }
 // ---- UICursor @ 00f7c588
-UICursor::UICursor()
+__attribute__((noinline)) UICursor::UICursor()
 {
-  uint32_t *puVar1;
-
-  puVar1 = *(uint32_t **)((uintptr_t)iRam00f7c5cc);
+  /* 原库把本实例登记到全局单例槽, 该槽在本工程是零值副本; 直接持有实例指针. */
+  g_uiCursorInstance = this;
   (*(uint32_t *)((char *)this + 0x4)) = 0;
   (*(uint32_t *)((char *)this + 0x8)) = 0;
-  *puVar1 = (int)(uintptr_t)this;
   (::new ((void *)(((uintptr_t)this) + 0x10)) LayoutAnchor());
   (*(uint8_t *)((char *)this + 0x24)) = 0;
   (*(uint32_t *)((char *)this + 0x34)) = 0xffffffff;

@@ -218,3 +218,14 @@ static_assert(offsetof(ContainerArmPrismatic_layout32, f00a0_u8) == 160, "offset
 static_assert(offsetof(ContainerArmPrismatic_layout32, f00a4_u32) == 164, "offset mismatch");
 static_assert(offsetof(ContainerArmPrismatic_layout32, f00a8_u32) == 168, "offset mismatch");
 static_assert(offsetof(ContainerArmPrismatic_layout32, f00ac_u32) == 172, "offset mismatch");
+static_assert(offsetof(ContainerArmPrismatic_layout32, _pad_0008) == 8, "offset mismatch");
+static_assert(offsetof(ContainerArmPrismatic_layout32, _pad_0011) == 17, "offset mismatch");
+static_assert(offsetof(ContainerArmPrismatic_layout32, _pad_0019) == 25, "offset mismatch");
+static_assert(offsetof(ContainerArmPrismatic_layout32, _pad_001b) == 27, "offset mismatch");
+static_assert(offsetof(ContainerArmPrismatic_layout32, _pad_0034) == 52, "offset mismatch");
+static_assert(offsetof(ContainerArmPrismatic_layout32, _pad_0042) == 66, "offset mismatch");
+static_assert(offsetof(ContainerArmPrismatic_layout32, _pad_0054) == 84, "offset mismatch");
+static_assert(offsetof(ContainerArmPrismatic_layout32, _pad_0060) == 96, "offset mismatch");
+static_assert(offsetof(ContainerArmPrismatic_layout32, _pad_0068) == 104, "offset mismatch");
+static_assert(offsetof(ContainerArmPrismatic_layout32, _pad_008d) == 141, "offset mismatch");
+static_assert(offsetof(ContainerArmPrismatic_layout32, _pad_00a1) == 161, "offset mismatch");

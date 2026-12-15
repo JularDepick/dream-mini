@@ -7,6 +7,7 @@
 #include "gen/game/_rebuild32.h"
 #include "gen/render/Ogre_FixedString.h"
 #include "gen/render/Ogre_Entity.h"
+#include <cmath>
 
 ActorBall::ActorBall()
 {
@@ -176,8 +177,22 @@ int ActorBall::create(World*, int, int, int, float, float, float)
   return (int)0;
 }
 
-undefined4 ActorBall::dribblingRotate(Ogre::Vector3, float)
+undefined4 ActorBall::dribblingRotate(Ogre::Vector3 a1, float a2)
 {
+  /* 原库把向量 y 清零后求 x²+z² 的平方根: 大于 0 时置 +0x1d4 标志, 把向量与 2 写进 +0x1d8 起. */
+  (void)a2;
+  a1.y = 0.0f;
+  const float len = std::sqrt(a1.x * a1.x + a1.z * a1.z);
+  if (!(len > 0.0f)) {
+    f01d4_u8 = 0;
+  } else {
+    f01d4_u8 = 1;
+    *reinterpret_cast<float *>(&f01d8_f32) = a1.x;
+    *reinterpret_cast<float *>(&f01dc_u32) = a1.y;
+    *reinterpret_cast<float *>(&f01e0_u32) = a1.z;
+    f01e4_u32 = 2;
+  }
+  return (undefined4)0;
 }
 
 undefined4 ActorBall::init()
@@ -220,3 +235,11 @@ static_assert(offsetof(ActorBall_layout32, f01dc_u32) == 476, "offset mismatch")
 static_assert(offsetof(ActorBall_layout32, f01e0_u32) == 480, "offset mismatch");
 static_assert(offsetof(ActorBall_layout32, f01e4_u32) == 484, "offset mismatch");
 static_assert(offsetof(ActorBall_layout32, f01e8_f32) == 488, "offset mismatch");
+static_assert(offsetof(ActorBall_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(ActorBall_layout32, _pad_0038) == 56, "offset mismatch");
+static_assert(offsetof(ActorBall_layout32, _pad_0076) == 118, "offset mismatch");
+static_assert(offsetof(ActorBall_layout32, _pad_0094) == 148, "offset mismatch");
+static_assert(offsetof(ActorBall_layout32, _pad_00ac) == 172, "offset mismatch");
+static_assert(offsetof(ActorBall_layout32, _pad_0124) == 292, "offset mismatch");
+static_assert(offsetof(ActorBall_layout32, _pad_01d5) == 469, "offset mismatch");
+static_assert(offsetof(ActorBall_layout32, _pad_01ec) == 492, "offset mismatch");

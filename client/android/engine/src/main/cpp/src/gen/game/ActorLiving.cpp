@@ -3,6 +3,7 @@
 #include "gen/game/ActorLiving.h"
 #include "gen/game/LivingAttrib.h"
 #include "gen/th_abi.h"
+#include <ctime>
 
 static intptr_t uRam00d63510 = 0;
 
@@ -374,6 +375,10 @@ void ActorLiving::setHPProgressDirty()
 
 void ActorLiving::updateLastAttackTime()
 {
+  /* 原库记录当前时间(秒)到 +0x200, 并置 +0x208 的标记字节. */
+  f0200_u32 = static_cast<unsigned int>(::time(0));
+  f0208_u8 = 1;
+  return;
 }
 
 static_assert(sizeof(ActorLiving_layout32) == 720, "sizeof mismatch for ActorLiving");
@@ -415,3 +420,30 @@ static_assert(offsetof(ActorLiving_layout32, f0200_u32) == 512, "offset mismatch
 static_assert(offsetof(ActorLiving_layout32, f0204_u32) == 516, "offset mismatch");
 static_assert(offsetof(ActorLiving_layout32, f0208_u8) == 520, "offset mismatch");
 static_assert(offsetof(ActorLiving_layout32, f020c_u32) == 524, "offset mismatch");
+static_assert(offsetof(ActorLiving_layout32, _pad_000c) == 12, "offset mismatch");
+static_assert(offsetof(ActorLiving_layout32, _pad_001c) == 28, "offset mismatch");
+static_assert(offsetof(ActorLiving_layout32, _pad_0027) == 39, "offset mismatch");
+static_assert(offsetof(ActorLiving_layout32, _pad_0040) == 64, "offset mismatch");
+static_assert(offsetof(ActorLiving_layout32, _pad_0052) == 82, "offset mismatch");
+static_assert(offsetof(ActorLiving_layout32, _pad_0074) == 116, "offset mismatch");
+static_assert(offsetof(ActorLiving_layout32, _pad_0080) == 128, "offset mismatch");
+static_assert(offsetof(ActorLiving_layout32, _pad_0083) == 131, "offset mismatch");
+static_assert(offsetof(ActorLiving_layout32, _pad_0094) == 148, "offset mismatch");
+static_assert(offsetof(ActorLiving_layout32, _pad_00ac) == 172, "offset mismatch");
+static_assert(offsetof(ActorLiving_layout32, _pad_00b4) == 180, "offset mismatch");
+static_assert(offsetof(ActorLiving_layout32, _pad_00d4) == 212, "offset mismatch");
+static_assert(offsetof(ActorLiving_layout32, _pad_00e8) == 232, "offset mismatch");
+static_assert(offsetof(ActorLiving_layout32, _pad_0110) == 272, "offset mismatch");
+static_assert(offsetof(ActorLiving_layout32, _pad_012c) == 300, "offset mismatch");
+static_assert(offsetof(ActorLiving_layout32, _pad_0130) == 304, "offset mismatch");
+static_assert(offsetof(ActorLiving_layout32, _pad_0134) == 308, "offset mismatch");
+static_assert(offsetof(ActorLiving_layout32, _pad_0140) == 320, "offset mismatch");
+static_assert(offsetof(ActorLiving_layout32, _pad_0209) == 521, "offset mismatch");
+static_assert(offsetof(ActorLiving_layout32, _pad_0210) == 528, "offset mismatch");
+static_assert(offsetof(ActorLiving_layout32, _pad_0224) == 548, "offset mismatch");
+static_assert(offsetof(ActorLiving_layout32, _pad_027c) == 636, "offset mismatch");
+static_assert(offsetof(ActorLiving_layout32, _pad_0298) == 664, "offset mismatch");
+static_assert(offsetof(ActorLiving_layout32, _pad_02a4) == 676, "offset mismatch");
+static_assert(offsetof(ActorLiving_layout32, _pad_02b0) == 688, "offset mismatch");
+static_assert(offsetof(ActorLiving_layout32, _pad_02b4) == 692, "offset mismatch");
+static_assert(offsetof(ActorLiving_layout32, _pad_02cc) == 716, "offset mismatch");

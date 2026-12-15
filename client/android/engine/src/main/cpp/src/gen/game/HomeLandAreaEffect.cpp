@@ -120,3 +120,4 @@ static_assert(offsetof(HomeLandAreaEffect_layout32, f0040_u32) == 64, "offset mi
 static_assert(offsetof(HomeLandAreaEffect_layout32, f0044_ptr) == 68, "offset mismatch");
 static_assert(offsetof(HomeLandAreaEffect_layout32, f0048_ptr) == 72, "offset mismatch");
 static_assert(offsetof(HomeLandAreaEffect_layout32, f004c_u32) == 76, "offset mismatch");
+static_assert(offsetof(HomeLandAreaEffect_layout32, _pad_0020) == 32, "offset mismatch");

@@ -22,3 +22,4 @@ int AltarRewardItem::checkPermissionFailed(ClientPlayer*)
 static_assert(sizeof(AltarRewardItem_layout32) == 496, "sizeof mismatch for AltarRewardItem");
 static_assert(offsetof(AltarRewardItem_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(AltarRewardItem_layout32, f01ec_u32) == 492, "offset mismatch");
+static_assert(offsetof(AltarRewardItem_layout32, _pad_0004) == 4, "offset mismatch");

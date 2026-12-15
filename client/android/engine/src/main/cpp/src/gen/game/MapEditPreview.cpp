@@ -306,3 +306,10 @@ static_assert(offsetof(MapEditPreview_layout32, f00c0_u32) == 192, "offset misma
 static_assert(offsetof(MapEditPreview_layout32, f00c4_u32) == 196, "offset mismatch");
 static_assert(offsetof(MapEditPreview_layout32, f00c8_u32) == 200, "offset mismatch");
 static_assert(offsetof(MapEditPreview_layout32, f00cc_u32) == 204, "offset mismatch");
+static_assert(offsetof(MapEditPreview_layout32, _pad_0024) == 36, "offset mismatch");
+static_assert(offsetof(MapEditPreview_layout32, _pad_002d) == 45, "offset mismatch");
+static_assert(offsetof(MapEditPreview_layout32, _pad_002e) == 46, "offset mismatch");
+static_assert(offsetof(MapEditPreview_layout32, _pad_002f) == 47, "offset mismatch");
+static_assert(offsetof(MapEditPreview_layout32, _pad_0066) == 102, "offset mismatch");
+static_assert(offsetof(MapEditPreview_layout32, _pad_008d) == 141, "offset mismatch");
+static_assert(offsetof(MapEditPreview_layout32, _pad_00b8) == 184, "offset mismatch");

@@ -70,6 +70,11 @@ void AIBananaFan::reset()
 
 void AIBananaFan::update()
 {
+  /* 原库每帧把两个计时槽清零, 并把 +0x28 重置成 100. */
+  f0018_u32 = 0;
+  f001c_u32 = 0;
+  f0028_u32 = 100;
+  return;
 }
 
 // ---- getMotionType @ 006a4408
@@ -89,3 +94,4 @@ static_assert(offsetof(AIBananaFan_layout32, f001c_u32) == 28, "offset mismatch"
 static_assert(offsetof(AIBananaFan_layout32, f0020_u32) == 32, "offset mismatch");
 static_assert(offsetof(AIBananaFan_layout32, f0024_u32) == 36, "offset mismatch");
 static_assert(offsetof(AIBananaFan_layout32, f0028_u32) == 40, "offset mismatch");
+static_assert(offsetof(AIBananaFan_layout32, _pad_0014) == 20, "offset mismatch");

@@ -40,12 +40,19 @@ void ContainerWorkshop::onDetachUI()
   return;
 }
 
-void ContainerWorkshop::enterWorld(World*)
+void ContainerWorkshop::enterWorld(World* a1)
 {
+  /* 原库与 leaveWorld 同体(ICF 同址): 只把 +0x8 的标志字节清零. */
+  (void)a1;
+  *thAt<0x8, uint32_t>(this) = 0;
+  return;
 }
 
 void ContainerWorkshop::leaveWorld()
 {
+  /* 与 enterWorld 同址同体, 只清 +0x8 的标志字节. */
+  *thAt<0x8, uint32_t>(this) = 0;
+  return;
 }
 
 // ---- getObjType @ 0070efe4
@@ -657,3 +664,27 @@ static_assert(offsetof(ContainerWorkshop_layout32, f0290_u32) == 656, "offset mi
 static_assert(offsetof(ContainerWorkshop_layout32, f0294_u32) == 660, "offset mismatch");
 static_assert(offsetof(ContainerWorkshop_layout32, f0298_u32) == 664, "offset mismatch");
 static_assert(offsetof(ContainerWorkshop_layout32, f029c_u32) == 668, "offset mismatch");
+static_assert(offsetof(ContainerWorkshop_layout32, _pad_0011) == 17, "offset mismatch");
+static_assert(offsetof(ContainerWorkshop_layout32, _pad_0034) == 52, "offset mismatch");
+static_assert(offsetof(ContainerWorkshop_layout32, _pad_0042) == 66, "offset mismatch");
+static_assert(offsetof(ContainerWorkshop_layout32, _pad_0043) == 67, "offset mismatch");
+static_assert(offsetof(ContainerWorkshop_layout32, _pad_005c) == 92, "offset mismatch");
+static_assert(offsetof(ContainerWorkshop_layout32, _pad_0071) == 113, "offset mismatch");
+static_assert(offsetof(ContainerWorkshop_layout32, _pad_0072) == 114, "offset mismatch");
+static_assert(offsetof(ContainerWorkshop_layout32, _pad_0077) == 119, "offset mismatch");
+static_assert(offsetof(ContainerWorkshop_layout32, _pad_0078) == 120, "offset mismatch");
+static_assert(offsetof(ContainerWorkshop_layout32, _pad_007d) == 125, "offset mismatch");
+static_assert(offsetof(ContainerWorkshop_layout32, _pad_007e) == 126, "offset mismatch");
+static_assert(offsetof(ContainerWorkshop_layout32, _pad_009d) == 157, "offset mismatch");
+static_assert(offsetof(ContainerWorkshop_layout32, _pad_00cd) == 205, "offset mismatch");
+static_assert(offsetof(ContainerWorkshop_layout32, _pad_0108) == 264, "offset mismatch");
+static_assert(offsetof(ContainerWorkshop_layout32, _pad_0148) == 328, "offset mismatch");
+static_assert(offsetof(ContainerWorkshop_layout32, _pad_0160) == 352, "offset mismatch");
+static_assert(offsetof(ContainerWorkshop_layout32, _pad_019c) == 412, "offset mismatch");
+static_assert(offsetof(ContainerWorkshop_layout32, _pad_01c2) == 450, "offset mismatch");
+static_assert(offsetof(ContainerWorkshop_layout32, _pad_01dc) == 476, "offset mismatch");
+static_assert(offsetof(ContainerWorkshop_layout32, _pad_01f4) == 500, "offset mismatch");
+static_assert(offsetof(ContainerWorkshop_layout32, _pad_0225) == 549, "offset mismatch");
+static_assert(offsetof(ContainerWorkshop_layout32, _pad_022d) == 557, "offset mismatch");
+static_assert(offsetof(ContainerWorkshop_layout32, _pad_0245) == 581, "offset mismatch");
+static_assert(offsetof(ContainerWorkshop_layout32, _pad_0264) == 612, "offset mismatch");

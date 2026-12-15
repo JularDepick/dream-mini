@@ -335,3 +335,10 @@ static_assert(offsetof(FullyCustomModel_layout32, f0084_u32) == 132, "offset mis
 static_assert(offsetof(FullyCustomModel_layout32, f0088_u32) == 136, "offset mismatch");
 static_assert(offsetof(FullyCustomModel_layout32, f008c_u32) == 140, "offset mismatch");
 static_assert(offsetof(FullyCustomModel_layout32, f0090_u32) == 144, "offset mismatch");
+static_assert(offsetof(FullyCustomModel_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(FullyCustomModel_layout32, _pad_0002) == 2, "offset mismatch");
+static_assert(offsetof(FullyCustomModel_layout32, _pad_0025) == 37, "offset mismatch");
+static_assert(offsetof(FullyCustomModel_layout32, _pad_0030) == 48, "offset mismatch");
+static_assert(offsetof(FullyCustomModel_layout32, _pad_0032) == 50, "offset mismatch");
+static_assert(offsetof(FullyCustomModel_layout32, _pad_0034) == 52, "offset mismatch");
+static_assert(offsetof(FullyCustomModel_layout32, _pad_0058) == 88, "offset mismatch");

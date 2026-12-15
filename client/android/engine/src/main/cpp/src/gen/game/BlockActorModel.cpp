@@ -104,3 +104,4 @@ int * BlockActorModel::newObject()
 static_assert(sizeof(BlockActorModel_layout32) == 16, "sizeof mismatch for BlockActorModel");
 static_assert(offsetof(BlockActorModel_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(BlockActorModel_layout32, f000c_ptr) == 12, "offset mismatch");
+static_assert(offsetof(BlockActorModel_layout32, _pad_0004) == 4, "offset mismatch");

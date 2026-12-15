@@ -74,3 +74,4 @@ static_assert(offsetof(AISpecialAct_layout32, f0010_u32) == 16, "offset mismatch
 static_assert(offsetof(AISpecialAct_layout32, f0014_u32) == 20, "offset mismatch");
 static_assert(offsetof(AISpecialAct_layout32, f0018_u32) == 24, "offset mismatch");
 static_assert(offsetof(AISpecialAct_layout32, f001c_u32) == 28, "offset mismatch");
+static_assert(offsetof(AISpecialAct_layout32, _pad_0004) == 4, "offset mismatch");

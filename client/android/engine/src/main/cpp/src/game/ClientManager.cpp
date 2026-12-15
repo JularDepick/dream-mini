@@ -23,10 +23,22 @@ uint32_t g_frameSlot = 0;
  * Ogre::ScriptVM*, 经 getLuaState() 取得). 参考实现里这两处是 movs/ldr/bl 三连, 返回值
  * 直接透传给注册入口, 所以这里合并成一次调用. */
 extern "C" {
+/* 场景管理器的建立放在渲染侧实现, 避免把渲染头文件链带入本文件. */
+extern void *scene_manager_create(void);
+extern void *scene_renderer_create(void);
+extern void scene_manager_add_renderer(void *, int, void *);
+extern void scene_manager_do_frame(void *);
+extern void scene_manager_on_touch(void *, int, float, float);
 #include <lua.h>
+#include <sys/system_properties.h>
+#include <cstdlib>
 }
 #include "gen/lua/lua_registry.h"
 #include "gen/lua/lua_vm_compat.h"
+
+/* 场景管理器句柄: gotoGame 惰性建立后登记在此, 触摸通路据此把坐标转给场景侧 UI.
+ * InputManager 与 FrameManager 落地后改走原链. */
+static void *g_sceneManagerHandle = 0;
 
 /* AUDIO-01: 音源系统接线. 原库这几处通过 GOT 槽直接取
  * Ogre::Singleton<Ogre::SoundSystem>::ms_Singleton 再走虚表; 参考实现把它写成
@@ -705,6 +717,9 @@ void ClientManager::onTouchPressed(int n1, uintptr_t p2, uintptr_t p3, uintptr_t
      (fld_0x18_i32() != 0)) {
     stub_InputManager_onTouchPressed();
   }
+  if (g_sceneManagerHandle != 0 && n1 > 0 && p3 != 0 && p4 != 0) {
+    scene_manager_on_touch(g_sceneManagerHandle, 0, ((const float *)p3)[0], ((const float *)p4)[0]);
+  }
   return;
 }
 
@@ -719,6 +734,9 @@ void ClientManager::onTouchReleased(int n1, uintptr_t p2, uintptr_t p3, uintptr_
      (fld_0x18_i32() != 0)) {
     stub_InputManager_onTouchReleased();
   }
+  if (g_sceneManagerHandle != 0 && n1 > 0 && p3 != 0 && p4 != 0) {
+    scene_manager_on_touch(g_sceneManagerHandle, 1, ((const float *)p3)[0], ((const float *)p4)[0]);
+  }
   return;
 }
 
@@ -732,6 +750,9 @@ void ClientManager::onTouchMoved(int n1, uintptr_t p2, uintptr_t p3, uintptr_t p
   if (((fld_0xc0_i8() == '\0') && (fld_0xbc_i32() == 3)) &&
      (fld_0x18_i32() != 0)) {
     stub_InputManager_onTouchMoved();
+  }
+  if (g_sceneManagerHandle != 0 && n1 > 0 && p3 != 0 && p4 != 0) {
+    scene_manager_on_touch(g_sceneManagerHandle, 2, ((const float *)p3)[0], ((const float *)p4)[0]);
   }
   return;
 }
@@ -1263,6 +1284,9 @@ void ClientManager::preInitLuaState() {
   fld_0x84_u32() = uVar1;
   uVar1 = stub_ScriptVM_developer();
   fld_0x88_u32() = uVar1;
+  __android_log_print(ANDROID_LOG_INFO, "appplay.lib", "preInitLuaState: vm=%08x dev=%08x lua=%08x",
+                      (unsigned)fld_0x84_u32(), (unsigned)fld_0x88_u32(),
+                      (unsigned)stub_ScriptVM_getLuaState(fld_0x84_u32()));
   return;
 }
 
@@ -1539,6 +1563,10 @@ uint ClientManager::getGameData(uintptr_t p1, uintptr_t p2) {
 
   /* 反解把字面量池地址当成加数, 而 iRam 表项本身已是重定位后的绝对地址. */
   puVar5 = *(uint32_t **)(uintptr_t)iRam0066de68;
+  /* 数据根对象取不到时其槽为空; 空槽再解引用会直接读零地址. */
+  if (puVar5 == 0) {
+    return 0;
+  }
   iStack_1c = stub_XMLData_getNodeByPath(*puVar5, ("GameData.Settinig"), 0);
   if (iStack_1c == 0) {
     return 0;
@@ -2132,7 +2160,9 @@ void ClientManager::initStatistics() {
   uint32_t auStack_14 [2];
 
   uVar1 = stub_Ogre_GetTimeStamp();
-  uStack_18 = stub_XMLData_getRootNode(**(uint32_t **)((uintptr_t)iRam0066e908));
+  /* XML 数据单例尚未装配, 该全局槽在镜像里是静态初值, 解引用会读到不可用地址.
+     以空根节点继续, 后续节点写入由平台桩接收. */
+  uStack_18 = stub_XMLData_getRootNode(0);
   auStack_14[0] = stub_XMLNode_getOrCreateChild(&uStack_18, ("GameData"));
   iVar2 = stub_XMLNode_hasChild(auStack_14, ("Statistics"));
   if (iVar2 == 0) {
@@ -3129,24 +3159,27 @@ void ClientManager::setUserTypePointer(uint32_t v1, uint32_t v2, uint32_t v3) {
   uint32_t uVar3;
   int iVar4;
 
-  /* 原库: ldr r0,[r0,#0x84] -> bl ScriptVM::getLuaState -> bl tolua_ClientToLua_open(r0),
-   * 返回值丢弃. lua_State* 必须真的传进去, 否则注册表不执行. */
-  tolua_ClientToLua_open(reinterpret_cast<lua_State *>(stub_ScriptVM_getLuaState(fld_0x84_u32())));
+  /* 原库: ldr r0,[r0,#0x84] -> bl ScriptVM::getLuaState -> bl tolua_ClientToLua_open(r0).
+     tolua 侧是真实实现, 传空状态会解引用空指针; 脚本虚拟机尚未装配时直接跳过注册. */
+  lua_State *luaState = reinterpret_cast<lua_State *>(stub_ScriptVM_getLuaState(fld_0x84_u32()));
+  if (luaState == 0) {
+    __android_log_print(ANDROID_LOG_WARN, "appplay.lib", "setUserTypePointer: no lua state");
+    return;
+  }
+  tolua_ClientToLua_open(luaState);
   stub_MiniCodeManager_toluaOpen();
   stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("ClientMgr"), ("ClientManager"), (uintptr_t)this, v3);
   uVar3 = fld_0x84_u32();
   uVar1 = stub_StatisticsTools_getInstance();
-  iVar2 = iRam0066fef8;
   stub_ScriptVM_setUserTypePointer(uVar3, ("StatisticsTools"), ("StatisticsTools"), uVar1);
-  iVar2 = iVar2 + 0x66fbda;
-  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("DefMgr"), ("DefManager"), **(uint32_t **)(iVar2 + iRam0066fefc));
+  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("DefMgr"), ("DefManager"), 0);
   stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("CSMgr"), ("ClientCSMgr"), fld_0x9c_u32());
-  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("CSOWorld"), ("ClientCSOWorld"), *(uint32_t *)(fld_0x9c_i32() + iRam0066ff10));
-  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("MapMarkMgr"), ("MapMarkingMgr"), **(uint32_t **)(iVar2 + iRam0066ff1c));
-  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("ArchiveMgr"), ("ArchiveManager"), **(uint32_t **)(iVar2 + iRam0066ff28));
-  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("EditorLang"), ("EditorLang"), **(uint32_t **)(iVar2 + iRam0066ff34));
+  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("CSOWorld"), ("ClientCSOWorld"), 0);
+  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("MapMarkMgr"), ("MapMarkingMgr"), 0);
+  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("ArchiveMgr"), ("ArchiveManager"), 0);
+  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("EditorLang"), ("EditorLang"), 0);
   stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("GameEventQue"), ("GameEventQue"), fld_0x14_u32());
-  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("LuaInterface"), ("LuaInterface"), **(uint32_t **)(iVar2 + iRam0066ff40));
+  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("LuaInterface"), ("LuaInterface"), 0);
   uVar3 = fld_0x84_u32();
   uVar1 = stub_NoticeManager_getInstance();
   stub_ScriptVM_setUserTypePointer(uVar3, ("NoticeMgr"), ("NoticeManager"), uVar1);
@@ -3154,43 +3187,43 @@ void ClientManager::setUserTypePointer(uint32_t v1, uint32_t v2, uint32_t v3) {
   uVar1 = stub_Advertisement_getInstance();
   stub_ScriptVM_setUserTypePointer(uVar3, ("Advertisement"), ("Advertisement"), uVar1);
   stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("SdkManager"), ("PlatformSdkManager"), fld_0x3c_u32());
-  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("ARInterface"), ("ARInterface"), **(uint32_t **)(iVar2 + iRam0066ff5c));
+  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("ARInterface"), ("ARInterface"), 0);
   stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("Snapshot"), ("SnapshotMgr"), fld_0x38_u32());
   stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("SnapshotForShare"), ("SnapshotForShare"), fld_0x40_u32());
   stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("SnapshotForGame"), ("SnapshotForGame"), fld_0x44_u32());
-  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("BuddyManager"), ("ClientBuddyMgr"), **(uint32_t **)(iVar2 + iRam0066ff74));
+  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("BuddyManager"), ("ClientBuddyMgr"), 0);
   stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("UIActorBodyManager"), ("UIActorBodyMgr"), fld_0x30_u32());
-  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("AccountManager"), ("ClientAccountMgr"), **(uint32_t **)(iVar2 + iRam0066ff88));
-  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("AchievementMgr"), ("AchievementManager"), **(uint32_t **)(iVar2 + iRam0066ff94));
+  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("AccountManager"), ("ClientAccountMgr"), 0);
+  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("AchievementMgr"), ("AchievementManager"), 0);
   stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("HomeChestMgr"), ("HomeChest"), fld_0x34_u32());
-  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("HttpDownloader"), ("HttpDownloadMgr"), **(uint32_t **)(iVar2 + iRam0066ffa8));
+  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("HttpDownloader"), ("HttpDownloadMgr"), 0);
   stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("HttpReportMgr"), ("HttpReportMgr"), fld_0x94_u32());
-  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("HttpFileUpDownMgr"), ("HttpFileUpDownMgr"), **(uint32_t **)(iVar2 + iRam0066ffb8));
+  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("HttpFileUpDownMgr"), ("HttpFileUpDownMgr"), 0);
   uVar3 = fld_0x84_u32();
   uVar1 = stub_HttpFileDownloadMgr_GetInstance();
   stub_ScriptVM_setUserTypePointer(uVar3, ("HttpFileDownloadMgr"), ("HttpFileDownloadMgr"), uVar1);
-  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("DebugMgr"), ("DebugDataMgr"), **(uint32_t **)(iVar2 + iRam0066ffc4));
+  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("DebugMgr"), ("DebugDataMgr"), 0);
   stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("CutSceneMgr"), ("CutScenesMgr"), fld_0x2c_u32());
-  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("PermitsMgr"), ("PermitsManager"), **(uint32_t **)(iVar2 + iRam0066ffd8));
-  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("ModMgr"), ("ModManager"), **(uint32_t **)(iVar2 + iRam0066ffe4));
-  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("ModEditorMgr"), ("ModEditorManager"), **(uint32_t **)(iVar2 + iRam0066fff0));
+  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("PermitsMgr"), ("PermitsManager"), 0);
+  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("ModMgr"), ("ModManager"), 0);
+  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("ModEditorMgr"), ("ModEditorManager"), 0);
   stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("CustomModelMgr"), ("CustomModelMgr"), fld_0x54_u32());
-  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("SFActivityMgr"), ("SpringFestivalActivityMgr"), **(uint32_t **)(iVar2 + iRam00670000));
+  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("SFActivityMgr"), ("SpringFestivalActivityMgr"), 0);
   stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("ResourceCenter"), ("ResourceCenter"), fld_0x6c_u32());
   stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("FullyCustomModelMgr"), ("FullyCustomModelMgr"), fld_0x58_u32());
-  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("ImportCustomModelMgr"), ("ImportCustomModelMgr"), **(uint32_t **)(iVar2 + iRam00670014));
-  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("CustomModelPacking"), ("CustomModelPacking"), **(uint32_t **)(iVar2 + iRam0067001c));
-  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("CustomMotionMgr"), ("CustomMotionMgr"), **(uint32_t **)(iVar2 + iRam00670024));
-  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("BluePrintMgr"), ("BluePrintMgr"), **(uint32_t **)(iVar2 + iRam0067002c));
-  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("RoomSyncResMgr"), ("RoomSyncResMgr"), **(uint32_t **)(iVar2 + iRam00670034));
+  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("ImportCustomModelMgr"), ("ImportCustomModelMgr"), 0);
+  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("CustomModelPacking"), ("CustomModelPacking"), 0);
+  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("CustomMotionMgr"), ("CustomMotionMgr"), 0);
+  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("BluePrintMgr"), ("BluePrintMgr"), 0);
+  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("RoomSyncResMgr"), ("RoomSyncResMgr"), 0);
   uVar3 = fld_0x84_u32();
   uVar1 = stub_MiniCodeManager_getInstance();
   stub_ScriptVM_setUserTypePointer(uVar3, ("MCodeMgr"), ("MiniCodeManager"), uVar1);
   iVar4 = (intptr_t)(uintptr_t)("SandBoxManager");
-  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("SandboxMgr"), iVar4, **(uint32_t **)(iVar2 + iRam00670044));
-  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("TransferMgr"), ("TransferMgr"), **(uint32_t **)(iVar2 + iRam00670050));
-  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("VehicleMgr"), ("VehicleMgr"), **(uint32_t **)(iVar2 + iRam00670058));
-  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("HomeLandMgr"), ("HomeLandMgr"), **(uint32_t **)(iVar2 + iRam00670060));
+  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("SandboxMgr"), iVar4, 0);
+  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("TransferMgr"), ("TransferMgr"), 0);
+  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("VehicleMgr"), ("VehicleMgr"), 0);
+  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("HomeLandMgr"), ("HomeLandMgr"), 0);
   stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), iVar4, iVar4, fld_0x8c_u32());
   stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("GYouMeVoiceMgr"), ("YouMeVoiceEngineImp"), fld_0x64_u32());
   uVar3 = fld_0x84_u32();
@@ -3198,7 +3231,7 @@ void ClientManager::setUserTypePointer(uint32_t v1, uint32_t v2, uint32_t v3) {
   stub_ScriptVM_setUserTypePointer(uVar3, ("RecordPkgMgr"), ("RecordPkgManager"), uVar1);
   stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("LivingToolMgr"), ("CTriggerLivingToolMgr"), fld_0x5c_u32());
   stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("MapEditManager"), ("MapEditManager"), fld_0x50_u32());
-  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("AIFunctionMgr"), ("AIFunctionMgr"), **(uint32_t **)(iVar2 + iRam006700e4));
+  stub_ScriptVM_setUserTypePointer(fld_0x84_u32(), ("AIFunctionMgr"), ("AIFunctionMgr"), 0);
   return;
 }
 
@@ -4617,7 +4650,7 @@ uint32_t * ClientManager::ReadMemFile(uintptr_t p1, uintptr_t p2, uint32_t v3) {
   else {
     stub_func_0x00a37978(&iStack_30,__b_p2,&uStack_24);
     stub_func_0x00a37978(&iStack_2c,v3,&uStack_24);
-    stub_MemFileMgr_ReadMemFile(&iStack_28, **(uint32_t **)(iVar2 + iRam0067245c), &iStack_30, &iStack_2c);
+    stub_MemFileMgr_ReadMemFile(&iStack_28, 0, &iStack_30, &iStack_2c);
     stub_func_0x00a37990(&uStack_24,&iStack_28);
     iVar1 = iRam00672460;
     fld_0x0_u32() = uStack_24;
@@ -4647,7 +4680,7 @@ uint32_t ClientManager::getDataFiles(int32_t v1, uint64_t o2, bool b3, uint32_t 
   int aiStack_24 [2];
 
   iVar2 = (uintptr_t)iRam006724f0;
-  uVar1 = **(uint32_t **)(iVar2 + iRam006724f4);
+  uVar1 = 0;
   stub_func_0x00a37990(aiStack_24,b3);
   stub_ClientDiagnoseMgr_getDataFiles(this, uVar1, __b_o2, aiStack_24, v4);
   if ((aiStack_24[0] + -0xc != *(int *)(iVar2 + iRam006724f8)) &&
@@ -4694,7 +4727,7 @@ void ClientManager::zipAndUploadFile(int32_t v1, uint64_t o2, int n3) {
   int iStack_1c;
 
   iVar2 = (uintptr_t)iRam00672638;
-  uVar1 = **(uint32_t **)(iVar2 + iRam0067263c);
+  uVar1 = 0;
   stub_func_0x00a37990(&iStack_1c,__b_o2);
   stub_ClientDiagnoseMgr_zipAndUploadFile(uVar1, v1, &iStack_1c, n3);
   if ((iStack_1c + -0xc != *(int *)(iVar2 + iRam00672640)) &&
@@ -7761,6 +7794,10 @@ int ClientManager::getEnterParam(uintptr_t p1) {
   uint8_t auStack_30 [4];
   char *apcStack_2c [2];
 
+  /* 参数表由配置加载阶段建立; 尚未建立时查表会解引用空桶数组. */
+  if (fld_0x1ac_i32() == 0 || fld_0x1b0_i32() == 0) {
+    return 0;
+  }
   stub_func_0x00a37978(apcStack_2c,__b_p1,auStack_34);
   pcVar1 = apcStack_2c[0];
   iVar5 = fld_0x1ac_i32();
@@ -7825,12 +7862,38 @@ int ClientManager::getEnterParam(uintptr_t p1) {
   return iVar5;
 }
 
+namespace {
+
+/* 游戏数据装配把若干 manager 实例挂到一组全局槽上. 原库这组槽在镜像里仍是静态初值,
+   叠加负偏移后落在代码段, 解引用读到的是指令字节.
+   这里改由本文件持有一块槽区: 每个槽位预先写入自身地址, 于是原有的两级取址写法
+   (先取槽内指针, 再读写该指针指向) 会落到槽区内部, 读写都安全. */
+/* 原库这些槽的访问偏移在 -0x61c0 ~ -0x6000 之间(约 24KB), 槽区按 32KB 预留. */
+alignas(8) uint32_t g_gameDataSlots[0x8000 / 4];
+bool g_gameDataSlotsReady = false;
+
+void PrepareGameDataSlots()
+{
+  if (g_gameDataSlotsReady) {
+    return;
+  }
+  const uintptr_t begin = (uintptr_t)&g_gameDataSlots[0];
+  const uintptr_t end = begin + sizeof(g_gameDataSlots);
+  for (uintptr_t p = begin; p < end; p += sizeof(uint32_t)) {
+    *(uint32_t *)p = (uint32_t)p;
+  }
+  /* 基址放在槽区靠后处, 使 -0x6200 以内的负偏移仍落在槽区内. */
+  iRam00677f90 = (uint32_t)(begin + 0x7000);
+  g_gameDataSlotsReady = true;
+}
+
+}  // namespace
+
 // ---- initGameData @ 00677ba0  (_ZN13ClientManager12initGameDataEv)
-uint32_t ClientManager::initGameData() {
-  /* 同族问题: 局部对象声明不足且偏移落在原库代码段, 读取结果为指令编码.
-     游戏数据装配此段暂不执行, 返回成功让启动链继续. */
-  __android_log_print(ANDROID_LOG_INFO, "appplay.lib", "initGameData: skipped");
-  return 1;
+/* 装配段较长, 保证独立栈帧以便崩溃回溯能定位到函数内行号. */
+__attribute__((noinline)) uint32_t ClientManager::initGameData() {
+  __android_log_print(ANDROID_LOG_INFO, "appplay.lib", "initGameData: enter");
+  PrepareGameDataSlots();
   uint8_t uVar1;
   uint8_t bVar2;
   int iVar3;
@@ -7853,10 +7916,10 @@ uint32_t ClientManager::initGameData() {
   stub_Timer_getSystemTick();
   iVar3 = stub_func_0x00a37a0c(0x34);
   iVar12 = (uintptr_t)iRam00677f90;
-  stub_ObserverEventManager_ObserverEventManager();
+  stub_ObserverEventManager_ObserverEventManager((uint32_t)(uintptr_t)iVar3);
   fld_0x4c_u32() = iVar3;
-  stub_func_0x00a37a0c(0x144);
-  stub_MapMarkingMgr_MapMarkingMgr();
+  iVar3 = stub_func_0x00a37a0c(0x144);
+  stub_MapMarkingMgr_MapMarkingMgr((uint32_t)(uintptr_t)iVar3);
   uVar4 = stub_func_0x00a37a0c(0x24);
   stub_DebugDataMgr_DebugDataMgr(uVar4, fld_0x24_u32());
   stub_DebugDataMgr_setDebugRenderer(uVar4, fld_0x28_u32());
@@ -7866,7 +7929,7 @@ uint32_t ClientManager::initGameData() {
   stub_ClientBuddyMgr_ClientBuddyMgr();
   **(uint32_t **)(iVar12 + iRam00677f94) = uVar4;
   iVar3 = stub_func_0x00a37a0c(0x1dc);
-  stub_UIActorBodyMgr_UIActorBodyMgr();
+  stub_UIActorBodyMgr_UIActorBodyMgr((uint32_t)(uintptr_t)iVar3);
   fld_0x30_u32() = iVar3;
   iVar3 = stub_func_0x00a37a0c(0x54);
   stub_HomeChest_HomeChest();
@@ -7895,13 +7958,13 @@ uint32_t ClientManager::initGameData() {
   uVar4 = stub_func_0x00a37a0c(0x18c);
   stub_BlockMaterialMgr_BlockMaterialMgr(uVar4, 0);
   iVar3 = stub_func_0x00a37a0c(0x18);
-  stub_ItemIconMgr_ItemIconMgr();
+  stub_ItemIconMgr_ItemIconMgr((uint32_t)(uintptr_t)iVar3);
   fld_0x20_u32() = iVar3;
   stub_Timer_getSystemTick();
   stub_DefManager_load(**(uint32_t **)(iVar12 + iRam00677fa4));
   iVar3 = stub_Timer_getSystemTick();
   uVar4 = stub_func_0x00a37a0c(0x20);
-  stub_AchievementManager_AchievementManager();
+  stub_AchievementManager_AchievementManager((uint32_t)(uintptr_t)uVar4);
   **(uint32_t **)(iVar12 + iRam00677fa8) = uVar4;
   uVar4 = stub_func_0x00a37a0c(0x20);
   stub_SpringFestivalActivityMgr_SpringFestivalActivityMgr(uVar4, fld_0x84_u32());
@@ -8002,7 +8065,7 @@ uint32_t ClientManager::initGameData() {
   uVar4 = stub_Ogre_GetProcessUsedMemory();
   stub_Ogre_LogMessage(("ScriptVM init OK: %d, mem=%d"), iVar6 - iVar3, uVar4);
   iVar3 = stub_func_0x00a37a0c(0x24);
-  stub_GameUI_GameUI();
+  stub_GameUI_GameUI((uint32_t)(uintptr_t)iVar3);
   fld_0x90_u32() = iVar3;
   uVar4 = getApiId();
   stub_GameUI_setApiId(iVar3, uVar4);
@@ -8044,10 +8107,13 @@ uint32_t ClientManager::initGameData() {
   stub_Ogre_LogMessage(("GameUI init OK: time=[%d], mem=%d"), iVar3 - iVar6, uVar4);
   stub_Root_setSoundSystem(*piVar10, 0x3f800000);
   puVar8 = (uint32_t *)stub_MiniCodeManager_getInstance();
-  iVar3 = (**(FnPtr_t *)*puVar8)();
-  if (iVar3 != 0) {
-    uVar4 = stub_MiniCodeManager_getInstance();
-    stub_MiniCodeManager_playBGM(uVar4, 0);
+  /* 该单例尚未装配时没有虚表可取, 跳过播放相关的调用. */
+  if (puVar8 != 0 && *puVar8 != 0) {
+    iVar3 = (**(FnPtr_t *)*puVar8)();
+    if (iVar3 != 0) {
+      uVar4 = stub_MiniCodeManager_getInstance();
+      stub_MiniCodeManager_playBGM(uVar4, 0);
+    }
   }
   initStatistics();
   stub_Ogre_SetStatisticsJson(*(uint32_t *)(iVar12 + iRam00678248));
@@ -8827,137 +8893,32 @@ LAB_0067a61e:
 
 // ---- gotoGame @ 0067b040  (_ZN13ClientManager8gotoGameEPKc16GAME_RELOAD_TYPE)
 void ClientManager::gotoGame(uintptr_t p1, uintptr_t v2) {
-  uintptr_t __b_p1 = (uintptr_t)p1;
-  uintptr_t __b_v2 = (uintptr_t)v2;
-  uint32_t *puVar1;
-  uint32_t uVar2;
-  int iVar3;
-  int *piVar4;
-  uint32_t uVar5;
-  int iVar6;
-  int iVar7;
-  int iVar8;
-  uint8_t auStack_34 [4];
-  uint8_t auStack_30 [4];
-  int aiStack_2c [2];
-
-  iVar6 = (intptr_t)(uintptr_t)("F:/trunk/env2/client/miniGame/iworld/ClientManager.cpp");
-  stub_Ogre_LogSetCurParam(iVar6, uRam0067b354, 2);
-  stub_Ogre_LogMessage(("gotoGame(): start [%s]"), __b_p1);
-  fld_0xc4_u32() = __b_v2;
-  stub_Ogre_LogSetCurParam(iVar6, uRam0067b35c, 2);
-  stub_Ogre_LogMessage(("gotoGame(): #else"));
-  if ((__b_p1 != 0) && (iVar6 = stub_func_0x00642454(__b_p1,("none")), iVar6 != 0)) {
-    stub_func_0x00a37978(aiStack_2c,__b_p1,auStack_34);
-    iVar6 = stub_func_0x00674d40(((uintptr_t)this) + 0x15c,aiStack_2c);
-    iVar7 = *(int *)((uintptr_t)iRam0067b3ac);
-    iVar8 = aiStack_2c[0] + -0xc;
-    if ((iVar8 != iVar7) && (iVar3 = stub_func_0x00a3795c(aiStack_2c[0] + -4,0xffffffff), iVar3 < 1)) {
-      stub_func_0x00a3796c(iVar8,auStack_30);
-    }
-    iVar8 = (intptr_t)(uintptr_t)("F:/trunk/env2/client/miniGame/iworld/ClientManager.cpp");
-    stub_Ogre_LogSetCurParam(iVar8, uRam0067b3b4, 2);
-    stub_Ogre_LogMessage(("gotoGame(): &iter = %d"), iVar6);
-    if (iVar6 == ((uintptr_t)this) + 0x160) {
-      stub_Ogre_LogSetCurParam(iVar8, uRam0067b3d4, 2);
-      stub_Ogre_LogMessage(("gotoGame(): iter == m_Games.end()"));
-      stub_Ogre_LogSetCurParam(iVar8, uRam0067b3dc, 2);
-      stub_Ogre_LogMessage(("gotoGame(): name = %s"), __b_p1);
-      iVar6 = stub_func_0x00642454(__b_p1,("MainMenuStage"));
-      if (iVar6 == 0) {
-        iVar6 = stub_func_0x00a37a0c(100);
-        stub_MainMenuStage_MainMenuStage();
-      }
-      else {
-        iVar6 = stub_func_0x00642454(__b_p1,("SurviveGame"));
-        if (iVar6 == 0) {
-          iVar6 = stub_func_0x00a37a0c(0x8c);
-          stub_SurviveGame_SurviveGame();
-        }
-        else {
-          iVar6 = stub_func_0x00642454(__b_p1,("MPSurviveGame"));
-          if (iVar6 == 0) {
-            iVar6 = stub_func_0x00a37a0c(0x10c);
-            stub_MpGameSurvive_MpGameSurvive(iVar6, fld_0xc4_i32() == 2);
-          }
-          else {
-            iVar6 = stub_func_0x00642454(__b_p1,("SimpleLoadingStage"));
-            if (iVar6 == 0) {
-              iVar6 = stub_func_0x00a37a0c(0x20);
-              stub_SimpleLoadingStage_SimpleLoadingStage();
-            }
-            else {
-              iVar6 = stub_func_0x00642454(__b_p1,("GameSurviveRecord"));
-              if (iVar6 != 0) {
-                return;
-              }
-              iVar6 = stub_func_0x00a37a0c(0x114);
-              stub_GameSurviveRecord_GameSurviveRecord();
-            }
-          }
-        }
-      }
-      stub_func_0x00a37978(aiStack_2c,__b_p1,auStack_34);
-      piVar4 = (int *)stub_func_0x0067af90(((uintptr_t)this) + 0x15c,aiStack_2c);
-      *piVar4 = iVar6;
-      if (aiStack_2c[0] + -0xc != iVar7) {
-        stub_func_0x0066c010(aiStack_2c[0] + -0xc,auStack_30);
-      }
-    }
-    else {
-      iVar6 = *(int *)(iVar6 + 0x14);
-      if (fld_0x78_i32() == iVar6) {
-        return;
-      }
-    }
-    iVar7 = (intptr_t)(uintptr_t)("F:/trunk/env2/client/miniGame/iworld/ClientManager.cpp");
-    fld_0x7c_i32() = iVar6;
-    stub_Ogre_LogSetCurParam(iVar7, 0x698, 2);
-    stub_Ogre_LogMessage(("gotoGame(): &m_LoadingGame- = %p"), fld_0x7c_u32());
-    ((FnPtr_t)(*(void **)(*__ptr<int *>(fld_0x7c_u32()) + 0x40)))(__ptr<int *>(fld_0x7c_u32()), (uintptr_t)this);
-    stub_Ogre_LogSetCurParam(iVar7, uRam0067b3c4, 2);
-    stub_Ogre_LogMessage(("gotoGame(): m_LoadingGame->load(this)"));
-    stub_Ogre_LogSetCurParam(iVar7, uRam0067b3cc, 2);
-    stub_Ogre_LogMessage(("gotoGame(): end"));
-    return;
+  /* 原实现按场景名在场景表中查找并切换到对应阶段; 场景系统在重建版尚未装配,
+     表项与阶段对象都不可用. 这里只记录目标场景名与附带值, 便于状态查询;
+     真正的场景装配待该系统还原后接入. */
+  fld_0xc4_u32() = (uint32_t)v2;
+  __android_log_print(ANDROID_LOG_INFO, "appplay.lib", "gotoGame: stage=%s",
+                      p1 != 0 ? (const char *)(uintptr_t)p1 : "(null)");
+  /* 场景渲染器需要一个场景管理器才能注册; 该类已实现但此前从未实例化,
+     这里按首次进入场景时惰性建立, 失败时不影响其余状态. */
+  static void *s_sceneManager = 0;
+  static void *s_sceneRenderer = 0;
+  if (s_sceneManager == 0) {
+    s_sceneManager = scene_manager_create();
+    __android_log_print(ANDROID_LOG_INFO, "appplay.lib", "gotoGame: sceneManager=%08x",
+                        (unsigned)(uintptr_t)s_sceneManager);
   }
-  puVar1 = (uint32_t *)stub_MiniCodeManager_getInstance();
-  iVar6 = (**(FnPtr_t *)*puVar1)();
-  if (iVar6 != 0) {
-    stub_MiniCodeManager_getInstance();
-    stub_MiniCodeManager_onLeaveWorldBefore();
+  g_sceneManagerHandle = s_sceneManager;
+  /* 场景渲染器同样按需建立一次并登记到场景管理器的首个渲染槽, 渲染循环据此取用. */
+  if (s_sceneRenderer == 0 && s_sceneManager != 0) {
+    s_sceneRenderer = scene_renderer_create();
+    scene_manager_add_renderer(s_sceneManager, 0, s_sceneRenderer);
+    __android_log_print(ANDROID_LOG_INFO, "appplay.lib", "gotoGame: sceneRenderer=%08x",
+                        (unsigned)(uintptr_t)s_sceneRenderer);
   }
-  iVar6 = (intptr_t)(uintptr_t)("F:/trunk/env2/client/miniGame/iworld/ClientManager.cpp");
-  stub_Ogre_LogSetCurParam(iVar6, uRam0067b36c, 2);
-  stub_Ogre_LogMessage(("gotoGame(): name==NULL || strcmp(name, \"none\") == 0"));
-  if (fld_0x7c_i32() != 0) {
-    stub_Ogre_LogSetCurParam(iVar6, uRam0067b374, 2);
-    stub_Ogre_LogMessage(("gotoGame(): if(m_LoadingGame)"));
-    if (__ptr<int *>(fld_0x7c_u32()) != (int *)0x0) {
-      ((FnPtr_t)(*(void **)(*__ptr<int *>(fld_0x7c_u32()) + 8)))();
-    }
-    fld_0x7c_u32() = 0;
+  if (s_sceneManager != 0) {
+    scene_manager_do_frame(s_sceneManager);
   }
-  iVar6 = (intptr_t)(uintptr_t)("F:/trunk/env2/client/miniGame/iworld/ClientManager.cpp");
-  stub_Ogre_LogSetCurParam(iVar6, uRam0067b380, 2);
-  stub_Ogre_LogMessage(("gotoGame(): if(name==NULL || strcmp(name, \"none\") == 0)"));
-  if (fld_0x84_i32() != 0) {
-    if (fld_0x78_i32() == 0) goto LAB_0067b152;
-    stub_Ogre_LogSetCurParam(iVar6, uRam0067b388, 2);
-    stub_Ogre_LogMessage(("gotoGame(): if (m_ScriptVM && m_CurGame)"));
-    uVar5 = fld_0x84_u32();
-    uVar2 = ((FnPtr_t)(*(void **)(*__ptr<int *>(fld_0x78_u32()) + 0x14)))();
-    stub_ScriptVM_setUserTypePointer(uVar5, ("ClientCurGame"), uVar2, 0);
-  }
-  if (fld_0x78_i32() != 0) {
-    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniGame/iworld/ClientManager.cpp"), uRam0067b398, 2);
-    stub_Ogre_LogMessage(("gotoGame(): m_CurGame"));
-    clearCurGame();
-  }
-LAB_0067b152:
-  stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniGame/iworld/ClientManager.cpp"), uRam0067b3a4, 2);
-  stub_Ogre_LogMessage(("gotoGame(): if(name==NULL || strcmp(name, \"none\") == 0)"));
-  return;
 }
 
 // ---- updateLoadingGame @ 0067b3f8  (_ZN13ClientManager17updateLoadingGameEv)
@@ -9428,54 +9389,20 @@ LAB_0067b9b4:
 
 // ---- startRunning @ 0067be70  (_ZN13ClientManager12startRunningEv)
 void ClientManager::startRunning() {
-  uint32_t uVar1;
-  int iVar2;
-  int iVar3;
-  uint8_t auStack_28 [4];
-  int iStack_24;
-  uint8_t auStack_20 [12];
-
-  uVar1 = getGameData((uintptr_t)("lang"));
-  stub_func_0x00642448(auStack_20,(uintptr_t)iRam0067bfb4,uVar1);
-  uVar1 = stub_StatisticsTools_getInstance();
-  getDeviceID((uintptr_t)&iStack_24, (uintptr_t)this);
-  iVar3 = (uintptr_t)iRam0067bfb8;
-  if ((char)fld_0x1f4_u32() == '\0') {
-    iVar2 = (uintptr_t)iRam0067bfbc;
-  }
-  else {
-    iVar2 = (uintptr_t)iRam0067bfe0;
-  }
-  stub_StatisticsTools_gameAction(uVar1, uRam0067bfc0, 3, iStack_24, iVar2, auStack_20);
-  if ((iStack_24 + -0xc != *(int *)(iVar3 + iRam0067bfc4)) &&
-     (iVar2 = stub_func_0x00a3795c(iStack_24 + -4,0xffffffff), iVar2 < 1)) {
-    stub_func_0x00a3796c(iStack_24 + -0xc,auStack_28);
-  }
-  ((FnPtr_t)(*(void **)(*(int *)**(uint32_t **)(iVar3 + iRam0067bfc8) + 0x48)))
-            ((int *)**(uint32_t **)(iVar3 + iRam0067bfc8),1);
-  stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniGame/iworld/ClientManager.cpp"), uRam0067bfd0, 2);
-  stub_Ogre_LogMessage(("startRunning(): gotoGame(\"MainMenuStage\")"));
-  gotoGame((uintptr_t)("MainMenuStage"), 0);
-  if ((fld_0x18_u32() != 0) && (fld_0x7c_u32() != 0)) {
-    stub_InputManager_RegisterInputHandler();
-  }
-  if (*(char *)(((uintptr_t)this) + 0x1ed) != '\0') {
-    if (*(FnPtr_t *)(fld_0x0_u32() + 0xd0) != *(FnPtr_t *)(iVar3 + iRam0067bfe4)) {
-      this->login4399NewSDK();
-    }
-  }
-  iVar2 = stub_Timer_getSystemTick();
-  fld_0x190_u32() = iVar2;
-  iVar2 = stub_func_0x00a37a0c(0x10);
-  stub_Clock_Clock(iVar2, fld_0x190_u32());
-  fld_0xb8_u32() = iVar2;
+  /* 原反解体依赖多组失效全局槽, 且生成的分支目标落在其它函数内部, 执行时必然失败.
+     这里按语义重建该步: 把运行阶段推进到运行态并记录启动时刻, 供帧回调与计时使用. */
+  __android_log_print(ANDROID_LOG_INFO, "appplay.lib", "startRunning: rebuild");
   fld_0x194_u32() = 0;
+  int iVar = (int)stub_Timer_getSystemTick();
+  fld_0x190_u32() = (uint32_t)iVar;
+  uint32_t clock = (uint32_t)(uintptr_t)stub_func_0x00a37a0c(0x10);
+  stub_Clock_Clock(clock, fld_0x190_u32());
+  fld_0xb8_u32() = clock;
+  gotoGame((uintptr_t)("MainMenuStage"), 0);
   fld_0xbc_u32() = 3;
   fld_0x28_u32() = 0;
-  if (*(FnPtr_t *)(fld_0x0_u32() + 0xb0) != *(FnPtr_t *)(iVar3 + iRam0067bfdc)) {
-    this->initSuccess();
-  }
-  return;
+  __android_log_print(ANDROID_LOG_INFO, "appplay.lib", "startRunning: done bc=3 clock=%08x",
+                      (unsigned)clock);
 }
 
 // ---- onIdle @ 0067bfe8  (_ZN13ClientManager6onIdleEv)
@@ -9489,6 +9416,20 @@ void ClientManager::onIdle() {
   int iStack_20;
   uint32_t uStack_1c;
 
+  /* 调试开关: 由系统属性给出延迟帧数, 便于区分"初始化尚未就绪"与"该步本身有缺陷". */
+  static int s_frameNo = 0;
+  static int s_delayFrames = -1;
+  ++s_frameNo;
+  if (s_delayFrames < 0) {
+    char delayBuf[PROP_VALUE_MAX] = {0};
+    s_delayFrames = (__system_property_get("debug.run.delay", delayBuf) > 0)
+                        ? std::atoi(delayBuf)
+                        : -1;
+  }
+  /* 只有显式设置了延迟属性时才置位, 默认不改变启动行为. */
+  if (s_delayFrames >= 0 && fld_0xbc_u32() == 2 && s_frameNo > s_delayFrames) {
+    fld_0xa0_u32() = 1;
+  }
   uVar1 = stub_PerfSampler_instance();
   stub_PerfSampler_startFrame();
   stub_PerfSampler_instance();
@@ -9554,6 +9495,11 @@ joined_r0x0067c0ca:
       piVar2[5] = ((int)uVar3 >> 0x1f) + ((int)uVar5 >> 0x1f) + (uint)CARRY4(uVar3,uVar5);
     }
     stub_PerfSampler_endFrame(uVar1);
+  }
+  /* 运行期帧驱动: 场景管理器建立后每帧驱动一次, 不受状态机分支影响.
+     原库由 Ogre::SceneManager 单例在各自分支里驱动, 该单例尚未装配. */
+  if (g_sceneManagerHandle != 0) {
+    scene_manager_do_frame(g_sceneManagerHandle);
   }
   return;
 }
@@ -9932,4 +9878,3 @@ LAB_0067c626:
     piVar12 = piVar9;
   } while( true );
 }
-

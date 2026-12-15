@@ -52,3 +52,8 @@ static_assert(offsetof(EditingCustomCamera_layout32, f0030_u8) == 48, "offset mi
 static_assert(offsetof(EditingCustomCamera_layout32, f0034_u32) == 52, "offset mismatch");
 static_assert(offsetof(EditingCustomCamera_layout32, f0038_u32) == 56, "offset mismatch");
 static_assert(offsetof(EditingCustomCamera_layout32, f0048_u32) == 72, "offset mismatch");
+static_assert(offsetof(EditingCustomCamera_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(EditingCustomCamera_layout32, _pad_0010) == 16, "offset mismatch");
+static_assert(offsetof(EditingCustomCamera_layout32, _pad_0028) == 40, "offset mismatch");
+static_assert(offsetof(EditingCustomCamera_layout32, _pad_0031) == 49, "offset mismatch");
+static_assert(offsetof(EditingCustomCamera_layout32, _pad_003c) == 60, "offset mismatch");

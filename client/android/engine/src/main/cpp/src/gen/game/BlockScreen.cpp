@@ -132,3 +132,9 @@ static_assert(offsetof(BlockScreen_layout32, f00a8_u32) == 168, "offset mismatch
 static_assert(offsetof(BlockScreen_layout32, f00ac_u32) == 172, "offset mismatch");
 static_assert(offsetof(BlockScreen_layout32, f00b0_u32) == 176, "offset mismatch");
 static_assert(offsetof(BlockScreen_layout32, f00b4_u8) == 180, "offset mismatch");
+static_assert(offsetof(BlockScreen_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BlockScreen_layout32, _pad_0010) == 16, "offset mismatch");
+static_assert(offsetof(BlockScreen_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(BlockScreen_layout32, _pad_002e) == 46, "offset mismatch");
+static_assert(offsetof(BlockScreen_layout32, _pad_00b5) == 181, "offset mismatch");
+static_assert(offsetof(BlockScreen_layout32, _pad_00bc) == 188, "offset mismatch");

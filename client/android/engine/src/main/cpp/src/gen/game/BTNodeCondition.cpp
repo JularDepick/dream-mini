@@ -52,3 +52,5 @@ uint BTNodeCondition::RunActiveChild(BTNodeRunData const&)
 static_assert(sizeof(BTNodeCondition_layout32) == 92, "sizeof mismatch for BTNodeCondition");
 static_assert(offsetof(BTNodeCondition_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(BTNodeCondition_layout32, f0040_u32) == 64, "offset mismatch");
+static_assert(offsetof(BTNodeCondition_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BTNodeCondition_layout32, _pad_0044) == 68, "offset mismatch");

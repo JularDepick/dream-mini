@@ -25,3 +25,4 @@ void EcosysUnitSwamp::generateVines(WorldProxy*, int, int, int, int)
 static_assert(sizeof(EcosysUnitSwamp_layout32) == 8, "sizeof mismatch for EcosysUnitSwamp");
 static_assert(offsetof(EcosysUnitSwamp_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(EcosysUnitSwamp_layout32, f0004_u8) == 4, "offset mismatch");
+static_assert(offsetof(EcosysUnitSwamp_layout32, _pad_0005) == 5, "offset mismatch");

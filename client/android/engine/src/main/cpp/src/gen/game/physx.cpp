@@ -2,6 +2,8 @@
 // namespace: physx
 #include "gen/game/physx.h"
 #include "gen/physics/physx_ptr_slot.h"
+#include "gen/physics/physx_shdfnd.h"
+#include <cstring>
 
 int physx::ComputeCubemapNearestOffset(physx::PxVec3 const&, unsigned int)
 {
@@ -75,8 +77,18 @@ void physx::NpSetArticulationOnJoint(physx::PxArticulationJointBase&, physx::PxA
 {
 }
 
-void physx::NpShapeDecRefCount(physx::Scb::Shape&)
+void physx::NpShapeDecRefCount(physx::Scb::Shape& shape)
 {
+  /* 原库把 Scb::Shape* 当 NpShape 内嵌对象使用: 引用计数在 -0x10, 虚表在 -0x14.
+     计数归零时经虚表槽 8 走一次析构调用. */
+  int volatile *count = reinterpret_cast<int volatile *>(reinterpret_cast<char *>(&shape) - 0x10);
+  if (physx::shdfnd::atomicDecrement(count) != 0) {
+    return;
+  }
+  char *obj = reinterpret_cast<char *>(&shape) - 0x14;
+  uintptr_t vtbl = *reinterpret_cast<uintptr_t *>(obj);
+  reinterpret_cast<void (*)(void *)>(*reinterpret_cast<uintptr_t *>(vtbl + 8))(obj);
+  return;
 }
 
 // ---- NpShapeGetScPtrOffset @ 011dba9c ----
@@ -104,8 +116,12 @@ int physx::NpShapeGetScRigidObjectFromScbSLOW(physx::Scb::Shape const &shape)
   return reinterpret_cast<ScbShapeView const *>(p)->simObject + 0x40;
 }
 
-void physx::NpShapeIncRefCount(physx::Scb::Shape&)
+void physx::NpShapeIncRefCount(physx::Scb::Shape& shape)
 {
+  /* 与 DecRefCount 同一槽位, 原子自增 1. */
+  int volatile *count = reinterpret_cast<int volatile *>(reinterpret_cast<char *>(&shape) - 0x10);
+  __atomic_fetch_add(const_cast<int *>(count), 1, __ATOMIC_SEQ_CST);
+  return;
 }
 
 void physx::PxCloseVehicleSDK(physx::PxSerializationRegistry*)
@@ -207,28 +223,64 @@ void physx::PxVehicleCopyDynamicsData(physx::PxVehicleCopyDynamicsMap const&, ph
 {
 }
 
-void physx::PxVehicleDrive4WSmoothAnalogRawInputsAndSetAnalogInputs(physx::PxVehiclePadSmoothingData const&, _cg_tmpl_physx_PxFixedSizeLookupTable_8u_const const&, physx::PxVehicleDrive4WRawInputData const&, float, bool, physx::PxVehicleDrive4W&)
+void physx::PxVehicleDrive4WSmoothAnalogRawInputsAndSetAnalogInputs(physx::PxVehiclePadSmoothingData const& a1, _cg_tmpl_physx_PxFixedSizeLookupTable_8u_const const& a2, physx::PxVehicleDrive4WRawInputData const& a3, float a4, bool a5, physx::PxVehicleDrive4W& a6)
 {
+  /* 原库把平滑入口转给通用平滑: 宿主降为 PxVehicleWheels, 其 +0xa0 的动态数据一并传入. */
+  physx::PxVehicleDriveSmoothAnalogRawInputsAndSetAnalogInputs(
+      a1, a2, a3, a4, a5,
+      *reinterpret_cast<physx::PxVehicleWheels const *>(&a6),
+      *reinterpret_cast<physx::PxVehicleDriveDynData *>(reinterpret_cast<char *>(&a6) + 0xa0));
+  return;
 }
 
-void physx::PxVehicleDrive4WSmoothDigitalRawInputsAndSetAnalogInputs(physx::PxVehicleKeySmoothingData const&, _cg_tmpl_physx_PxFixedSizeLookupTable_8u_const const&, physx::PxVehicleDrive4WRawInputData const&, float, bool, physx::PxVehicleDrive4W&)
+void physx::PxVehicleDrive4WSmoothDigitalRawInputsAndSetAnalogInputs(physx::PxVehicleKeySmoothingData const& a1, _cg_tmpl_physx_PxFixedSizeLookupTable_8u_const const& a2, physx::PxVehicleDrive4WRawInputData const& a3, float a4, bool a5, physx::PxVehicleDrive4W& a6)
 {
+  /* 原库把平滑入口转给通用平滑: 宿主降为 PxVehicleWheels, 其 +0xa0 的动态数据一并传入. */
+  physx::PxVehicleDriveSmoothDigitalRawInputsAndSetAnalogInputs(
+      a1, a2, a3, a4, a5,
+      *reinterpret_cast<physx::PxVehicleWheels const *>(&a6),
+      *reinterpret_cast<physx::PxVehicleDriveDynData *>(reinterpret_cast<char *>(&a6) + 0xa0));
+  return;
 }
 
-void physx::PxVehicleDriveCustomSmoothAnalogRawInputsAndSetAnalogInputs(physx::PxVehiclePadSmoothingData const&, _cg_tmpl_physx_PxFixedSizeLookupTable_8u_const const&, physx::PxVehicleDriveCustomRawInputData const&, float, bool, physx::PxVehicleDriveCustom&)
+void physx::PxVehicleDriveCustomSmoothAnalogRawInputsAndSetAnalogInputs(physx::PxVehiclePadSmoothingData const& a1, _cg_tmpl_physx_PxFixedSizeLookupTable_8u_const const& a2, physx::PxVehicleDriveCustomRawInputData const& a3, float a4, bool a5, physx::PxVehicleDriveCustom& a6)
 {
+  /* 原库把平滑入口转给通用平滑: 宿主降为 PxVehicleWheels, 其 +0xa0 的动态数据一并传入. */
+  physx::PxVehicleDriveSmoothAnalogRawInputsAndSetAnalogInputs(
+      a1, a2, *reinterpret_cast<physx::PxVehicleDrive4WRawInputData const *>(&a3), a4, a5,
+      *reinterpret_cast<physx::PxVehicleWheels const *>(&a6),
+      *reinterpret_cast<physx::PxVehicleDriveDynData *>(reinterpret_cast<char *>(&a6) + 0xa0));
+  return;
 }
 
-void physx::PxVehicleDriveCustomSmoothDigitalRawInputsAndSetAnalogInputs(physx::PxVehicleKeySmoothingData const&, _cg_tmpl_physx_PxFixedSizeLookupTable_8u_const const&, physx::PxVehicleDriveCustomRawInputData const&, float, bool, physx::PxVehicleDriveCustom&)
+void physx::PxVehicleDriveCustomSmoothDigitalRawInputsAndSetAnalogInputs(physx::PxVehicleKeySmoothingData const& a1, _cg_tmpl_physx_PxFixedSizeLookupTable_8u_const const& a2, physx::PxVehicleDriveCustomRawInputData const& a3, float a4, bool a5, physx::PxVehicleDriveCustom& a6)
 {
+  /* 原库把平滑入口转给通用平滑: 宿主降为 PxVehicleWheels, 其 +0xa0 的动态数据一并传入. */
+  physx::PxVehicleDriveSmoothDigitalRawInputsAndSetAnalogInputs(
+      a1, a2, *reinterpret_cast<physx::PxVehicleDrive4WRawInputData const *>(&a3), a4, a5,
+      *reinterpret_cast<physx::PxVehicleWheels const *>(&a6),
+      *reinterpret_cast<physx::PxVehicleDriveDynData *>(reinterpret_cast<char *>(&a6) + 0xa0));
+  return;
 }
 
-void physx::PxVehicleDriveNWSmoothAnalogRawInputsAndSetAnalogInputs(physx::PxVehiclePadSmoothingData const&, _cg_tmpl_physx_PxFixedSizeLookupTable_8u_const const&, physx::PxVehicleDriveNWRawInputData const&, float, bool, physx::PxVehicleDriveNW&)
+void physx::PxVehicleDriveNWSmoothAnalogRawInputsAndSetAnalogInputs(physx::PxVehiclePadSmoothingData const& a1, _cg_tmpl_physx_PxFixedSizeLookupTable_8u_const const& a2, physx::PxVehicleDriveNWRawInputData const& a3, float a4, bool a5, physx::PxVehicleDriveNW& a6)
 {
+  /* 原库把平滑入口转给通用平滑: 宿主降为 PxVehicleWheels, 其 +0xa0 的动态数据一并传入. */
+  physx::PxVehicleDriveSmoothAnalogRawInputsAndSetAnalogInputs(
+      a1, a2, *reinterpret_cast<physx::PxVehicleDrive4WRawInputData const *>(&a3), a4, a5,
+      *reinterpret_cast<physx::PxVehicleWheels const *>(&a6),
+      *reinterpret_cast<physx::PxVehicleDriveDynData *>(reinterpret_cast<char *>(&a6) + 0xa0));
+  return;
 }
 
-void physx::PxVehicleDriveNWSmoothDigitalRawInputsAndSetAnalogInputs(physx::PxVehicleKeySmoothingData const&, _cg_tmpl_physx_PxFixedSizeLookupTable_8u_const const&, physx::PxVehicleDriveNWRawInputData const&, float, bool, physx::PxVehicleDriveNW&)
+void physx::PxVehicleDriveNWSmoothDigitalRawInputsAndSetAnalogInputs(physx::PxVehicleKeySmoothingData const& a1, _cg_tmpl_physx_PxFixedSizeLookupTable_8u_const const& a2, physx::PxVehicleDriveNWRawInputData const& a3, float a4, bool a5, physx::PxVehicleDriveNW& a6)
 {
+  /* 原库把平滑入口转给通用平滑: 宿主降为 PxVehicleWheels, 其 +0xa0 的动态数据一并传入. */
+  physx::PxVehicleDriveSmoothDigitalRawInputsAndSetAnalogInputs(
+      a1, a2, *reinterpret_cast<physx::PxVehicleDrive4WRawInputData const *>(&a3), a4, a5,
+      *reinterpret_cast<physx::PxVehicleWheels const *>(&a6),
+      *reinterpret_cast<physx::PxVehicleDriveDynData *>(reinterpret_cast<char *>(&a6) + 0xa0));
+  return;
 }
 
 void physx::PxVehicleDriveSmoothAnalogRawInputsAndSetAnalogInputs(physx::PxVehiclePadSmoothingData const&, _cg_tmpl_physx_PxFixedSizeLookupTable_8u_const const&, physx::PxVehicleDrive4WRawInputData const&, float, bool, physx::PxVehicleWheels const&, physx::PxVehicleDriveDynData&)
@@ -352,8 +404,21 @@ undefined4 physx::PxcGetMaterialMesh(physx::PxsShapeCore const*, unsigned int, p
   return (undefined4)0;
 }
 
-void physx::PxcGetMaterialShape(physx::PxsShapeCore const*, unsigned int, physx::PxcNpThreadContext&, physx::PxsMaterialInfo*)
+void physx::PxcGetMaterialShape(physx::PxsShapeCore const* a1, unsigned int a2,
+                                  physx::PxcNpThreadContext& a3, physx::PxsMaterialInfo* a4)
 {
+  /* 原库按线程上下文的材料计数 n 重复写同一个 16 位材料值: 目的自 a4 + a2 * 2 起, 每项步长 4. */
+  const int count = *reinterpret_cast<const int *>(reinterpret_cast<const char *>(&a3) + 0x1210);
+  if (count == 0) {
+    return;
+  }
+  const unsigned short value =
+      *reinterpret_cast<const unsigned short *>(reinterpret_cast<const char *>(a1) + 0x22);
+  char* dst = reinterpret_cast<char *>(a4) + a2 * 2;
+  for (int i = 0; i < count * 4; i += 4) {
+    *reinterpret_cast<unsigned short *>(dst + i) = value;
+  }
+  return;
 }
 
 void physx::PxcGetMaterialShapeHeightField(physx::PxsShapeCore const*, physx::PxsShapeCore const*, physx::PxcNpThreadContext&, physx::PxsMaterialInfo*)
@@ -391,8 +456,15 @@ void physx::SetMFrictionVsSlipGraph(physx::PxVehicleTireData* data, unsigned int
   *(float *)((char *)data + (index + axis * 2 + 4) * 4) = value;
 }
 
-void physx::addTorqueCurvePair(physx::PxVehicleEngineData*, float, float)
+void physx::addTorqueCurvePair(physx::PxVehicleEngineData* a1, float a2, float a3)
 {
+  /* 原库把 (a2, a3) 写到 +0x40 计数指向的 8 字节槽, 再把计数加 1. */
+  char* base = reinterpret_cast<char *>(a1);
+  const int count = *reinterpret_cast<int *>(base + 0x40);
+  *reinterpret_cast<float *>(base + count * 8) = a2;
+  *reinterpret_cast<float *>(base + count * 8 + 4) = a3;
+  *reinterpret_cast<int *>(base + 0x40) = count + 1;
+  return;
 }
 
 int * physx::angularProject(unsigned int, physx::PxQuat const&, float, bool&)
@@ -411,16 +483,25 @@ bool physx::areEqual(physx::PxQuat const &a, physx::PxQuat const &b)
   return pa[3] == pb[3];
 }
 
-void physx::clearTorqueCurvePair(physx::PxVehicleEngineData*)
+void physx::clearTorqueCurvePair(physx::PxVehicleEngineData* a1)
 {
+  /* 原库把引擎数据的前 0x40 字节清零, 再把 +0x40 的指针槽置空. */
+  std::memset(a1, 0, 0x40);
+  *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(a1) + 0x40) = 0;
+  return;
 }
 
 void physx::computeDirection(unsigned int&, unsigned int&)
 {
 }
 
-void physx::computeIsAccelApplied(float const*, bool*)
+void physx::computeIsAccelApplied(float const* a1, bool* a2)
 {
+  /* 原库对四个分量逐一与 0 做相等比较, 不等即置 true. */
+  for (int i = 0; i < 4; i++) {
+    a2[i] = !(a1[i] == 0.0f);
+  }
+  return;
 }
 
 // ---- computeMaxIndex @ 0x014705dc ----
@@ -611,8 +692,18 @@ void physx::processSuspTireWheels(unsigned int, physx::ProcessSuspWheelTireConst
 {
 }
 
-void physx::readChunk(signed char&, signed char&, signed char&, signed char&, physx::PxInputStream&)
+void physx::readChunk(signed char& a1, signed char& a2, signed char& a3, signed char& a4,
+                      physx::PxInputStream& a5)
 {
+  /* 原库经输入流虚表首槽逐个读入四个字节. */
+  uintptr_t vtbl = *reinterpret_cast<uintptr_t*>(&a5);
+  typedef void (*ReadFn)(void*, void*, int);
+  ReadFn read = *reinterpret_cast<ReadFn*>(vtbl);
+  read(&a5, &a1, 1);
+  read(&a5, &a2, 1);
+  read(&a5, &a3, 1);
+  read(&a5, &a4, 1);
+  return;
 }
 
 undefined4 physx::readDword(bool, physx::PxInputStream&)
@@ -625,9 +716,25 @@ undefined4 physx::readFloat(bool, physx::PxInputStream&)
   return (undefined4)0;
 }
 
-undefined4 physx::readFloatBuffer(float*, unsigned int, bool, physx::PxInputStream&)
+undefined4 physx::readFloatBuffer(float* a1, unsigned int a2, bool a3, physx::PxInputStream& a4)
 {
-  return (undefined4)0;
+  /* 原库先经输入流虚表首槽读满 a2 个 4 字节字, 开关打开时逐字反转四个字节. */
+  reinterpret_cast<void (*)(void *, void *, int)>(
+      *reinterpret_cast<uintptr_t *>(&a4))(&a4, a1, static_cast<int>(a2 * 4));
+  if (a3 && a2 != 0) {
+    unsigned char* p = reinterpret_cast<unsigned char *>(a1);
+    for (unsigned int i = 0; i < a2 * 4; i += 4) {
+      const unsigned char t0 = p[i];
+      const unsigned char t1 = p[i + 1];
+      const unsigned char t2 = p[i + 2];
+      const unsigned char t3 = p[i + 3];
+      p[i] = t3;
+      p[i + 1] = t2;
+      p[i + 2] = t1;
+      p[i + 3] = t0;
+    }
+  }
+  return (undefined4)1;
 }
 
 int physx::readHeader(signed char, signed char, signed char, signed char, unsigned int&, bool&, physx::PxInputStream&)
@@ -635,17 +742,53 @@ int physx::readHeader(signed char, signed char, signed char, signed char, unsign
   return (int)0;
 }
 
-void physx::readIndices(unsigned int, unsigned int, unsigned int*, physx::PxInputStream&, bool)
+void physx::readIndices(unsigned int a1, unsigned int a2, unsigned int* a3,
+                        physx::PxInputStream& a4, bool a5)
 {
+  /* 与 storeIndices 对称: 按位宽档位逐项读 1 字节/2 字节, 或整块按 4 字节读. */
+  if (a1 < 0x100) {
+    for (unsigned int i = 0; i < a2; i++) {
+      unsigned char byte = 0;
+      reinterpret_cast<void (*)(void *, void *, int)>(
+          *reinterpret_cast<uintptr_t *>(&a4))(&a4, &byte, 1);
+      a3[i] = byte;
+    }
+  } else if (a1 > 0xffff) {
+    readFloatBuffer(reinterpret_cast<float *>(a3), a2, a5, a4);
+  } else {
+    for (unsigned int i = 0; i < a2; i++) {
+      a3[i] = readWord(a5, a4);
+    }
+  }
+  return;
 }
 
-undefined2 physx::readWord(bool, physx::PxInputStream&)
+undefined2 physx::readWord(bool a1, physx::PxInputStream& a2)
 {
-  return (undefined2)0;
+  /* 原库经输入流虚表首槽读 2 字节, 开关打开时交换两个字节再返回. */
+  unsigned short value = 0;
+  reinterpret_cast<void (*)(void *, void *, int)>(
+      *reinterpret_cast<uintptr_t *>(&a2))(&a2, &value, 2);
+  if (a1) {
+    value = static_cast<unsigned short>((value >> 8) | (value << 8));
+  }
+  return static_cast<undefined2>(value);
 }
 
-void physx::readWordBuffer(unsigned short*, unsigned int, bool, physx::PxInputStream&)
+void physx::readWordBuffer(unsigned short* a1, unsigned int a2, bool a3, physx::PxInputStream& a4)
 {
+  /* 原库先经输入流虚表首槽读满 a2 个 16 位字, 开关打开时逐字交换两个字节. */
+  reinterpret_cast<void (*)(void *, void *, int)>(
+      *reinterpret_cast<uintptr_t *>(&a4))(&a4, a1, static_cast<int>(a2 * 2));
+  if (a3 && a2 != 0) {
+    unsigned char* p = reinterpret_cast<unsigned char *>(a1);
+    for (unsigned int i = 0; i < a2 * 2; i += 2) {
+      const unsigned char t = p[i];
+      p[i] = p[i + 1];
+      p[i + 1] = t;
+    }
+  }
+  return;
 }
 
 undefined4 physx::resetSerializationRegistryPtr()
@@ -700,8 +843,26 @@ void physx::storeHit(physx::ProcessSuspWheelTireConstData const&, physx::Process
 {
 }
 
-void physx::storeIndices(unsigned int, unsigned int, unsigned int const*, physx::PxOutputStream&, bool)
+void physx::storeIndices(unsigned int a1, unsigned int a2, unsigned int const* a3,
+                         physx::PxOutputStream& a4, bool a5)
 {
+  /* 原库按元素位宽分档: 小于 0x100 逐项写 1 字节, 小于 0x10000 逐项写 2 字节, 更大时整块按 4 字节写. */
+  if (a1 < 0x100) {
+    uintptr_t vtbl = *reinterpret_cast<uintptr_t *>(&a4);
+    typedef void (*WriteFn)(void *, void const *, int);
+    WriteFn write = *reinterpret_cast<WriteFn *>(vtbl);
+    for (unsigned int i = 0; i < a2; i++) {
+      const unsigned char byte = static_cast<unsigned char>(a3[i] & 0xff);
+      write(&a4, &byte, 1);
+    }
+  } else if (a1 > 0xffff) {
+    writeFloatBuffer(reinterpret_cast<float const *>(a3), a2, a5, a4);
+  } else {
+    for (unsigned int i = 0; i < a2; i++) {
+      writeWord(static_cast<unsigned short>(a3[i] & 0xffff), a5, a4);
+    }
+  }
+  return;
 }
 
 undefined4 * physx::transform(physx::Cm::Matrix34 const&, physx::Gu::Box const&)
@@ -713,12 +874,34 @@ void physx::transformBoxOrthonormal(physx::Gu::Box const&, physx::PxTransform co
 {
 }
 
-void physx::updateCachedHitData(unsigned int const*, physx::PxVec4 const*, float const*, float const*, unsigned short const*, physx::PxVehicleWheels4DynData*)
+void physx::updateCachedHitData(unsigned int const* a1, physx::PxVec4 const* a2,
+                                float const* a3, float const* a4, unsigned short const* a5,
+                                physx::PxVehicleWheels4DynData* a6)
 {
+  /* 原库把四组数组的缓存命中数据逐项落到 PxVehicleWheels4DynData 的固定偏移:
+     +0x60 起 16 字来自 a2, +0xb0 起 4 字来自 a3, +0xa0 起 4 字来自 a4,
+     +0xc0 起 4 个短字来自 a1 各字低 16 位, +0xc8 起 4 个无符号短字来自 a5;
+     若 +0x1b4 / +0x1b8 任一非 0 先把 +0x1bc 置 1. */
+  char *const out = reinterpret_cast<char *>(a6);
+  if (*reinterpret_cast<const int *>(out + 0x1b4) != 0 ||
+      *reinterpret_cast<const int *>(out + 0x1b8) != 0) {
+    out[0x1bc] = 1;
+  }
+  std::memcpy(out + 0x60, a2, 0x40);
+  std::memcpy(out + 0xb0, a3, 0x10);
+  std::memcpy(out + 0xa0, a4, 0x10);
+  for (int i = 0; i < 4; i++) {
+    *reinterpret_cast<uint16_t *>(out + 0xc0 + i * 2) = static_cast<uint16_t>(a1[i]);
+  }
+  std::memcpy(out + 0xc8, a5, 8);
+  return;
 }
 
-void physx::updateJounces(float const*, float*)
+void physx::updateJounces(float const* a1, float* a2)
 {
+  /* 原库直接把四个浮点(0x10 字节)从源搬到目标. */
+  std::memcpy(a2, a1, 0x10);
+  return;
 }
 
 // ---- updateLowSpeedTimers @ 0x013d8b4c ----
@@ -734,16 +917,72 @@ byte * physx::writeCompressedContact(physx::Gu::ContactPoint const*, unsigned in
   return 0;
 }
 
-void physx::writeDword(unsigned int, bool, physx::PxOutputStream&)
+void physx::writeDword(unsigned int a1, bool a2, physx::PxOutputStream& a3)
 {
+  /* 原库按开关决定是否换字节序, 再经输出流虚表首槽写出 4 字节. */
+  unsigned char buf[4];
+  if (a2) {
+    buf[0] = static_cast<unsigned char>(a1 >> 24);
+    buf[1] = static_cast<unsigned char>(a1 >> 16);
+    buf[2] = static_cast<unsigned char>(a1 >> 8);
+    buf[3] = static_cast<unsigned char>(a1 & 0xff);
+  } else {
+    buf[0] = static_cast<unsigned char>(a1 & 0xff);
+    buf[1] = static_cast<unsigned char>(a1 >> 8);
+    buf[2] = static_cast<unsigned char>(a1 >> 16);
+    buf[3] = static_cast<unsigned char>(a1 >> 24);
+  }
+  reinterpret_cast<void (*)(void *, void const *, int)>(
+      *reinterpret_cast<uintptr_t *>(&a3))(&a3, buf, 4);
+  return;
 }
 
-void physx::writeFloat(float, bool, physx::PxOutputStream&)
+void physx::writeFloat(float a1, bool a2, physx::PxOutputStream& a3)
 {
+  /* 与 writeDword 同形, 按浮点位型换字节序后写出 4 字节. */
+  uint32_t bits = 0;
+  std::memcpy(&bits, &a1, sizeof(bits));
+  unsigned char buf[4];
+  if (a2) {
+    buf[0] = static_cast<unsigned char>(bits >> 24);
+    buf[1] = static_cast<unsigned char>(bits >> 16);
+    buf[2] = static_cast<unsigned char>(bits >> 8);
+    buf[3] = static_cast<unsigned char>(bits & 0xff);
+  } else {
+    buf[0] = static_cast<unsigned char>(bits & 0xff);
+    buf[1] = static_cast<unsigned char>(bits >> 8);
+    buf[2] = static_cast<unsigned char>(bits >> 16);
+    buf[3] = static_cast<unsigned char>(bits >> 24);
+  }
+  reinterpret_cast<void (*)(void *, void const *, int)>(
+      *reinterpret_cast<uintptr_t *>(&a3))(&a3, buf, 4);
+  return;
 }
 
-void physx::writeFloatBuffer(float const*, unsigned int, bool, physx::PxOutputStream&)
+void physx::writeFloatBuffer(float const* a1, unsigned int a2, bool a3, physx::PxOutputStream& a4)
 {
+  /* 原库按开关选路: 不换字节序时整块写出, 否则逐字反转字节后写出. */
+  uintptr_t vtbl = *reinterpret_cast<uintptr_t *>(&a4);
+  typedef void (*WriteFn)(void *, void const *, int);
+  WriteFn write = *reinterpret_cast<WriteFn *>(vtbl);
+  if (!a3) {
+    write(&a4, a1, static_cast<int>(a2 * 4));
+    return;
+  }
+  for (unsigned int i = 0; i < a2; i++) {
+    unsigned char buf[4];
+    std::memcpy(buf, &a1[i], 4);
+    const unsigned char t0 = buf[0];
+    const unsigned char t1 = buf[1];
+    const unsigned char t2 = buf[2];
+    const unsigned char t3 = buf[3];
+    buf[0] = t3;
+    buf[1] = t2;
+    buf[2] = t1;
+    buf[3] = t0;
+    write(&a4, buf, 4);
+  }
+  return;
 }
 
 int physx::writeHeader(signed char, signed char, signed char, signed char, unsigned int, bool, physx::PxOutputStream&)
@@ -751,10 +990,38 @@ int physx::writeHeader(signed char, signed char, signed char, signed char, unsig
   return (int)0;
 }
 
-void physx::writeWord(unsigned short, bool, physx::PxOutputStream&)
+void physx::writeWord(unsigned short a1, bool a2, physx::PxOutputStream& a3)
 {
+  /* 原库按开关决定是否换字节序, 再经输出流虚表首槽写出 2 字节. */
+  unsigned char buf[2];
+  if (a2) {
+    buf[0] = static_cast<unsigned char>(a1 >> 8);
+    buf[1] = static_cast<unsigned char>(a1 & 0xff);
+  } else {
+    buf[0] = static_cast<unsigned char>(a1 & 0xff);
+    buf[1] = static_cast<unsigned char>(a1 >> 8);
+  }
+  reinterpret_cast<void (*)(void *, void const *, int)>(
+      *reinterpret_cast<uintptr_t *>(&a3))(&a3, buf, 2);
+  return;
 }
 
-void physx::writeWordBuffer(unsigned short const*, unsigned int, bool, physx::PxOutputStream&)
+void physx::writeWordBuffer(unsigned short const* a1, unsigned int a2, bool a3,
+                           physx::PxOutputStream& a4)
 {
+  /* 原库按开关选路: 不换字节序时整块写出, 否则逐字按高字节在前写出. */
+  uintptr_t vtbl = *reinterpret_cast<uintptr_t*>(&a4);
+  typedef void (*WriteFn)(void*, void const*, int);
+  WriteFn write = *reinterpret_cast<WriteFn*>(vtbl);
+  if (!a3) {
+    write(&a4, a1, static_cast<int>(a2 << 1));
+    return;
+  }
+  for (unsigned int i = 0; i < a2; i++) {
+    unsigned char buf[2];
+    buf[0] = static_cast<unsigned char>(a1[i] >> 8);
+    buf[1] = static_cast<unsigned char>(a1[i] & 0xff);
+    write(&a4, buf, 2);
+  }
+  return;
 }

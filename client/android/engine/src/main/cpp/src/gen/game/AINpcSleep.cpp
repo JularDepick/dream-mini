@@ -70,3 +70,5 @@ static_assert(offsetof(AINpcSleep_layout32, f0030_u32) == 48, "offset mismatch")
 static_assert(offsetof(AINpcSleep_layout32, f0034_u8) == 52, "offset mismatch");
 static_assert(offsetof(AINpcSleep_layout32, f0038_u32) == 56, "offset mismatch");
 static_assert(offsetof(AINpcSleep_layout32, f003c_u32) == 60, "offset mismatch");
+static_assert(offsetof(AINpcSleep_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(AINpcSleep_layout32, _pad_0035) == 53, "offset mismatch");

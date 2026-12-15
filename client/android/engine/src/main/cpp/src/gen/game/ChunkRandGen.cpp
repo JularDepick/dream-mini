@@ -90,3 +90,5 @@ void ChunkRandGen::setSeed64(long long a1)
 static_assert(sizeof(ChunkRandGen_layout32) == 20, "sizeof mismatch for ChunkRandGen");
 static_assert(offsetof(ChunkRandGen_layout32, f0002_u16) == 2, "offset mismatch");
 static_assert(offsetof(ChunkRandGen_layout32, f0004_u16) == 4, "offset mismatch");
+static_assert(offsetof(ChunkRandGen_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(ChunkRandGen_layout32, _pad_0006) == 6, "offset mismatch");

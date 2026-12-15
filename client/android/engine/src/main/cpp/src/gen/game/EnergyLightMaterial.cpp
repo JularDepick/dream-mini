@@ -63,3 +63,6 @@ static_assert(sizeof(EnergyLightMaterial_layout32) == 228, "sizeof mismatch for 
 static_assert(offsetof(EnergyLightMaterial_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(EnergyLightMaterial_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(EnergyLightMaterial_layout32, f00e0_u8) == 224, "offset mismatch");
+static_assert(offsetof(EnergyLightMaterial_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(EnergyLightMaterial_layout32, _pad_000c) == 12, "offset mismatch");
+static_assert(offsetof(EnergyLightMaterial_layout32, _pad_00e1) == 225, "offset mismatch");

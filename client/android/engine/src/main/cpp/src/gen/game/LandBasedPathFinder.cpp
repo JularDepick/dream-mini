@@ -167,3 +167,4 @@ static_assert(offsetof(LandBasedPathFinder_layout32, f0004_u32) == 4, "offset mi
 static_assert(offsetof(LandBasedPathFinder_layout32, f00a0_u32) == 160, "offset mismatch");
 static_assert(offsetof(LandBasedPathFinder_layout32, f00a4_u32) == 164, "offset mismatch");
 static_assert(offsetof(LandBasedPathFinder_layout32, f00a8_u32) == 168, "offset mismatch");
+static_assert(offsetof(LandBasedPathFinder_layout32, _pad_0008) == 8, "offset mismatch");

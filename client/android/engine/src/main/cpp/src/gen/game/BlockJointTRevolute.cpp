@@ -105,3 +105,8 @@ static_assert(offsetof(BlockJointTRevolute_layout32, f0014_u32) == 20, "offset m
 static_assert(offsetof(BlockJointTRevolute_layout32, f00a4_u32) == 164, "offset mismatch");
 static_assert(offsetof(BlockJointTRevolute_layout32, f00bc_u32) == 188, "offset mismatch");
 static_assert(offsetof(BlockJointTRevolute_layout32, f00c0_u32) == 192, "offset mismatch");
+static_assert(offsetof(BlockJointTRevolute_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BlockJointTRevolute_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(BlockJointTRevolute_layout32, _pad_00a8) == 168, "offset mismatch");
+static_assert(offsetof(BlockJointTRevolute_layout32, _pad_00c4) == 196, "offset mismatch");
+static_assert(offsetof(BlockJointTRevolute_layout32, _pad_0150) == 336, "offset mismatch");

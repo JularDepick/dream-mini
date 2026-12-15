@@ -67,3 +67,4 @@ static_assert(offsetof(FullyCustomBoneData_layout32, f0060_u32) == 96, "offset m
 static_assert(offsetof(FullyCustomBoneData_layout32, f0064_u8) == 100, "offset mismatch");
 static_assert(offsetof(FullyCustomBoneData_layout32, f0065_u8) == 101, "offset mismatch");
 static_assert(offsetof(FullyCustomBoneData_layout32, f0066_u8) == 102, "offset mismatch");
+static_assert(offsetof(FullyCustomBoneData_layout32, _pad_0067) == 103, "offset mismatch");

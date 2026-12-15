@@ -46,3 +46,4 @@ static_assert(offsetof(GravityGunUseState_layout32, f001c_u32) == 28, "offset mi
 static_assert(offsetof(GravityGunUseState_layout32, f0020_u32) == 32, "offset mismatch");
 static_assert(offsetof(GravityGunUseState_layout32, f0024_u32) == 36, "offset mismatch");
 static_assert(offsetof(GravityGunUseState_layout32, f0028_u32) == 40, "offset mismatch");
+static_assert(offsetof(GravityGunUseState_layout32, _pad_0014) == 20, "offset mismatch");

@@ -46,3 +46,5 @@ static_assert(sizeof(EcosysUnitVoxelModel_layout32) == 36, "sizeof mismatch for 
 static_assert(offsetof(EcosysUnitVoxelModel_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(EcosysUnitVoxelModel_layout32, f0018_u32) == 24, "offset mismatch");
 static_assert(offsetof(EcosysUnitVoxelModel_layout32, f001c_u32) == 28, "offset mismatch");
+static_assert(offsetof(EcosysUnitVoxelModel_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(EcosysUnitVoxelModel_layout32, _pad_0020) == 32, "offset mismatch");

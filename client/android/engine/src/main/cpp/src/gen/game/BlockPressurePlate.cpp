@@ -90,6 +90,13 @@ undefined4 BlockPressurePlate::getTickInterval()
 
 void BlockPressurePlate::onBlockRemoved(World* a1, WCoord const& a2, int a3, int a4)
 {
+  /* 原库看 a4 的最低位 (lsls #31 取符号): 置位先 doNotify(a1, a2),
+     再转调 BlockMaterial::onBlockRemoved(a1, a2, a3, a4). */
+  if ((a4 & 1) != 0) {
+    doNotify(a1, a2);
+  }
+  BlockMaterial::onBlockRemoved(a1, a2, a3, a4);
+  return;
 }
 
 
@@ -236,3 +243,7 @@ static_assert(offsetof(BlockPressurePlate_layout32, f00a4_u32) == 164, "offset m
 static_assert(offsetof(BlockPressurePlate_layout32, f00a8_u32) == 168, "offset mismatch");
 static_assert(offsetof(BlockPressurePlate_layout32, f00ac_u32) == 172, "offset mismatch");
 static_assert(offsetof(BlockPressurePlate_layout32, f00b0_u32) == 176, "offset mismatch");
+static_assert(offsetof(BlockPressurePlate_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BlockPressurePlate_layout32, _pad_000c) == 12, "offset mismatch");
+static_assert(offsetof(BlockPressurePlate_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(BlockPressurePlate_layout32, _pad_00b4) == 180, "offset mismatch");

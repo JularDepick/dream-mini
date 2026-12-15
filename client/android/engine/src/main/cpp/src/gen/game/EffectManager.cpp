@@ -230,3 +230,7 @@ static_assert(offsetof(EffectManager_layout32, f0060_u32) == 96, "offset mismatc
 static_assert(offsetof(EffectManager_layout32, f0064_u32) == 100, "offset mismatch");
 static_assert(offsetof(EffectManager_layout32, f0068_u32) == 104, "offset mismatch");
 static_assert(offsetof(EffectManager_layout32, f006c_u32) == 108, "offset mismatch");
+static_assert(offsetof(EffectManager_layout32, _pad_0024) == 36, "offset mismatch");
+static_assert(offsetof(EffectManager_layout32, _pad_003c) == 60, "offset mismatch");
+static_assert(offsetof(EffectManager_layout32, _pad_0058) == 88, "offset mismatch");
+static_assert(offsetof(EffectManager_layout32, _pad_0070) == 112, "offset mismatch");

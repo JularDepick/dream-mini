@@ -124,3 +124,5 @@ static_assert(offsetof(LayoutAnchor_layout32, f0002_u16) == 2, "offset mismatch"
 static_assert(offsetof(LayoutAnchor_layout32, f0004_u8) == 4, "offset mismatch");
 static_assert(offsetof(LayoutAnchor_layout32, f0005_u8) == 5, "offset mismatch");
 static_assert(offsetof(LayoutAnchor_layout32, f0006_f32) == 6, "offset mismatch");
+static_assert(offsetof(LayoutAnchor_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(LayoutAnchor_layout32, _pad_000a) == 10, "offset mismatch");

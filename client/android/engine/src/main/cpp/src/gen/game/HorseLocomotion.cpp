@@ -133,3 +133,12 @@ static_assert(offsetof(HorseLocomotion_layout32, f0120_f32) == 288, "offset mism
 static_assert(offsetof(HorseLocomotion_layout32, f0124_u8) == 292, "offset mismatch");
 static_assert(offsetof(HorseLocomotion_layout32, f0128_u32) == 296, "offset mismatch");
 static_assert(offsetof(HorseLocomotion_layout32, f012c_u32) == 300, "offset mismatch");
+static_assert(offsetof(HorseLocomotion_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(HorseLocomotion_layout32, _pad_0006) == 6, "offset mismatch");
+static_assert(offsetof(HorseLocomotion_layout32, _pad_001c) == 28, "offset mismatch");
+static_assert(offsetof(HorseLocomotion_layout32, _pad_0030) == 48, "offset mismatch");
+static_assert(offsetof(HorseLocomotion_layout32, _pad_0048) == 72, "offset mismatch");
+static_assert(offsetof(HorseLocomotion_layout32, _pad_0084) == 132, "offset mismatch");
+static_assert(offsetof(HorseLocomotion_layout32, _pad_00ac) == 172, "offset mismatch");
+static_assert(offsetof(HorseLocomotion_layout32, _pad_00b4) == 180, "offset mismatch");
+static_assert(offsetof(HorseLocomotion_layout32, _pad_0125) == 293, "offset mismatch");

@@ -74,3 +74,8 @@ static_assert(offsetof(ComponentLocoMotion_layout32, f00a0_u32) == 160, "offset 
 static_assert(offsetof(ComponentLocoMotion_layout32, f00f4_u32) == 244, "offset mismatch");
 static_assert(offsetof(ComponentLocoMotion_layout32, f0170_u32) == 368, "offset mismatch");
 static_assert(offsetof(ComponentLocoMotion_layout32, f01a4_u32) == 420, "offset mismatch");
+static_assert(offsetof(ComponentLocoMotion_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(ComponentLocoMotion_layout32, _pad_0048) == 72, "offset mismatch");
+static_assert(offsetof(ComponentLocoMotion_layout32, _pad_00a4) == 164, "offset mismatch");
+static_assert(offsetof(ComponentLocoMotion_layout32, _pad_00f8) == 248, "offset mismatch");
+static_assert(offsetof(ComponentLocoMotion_layout32, _pad_0174) == 372, "offset mismatch");

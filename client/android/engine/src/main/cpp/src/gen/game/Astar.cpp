@@ -23,3 +23,4 @@ static_assert(sizeof(Astar_layout32) == 112, "sizeof mismatch for Astar");
 static_assert(offsetof(Astar_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(Astar_layout32, f0068_u32) == 104, "offset mismatch");
 static_assert(offsetof(Astar_layout32, f006c_u32) == 108, "offset mismatch");
+static_assert(offsetof(Astar_layout32, _pad_0004) == 4, "offset mismatch");

@@ -59,6 +59,10 @@ void AIMakeTrouble::start()
 
 void AIMakeTrouble::reset()
 {
+  /* 原库把 +0x30 清零, 并把 +0x10 的间隔重置成 200. */
+  f0030_u32 = 0;
+  f0010_u32 = 200;
+  return;
 }
 
 undefined4 AIMakeTrouble::kickTargetBlock()
@@ -78,3 +82,7 @@ static_assert(offsetof(AIMakeTrouble_layout32, f0024_u32) == 36, "offset mismatc
 static_assert(offsetof(AIMakeTrouble_layout32, f0029_u8) == 41, "offset mismatch");
 static_assert(offsetof(AIMakeTrouble_layout32, f002c_u32) == 44, "offset mismatch");
 static_assert(offsetof(AIMakeTrouble_layout32, f0030_u32) == 48, "offset mismatch");
+static_assert(offsetof(AIMakeTrouble_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(AIMakeTrouble_layout32, _pad_0020) == 32, "offset mismatch");
+static_assert(offsetof(AIMakeTrouble_layout32, _pad_0028) == 40, "offset mismatch");
+static_assert(offsetof(AIMakeTrouble_layout32, _pad_002a) == 42, "offset mismatch");

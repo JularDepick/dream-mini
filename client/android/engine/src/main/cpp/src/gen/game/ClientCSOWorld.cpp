@@ -385,3 +385,5 @@ static_assert(offsetof(ClientCSOWorld_layout32, f0058_u32) == 88, "offset mismat
 static_assert(offsetof(ClientCSOWorld_layout32, f005c_u32) == 92, "offset mismatch");
 static_assert(offsetof(ClientCSOWorld_layout32, f0060_u32) == 96, "offset mismatch");
 static_assert(offsetof(ClientCSOWorld_layout32, f0064_u32) == 100, "offset mismatch");
+static_assert(offsetof(ClientCSOWorld_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(ClientCSOWorld_layout32, _pad_0018) == 24, "offset mismatch");

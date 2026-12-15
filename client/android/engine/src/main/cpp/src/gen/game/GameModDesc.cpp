@@ -27,3 +27,4 @@ static_assert(offsetof(GameModDesc_layout32, f0010_u32) == 16, "offset mismatch"
 static_assert(offsetof(GameModDesc_layout32, f0014_u32) == 20, "offset mismatch");
 static_assert(offsetof(GameModDesc_layout32, f0040_u32) == 64, "offset mismatch");
 static_assert(offsetof(GameModDesc_layout32, f0044_u32) == 68, "offset mismatch");
+static_assert(offsetof(GameModDesc_layout32, _pad_0018) == 24, "offset mismatch");

@@ -39,6 +39,7 @@ static_assert(offsetof(AITarget_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(AITarget_layout32, f0008_ptr) == 8, "offset mismatch");
 static_assert(offsetof(AITarget_layout32, f000c_u8) == 12, "offset mismatch");
 static_assert(offsetof(AITarget_layout32, f0010_u32) == 16, "offset mismatch");
+static_assert(offsetof(AITarget_layout32, _pad_000d) == 13, "offset mismatch");
 
 AITarget::AITarget(ClientMob*, bool)
 {

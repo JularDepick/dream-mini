@@ -36,3 +36,5 @@ unsigned int BaseSection::SideNeighborCoord = 0;
 
 static_assert(sizeof(BaseSection_layout32) == 32, "sizeof mismatch for BaseSection");
 static_assert(offsetof(BaseSection_layout32, f0000_vfptr) == 0, "offset mismatch");
+static_assert(offsetof(BaseSection_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BaseSection_layout32, _pad_001c) == 28, "offset mismatch");

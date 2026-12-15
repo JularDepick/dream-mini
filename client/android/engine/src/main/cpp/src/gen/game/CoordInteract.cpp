@@ -218,3 +218,4 @@ static_assert(offsetof(CoordInteract_layout32, f003c_u32) == 60, "offset mismatc
 static_assert(offsetof(CoordInteract_layout32, f0044_u32) == 68, "offset mismatch");
 static_assert(offsetof(CoordInteract_layout32, f0048_u32) == 72, "offset mismatch");
 static_assert(offsetof(CoordInteract_layout32, f004c_ptr) == 76, "offset mismatch");
+static_assert(offsetof(CoordInteract_layout32, _pad_0040) == 64, "offset mismatch");

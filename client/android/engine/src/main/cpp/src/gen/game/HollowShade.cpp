@@ -68,3 +68,9 @@ static_assert(offsetof(HollowShade_layout32, f0180_u32) == 384, "offset mismatch
 static_assert(offsetof(HollowShade_layout32, f0184_u32) == 388, "offset mismatch");
 static_assert(offsetof(HollowShade_layout32, f0188_u32) == 392, "offset mismatch");
 static_assert(offsetof(HollowShade_layout32, f018c_u32) == 396, "offset mismatch");
+static_assert(offsetof(HollowShade_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(HollowShade_layout32, _pad_0006) == 6, "offset mismatch");
+static_assert(offsetof(HollowShade_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(HollowShade_layout32, _pad_0059) == 89, "offset mismatch");
+static_assert(offsetof(HollowShade_layout32, _pad_005a) == 90, "offset mismatch");
+static_assert(offsetof(HollowShade_layout32, _pad_005b) == 91, "offset mismatch");

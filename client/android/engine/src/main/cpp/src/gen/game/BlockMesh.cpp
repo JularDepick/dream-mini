@@ -133,3 +133,12 @@ static_assert(offsetof(BlockMesh_layout32, f0150_u32) == 336, "offset mismatch")
 static_assert(offsetof(BlockMesh_layout32, f0154_u32) == 340, "offset mismatch");
 static_assert(offsetof(BlockMesh_layout32, f0158_u8) == 344, "offset mismatch");
 static_assert(offsetof(BlockMesh_layout32, f015c_u32) == 348, "offset mismatch");
+static_assert(offsetof(BlockMesh_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BlockMesh_layout32, _pad_007c) == 124, "offset mismatch");
+static_assert(offsetof(BlockMesh_layout32, _pad_00b4) == 180, "offset mismatch");
+static_assert(offsetof(BlockMesh_layout32, _pad_00e8) == 232, "offset mismatch");
+static_assert(offsetof(BlockMesh_layout32, _pad_00fa) == 250, "offset mismatch");
+static_assert(offsetof(BlockMesh_layout32, _pad_0110) == 272, "offset mismatch");
+static_assert(offsetof(BlockMesh_layout32, _pad_0112) == 274, "offset mismatch");
+static_assert(offsetof(BlockMesh_layout32, _pad_0138) == 312, "offset mismatch");
+static_assert(offsetof(BlockMesh_layout32, _pad_0159) == 345, "offset mismatch");

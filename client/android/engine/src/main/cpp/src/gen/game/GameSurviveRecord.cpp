@@ -1433,6 +1433,14 @@ static_assert(offsetof(GameSurviveRecord_layout32, f009c_u32) == 156, "offset mi
 static_assert(offsetof(GameSurviveRecord_layout32, f00f4_u32) == 244, "offset mismatch");
 static_assert(offsetof(GameSurviveRecord_layout32, f010c_u32) == 268, "offset mismatch");
 static_assert(offsetof(GameSurviveRecord_layout32, f0110_u8) == 272, "offset mismatch");
+static_assert(offsetof(GameSurviveRecord_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(GameSurviveRecord_layout32, _pad_0014) == 20, "offset mismatch");
+static_assert(offsetof(GameSurviveRecord_layout32, _pad_0045) == 69, "offset mismatch");
+static_assert(offsetof(GameSurviveRecord_layout32, _pad_0070) == 112, "offset mismatch");
+static_assert(offsetof(GameSurviveRecord_layout32, _pad_00a0) == 160, "offset mismatch");
+static_assert(offsetof(GameSurviveRecord_layout32, _pad_00cc) == 204, "offset mismatch");
+static_assert(offsetof(GameSurviveRecord_layout32, _pad_00f8) == 248, "offset mismatch");
+static_assert(offsetof(GameSurviveRecord_layout32, _pad_0111) == 273, "offset mismatch");
 
 void GameSurviveRecord::_vt372()
 {

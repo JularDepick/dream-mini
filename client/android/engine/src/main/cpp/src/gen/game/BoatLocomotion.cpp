@@ -39,3 +39,12 @@ static_assert(offsetof(BoatLocomotion_layout32, f0100_u32) == 256, "offset misma
 static_assert(offsetof(BoatLocomotion_layout32, f0104_u32) == 260, "offset mismatch");
 static_assert(offsetof(BoatLocomotion_layout32, f0108_u32) == 264, "offset mismatch");
 static_assert(offsetof(BoatLocomotion_layout32, f010c_f32) == 268, "offset mismatch");
+static_assert(offsetof(BoatLocomotion_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BoatLocomotion_layout32, _pad_0014) == 20, "offset mismatch");
+static_assert(offsetof(BoatLocomotion_layout32, _pad_001f) == 31, "offset mismatch");
+static_assert(offsetof(BoatLocomotion_layout32, _pad_0048) == 72, "offset mismatch");
+static_assert(offsetof(BoatLocomotion_layout32, _pad_004c) == 76, "offset mismatch");
+static_assert(offsetof(BoatLocomotion_layout32, _pad_0088) == 136, "offset mismatch");
+static_assert(offsetof(BoatLocomotion_layout32, _pad_00a5) == 165, "offset mismatch");
+static_assert(offsetof(BoatLocomotion_layout32, _pad_00ac) == 172, "offset mismatch");
+static_assert(offsetof(BoatLocomotion_layout32, _pad_00b8) == 184, "offset mismatch");

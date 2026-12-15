@@ -53,3 +53,4 @@ static_assert(sizeof(BTNodeLoop_layout32) == 64, "sizeof mismatch for BTNodeLoop
 static_assert(offsetof(BTNodeLoop_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(BTNodeLoop_layout32, f0038_u32) == 56, "offset mismatch");
 static_assert(offsetof(BTNodeLoop_layout32, f003c_u32) == 60, "offset mismatch");
+static_assert(offsetof(BTNodeLoop_layout32, _pad_0004) == 4, "offset mismatch");

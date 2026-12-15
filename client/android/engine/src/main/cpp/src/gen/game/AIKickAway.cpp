@@ -41,6 +41,12 @@ void AIKickAway::reset()
 
 void AIKickAway::update()
 {
+  /* 原库每帧把四个计时槽清零. */
+  f0018_u32 = 0;
+  f001c_u32 = 0;
+  f0024_u32 = 0;
+  f0028_u32 = 0;
+  return;
 }
 
 undefined4 AIKickAway::kickTarget()
@@ -61,3 +67,4 @@ static_assert(offsetof(AIKickAway_layout32, f0024_u32) == 36, "offset mismatch")
 static_assert(offsetof(AIKickAway_layout32, f0028_u32) == 40, "offset mismatch");
 static_assert(offsetof(AIKickAway_layout32, f002c_u32) == 44, "offset mismatch");
 static_assert(offsetof(AIKickAway_layout32, f0030_u32) == 48, "offset mismatch");
+static_assert(offsetof(AIKickAway_layout32, _pad_0014) == 20, "offset mismatch");

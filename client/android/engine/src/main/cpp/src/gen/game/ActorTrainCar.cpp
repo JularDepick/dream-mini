@@ -182,8 +182,36 @@ undefined4 ActorTrainCar::onSetRailFromPlayerCtrl(WCoord const&, int, float, int
 {
 }
 
-undefined4 ActorTrainCar::onSetRailFromServer(WCoord const&, int, float, long long, long long, int)
+undefined4 ActorTrainCar::onSetRailFromServer(WCoord const& a1, int a2, float a3, long long a4,
+                                            long long a5, int a6)
 {
+  /* 原库先取 +0xa8 的车体对象并把 +0x12c 的状态置 2; +0x1b8 标志非 0 时若位置或参数变化
+     把整组写入车体 +0x114 起. 随后把 a6 的最低位写到车体 +0x128, a3 写到 +0x160,
+     并把两个 64 位参数按字写到自身 +0x1d0 起. */
+  char *const body = reinterpret_cast<char *>(static_cast<uintptr_t>(f00a8_u32));
+  if (f01b8_u8 == 0) {
+    *reinterpret_cast<uint32_t *>(body + 0x12c) = 2;
+  } else {
+    *reinterpret_cast<uint32_t *>(body + 0x12c) = 2;
+    const int32_t *const c = reinterpret_cast<const int32_t *>(&a1);
+    if (*reinterpret_cast<const int32_t *>(body + 0x114) != c[0] ||
+        *reinterpret_cast<const int32_t *>(body + 0x118) != c[1] ||
+        *reinterpret_cast<const int32_t *>(body + 0x11c) != c[2] ||
+        *reinterpret_cast<const int32_t *>(body + 0x120) != a2) {
+      *reinterpret_cast<int32_t *>(body + 0x114) = c[0];
+      *reinterpret_cast<int32_t *>(body + 0x118) = c[1];
+      *reinterpret_cast<int32_t *>(body + 0x11c) = c[2];
+      *reinterpret_cast<int32_t *>(body + 0x120) = a2;
+      *reinterpret_cast<float *>(body + 0x124) = a3;
+    }
+  }
+  *reinterpret_cast<uint8_t *>(body + 0x128) = static_cast<uint8_t>(a6 & 1);
+  *reinterpret_cast<float *>(body + 0x160) = a3;
+  f01d0_u32 = static_cast<uint32_t>(static_cast<uint64_t>(a4) & 0xffffffffu);
+  f01d4_u32 = static_cast<uint32_t>(static_cast<uint64_t>(a4) >> 32);
+  f01d8_u32 = static_cast<uint32_t>(static_cast<uint64_t>(a5) & 0xffffffffu);
+  f01dc_u32 = static_cast<uint32_t>(static_cast<uint64_t>(a5) >> 32);
+  return (undefined4)0;
 }
 
 static_assert(sizeof(ActorTrainCar_layout32) == 512, "sizeof mismatch for ActorTrainCar");
@@ -205,3 +233,15 @@ static_assert(offsetof(ActorTrainCar_layout32, f01d0_u32) == 464, "offset mismat
 static_assert(offsetof(ActorTrainCar_layout32, f01d4_u32) == 468, "offset mismatch");
 static_assert(offsetof(ActorTrainCar_layout32, f01d8_u32) == 472, "offset mismatch");
 static_assert(offsetof(ActorTrainCar_layout32, f01dc_u32) == 476, "offset mismatch");
+static_assert(offsetof(ActorTrainCar_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(ActorTrainCar_layout32, _pad_001c) == 28, "offset mismatch");
+static_assert(offsetof(ActorTrainCar_layout32, _pad_0048) == 72, "offset mismatch");
+static_assert(offsetof(ActorTrainCar_layout32, _pad_006f) == 111, "offset mismatch");
+static_assert(offsetof(ActorTrainCar_layout32, _pad_0073) == 115, "offset mismatch");
+static_assert(offsetof(ActorTrainCar_layout32, _pad_0094) == 148, "offset mismatch");
+static_assert(offsetof(ActorTrainCar_layout32, _pad_00ac) == 172, "offset mismatch");
+static_assert(offsetof(ActorTrainCar_layout32, _pad_00b4) == 180, "offset mismatch");
+static_assert(offsetof(ActorTrainCar_layout32, _pad_00e8) == 232, "offset mismatch");
+static_assert(offsetof(ActorTrainCar_layout32, _pad_01c8) == 456, "offset mismatch");
+static_assert(offsetof(ActorTrainCar_layout32, _pad_01e0) == 480, "offset mismatch");
+static_assert(offsetof(ActorTrainCar_layout32, _pad_01fc) == 508, "offset mismatch");

@@ -48,3 +48,4 @@ static_assert(sizeof(CSimpleToken_layout32) == 8, "sizeof mismatch for CSimpleTo
 static_assert(offsetof(CSimpleToken_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(CSimpleToken_layout32, f0004_u16) == 4, "offset mismatch");
 static_assert(offsetof(CSimpleToken_layout32, f0006_u8) == 6, "offset mismatch");
+static_assert(offsetof(CSimpleToken_layout32, _pad_0007) == 7, "offset mismatch");

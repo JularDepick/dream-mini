@@ -128,3 +128,5 @@ static_assert(offsetof(ChunkViewerList_layout32, f000c_u32) == 12, "offset misma
 static_assert(offsetof(ChunkViewerList_layout32, f0010_u16) == 16, "offset mismatch");
 static_assert(offsetof(ChunkViewerList_layout32, f0090_u32) == 144, "offset mismatch");
 static_assert(offsetof(ChunkViewerList_layout32, f0094_u32) == 148, "offset mismatch");
+static_assert(offsetof(ChunkViewerList_layout32, _pad_0012) == 18, "offset mismatch");
+static_assert(offsetof(ChunkViewerList_layout32, _pad_0098) == 152, "offset mismatch");

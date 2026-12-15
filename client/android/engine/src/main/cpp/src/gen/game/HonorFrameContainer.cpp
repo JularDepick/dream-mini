@@ -466,3 +466,9 @@ static_assert(offsetof(HonorFrameContainer_layout32, f004c_u32) == 76, "offset m
 static_assert(offsetof(HonorFrameContainer_layout32, f0050_u16) == 80, "offset mismatch");
 static_assert(offsetof(HonorFrameContainer_layout32, f0052_u8) == 82, "offset mismatch");
 static_assert(offsetof(HonorFrameContainer_layout32, f0054_ptr) == 84, "offset mismatch");
+static_assert(offsetof(HonorFrameContainer_layout32, _pad_0008) == 8, "offset mismatch");
+static_assert(offsetof(HonorFrameContainer_layout32, _pad_0011) == 17, "offset mismatch");
+static_assert(offsetof(HonorFrameContainer_layout32, _pad_0016) == 22, "offset mismatch");
+static_assert(offsetof(HonorFrameContainer_layout32, _pad_0034) == 52, "offset mismatch");
+static_assert(offsetof(HonorFrameContainer_layout32, _pad_0042) == 66, "offset mismatch");
+static_assert(offsetof(HonorFrameContainer_layout32, _pad_0053) == 83, "offset mismatch");

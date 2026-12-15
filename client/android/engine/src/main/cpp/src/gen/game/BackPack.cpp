@@ -58,9 +58,32 @@ void BackPack::addItem(int, int, int)
 {
 }
 
-int BackPack::addItem(int, int, int, int, int const*, void*, char const*)
+int BackPack::addItem(int a1, int a2, int a3, int a4, int const* a5, void* a6, char const* a7)
 {
-  return (int)0;
+  /* 原库按 a4 决定先放哪个格子: 1 先放快捷栏起始格, 2 先放首格; 每次经该格子的虚表槽 0x2c
+     尝试放入, 放不满就把剩下的数量转投另一个格子. */
+  typedef int (*AddFn)(void*, int, int, int, int const*, void*, char const*);
+  int total = 0;
+  if (a4 == 1) {
+    void* first = reinterpret_cast<void*>(static_cast<uintptr_t>(getPack(getShortcutStartIndex())));
+    total = reinterpret_cast<AddFn>(*reinterpret_cast<uintptr_t*>(
+        *reinterpret_cast<uintptr_t*>(first) + 0x2c))(first, a1, a2, -1, a5, a6, a7);
+    if (total < a3) {
+      void* second = reinterpret_cast<void*>(static_cast<uintptr_t>(getPack(0)));
+      total += reinterpret_cast<AddFn>(*reinterpret_cast<uintptr_t*>(
+          *reinterpret_cast<uintptr_t*>(second) + 0x2c))(second, a1, a3 - total, -1, a5, a6, a7);
+    }
+  } else if (a4 == 2) {
+    void* first = reinterpret_cast<void*>(static_cast<uintptr_t>(getPack(0)));
+    total = reinterpret_cast<AddFn>(*reinterpret_cast<uintptr_t*>(
+        *reinterpret_cast<uintptr_t*>(first) + 0x2c))(first, a1, a2, -1, a5, a6, a7);
+    if (total < a3) {
+      void* second = reinterpret_cast<void*>(static_cast<uintptr_t>(getPack(getShortcutStartIndex())));
+      total += reinterpret_cast<AddFn>(*reinterpret_cast<uintptr_t*>(
+          *reinterpret_cast<uintptr_t*>(second) + 0x2c))(second, a1, a2, -1, a5, a6, a7);
+    }
+  }
+  return total;
 }
 
 void BackPack::addItemToEquip(int, int, int)
@@ -86,8 +109,26 @@ void BackPack::afterChangeGrid(int arg1)
   }
 }
 
-void BackPack::attachContainer(BaseContainer*)
+void BackPack::attachContainer(BaseContainer* a1)
 {
+  /* 原库按 a1[+4] 对 1000 整除得容器槽号, 把 a1 写进 this + 4 + 槽号*4;
+     若 this+0 的对象存在且其虚表槽 0x300 返回非 0, 再经 a1 虚表槽 0x14 通知. */
+  const int index =
+      static_cast<int>(*reinterpret_cast<const int *>(reinterpret_cast<const char *>(a1) + 4)) / 1000;
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + (index + 1) * 4) =
+      reinterpret_cast<uintptr_t>(a1);
+  const uintptr_t host = *reinterpret_cast<const uintptr_t *>(this);
+  if (host != 0) {
+    const int ok = reinterpret_cast<int (*)(void *)>(
+        *reinterpret_cast<uintptr_t *>(*reinterpret_cast<uintptr_t *>(host) + 0x300))(
+        reinterpret_cast<void *>(host));
+    if (ok != 0) {
+      reinterpret_cast<void (*)(void *)>(
+          *reinterpret_cast<uintptr_t *>(*reinterpret_cast<uintptr_t *>(a1) + 0x14))(
+          reinterpret_cast<void *>(a1));
+    }
+  }
+  return;
 }
 
 undefined4 BackPack::canPutItem(int)
@@ -150,8 +191,25 @@ void BackPack::consumeOneMaterial(int, int, _cg_tmpl_std_map_int_int_std_less_in
 {
 }
 
-void BackPack::detachContainer(BaseContainer*)
+void BackPack::detachContainer(BaseContainer* a1)
 {
+  /* 与 attachContainer 对称: 槽号同样由 a1[+4] 整除 1000 得到;
+     宿主虚表槽 0x300 非 0 时先经 a1 虚表槽 0x18 通知, 再把该槽清空. */
+  const int index =
+      static_cast<int>(*reinterpret_cast<const int *>(reinterpret_cast<const char *>(a1) + 4)) / 1000;
+  const uintptr_t host = *reinterpret_cast<const uintptr_t *>(this);
+  if (host != 0) {
+    const int ok = reinterpret_cast<int (*)(void *)>(
+        *reinterpret_cast<uintptr_t *>(*reinterpret_cast<uintptr_t *>(host) + 0x300))(
+        reinterpret_cast<void *>(host));
+    if (ok != 0) {
+      reinterpret_cast<void (*)(void *)>(
+          *reinterpret_cast<uintptr_t *>(*reinterpret_cast<uintptr_t *>(a1) + 0x18))(
+          reinterpret_cast<void *>(a1));
+    }
+  }
+  *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(this) + (index + 1) * 4) = 0;
+  return;
 }
 
 // ---- discardItem @ 0x009c2764 ----
@@ -483,6 +541,28 @@ void BackPack::setBackPackData(_cg_tmpl_std_map_int_int_std_less_int_std_allocat
 
 void BackPack::setCreateModeShortCut()
 {
+  /* 原库取快捷栏起始格所在容器, 遍历其中 60 字节一项的格子向量: 数量槽(+0x24)非零的格子
+     把数量置 1, 再按它的索引调 afterChangeGrid 刷新; 每轮重读向量首尾指针. */
+  const uintptr_t container =
+      static_cast<uintptr_t>(getContainer(static_cast<int>(getShortcutStartIndex())));
+  uintptr_t begin = *reinterpret_cast<const uintptr_t *>(container + 0x0c);
+  uintptr_t end = *reinterpret_cast<const uintptr_t *>(container + 0x10);
+  unsigned int i = 0;
+  if ((static_cast<unsigned int>(static_cast<uint32_t>(end - begin) >> 2) * 0x11111111u) != 0u) {
+    do {
+      BackPackGrid *grid = reinterpret_cast<BackPackGrid *>(begin + i * 0x3c);
+      if (*reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(grid) + 0x24) != 0u) {
+        grid->setNum(1);
+        const uintptr_t nowBegin = *reinterpret_cast<const uintptr_t *>(container + 0x0c);
+        BackPackGrid *again = reinterpret_cast<BackPackGrid *>(nowBegin + i * 0x3c);
+        afterChangeGrid(static_cast<int>(again->getIndex()));
+        begin = *reinterpret_cast<const uintptr_t *>(container + 0x0c);
+        end = *reinterpret_cast<const uintptr_t *>(container + 0x10);
+      }
+      i++;
+    } while (i < (static_cast<unsigned int>(static_cast<uint32_t>(end - begin) >> 2) * 0xEEEEEEEFu));
+  }
+  return;
 }
 
 void BackPack::setItem(int, int, int, char const*)
@@ -564,3 +644,13 @@ static_assert(offsetof(BackPack_layout32, f00ac_u32) == 172, "offset mismatch");
 static_assert(offsetof(BackPack_layout32, f00b0_u32) == 176, "offset mismatch");
 static_assert(offsetof(BackPack_layout32, f00b4_u32) == 180, "offset mismatch");
 static_assert(offsetof(BackPack_layout32, f00b8_u32) == 184, "offset mismatch");
+static_assert(offsetof(BackPack_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(BackPack_layout32, _pad_0001) == 1, "offset mismatch");
+static_assert(offsetof(BackPack_layout32, _pad_0010) == 16, "offset mismatch");
+static_assert(offsetof(BackPack_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(BackPack_layout32, _pad_0028) == 40, "offset mismatch");
+static_assert(offsetof(BackPack_layout32, _pad_0048) == 72, "offset mismatch");
+static_assert(offsetof(BackPack_layout32, _pad_0064) == 100, "offset mismatch");
+static_assert(offsetof(BackPack_layout32, _pad_0090) == 144, "offset mismatch");
+static_assert(offsetof(BackPack_layout32, _pad_00bc) == 188, "offset mismatch");
+static_assert(offsetof(BackPack_layout32, _pad_02ec) == 748, "offset mismatch");

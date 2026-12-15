@@ -212,3 +212,14 @@ static_assert(offsetof(ClientItem_layout32, f0204_u32) == 516, "offset mismatch"
 static_assert(offsetof(ClientItem_layout32, f0208_u32) == 520, "offset mismatch");
 static_assert(offsetof(ClientItem_layout32, f020c_u32) == 524, "offset mismatch");
 static_assert(offsetof(ClientItem_layout32, f0210_u8) == 528, "offset mismatch");
+static_assert(offsetof(ClientItem_layout32, _pad_0008) == 8, "offset mismatch");
+static_assert(offsetof(ClientItem_layout32, _pad_001c) == 28, "offset mismatch");
+static_assert(offsetof(ClientItem_layout32, _pad_006e) == 110, "offset mismatch");
+static_assert(offsetof(ClientItem_layout32, _pad_0083) == 131, "offset mismatch");
+static_assert(offsetof(ClientItem_layout32, _pad_0094) == 148, "offset mismatch");
+static_assert(offsetof(ClientItem_layout32, _pad_00ac) == 172, "offset mismatch");
+static_assert(offsetof(ClientItem_layout32, _pad_00b4) == 180, "offset mismatch");
+static_assert(offsetof(ClientItem_layout32, _pad_00e8) == 232, "offset mismatch");
+static_assert(offsetof(ClientItem_layout32, _pad_01b0) == 432, "offset mismatch");
+static_assert(offsetof(ClientItem_layout32, _pad_01c8) == 456, "offset mismatch");
+static_assert(offsetof(ClientItem_layout32, _pad_0211) == 529, "offset mismatch");

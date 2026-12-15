@@ -27,7 +27,7 @@ public:
   void changeToEditModeAndSave(long long);  // 0x00fc6540
   uint checkBlock(int, int, int, int);  // 0x00fc67cc
   int checkEduScripts();  // 0x00fc70ac
-  void checkNextMoveAvailable(int, int);  // 0x00fc5548
+  bool checkNextMoveAvailable(int, int);  // 0x00fc5548, 返回槽在 r0
   void checkNextMoveAvailableForLua(int, int);  // 0x00fc55ac
   bool checkPosition(int, int, int, int);  // 0x00fc6614
   bool checkPositionAvailable(int, int, int, int, int);  // 0x00fc5208

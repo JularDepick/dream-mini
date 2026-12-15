@@ -4165,7 +4165,7 @@ undefined4 ClientPlayer::getShortcutStartIndex(void)
 //@END
 
 //@FUNC 0x93e540 getCurShortcutItemNum
-void ClientPlayer::getCurShortcutItemNum(void)
+int ClientPlayer::getCurShortcutItemNum(void)
 {
   int iVar1;
   int iVar2;
@@ -4174,8 +4174,7 @@ void ClientPlayer::getCurShortcutItemNum(void)
   iVar1 = this->getCurShortcut();
   iVar2 = this->getShortcutStartIndex();
   uVar3 = this->getBackPack();
-  stub_BackPack_getGridNum(uVar3,iVar1 + iVar2);
-  return;
+  return stub_BackPack_getGridNum(uVar3,iVar1 + iVar2);
 }
 //@END
 
@@ -4721,6 +4720,12 @@ void ClientPlayer::shortcutItemUsed(bool param_2)
 //@FUNC 0x93efbc shortcutItemAllUsed
 void ClientPlayer::shortcutItemAllUsed(int param_2)
 {
+  /* 原库取当前快捷栏物品数, 与传入数量取小, 再逐个把快捷物品置为已用. */
+  int n = getCurShortcutItemNum();
+  if (param_2 < n) n = param_2;
+  for (int i = 0; i < n; i++) {
+    shortcutItemUsed(true);
+  }
 }
 //@END
 

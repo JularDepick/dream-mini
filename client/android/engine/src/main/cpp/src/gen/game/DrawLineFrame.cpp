@@ -321,3 +321,8 @@ static_assert(offsetof(DrawLineFrame_layout32, f00d4_ptr) == 212, "offset mismat
 static_assert(offsetof(DrawLineFrame_layout32, f00d8_u32) == 216, "offset mismatch");
 static_assert(offsetof(DrawLineFrame_layout32, f00dc_u32) == 220, "offset mismatch");
 static_assert(offsetof(DrawLineFrame_layout32, f00e0_u32) == 224, "offset mismatch");
+static_assert(offsetof(DrawLineFrame_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(DrawLineFrame_layout32, _pad_0029) == 41, "offset mismatch");
+static_assert(offsetof(DrawLineFrame_layout32, _pad_0034) == 52, "offset mismatch");
+static_assert(offsetof(DrawLineFrame_layout32, _pad_00b8) == 184, "offset mismatch");
+static_assert(offsetof(DrawLineFrame_layout32, _pad_00c8) == 200, "offset mismatch");

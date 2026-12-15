@@ -51,3 +51,6 @@ static_assert(offsetof(internalABP::internalABP_BoxManager_layout32, f004c_u32) 
 static_assert(offsetof(internalABP::internalABP_BoxManager_layout32, f0050_u32) == 80, "offset mismatch");
 static_assert(offsetof(internalABP::internalABP_BoxManager_layout32, f0054_u32) == 84, "offset mismatch");
 static_assert(offsetof(internalABP::internalABP_BoxManager_layout32, f0058_u32) == 88, "offset mismatch");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(internalABP::internalABP_BoxManager_layout32, f0000_u32) == 0, "offset mismatch");

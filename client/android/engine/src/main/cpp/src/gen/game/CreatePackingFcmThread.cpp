@@ -91,3 +91,6 @@ static_assert(offsetof(CreatePackingFcmThread_layout32, f0060_ptr) == 96, "offse
 static_assert(offsetof(CreatePackingFcmThread_layout32, f0064_u32) == 100, "offset mismatch");
 static_assert(offsetof(CreatePackingFcmThread_layout32, f0068_u32) == 104, "offset mismatch");
 static_assert(offsetof(CreatePackingFcmThread_layout32, f006c_u32) == 108, "offset mismatch");
+static_assert(offsetof(CreatePackingFcmThread_layout32, _pad_0010) == 16, "offset mismatch");
+static_assert(offsetof(CreatePackingFcmThread_layout32, _pad_0012) == 18, "offset mismatch");
+static_assert(offsetof(CreatePackingFcmThread_layout32, _pad_0018) == 24, "offset mismatch");

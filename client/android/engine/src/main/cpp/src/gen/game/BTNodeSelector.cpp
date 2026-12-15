@@ -49,3 +49,6 @@ static_assert(offsetof(BTNodeSelector_layout32, f0000_vfptr) == 0, "offset misma
 static_assert(offsetof(BTNodeSelector_layout32, f0011_u8) == 17, "offset mismatch");
 static_assert(offsetof(BTNodeSelector_layout32, f0040_u32) == 64, "offset mismatch");
 static_assert(offsetof(BTNodeSelector_layout32, f0044_u32) == 68, "offset mismatch");
+static_assert(offsetof(BTNodeSelector_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BTNodeSelector_layout32, _pad_0012) == 18, "offset mismatch");
+static_assert(offsetof(BTNodeSelector_layout32, _pad_0048) == 72, "offset mismatch");

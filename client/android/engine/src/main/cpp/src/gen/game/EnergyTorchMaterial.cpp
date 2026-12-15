@@ -117,3 +117,7 @@ static_assert(offsetof(EnergyTorchMaterial_layout32, f0000_vfptr) == 0, "offset 
 static_assert(offsetof(EnergyTorchMaterial_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(EnergyTorchMaterial_layout32, f002a_u8) == 42, "offset mismatch");
 static_assert(offsetof(EnergyTorchMaterial_layout32, f00a8_u8) == 168, "offset mismatch");
+static_assert(offsetof(EnergyTorchMaterial_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(EnergyTorchMaterial_layout32, _pad_000c) == 12, "offset mismatch");
+static_assert(offsetof(EnergyTorchMaterial_layout32, _pad_002b) == 43, "offset mismatch");
+static_assert(offsetof(EnergyTorchMaterial_layout32, _pad_00a9) == 169, "offset mismatch");

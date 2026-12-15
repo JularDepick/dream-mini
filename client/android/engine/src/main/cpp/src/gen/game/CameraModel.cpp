@@ -285,3 +285,11 @@ static_assert(offsetof(CameraModel_layout32, f0070_u32) == 112, "offset mismatch
 static_assert(offsetof(CameraModel_layout32, f0078_ptr) == 120, "offset mismatch");
 static_assert(offsetof(CameraModel_layout32, f007c_u32) == 124, "offset mismatch");
 static_assert(offsetof(CameraModel_layout32, f0084_u32) == 132, "offset mismatch");
+static_assert(offsetof(CameraModel_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(CameraModel_layout32, _pad_0002) == 2, "offset mismatch");
+static_assert(offsetof(CameraModel_layout32, _pad_001c) == 28, "offset mismatch");
+static_assert(offsetof(CameraModel_layout32, _pad_0035) == 53, "offset mismatch");
+static_assert(offsetof(CameraModel_layout32, _pad_005c) == 92, "offset mismatch");
+static_assert(offsetof(CameraModel_layout32, _pad_0074) == 116, "offset mismatch");
+static_assert(offsetof(CameraModel_layout32, _pad_0080) == 128, "offset mismatch");
+static_assert(offsetof(CameraModel_layout32, _pad_0088) == 136, "offset mismatch");

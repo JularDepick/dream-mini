@@ -82,3 +82,7 @@ static_assert(offsetof(BTNodeSimpleParallel_layout32, f0013_u8) == 19, "offset m
 static_assert(offsetof(BTNodeSimpleParallel_layout32, f0040_ptr) == 64, "offset mismatch");
 static_assert(offsetof(BTNodeSimpleParallel_layout32, f0048_ptr) == 72, "offset mismatch");
 static_assert(offsetof(BTNodeSimpleParallel_layout32, f004c_u8) == 76, "offset mismatch");
+static_assert(offsetof(BTNodeSimpleParallel_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BTNodeSimpleParallel_layout32, _pad_0014) == 20, "offset mismatch");
+static_assert(offsetof(BTNodeSimpleParallel_layout32, _pad_0044) == 68, "offset mismatch");
+static_assert(offsetof(BTNodeSimpleParallel_layout32, _pad_004d) == 77, "offset mismatch");

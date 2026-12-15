@@ -248,3 +248,5 @@ static_assert(offsetof(ClientBuddyMgr_layout32, f0034_u32) == 52, "offset mismat
 static_assert(offsetof(ClientBuddyMgr_layout32, f0038_u32) == 56, "offset mismatch");
 static_assert(offsetof(ClientBuddyMgr_layout32, f003c_u32) == 60, "offset mismatch");
 static_assert(offsetof(ClientBuddyMgr_layout32, f0040_u32) == 64, "offset mismatch");
+static_assert(offsetof(ClientBuddyMgr_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(ClientBuddyMgr_layout32, _pad_0002) == 2, "offset mismatch");

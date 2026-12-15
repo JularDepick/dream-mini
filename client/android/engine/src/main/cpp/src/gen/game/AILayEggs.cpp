@@ -60,6 +60,9 @@ void AILayEggs::reset()
 
 void AILayEggs::update()
 {
+  /* 原库每帧把 +0x18 的计时槽清零. */
+  f0018_u32 = 0;
+  return;
 }
 
 static_assert(sizeof(AILayEggs_layout32) == 68, "sizeof mismatch for AILayEggs");
@@ -73,3 +76,9 @@ static_assert(offsetof(AILayEggs_layout32, f002c_u32) == 44, "offset mismatch");
 static_assert(offsetof(AILayEggs_layout32, f0034_u32) == 52, "offset mismatch");
 static_assert(offsetof(AILayEggs_layout32, f003c_u32) == 60, "offset mismatch");
 static_assert(offsetof(AILayEggs_layout32, f0040_u32) == 64, "offset mismatch");
+static_assert(offsetof(AILayEggs_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(AILayEggs_layout32, _pad_000c) == 12, "offset mismatch");
+static_assert(offsetof(AILayEggs_layout32, _pad_0020) == 32, "offset mismatch");
+static_assert(offsetof(AILayEggs_layout32, _pad_0028) == 40, "offset mismatch");
+static_assert(offsetof(AILayEggs_layout32, _pad_0030) == 48, "offset mismatch");
+static_assert(offsetof(AILayEggs_layout32, _pad_0038) == 56, "offset mismatch");

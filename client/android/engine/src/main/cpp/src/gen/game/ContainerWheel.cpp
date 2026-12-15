@@ -69,3 +69,7 @@ static_assert(offsetof(ContainerWheel_layout32, f0054_u32) == 84, "offset mismat
 static_assert(offsetof(ContainerWheel_layout32, f0058_u32) == 88, "offset mismatch");
 static_assert(offsetof(ContainerWheel_layout32, f005c_u32) == 92, "offset mismatch");
 static_assert(offsetof(ContainerWheel_layout32, f0060_u32) == 96, "offset mismatch");
+static_assert(offsetof(ContainerWheel_layout32, _pad_0008) == 8, "offset mismatch");
+static_assert(offsetof(ContainerWheel_layout32, _pad_0011) == 17, "offset mismatch");
+static_assert(offsetof(ContainerWheel_layout32, _pad_0034) == 52, "offset mismatch");
+static_assert(offsetof(ContainerWheel_layout32, _pad_0042) == 66, "offset mismatch");

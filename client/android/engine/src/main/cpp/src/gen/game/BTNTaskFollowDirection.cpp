@@ -106,3 +106,6 @@ static_assert(offsetof(BTNTaskFollowDirection_layout32, f0064_u32) == 100, "offs
 static_assert(offsetof(BTNTaskFollowDirection_layout32, f0068_u32) == 104, "offset mismatch");
 static_assert(offsetof(BTNTaskFollowDirection_layout32, f006c_u32) == 108, "offset mismatch");
 static_assert(offsetof(BTNTaskFollowDirection_layout32, f0074_u32) == 116, "offset mismatch");
+static_assert(offsetof(BTNTaskFollowDirection_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BTNTaskFollowDirection_layout32, _pad_001d) == 29, "offset mismatch");
+static_assert(offsetof(BTNTaskFollowDirection_layout32, _pad_0070) == 112, "offset mismatch");

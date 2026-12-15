@@ -121,3 +121,10 @@ static_assert(offsetof(FireBlockMaterial_layout32, f0014_u32) == 20, "offset mis
 static_assert(offsetof(FireBlockMaterial_layout32, f00a4_u32) == 164, "offset mismatch");
 static_assert(offsetof(FireBlockMaterial_layout32, f00a8_u32) == 168, "offset mismatch");
 static_assert(offsetof(FireBlockMaterial_layout32, f00ac_u32) == 172, "offset mismatch");
+static_assert(offsetof(FireBlockMaterial_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(FireBlockMaterial_layout32, _pad_000c) == 12, "offset mismatch");
+static_assert(offsetof(FireBlockMaterial_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(FireBlockMaterial_layout32, _pad_0029) == 41, "offset mismatch");
+static_assert(offsetof(FireBlockMaterial_layout32, _pad_002b) == 43, "offset mismatch");
+static_assert(offsetof(FireBlockMaterial_layout32, _pad_008c) == 140, "offset mismatch");
+static_assert(offsetof(FireBlockMaterial_layout32, _pad_00b0) == 176, "offset mismatch");

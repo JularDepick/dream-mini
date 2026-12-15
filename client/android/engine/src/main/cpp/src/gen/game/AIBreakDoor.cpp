@@ -62,3 +62,5 @@ static_assert(offsetof(AIBreakDoor_layout32, f0014_u32) == 20, "offset mismatch"
 static_assert(offsetof(AIBreakDoor_layout32, f0018_u32) == 24, "offset mismatch");
 static_assert(offsetof(AIBreakDoor_layout32, f0028_u32) == 40, "offset mismatch");
 static_assert(offsetof(AIBreakDoor_layout32, f002c_u32) == 44, "offset mismatch");
+static_assert(offsetof(AIBreakDoor_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(AIBreakDoor_layout32, _pad_001c) == 28, "offset mismatch");

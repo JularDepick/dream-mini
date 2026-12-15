@@ -3,6 +3,8 @@
 #include "gen/game/ActorRocket.h"
 #include "gen/game/_rebuild32.h"
 #include "gen/th_abi.h"
+#include "gen/game/WCoord.h"
+#include "gen/game/EffectManager.h"
 
 ActorRocket::ActorRocket()
 {
@@ -233,8 +235,33 @@ undefined4 ActorRocket::init()
 {
 }
 
-void ActorRocket::playLoopSound(int, char const*)
+void ActorRocket::playLoopSound(int a1, char const* a2)
 {
+  /* 原库先看 +0x1d0 的循环音效对象: 旧对象存在时经虚表槽 1 停止并清槽;
+     a1 为 0 时取 +0x90 对象虚表槽 0x20 的结果与自身位置, 以 1.0 增益重播并存回 +0x1d0. */
+  const uintptr_t sound = static_cast<uintptr_t>(f01d0_ptr);
+  if (a1 == -1 && sound == 0) {
+    return;
+  }
+  if (sound != 0) {
+    reinterpret_cast<void (*)(void *)>(
+        *reinterpret_cast<uintptr_t *>(*reinterpret_cast<uintptr_t *>(sound) + 4))(
+        reinterpret_cast<void *>(sound));
+    f01d0_ptr = 0;
+  }
+  if (a1 != 0) {
+    return;
+  }
+  const uintptr_t host = static_cast<uintptr_t>(f0090_ptr);
+  const uintptr_t mgrRaw = static_cast<uintptr_t>(
+      reinterpret_cast<uint32_t (*)(void *)>(
+          *reinterpret_cast<uintptr_t *>(*reinterpret_cast<uintptr_t *>(host) + 0x20))(
+          reinterpret_cast<void *>(host)));
+  EffectManager *const mgr = reinterpret_cast<EffectManager *>(mgrRaw);
+  WCoord *const pos = reinterpret_cast<WCoord *>(static_cast<uintptr_t>(getPosition()));
+  f01d0_ptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(
+      mgr->playLoopSound(*pos, a2, 1.0f, 1.0f)));
+  return;
 }
 
 static_assert(sizeof(ActorRocket_layout32) == 508, "sizeof mismatch for ActorRocket");
@@ -255,3 +282,12 @@ static_assert(offsetof(ActorRocket_layout32, f01c4_u32) == 452, "offset mismatch
 static_assert(offsetof(ActorRocket_layout32, f01c8_u32) == 456, "offset mismatch");
 static_assert(offsetof(ActorRocket_layout32, f01cc_u32) == 460, "offset mismatch");
 static_assert(offsetof(ActorRocket_layout32, f01d0_ptr) == 464, "offset mismatch");
+static_assert(offsetof(ActorRocket_layout32, _pad_000c) == 12, "offset mismatch");
+static_assert(offsetof(ActorRocket_layout32, _pad_0048) == 72, "offset mismatch");
+static_assert(offsetof(ActorRocket_layout32, _pad_0094) == 148, "offset mismatch");
+static_assert(offsetof(ActorRocket_layout32, _pad_00ac) == 172, "offset mismatch");
+static_assert(offsetof(ActorRocket_layout32, _pad_00b4) == 180, "offset mismatch");
+static_assert(offsetof(ActorRocket_layout32, _pad_00e8) == 232, "offset mismatch");
+static_assert(offsetof(ActorRocket_layout32, _pad_0124) == 292, "offset mismatch");
+static_assert(offsetof(ActorRocket_layout32, _pad_0128) == 296, "offset mismatch");
+static_assert(offsetof(ActorRocket_layout32, _pad_01d4) == 468, "offset mismatch");

@@ -80,3 +80,6 @@ static_assert(offsetof(AIAttractBlock_layout32, f0030_u32) == 48, "offset mismat
 static_assert(offsetof(AIAttractBlock_layout32, f0034_u32) == 52, "offset mismatch");
 static_assert(offsetof(AIAttractBlock_layout32, f0038_u8) == 56, "offset mismatch");
 static_assert(offsetof(AIAttractBlock_layout32, f0039_u8) == 57, "offset mismatch");
+static_assert(offsetof(AIAttractBlock_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(AIAttractBlock_layout32, _pad_0009) == 9, "offset mismatch");
+static_assert(offsetof(AIAttractBlock_layout32, _pad_003a) == 58, "offset mismatch");

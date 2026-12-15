@@ -60,3 +60,6 @@ static_assert(offsetof(BTNTaskBreakDoor_layout32, f003c_u32) == 60, "offset mism
 static_assert(offsetof(BTNTaskBreakDoor_layout32, f0040_u32) == 64, "offset mismatch");
 static_assert(offsetof(BTNTaskBreakDoor_layout32, f0050_u32) == 80, "offset mismatch");
 static_assert(offsetof(BTNTaskBreakDoor_layout32, f0054_u32) == 84, "offset mismatch");
+static_assert(offsetof(BTNTaskBreakDoor_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BTNTaskBreakDoor_layout32, _pad_0020) == 32, "offset mismatch");
+static_assert(offsetof(BTNTaskBreakDoor_layout32, _pad_0044) == 68, "offset mismatch");

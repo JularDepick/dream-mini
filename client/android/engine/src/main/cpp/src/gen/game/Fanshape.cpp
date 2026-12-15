@@ -110,3 +110,7 @@ static_assert(offsetof(Fanshape_layout32, f0164_u32) == 356, "offset mismatch");
 static_assert(offsetof(Fanshape_layout32, f0168_f32) == 360, "offset mismatch");
 static_assert(offsetof(Fanshape_layout32, f016c_f32) == 364, "offset mismatch");
 static_assert(offsetof(Fanshape_layout32, f0170_u32) == 368, "offset mismatch");
+static_assert(offsetof(Fanshape_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(Fanshape_layout32, _pad_003c) == 60, "offset mismatch");
+static_assert(offsetof(Fanshape_layout32, _pad_005d) == 93, "offset mismatch");
+static_assert(offsetof(Fanshape_layout32, _pad_00e0) == 224, "offset mismatch");

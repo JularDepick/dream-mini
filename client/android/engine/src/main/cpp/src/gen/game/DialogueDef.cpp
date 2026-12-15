@@ -247,3 +247,6 @@ static_assert(offsetof(DialogueDef_layout32, f0014_ptr) == 20, "offset mismatch"
 static_assert(offsetof(DialogueDef_layout32, f0018_ptr) == 24, "offset mismatch");
 static_assert(offsetof(DialogueDef_layout32, f001c_u32) == 28, "offset mismatch");
 static_assert(offsetof(DialogueDef_layout32, f0020_u32) == 32, "offset mismatch");
+static_assert(offsetof(DialogueDef_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(DialogueDef_layout32, _pad_0001) == 1, "offset mismatch");
+static_assert(offsetof(DialogueDef_layout32, _pad_0003) == 3, "offset mismatch");

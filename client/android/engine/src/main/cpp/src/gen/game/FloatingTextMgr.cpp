@@ -333,3 +333,4 @@ LAB_00e46f74:
 static_assert(sizeof(FloatingTextMgr_layout32) == 20, "sizeof mismatch for FloatingTextMgr");
 static_assert(offsetof(FloatingTextMgr_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(FloatingTextMgr_layout32, f0004_u32) == 4, "offset mismatch");
+static_assert(offsetof(FloatingTextMgr_layout32, _pad_0008) == 8, "offset mismatch");

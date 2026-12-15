@@ -682,7 +682,7 @@ public:
   undefined4 getBackPack(void); // 0x93dbb4 size 18
   undefined4 getCurShortcut(void); // 0x93e50c size 20
   undefined4 getShortcutStartIndex(void); // 0x93e520 size 30
-  void getCurShortcutItemNum(void); // 0x93e540 size 32
+  int getCurShortcutItemNum(void); // 0x93e540 size 32; 原库返回快捷栏物品数(r0), 由调用点取值使用
   void addCurToolDuration(intptr_t param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4); // 0x93e560 size 84
   void removeBackpackItem(int param_2, int param_3); // 0x93e5b4 size 382
   void shortcutItemUsed(bool param_2); // 0x93eebc size 256

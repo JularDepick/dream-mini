@@ -181,3 +181,9 @@ static_assert(offsetof(ContainerImportModel_layout32, f0050_ptr) == 80, "offset 
 static_assert(offsetof(ContainerImportModel_layout32, f0054_u32) == 84, "offset mismatch");
 static_assert(offsetof(ContainerImportModel_layout32, f0058_u32) == 88, "offset mismatch");
 static_assert(offsetof(ContainerImportModel_layout32, f005c_u8) == 92, "offset mismatch");
+static_assert(offsetof(ContainerImportModel_layout32, _pad_0009) == 9, "offset mismatch");
+static_assert(offsetof(ContainerImportModel_layout32, _pad_000a) == 10, "offset mismatch");
+static_assert(offsetof(ContainerImportModel_layout32, _pad_0011) == 17, "offset mismatch");
+static_assert(offsetof(ContainerImportModel_layout32, _pad_0034) == 52, "offset mismatch");
+static_assert(offsetof(ContainerImportModel_layout32, _pad_0042) == 66, "offset mismatch");
+static_assert(offsetof(ContainerImportModel_layout32, _pad_005d) == 93, "offset mismatch");

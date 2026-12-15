@@ -140,3 +140,5 @@ static_assert(offsetof(BlockSensorDistance_layout32, f00a8_u32) == 168, "offset 
 static_assert(offsetof(BlockSensorDistance_layout32, f00ac_u32) == 172, "offset mismatch");
 static_assert(offsetof(BlockSensorDistance_layout32, f00b0_u32) == 176, "offset mismatch");
 static_assert(offsetof(BlockSensorDistance_layout32, f00b4_u32) == 180, "offset mismatch");
+static_assert(offsetof(BlockSensorDistance_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BlockSensorDistance_layout32, _pad_000c) == 12, "offset mismatch");

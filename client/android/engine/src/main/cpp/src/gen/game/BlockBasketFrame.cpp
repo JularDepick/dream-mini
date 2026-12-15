@@ -520,3 +520,9 @@ static_assert(sizeof(BlockBasketFrame_layout32) == 264, "sizeof mismatch for Blo
 static_assert(offsetof(BlockBasketFrame_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(BlockBasketFrame_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(BlockBasketFrame_layout32, f00a9_u8) == 169, "offset mismatch");
+static_assert(offsetof(BlockBasketFrame_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BlockBasketFrame_layout32, _pad_000c) == 12, "offset mismatch");
+static_assert(offsetof(BlockBasketFrame_layout32, _pad_002a) == 42, "offset mismatch");
+static_assert(offsetof(BlockBasketFrame_layout32, _pad_002b) == 43, "offset mismatch");
+static_assert(offsetof(BlockBasketFrame_layout32, _pad_00aa) == 170, "offset mismatch");
+static_assert(offsetof(BlockBasketFrame_layout32, _pad_00bc) == 188, "offset mismatch");

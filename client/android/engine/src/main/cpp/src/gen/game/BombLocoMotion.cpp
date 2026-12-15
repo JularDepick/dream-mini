@@ -32,3 +32,8 @@ static_assert(offsetof(BombLocoMotion_layout32, f0084_f32) == 132, "offset misma
 static_assert(offsetof(BombLocoMotion_layout32, f00a0_u32) == 160, "offset mismatch");
 static_assert(offsetof(BombLocoMotion_layout32, f00a4_u32) == 164, "offset mismatch");
 static_assert(offsetof(BombLocoMotion_layout32, f00a8_u32) == 168, "offset mismatch");
+static_assert(offsetof(BombLocoMotion_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BombLocoMotion_layout32, _pad_001f) == 31, "offset mismatch");
+static_assert(offsetof(BombLocoMotion_layout32, _pad_004c) == 76, "offset mismatch");
+static_assert(offsetof(BombLocoMotion_layout32, _pad_0088) == 136, "offset mismatch");
+static_assert(offsetof(BombLocoMotion_layout32, _pad_00ac) == 172, "offset mismatch");

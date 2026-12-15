@@ -52,8 +52,11 @@ bool BTNodeWait::IsOver()
   return (bool)0;
 }
 
-void BTNodeWait::UpdateTime(float)
+void BTNodeWait::UpdateTime(float a1)
 {
+  /* 原库把 +0x38 的等待剩余时间减去本帧时长. */
+  f0038_f32 = f0038_f32 - a1;
+  return;
 }
 
 unsigned int BTNodeWait::ms_paramkey_wait = 0;
@@ -62,3 +65,4 @@ static_assert(sizeof(BTNodeWait_layout32) == 60, "sizeof mismatch for BTNodeWait
 static_assert(offsetof(BTNodeWait_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(BTNodeWait_layout32, f0034_u32) == 52, "offset mismatch");
 static_assert(offsetof(BTNodeWait_layout32, f0038_f32) == 56, "offset mismatch");
+static_assert(offsetof(BTNodeWait_layout32, _pad_0004) == 4, "offset mismatch");

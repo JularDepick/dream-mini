@@ -145,3 +145,8 @@ static_assert(offsetof(ActorFallingGravel_layout32, f01b8_ptr) == 440, "offset m
 static_assert(offsetof(ActorFallingGravel_layout32, f01bc_u32) == 444, "offset mismatch");
 static_assert(offsetof(ActorFallingGravel_layout32, f01c0_u16) == 448, "offset mismatch");
 static_assert(offsetof(ActorFallingGravel_layout32, f01c4_u8) == 452, "offset mismatch");
+static_assert(offsetof(ActorFallingGravel_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(ActorFallingGravel_layout32, _pad_001c) == 28, "offset mismatch");
+static_assert(offsetof(ActorFallingGravel_layout32, _pad_00ac) == 172, "offset mismatch");
+static_assert(offsetof(ActorFallingGravel_layout32, _pad_01c2) == 450, "offset mismatch");
+static_assert(offsetof(ActorFallingGravel_layout32, _pad_01c5) == 453, "offset mismatch");

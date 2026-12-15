@@ -50,3 +50,5 @@ int * BlockWing::newObject()
 static_assert(sizeof(BlockWing_layout32) == 320, "sizeof mismatch for BlockWing");
 static_assert(offsetof(BlockWing_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(BlockWing_layout32, f0014_u32) == 20, "offset mismatch");
+static_assert(offsetof(BlockWing_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BlockWing_layout32, _pad_0018) == 24, "offset mismatch");

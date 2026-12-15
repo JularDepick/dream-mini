@@ -110,3 +110,6 @@ int * FenceMaterial::newObject()
 
 static_assert(sizeof(FenceMaterial_layout32) == 328, "sizeof mismatch for FenceMaterial");
 static_assert(offsetof(FenceMaterial_layout32, f0000_vfptr) == 0, "offset mismatch");
+static_assert(offsetof(FenceMaterial_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(FenceMaterial_layout32, _pad_0038) == 56, "offset mismatch");
+static_assert(offsetof(FenceMaterial_layout32, _pad_0108) == 264, "offset mismatch");

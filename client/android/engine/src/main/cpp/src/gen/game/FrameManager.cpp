@@ -298,7 +298,7 @@ static inline intptr_t stub_stub_func_0x018716c0(...) { return 0; }
 static inline intptr_t stub_stub_operator_Ogre_eq(...) { return 0; }
 
 // ---- FrameManager @ 00f1a95c
-FrameManager::FrameManager()
+__attribute__((noinline)) FrameManager::FrameManager()
 {
   int iVar5;
   int iVar8;
@@ -3727,3 +3727,19 @@ static_assert(offsetof(FrameManager_layout32, f01b8_u32) == 440, "offset mismatc
 static_assert(offsetof(FrameManager_layout32, f01bc_u32) == 444, "offset mismatch");
 static_assert(offsetof(FrameManager_layout32, f01c0_u32) == 448, "offset mismatch");
 static_assert(offsetof(FrameManager_layout32, f01c4_u32) == 452, "offset mismatch");
+static_assert(offsetof(FrameManager_layout32, _pad_0020) == 32, "offset mismatch");
+static_assert(offsetof(FrameManager_layout32, _pad_0038) == 56, "offset mismatch");
+static_assert(offsetof(FrameManager_layout32, _pad_0050) == 80, "offset mismatch");
+static_assert(offsetof(FrameManager_layout32, _pad_0054) == 84, "offset mismatch");
+static_assert(offsetof(FrameManager_layout32, _pad_005c) == 92, "offset mismatch");
+static_assert(offsetof(FrameManager_layout32, _pad_0064) == 100, "offset mismatch");
+static_assert(offsetof(FrameManager_layout32, _pad_0098) == 152, "offset mismatch");
+static_assert(offsetof(FrameManager_layout32, _pad_009c) == 156, "offset mismatch");
+static_assert(offsetof(FrameManager_layout32, _pad_00b4) == 180, "offset mismatch");
+static_assert(offsetof(FrameManager_layout32, _pad_00fd) == 253, "offset mismatch");
+static_assert(offsetof(FrameManager_layout32, _pad_0118) == 280, "offset mismatch");
+static_assert(offsetof(FrameManager_layout32, _pad_016c) == 364, "offset mismatch");
+static_assert(offsetof(FrameManager_layout32, _pad_0184) == 388, "offset mismatch");
+static_assert(offsetof(FrameManager_layout32, _pad_018a) == 394, "offset mismatch");
+static_assert(offsetof(FrameManager_layout32, _pad_018c) == 396, "offset mismatch");
+static_assert(offsetof(FrameManager_layout32, _pad_01b0) == 432, "offset mismatch");

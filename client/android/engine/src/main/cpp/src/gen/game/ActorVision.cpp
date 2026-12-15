@@ -45,3 +45,6 @@ static_assert(offsetof(ActorVision_layout32, f0018_ptr) == 24, "offset mismatch"
 static_assert(offsetof(ActorVision_layout32, f001c_u32) == 28, "offset mismatch");
 static_assert(offsetof(ActorVision_layout32, f0020_ptr) == 32, "offset mismatch");
 static_assert(offsetof(ActorVision_layout32, f0024_ptr) == 36, "offset mismatch");
+static_assert(offsetof(ActorVision_layout32, _pad_0028) == 40, "offset mismatch");
+static_assert(offsetof(ActorVision_layout32, _pad_0090) == 144, "offset mismatch");
+static_assert(offsetof(ActorVision_layout32, _pad_00a8) == 168, "offset mismatch");

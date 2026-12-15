@@ -37,3 +37,4 @@ undefined4 BTNodeRoot::RunActive(BTNodeRunData const& p1)
 static_assert(sizeof(BTNodeRoot_layout32) == 60, "sizeof mismatch for BTNodeRoot");
 static_assert(offsetof(BTNodeRoot_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(BTNodeRoot_layout32, f0038_u32) == 56, "offset mismatch");
+static_assert(offsetof(BTNodeRoot_layout32, _pad_0004) == 4, "offset mismatch");

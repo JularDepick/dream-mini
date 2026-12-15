@@ -75,3 +75,7 @@ static_assert(offsetof(AIStoreItem_layout32, f0038_u32) == 56, "offset mismatch"
 static_assert(offsetof(AIStoreItem_layout32, f003c_u32) == 60, "offset mismatch");
 static_assert(offsetof(AIStoreItem_layout32, f0040_u32) == 64, "offset mismatch");
 static_assert(offsetof(AIStoreItem_layout32, f0044_u32) == 68, "offset mismatch");
+static_assert(offsetof(AIStoreItem_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(AIStoreItem_layout32, _pad_0010) == 16, "offset mismatch");
+static_assert(offsetof(AIStoreItem_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(AIStoreItem_layout32, _pad_0020) == 32, "offset mismatch");

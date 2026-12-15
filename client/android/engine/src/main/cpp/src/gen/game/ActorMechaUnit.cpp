@@ -259,3 +259,11 @@ static_assert(offsetof(ActorMechaUnit_layout32, f01fc_u32) == 508, "offset misma
 static_assert(offsetof(ActorMechaUnit_layout32, f0200_u8) == 512, "offset mismatch");
 static_assert(offsetof(ActorMechaUnit_layout32, f0204_u32) == 516, "offset mismatch");
 static_assert(offsetof(ActorMechaUnit_layout32, f0208_u8) == 520, "offset mismatch");
+static_assert(offsetof(ActorMechaUnit_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(ActorMechaUnit_layout32, _pad_002c) == 44, "offset mismatch");
+static_assert(offsetof(ActorMechaUnit_layout32, _pad_0081) == 129, "offset mismatch");
+static_assert(offsetof(ActorMechaUnit_layout32, _pad_0083) == 131, "offset mismatch");
+static_assert(offsetof(ActorMechaUnit_layout32, _pad_0094) == 148, "offset mismatch");
+static_assert(offsetof(ActorMechaUnit_layout32, _pad_00ac) == 172, "offset mismatch");
+static_assert(offsetof(ActorMechaUnit_layout32, _pad_0201) == 513, "offset mismatch");
+static_assert(offsetof(ActorMechaUnit_layout32, _pad_0209) == 521, "offset mismatch");

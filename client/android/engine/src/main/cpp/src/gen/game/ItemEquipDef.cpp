@@ -61,3 +61,4 @@ static_assert(offsetof(ItemEquipDef_layout32, f0118_u32) == 280, "offset mismatc
 static_assert(offsetof(ItemEquipDef_layout32, f011c_u32) == 284, "offset mismatch");
 static_assert(offsetof(ItemEquipDef_layout32, f0120_u32) == 288, "offset mismatch");
 static_assert(offsetof(ItemEquipDef_layout32, f0124_u32) == 292, "offset mismatch");
+static_assert(offsetof(ItemEquipDef_layout32, _pad_0008) == 8, "offset mismatch");

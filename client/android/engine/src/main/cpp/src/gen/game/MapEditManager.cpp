@@ -494,3 +494,8 @@ static_assert(offsetof(MapEditManager_layout32, f007c_u32) == 124, "offset misma
 static_assert(offsetof(MapEditManager_layout32, f0080_u32) == 128, "offset mismatch");
 static_assert(offsetof(MapEditManager_layout32, f0084_u32) == 132, "offset mismatch");
 static_assert(offsetof(MapEditManager_layout32, f0088_u32) == 136, "offset mismatch");
+static_assert(offsetof(MapEditManager_layout32, _pad_0005) == 5, "offset mismatch");
+static_assert(offsetof(MapEditManager_layout32, _pad_0028) == 40, "offset mismatch");
+static_assert(offsetof(MapEditManager_layout32, _pad_0040) == 64, "offset mismatch");
+static_assert(offsetof(MapEditManager_layout32, _pad_008c) == 140, "offset mismatch");
+static_assert(offsetof(MapEditManager_layout32, f00bc_i32) == 188, "offset mismatch");

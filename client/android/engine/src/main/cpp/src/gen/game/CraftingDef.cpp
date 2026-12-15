@@ -107,3 +107,9 @@ static_assert(offsetof(CraftingDef_layout32, f00b4_u32) == 180, "offset mismatch
 static_assert(offsetof(CraftingDef_layout32, f00b8_u32) == 184, "offset mismatch");
 static_assert(offsetof(CraftingDef_layout32, f00c4_u32) == 196, "offset mismatch");
 static_assert(offsetof(CraftingDef_layout32, f00d4_u32) == 212, "offset mismatch");
+static_assert(offsetof(CraftingDef_layout32, _pad_0028) == 40, "offset mismatch");
+static_assert(offsetof(CraftingDef_layout32, _pad_002a) == 42, "offset mismatch");
+static_assert(offsetof(CraftingDef_layout32, _pad_002b) == 43, "offset mismatch");
+static_assert(offsetof(CraftingDef_layout32, _pad_009c) == 156, "offset mismatch");
+static_assert(offsetof(CraftingDef_layout32, _pad_00bc) == 188, "offset mismatch");
+static_assert(offsetof(CraftingDef_layout32, _pad_00c8) == 200, "offset mismatch");

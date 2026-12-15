@@ -26,3 +26,4 @@ bool EcosysUnitBananaTree::isInvalidBlock(int)
 static_assert(sizeof(EcosysUnitBananaTree_layout32) == 8, "sizeof mismatch for EcosysUnitBananaTree");
 static_assert(offsetof(EcosysUnitBananaTree_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(EcosysUnitBananaTree_layout32, f0004_u8) == 4, "offset mismatch");
+static_assert(offsetof(EcosysUnitBananaTree_layout32, _pad_0005) == 5, "offset mismatch");

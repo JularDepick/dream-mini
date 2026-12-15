@@ -232,3 +232,6 @@ static_assert(offsetof(BTNodeLogic_layout32, f0038_ptr) == 56, "offset mismatch"
 static_assert(offsetof(BTNodeLogic_layout32, f003c_u32) == 60, "offset mismatch");
 static_assert(offsetof(BTNodeLogic_layout32, f0040_ptr) == 64, "offset mismatch");
 static_assert(offsetof(BTNodeLogic_layout32, f0044_u8) == 68, "offset mismatch");
+static_assert(offsetof(BTNodeLogic_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BTNodeLogic_layout32, _pad_0012) == 18, "offset mismatch");
+static_assert(offsetof(BTNodeLogic_layout32, _pad_0045) == 69, "offset mismatch");

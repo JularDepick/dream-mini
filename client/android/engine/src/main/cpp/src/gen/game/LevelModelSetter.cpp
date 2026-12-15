@@ -26,3 +26,10 @@ static_assert(offsetof(LevelModelSetter_layout32, f0004_u32) == 4, "offset misma
 static_assert(offsetof(LevelModelSetter_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(LevelModelSetter_layout32, f000c_u32) == 12, "offset mismatch");
 static_assert(offsetof(LevelModelSetter_layout32, f0050_u32) == 80, "offset mismatch");
+static_assert(offsetof(LevelModelSetter_layout32, _pad_0010) == 16, "offset mismatch");
+static_assert(offsetof(LevelModelSetter_layout32, _pad_0014) == 20, "offset mismatch");
+static_assert(offsetof(LevelModelSetter_layout32, _pad_0028) == 40, "offset mismatch");
+static_assert(offsetof(LevelModelSetter_layout32, _pad_0047) == 71, "offset mismatch");
+static_assert(offsetof(LevelModelSetter_layout32, _pad_0054) == 84, "offset mismatch");
+static_assert(offsetof(LevelModelSetter_layout32, _pad_008e) == 142, "offset mismatch");
+static_assert(offsetof(LevelModelSetter_layout32, _pad_0090) == 144, "offset mismatch");

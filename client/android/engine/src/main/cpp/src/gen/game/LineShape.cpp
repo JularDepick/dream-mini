@@ -124,3 +124,10 @@ static_assert(offsetof(LineShape_layout32, f00b4_u32) == 180, "offset mismatch")
 static_assert(offsetof(LineShape_layout32, f00b8_u32) == 184, "offset mismatch");
 static_assert(offsetof(LineShape_layout32, f00bc_u32) == 188, "offset mismatch");
 static_assert(offsetof(LineShape_layout32, f00c0_u32) == 192, "offset mismatch");
+static_assert(offsetof(LineShape_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(LineShape_layout32, _pad_0006) == 6, "offset mismatch");
+static_assert(offsetof(LineShape_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(LineShape_layout32, _pad_002b) == 43, "offset mismatch");
+static_assert(offsetof(LineShape_layout32, _pad_0034) == 52, "offset mismatch");
+static_assert(offsetof(LineShape_layout32, _pad_00a9) == 169, "offset mismatch");
+static_assert(offsetof(LineShape_layout32, _pad_00c4) == 196, "offset mismatch");

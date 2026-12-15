@@ -161,3 +161,6 @@ static_assert(offsetof(BuddyInfo_layout32, f004c_u32) == 76, "offset mismatch");
 static_assert(offsetof(BuddyInfo_layout32, f0050_ptr) == 80, "offset mismatch");
 static_assert(offsetof(BuddyInfo_layout32, f0054_ptr) == 84, "offset mismatch");
 static_assert(offsetof(BuddyInfo_layout32, f0058_ptr) == 88, "offset mismatch");
+static_assert(offsetof(BuddyInfo_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(BuddyInfo_layout32, _pad_0002) == 2, "offset mismatch");
+static_assert(offsetof(BuddyInfo_layout32, _pad_0006) == 6, "offset mismatch");

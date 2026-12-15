@@ -120,3 +120,9 @@ static_assert(offsetof(ContainerDragonCup_layout32, f004c_u32) == 76, "offset mi
 static_assert(offsetof(ContainerDragonCup_layout32, f0050_u32) == 80, "offset mismatch");
 static_assert(offsetof(ContainerDragonCup_layout32, f0054_u8) == 84, "offset mismatch");
 static_assert(offsetof(ContainerDragonCup_layout32, f0058_u32) == 88, "offset mismatch");
+static_assert(offsetof(ContainerDragonCup_layout32, _pad_0008) == 8, "offset mismatch");
+static_assert(offsetof(ContainerDragonCup_layout32, _pad_0011) == 17, "offset mismatch");
+static_assert(offsetof(ContainerDragonCup_layout32, _pad_0034) == 52, "offset mismatch");
+static_assert(offsetof(ContainerDragonCup_layout32, _pad_0042) == 66, "offset mismatch");
+static_assert(offsetof(ContainerDragonCup_layout32, _pad_0055) == 85, "offset mismatch");
+static_assert(offsetof(ContainerDragonCup_layout32, _pad_005c) == 92, "offset mismatch");

@@ -5,6 +5,7 @@
 #include "gen/game/ClientActor.h"
 #include "gen/game/ClientMob.h"
 #include "gen/game/ClientActorMgr.h"
+#include "gen/game/WCoord.h"
 
 AIClimbTree::AIClimbTree()
 {
@@ -95,10 +96,61 @@ bool AIClimbTree::IsStandingPoint(WCoord const&)
 
 void AIClimbTree::UpdateClimbingTree()
 {
+  /* 原库先取一次位置并看寻路是否无路径: 无路径时尝试随机选叶 (FindRandomLeaves 填 WCoord),
+     目标 = 叶坐标 x/z 乘 100 加 50, y 乘 100; 走通即倒计时 200 并置状态 3.
+     否则 (或失败后) 仍以 +0x2c/+0x30/+0x34 与 +0xc 速度发起寻路, 状态 = 5 - (成功 ? 1 : 0). */
+  const uintptr_t actor = static_cast<uintptr_t>(f0008_ptr);
+  reinterpret_cast<ClientActor *>(actor)->getPosition();
+  NavigationPath *const nav = reinterpret_cast<NavigationPath *>(
+      *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(actor) + 0xbc));
+  if (nav->noPath() != 0) {
+    int pos[3] = {0, 0, 0};
+    if (FindRandomLeaves(*reinterpret_cast<WCoord *>(pos))) {
+      pos[0] = pos[0] * 100 + 0x32;
+      pos[1] = pos[1] * 100;
+      pos[2] = pos[2] * 100 + 0x32;
+      if (nav->tryMoveTo(pos[0], pos[1], pos[2], *reinterpret_cast<const float *>(&f000c_u32),
+                         -1, -1, false) != 0) {
+        f003c_u32 = 200;
+        f0038_u32 = 3;
+        return;
+      }
+    }
+  }
+  const int ok = nav->tryMoveTo(static_cast<int>(f002c_u32), static_cast<int>(f0030_u32),
+                                static_cast<int>(f0034_u32),
+                                *reinterpret_cast<const float *>(&f000c_u32), -1, -1, false);
+  f0038_u32 = static_cast<uint32_t>(ok != 0 ? 4 : 5);
+  return;
 }
 
 void AIClimbTree::UpdateIdleOnTree()
 {
+  /* 原库倒计 +0x3c: 到点重置为 200, 用 +0x2c/+0x30/+0x34 坐标与 +0xc 速度向寻路发起移动,
+     成功置状态 4, 失败置状态 5. 未到点时若寻路已无路径则取一次位置, 否则对本体虚表槽 0x2ac 传 (0,0,0x7f). */
+  const int remaining = static_cast<int>(f003c_u32) - 1;
+  f003c_u32 = static_cast<uint32_t>(remaining);
+  const uintptr_t actor = static_cast<uintptr_t>(f0008_ptr);
+  if (remaining < 1) {
+    f003c_u32 = 200;
+    NavigationPath *const nav = reinterpret_cast<NavigationPath *>(
+        *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(static_cast<uintptr_t>(actor)) + 0xbc));
+    const int ok = nav->tryMoveTo(static_cast<int>(f002c_u32), static_cast<int>(f0030_u32),
+                                  static_cast<int>(f0034_u32),
+                                  *reinterpret_cast<const float *>(&f000c_u32), -1, -1, false);
+    f0038_u32 = (ok == 0) ? 5u : 4u;
+  } else {
+    NavigationPath *const nav = reinterpret_cast<NavigationPath *>(
+        *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(static_cast<uintptr_t>(actor)) + 0xbc));
+    if (nav->noPath() == 0) {
+      reinterpret_cast<ClientActor *>(actor)->getPosition();
+    } else {
+      reinterpret_cast<void (*)(void *, int, int, int)>(
+          *reinterpret_cast<uintptr_t *>(*reinterpret_cast<uintptr_t *>(actor) + 0x2ac))(
+          reinterpret_cast<void *>(actor), 0, 0, 0x7f);
+    }
+  }
+  return;
 }
 
 // ---- UpdateLeaveTree @ 0x006a65b4
@@ -133,3 +185,4 @@ static_assert(offsetof(AIClimbTree_layout32, f003c_u32) == 60, "offset mismatch"
 static_assert(offsetof(AIClimbTree_layout32, f0044_u32) == 68, "offset mismatch");
 static_assert(offsetof(AIClimbTree_layout32, f0048_u32) == 72, "offset mismatch");
 static_assert(offsetof(AIClimbTree_layout32, f004c_u32) == 76, "offset mismatch");
+static_assert(offsetof(AIClimbTree_layout32, _pad_0040) == 64, "offset mismatch");

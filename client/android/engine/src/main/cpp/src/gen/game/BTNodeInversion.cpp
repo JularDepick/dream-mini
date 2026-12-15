@@ -33,3 +33,4 @@ undefined4 BTNodeInversion::RunActive(BTNodeRunData const& p1)
 
 static_assert(sizeof(BTNodeInversion_layout32) == 56, "sizeof mismatch for BTNodeInversion");
 static_assert(offsetof(BTNodeInversion_layout32, f0000_vfptr) == 0, "offset mismatch");
+static_assert(offsetof(BTNodeInversion_layout32, _pad_0004) == 4, "offset mismatch");

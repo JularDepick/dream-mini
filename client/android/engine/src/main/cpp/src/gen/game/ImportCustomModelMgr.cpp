@@ -265,3 +265,14 @@ static_assert(offsetof(ImportCustomModelMgr_layout32, f00c8_u32) == 200, "offset
 static_assert(offsetof(ImportCustomModelMgr_layout32, f00cc_u32) == 204, "offset mismatch");
 static_assert(offsetof(ImportCustomModelMgr_layout32, f00d0_u32) == 208, "offset mismatch");
 static_assert(offsetof(ImportCustomModelMgr_layout32, f00d4_u32) == 212, "offset mismatch");
+static_assert(offsetof(ImportCustomModelMgr_layout32, _pad_0028) == 40, "offset mismatch");
+static_assert(offsetof(ImportCustomModelMgr_layout32, _pad_002a) == 42, "offset mismatch");
+static_assert(offsetof(ImportCustomModelMgr_layout32, _pad_002b) == 43, "offset mismatch");
+static_assert(offsetof(ImportCustomModelMgr_layout32, _pad_0041) == 65, "offset mismatch");
+static_assert(offsetof(ImportCustomModelMgr_layout32, _pad_0044) == 68, "offset mismatch");
+static_assert(offsetof(ImportCustomModelMgr_layout32, _pad_005c) == 92, "offset mismatch");
+static_assert(offsetof(ImportCustomModelMgr_layout32, _pad_0078) == 120, "offset mismatch");
+static_assert(offsetof(ImportCustomModelMgr_layout32, _pad_0090) == 144, "offset mismatch");
+static_assert(offsetof(ImportCustomModelMgr_layout32, _pad_00a8) == 168, "offset mismatch");
+static_assert(offsetof(ImportCustomModelMgr_layout32, _pad_00ac) == 172, "offset mismatch");
+static_assert(offsetof(ImportCustomModelMgr_layout32, _pad_00c0) == 192, "offset mismatch");

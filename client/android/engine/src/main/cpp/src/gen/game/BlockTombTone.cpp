@@ -158,3 +158,5 @@ undefined4 BlockTombTone::statisticEvent(int, TombStoneContainer*)
 static_assert(sizeof(BlockTombTone_layout32) == 168, "sizeof mismatch for BlockTombTone");
 static_assert(offsetof(BlockTombTone_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(BlockTombTone_layout32, f000c_u32) == 12, "offset mismatch");
+static_assert(offsetof(BlockTombTone_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BlockTombTone_layout32, _pad_0010) == 16, "offset mismatch");

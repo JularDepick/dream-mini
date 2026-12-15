@@ -48,3 +48,12 @@ static_assert(offsetof(ArrowLocoMotion_layout32, f0108_u32) == 264, "offset mism
 static_assert(offsetof(ArrowLocoMotion_layout32, f010c_u32) == 268, "offset mismatch");
 static_assert(offsetof(ArrowLocoMotion_layout32, f0110_u32) == 272, "offset mismatch");
 static_assert(offsetof(ArrowLocoMotion_layout32, f0114_u32) == 276, "offset mismatch");
+static_assert(offsetof(ArrowLocoMotion_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(ArrowLocoMotion_layout32, _pad_000c) == 12, "offset mismatch");
+static_assert(offsetof(ArrowLocoMotion_layout32, _pad_0010) == 16, "offset mismatch");
+static_assert(offsetof(ArrowLocoMotion_layout32, _pad_0048) == 72, "offset mismatch");
+static_assert(offsetof(ArrowLocoMotion_layout32, _pad_0088) == 136, "offset mismatch");
+static_assert(offsetof(ArrowLocoMotion_layout32, _pad_00a8) == 168, "offset mismatch");
+static_assert(offsetof(ArrowLocoMotion_layout32, _pad_00aa) == 170, "offset mismatch");
+static_assert(offsetof(ArrowLocoMotion_layout32, _pad_00f5) == 245, "offset mismatch");
+static_assert(offsetof(ArrowLocoMotion_layout32, _pad_00fc) == 252, "offset mismatch");

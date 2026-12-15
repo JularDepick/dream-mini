@@ -101,3 +101,14 @@ static_assert(offsetof(HWARUpperSkeletonTree_layout32, f010c_u32) == 268, "offse
 static_assert(offsetof(HWARUpperSkeletonTree_layout32, f0110_u32) == 272, "offset mismatch");
 static_assert(offsetof(HWARUpperSkeletonTree_layout32, f0114_u32) == 276, "offset mismatch");
 static_assert(offsetof(HWARUpperSkeletonTree_layout32, f0118_u32) == 280, "offset mismatch");
+static_assert(offsetof(HWARUpperSkeletonTree_layout32, _pad_000c) == 12, "offset mismatch");
+static_assert(offsetof(HWARUpperSkeletonTree_layout32, _pad_002c) == 44, "offset mismatch");
+static_assert(offsetof(HWARUpperSkeletonTree_layout32, _pad_0030) == 48, "offset mismatch");
+static_assert(offsetof(HWARUpperSkeletonTree_layout32, _pad_003c) == 60, "offset mismatch");
+static_assert(offsetof(HWARUpperSkeletonTree_layout32, _pad_0058) == 88, "offset mismatch");
+static_assert(offsetof(HWARUpperSkeletonTree_layout32, _pad_005c) == 92, "offset mismatch");
+static_assert(offsetof(HWARUpperSkeletonTree_layout32, _pad_0064) == 100, "offset mismatch");
+static_assert(offsetof(HWARUpperSkeletonTree_layout32, _pad_0074) == 116, "offset mismatch");
+static_assert(offsetof(HWARUpperSkeletonTree_layout32, _pad_0100) == 256, "offset mismatch");
+static_assert(offsetof(HWARUpperSkeletonTree_layout32, _pad_0108) == 264, "offset mismatch");
+static_assert(offsetof(HWARUpperSkeletonTree_layout32, _pad_010a) == 266, "offset mismatch");

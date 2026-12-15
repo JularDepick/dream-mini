@@ -44,3 +44,7 @@ static_assert(offsetof(FireworkLocoMotion_layout32, f0084_f32) == 132, "offset m
 static_assert(offsetof(FireworkLocoMotion_layout32, f00f4_f32) == 244, "offset mismatch");
 static_assert(offsetof(FireworkLocoMotion_layout32, f00f8_f32) == 248, "offset mismatch");
 static_assert(offsetof(FireworkLocoMotion_layout32, f00fc_f32) == 252, "offset mismatch");
+static_assert(offsetof(FireworkLocoMotion_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(FireworkLocoMotion_layout32, _pad_001f) == 31, "offset mismatch");
+static_assert(offsetof(FireworkLocoMotion_layout32, _pad_004c) == 76, "offset mismatch");
+static_assert(offsetof(FireworkLocoMotion_layout32, _pad_0088) == 136, "offset mismatch");

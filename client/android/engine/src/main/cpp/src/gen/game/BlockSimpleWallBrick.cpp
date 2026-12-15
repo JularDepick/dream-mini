@@ -64,3 +64,4 @@ static_assert(sizeof(BlockSimpleWallBrick_layout32) == 200, "sizeof mismatch for
 static_assert(offsetof(BlockSimpleWallBrick_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(BlockSimpleWallBrick_layout32, f00c0_u32) == 192, "offset mismatch");
 static_assert(offsetof(BlockSimpleWallBrick_layout32, f00c4_u32) == 196, "offset mismatch");
+static_assert(offsetof(BlockSimpleWallBrick_layout32, _pad_0004) == 4, "offset mismatch");

@@ -39,3 +39,8 @@ static_assert(offsetof(HomeItemDef_layout32, f005c_u32) == 92, "offset mismatch"
 static_assert(offsetof(HomeItemDef_layout32, f0060_u32) == 96, "offset mismatch");
 static_assert(offsetof(HomeItemDef_layout32, f0064_u32) == 100, "offset mismatch");
 static_assert(offsetof(HomeItemDef_layout32, f0070_u32) == 112, "offset mismatch");
+static_assert(offsetof(HomeItemDef_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(HomeItemDef_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(HomeItemDef_layout32, _pad_0040) == 64, "offset mismatch");
+static_assert(offsetof(HomeItemDef_layout32, _pad_0054) == 84, "offset mismatch");
+static_assert(offsetof(HomeItemDef_layout32, _pad_0068) == 104, "offset mismatch");

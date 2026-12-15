@@ -205,3 +205,15 @@ static_assert(offsetof(ContainerModelCraft_layout32, f0104_u32) == 260, "offset 
 static_assert(offsetof(ContainerModelCraft_layout32, f0108_u32) == 264, "offset mismatch");
 static_assert(offsetof(ContainerModelCraft_layout32, f010c_u32) == 268, "offset mismatch");
 static_assert(offsetof(ContainerModelCraft_layout32, f0110_u32) == 272, "offset mismatch");
+static_assert(offsetof(ContainerModelCraft_layout32, _pad_0009) == 9, "offset mismatch");
+static_assert(offsetof(ContainerModelCraft_layout32, _pad_000a) == 10, "offset mismatch");
+static_assert(offsetof(ContainerModelCraft_layout32, _pad_0011) == 17, "offset mismatch");
+static_assert(offsetof(ContainerModelCraft_layout32, _pad_0034) == 52, "offset mismatch");
+static_assert(offsetof(ContainerModelCraft_layout32, _pad_0036) == 54, "offset mismatch");
+static_assert(offsetof(ContainerModelCraft_layout32, _pad_003f) == 63, "offset mismatch");
+static_assert(offsetof(ContainerModelCraft_layout32, _pad_0042) == 66, "offset mismatch");
+static_assert(offsetof(ContainerModelCraft_layout32, _pad_0045) == 69, "offset mismatch");
+static_assert(offsetof(ContainerModelCraft_layout32, _pad_0060) == 96, "offset mismatch");
+static_assert(offsetof(ContainerModelCraft_layout32, _pad_009c) == 156, "offset mismatch");
+static_assert(offsetof(ContainerModelCraft_layout32, _pad_00a0) == 160, "offset mismatch");
+static_assert(offsetof(ContainerModelCraft_layout32, _pad_00f9) == 249, "offset mismatch");

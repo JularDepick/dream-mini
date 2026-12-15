@@ -300,3 +300,6 @@ static_assert(offsetof(Environment_layout32, f008c_ptr) == 140, "offset mismatch
 static_assert(offsetof(Environment_layout32, f0090_ptr) == 144, "offset mismatch");
 static_assert(offsetof(Environment_layout32, f0094_ptr) == 148, "offset mismatch");
 static_assert(offsetof(Environment_layout32, f0098_u8) == 152, "offset mismatch");
+static_assert(offsetof(Environment_layout32, _pad_004f) == 79, "offset mismatch");
+static_assert(offsetof(Environment_layout32, _pad_008a) == 138, "offset mismatch");
+static_assert(offsetof(Environment_layout32, _pad_0099) == 153, "offset mismatch");

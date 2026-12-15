@@ -43,3 +43,5 @@ static_assert(offsetof(EcosystemRainforest_layout32, f00b4_u32) == 180, "offset 
 static_assert(offsetof(EcosystemRainforest_layout32, f00b8_u32) == 184, "offset mismatch");
 static_assert(offsetof(EcosystemRainforest_layout32, f00bc_u32) == 188, "offset mismatch");
 static_assert(offsetof(EcosystemRainforest_layout32, f00c0_u32) == 192, "offset mismatch");
+static_assert(offsetof(EcosystemRainforest_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(EcosystemRainforest_layout32, _pad_00a0) == 160, "offset mismatch");

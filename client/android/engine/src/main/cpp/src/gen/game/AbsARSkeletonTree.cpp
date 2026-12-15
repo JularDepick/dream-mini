@@ -4,6 +4,12 @@
 #include "gen/th_abi.h"
 #include "gen/render/Ogre_Vector3.h"
 #include "gen/game/ARBoneNode.h"
+#include "gen/render/Ogre_Matrix4.h"
+#include "gen/render/Ogre_SkeletonData.h"
+#include "gen/render/Ogre_Quaternion.h"
+#include <cstring>
+#include <map>
+#include <vector>
 
 undefined4 AbsARSkeletonTree::checkBoneNamesMatch()
 {
@@ -59,6 +65,68 @@ undefined4 * AbsARSkeletonTree::getTranslate(int const& arg1)
 
 void AbsARSkeletonTree::getVRBoneMatrix4()
 {
+  /* 原库按 SkeletonData 的骨骼数对齐 +0x34 的 0xd0 字节条目向量 (少则缩尾, 多则追加),
+     然后逐骨把 BoneData (+0x24 的矩阵) 转成条目: +0x28 存矩阵副本, +0x0 存 +0x54 的三字,
+     +0xc 存 setMatrix 的四元数, +0x1c 存 getScale 的三个对角值, +0xc4/+0xc8 存两个编号,
+     +0xa8 复制前 7 字, +0x68 再拷一份矩阵, +0xcc 清标记. */
+  char *const self = reinterpret_cast<char *>(this);
+  const uintptr_t skel = *reinterpret_cast<uintptr_t *>(self + 0xf4);
+  if (skel == 0) {
+    return;
+  }
+  const int boneCount = static_cast<int>(
+      (*reinterpret_cast<uintptr_t *>(skel + 0x18) -
+       *reinterpret_cast<uintptr_t *>(skel + 0x14)) >> 2);
+  const int entryCount = static_cast<int>(
+      (*reinterpret_cast<uintptr_t *>(self + 0x38) -
+       *reinterpret_cast<uintptr_t *>(self + 0x34)) / 0xd0);
+  if (boneCount != entryCount) {
+    if (boneCount < entryCount) {
+      *reinterpret_cast<uintptr_t *>(self + 0x38) =
+          *reinterpret_cast<uintptr_t *>(self + 0x34) +
+          static_cast<uintptr_t>(boneCount) * 0xd0u;
+    } else {
+      /* 条目 0xd0 字节 (生成的 VRBone 布局只有 204 字节, 这里用同尺寸的占位元素). */
+      struct VRBoneSlot {
+        unsigned char _opaque[0xd0];
+      };
+      std::vector<VRBoneSlot> *const v =
+          reinterpret_cast<std::vector<VRBoneSlot> *>(self + 0x34);
+      v->resize(static_cast<size_t>(boneCount));
+    }
+  }
+  Ogre::Matrix4 scale;
+  for (int i = 0; i < boneCount; i++) {
+    const uintptr_t bones = *reinterpret_cast<uintptr_t *>(skel + 0x14);
+    const uintptr_t bone = *reinterpret_cast<uintptr_t *>(bones + static_cast<uintptr_t>(i) * 4);
+    if (bone == 0) {
+      continue;
+    }
+    char *const entry = reinterpret_cast<char *>(
+        *reinterpret_cast<uintptr_t *>(self + 0x34) + static_cast<uintptr_t>(i) * 0xd0);
+    const Ogre::Matrix4 *const bm = reinterpret_cast<const Ogre::Matrix4 *>(bone + 0x24);
+    *reinterpret_cast<Ogre::Matrix4 *>(entry + 0x28) = *bm;
+    *reinterpret_cast<uint32_t *>(entry + 0x00) =
+        *reinterpret_cast<const uint32_t *>(bone + 0x54);
+    *reinterpret_cast<uint32_t *>(entry + 0x04) =
+        *reinterpret_cast<const uint32_t *>(bone + 0x58);
+    *reinterpret_cast<uint32_t *>(entry + 0x08) =
+        *reinterpret_cast<const uint32_t *>(bone + 0x5c);
+    reinterpret_cast<Ogre::Quaternion *>(entry + 0x0c)->setMatrix(*bm);
+    bm->getScale(scale);
+    *reinterpret_cast<float *>(entry + 0x1c) = scale.f0000_f32;
+    *reinterpret_cast<float *>(entry + 0x20) = scale.f0014_f32;
+    *reinterpret_cast<float *>(entry + 0x24) = scale.f0028_f32;
+    *reinterpret_cast<uint32_t *>(entry + 0xc4) =
+        *reinterpret_cast<const uint32_t *>(bone + 0x1c);
+    *reinterpret_cast<uint32_t *>(entry + 0xc8) =
+        *reinterpret_cast<const uint32_t *>(bone + 0x20);
+    std::memcpy(entry + 0xa8, entry, 0x1c);
+    *reinterpret_cast<Ogre::Matrix4 *>(entry + 0x68) =
+        *reinterpret_cast<const Ogre::Matrix4 *>(entry + 0x28);
+    entry[0xcc] = 0;
+  }
+  return;
 }
 
 undefined4 AbsARSkeletonTree::getVRWorldTranslation(int const&)
@@ -68,6 +136,38 @@ undefined4 AbsARSkeletonTree::getVRWorldTranslation(int const&)
 
 void AbsARSkeletonTree::initBoneIdReturnMap()
 {
+  /* 原库在 +0xf4 的 SkeletonData 非空时: 取虚表槽 8 的骨骼名数组与槽 9 的数量, 清空 +0x40 的
+     map<int, bool>, 再把每个骨名经 FixedString 驻留后查 BoneData, 对其 +0x1c 与 +0x20
+     (若 >= 0) 的编号在 map 里打 true. */
+  char *const self = reinterpret_cast<char *>(this);
+  const uintptr_t skeleton = *reinterpret_cast<uintptr_t *>(self + 0xf4);
+  if (skeleton == 0) {
+    return;
+  }
+  const uintptr_t vt = *reinterpret_cast<uintptr_t *>(self);
+  const uintptr_t names = static_cast<uintptr_t>(
+      reinterpret_cast<uint32_t (*)(void *)>(
+          *reinterpret_cast<uintptr_t *>(vt + 0x20))(reinterpret_cast<void *>(self)));
+  const int count = static_cast<int>(
+      reinterpret_cast<uint32_t (*)(void *)>(
+          *reinterpret_cast<uintptr_t *>(vt + 0x24))(reinterpret_cast<void *>(self)));
+  std::map<int, bool> *const m = reinterpret_cast<std::map<int, bool> *>(self + 0x40);
+  m->clear();
+  Ogre::SkeletonData *const data = reinterpret_cast<Ogre::SkeletonData *>(skeleton);
+  for (int i = 0; i < count; i++) {
+    const char *const name =
+        *reinterpret_cast<const char *const *>(names + static_cast<uintptr_t>(i) * 4);
+    const Ogre::FixedString fs(name);
+    const uintptr_t bone = static_cast<uintptr_t>(data->findBoneData(fs));
+    Ogre::FixedString::release(const_cast<char *>(fs.c_str()));
+    if (bone != 0) {
+      (*m)[*reinterpret_cast<const int *>(bone + 0x1c)] = true;
+      if (*reinterpret_cast<const int *>(bone + 0x20) >= 0) {
+        (*m)[*reinterpret_cast<const int *>(bone + 0x20)] = true;
+      }
+    }
+  }
+  return;
 }
 
 byte AbsARSkeletonTree::isParallel(Ogre::Vector3 const&, Ogre::Vector3 const&)
@@ -83,6 +183,40 @@ undefined1 AbsARSkeletonTree::isTPoseInitialized()
 
 void AbsARSkeletonTree::resetVRBoneMatrix4()
 {
+  /* 原库比较 +0x34 起的 0xd0 字节条目数与 +0xf4 对象 +0x14 起向量的项数:
+     不等则调 getVRBoneMatrix4 重建; 相等时逐项把标记 +0xcc 非 0 的条目 +0xc..+0x18 复制到
+     +0xb4..+0xc0, 再把 +0x28 的矩阵赋给 +0x68 并清 +0xcc. */
+  char *const self = reinterpret_cast<char *>(this);
+  uintptr_t begin = *reinterpret_cast<uintptr_t *>(self + 0x34);
+  const uintptr_t end = *reinterpret_cast<uintptr_t *>(self + 0x38);
+  const int count = static_cast<int>((end - begin) / 0xd0);
+  const uintptr_t other = *reinterpret_cast<uintptr_t *>(self + 0xf4);
+  const int otherCount = static_cast<int>(
+      (*reinterpret_cast<uintptr_t *>(other + 0x18) -
+       *reinterpret_cast<uintptr_t *>(other + 0x14)) >> 2);
+  if (count != otherCount) {
+    getVRBoneMatrix4();
+    return;
+  }
+  if (count == 0) {
+    return;
+  }
+  uintptr_t off = 0;
+  for (int i = 0; i < count; i++) {
+    char *entry = reinterpret_cast<char *>(begin + off);
+    if (entry[0xcc] != 0) {
+      *reinterpret_cast<uint32_t *>(entry + 0xb4) = *reinterpret_cast<uint32_t *>(entry + 0x0c);
+      *reinterpret_cast<uint32_t *>(entry + 0xb8) = *reinterpret_cast<uint32_t *>(entry + 0x10);
+      *reinterpret_cast<uint32_t *>(entry + 0xbc) = *reinterpret_cast<uint32_t *>(entry + 0x14);
+      *reinterpret_cast<uint32_t *>(entry + 0xc0) = *reinterpret_cast<uint32_t *>(entry + 0x18);
+      *reinterpret_cast<Ogre::Matrix4 *>(entry + 0x68) =
+          *reinterpret_cast<Ogre::Matrix4 *>(entry + 0x28);
+      entry[0xcc] = 0;
+    }
+    off += 0xd0;
+    begin = *reinterpret_cast<uintptr_t *>(self + 0x34);
+  }
+  return;
 }
 
 void AbsARSkeletonTree::rotateBody()

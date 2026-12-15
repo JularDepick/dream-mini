@@ -4,6 +4,7 @@
 #include <new>
 #include "gen/game/ActorBody.h"
 #include "gen/game/WCoord.h"
+#include "gen/game/PackingFullyCustomModelMgr.h"
 
 FullyCustomModelMgr::FullyCustomModelMgr()
 {
@@ -68,8 +69,14 @@ void FullyCustomModelMgr::addDownload(_cg_tmpl_std_basic_string_char_std_char_tr
 {
 }
 
-void FullyCustomModelMgr::afterLoadMapPackingFcm(long long, int a2, int a3)
+void FullyCustomModelMgr::afterLoadMapPackingFcm(long long a1, int a2, int a3)
 {
+  /* 打包管理器存在时把同一组参数转交给它, 原库只做这一次转发. */
+  if (f00c0_u32 != 0) {
+    reinterpret_cast<PackingFullyCustomModelMgr*>(static_cast<uintptr_t>(f00c0_u32))
+        ->loadMapPackingFcm(a1, a2, a3);
+  }
+  return;
 }
 
 void FullyCustomModelMgr::changeBindModel(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
@@ -521,6 +528,13 @@ static_assert(offsetof(FullyCustomModelMgr_layout32, f0108_u32) == 264, "offset 
 static_assert(offsetof(FullyCustomModelMgr_layout32, f010c_u32) == 268, "offset mismatch");
 static_assert(offsetof(FullyCustomModelMgr_layout32, f0110_u32) == 272, "offset mismatch");
 static_assert(offsetof(FullyCustomModelMgr_layout32, f0114_u32) == 276, "offset mismatch");
+static_assert(offsetof(FullyCustomModelMgr_layout32, _pad_0068) == 104, "offset mismatch");
+static_assert(offsetof(FullyCustomModelMgr_layout32, _pad_0080) == 128, "offset mismatch");
+static_assert(offsetof(FullyCustomModelMgr_layout32, _pad_0098) == 152, "offset mismatch");
+static_assert(offsetof(FullyCustomModelMgr_layout32, _pad_00bd) == 189, "offset mismatch");
+static_assert(offsetof(FullyCustomModelMgr_layout32, _pad_00c4) == 196, "offset mismatch");
+static_assert(offsetof(FullyCustomModelMgr_layout32, _pad_00dc) == 220, "offset mismatch");
+static_assert(offsetof(FullyCustomModelMgr_layout32, _pad_00f4) == 244, "offset mismatch");
 
 void FullyCustomModelMgr::loadResFullyCustomModel(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
 {

@@ -240,3 +240,14 @@ static_assert(offsetof(ActorBoat_layout32, f01cc_u32) == 460, "offset mismatch")
 static_assert(offsetof(ActorBoat_layout32, f01d0_u32) == 464, "offset mismatch");
 static_assert(offsetof(ActorBoat_layout32, f01d4_u32) == 468, "offset mismatch");
 static_assert(offsetof(ActorBoat_layout32, f01d8_ptr) == 472, "offset mismatch");
+static_assert(offsetof(ActorBoat_layout32, _pad_000c) == 12, "offset mismatch");
+static_assert(offsetof(ActorBoat_layout32, _pad_001c) == 28, "offset mismatch");
+static_assert(offsetof(ActorBoat_layout32, _pad_0048) == 72, "offset mismatch");
+static_assert(offsetof(ActorBoat_layout32, _pad_006f) == 111, "offset mismatch");
+static_assert(offsetof(ActorBoat_layout32, _pad_0072) == 114, "offset mismatch");
+static_assert(offsetof(ActorBoat_layout32, _pad_0094) == 148, "offset mismatch");
+static_assert(offsetof(ActorBoat_layout32, _pad_00ac) == 172, "offset mismatch");
+static_assert(offsetof(ActorBoat_layout32, _pad_00b4) == 180, "offset mismatch");
+static_assert(offsetof(ActorBoat_layout32, _pad_00e8) == 232, "offset mismatch");
+static_assert(offsetof(ActorBoat_layout32, _pad_01c4) == 452, "offset mismatch");
+static_assert(offsetof(ActorBoat_layout32, _pad_01dc) == 476, "offset mismatch");

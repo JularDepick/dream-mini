@@ -214,6 +214,23 @@ int * BlockMaterialMgr::randomTexture(Ogre::TextureData*, int, int, int, int, in
 
 undefined4 BlockMaterialMgr::refreshCustomBlock()
 {
+  /* 原库遍历 +0x134 起的指针向量, 对每个非空元素经虚表槽 0x11c 调一次;
+     每轮重读起始指针, 以容纳回调中对向量的改动. */
+  uintptr_t begin = f0134_u32;
+  if (((f0138_u32 - begin) >> 2) != 0) {
+    uint32_t i = 0;
+    do {
+      uintptr_t obj = *reinterpret_cast<const uintptr_t *>(begin + i * 4);
+      if (obj != 0) {
+        reinterpret_cast<void (*)(void *)>(
+            *reinterpret_cast<const uintptr_t *>(*reinterpret_cast<const uintptr_t *>(obj) + 0x11c))(
+            reinterpret_cast<void *>(obj));
+      }
+      begin = f0134_u32;
+      i++;
+    } while (i < ((f0138_u32 - begin) >> 2));
+  }
+  return (undefined4)0;
 }
 
 undefined4 BlockMaterialMgr::removeGenGeomTemplate(Ogre::FixedString const&)
@@ -282,3 +299,8 @@ static_assert(offsetof(BlockMaterialMgr_layout32, f017c_u32) == 380, "offset mis
 static_assert(offsetof(BlockMaterialMgr_layout32, f0180_u32) == 384, "offset mismatch");
 static_assert(offsetof(BlockMaterialMgr_layout32, f0184_u32) == 388, "offset mismatch");
 static_assert(offsetof(BlockMaterialMgr_layout32, f0188_u32) == 392, "offset mismatch");
+static_assert(offsetof(BlockMaterialMgr_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(BlockMaterialMgr_layout32, _pad_0104) == 260, "offset mismatch");
+static_assert(offsetof(BlockMaterialMgr_layout32, _pad_011c) == 284, "offset mismatch");
+static_assert(offsetof(BlockMaterialMgr_layout32, _pad_015c) == 348, "offset mismatch");
+static_assert(offsetof(BlockMaterialMgr_layout32, _pad_0174) == 372, "offset mismatch");

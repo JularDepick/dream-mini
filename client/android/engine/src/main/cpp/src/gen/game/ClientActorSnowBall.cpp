@@ -80,3 +80,5 @@ static_assert(offsetof(ClientActorSnowBall_layout32, f0000_vfptr) == 0, "offset 
 static_assert(offsetof(ClientActorSnowBall_layout32, f01f8_u32) == 504, "offset mismatch");
 static_assert(offsetof(ClientActorSnowBall_layout32, f01fc_u32) == 508, "offset mismatch");
 static_assert(offsetof(ClientActorSnowBall_layout32, f0208_u32) == 520, "offset mismatch");
+static_assert(offsetof(ClientActorSnowBall_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(ClientActorSnowBall_layout32, _pad_0200) == 512, "offset mismatch");

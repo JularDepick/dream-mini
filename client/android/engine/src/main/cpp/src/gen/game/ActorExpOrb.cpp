@@ -139,3 +139,5 @@ static_assert(offsetof(ActorExpOrb_layout32, f00a8_ptr) == 168, "offset mismatch
 static_assert(offsetof(ActorExpOrb_layout32, f01b8_ptr) == 440, "offset mismatch");
 static_assert(offsetof(ActorExpOrb_layout32, f01bc_u32) == 444, "offset mismatch");
 static_assert(offsetof(ActorExpOrb_layout32, f01c0_u32) == 448, "offset mismatch");
+static_assert(offsetof(ActorExpOrb_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(ActorExpOrb_layout32, _pad_00ac) == 172, "offset mismatch");

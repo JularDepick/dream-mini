@@ -50,3 +50,4 @@ static_assert(offsetof(EffectDestroyBlock_layout32, f0004_u8) == 4, "offset mism
 static_assert(offsetof(EffectDestroyBlock_layout32, f0018_u32) == 24, "offset mismatch");
 static_assert(offsetof(EffectDestroyBlock_layout32, f001c_u32) == 28, "offset mismatch");
 static_assert(offsetof(EffectDestroyBlock_layout32, f0020_u32) == 32, "offset mismatch");
+static_assert(offsetof(EffectDestroyBlock_layout32, _pad_0005) == 5, "offset mismatch");

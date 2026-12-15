@@ -252,6 +252,34 @@ static_assert(offsetof(ActorMoonMount_layout32, f03f8_u32) == 1016, "offset mism
 static_assert(offsetof(ActorMoonMount_layout32, f0420_u32) == 1056, "offset mismatch");
 static_assert(offsetof(ActorMoonMount_layout32, f0428_u32) == 1064, "offset mismatch");
 static_assert(offsetof(ActorMoonMount_layout32, f0430_u8) == 1072, "offset mismatch");
+static_assert(offsetof(ActorMoonMount_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(ActorMoonMount_layout32, _pad_0048) == 72, "offset mismatch");
+static_assert(offsetof(ActorMoonMount_layout32, _pad_0094) == 148, "offset mismatch");
+static_assert(offsetof(ActorMoonMount_layout32, _pad_009c) == 156, "offset mismatch");
+static_assert(offsetof(ActorMoonMount_layout32, _pad_00ac) == 172, "offset mismatch");
+static_assert(offsetof(ActorMoonMount_layout32, _pad_00b4) == 180, "offset mismatch");
+static_assert(offsetof(ActorMoonMount_layout32, _pad_00c9) == 201, "offset mismatch");
+static_assert(offsetof(ActorMoonMount_layout32, _pad_00d8) == 216, "offset mismatch");
+static_assert(offsetof(ActorMoonMount_layout32, _pad_00e8) == 232, "offset mismatch");
+static_assert(offsetof(ActorMoonMount_layout32, _pad_010b) == 267, "offset mismatch");
+static_assert(offsetof(ActorMoonMount_layout32, _pad_010d) == 269, "offset mismatch");
+static_assert(offsetof(ActorMoonMount_layout32, _pad_0124) == 292, "offset mismatch");
+static_assert(offsetof(ActorMoonMount_layout32, _pad_0128) == 296, "offset mismatch");
+static_assert(offsetof(ActorMoonMount_layout32, _pad_0170) == 368, "offset mismatch");
+static_assert(offsetof(ActorMoonMount_layout32, _pad_01fc) == 508, "offset mismatch");
+static_assert(offsetof(ActorMoonMount_layout32, _pad_0204) == 516, "offset mismatch");
+static_assert(offsetof(ActorMoonMount_layout32, _pad_0214) == 532, "offset mismatch");
+static_assert(offsetof(ActorMoonMount_layout32, _pad_02ac) == 684, "offset mismatch");
+static_assert(offsetof(ActorMoonMount_layout32, _pad_02d0) == 720, "offset mismatch");
+static_assert(offsetof(ActorMoonMount_layout32, _pad_02fc) == 764, "offset mismatch");
+static_assert(offsetof(ActorMoonMount_layout32, _pad_0318) == 792, "offset mismatch");
+static_assert(offsetof(ActorMoonMount_layout32, _pad_032c) == 812, "offset mismatch");
+static_assert(offsetof(ActorMoonMount_layout32, _pad_03a8) == 936, "offset mismatch");
+static_assert(offsetof(ActorMoonMount_layout32, _pad_03c8) == 968, "offset mismatch");
+static_assert(offsetof(ActorMoonMount_layout32, _pad_03fc) == 1020, "offset mismatch");
+static_assert(offsetof(ActorMoonMount_layout32, _pad_0424) == 1060, "offset mismatch");
+static_assert(offsetof(ActorMoonMount_layout32, _pad_042c) == 1068, "offset mismatch");
+static_assert(offsetof(ActorMoonMount_layout32, _pad_0431) == 1073, "offset mismatch");
 
 void ActorMoonMount::_vt207()
 {

@@ -86,3 +86,7 @@ static_assert(offsetof(ClientActorEgg_layout32, f00a8_u32) == 168, "offset misma
 static_assert(offsetof(ClientActorEgg_layout32, f01f8_u32) == 504, "offset mismatch");
 static_assert(offsetof(ClientActorEgg_layout32, f01fc_u32) == 508, "offset mismatch");
 static_assert(offsetof(ClientActorEgg_layout32, f0208_u32) == 520, "offset mismatch");
+static_assert(offsetof(ClientActorEgg_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(ClientActorEgg_layout32, _pad_0094) == 148, "offset mismatch");
+static_assert(offsetof(ClientActorEgg_layout32, _pad_00ac) == 172, "offset mismatch");
+static_assert(offsetof(ClientActorEgg_layout32, _pad_0200) == 512, "offset mismatch");

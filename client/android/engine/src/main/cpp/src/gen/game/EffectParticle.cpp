@@ -117,3 +117,5 @@ static_assert(offsetof(EffectParticle_layout32, f0010_u32) == 16, "offset mismat
 static_assert(offsetof(EffectParticle_layout32, f0014_u32) == 20, "offset mismatch");
 static_assert(offsetof(EffectParticle_layout32, f001c_u32) == 28, "offset mismatch");
 static_assert(offsetof(EffectParticle_layout32, f0020_ptr) == 32, "offset mismatch");
+static_assert(offsetof(EffectParticle_layout32, _pad_0005) == 5, "offset mismatch");
+static_assert(offsetof(EffectParticle_layout32, _pad_0018) == 24, "offset mismatch");

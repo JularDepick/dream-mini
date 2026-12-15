@@ -100,3 +100,4 @@ static_assert(sizeof(BananaSapling_layout32) == 16, "sizeof mismatch for BananaS
 static_assert(offsetof(BananaSapling_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(BananaSapling_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(BananaSapling_layout32, f000c_u32) == 12, "offset mismatch");
+static_assert(offsetof(BananaSapling_layout32, _pad_0004) == 4, "offset mismatch");

@@ -34,3 +34,4 @@ static_assert(offsetof(ExplosionDir_layout32, f0020_ptr) == 32, "offset mismatch
 static_assert(offsetof(ExplosionDir_layout32, f0024_ptr) == 36, "offset mismatch");
 static_assert(offsetof(ExplosionDir_layout32, f0028_ptr) == 40, "offset mismatch");
 static_assert(offsetof(ExplosionDir_layout32, f002c_u32) == 44, "offset mismatch");
+static_assert(offsetof(ExplosionDir_layout32, _pad_001e) == 30, "offset mismatch");

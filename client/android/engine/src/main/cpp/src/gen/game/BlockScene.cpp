@@ -243,6 +243,9 @@ static_assert(offsetof(BlockScene_layout32, f007c_u32) == 124, "offset mismatch"
 static_assert(offsetof(BlockScene_layout32, f0080_ptr) == 128, "offset mismatch");
 static_assert(offsetof(BlockScene_layout32, f0084_ptr) == 132, "offset mismatch");
 static_assert(offsetof(BlockScene_layout32, f0088_ptr) == 136, "offset mismatch");
+static_assert(offsetof(BlockScene_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BlockScene_layout32, _pad_0015) == 21, "offset mismatch");
+static_assert(offsetof(BlockScene_layout32, _pad_0051) == 81, "offset mismatch");
 
 undefined4 BlockScene::pickGround(int, int, int*, Ogre::Vector3*, float*)
 {

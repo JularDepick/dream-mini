@@ -98,3 +98,4 @@ static_assert(offsetof(AIFishAttack_layout32, f000c_u32) == 12, "offset mismatch
 static_assert(offsetof(AIFishAttack_layout32, f0010_u32) == 16, "offset mismatch");
 static_assert(offsetof(AIFishAttack_layout32, f0020_u32) == 32, "offset mismatch");
 static_assert(offsetof(AIFishAttack_layout32, f0024_u32) == 36, "offset mismatch");
+static_assert(offsetof(AIFishAttack_layout32, _pad_0014) == 20, "offset mismatch");

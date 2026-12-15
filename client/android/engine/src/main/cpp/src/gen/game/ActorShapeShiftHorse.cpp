@@ -261,6 +261,30 @@ static_assert(offsetof(ActorShapeShiftHorse_layout32, f0420_u32) == 1056, "offse
 static_assert(offsetof(ActorShapeShiftHorse_layout32, f0428_u32) == 1064, "offset mismatch");
 static_assert(offsetof(ActorShapeShiftHorse_layout32, f0430_u32) == 1072, "offset mismatch");
 static_assert(offsetof(ActorShapeShiftHorse_layout32, f0438_u32) == 1080, "offset mismatch");
+static_assert(offsetof(ActorShapeShiftHorse_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(ActorShapeShiftHorse_layout32, _pad_0048) == 72, "offset mismatch");
+static_assert(offsetof(ActorShapeShiftHorse_layout32, _pad_0074) == 116, "offset mismatch");
+static_assert(offsetof(ActorShapeShiftHorse_layout32, _pad_0094) == 148, "offset mismatch");
+static_assert(offsetof(ActorShapeShiftHorse_layout32, _pad_00ac) == 172, "offset mismatch");
+static_assert(offsetof(ActorShapeShiftHorse_layout32, _pad_00b4) == 180, "offset mismatch");
+static_assert(offsetof(ActorShapeShiftHorse_layout32, _pad_00c9) == 201, "offset mismatch");
+static_assert(offsetof(ActorShapeShiftHorse_layout32, _pad_00d8) == 216, "offset mismatch");
+static_assert(offsetof(ActorShapeShiftHorse_layout32, _pad_00e8) == 232, "offset mismatch");
+static_assert(offsetof(ActorShapeShiftHorse_layout32, _pad_010a) == 266, "offset mismatch");
+static_assert(offsetof(ActorShapeShiftHorse_layout32, _pad_0124) == 292, "offset mismatch");
+static_assert(offsetof(ActorShapeShiftHorse_layout32, _pad_01fc) == 508, "offset mismatch");
+static_assert(offsetof(ActorShapeShiftHorse_layout32, _pad_0204) == 516, "offset mismatch");
+static_assert(offsetof(ActorShapeShiftHorse_layout32, _pad_0214) == 532, "offset mismatch");
+static_assert(offsetof(ActorShapeShiftHorse_layout32, _pad_02ac) == 684, "offset mismatch");
+static_assert(offsetof(ActorShapeShiftHorse_layout32, _pad_02d0) == 720, "offset mismatch");
+static_assert(offsetof(ActorShapeShiftHorse_layout32, _pad_02fc) == 764, "offset mismatch");
+static_assert(offsetof(ActorShapeShiftHorse_layout32, _pad_0318) == 792, "offset mismatch");
+static_assert(offsetof(ActorShapeShiftHorse_layout32, _pad_03a8) == 936, "offset mismatch");
+static_assert(offsetof(ActorShapeShiftHorse_layout32, _pad_03c4) == 964, "offset mismatch");
+static_assert(offsetof(ActorShapeShiftHorse_layout32, _pad_03fc) == 1020, "offset mismatch");
+static_assert(offsetof(ActorShapeShiftHorse_layout32, _pad_0424) == 1060, "offset mismatch");
+static_assert(offsetof(ActorShapeShiftHorse_layout32, _pad_042c) == 1068, "offset mismatch");
+static_assert(offsetof(ActorShapeShiftHorse_layout32, _pad_0434) == 1076, "offset mismatch");
 
 void ActorShapeShiftHorse::_vt207()
 {

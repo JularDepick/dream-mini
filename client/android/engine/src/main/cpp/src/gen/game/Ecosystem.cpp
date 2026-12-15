@@ -121,3 +121,4 @@ static_assert(offsetof(Ecosystem_layout32, f009c_ptr) == 156, "offset mismatch")
 static_assert(offsetof(Ecosystem_layout32, f00a0_ptr) == 160, "offset mismatch");
 static_assert(offsetof(Ecosystem_layout32, f00a4_ptr) == 164, "offset mismatch");
 static_assert(offsetof(Ecosystem_layout32, f00a8_u32) == 168, "offset mismatch");
+static_assert(offsetof(Ecosystem_layout32, _pad_0074) == 116, "offset mismatch");

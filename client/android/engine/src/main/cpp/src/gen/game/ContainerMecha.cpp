@@ -281,3 +281,11 @@ static_assert(offsetof(ContainerMecha_layout32, f0070_u32) == 112, "offset misma
 static_assert(offsetof(ContainerMecha_layout32, f0074_u32) == 116, "offset mismatch");
 static_assert(offsetof(ContainerMecha_layout32, f0078_u8) == 120, "offset mismatch");
 static_assert(offsetof(ContainerMecha_layout32, f007c_u32) == 124, "offset mismatch");
+static_assert(offsetof(ContainerMecha_layout32, _pad_0008) == 8, "offset mismatch");
+static_assert(offsetof(ContainerMecha_layout32, _pad_0011) == 17, "offset mismatch");
+static_assert(offsetof(ContainerMecha_layout32, _pad_0034) == 52, "offset mismatch");
+static_assert(offsetof(ContainerMecha_layout32, _pad_0042) == 66, "offset mismatch");
+static_assert(offsetof(ContainerMecha_layout32, _pad_0059) == 89, "offset mismatch");
+static_assert(offsetof(ContainerMecha_layout32, _pad_0064) == 100, "offset mismatch");
+static_assert(offsetof(ContainerMecha_layout32, _pad_006c) == 108, "offset mismatch");
+static_assert(offsetof(ContainerMecha_layout32, _pad_0079) == 121, "offset mismatch");

@@ -147,3 +147,7 @@ static_assert(offsetof(BTreeIns_layout32, f002c_ptr) == 44, "offset mismatch");
 static_assert(offsetof(BTreeIns_layout32, f0030_u32) == 48, "offset mismatch");
 static_assert(offsetof(BTreeIns_layout32, f0034_ptr) == 52, "offset mismatch");
 static_assert(offsetof(BTreeIns_layout32, f0038_ptr) == 56, "offset mismatch");
+static_assert(offsetof(BTreeIns_layout32, _pad_0008) == 8, "offset mismatch");
+static_assert(offsetof(BTreeIns_layout32, _pad_0014) == 20, "offset mismatch");
+static_assert(offsetof(BTreeIns_layout32, _pad_0019) == 25, "offset mismatch");
+static_assert(offsetof(BTreeIns_layout32, _pad_0020) == 32, "offset mismatch");

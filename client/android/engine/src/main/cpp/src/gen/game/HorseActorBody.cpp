@@ -13,3 +13,4 @@ void HorseActorBody::setEquipItem(EQUIP_SLOT_TYPE, int)
 static_assert(sizeof(HorseActorBody_layout32) == 64, "sizeof mismatch for HorseActorBody");
 static_assert(offsetof(HorseActorBody_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(HorseActorBody_layout32, f003c_u32) == 60, "offset mismatch");
+static_assert(offsetof(HorseActorBody_layout32, _pad_0004) == 4, "offset mismatch");

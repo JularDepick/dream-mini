@@ -92,3 +92,6 @@ static_assert(offsetof(GunUseState_layout32, f0038_u32) == 56, "offset mismatch"
 static_assert(offsetof(GunUseState_layout32, f003c_u32) == 60, "offset mismatch");
 static_assert(offsetof(GunUseState_layout32, f0040_u8) == 64, "offset mismatch");
 static_assert(offsetof(GunUseState_layout32, f0044_u32) == 68, "offset mismatch");
+static_assert(offsetof(GunUseState_layout32, _pad_0014) == 20, "offset mismatch");
+static_assert(offsetof(GunUseState_layout32, _pad_0041) == 65, "offset mismatch");
+static_assert(offsetof(GunUseState_layout32, _pad_0048) == 72, "offset mismatch");

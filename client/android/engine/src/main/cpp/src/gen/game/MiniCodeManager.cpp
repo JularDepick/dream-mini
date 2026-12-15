@@ -3,12 +3,16 @@
 #include "gen/game/MiniCodeManager.h"
 #include "gen/lua/lua_registry.h"
 #include "gen/game/WCoord.h"
+#include "gen/render/Ogre_ScriptVM.h"
 #include "gen/game/MiniCodeRule.h"
+#include "gen/game/MiniCodeRole.h"
 #include "gen/input/MiniCodeKeyEvent.h"
 #include "gen/th_abi.h"
 #include "game/World.h"
 
 #include <cstring>
+#include <ctime>
+#include <new>
 
 #include "data/RecordPkgManager.h"
 
@@ -149,8 +153,33 @@ int MiniCodeManager::checkEduScripts()
   return (int)0;
 }
 
-void MiniCodeManager::checkNextMoveAvailable(int, int)
+bool MiniCodeManager::checkNextMoveAvailable(int a1, int a2)
 {
+  /* 原库先按 a2 取角色; 无角色返回 0. 有则取角色方块坐标并按方向码微调一步:
+     1/2 改 z, 3/4 改 x, 5 加 y, 6 减 y, 其它方向码 y 不变. */
+  const uintptr_t role = static_cast<uintptr_t>(getRoleByObjId(a2));
+  if (role == 0) {
+    return false;
+  }
+  const int* pos = reinterpret_cast<const int *>(
+      static_cast<uintptr_t>(reinterpret_cast<MiniCodeRole *>(role)->getRoleBlockPos()));
+  int x = pos[0];
+  int y = pos[1];
+  int z = pos[2];
+  if (a1 == 1) {
+    z += 1;
+  } else if (a1 == 2) {
+    z -= 1;
+  } else if (a1 == 3) {
+    x += 1;
+  } else if (a1 == 4) {
+    x -= 1;
+  } else if (a1 == 5) {
+    y += 1;
+  } else if (a1 == 6) {
+    y -= 1;
+  }
+  return checkPositionAvailable(x, y, z, a2, 1);
 }
 
 // ---- checkNextMoveAvailableForLua @ 00fc55ac ----
@@ -181,8 +210,40 @@ bool MiniCodeManager::checkResetBaseItem()
   return (((int32_t)(*(unsigned int *)((char *)thAt<0x128>(this)))) == 0);
 }
 
+/* 撤销重做区块树的递归释放: 先释放左子树, 再删 +0x14 的负载与节点本身.
+   对应原库 0x00fc895c 的内部递归例程. */
+static void miniCodeFreeBlockTree(uint32_t node)
+{
+  while (node != 0) {
+    char* p = reinterpret_cast<char*>(static_cast<uintptr_t>(node));
+    miniCodeFreeBlockTree(*reinterpret_cast<uint32_t*>(p + 0xc));
+    const uint32_t next = *reinterpret_cast<uint32_t*>(p + 8);
+    const uint32_t payload = *reinterpret_cast<uint32_t*>(p + 0x14);
+    if (payload != 0) ::operator delete(reinterpret_cast<void*>(static_cast<uintptr_t>(payload)));
+    ::operator delete(reinterpret_cast<void*>(static_cast<uintptr_t>(node)));
+    node = next;
+  }
+}
+
 void MiniCodeManager::clearUndoRedoBlocksInfo()
 {
+  /* 原库从 +0xec 起遍历节点: 左子树递归释放, 再删节点本身, 最后把四元表头复位成空表. */
+  uint32_t node = f00ec_u32;
+  while (node != 0) {
+    char* p = reinterpret_cast<char*>(static_cast<uintptr_t>(node));
+    miniCodeFreeBlockTree(*reinterpret_cast<uint32_t*>(p + 0xc));
+    const uint32_t next = *reinterpret_cast<uint32_t*>(p + 8);
+    const uint32_t payload = *reinterpret_cast<uint32_t*>(p + 0x14);
+    if (payload != 0) ::operator delete(reinterpret_cast<void*>(static_cast<uintptr_t>(payload)));
+    ::operator delete(reinterpret_cast<void*>(static_cast<uintptr_t>(node)));
+    node = next;
+  }
+  const uint32_t head = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this) + 0xe8);
+  f00f0_u32 = head;
+  f00ec_u32 = 0;
+  f00f4_u32 = head;
+  f00f8_u32 = 0;
+  return;
 }
 
 bool MiniCodeManager::compressFolder(char const*, char const*)
@@ -278,8 +339,14 @@ undefined4 MiniCodeManager::getPlayerShortcutInfo(_cg_tmpl_std_basic_string_char
   return (undefined4)0;
 }
 
-WCoord MiniCodeManager::getPosByBlockPos(WCoord&)
+WCoord MiniCodeManager::getPosByBlockPos(WCoord& a1)
 {
+  /* 原库把方块坐标按 1/100 格换算: x 与 z 各加 0x32(半格), y 原样. */
+  WCoord out;
+  out.x = a1.x * 100 + 0x32;
+  out.y = a1.y * 100;
+  out.z = a1.z * 100 + 0x32;
+  return out;
 }
 
 int MiniCodeManager::getRoleByObjId(int)
@@ -323,6 +390,9 @@ void MiniCodeManager::getWorldLua(long long)
 
 void MiniCodeManager::initShortcuts()
 {
+  /* 原库只执行一段 Lua 片段, 由脚本侧决定教育版与普通版的初始化分支. */
+  Ogre::ScriptVM::game()->callString("if InitShortcuts_Edu then InitShortcuts_Edu() end", 0);
+  return;
 }
 
 
@@ -374,6 +444,8 @@ void MiniCodeManager::onLeaveWorld()
 
 void MiniCodeManager::onLeaveWorldBefore()
 {
+  Ogre::ScriptVM::game()->callString("OnLeaveMap()", 0);
+  return;
 }
 
 
@@ -432,12 +504,20 @@ void MiniCodeManager::setArrowsPosition(Ogre::WorldPos const&)
 {
 }
 
-void MiniCodeManager::setAutoSaveFlag(bool)
+void MiniCodeManager::setAutoSaveFlag(bool a1)
 {
+  /* 原库记录开关并立即取一次当前时间(秒)作为下一次自动存盘基准. */
+  f0064_u8 = a1 ? 1 : 0;
+  f0068_u32 = static_cast<unsigned int>(::time(0));
+  return;
 }
 
-void MiniCodeManager::setAutoSaveFlagLong(bool)
+void MiniCodeManager::setAutoSaveFlagLong(bool a1)
 {
+  /* 与短间隔版本同形, 基准时间额外加 0x1c20 秒(两小时). */
+  f0064_u8 = a1 ? 1 : 0;
+  f0068_u32 = static_cast<unsigned int>(::time(0)) + 0x1c20u;
+  return;
 }
 
 // ---- setChannel @ 00fc4bbc

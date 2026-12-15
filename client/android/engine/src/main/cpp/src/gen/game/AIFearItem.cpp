@@ -92,3 +92,5 @@ static_assert(offsetof(AIFearItem_layout32, f0030_u32) == 48, "offset mismatch")
 static_assert(offsetof(AIFearItem_layout32, f0034_u32) == 52, "offset mismatch");
 static_assert(offsetof(AIFearItem_layout32, f0038_u32) == 56, "offset mismatch");
 static_assert(offsetof(AIFearItem_layout32, f003c_u32) == 60, "offset mismatch");
+static_assert(offsetof(AIFearItem_layout32, _pad_001c) == 28, "offset mismatch");
+static_assert(offsetof(AIFearItem_layout32, _pad_0025) == 37, "offset mismatch");

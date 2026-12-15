@@ -114,3 +114,5 @@ static_assert(offsetof(AIBananaFanTamed_layout32, f0024_u16) == 36, "offset mism
 static_assert(offsetof(AIBananaFanTamed_layout32, f0026_u16) == 38, "offset mismatch");
 static_assert(offsetof(AIBananaFanTamed_layout32, f0028_u8) == 40, "offset mismatch");
 static_assert(offsetof(AIBananaFanTamed_layout32, f002c_u32) == 44, "offset mismatch");
+static_assert(offsetof(AIBananaFanTamed_layout32, _pad_0010) == 16, "offset mismatch");
+static_assert(offsetof(AIBananaFanTamed_layout32, _pad_0029) == 41, "offset mismatch");

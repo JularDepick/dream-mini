@@ -114,3 +114,9 @@ static_assert(offsetof(BTNTaskMoveTo_layout32, f0050_u32) == 80, "offset mismatc
 static_assert(offsetof(BTNTaskMoveTo_layout32, f0054_u32) == 84, "offset mismatch");
 static_assert(offsetof(BTNTaskMoveTo_layout32, f0058_u8) == 88, "offset mismatch");
 static_assert(offsetof(BTNTaskMoveTo_layout32, f0059_u8) == 89, "offset mismatch");
+static_assert(offsetof(BTNTaskMoveTo_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BTNTaskMoveTo_layout32, _pad_0013) == 19, "offset mismatch");
+static_assert(offsetof(BTNTaskMoveTo_layout32, _pad_0017) == 23, "offset mismatch");
+static_assert(offsetof(BTNTaskMoveTo_layout32, _pad_0020) == 32, "offset mismatch");
+static_assert(offsetof(BTNTaskMoveTo_layout32, _pad_0049) == 73, "offset mismatch");
+static_assert(offsetof(BTNTaskMoveTo_layout32, _pad_005a) == 90, "offset mismatch");

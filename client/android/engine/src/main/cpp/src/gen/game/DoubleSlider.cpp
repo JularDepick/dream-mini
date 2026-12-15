@@ -915,3 +915,8 @@ static_assert(offsetof(DoubleSlider_layout32, f0180_u32) == 384, "offset mismatc
 static_assert(offsetof(DoubleSlider_layout32, f0184_u32) == 388, "offset mismatch");
 static_assert(offsetof(DoubleSlider_layout32, f0188_u32) == 392, "offset mismatch");
 static_assert(offsetof(DoubleSlider_layout32, f018c_u32) == 396, "offset mismatch");
+static_assert(offsetof(DoubleSlider_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(DoubleSlider_layout32, _pad_0014) == 20, "offset mismatch");
+static_assert(offsetof(DoubleSlider_layout32, _pad_003c) == 60, "offset mismatch");
+static_assert(offsetof(DoubleSlider_layout32, _pad_00a8) == 168, "offset mismatch");
+static_assert(offsetof(DoubleSlider_layout32, _pad_00e0) == 224, "offset mismatch");

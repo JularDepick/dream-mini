@@ -82,3 +82,5 @@ static_assert(offsetof(BlockRegionReplicator_layout32, f0000_vfptr) == 0, "offse
 static_assert(offsetof(BlockRegionReplicator_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(BlockRegionReplicator_layout32, f00e0_u32) == 224, "offset mismatch");
 static_assert(offsetof(BlockRegionReplicator_layout32, f00e4_u32) == 228, "offset mismatch");
+static_assert(offsetof(BlockRegionReplicator_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BlockRegionReplicator_layout32, _pad_000c) == 12, "offset mismatch");

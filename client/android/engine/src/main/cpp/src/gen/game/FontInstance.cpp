@@ -195,3 +195,4 @@ static_assert(offsetof(FontInstance_layout32, f002c_u16) == 44, "offset mismatch
 static_assert(offsetof(FontInstance_layout32, f0030_u32) == 48, "offset mismatch");
 static_assert(offsetof(FontInstance_layout32, f0034_u32) == 52, "offset mismatch");
 static_assert(offsetof(FontInstance_layout32, f0038_u32) == 56, "offset mismatch");
+static_assert(offsetof(FontInstance_layout32, _pad_002e) == 46, "offset mismatch");

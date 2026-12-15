@@ -42,3 +42,5 @@ void EcosysUnitPlanetsDungeons::setIsIntialJew(bool arg1)
 static_assert(sizeof(EcosysUnitPlanetsDungeons_layout32) == 20, "sizeof mismatch for EcosysUnitPlanetsDungeons");
 static_assert(offsetof(EcosysUnitPlanetsDungeons_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(EcosysUnitPlanetsDungeons_layout32, f0010_u8) == 16, "offset mismatch");
+static_assert(offsetof(EcosysUnitPlanetsDungeons_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(EcosysUnitPlanetsDungeons_layout32, _pad_0011) == 17, "offset mismatch");

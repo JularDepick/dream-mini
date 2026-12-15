@@ -58,3 +58,16 @@ static_assert(offsetof(CalcSectionMeshThread_layout32, f0040_ptr) == 64, "offset
 static_assert(offsetof(CalcSectionMeshThread_layout32, f0044_ptr) == 68, "offset mismatch");
 static_assert(offsetof(CalcSectionMeshThread_layout32, f0048_ptr) == 72, "offset mismatch");
 static_assert(offsetof(CalcSectionMeshThread_layout32, f004c_ptr) == 76, "offset mismatch");
+static_assert(offsetof(CalcSectionMeshThread_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(CalcSectionMeshThread_layout32, _pad_0007) == 7, "offset mismatch");
+static_assert(offsetof(CalcSectionMeshThread_layout32, _pad_0009) == 9, "offset mismatch");
+static_assert(offsetof(CalcSectionMeshThread_layout32, _pad_000b) == 11, "offset mismatch");
+static_assert(offsetof(CalcSectionMeshThread_layout32, _pad_000c) == 12, "offset mismatch");
+static_assert(offsetof(CalcSectionMeshThread_layout32, _pad_000d) == 13, "offset mismatch");
+static_assert(offsetof(CalcSectionMeshThread_layout32, _pad_000e) == 14, "offset mismatch");
+static_assert(offsetof(CalcSectionMeshThread_layout32, _pad_0010) == 16, "offset mismatch");
+static_assert(offsetof(CalcSectionMeshThread_layout32, _pad_0012) == 18, "offset mismatch");
+static_assert(offsetof(CalcSectionMeshThread_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(CalcSectionMeshThread_layout32, _pad_002c) == 44, "offset mismatch");
+static_assert(offsetof(CalcSectionMeshThread_layout32, _pad_0030) == 48, "offset mismatch");
+static_assert(offsetof(CalcSectionMeshThread_layout32, _pad_0034) == 52, "offset mismatch");

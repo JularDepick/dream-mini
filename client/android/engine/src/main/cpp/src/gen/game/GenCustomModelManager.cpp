@@ -71,3 +71,5 @@ static_assert(offsetof(GenCustomModelManager_layout32, f0028_u32) == 40, "offset
 static_assert(offsetof(GenCustomModelManager_layout32, f002c_u32) == 44, "offset mismatch");
 static_assert(offsetof(GenCustomModelManager_layout32, f0030_u32) == 48, "offset mismatch");
 static_assert(offsetof(GenCustomModelManager_layout32, f0034_u32) == 52, "offset mismatch");
+static_assert(offsetof(GenCustomModelManager_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(GenCustomModelManager_layout32, _pad_0010) == 16, "offset mismatch");

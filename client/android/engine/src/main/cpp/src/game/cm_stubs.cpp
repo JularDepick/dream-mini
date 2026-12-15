@@ -9,6 +9,12 @@
 #include "gen/render/Ogre_NormalSceneRenderer.h"
 #include <new>
 #include "gen/render/Ogre_ScriptVM.h"
+#include "gen/game/GameUI.h"
+#include "gen/game/ObserverEventManager.h"
+#include "gen/game/UIActorBodyMgr.h"
+#include "gen/game/MapMarkingMgr.h"
+#include "gen/game/ItemIconMgr.h"
+#include "gen/game/AchievementManager.h"
 #include "gen/gnustl_abi.h"
 #include <cstdarg>
 #include <android/log.h>
@@ -32,7 +38,18 @@ extern "C" int getDataTransferState(...) { return 0; }
 extern "C" int getDataTransferStateJNI(...) { return 0; }
 extern "C" int kill_android_curl_openssllocks(...) { return 0; }
 extern "C" int stub_AIFunctionMgr_AIFunctionMgr(...) { return 0; }
-extern "C" int stub_AchievementManager_AchievementManager(...) { return 0; }
+extern "C" int stub_AchievementManager_AchievementManager(...)
+{
+  /* 入参是 operator new 得到的对象首址, 就地构造以建立虚表与成员初值. */
+  va_list ap;
+  va_start(ap, 0);
+  uint32_t self = (uint32_t)va_arg(ap, int);
+  va_end(ap);
+  if (self != 0) {
+    new ((void *)(uintptr_t)self) AchievementManager();
+  }
+  return 0;
+}
 extern "C" int stub_Advertisement_getInstance(...) { return (int)(uintptr_t)Advertisement::getInstance(); }
 extern "C" int stub_Advertisement_hasLoaded(...) { return 0; }
 extern "C" int stub_Advertisement_init(...) { return 0; }
@@ -165,7 +182,18 @@ extern "C" int stub_GameSettings_getKeyBindKeyName(...) { return 0; }
 extern "C" int stub_GameSettings_setOneKeyBindCode(...) { return 0; }
 extern "C" int stub_GameSurviveRecord_GameSurviveRecord(...) { return 0; }
 extern "C" int stub_GameUI_Create(...) { return 0; }
-extern "C" int stub_GameUI_GameUI(...) { return 0; }
+extern "C" int stub_GameUI_GameUI(...)
+{
+  /* 入参是 operator new 得到的对象首址, 就地构造以建立虚表与成员初值. */
+  va_list ap;
+  va_start(ap, 0);
+  uint32_t self = (uint32_t)va_arg(ap, int);
+  va_end(ap);
+  if (self != 0) {
+    new ((void *)(uintptr_t)self) GameUI();
+  }
+  return 0;
+}
 extern "C" int stub_GameUI_SendEvent(...) { return 0; }
 extern "C" int stub_GameUI_SetCurrentCursor(...) { return 0; }
 extern "C" int stub_GameUI_SetGameStringFunc(...) { return 0; }
@@ -213,7 +241,18 @@ extern "C" int stub_InputManager_onTouchCancelled(...) { return 0; }
 extern "C" int stub_InputManager_onTouchMoved(...) { return 0; }
 extern "C" int stub_InputManager_onTouchPressed(...) { return 0; }
 extern "C" int stub_InputManager_onTouchReleased(...) { return 0; }
-extern "C" int stub_ItemIconMgr_ItemIconMgr(...) { return 0; }
+extern "C" int stub_ItemIconMgr_ItemIconMgr(...)
+{
+  /* 入参是 operator new 得到的对象首址, 就地构造以建立虚表与成员初值. */
+  va_list ap;
+  va_start(ap, 0);
+  uint32_t self = (uint32_t)va_arg(ap, int);
+  va_end(ap);
+  if (self != 0) {
+    new ((void *)(uintptr_t)self) ItemIconMgr();
+  }
+  return 0;
+}
 extern "C" int stub_ItemIconMgr_getItemIconDesc(...) { return 0; }
 extern "C" int stub_LockSection_Lock(...) { return 0; }
 extern "C" int stub_LockSection_LockSection(...) { return 0; }
@@ -224,7 +263,18 @@ extern "C" int stub_MainMenuStage_MainMenuStage(...) { return 0; }
 extern "C" int stub_MainMenuStage_setClickEffectEnabled(...) { return 0; }
 extern "C" int stub_MapEditManager_MapEditManager(...) { return 0; }
 extern "C" int stub_MapEditManager_Tick(...) { return 0; }
-extern "C" int stub_MapMarkingMgr_MapMarkingMgr(...) { return 0; }
+extern "C" int stub_MapMarkingMgr_MapMarkingMgr(...)
+{
+  /* 入参是 operator new 得到的对象首址, 就地构造以建立虚表与成员初值. */
+  va_list ap;
+  va_start(ap, 0);
+  uint32_t self = (uint32_t)va_arg(ap, int);
+  va_end(ap);
+  if (self != 0) {
+    new ((void *)(uintptr_t)self) MapMarkingMgr();
+  }
+  return 0;
+}
 extern "C" int stub_MemFileMgr_DeleteMemFile(...) { return 0; }
 extern "C" int stub_MemFileMgr_MemFileMgr(...) { return 0; }
 extern "C" int stub_MemFileMgr_ReadMemFile(...) { return 0; }
@@ -279,7 +329,18 @@ extern "C" int stub_Object_import(...) { return 0; }
 extern "C" int stub_Object_json(...) { return 0; }
 extern "C" int stub_Object_kv_map(...) { return 0; }
 extern "C" int stub_Object_parse(...) { return 0; }
-extern "C" int stub_ObserverEventManager_ObserverEventManager(...) { return 0; }
+extern "C" int stub_ObserverEventManager_ObserverEventManager(...)
+{
+  /* 入参是 operator new 得到的对象首址, 就地构造以建立虚表与成员初值. */
+  va_list ap;
+  va_start(ap, 0);
+  uint32_t self = (uint32_t)va_arg(ap, int);
+  va_end(ap);
+  if (self != 0) {
+    new ((void *)(uintptr_t)self) ObserverEventManager();
+  }
+  return 0;
+}
 extern "C" int stub_ObserverEventManager_tick(...) { return 0; }
 extern "C" int stub_Ogre_CanShowARCameraBackground(...) { return 0; }
 extern "C" int stub_Ogre_GameApiId(...) { return 0; }
@@ -374,11 +435,26 @@ extern "C" int stub_ScriptVM_callFile(...) { return 0; }
 extern "C" int stub_ScriptVM_callFunction(...) { return 0; }
 extern "C" int stub_ScriptVM_callString(...) { return 0; }
 extern "C" int stub_ScriptVM_destroy(...) { return 0; }
-extern "C" int stub_ScriptVM_developer(...) { return 0; }
+extern "C" int stub_ScriptVM_developer(...) { return (int)(uintptr_t)Ogre::ScriptVM::s_DeveloperScriptVM; }
 extern "C" int stub_ScriptVM_game(...) { return (int)(uintptr_t)Ogre::ScriptVM::game(); }
-extern "C" intptr_t stub_ScriptVM_getLuaState(...) { return 0; }
+extern "C" intptr_t stub_ScriptVM_getLuaState(...)
+{
+  /* 原库取 game 实例持有的事件状态槽; 实例未装配时返回空. */
+  Ogre::ScriptVM *vm = Ogre::ScriptVM::game();
+  if (vm == 0) {
+    return 0;
+  }
+  return (intptr_t)vm->getLuaState();
+}
 extern "C" int stub_ScriptVM_loadPackage(...) { return 0; }
-extern "C" int stub_ScriptVM_preInitLuaState(...) { return 0; }
+extern "C" int stub_ScriptVM_preInitLuaState(...)
+{
+  /* 原库该步建立脚本虚拟机实例与其 Lua 状态; 该成员函数只操作静态槽,
+     这里用一个引导实例转发, 避免额外依赖调用方对象. */
+  static Ogre::ScriptVM s_bootstrap;
+  s_bootstrap.preInitLuaState();
+  return 0;
+}
 extern "C" int stub_ScriptVM_setUserTypePointer(...) { return 0; }
 extern "C" int stub_SimpleLoadingStage_SimpleLoadingStage(...) { return 0; }
 extern "C" int stub_SkinTextColorLoader_SkinTextColorLoader(...) { return 0; }
@@ -400,7 +476,18 @@ extern "C" int stub_TraceRoute_TraceRoute(...) { return 0; }
 extern "C" int stub_TraceRoute_addTraceRouteIpToList(...) { return 0; }
 extern "C" int stub_TraceRoute_onGetOneTraceItem(...) { return 0; }
 extern "C" int stub_TransferMgr_TransferMgr(...) { return 0; }
-extern "C" int stub_UIActorBodyMgr_UIActorBodyMgr(...) { return 0; }
+extern "C" int stub_UIActorBodyMgr_UIActorBodyMgr(...)
+{
+  /* 入参是 operator new 得到的对象首址, 就地构造以建立虚表与成员初值. */
+  va_list ap;
+  va_start(ap, 0);
+  uint32_t self = (uint32_t)va_arg(ap, int);
+  va_end(ap);
+  if (self != 0) {
+    new ((void *)(uintptr_t)self) UIActorBodyMgr();
+  }
+  return 0;
+}
 extern "C" int stub_UIActorBodyMgr_update(...) { return 0; }
 extern "C" int stub_UIRenderer_UIRenderer(...) { return 0; }
 extern "C" int stub_UIRenderer_loadResTable(...) { return 0; }

@@ -77,3 +77,5 @@ static_assert(offsetof(AIPetFollowOwner_layout32, f0010_u32) == 16, "offset mism
 static_assert(offsetof(AIPetFollowOwner_layout32, f0014_u8) == 20, "offset mismatch");
 static_assert(offsetof(AIPetFollowOwner_layout32, f0018_u32) == 24, "offset mismatch");
 static_assert(offsetof(AIPetFollowOwner_layout32, f001c_u32) == 28, "offset mismatch");
+static_assert(offsetof(AIPetFollowOwner_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(AIPetFollowOwner_layout32, _pad_0015) == 21, "offset mismatch");

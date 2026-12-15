@@ -34,3 +34,4 @@ undefined4 MapEditCmdSmooth::Recover()
 static_assert(sizeof(MapEditCmdSmooth_layout32) == 44, "sizeof mismatch for MapEditCmdSmooth");
 static_assert(offsetof(MapEditCmdSmooth_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(MapEditCmdSmooth_layout32, f0028_u32) == 40, "offset mismatch");
+static_assert(offsetof(MapEditCmdSmooth_layout32, _pad_0004) == 4, "offset mismatch");

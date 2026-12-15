@@ -28,3 +28,6 @@ static_assert(offsetof(AIMutateTarget_layout32, f001c_u32) == 28, "offset mismat
 static_assert(offsetof(AIMutateTarget_layout32, f0020_u32) == 32, "offset mismatch");
 static_assert(offsetof(AIMutateTarget_layout32, f0028_u32) == 40, "offset mismatch");
 static_assert(offsetof(AIMutateTarget_layout32, f002c_u32) == 44, "offset mismatch");
+static_assert(offsetof(AIMutateTarget_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(AIMutateTarget_layout32, _pad_0015) == 21, "offset mismatch");
+static_assert(offsetof(AIMutateTarget_layout32, _pad_0024) == 36, "offset mismatch");

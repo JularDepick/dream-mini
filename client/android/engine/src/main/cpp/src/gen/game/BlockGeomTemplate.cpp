@@ -10,6 +10,7 @@
 
 #include <cstdint>
 #include <cstring>
+#include <vector>
 
 void BlockGeomTemplate::genGeom(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, _cg_tmpl_std_vector_unsigned_int_std_allocator_unsigned_int&, Ogre::FixedString const&)
 {
@@ -159,6 +160,15 @@ void BlockGeomTemplate::getBoundBox(WCoord& lo, WCoord& hi, unsigned int meshInd
 
 void BlockGeomTemplate::getClippedFaceVerts(BlockGeomMeshInfo& a1, unsigned a2, float a3, float a4, float a5, float a6)
 {
+  /* 原库在栈上建 0x6c 字节的几何描述: 四个 float 填 +0x54 到 +0x60, 再交给 getFaceVerts. */
+  unsigned char desc[0x6c];
+  initGetGeomDesc(*reinterpret_cast<GetGeomDesc *>(desc));
+  *reinterpret_cast<float *>(desc + 0x54) = a3;
+  *reinterpret_cast<float *>(desc + 0x58) = a4;
+  *reinterpret_cast<float *>(desc + 0x5c) = a5;
+  *reinterpret_cast<float *>(desc + 0x60) = a6;
+  getFaceVerts(a1, a2, reinterpret_cast<GetGeomDesc const *>(desc));
+  return;
 }
 
 uint BlockGeomTemplate::getFaceVerts(BlockGeomMeshInfo&, unsigned int, GetGeomDesc const*)
@@ -224,10 +234,38 @@ bool BlockGeomTemplate::getMeshVerts(GeomRawVertex*&, unsigned short*&, unsigned
 
 void BlockGeomTemplate::getModelFaceVerts(BlockGeomMeshInfo& a1, unsigned a2, int a3, float a4, float a5, float a6, int a7)
 {
+  /* 原库在栈上建 0x6c 字节的几何描述: 三个 float 填 +0x0 到 +0x8, a3 填 +0x10, a7 填 +0x64. */
+  unsigned char desc[0x6c];
+  initGetGeomDesc(*reinterpret_cast<GetGeomDesc *>(desc));
+  *reinterpret_cast<float *>(desc + 0x0) = a4;
+  *reinterpret_cast<float *>(desc + 0x4) = a5;
+  *reinterpret_cast<float *>(desc + 0x8) = a6;
+  *reinterpret_cast<int32_t *>(desc + 0x10) = a3;
+  *reinterpret_cast<int32_t *>(desc + 0x64) = a7;
+  getFaceVerts(a1, a2, reinterpret_cast<GetGeomDesc const *>(desc));
+  return;
 }
 
-void BlockGeomTemplate::getMorphCubeFaceVerts(BlockGeomMeshInfo&, unsigned int, float*, Ogre::Matrix3 const*)
+void BlockGeomTemplate::getMorphCubeFaceVerts(BlockGeomMeshInfo& a1, unsigned int a2, float* a3, Ogre::Matrix3 const* a4)
 {
+  /* 原库在栈上建几何描述: 把 a3 的四个 float 填到 +0x1c..+0x28;
+     a4 存在时把九个矩阵元素填到 +0x30..+0x50 并把 +0x2c 的标记置 1, 最后交给 getFaceVerts. */
+  unsigned char desc[0x6c];
+  initGetGeomDesc(*reinterpret_cast<GetGeomDesc *>(desc));
+  float* tail = reinterpret_cast<float *>(desc + 0x1c);
+  for (int i = 0; i < 4; i++) {
+    tail[i] = a3[i];
+  }
+  if (a4 != 0) {
+    const float* m = reinterpret_cast<const float *>(a4);
+    float* dst = reinterpret_cast<float *>(desc + 0x30);
+    for (int i = 0; i < 9; i++) {
+      dst[i] = m[i];
+    }
+    *reinterpret_cast<unsigned char *>(desc + 0x2c) = 1;
+  }
+  getFaceVerts(a1, a2, reinterpret_cast<GetGeomDesc const *>(desc));
+  return;
 }
 
 int BlockGeomTemplate::getPhisicMeshBitBase(char*, _cg_tmpl_std_vector_BlockGeomMeshInfo_std_allocator_BlockGeomMeshInfo&)
@@ -245,8 +283,19 @@ int BlockGeomTemplate::getPhisicMeshBitBaseWithType(char*, _cg_tmpl_std_vector_B
   return (int)0;
 }
 
-void BlockGeomTemplate::initGetGeomDesc(GetGeomDesc&)
+static int32_t uRam0077b44c = 0;
+
+void BlockGeomTemplate::initGetGeomDesc(GetGeomDesc& a1)
 {
+  /* 原库清零 0x6c 字节的几何描述, 写默认值; +0x1c 与 +0x54 取全局默认值. */
+  char* desc = reinterpret_cast<char *>(&a1);
+  std::memset(desc, 0, 0x6c);
+  *reinterpret_cast<int32_t *>(desc + 0x10) = 2;
+  *reinterpret_cast<float *>(desc + 0x14) = 1.0f;
+  *reinterpret_cast<int32_t *>(desc + 0x1c) = uRam0077b44c;
+  *reinterpret_cast<unsigned char *>(desc + 0x2c) = 0;
+  *reinterpret_cast<int32_t *>(desc + 0x54) = uRam0077b44c;
+  return;
 }
 
 void BlockGeomTemplate::loadFromJson(jsonxx::Object&, GameMod*)
@@ -281,12 +330,39 @@ void BlockGeomTemplate::loadQuad(BlockGeomMesh*, GeomRawVertex&, GeomRawVertex&,
 {
 }
 
-void BlockGeomTemplate::pushMesh(BlockGeomMesh*)
+void BlockGeomTemplate::pushMesh(BlockGeomMesh* a1)
 {
+  /* 原库先同步加载网格, 再用 push_back 把网格指针压入 +0x10 起的三指针向量. */
+  loadMeshSync();
+  std::vector<BlockGeomMesh *> *const v =
+      reinterpret_cast<std::vector<BlockGeomMesh *> *>(reinterpret_cast<char *>(this) + 0x10);
+  v->push_back(a1);
+  return;
 }
 
-void BlockGeomTemplate::setMesh(int, BlockGeomMesh*)
+void BlockGeomTemplate::setMesh(int a1, BlockGeomMesh* a2)
 {
+  /* 原库在 a1 >= 0 时: 若 a1 小于 +0x10 向量的项数, 直接替换该项; 原本非空则先把旧值
+     push_back 到 +0x1c 的向量再替换; 若 a1 超出, 用 fill_insert 把向量补到 a1+1 项再赋值. */
+  if (a1 < 0) {
+    return;
+  }
+  char *const self = reinterpret_cast<char *>(this);
+  std::vector<BlockGeomMesh *> *const v =
+      reinterpret_cast<std::vector<BlockGeomMesh *> *>(self + 0x10);
+  if (static_cast<size_t>(a1) < v->size()) {
+    BlockGeomMesh *&slot = (*v)[static_cast<size_t>(a1)];
+    if (slot != 0) {
+      std::vector<BlockGeomMesh *> *const old =
+          reinterpret_cast<std::vector<BlockGeomMesh *> *>(self + 0x1c);
+      old->push_back(slot);
+    }
+    slot = a2;
+    return;
+  }
+  v->resize(static_cast<size_t>(a1) + 1);
+  (*v)[static_cast<size_t>(a1)] = a2;
+  return;
 }
 
 void BlockGeomTemplate::transform4Height(unsigned int arg1, GeomRawVertex *arg2, GeomRawVertex const *arg3, unsigned int arg4, GetGeomDesc const *arg5)

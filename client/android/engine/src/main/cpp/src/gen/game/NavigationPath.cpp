@@ -4,6 +4,7 @@
 #include "gen/game/LivingLocoMotion.h"
 #include "gen/game/ClientActor.h"
 #include "gen/th_abi.h"
+#include "gen/game/WCoord.h"
 
 NavigationPath::NavigationPath()
 {
@@ -140,8 +141,35 @@ undefined4 NavigationPath::getPathSearchRange()
   return (undefined4)0;
 }
 
-void NavigationPath::getPathTo(ClientActor*, WCoord const&, int, bool, bool, bool, bool, bool, int)
+undefined4 NavigationPath::getPathTo(ClientActor*, WCoord const&, int, bool, bool, bool, bool, bool, int)
 {
+  return (undefined4)0;
+}
+
+undefined4 * NavigationPath::getPathTo(int a1, int a2, int a3, int a4, int a5)
+{
+  /* 原库先判能否寻路; 能则把 (a1, a2, a3) 组成 WCoord, 范围 -1 时取默认搜索范围,
+     再从 +0x0 的宿主取五个标志位, 交给另一重载寻路. */
+  if (canNavigate() == 0) {
+    return (undefined4 *)0;
+  }
+  int range = a4;
+  if (range == -1) {
+    range = static_cast<int>(getPathSearchRange());
+  }
+  const uintptr_t actor = f0000_ptr;
+  int pos[3] = {a1, a2, a3};
+  const undefined4 result = getPathTo(
+      reinterpret_cast<ClientActor *>(actor),
+      *reinterpret_cast<WCoord const *>(pos),
+      range,
+      *reinterpret_cast<const unsigned char *>(actor + 0xa3) != 0,
+      *reinterpret_cast<const unsigned char *>(actor + 0xa4) != 0,
+      *reinterpret_cast<const unsigned char *>(actor + 0xa1) != 0,
+      *reinterpret_cast<const unsigned char *>(actor + 0xa0) != 0,
+      *reinterpret_cast<const unsigned char *>(actor + 0xa2) != 0,
+      a5);
+  return reinterpret_cast<undefined4 *>(static_cast<uintptr_t>(result));
 }
 
 int NavigationPath::getPathableYPos()
@@ -202,9 +230,30 @@ void NavigationPath::tryMoveTo(ClientActor*, float, int, int)
 {
 }
 
-int NavigationPath::tryMoveTo(int, int, int, float, int, int, bool)
+int NavigationPath::tryMoveTo(int a1, int a2, int a3, float a4, int a5, int a6, bool a7)
 {
-  return 0;
+  /* 原库先经 +0x0 的对象虚表槽 0xc8 判可行动, 不可行返回 0; 可行则寻路并设路径. */
+  const uintptr_t obj = f0000_ptr;
+  if (obj == 0) {
+    return 0;
+  }
+  const int ok = reinterpret_cast<int (*)(void *)>(
+      *reinterpret_cast<uintptr_t *>(*reinterpret_cast<uintptr_t *>(obj) + 0xc8))(reinterpret_cast<void *>(obj));
+  if (ok == 0) {
+    return 0;
+  }
+  undefined4 *path = getPathTo(a1, a2, a3, a5, a6);
+  *reinterpret_cast<uint8_t *>(reinterpret_cast<char *>(this) + 0x28) = a7 ? 1 : 0;
+  clearParticleEffect();
+  const int result = setPath(reinterpret_cast<PathEntity *>(path), a4);
+  if (result == 0) {
+    *reinterpret_cast<uint8_t *>(reinterpret_cast<char *>(this) + 0x28) = 0;
+  } else {
+    f0038_u32 = 0;
+    *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(f000c_ptr) + 0xc) = 0;
+    showParticleEffect();
+  }
+  return result;
 }
 
 static_assert(sizeof(NavigationPath_layout32) == 324, "sizeof mismatch for NavigationPath");

@@ -52,3 +52,5 @@ static_assert(offsetof(EcosysMgrPlanet_layout32, f0010_u32) == 16, "offset misma
 static_assert(offsetof(EcosysMgrPlanet_layout32, f0014_u32) == 20, "offset mismatch");
 static_assert(offsetof(EcosysMgrPlanet_layout32, f001c_u32) == 28, "offset mismatch");
 static_assert(offsetof(EcosysMgrPlanet_layout32, f0020_u32) == 32, "offset mismatch");
+static_assert(offsetof(EcosysMgrPlanet_layout32, _pad_0008) == 8, "offset mismatch");
+static_assert(offsetof(EcosysMgrPlanet_layout32, _pad_0018) == 24, "offset mismatch");

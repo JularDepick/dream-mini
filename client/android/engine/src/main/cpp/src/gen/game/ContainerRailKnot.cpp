@@ -255,3 +255,8 @@ static_assert(offsetof(ContainerRailKnot_layout32, f0064_u32) == 100, "offset mi
 static_assert(offsetof(ContainerRailKnot_layout32, f0068_ptr) == 104, "offset mismatch");
 static_assert(offsetof(ContainerRailKnot_layout32, f006c_ptr) == 108, "offset mismatch");
 static_assert(offsetof(ContainerRailKnot_layout32, f0070_ptr) == 112, "offset mismatch");
+static_assert(offsetof(ContainerRailKnot_layout32, _pad_0008) == 8, "offset mismatch");
+static_assert(offsetof(ContainerRailKnot_layout32, _pad_0011) == 17, "offset mismatch");
+static_assert(offsetof(ContainerRailKnot_layout32, _pad_0034) == 52, "offset mismatch");
+static_assert(offsetof(ContainerRailKnot_layout32, _pad_0042) == 66, "offset mismatch");
+static_assert(offsetof(ContainerRailKnot_layout32, _pad_0074) == 116, "offset mismatch");

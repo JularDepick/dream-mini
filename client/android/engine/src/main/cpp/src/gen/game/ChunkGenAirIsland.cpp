@@ -79,3 +79,12 @@ static_assert(offsetof(ChunkGenAirIsland_layout32, f0084_u32) == 132, "offset mi
 static_assert(offsetof(ChunkGenAirIsland_layout32, f0090_u32) == 144, "offset mismatch");
 static_assert(offsetof(ChunkGenAirIsland_layout32, f009c_u32) == 156, "offset mismatch");
 static_assert(offsetof(ChunkGenAirIsland_layout32, f00a8_u32) == 168, "offset mismatch");
+static_assert(offsetof(ChunkGenAirIsland_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(ChunkGenAirIsland_layout32, _pad_001c) == 28, "offset mismatch");
+static_assert(offsetof(ChunkGenAirIsland_layout32, _pad_0058) == 88, "offset mismatch");
+static_assert(offsetof(ChunkGenAirIsland_layout32, _pad_0064) == 100, "offset mismatch");
+static_assert(offsetof(ChunkGenAirIsland_layout32, _pad_0070) == 112, "offset mismatch");
+static_assert(offsetof(ChunkGenAirIsland_layout32, _pad_007c) == 124, "offset mismatch");
+static_assert(offsetof(ChunkGenAirIsland_layout32, _pad_0088) == 136, "offset mismatch");
+static_assert(offsetof(ChunkGenAirIsland_layout32, _pad_0094) == 148, "offset mismatch");
+static_assert(offsetof(ChunkGenAirIsland_layout32, _pad_00a0) == 160, "offset mismatch");

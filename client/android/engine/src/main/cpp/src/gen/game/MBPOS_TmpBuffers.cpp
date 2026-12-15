@@ -30,3 +30,6 @@ static_assert(offsetof(MBPOS_TmpBuffers_layout32, f3204_u32) == 12804, "offset m
 static_assert(offsetof(MBPOS_TmpBuffers_layout32, f3208_u32) == 12808, "offset mismatch");
 static_assert(offsetof(MBPOS_TmpBuffers_layout32, f320c_u32) == 12812, "offset mismatch");
 static_assert(offsetof(MBPOS_TmpBuffers_layout32, f3210_u32) == 12816, "offset mismatch");
+static_assert(offsetof(MBPOS_TmpBuffers_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(MBPOS_TmpBuffers_layout32, _pad_1800) == 6144, "offset mismatch");
+static_assert(offsetof(MBPOS_TmpBuffers_layout32, _pad_3000) == 12288, "offset mismatch");

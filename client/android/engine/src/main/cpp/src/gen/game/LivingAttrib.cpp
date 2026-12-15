@@ -114,8 +114,11 @@ undefined4 LivingAttrib::getKnockback(ATTACK_TYPE, ATTACK_TARGET_TYPE)
   return (undefined4)0;
 }
 
-void LivingAttrib::damageArmor(float)
+void LivingAttrib::damageArmor(float a1)
 {
+  /* 原库该重载是空体(0x00cc0510 直接返回), 护甲扣减只在带攻击者的重载里做. */
+  (void)a1;
+  return;
 }
 
 void LivingAttrib::damageArmor(float, ClientActor*)
@@ -586,3 +589,19 @@ static_assert(offsetof(LivingAttrib_layout32, f008c_u32) == 140, "offset mismatc
 static_assert(offsetof(LivingAttrib_layout32, f0090_ptr) == 144, "offset mismatch");
 static_assert(offsetof(LivingAttrib_layout32, f009c_u32) == 156, "offset mismatch");
 static_assert(offsetof(LivingAttrib_layout32, f00a0_ptr) == 160, "offset mismatch");
+static_assert(offsetof(LivingAttrib_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(LivingAttrib_layout32, _pad_0021) == 33, "offset mismatch");
+static_assert(offsetof(LivingAttrib_layout32, _pad_0025) == 37, "offset mismatch");
+static_assert(offsetof(LivingAttrib_layout32, _pad_0028) == 40, "offset mismatch");
+static_assert(offsetof(LivingAttrib_layout32, _pad_0034) == 52, "offset mismatch");
+static_assert(offsetof(LivingAttrib_layout32, _pad_0038) == 56, "offset mismatch");
+static_assert(offsetof(LivingAttrib_layout32, _pad_0040) == 64, "offset mismatch");
+static_assert(offsetof(LivingAttrib_layout32, _pad_0044) == 68, "offset mismatch");
+static_assert(offsetof(LivingAttrib_layout32, _pad_0048) == 72, "offset mismatch");
+static_assert(offsetof(LivingAttrib_layout32, _pad_0054) == 84, "offset mismatch");
+static_assert(offsetof(LivingAttrib_layout32, _pad_0058) == 88, "offset mismatch");
+static_assert(offsetof(LivingAttrib_layout32, _pad_0060) == 96, "offset mismatch");
+static_assert(offsetof(LivingAttrib_layout32, _pad_0064) == 100, "offset mismatch");
+static_assert(offsetof(LivingAttrib_layout32, _pad_0080) == 128, "offset mismatch");
+static_assert(offsetof(LivingAttrib_layout32, _pad_0084) == 132, "offset mismatch");
+static_assert(offsetof(LivingAttrib_layout32, _pad_0094) == 148, "offset mismatch");

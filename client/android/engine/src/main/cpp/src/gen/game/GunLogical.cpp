@@ -168,3 +168,8 @@ static_assert(offsetof(GunLogical_layout32, f0034_f32) == 52, "offset mismatch")
 static_assert(offsetof(GunLogical_layout32, f0038_f32) == 56, "offset mismatch");
 static_assert(offsetof(GunLogical_layout32, f003c_u32) == 60, "offset mismatch");
 static_assert(offsetof(GunLogical_layout32, f0040_u32) == 64, "offset mismatch");
+static_assert(offsetof(GunLogical_layout32, _pad_001c) == 28, "offset mismatch");
+static_assert(offsetof(GunLogical_layout32, _pad_002a) == 42, "offset mismatch");
+static_assert(offsetof(GunLogical_layout32, _pad_0044) == 68, "offset mismatch");
+static_assert(offsetof(GunLogical_layout32, _pad_0060) == 96, "offset mismatch");
+static_assert(offsetof(GunLogical_layout32, _pad_0068) == 104, "offset mismatch");

@@ -17,3 +17,6 @@ void EcosystemDesert::addEcoUnits(WorldProxy*, ChunkRandGen*, int, int)
 static_assert(sizeof(EcosystemDesert_layout32) == 188, "sizeof mismatch for EcosystemDesert");
 static_assert(offsetof(EcosystemDesert_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(EcosystemDesert_layout32, f00b8_ptr) == 184, "offset mismatch");
+static_assert(offsetof(EcosystemDesert_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(EcosystemDesert_layout32, _pad_002b) == 43, "offset mismatch");
+static_assert(offsetof(EcosystemDesert_layout32, _pad_002e) == 46, "offset mismatch");

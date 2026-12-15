@@ -4,6 +4,8 @@
 #include "gen/th_abi.h"
 #include "gen/physics/CollisionDetect.h"
 #include "gen/game/WCoord.h"
+#include "game/World.h"
+#include "gen/game/ClientActorMgr.h"
 
 BlockMaterial::BlockMaterial()
 {
@@ -617,12 +619,32 @@ void BlockMaterial::clearBlockProtoMesh(int a1)
   return;
 }
 
-void BlockMaterial::doDropItem(World*, WCoord const&, int, int, int)
+void BlockMaterial::doDropItem(World* a1, WCoord const& a2, int a3, int a4, int a5)
 {
+  /* 两个数量都大于 0 且世界允许该方块设置时, 取世界的角色管理器,
+     把方块坐标三轴都换算成 1/100 格并加半格, 再生成掉落物. */
+  if (a3 <= 0 || a4 <= 0) {
+    return;
+  }
+  if (static_cast<int>(a1->CheckBlockSettingEnable(reinterpret_cast<uintptr_t>(this), 8)) <= 0) {
+    return;
+  }
+  ClientActorMgr* mgr =
+      reinterpret_cast<ClientActorMgr *>(static_cast<uintptr_t>(a1->getActorMgr()));
+  const int* c = reinterpret_cast<const int *>(&a2);
+  int pos[3];
+  pos[0] = c[0] * 100 + 0x32;
+  pos[1] = c[1] * 100 + 0x32;
+  pos[2] = c[2] * 100 + 0x32;
+  mgr->spawnItem(reinterpret_cast<uintptr_t>(pos), a3, a4, a5);
+  return;
 }
 
-unsigned int BlockMaterial::getBlockColor(int)
+unsigned int BlockMaterial::getBlockColor(int a1)
 {
+  /* 原库把索引限定在 16 个色槽内, 取槽表 +0x5c 起的一项. */
+  const uint32_t idx = (static_cast<uint32_t>(a1) < 0x10u) ? static_cast<uint32_t>(a1) : 0u;
+  return *reinterpret_cast<const uint32_t *>(reinterpret_cast<const char *>(this) + (idx + 0x16) * 4 + 4);
 }
 
 undefined4 BlockMaterial::getBlockIcing(WorldProxy*, WCoord const&, bool)
@@ -775,3 +797,25 @@ static_assert(offsetof(BlockMaterial_layout32, f009a_u8) == 154, "offset mismatc
 static_assert(offsetof(BlockMaterial_layout32, f009b_u8) == 155, "offset mismatch");
 static_assert(offsetof(BlockMaterial_layout32, f009c_u32) == 156, "offset mismatch");
 static_assert(offsetof(BlockMaterial_layout32, f00a0_u32) == 160, "offset mismatch");
+static_assert(offsetof(BlockMaterial_layout32, _pad_0005) == 5, "offset mismatch");
+static_assert(offsetof(BlockMaterial_layout32, _pad_0006) == 6, "offset mismatch");
+static_assert(offsetof(BlockMaterial_layout32, _pad_0010) == 16, "offset mismatch");
+static_assert(offsetof(BlockMaterial_layout32, _pad_0027) == 39, "offset mismatch");
+static_assert(offsetof(BlockMaterial_layout32, _pad_0030) == 48, "offset mismatch");
+static_assert(offsetof(BlockMaterial_layout32, _pad_005c) == 92, "offset mismatch");
+static_assert(offsetof(BlockMaterial_layout32, _pad_0060) == 96, "offset mismatch");
+static_assert(offsetof(BlockMaterial_layout32, _pad_0064) == 100, "offset mismatch");
+static_assert(offsetof(BlockMaterial_layout32, _pad_0068) == 104, "offset mismatch");
+static_assert(offsetof(BlockMaterial_layout32, _pad_006c) == 108, "offset mismatch");
+static_assert(offsetof(BlockMaterial_layout32, _pad_0070) == 112, "offset mismatch");
+static_assert(offsetof(BlockMaterial_layout32, _pad_0074) == 116, "offset mismatch");
+static_assert(offsetof(BlockMaterial_layout32, _pad_0078) == 120, "offset mismatch");
+static_assert(offsetof(BlockMaterial_layout32, _pad_007c) == 124, "offset mismatch");
+static_assert(offsetof(BlockMaterial_layout32, _pad_0080) == 128, "offset mismatch");
+static_assert(offsetof(BlockMaterial_layout32, _pad_0084) == 132, "offset mismatch");
+static_assert(offsetof(BlockMaterial_layout32, _pad_0088) == 136, "offset mismatch");
+static_assert(offsetof(BlockMaterial_layout32, _pad_008c) == 140, "offset mismatch");
+static_assert(offsetof(BlockMaterial_layout32, _pad_0090) == 144, "offset mismatch");
+static_assert(offsetof(BlockMaterial_layout32, _pad_0094) == 148, "offset mismatch");
+static_assert(offsetof(BlockMaterial_layout32, _pad_0098) == 152, "offset mismatch");
+static_assert(offsetof(BlockMaterial_layout32, _pad_00a4) == 164, "offset mismatch");

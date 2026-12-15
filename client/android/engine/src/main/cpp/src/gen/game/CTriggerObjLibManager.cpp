@@ -353,3 +353,4 @@ static_assert(offsetof(CTriggerObjLibManager_layout32, f0038_u32) == 56, "offset
 static_assert(offsetof(CTriggerObjLibManager_layout32, f003c_u32) == 60, "offset mismatch");
 static_assert(offsetof(CTriggerObjLibManager_layout32, f0040_u32) == 64, "offset mismatch");
 static_assert(offsetof(CTriggerObjLibManager_layout32, f0044_u8) == 68, "offset mismatch");
+static_assert(offsetof(CTriggerObjLibManager_layout32, _pad_0045) == 69, "offset mismatch");

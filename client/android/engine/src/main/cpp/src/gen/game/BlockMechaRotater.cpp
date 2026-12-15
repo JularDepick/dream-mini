@@ -161,3 +161,9 @@ static_assert(offsetof(BlockMechaRotater_layout32, f00cc_u32) == 204, "offset mi
 static_assert(offsetof(BlockMechaRotater_layout32, f00d0_u32) == 208, "offset mismatch");
 static_assert(offsetof(BlockMechaRotater_layout32, f00d4_u32) == 212, "offset mismatch");
 static_assert(offsetof(BlockMechaRotater_layout32, f00d8_u32) == 216, "offset mismatch");
+static_assert(offsetof(BlockMechaRotater_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BlockMechaRotater_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(BlockMechaRotater_layout32, _pad_002a) == 42, "offset mismatch");
+static_assert(offsetof(BlockMechaRotater_layout32, _pad_0036) == 54, "offset mismatch");
+static_assert(offsetof(BlockMechaRotater_layout32, _pad_00dc) == 220, "offset mismatch");
+static_assert(offsetof(BlockMechaRotater_layout32, _pad_0150) == 336, "offset mismatch");

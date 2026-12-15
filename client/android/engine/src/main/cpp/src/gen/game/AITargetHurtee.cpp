@@ -60,3 +60,6 @@ static_assert(offsetof(AITargetHurtee_layout32, f0008_ptr) == 8, "offset mismatc
 static_assert(offsetof(AITargetHurtee_layout32, f0014_u32) == 20, "offset mismatch");
 static_assert(offsetof(AITargetHurtee_layout32, f0018_u8) == 24, "offset mismatch");
 static_assert(offsetof(AITargetHurtee_layout32, f0019_u8) == 25, "offset mismatch");
+static_assert(offsetof(AITargetHurtee_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(AITargetHurtee_layout32, _pad_000c) == 12, "offset mismatch");
+static_assert(offsetof(AITargetHurtee_layout32, _pad_001a) == 26, "offset mismatch");

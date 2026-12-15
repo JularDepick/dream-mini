@@ -148,3 +148,15 @@ static_assert(offsetof(BasketBallLocoMotion_layout32, f014c_u32) == 332, "offset
 static_assert(offsetof(BasketBallLocoMotion_layout32, f0150_u32) == 336, "offset mismatch");
 static_assert(offsetof(BasketBallLocoMotion_layout32, f0154_u32) == 340, "offset mismatch");
 static_assert(offsetof(BasketBallLocoMotion_layout32, f0158_u8) == 344, "offset mismatch");
+static_assert(offsetof(BasketBallLocoMotion_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BasketBallLocoMotion_layout32, _pad_000c) == 12, "offset mismatch");
+static_assert(offsetof(BasketBallLocoMotion_layout32, _pad_0010) == 16, "offset mismatch");
+static_assert(offsetof(BasketBallLocoMotion_layout32, _pad_0020) == 32, "offset mismatch");
+static_assert(offsetof(BasketBallLocoMotion_layout32, _pad_0030) == 48, "offset mismatch");
+static_assert(offsetof(BasketBallLocoMotion_layout32, _pad_0048) == 72, "offset mismatch");
+static_assert(offsetof(BasketBallLocoMotion_layout32, _pad_0088) == 136, "offset mismatch");
+static_assert(offsetof(BasketBallLocoMotion_layout32, _pad_00a9) == 169, "offset mismatch");
+static_assert(offsetof(BasketBallLocoMotion_layout32, _pad_00ec) == 236, "offset mismatch");
+static_assert(offsetof(BasketBallLocoMotion_layout32, _pad_00fc) == 252, "offset mismatch");
+static_assert(offsetof(BasketBallLocoMotion_layout32, _pad_0138) == 312, "offset mismatch");
+static_assert(offsetof(BasketBallLocoMotion_layout32, _pad_0159) == 345, "offset mismatch");

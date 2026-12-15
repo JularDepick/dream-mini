@@ -242,3 +242,8 @@ static_assert(offsetof(ContainerWorksite_layout32, f0090_u32) == 144, "offset mi
 static_assert(offsetof(ContainerWorksite_layout32, f0094_u32) == 148, "offset mismatch");
 static_assert(offsetof(ContainerWorksite_layout32, f0098_u32) == 152, "offset mismatch");
 static_assert(offsetof(ContainerWorksite_layout32, f009c_u32) == 156, "offset mismatch");
+static_assert(offsetof(ContainerWorksite_layout32, _pad_0008) == 8, "offset mismatch");
+static_assert(offsetof(ContainerWorksite_layout32, _pad_0011) == 17, "offset mismatch");
+static_assert(offsetof(ContainerWorksite_layout32, _pad_0034) == 52, "offset mismatch");
+static_assert(offsetof(ContainerWorksite_layout32, _pad_0042) == 66, "offset mismatch");
+static_assert(offsetof(ContainerWorksite_layout32, _pad_0075) == 117, "offset mismatch");

@@ -140,3 +140,8 @@ static_assert(offsetof(AILeopardAtk_layout32, f0044_u32) == 68, "offset mismatch
 static_assert(offsetof(AILeopardAtk_layout32, f0048_u32) == 72, "offset mismatch");
 static_assert(offsetof(AILeopardAtk_layout32, f004c_u32) == 76, "offset mismatch");
 static_assert(offsetof(AILeopardAtk_layout32, f0050_ptr) == 80, "offset mismatch");
+static_assert(offsetof(AILeopardAtk_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(AILeopardAtk_layout32, _pad_000c) == 12, "offset mismatch");
+static_assert(offsetof(AILeopardAtk_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(AILeopardAtk_layout32, _pad_0020) == 32, "offset mismatch");
+static_assert(offsetof(AILeopardAtk_layout32, _pad_0039) == 57, "offset mismatch");

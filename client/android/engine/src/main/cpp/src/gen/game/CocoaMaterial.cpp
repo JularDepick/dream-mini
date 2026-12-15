@@ -136,3 +136,10 @@ static_assert(offsetof(CocoaMaterial_layout32, f0014_u32) == 20, "offset mismatc
 static_assert(offsetof(CocoaMaterial_layout32, f00a8_u32) == 168, "offset mismatch");
 static_assert(offsetof(CocoaMaterial_layout32, f00ac_u32) == 172, "offset mismatch");
 static_assert(offsetof(CocoaMaterial_layout32, f00b0_u32) == 176, "offset mismatch");
+static_assert(offsetof(CocoaMaterial_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(CocoaMaterial_layout32, _pad_0010) == 16, "offset mismatch");
+static_assert(offsetof(CocoaMaterial_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(CocoaMaterial_layout32, _pad_002a) == 42, "offset mismatch");
+static_assert(offsetof(CocoaMaterial_layout32, _pad_002d) == 45, "offset mismatch");
+static_assert(offsetof(CocoaMaterial_layout32, _pad_00b4) == 180, "offset mismatch");
+static_assert(offsetof(CocoaMaterial_layout32, _pad_00cc) == 204, "offset mismatch");

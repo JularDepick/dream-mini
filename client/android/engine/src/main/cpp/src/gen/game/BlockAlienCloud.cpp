@@ -56,3 +56,5 @@ int * BlockAlienCloud::newObject()
 static_assert(sizeof(BlockAlienCloud_layout32) == 140, "sizeof mismatch for BlockAlienCloud");
 static_assert(offsetof(BlockAlienCloud_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(BlockAlienCloud_layout32, f0008_u32) == 8, "offset mismatch");
+static_assert(offsetof(BlockAlienCloud_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BlockAlienCloud_layout32, _pad_000c) == 12, "offset mismatch");

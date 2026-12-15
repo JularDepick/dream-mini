@@ -105,6 +105,24 @@ undefined4 ActorFlySnakeGod::attackAndCollideActors(_cg_tmpl_std_vector_ClientAc
 
 undefined4 ActorFlySnakeGod::clearAtkTarget()
 {
+  /* 原库清掉攻击目标与寻路, 再按目标坐标向寻路要路径: 拿不到路径时状态置 3,
+     拿到则用速度的 1.5 倍调寻路并置状态 4. */
+  setToAttackTarget(0);
+  setAtkingTarget(0);
+  NavigationPath *const nav =
+      reinterpret_cast<NavigationPath *>(static_cast<uintptr_t>(f00bc_u32));
+  nav->clearPathEntity();
+  const uintptr_t path = reinterpret_cast<uintptr_t>(
+      nav->getPathTo(static_cast<int>(f0278_u32), static_cast<int>(f027c_u32),
+                     static_cast<int>(f0280_u32), -1, -1));
+  if (path == 0) {
+    setStatus(static_cast<FlySnakeGodStatus>(3));
+  } else {
+    nav->tryMoveTo(static_cast<int>(f0278_u32), static_cast<int>(f027c_u32),
+                   static_cast<int>(f0280_u32), f0260_f32 * 1.5f, -1, -1, false);
+    setStatus(static_cast<FlySnakeGodStatus>(4));
+  }
+  return (undefined4)0;
 }
 
 undefined4 ActorFlySnakeGod::destroyBlocksInBox(CollideAABB const&)
@@ -278,3 +296,14 @@ static_assert(offsetof(ActorFlySnakeGod_layout32, f028c_u32) == 652, "offset mis
 static_assert(offsetof(ActorFlySnakeGod_layout32, f0290_u32) == 656, "offset mismatch");
 static_assert(offsetof(ActorFlySnakeGod_layout32, f0294_u32) == 660, "offset mismatch");
 static_assert(offsetof(ActorFlySnakeGod_layout32, f0298_u32) == 664, "offset mismatch");
+static_assert(offsetof(ActorFlySnakeGod_layout32, _pad_0008) == 8, "offset mismatch");
+static_assert(offsetof(ActorFlySnakeGod_layout32, _pad_0058) == 88, "offset mismatch");
+static_assert(offsetof(ActorFlySnakeGod_layout32, _pad_0074) == 116, "offset mismatch");
+static_assert(offsetof(ActorFlySnakeGod_layout32, _pad_0084) == 132, "offset mismatch");
+static_assert(offsetof(ActorFlySnakeGod_layout32, _pad_0094) == 148, "offset mismatch");
+static_assert(offsetof(ActorFlySnakeGod_layout32, _pad_00b8) == 184, "offset mismatch");
+static_assert(offsetof(ActorFlySnakeGod_layout32, _pad_00c0) == 192, "offset mismatch");
+static_assert(offsetof(ActorFlySnakeGod_layout32, _pad_01a4) == 420, "offset mismatch");
+static_assert(offsetof(ActorFlySnakeGod_layout32, _pad_0264) == 612, "offset mismatch");
+static_assert(offsetof(ActorFlySnakeGod_layout32, _pad_029c) == 668, "offset mismatch");
+static_assert(offsetof(ActorFlySnakeGod_layout32, _pad_02ac) == 684, "offset mismatch");

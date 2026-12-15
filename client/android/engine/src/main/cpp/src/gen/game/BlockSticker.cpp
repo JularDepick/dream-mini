@@ -79,3 +79,4 @@ undefined4 BlockSticker::newObject()
 static_assert(sizeof(BlockSticker_layout32) == 12, "sizeof mismatch for BlockSticker");
 static_assert(offsetof(BlockSticker_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(BlockSticker_layout32, f0008_u32) == 8, "offset mismatch");
+static_assert(offsetof(BlockSticker_layout32, _pad_0004) == 4, "offset mismatch");

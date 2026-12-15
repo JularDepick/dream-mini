@@ -77,3 +77,12 @@ static_assert(offsetof(ChunkGenNormal_layout32, f00e8_u32) == 232, "offset misma
 static_assert(offsetof(ChunkGenNormal_layout32, f00f4_u32) == 244, "offset mismatch");
 static_assert(offsetof(ChunkGenNormal_layout32, f0100_u32) == 256, "offset mismatch");
 static_assert(offsetof(ChunkGenNormal_layout32, f010c_u32) == 268, "offset mismatch");
+static_assert(offsetof(ChunkGenNormal_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(ChunkGenNormal_layout32, _pad_001c) == 28, "offset mismatch");
+static_assert(offsetof(ChunkGenNormal_layout32, _pad_003c) == 60, "offset mismatch");
+static_assert(offsetof(ChunkGenNormal_layout32, _pad_0058) == 88, "offset mismatch");
+static_assert(offsetof(ChunkGenNormal_layout32, _pad_00d4) == 212, "offset mismatch");
+static_assert(offsetof(ChunkGenNormal_layout32, _pad_00e0) == 224, "offset mismatch");
+static_assert(offsetof(ChunkGenNormal_layout32, _pad_00ec) == 236, "offset mismatch");
+static_assert(offsetof(ChunkGenNormal_layout32, _pad_00f8) == 248, "offset mismatch");
+static_assert(offsetof(ChunkGenNormal_layout32, _pad_0104) == 260, "offset mismatch");

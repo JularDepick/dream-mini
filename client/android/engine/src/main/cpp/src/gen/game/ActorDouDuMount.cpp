@@ -260,6 +260,23 @@ static_assert(offsetof(ActorDouDuMount_layout32, f03a4_u32) == 932, "offset mism
 static_assert(offsetof(ActorDouDuMount_layout32, f03f8_u32) == 1016, "offset mismatch");
 static_assert(offsetof(ActorDouDuMount_layout32, f0420_u32) == 1056, "offset mismatch");
 static_assert(offsetof(ActorDouDuMount_layout32, f0428_u8) == 1064, "offset mismatch");
+static_assert(offsetof(ActorDouDuMount_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(ActorDouDuMount_layout32, _pad_0048) == 72, "offset mismatch");
+static_assert(offsetof(ActorDouDuMount_layout32, _pad_00ac) == 172, "offset mismatch");
+static_assert(offsetof(ActorDouDuMount_layout32, _pad_00b4) == 180, "offset mismatch");
+static_assert(offsetof(ActorDouDuMount_layout32, _pad_00c9) == 201, "offset mismatch");
+static_assert(offsetof(ActorDouDuMount_layout32, _pad_00d8) == 216, "offset mismatch");
+static_assert(offsetof(ActorDouDuMount_layout32, _pad_010b) == 267, "offset mismatch");
+static_assert(offsetof(ActorDouDuMount_layout32, _pad_01fc) == 508, "offset mismatch");
+static_assert(offsetof(ActorDouDuMount_layout32, _pad_0204) == 516, "offset mismatch");
+static_assert(offsetof(ActorDouDuMount_layout32, _pad_0214) == 532, "offset mismatch");
+static_assert(offsetof(ActorDouDuMount_layout32, _pad_02d0) == 720, "offset mismatch");
+static_assert(offsetof(ActorDouDuMount_layout32, _pad_02fc) == 764, "offset mismatch");
+static_assert(offsetof(ActorDouDuMount_layout32, _pad_0318) == 792, "offset mismatch");
+static_assert(offsetof(ActorDouDuMount_layout32, _pad_03a8) == 936, "offset mismatch");
+static_assert(offsetof(ActorDouDuMount_layout32, _pad_03fc) == 1020, "offset mismatch");
+static_assert(offsetof(ActorDouDuMount_layout32, _pad_0424) == 1060, "offset mismatch");
+static_assert(offsetof(ActorDouDuMount_layout32, _pad_0429) == 1065, "offset mismatch");
 
 void ActorDouDuMount::_vt207()
 {

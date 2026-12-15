@@ -116,3 +116,13 @@ static_assert(offsetof(ClientActorImpulse_layout32, f0208_u32) == 520, "offset m
 static_assert(offsetof(ClientActorImpulse_layout32, f020c_u32) == 524, "offset mismatch");
 static_assert(offsetof(ClientActorImpulse_layout32, f0240_u32) == 576, "offset mismatch");
 static_assert(offsetof(ClientActorImpulse_layout32, f0244_u32) == 580, "offset mismatch");
+static_assert(offsetof(ClientActorImpulse_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(ClientActorImpulse_layout32, _pad_0094) == 148, "offset mismatch");
+static_assert(offsetof(ClientActorImpulse_layout32, _pad_00ac) == 172, "offset mismatch");
+static_assert(offsetof(ClientActorImpulse_layout32, _pad_01bd) == 445, "offset mismatch");
+static_assert(offsetof(ClientActorImpulse_layout32, _pad_01d8) == 472, "offset mismatch");
+static_assert(offsetof(ClientActorImpulse_layout32, _pad_01dd) == 477, "offset mismatch");
+static_assert(offsetof(ClientActorImpulse_layout32, _pad_0200) == 512, "offset mismatch");
+static_assert(offsetof(ClientActorImpulse_layout32, _pad_0210) == 528, "offset mismatch");
+static_assert(offsetof(ClientActorImpulse_layout32, _pad_0248) == 584, "offset mismatch");
+static_assert(offsetof(ClientActorImpulse_layout32, _pad_0250) == 592, "offset mismatch");

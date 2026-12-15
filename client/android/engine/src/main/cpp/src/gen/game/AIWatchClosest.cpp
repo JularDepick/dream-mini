@@ -55,3 +55,4 @@ static_assert(offsetof(AIWatchClosest_layout32, f0010_u32) == 16, "offset mismat
 static_assert(offsetof(AIWatchClosest_layout32, f0018_u32) == 24, "offset mismatch");
 static_assert(offsetof(AIWatchClosest_layout32, f001c_u32) == 28, "offset mismatch");
 static_assert(offsetof(AIWatchClosest_layout32, f0020_u32) == 32, "offset mismatch");
+static_assert(offsetof(AIWatchClosest_layout32, _pad_0014) == 20, "offset mismatch");

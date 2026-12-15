@@ -172,3 +172,5 @@ static_assert(offsetof(LayoutDim_layout32, f0001_u8) == 1, "offset mismatch");
 static_assert(offsetof(LayoutDim_layout32, f0002_u8) == 2, "offset mismatch");
 static_assert(offsetof(LayoutDim_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(LayoutDim_layout32, f0008_u32) == 8, "offset mismatch");
+static_assert(offsetof(LayoutDim_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(LayoutDim_layout32, _pad_0003) == 3, "offset mismatch");

@@ -20,3 +20,7 @@ uint Explosion::getExploder()
 static_assert(sizeof(Explosion_layout32) == 32, "sizeof mismatch for Explosion");
 static_assert(offsetof(Explosion_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(Explosion_layout32, f0008_u32) == 8, "offset mismatch");
+static_assert(offsetof(Explosion_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(Explosion_layout32, _pad_000c) == 12, "offset mismatch");
+static_assert(offsetof(Explosion_layout32, f001d_u8) == 29, "offset mismatch");
+static_assert(offsetof(Explosion_layout32, _pad_001e) == 30, "offset mismatch");

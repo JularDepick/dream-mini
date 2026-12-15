@@ -210,3 +210,5 @@ static_assert(offsetof(CTriggerLivingToolMgr_layout32, f0068_u32) == 104, "offse
 static_assert(offsetof(CTriggerLivingToolMgr_layout32, f006c_u32) == 108, "offset mismatch");
 static_assert(offsetof(CTriggerLivingToolMgr_layout32, f0070_u32) == 112, "offset mismatch");
 static_assert(offsetof(CTriggerLivingToolMgr_layout32, f0074_u32) == 116, "offset mismatch");
+static_assert(offsetof(CTriggerLivingToolMgr_layout32, _pad_001c) == 28, "offset mismatch");
+static_assert(offsetof(CTriggerLivingToolMgr_layout32, _pad_004c) == 76, "offset mismatch");

@@ -64,3 +64,4 @@ int * BlockGodStatueBase::newObject()
 static_assert(sizeof(BlockGodStatueBase_layout32) == 16, "sizeof mismatch for BlockGodStatueBase");
 static_assert(offsetof(BlockGodStatueBase_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(BlockGodStatueBase_layout32, f000c_u32) == 12, "offset mismatch");
+static_assert(offsetof(BlockGodStatueBase_layout32, _pad_0004) == 4, "offset mismatch");

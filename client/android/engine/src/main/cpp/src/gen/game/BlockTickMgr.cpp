@@ -198,3 +198,8 @@ static_assert(offsetof(BlockTickMgr_layout32, f0094_u32) == 148, "offset mismatc
 static_assert(offsetof(BlockTickMgr_layout32, f0098_u32) == 152, "offset mismatch");
 static_assert(offsetof(BlockTickMgr_layout32, f009c_u32) == 156, "offset mismatch");
 static_assert(offsetof(BlockTickMgr_layout32, f00a0_u32) == 160, "offset mismatch");
+static_assert(offsetof(BlockTickMgr_layout32, _pad_0008) == 8, "offset mismatch");
+static_assert(offsetof(BlockTickMgr_layout32, _pad_0028) == 40, "offset mismatch");
+static_assert(offsetof(BlockTickMgr_layout32, _pad_0038) == 56, "offset mismatch");
+static_assert(offsetof(BlockTickMgr_layout32, _pad_005c) == 92, "offset mismatch");
+static_assert(offsetof(BlockTickMgr_layout32, _pad_0090) == 144, "offset mismatch");

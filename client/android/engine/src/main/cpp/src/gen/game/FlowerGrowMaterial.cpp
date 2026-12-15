@@ -114,3 +114,9 @@ static_assert(offsetof(FlowerGrowMaterial_layout32, f00b8_u32) == 184, "offset m
 static_assert(offsetof(FlowerGrowMaterial_layout32, f00bc_u32) == 188, "offset mismatch");
 static_assert(offsetof(FlowerGrowMaterial_layout32, f00c0_u32) == 192, "offset mismatch");
 static_assert(offsetof(FlowerGrowMaterial_layout32, f00c4_u32) == 196, "offset mismatch");
+static_assert(offsetof(FlowerGrowMaterial_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(FlowerGrowMaterial_layout32, _pad_000c) == 12, "offset mismatch");
+static_assert(offsetof(FlowerGrowMaterial_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(FlowerGrowMaterial_layout32, _pad_002b) == 43, "offset mismatch");
+static_assert(offsetof(FlowerGrowMaterial_layout32, _pad_0031) == 49, "offset mismatch");
+static_assert(offsetof(FlowerGrowMaterial_layout32, _pad_00c8) == 200, "offset mismatch");

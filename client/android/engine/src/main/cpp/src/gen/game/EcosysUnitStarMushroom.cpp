@@ -49,3 +49,5 @@ static_assert(offsetof(EcosysUnitStarMushroom_layout32, f0008_u32) == 8, "offset
 static_assert(offsetof(EcosysUnitStarMushroom_layout32, f000c_u32) == 12, "offset mismatch");
 static_assert(offsetof(EcosysUnitStarMushroom_layout32, f0010_u32) == 16, "offset mismatch");
 static_assert(offsetof(EcosysUnitStarMushroom_layout32, f0014_u8) == 20, "offset mismatch");
+static_assert(offsetof(EcosysUnitStarMushroom_layout32, _pad_0005) == 5, "offset mismatch");
+static_assert(offsetof(EcosysUnitStarMushroom_layout32, _pad_0015) == 21, "offset mismatch");

@@ -47,3 +47,9 @@ static_assert(offsetof(BuddyWorldDesc_layout32, f003c_u32) == 60, "offset mismat
 static_assert(offsetof(BuddyWorldDesc_layout32, f0040_u32) == 64, "offset mismatch");
 static_assert(offsetof(BuddyWorldDesc_layout32, f0044_u32) == 68, "offset mismatch");
 static_assert(offsetof(BuddyWorldDesc_layout32, f0048_u32) == 72, "offset mismatch");
+static_assert(offsetof(BuddyWorldDesc_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(BuddyWorldDesc_layout32, _pad_0002) == 2, "offset mismatch");
+static_assert(offsetof(BuddyWorldDesc_layout32, _pad_0003) == 3, "offset mismatch");
+static_assert(offsetof(BuddyWorldDesc_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(BuddyWorldDesc_layout32, _pad_0024) == 36, "offset mismatch");
+static_assert(offsetof(BuddyWorldDesc_layout32, _pad_004c) == 76, "offset mismatch");

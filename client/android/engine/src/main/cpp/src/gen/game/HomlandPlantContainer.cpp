@@ -149,3 +149,10 @@ static_assert(offsetof(HomlandPlantContainer_layout32, f0094_u32) == 148, "offse
 static_assert(offsetof(HomlandPlantContainer_layout32, f0098_u32) == 152, "offset mismatch");
 static_assert(offsetof(HomlandPlantContainer_layout32, f009c_u32) == 156, "offset mismatch");
 static_assert(offsetof(HomlandPlantContainer_layout32, f00a0_u8) == 160, "offset mismatch");
+static_assert(offsetof(HomlandPlantContainer_layout32, _pad_0008) == 8, "offset mismatch");
+static_assert(offsetof(HomlandPlantContainer_layout32, _pad_0011) == 17, "offset mismatch");
+static_assert(offsetof(HomlandPlantContainer_layout32, _pad_0034) == 52, "offset mismatch");
+static_assert(offsetof(HomlandPlantContainer_layout32, _pad_0042) == 66, "offset mismatch");
+static_assert(offsetof(HomlandPlantContainer_layout32, _pad_0059) == 89, "offset mismatch");
+static_assert(offsetof(HomlandPlantContainer_layout32, _pad_0085) == 133, "offset mismatch");
+static_assert(offsetof(HomlandPlantContainer_layout32, _pad_00a1) == 161, "offset mismatch");

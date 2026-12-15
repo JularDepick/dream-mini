@@ -2,6 +2,8 @@
 // class: BTNodeRandom
 #include "gen/game/BTNodeRandom.h"
 #include "gen/game/_rebuild32.h"
+#include <cstring>
+#include <vector>
 
 // ---- BTNodeRandom @ 00fbee0c
 BTNodeRandom::BTNodeRandom()
@@ -71,8 +73,24 @@ uint BTNodeRandom::RunActiveChild(BTNodeRunData const& p1)
   return ((uint (*)(uintptr_t, BTNodeRunData const&))(*(uintptr_t*)(vt + thVSlot<0x20>())))(obj, p1);
 }
 
-void BTNodeRandom::AddWeight(unsigned int, int)
+void BTNodeRandom::AddWeight(unsigned int uIndex, int iWeight)
 {
+  /* 原库把 +0x50 的权重向量扩到至少 uIndex + 1 项: 项数不足时用 fill_insert 追加 iWeight,
+     刚好等于时直接返回, 超过时把尾指针收到 uIndex + 1 处. */
+  const uint32_t count =
+      static_cast<uint32_t>((static_cast<int32_t>(f0054_ptr) - static_cast<int32_t>(f0050_ptr)) >> 2);
+  if (uIndex < count) {
+    return;
+  }
+  const unsigned int need = uIndex + 1;
+  if (need > count) {
+    std::vector<int> *weights =
+        reinterpret_cast<std::vector<int> *>(reinterpret_cast<char *>(this) + 0x50);
+    weights->insert(weights->end(), need - count, iWeight);
+  } else if (need < count) {
+    f0054_ptr = static_cast<uint32_t>(f0050_ptr + need * 4);
+  }
+  return;
 }
 
 // ---- CalcTotalWeight @ 00fbee68
@@ -109,8 +127,25 @@ int BTNodeRandom::RandomIdxByWeight()
   return (int)0;
 }
 
-void BTNodeRandom::RemoveWeight(unsigned int)
+void BTNodeRandom::RemoveWeight(unsigned int a1)
 {
+  /* 原库把 +0x50 起的权重向量第 a1 项去掉: 后续元素前移, 尾指针减 4. */
+  const uintptr_t begin = f0050_ptr;
+  uintptr_t end = f0054_ptr;
+  if (a1 < ((end - begin) >> 2)) {
+    const uintptr_t dst = begin + static_cast<uintptr_t>(a1) * 4;
+    uintptr_t src = dst + 4;
+    if (end != src) {
+      if (((end - src) >> 2) != 0) {
+        std::memmove(reinterpret_cast<void *>(dst), reinterpret_cast<void *>(src), end - src);
+        src = f0054_ptr;
+      } else {
+        src = end;
+      }
+    }
+    f0054_ptr = static_cast<uint32_t>(src - 4);
+  }
+  return;
 }
 
 // ---- SetWeight @ 00fbef2c
@@ -150,3 +185,5 @@ static_assert(offsetof(BTNodeRandom_layout32, f004c_u32) == 76, "offset mismatch
 static_assert(offsetof(BTNodeRandom_layout32, f0050_ptr) == 80, "offset mismatch");
 static_assert(offsetof(BTNodeRandom_layout32, f0054_ptr) == 84, "offset mismatch");
 static_assert(offsetof(BTNodeRandom_layout32, f0058_u32) == 88, "offset mismatch");
+static_assert(offsetof(BTNodeRandom_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BTNodeRandom_layout32, _pad_003c) == 60, "offset mismatch");

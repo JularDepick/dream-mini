@@ -74,3 +74,4 @@ undefined4 TEventHandle::UnSubscibe(IEventExcute*, unsigned short, unsigned char
 static_assert(sizeof(TEventHandle_layout32) == 36, "sizeof mismatch for TEventHandle");
 static_assert(offsetof(TEventHandle_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(TEventHandle_layout32, f0008_u32) == 8, "offset mismatch");
+static_assert(offsetof(TEventHandle_layout32, f0020_i32) == 32, "offset mismatch");

@@ -151,3 +151,9 @@ static_assert(offsetof(DoorMaterial_layout32, f002b_u8) == 43, "offset mismatch"
 static_assert(offsetof(DoorMaterial_layout32, f00a4_u32) == 164, "offset mismatch");
 static_assert(offsetof(DoorMaterial_layout32, f00a8_u32) == 168, "offset mismatch");
 static_assert(offsetof(DoorMaterial_layout32, f00ac_u8) == 172, "offset mismatch");
+static_assert(offsetof(DoorMaterial_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(DoorMaterial_layout32, _pad_000c) == 12, "offset mismatch");
+static_assert(offsetof(DoorMaterial_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(DoorMaterial_layout32, _pad_002c) == 44, "offset mismatch");
+static_assert(offsetof(DoorMaterial_layout32, _pad_00ad) == 173, "offset mismatch");
+static_assert(offsetof(DoorMaterial_layout32, _pad_00bc) == 188, "offset mismatch");

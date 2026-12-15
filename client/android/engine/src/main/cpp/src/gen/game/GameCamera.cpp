@@ -347,3 +347,10 @@ static_assert(offsetof(GameCamera_layout32, f009c_u32) == 156, "offset mismatch"
 static_assert(offsetof(GameCamera_layout32, f00a0_u32) == 160, "offset mismatch");
 static_assert(offsetof(GameCamera_layout32, f00a4_u32) == 164, "offset mismatch");
 static_assert(offsetof(GameCamera_layout32, f00a8_u32) == 168, "offset mismatch");
+static_assert(offsetof(GameCamera_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(GameCamera_layout32, _pad_0003) == 3, "offset mismatch");
+static_assert(offsetof(GameCamera_layout32, _pad_000a) == 10, "offset mismatch");
+static_assert(offsetof(GameCamera_layout32, _pad_0060) == 96, "offset mismatch");
+static_assert(offsetof(GameCamera_layout32, _pad_0062) == 98, "offset mismatch");
+static_assert(offsetof(GameCamera_layout32, _pad_0074) == 116, "offset mismatch");
+static_assert(offsetof(GameCamera_layout32, _pad_0086) == 134, "offset mismatch");

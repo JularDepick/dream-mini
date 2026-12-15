@@ -4,6 +4,7 @@
 #include "game/World.h"
 #include "game/ClientActor.h"
 #include "gen/game/RenderBlockMaterial.h"
+#include "gen/game/BlockTickMgr.h"
 #include "gen/th_abi.h"
 
 // ---- BlockSensor @ 006e0114 ----
@@ -59,8 +60,21 @@ undefined4 BlockSensor::createContainer(World*, WCoord const&)
   return (undefined4)0;
 }
 
-void BlockSensor::blockTick(World*, WCoord const&)
+void BlockSensor::blockTick(World* a1, WCoord const& a2)
 {
+  /* 原库取 world->getBlockData(&pos): 若 0x4 位 (data<<29 符号) 置位, 把 (data&3)|8 写成 3
+     并对 BlockTickMgr::scheduleBlockUpdate(&pos, this->f0008, 10, -1) 排程;
+     否则若 0x8 位置位, 把 data&3 写成 3. */
+  const uint32_t data = static_cast<uint32_t>(a1->getBlockData(reinterpret_cast<uintptr_t>(&a2)));
+  if ((static_cast<int32_t>(data << 29)) < 0) {
+    a1->setBlockData(reinterpret_cast<uintptr_t>(&a2), static_cast<int>((data & 3) | 8), 3);
+    BlockTickMgr *const bt =
+        reinterpret_cast<BlockTickMgr *>(static_cast<uintptr_t>(a1->getBlockTickMgr()));
+    bt->scheduleBlockUpdate(a2, static_cast<int>(f0008_u32), 10, -1);
+  } else if ((data & 8) != 0) {
+    a1->setBlockData(reinterpret_cast<uintptr_t>(&a2), static_cast<int>(data & 3), 3);
+  }
+  return;
 }
 
 // ---- onBlockPlacedBy @ 0x006dfef8
@@ -132,3 +146,5 @@ static_assert(offsetof(BlockSensor_layout32, f0000_vfptr) == 0, "offset mismatch
 static_assert(offsetof(BlockSensor_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(BlockSensor_layout32, f00a8_u32) == 168, "offset mismatch");
 static_assert(offsetof(BlockSensor_layout32, f00ac_u32) == 172, "offset mismatch");
+static_assert(offsetof(BlockSensor_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BlockSensor_layout32, _pad_000c) == 12, "offset mismatch");

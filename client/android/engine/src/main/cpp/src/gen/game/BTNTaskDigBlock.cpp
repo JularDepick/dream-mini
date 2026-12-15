@@ -93,3 +93,5 @@ static_assert(offsetof(BTNTaskDigBlock_layout32, f0060_u32) == 96, "offset misma
 static_assert(offsetof(BTNTaskDigBlock_layout32, f0064_u32) == 100, "offset mismatch");
 static_assert(offsetof(BTNTaskDigBlock_layout32, f0068_u32) == 104, "offset mismatch");
 static_assert(offsetof(BTNTaskDigBlock_layout32, f006c_ptr) == 108, "offset mismatch");
+static_assert(offsetof(BTNTaskDigBlock_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BTNTaskDigBlock_layout32, _pad_0020) == 32, "offset mismatch");

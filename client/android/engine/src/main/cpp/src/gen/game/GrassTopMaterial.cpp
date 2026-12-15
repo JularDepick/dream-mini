@@ -33,3 +33,5 @@ static_assert(sizeof(GrassTopMaterial_layout32) == 64, "sizeof mismatch for Gras
 static_assert(offsetof(GrassTopMaterial_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(GrassTopMaterial_layout32, f0038_u32) == 56, "offset mismatch");
 static_assert(offsetof(GrassTopMaterial_layout32, f003c_ptr) == 60, "offset mismatch");
+static_assert(offsetof(GrassTopMaterial_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(GrassTopMaterial_layout32, _pad_000c) == 12, "offset mismatch");

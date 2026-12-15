@@ -74,3 +74,6 @@ static_assert(offsetof(GenTerrainThread_layout32, f0064_u32) == 100, "offset mis
 static_assert(offsetof(GenTerrainThread_layout32, f0068_u32) == 104, "offset mismatch");
 static_assert(offsetof(GenTerrainThread_layout32, f006c_u32) == 108, "offset mismatch");
 static_assert(offsetof(GenTerrainThread_layout32, f0070_u32) == 112, "offset mismatch");
+static_assert(offsetof(GenTerrainThread_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(GenTerrainThread_layout32, _pad_0008) == 8, "offset mismatch");
+static_assert(offsetof(GenTerrainThread_layout32, _pad_0020) == 32, "offset mismatch");

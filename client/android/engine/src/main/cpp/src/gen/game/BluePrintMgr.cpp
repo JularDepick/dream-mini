@@ -115,3 +115,9 @@ static_assert(offsetof(BluePrintMgr_layout32, f0054_u32) == 84, "offset mismatch
 static_assert(offsetof(BluePrintMgr_layout32, f0058_u32) == 88, "offset mismatch");
 static_assert(offsetof(BluePrintMgr_layout32, f005c_u32) == 92, "offset mismatch");
 static_assert(offsetof(BluePrintMgr_layout32, f0061_u8) == 97, "offset mismatch");
+static_assert(offsetof(BluePrintMgr_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(BluePrintMgr_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(BluePrintMgr_layout32, _pad_0030) == 48, "offset mismatch");
+static_assert(offsetof(BluePrintMgr_layout32, _pad_0048) == 72, "offset mismatch");
+static_assert(offsetof(BluePrintMgr_layout32, _pad_0060) == 96, "offset mismatch");
+static_assert(offsetof(BluePrintMgr_layout32, _pad_0062) == 98, "offset mismatch");

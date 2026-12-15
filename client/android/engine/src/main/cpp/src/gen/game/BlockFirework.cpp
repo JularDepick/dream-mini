@@ -42,3 +42,4 @@ int * BlockFirework::newObject()
 static_assert(sizeof(BlockFirework_layout32) == 16, "sizeof mismatch for BlockFirework");
 static_assert(offsetof(BlockFirework_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(BlockFirework_layout32, f000c_ptr) == 12, "offset mismatch");
+static_assert(offsetof(BlockFirework_layout32, _pad_0004) == 4, "offset mismatch");

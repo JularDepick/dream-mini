@@ -160,3 +160,4 @@ static_assert(sizeof(BlockStoneCore_layout32) == 172, "sizeof mismatch for Block
 static_assert(offsetof(BlockStoneCore_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(BlockStoneCore_layout32, f00a4_u32) == 164, "offset mismatch");
 static_assert(offsetof(BlockStoneCore_layout32, f00a8_u32) == 168, "offset mismatch");
+static_assert(offsetof(BlockStoneCore_layout32, _pad_0004) == 4, "offset mismatch");

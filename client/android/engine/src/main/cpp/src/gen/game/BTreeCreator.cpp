@@ -154,3 +154,15 @@ static_assert(offsetof(BTreeCreator_layout32, f0074_u32) == 116, "offset mismatc
 static_assert(offsetof(BTreeCreator_layout32, f0078_u32) == 120, "offset mismatch");
 static_assert(offsetof(BTreeCreator_layout32, f007c_u32) == 124, "offset mismatch");
 static_assert(offsetof(BTreeCreator_layout32, f01f8_u8) == 504, "offset mismatch");
+static_assert(offsetof(BTreeCreator_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BTreeCreator_layout32, _pad_0009) == 9, "offset mismatch");
+static_assert(offsetof(BTreeCreator_layout32, _pad_000a) == 10, "offset mismatch");
+static_assert(offsetof(BTreeCreator_layout32, _pad_0011) == 17, "offset mismatch");
+static_assert(offsetof(BTreeCreator_layout32, _pad_0012) == 18, "offset mismatch");
+static_assert(offsetof(BTreeCreator_layout32, _pad_0019) == 25, "offset mismatch");
+static_assert(offsetof(BTreeCreator_layout32, _pad_001a) == 26, "offset mismatch");
+static_assert(offsetof(BTreeCreator_layout32, _pad_0024) == 36, "offset mismatch");
+static_assert(offsetof(BTreeCreator_layout32, _pad_0044) == 68, "offset mismatch");
+static_assert(offsetof(BTreeCreator_layout32, _pad_0064) == 100, "offset mismatch");
+static_assert(offsetof(BTreeCreator_layout32, _pad_0080) == 128, "offset mismatch");
+static_assert(offsetof(BTreeCreator_layout32, _pad_01f9) == 505, "offset mismatch");

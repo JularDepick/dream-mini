@@ -92,3 +92,4 @@ static_assert(offsetof(BlockTotem_layout32, f0000_vfptr) == 0, "offset mismatch"
 static_assert(offsetof(BlockTotem_layout32, f00a4_u32) == 164, "offset mismatch");
 static_assert(offsetof(BlockTotem_layout32, f00a8_u32) == 168, "offset mismatch");
 static_assert(offsetof(BlockTotem_layout32, f00ac_u32) == 172, "offset mismatch");
+static_assert(offsetof(BlockTotem_layout32, _pad_0004) == 4, "offset mismatch");

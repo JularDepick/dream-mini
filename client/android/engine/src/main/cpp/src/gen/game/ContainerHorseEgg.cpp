@@ -114,3 +114,7 @@ static_assert(offsetof(ContainerHorseEgg_layout32, f0048_u32) == 72, "offset mis
 static_assert(offsetof(ContainerHorseEgg_layout32, f004c_u32) == 76, "offset mismatch");
 static_assert(offsetof(ContainerHorseEgg_layout32, f0050_u32) == 80, "offset mismatch");
 static_assert(offsetof(ContainerHorseEgg_layout32, f0054_u32) == 84, "offset mismatch");
+static_assert(offsetof(ContainerHorseEgg_layout32, _pad_0008) == 8, "offset mismatch");
+static_assert(offsetof(ContainerHorseEgg_layout32, _pad_0011) == 17, "offset mismatch");
+static_assert(offsetof(ContainerHorseEgg_layout32, _pad_0034) == 52, "offset mismatch");
+static_assert(offsetof(ContainerHorseEgg_layout32, _pad_0042) == 66, "offset mismatch");

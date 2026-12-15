@@ -3,6 +3,8 @@
 #include "gen/game/VehicleMgr.h"
 #include "gen/game/_rebuild32.h"
 #include "gen/game/WCoord.h"
+#include "gen/game/ContainerWorkshop.h"
+#include "game/World.h"
 #include "gen/game/ActorVehicleAssemble.h"
 #include "gen/game/ClientActor.h"
 #include "gen/th_abi.h"
@@ -151,8 +153,42 @@ void VehicleMgr::clearVehicleEndLink(long long)
 {
 }
 
-void VehicleMgr::clearWorkshopBlock(World*, WCoord&, WCoord&, ContainerWorkshop*)
+void VehicleMgr::clearWorkshopBlock(World* a1, WCoord& a2, WCoord& a3, ContainerWorkshop* a4)
 {
+  /* 原库在 a4 非空时, 若世界存在且 isGodMode() 为 0: 以 a2 为角、a3 为带符号跨度,
+     在 min(起点, 起点+跨度) 起的 |跨度|+1 格三轴枚举坐标, 每格调 a4->checkIfConnectCore(coord),
+     返回值 != -1 就调 world->setBlockAir(coord, 2). */
+  if (a4 == 0) {
+    return;
+  }
+  const int x0 = a2.x;
+  const int y0 = a2.y;
+  const int z0 = a2.z;
+  const int dx = a3.x;
+  const int dy = a3.y;
+  const int dz = a3.z;
+  if (a1 != 0 && a1->isGodMode() == 0) {
+    const int ax = dx < 0 ? -dx : dx;
+    const int ay = dy < 0 ? -dy : dy;
+    const int az = dz < 0 ? -dz : dz;
+    for (int i = 0; i <= ax; i++) {
+      const int bx = (x0 < x0 + dx) ? x0 : x0 + dx;
+      for (int j = 0; j <= ay; j++) {
+        const int by = (y0 < y0 + dy) ? y0 : y0 + dy;
+        for (int k = 0; k <= az; k++) {
+          const int bz = (z0 < z0 + dz) ? z0 : z0 + dz;
+          WCoord c;
+          c.x = bx + i;
+          c.y = by + j;
+          c.z = bz + k;
+          if (a4->checkIfConnectCore(c) != -1) {
+            a1->setBlockAir(reinterpret_cast<uintptr_t>(&c), 2);
+          }
+        }
+      }
+    }
+  }
+  return;
 }
 
 void VehicleMgr::clearWorkshopEndLink()

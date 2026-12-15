@@ -129,10 +129,11 @@ undefined4 BaseSettingManager::getMapIntro(int idx)
 }
 
 // ---- getMaxLevel @ 0079f9b4 ----
-// 原库转调 getLevelModelAttr(this, 3, p3, p4, p4), 生成头里该成员只声明了 1 个形参
-// (LEVEL_MODE_ATTR_TYPE), 实参个数不符, 按口径整处跳过, 不造占位.
+/* 原库转调 getLevelModelAttr(3): 3 是等级上限那一档的属性枚举. */
 void BaseSettingManager::getMaxLevel()
 {
+  getLevelModelAttr(static_cast<LEVEL_MODE_ATTR_TYPE>(3));
+  return;
 }
 
 // ---- getNeedShowIntroFrame @ 0x0079f530 ----
@@ -438,3 +439,28 @@ static_assert(offsetof(BaseSettingManager_layout32, f0438_ptr) == 1080, "offset 
 static_assert(offsetof(BaseSettingManager_layout32, f0440_u32) == 1088, "offset mismatch");
 static_assert(offsetof(BaseSettingManager_layout32, f0448_u32) == 1096, "offset mismatch");
 static_assert(offsetof(BaseSettingManager_layout32, f0450_ptr) == 1104, "offset mismatch");
+static_assert(offsetof(BaseSettingManager_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(BaseSettingManager_layout32, _pad_0002) == 2, "offset mismatch");
+static_assert(offsetof(BaseSettingManager_layout32, _pad_0008) == 8, "offset mismatch");
+static_assert(offsetof(BaseSettingManager_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(BaseSettingManager_layout32, _pad_0069) == 105, "offset mismatch");
+static_assert(offsetof(BaseSettingManager_layout32, _pad_0070) == 112, "offset mismatch");
+static_assert(offsetof(BaseSettingManager_layout32, _pad_00c6) == 198, "offset mismatch");
+static_assert(offsetof(BaseSettingManager_layout32, _pad_00d9) == 217, "offset mismatch");
+static_assert(offsetof(BaseSettingManager_layout32, _pad_00e0) == 224, "offset mismatch");
+static_assert(offsetof(BaseSettingManager_layout32, _pad_0149) == 329, "offset mismatch");
+static_assert(offsetof(BaseSettingManager_layout32, _pad_0150) == 336, "offset mismatch");
+static_assert(offsetof(BaseSettingManager_layout32, _pad_01b9) == 441, "offset mismatch");
+static_assert(offsetof(BaseSettingManager_layout32, _pad_01c0) == 448, "offset mismatch");
+static_assert(offsetof(BaseSettingManager_layout32, _pad_0229) == 553, "offset mismatch");
+static_assert(offsetof(BaseSettingManager_layout32, _pad_0230) == 560, "offset mismatch");
+static_assert(offsetof(BaseSettingManager_layout32, _pad_0299) == 665, "offset mismatch");
+static_assert(offsetof(BaseSettingManager_layout32, _pad_02a0) == 672, "offset mismatch");
+static_assert(offsetof(BaseSettingManager_layout32, _pad_0309) == 777, "offset mismatch");
+static_assert(offsetof(BaseSettingManager_layout32, _pad_0310) == 784, "offset mismatch");
+static_assert(offsetof(BaseSettingManager_layout32, _pad_0318) == 792, "offset mismatch");
+static_assert(offsetof(BaseSettingManager_layout32, _pad_0324) == 804, "offset mismatch");
+static_assert(offsetof(BaseSettingManager_layout32, _pad_0378) == 888, "offset mismatch");
+static_assert(offsetof(BaseSettingManager_layout32, _pad_043c) == 1084, "offset mismatch");
+static_assert(offsetof(BaseSettingManager_layout32, _pad_0444) == 1092, "offset mismatch");
+static_assert(offsetof(BaseSettingManager_layout32, _pad_044c) == 1100, "offset mismatch");

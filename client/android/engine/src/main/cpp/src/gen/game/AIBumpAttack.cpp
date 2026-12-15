@@ -70,3 +70,5 @@ static_assert(offsetof(AIBumpAttack_layout32, f0050_u32) == 80, "offset mismatch
 static_assert(offsetof(AIBumpAttack_layout32, f0054_u32) == 84, "offset mismatch");
 static_assert(offsetof(AIBumpAttack_layout32, f0058_u32) == 88, "offset mismatch");
 static_assert(offsetof(AIBumpAttack_layout32, f005c_u32) == 92, "offset mismatch");
+static_assert(offsetof(AIBumpAttack_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(AIBumpAttack_layout32, _pad_0010) == 16, "offset mismatch");

@@ -102,3 +102,4 @@ int * BlockSimpleSofa::newObject()
 static_assert(sizeof(BlockSimpleSofa_layout32) == 16, "sizeof mismatch for BlockSimpleSofa");
 static_assert(offsetof(BlockSimpleSofa_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(BlockSimpleSofa_layout32, f000c_u32) == 12, "offset mismatch");
+static_assert(offsetof(BlockSimpleSofa_layout32, _pad_0004) == 4, "offset mismatch");

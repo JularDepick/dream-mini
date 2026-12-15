@@ -125,6 +125,12 @@ void AIProjectileAttack::reset()
 
 void AIProjectileAttack::update()
 {
+  /* 原库每帧清 +0x10/+0x14/+0x28, 并把 +0x1c 的标记置成 -1. */
+  f0010_u32 = 0;
+  f0014_u32 = 0;
+  f0028_u32 = 0;
+  f001c_u32 = 0xffffffffu;
+  return;
 }
 
 // ---- canInterruptInteract @ 006b8704
@@ -164,3 +170,5 @@ static_assert(offsetof(AIProjectileAttack_layout32, f0040_u32) == 64, "offset mi
 static_assert(offsetof(AIProjectileAttack_layout32, f0044_u32) == 68, "offset mismatch");
 static_assert(offsetof(AIProjectileAttack_layout32, f0048_u32) == 72, "offset mismatch");
 static_assert(offsetof(AIProjectileAttack_layout32, f004c_u32) == 76, "offset mismatch");
+static_assert(offsetof(AIProjectileAttack_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(AIProjectileAttack_layout32, _pad_000c) == 12, "offset mismatch");

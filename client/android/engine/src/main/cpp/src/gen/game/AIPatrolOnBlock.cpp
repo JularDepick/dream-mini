@@ -116,3 +116,4 @@ static_assert(offsetof(AIPatrolOnBlock_layout32, f002c_u32) == 44, "offset misma
 static_assert(offsetof(AIPatrolOnBlock_layout32, f0030_u32) == 48, "offset mismatch");
 static_assert(offsetof(AIPatrolOnBlock_layout32, f0034_u32) == 52, "offset mismatch");
 static_assert(offsetof(AIPatrolOnBlock_layout32, f0038_u32) == 56, "offset mismatch");
+static_assert(offsetof(AIPatrolOnBlock_layout32, _pad_0020) == 32, "offset mismatch");

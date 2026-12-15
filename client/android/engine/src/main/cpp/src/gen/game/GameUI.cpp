@@ -113,28 +113,31 @@ static inline intptr_t stub_Ogre_LogMessage(...) { return 0; }
 static inline intptr_t stub_XMLManager_parseSingleTOCFile(...) { return 0; }
 static inline intptr_t stub_XMLManager_LoadUIFromXml(...) { return 0; }
 // ---- GameUI @ 00f1da90
-GameUI::GameUI()
+__attribute__((noinline)) GameUI::GameUI()
 {
   uint32_t uVar1;
   int32_t iVar2;
   int32_t iVar3;
 
-  iVar2 = iRam00f1db6c;
-  iVar3 = (uintptr_t)iRam00f1db64;
-  (**(int **)(iVar3 + iRam00f1db68)) = (int)(uintptr_t)this;
-  (*(uint32_t *)((char *)this)) = (*(uint32_t *)(iVar3 + iVar2)) + 8;
+  /* 原库从全局单例槽取虚表, 并把 this 登记回该槽. 重建版这两个槽没有对应存储,
+     虚表由编译器按本类设置, 登记步骤跳过. */
   (*(uint32_t *)((char *)thAt<0x4>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x8>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0xc>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x10>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x14>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x18>(this))) = 0;
-  uVar1 = (uint32_t)(uintptr_t)::operator new(sizeof(uVar1));
-  (::new ((void *)(uintptr_t)uVar1) FrameManager());
-  (**(uint32_t **)(iVar3 + iRam00f1db70)) = uVar1;
-  (*(uint8_t *)((char *)thAt<0x20>(this))) = 1;
-  iVar2 = (int32_t)(uintptr_t)::operator new(sizeof(iVar2));
-  (::new ((void *)(uintptr_t)iVar2) XMLManager());
+  /* 原库按类大小分配; 反解写成 sizeof(临时变量), 只有 4 字节, 会造成堆越界.
+     本工程以 -fno-exceptions 编译, 分配失败返回空指针, 这里逐个判空后再构造. */
+  uVar1 = (uint32_t)(uintptr_t)::operator new(sizeof(FrameManager));
+  if (uVar1 != 0) {
+    (::new ((void *)(uintptr_t)uVar1) FrameManager());
+  }
+  (*(uint8_t *)((char *)thAt<0x20>(this))) = (uVar1 != 0) ? 1 : 0;
+  iVar2 = (int32_t)(uintptr_t)::operator new(sizeof(XMLManager));
+  if (iVar2 != 0) {
+    (::new ((void *)(uintptr_t)iVar2) XMLManager());
+  }
   (*(uint32_t *)((char *)thAt<0x1c>(this))) = (uint32_t)iVar2;
   return;
 }
@@ -578,3 +581,4 @@ static_assert(offsetof(GameUI_layout32, f0014_ptr) == 20, "offset mismatch");
 static_assert(offsetof(GameUI_layout32, f0018_u32) == 24, "offset mismatch");
 static_assert(offsetof(GameUI_layout32, f001c_u32) == 28, "offset mismatch");
 static_assert(offsetof(GameUI_layout32, f0020_u8) == 32, "offset mismatch");
+static_assert(offsetof(GameUI_layout32, _pad_0021) == 33, "offset mismatch");

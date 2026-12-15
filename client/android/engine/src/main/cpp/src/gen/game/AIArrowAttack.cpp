@@ -100,6 +100,13 @@ void AIArrowAttack::reset()
 
 void AIArrowAttack::update()
 {
+  /* 原库每帧清 +0x10/+0x14/+0x28/+0x38, 并把 +0x1c 的标记置成 -1. */
+  f0010_u32 = 0;
+  f0014_u32 = 0;
+  f0028_u32 = 0;
+  f001c_u32 = 0xffffffffu;
+  f0038_u32 = 0;
+  return;
 }
 
 undefined4 AIArrowAttack::findObstacle(WCoord&)
@@ -125,3 +132,6 @@ static_assert(offsetof(AIArrowAttack_layout32, f003c_u8) == 60, "offset mismatch
 static_assert(offsetof(AIArrowAttack_layout32, f0040_u32) == 64, "offset mismatch");
 static_assert(offsetof(AIArrowAttack_layout32, f0044_u32) == 68, "offset mismatch");
 static_assert(offsetof(AIArrowAttack_layout32, f0048_u32) == 72, "offset mismatch");
+static_assert(offsetof(AIArrowAttack_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(AIArrowAttack_layout32, _pad_000c) == 12, "offset mismatch");
+static_assert(offsetof(AIArrowAttack_layout32, _pad_003d) == 61, "offset mismatch");

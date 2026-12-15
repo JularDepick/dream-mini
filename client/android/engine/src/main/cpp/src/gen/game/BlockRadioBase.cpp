@@ -100,3 +100,10 @@ static_assert(offsetof(BlockRadioBase_layout32, f0008_u32) == 8, "offset mismatc
 static_assert(offsetof(BlockRadioBase_layout32, f0014_u32) == 20, "offset mismatch");
 static_assert(offsetof(BlockRadioBase_layout32, f00c4_u32) == 196, "offset mismatch");
 static_assert(offsetof(BlockRadioBase_layout32, f00e0_u32) == 224, "offset mismatch");
+static_assert(offsetof(BlockRadioBase_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BlockRadioBase_layout32, _pad_000c) == 12, "offset mismatch");
+static_assert(offsetof(BlockRadioBase_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(BlockRadioBase_layout32, _pad_00c8) == 200, "offset mismatch");
+static_assert(offsetof(BlockRadioBase_layout32, _pad_00e4) == 228, "offset mismatch");
+static_assert(offsetof(BlockRadioBase_layout32, _pad_0170) == 368, "offset mismatch");
+static_assert(offsetof(BlockRadioBase_layout32, _pad_0184) == 388, "offset mismatch");

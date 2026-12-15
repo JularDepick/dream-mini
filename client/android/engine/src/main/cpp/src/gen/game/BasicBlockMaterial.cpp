@@ -76,3 +76,12 @@ static_assert(offsetof(BasicBlockMaterial_layout32, f00d0_u32) == 208, "offset m
 static_assert(offsetof(BasicBlockMaterial_layout32, f00d4_u32) == 212, "offset mismatch");
 static_assert(offsetof(BasicBlockMaterial_layout32, f00d8_u32) == 216, "offset mismatch");
 static_assert(offsetof(BasicBlockMaterial_layout32, f00dc_u32) == 220, "offset mismatch");
+static_assert(offsetof(BasicBlockMaterial_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BasicBlockMaterial_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(BasicBlockMaterial_layout32, _pad_0031) == 49, "offset mismatch");
+static_assert(offsetof(BasicBlockMaterial_layout32, _pad_0032) == 50, "offset mismatch");
+static_assert(offsetof(BasicBlockMaterial_layout32, _pad_005c) == 92, "offset mismatch");
+static_assert(offsetof(BasicBlockMaterial_layout32, _pad_00c4) == 196, "offset mismatch");
+static_assert(offsetof(BasicBlockMaterial_layout32, _pad_00e0) == 224, "offset mismatch");
+static_assert(offsetof(BasicBlockMaterial_layout32, _pad_0100) == 256, "offset mismatch");
+static_assert(offsetof(BasicBlockMaterial_layout32, _pad_0134) == 308, "offset mismatch");

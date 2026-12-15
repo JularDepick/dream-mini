@@ -4,6 +4,7 @@
 #include "gen/game/BlockMaterial.h"
 #include "gen/game/Chunk.h"
 #include "game/World.h"
+#include "gen/game/WCoord.h"
 
 BlockAlienTotem::BlockAlienTotem()
 {
@@ -85,10 +86,40 @@ int * BlockAlienTotem::newObject()
   return (int *)new BlockAlienTotem();
 }
 
-void BlockAlienTotem::stepUpdateSafeArea(int, World*, WCoord const&, int)
+void BlockAlienTotem::stepUpdateSafeArea(int a1, World* a2, WCoord const& a3, int a4)
 {
+  /* 原库在世界的当前地图号 > 1 时: 用 a1 % (2*a4 + 1) 得 y 偏移, 在半径 a4 的球内枚举 (x, z),
+     对球内点取世界该位置方块 ID; 为 0 时先自增 x, 再以 setBlockAll(位置, 0x14, 0, 2, false) 落块,
+     x 越界即跳出内层, 其余情况照常自增. */
+  if (a2->getCurMapID() <= 1) {
+    return;
+  }
+  const int d = a4;
+  const int dy = a1 % (2 * d + 1) - d;
+  for (int z = -d; z <= d; z++) {
+    int x = -d;
+    while (x <= d) {
+      if (dy * dy + x * x + z * z <= d * d) {
+        WCoord c;
+        c.x = a3.x + x;
+        c.y = a3.y + dy;
+        c.z = a3.z + z;
+        if (a2->getBlockID(reinterpret_cast<uintptr_t>(&c)) == 0) {
+          x++;
+          a2->setBlockAll(reinterpret_cast<uintptr_t>(&c), 0x14, 0, 2, false);
+          if (d < x) {
+            break;
+          }
+          continue;
+        }
+      }
+      x++;
+    }
+  }
+  return;
 }
 
 static_assert(sizeof(BlockAlienTotem_layout32) == 12, "sizeof mismatch for BlockAlienTotem");
 static_assert(offsetof(BlockAlienTotem_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(BlockAlienTotem_layout32, f0008_u32) == 8, "offset mismatch");
+static_assert(offsetof(BlockAlienTotem_layout32, _pad_0004) == 4, "offset mismatch");

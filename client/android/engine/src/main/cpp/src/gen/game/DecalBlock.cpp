@@ -97,3 +97,9 @@ static_assert(offsetof(DecalBlock_layout32, f0154_u32) == 340, "offset mismatch"
 static_assert(offsetof(DecalBlock_layout32, f0158_u32) == 344, "offset mismatch");
 static_assert(offsetof(DecalBlock_layout32, f015c_u32) == 348, "offset mismatch");
 static_assert(offsetof(DecalBlock_layout32, f0160_u32) == 352, "offset mismatch");
+static_assert(offsetof(DecalBlock_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(DecalBlock_layout32, _pad_0048) == 72, "offset mismatch");
+static_assert(offsetof(DecalBlock_layout32, _pad_007c) == 124, "offset mismatch");
+static_assert(offsetof(DecalBlock_layout32, _pad_00b4) == 180, "offset mismatch");
+static_assert(offsetof(DecalBlock_layout32, _pad_00e4) == 228, "offset mismatch");
+static_assert(offsetof(DecalBlock_layout32, _pad_012c) == 300, "offset mismatch");

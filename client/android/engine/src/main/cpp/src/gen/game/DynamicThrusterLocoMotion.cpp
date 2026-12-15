@@ -52,3 +52,6 @@ static_assert(offsetof(DynamicThrusterLocoMotion_layout32, f0048_u32) == 72, "of
 static_assert(offsetof(DynamicThrusterLocoMotion_layout32, f004c_f32) == 76, "offset mismatch");
 static_assert(offsetof(DynamicThrusterLocoMotion_layout32, f0050_f32) == 80, "offset mismatch");
 static_assert(offsetof(DynamicThrusterLocoMotion_layout32, f0054_f32) == 84, "offset mismatch");
+static_assert(offsetof(DynamicThrusterLocoMotion_layout32, _pad_000c) == 12, "offset mismatch");
+static_assert(offsetof(DynamicThrusterLocoMotion_layout32, _pad_002c) == 44, "offset mismatch");
+static_assert(offsetof(DynamicThrusterLocoMotion_layout32, _pad_0044) == 68, "offset mismatch");

@@ -217,3 +217,5 @@ static_assert(offsetof(CBuffer_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(CBuffer_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(CBuffer_layout32, f000c_u32) == 12, "offset mismatch");
 static_assert(offsetof(CBuffer_layout32, f0010_u32) == 16, "offset mismatch");
+static_assert(offsetof(CBuffer_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(CBuffer_layout32, _pad_0002) == 2, "offset mismatch");

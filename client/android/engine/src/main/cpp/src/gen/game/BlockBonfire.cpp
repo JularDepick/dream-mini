@@ -4,7 +4,37 @@
 #include "gen/th_abi.h"
 #include "gen/game/BlockGeomTemplate.h"
 #include "gen/game/WCoord.h"
+#include "game/World.h"
+#include "gen/game/Chunk.h"
+#include "gen/game/WorldContainerMgr.h"
+#include "gen/game/WorldBonFire.h"
+#include "game/g15_globals.h"
 #include "gen/physics/CollisionDetect.h"
+#include "gen/game/BlockTickMgr.h"
+
+/* 原库全局自由函数 (符号 _Z13isBonfireRainP5WorldRK6WCoord), 无头文件声明:
+   下雨时看该坐标本身或六个邻接偏移处是否有雨; 邻接偏移表在全局处 (6 项 x 3 int). */
+uint32_t isBonfireRain(World *w, WCoord const &p)
+{
+  static const int kNeighbor[6][3] = {
+      {1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1}};
+  if (!w->isRaining()) {
+    return 0;
+  }
+  if (w->getBlockRaining(reinterpret_cast<uintptr_t>(&p)) != 0) {
+    return 1;
+  }
+  for (int i = 0; i < 6; i++) {
+    WCoord c;
+    c.x = p.x + kNeighbor[i][0];
+    c.y = p.y + kNeighbor[i][1];
+    c.z = p.z + kNeighbor[i][2];
+    if (w->getBlockRaining(reinterpret_cast<uintptr_t>(&c)) != 0) {
+      return 1;
+    }
+  }
+  return 0;
+}
 #include <cstdint>
 
 typedef uintptr_t (*r94UiFn)(...);
@@ -126,8 +156,28 @@ undefined4 BlockBonfire::getTickRandomly()
   return 1;
 }
 
-void BlockBonfire::blockTick(World*, WCoord const&)
+void BlockBonfire::blockTick(World* a1, WCoord const& a2)
 {
+  /* 原库若世界非空且 getBlockTickMgr() 非空: 取 getBlockData(&pos);
+     若 ((data & 7) >> 1) == 0 或 !isBonfireRain(world,&pos), 则让
+     BlockTickMgr::scheduleBlockUpdate(&pos, f0008, getTickInterval() + 0x14, 0);
+     否则 putOutBonfire(world,&pos). (decomp 中 0x32 即 0x1e+0x14 的编译期内联.) */
+  if (a1 == 0) {
+    return;
+  }
+  if (a1->getBlockTickMgr() == 0) {
+    return;
+  }
+  const uint32_t data = static_cast<uint32_t>(a1->getBlockData(reinterpret_cast<uintptr_t>(&a2)));
+  if ((((data & 7) >> 1) == 0) || (isBonfireRain(a1, a2) == 0)) {
+    BlockTickMgr *const bt =
+        reinterpret_cast<BlockTickMgr *>(static_cast<uintptr_t>(a1->getBlockTickMgr()));
+    bt->scheduleBlockUpdate(a2, static_cast<int>(f0008_u32),
+                            static_cast<int>(getTickInterval()) + 0x14, 0);
+  } else {
+    putOutBonfire(a1, a2);
+  }
+  return;
 }
 
 void BlockBonfire::onPlayRandEffect(World*, WCoord const&)
@@ -150,8 +200,31 @@ void BlockBonfire::onBlockAdded(World*, WCoord const&)
 {
 }
 
-void BlockBonfire::onBlockRemoved(World*, WCoord const&, int, int)
+void BlockBonfire::onBlockRemoved(World* a1, WCoord const& a2, int a3, int a4)
 {
+  /* 原库先转调 BlockMaterial::onBlockRemoved; 取 chunk 非空时用相对坐标调
+     Chunk::removeSearchBlock 并带上 f0008; 再取容器管理器在该坐标的容器, 非空且
+     __dynamic_cast 到 WorldBonFire 成功时调 WorldBonFire::unbindAllActors(). */
+  BlockMaterial::onBlockRemoved(a1, a2, a3, a4);
+  Chunk *const chunk =
+      reinterpret_cast<Chunk *>(static_cast<uintptr_t>(a1->getChunk(reinterpret_cast<uintptr_t>(&a2))));
+  if (chunk != 0) {
+    char *const chunkRaw = reinterpret_cast<char *>(chunk);
+    chunk->removeSearchBlock(a2.x - *reinterpret_cast<int *>(chunkRaw + 0x110),
+                             a2.y - *reinterpret_cast<int *>(chunkRaw + 0x114),
+                             a2.z - *reinterpret_cast<int *>(chunkRaw + 0x118),
+                             static_cast<int>(f0008_u32));
+    WorldContainerMgr *const mgr =
+        reinterpret_cast<WorldContainerMgr *>(static_cast<uintptr_t>(a1->getContainerMgr()));
+    const int c = mgr->getContainer(a2);
+    if (c != 0 &&
+        __dynamic_cast(reinterpret_cast<void *>(static_cast<uintptr_t>(c)),
+                       *(uint32_t *)(uintptr_t)&g15TiBonfireSource,
+                       *(uint32_t *)(uintptr_t)&g15TiBonfireTarget, 0) != 0) {
+      reinterpret_cast<WorldBonFire *>(static_cast<uintptr_t>(c))->unbindAllActors();
+    }
+  }
+  return;
 }
 
 undefined4 BlockBonfire::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
@@ -224,3 +297,8 @@ static_assert(sizeof(BlockBonfire_layout32) == 328, "sizeof mismatch for BlockBo
 static_assert(offsetof(BlockBonfire_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(BlockBonfire_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(BlockBonfire_layout32, f0014_u32) == 20, "offset mismatch");
+static_assert(offsetof(BlockBonfire_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BlockBonfire_layout32, _pad_000c) == 12, "offset mismatch");
+static_assert(offsetof(BlockBonfire_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(BlockBonfire_layout32, _pad_008c) == 140, "offset mismatch");
+static_assert(offsetof(BlockBonfire_layout32, _pad_0140) == 320, "offset mismatch");

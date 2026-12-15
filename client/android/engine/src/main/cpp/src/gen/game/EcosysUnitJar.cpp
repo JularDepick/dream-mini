@@ -23,3 +23,4 @@ static_assert(sizeof(EcosysUnitJar_layout32) == 16, "sizeof mismatch for EcosysU
 static_assert(offsetof(EcosysUnitJar_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(EcosysUnitJar_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(EcosysUnitJar_layout32, f000c_u32) == 12, "offset mismatch");
+static_assert(offsetof(EcosysUnitJar_layout32, _pad_0004) == 4, "offset mismatch");

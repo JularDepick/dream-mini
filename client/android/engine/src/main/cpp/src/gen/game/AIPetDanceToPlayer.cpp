@@ -54,3 +54,6 @@ static_assert(offsetof(AIPetDanceToPlayer_layout32, f002c_u32) == 44, "offset mi
 static_assert(offsetof(AIPetDanceToPlayer_layout32, f0030_u32) == 48, "offset mismatch");
 static_assert(offsetof(AIPetDanceToPlayer_layout32, f0038_u32) == 56, "offset mismatch");
 static_assert(offsetof(AIPetDanceToPlayer_layout32, f003c_u32) == 60, "offset mismatch");
+static_assert(offsetof(AIPetDanceToPlayer_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(AIPetDanceToPlayer_layout32, _pad_0014) == 20, "offset mismatch");
+static_assert(offsetof(AIPetDanceToPlayer_layout32, _pad_0034) == 52, "offset mismatch");

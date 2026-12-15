@@ -40,3 +40,7 @@ void HomeLandAreaEffectMgr::SetWorld(World *world)
 
 static_assert(sizeof(HomeLandAreaEffectMgr_layout32) == 116, "sizeof mismatch for HomeLandAreaEffectMgr");
 static_assert(offsetof(HomeLandAreaEffectMgr_layout32, f0000_vfptr) == 0, "offset mismatch");
+static_assert(offsetof(HomeLandAreaEffectMgr_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(HomeLandAreaEffectMgr_layout32, _pad_0015) == 21, "offset mismatch");
+static_assert(offsetof(HomeLandAreaEffectMgr_layout32, _pad_0054) == 84, "offset mismatch");
+static_assert(offsetof(HomeLandAreaEffectMgr_layout32, f0070_u32) == 112, "offset mismatch");

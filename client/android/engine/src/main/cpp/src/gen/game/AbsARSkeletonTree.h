@@ -18,12 +18,12 @@ public:
   static void getLocalVectors();  // 0x00fb2870
   static undefined4 getRealAngle(Ogre::Vector3 const&, Ogre::Vector3 const&);  // 0x00fb1d2c
   static undefined4 * getTranslate(int const&);  // 0x00fb1be4
-  static void getVRBoneMatrix4();  // 0x00fb2604
+  void getVRBoneMatrix4();  // 0x00fb2604
   static undefined4 getVRWorldTranslation(int const&);  // 0x00fb1b90
-  static void initBoneIdReturnMap();  // 0x00fb2c68
+  void initBoneIdReturnMap();  // 0x00fb2c68
   static byte isParallel(Ogre::Vector3 const&, Ogre::Vector3 const&);  // 0x00fb1ccc
   undefined1 isTPoseInitialized();  // 0x00fb1cc4
-  static void resetVRBoneMatrix4();  // 0x00fb273c
+  void resetVRBoneMatrix4();  // 0x00fb273c
   static void rotateBody();  // 0x00fb315c
   static void rotateHead();  // 0x00fb3a80
   void setDebugFrameIndex(int);  // 0x00fb1c30

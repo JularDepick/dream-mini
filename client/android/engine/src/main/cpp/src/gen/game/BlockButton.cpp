@@ -790,3 +790,10 @@ static_assert(offsetof(BlockButton_layout32, f00a4_u32) == 164, "offset mismatch
 static_assert(offsetof(BlockButton_layout32, f00a8_u32) == 168, "offset mismatch");
 static_assert(offsetof(BlockButton_layout32, f00ac_u32) == 172, "offset mismatch");
 static_assert(offsetof(BlockButton_layout32, f00b0_u32) == 176, "offset mismatch");
+static_assert(offsetof(BlockButton_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BlockButton_layout32, _pad_0010) == 16, "offset mismatch");
+static_assert(offsetof(BlockButton_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(BlockButton_layout32, _pad_002b) == 43, "offset mismatch");
+static_assert(offsetof(BlockButton_layout32, _pad_0038) == 56, "offset mismatch");
+static_assert(offsetof(BlockButton_layout32, _pad_008c) == 140, "offset mismatch");
+static_assert(offsetof(BlockButton_layout32, _pad_00b4) == 180, "offset mismatch");

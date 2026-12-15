@@ -39,3 +39,6 @@ static_assert(offsetof(CustomActorModelData_layout32, f0024_u32) == 36, "offset 
 static_assert(offsetof(CustomActorModelData_layout32, f0028_u8) == 40, "offset mismatch");
 static_assert(offsetof(CustomActorModelData_layout32, f002a_u16) == 42, "offset mismatch");
 static_assert(offsetof(CustomActorModelData_layout32, f002c_u32) == 44, "offset mismatch");
+static_assert(offsetof(CustomActorModelData_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(CustomActorModelData_layout32, _pad_0021) == 33, "offset mismatch");
+static_assert(offsetof(CustomActorModelData_layout32, _pad_0029) == 41, "offset mismatch");

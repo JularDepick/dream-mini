@@ -23,3 +23,6 @@ static_assert(offsetof(FurnaceDef_layout32, f0078_u32) == 120, "offset mismatch"
 static_assert(offsetof(FurnaceDef_layout32, f007c_u32) == 124, "offset mismatch");
 static_assert(offsetof(FurnaceDef_layout32, f0080_u32) == 128, "offset mismatch");
 static_assert(offsetof(FurnaceDef_layout32, f008c_u32) == 140, "offset mismatch");
+static_assert(offsetof(FurnaceDef_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(FurnaceDef_layout32, _pad_0070) == 112, "offset mismatch");
+static_assert(offsetof(FurnaceDef_layout32, _pad_0084) == 132, "offset mismatch");

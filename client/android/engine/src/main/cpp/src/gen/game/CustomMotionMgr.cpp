@@ -140,3 +140,5 @@ static_assert(offsetof(CustomMotionMgr_layout32, f0038_u32) == 56, "offset misma
 static_assert(offsetof(CustomMotionMgr_layout32, f003c_u32) == 60, "offset mismatch");
 static_assert(offsetof(CustomMotionMgr_layout32, f0040_u32) == 64, "offset mismatch");
 static_assert(offsetof(CustomMotionMgr_layout32, f0044_u32) == 68, "offset mismatch");
+static_assert(offsetof(CustomMotionMgr_layout32, _pad_0019) == 25, "offset mismatch");
+static_assert(offsetof(CustomMotionMgr_layout32, _pad_0030) == 48, "offset mismatch");

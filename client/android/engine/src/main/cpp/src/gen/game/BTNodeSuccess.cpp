@@ -29,3 +29,4 @@ undefined4 BTNodeSuccess::RunActive(BTNodeRunData const& a1)
 
 static_assert(sizeof(BTNodeSuccess_layout32) == 56, "sizeof mismatch for BTNodeSuccess");
 static_assert(offsetof(BTNodeSuccess_layout32, f0000_vfptr) == 0, "offset mismatch");
+static_assert(offsetof(BTNodeSuccess_layout32, _pad_0004) == 4, "offset mismatch");

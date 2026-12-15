@@ -5,6 +5,7 @@
 #include "game/ClientManager.h"
 #include "gen/render/Ogre_FixedString.h"
 #include "gen/render/Ogre_Vector3.h"
+#include "gen/game/WorldDesc.h"
 #include "gen/th_abi.h"
 #include <cstring>
 #include <time.h>
@@ -203,13 +204,47 @@ int Ogre::CreateParticleMaterial(int, Ogre::Texture*, Ogre::Texture*, int, int)
 }
 
 
-void Ogre::DecompressBlockETC(int, int, int, int, unsigned char const*, unsigned char*)
+void Ogre::DecompressBlockETC(int a1, int a2, int a3, int a4, unsigned char const* a5,
+                              unsigned char* a6)
 {
+  /* 原库先把 8 字节 ETC 块按大端读成两个字, 调 decompressBlockETC2c 解到输出;
+     再对 4 行 x 4 像素的每个像素交换第 0 与第 2 字节 (R<->B). */
+  const unsigned w0 = (static_cast<unsigned>(a5[0]) << 24) |
+                      (static_cast<unsigned>(a5[1]) << 16) |
+                      (static_cast<unsigned>(a5[2]) << 8) | static_cast<unsigned>(a5[3]);
+  const unsigned w1 = (static_cast<unsigned>(a5[4]) << 24) |
+                      (static_cast<unsigned>(a5[5]) << 16) |
+                      (static_cast<unsigned>(a5[6]) << 8) | static_cast<unsigned>(a5[7]);
+  decompressBlockETC2c(w0, w1, a6, a3, a4, a1, a2, 4);
+  for (int row = 0; row < 4; row++) {
+    unsigned char *const px = a6 + ((a2 + row) * a3 + a1) * 4;
+    for (int i = 0; i < 4; i++) {
+      const unsigned char t = px[i * 4];
+      px[i * 4] = px[i * 4 + 2];
+      px[i * 4 + 2] = t;
+    }
+  }
+  return;
 }
 
 
 void Ogre::DeletePointerArray(_cg_tmpl_std_vector_BiomeDef_std_allocator_BiomeDef)
 {
+}
+
+void Ogre::DeletePointerArray(std::vector<WorldDesc *> &a1)
+{
+  /* 原库遍历指针向量, 对非空元素逐个调 WorldDesc 析构再 operator delete;
+     收尾把向量尾指针收到首指针 (清空). */
+  for (size_t i = 0; i < a1.size(); i++) {
+    WorldDesc *p = a1[i];
+    if (p != 0) {
+      p->~WorldDesc();
+      ::operator delete(p);
+    }
+  }
+  a1.clear();
+  return;
 }
 
 void Ogre::Direction2PitchYaw(float*, float*, Ogre::Vector3 const&)

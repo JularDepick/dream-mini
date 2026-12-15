@@ -88,3 +88,9 @@ static_assert(sizeof(FlatPieceMaterial_layout32) == 324, "sizeof mismatch for Fl
 static_assert(offsetof(FlatPieceMaterial_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(FlatPieceMaterial_layout32, f0014_u32) == 20, "offset mismatch");
 static_assert(offsetof(FlatPieceMaterial_layout32, f00a4_u32) == 164, "offset mismatch");
+static_assert(offsetof(FlatPieceMaterial_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(FlatPieceMaterial_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(FlatPieceMaterial_layout32, _pad_00a8) == 168, "offset mismatch");
+static_assert(offsetof(FlatPieceMaterial_layout32, _pad_0134) == 308, "offset mismatch");
+static_assert(offsetof(FlatPieceMaterial_layout32, _pad_0138) == 312, "offset mismatch");
+static_assert(offsetof(FlatPieceMaterial_layout32, _pad_0140) == 320, "offset mismatch");

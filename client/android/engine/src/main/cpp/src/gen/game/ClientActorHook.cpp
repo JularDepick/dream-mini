@@ -205,3 +205,12 @@ static_assert(offsetof(ClientActorHook_layout32, f0248_u32) == 584, "offset mism
 static_assert(offsetof(ClientActorHook_layout32, f024c_u32) == 588, "offset mismatch");
 static_assert(offsetof(ClientActorHook_layout32, f0250_u32) == 592, "offset mismatch");
 static_assert(offsetof(ClientActorHook_layout32, f0254_u32) == 596, "offset mismatch");
+static_assert(offsetof(ClientActorHook_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(ClientActorHook_layout32, _pad_0094) == 148, "offset mismatch");
+static_assert(offsetof(ClientActorHook_layout32, _pad_00ac) == 172, "offset mismatch");
+static_assert(offsetof(ClientActorHook_layout32, _pad_00e8) == 232, "offset mismatch");
+static_assert(offsetof(ClientActorHook_layout32, _pad_01bd) == 445, "offset mismatch");
+static_assert(offsetof(ClientActorHook_layout32, _pad_01e0) == 480, "offset mismatch");
+static_assert(offsetof(ClientActorHook_layout32, _pad_01e8) == 488, "offset mismatch");
+static_assert(offsetof(ClientActorHook_layout32, _pad_0200) == 512, "offset mismatch");
+static_assert(offsetof(ClientActorHook_layout32, _pad_0210) == 528, "offset mismatch");

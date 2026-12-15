@@ -51,3 +51,5 @@ static_assert(offsetof(CraftingContainer_layout32, f0004_u32) == 4, "offset mism
 static_assert(offsetof(CraftingContainer_layout32, f000c_u32) == 12, "offset mismatch");
 static_assert(offsetof(CraftingContainer_layout32, f001c_u32) == 28, "offset mismatch");
 static_assert(offsetof(CraftingContainer_layout32, f0020_u32) == 32, "offset mismatch");
+static_assert(offsetof(CraftingContainer_layout32, _pad_0008) == 8, "offset mismatch");
+static_assert(offsetof(CraftingContainer_layout32, _pad_0010) == 16, "offset mismatch");

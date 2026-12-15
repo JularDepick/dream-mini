@@ -102,3 +102,6 @@ static_assert(offsetof(ISearch_layout32, f0060_u32) == 96, "offset mismatch");
 static_assert(offsetof(ISearch_layout32, f0064_u32) == 100, "offset mismatch");
 static_assert(offsetof(ISearch_layout32, f0068_u32) == 104, "offset mismatch");
 static_assert(offsetof(ISearch_layout32, f006c_u32) == 108, "offset mismatch");
+static_assert(offsetof(ISearch_layout32, _pad_0008) == 8, "offset mismatch");
+static_assert(offsetof(ISearch_layout32, _pad_000a) == 10, "offset mismatch");
+static_assert(offsetof(ISearch_layout32, _pad_002c) == 44, "offset mismatch");

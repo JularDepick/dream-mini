@@ -244,8 +244,17 @@ void Chunk::checkGenMesh()
 {
 }
 
-void Chunk::checkSkylightNeighborHeight(int, int, int)
+void Chunk::checkSkylightNeighborHeight(int a1, int a2, int a3)
 {
+  /* 取世界的顶点高度; 与 a3 不等时更新两者之间的天光列区间 (低端, 高端 + 1). */
+  World *const world = reinterpret_cast<World *>(static_cast<uintptr_t>(f0600_ptr));
+  const int top = static_cast<int>(world->getTopHeight(a1, a2));
+  if (a3 < top) {
+    updateSkylightNeighborHeight(a1, a2, a3, top + 1);
+  } else if (top < a3) {
+    updateSkylightNeighborHeight(a1, a2, top, a3 + 1);
+  }
+  return;
 }
 
 void Chunk::clearPhysActor()
@@ -525,3 +534,48 @@ static_assert(offsetof(Chunk_layout32, f0628_u32) == 1576, "offset mismatch");
 static_assert(offsetof(Chunk_layout32, f0630_u32) == 1584, "offset mismatch");
 static_assert(offsetof(Chunk_layout32, f0638_u32) == 1592, "offset mismatch");
 static_assert(offsetof(Chunk_layout32, f0640_u32) == 1600, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_0005) == 5, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_000c) == 12, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_0014) == 20, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_0106) == 262, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_010e) == 270, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_0120) == 288, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_0166) == 358, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_0170) == 368, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_0180) == 384, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_0220) == 544, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_0420) == 1056, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_0524) == 1316, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_052c) == 1324, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_0534) == 1332, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_053c) == 1340, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_0544) == 1348, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_054c) == 1356, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_055c) == 1372, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_0564) == 1380, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_056c) == 1388, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_0574) == 1396, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_0584) == 1412, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_058c) == 1420, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_0592) == 1426, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_0598) == 1432, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_05a4) == 1444, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_05ac) == 1452, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_05b4) == 1460, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_05b9) == 1465, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_05c4) == 1476, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_05cc) == 1484, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_05d4) == 1492, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_05dc) == 1500, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_05e4) == 1508, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_05ec) == 1516, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_05f4) == 1524, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_05fc) == 1532, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_0604) == 1540, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_060c) == 1548, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_0614) == 1556, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_061c) == 1564, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_0624) == 1572, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_062c) == 1580, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_0634) == 1588, "offset mismatch");
+static_assert(offsetof(Chunk_layout32, _pad_063c) == 1596, "offset mismatch");

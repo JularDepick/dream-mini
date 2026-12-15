@@ -142,3 +142,5 @@ static_assert(offsetof(CameraConfig_layout32, f0028_u32) == 40, "offset mismatch
 static_assert(offsetof(CameraConfig_layout32, f002c_u32) == 44, "offset mismatch");
 static_assert(offsetof(CameraConfig_layout32, f0030_u32) == 48, "offset mismatch");
 static_assert(offsetof(CameraConfig_layout32, f0034_u32) == 52, "offset mismatch");
+static_assert(offsetof(CameraConfig_layout32, _pad_0012) == 18, "offset mismatch");
+static_assert(offsetof(CameraConfig_layout32, _pad_001a) == 26, "offset mismatch");

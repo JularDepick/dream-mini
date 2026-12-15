@@ -60,3 +60,6 @@ static_assert(offsetof(BlockElectricInterpreter_layout32, f0000_vfptr) == 0, "of
 static_assert(offsetof(BlockElectricInterpreter_layout32, f0014_u32) == 20, "offset mismatch");
 static_assert(offsetof(BlockElectricInterpreter_layout32, f00c4_u32) == 196, "offset mismatch");
 static_assert(offsetof(BlockElectricInterpreter_layout32, f00e0_u32) == 224, "offset mismatch");
+static_assert(offsetof(BlockElectricInterpreter_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BlockElectricInterpreter_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(BlockElectricInterpreter_layout32, _pad_00c8) == 200, "offset mismatch");

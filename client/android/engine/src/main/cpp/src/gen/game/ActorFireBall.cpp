@@ -60,3 +60,8 @@ static_assert(offsetof(ActorFireBall_layout32, f01cc_u32) == 460, "offset mismat
 static_assert(offsetof(ActorFireBall_layout32, f01d0_u32) == 464, "offset mismatch");
 static_assert(offsetof(ActorFireBall_layout32, f01d4_ptr) == 468, "offset mismatch");
 static_assert(offsetof(ActorFireBall_layout32, f01d8_ptr) == 472, "offset mismatch");
+static_assert(offsetof(ActorFireBall_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(ActorFireBall_layout32, _pad_0094) == 148, "offset mismatch");
+static_assert(offsetof(ActorFireBall_layout32, _pad_00ac) == 172, "offset mismatch");
+static_assert(offsetof(ActorFireBall_layout32, _pad_01c4) == 452, "offset mismatch");
+static_assert(offsetof(ActorFireBall_layout32, _pad_01dc) == 476, "offset mismatch");

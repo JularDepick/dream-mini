@@ -2035,3 +2035,6 @@ static_assert(offsetof(LayoutFrame_layout32, f0091_u8) == 145, "offset mismatch"
 static_assert(offsetof(LayoutFrame_layout32, f0094_ptr) == 148, "offset mismatch");
 static_assert(offsetof(LayoutFrame_layout32, f0098_ptr) == 152, "offset mismatch");
 static_assert(offsetof(LayoutFrame_layout32, f009c_ptr) == 156, "offset mismatch");
+static_assert(offsetof(LayoutFrame_layout32, _pad_005b) == 91, "offset mismatch");
+static_assert(offsetof(LayoutFrame_layout32, _pad_006f) == 111, "offset mismatch");
+static_assert(offsetof(LayoutFrame_layout32, _pad_0092) == 146, "offset mismatch");

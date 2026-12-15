@@ -62,3 +62,4 @@ static_assert(offsetof(AIRanchWander_layout32, f0014_u32) == 20, "offset mismatc
 static_assert(offsetof(AIRanchWander_layout32, f0018_u32) == 24, "offset mismatch");
 static_assert(offsetof(AIRanchWander_layout32, f001c_u32) == 28, "offset mismatch");
 static_assert(offsetof(AIRanchWander_layout32, f0020_u8) == 32, "offset mismatch");
+static_assert(offsetof(AIRanchWander_layout32, _pad_0021) == 33, "offset mismatch");

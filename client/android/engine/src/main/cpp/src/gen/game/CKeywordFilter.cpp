@@ -90,3 +90,14 @@ static_assert(sizeof(CKeywordFilter_layout32) == 593924, "sizeof mismatch for CK
 static_assert(offsetof(CKeywordFilter_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(CKeywordFilter_layout32, f0004_u8) == 4, "offset mismatch");
 static_assert(offsetof(CKeywordFilter_layout32, f24400_u8) == 148480, "offset mismatch");
+static_assert(offsetof(CKeywordFilter_layout32, _pad_0005) == 5, "offset mismatch");
+static_assert(offsetof(CKeywordFilter_layout32, _pad_0010) == 16, "offset mismatch");
+static_assert(offsetof(CKeywordFilter_layout32, _pad_0045) == 69, "offset mismatch");
+static_assert(offsetof(CKeywordFilter_layout32, _pad_005f) == 95, "offset mismatch");
+static_assert(offsetof(CKeywordFilter_layout32, _pad_0065) == 101, "offset mismatch");
+static_assert(offsetof(CKeywordFilter_layout32, _pad_007f) == 127, "offset mismatch");
+static_assert(offsetof(CKeywordFilter_layout32, _pad_14000) == 81920, "offset mismatch");
+static_assert(offsetof(CKeywordFilter_layout32, _pad_24401) == 148481, "offset mismatch");
+static_assert(offsetof(CKeywordFilter_layout32, _pad_24404) == 148484, "offset mismatch");
+static_assert(offsetof(CKeywordFilter_layout32, f91000_u8) == 593920, "offset mismatch");
+static_assert(offsetof(CKeywordFilter_layout32, _pad_91001) == 593921, "offset mismatch");

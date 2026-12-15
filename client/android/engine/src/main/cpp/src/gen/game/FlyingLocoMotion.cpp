@@ -36,3 +36,7 @@ static_assert(offsetof(FlyingLocoMotion_layout32, f0080_f32) == 128, "offset mis
 static_assert(offsetof(FlyingLocoMotion_layout32, f0084_f32) == 132, "offset mismatch");
 static_assert(offsetof(FlyingLocoMotion_layout32, f00a0_u32) == 160, "offset mismatch");
 static_assert(offsetof(FlyingLocoMotion_layout32, f00a4_u32) == 164, "offset mismatch");
+static_assert(offsetof(FlyingLocoMotion_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(FlyingLocoMotion_layout32, _pad_001f) == 31, "offset mismatch");
+static_assert(offsetof(FlyingLocoMotion_layout32, _pad_0054) == 84, "offset mismatch");
+static_assert(offsetof(FlyingLocoMotion_layout32, _pad_0088) == 136, "offset mismatch");

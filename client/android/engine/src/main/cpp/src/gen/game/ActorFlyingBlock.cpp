@@ -94,3 +94,8 @@ static_assert(offsetof(ActorFlyingBlock_layout32, f01c8_u32) == 456, "offset mis
 static_assert(offsetof(ActorFlyingBlock_layout32, f01cc_u32) == 460, "offset mismatch");
 static_assert(offsetof(ActorFlyingBlock_layout32, f01d0_u32) == 464, "offset mismatch");
 static_assert(offsetof(ActorFlyingBlock_layout32, f01d4_u8) == 468, "offset mismatch");
+static_assert(offsetof(ActorFlyingBlock_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(ActorFlyingBlock_layout32, _pad_00ac) == 172, "offset mismatch");
+static_assert(offsetof(ActorFlyingBlock_layout32, _pad_01be) == 446, "offset mismatch");
+static_assert(offsetof(ActorFlyingBlock_layout32, _pad_01c2) == 450, "offset mismatch");
+static_assert(offsetof(ActorFlyingBlock_layout32, _pad_01d5) == 469, "offset mismatch");

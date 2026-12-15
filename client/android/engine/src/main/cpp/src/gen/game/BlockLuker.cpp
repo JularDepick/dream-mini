@@ -2,6 +2,7 @@
 // class: BlockLuker
 #include "gen/game/BlockLuker.h"
 #include "gen/game/BaseSection.h"
+#include "game/World.h"
 
 BlockLuker::BlockLuker()
 {
@@ -31,8 +32,26 @@ undefined4 BlockLuker::getTickInterval()
   return 0x14;
 }
 
-void BlockLuker::onBlockAdded(World*, WCoord const&)
+void BlockLuker::onBlockAdded(World* a1, WCoord const& a2)
 {
+  /* 原库看 world->getBlockData(&pos) 的 0x8 位与 world->isBlockIndirectlyGettingPowered(&pos):
+     位未置且被充能时置位; 位已置且未被充能时清位; 两种情况都调
+     world->setBlockAll(&pos, this->f0008, data, 2, false). */
+  uint32_t data = static_cast<uint32_t>(a1->getBlockData(reinterpret_cast<uintptr_t>(&a2)));
+  if ((data & 8) == 0) {
+    if (a1->isBlockIndirectlyGettingPowered(reinterpret_cast<uintptr_t>(&a2)) == 0) {
+      return;
+    }
+    data |= 8;
+  } else {
+    if (a1->isBlockIndirectlyGettingPowered(reinterpret_cast<uintptr_t>(&a2)) != 0) {
+      return;
+    }
+    data ^= 8;
+  }
+  a1->setBlockAll(reinterpret_cast<uintptr_t>(&a2), static_cast<int>(f0008_u32),
+                  static_cast<int>(data), 2, false);
+  return;
 }
 
 undefined4 BlockLuker::getPlaceBlockData(World*, WCoord const&, DirectionType arg3, float, float, float, int)
@@ -95,3 +114,6 @@ static_assert(sizeof(BlockLuker_layout32) == 140, "sizeof mismatch for BlockLuke
 static_assert(offsetof(BlockLuker_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(BlockLuker_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(BlockLuker_layout32, f0010_u32) == 16, "offset mismatch");
+static_assert(offsetof(BlockLuker_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BlockLuker_layout32, _pad_000c) == 12, "offset mismatch");
+static_assert(offsetof(BlockLuker_layout32, _pad_0014) == 20, "offset mismatch");

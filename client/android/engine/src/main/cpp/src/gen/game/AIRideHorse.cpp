@@ -56,3 +56,4 @@ static_assert(offsetof(AIRideHorse_layout32, f000c_u32) == 12, "offset mismatch"
 static_assert(offsetof(AIRideHorse_layout32, f0010_u32) == 16, "offset mismatch");
 static_assert(offsetof(AIRideHorse_layout32, f0018_u32) == 24, "offset mismatch");
 static_assert(offsetof(AIRideHorse_layout32, f001c_u32) == 28, "offset mismatch");
+static_assert(offsetof(AIRideHorse_layout32, _pad_0014) == 20, "offset mismatch");

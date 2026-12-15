@@ -144,3 +144,12 @@ static_assert(offsetof(ClientActorLaser_layout32, f024c_u32) == 588, "offset mis
 static_assert(offsetof(ClientActorLaser_layout32, f0250_u32) == 592, "offset mismatch");
 static_assert(offsetof(ClientActorLaser_layout32, f0254_u32) == 596, "offset mismatch");
 static_assert(offsetof(ClientActorLaser_layout32, f0258_u32) == 600, "offset mismatch");
+static_assert(offsetof(ClientActorLaser_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(ClientActorLaser_layout32, _pad_0094) == 148, "offset mismatch");
+static_assert(offsetof(ClientActorLaser_layout32, _pad_0098) == 152, "offset mismatch");
+static_assert(offsetof(ClientActorLaser_layout32, _pad_00ac) == 172, "offset mismatch");
+static_assert(offsetof(ClientActorLaser_layout32, _pad_01cc) == 460, "offset mismatch");
+static_assert(offsetof(ClientActorLaser_layout32, _pad_01e0) == 480, "offset mismatch");
+static_assert(offsetof(ClientActorLaser_layout32, _pad_0200) == 512, "offset mismatch");
+static_assert(offsetof(ClientActorLaser_layout32, _pad_020c) == 524, "offset mismatch");
+static_assert(offsetof(ClientActorLaser_layout32, _pad_025c) == 604, "offset mismatch");

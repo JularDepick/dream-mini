@@ -110,3 +110,4 @@ static_assert(offsetof(HomelandColorHerbMaterial_layout32, f00a4_u32) == 164, "o
 static_assert(offsetof(HomelandColorHerbMaterial_layout32, f00a8_u32) == 168, "offset mismatch");
 static_assert(offsetof(HomelandColorHerbMaterial_layout32, f00ac_u32) == 172, "offset mismatch");
 static_assert(offsetof(HomelandColorHerbMaterial_layout32, f00b0_u32) == 176, "offset mismatch");
+static_assert(offsetof(HomelandColorHerbMaterial_layout32, _pad_0004) == 4, "offset mismatch");

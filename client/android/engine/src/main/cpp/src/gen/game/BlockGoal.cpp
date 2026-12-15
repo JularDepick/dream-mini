@@ -60,3 +60,7 @@ static_assert(offsetof(BlockGoal_layout32, f00b4_u32) == 180, "offset mismatch")
 static_assert(offsetof(BlockGoal_layout32, f00b8_u32) == 184, "offset mismatch");
 static_assert(offsetof(BlockGoal_layout32, f00bc_u32) == 188, "offset mismatch");
 static_assert(offsetof(BlockGoal_layout32, f00c0_u32) == 192, "offset mismatch");
+static_assert(offsetof(BlockGoal_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BlockGoal_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(BlockGoal_layout32, _pad_002a) == 42, "offset mismatch");
+static_assert(offsetof(BlockGoal_layout32, _pad_0031) == 49, "offset mismatch");

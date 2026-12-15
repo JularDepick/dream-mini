@@ -13,3 +13,5 @@ LangDesc::LangDesc(FBSave::LangDesc const*)
 
 static_assert(sizeof(LangDesc_layout32) == 8, "sizeof mismatch for LangDesc");
 static_assert(offsetof(LangDesc_layout32, f0004_u32) == 4, "offset mismatch");
+static_assert(offsetof(LangDesc_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(LangDesc_layout32, _pad_0001) == 1, "offset mismatch");

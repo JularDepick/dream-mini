@@ -93,3 +93,8 @@ static_assert(offsetof(FlowFluidMaterial_layout32, f00bc_u32) == 188, "offset mi
 static_assert(offsetof(FlowFluidMaterial_layout32, f00c0_u32) == 192, "offset mismatch");
 static_assert(offsetof(FlowFluidMaterial_layout32, f00c4_u32) == 196, "offset mismatch");
 static_assert(offsetof(FlowFluidMaterial_layout32, f00c8_u32) == 200, "offset mismatch");
+static_assert(offsetof(FlowFluidMaterial_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(FlowFluidMaterial_layout32, _pad_000c) == 12, "offset mismatch");
+static_assert(offsetof(FlowFluidMaterial_layout32, _pad_002f) == 47, "offset mismatch");
+static_assert(offsetof(FlowFluidMaterial_layout32, _pad_006c) == 108, "offset mismatch");
+static_assert(offsetof(FlowFluidMaterial_layout32, _pad_008c) == 140, "offset mismatch");

@@ -320,3 +320,5 @@ static_assert(offsetof(CustomModelPacking_layout32, f0054_u32) == 84, "offset mi
 static_assert(offsetof(CustomModelPacking_layout32, f0058_u32) == 88, "offset mismatch");
 static_assert(offsetof(CustomModelPacking_layout32, f005c_u32) == 92, "offset mismatch");
 static_assert(offsetof(CustomModelPacking_layout32, f0060_u32) == 96, "offset mismatch");
+static_assert(offsetof(CustomModelPacking_layout32, _pad_0005) == 5, "offset mismatch");
+static_assert(offsetof(CustomModelPacking_layout32, _pad_004d) == 77, "offset mismatch");

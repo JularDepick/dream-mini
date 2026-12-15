@@ -36,3 +36,4 @@ static_assert(sizeof(BTObj_layout32) == 24, "sizeof mismatch for BTObj");
 static_assert(offsetof(BTObj_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(BTObj_layout32, f0010_u32) == 16, "offset mismatch");
 static_assert(offsetof(BTObj_layout32, f0014_u32) == 20, "offset mismatch");
+static_assert(offsetof(BTObj_layout32, _pad_0004) == 4, "offset mismatch");

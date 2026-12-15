@@ -58,3 +58,5 @@ static_assert(offsetof(ClientDnsResolver_layout32, f0024_u32) == 36, "offset mis
 static_assert(offsetof(ClientDnsResolver_layout32, f0028_ptr) == 40, "offset mismatch");
 static_assert(offsetof(ClientDnsResolver_layout32, f002c_ptr) == 44, "offset mismatch");
 static_assert(offsetof(ClientDnsResolver_layout32, f0030_u32) == 48, "offset mismatch");
+static_assert(offsetof(ClientDnsResolver_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(ClientDnsResolver_layout32, _pad_001c) == 28, "offset mismatch");

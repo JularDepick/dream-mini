@@ -279,3 +279,4 @@ static_assert(offsetof(GodTempleCreate_layout32, f00a0_u32) == 160, "offset mism
 static_assert(offsetof(GodTempleCreate_layout32, f00a4_u32) == 164, "offset mismatch");
 static_assert(offsetof(GodTempleCreate_layout32, f00a8_u32) == 168, "offset mismatch");
 static_assert(offsetof(GodTempleCreate_layout32, f00ac_u32) == 172, "offset mismatch");
+static_assert(offsetof(GodTempleCreate_layout32, _pad_0038) == 56, "offset mismatch");

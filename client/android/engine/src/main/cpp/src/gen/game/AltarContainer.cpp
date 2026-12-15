@@ -155,3 +155,10 @@ static_assert(offsetof(AltarContainer_layout32, f00b4_ptr) == 180, "offset misma
 static_assert(offsetof(AltarContainer_layout32, f00b8_u32) == 184, "offset mismatch");
 static_assert(offsetof(AltarContainer_layout32, f00bc_u8) == 188, "offset mismatch");
 static_assert(offsetof(AltarContainer_layout32, f00c0_u32) == 192, "offset mismatch");
+static_assert(offsetof(AltarContainer_layout32, _pad_0008) == 8, "offset mismatch");
+static_assert(offsetof(AltarContainer_layout32, _pad_0011) == 17, "offset mismatch");
+static_assert(offsetof(AltarContainer_layout32, _pad_0034) == 52, "offset mismatch");
+static_assert(offsetof(AltarContainer_layout32, _pad_0042) == 66, "offset mismatch");
+static_assert(offsetof(AltarContainer_layout32, _pad_0060) == 96, "offset mismatch");
+static_assert(offsetof(AltarContainer_layout32, _pad_00bd) == 189, "offset mismatch");
+static_assert(offsetof(AltarContainer_layout32, _pad_00c4) == 196, "offset mismatch");

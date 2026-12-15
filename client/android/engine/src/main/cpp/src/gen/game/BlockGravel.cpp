@@ -154,3 +154,6 @@ static_assert(offsetof(BlockGravel_layout32, f0108_u32) == 264, "offset mismatch
 static_assert(offsetof(BlockGravel_layout32, f010c_u32) == 268, "offset mismatch");
 static_assert(offsetof(BlockGravel_layout32, f0110_u32) == 272, "offset mismatch");
 static_assert(offsetof(BlockGravel_layout32, f0114_u32) == 276, "offset mismatch");
+static_assert(offsetof(BlockGravel_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BlockGravel_layout32, _pad_000c) == 12, "offset mismatch");
+static_assert(offsetof(BlockGravel_layout32, _pad_0118) == 280, "offset mismatch");

@@ -31,3 +31,4 @@ undefined4 BTNodeReset::RunActive(BTNodeRunData const&)
 
 static_assert(sizeof(BTNodeReset_layout32) == 52, "sizeof mismatch for BTNodeReset");
 static_assert(offsetof(BTNodeReset_layout32, f0000_vfptr) == 0, "offset mismatch");
+static_assert(offsetof(BTNodeReset_layout32, _pad_0004) == 4, "offset mismatch");

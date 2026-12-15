@@ -106,8 +106,20 @@ undefined4 ActorAttrib::getSpeedAtt(int a1)
   return 0xbf800000u;
 }
 
-undefined4 ActorAttrib::setHpForTrigger(float)
+undefined4 ActorAttrib::setHpForTrigger(float a1)
 {
+  /* 原库把传入血量与上限取小后写到 +0x8; 值不大于 0 且 +0x4 的对象存在时,
+     经该对象虚表槽 0x98 通知一次. */
+  const float maxHP = static_cast<float>(getMaxHP());
+  const float value = (a1 > maxHP) ? maxHP : a1;
+  f0008_f32 = value;
+  if (value <= 0.0f && f0004_ptr != 0) {
+    const uintptr_t obj = static_cast<uintptr_t>(f0004_ptr);
+    reinterpret_cast<void (*)(void *)>(
+        *reinterpret_cast<uintptr_t *>(*reinterpret_cast<uintptr_t *>(obj) + 0x98))(
+        reinterpret_cast<void *>(obj));
+  }
+  return (undefined4)0;
 }
 
 // ---- setImmuneType @ 0x00cc11e8 ----

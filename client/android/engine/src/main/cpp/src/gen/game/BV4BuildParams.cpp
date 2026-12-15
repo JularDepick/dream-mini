@@ -34,3 +34,4 @@ void BV4BuildParams::releaseNodes()
 
 static_assert(sizeof(BV4BuildParams_layout32) == 28, "sizeof mismatch for BV4BuildParams");
 static_assert(offsetof(BV4BuildParams_layout32, f0018_u32) == 24, "offset mismatch");
+static_assert(offsetof(BV4BuildParams_layout32, _pad_0000) == 0, "offset mismatch");

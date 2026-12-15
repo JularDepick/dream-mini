@@ -83,3 +83,5 @@ static_assert(sizeof(BlockMusicLoop_layout32) == 332, "sizeof mismatch for Block
 static_assert(offsetof(BlockMusicLoop_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(BlockMusicLoop_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(BlockMusicLoop_layout32, f000c_u32) == 12, "offset mismatch");
+static_assert(offsetof(BlockMusicLoop_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BlockMusicLoop_layout32, _pad_0010) == 16, "offset mismatch");

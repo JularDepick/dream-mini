@@ -35,3 +35,11 @@ static_assert(offsetof(ItemLocoMotion_layout32, f00a0_u32) == 160, "offset misma
 static_assert(offsetof(ItemLocoMotion_layout32, f00a4_u32) == 164, "offset mismatch");
 static_assert(offsetof(ItemLocoMotion_layout32, f00a8_u32) == 168, "offset mismatch");
 static_assert(offsetof(ItemLocoMotion_layout32, f00b6_u8) == 182, "offset mismatch");
+static_assert(offsetof(ItemLocoMotion_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(ItemLocoMotion_layout32, _pad_000f) == 15, "offset mismatch");
+static_assert(offsetof(ItemLocoMotion_layout32, _pad_001f) == 31, "offset mismatch");
+static_assert(offsetof(ItemLocoMotion_layout32, _pad_0048) == 72, "offset mismatch");
+static_assert(offsetof(ItemLocoMotion_layout32, _pad_004c) == 76, "offset mismatch");
+static_assert(offsetof(ItemLocoMotion_layout32, _pad_0088) == 136, "offset mismatch");
+static_assert(offsetof(ItemLocoMotion_layout32, _pad_00ac) == 172, "offset mismatch");
+static_assert(offsetof(ItemLocoMotion_layout32, _pad_00b7) == 183, "offset mismatch");

@@ -11,3 +11,10 @@ void PluginAllocatedInfo::clear()
 }
 
 static_assert(sizeof(PluginAllocatedInfo_layout32) == 184, "sizeof mismatch for PluginAllocatedInfo");
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(PluginAllocatedInfo_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(PluginAllocatedInfo_layout32, _pad_0003) == 3, "offset mismatch");
+static_assert(offsetof(PluginAllocatedInfo_layout32, _pad_002d) == 45, "offset mismatch");
+static_assert(offsetof(PluginAllocatedInfo_layout32, _pad_0030) == 48, "offset mismatch");
+static_assert(sizeof(PluginAllocatedInfo_layout32) == 184, "sizeof mismatch");

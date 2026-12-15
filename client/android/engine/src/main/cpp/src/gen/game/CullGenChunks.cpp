@@ -44,3 +44,7 @@ static_assert(offsetof(CullGenChunks_layout32, f0018_u32) == 24, "offset mismatc
 static_assert(offsetof(CullGenChunks_layout32, f001c_ptr) == 28, "offset mismatch");
 static_assert(offsetof(CullGenChunks_layout32, f0020_u32) == 32, "offset mismatch");
 static_assert(offsetof(CullGenChunks_layout32, f0024_u32) == 36, "offset mismatch");
+static_assert(offsetof(CullGenChunks_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(CullGenChunks_layout32, _pad_0001) == 1, "offset mismatch");
+static_assert(offsetof(CullGenChunks_layout32, _pad_0010) == 16, "offset mismatch");
+static_assert(offsetof(CullGenChunks_layout32, _pad_0014) == 20, "offset mismatch");

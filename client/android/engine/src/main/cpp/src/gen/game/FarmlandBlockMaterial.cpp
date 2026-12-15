@@ -113,3 +113,5 @@ static_assert(offsetof(FarmlandBlockMaterial_layout32, f0000_vfptr) == 0, "offse
 static_assert(offsetof(FarmlandBlockMaterial_layout32, f00a8_u32) == 168, "offset mismatch");
 static_assert(offsetof(FarmlandBlockMaterial_layout32, f00ac_u32) == 172, "offset mismatch");
 static_assert(offsetof(FarmlandBlockMaterial_layout32, f00b0_u32) == 176, "offset mismatch");
+static_assert(offsetof(FarmlandBlockMaterial_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(FarmlandBlockMaterial_layout32, _pad_00b4) == 180, "offset mismatch");

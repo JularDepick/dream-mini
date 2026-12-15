@@ -348,3 +348,11 @@ static_assert(offsetof(LayoutBox_layout32, f017c_u32) == 380, "offset mismatch")
 static_assert(offsetof(LayoutBox_layout32, f0180_u32) == 384, "offset mismatch");
 static_assert(offsetof(LayoutBox_layout32, f0184_u32) == 388, "offset mismatch");
 static_assert(offsetof(LayoutBox_layout32, f0188_u32) == 392, "offset mismatch");
+static_assert(offsetof(LayoutBox_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(LayoutBox_layout32, _pad_002b) == 43, "offset mismatch");
+static_assert(offsetof(LayoutBox_layout32, _pad_005b) == 91, "offset mismatch");
+static_assert(offsetof(LayoutBox_layout32, _pad_005e) == 94, "offset mismatch");
+static_assert(offsetof(LayoutBox_layout32, _pad_00e4) == 228, "offset mismatch");
+static_assert(offsetof(LayoutBox_layout32, _pad_00f4) == 244, "offset mismatch");
+static_assert(offsetof(LayoutBox_layout32, _pad_016a) == 362, "offset mismatch");
+static_assert(offsetof(LayoutBox_layout32, _pad_0175) == 373, "offset mismatch");

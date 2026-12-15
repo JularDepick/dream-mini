@@ -100,6 +100,20 @@ void DebugDataMgr::renderInfoSwitchPhysx()
 
 void DebugDataMgr::renderTerrBisect()
 {
+  /* 原库对 +0xc 的渲染对象连做三次虚调用: 槽 0x70 带 [+8] 与 2, 槽 0x7c 带 100/0x400/0x80/-1,
+     最后槽 0x74 执行; 每轮重读对象与虚表. */
+  void *obj = reinterpret_cast<void *>(static_cast<uintptr_t>(f000c_ptr));
+  uintptr_t vtbl = *reinterpret_cast<uintptr_t *>(obj);
+  reinterpret_cast<void (*)(void *, uint32_t, int, int, int, int, int)>(
+      *reinterpret_cast<uintptr_t *>(vtbl + 0x70))(obj, f0008_u32, 2, 0, 0, 0, 0);
+  obj = reinterpret_cast<void *>(static_cast<uintptr_t>(f000c_ptr));
+  vtbl = *reinterpret_cast<uintptr_t *>(obj);
+  reinterpret_cast<void (*)(void *, int, int, int, int, int, int, int, int)>(
+      *reinterpret_cast<uintptr_t *>(vtbl + 0x7c))(obj, 0, 0x64, 0x400, 0x80, -1, 0, 0, 0);
+  obj = reinterpret_cast<void *>(static_cast<uintptr_t>(f000c_ptr));
+  vtbl = *reinterpret_cast<uintptr_t *>(obj);
+  reinterpret_cast<void (*)(void *)>(*reinterpret_cast<uintptr_t *>(vtbl + 0x74))(obj);
+  return;
 }
 
 void DebugDataMgr::renderUI()
@@ -191,3 +205,9 @@ static_assert(offsetof(DebugDataMgr_layout32, f001a_u8) == 26, "offset mismatch"
 static_assert(offsetof(DebugDataMgr_layout32, f001b_u8) == 27, "offset mismatch");
 static_assert(offsetof(DebugDataMgr_layout32, f001d_u8) == 29, "offset mismatch");
 static_assert(offsetof(DebugDataMgr_layout32, f0020_u32) == 32, "offset mismatch");
+static_assert(offsetof(DebugDataMgr_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(DebugDataMgr_layout32, _pad_0002) == 2, "offset mismatch");
+static_assert(offsetof(DebugDataMgr_layout32, _pad_0005) == 5, "offset mismatch");
+static_assert(offsetof(DebugDataMgr_layout32, _pad_0007) == 7, "offset mismatch");
+static_assert(offsetof(DebugDataMgr_layout32, _pad_001c) == 28, "offset mismatch");
+static_assert(offsetof(DebugDataMgr_layout32, _pad_001e) == 30, "offset mismatch");

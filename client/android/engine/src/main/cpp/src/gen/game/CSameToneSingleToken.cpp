@@ -54,3 +54,4 @@ static_assert(offsetof(CSameToneSingleToken_layout32, f0000_vfptr) == 0, "offset
 static_assert(offsetof(CSameToneSingleToken_layout32, f0004_ptr) == 4, "offset mismatch");
 static_assert(offsetof(CSameToneSingleToken_layout32, f0008_u16) == 8, "offset mismatch");
 static_assert(offsetof(CSameToneSingleToken_layout32, f000c_u32) == 12, "offset mismatch");
+static_assert(offsetof(CSameToneSingleToken_layout32, _pad_000a) == 10, "offset mismatch");

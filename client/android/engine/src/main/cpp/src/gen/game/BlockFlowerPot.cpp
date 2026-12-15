@@ -83,3 +83,5 @@ int * BlockFlowerPot::newObject()
 static_assert(sizeof(BlockFlowerPot_layout32) == 172, "sizeof mismatch for BlockFlowerPot");
 static_assert(offsetof(BlockFlowerPot_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(BlockFlowerPot_layout32, f00a8_u8) == 168, "offset mismatch");
+static_assert(offsetof(BlockFlowerPot_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BlockFlowerPot_layout32, _pad_00a9) == 169, "offset mismatch");

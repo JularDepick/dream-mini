@@ -395,3 +395,7 @@ static_assert(offsetof(BlockSimpleWindow_layout32, f0008_u32) == 8, "offset mism
 static_assert(offsetof(BlockSimpleWindow_layout32, f000c_u32) == 12, "offset mismatch");
 static_assert(offsetof(BlockSimpleWindow_layout32, f0014_u32) == 20, "offset mismatch");
 static_assert(offsetof(BlockSimpleWindow_layout32, f00a4_u32) == 164, "offset mismatch");
+static_assert(offsetof(BlockSimpleWindow_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BlockSimpleWindow_layout32, _pad_0010) == 16, "offset mismatch");
+static_assert(offsetof(BlockSimpleWindow_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(BlockSimpleWindow_layout32, _pad_00a8) == 168, "offset mismatch");

@@ -78,3 +78,9 @@ static_assert(offsetof(CurveScreenRender_layout32, f0114_u32) == 276, "offset mi
 static_assert(offsetof(CurveScreenRender_layout32, f0118_ptr) == 280, "offset mismatch");
 static_assert(offsetof(CurveScreenRender_layout32, f011c_ptr) == 284, "offset mismatch");
 static_assert(offsetof(CurveScreenRender_layout32, f012c_u32) == 300, "offset mismatch");
+static_assert(offsetof(CurveScreenRender_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(CurveScreenRender_layout32, _pad_0048) == 72, "offset mismatch");
+static_assert(offsetof(CurveScreenRender_layout32, _pad_00b4) == 180, "offset mismatch");
+static_assert(offsetof(CurveScreenRender_layout32, _pad_00e4) == 228, "offset mismatch");
+static_assert(offsetof(CurveScreenRender_layout32, _pad_0108) == 264, "offset mismatch");
+static_assert(offsetof(CurveScreenRender_layout32, _pad_0120) == 288, "offset mismatch");

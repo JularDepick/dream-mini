@@ -92,3 +92,6 @@ static_assert(offsetof(ActorChassis_layout32, f0000_vfptr) == 0, "offset mismatc
 static_assert(offsetof(ActorChassis_layout32, f00a8_u32) == 168, "offset mismatch");
 static_assert(offsetof(ActorChassis_layout32, f01b8_u32) == 440, "offset mismatch");
 static_assert(offsetof(ActorChassis_layout32, f01bc_u16) == 444, "offset mismatch");
+static_assert(offsetof(ActorChassis_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(ActorChassis_layout32, _pad_00ac) == 172, "offset mismatch");
+static_assert(offsetof(ActorChassis_layout32, _pad_01be) == 446, "offset mismatch");

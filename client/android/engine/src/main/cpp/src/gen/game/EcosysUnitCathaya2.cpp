@@ -21,3 +21,4 @@ int EcosysUnitCathaya2::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)
 static_assert(sizeof(EcosysUnitCathaya2_layout32) == 8, "sizeof mismatch for EcosysUnitCathaya2");
 static_assert(offsetof(EcosysUnitCathaya2_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(EcosysUnitCathaya2_layout32, f0004_u8) == 4, "offset mismatch");
+static_assert(offsetof(EcosysUnitCathaya2_layout32, _pad_0005) == 5, "offset mismatch");

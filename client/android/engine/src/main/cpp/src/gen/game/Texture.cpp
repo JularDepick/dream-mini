@@ -229,8 +229,34 @@ void Texture::DrawBaseTriangleReverse(Ogre::Vector2*, Ogre::Vector2*, int, float
 {
 }
 
-void Texture::FixedNineSquareUVOffset(int, int)
+void Texture::FixedNineSquareUVOffset(int a1, int a2)
 {
+  /* 原库取 +0x154 的 short 减 2 后的无符号值 (0..3) 查跳转表 (表元 0x19/0x58/0x02/0x19):
+     2 → +0xf0/+0x114/+0x138 三连; 1 → +0x108/+0x114/+0x120 三连;
+     0 或 3 → +0xe4 起步长 0xc 共 9 个 (到 +0x144).
+     每个偏移都按 TextureUV& 调 FixedUVOffset(this+偏移, a1, a2). */
+  const unsigned int sel = static_cast<unsigned int>(
+      static_cast<int>(*reinterpret_cast<int16_t *>(reinterpret_cast<char *>(this) + 0x154)) - 2);
+  if (sel > 3u) {
+    return;
+  }
+  char *const base = reinterpret_cast<char *>(this);
+  if (sel == 2u) {
+    FixedUVOffset(*reinterpret_cast<TextureUV *>(base + 0xf0), a1, a2);
+    FixedUVOffset(*reinterpret_cast<TextureUV *>(base + 0x114), a1, a2);
+    FixedUVOffset(*reinterpret_cast<TextureUV *>(base + 0x138), a1, a2);
+    return;
+  }
+  if (sel == 1u) {
+    FixedUVOffset(*reinterpret_cast<TextureUV *>(base + 0x108), a1, a2);
+    FixedUVOffset(*reinterpret_cast<TextureUV *>(base + 0x114), a1, a2);
+    FixedUVOffset(*reinterpret_cast<TextureUV *>(base + 0x120), a1, a2);
+    return;
+  }
+  for (int off = 0xe4; off <= 0x144; off += 0x0c) {
+    FixedUVOffset(*reinterpret_cast<TextureUV *>(base + off), a1, a2);
+  }
+  return;
 }
 
 // ---- FixedUVOffset @ 00f430c8
@@ -472,12 +498,17 @@ void Texture::SetStretchFullscreen(bool arg1)
   return;
 }
 
-void Texture::SetTexRelUV(float, float)
+void Texture::SetTexRelUV(float a1, float a2)
 {
+  /* 原库把 (0, 0, a1, a2) 转给四参重载 (其本身为空). */
+  SetTexRelUV(0.0f, 0.0f, a1, a2);
+  return;
 }
 
 void Texture::SetTexRelUV(float, float, float, float)
 {
+  /* 原库为空 (bx lr). */
+  return;
 }
 
 void Texture::SetTexUV(char const*)

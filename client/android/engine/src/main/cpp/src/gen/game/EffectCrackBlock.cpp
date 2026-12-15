@@ -68,3 +68,4 @@ static_assert(offsetof(EffectCrackBlock_layout32, f001c_u32) == 28, "offset mism
 static_assert(offsetof(EffectCrackBlock_layout32, f0020_ptr) == 32, "offset mismatch");
 static_assert(offsetof(EffectCrackBlock_layout32, f0024_ptr) == 36, "offset mismatch");
 static_assert(offsetof(EffectCrackBlock_layout32, f0028_ptr) == 40, "offset mismatch");
+static_assert(offsetof(EffectCrackBlock_layout32, _pad_0005) == 5, "offset mismatch");

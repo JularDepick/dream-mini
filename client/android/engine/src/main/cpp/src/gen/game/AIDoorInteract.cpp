@@ -74,3 +74,4 @@ static_assert(offsetof(AIDoorInteract_layout32, f0018_u32) == 24, "offset mismat
 static_assert(offsetof(AIDoorInteract_layout32, f001c_u8) == 28, "offset mismatch");
 static_assert(offsetof(AIDoorInteract_layout32, f0020_u32) == 32, "offset mismatch");
 static_assert(offsetof(AIDoorInteract_layout32, f0024_u32) == 36, "offset mismatch");
+static_assert(offsetof(AIDoorInteract_layout32, _pad_001d) == 29, "offset mismatch");

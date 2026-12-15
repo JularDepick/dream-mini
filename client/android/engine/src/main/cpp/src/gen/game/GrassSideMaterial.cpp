@@ -25,3 +25,5 @@ static_assert(offsetof(GrassSideMaterial_layout32, f0000_vfptr) == 0, "offset mi
 static_assert(offsetof(GrassSideMaterial_layout32, f0038_u32) == 56, "offset mismatch");
 static_assert(offsetof(GrassSideMaterial_layout32, f003c_ptr) == 60, "offset mismatch");
 static_assert(offsetof(GrassSideMaterial_layout32, f0040_ptr) == 64, "offset mismatch");
+static_assert(offsetof(GrassSideMaterial_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(GrassSideMaterial_layout32, _pad_000c) == 12, "offset mismatch");

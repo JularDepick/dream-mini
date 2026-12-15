@@ -112,3 +112,4 @@ int * BlockSimpleCloset::newObject()
 static_assert(sizeof(BlockSimpleCloset_layout32) == 16, "sizeof mismatch for BlockSimpleCloset");
 static_assert(offsetof(BlockSimpleCloset_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(BlockSimpleCloset_layout32, f000c_u32) == 12, "offset mismatch");
+static_assert(offsetof(BlockSimpleCloset_layout32, _pad_0004) == 4, "offset mismatch");

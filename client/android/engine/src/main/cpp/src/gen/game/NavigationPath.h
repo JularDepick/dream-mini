@@ -30,7 +30,7 @@ public:
   int getPathLeft();  // 0x00995448
   undefined4 getPathSearchRange();  // 0x00994638
   undefined4 getPathTo(ClientActor*, ClientActor*, int, bool, bool, bool, bool, bool, int);  // 0x00994c2c
-  void getPathTo(ClientActor*, WCoord const&, int, bool, bool, bool, bool, bool, int);  // 0x009946f0
+  undefined4 getPathTo(ClientActor*, WCoord const&, int, bool, bool, bool, bool, bool, int);  // 0x009946f0, 返回槽在 r0
   undefined4 getPathTo(ClientActor*, int, int);  // 0x00994c90
   undefined4 * getPathTo(int, int, int, int, int);  // 0x00994814, 返回槽在 r0
   int getPathableYPos();  // 0x00994874

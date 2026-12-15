@@ -102,3 +102,7 @@ static_assert(offsetof(HomelandPlantMaterial_layout32, f00ac_u32) == 172, "offse
 static_assert(offsetof(HomelandPlantMaterial_layout32, f00b0_u32) == 176, "offset mismatch");
 static_assert(offsetof(HomelandPlantMaterial_layout32, f00b4_u32) == 180, "offset mismatch");
 static_assert(offsetof(HomelandPlantMaterial_layout32, f00b8_u32) == 184, "offset mismatch");
+static_assert(offsetof(HomelandPlantMaterial_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(HomelandPlantMaterial_layout32, _pad_0010) == 16, "offset mismatch");
+static_assert(offsetof(HomelandPlantMaterial_layout32, _pad_002b) == 43, "offset mismatch");
+static_assert(offsetof(HomelandPlantMaterial_layout32, _pad_002f) == 47, "offset mismatch");

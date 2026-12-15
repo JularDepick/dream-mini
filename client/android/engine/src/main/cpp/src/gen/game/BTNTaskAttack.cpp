@@ -74,3 +74,5 @@ static_assert(offsetof(BTNTaskAttack_layout32, f0038_ptr) == 56, "offset mismatc
 static_assert(offsetof(BTNTaskAttack_layout32, f003c_ptr) == 60, "offset mismatch");
 static_assert(offsetof(BTNTaskAttack_layout32, f0040_u32) == 64, "offset mismatch");
 static_assert(offsetof(BTNTaskAttack_layout32, f0044_u32) == 68, "offset mismatch");
+static_assert(offsetof(BTNTaskAttack_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BTNTaskAttack_layout32, _pad_0020) == 32, "offset mismatch");

@@ -102,3 +102,7 @@ static_assert(sizeof(CactusMaterial_layout32) == 256, "sizeof mismatch for Cactu
 static_assert(offsetof(CactusMaterial_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(CactusMaterial_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(CactusMaterial_layout32, f000c_u32) == 12, "offset mismatch");
+static_assert(offsetof(CactusMaterial_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(CactusMaterial_layout32, _pad_0010) == 16, "offset mismatch");
+static_assert(offsetof(CactusMaterial_layout32, _pad_00bc) == 188, "offset mismatch");
+static_assert(offsetof(CactusMaterial_layout32, _pad_00cc) == 204, "offset mismatch");

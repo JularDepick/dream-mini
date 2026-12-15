@@ -40,3 +40,4 @@ static_assert(offsetof(ImportCustomModel_layout32, f0010_u32) == 16, "offset mis
 static_assert(offsetof(ImportCustomModel_layout32, f0014_u32) == 20, "offset mismatch");
 static_assert(offsetof(ImportCustomModel_layout32, f0018_u32) == 24, "offset mismatch");
 static_assert(offsetof(ImportCustomModel_layout32, f001c_u8) == 28, "offset mismatch");
+static_assert(offsetof(ImportCustomModel_layout32, _pad_001d) == 29, "offset mismatch");

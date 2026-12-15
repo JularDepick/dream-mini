@@ -103,3 +103,11 @@ static_assert(offsetof(BlockHomelandShrub_layout32, f00c0_u32) == 192, "offset m
 static_assert(offsetof(BlockHomelandShrub_layout32, f00c4_u32) == 196, "offset mismatch");
 static_assert(offsetof(BlockHomelandShrub_layout32, f00c8_ptr) == 200, "offset mismatch");
 static_assert(offsetof(BlockHomelandShrub_layout32, f00cc_u32) == 204, "offset mismatch");
+static_assert(offsetof(BlockHomelandShrub_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BlockHomelandShrub_layout32, _pad_0010) == 16, "offset mismatch");
+static_assert(offsetof(BlockHomelandShrub_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(BlockHomelandShrub_layout32, _pad_002a) == 42, "offset mismatch");
+static_assert(offsetof(BlockHomelandShrub_layout32, _pad_002b) == 43, "offset mismatch");
+static_assert(offsetof(BlockHomelandShrub_layout32, _pad_0036) == 54, "offset mismatch");
+static_assert(offsetof(BlockHomelandShrub_layout32, _pad_00a8) == 168, "offset mismatch");
+static_assert(offsetof(BlockHomelandShrub_layout32, _pad_00ac) == 172, "offset mismatch");

@@ -56,3 +56,4 @@ void LandformModCaves::generateLargeCaveNode(long long, int, int, ChunkGenData&,
 static_assert(sizeof(LandformModCaves_layout32) == 52, "sizeof mismatch for LandformModCaves");
 static_assert(offsetof(LandformModCaves_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(LandformModCaves_layout32, f0030_u32) == 48, "offset mismatch");
+static_assert(offsetof(LandformModCaves_layout32, _pad_0004) == 4, "offset mismatch");

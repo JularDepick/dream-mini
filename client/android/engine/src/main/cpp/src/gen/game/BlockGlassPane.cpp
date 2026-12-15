@@ -142,3 +142,7 @@ static_assert(offsetof(BlockGlassPane_layout32, f0014_u32) == 20, "offset mismat
 static_assert(offsetof(BlockGlassPane_layout32, f0058_u32) == 88, "offset mismatch");
 static_assert(offsetof(BlockGlassPane_layout32, f00a4_u32) == 164, "offset mismatch");
 static_assert(offsetof(BlockGlassPane_layout32, f00a8_u32) == 168, "offset mismatch");
+static_assert(offsetof(BlockGlassPane_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BlockGlassPane_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(BlockGlassPane_layout32, _pad_005c) == 92, "offset mismatch");
+static_assert(offsetof(BlockGlassPane_layout32, _pad_00ac) == 172, "offset mismatch");

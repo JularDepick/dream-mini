@@ -48,3 +48,5 @@ static_assert(offsetof(JetpackState_layout32, f003c_u32) == 60, "offset mismatch
 static_assert(offsetof(JetpackState_layout32, f0040_u32) == 64, "offset mismatch");
 static_assert(offsetof(JetpackState_layout32, f0044_u32) == 68, "offset mismatch");
 static_assert(offsetof(JetpackState_layout32, f0048_u32) == 72, "offset mismatch");
+static_assert(offsetof(JetpackState_layout32, _pad_0014) == 20, "offset mismatch");
+static_assert(offsetof(JetpackState_layout32, _pad_002d) == 45, "offset mismatch");

@@ -42,8 +42,15 @@ undefined4 * BlockArborLeafAction::RandomTransformNormal2Special(World*, WCoord 
   return (undefined4 *)0;
 }
 
-void BlockArborLeafAction::TryTransform(World*, WCoord const&, int, int, int)
+void BlockArborLeafAction::TryTransform(World* a1, WCoord const& a2, int a3, int a4, int a5)
 {
+  /* 原库按次数 a3 反复尝试把普通方块转换为特殊方块, 每次传 (a4, a5, 0xc, 0xc), 成功即停. */
+  for (int i = 0; i < a3; i++) {
+    if (RandomTransformNormal2Special(a1, a2, a4, a5, 0xc, 0xc) != 0) {
+      return;
+    }
+  }
+  return;
 }
 
 static_assert(sizeof(BlockArborLeafAction_layout32) == 12, "sizeof mismatch for BlockArborLeafAction");

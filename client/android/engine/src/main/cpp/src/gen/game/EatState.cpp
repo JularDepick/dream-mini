@@ -74,3 +74,5 @@ static_assert(offsetof(EatState_layout32, f0030_u32) == 48, "offset mismatch");
 static_assert(offsetof(EatState_layout32, f0034_u32) == 52, "offset mismatch");
 static_assert(offsetof(EatState_layout32, f0038_u32) == 56, "offset mismatch");
 static_assert(offsetof(EatState_layout32, f003c_u8) == 60, "offset mismatch");
+static_assert(offsetof(EatState_layout32, _pad_0014) == 20, "offset mismatch");
+static_assert(offsetof(EatState_layout32, _pad_003d) == 61, "offset mismatch");

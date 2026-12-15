@@ -53,12 +53,16 @@ void AIFollowParent::start()
 // ---- reset @ 006af674
 void AIFollowParent::reset()
 {
-  return;
+  /* 原库与 update 同体(同址): 把 +0x10 的计时槽清零. */
+  f0010_u32 = 0;
   return;
 }
 
 void AIFollowParent::update()
 {
+  /* 与 reset 同址同体: 每帧把 +0x10 的计时槽清零. */
+  f0010_u32 = 0;
+  return;
 }
 
 // ---- getMotionType @ 006af668
@@ -75,3 +79,4 @@ static_assert(offsetof(AIFollowParent_layout32, f000c_u32) == 12, "offset mismat
 static_assert(offsetof(AIFollowParent_layout32, f0010_u32) == 16, "offset mismatch");
 static_assert(offsetof(AIFollowParent_layout32, f0018_u32) == 24, "offset mismatch");
 static_assert(offsetof(AIFollowParent_layout32, f001c_u32) == 28, "offset mismatch");
+static_assert(offsetof(AIFollowParent_layout32, _pad_0014) == 20, "offset mismatch");

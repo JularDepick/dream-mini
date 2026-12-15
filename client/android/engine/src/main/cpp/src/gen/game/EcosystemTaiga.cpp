@@ -20,3 +20,4 @@ static_assert(sizeof(EcosystemTaiga_layout32) == 180, "sizeof mismatch for Ecosy
 static_assert(offsetof(EcosystemTaiga_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(EcosystemTaiga_layout32, f00ac_u32) == 172, "offset mismatch");
 static_assert(offsetof(EcosystemTaiga_layout32, f00b0_u32) == 176, "offset mismatch");
+static_assert(offsetof(EcosystemTaiga_layout32, _pad_0004) == 4, "offset mismatch");

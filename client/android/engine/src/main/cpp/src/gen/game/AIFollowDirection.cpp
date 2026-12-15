@@ -41,6 +41,9 @@ void AIFollowDirection::reset()
 
 void AIFollowDirection::update()
 {
+  /* 原库每帧把 +0x48 的计时槽清零. */
+  f0048_u32 = 0;
+  return;
 }
 
 undefined4 * AIFollowDirection::getDirectionByBlockData(int)
@@ -69,3 +72,4 @@ static_assert(offsetof(AIFollowDirection_layout32, f003c_u32) == 60, "offset mis
 static_assert(offsetof(AIFollowDirection_layout32, f0040_u32) == 64, "offset mismatch");
 static_assert(offsetof(AIFollowDirection_layout32, f0044_u8) == 68, "offset mismatch");
 static_assert(offsetof(AIFollowDirection_layout32, f0048_u32) == 72, "offset mismatch");
+static_assert(offsetof(AIFollowDirection_layout32, _pad_0045) == 69, "offset mismatch");

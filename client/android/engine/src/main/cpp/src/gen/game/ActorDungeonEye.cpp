@@ -130,3 +130,7 @@ static_assert(offsetof(ActorDungeonEye_layout32, f01cc_u8) == 460, "offset misma
 static_assert(offsetof(ActorDungeonEye_layout32, f01d0_u32) == 464, "offset mismatch");
 static_assert(offsetof(ActorDungeonEye_layout32, f01d4_u32) == 468, "offset mismatch");
 static_assert(offsetof(ActorDungeonEye_layout32, f01d8_u32) == 472, "offset mismatch");
+static_assert(offsetof(ActorDungeonEye_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(ActorDungeonEye_layout32, _pad_0094) == 148, "offset mismatch");
+static_assert(offsetof(ActorDungeonEye_layout32, _pad_00ac) == 172, "offset mismatch");
+static_assert(offsetof(ActorDungeonEye_layout32, _pad_01cd) == 461, "offset mismatch");

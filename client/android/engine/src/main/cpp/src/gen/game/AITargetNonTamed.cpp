@@ -48,3 +48,5 @@ static_assert(offsetof(AITargetNonTamed_layout32, f0014_u32) == 20, "offset mism
 static_assert(offsetof(AITargetNonTamed_layout32, f0018_u32) == 24, "offset mismatch");
 static_assert(offsetof(AITargetNonTamed_layout32, f0020_u32) == 32, "offset mismatch");
 static_assert(offsetof(AITargetNonTamed_layout32, f0024_u32) == 36, "offset mismatch");
+static_assert(offsetof(AITargetNonTamed_layout32, _pad_000c) == 12, "offset mismatch");
+static_assert(offsetof(AITargetNonTamed_layout32, _pad_001c) == 28, "offset mismatch");

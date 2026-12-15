@@ -36,3 +36,5 @@ static_assert(offsetof(MBP_PairManager_layout32, f0014_u32) == 20, "offset misma
 static_assert(offsetof(MBP_PairManager_layout32, f001c_u32) == 28, "offset mismatch");
 static_assert(offsetof(MBP_PairManager_layout32, f0020_u32) == 32, "offset mismatch");
 static_assert(offsetof(MBP_PairManager_layout32, f0024_u8) == 36, "offset mismatch");
+static_assert(offsetof(MBP_PairManager_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(MBP_PairManager_layout32, _pad_0025) == 37, "offset mismatch");

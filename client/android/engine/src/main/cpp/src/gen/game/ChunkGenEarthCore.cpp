@@ -145,3 +145,13 @@ static_assert(offsetof(ChunkGenEarthCore_layout32, f00b8_u32) == 184, "offset mi
 static_assert(offsetof(ChunkGenEarthCore_layout32, f00c4_u32) == 196, "offset mismatch");
 static_assert(offsetof(ChunkGenEarthCore_layout32, f00c8_ptr) == 200, "offset mismatch");
 static_assert(offsetof(ChunkGenEarthCore_layout32, f00cc_ptr) == 204, "offset mismatch");
+static_assert(offsetof(ChunkGenEarthCore_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(ChunkGenEarthCore_layout32, _pad_001c) == 28, "offset mismatch");
+static_assert(offsetof(ChunkGenEarthCore_layout32, _pad_0068) == 104, "offset mismatch");
+static_assert(offsetof(ChunkGenEarthCore_layout32, _pad_0074) == 116, "offset mismatch");
+static_assert(offsetof(ChunkGenEarthCore_layout32, _pad_0080) == 128, "offset mismatch");
+static_assert(offsetof(ChunkGenEarthCore_layout32, _pad_008c) == 140, "offset mismatch");
+static_assert(offsetof(ChunkGenEarthCore_layout32, _pad_0098) == 152, "offset mismatch");
+static_assert(offsetof(ChunkGenEarthCore_layout32, _pad_00a4) == 164, "offset mismatch");
+static_assert(offsetof(ChunkGenEarthCore_layout32, _pad_00b0) == 176, "offset mismatch");
+static_assert(offsetof(ChunkGenEarthCore_layout32, _pad_00bc) == 188, "offset mismatch");

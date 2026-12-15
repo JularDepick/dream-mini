@@ -59,6 +59,12 @@ void AIWizardAttack::start()
 
 void AIWizardAttack::reset()
 {
+  /* 原库把 +0x1c 清零; +0x18 指向的目标存在时, 连带清掉它 +0x13c 的槽. */
+  f001c_u32 = 0;
+  if (f0018_u32 != 0) {
+    *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(f0018_u32) + 0x13c) = 0;
+  }
+  return;
 }
 
 void AIWizardAttack::update()
@@ -100,3 +106,6 @@ static_assert(offsetof(AIWizardAttack_layout32, f003c_u32) == 60, "offset mismat
 static_assert(offsetof(AIWizardAttack_layout32, f0040_u32) == 64, "offset mismatch");
 static_assert(offsetof(AIWizardAttack_layout32, f0044_u32) == 68, "offset mismatch");
 static_assert(offsetof(AIWizardAttack_layout32, f0048_u32) == 72, "offset mismatch");
+static_assert(offsetof(AIWizardAttack_layout32, _pad_000c) == 12, "offset mismatch");
+static_assert(offsetof(AIWizardAttack_layout32, _pad_0021) == 33, "offset mismatch");
+static_assert(offsetof(AIWizardAttack_layout32, _pad_0030) == 48, "offset mismatch");

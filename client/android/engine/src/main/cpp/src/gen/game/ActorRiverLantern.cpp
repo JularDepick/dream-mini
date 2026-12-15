@@ -134,3 +134,9 @@ static_assert(offsetof(ActorRiverLantern_layout32, f00a8_ptr) == 168, "offset mi
 static_assert(offsetof(ActorRiverLantern_layout32, f00b0_f32) == 176, "offset mismatch");
 static_assert(offsetof(ActorRiverLantern_layout32, f01bc_u32) == 444, "offset mismatch");
 static_assert(offsetof(ActorRiverLantern_layout32, f01c0_ptr) == 448, "offset mismatch");
+static_assert(offsetof(ActorRiverLantern_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(ActorRiverLantern_layout32, _pad_001c) == 28, "offset mismatch");
+static_assert(offsetof(ActorRiverLantern_layout32, _pad_006f) == 111, "offset mismatch");
+static_assert(offsetof(ActorRiverLantern_layout32, _pad_0094) == 148, "offset mismatch");
+static_assert(offsetof(ActorRiverLantern_layout32, _pad_00ac) == 172, "offset mismatch");
+static_assert(offsetof(ActorRiverLantern_layout32, _pad_00b4) == 180, "offset mismatch");

@@ -117,3 +117,9 @@ static_assert(offsetof(BlockHomeFruiter_layout32, f00c4_u32) == 196, "offset mis
 static_assert(offsetof(BlockHomeFruiter_layout32, f00c8_u32) == 200, "offset mismatch");
 static_assert(offsetof(BlockHomeFruiter_layout32, f00cc_ptr) == 204, "offset mismatch");
 static_assert(offsetof(BlockHomeFruiter_layout32, f00d0_u32) == 208, "offset mismatch");
+static_assert(offsetof(BlockHomeFruiter_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BlockHomeFruiter_layout32, _pad_0010) == 16, "offset mismatch");
+static_assert(offsetof(BlockHomeFruiter_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(BlockHomeFruiter_layout32, _pad_0030) == 48, "offset mismatch");
+static_assert(offsetof(BlockHomeFruiter_layout32, _pad_0037) == 55, "offset mismatch");
+static_assert(offsetof(BlockHomeFruiter_layout32, _pad_00b8) == 184, "offset mismatch");

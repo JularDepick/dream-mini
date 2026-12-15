@@ -21,3 +21,4 @@ int EcosysUnitReeds::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)
 static_assert(sizeof(EcosysUnitReeds_layout32) == 12, "sizeof mismatch for EcosysUnitReeds");
 static_assert(offsetof(EcosysUnitReeds_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(EcosysUnitReeds_layout32, f0008_u32) == 8, "offset mismatch");
+static_assert(offsetof(EcosysUnitReeds_layout32, _pad_0004) == 4, "offset mismatch");

@@ -8,6 +8,7 @@
 #include "gen/game/ActorBody.h"
 #include "gen/th_abi.h"
 #include "game/gp8_rt.h"
+#include <vector>
 
 namespace {
 
@@ -156,8 +157,13 @@ void CustomModelMgr::ClearResCustomModels()
 {
 }
 
-void CustomModelMgr::addCustomActorBySync(CustomActorModelData)
+void CustomModelMgr::addCustomActorBySync(CustomActorModelData a1)
 {
+  /* 原库把 a1 追加到 +0x1d0 的 CustomActorModelData 向量: 有空间原位拷贝构造, 满时走扩容辅助. */
+  std::vector<CustomActorModelData> *const v =
+      reinterpret_cast<std::vector<CustomActorModelData> *>(reinterpret_cast<char *>(this) + 0x1d0);
+  v->push_back(a1);
+  return;
 }
 
 void CustomModelMgr::addCustomItemData(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, short, int)
@@ -797,3 +803,31 @@ static_assert(offsetof(CustomModelMgr_layout32, f0238_u32) == 568, "offset misma
 static_assert(offsetof(CustomModelMgr_layout32, f023c_u32) == 572, "offset mismatch");
 static_assert(offsetof(CustomModelMgr_layout32, f0240_u32) == 576, "offset mismatch");
 static_assert(offsetof(CustomModelMgr_layout32, f0244_u8) == 580, "offset mismatch");
+static_assert(offsetof(CustomModelMgr_layout32, _pad_0028) == 40, "offset mismatch");
+static_assert(offsetof(CustomModelMgr_layout32, _pad_002b) == 43, "offset mismatch");
+static_assert(offsetof(CustomModelMgr_layout32, _pad_004c) == 76, "offset mismatch");
+static_assert(offsetof(CustomModelMgr_layout32, _pad_004d) == 77, "offset mismatch");
+static_assert(offsetof(CustomModelMgr_layout32, _pad_0070) == 112, "offset mismatch");
+static_assert(offsetof(CustomModelMgr_layout32, _pad_0094) == 148, "offset mismatch");
+static_assert(offsetof(CustomModelMgr_layout32, _pad_00ac) == 172, "offset mismatch");
+static_assert(offsetof(CustomModelMgr_layout32, _pad_00c4) == 196, "offset mismatch");
+static_assert(offsetof(CustomModelMgr_layout32, _pad_00dc) == 220, "offset mismatch");
+static_assert(offsetof(CustomModelMgr_layout32, _pad_00f4) == 244, "offset mismatch");
+static_assert(offsetof(CustomModelMgr_layout32, _pad_0108) == 264, "offset mismatch");
+static_assert(offsetof(CustomModelMgr_layout32, _pad_011c) == 284, "offset mismatch");
+static_assert(offsetof(CustomModelMgr_layout32, _pad_0130) == 304, "offset mismatch");
+static_assert(offsetof(CustomModelMgr_layout32, _pad_0144) == 324, "offset mismatch");
+static_assert(offsetof(CustomModelMgr_layout32, _pad_0158) == 344, "offset mismatch");
+static_assert(offsetof(CustomModelMgr_layout32, _pad_016c) == 364, "offset mismatch");
+static_assert(offsetof(CustomModelMgr_layout32, _pad_0184) == 388, "offset mismatch");
+static_assert(offsetof(CustomModelMgr_layout32, _pad_0198) == 408, "offset mismatch");
+static_assert(offsetof(CustomModelMgr_layout32, _pad_019c) == 412, "offset mismatch");
+static_assert(offsetof(CustomModelMgr_layout32, _pad_01a0) == 416, "offset mismatch");
+static_assert(offsetof(CustomModelMgr_layout32, _pad_01b4) == 436, "offset mismatch");
+static_assert(offsetof(CustomModelMgr_layout32, _pad_01bd) == 445, "offset mismatch");
+static_assert(offsetof(CustomModelMgr_layout32, _pad_01c0) == 448, "offset mismatch");
+static_assert(offsetof(CustomModelMgr_layout32, _pad_01c5) == 453, "offset mismatch");
+static_assert(offsetof(CustomModelMgr_layout32, _pad_01f8) == 504, "offset mismatch");
+static_assert(offsetof(CustomModelMgr_layout32, _pad_0210) == 528, "offset mismatch");
+static_assert(offsetof(CustomModelMgr_layout32, _pad_0228) == 552, "offset mismatch");
+static_assert(offsetof(CustomModelMgr_layout32, _pad_0245) == 581, "offset mismatch");

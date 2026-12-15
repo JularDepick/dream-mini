@@ -145,3 +145,8 @@ static_assert(offsetof(BlockCollider_layout32, f0000_vfptr) == 0, "offset mismat
 static_assert(offsetof(BlockCollider_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(BlockCollider_layout32, f0038_u8) == 56, "offset mismatch");
 static_assert(offsetof(BlockCollider_layout32, f00e1_u8) == 225, "offset mismatch");
+static_assert(offsetof(BlockCollider_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BlockCollider_layout32, _pad_000c) == 12, "offset mismatch");
+static_assert(offsetof(BlockCollider_layout32, _pad_0039) == 57, "offset mismatch");
+static_assert(offsetof(BlockCollider_layout32, _pad_00bc) == 188, "offset mismatch");
+static_assert(offsetof(BlockCollider_layout32, _pad_00e2) == 226, "offset mismatch");

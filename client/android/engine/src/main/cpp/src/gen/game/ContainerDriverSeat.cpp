@@ -117,3 +117,10 @@ static_assert(offsetof(ContainerDriverSeat_layout32, f0064_u32) == 100, "offset 
 static_assert(offsetof(ContainerDriverSeat_layout32, f0068_ptr) == 104, "offset mismatch");
 static_assert(offsetof(ContainerDriverSeat_layout32, f006c_ptr) == 108, "offset mismatch");
 static_assert(offsetof(ContainerDriverSeat_layout32, f0070_u32) == 112, "offset mismatch");
+static_assert(offsetof(ContainerDriverSeat_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(ContainerDriverSeat_layout32, _pad_0009) == 9, "offset mismatch");
+static_assert(offsetof(ContainerDriverSeat_layout32, _pad_0014) == 20, "offset mismatch");
+static_assert(offsetof(ContainerDriverSeat_layout32, _pad_0015) == 21, "offset mismatch");
+static_assert(offsetof(ContainerDriverSeat_layout32, _pad_0028) == 40, "offset mismatch");
+static_assert(offsetof(ContainerDriverSeat_layout32, _pad_0050) == 80, "offset mismatch");
+static_assert(offsetof(ContainerDriverSeat_layout32, _pad_0074) == 116, "offset mismatch");

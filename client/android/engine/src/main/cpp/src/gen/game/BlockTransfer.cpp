@@ -135,3 +135,7 @@ static_assert(offsetof(BlockTransfer_layout32, f00e0_u32) == 224, "offset mismat
 static_assert(offsetof(BlockTransfer_layout32, f00e4_u32) == 228, "offset mismatch");
 static_assert(offsetof(BlockTransfer_layout32, f00e8_u32) == 232, "offset mismatch");
 static_assert(offsetof(BlockTransfer_layout32, f00ec_u32) == 236, "offset mismatch");
+static_assert(offsetof(BlockTransfer_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BlockTransfer_layout32, _pad_000c) == 12, "offset mismatch");
+static_assert(offsetof(BlockTransfer_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(BlockTransfer_layout32, _pad_00f0) == 240, "offset mismatch");

@@ -44,3 +44,4 @@ int * BlockArborLeafM::newObject()
 
 static_assert(sizeof(BlockArborLeafM_layout32) == 168, "sizeof mismatch for BlockArborLeafM");
 static_assert(offsetof(BlockArborLeafM_layout32, f0000_vfptr) == 0, "offset mismatch");
+static_assert(offsetof(BlockArborLeafM_layout32, _pad_0004) == 4, "offset mismatch");

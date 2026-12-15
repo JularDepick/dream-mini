@@ -143,3 +143,8 @@ static_assert(offsetof(ComparatorMaterial_layout32, f0014_u32) == 20, "offset mi
 static_assert(offsetof(ComparatorMaterial_layout32, f00a4_u32) == 164, "offset mismatch");
 static_assert(offsetof(ComparatorMaterial_layout32, f00a8_u8) == 168, "offset mismatch");
 static_assert(offsetof(ComparatorMaterial_layout32, f00ac_u32) == 172, "offset mismatch");
+static_assert(offsetof(ComparatorMaterial_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(ComparatorMaterial_layout32, _pad_000c) == 12, "offset mismatch");
+static_assert(offsetof(ComparatorMaterial_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(ComparatorMaterial_layout32, _pad_00a9) == 169, "offset mismatch");
+static_assert(offsetof(ComparatorMaterial_layout32, _pad_00b0) == 176, "offset mismatch");

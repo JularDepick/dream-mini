@@ -76,3 +76,8 @@ static_assert(offsetof(BlockChrismasBox_layout32, f00af_u8) == 175, "offset mism
 static_assert(offsetof(BlockChrismasBox_layout32, f00b1_u8) == 177, "offset mismatch");
 static_assert(offsetof(BlockChrismasBox_layout32, f00b2_u8) == 178, "offset mismatch");
 static_assert(offsetof(BlockChrismasBox_layout32, f00b3_u8) == 179, "offset mismatch");
+static_assert(offsetof(BlockChrismasBox_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BlockChrismasBox_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(BlockChrismasBox_layout32, _pad_002d) == 45, "offset mismatch");
+static_assert(offsetof(BlockChrismasBox_layout32, _pad_00ac) == 172, "offset mismatch");
+static_assert(offsetof(BlockChrismasBox_layout32, _pad_00b0) == 176, "offset mismatch");

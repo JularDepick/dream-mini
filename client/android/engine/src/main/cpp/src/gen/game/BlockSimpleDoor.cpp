@@ -46,3 +46,4 @@ int * BlockSimpleDoor::newObject()
 static_assert(sizeof(BlockSimpleDoor_layout32) == 16, "sizeof mismatch for BlockSimpleDoor");
 static_assert(offsetof(BlockSimpleDoor_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(BlockSimpleDoor_layout32, f000c_u32) == 12, "offset mismatch");
+static_assert(offsetof(BlockSimpleDoor_layout32, _pad_0004) == 4, "offset mismatch");

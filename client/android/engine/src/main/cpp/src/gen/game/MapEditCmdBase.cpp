@@ -87,3 +87,4 @@ static_assert(offsetof(MapEditCmdBase_layout32, f0018_u32) == 24, "offset mismat
 static_assert(offsetof(MapEditCmdBase_layout32, f001c_u32) == 28, "offset mismatch");
 static_assert(offsetof(MapEditCmdBase_layout32, f0020_u32) == 32, "offset mismatch");
 static_assert(offsetof(MapEditCmdBase_layout32, f0024_u32) == 36, "offset mismatch");
+static_assert(offsetof(MapEditCmdBase_layout32, _pad_0010) == 16, "offset mismatch");

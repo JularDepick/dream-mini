@@ -104,3 +104,11 @@ static_assert(offsetof(GrassBlockMaterial_layout32, f00d0_u32) == 208, "offset m
 static_assert(offsetof(GrassBlockMaterial_layout32, f00d4_u32) == 212, "offset mismatch");
 static_assert(offsetof(GrassBlockMaterial_layout32, f00d8_u32) == 216, "offset mismatch");
 static_assert(offsetof(GrassBlockMaterial_layout32, f00dc_u32) == 220, "offset mismatch");
+static_assert(offsetof(GrassBlockMaterial_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(GrassBlockMaterial_layout32, _pad_0010) == 16, "offset mismatch");
+static_assert(offsetof(GrassBlockMaterial_layout32, _pad_002c) == 44, "offset mismatch");
+static_assert(offsetof(GrassBlockMaterial_layout32, _pad_002d) == 45, "offset mismatch");
+static_assert(offsetof(GrassBlockMaterial_layout32, _pad_0032) == 50, "offset mismatch");
+static_assert(offsetof(GrassBlockMaterial_layout32, _pad_0033) == 51, "offset mismatch");
+static_assert(offsetof(GrassBlockMaterial_layout32, _pad_00b0) == 176, "offset mismatch");
+static_assert(offsetof(GrassBlockMaterial_layout32, _pad_00c8) == 200, "offset mismatch");

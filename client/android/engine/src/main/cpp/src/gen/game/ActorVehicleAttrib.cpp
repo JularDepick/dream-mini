@@ -29,3 +29,9 @@ static_assert(offsetof(ActorVehicleAttrib_layout32, f0008_f32) == 8, "offset mis
 static_assert(offsetof(ActorVehicleAttrib_layout32, f0018_u32) == 24, "offset mismatch");
 static_assert(offsetof(ActorVehicleAttrib_layout32, f001c_f32) == 28, "offset mismatch");
 static_assert(offsetof(ActorVehicleAttrib_layout32, f00a8_u32) == 168, "offset mismatch");
+static_assert(offsetof(ActorVehicleAttrib_layout32, _pad_000c) == 12, "offset mismatch");
+static_assert(offsetof(ActorVehicleAttrib_layout32, _pad_0020) == 32, "offset mismatch");
+static_assert(offsetof(ActorVehicleAttrib_layout32, _pad_0038) == 56, "offset mismatch");
+static_assert(offsetof(ActorVehicleAttrib_layout32, _pad_003c) == 60, "offset mismatch");
+static_assert(offsetof(ActorVehicleAttrib_layout32, _pad_0058) == 88, "offset mismatch");
+static_assert(offsetof(ActorVehicleAttrib_layout32, _pad_005c) == 92, "offset mismatch");

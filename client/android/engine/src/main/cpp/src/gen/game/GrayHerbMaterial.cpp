@@ -95,3 +95,6 @@ static_assert(offsetof(GrayHerbMaterial_layout32, f00a4_u32) == 164, "offset mis
 static_assert(offsetof(GrayHerbMaterial_layout32, f00a8_u32) == 168, "offset mismatch");
 static_assert(offsetof(GrayHerbMaterial_layout32, f00ac_u32) == 172, "offset mismatch");
 static_assert(offsetof(GrayHerbMaterial_layout32, f00b0_u32) == 176, "offset mismatch");
+static_assert(offsetof(GrayHerbMaterial_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(GrayHerbMaterial_layout32, _pad_000c) == 12, "offset mismatch");
+static_assert(offsetof(GrayHerbMaterial_layout32, _pad_0018) == 24, "offset mismatch");

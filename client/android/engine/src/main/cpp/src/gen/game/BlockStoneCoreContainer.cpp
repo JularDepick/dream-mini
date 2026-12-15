@@ -53,3 +53,6 @@ static_assert(offsetof(BlockStoneCoreContainer_layout32, f0054_u32) == 84, "offs
 static_assert(offsetof(BlockStoneCoreContainer_layout32, f0058_u32) == 88, "offset mismatch");
 static_assert(offsetof(BlockStoneCoreContainer_layout32, f005c_u32) == 92, "offset mismatch");
 static_assert(offsetof(BlockStoneCoreContainer_layout32, f0060_u32) == 96, "offset mismatch");
+static_assert(offsetof(BlockStoneCoreContainer_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BlockStoneCoreContainer_layout32, _pad_0024) == 36, "offset mismatch");
+static_assert(offsetof(BlockStoneCoreContainer_layout32, _pad_0028) == 40, "offset mismatch");

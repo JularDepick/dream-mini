@@ -5,6 +5,7 @@
 #include "gen/prelude.h"
 #include "gen/types.h"
 #include "gen/game/OgrePlatformTypes.h"
+#include <vector>
 
 namespace Ogre {
 void AddQQFriend(char const*, char const*, char const*);  // 0x00ee06cc
@@ -33,7 +34,7 @@ void DeletePointerArray(_cg_tmpl_std_vector_BiomeDef_std_allocator_BiomeDef);  /
 void DeletePointerArray(_cg_tmpl_std_vector_GameModDesc_std_allocator_GameModDesc);  // 0x008134b0
 void DeletePointerArray(_cg_tmpl_std_vector_ItemDef_std_allocator_ItemDef);  // 0x00abe3d0
 void DeletePointerArray(_cg_tmpl_std_vector_Ogre_MeshInstance_std_allocator_Ogre_MeshInstance);  // 0x00ed855c
-void DeletePointerArray(_cg_tmpl_std_vector_WorldDesc_std_allocator_WorldDesc);  // 0x00a02678
+void DeletePointerArray(std::vector<WorldDesc *> &);  // 0x00a02678
 void Direction2PitchYaw(float*, float*, Ogre::Vector3 const&);  // 0x00edd61c
 undefined4 GameApiId();  // 0x00ee0380, 返回槽在 r0
 void GameDnsIps(char const*);  // 0x00ee03d0

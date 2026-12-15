@@ -94,8 +94,12 @@ int BlockFenceGate::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoo
   return 1;
 }
 
-void BlockFenceGate::actorCollide(World*, WCoord const&)
+void BlockFenceGate::actorCollide(World* world, WCoord const& pos)
 {
+  // 原库先取世界槽 0x40 的方块数据(结果弃用), 再经本类虚槽 0x108 通报碰撞.
+  ((int32_t (*)(void *, void const *))(*(uintptr_t *)(*(uintptr_t *)world + thVSlot<0x40>())))((void *)world, (void const *)&pos);
+  ((void (*)(void *, void *, void const *, int))(*(uintptr_t *)(*(uintptr_t *)this + thVSlot<0x108>())))((void *)this, (void *)world, (void const *)&pos, 1);
+  return;
 }
 
 // ---- newObject @ 006c30e4
@@ -107,3 +111,5 @@ int * BlockFenceGate::newObject()
 
 static_assert(sizeof(BlockFenceGate_layout32) == 264, "sizeof mismatch for BlockFenceGate");
 static_assert(offsetof(BlockFenceGate_layout32, f0000_vfptr) == 0, "offset mismatch");
+static_assert(offsetof(BlockFenceGate_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(BlockFenceGate_layout32, _pad_0038) == 56, "offset mismatch");
