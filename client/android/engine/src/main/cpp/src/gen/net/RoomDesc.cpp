@@ -127,3 +127,6 @@ static_assert(offsetof(RoomDesc_layout32, f008c_u32) == 140, "offset mismatch");
 static_assert(offsetof(RoomDesc_layout32, f0090_u32) == 144, "offset mismatch");
 static_assert(offsetof(RoomDesc_layout32, f0094_u32) == 148, "offset mismatch");
 static_assert(offsetof(RoomDesc_layout32, f0098_u32) == 152, "offset mismatch");
+static_assert(offsetof(RoomDesc_layout32, f001c_u32) == 28, "offset mismatch");
+static_assert(offsetof(RoomDesc_layout32, f0020_u32) == 32, "offset mismatch");
+static_assert(offsetof(RoomDesc_layout32, f0024_u32) == 36, "offset mismatch");

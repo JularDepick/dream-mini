@@ -766,3 +766,8 @@ static_assert(offsetof(HttpFileTask_layout32, f0044_u32) == 68, "offset mismatch
 static_assert(offsetof(HttpFileTask_layout32, f0048_u32) == 72, "offset mismatch");
 static_assert(offsetof(HttpFileTask_layout32, f004c_u32) == 76, "offset mismatch");
 static_assert(offsetof(HttpFileTask_layout32, f0050_u32) == 80, "offset mismatch");
+static_assert(offsetof(HttpFileTask_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(HttpFileTask_layout32, _pad_0003) == 3, "offset mismatch");
+static_assert(offsetof(HttpFileTask_layout32, _pad_000b) == 11, "offset mismatch");
+static_assert(offsetof(HttpFileTask_layout32, _pad_0034) == 52, "offset mismatch");
+static_assert(offsetof(HttpFileTask_layout32, _pad_0054) == 84, "offset mismatch");

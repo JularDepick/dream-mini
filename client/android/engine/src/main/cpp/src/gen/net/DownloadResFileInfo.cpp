@@ -37,3 +37,6 @@ static_assert(sizeof(DownloadResFileInfo_layout32) == 28, "sizeof mismatch for D
 static_assert(offsetof(DownloadResFileInfo_layout32, f000c_ptr) == 12, "offset mismatch");
 static_assert(offsetof(DownloadResFileInfo_layout32, f0014_u32) == 20, "offset mismatch");
 static_assert(offsetof(DownloadResFileInfo_layout32, f0018_u32) == 24, "offset mismatch");
+static_assert(offsetof(DownloadResFileInfo_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(DownloadResFileInfo_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(DownloadResFileInfo_layout32, _pad_0010) == 16, "offset mismatch");

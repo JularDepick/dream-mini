@@ -220,3 +220,5 @@ static_assert(offsetof(BTLuaValue, f_numbers.f0004_item) == 8, "数值数组元�
 static_assert(sizeof(BTLuaData_layout32) == 0x178, "sizeof mismatch for BTLuaData");
 static_assert(offsetof(BTLuaData_layout32, f0008_value) == 8, "offset mismatch");
 static_assert(sizeof(BTLuaData) >= 0x178, "BTLuaData 至少 0x178 字节");
+static_assert(offsetof(BTLuaData_layout32, f0000_u32) == 0, "offset mismatch");
+static_assert(offsetof(BTLuaData_layout32, f0004_u32) == 4, "offset mismatch");

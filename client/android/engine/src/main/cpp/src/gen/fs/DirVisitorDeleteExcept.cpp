@@ -63,3 +63,15 @@ DirVisitorDeleteExcept::~DirVisitorDeleteExcept()
   mClearList.clear();
   mExceptList.clear();
 }
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(DirVisitorDeleteExcept_layout32, f0000_vfptr) == 0, "offset mismatch");
+static_assert(offsetof(DirVisitorDeleteExcept_layout32, f0004_u32) == 4, "offset mismatch");
+static_assert(offsetof(DirVisitorDeleteExcept_layout32, f0008_u32) == 8, "offset mismatch");
+static_assert(offsetof(DirVisitorDeleteExcept_layout32, f0018_u32) == 24, "offset mismatch");
+static_assert(offsetof(DirVisitorDeleteExcept_layout32, f001c_u32) == 28, "offset mismatch");
+static_assert(offsetof(DirVisitorDeleteExcept_layout32, f0024_u32) == 36, "offset mismatch");
+static_assert(offsetof(DirVisitorDeleteExcept_layout32, f0028_u32) == 40, "offset mismatch");
+
+/* 布局断言: sizeof 由最后一个带偏移的字段推出. */
+static_assert(sizeof(DirVisitorDeleteExcept_layout32) == 48, "sizeof mismatch");

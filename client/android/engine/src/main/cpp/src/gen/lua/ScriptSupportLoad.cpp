@@ -430,3 +430,14 @@ undefined4 ScriptSupportLoad::LoadModPacket(char const* name, ModPacketLoadInfo 
   m_modPackets[name] = item;
   return 1;
 }
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(ScriptSupportLoad_layout32, f0000_vfptr) == 0, "offset mismatch");
+static_assert(offsetof(ScriptSupportLoad_layout32, f0004_lua_script) == 4, "offset mismatch");
+static_assert(offsetof(ScriptSupportLoad_layout32, f0010_py_script) == 16, "offset mismatch");
+static_assert(offsetof(ScriptSupportLoad_layout32, f001c_packet_map) == 28, "offset mismatch");
+static_assert(offsetof(ScriptSupportLoad_layout32, f0034_plugin_key) == 52, "offset mismatch");
+static_assert(offsetof(ScriptSupportLoad_layout32, f0038_plugin_maps) == 56, "offset mismatch");
+
+/* 布局断言: sizeof 由最后一个带偏移的字段推出. */
+static_assert(sizeof(ScriptSupportLoad_layout32) == 224, "sizeof mismatch");

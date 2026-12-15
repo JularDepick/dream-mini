@@ -54,3 +54,8 @@ static_assert(offsetof(RakNet::RakNet_SocketDescriptor_layout32, f0022_u16) == 3
 static_assert(offsetof(RakNet::RakNet_SocketDescriptor_layout32, f0024_u16) == 36, "offset mismatch");
 static_assert(offsetof(RakNet::RakNet_SocketDescriptor_layout32, f002c_u8) == 44, "offset mismatch");
 static_assert(offsetof(RakNet::RakNet_SocketDescriptor_layout32, f0030_u32) == 48, "offset mismatch");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(RakNet::RakNet_SocketDescriptor_layout32, f0000_u16) == 0, "offset mismatch");
+static_assert(offsetof(RakNet::RakNet_SocketDescriptor_layout32, f0026_pad) == 38, "offset mismatch");
+static_assert(offsetof(RakNet::RakNet_SocketDescriptor_layout32, f002d_pad) == 45, "offset mismatch");

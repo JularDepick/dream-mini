@@ -378,3 +378,6 @@ void RakNet::PluginInterface2::SetTCPInterface(RakNet::TCPInterface* p1)
 static_assert(sizeof(RakNet::RakNet_PluginInterface2_layout32) == 12, "sizeof mismatch for RakNet::PluginInterface2");
 static_assert(offsetof(RakNet::RakNet_PluginInterface2_layout32, f0004_ptr) == 4, "offset mismatch");
 static_assert(offsetof(RakNet::RakNet_PluginInterface2_layout32, f0008_u32) == 8, "offset mismatch");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(RakNet::RakNet_PluginInterface2_layout32, f0000_vfptr) == 0, "offset mismatch");

@@ -4382,3 +4382,7 @@ static_assert(offsetof(RakNet::RakNet_ReliabilityLayer_layout32, f0f58_u32) == 3
 static_assert(offsetof(RakNet::RakNet_ReliabilityLayer_layout32, f0f60_u32) == 3936, "offset mismatch");
 static_assert(offsetof(RakNet::RakNet_ReliabilityLayer_layout32, f0f64_u32) == 3940, "offset mismatch");
 static_assert(offsetof(RakNet::RakNet_ReliabilityLayer_layout32, f0f68_u32) == 3944, "offset mismatch");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(RakNet::RakNet_ReliabilityLayer_layout32, f0000_u32) == 0, "offset mismatch");
+static_assert(offsetof(RakNet::RakNet_ReliabilityLayer_layout32, f0ffc_u32) == 4092, "offset mismatch");

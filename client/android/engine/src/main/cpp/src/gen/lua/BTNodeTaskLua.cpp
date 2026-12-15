@@ -178,3 +178,6 @@ static_assert(offsetof(BTNodeTaskLua_layout32, f0020_u8) == 32, "offset mismatch
 static_assert(offsetof(BTNodeTaskLua_layout32, f0028_u8) == 40, "offset mismatch");
 static_assert(offsetof(BTNodeTaskLua_layout32, f0034_u32) == 52, "offset mismatch");
 static_assert(offsetof(BTNodeTaskLua_layout32, f0038_u32) == 56, "offset mismatch");
+static_assert(offsetof(BTNodeTaskLua_layout32, _pad_0008) == 8, "offset mismatch");
+static_assert(offsetof(BTNodeTaskLua_layout32, _pad_0021) == 33, "offset mismatch");
+static_assert(offsetof(BTNodeTaskLua_layout32, _pad_0029) == 41, "offset mismatch");

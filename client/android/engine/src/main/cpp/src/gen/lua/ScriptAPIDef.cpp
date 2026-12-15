@@ -55,3 +55,10 @@ static_assert(sizeof(ScriptAPIDef_layout32) == 36, "sizeof mismatch for ScriptAP
 static_assert(offsetof(ScriptAPIDef_layout32, f0008_str) == 8, "offset mismatch");
 static_assert(offsetof(ScriptAPIDef_layout32, f0020_str) == 32, "offset mismatch");
 static_assert(sizeof(ScriptAPIDef) >= 36, "ScriptAPIDef 至少 0x24 字节");
+static_assert(offsetof(ScriptAPIDef_layout32, f0000_i32) == 0, "offset mismatch");
+static_assert(offsetof(ScriptAPIDef_layout32, f0004_i32) == 4, "offset mismatch");
+static_assert(offsetof(ScriptAPIDef_layout32, f000c_str) == 12, "offset mismatch");
+static_assert(offsetof(ScriptAPIDef_layout32, f0010_str) == 16, "offset mismatch");
+static_assert(offsetof(ScriptAPIDef_layout32, f0014_str) == 20, "offset mismatch");
+static_assert(offsetof(ScriptAPIDef_layout32, f0018_str) == 24, "offset mismatch");
+static_assert(offsetof(ScriptAPIDef_layout32, f001c_str) == 28, "offset mismatch");

@@ -2,6 +2,9 @@
 // 入口符号与原库一致: _Z*tolua_ClientToLua_openP9lua_State
 #include "gen/lua/lua_registry.h"
 
+#include <sys/system_properties.h>
+#include <cstdlib>
+
 namespace {
 using namespace LuaReg;
 
@@ -10867,6 +10870,15 @@ const LuaReg::Module s_mod = {"ClientToLua", s_ops, 10853};
 }  // namespace
 
 int tolua_ClientToLua_open(lua_State *L) {
-  LuaReg::Stats s = LuaReg::Apply(s_mod, L);
+  /* 调试用条数上限: 由系统属性给出, 便于在不重建的情况下分段定位注册序列里的问题项. */
+  LuaReg::Module mod = s_mod;
+  char limitBuf[PROP_VALUE_MAX] = {0};
+  if (__system_property_get("debug.tolua.limit", limitBuf) > 0) {
+    const long limit = std::strtol(limitBuf, 0, 10);
+    if (limit > 0 && (unsigned long)limit < (unsigned long)mod.count) {
+      mod.count = (unsigned int)limit;
+    }
+  }
+  LuaReg::Stats s = LuaReg::Apply(mod, L);
   return s.applied && !s.backend_missing ? 1 : 0;
 }

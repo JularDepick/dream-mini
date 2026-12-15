@@ -110,7 +110,7 @@ void WrapperMissReset() {
   g_missDropped = 0;
 }
 
-Stats Apply(const Module &m, lua_State *L) {
+__attribute__((noinline)) Stats Apply(const Module &m, lua_State *L) {
   Stats s;
   memset(&s, 0, sizeof(s));
   if (!Ready() || L == 0) {

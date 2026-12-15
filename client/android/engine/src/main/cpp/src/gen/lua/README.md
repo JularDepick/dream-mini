@@ -158,7 +158,7 @@ tolua_ClientToLua_open(reinterpret_cast<lua_State *>(stub_ScriptVM_getLuaState(f
 | `wrap/LW_<类>.cpp` | 176 个翻译单元, 每类一个; 只 include 该类自身与按值/引用参数需要的头, 故障面留在单个类内 |
 | `lua_registry.cpp` | `FindWrapper` 改为查表; 新增 cclass 补齐与作用域护栏(见 6.4) |
 
-生成器: `temp/lua03/emit.py`(输入 `entries.json` + 头文件签名索引, 输出上面全部文件)。重跑一次即全量重建, 会先清空 `wrap/` 里的旧文件。
+生成器是一次性离线脚本(输入 `entries.json` 与头文件签名索引, 输出上面全部文件), 不随仓库保留;重跑一次即全量重建, 会先清空 `wrap/` 里的旧文件。
 
 ### 6.2 三档归类
 
@@ -174,7 +174,7 @@ tolua_ClientToLua_open(reinterpret_cast<lua_State *>(stub_ScriptVM_getLuaState(f
 
 ### 6.3 实测
 
-主机冒烟(`temp/lua03/smoke`, TDM-GCC 10.3.0 + 官方 lua 5.1.5 + tolua++ 1.0.93, 地址表以 `LW_HOST_SMOKE` 编成每条指向空包装, 只量注册覆盖率):
+主机冒烟(与 Android 构建分离的 x86-64 工程, TDM-GCC 10.3.0 + 官方 lua 5.1.5 + tolua++ 1.0.93, 地址表以 `LW_HOST_SMOKE` 编成每条指向空包装, 只量注册覆盖率):
 
 ```text
 包装地址表: total=10652 A=985 B=2792 C=818 X=235 V=5822
@@ -195,15 +195,15 @@ ClientManager 方法数(>100)
 `skipped_wrapper` 从 7,766 降到 0, 七个模块的栈深漂移全为 0。
 未命中记账保留原语义, 现在只记"收录了但目标没接通"的地址: 6,875 = C 818 + X 235 + V 5,822。
 
-包装层运行时另有独立单测(`temp/lua03/smoke/rt_test.cpp`, 20 项全过): 类型不符的 self 返回 0 而不是抛 lua 错误、
+包装层运行时另有独立单测(同一主机工程, 20 项全过): 类型不符的 self 返回 0 而不是抛 lua 错误、
 实参越界取默认值、空指针返回值压 nil、`Noop` 不压栈、`New<T>` 构造出的对象可再被 `tolua_tousertype` 取回、
 包装函数能被 lua 经元表正常调用(40+2 得 42)。
 
-编译口径: `temp/lua03/check.sh` 用 NDK r30 clang 对 `aarch64-none-linux-android29` 与
+编译口径: 离线校验脚本用 NDK r30 clang 对 `aarch64-none-linux-android29` 与
 `armv7-none-linux-androideabi29` 各跑一次 `-fsyntax-only`: **两个 ABI 各 186 个文件全过, 0 fail**,
 覆盖 176 个 `wrap/LW_*.cpp` + `lua_wrap_tbl.cpp` + `lua_registry.cpp` + `lua_vm_compat.cpp` + 7 个入口。
 
-链接面另做了一次静态核查(`temp/lua03/linkcheck.py`): 3,777 个转发目标里 34 个在 `.cpp` 里找不到
+链接面另做了一次静态核查(离线脚本): 3,777 个转发目标里 34 个在 `.cpp` 里找不到
 `类::方法(` 定义, 逐个看过——8 个是纯虚函数(走虚表调用, 不需要直接符号), 26 个是 `new`/`new_local`
 且类本身是 `types.h` 里的占位类或没有声明构造函数(隐式构造, 同样不产生链接引用), 都不构成 undefined。
 
@@ -229,5 +229,5 @@ ClientManager 方法数(>100)
 
 另: A/B 档的包装函数目前把"原库 tolua++ 对类型不符抛 lua 错误"改成"放弃调用返回 0",
 `new`/`new_local` 没有接 tolua++ 的 collector(对象所有权仍在 C++ 侧, lua GC 不释放), 这两点与原库不等价,
-见 `temp/lua03/README.md` 的口径说明。
+口径说明见同一离线工程的说明文档, 不随仓库保留。
 

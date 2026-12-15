@@ -40,3 +40,6 @@ static_assert(sizeof(ScriptLoadInfo_layout32) == 20, "sizeof mismatch for Script
 static_assert(offsetof(ScriptLoadInfo_layout32, f000c_i32) == 12, "offset mismatch");
 static_assert(offsetof(ScriptLoadInfo_layout32, f0010_str) == 16, "offset mismatch");
 static_assert(sizeof(ScriptLoadInfo) >= 20, "ScriptLoadInfo 至少 0x14 字节");
+static_assert(offsetof(ScriptLoadInfo_layout32, f0000_str) == 0, "offset mismatch");
+static_assert(offsetof(ScriptLoadInfo_layout32, f0004_str) == 4, "offset mismatch");
+static_assert(offsetof(ScriptLoadInfo_layout32, f0008_str) == 8, "offset mismatch");

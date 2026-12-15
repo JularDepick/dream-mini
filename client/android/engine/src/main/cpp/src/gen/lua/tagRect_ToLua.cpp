@@ -43,3 +43,7 @@ void tagRect_ToLua::getHeight()
 
 static_assert(sizeof(tagRect_ToLua_layout32) == 16, "sizeof mismatch for tagRect_ToLua");
 static_assert(sizeof(tagRect_ToLua) >= 16, "tagRect_ToLua 至少 0x10 字节");
+static_assert(offsetof(tagRect_ToLua_layout32, f0000_left) == 0, "offset mismatch");
+static_assert(offsetof(tagRect_ToLua_layout32, f0004_right) == 4, "offset mismatch");
+static_assert(offsetof(tagRect_ToLua_layout32, f0008_top) == 8, "offset mismatch");
+static_assert(offsetof(tagRect_ToLua_layout32, f000c_bottom) == 12, "offset mismatch");

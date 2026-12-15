@@ -603,3 +603,6 @@ static_assert(offsetof(RakNet::PacketLogger, f000f_u8x256) == 15, "prefix 起点
 static_assert(offsetof(RakNet::PacketLogger, f010f_u8x256) == 271, "suffix 起点必须 0x10f");
 static_assert(sizeof(RakNet::PacketLogger) == 528, "32 位镜像 sizeof 必须精确等于 0x210");
 #endif
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(RakNet::RakNet_PacketLogger_layout32, f0000_vfptr) == 0, "offset mismatch");

@@ -186,3 +186,11 @@ extern "C" int minicode_evt_queryPlatformTag() { return 0; }
 // 不额外造对象; 返回 0 表示 "事件管理器未就绪".
 extern "C" MiniCodeManager* minicode_evt_getManager() { return 0; }
 
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(MiniCodeKeyEvent_layout32, f0000_vfptr) == 0, "offset mismatch");
+static_assert(offsetof(MiniCodeKeyEvent_layout32, f0004_u32) == 4, "offset mismatch");
+static_assert(offsetof(MiniCodeKeyEvent_layout32, f0008_u32) == 8, "offset mismatch");
+
+/* 布局断言: sizeof 由最后一个带偏移的字段推出. */
+static_assert(sizeof(MiniCodeKeyEvent_layout32) == 24, "sizeof mismatch");

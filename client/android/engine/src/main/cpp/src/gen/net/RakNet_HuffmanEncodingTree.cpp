@@ -255,3 +255,10 @@ void RakNet::HuffmanEncodingTree::DecodeArray(unsigned char* p1, unsigned int n2
   }
   return;
 }
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(RakNet::RakNet_HuffmanEncodingTree_layout32, f0000_root) == 0, "offset mismatch");
+static_assert(offsetof(RakNet::RakNet_HuffmanEncodingTree_layout32, f0004_entries) == 4, "offset mismatch");
+
+/* 布局断言: sizeof 由最后一个带偏移的字段推出. */
+static_assert(sizeof(RakNet::RakNet_HuffmanEncodingTree_layout32) == 2052, "sizeof mismatch");

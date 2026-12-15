@@ -167,3 +167,6 @@ static_assert(offsetof(DatagramHeaderFormat_layout32, f000b_u8) == 11, "offset m
 static_assert(offsetof(DatagramHeaderFormat_layout32, f000c_u8) == 12, "offset mismatch");
 static_assert(offsetof(DatagramHeaderFormat_layout32, f000d_u8) == 13, "offset mismatch");
 static_assert(offsetof(DatagramHeaderFormat_layout32, f000e_u8) == 14, "offset mismatch");
+static_assert(offsetof(DatagramHeaderFormat_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(offsetof(DatagramHeaderFormat_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(DatagramHeaderFormat_layout32, _pad_000f) == 15, "offset mismatch");

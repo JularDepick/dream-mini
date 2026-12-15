@@ -1637,3 +1637,64 @@ void UDPConnection::uin2raknetguid(int n1, RakNet::RakNetGUID &p2)
   snprintf(buf, sizeof(buf), "%d", n1);
   p2.FromString(buf);
 }
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(UDPConnection_layout32, f0000_vfptr) == 0, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f0004_u8) == 4, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f0005_u8) == 5, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f0006_u8) == 6, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f0007_u8) == 7, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f0008_u32) == 8, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f000c_u32) == 12, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f0010_u32) == 16, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f0014_u16) == 20, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f0018_u32) == 24, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f001c_u16) == 28, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f0020_u32) == 32, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f0028_u32) == 40, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f002c_u32) == 44, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f0030_u32) == 48, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f0034_u32) == 52, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f0038_u32) == 56, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f003c_u32) == 60, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f0040_u32) == 64, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f0044_u32) == 68, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f0048_u32) == 72, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f004c_u32) == 76, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f0050_u16) == 80, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f0058_u32) == 88, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f005c_u32) == 92, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f0060_u16) == 96, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f0068_u32) == 104, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f006c_u32) == 108, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f0070_u32) == 112, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f0074_u32) == 116, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f0078_u32) == 120, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f007c_u32) == 124, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f0080_u32) == 128, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f0084_u32) == 132, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f0088_u32) == 136, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f008c_u32) == 140, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f0090_ptr) == 144, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f0094_ptr) == 148, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f0098_ptr) == 152, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f009c_ptr) == 156, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f00a0_ptr) == 160, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f00a4_ptr) == 164, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f00a8_u32) == 168, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f00ac_u32) == 172, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f00b0_u32) == 176, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f00b4_u32) == 180, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f00b8_u32) == 184, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f00bc_u32) == 188, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f00c0_u32) == 192, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f00c4_u32) == 196, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f00c8_u32) == 200, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f00d0_u32) == 208, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f00d4_u32) == 212, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f00d8_u32) == 216, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f00dc_u32) == 220, "offset mismatch");
+static_assert(offsetof(UDPConnection_layout32, f00e0_u32) == 224, "offset mismatch");
+
+/* 布局断言: sizeof 由最后一个带偏移的字段推出. */
+static_assert(sizeof(UDPConnection_layout32) == 232, "sizeof mismatch");

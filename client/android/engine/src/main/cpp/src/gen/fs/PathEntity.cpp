@@ -54,3 +54,13 @@ PathVec3 PathEntity::getVectorFromIndex(ClientActor* actor, int index)
   out.v[2] = t + p->z * 100;
   return out;
 }
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(PathEntity_layout32, f0004_u32) == 4, "offset mismatch");
+static_assert(offsetof(PathEntity_layout32, f0008_u32) == 8, "offset mismatch");
+static_assert(offsetof(PathEntity_layout32, f000c_u32) == 12, "offset mismatch");
+static_assert(offsetof(PathEntity_layout32, f0010_u32) == 16, "offset mismatch");
+static_assert(offsetof(PathEntity_layout32, f0014_u32) == 20, "offset mismatch");
+
+/* 布局断言: sizeof 由最后一个带偏移的字段推出. */
+static_assert(sizeof(PathEntity_layout32) == 24, "sizeof mismatch");

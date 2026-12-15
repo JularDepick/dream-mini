@@ -1331,3 +1331,6 @@ static_assert(offsetof(RakNet::BitStream, f0010_u8) == 16, "32 位下 copyData �
 static_assert(offsetof(RakNet::BitStream, f0011_u8x256) == 17, "32 位下 stackData 必须从 0x11 起");
 static_assert(sizeof(RakNet::BitStream) == 276, "32 位镜像 sizeof 必须精确等于 0x114");
 #endif
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(RakNet::RakNet_BitStream_layout32, f0000_u32) == 0, "offset mismatch");

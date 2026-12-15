@@ -27,3 +27,4 @@ void ScriptWrap_subvt2::_vt5() {}
 void ScriptWrap_subvt2::_vt6() {}
 
 static_assert(sizeof(ScriptWrap_layout32) == 4, "sizeof mismatch for ScriptWrap");
+static_assert(offsetof(ScriptWrap_layout32, f0000_vfptr) == 0, "offset mismatch");

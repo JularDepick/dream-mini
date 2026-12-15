@@ -435,3 +435,8 @@ static_assert(offsetof(HttpDownloadThread_layout32, f003c_u32) == 60, "offset mi
 static_assert(offsetof(HttpDownloadThread_layout32, f0040_u32) == 64, "offset mismatch");
 static_assert(offsetof(HttpDownloadThread_layout32, f0044_u32) == 68, "offset mismatch");
 static_assert(offsetof(HttpDownloadThread_layout32, f0048_u32) == 72, "offset mismatch");
+static_assert(offsetof(HttpDownloadThread_layout32, _pad_0004) == 4, "offset mismatch");
+static_assert(offsetof(HttpDownloadThread_layout32, _pad_0007) == 7, "offset mismatch");
+static_assert(offsetof(HttpDownloadThread_layout32, _pad_0008) == 8, "offset mismatch");
+static_assert(offsetof(HttpDownloadThread_layout32, _pad_0018) == 24, "offset mismatch");
+static_assert(offsetof(HttpDownloadThread_layout32, _pad_001c) == 28, "offset mismatch");

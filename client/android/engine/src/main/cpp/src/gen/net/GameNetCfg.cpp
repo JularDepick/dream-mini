@@ -23,3 +23,6 @@ static_assert(sizeof(GameNetCfg_layout32) == 20, "sizeof mismatch for GameNetCfg
 static_assert(offsetof(GameNetCfg_layout32, f0008_str) == 8, "offset mismatch");
 static_assert(offsetof(GameNetCfg_layout32, f0010_str) == 16, "offset mismatch");
 static_assert(sizeof(GameNetCfg) == 20, "两个 ABI 的 sizeof 都必须等于 0x14");
+static_assert(offsetof(GameNetCfg_layout32, f0000_str) == 0, "offset mismatch");
+static_assert(offsetof(GameNetCfg_layout32, f0004_u32) == 4, "offset mismatch");
+static_assert(offsetof(GameNetCfg_layout32, f000c_u32) == 12, "offset mismatch");

@@ -125,3 +125,9 @@ static_assert(offsetof(RakNet::RakNet_RakNetGUID_layout32, guid) == 0, "offset m
 static_assert(offsetof(RakNet::RakNet_RakNetGUID_layout32, systemIndex) == 8, "offset mismatch");
 static_assert(sizeof(RakNet::RakNetGUID) == 16, "两个 ABI 的 sizeof 都必须精确等于 0x10");
 static_assert(offsetof(RakNet::RakNetGUID, systemIndex) == 8, "两个 ABI 的 systemIndex 都必须在 0x08");
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(RakNet::RakNet_RakNetGUID_layout32, guid) == 0, "offset mismatch");
+static_assert(offsetof(RakNet::RakNet_RakNetGUID_layout32, systemIndex) == 8, "offset mismatch");
+static_assert(offsetof(RakNet::RakNet_RakNetGUID_layout32, _pad_000a) == 10, "offset mismatch");
+static_assert(sizeof(RakNet::RakNet_RakNetGUID_layout32) == 16, "sizeof mismatch");

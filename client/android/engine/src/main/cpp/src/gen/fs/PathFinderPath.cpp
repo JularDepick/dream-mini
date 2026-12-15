@@ -79,3 +79,7 @@ void PathFinderPath::sortForward(int index)
   mHeap[index] = node;
   nodeSetIndex(node, index);
 }
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(PathFinderPath_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(sizeof(PathFinderPath_layout32) == 12, "sizeof mismatch");

@@ -51,3 +51,11 @@ void DirVisitorEncrypt::handleFile(char const* path)
   }
   free(data);
 }
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(DirVisitorEncrypt_layout32, f0000_vfptr) == 0, "offset mismatch");
+static_assert(offsetof(DirVisitorEncrypt_layout32, f0010_u32) == 16, "offset mismatch");
+static_assert(offsetof(DirVisitorEncrypt_layout32, f0018_u8) == 24, "offset mismatch");
+
+/* 布局断言: sizeof 由最后一个带偏移的字段推出. */
+static_assert(sizeof(DirVisitorEncrypt_layout32) == 40, "sizeof mismatch");

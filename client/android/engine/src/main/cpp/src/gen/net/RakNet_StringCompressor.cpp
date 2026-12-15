@@ -223,3 +223,8 @@ void RakNet::StringCompressor::DecodeString(_cg_ns_RakNet_RakString *p1, int n2,
 }
 
 static_assert(sizeof(RakNet::RakNet_StringCompressor_layout32) == 24, "sizeof mismatch for RakNet::StringCompressor");
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(RakNet::RakNet_StringCompressor_layout32, f0000_u32) == 0, "offset mismatch");
+static_assert(offsetof(RakNet::RakNet_StringCompressor_layout32, f0004_u32) == 4, "offset mismatch");
+static_assert(offsetof(RakNet::RakNet_StringCompressor_layout32, f0008_u32) == 8, "offset mismatch");
+static_assert(offsetof(RakNet::RakNet_StringCompressor_layout32, f0014_u8) == 20, "offset mismatch");

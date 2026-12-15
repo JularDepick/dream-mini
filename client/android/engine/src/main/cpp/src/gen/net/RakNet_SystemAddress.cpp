@@ -436,3 +436,7 @@ static_assert(offsetof(RakNet::RakNet_SystemAddress_layout32, f0002_u16) == 2, "
 static_assert(offsetof(RakNet::RakNet_SystemAddress_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(RakNet::RakNet_SystemAddress_layout32, f0010_u16) == 16, "offset mismatch");
 static_assert(offsetof(RakNet::RakNet_SystemAddress_layout32, f0012_u16) == 18, "offset mismatch");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(RakNet::RakNet_SystemAddress_layout32, f0000_u16) == 0, "offset mismatch");
+static_assert(offsetof(RakNet::RakNet_SystemAddress_layout32, f0008_u8x8) == 8, "offset mismatch");

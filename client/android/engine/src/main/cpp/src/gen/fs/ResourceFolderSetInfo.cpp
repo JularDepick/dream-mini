@@ -30,3 +30,7 @@ ResourceFolderSetInfo& ResourceFolderSetInfo::operator=(ResourceFolderSetInfo co
   }
   return *this;
 }
+
+/* 布局断言: 按字段宽度累加固定布局. */
+static_assert(offsetof(ResourceFolderSetInfo_layout32, _pad_0000) == 0, "offset mismatch");
+static_assert(sizeof(ResourceFolderSetInfo_layout32) == 24, "sizeof mismatch");

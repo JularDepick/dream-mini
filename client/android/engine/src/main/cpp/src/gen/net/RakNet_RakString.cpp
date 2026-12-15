@@ -543,3 +543,6 @@ int * RakNet::RakString::SQLEscape() {
 }
 
 static_assert(sizeof(RakNet::RakNet_RakString_layout32) == 20, "sizeof mismatch for RakNet::RakString");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(RakNet::RakNet_RakString_layout32, f0000_ptr) == 0, "offset mismatch");

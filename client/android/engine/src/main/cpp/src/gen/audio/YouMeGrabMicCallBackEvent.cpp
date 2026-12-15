@@ -43,3 +43,4 @@ static_assert(offsetof(YouMeGrabMicCallBackEvent_layout32, f0008_u32) == 8, "off
 static_assert(offsetof(YouMeGrabMicCallBackEvent_layout32, f000c_u32) == 12, "offset mismatch");
 static_assert(offsetof(YouMeGrabMicCallBackEvent_layout32, f0010_u32) == 16, "offset mismatch");
 static_assert(sizeof(YouMeGrabMicCallBackEvent) >= 20, "YouMeGrabMicCallBackEvent 至少 0x14 字节");
+static_assert(offsetof(YouMeGrabMicCallBackEvent_layout32, f0000_u32) == 0, "offset mismatch");

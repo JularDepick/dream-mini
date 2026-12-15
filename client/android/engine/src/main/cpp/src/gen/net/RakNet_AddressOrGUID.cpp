@@ -113,3 +113,6 @@ char *RakNet::AddressOrGUID::ToString(bool b1) const
 static_assert(sizeof(RakNet::RakNet_AddressOrGUID_layout32) == 36, "sizeof mismatch for RakNet::AddressOrGUID");
 static_assert(offsetof(RakNet::RakNet_AddressOrGUID_layout32, f0002_u16) == 2, "offset mismatch");
 static_assert(offsetof(RakNet::RakNet_AddressOrGUID_layout32, f0004_u32) == 4, "offset mismatch");
+
+/* 布局断言: 按 layout32 结构里字段名自带的偏移固定布局. */
+static_assert(offsetof(RakNet::RakNet_AddressOrGUID_layout32, f0008_u16) == 8, "offset mismatch");
