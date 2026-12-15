@@ -6,3 +6,6 @@ local.properties
 *.iml
 captures/
 .externalNativeBuild/
+# 预编译原生库由 tools/sync-original-libs.sh 采集, 不入库
+app/src/main/jniLibs/
+app/src/legacy32/jniLibs/

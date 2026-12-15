@@ -7,7 +7,7 @@
 | 上游 | OpenCV 4.1.0 Android 预编译件 |
 | 取得路径 | SmartCropper 提交 `5dd82186b54a3b25a2acd2e0a73c777b982a4f08` 的 `smartcropperlib/opencv/` |
 | 许可证 | Apache License 2.0 |
-| 本地落地 | `client/android/vendor/deps/opencv-4.1.0-android/`(被 `.gitignore` 忽略) |
+| 本地落地 | 由同步脚本落到本地依赖目录, 该目录不入库 |
 
 ## 为什么不直接从 opencv.org 取
 
@@ -26,7 +26,7 @@ sh client/android/tools/sync-opencv.sh --force  # 强制重取
 `MANIFEST.txt`(提交号加每个静态库的体积与 sha256). 引擎的 CMake 在缺文件时直接
 `FATAL_ERROR` 并提示跑这个脚本.
 
-二进制不入库: `client/android/vendor/` 整体被忽略, 与 `vendor/game`(原版包内容)同一策略.
+二进制不入库: 本地依赖目录整体被忽略, 与原版包内容同一策略.
 
 ## 用到哪些
 
@@ -38,7 +38,7 @@ sh client/android/tools/sync-opencv.sh --force  # 强制重取
 | `3rdparty/libcpufeatures.a` | 28,210 | 36,396 | Android NDK cpufeatures |
 
 上表两列体积的单位是字节, 依次为 arm64-v8a 与 armeabi-v7a; 逐文件 sha256 见
-`vendor/deps/opencv-4.1.0-android/MANIFEST.txt`.
+同步脚本写入的 MANIFEST.txt.
 
 只链 `core` 与 `imgproc` 不够: `core` 的并行实现引用 TBB 的 `task_arena`,
 `core` 的 `split` 等函数引用 `tegra_hal` 的 carotene 实现. 少链任何一个都会在

@@ -272,6 +272,7 @@ public class AppPlayGLView extends GLSurfaceView implements View.OnClickListener
                         AppPlayNatives.nativeTouchPressed(pointerId, f, f2);
                     }
                 });
+                requestRender();
                 return true;
             case 1:
                 final int pointerId2 = motionEvent.getPointerId(0);
@@ -283,6 +284,7 @@ public class AppPlayGLView extends GLSurfaceView implements View.OnClickListener
                         AppPlayNatives.nativeTouchReleased(pointerId2, f3, f4);
                     }
                 });
+                requestRender();
                 return true;
             case 2:
                 queueEvent(new Runnable() { // from class: org.appplay.lib.AppPlayGLView.3
@@ -291,6 +293,7 @@ public class AppPlayGLView extends GLSurfaceView implements View.OnClickListener
                         AppPlayNatives.nativeTouchMoved(iArr, fArr, fArr2);
                     }
                 });
+                requestRender();
                 return true;
             case 3:
                 queueEvent(new Runnable() { // from class: org.appplay.lib.AppPlayGLView.6
@@ -299,6 +302,7 @@ public class AppPlayGLView extends GLSurfaceView implements View.OnClickListener
                         AppPlayNatives.nativeTouchCancelled(iArr, fArr, fArr2);
                     }
                 });
+                requestRender();
                 return true;
             case 4:
             default:
@@ -314,6 +318,7 @@ public class AppPlayGLView extends GLSurfaceView implements View.OnClickListener
                         AppPlayNatives.nativeTouchPressed(pointerId3, x, y);
                     }
                 });
+                requestRender();
                 return true;
             case 6:
                 int action2 = motionEvent.getAction() >> 8;
@@ -326,6 +331,7 @@ public class AppPlayGLView extends GLSurfaceView implements View.OnClickListener
                         AppPlayNatives.nativeTouchReleased(pointerId4, x2, y2);
                     }
                 });
+                requestRender();
                 return true;
         }
     }

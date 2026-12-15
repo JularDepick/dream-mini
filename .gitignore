@@ -46,9 +46,9 @@ client/android/vendor/
 # 原版预编译 .so 的打包副本(由 client/android/tools/sync-original-libs.sh 从 vendor 复制生成, 不入库)
 client/android/app/src/legacy32/jniLibs/
 
-# 反编译与反汇编产物(可从 game/ 与 deps/ 重新生成, 不入库)
-client/android/src/java/decompiled/
-client/android/src/native/disasm/
+# 第三方预编译依赖落地目录(只保留说明文件)
+client/android/libs/*
+!client/android/libs/README.md
 *.keystore
 
 # OS noise
