@@ -84,6 +84,9 @@ undefined1 CameraConfig::getOption(unsigned char a1)
 
 void CameraConfig::init()
 {
+  /* 清空 +0xa 起的 16 字节选项区, 再取默认配置. */
+  std::memset(reinterpret_cast<char *>(this) + 0x0a, 0, 0x10);
+  GetDefaultValue(0, *this);
 }
 
 bool CameraConfig::isEqual(CameraConfig const*)

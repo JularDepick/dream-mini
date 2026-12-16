@@ -327,8 +327,13 @@ void ClientCSOWorld::setMapServer(char const* p1)
   return;
 }
 
-void ClientCSOWorld::setS2(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
+void ClientCSOWorld::setS2(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const a1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const a2)
 {
+  /* 0x00a1f768: 两个 COW 字符串槽 +0x5c/+0x60 依次赋值. */
+  netrt::cow::assign_range(reinterpret_cast<netrt::cow::Slot *>((char *)this + 0x5c),
+                           a1.data(), (uint32_t)a1.size());
+  netrt::cow::assign_range(reinterpret_cast<netrt::cow::Slot *>((char *)this + 0x60),
+                           a2.data(), (uint32_t)a2.size());
 }
 
 int ClientCSOWorld::unzipFile2StdioDir(char const*, char const*)

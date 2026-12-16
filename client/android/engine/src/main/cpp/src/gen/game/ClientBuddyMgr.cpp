@@ -3,6 +3,8 @@
 #include "gen/game/ClientBuddyMgr.h"
 #include "gen/th_abi.h"
 #include "gen/game/BuddyInfo.h"
+#include "game/gp8_rt.h"
+#include <cstring>
 
 ClientBuddyMgr::ClientBuddyMgr()
 {
@@ -59,8 +61,26 @@ ClientBuddyMgr::clearCurChatBuddyNoReadNum(int a1)
   }
 }
 
-void ClientBuddyMgr::clearNoReadMsgForUin(int)
+void ClientBuddyMgr::clearNoReadMsgForUin(int a1)
 {
+  /* +0x1c/+0x20 为 8 字节条目的起止槽, 命中 uin 后前移并收缩尾槽. */
+  char *const base = reinterpret_cast<char *>(this);
+  uint8_t *const begin =
+      reinterpret_cast<uint8_t *>(gpGetPtrSlot(*reinterpret_cast<uint32_t *>(base + 0x1c)));
+  uint8_t *const end =
+      reinterpret_cast<uint8_t *>(gpGetPtrSlot(*reinterpret_cast<uint32_t *>(base + 0x20)));
+  for (uint8_t *p = begin; p != end; p += 8) {
+    if (*reinterpret_cast<int32_t *>(p) != a1) {
+      continue;
+    }
+    uint8_t *const next = p + 8;
+    if (next != end) {
+      std::memmove(p, next, static_cast<size_t>(end - next));
+    }
+    gpSetPtrSlot(*reinterpret_cast<uint32_t *>(base + 0x20),
+                 reinterpret_cast<uintptr_t>(end - 8));
+    return;
+  }
 }
 
 // ---- findBuddy @ 00a093a8

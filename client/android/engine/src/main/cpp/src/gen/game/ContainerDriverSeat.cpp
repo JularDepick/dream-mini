@@ -2,6 +2,23 @@
 // class: ContainerDriverSeat
 #include "gen/game/ContainerDriverSeat.h"
 #include "gen/game/WCoord.h"
+#include "gen/th_abi.h"
+#include "game/gp8_rt.h"
+#include <cstring>
+
+namespace {
+/* 16 字节座位部件条目: 格坐标 + 标志位 + 3 字节填充. */
+struct SeatPartData16
+{
+  int32_t x;
+  int32_t y;
+  int32_t z;
+  uint8_t flag;
+  uint8_t pad[3];
+};
+}
+
+extern "C" intptr_t stub_func_0x006fc870(...);
 
 ContainerDriverSeat::ContainerDriverSeat()
 {
@@ -87,12 +104,59 @@ undefined4 ContainerDriverSeat::addKeyBindInfo(WCoord, bool)
   return (undefined4)41;
 }
 
-void ContainerDriverSeat::addOnePartData(WCoord, bool)
+void ContainerDriverSeat::addOnePartData(WCoord a1, bool a2)
 {
+  /* +0x68..+0x70 为 16 字节条目向量的起止和容量槽. */
+  uint8_t *const begin =
+      reinterpret_cast<uint8_t *>(gpGetPtrSlot(*thAt<0x68, uint32_t>(this)));
+  uint8_t *end = reinterpret_cast<uint8_t *>(gpGetPtrSlot(*thAt<0x6c, uint32_t>(this)));
+  uint8_t *const cap =
+      reinterpret_cast<uint8_t *>(gpGetPtrSlot(*thAt<0x70, uint32_t>(this)));
+  for (uint8_t *p = begin; p != end; p += 0x10) {
+    SeatPartData16 *const part = reinterpret_cast<SeatPartData16 *>(p);
+    if (part->x == a1.x && part->y == a1.y && part->z == a1.z) {
+      part->flag = a2 ? 1 : 0;
+      return;
+    }
+  }
+  if (cap == end) {
+    stub_func_0x006fc870(thAt<0x68>(this));
+    return;
+  }
+  if (end != nullptr) {
+    SeatPartData16 *const part = reinterpret_cast<SeatPartData16 *>(end);
+    part->x = a1.x;
+    part->y = a1.y;
+    part->z = a1.z;
+    part->flag = a2 ? 1 : 0;
+    part->pad[0] = 0;
+    part->pad[1] = 0;
+    part->pad[2] = 0;
+  }
+  gpSetPtrSlot(*thAt<0x6c, uint32_t>(this),
+               reinterpret_cast<uintptr_t>(end + 0x10));
 }
 
-void ContainerDriverSeat::deleteOnePartData(WCoord)
+void ContainerDriverSeat::deleteOnePartData(WCoord a1)
 {
+  /* 命中坐标后把后续 16 字节条目整体前移并收缩尾槽. */
+  uint8_t *const begin =
+      reinterpret_cast<uint8_t *>(gpGetPtrSlot(*thAt<0x68, uint32_t>(this)));
+  uint8_t *const end =
+      reinterpret_cast<uint8_t *>(gpGetPtrSlot(*thAt<0x6c, uint32_t>(this)));
+  for (uint8_t *p = begin; p != end; p += 0x10) {
+    int32_t const *const f = reinterpret_cast<int32_t const *>(p);
+    if (f[0] != a1.x || f[1] != a1.y || f[2] != a1.z) {
+      continue;
+    }
+    uint8_t *const next = p + 0x10;
+    if (next != end) {
+      std::memmove(p, next, static_cast<size_t>(end - next));
+    }
+    gpSetPtrSlot(*thAt<0x6c, uint32_t>(this),
+                 reinterpret_cast<uintptr_t>(end - 0x10));
+    return;
+  }
 }
 
 undefined1 ContainerDriverSeat::getPartData(WCoord)

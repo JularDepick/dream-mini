@@ -249,6 +249,20 @@ void CameraModel::switchItemMode(int a1)
 
 void CameraModel::tick()
 {
+  /* 记录上一帧坐标, 目标点(+0x8)存在时按半速向它插值. */
+  char *const base = reinterpret_cast<char *>(this);
+  float const curX = *reinterpret_cast<float *>(base + 0x0c);
+  float const curY = *reinterpret_cast<float *>(base + 0x10);
+  *reinterpret_cast<float *>(base + 0x14) = curX;
+  *reinterpret_cast<float *>(base + 0x18) = curY;
+  float const *const target =
+      reinterpret_cast<float const *>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(base + 0x08)));
+  if (target != 0) {
+    float const dx = target[1] - curX;
+    float const dy = target[0] - curY;
+    *reinterpret_cast<float *>(base + 0x0c) = curX + dx * 0.5f;
+    *reinterpret_cast<float *>(base + 0x10) = curY + dy * 0.5f;
+  }
 }
 
 void CameraModel::update(float, Ogre::WorldPos const&, Ogre::Quaternion const&)

@@ -3,6 +3,7 @@
 #include "gen/game/ContainerWorkshop.h"
 #include "gen/game/WCoord.h"
 #include "gen/th_abi.h"
+#include "game/gp8_rt.h"
 
 ContainerWorkshop::ContainerWorkshop()
 {
@@ -240,6 +241,32 @@ void ContainerWorkshop::clearActionerContainerInfo()
 
 void ContainerWorkshop::clearPreBlocksMesh()
 {
+  /* +0xec 为网格对象槽向量的起始槽, 逐个结束动画并释放, 再清空两个向量. */
+  uint32_t *begin =
+      reinterpret_cast<uint32_t *>(gpGetPtrSlot(*thAt<0xec, uint32_t>(this)));
+  uint32_t *end =
+      reinterpret_cast<uint32_t *>(gpGetPtrSlot(*thAt<0xf0, uint32_t>(this)));
+  for (size_t i = 0; i < static_cast<size_t>(end - begin); ++i) {
+    uintptr_t obj = gpGetPtrSlot(begin[i]);
+    if (obj != 0) {
+      (reinterpret_cast<void (*)(uintptr_t)>(
+          *reinterpret_cast<uintptr_t *>(*reinterpret_cast<uintptr_t *>(obj) + thVSlot<0x38>())))(obj);
+    }
+    begin = reinterpret_cast<uint32_t *>(gpGetPtrSlot(*thAt<0xec, uint32_t>(this)));
+    end = reinterpret_cast<uint32_t *>(gpGetPtrSlot(*thAt<0xf0, uint32_t>(this)));
+    if (i < static_cast<size_t>(end - begin)) {
+      obj = gpGetPtrSlot(begin[i]);
+      if (obj != 0) {
+        (reinterpret_cast<void (*)(uintptr_t)>(
+            *reinterpret_cast<uintptr_t *>(*reinterpret_cast<uintptr_t *>(obj) + thVSlot<0x18>())))(obj);
+        begin[i] = 0;
+      }
+    }
+  }
+  begin = reinterpret_cast<uint32_t *>(gpGetPtrSlot(*thAt<0xec, uint32_t>(this)));
+  gpSetPtrSlot(*thAt<0xf0, uint32_t>(this), reinterpret_cast<uintptr_t>(begin));
+  gpSetPtrSlot(*thAt<0xe4, uint32_t>(this),
+               gpGetPtrSlot(*thAt<0xe0, uint32_t>(this)));
 }
 
 void ContainerWorkshop::createMachine(World*, WCoord, WCoord, int)
@@ -506,8 +533,21 @@ undefined4 ContainerWorkshop::updateMachineAttrib()
   return (undefined4)0;
 }
 
-void ContainerWorkshop::updateVehicleRope(WCoord, bool)
+void ContainerWorkshop::updateVehicleRope(WCoord a1, bool a2)
 {
+  /* +0x294 为 0x4c 字节绳条目的起始槽, 任一端点等于 a1 时写入首字节标志. */
+  uint8_t *const begin =
+      reinterpret_cast<uint8_t *>(gpGetPtrSlot(*thAt<0x294, uint32_t>(this)));
+  uint8_t *const end =
+      reinterpret_cast<uint8_t *>(gpGetPtrSlot(*thAt<0x298, uint32_t>(this)));
+  for (uint8_t *p = begin; p != end; p += 0x4c) {
+    int32_t const *const f = reinterpret_cast<int32_t const *>(p);
+    if ((f[1] == a1.x && f[2] == a1.y && f[3] == a1.z) ||
+        (f[4] == a1.x && f[5] == a1.y && f[6] == a1.z)) {
+      *p = a2 ? 1 : 0;
+      return;
+    }
+  }
 }
 
 static_assert(sizeof(ContainerWorkshop_layout32) == 672, "sizeof mismatch for ContainerWorkshop");

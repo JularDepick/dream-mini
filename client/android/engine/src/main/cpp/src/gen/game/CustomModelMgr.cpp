@@ -8,6 +8,7 @@
 #include "gen/game/ActorBody.h"
 #include "gen/th_abi.h"
 #include "game/gp8_rt.h"
+#include <cstring>
 #include <vector>
 
 namespace {
@@ -212,8 +213,25 @@ void CustomModelMgr::checkMapCustomItemByClassInfo()
 {
 }
 
-void CustomModelMgr::checkRemoveWaitDelCustomItem(int)
+void CustomModelMgr::checkRemoveWaitDelCustomItem(int a1)
 {
+  /* +0x10 为 32 位条目向量的起始槽, 命中后前移并收缩尾槽. */
+  uint32_t *const begin =
+      reinterpret_cast<uint32_t *>(gpGetPtrSlot(*thAt<0x10, uint32_t>(this)));
+  uint32_t *const end =
+      reinterpret_cast<uint32_t *>(gpGetPtrSlot(*thAt<0x14, uint32_t>(this)));
+  uint32_t *p = begin;
+  while (p != end && *p != static_cast<uint32_t>(a1)) {
+    ++p;
+  }
+  if (p == end) {
+    return;
+  }
+  if (p + 1 != end) {
+    std::memmove(p, p + 1, static_cast<size_t>(end - p - 1) * sizeof(uint32_t));
+  }
+  gpSetPtrSlot(*thAt<0x14, uint32_t>(this), reinterpret_cast<uintptr_t>(end - 1));
+  *thAt<0x244, uint8_t>(this) = 1;
 }
 
 void CustomModelMgr::checkSyncCustomModelData(int, int, bool, int)

@@ -2,6 +2,8 @@
 // class: CTriggerPositionToolManager
 #include "gen/game/CTriggerPositionToolManager.h"
 #include "gen/game/EffectParticle.h"
+#include "gen/gnustl_abi.h"
+#include <cstring>
 
 CTriggerPositionToolManager::CTriggerPositionToolManager()
 {
@@ -132,8 +134,30 @@ void CTriggerPositionToolManager::LoadFromFlatBuffer()
 {
 }
 
-void CTriggerPositionToolManager::ModifyName(int, char*)
+void CTriggerPositionToolManager::ModifyName(int id, char* name)
 {
+  /* 原库元素 0x20 字节, 首字为 UUID, +0x14 为名称字符串槽;
+     命中后置 +0x40 脏标记并按 C 串长度覆盖名称. */
+  if (name == 0)
+  {
+    return;
+  }
+  int* const begin = (int*)*(uint32_t*)(const void*)this;
+  int* const end = ((int**)(const void*)this)[1];
+  if (((end - begin) >> 5) == 0 || begin == end)
+  {
+    return;
+  }
+  for (int* p = begin; p != end; p += 8)
+  {
+    if (*p != id)
+    {
+      continue;
+    }
+    *(uint8_t*)((char*)this + 0x40) = 1;
+    gnustl_abi::assign_range(*reinterpret_cast<uint32_t*>((char*)p + 0x14),
+                             name, (uint32_t)::strlen(name));
+  }
 }
 
 void CTriggerPositionToolManager::Save2FlatBuffer()
