@@ -188,6 +188,15 @@ void BlockSensorValue::playSensorEffect(World*, WCoord const&)
 
 void BlockSensorValue::sensorBlockType(World* a1, WCoord const& a2)
 {
+  /* 读取原数据后把本块切换为下一个传感器类型, 超过 0x493 时回绕到 0x491. */
+  int const data = a1->getBlockData(reinterpret_cast<uintptr_t>(&a2));
+  uint32_t next = f0008_u32 + 1;
+  if (next > 0x493u) {
+    next = 0x491u;
+  }
+  a1->setBlockAll(reinterpret_cast<uintptr_t>(&a2), static_cast<int>(next), data, 3, false);
+  NotifyBlocks(a1, a2);
+  return;
 }
 
 static_assert(sizeof(BlockSensorValue_layout32) == 172, "sizeof mismatch for BlockSensorValue");

@@ -154,8 +154,15 @@ int * BlockEmitter::newObject()
   return (int *)new BlockEmitter();
 }
 
-void BlockEmitter::setIsThrower(World*, WCoord const&, bool)
+void BlockEmitter::setIsThrower(World* a1, WCoord const& a2, bool a3)
 {
+  /* 原库读取方块数据, 按是否为投掷器写入 0x2cd / 0x2d0 并保留数据低 4 位. */
+  uint32_t const data = static_cast<uint32_t>(a1->getBlockData(reinterpret_cast<uintptr_t>(&a2)));
+  (void)a1->getBlockID(reinterpret_cast<uintptr_t>(&a2));
+  int const blockId = a3 ? 0x2d0 : 0x2cd;
+  a1->setBlockAll(reinterpret_cast<uintptr_t>(&a2), blockId,
+                  static_cast<int>(data & 0xf), 3, false);
+  return;
 }
 
 static_assert(sizeof(BlockEmitter_layout32) == 4, "sizeof mismatch for BlockEmitter");

@@ -22,6 +22,11 @@ ChunkViewer::~ChunkViewer()
 
 void ChunkViewer::enterWorld(World* a1, WCoord const& a2, int a3)
 {
+  /* 原库经 World 虚表槽 2 调 isRemoteMode, 返回假时重置视锥. */
+  if (!a1->isRemoteMode()) {
+    onResetViewFrustum(a1, a2, a3);
+  }
+  return;
 }
 
 void ChunkViewer::leaveWorld(World*)

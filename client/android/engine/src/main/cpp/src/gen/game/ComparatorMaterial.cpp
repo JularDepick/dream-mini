@@ -2,6 +2,8 @@
 // class: ComparatorMaterial
 #include "gen/game/ComparatorMaterial.h"
 #include "gen/th_abi.h"
+#include "game/World.h"
+#include "gen/game/WCoord.h"
 
 ComparatorMaterial::ComparatorMaterial()
 {
@@ -124,8 +126,25 @@ bool ComparatorMaterial::checkInputOutputChange(World*, WCoord const&, int, int*
   return (bool)0;
 }
 
-undefined4 ComparatorMaterial::comparatorChange(World*, WCoord const&)
+undefined4 ComparatorMaterial::comparatorChange(World* a1, WCoord const& a2)
 {
+  /* 读取当前方块数据并检查输入输出变化, 按第 3 位功率状态改写数据, 最后通知输出方块. */
+  int data = a1->getBlockData(reinterpret_cast<uintptr_t>(&a2));
+  int output = 0;
+  if (!checkInputOutputChange(a1, a2, data, &output)) {
+    return 0;
+  }
+  if ((data & 8) == 0) {
+    if (output >= 1) {
+      data |= 8;
+      a1->setBlockData(reinterpret_cast<uintptr_t>(&a2), data, 2);
+    }
+  } else if (output == 0) {
+    data &= ~8;
+    a1->setBlockData(reinterpret_cast<uintptr_t>(&a2), data, 2);
+  }
+  notifyOutputBlocks(a1, a2);
+  return 0;
 }
 
 // ---- newObject @ 006c4ee4 ----

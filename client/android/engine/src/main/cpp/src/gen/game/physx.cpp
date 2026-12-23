@@ -295,8 +295,53 @@ void physx::PxVehicleDriveTankSmoothAnalogRawInputsAndSetAnalogInputs(physx::PxV
 {
 }
 
-void physx::PxVehicleDriveTankSmoothDigitalRawInputsAndSetAnalogInputs(physx::PxVehicleKeySmoothingData const&, physx::PxVehicleDriveTankRawInputData const&, float, physx::PxVehicleDriveTank&)
+void physx::PxVehicleDriveTankSmoothDigitalRawInputsAndSetAnalogInputs(physx::PxVehicleKeySmoothingData const& a1, physx::PxVehicleDriveTankRawInputData const& a2, float a3, physx::PxVehicleDriveTank& a4)
 {
+  /* 原库以 5 个数字键平滑写入 +0xa0 的驱动动态模拟量, 再按驱动类型处理双摇杆差速. */
+  uintptr_t const dyn = reinterpret_cast<uintptr_t>(&a4) + 0xa0;
+  auto const getInput = reinterpret_cast<float (*)(uintptr_t, unsigned int)>(
+      *reinterpret_cast<uintptr_t *>(*reinterpret_cast<uintptr_t *>(dyn)) + 0x00);
+  auto const setInput = reinterpret_cast<void (*)(uintptr_t, unsigned int, float)>(
+      *reinterpret_cast<uintptr_t *>(*reinterpret_cast<uintptr_t *>(dyn)) + 0x04);
+  auto const* const raw = reinterpret_cast<unsigned char const*>(&a2);
+  auto* const tank = reinterpret_cast<unsigned char*>(&a4);
+  auto const smooth = [&](unsigned int slot, unsigned int keyOffset) {
+    float const prev = *reinterpret_cast<float const *>(dyn + slot * 4);
+    float const value = static_cast<float>(processDigitalValue(
+        raw[keyOffset], a1, prev < 0.0f, a3, prev));
+    setInput(dyn, slot, value);
+  };
+  smooth(0, 0x18);
+  smooth(3, 0x1b);
+  smooth(4, 0x1c);
+  smooth(1, 0x19);
+  smooth(2, 0x1a);
+  tank[0xe1] = raw[0x1d];
+  tank[0xe2] = raw[0x1e];
+  uint32_t const driveType = *reinterpret_cast<uint32_t const*>(raw);
+  if (driveType == 0) {
+    float d = getInput(dyn, 3) - getInput(dyn, 1);
+    if (d > 0.0f) {
+      setInput(dyn, 3, d);
+      setInput(dyn, 1, 0.0f);
+    } else {
+      setInput(dyn, 3, 0.0f);
+      float s = getInput(dyn, 4) - getInput(dyn, 2);
+      if (s > 0.0f) {
+        setInput(dyn, 4, s);
+        setInput(dyn, 2, 0.0f);
+      } else {
+        setInput(dyn, 4, 0.0f);
+        setInput(dyn, 2, -s);
+      }
+    }
+  } else if (driveType == 1) {
+    setInput(dyn, 3, getInput(dyn, 3) - getInput(dyn, 1));
+    setInput(dyn, 1, 0.0f);
+    setInput(dyn, 4, getInput(dyn, 4) - getInput(dyn, 2));
+    setInput(dyn, 2, 0.0f);
+  }
+  return;
 }
 
 // ---- PxVehicleIsInAir @ 0x013cf970 ----
@@ -421,8 +466,39 @@ void physx::PxcGetMaterialShape(physx::PxsShapeCore const* a1, unsigned int a2,
   return;
 }
 
-void physx::PxcGetMaterialShapeHeightField(physx::PxsShapeCore const*, physx::PxsShapeCore const*, physx::PxcNpThreadContext&, physx::PxsMaterialInfo*)
+void physx::PxcGetMaterialShapeHeightField(physx::PxsShapeCore const* a1, physx::PxsShapeCore const* a2, physx::PxcNpThreadContext& a3, physx::PxsMaterialInfo* a4)
 {
+  /* 原库按 a2+0x44 的材质对数分两路填充 PxsMaterialInfo 的 2 字节材质对. */
+  auto const* const ctx = reinterpret_cast<unsigned char const*>(&a3) + 0x1000;
+  uint32_t const count = *reinterpret_cast<uint32_t const*>(ctx + 0x210);
+  auto const* const shapeA = reinterpret_cast<unsigned char const*>(a1);
+  auto const* const shapeB = reinterpret_cast<unsigned char const*>(a2);
+  auto* const out = reinterpret_cast<unsigned char*>(a4);
+  if (*reinterpret_cast<uint16_t const*>(shapeB + 0x44) > 1) {
+    if (count != 0) {
+      uint32_t const* const table = reinterpret_cast<uint32_t const*>(shapeB + 0x3c);
+      uint16_t const* const pairs = reinterpret_cast<uint16_t const*>(shapeB + 0x40);
+      auto const* items = reinterpret_cast<unsigned char const*>(&a3);
+      for (uint32_t i = 0; i < count; ++i) {
+        uint32_t const mat = GetMaterialIndex(
+            reinterpret_cast<physx::Gu::HeightFieldData const*>(table),
+            *reinterpret_cast<uint32_t const*>(items + 0x244));
+        *reinterpret_cast<uint16_t*>(out + i * 4) =
+            *reinterpret_cast<uint16_t const*>(shapeA + 0x22);
+        *reinterpret_cast<uint16_t*>(out + i * 4 + 2) =
+            pairs[mat * 2];
+        items += 0x40;
+      }
+    }
+  } else if (count != 0) {
+    uint16_t const first = *reinterpret_cast<uint16_t const*>(shapeA + 0x22);
+    uint16_t const second = *reinterpret_cast<uint16_t const*>(shapeB + 0x22);
+    uint32_t const packed = static_cast<uint32_t>(first) | (static_cast<uint32_t>(second) << 16);
+    for (uint32_t i = 0; i < count; ++i) {
+      *reinterpret_cast<uint32_t*>(out + i * 4) = packed;
+    }
+  }
+  return;
 }
 
 undefined4 physx::PxcGetMaterialShapeMesh(physx::PxsShapeCore const*, physx::PxsShapeCore const*, physx::PxcNpThreadContext&, physx::PxsMaterialInfo*)
@@ -650,8 +726,44 @@ void physx::localSearch(unsigned int&, physx::PxVec3 const&, physx::PxVec3 const
 {
 }
 
-void physx::poseWheels(physx::PxVehicleWheels4SimData const&, physx::PxTransform const*, unsigned int, physx::PxRigidDynamic*)
+void physx::poseWheels(physx::PxVehicleWheels4SimData const& a1, physx::PxTransform const* a2, unsigned int a3, physx::PxRigidDynamic* a4)
 {
+  /* 原库先经上下文虚槽 +0x60 取 128 个 wheel 指针, 再按 0x39d 起的索引表对每个有效轮调 +0x4c. */
+  uintptr_t const ctx = reinterpret_cast<uintptr_t>(a4);
+  uintptr_t const vt = *reinterpret_cast<uintptr_t const *>(ctx);
+  auto const lookup = reinterpret_cast<void (*)(uintptr_t, uintptr_t, uint32_t, uint32_t)>(
+      *reinterpret_cast<uintptr_t const *>(vt + 0x60));
+  uintptr_t const wheelTable = reinterpret_cast<uintptr_t>(alloca(0x80 * sizeof(uint32_t)));
+  lookup(ctx, wheelTable, 0x80, 0);
+  if (a3 == 0) {
+    return;
+  }
+  auto const& sim = *reinterpret_cast<unsigned char const*>(&a1);
+  auto const* const indices = reinterpret_cast<unsigned char const*>(&sim) + 0x39d;
+  auto const* transform = reinterpret_cast<unsigned char const*>(a2);
+  for (unsigned int i = 0; i < a3; ++i) {
+    uint32_t const idx = indices[i];
+    uintptr_t wheel = 0;
+    if (idx == 0xffu) {
+      transform += 0x1c;
+      continue;
+    }
+    if (idx < 0x80u) {
+      wheel = *reinterpret_cast<uint32_t const *>(wheelTable + idx * 4);
+    } else {
+      uintptr_t single = 0;
+      lookup(ctx, reinterpret_cast<uintptr_t>(&single), 1, 0);
+      wheel = single;
+    }
+    if (wheel != 0) {
+      uintptr_t const wvt = *reinterpret_cast<uintptr_t const *>(wheel);
+      auto const pose = reinterpret_cast<void (*)(uintptr_t, uintptr_t)>(
+          *reinterpret_cast<uintptr_t const *>(wvt + 0x4c));
+      pose(wheel, reinterpret_cast<uintptr_t>(transform));
+    }
+    transform += 0x1c;
+  }
+  return;
 }
 
 // ---- printCCDDebug @ 0x012f1250 ----

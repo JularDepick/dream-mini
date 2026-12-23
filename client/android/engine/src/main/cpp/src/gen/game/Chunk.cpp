@@ -9,6 +9,7 @@
 #include "gen/game/_rebuild32.h"
 #include "gen/th_abi.h"
 #include "game/World.h"
+#include "gen/render/Ogre_PhysXScene.h"
 #include <new>
 
 Chunk::Chunk()
@@ -259,6 +260,28 @@ void Chunk::checkSkylightNeighborHeight(int a1, int a2, int a3)
 
 void Chunk::clearPhysActor()
 {
+  /* 16 个区段的 +0xa0 物理 Actor 槽, 经 World 的 PhysXScene 删除后清零. */
+  for (int i = 0; i < 16; ++i) {
+    uint32_t const section = *reinterpret_cast<uint32_t *>(
+        reinterpret_cast<char *>(this) + 0x5c0 + i * 4);
+    if (section == 0) {
+      continue;
+    }
+    uint32_t *const actorSlot = reinterpret_cast<uint32_t *>(
+        static_cast<uintptr_t>(section) + 0xa0);
+    if (*actorSlot == 0) {
+      continue;
+    }
+    World *const world = reinterpret_cast<World *>(static_cast<uintptr_t>(f0600_ptr));
+    uintptr_t const sceneAddr = static_cast<uintptr_t>(world->fld_0x5c_u32());
+    if (sceneAddr == 0) {
+      continue;
+    }
+    reinterpret_cast<Ogre::PhysXScene *>(sceneAddr)->DeleteRigidActor(
+        reinterpret_cast<Ogre::RigidBaseActor *>(static_cast<uintptr_t>(*actorSlot)));
+    *actorSlot = 0;
+  }
+  return;
 }
 
 void Chunk::exportChunksToObj(Chunk**, unsigned int, char const*, int, WCoord const&)

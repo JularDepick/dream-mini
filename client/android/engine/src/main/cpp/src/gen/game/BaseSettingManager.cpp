@@ -318,8 +318,29 @@ void BaseSettingManager::setMapIntro(int, bool, char const*, bool, int)
 {
 }
 
-void BaseSettingManager::setMapIntroMd5(int, unsigned int)
+void BaseSettingManager::setMapIntroMd5(int a1, unsigned int a2)
 {
+  /* 0x434 起是 4 字节指针向量; 索引 -1 取末尾项. 命中项写 +0x14. */
+  if (a2 == 0) {
+    return;
+  }
+  uint32_t const base = *reinterpret_cast<uint32_t *>(
+      reinterpret_cast<char *>(this) + 0x434);
+  uint32_t const end = *reinterpret_cast<uint32_t *>(
+      reinterpret_cast<char *>(this) + 0x438);
+  int const count = static_cast<int>(end - base) >> 2;
+  uint32_t target = 0;
+  if (a1 == -1) {
+    if (count > 0) {
+      target = *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(base) + (count - 1) * 4);
+    }
+  } else if (a1 >= 0 && a1 < count) {
+    target = *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(base) + a1 * 4);
+  }
+  if (target != 0) {
+    *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(target) + 0x14) = a2;
+  }
+  return;
 }
 
 // ---- setPlayerAttrState @ 0079f9d0
@@ -405,8 +426,22 @@ void BaseSettingManager::setTeamPlayerNum(int num, int team)
   }
 }
 
-void BaseSettingManager::swapMapIntro(int, int)
+void BaseSettingManager::swapMapIntro(int a1, int a2)
 {
+  /* 0x434 起的指针向量内交换两个下标项, 越界则直接返回. */
+  uint32_t const base = *reinterpret_cast<uint32_t *>(
+      reinterpret_cast<char *>(this) + 0x434);
+  uint32_t const end = *reinterpret_cast<uint32_t *>(
+      reinterpret_cast<char *>(this) + 0x438);
+  int const count = static_cast<int>(end - base) >> 2;
+  if (a1 < 0 || a1 >= count || a2 < 0 || a2 >= count) {
+    return;
+  }
+  uint32_t *const table = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(base));
+  uint32_t const temp = table[a1];
+  table[a1] = table[a2];
+  table[a2] = temp;
+  return;
 }
 
 unsigned int BaseSettingManager::ms_judgeTeamName = 0;

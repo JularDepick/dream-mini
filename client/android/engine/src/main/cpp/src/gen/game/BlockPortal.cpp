@@ -3,6 +3,8 @@
 #include "gen/game/BlockPortal.h"
 #include <new>
 #include "gen/th_abi.h"
+#include "game/World.h"
+#include "gen/game/WCoord.h"
 
 BlockPortal::BlockPortal()
 {
@@ -140,8 +142,27 @@ int * BlockPortal::newObject()
   return (int *)new BlockPortal();
 }
 
-undefined4 BlockPortal::placePortal(World*, WCoord const&, bool)
+undefined4 BlockPortal::placePortal(World* a1, WCoord const& a2, bool a3)
 {
+  /* 以 a3 决定 x 或 z 方向步进, 铺 4x5 的传送门块: 外圈 8, 内部 9. */
+  int const xStep = a3 ? 1 : 0;
+  int const zStep = a3 ? 0 : 1;
+  int x = a2.x;
+  int const y0 = a2.y;
+  int z = a2.z;
+  for (int row = 0; row < 4; ++row) {
+    for (int col = 0; col < 5; ++col) {
+      x += xStep;
+      z += zStep;
+      WCoord pos;
+      pos.x = x;
+      pos.y = y0 + col;
+      pos.z = z;
+      bool const isFrame = col == 0 || col == 4 || row == 0 || row == 3;
+      a1->setBlockAll(reinterpret_cast<uintptr_t>(&pos), isFrame ? 8 : 9, 0, 3, false);
+    }
+  }
+  return 0;
 }
 
 undefined4 BlockPortal::tryCreatePortal(World*, WCoord&, int, int, int)

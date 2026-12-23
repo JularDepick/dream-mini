@@ -3,6 +3,8 @@
 #include "gen/game/ChunkGenPlanetSpace.h"
 #include "gen/th_abi.h"
 #include "gen/game/WCoord.h"
+#include <cstddef>
+#include <cstdint>
 
 ChunkGenPlanetSpace::ChunkGenPlanetSpace()
 {
@@ -111,6 +113,33 @@ undefined4 ChunkGenPlanetSpace::geneBottomChunkData(ChunkGenData&, unsigned char
 
 void ChunkGenPlanetSpace::generateAirLandTerrain(ChunkGenData& a1, int a2, int a3, _cg_tmpl_std_vector_int_std_allocator_int a4)
 {
+  /* 原库依次: f0118 虚槽预填噪声场, initializeNoiseField, noise2AirlandChunkData,
+     虚槽 +0x10 二次预填, replaceEcosysBlocks 与 genAirlandOffsetHeights. */
+  uintptr_t const self = reinterpret_cast<uintptr_t>(this);
+  uintptr_t const noise = *reinterpret_cast<uintptr_t const *>(
+      self + offsetof(ChunkGenPlanetSpace, f0118_u32));
+  int const ax = a2 * 4;
+  int const az = a3 * 4;
+  if (noise != 0) {
+    uintptr_t const vt = *reinterpret_cast<uintptr_t const *>(noise);
+    auto const fn = reinterpret_cast<void (*)(uintptr_t, uintptr_t, int, int, int, int)>(
+        *reinterpret_cast<uintptr_t const *>(vt + 0x0c));
+    fn(noise, self + 0x3c, ax - 2, az - 2, 9, 9);
+  }
+  auto& field = *reinterpret_cast<_cg_tmpl_std_vector_double_std_allocator_double *>(self + 0xd0);
+  initializeNoiseField(field, ax, 0, az, 5, 0x11, 5);
+  noise2AirlandChunkData(reinterpret_cast<unsigned short *>(&a1), 5, 0x11, 5, field);
+  if (noise != 0) {
+    uintptr_t const vt = *reinterpret_cast<uintptr_t const *>(noise);
+    auto const fn = reinterpret_cast<void (*)(uintptr_t, uintptr_t, int, int, int, int)>(
+        *reinterpret_cast<uintptr_t const *>(vt + 0x10));
+    fn(noise, self + 0x3c, a2 << 4, a3 << 4, 0x10, 0x10);
+  }
+  replaceEcosysBlocks(a2, a3, reinterpret_cast<unsigned short *>(&a1),
+                      *reinterpret_cast<_cg_tmpl_std_vector_Ecosystem_std_allocator_Ecosystem *>(self + 0x3c));
+  (void)genAirlandOffsetHeights(*reinterpret_cast<_cg_tmpl_std_vector_int_std_allocator_int *>(&a4),
+                                ax, az, 5, 5);
+  return;
 }
 
 void ChunkGenPlanetSpace::initializeNoiseField(_cg_tmpl_std_vector_double_std_allocator_double&, int, int, int, int, int, int)

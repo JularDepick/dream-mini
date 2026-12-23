@@ -71,8 +71,23 @@ void BlockTexElement::copyFrom(BlockTexElement const*)
 {
 }
 
-void BlockTexElement::genMipmaps(int)
+void BlockTexElement::genMipmaps(int a1)
 {
+  Ogre::TextureData *const first = reinterpret_cast<Ogre::TextureData *>(static_cast<uintptr_t>(f0028_ptr));
+  if (first != 0) {
+    first->genMipmaps(0, a1, 0);
+  }
+  uint32_t const begin = f002c_u32;
+  uint32_t const end = f0030_u32;
+  for (uint32_t i = 0; i < ((end - begin) >> 2); ++i) {
+    Ogre::TextureData *const tex =
+        reinterpret_cast<Ogre::TextureData *>(static_cast<uintptr_t>(
+            *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(begin) + i * 4)));
+    if (tex != 0) {
+      tex->genMipmaps(0, a1, 0);
+    }
+  }
+  return;
 }
 
 int BlockTexElement::getTexture(int a2)
