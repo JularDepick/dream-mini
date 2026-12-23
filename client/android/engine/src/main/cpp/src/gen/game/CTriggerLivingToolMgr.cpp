@@ -2,6 +2,7 @@
 // class: CTriggerLivingToolMgr
 #include "gen/game/CTriggerLivingToolMgr.h"
 #include "gen/th_abi.h"
+#include "gen/game/WCoord.h"
 
 CTriggerLivingToolMgr::CTriggerLivingToolMgr()
 {
@@ -150,12 +151,77 @@ void CTriggerLivingToolMgr::setLivingToolName(int, char const*)
 {
 }
 
-void CTriggerLivingToolMgr::setLivingToolPos(int, int, WCoord&)
+void CTriggerLivingToolMgr::setLivingToolPos(int a1, int a2, WCoord& a3)
 {
+  /* 两段 40 字节条目数组: 先按 a1 在前段找, 命中或未命中转入后段按 a2 找. */
+  int32_t *const firstEnd = reinterpret_cast<int32_t *>(static_cast<uintptr_t>(f0008_ptr));
+  int32_t *item = reinterpret_cast<int32_t *>(static_cast<uintptr_t>(f0004_ptr));
+  if (item != firstEnd) {
+    while (*item != a1) {
+      item += 10;
+      if (item == firstEnd) {
+        break;
+      }
+    }
+    if (*item == a1) {
+      item[6] = a3.x;
+      item[7] = a3.y;
+      item[8] = a3.z;
+      item = firstEnd;
+    }
+  }
+  int32_t *const secondEnd = reinterpret_cast<int32_t *>(static_cast<uintptr_t>(f0014_ptr));
+  int32_t *second = reinterpret_cast<int32_t *>(static_cast<uintptr_t>(f0010_ptr));
+  if (item != second) {
+    while (*second != a2) {
+      second += 10;
+      if (second == item || second == secondEnd) {
+        return;
+      }
+    }
+    second[6] = a3.x;
+    second[7] = a3.y;
+    second[8] = a3.z;
+  }
+  return;
 }
 
-void CTriggerLivingToolMgr::setPreviewPos(WCoord&)
+void CTriggerLivingToolMgr::setPreviewPos(WCoord& a1)
 {
+  /* 仅有选中类型时生效, 当预览坐标相对上次记录发生变化时更新预览对象并写回缓存. */
+  uint32_t *const raw = reinterpret_cast<uint32_t *>(this);
+  if ((raw[0x30 / 4] == 0) && (raw[0x34 / 4] == 0)) {
+    return;
+  }
+  int32_t const nx = a1.x * 100 + 0x32;
+  int32_t const ny = a1.y * 100 + 0x32;
+  int32_t const nz = a1.z * 100 + 0x32;
+  int32_t const dx = nx - static_cast<int32_t>(raw[0x38 / 4]);
+  int32_t const dy = ny - static_cast<int32_t>(raw[0x3c / 4]);
+  int32_t const dz = nz - static_cast<int32_t>(raw[0x40 / 4]);
+  if ((dx * dx + dy * dy + dz * dz == 0) || (raw[0x48 / 4] == 0)) {
+    return;
+  }
+  uint32_t const preview = raw[0x68 / 4];
+  if (preview != 0) {
+    int32_t *const slot = *reinterpret_cast<int32_t **>(static_cast<uintptr_t>(preview) + 8);
+    if (slot != 0) {
+      slot[2] = nx * 10;
+      slot[3] = ny * 10 + 0x78;
+      slot[4] = nz * 10;
+      uintptr_t const vt = *reinterpret_cast<uintptr_t *>(slot);
+      auto const fn = reinterpret_cast<void (*)(int32_t *)>(
+          *reinterpret_cast<uintptr_t *>(vt + 0x44));
+      fn(slot);
+    }
+  }
+  raw[0x6c / 4] = static_cast<uint32_t>(nx);
+  raw[0x70 / 4] = static_cast<uint32_t>(ny);
+  raw[0x74 / 4] = static_cast<uint32_t>(nz);
+  raw[0x38 / 4] = static_cast<uint32_t>(nx);
+  raw[0x3c / 4] = static_cast<uint32_t>(ny);
+  raw[0x40 / 4] = static_cast<uint32_t>(nz);
+  return;
 }
 
 void CTriggerLivingToolMgr::setSelectObjID(long long)

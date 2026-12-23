@@ -40,10 +40,10 @@ public:
   void changeDim(int);  // 0x00dd2fb0
   undefined4 checkMaterialEnough();  // 0x00dd0ad4
   void clearPreBlocksMesh();  // 0x00dd0e10
-  void getDim();  // 0x00dd0d0c
+  WCoord getDim();  // 0x00dd0d0c
   uint getRenderIdByHomeLand();  // 0x00dd1040
   int getReplaceGrid(int);  // 0x00dd0dd0
-  void getStartPos();  // 0x00dd0d28
+  WCoord getStartPos();  // 0x00dd0d28
   void initGridByMaterial();  // 0x00dd0c50
   void markRelativeBlocksForUpdate();  // 0x00dd0bbc
   void onAttatchMeshByScene(_cg_tmpl_std_vector_PreBlocksData_std_allocator_PreBlocksData&);  // 0x00dd28a4

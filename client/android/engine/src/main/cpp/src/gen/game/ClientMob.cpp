@@ -1974,6 +1974,21 @@ void ClientMob::mobAdult()
 
 void ClientMob::mobHPTick()
 {
+  /* 原库仅记录可见血条超时: 十秒无更新且 getHPVisible 为真时置 f0208 标记. */
+  if (f0070_u32 == 0) {
+    (void)std::time(nullptr);
+    return;
+  }
+  int32_t const visible = static_cast<int32_t>(
+      reinterpret_cast<ActorBody *>((uintptr_t)f0070_u32)->getHPVisible());
+  int32_t const now = static_cast<int32_t>(std::time(nullptr));
+  int32_t const latest = static_cast<int32_t>(f0200_u32) > static_cast<int32_t>(f0204_u32)
+                             ? static_cast<int32_t>(f0200_u32)
+                             : static_cast<int32_t>(f0204_u32);
+  if (now - latest > 10 && visible != 0) {
+    f0208_u8 = 1;
+  }
+  return;
 }
 
 void ClientMob::mobTamed(int, int)
@@ -2029,6 +2044,12 @@ void ClientMob::playBlockPlaceSound(int, int, int, int)
 
 void ClientMob::playInteractionEffect()
 {
+  /* 原库取虚表 +0x148 的 playBodyEffect 槽, 以 (0x17, true, 槽函数指针) 调用. */
+  uintptr_t const self = reinterpret_cast<uintptr_t>(this);
+  uintptr_t const fn = *reinterpret_cast<uintptr_t const *>(
+      *reinterpret_cast<uintptr_t const *>(self) + thVSlot<0x148>());
+  playBodyEffect(static_cast<uintptr_t>(0x17), true, fn);
+  return;
 }
 
 void ClientMob::playTameEffect(bool)

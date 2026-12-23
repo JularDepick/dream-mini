@@ -7,6 +7,10 @@
 #include "gen/game/PackingFullyCustomModelMgr.h"
 #include "gen/game/FullyCustomModel.h"
 #include "gen/render/Ogre_Entity.h"
+#include "ogre/core/OgreFixedString.h"
+#include "gen/render/Ogre_Model.h"
+#include "gen/render/render_ptr_slot.h"
+#include <cstdio>
 
 FullyCustomModelMgr::FullyCustomModelMgr()
 {
@@ -81,20 +85,58 @@ void FullyCustomModelMgr::afterLoadMapPackingFcm(long long a1, int a2, int a3)
   return;
 }
 
-void FullyCustomModelMgr::changeBindModel(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void FullyCustomModelMgr::changeBindModel(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a2)
 {
+  if (f0000_u32 != 0 && f0004_u32 != 0) {
+    ActorBody *const body = reinterpret_cast<ActorBody *>(static_cast<uintptr_t>(f0000_u32));
+    Ogre::Entity *const entity = reinterpret_cast<Ogre::Entity *>(body->getEntity());
+    if (entity != 0) {
+      reinterpret_cast<FullyCustomModel *>(static_cast<uintptr_t>(f0004_u32))
+          ->changeBindModel(entity, a1, a2);
+    }
+  }
+  return;
 }
 
-void FullyCustomModelMgr::changeCustomBoneFather(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void FullyCustomModelMgr::changeCustomBoneFather(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a2)
 {
+  if (f0000_u32 != 0 && f0004_u32 != 0) {
+    ActorBody *const body = reinterpret_cast<ActorBody *>(static_cast<uintptr_t>(f0000_u32));
+    Ogre::Entity *const entity = reinterpret_cast<Ogre::Entity *>(body->getEntity());
+    if (entity != 0) {
+      Ogre::Model *const model = Ogre::RenderSlot::Ptr<Ogre::Model>(
+          entity, 0x184, entity->mModelSlot);
+      if (model != 0) {
+        model->changeCustomBoneFather(Ogre::FixedString(a1.c_str()), Ogre::FixedString(a2.c_str()));
+        reinterpret_cast<FullyCustomModel *>(static_cast<uintptr_t>(f0004_u32))
+            ->changeCustomBoneFather(a1, a2);
+      }
+    }
+  }
+  return;
 }
 
-void FullyCustomModelMgr::changeCustomBoneName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void FullyCustomModelMgr::changeCustomBoneName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a2)
 {
+  if (f0000_u32 != 0 && f0004_u32 != 0) {
+    ActorBody *const body = reinterpret_cast<ActorBody *>(static_cast<uintptr_t>(f0000_u32));
+    Ogre::Entity *const entity = reinterpret_cast<Ogre::Entity *>(body->getEntity());
+    if (entity != 0) {
+      entity->changeCustomBoneName(Ogre::FixedString(a1.c_str()), Ogre::FixedString(a2.c_str()));
+      reinterpret_cast<FullyCustomModel *>(static_cast<uintptr_t>(f0004_u32))
+          ->changeCustomBoneName(a1, a2);
+    }
+  }
+  return;
 }
 
-void FullyCustomModelMgr::changeCustomBoneStandard(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool)
+void FullyCustomModelMgr::changeCustomBoneStandard(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a1, bool a2)
 {
+  if (f0004_u32 != 0) {
+    reinterpret_cast<FullyCustomModel *>(static_cast<uintptr_t>(f0004_u32))
+        ->changeCustomBoneStandard(a1, a2);
+  }
+  return;
 }
 
 int FullyCustomModelMgr::checkVersionByClientEdit(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
@@ -178,12 +220,36 @@ void FullyCustomModelMgr::createObjectByCurEditModel(ClientPlayer*, WCoord&, int
 {
 }
 
-void FullyCustomModelMgr::delCustomBone(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void FullyCustomModelMgr::delCustomBone(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a1)
 {
+  if (f0000_u32 != 0) {
+    ActorBody *const body = reinterpret_cast<ActorBody *>(static_cast<uintptr_t>(f0000_u32));
+    Ogre::Entity *const entity = reinterpret_cast<Ogre::Entity *>(body->getEntity());
+    if (entity != 0) {
+      entity->delCustomBone(Ogre::FixedString(a1.c_str()));
+      if (f0004_u32 != 0) {
+        reinterpret_cast<FullyCustomModel *>(static_cast<uintptr_t>(f0004_u32))
+            ->delCustomBone(entity, a1, 0);
+      }
+    }
+  }
+  return;
 }
 
-void FullyCustomModelMgr::delCustomKeyFrame(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int)
+void FullyCustomModelMgr::delCustomKeyFrame(int a1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a2, int a3)
 {
+  if (f0000_u32 != 0) {
+    ActorBody *const body = reinterpret_cast<ActorBody *>(static_cast<uintptr_t>(f0000_u32));
+    Ogre::Entity *const entity = reinterpret_cast<Ogre::Entity *>(body->getEntity());
+    if (entity != 0) {
+      entity->delCustomKeyFrame(a1, Ogre::FixedString(a2.c_str()), static_cast<unsigned int>(a3));
+      if (f0004_u32 != 0) {
+        reinterpret_cast<FullyCustomModel *>(static_cast<uintptr_t>(f0004_u32))
+            ->delCustomKeyFrame(a1, a2, a3);
+      }
+    }
+  }
+  return;
 }
 
 undefined4 FullyCustomModelMgr::findFullyCustomModel(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool)
@@ -257,8 +323,30 @@ undefined4 FullyCustomModelMgr::getPackingFCMMgr()
   return (*(unsigned int *)((char *)(const void *)this + 0xc0));
 }
 
-void FullyCustomModelMgr::getResPath(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool, char*)
+void FullyCustomModelMgr::getResPath(int a1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a2, bool a3, char* a4)
 {
+  /* 0=broadcast 包, 1=资源包; 布尔值选择 packing 或普通路径. */
+  if (a1 == 0) {
+    int32_t const lo = *reinterpret_cast<int32_t *>(reinterpret_cast<char *>(this) + 0xb0);
+    int32_t const hi = *reinterpret_cast<int32_t *>(reinterpret_cast<char *>(this) + 0xb4);
+    if (hi > 0 || (hi == 0 && lo != 0)) {
+      long long const world = static_cast<long long>(
+          static_cast<uint64_t>(static_cast<uint32_t>(lo)) |
+          (static_cast<uint64_t>(static_cast<uint32_t>(hi)) << 32));
+      if (a3) {
+        std::sprintf(a4, "data/w%lld/custommodel/fully/packing/%s.pfcm", world, a2.c_str());
+      } else {
+        std::sprintf(a4, "data/w%lld/custommodel/fully/%s.fcm", world, a2.c_str());
+      }
+    }
+  } else if (a1 == 1) {
+    if (a3) {
+      std::sprintf(a4, "data/custommodel/fully/%s.fcm", a2.c_str());
+    } else {
+      std::sprintf(a4, "data/custommodel/fully/packing/%s.pfcm", a2.c_str());
+    }
+  }
+  return;
 }
 
 void FullyCustomModelMgr::insertCustomKeyFrame(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, short, short, short, float, float, float, float)
@@ -334,8 +422,21 @@ void FullyCustomModelMgr::openEditUI2Client(ContainerFullyCustomModel*, _cg_tmpl
 {
 }
 
-void FullyCustomModelMgr::pauseMotion(bool, int)
+void FullyCustomModelMgr::pauseMotion(bool a1, int a2)
 {
+  /* 存在角色体与实体时, 经 Ogre::Entity::resetUpdate 复位更新状态. */
+  if (f0000_u32 != 0) {
+    ActorBody *const body = reinterpret_cast<ActorBody *>(static_cast<uintptr_t>(f0000_u32));
+    Ogre::Entity *const entity = reinterpret_cast<Ogre::Entity *>(body->getEntity());
+    if (entity != 0) {
+      if (a1) {
+        entity->resetUpdate(true, static_cast<unsigned int>(a2));
+      } else {
+        entity->resetUpdate(false, 0xffffffffu);
+      }
+    }
+  }
+  return;
 }
 
 void FullyCustomModelMgr::preMapFullyCustomModelData(long long, int)
@@ -403,24 +504,48 @@ void FullyCustomModelMgr::saveCusMotion(int, _cg_tmpl_std_basic_string_char_std_
 {
 }
 
-void FullyCustomModelMgr::setBindModelOffset(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, short, short, short)
+void FullyCustomModelMgr::setBindModelOffset(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a1, short a2, short a3, short a4)
 {
+  if (f0004_u32 != 0) {
+    reinterpret_cast<FullyCustomModel *>(static_cast<uintptr_t>(f0004_u32))
+        ->setBindModelOffset(a1, a2, a3, a4);
+  }
+  return;
 }
 
-void FullyCustomModelMgr::setBindModelRotate(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, float, float, float)
+void FullyCustomModelMgr::setBindModelRotate(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a1, float a2, float a3, float a4)
 {
+  if (f0004_u32 != 0) {
+    reinterpret_cast<FullyCustomModel *>(static_cast<uintptr_t>(f0004_u32))
+        ->setBindModelRotate(a1, a2, a3, a4);
+  }
+  return;
 }
 
-void FullyCustomModelMgr::setBindModelScale(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, float)
+void FullyCustomModelMgr::setBindModelScale(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a1, float a2)
 {
+  if (f0004_u32 != 0) {
+    reinterpret_cast<FullyCustomModel *>(static_cast<uintptr_t>(f0004_u32))
+        ->setBindModelScale(a1, a2);
+  }
+  return;
 }
 
 void FullyCustomModelMgr::setCurEditModel(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int)
 {
 }
 
-void FullyCustomModelMgr::setCurSelectBoneEffect(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void FullyCustomModelMgr::setCurSelectBoneEffect(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a1)
 {
+  if (f0000_u32 != 0) {
+    ActorBody *const body = reinterpret_cast<ActorBody *>(static_cast<uintptr_t>(f0000_u32));
+    Ogre::Entity *const entity = reinterpret_cast<Ogre::Entity *>(body->getEntity());
+    if (entity != 0 && f0004_u32 != 0) {
+      reinterpret_cast<FullyCustomModel *>(static_cast<uintptr_t>(f0004_u32))
+          ->setCurSelectBoneEffect(entity, a1);
+    }
+  }
+  return;
 }
 
 void FullyCustomModelMgr::setCustomBone(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, float, short, short, short, float, float, float)
@@ -446,12 +571,22 @@ void FullyCustomModelMgr::setCustomSequenceEndtime(int a1, int a2)
   return;
 }
 
-void FullyCustomModelMgr::setModelOverlayColor(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool)
+void FullyCustomModelMgr::setModelOverlayColor(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a1, bool a2)
 {
+  if (f0004_u32 != 0) {
+    reinterpret_cast<FullyCustomModel *>(static_cast<uintptr_t>(f0004_u32))
+        ->setModelOverlayColor(a1, a2);
+  }
+  return;
 }
 
-void FullyCustomModelMgr::setModelShow(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool)
+void FullyCustomModelMgr::setModelShow(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a1, bool a2)
 {
+  if (f0004_u32 != 0) {
+    reinterpret_cast<FullyCustomModel *>(static_cast<uintptr_t>(f0004_u32))
+        ->setModelShow(a1, a2);
+  }
+  return;
 }
 
 void FullyCustomModelMgr::syncCloseUI2Client(int, int, WCoord, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)

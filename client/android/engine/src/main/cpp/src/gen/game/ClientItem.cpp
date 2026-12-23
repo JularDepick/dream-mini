@@ -181,8 +181,11 @@ void ClientItem::setPickOnce(bool arg1)
   return;
 }
 
-void ClientItem::setServerID(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
+void ClientItem::setServerID(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char& a1)
 {
+  /* 原库把传入的服务器编号拷进 +0x20c 的字符串成员. */
+  *reinterpret_cast<std::string *>(reinterpret_cast<char *>(this) + 0x20c) = a1;
+  return;
 }
 
 static_assert(sizeof(ClientItem_layout32) == 636, "sizeof mismatch for ClientItem");

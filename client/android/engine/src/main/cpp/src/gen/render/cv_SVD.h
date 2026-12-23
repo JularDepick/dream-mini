@@ -15,10 +15,10 @@ public:
   SVD();
   ~SVD();
   // ---- non-virtual member functions ----
-  void backSubst(cv::_InputArray const&, cv::_InputArray const&, cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&);  // 0x01771060
-  void backSubst(cv::_InputArray const&, cv::_OutputArray const&);  // 0x01771a2c
-  void compute(cv::_InputArray const&, cv::_OutputArray const&, cv::_OutputArray const&, cv::_OutputArray const&, int);  // 0x01770fc8
-  void compute(cv::_InputArray const&, cv::_OutputArray const&, int);  // 0x01770fe8
+  static void backSubst(cv::_InputArray const&, cv::_InputArray const&, cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&);  // 0x01771060
+  static void backSubst(cv::_InputArray const&, cv::_OutputArray const&);  // 0x01771a2c
+  static void compute(cv::_InputArray const&, cv::_OutputArray const&, cv::_OutputArray const&, cv::_OutputArray const&, int);  // 0x01770fc8
+  static void compute(cv::_InputArray const&, cv::_OutputArray const&, int);  // 0x01770fe8
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0000_ptr;  // +0x00 4 字节指针槽 (backSubst 解引用 *param_1)
   unsigned int f0004_u32;  // high

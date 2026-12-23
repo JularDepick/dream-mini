@@ -64,7 +64,7 @@ public:
   undefined4 findBlockNode(int);  // 0x0070ff1c
   void genVehicleBlockNode(bool);  // 0x007198b4
   undefined4 * getBlocks();  // 0x00713ce8
-  void getCenterPos(WCoord);  // 0x0070f7b8
+  WCoord getCenterPos(int, int, int);  // 0x0070f7b8
   void getFromPartInfo(WCoord, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord&);  // 0x00713b48
   int getOriGroupid(WCoord const&);  // 0x0071386c
   int getPartsNum(int, bool);  // 0x00718848

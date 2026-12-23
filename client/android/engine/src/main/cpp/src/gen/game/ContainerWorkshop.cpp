@@ -3,6 +3,7 @@
 #include "gen/game/ContainerWorkshop.h"
 #include "gen/game/WCoord.h"
 #include "gen/th_abi.h"
+#include <cstring>
 #include "game/gp8_rt.h"
 
 ContainerWorkshop::ContainerWorkshop()
@@ -306,8 +307,29 @@ undefined4 * ContainerWorkshop::getBlocks()
   return 0;
 }
 
-void ContainerWorkshop::getCenterPos(WCoord)
+WCoord ContainerWorkshop::getCenterPos(int a1, int a2, int a3)
 {
+  /* 原库以三个 int 入参与 WCoord 返回槽工作: 各轴取 min(入参, 入参 + 类内偏移), 再加 10 后乘 100. */
+  int32_t const ox = static_cast<int32_t>(f00b0_u32);
+  int32_t const oy = static_cast<int32_t>(f00b4_u32);
+  int32_t const oz = static_cast<int32_t>(f00b8_u32);
+  int32_t x = a1 + ox;
+  if (a1 < x) {
+    x = a1;
+  }
+  int32_t y = a2 + oy;
+  if (a2 < y) {
+    y = a2;
+  }
+  int32_t z = a3 + oz;
+  if (a3 < z) {
+    z = a3;
+  }
+  WCoord out;
+  out.x = (x + 10) * 100;
+  out.y = (y + 10) * 100;
+  out.z = (z + 10) * 100;
+  return out;
 }
 
 void ContainerWorkshop::getFromPartInfo(WCoord, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord&)
@@ -404,8 +426,34 @@ void ContainerWorkshop::onAttatchMeshByScene(_cg_tmpl_std_vector_PreBlocksData_s
 {
 }
 
-void ContainerWorkshop::removeBlockContainerInfo(WCoord)
+void ContainerWorkshop::removeBlockContainerInfo(WCoord a1)
 {
+  /* 原库以 20 字节条目保存编码坐标, 命中后顺序删除一个条目. */
+  WCoord const base = GetAbsoluteStartPos();
+  if (f0020_ptr == 0) {
+    return;
+  }
+  uint32_t *const begin = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(f0248_ptr));
+  uint32_t *end = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(f024c_ptr));
+  for (uint32_t *it = begin; it != end; it += 5) {
+    uint32_t const packed = it[0];
+    bool const flagIs1 = reinterpret_cast<unsigned char *>(it)[8] == 0x31;
+    if (flagIs1
+        && static_cast<int>(packed >> 10) + base.x == a1.x
+        && static_cast<int>((packed >> 5) & 0x1f) + base.y == a1.y
+        && static_cast<int>(packed & 0x1f) + base.z == a1.z) {
+      uint32_t *const next = it + 5;
+      if (next != end) {
+        std::memmove(it, next, static_cast<size_t>(
+            reinterpret_cast<char *>(end) - reinterpret_cast<char *>(next)));
+        end = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(f024c_ptr));
+      }
+      end -= 5;
+      f024c_ptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(end));
+      return;
+    }
+  }
+  return;
 }
 
 void ContainerWorkshop::removeVehicleRope(WCoord)

@@ -3,6 +3,7 @@
 #include "gen/game/cv.h"
 #include "gen/th_abi.h"
 #include "gen/render/cv_Mat.h"
+#include "gen/render/cv_SVD.h"
 #include "gen/game/ClientActor.h"
 #include "gen/game/FloatingTextMgr.h"
 #include "gen/physics/physx_BigConvexData.h"
@@ -62,6 +63,8 @@ void cv::Mahalanobis(cv::_InputArray const&, cv::_InputArray const&, cv::_InputA
 
 void cv::Mahalonobis(cv::_InputArray const &a, cv::_InputArray const &b, cv::_InputArray const &c)
 {
+  cv::Mahalanobis(a, b, c);
+  return;
 }
 
 void cv::PCABackProject(cv::_InputArray const&, cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&)
@@ -87,10 +90,14 @@ undefined8 cv::PSNR(cv::_InputArray const&, cv::_InputArray const&)
 
 void cv::SVBackSubst(cv::_InputArray const& a1, cv::_InputArray const& a2, cv::_InputArray const& a3, cv::_InputArray const& a4, cv::_OutputArray const& a5)
 {
+  cv::SVD::backSubst(a1, a2, a3, a4, a5);
+  return;
 }
 
 void cv::SVDecomp(cv::_InputArray const& a1, cv::_OutputArray const& a2, cv::_OutputArray const& a3, cv::_OutputArray const& a4, int a5)
 {
+  cv::SVD::compute(a1, a2, a3, a4, a5);
+  return;
 }
 
 void cv::Scharr(cv::_InputArray const&, cv::_OutputArray const&, int, int, int, double, double, int)
@@ -160,8 +167,11 @@ void cv::bitwise_xor(cv::_InputArray const&, cv::_InputArray const&, cv::_Output
 {
 }
 
-void cv::blur(cv::_InputArray const&, cv::_OutputArray const&, _cg_tmpl_cv_Size_int, _cg_tmpl_cv_Point_int, int)
+void cv::blur(cv::_InputArray const& a1, cv::_OutputArray const& a2, _cg_tmpl_cv_Size_int a3, _cg_tmpl_cv_Point_int a4, int a5)
 {
+  /* 原库始终以 ddepth = -1 与 normalize = true 转调 boxFilter. */
+  cv::boxFilter(a1, a2, -1, a3, a4, true, a5);
+  return;
 }
 
 uint cv::borderInterpolate(int, int, int)

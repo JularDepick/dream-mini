@@ -2,6 +2,7 @@
 // class: CKeywordFilter
 #include "gen/game/CKeywordFilter.h"
 #include "gen/th_abi.h"
+#include <cstring>
 
 CKeywordFilter::CKeywordFilter()
 {
@@ -82,8 +83,25 @@ void CKeywordFilter::setInvalidCode(unsigned char *arg1, int arg2)
   return;
 }
 
-void CKeywordFilter::setInvalidCodes(unsigned char*, int)
+void CKeywordFilter::setInvalidCodes(unsigned char *arg1, int arg2)
 {
+  /* 逐个 UTF-8 码点遍历输入串, 把 +0x4 起的失效码表中非 1 的槽写成 arg2 的低字节. */
+  unsigned short decoded[3] = {0, 0, 0};
+  int const len = static_cast<int>(std::strlen(reinterpret_cast<char const *>(arg1)));
+  int offset = 0;
+  while (offset < len) {
+    int const step = static_cast<int>(enc_utf8_to_unicode_one(
+        reinterpret_cast<char const *>(arg1 + offset), decoded));
+    if (step < 1) {
+      return;
+    }
+    uint8_t *const table = reinterpret_cast<uint8_t *>(reinterpret_cast<char *>(this) + 4);
+    if (table[decoded[0]] != 1) {
+      table[decoded[0]] = static_cast<uint8_t>(arg2);
+    }
+    offset += step;
+  }
+  return;
 }
 
 static_assert(sizeof(CKeywordFilter_layout32) == 593924, "sizeof mismatch for CKeywordFilter");

@@ -38,8 +38,41 @@ undefined4 BluePrint::buildBluePrintOneBlock(World*, WCoord, int, ContainerBuild
   return (undefined4)0;
 }
 
-void BluePrint::convertWcoordByRotate(int, WCoord)
+WCoord BluePrint::convertWcoordByRotate(int a1, WCoord a2)
 {
+  /* 原库以 r0 为 WCoord 返回槽, r1 为 this, r2 为旋转号, 后续三字为坐标入参. */
+  WCoord out = a2;
+  switch (a1) {
+    case 1:
+      out.x = -a2.z;
+      out.z = a2.x;
+      break;
+    case 2:
+      out.x = -a2.x;
+      out.z = -a2.z;
+      break;
+    case 3:
+      out.x = a2.z;
+      out.z = -a2.x;
+      break;
+    case 4:
+      out.x = -a2.x;
+      break;
+    case 5:
+      out.z = -a2.z;
+      break;
+    case 6:
+      out.x = -a2.z;
+      out.z = -a2.x;
+      break;
+    case 7:
+      out.x = a2.z;
+      out.z = a2.x;
+      break;
+    default:
+      break;
+  }
+  return out;
 }
 
 void BluePrint::createActorBody()

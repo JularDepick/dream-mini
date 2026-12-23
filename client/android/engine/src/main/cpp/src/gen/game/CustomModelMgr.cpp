@@ -191,8 +191,11 @@ void CustomModelMgr::addWaitDelCustomItem(_cg_tmpl_std_basic_string_char_std_cha
 {
 }
 
-void CustomModelMgr::afterLoadMapCustomModelData(long long, int)
+void CustomModelMgr::afterLoadMapCustomModelData(long long, int a2)
 {
+  /* 反汇编显示第一个 64 位参数未使用, 仅以第二参数转发. */
+  loadCustomActor(0, a2);
+  return;
 }
 
 int CustomModelMgr::allocationDefId(int)
@@ -234,8 +237,11 @@ void CustomModelMgr::checkRemoveWaitDelCustomItem(int a1)
   *thAt<0x244, uint8_t>(this) = 1;
 }
 
-void CustomModelMgr::checkSyncCustomModelData(int, int, bool, int)
+void CustomModelMgr::checkSyncCustomModelData(int a1, int a2, bool a3, int a4)
 {
+  syncCustomItemIDs(a1, a3, a4);
+  syncCustomActorModelData(a4, a2);
+  return;
 }
 
 void CustomModelMgr::clearCustomItemByLeaveWorld()

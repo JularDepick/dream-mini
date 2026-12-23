@@ -2,6 +2,7 @@
 // class: ContainerBuildBluePrint
 #include "gen/game/ContainerBuildBluePrint.h"
 #include "gen/th_abi.h"
+#include "gen/game/WCoord.h"
 
 ContainerBuildBluePrint::ContainerBuildBluePrint()
 {
@@ -140,8 +141,16 @@ void ContainerBuildBluePrint::clearPreBlocksMesh()
 {
 }
 
-void ContainerBuildBluePrint::getDim()
+WCoord ContainerBuildBluePrint::getDim()
 {
+  /* 原库从 this+0x46ac 读出三个 int 作为返回值. */
+  int32_t const *const p = reinterpret_cast<int32_t const *>(
+      reinterpret_cast<char const *>(this) + 0x46ac);
+  WCoord out;
+  out.x = p[0];
+  out.y = p[1];
+  out.z = p[2];
+  return out;
 }
 
 // ---- getRenderIdByHomeLand @ 0x00dd1040 ----
@@ -158,8 +167,16 @@ int ContainerBuildBluePrint::getReplaceGrid(int)
   return (int)0;
 }
 
-void ContainerBuildBluePrint::getStartPos()
+WCoord ContainerBuildBluePrint::getStartPos()
 {
+  /* 原库从 this+0x46b8 读出三个 int 作为返回值. */
+  int32_t const *const p = reinterpret_cast<int32_t const *>(
+      reinterpret_cast<char const *>(this) + 0x46b8);
+  WCoord out;
+  out.x = p[0];
+  out.y = p[1];
+  out.z = p[2];
+  return out;
 }
 
 void ContainerBuildBluePrint::initGridByMaterial()

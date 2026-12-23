@@ -193,8 +193,11 @@ void HomeLandMgr::SetPrayStage(int arg1)
   return;
 }
 
-void HomeLandMgr::SetPrayTreeID(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void HomeLandMgr::SetPrayTreeID(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a1)
 {
+  /* 原库把传入的祈福树编号拷进 +0x24 的字符串成员. */
+  *reinterpret_cast<std::string *>(reinterpret_cast<char *>(this) + 0x24) = a1;
+  return;
 }
 
 void HomeLandMgr::SetWorld(World*)

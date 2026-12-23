@@ -3,6 +3,8 @@
 #include "gen/game/CTriggerObjLibManager.h"
 #include "gen/game/CTriggerAreaToolManager.h"
 #include "gen/game/CTriggerPositionToolManager.h"
+#include "gen/game/EffectParticle.h"
+#include "gen/game/WCoord.h"
 
 CTriggerObjLibManager::CTriggerObjLibManager()
 {
@@ -194,8 +196,26 @@ void CTriggerObjLibManager::UpdateAreaRect(World*, unsigned int)
 {
 }
 
-void CTriggerObjLibManager::UpdatePreviewEffect(WCoord&, int)
+void CTriggerObjLibManager::UpdatePreviewEffect(WCoord& a1, int a2)
 {
+  /* 3 个预览粒子槽: 命中序号(1 起)的设位置并显示, 其余隐藏. */
+  for (int i = 0; i < 3; ++i) {
+    uint32_t const raw = *reinterpret_cast<uint32_t *>(
+        reinterpret_cast<char *>(this) + 0x38 + i * 4);
+    if (raw == 0) {
+      continue;
+    }
+    EffectParticle *const particle = reinterpret_cast<EffectParticle *>(static_cast<uintptr_t>(raw));
+    if (a2 - 1 == i) {
+      particle->setPosition(static_cast<float>(a1.x * 100 + 0x32),
+                            static_cast<float>(a1.y * 100 + 0x32),
+                            static_cast<float>(a1.z * 100 + 0x32));
+      particle->show(1);
+    } else {
+      particle->show(0);
+    }
+  }
+  return;
 }
 
 // ---- getActorByIndex @ 00b17864
