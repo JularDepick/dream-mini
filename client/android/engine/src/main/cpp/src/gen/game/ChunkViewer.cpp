@@ -2,6 +2,10 @@
 // class: ChunkViewer
 #include "gen/game/ChunkViewer.h"
 #include "game/World.h"
+#include "gen/game/WCoord.h"
+#include "gen/gnustl_abi.h"
+#include "data/RecordPkgManager.h"
+#include <cstdint>
 
 ChunkViewer::ChunkViewer()
 {
@@ -29,20 +33,116 @@ void ChunkViewer::enterWorld(World* a1, WCoord const& a2, int a3)
   return;
 }
 
-void ChunkViewer::leaveWorld(World*)
+void ChunkViewer::leaveWorld(World* a1)
 {
+  /* 原库只在非远程模式下按 ±半径域遍历卸载区块, 末尾把 +0x08 半径置 -1. */
+  if (a1->isRemoteMode()) {
+    return;
+  }
+  uintptr_t const self = reinterpret_cast<uintptr_t>(this);
+  int32_t const baseX = *reinterpret_cast<int32_t const *>(self);
+  int32_t const baseZ = *reinterpret_cast<int32_t const *>(self + 4);
+  int32_t const radius = *reinterpret_cast<int32_t const *>(self + 8);
+  if (radius >= 0) {
+    for (int32_t dx = -radius; dx <= radius; ++dx) {
+      for (int32_t dz = -radius; dz <= radius; ++dz) {
+        a1->unloadChunk(static_cast<uintptr_t>(static_cast<uint32_t>(baseX + dx)),
+                        static_cast<uintptr_t>(static_cast<uint32_t>(baseZ + dz)),
+                        reinterpret_cast<uintptr_t>(this));
+      }
+    }
+  }
+  *reinterpret_cast<int32_t *>(self + 8) = -1;
+  return;
 }
 
 void ChunkViewer::makeViewChunks(_cg_tmpl_std_vector_ChunkIndex_std_allocator_ChunkIndex&, int, int, int)
 {
 }
 
-void ChunkViewer::onMoveViewFrustum(World*, WCoord const&)
+void ChunkViewer::onMoveViewFrustum(World* a1, WCoord const& a2)
 {
+  /* 原库在相同半径下比较新旧正方形: 新域独有索引入队加载, 旧域独有索引调用 World::unloadChunk, 最后更新中心并排序. */
+  uintptr_t const self = reinterpret_cast<uintptr_t>(this);
+  int32_t *const fields = reinterpret_cast<int32_t *>(self);
+  int32_t cx = a2.x / 0x640;
+  if ((a2.x % 0x640) < 0) {
+    --cx;
+  }
+  int32_t cz = a2.z / 0x640;
+  if ((a2.z % 0x640) < 0) {
+    --cz;
+  }
+  int32_t const radius = fields[2];
+  gnustl_abi::Vec &chunks = *reinterpret_cast<gnustl_abi::Vec *>(self + 0x0c);
+  if (radius >= 0) {
+    for (int32_t dx = -radius; dx <= radius; ++dx) {
+      int32_t const newX = cx + dx;
+      int32_t const oldX = fields[0] + dx;
+      for (int32_t dz = -radius; dz <= radius; ++dz) {
+        int32_t const newZ = cz + dz;
+        int32_t const oldZ = fields[1] + dz;
+        bool const outsideOld = newX < fields[0] - radius || newX > fields[0] + radius ||
+                                newZ < fields[1] - radius || newZ > fields[1] + radius;
+        if (outsideOld) {
+          uint32_t const at = gnustl_abi::vec_push_slot(chunks, 8);
+          *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(at)) = newX;
+          *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(at) + 4) = newZ;
+        }
+        bool const outsideNew = oldX < cx - radius || oldX > cx + radius ||
+                                oldZ < cz - radius || oldZ > cz + radius;
+        if (outsideNew) {
+          a1->unloadChunk(static_cast<uintptr_t>(static_cast<uint32_t>(oldX)),
+                          static_cast<uintptr_t>(static_cast<uint32_t>(oldZ)),
+                          reinterpret_cast<uintptr_t>(this));
+        }
+      }
+    }
+  }
+  fields[0] = cx;
+  fields[1] = cz;
+  sortLoadChunks();
+  return;
 }
 
-void ChunkViewer::onResetViewFrustum(World*, WCoord const&, int)
+void ChunkViewer::onResetViewFrustum(World* a1, WCoord const& a2, int a3)
 {
+  /* 原库先按旧半径域卸载区块, 再以地板除定位新中心, 为 ±新半径域生成待加载索引并排序. */
+  uintptr_t const self = reinterpret_cast<uintptr_t>(this);
+  int32_t *const fields = reinterpret_cast<int32_t *>(self);
+  int32_t const oldRadius = fields[2];
+  if (oldRadius >= 0) {
+    for (int32_t dx = -oldRadius; dx <= oldRadius; ++dx) {
+      for (int32_t dz = -oldRadius; dz <= oldRadius; ++dz) {
+        a1->unloadChunk(static_cast<uintptr_t>(static_cast<uint32_t>(fields[0] + dx)),
+                        static_cast<uintptr_t>(static_cast<uint32_t>(fields[1] + dz)),
+                        reinterpret_cast<uintptr_t>(this));
+      }
+    }
+  }
+  fields[2] = a3;
+  int32_t cx = a2.x / 0x640;
+  if ((a2.x % 0x640) < 0) {
+    --cx;
+  }
+  int32_t cz = a2.z / 0x640;
+  if ((a2.z % 0x640) < 0) {
+    --cz;
+  }
+  fields[0] = cx;
+  fields[1] = cz;
+  gnustl_abi::Vec &chunks = *reinterpret_cast<gnustl_abi::Vec *>(self + 0x0c);
+  if (a3 >= 0) {
+    for (int32_t dx = -a3; dx <= a3; ++dx) {
+      for (int32_t dz = -a3; dz <= a3; ++dz) {
+        uint32_t const at = gnustl_abi::vec_push_slot(chunks, 8);
+        *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(at)) = fields[0] + dx;
+        *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(at) + 4) = fields[1] + dz;
+      }
+    }
+  }
+  sortLoadChunks();
+  return;
 }
 
 void ChunkViewer::sortLoadChunks()
@@ -53,8 +153,49 @@ void ChunkViewer::sortLoadChunks2()
 {
 }
 
-void ChunkViewer::updateChunkView(World*, WCoord const&, int)
+void ChunkViewer::updateChunkView(World* a1, WCoord const& a2, int a3)
 {
+  /* 原库仅在本机与未录制时更新视角: 半径相同走移动刷新, 否则重置; 非远程时最多尝试加载队首 4 个待加载区块并前移队列. */
+  if (a1 == nullptr || a1->isRemoteMode()) {
+    return;
+  }
+  RecordPkgManager *const rec = RecordPkgManager::getInstance();
+  if (rec != nullptr && rec->isRecordPlaying()) {
+    return;
+  }
+  uintptr_t const self = reinterpret_cast<uintptr_t>(this);
+  int32_t *const fields = reinterpret_cast<int32_t *>(self);
+  if (fields[2] == a3) {
+    onMoveViewFrustum(a1, a2);
+  } else {
+    onResetViewFrustum(a1, a2, a3);
+  }
+  gnustl_abi::Vec &chunks = *reinterpret_cast<gnustl_abi::Vec *>(self + 0x0c);
+  if (a1->isRemoteMode()) {
+    if (chunks.end != chunks.begin) {
+      chunks.end = chunks.begin;
+    }
+    return;
+  }
+  uint32_t const total = (chunks.end - chunks.begin) >> 3;
+  if (total == 0) {
+    return;
+  }
+  uint32_t const loadCount = total < 4 ? total : 4;
+  for (uint32_t i = 0; i < loadCount; ++i) {
+    uint32_t const at = chunks.begin + i * 8;
+    uintptr_t const x = static_cast<uintptr_t>(*reinterpret_cast<uint32_t const *>(static_cast<uintptr_t>(at)));
+    uintptr_t const z = static_cast<uintptr_t>(*reinterpret_cast<uint32_t const *>(static_cast<uintptr_t>(at + 4)));
+    a1->tryLoadChunk(x, z, reinterpret_cast<uintptr_t>(this));
+  }
+  uint32_t const remain = total - loadCount;
+  if (remain != 0) {
+    ::memmove(reinterpret_cast<void *>(static_cast<uintptr_t>(chunks.begin)),
+              reinterpret_cast<void const *>(static_cast<uintptr_t>(chunks.begin + loadCount * 8)),
+              remain * 8);
+  }
+  chunks.end = chunks.begin + remain * 8;
+  return;
 }
 
 static_assert(sizeof(ChunkViewer_layout32) == 28, "sizeof mismatch for ChunkViewer");

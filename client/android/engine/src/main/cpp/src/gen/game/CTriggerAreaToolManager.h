@@ -21,7 +21,7 @@ public:
   int CreateUUID();  // 0x00e2edc4
   undefined4 DeleteArea(int);  // 0x00e2f530
   undefined4 DeletePoint(int);  // 0x00e2f404
-  int GetAreaToolDataByUUID(unsigned int);  // 0x00e2f0e0
+  uintptr_t GetAreaToolDataByUUID(unsigned int);  // 0x00e2f0e0
   undefined2 * GetBackPoint();  // 0x00e2f038
   uint GetState();  // 0x00e2f02c
   undefined4 GetWorldID();  // 0x00e2f160

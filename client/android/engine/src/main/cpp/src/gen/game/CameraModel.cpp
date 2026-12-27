@@ -91,6 +91,23 @@ undefined1 CameraModel::isShowMoveDir()
 
 void CameraModel::onEnterWorld(World* a1)
 {
+  /* 原库记录 World* 至 +0x30, 在四组模型指针中至少首组非空时逐个经虚槽 +0x34 挂接场景. */
+  *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(this) + 0x30) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a1));
+  if (a1 == nullptr || f0004_ptr == 0) {
+    return;
+  }
+  uintptr_t const scene = static_cast<uintptr_t>(a1->getScene());
+  uint32_t const models[4] = { f0004_ptr, f0024_ptr, f0028_ptr, f0078_ptr };
+  for (uint32_t const model : models) {
+    if (model == 0) {
+      continue;
+    }
+    uintptr_t const vt = *reinterpret_cast<uintptr_t const *>(static_cast<uintptr_t>(model));
+    auto const attach = reinterpret_cast<void (*)(uintptr_t, uintptr_t, uintptr_t)>(
+        *reinterpret_cast<uintptr_t const *>(vt + 0x34));
+    attach(static_cast<uintptr_t>(model), scene, 0);
+  }
+  return;
 }
 
 // ---- onLeaveWorld @ 0x00ddeb80

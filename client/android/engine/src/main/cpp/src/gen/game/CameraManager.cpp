@@ -7,6 +7,7 @@
 #include "gen/fullrt.h"
 #include "common/stubs.h"
 #include "gen/game/GameCamera.h"
+#include "game/cm_stubs.h"
 
 CameraManager::CameraManager()
 {
@@ -77,6 +78,17 @@ undefined4 CameraManager::getEngineCamera()
   return *(uint32_t *)(cam + 0x20);
 }
 
+void CameraManager::initGameCamera(int a1, int a2, float a3, float a4, float a5)
+{
+  /* 原库写入三轴旋转/俯仰浮点字段, 再把两整数经 __aeabi_i2f 转浮点并相除存入 +0x24. */
+  uintptr_t const self = reinterpret_cast<uintptr_t>(this);
+  *reinterpret_cast<float *>(self + 0x30) = a3;
+  *reinterpret_cast<float *>(self + 0x28) = a4;
+  *reinterpret_cast<float *>(self + 0x2c) = a5;
+  *reinterpret_cast<float *>(self + 0x24) = static_cast<float>(a1) / static_cast<float>(a2);
+  return;
+}
+
 void CameraManager::initGameCamera()
 {
 }
@@ -97,8 +109,26 @@ bool CameraManager::onInputEvent(Ogre::InputEvent const&)
   return (bool)0;
 }
 
-void CameraManager::pushCamera(CameraBase*)
+void CameraManager::pushCamera(CameraBase* a1)
 {
+  /* 原库释放 +0x00 的旧相机链表, 再分配 12 字节节点挂到 +0x00 自循环链表并保存 a1. */
+  uintptr_t const self = reinterpret_cast<uintptr_t>(this);
+  uintptr_t *cur = reinterpret_cast<uintptr_t *>(*reinterpret_cast<uintptr_t *>(self));
+  while (cur != reinterpret_cast<uintptr_t *>(self)) {
+    uintptr_t *const next = reinterpret_cast<uintptr_t *>(*cur);
+    stub_func_0x00a379c4(cur);
+    cur = next;
+  }
+  *reinterpret_cast<uintptr_t *>(self) = self;
+  *reinterpret_cast<uintptr_t *>(self + 4) = self;
+  uintptr_t const node = static_cast<uintptr_t>(stub_func_0x00a37a0c(0xc));
+  *reinterpret_cast<uintptr_t *>(node) = self;
+  *reinterpret_cast<uintptr_t *>(node + 4) = self;
+  *reinterpret_cast<uintptr_t *>(node + 8) = reinterpret_cast<uintptr_t>(a1);
+  *reinterpret_cast<uintptr_t *>(self + 4) = node;
+  *reinterpret_cast<uintptr_t *>(self) = node;
+  *reinterpret_cast<uintptr_t *>(node + 4) = self;
+  return;
 }
 
 void CameraManager::setCameraTransform(int x, int y, int z, float rx, float ry, float rz)

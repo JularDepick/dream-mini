@@ -3,6 +3,11 @@
 #include "gen/game/CTriggerLivingToolMgr.h"
 #include "gen/th_abi.h"
 #include "gen/game/WCoord.h"
+#include "game/World.h"
+#include "game/ClientActorMgr.h"
+#include "gen/gnustl_abi.h"
+#include <cstdint>
+#include <cstring>
 
 CTriggerLivingToolMgr::CTriggerLivingToolMgr()
 {
@@ -39,6 +44,29 @@ void CTriggerLivingToolMgr::addLivingTool(int, char const*, int, WCoord&, long l
 
 void CTriggerLivingToolMgr::cancelSelect()
 {
+  /* 原库在持有世界且选中态为 2 时, 以 +0x30/+0x34 组成 64 位目标 ID 查怪并置 +0x250 标记, 随后清空当前交互和选中坐标. */
+  if (f0048_ptr == 0) {
+    return;
+  }
+  if (f0044_u32 == 2) {
+    World *const world = reinterpret_cast<World *>(static_cast<uintptr_t>(f0048_ptr));
+    uint32_t const actorMgrValue = world->getActorMgr();
+    ClientActorMgr *const actorMgr = reinterpret_cast<ClientActorMgr *>(static_cast<uintptr_t>(actorMgrValue));
+    if (actorMgr != nullptr) {
+      uint64_t const packed = (static_cast<uint64_t>(f0034_u32) << 32) | static_cast<uint64_t>(f0030_u32);
+      ClientActor *const actor = actorMgr->findMobByWID(static_cast<int64_t>(packed));
+      if (actor != nullptr) {
+        *reinterpret_cast<uint8_t *>(reinterpret_cast<char *>(actor) + 0x250) = 1;
+      }
+    }
+  }
+  if (f0068_u32 != 0) {
+    *reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(f0068_u32) + 4) = 1;
+    f0068_u32 = 0;
+  }
+  f0030_u32 = 0;
+  f0034_u32 = 0;
+  return;
 }
 
 // ---- clearAllLivesTool @ 00b139b8
@@ -129,6 +157,22 @@ void CTriggerLivingToolMgr::gotoLivingPos(int)
 
 void CTriggerLivingToolMgr::leaveWorld()
 {
+  /* 原库先保存数据, 清空三组选中状态, 以平凡节点方式递归释放 +0x4c 的 map 树, 再把树头重置为空树并清零相关槽. */
+  saveLivingToolData();
+  f0020_u32 = 0;
+  f0024_u32 = 0;
+  f0028_u32 = 0;
+  uintptr_t const self = reinterpret_cast<uintptr_t>(this);
+  gnustl_abi::rb_erase_trivial(static_cast<uint32_t>(self + 0x4c), f0054_u32);
+  uint32_t const header = static_cast<uint32_t>(self + 0x50);
+  f0058_u32 = header;
+  f0054_u32 = 0;
+  f005c_u32 = header;
+  f0060_u32 = 0;
+  f0048_ptr = 0;
+  f0064_u32 = 0;
+  f0068_u32 = 0;
+  return;
 }
 
 void CTriggerLivingToolMgr::loadLivingToolData(long long, World*)
@@ -147,8 +191,29 @@ undefined4 CTriggerLivingToolMgr::saveLivingToolData()
   return (undefined4)0;
 }
 
-void CTriggerLivingToolMgr::setLivingToolName(int, char const*)
+void CTriggerLivingToolMgr::setLivingToolName(int a1, char const* a2)
 {
+  /* 原库分别在 +0x04..+0x08 与 +0x10..+0x14 两段 40 字节条目中按 id 查名, 命中则改 +0x10 的字符串名, 最后保存. */
+  int32_t *it = reinterpret_cast<int32_t *>(static_cast<uintptr_t>(f0004_ptr));
+  int32_t *const firstEnd = reinterpret_cast<int32_t *>(static_cast<uintptr_t>(f0008_ptr));
+  while (it != firstEnd) {
+    if (*it == a1) {
+      gnustl_abi::assign_range(*reinterpret_cast<uint32_t *>(it + 4), a2, static_cast<uint32_t>(std::strlen(a2)));
+      break;
+    }
+    it += 10;
+  }
+  it = reinterpret_cast<int32_t *>(static_cast<uintptr_t>(f0010_ptr));
+  int32_t *const secondEnd = reinterpret_cast<int32_t *>(static_cast<uintptr_t>(f0014_ptr));
+  while (it != secondEnd) {
+    if (*it == a1) {
+      gnustl_abi::assign_range(*reinterpret_cast<uint32_t *>(it + 4), a2, static_cast<uint32_t>(std::strlen(a2)));
+      break;
+    }
+    it += 10;
+  }
+  saveLivingToolData();
+  return;
 }
 
 void CTriggerLivingToolMgr::setLivingToolPos(int a1, int a2, WCoord& a3)

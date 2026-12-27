@@ -635,8 +635,17 @@ void MiniCodeManager::setView(int, bool)
 {
 }
 
-void MiniCodeManager::setWeather(int)
+void MiniCodeManager::setWeather(int a1)
 {
+  /* 与 setTime 共用 +0x58/+0x90 的 World 宿主, 仅在第 1 条规则的 3 号项写入天气. */
+  uintptr_t const host = *thAt<0x58, uintptr_t>(this);
+  if (host != 0) {
+    uintptr_t const world = *reinterpret_cast<uintptr_t *>(host + 0x90);
+    if (world != 0) {
+      reinterpret_cast<World *>(world)->setGameRule(1, 3, a1);
+    }
+  }
+  return;
 }
 
 // ---- setWindowState @ 00fc643c

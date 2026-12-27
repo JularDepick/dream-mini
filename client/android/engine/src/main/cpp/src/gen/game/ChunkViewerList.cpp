@@ -2,6 +2,9 @@
 // class: ChunkViewerList
 #include "gen/game/ChunkViewerList.h"
 #include "gen/game/_rebuild32.h"
+#include "gen/game/Chunk.h"
+#include "game/World.h"
+#include "data/RecordPkgManager.h"
 
 
 static int32_t iRam0099f6a8 = 0;
@@ -114,8 +117,26 @@ void ChunkViewerList::sendWholeChunkToPlayer(ChunkViewer*, int, int, char const*
 {
 }
 
-void ChunkViewerList::setChunk(Chunk*)
+void ChunkViewerList::setChunk(Chunk* a1)
 {
+  /* 原库记录当前区块后仅在本机模式发送; 录制开启时逐个观看者发送, 否则只发全体空项. */
+  rbSetPtrSlot(f0000_u32, reinterpret_cast<uintptr_t>(a1));
+  World *const world = reinterpret_cast<World *>(static_cast<uintptr_t>(a1->f0600_ptr));
+  if (world != nullptr && world->isRemoteMode()) {
+    return;
+  }
+  RecordPkgManager *const rec = RecordPkgManager::getInstance();
+  if (rec == nullptr || !rec->isRecordStarted()) {
+    sendWholeChunkToPlayer(nullptr, 2, 0, nullptr);
+    return;
+  }
+  int32_t *it = reinterpret_cast<int32_t *>(rbGetPtrSlot(f0004_ptr));
+  int32_t *const end = reinterpret_cast<int32_t *>(rbGetPtrSlot(f0008_ptr));
+  for (; it != end; it += 2) {
+    ChunkViewer *const viewer = reinterpret_cast<ChunkViewer *>(rbGetPtrSlot(static_cast<uint32_t>(it[0])));
+    sendWholeChunkToPlayer(viewer, 2, 0, nullptr);
+  }
+  return;
 }
 
 unsigned int ChunkViewerList::m_DirtyWatchers = 0;
