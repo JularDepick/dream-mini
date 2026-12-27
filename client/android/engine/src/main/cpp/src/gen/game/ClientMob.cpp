@@ -119,8 +119,11 @@
 #include "gen/game/AITransfiguration.h"
 #include "gen/game/BTreeIns.h"
 #include "gen/game/BackPackGrid.h"
+#include "gen/game/DefManager.h"
 #include "game/ClientActorMgr.h"
 #include "gen/game/MobAttrib.h"
+
+extern "C" undefined4 *g_DefManager_singleton;
 
 ClientMob::ClientMob()
 {
@@ -1753,12 +1756,47 @@ undefined4 ClientMob::addBagsItem(int, int)
   return (undefined4)0;
 }
 
-void ClientMob::addCurToolDuration(int)
+void ClientMob::addCurToolDuration(int duration)
 {
+  MobAttrib *attrib = reinterpret_cast<MobAttrib *>(
+      static_cast<uintptr_t>(f00b0_ptr));
+  if (attrib == nullptr || g_DefManager_singleton == nullptr) {
+    return;
+  }
+
+  BackPackGrid *grid = reinterpret_cast<BackPackGrid *>(
+      static_cast<uintptr_t>(attrib->getEquipGrid(
+          static_cast<EQUIP_SLOT_TYPE>(5))));
+  if (grid == nullptr || grid->f0024_ptr == 0) {
+    return;
+  }
+
+  DefManager *defs = reinterpret_cast<DefManager *>(
+      static_cast<uintptr_t>(g_DefManager_singleton));
+  uintptr_t toolDef = static_cast<uintptr_t>(defs->getToolDef(
+      static_cast<int>(grid->getItemID())));
+  if (toolDef == 0 ||
+      *reinterpret_cast<int32_t *>(toolDef + 100) <= 0) {
+    return;
+  }
+
+  attrib->onCurToolUsed(duration);
 }
 
 void ClientMob::addInitEquip(int a1, int a2, int a3)
 {
+  MobAttrib *attrib = reinterpret_cast<MobAttrib *>(
+      static_cast<uintptr_t>(f00b0_ptr));
+  attrib->equip(static_cast<EQUIP_SLOT_TYPE>(a1), a2, -1);
+
+  BackPackGrid *grid = reinterpret_cast<BackPackGrid *>(
+      static_cast<uintptr_t>(attrib->getEquipGrid(
+          static_cast<EQUIP_SLOT_TYPE>(a1))));
+  grid->f0028_u32 = 1;
+  if (a3 >= 0) {
+    grid->setEnchants(1, &a3);
+    grid->onEnchantChange(0);
+  }
 }
 
 void ClientMob::addOpenDialogueUIN(int)

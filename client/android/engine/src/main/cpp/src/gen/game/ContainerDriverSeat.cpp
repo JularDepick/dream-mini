@@ -164,8 +164,48 @@ undefined1 ContainerDriverSeat::getPartData(WCoord)
   return (undefined1)0;
 }
 
-void ContainerDriverSeat::resetPartData(_cg_tmpl_std_vector_SeatPartData_std_allocator_SeatPartData&)
+void ContainerDriverSeat::resetPartData(_cg_tmpl_std_vector_SeatPartData_std_allocator_SeatPartData& parts)
 {
+  /* 入参前三字为旧 ABI vector; 原函数先收回自身 end, 再拷贝入参. */
+  uint32_t srcSlots[3];
+  std::memcpy(srcSlots, &parts, sizeof(srcSlots));
+  uint8_t const *srcBegin =
+      reinterpret_cast<uint8_t const *>(gpGetPtrSlot(srcSlots[0]));
+  uint8_t const *srcEnd =
+      reinterpret_cast<uint8_t const *>(gpGetPtrSlot(srcSlots[1]));
+
+  uint32_t &beginSlot = *thAt<0x68, uint32_t>(this);
+  uint32_t &endSlot = *thAt<0x6c, uint32_t>(this);
+  uint32_t &capSlot = *thAt<0x70, uint32_t>(this);
+  uint8_t *dstBegin = reinterpret_cast<uint8_t *>(gpGetPtrSlot(beginSlot));
+  uint8_t *dstCap = reinterpret_cast<uint8_t *>(gpGetPtrSlot(capSlot));
+  uint8_t *dstEnd;
+
+  size_t const copyBytes = static_cast<size_t>(srcEnd - srcBegin);
+  size_t const capacityBytes = static_cast<size_t>(dstCap - dstBegin);
+  if (copyBytes > capacityBytes) {
+    uint8_t *nextBegin = copyBytes == 0
+                             ? nullptr
+                             : static_cast<uint8_t *>(::operator new(copyBytes));
+    if (copyBytes != 0) {
+      std::memcpy(nextBegin, srcBegin, copyBytes);
+    }
+    if (dstBegin != nullptr) {
+      ::operator delete(dstBegin);
+    }
+    dstBegin = nextBegin;
+    dstEnd = nextBegin + copyBytes;
+    dstCap = nextBegin + copyBytes;
+  } else {
+    if (copyBytes != 0) {
+      std::memcpy(dstBegin, srcBegin, copyBytes);
+    }
+    dstEnd = dstBegin + copyBytes;
+  }
+
+  gpSetPtrSlot(beginSlot, reinterpret_cast<uintptr_t>(dstBegin));
+  gpSetPtrSlot(endSlot, reinterpret_cast<uintptr_t>(dstEnd));
+  gpSetPtrSlot(capSlot, reinterpret_cast<uintptr_t>(dstCap));
 }
 
 static_assert(sizeof(ContainerDriverSeat_layout32) == 120, "sizeof mismatch for ContainerDriverSeat");

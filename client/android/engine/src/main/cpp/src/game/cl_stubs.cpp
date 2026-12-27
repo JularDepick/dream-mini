@@ -96,8 +96,8 @@ extern "C" int stub_MobAttrib_dropBagsItems(...) { return 0; }
 extern "C" int stub_MobAttrib_dropOneEquipItem(...) { return 0; }
 extern "C" int stub_MobAttrib_equip(...) { return 0; }
 extern "C" int stub_MobAttrib_getBags(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(MobAttrib*)(uintptr_t)p0; return (int)(intptr_t)o->getBags(); }
-extern "C" int stub_MobAttrib_getFoodReduce(...) { return 0; }
-extern "C" int stub_MobAttrib_getMaxFood(...) { return 0; }
+extern "C" int stub_MobAttrib_getFoodReduce(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(MobAttrib*)(uintptr_t)p0; return (int)(intptr_t)o->getFoodReduce(); }
+extern "C" int stub_MobAttrib_getMaxFood(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(MobAttrib*)(uintptr_t)p0; return (int)(intptr_t)o->getMaxFood(); }
 extern "C" int stub_MobAttrib_onCurToolUsed(...) { return 0; }
 extern "C" int stub_MobAttrib_setBagItem(...) { return 0; }
 extern "C" int stub_MpGameSurviveCdnResMgr_hasRes(...) { return 0; }

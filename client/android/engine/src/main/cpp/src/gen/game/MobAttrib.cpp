@@ -27,9 +27,24 @@ void MobAttrib::equip(EQUIP_SLOT_TYPE, int, int)
 {
 }
 
-undefined4 MobAttrib::getEquipItem(EQUIP_SLOT_TYPE)
+undefined4 MobAttrib::getEquipItem(EQUIP_SLOT_TYPE slot)
 {
-  return (undefined4)0;
+  /* 0x00cc05b4: 先虚调 getEquipGrid, 再读格内物品对象首字 ID. */
+  uintptr_t const self = reinterpret_cast<uintptr_t>(this);
+  uintptr_t const vt = *reinterpret_cast<uintptr_t *>(self);
+  uintptr_t const grid = reinterpret_cast<uintptr_t (*)(uintptr_t, int)>(
+      *reinterpret_cast<uintptr_t *>(vt + thVSlot<0x48>()))(
+      self, static_cast<int>(slot));
+  if (grid == 0) {
+    return 0;
+  }
+
+  uint32_t const item = *thAtRaw<0x24, uint32_t>(
+      reinterpret_cast<void *>(grid));
+  if (item == 0) {
+    return 0;
+  }
+  return *reinterpret_cast<uint32_t *>(item);
 }
 
 undefined4 MobAttrib::damageEquipItem(EQUIP_SLOT_TYPE, int)
@@ -52,9 +67,19 @@ void MobAttrib::dropEquipItems()
 
 }
 
-undefined4 MobAttrib::getEquipGrid(EQUIP_SLOT_TYPE)
+undefined4 MobAttrib::getEquipGrid(EQUIP_SLOT_TYPE slot)
 {
-  return (undefined4)0;
+  /* 0x00cc05d0: 转发给 +0xac 宿主对象的 vt[2]. */
+  uintptr_t const owner =
+      static_cast<uintptr_t>(*thAt<0xac, uint32_t>(this));
+  if (owner == 0) {
+    return 0;
+  }
+
+  uintptr_t const vt = *reinterpret_cast<uintptr_t *>(owner);
+  return static_cast<undefined4>(reinterpret_cast<uintptr_t (*)(uintptr_t, int)>(
+      *reinterpret_cast<uintptr_t *>(vt + thVSlot<0x08>()))(
+      owner, static_cast<int>(slot)));
 }
 
 undefined4 MobAttrib::getBasicAttackPoint(ATTACK_TYPE)
