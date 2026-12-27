@@ -7,6 +7,7 @@ extern "C" int stub_func_0x00a37b14(...);
 #include "gen/types.h"
 #include "gen/gnustl_abi.h"
 #include "gen/game/DefManager.h"
+#include "gen/fs/FBSave.h"
 
 extern "C" undefined4 *g_DefManager_singleton;
 
@@ -624,8 +625,109 @@ void BackPackGrid::load(FBSave::ItemGrid const* p1)
 }
 
 // ---- load @ 006f8890
-void BackPackGrid::load(FBSave::ItemIndexGrid const*)
+void BackPackGrid::load(FBSave::ItemIndexGrid const* grid)
 {
+  if (grid == 0) {
+    return;
+  }
+
+  const unsigned char* table = reinterpret_cast<const unsigned char*>(grid);
+  int32_t vtableOffset = 0;
+  memcpy(&vtableOffset, table, sizeof(vtableOffset));
+  const unsigned char* vtable = table - vtableOffset;
+  uint16_t vtableSize = 0;
+  memcpy(&vtableSize, vtable, sizeof(vtableSize));
+
+  auto field = [&](unsigned int offset) -> const unsigned char* {
+    if (offset >= vtableSize) {
+      return 0;
+    }
+    uint16_t fieldOffset = 0;
+    memcpy(&fieldOffset, vtable + offset, sizeof(fieldOffset));
+    return fieldOffset == 0 ? 0 : table + fieldOffset;
+  };
+  auto indirect = [](const unsigned char* p) -> const unsigned char* {
+    uint32_t relative = 0;
+    memcpy(&relative, p, sizeof(relative));
+    return p + relative;
+  };
+
+  if (const unsigned char* p = field(4)) {
+    uint32_t index = 0;
+    memcpy(&index, p, sizeof(index));
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0) = index;
+  }
+
+  int itemId = 0;
+  if (const unsigned char* p = field(6)) {
+    memcpy(&itemId, p, sizeof(itemId));
+  }
+
+  DefManager* defManager = reinterpret_cast<DefManager*>(g_DefManager_singleton);
+  uint32_t itemDef = 0;
+  if (defManager != 0) {
+    itemDef = defManager->getItemDef(itemId, itemId > 0);
+  }
+  f0024_ptr = itemDef;
+
+  int num = 0;
+  if (const unsigned char* p = field(8)) {
+    int16_t savedNum = 0;
+    memcpy(&savedNum, p, sizeof(savedNum));
+    int input = savedNum;
+    int maxStack = itemDef == 0
+        ? 0
+        : *reinterpret_cast<int*>(static_cast<uintptr_t>(itemDef) + 0x144);
+    if (input >= 0 &&
+        (itemDef == 0 || input <= maxStack || input < 201)) {
+      num = input;
+    } else {
+      num = 1;
+    }
+  }
+  setNum(num);
+
+  if (getNum() == 0) {
+    clear();
+    return;
+  }
+
+  if (const unsigned char* p = field(10)) {
+    int16_t duration = 0;
+    memcpy(&duration, p, sizeof(duration));
+    f0008_u32 = static_cast<uint32_t>(duration);
+  }
+
+  if (const unsigned char* fieldPos = field(12)) {
+    const unsigned char* vectorPos = indirect(fieldPos);
+    uint32_t count = 0;
+    memcpy(&count, vectorPos, sizeof(count));
+    if (count < 6) {
+      f000c_u32 = count;
+      for (uint32_t i = 0; i < count; ++i) {
+        uint32_t value = 0;
+        memcpy(&value, vectorPos + 4 + i * 4, sizeof(value));
+        *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0x10 + i * 4) = value;
+      }
+    } else {
+      f000c_u32 = 0;
+    }
+  }
+
+  if (const unsigned char* p = field(14)) {
+    int16_t custom = 0;
+    memcpy(&custom, p, sizeof(custom));
+    f0028_u32 = static_cast<uint32_t>(custom);
+  }
+
+  if (const unsigned char* p = field(16)) {
+    const char* value = reinterpret_cast<const char*>(indirect(p) + 4);
+    setUserdataStr(value);
+  }
+  if (const unsigned char* p = field(18)) {
+    const char* value = reinterpret_cast<const char*>(indirect(p) + 4);
+    setSidStr(value);
+  }
 }
 
 // ---- needSrcItemId @ 006f7f84
@@ -783,15 +885,68 @@ void BackPackGrid::reset(int n1)
   return;
 }
 
-// ---- save @ 006f9664
-void BackPackGrid::save(flatbuffers::FlatBufferBuilder&)
+static flatbuffers::Offset<flatbuffers::Vector<int> > r52_save_enchants(
+    flatbuffers::FlatBufferBuilder& builder, BackPackGrid* grid)
 {
+  int count = static_cast<int>(grid->getNumEnchant());
+  if (count < 0) {
+    count = 0;
+  } else if (count > 5) {
+    count = 5;
+  }
+
+  int values[5] = {0, 0, 0, 0, 0};
+  for (int i = 0; i < count; ++i) {
+    values[i] = static_cast<int>(grid->getIthEnchant(i));
+  }
+  return builder.CreateVector(values, static_cast<unsigned int>(count));
+}
+
+static flatbuffers::Offset<flatbuffers::String> r52_save_string(
+    flatbuffers::FlatBufferBuilder& builder, uint32_t rep)
+{
+  if (rep == 0) {
+    return flatbuffers::Offset<flatbuffers::String>();
+  }
+  return flatbuffers::Offset<flatbuffers::String>(
+      builder.CreateString(gnustl_abi::data(rep), gnustl_abi::length(rep)));
+}
+
+// ---- save @ 006f9664
+void BackPackGrid::save(flatbuffers::FlatBufferBuilder& builder)
+{
+  auto enchants = r52_save_enchants(builder, this);
+  auto userdata = r52_save_string(builder, f0034_u32);
+  auto sid = r52_save_string(builder, f0038_u32);
+
+  FBSave::CreateItemGrid(
+      builder,
+      static_cast<int>(getItemID()),
+      static_cast<short>(getNum()),
+      static_cast<short>(f0008_u32),
+      enchants,
+      static_cast<short>(f0028_u32),
+      userdata,
+      sid);
 }
 
 // ---- saveWithIndex @ 006f9a88
-undefined4 BackPackGrid::saveWithIndex(flatbuffers::FlatBufferBuilder&)
+undefined4 BackPackGrid::saveWithIndex(flatbuffers::FlatBufferBuilder& builder)
 {
-  return (undefined4)0;
+  auto enchants = r52_save_enchants(builder, this);
+  auto userdata = r52_save_string(builder, f0034_u32);
+  auto sid = r52_save_string(builder, f0038_u32);
+
+  return static_cast<undefined4>(FBSave::CreateItemIndexGrid(
+      builder,
+      static_cast<int>(getIndex()),
+      static_cast<int>(getItemID()),
+      static_cast<short>(getNum()),
+      static_cast<short>(f0008_u32),
+      enchants,
+      static_cast<short>(f0028_u32),
+      userdata,
+      sid).o);
 }
 
 // ---- setDuration @ 006f8184
@@ -850,8 +1005,8 @@ void BackPackGrid::setItem(int id, int num, int duration, void* ext, int flag,
     return;
   }
 
-  DefManager* defManager = reinterpret_cast<DefManager*>(
-      static_cast<uintptr_t>(g_DefManager_singleton));
+  DefManager* defManager =
+      reinterpret_cast<DefManager*>(g_DefManager_singleton);
   uint32_t itemDef = defManager->getItemDef(id, false);
   if (itemDef == 0) {
     clear();

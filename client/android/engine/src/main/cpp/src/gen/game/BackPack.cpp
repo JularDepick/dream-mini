@@ -5,6 +5,10 @@
 #include "gen/game/RepairContainer.h"
 #include "gen/game/_rebuild32.h"
 #include "gen/game/BackPackGrid.h"
+#include "gen/game/PackContainer.h"
+#include "game/DefManager.h"
+
+extern "C" undefined4 *g_DefManager_singleton;
 
 BackPack::BackPack()
 {
@@ -131,9 +135,13 @@ void BackPack::attachContainer(BaseContainer* a1)
   return;
 }
 
-undefined4 BackPack::canPutItem(int)
+undefined4 BackPack::canPutItem(int slot)
 {
-  return (undefined4)0;
+  uint32_t container = getContainer(slot);
+  if (container == 0) {
+    return 0;
+  }
+  return reinterpret_cast<PackContainer*>(static_cast<uintptr_t>(container))->canPutItem(slot);
 }
 
 // ---- checkCanCraftNum @ 0x009c36bc ----
@@ -246,9 +254,20 @@ int BackPack::enoughGridForItemMaxNum(int, int)
   return (int)0;
 }
 
-int BackPack::findItemInNormalPack(int)
+int BackPack::findItemInNormalPack(int itemId)
 {
-  return (int)0;
+  uint32_t shortcut = getPack(static_cast<int>(getShortcutStartIndex()));
+  int index = -1;
+  if (shortcut != 0) {
+    index = reinterpret_cast<PackContainer*>(static_cast<uintptr_t>(shortcut))->findItem(itemId);
+  }
+  if (index < 0) {
+    uint32_t normal = getPack(0);
+    if (normal != 0) {
+      index = reinterpret_cast<PackContainer*>(static_cast<uintptr_t>(normal))->findItem(itemId);
+    }
+  }
+  return index;
 }
 
 undefined4 BackPack::getContainer(int a1)
@@ -278,12 +297,39 @@ int BackPack::getCurCraftIdsNum()
 
 int BackPack::getEmptyBagIndex()
 {
-  return (int)0;
+  uint32_t containerAddr = getPack(0);
+  if (containerAddr == 0) {
+    return -1;
+  }
+
+  auto* container = reinterpret_cast<PackContainer*>(static_cast<uintptr_t>(containerAddr));
+  uint32_t begin = container->f000c_u32;
+  for (int i = 0; i < 30; ++i) {
+    auto* grid = reinterpret_cast<BackPackGrid*>(static_cast<uintptr_t>(begin + i * 60));
+    if (grid->isEmpty()) {
+      return i;
+    }
+  }
+  return -1;
 }
 
 int BackPack::getEmptyShortcutIndex()
 {
-  return (int)0;
+  int start = static_cast<int>(getShortcutStartIndex());
+  uint32_t containerAddr = getPack(start);
+  if (containerAddr == 0) {
+    return -1;
+  }
+
+  auto* container = reinterpret_cast<PackContainer*>(static_cast<uintptr_t>(containerAddr));
+  uint32_t begin = container->f000c_u32;
+  for (int i = 0; i < 8; ++i) {
+    auto* grid = reinterpret_cast<BackPackGrid*>(static_cast<uintptr_t>(begin + i * 60));
+    if (grid->isEmpty()) {
+      return start + i;
+    }
+  }
+  return -1;
 }
 
 undefined4 BackPack::getGridCount(int arg1)
@@ -352,9 +398,15 @@ undefined4 BackPack::getGridItem(int arg1)
   return grid->getItemID();
 }
 
-int BackPack::getGridItemName(int)
+int BackPack::getGridItemName(int slot)
 {
-  return (int)0;
+  BackPackGrid* grid = reinterpret_cast<BackPackGrid*>(
+      static_cast<uintptr_t>(static_cast<uint32_t>(index2Grid(slot))));
+  if (grid == 0 || grid->f0024_ptr == 0) {
+    return 0;
+  }
+  return static_cast<int>(*reinterpret_cast<uint32_t*>(
+      static_cast<uintptr_t>(grid->f0024_ptr) + 0x4c));
 }
 
 undefined4 BackPack::getGridMaxDuration(int arg1)
@@ -390,9 +442,14 @@ undefined4 BackPack::getGridNum(int arg1)
   return grid->getNum();
 }
 
-int BackPack::getGridSidStr(int)
+int BackPack::getGridSidStr(int slot)
 {
-  return (int)0;
+  BackPackGrid* grid = reinterpret_cast<BackPackGrid*>(
+      static_cast<uintptr_t>(static_cast<uint32_t>(index2Grid(slot))));
+  if (grid == 0) {
+    return 0;
+  }
+  return static_cast<int>(grid->f0038_u32);
 }
 
 undefined4 BackPack::getGridSortId(int arg1)
@@ -405,9 +462,24 @@ undefined4 BackPack::getGridSortId(int arg1)
   return (undefined4)value;
 }
 
-undefined4 BackPack::getGridToolType(int)
+undefined4 BackPack::getGridToolType(int slot)
 {
-  return (undefined4)0;
+  BackPackGrid* grid = reinterpret_cast<BackPackGrid*>(
+      static_cast<uintptr_t>(static_cast<uint32_t>(index2Grid(slot))));
+  if (grid == 0 || static_cast<int>(grid->getItemID()) < 1) {
+    return 0xffffffffu;
+  }
+
+  DefManager* defManager = reinterpret_cast<DefManager*>(g_DefManager_singleton);
+  if (defManager == 0) {
+    return 0xffffffffu;
+  }
+
+  uint32_t toolDef = defManager->getToolDef(static_cast<int>(grid->getItemID()));
+  if (toolDef == 0) {
+    return 0xffffffffu;
+  }
+  return *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(toolDef) + 0x44);
 }
 
 undefined4 BackPack::getGridUserdata(int arg1)
@@ -420,14 +492,29 @@ undefined4 BackPack::getGridUserdata(int arg1)
   return (undefined4)value;
 }
 
-int BackPack::getGridUserdataStr(int)
+int BackPack::getGridUserdataStr(int slot)
 {
-  return (int)0;
+  BackPackGrid* grid = reinterpret_cast<BackPackGrid*>(
+      static_cast<uintptr_t>(static_cast<uint32_t>(index2Grid(slot))));
+  if (grid == 0) {
+    return 0;
+  }
+  return static_cast<int>(grid->f0034_u32);
 }
 
-int BackPack::getItemCountInNormalPack(int)
+int BackPack::getItemCountInNormalPack(int itemId)
 {
-  return (int)0;
+  int total = 0;
+  uint32_t shortcut = getPack(static_cast<int>(getShortcutStartIndex()));
+  if (shortcut != 0) {
+    total += reinterpret_cast<PackContainer*>(static_cast<uintptr_t>(shortcut))->getItemCount(itemId);
+  }
+
+  uint32_t normal = getPack(0);
+  if (normal != 0) {
+    total += reinterpret_cast<PackContainer*>(static_cast<uintptr_t>(normal))->getItemCount(itemId);
+  }
+  return total;
 }
 
 undefined4 BackPack::getPack(int a1)
@@ -441,25 +528,46 @@ undefined4 BackPack::getPack(int a1)
 
 int BackPack::getShorCutEmptyGridNum()
 {
-  return (int)0;
+  uint32_t containerAddr = getContainer(static_cast<int>(getShortcutStartIndex()));
+  if (containerAddr == 0) {
+    return 0;
+  }
+
+  auto* container = reinterpret_cast<PackContainer*>(static_cast<uintptr_t>(containerAddr));
+  if (container->f0010_u32 < container->f000c_u32) {
+    return 0;
+  }
+
+  uint32_t count = (container->f0010_u32 - container->f000c_u32) / 60;
+  int emptyCount = 0;
+  for (uint32_t i = 0; i < count; ++i) {
+    auto* grid = reinterpret_cast<BackPackGrid*>(
+        static_cast<uintptr_t>(container->f000c_u32 + i * 60));
+    if (grid->isEmpty()) {
+      ++emptyCount;
+    }
+  }
+  return emptyCount;
 }
 
 undefined4 BackPack::getShortcutStartIndex()
 {
 
-  // 原库: 池 0x9c1f54 整字 0xa410 (42000); 首字为空或非 maker 返回 1000.
-  uintptr_t const p = (uintptr_t)*reinterpret_cast<uint32_t *>(this);
-  if (p == 0) return (undefined4)1000u;
-  union { bool (ClientPlayer::*mf)(void); void *raw; } u;
-  u.mf = &ClientPlayer::isHomeLandGameMakerMode;
-  bool const maker = reinterpret_cast<bool (*)(uintptr_t)>(u.raw)(0);
-  return maker ? (undefined4)0xA410u : (undefined4)1000u;
+  /* 0x009c1f38: 家园创造模式快捷栏容器基号为 42000, 其余为 1000. */
+  return isHomeLandGameMakerMode() ? static_cast<undefined4>(0xA410u)
+                                  : static_cast<undefined4>(1000u);
 
 }
 
-int BackPack::index2Grid(int)
+int BackPack::index2Grid(int slot)
 {
-  return (int)0;
+  uint32_t container = getContainer(slot);
+  if (container == 0) {
+    return 0;
+  }
+  uint32_t grid = reinterpret_cast<PackContainer*>(
+      static_cast<uintptr_t>(container))->index2Grid(slot);
+  return static_cast<int>(grid);
 }
 
 undefined4 BackPack::isHomeLandGameMakerMode()
@@ -517,9 +625,42 @@ void BackPack::removeItemFromEquip(int, int)
 {
 }
 
-int BackPack::removeItemInNormalPack(int, int)
+int BackPack::removeItemInNormalPack(int itemId, int count)
 {
-  return (int)0;
+  if (count <= 0) {
+    return 0;
+  }
+
+  int removed = 0;
+  int start = static_cast<int>(getShortcutStartIndex());
+  uint32_t shortcutAddr = getPack(start);
+  if (shortcutAddr != 0) {
+    auto* shortcut = reinterpret_cast<PackContainer*>(static_cast<uintptr_t>(shortcutAddr));
+    int available = shortcut->getItemCount(itemId);
+    if (available >= count) {
+      shortcut->removeItemByCount(itemId, count);
+      return count;
+    }
+    if (available > 0) {
+      shortcut->removeItemByCount(itemId, available);
+      removed += available;
+      count -= available;
+    }
+  }
+
+  uint32_t normalAddr = getPack(0);
+  if (normalAddr != 0) {
+    auto* normal = reinterpret_cast<PackContainer*>(static_cast<uintptr_t>(normalAddr));
+    int available = normal->getItemCount(itemId);
+    if (available >= count) {
+      normal->removeItemByCount(itemId, count);
+      removed += count;
+    } else if (available > 0) {
+      normal->removeItemByCount(itemId, available);
+      removed += available;
+    }
+  }
+  return removed;
 }
 
 // ---- replaceItem @ 0x009c1c88 ----

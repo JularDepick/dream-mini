@@ -2,8 +2,11 @@
 // class: PackContainer
 #include "gen/game/PackContainer.h"
 #include "gen/game/BackPackGrid.h"
+#include "game/DefManager.h"
 #include "gen/th_abi.h"
 #include "gen/game/_rebuild32.h"
+
+extern "C" undefined4 *g_DefManager_singleton;
 
 PackContainer::PackContainer()
 {
@@ -76,13 +79,59 @@ undefined4 PackContainer::checkEmptyGrid(int arg1)
   return 0;
 }
 
-undefined4 PackContainer::checkPutItem(int, int)
+undefined4 PackContainer::checkPutItem(int itemId, int count)
 {
-  return (undefined4)0;
+  DefManager* defManager = reinterpret_cast<DefManager*>(g_DefManager_singleton);
+  if (defManager == 0) {
+    return 0;
+  }
+  uint32_t itemDef = defManager->getItemDef(itemId, false);
+  if (itemDef == 0) {
+    return 0;
+  }
+
+  uint32_t begin = f000c_u32;
+  uint32_t end = f0010_u32;
+  if (end <= begin) {
+    return 0;
+  }
+
+  int maxStack = *reinterpret_cast<int*>(static_cast<uintptr_t>(itemDef) + 0x144);
+  int available = 0;
+  uint32_t gridCount = (end - begin) / 60;
+  for (uint32_t i = 0; i < gridCount; ++i) {
+    auto* grid = reinterpret_cast<BackPackGrid*>(static_cast<uintptr_t>(begin + i * 60));
+    int capacity = 0;
+    if (grid->isEmpty()) {
+      capacity = maxStack;
+    } else if (static_cast<int>(grid->getItemID()) == itemId) {
+      capacity = maxStack - static_cast<int>(grid->getNum());
+    }
+    available += capacity;
+    if (count <= available) {
+      return 1;
+    }
+  }
+  return 0;
 }
 
 void PackContainer::clear()
 {
+  uint32_t begin = f000c_u32;
+  uint32_t end = f0010_u32;
+  if (end <= begin) {
+    return;
+  }
+
+  uint32_t count = (end - begin) / 60;
+  for (uint32_t i = 0; i < count; ++i) {
+    auto* grid = reinterpret_cast<BackPackGrid*>(static_cast<uintptr_t>(begin + i * 60));
+    if (!grid->isEmpty()) {
+      int index = static_cast<int>(grid->getIndex());
+      grid->clear();
+      afterChangeGrid(index);
+    }
+  }
 }
 
 // ---- findItem @ 006fa6c8 ----
@@ -151,8 +200,34 @@ void PackContainer::initGrids(int arg1)
   return;
 }
 
-void PackContainer::removeItemByCount(int, int)
+void PackContainer::removeItemByCount(int itemId, int count)
 {
+  uint32_t begin = f000c_u32;
+  uint32_t end = f0010_u32;
+  if (end <= begin) {
+    return;
+  }
+
+  uint32_t gridCount = (end - begin) / 60;
+  for (uint32_t i = 0; i < gridCount; ++i) {
+    auto* grid = reinterpret_cast<BackPackGrid*>(static_cast<uintptr_t>(begin + i * 60));
+    if (static_cast<int>(grid->getItemID()) != itemId) {
+      continue;
+    }
+
+    int num = static_cast<int>(grid->getNum());
+    int index = static_cast<int>(grid->getIndex());
+    if (count < num) {
+      grid->addNum(-count);
+      afterChangeGrid(index);
+      return;
+    }
+
+    count -= num;
+    grid->addNum(-num);
+    grid->clear();
+    afterChangeGrid(index);
+  }
 }
 
 static_assert(sizeof(PackContainer_layout32) == 28, "sizeof mismatch for PackContainer");
