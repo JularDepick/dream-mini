@@ -7,6 +7,7 @@
 #include "stubs.h"
 #include "g13_stubs.h"
 #include "gen/gnustl_abi.h"
+#include "gen/game/PackContainer.h"
 #include <cstdarg>
 #include "game/ClientAccountMgr.h"
 #include "game/ClientManager.h"
@@ -432,8 +433,8 @@ extern "C" intptr_t stub_Object_reset(...) { return 0; }
 extern "C" intptr_t stub_Ogre_DeletePointerArray(...) { return 0; }
 extern "C" intptr_t stub_Ogre_ReleasePointerArray(...) { return 0; }
 extern "C" intptr_t stub_Ogre_ShowImagePicker(...) { return 0; }
-extern "C" intptr_t stub_PackContainer_checkPutItem(...) { return 0; }
-extern "C" intptr_t stub_PackContainer_getGridByItemID(...) { return 0; }
+extern "C" intptr_t stub_PackContainer_checkPutItem(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); int p2=va_arg(ap,int); va_end(ap); auto o=(PackContainer*)(uintptr_t)p0; return (intptr_t)o->checkPutItem(p1,p2); }
+extern "C" intptr_t stub_PackContainer_getGridByItemID(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); auto o=(PackContainer*)(uintptr_t)p0; return (intptr_t)o->getGridByItemID(p1); }
 extern "C" intptr_t stub_PermitsManager_getCSAuthority(...) { return 0; }
 extern "C" intptr_t stub_PermitsManager_onReset(...) { return 0; }
 extern "C" intptr_t stub_PlayHistory_Verify(...) { return 0; }

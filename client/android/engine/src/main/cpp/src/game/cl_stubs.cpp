@@ -4,6 +4,8 @@
 #include "cl_stubs.h"
 #include "gen/game/MobAttrib.h"
 #include "gen/game/BackPackGrid.h"
+#include "gen/game/PackContainer.h"
+#include "gen/fs/FBSave.h"
 #include <cstdarg>
 
 extern "C" int ClientMob(...) { return 0; }
@@ -45,7 +47,7 @@ extern "C" int stub_BTManager_DestoryBlackboard(...) { return 0; }
 extern "C" int stub_BTManager_DestroyBTree(...) { return 0; }
 extern "C" int stub_BTreeIns_Reset(...) { return 0; }
 extern "C" int stub_BTreeIns_SetActive(...) { return 0; }
-extern "C" int stub_BackPackGrid_saveWithIndex(...) { return 0; }
+extern "C" int stub_BackPackGrid_saveWithIndex(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(BackPackGrid*)(uintptr_t)p0; auto b=(flatbuffers::FlatBufferBuilder*)(uintptr_t)p1; return (int)(intptr_t)o->saveWithIndex(*b); }
 extern "C" int stub_BackPackGrid_setEnchants(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); uintptr_t p2=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(BackPackGrid*)(uintptr_t)p0; o->setEnchants(p1,(int const*)p2); return 0; }
 extern "C" int stub_BaseSettingManager_isOpenLevelModel(...) { return 0; }
 extern "C" int stub_ClientActorArrow_shootArrow(...) { return 0; }
@@ -94,18 +96,18 @@ extern "C" int stub_LivingAttrib_hasBuffByNature(...) { return 0; }
 extern "C" int stub_LivingAttrib_removeBuffByNature(...) { return 0; }
 extern "C" int stub_MobAttrib_defSpeed2MoveSpeed(...) { return 0; }
 extern "C" int stub_MobAttrib_dropBagsItems(...) { return 0; }
-extern "C" int stub_MobAttrib_dropOneEquipItem(...) { return 0; }
+extern "C" int stub_MobAttrib_dropOneEquipItem(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); auto o=(MobAttrib*)(uintptr_t)p0; o->dropOneEquipItem((EQUIP_SLOT_TYPE)p1); return 0; }
 extern "C" int stub_MobAttrib_equip(...) { return 0; }
 extern "C" int stub_MobAttrib_getBags(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(MobAttrib*)(uintptr_t)p0; return (int)(intptr_t)o->getBags(); }
 extern "C" int stub_MobAttrib_getFoodReduce(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(MobAttrib*)(uintptr_t)p0; return (int)(intptr_t)o->getFoodReduce(); }
 extern "C" int stub_MobAttrib_getMaxFood(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(MobAttrib*)(uintptr_t)p0; return (int)(intptr_t)o->getMaxFood(); }
-extern "C" int stub_MobAttrib_onCurToolUsed(...) { return 0; }
+extern "C" int stub_MobAttrib_onCurToolUsed(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); auto o=(MobAttrib*)(uintptr_t)p0; o->onCurToolUsed(p1); return 0; }
 extern "C" int stub_MobAttrib_setBagItem(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); uintptr_t p2=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(MobAttrib*)(uintptr_t)p0; o->setBagItem(p1,(BackPackGrid*)(uintptr_t)p2); return 0; }
 extern "C" int stub_MpGameSurviveCdnResMgr_hasRes(...) { return 0; }
 extern "C" int stub_ObserverEvent_SetData_ActorAttr(...) { return 0; }
 extern "C" int stub_ObserverEvent_SetData_Plot(...) { return 0; }
-extern "C" int stub_PackContainer_getItemCount(...) { return 0; }
-extern "C" int stub_PackContainer_removeItemByCount(...) { return 0; }
+extern "C" int stub_PackContainer_getItemCount(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); auto o=(PackContainer*)(uintptr_t)p0; return o->getItemCount(p1); }
+extern "C" int stub_PackContainer_removeItemByCount(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); int p2=va_arg(ap,int); va_end(ap); auto o=(PackContainer*)(uintptr_t)p0; o->removeItemByCount(p1,p2); return 0; }
 extern "C" int stub_PlayerAttrib_addLevelModelExp(...) { return 0; }
 extern "C" int stub_ProjectileFactory_throwItemByMob(...) { return 0; }
 extern "C" int stub_StatisticRainforest_onCondition_PlayerKillMonster(...) { return 0; }
