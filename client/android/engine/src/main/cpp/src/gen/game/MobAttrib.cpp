@@ -2,7 +2,40 @@
 // class: MobAttrib
 #include "gen/game/MobAttrib.h"
 #include "gen/game/BackPackGrid.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/ItemDef.h"
+#include "gen/game/ObserverEvent.h"
+#include "gen/game/ObserverEventManager.h"
+#include "gen/game/PackContainer.h"
 #include "gen/th_abi.h"
+#include "game/WorldManager.h"
+#include "game/mps_stubs.h"
+#include "game/phys_globals.h"
+
+extern "C" ObserverEventManager *ScriptSupportMgr_EventManagerSlot();
+
+static void emitItemDamageEvent(uint32_t actor, int itemId)
+{
+  if (actor == 0) {
+    return;
+  }
+
+  uint64_t const eventObj =
+      (static_cast<uint64_t>(
+           *thAtRaw<0xe4, uint32_t>(reinterpret_cast<void *>(actor)))
+       << 32) |
+      *thAtRaw<0xe0, uint32_t>(reinterpret_cast<void *>(actor));
+
+  ObserverEvent event;
+  event.SetData_EventObj(eventObj);
+  event.SetData_ToObj(-1);
+  event.SetData_Item(itemId, 1, -1);
+
+  ObserverEventManager *eventManager = ScriptSupportMgr_EventManagerSlot();
+  if (eventManager != nullptr) {
+    eventManager->OnTriggerEvent("Item.Damage", &event);
+  }
+}
 
 MobAttrib::MobAttrib()
 {
@@ -24,8 +57,53 @@ undefined4 MobAttrib::getMoveSpeed(int)
   return (undefined4)0;
 }
 
-void MobAttrib::equip(EQUIP_SLOT_TYPE, int, int)
+void MobAttrib::equip(EQUIP_SLOT_TYPE slot, int itemId, int duration)
 {
+  /* 0x00cc1414: 装备容器懒初始化, 写格后刷新 ActorBody 装备. */
+  uint32_t owner = *thAt<0xac, uint32_t>(this);
+  if (owner == 0) {
+    PackContainer *container = new PackContainer(6, 0, nullptr);
+    owner = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(container));
+    *thAt<0xac, uint32_t>(this) = owner;
+  }
+
+  BackPackGrid *grid = reinterpret_cast<BackPackGrid *>(
+      static_cast<uintptr_t>(getEquipGrid(slot)));
+  if (grid == nullptr) {
+    return;
+  }
+
+  grid->setItem(itemId, 1, duration, nullptr, 1, 0, "", "");
+
+  uint32_t const actor = *thAt<0x4, uint32_t>(this);
+  if (actor != 0) {
+    uint32_t const body =
+        *thAtRaw<0x70, uint32_t>(reinterpret_cast<void *>(actor));
+    applyEquips(reinterpret_cast<ActorBody *>(body), slot);
+  }
+}
+
+// ---- equip @ 00cc25f8
+void MobAttrib::equip(EQUIP_SLOT_TYPE slot, BackPackGrid* grid)
+{
+  /* 0x00cc25f8: 先用物品 ID 与耐久走三参装备, 再同步附魔. */
+  if (grid == nullptr || grid->f0024_ptr == 0) {
+    return;
+  }
+
+  int const itemId = static_cast<int>(grid->getItemID());
+  int const duration = static_cast<int>(grid->getDuration());
+  equip(slot, itemId, duration);
+
+  uintptr_t const dst = static_cast<uintptr_t>(getEquipGrid(slot));
+  if (dst == 0) {
+    return;
+  }
+
+  reinterpret_cast<BackPackGrid*>(dst)->setEnchants(
+      static_cast<int>(grid->getNumEnchant()),
+      reinterpret_cast<int const*>(
+          static_cast<uintptr_t>(grid->getEnchants())));
 }
 
 undefined4 MobAttrib::getEquipItem(EQUIP_SLOT_TYPE slot)
@@ -48,9 +126,25 @@ undefined4 MobAttrib::getEquipItem(EQUIP_SLOT_TYPE slot)
   return *reinterpret_cast<uint32_t *>(item);
 }
 
-undefined4 MobAttrib::damageEquipItem(EQUIP_SLOT_TYPE, int)
+undefined4 MobAttrib::damageEquipItem(EQUIP_SLOT_TYPE slot, int damage)
 {
-  return (undefined4)0;
+  /* 0x00cc0ef0: 耐久未耗尽返回 0; 耗尽则清空装备格并上报 Item.Damage. */
+  BackPackGrid *grid = reinterpret_cast<BackPackGrid *>(
+      static_cast<uintptr_t>(getEquipGrid(slot)));
+  if (grid == nullptr || grid->f0024_ptr == 0) {
+    return 0;
+  }
+
+  if (grid->addDuration(-damage, false) > 0) {
+    return 0;
+  }
+
+  uint32_t const itemId = *reinterpret_cast<uint32_t *>(grid->f0024_ptr);
+  equip(slot, 0, -1);
+
+  uint32_t const actor = *thAt<0x4, uint32_t>(this);
+  emitItemDamageEvent(actor, static_cast<int>(itemId));
+  return static_cast<undefined4>(itemId);
 }
 
 void MobAttrib::dropEquipItems()
@@ -119,14 +213,62 @@ float MobAttrib::defSpeed2MoveSpeed(int)
 
 void MobAttrib::dropBagsItems()
 {
+  /* 0x00cc2560: 背包容器 +0x0c/+0x10 是连续 60 字节格子数组. */
+  uint32_t const bags = *thAt<0xb0, uint32_t>(this);
+  if (bags == 0) {
+    return;
+  }
+
+  uint32_t const begin =
+      *thAtRaw<0x0c, uint32_t>(reinterpret_cast<void *>(bags));
+  uint32_t const end =
+      *thAtRaw<0x10, uint32_t>(reinterpret_cast<void *>(bags));
+  if (begin == 0 || end - begin < sizeof(BackPackGrid)) {
+    return;
+  }
+
+  uint32_t const actor = *thAt<0x4, uint32_t>(this);
+  for (uint32_t address = begin;
+       address + sizeof(BackPackGrid) <= end;
+       address += sizeof(BackPackGrid)) {
+    BackPackGrid *grid =
+        reinterpret_cast<BackPackGrid *>(static_cast<uintptr_t>(address));
+    if (grid->isEmpty()) {
+      continue;
+    }
+    if (actor != 0) {
+      reinterpret_cast<ClientActor *>(actor)->dropItem(
+          static_cast<uintptr_t>(address));
+    }
+    grid->setItem(0, 0, -1, nullptr, 1, 0, "", "");
+  }
 }
 
 void MobAttrib::dropItem(bool)
 {
 }
 
-void MobAttrib::dropOneEquipItem(EQUIP_SLOT_TYPE)
+void MobAttrib::dropOneEquipItem(EQUIP_SLOT_TYPE slot)
 {
+  /* 0x00cc24cc: 保护字段为 1 时按 10% 概率掉落, 其余直接掉落. */
+  BackPackGrid *grid = reinterpret_cast<BackPackGrid *>(
+      static_cast<uintptr_t>(getEquipGrid(slot)));
+  if (grid == nullptr || grid->isEmpty()) {
+    return;
+  }
+
+  uint32_t const protectFlag = grid->f0028_u32;
+  if (protectFlag != 0 &&
+      (protectFlag != 1 || GenRandomInt(100) >= 10)) {
+    return;
+  }
+
+  uint32_t const actor = *thAt<0x4, uint32_t>(this);
+  if (actor != 0) {
+    reinterpret_cast<ClientActor *>(actor)->dropItem(
+        reinterpret_cast<uintptr_t>(grid));
+  }
+  grid->setItem(0, 0, -1, nullptr, 1, 0, "", "");
 }
 
 // ---- getBags @ 00cc2920
@@ -158,8 +300,62 @@ undefined4 MobAttrib::getMaxFood()
   return (undefined4)__builtin_bit_cast(uint32_t, value);
 }
 
-void MobAttrib::onCurToolUsed(int)
+void MobAttrib::onCurToolUsed(int delta)
 {
+  /* 0x00cc2928: 主手格按数量或耐久消耗, 损坏后清格并刷新装备. */
+  BackPackGrid *grid = reinterpret_cast<BackPackGrid *>(
+      static_cast<uintptr_t>(getEquipGrid(EQUIP_SLOT_TYPE(5))));
+  if (grid == nullptr || grid->f0024_ptr == 0) {
+    return;
+  }
+
+  int const itemId = static_cast<int>(grid->getItemID());
+  int const stackFlag = *reinterpret_cast<int32_t *>(
+      static_cast<uintptr_t>(grid->f0024_ptr) + 0x144);
+
+  if (stackFlag >= 2 || static_cast<int>(grid->getDuration()) <= 0) {
+    grid->addNum(delta);
+    if (static_cast<int>(grid->getNum()) >= 1) {
+      return;
+    }
+
+    grid->clear();
+    uint32_t const actor = *thAt<0x4, uint32_t>(this);
+    uint32_t const equipBody = actor == 0
+        ? 0
+        : *thAtRaw<0x70, uint32_t>(reinterpret_cast<void *>(actor));
+    if (equipBody != 0) {
+      applyEquips(reinterpret_cast<ActorBody *>(equipBody),
+                  EQUIP_SLOT_TYPE(5));
+    }
+    return;
+  }
+
+  if (g_WorldMgr == nullptr ||
+      reinterpret_cast<WorldManager *>(g_WorldMgr)->isGodMode()) {
+    return;
+  }
+
+  if (grid->addDuration(delta, true) >= 1) {
+    return;
+  }
+
+  uint32_t const actor = *thAt<0x4, uint32_t>(this);
+  if (actor != 0) {
+    reinterpret_cast<ClientActor *>(actor)->playSound(
+        reinterpret_cast<uintptr_t>("misc.break"), 1.0f, 1.0f, 3);
+  }
+
+  grid->clear();
+  uint32_t const equipBody = actor == 0
+      ? 0
+      : *thAtRaw<0x70, uint32_t>(reinterpret_cast<void *>(actor));
+  if (equipBody != 0) {
+    applyEquips(reinterpret_cast<ActorBody *>(equipBody),
+                EQUIP_SLOT_TYPE(5));
+  }
+
+  emitItemDamageEvent(actor, itemId);
 }
 
 void MobAttrib::setBagItem(int index, BackPackGrid* src)

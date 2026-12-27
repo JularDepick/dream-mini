@@ -4,12 +4,18 @@
 #include "gen/game/_rebuild32.h"
 #include "gen/th_abi.h"
 #include "gen/game/BackPack.h"
+#include "gen/game/BackPackGrid.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/PackContainer.h"
 #include "gen/game/PlayerLevelMode.h"
 
 #include "gen/game/GameEventQue.h"
 #include "gen/gnustl_abi.h"
 #include "gen/fullrt.h"
+#include "game/DefManager.h"
 #include "stubs.h"
+
+extern "C" undefined4 *g_DefManager_singleton;
 PlayerAttrib::PlayerAttrib()
 {
   *(uint32_t *)((char *)this + 0xac) = 0;
@@ -107,7 +113,48 @@ undefined4 PlayerAttrib::damageEquipItem(EQUIP_SLOT_TYPE, int)
 
 void PlayerAttrib::dropEquipItems()
 {
+  /* 0x00cc64dc: 遍历快捷栏、普通背包和装备容器, 掉落无动作保护的格子. */
+  uint32_t const bagsAddr = *thAt<0xbc, uint32_t>(this);
+  if (bagsAddr == 0) {
+    return;
+  }
 
+  BackPack *bags = reinterpret_cast<BackPack *>(bagsAddr);
+  int const containerIds[3] = {
+      static_cast<int>(bags->getShortcutStartIndex()), 0, 8000};
+  uint32_t const actor = *thAt<0x4, uint32_t>(this);
+
+  for (int idIndex = 0; idIndex < 3; ++idIndex) {
+    uint32_t const containerAddr =
+        static_cast<uint32_t>(bags->getContainer(containerIds[idIndex]));
+    if (containerAddr == 0) {
+      continue;
+    }
+
+    uint32_t address = *thAtRaw<0x0c, uint32_t>(
+        reinterpret_cast<void *>(containerAddr));
+    uint32_t const end = *thAtRaw<0x10, uint32_t>(
+        reinterpret_cast<void *>(containerAddr));
+
+    for (; address < end; address += sizeof(BackPackGrid)) {
+      BackPackGrid *grid = reinterpret_cast<BackPackGrid *>(address);
+      int const itemId = static_cast<int>(grid->getItemID());
+      if (checkIfItemHasAttAction(itemId, 2) != 0) {
+        continue;
+      }
+
+      if (actor != 0) {
+        reinterpret_cast<ClientActor *>(actor)->dropItem(
+            reinterpret_cast<uintptr_t>(grid));
+      }
+
+      if (grid->isEmpty() == 0) {
+        grid->clear();
+        reinterpret_cast<PackContainer *>(containerAddr)
+            ->afterChangeGrid(static_cast<int>(grid->getIndex()));
+      }
+    }
+  }
 }
 
 
@@ -146,8 +193,10 @@ void PlayerAttrib::damageArmor(float, ClientActor*)
 {
 }
 
-void PlayerAttrib::addExp(int)
+void PlayerAttrib::addExp(int delta)
 {
+  /* 0x00cc3360: 解码当前经验后累加, 再走 setExp 的 31 位编码. */
+  setExp(static_cast<int>(getExp() + static_cast<uint32_t>(delta)));
 }
 
 void PlayerAttrib::addItemAttAction(int)
@@ -250,9 +299,28 @@ undefined4 PlayerAttrib::getCurLevelExp()
   return (undefined4)reinterpret_cast<PlayerLevelMode *>(lv)->GetCurExp();
 }
 
-undefined4 PlayerAttrib::getEquipItemDuration(EQUIP_SLOT_TYPE)
+undefined4 PlayerAttrib::getEquipItemDuration(EQUIP_SLOT_TYPE slot)
 {
-  return (undefined4)0;
+  /* 0x00cc31b0: 仅耐久类工具返回当前耐久, 其余物品和未命中工具定义返回 0. */
+  uint32_t const gridAddr = static_cast<uint32_t>(getEquipGrid(slot));
+  if (gridAddr == 0) {
+    return 0;
+  }
+
+  BackPackGrid *grid = reinterpret_cast<BackPackGrid *>(gridAddr);
+  if (grid->f0024_ptr == 0 || g_DefManager_singleton == nullptr) {
+    return 0;
+  }
+
+  uint32_t const toolDef = static_cast<uint32_t>(
+      reinterpret_cast<DefManager *>(g_DefManager_singleton)
+          ->getToolDef(static_cast<int>(grid->getItemID())));
+  if (toolDef == 0 ||
+      *thAtRaw<0x64, int32_t>(reinterpret_cast<void *>(toolDef)) == 0) {
+    return 0;
+  }
+
+  return grid->getDuration();
 }
 
 // ---- getExp @ 0x00cc334c
@@ -329,8 +397,13 @@ void PlayerAttrib::setCurLevelExp(int)
 {
 }
 
-void PlayerAttrib::setExp(int)
+void PlayerAttrib::setExp(int exp)
 {
+  /* 0x00cc3310: 负数按原库符号掩码归零, 再异或经验字段密钥. */
+  uint32_t const validExp = exp >= 0 ? static_cast<uint32_t>(exp) : 0u;
+  f00cc_u32 = validExp ^ 0x385fd4acu;
+
+  /* 原库在本地玩家分支推送 GameEventQue 事件; 全局队列槽尚未命名, 暂不调用. */
 }
 
 void PlayerAttrib::setFoodLevel(int arg1)
@@ -360,8 +433,14 @@ void PlayerAttrib::setItemAttAction(int, int, bool)
 {
 }
 
-void PlayerAttrib::setMoveSpeed(float a1)
+void PlayerAttrib::setMoveSpeed(float speed)
 {
+  /* 0x00cc37d8: +0x78 是移动参数对象指针, 速度写入该对象首字段. */
+  if (f0078_ptr != 0) {
+    *reinterpret_cast<float *>(f0078_ptr) = speed;
+  }
+
+  /* 原库的 GameEventQue 通知依赖未命名全局队列槽, 暂不调用. */
 }
 
 void PlayerAttrib::useStamina(STAMINA_METHOD, float)

@@ -1771,8 +1771,8 @@ void ClientMob::addCurToolDuration(int duration)
     return;
   }
 
-  DefManager *defs = reinterpret_cast<DefManager *>(
-      static_cast<uintptr_t>(g_DefManager_singleton));
+  DefManager *defs =
+      reinterpret_cast<DefManager *>(g_DefManager_singleton);
   uintptr_t toolDef = static_cast<uintptr_t>(defs->getToolDef(
       static_cast<int>(grid->getItemID())));
   if (toolDef == 0 ||
