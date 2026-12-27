@@ -22,7 +22,7 @@ public:
   int getBuddyDetail(int);  // 0x00a09344
   int * getBuddyDetailByUin(int);  // 0x00a09350
   int getBuddyDetailByYvID(int);  // 0x00a0937c
-  void getBuddyFindInfo(int);  // 0x00a09598
+  static void getBuddyFindInfo(int*, ClientBuddyMgr*, int);  // 0x00a09598
   int getBuddyFindNum();  // 0x00a0958c
   int getBuddyNum();  // 0x00a09324
   undefined4 * getChatMsg(int);  // 0x00a0946c

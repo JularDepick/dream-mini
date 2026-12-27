@@ -10,6 +10,7 @@
 #include "gen/game/AIProjectileAttack.h"
 #include "gen/game/AIArrowAttack.h"
 #include "gen/game/_rebuild32.h"
+#include "gen/gnustl_abi.h"
 #include "gen/game/NavigationPath.h"
 #include "gen/data/jsonxx_Array.h"
 #include "gen/data/jsonxx_Object.h"
@@ -2076,8 +2077,30 @@ void ClientMob::removeOpenDialogueUIN(int)
 {
 }
 
-void ClientMob::resetInteractData(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_IntertactData_const const*)
+void ClientMob::resetInteractData(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_IntertactData_const const* a1)
 {
+  /* 原库清空 +0x288 的旧 vector 三指针布局, 再把重复字段各条目压成 12 字节交互项. */
+  gnustl_abi::Vec &out = *reinterpret_cast<gnustl_abi::Vec *>(reinterpret_cast<char *>(this) + 0x288);
+  out.end = out.begin;
+  uint32_t const *const repeated = reinterpret_cast<uint32_t const *>(a1);
+  uint32_t const count = repeated[1];
+  for (uint32_t i = 0; i < count; ++i) {
+    uint32_t const elementTable = repeated[0];
+    uintptr_t const item = *reinterpret_cast<uint32_t const *>(
+        static_cast<uintptr_t>(elementTable + i * 4));
+    uint16_t const interactionType = *reinterpret_cast<uint16_t const *>(item + 0x10);
+    int32_t const param = *reinterpret_cast<int32_t const *>(item + 0x14);
+    int32_t const showRaw = *reinterpret_cast<int32_t const *>(item + 0x18);
+    uint8_t def[12] = {};
+    *reinterpret_cast<uint16_t *>(def) = interactionType;
+    *reinterpret_cast<int32_t *>(def + 4) = param;
+    def[8] = static_cast<uint8_t>(showRaw > 0 ? 1 : 0);
+    uint32_t const at = gnustl_abi::vec_push_slot(out, 12);
+    for (uint32_t k = 0; k < 12; ++k) {
+      *reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(at) + k) = def[k];
+    }
+  }
+  return;
 }
 
 undefined4 ClientMob::saveMob(flatbuffers::FlatBufferBuilder&)
@@ -2141,8 +2164,11 @@ void ClientMob::setHome(int arg1, int arg2, int arg3, int arg4)
   return;
 }
 
-void ClientMob::setHomeLandServerId(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void ClientMob::setHomeLandServerId(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a1)
 {
+  /* 原库把传入的家园服务器编号拷进 +0x2c8 的字符串成员. */
+  *reinterpret_cast<std::string *>(reinterpret_cast<char *>(this) + 0x2c8) = a1;
+  return;
 }
 
 // ---- setImmuneToFire @ 00681768

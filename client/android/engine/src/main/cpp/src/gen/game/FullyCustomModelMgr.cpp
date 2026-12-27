@@ -6,6 +6,8 @@
 #include "gen/game/WCoord.h"
 #include "gen/game/PackingFullyCustomModelMgr.h"
 #include "gen/game/FullyCustomModel.h"
+#include "gen/game/CustomModelMgr.h"
+#include "ogre/core/OgreSingleton.h"
 #include "gen/render/Ogre_Entity.h"
 #include "ogre/core/OgreFixedString.h"
 #include "gen/render/Ogre_Model.h"
@@ -90,7 +92,8 @@ void FullyCustomModelMgr::changeBindModel(_cg_tmpl_std_basic_string_char_std_cha
   if (f0000_u32 != 0 && f0004_u32 != 0) {
     ActorBody *const body = reinterpret_cast<ActorBody *>(static_cast<uintptr_t>(f0000_u32));
     Ogre::Entity *const entity = reinterpret_cast<Ogre::Entity *>(body->getEntity());
-    if (entity != 0) {
+    /* 原库先取 GOT 槽 0x01bb6ee8 指向的 Ogre::Singleton<CustomModelMgr>::ms_Singleton, 非空才绑定模型. */
+    if (entity != 0 && Ogre::Singleton<CustomModelMgr>::ms_Singleton != nullptr) {
       reinterpret_cast<FullyCustomModel *>(static_cast<uintptr_t>(f0004_u32))
           ->changeBindModel(entity, a1, a2);
     }

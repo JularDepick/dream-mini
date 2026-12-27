@@ -23,7 +23,8 @@ int lw_00bbec80(lua_State *L) {
   ClientBuddyMgr *self = (ClientBuddyMgr *)::LuaWrap::Self(L, 1, "ClientBuddyMgr");
   if (!self) return ::LuaWrap::MissSelf();
   int a2 = (int)::LuaWrap::Num(L, 2);
-  self->getBuddyFindInfo(a2);
+  int out[2] = {0, 0};
+  ClientBuddyMgr::getBuddyFindInfo(out, self, a2);
   return 0;
 }
 

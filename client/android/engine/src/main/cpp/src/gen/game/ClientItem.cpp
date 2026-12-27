@@ -3,6 +3,8 @@
 #include "gen/game/ClientItem.h"
 #include "gen/game/BackPackGrid.h"
 #include "gen/th_abi.h"
+#include "gen/gnustl_abi.h"
+#include "game/World.h"
 
 ClientItem::ClientItem()
 {
@@ -172,6 +174,33 @@ void ClientItem::onSubtractItem(int, int)
 
 void ClientItem::searchForOtherItemsNearby()
 {
+  /* 原库向 +0xa8 对象虚槽 +0x18 取 7 字包围盒, 扩边后经 World::getActorsOfTypeInBox 取同类型物品, 逐个合并非自身项并释放列表. */
+  gnustl_abi::Vec actors = { 0, 0, 0 };
+  int32_t box[7] = {};
+  uintptr_t const boundsObj = static_cast<uintptr_t>(f00a8_ptr);
+  uintptr_t const boundsVt = *reinterpret_cast<uintptr_t const *>(boundsObj);
+  auto const getBounds = reinterpret_cast<void (*)(uintptr_t, uintptr_t)>(
+      *reinterpret_cast<uintptr_t const *>(boundsVt + 0x18));
+  getBounds(boundsObj, reinterpret_cast<uintptr_t>(box));
+  box[0] -= 0x32;
+  box[2] -= 0x32;
+  box[3] += 0x64;
+  box[5] += 0x64;
+  World *const world = reinterpret_cast<World *>(static_cast<uintptr_t>(f0090_ptr));
+  world->getActorsOfTypeInBox(reinterpret_cast<uintptr_t>(&actors), reinterpret_cast<uintptr_t>(box),
+                              2, static_cast<int>(getItemID()));
+  uint32_t const count = (actors.end - actors.begin) >> 2;
+  uint32_t const self = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this));
+  for (uint32_t i = 0; i < count; ++i) {
+    uint32_t const candidate = *reinterpret_cast<uint32_t const *>(static_cast<uintptr_t>(actors.begin) + i * 4);
+    if (candidate != self) {
+      mergeItem(reinterpret_cast<ClientItem *>(static_cast<uintptr_t>(candidate)));
+    }
+  }
+  if (actors.begin != 0) {
+    ::operator delete(reinterpret_cast<void *>(static_cast<uintptr_t>(actors.begin)));
+  }
+  return;
 }
 
 // ---- setPickOnce @ 00d783f0

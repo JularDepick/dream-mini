@@ -122,8 +122,17 @@ int ClientBuddyMgr::getBuddyDetailByYvID(int)
   return (int)0;
 }
 
-void ClientBuddyMgr::getBuddyFindInfo(int)
+void ClientBuddyMgr::getBuddyFindInfo(int* out, ClientBuddyMgr* mgr, int index)
 {
+  /* 原库按静态调用取 (out, mgr, index), 从 +0x38 的 8 字节条目表填两项. */
+  if (out == 0 || mgr == 0) {
+    return;
+  }
+  uintptr_t const table = static_cast<uintptr_t>(mgr->f0038_u32);
+  uintptr_t const entry = table + static_cast<uintptr_t>(index) * 8;
+  out[0] = *reinterpret_cast<int32_t const *>(entry);
+  out[1] = *reinterpret_cast<int32_t const *>(entry + 4);
+  return;
 }
 
 // ---- getBuddyFindNum @ 00a0958c

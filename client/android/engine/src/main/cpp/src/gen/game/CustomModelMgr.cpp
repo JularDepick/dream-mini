@@ -28,6 +28,8 @@ inline uintptr_t gameSlotOf(unsigned int const &slot)
 
 CustomModelMgr::CustomModelMgr()
 {
+  /* 原库 0x0073a740: 经 GOT 槽写入 Ogre::Singleton<CustomModelMgr>::ms_Singleton. */
+  Ogre::Singleton<CustomModelMgr>::ms_Singleton = this;
   *(uint32_t *)((char *)this + 0x2c) = 0;
   *(uint32_t *)((char *)this + 0x30) = 0;
   *(uint32_t *)((char *)this + 0x34) = 0;
@@ -140,6 +142,9 @@ CustomModelMgr::CustomModelMgr()
 
 CustomModelMgr::~CustomModelMgr()
 {
+  if (Ogre::Singleton<CustomModelMgr>::ms_Singleton == this) {
+    Ogre::Singleton<CustomModelMgr>::ms_Singleton = nullptr;
+  }
 }
 
 void CustomModelMgr::ClearEquipResCustomModels()
@@ -183,12 +188,57 @@ void CustomModelMgr::addDefToMap(int, int, CustomModel*)
 {
 }
 
-void CustomModelMgr::addWaitDelCustomItem(int)
+void CustomModelMgr::addWaitDelCustomItem(int a1)
 {
+  /* 已分配槽位不足时增容, 否则追加到末尾并置 +0x244 标志. */
+  uint32_t &begin = *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(this) + 0x10);
+  uint32_t &end = *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(this) + 0x14);
+  uint32_t &cap = *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(this) + 0x18);
+  if (end == cap) {
+    int const count = static_cast<int>((end - begin) >> 2);
+    int newCap = count * 2;
+    if (newCap <= count) {
+      newCap = count + 1;
+    }
+    uint32_t *const grown = new uint32_t[newCap];
+    for (int i = 0; i < count; ++i) {
+      grown[i] = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(begin))[i];
+    }
+    if (begin != 0) {
+      delete[] reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(begin));
+    }
+    begin = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(grown));
+    end = begin + static_cast<uint32_t>(count) * 4;
+    cap = begin + static_cast<uint32_t>(newCap) * 4;
+  }
+  *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(end)) = static_cast<uint32_t>(a1);
+  end += 4;
+  *reinterpret_cast<uint8_t *>(reinterpret_cast<char *>(this) + 0x244) = 1;
+  return;
 }
 
-void CustomModelMgr::addWaitDelCustomItem(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void CustomModelMgr::addWaitDelCustomItem(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a1)
 {
+  /* 原库按 24 字节条目遍历等待删除表, 匹配名称与长度后调用 int 重载追加. */
+  uint32_t const begin = *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(this) + 4);
+  uint32_t const end = *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(this) + 8);
+  int const count = static_cast<int>((end - begin) >> 3) / 3;
+  if (count == 0) {
+    return;
+  }
+  uint8_t const* const name = reinterpret_cast<uint8_t const*>(a1.c_str());
+  int const len = *reinterpret_cast<int const *>(name - 0xc);
+  for (int i = 0; i < count; ++i) {
+    uintptr_t const entry = static_cast<uintptr_t>(begin) + static_cast<uintptr_t>(i) * 24;
+    uint32_t const candidate = *reinterpret_cast<uint32_t const *>(entry + 4);
+    uint8_t const* const other = reinterpret_cast<uint8_t const*>(candidate);
+    int const otherLen = *reinterpret_cast<int const *>(other - 0xc);
+    if (otherLen == len && std::memcmp(other, name, static_cast<size_t>(len)) == 0) {
+      addWaitDelCustomItem(static_cast<int>(*reinterpret_cast<uint32_t const *>(entry)));
+      return;
+    }
+  }
+  return;
 }
 
 void CustomModelMgr::afterLoadMapCustomModelData(long long, int a2)
@@ -573,8 +623,15 @@ CustomModelMgr::onSwitchAccountSucceed(int a1)
   loadEquipCustomModel(true);
 }
 
-void CustomModelMgr::preLoadMapCustomModelData(long long, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, ResourceDefineType, int)
+void CustomModelMgr::preLoadMapCustomModelData(long long, int a2, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a3, ResourceDefineType, int a5)
 {
+  /* 原库记录 0x188/0x18c/0x190 与 +0x194 字符串后调用 loadCustomModelItem. */
+  *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(this) + 0x188) = static_cast<uint32_t>(a2);
+  *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(this) + 0x18c) = static_cast<uint32_t>(a2);
+  *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(this) + 0x190) = static_cast<uint32_t>(a5);
+  *reinterpret_cast<std::string *>(reinterpret_cast<char *>(this) + 0x194) = a3;
+  loadCustomModelItem();
+  return;
 }
 
 undefined4 CustomModelMgr::reEncryptCustomActor(long long, int, int)
