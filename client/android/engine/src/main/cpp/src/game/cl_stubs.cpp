@@ -3,6 +3,7 @@
 #include "stubs.h"
 #include "cl_stubs.h"
 #include "gen/game/MobAttrib.h"
+#include "gen/game/BackPackGrid.h"
 #include <cstdarg>
 
 extern "C" int ClientMob(...) { return 0; }
@@ -45,7 +46,7 @@ extern "C" int stub_BTManager_DestroyBTree(...) { return 0; }
 extern "C" int stub_BTreeIns_Reset(...) { return 0; }
 extern "C" int stub_BTreeIns_SetActive(...) { return 0; }
 extern "C" int stub_BackPackGrid_saveWithIndex(...) { return 0; }
-extern "C" int stub_BackPackGrid_setEnchants(...) { return 0; }
+extern "C" int stub_BackPackGrid_setEnchants(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); uintptr_t p2=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(BackPackGrid*)(uintptr_t)p0; o->setEnchants(p1,(int const*)p2); return 0; }
 extern "C" int stub_BaseSettingManager_isOpenLevelModel(...) { return 0; }
 extern "C" int stub_ClientActorArrow_shootArrow(...) { return 0; }
 extern "C" int stub_ClientActorMgr_addMobSpawnNum(...) { return 0; }
@@ -99,7 +100,7 @@ extern "C" int stub_MobAttrib_getBags(...) { va_list ap; va_start(ap,0); uintptr
 extern "C" int stub_MobAttrib_getFoodReduce(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(MobAttrib*)(uintptr_t)p0; return (int)(intptr_t)o->getFoodReduce(); }
 extern "C" int stub_MobAttrib_getMaxFood(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(MobAttrib*)(uintptr_t)p0; return (int)(intptr_t)o->getMaxFood(); }
 extern "C" int stub_MobAttrib_onCurToolUsed(...) { return 0; }
-extern "C" int stub_MobAttrib_setBagItem(...) { return 0; }
+extern "C" int stub_MobAttrib_setBagItem(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); uintptr_t p2=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(MobAttrib*)(uintptr_t)p0; o->setBagItem(p1,(BackPackGrid*)(uintptr_t)p2); return 0; }
 extern "C" int stub_MpGameSurviveCdnResMgr_hasRes(...) { return 0; }
 extern "C" int stub_ObserverEvent_SetData_ActorAttr(...) { return 0; }
 extern "C" int stub_ObserverEvent_SetData_Plot(...) { return 0; }

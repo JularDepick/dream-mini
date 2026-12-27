@@ -8,6 +8,8 @@ extern "C" int stub_func_0x00a37b14(...);
 #include "gen/gnustl_abi.h"
 #include "gen/game/DefManager.h"
 
+extern "C" undefined4 *g_DefManager_singleton;
+
 static int32_t iRam006f7fa4 = 0;
 static int32_t iRam006f8114 = 0;
 static int32_t iRam006f814c = 0;
@@ -832,8 +834,48 @@ void BackPackGrid::setItem(BackPackGrid const& arg1, int)
 }
 
 // ---- setItem @ 006f8450
-void BackPackGrid::setItem(int, int, int, void*, int, int, char const*, char const*)
+void BackPackGrid::setItem(int id, int num, int duration, void* ext, int flag,
+                           int sourceId, char const* userdata, char const* sid)
 {
+  if (id == 0) {
+    f0024_ptr = 0;
+    setNum(0);
+    f0008_u32 = static_cast<unsigned int>(-1);
+    f0028_u32 = 0;
+    f0030_u32 = 0;
+    f000c_u32 = 0;
+    f002c_u32 = 1;
+    setUserdataStr("");
+    setSidStr("");
+    return;
+  }
+
+  DefManager* defManager = reinterpret_cast<DefManager*>(
+      static_cast<uintptr_t>(g_DefManager_singleton));
+  uint32_t itemDef = defManager->getItemDef(id, false);
+  if (itemDef == 0) {
+    clear();
+    return;
+  }
+
+  f0024_ptr = itemDef;
+  if (duration >= 0) {
+    f0008_u32 = static_cast<uint32_t>(duration);
+  } else {
+    uint32_t toolDef = defManager->getToolDef(id);
+    if (toolDef != 0) {
+      f0008_u32 = *reinterpret_cast<int32_t*>(
+          static_cast<uintptr_t>(toolDef) + 0x64);
+    }
+  }
+
+  setNum(num);
+  f0028_u32 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext));
+  f002c_u32 = static_cast<uint32_t>(flag);
+  f0030_u32 = static_cast<uint32_t>(sourceId);
+  f000c_u32 = 0;
+  setUserdataStr(userdata != nullptr ? userdata : "");
+  setSidStr(sid != nullptr ? sid : "");
 }
 
 // ---- setNum @ 006f804c
