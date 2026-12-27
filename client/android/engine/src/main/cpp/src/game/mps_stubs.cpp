@@ -9,6 +9,7 @@
 #include "game/ClientManager.h"
 #include "game/WorldManager.h"
 #include "gen/game/BaseSettingManager.h"
+#include "gen/game/GameUI.h"
 #include "gen/game/TransferMgr.h"
 
 extern "C" intptr_t GetScreenUIScale(...) { return 0; }
@@ -132,7 +133,7 @@ extern "C" intptr_t stub_GameNetManager_getConnection(...) { return 0; }
 extern "C" intptr_t stub_GameNetManager_getMaxPlayerNum(...) { return 0; }
 extern "C" intptr_t stub_GameNetManager_setClientMsgHandler(...) { return 0; }
 extern "C" intptr_t stub_GameNetManager_setHostMsgHandler(...) { return 0; }
-extern "C" intptr_t stub_GameUI_ShowCursor(...) { return 0; }
+extern "C" intptr_t stub_GameUI_ShowCursor(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); auto o=(GameUI*)(uintptr_t)p0; o->ShowCursor(p1 != 0); return 0; }
 extern "C" intptr_t stub_GunLogical_doReload(...) { return 0; }
 extern "C" intptr_t stub_GunLogical_getMagazine(...) { return 0; }
 extern "C" intptr_t stub_HomeLandMgr_SetPrayStage(...) { return 0; }

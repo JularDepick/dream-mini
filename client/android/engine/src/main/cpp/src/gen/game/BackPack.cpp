@@ -105,11 +105,11 @@ undefined4 * BackPack::addStorageItem(int, int, int)
 }
 
 // ---- afterChangeGrid @ 0x009c1c40 ----
-void BackPack::afterChangeGrid(int arg1)
+void BackPack::afterChangeGrid(int slot)
 {
-  uintptr_t container = rbGetPtrSlot(f0004_u32);
-  if (container != 0) {
-    (reinterpret_cast<void (*)(uintptr_t, int)>(*(uintptr_t*)(container + 0xc)))(container, arg1);
+  uint32_t containerAddr = getContainer(slot);
+  if (containerAddr != 0) {
+    reinterpret_cast<PackContainer*>(static_cast<uintptr_t>(containerAddr))->afterChangeGrid(slot);
   }
 }
 
@@ -239,14 +239,64 @@ void BackPack::doRepair(int a1)
   reinterpret_cast<RepairContainer *>((uintptr_t)(*(uint32_t *)((char *)(const void *)this + 0x40)))->doRepair(a1);
 }
 
-int BackPack::enchant(int, int)
+int BackPack::enchant(int slot, int enchantId)
 {
-  return (int)0;
+  BackPackGrid* grid = reinterpret_cast<BackPackGrid*>(
+      static_cast<uintptr_t>(static_cast<uint32_t>(index2Grid(slot))));
+  if (grid == nullptr) {
+    return 0;
+  }
+  if (static_cast<int>(grid->addEnchant(enchantId, true)) == 0) {
+    return 0;
+  }
+  afterChangeGrid(slot);
+  return 1;
 }
 
-undefined4 BackPack::enoughGridForItem(int, int)
+undefined4 BackPack::enoughGridForItem(int itemId, int count)
 {
-  return (undefined4)0;
+  if (itemId <= 0 || count < 1) {
+    return 0;
+  }
+
+  DefManager* defManager = reinterpret_cast<DefManager*>(g_DefManager_singleton);
+  if (defManager == 0) {
+    return 0;
+  }
+  uint32_t itemDef = defManager->getItemDef(itemId, false);
+  if (itemDef == 0) {
+    return 0;
+  }
+
+  uint32_t normalAddr = getContainer(0);
+  uint32_t shortcutAddr = getContainer(static_cast<int>(getShortcutStartIndex()));
+  if (normalAddr == 0 || shortcutAddr == 0) {
+    return 0;
+  }
+
+  int maxStack = *reinterpret_cast<int*>(static_cast<uintptr_t>(itemDef) + 0x144);
+  int available = 0;
+  uint32_t containerAddrs[2] = {normalAddr, shortcutAddr};
+  for (uint32_t containerAddr : containerAddrs) {
+    auto* container = reinterpret_cast<PackContainer*>(static_cast<uintptr_t>(containerAddr));
+    uint32_t begin = container->f000c_u32;
+    uint32_t end = container->f0010_u32;
+    if (end <= begin) {
+      continue;
+    }
+
+    uint32_t gridCount = (end - begin) / 60;
+    for (uint32_t i = 0; i < gridCount; ++i) {
+      auto* grid = reinterpret_cast<BackPackGrid*>(static_cast<uintptr_t>(begin + i * 60));
+      if (grid->isEmpty()) {
+        available += maxStack;
+      } else if (static_cast<int>(grid->getItemID()) == itemId) {
+        available += maxStack - static_cast<int>(grid->getNum());
+      }
+    }
+  }
+
+  return count <= available ? 1 : 0;
 }
 
 int BackPack::enoughGridForItemMaxNum(int, int)
@@ -585,12 +635,13 @@ int BackPack::lootItem(int, int)
 }
 
 // ---- mendItem @ 0x009c1c58 ----
-void BackPack::mendItem(int arg1, int arg2)
+void BackPack::mendItem(int slot, int duration)
 {
-  BackPackGrid* grid = reinterpret_cast<BackPackGrid*>(rbGetPtrSlot(index2Grid(arg1)));
-  if ((grid != nullptr) && !grid->isEmpty()) {
-    grid->addDuration(arg2, true);
-    afterChangeGrid(arg1);
+  BackPackGrid* grid = reinterpret_cast<BackPackGrid*>(
+      static_cast<uintptr_t>(static_cast<uint32_t>(index2Grid(slot))));
+  if (grid != nullptr && !grid->isEmpty()) {
+    grid->addDuration(duration, true);
+    afterChangeGrid(slot);
   }
 }
 
@@ -664,16 +715,19 @@ int BackPack::removeItemInNormalPack(int itemId, int count)
 }
 
 // ---- replaceItem @ 0x009c1c88 ----
-void BackPack::replaceItem(int arg1, int arg2, int arg3, int arg4, int arg5, int* arg6, void* arg7, char const* arg8)
+void BackPack::replaceItem(int slot, int itemId, int count, int duration,
+                           int enchantNum, int* enchants, void* userdata,
+                           char const* userdataStr)
 {
-  uintptr_t grid = rbGetPtrSlot(index2Grid(arg1));
-  if (grid != 0) {
-    (reinterpret_cast<void (*)(uintptr_t, int, int, int, int*, int, int, char const*, char const*)>(
-      *(uintptr_t*)(grid + 0x30)))(grid, arg2, arg3, arg4, arg6, 1, 0, arg8, arg8);
-    afterChangeGrid(arg1);
+  BackPackGrid* grid = reinterpret_cast<BackPackGrid*>(
+      static_cast<uintptr_t>(static_cast<uint32_t>(index2Grid(slot))));
+  if (grid == nullptr) {
+    return;
   }
-  (void)arg5;
-  (void)arg7;
+
+  grid->setItem(itemId, count, duration, userdata, 1, 0, userdataStr, "");
+  grid->setEnchants(enchantNum, enchants);
+  afterChangeGrid(slot);
 }
 
 void BackPack::setBackPackData(_cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int const&)

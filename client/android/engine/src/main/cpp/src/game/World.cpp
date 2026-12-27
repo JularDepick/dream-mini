@@ -3880,16 +3880,11 @@ uint32_t World::checkNoGroundCollision(uintptr_t p1) {
 }
 
 // ---- checkNoCollisionBoundBox @ 009e1ae0  (_ZN5World24checkNoCollisionBoundBoxERK11CollideAABBP11ClientActor)
-void World::checkNoCollisionBoundBox(uintptr_t p1, uintptr_t p2) {
-  uintptr_t __b_p1 = (uintptr_t)p1;
-  uintptr_t __b_p2 = (uintptr_t)p2;
-  int iVar1;
-
-  iVar1 = checkNoGroundCollision(0);
-  if (iVar1 != 0) {
-    checkNoActorCollision(__b_p1, __b_p2);
+uint32_t World::checkNoCollisionBoundBox(uintptr_t p1, uintptr_t p2) {
+  if (checkNoGroundCollision(p1) == 0) {
+    return 0;
   }
-  return;
+  return checkNoActorCollision(p1, p2);
 }
 
 // ---- canPlaceBlockOnSide @ 009e1afc  (_ZN5World19canPlaceBlockOnSideERK6WCoordii)

@@ -1,6 +1,8 @@
 #include "prelude.h"
 #include "stubs.h"
 #include "g12_stubs.h"
+#include "gen/game/BackPackGrid.h"
+#include "gen/game/VehicleAssembleLocoMotion.h"
 #include <cstdarg>
 
 extern "C" intptr_t CreateContainerVec(...) { return 0; }
@@ -27,9 +29,9 @@ extern "C" intptr_t stub_ActorContainerMob_onAttachUI(...) { return 0; }
 extern "C" intptr_t stub_ActorLiving_canActorBeSeen(...) { return 0; }
 extern "C" intptr_t stub_ActorLiving_moveToPosition(...) { return 0; }
 extern "C" intptr_t stub_ActorLocoMotion_getIntegerMotion(...) { return 0; }
-extern "C" intptr_t stub_BackPackGrid_addEnchant(...) { return 0; }
+extern "C" intptr_t stub_BackPackGrid_addEnchant(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); int p2=va_arg(ap,int); va_end(ap); auto o=(BackPackGrid*)(uintptr_t)p0; return (intptr_t)o->addEnchant(p1,p2 != 0); }
 extern "C" intptr_t stub_BackPackGrid_reset(...) { return 0; }
-extern "C" intptr_t stub_BackPackGrid_setIndex(...) { return 0; }
+extern "C" intptr_t stub_BackPackGrid_setIndex(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); auto o=(BackPackGrid*)(uintptr_t)p0; o->setIndex(p1); return 0; }
 extern "C" intptr_t stub_BlockMaterialMgr_getGeomTemplate(...) { return 0; }
 extern "C" intptr_t stub_BlockMaterial_isBuddyBlockID_2(...) { return 0; }
 extern "C" intptr_t stub_Block_setAllData(...) { return 0; }
@@ -133,9 +135,9 @@ extern "C" intptr_t stub_VehicleAssembleLocoMotion_getActualSpeed(...) { return 
 extern "C" intptr_t stub_VehicleAssembleLocoMotion_getBrakeAnalog(...) { return 0; }
 extern "C" intptr_t stub_VehicleAssembleLocoMotion_getCurrentGear(...) { return 0; }
 extern "C" intptr_t stub_VehicleAssembleLocoMotion_getEngineRotationSpeed(...) { return 0; }
-extern "C" intptr_t stub_VehicleAssembleLocoMotion_getGroupIdWithPhysIndex(...) { return 0; }
+extern "C" intptr_t stub_VehicleAssembleLocoMotion_getGroupIdWithPhysIndex(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); if (p0 == 0) return 0; auto o=(VehicleAssembleLocoMotion*)(uintptr_t)p0; return (intptr_t)o->getGroupIdWithPhysIndex(p1); }
 extern "C" intptr_t stub_VehicleAssembleLocoMotion_getIsInAir(...) { return 0; }
-extern "C" intptr_t stub_VehicleAssembleLocoMotion_getPhysIndexWithGroupId(...) { return 0; }
+extern "C" intptr_t stub_VehicleAssembleLocoMotion_getPhysIndexWithGroupId(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); if (p0 == 0) return 0; auto o=(VehicleAssembleLocoMotion*)(uintptr_t)p0; return (intptr_t)o->getPhysIndexWithGroupId(p1); }
 extern "C" intptr_t stub_VehicleAssembleLocoMotion_getSpeed(...) { return 0; }
 extern "C" intptr_t stub_VehicleAssembleLocoMotion_getSteerLeftAnalog(...) { return 0; }
 extern "C" intptr_t stub_VehicleAssembleLocoMotion_getSteerRightAnalog(...) { return 0; }

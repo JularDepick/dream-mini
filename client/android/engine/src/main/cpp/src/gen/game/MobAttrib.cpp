@@ -206,9 +206,9 @@ void MobAttrib::setMoveBaseSpeed(float arg1, int arg2)
   return;
 }
 
-float MobAttrib::defSpeed2MoveSpeed(int)
+float MobAttrib::defSpeed2MoveSpeed(int speed)
 {
-  return 0.0f;
+  return static_cast<float>(speed) * 10.0f / 440.0f;
 }
 
 void MobAttrib::dropBagsItems()

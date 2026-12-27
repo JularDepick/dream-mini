@@ -183,7 +183,7 @@ public:
   uintptr_t checkPlayerCollisionPlayerBoundBox(uintptr_t v1, uintptr_t p2, uintptr_t p3, uintptr_t v4 = 0, uintptr_t v5 = 0, uintptr_t v6 = 0, uintptr_t v7 = 0, uintptr_t v8 = 0);
   uintptr_t checkNoActorCollisionByMass(float f1, uintptr_t p2, uintptr_t p3);
   uint32_t checkNoGroundCollision(uintptr_t p1);
-  void checkNoCollisionBoundBox(uintptr_t p1, uintptr_t p2);
+  uint32_t checkNoCollisionBoundBox(uintptr_t p1, uintptr_t p2);
   void canPlaceBlockOnSide(uintptr_t p1, int n2, int n3);
   uint32_t canPlaceActorOnSide(int n1, uintptr_t p2, bool b3, int n4, uintptr_t p5, uintptr_t p6, bool b7);
   int getWaterSurfaceBlock(int n1, int n2);

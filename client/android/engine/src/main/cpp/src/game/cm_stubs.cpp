@@ -15,6 +15,7 @@
 #include "gen/game/MapMarkingMgr.h"
 #include "gen/game/ItemIconMgr.h"
 #include "gen/game/AchievementManager.h"
+#include "gen/game/Ogre.h"
 #include "gen/gnustl_abi.h"
 #include <cstdarg>
 #include <android/log.h>
@@ -358,7 +359,7 @@ extern "C" int stub_Ogre_GetNetworkSignal(...) { return 0; }
 extern "C" int stub_Ogre_GetNetworkState(...) { return 0; }
 extern "C" int stub_Ogre_GetProcessUsedMemory(...) { return 0; }
 extern "C" int stub_Ogre_GetSchemeJson(...) { return 0; }
-extern "C" int stub_Ogre_GetTimeStamp(...) { return 0; }
+extern "C" int stub_Ogre_GetTimeStamp(...) { return (int)Ogre::GetTimeStamp(); }
 extern "C" int stub_Ogre_HotfixCopyFile(...) { return 0; }
 extern "C" int stub_Ogre_IsAppExist(...) { return 0; }
 extern "C" int stub_Ogre_IsAppInstall(...) { return 0; }

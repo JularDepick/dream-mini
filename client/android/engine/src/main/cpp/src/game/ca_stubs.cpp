@@ -2,6 +2,7 @@
 #include "src/game/ActorVehicleAssemble.h"
 #include "ca_stubs.h"
 #include "gen/data/google_protobuf_internal_StringTypeHandlerBase.h"
+#include "gen/game/Chunk.h"
 #include "gen/gnustl_abi.h"
 #include <cmath>
 
@@ -67,7 +68,7 @@ extern "C" int stub_ChangeModelMgr_changeActorModel(...) { return 0; }
 extern "C" int stub_ChunkRandGen_getFloat(...) { return 0; }
 extern "C" int stub_ChunkViewer_makeViewChunks(...) { return 0; }
 extern "C" int stub_Chunk_addActor(...) { return 0; }
-extern "C" int stub_Chunk_getBlock(...) { return 0; }
+extern "C" int stub_Chunk_getBlock(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); int p2=va_arg(ap,int); int p3=va_arg(ap,int); va_end(ap); if (p0 == 0) return 0; auto o=(Chunk*)(uintptr_t)p0; return (int)(intptr_t)o->getBlock(p1,p2,p3); }
 extern "C" int stub_Chunk_getTopFilledSegment(...) { return 0; }
 extern "C" int stub_Chunk_removeActor(...) { return 0; }
 extern "C" int stub_ClientActorMgr_spawnItem_2(...) { return 0; }

@@ -7,6 +7,7 @@
 #include "gen/game/PackContainer.h"
 #include "gen/fs/FBSave.h"
 #include <cstdarg>
+#include <cstring>
 
 extern "C" int ClientMob(...) { return 0; }
 extern "C" int ParseAI(...) { return 0; }
@@ -94,7 +95,7 @@ extern "C" int stub_LivingAttrib_getArmorBaseLua(...) { return 0; }
 extern "C" int stub_LivingAttrib_getAttackBaseLua(...) { return 0; }
 extern "C" int stub_LivingAttrib_hasBuffByNature(...) { return 0; }
 extern "C" int stub_LivingAttrib_removeBuffByNature(...) { return 0; }
-extern "C" int stub_MobAttrib_defSpeed2MoveSpeed(...) { return 0; }
+extern "C" int stub_MobAttrib_defSpeed2MoveSpeed(...) { va_list ap; va_start(ap,0); int p0=va_arg(ap,int); va_end(ap); float r=MobAttrib::defSpeed2MoveSpeed(p0); int out; std::memcpy(&out,&r,sizeof(out)); return out; }
 extern "C" int stub_MobAttrib_dropBagsItems(...) { return 0; }
 extern "C" int stub_MobAttrib_dropOneEquipItem(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); auto o=(MobAttrib*)(uintptr_t)p0; o->dropOneEquipItem((EQUIP_SLOT_TYPE)p1); return 0; }
 extern "C" int stub_MobAttrib_equip(...) { return 0; }

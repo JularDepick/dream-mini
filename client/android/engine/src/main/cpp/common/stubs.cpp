@@ -4,9 +4,16 @@
 #include "gen/fs/ArchiveTempMgr.h"
 #include "gen/fs/FileAutoClose.h"
 #include "gen/fs/FBSave.h"
+#include "gen/game/AccountData.h"
+#include "gen/game/ActorAttrib.h"
+#include "gen/game/ActorBody.h"
 #include "gen/game/BackPack.h"
 #include "gen/game/BackPackGrid.h"
+#include "gen/game/DefManager.h"
+#include "gen/game/LivingAttrib.h"
 #include "gen/game/PackContainer.h"
+#include "game/World.h"
+#include "gen/game/PlayerAttrib.h"
 #include "gen/game/PlayerLevelMode.h"
 #include <cstdarg>
 #include <cstring>
@@ -69,7 +76,7 @@ extern "C" int __aeabi_fmul(...) { return (int)0; }
 extern "C" int stub_ActorLocoMotion_addMotion(...) { return (int)0; }
 extern "C" unsigned int iRam00939590 = 0;
 extern "C" int stub_LivingAttrib_isNewStatus(...) { return (int)0; }
-extern "C" int stub_LivingAttrib_getModAttrib(...) { return (int)0; }
+extern "C" int stub_LivingAttrib_getModAttrib(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); if (p0 == 0) return 0; auto o=(LivingAttrib*)(uintptr_t)p0; return (int)o->getModAttrib(p1); }
 extern "C" int __aeabi_f2iz(...) { return (int)0; }
 extern "C" unsigned int iRam0093961c = 0;
 extern "C" int __aeabi_idivmod(...) { return (int)0; }
@@ -103,7 +110,7 @@ extern "C" int stub_ActorBody_getHPVisible(...) { return (int)0; }
 extern "C" unsigned int iRam00939a78 = 0;
 extern "C" intptr_t stub_ClientManager_getCurGame(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ClientManager*)(uintptr_t)p0; return (int)(intptr_t)o->getCurGame(); }
 extern "C" unsigned int iRam00939a7c = 0;
-extern "C" int stub_ActorBody_setHPVisible(...) { return (int)0; }
+extern "C" int stub_ActorBody_setHPVisible(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); if (p0 != 0) ((ActorBody*)(uintptr_t)p0)->setHPVisible(p1 != 0); return 0; }
 extern "C" int stub_ActorBody_setHPColor(...) { return (int)0; }
 extern "C" unsigned int iRam00939a80 = 0;
 extern "C" unsigned int iRam00939a84 = 0;
@@ -210,7 +217,7 @@ extern "C" unsigned int iRam0093b4fc = 0;
 extern "C" int stub_LivingAttrib_addEquipBuff(...) { return (int)0; }
 extern "C" unsigned int iRam0093b83c = 0;
 extern "C" unsigned int iRam0093b840 = 0;
-extern "C" int stub_World_checkNoCollisionBoundBox(...) { return (int)0; }
+extern "C" int stub_World_checkNoCollisionBoundBox(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p2=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); if (p0 == 0) return 0; auto o=(World*)(uintptr_t)p0; return (int)o->checkNoCollisionBoundBox(p1,p2); }
 extern "C" int stub_World_checkNoGroundCollision(...) { return (int)0; }
 extern "C" unsigned int iRam0093b844 = 0;
 extern "C" unsigned int iRam0093b908 = 0;
@@ -222,7 +229,7 @@ extern "C" unsigned int uRam0093ba64 = 0;
 extern "C" unsigned int iRam0093ba6c = 0;
 extern "C" int stub_ActorBody_stub_m_setScale(...) { return (int)0; }
 extern "C" unsigned int iRam0093ba68 = 0;
-extern "C" int stub_ActorBody_setRealScale(...) { return (int)0; }
+extern "C" int stub_ActorBody_setRealScale(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uint32_t bits=(uint32_t)va_arg(ap,uint32_t); va_end(ap); if (p0 != 0) { float value; memcpy(&value,&bits,sizeof(value)); ((ActorBody*)(uintptr_t)p0)->setRealScale(value); } return 0; }
 extern "C" int stub_m_updateBound(...) { return (int)0; }
 extern "C" int stub_m_updateAttackBound(...) { return (int)0; }
 extern "C" int func_0x00642544(...) { return (int)0; }
@@ -387,9 +394,9 @@ extern "C" unsigned int stub_d_BackPack_this = 0;
 extern "C" int stub_BackPack_getGridItem(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); auto o=(BackPack*)(uintptr_t)p0; return (int)o->getGridItem(p1); }
 extern "C" int stub_BackPack_getGridEnchantNum(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); auto o=(BackPack*)(uintptr_t)p0; return (int)o->getGridEnchantNum(p1); }
 extern "C" unsigned int iRam0093e154 = 0;
-extern "C" intptr_t stub_DefManager_getItemDef(...) { return (int)0; }
+extern "C" intptr_t stub_DefManager_getItemDef(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); int p2=va_arg(ap,int); va_end(ap); if (p0 == 0) return 0; auto o=(DefManager*)(uintptr_t)p0; return (intptr_t)o->getItemDef(p1,p2 != 0); }
 extern "C" unsigned int iRam0093e158 = 0;
-extern "C" int stub_DefManager_getEnchantDef(...) { return (int)0; }
+extern "C" int stub_DefManager_getEnchantDef(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); if (p0 == 0) return 0; auto o=(DefManager*)(uintptr_t)p0; return (int)o->getEnchantDef(p1); }
 extern "C" intptr_t stub_BackPack_getGridEnchantId(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); int p2=va_arg(ap,int); va_end(ap); auto o=(BackPack*)(uintptr_t)p0; return (intptr_t)o->getGridEnchantId(p1,p2); }
 extern "C" unsigned int iRam0093e3f4 = 0;
 extern "C" int stub_DefManager_getEnchantMentDef(...) { return (int)0; }
@@ -403,26 +410,26 @@ extern "C" int stub_m_getCurShortcut(...) { return (int)0; }
 extern "C" int stub_m_getShortcutStartIndex(...) { return (int)0; }
 extern "C" unsigned int iRam0093e5b0 = 0;
 extern "C" int stub_PlayerAttrib_onCurToolUsed(...) { return (int)0; }
-extern "C" int stub_BackPack_getContainer(...) { return (int)0; }
-extern "C" int stub_BackPackGrid_getNum(...) { return (int)0; }
+extern "C" int stub_BackPack_getContainer(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); auto o=(BackPack*)(uintptr_t)p0; return (int)o->getContainer(p1); }
+extern "C" int stub_BackPackGrid_getNum(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(BackPackGrid*)(uintptr_t)p0; return (int)o->getNum(); }
 extern "C" int stub_BackPackGrid_getIndex(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(BackPackGrid*)(uintptr_t)p0; return (int)(intptr_t)o->getIndex(); }
-extern "C" int stub_BackPack_afterChangeGrid(...) { return (int)0; }
-extern "C" int stub_BackPackGrid_setNum(...) { return (int)0; }
+extern "C" int stub_BackPack_afterChangeGrid(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); auto o=(BackPack*)(uintptr_t)p0; o->afterChangeGrid(p1); return 0; }
+extern "C" int stub_BackPackGrid_setNum(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); auto o=(BackPackGrid*)(uintptr_t)p0; o->setNum(p1); return 0; }
 extern "C" unsigned int iRam0093ea24 = 0;
 extern "C" unsigned int iRam0093ea28 = 0;
 extern "C" unsigned int iRam0093ea2c = 0;
 extern "C" int stub_ActorTrader_resetItems(...) { return (int)0; }
-extern "C" int stub_PlayerAttrib_addExp(...) { return (int)0; }
-extern "C" int stub_BackPackGrid_getDuration(...) { return (int)0; }
+extern "C" int stub_PlayerAttrib_addExp(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); auto o=(PlayerAttrib*)(uintptr_t)p0; o->addExp(p1); return 0; }
+extern "C" int stub_BackPackGrid_getDuration(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(BackPackGrid*)(uintptr_t)p0; return (int)o->getDuration(); }
 extern "C" unsigned int iRam0093ea30 = 0;
 extern "C" unsigned int iRam0093ea34 = 0;
-extern "C" intptr_t stub_DefManager_getToolDef(...) { return (int)0; }
-extern "C" int stub_BackPackGrid_setDuration(...) { return (int)0; }
-extern "C" int stub_BackPackGrid_getNumEnchant(...) { return (int)0; }
-extern "C" int stub_BackPackGrid_getIthEnchant(...) { return (int)0; }
-extern "C" int stub_BackPackGrid_onEnchantChange(...) { return (int)0; }
+extern "C" intptr_t stub_DefManager_getToolDef(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); if (p0 == 0) return 0; auto o=(DefManager*)(uintptr_t)p0; return (intptr_t)o->getToolDef(p1); }
+extern "C" int stub_BackPackGrid_setDuration(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); auto o=(BackPackGrid*)(uintptr_t)p0; o->setDuration(p1); return 0; }
+extern "C" int stub_BackPackGrid_getNumEnchant(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(BackPackGrid*)(uintptr_t)p0; return (int)o->getNumEnchant(); }
+extern "C" int stub_BackPackGrid_getIthEnchant(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); auto o=(BackPackGrid*)(uintptr_t)p0; return (int)o->getIthEnchant(p1); }
+extern "C" int stub_BackPackGrid_onEnchantChange(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); auto o=(BackPackGrid*)(uintptr_t)p0; o->onEnchantChange(p1); return 0; }
 extern "C" unsigned int iRam0093ea3c = 0;
-extern "C" int stub_BackPackGrid_addDuration(...) { return (int)0; }
+extern "C" int stub_BackPackGrid_addDuration(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); int p2=va_arg(ap,int); va_end(ap); auto o=(BackPackGrid*)(uintptr_t)p0; return o->addDuration(p1,p2 != 0); }
 extern "C" int stub_DefManager_getExtremityScoreDef(...) { return (int)0; }
 extern "C" unsigned int iRam0093ea38 = 0;
 extern "C" int func_0x00642448(...) { return (int)0; }
@@ -432,7 +439,7 @@ extern "C" unsigned int iRam0093ed30 = 0;
 extern "C" unsigned int iRam0093ed34 = 0;
 extern "C" int stub_PlayerAttrib_getExp(...) { return (int)0; }
 extern "C" unsigned int iRam0093ed38 = 0;
-extern "C" int stub_BackPack_mendItem(...) { return (int)0; }
+extern "C" int stub_BackPack_mendItem(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); int p2=va_arg(ap,int); va_end(ap); auto o=(BackPack*)(uintptr_t)p0; o->mendItem(p1,p2); return 0; }
 extern "C" unsigned int iRam0093eeb8 = 0;
 extern "C" unsigned int iRam0093efac = 0;
 extern "C" unsigned int iRam0093efb0 = 0;
@@ -502,7 +509,7 @@ extern "C" unsigned int iRam0093f764 = 0;
 extern "C" unsigned int iRam0093f8d8 = 0;
 extern "C" unsigned int iRam0093fc90 = 0;
 extern "C" int func_0x0185d264(...) { return (int)0; }
-extern "C" int stub_BackPackGrid_getItemID(...) { return (int)0; }
+extern "C" int stub_BackPackGrid_getItemID(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(BackPackGrid*)(uintptr_t)p0; return (int)o->getItemID(); }
 extern "C" unsigned int iRam0093fc94 = 0;
 extern "C" unsigned int iRam0093fcac = 0;
 extern "C" int func_0x018455bc(...) { return (int)0; }
@@ -556,7 +563,7 @@ extern "C" int __cxa_end_cleanup(...) { return (int)0; }
 #endif
 extern "C" unsigned int iRam009402a8 = 0;
 extern "C" unsigned int iRam0094059c = 0;
-extern "C" int stub_AccountData_getGenuisLv(...) { return (int)0; }
+extern "C" int stub_AccountData_getGenuisLv(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); if (p0 == 0) return -1; auto o=(AccountData*)(uintptr_t)p0; return (int)o->getGenuisLv((char)p1); }
 extern "C" unsigned int iRam009405a0 = 0;
 extern "C" unsigned int iRam009405a4 = 0;
 extern "C" unsigned int iRam009405a8 = 0;
@@ -919,7 +926,7 @@ extern "C" unsigned int iRam009440ac = 0;
 extern "C" int stub_DefManager_getNpcShopDef(...) { return (int)0; }
 extern "C" unsigned int iRam009440b0 = 0;
 extern "C" unsigned int iRam009440b4 = 0;
-extern "C" int stub_PlayerAttrib_setExp(...) { return (int)0; }
+extern "C" int stub_PlayerAttrib_setExp(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); auto o=(PlayerAttrib*)(uintptr_t)p0; o->setExp(p1); return 0; }
 extern "C" int stub_DefManager_getItemDefAutoUseForeignID(...) { return (int)0; }
 extern "C" unsigned int uRam009440b8 = 0;
 extern "C" unsigned int uRam009440bc = 0;
@@ -1795,7 +1802,7 @@ extern "C" unsigned int uRam00958874 = 0;
 extern "C" unsigned int iRam00958878 = 0;
 extern "C" unsigned int uRam00958980 = 0;
 extern "C" int stub_ProjectileFactory_throwItemByActorSpecifyTransform(...) { return (int)0; }
-extern "C" int stub_BackPackGrid_getEnchants(...) { return (int)0; }
+extern "C" int stub_BackPackGrid_getEnchants(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(BackPackGrid*)(uintptr_t)p0; return o->getEnchants(); }
 extern "C" int stub_ClientActorProjectile_setProperty(...) { return (int)0; }
 extern "C" unsigned int uRam0095887c = 0;
 extern "C" unsigned int iRam00958c50 = 0;
@@ -2472,11 +2479,11 @@ extern "C" int stub_ClientActorMgr_findMobByWID(...) { return (int)0; }
 extern "C" unsigned int uRam00960d7c = 0;
 extern "C" unsigned int iRam00960d80 = 0;
 extern "C" unsigned int uRam00960d88 = 0;
-extern "C" int stub_BackPackGrid_isEmpty(...) { return (int)0; }
-extern "C" int stub_BackPackGrid_addNum(...) { return (int)0; }
-extern "C" int stub_BackPackGrid_clear(...) { return (int)0; }
+extern "C" int stub_BackPackGrid_isEmpty(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(BackPackGrid*)(uintptr_t)p0; return o->isEmpty() ? 1 : 0; }
+extern "C" int stub_BackPackGrid_addNum(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); auto o=(BackPackGrid*)(uintptr_t)p0; return (int)o->addNum(p1); }
+extern "C" int stub_BackPackGrid_clear(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(BackPackGrid*)(uintptr_t)p0; o->clear(); return 0; }
 extern "C" unsigned int iRam00960d84 = 0;
-extern "C" int stub_BackPackGrid_setItem(...) { return (int)0; }
+extern "C" int stub_BackPackGrid_setItem(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); int p2=va_arg(ap,int); va_end(ap); auto o=(BackPackGrid*)(uintptr_t)p0; o->setItem(*reinterpret_cast<BackPackGrid const*>(p1),p2); return 0; }
 extern "C" int stub_game_hc_PB_UpdateMobBackpackHC_PB_UpdateMobBackpackHC(...) { return (int)0; }
 extern "C" int stub_google_protobuf_internal_RepeatedPtrFieldBase_Reserve(...) { return (int)0; }
 extern "C" int stub_game_common_PB_ItemData_PB_ItemData(...) { return (int)0; }
@@ -2744,7 +2751,7 @@ extern "C" unsigned int iRam00965684 = 0;
 extern "C" unsigned int iRam00965688 = 0;
 extern "C" unsigned int iRam00965e54 = 0;
 extern "C" unsigned int iRam00965e58 = 0;
-extern "C" int stub_BackPack_clearEnchant(...) { return (int)0; }
+extern "C" int stub_BackPack_clearEnchant(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); auto o=(BackPack*)(uintptr_t)p0; o->clearEnchant(p1); return 0; }
 extern "C" int stub_BackPack_stub_m_enchant(...) { return (int)0; }
 extern "C" unsigned int iRam00965e5c = 0;
 extern "C" int stub_BackPack_getEmptyShortcutIndex(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(BackPack*)(uintptr_t)p0; return o->getEmptyShortcutIndex(); }
@@ -2831,7 +2838,23 @@ extern "C" int stub_MotionControl_stub_m_update(...) { return (int)0; }
 extern "C" int stub_GameEventQue_postFinishPlaySound(...) { return (int)0; }
 extern "C" int stub_HomeLandMgr_isHomelandAnimals(...) { return (int)0; }
 extern "C" int stub_GameEventQue_postPlayerDigBlockEnd(...) { return (int)0; }
-extern "C" int stub_BackPack_replaceItem(...) { return (int)0; }
+extern "C" int stub_BackPack_replaceItem(...) {
+  va_list ap;
+  va_start(ap,0);
+  uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t);
+  int p1=va_arg(ap,int);
+  int p2=va_arg(ap,int);
+  int p3=va_arg(ap,int);
+  int p4=va_arg(ap,int);
+  int p5=va_arg(ap,int);
+  int* p6=va_arg(ap,int*);
+  void* p7=va_arg(ap,void*);
+  char const* p8=va_arg(ap,char const*);
+  va_end(ap);
+  auto o=(BackPack*)(uintptr_t)p0;
+  o->replaceItem(p1,p2,p3,p4,p5,p6,p7,p8);
+  return 0;
+}
 extern "C" int stub_operator_delete(...) { return (int)0; }
 extern "C" int stub_m_getContainersPassword(...) { return (int)0; }
 extern "C" int stub_DefManager_isNpcTrade(...) { return (int)0; }
@@ -2892,7 +2915,7 @@ extern "C" int stub_m_checkAllSaveItemCanGet(...) { return (int)0; }
 extern "C" int stub_ActorAttrib_setHpForTrigger(...) { return (int)0; }
 extern "C" int stub_PlayerAttrib_setFoodMaxLevel(...) { return (int)0; }
 extern "C" int stub_PlayerAttrib_setFoodLevel(...) { return (int)0; }
-extern "C" int stub_ActorAttrib_setSpeedAtt(...) { return (int)0; }
+extern "C" int stub_ActorAttrib_setSpeedAtt(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); uint32_t bits=(uint32_t)va_arg(ap,uint32_t); va_end(ap); if (p0 != 0) { float value; memcpy(&value,&bits,sizeof(value)); ((ActorAttrib*)(uintptr_t)p0)->setSpeedAtt(p1,value); } return 0; }
 extern "C" int stub_LivingAttrib_setAttackBaseLua(...) { return (int)0; }
 extern "C" int stub_LivingAttrib_setArmorBaseLua(...) { return (int)0; }
 extern "C" int LoadActorBuffs(...) { return (int)0; }
@@ -2921,10 +2944,10 @@ extern "C" unsigned int iRam00a63b48 = 0;
 extern "C" unsigned int iRam00a63b4c = 0;
 extern "C" unsigned int iRam00a63b50 = 0;
 extern "C" int stub_PlayerAttrib_getFoodMaxLevel(...) { return (int)0; }
-extern "C" int stub_ActorAttrib_getSpeedAtt(...) { return (int)0; }
+extern "C" int stub_ActorAttrib_getSpeedAtt(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); if (p0 == 0) return 0; auto o=(ActorAttrib*)(uintptr_t)p0; return (int)o->getSpeedAtt(p1); }
 extern "C" int stub_PlayerAttrib_getCurLevelExp(...) { return (int)0; }
 extern "C" int stub_PlayerAttrib_getCurLevel(...) { return (int)0; }
-extern "C" int stub_LivingAttrib_getAttackAndDefenseBase(...) { return (int)0; }
+extern "C" int stub_LivingAttrib_getAttackAndDefenseBase(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); int p2=va_arg(ap,int); va_end(ap); if (p0 == 0) return 0; auto o=(LivingAttrib*)(uintptr_t)p0; return (int)o->getAttackAndDefenseBase(p1,p2 != 0); }
 extern "C" int SaveActorBuffs(...) { return (int)0; }
 extern "C" int stub_FBSave_CreateRoleBaseAttr(...) { return (int)0; }
 extern "C" int SavePackContainer(...) {

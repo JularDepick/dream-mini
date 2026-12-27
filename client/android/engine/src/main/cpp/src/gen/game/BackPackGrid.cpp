@@ -982,10 +982,39 @@ void BackPackGrid::setIndex(int n1)
 }
 
 // ---- setItem @ 006f8bdc
-void BackPackGrid::setItem(BackPackGrid const& arg1, int)
+void BackPackGrid::setItem(BackPackGrid const& src, int num)
 {
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(uintptr_t)&arg1;
-  return;
+  f0024_ptr = src.f0024_ptr;
+  f0008_u32 = src.f0008_u32;
+  uint32_t srcNum = (uRam006f7f80 ^ src.f0004_u32) & 0x7fffffffU;
+  setNum(num < 0 ? static_cast<int>(srcNum) : num);
+
+  uint32_t index = static_cast<uint32_t>(getIndex());
+  if (index + 0xffff9688U > 999U) {
+    f0028_u32 = src.f0028_u32;
+  }
+
+  f0030_u32 = src.f0030_u32;
+  f002c_u32 = src.f002c_u32;
+  f000c_u32 = src.f000c_u32;
+  if (static_cast<int>(f000c_u32) > 0) {
+    f0010_u32 = src.f0010_u32;
+    if (f000c_u32 != 1) {
+      f0014_u32 = src.f0014_u32;
+      if (f000c_u32 != 2) {
+        f0018_u32 = src.f0018_u32;
+        if (f000c_u32 != 3) {
+          f001c_u32 = src.f001c_u32;
+          if (f000c_u32 != 4) {
+            f0020_u32 = src.f0020_u32;
+          }
+        }
+      }
+    }
+  }
+
+  gnustl_abi::assign_share(f0034_u32, src.f0034_u32);
+  gnustl_abi::assign_share(f0038_u32, src.f0038_u32);
 }
 
 // ---- setItem @ 006f8450

@@ -1,6 +1,9 @@
 #include "prelude.h"
 #include "stubs.h"
 #include "g6_stubs.h"
+#include "gen/game/BackPackGrid.h"
+#include "gen/game/WorldBed.h"
+#include <cstdarg>
 
 extern "C" intptr_t stub_AIFunctionMgr_getDisposition(...) { return 0; }
 extern "C" intptr_t stub_MobAttrib_MobAttrib(...) { return 0; }
@@ -19,7 +22,7 @@ extern "C" intptr_t stub_ActorLavaBall_ActorLavaBall_2(...) { return 0; }
 extern "C" intptr_t stub_ActorLocoMotion_setLookDir(...) { return 0; }
 extern "C" intptr_t stub_Array_import(...) { return 0; }
 extern "C" intptr_t stub_Array_json(...) { return 0; }
-extern "C" intptr_t stub_BackPackGrid_setUserdataStr(...) { return 0; }
+extern "C" intptr_t stub_BackPackGrid_setUserdataStr(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); char const* p1=va_arg(ap,char const*); va_end(ap); auto o=(BackPackGrid*)(uintptr_t)p0; o->setUserdataStr(p1 != nullptr ? p1 : ""); return 0; }
 extern "C" intptr_t stub_ClientActorMgr_selectNearAllMobs(...) { return 0; }
 extern "C" intptr_t stub_ClientActorMgr_selectNearAllPlayers(...) { return 0; }
 extern "C" intptr_t stub_ClientActorMgr_selectNearPlayer(...) { return 0; }
@@ -85,7 +88,7 @@ extern "C" intptr_t stub_UndoOperationManager_saveRolePosOperation(...) { return
 extern "C" intptr_t stub_UndoOperationRolePosition_saveChangeStatus(...) { return 0; }
 extern "C" intptr_t stub_VillagerAttrib_setExtremisVal(...) { return 0; }
 extern "C" intptr_t stub_VillagerAttrib_setHugger(...) { return 0; }
-extern "C" intptr_t stub_WorldBed_setBedStatus(...) { return 0; }
+extern "C" intptr_t stub_WorldBed_setBedStatus(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); if (p0 != 0) ((WorldBed*)(uintptr_t)p0)->setBedStatus((short)p1); return 0; }
 extern "C" intptr_t stub_WorldManager_addBossPoint(...) { return 0; }
 extern "C" intptr_t stub_WorldManager_addNewVillager(...) { return 0; }
 extern "C" intptr_t stub_WorldManager_addUnlockItem(...) { return 0; }

@@ -3289,6 +3289,7 @@ undefined4 DefManager::getBookDefByItemID(int param_1)
 // 故先返回 0(未命中), 不伪造命中结果.
 undefined4 DefManager::getItemDef(int param_1, bool param_2)
 {
+  preLoadItemCSV();
   (void)param_1;
   (void)param_2;
   return 0;
@@ -3296,12 +3297,14 @@ undefined4 DefManager::getItemDef(int param_1, bool param_2)
 
 undefined4 DefManager::getEnchantDef(int param_1)
 {
+  preLoadEnchantCSV();
   (void)param_1;
   return 0;
 }
 
 undefined4 DefManager::getToolDef(int param_1)
 {
+  preLoadToolCSV();
   (void)param_1;
   return 0;
 }
