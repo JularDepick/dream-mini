@@ -287,8 +287,26 @@ void physx::PxVehicleDriveSmoothAnalogRawInputsAndSetAnalogInputs(physx::PxVehic
 {
 }
 
-void physx::PxVehicleDriveSmoothDigitalRawInputsAndSetAnalogInputs(physx::PxVehicleKeySmoothingData const&, _cg_tmpl_physx_PxFixedSizeLookupTable_8u_const const&, physx::PxVehicleDrive4WRawInputData const&, float, bool, physx::PxVehicleWheels const&, physx::PxVehicleDriveDynData&)
+void physx::PxVehicleDriveSmoothDigitalRawInputsAndSetAnalogInputs(physx::PxVehicleKeySmoothingData const& a1, _cg_tmpl_physx_PxFixedSizeLookupTable_8u_const const& a2, physx::PxVehicleDrive4WRawInputData const& a3, float a4, bool a5, physx::PxVehicleWheels const& a6, physx::PxVehicleDriveDynData& a7)
 {
+  /* 原库按 4 个数字键读取模拟量, 经 processDigitalValue 平滑写回 a7 的槽 0..3, 并复制 0x20/0x21 两个状态字节. */
+  uintptr_t const dyn = reinterpret_cast<uintptr_t>(&a7);
+  uintptr_t const vt = *reinterpret_cast<uintptr_t const *>(dyn);
+  auto const getInput = reinterpret_cast<float (*)(uintptr_t, unsigned int)>(
+      *reinterpret_cast<uintptr_t const *>(vt + 0x00));
+  auto const setInput = reinterpret_cast<void (*)(uintptr_t, unsigned int, float)>(
+      *reinterpret_cast<uintptr_t const *>(vt + 0x04));
+  auto const* const raw = reinterpret_cast<unsigned char const*>(&a3);
+  auto* const out = reinterpret_cast<unsigned char*>(&a7);
+  out[0x41] = raw[0x20];
+  out[0x42] = raw[0x21];
+  for (unsigned int slot = 0; slot < 4; ++slot) {
+    float const prev = getInput(dyn, slot);
+    float const v = static_cast<float>(processDigitalValue(
+        raw[4 + slot], a1, prev < 0.0f, a4, prev));
+    setInput(dyn, slot, v);
+  }
+  return;
 }
 
 void physx::PxVehicleDriveTankSmoothAnalogRawInputsAndSetAnalogInputs(physx::PxVehiclePadSmoothingData const&, physx::PxVehicleDriveTankRawInputData const&, float, physx::PxVehicleDriveTank&)

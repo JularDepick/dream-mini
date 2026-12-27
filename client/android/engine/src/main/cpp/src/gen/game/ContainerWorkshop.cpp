@@ -5,6 +5,7 @@
 #include "gen/th_abi.h"
 #include <cstring>
 #include "game/gp8_rt.h"
+#include "gen/gnustl_abi.h"
 
 ContainerWorkshop::ContainerWorkshop()
 {
@@ -202,6 +203,20 @@ void ContainerWorkshop::calConnectCoreBlockMap(WCoord const&)
 
 void ContainerWorkshop::calVehicleCentroid()
 {
+  /* 原库以 getCenterPos 取得中心, 将 +0x20c/+0x210/+0x214 的浮点偏移按 +0x12c 整数缩放后加到中心三轴并写回 +0x13c/+0x140/+0x144. */
+  if (f0020_ptr == 0) {
+    return;
+  }
+  uintptr_t const self = reinterpret_cast<uintptr_t>(this);
+  WCoord const center = getCenterPos(static_cast<int32_t>(f00bc_u32), static_cast<int32_t>(f00c0_u32), static_cast<int32_t>(f00c4_u32));
+  float const denom = static_cast<float>(static_cast<int32_t>(f012c_u32));
+  int32_t const qy = static_cast<int32_t>(*reinterpret_cast<float const *>(self + 0x210) / denom);
+  int32_t const qz = static_cast<int32_t>(*reinterpret_cast<float const *>(self + 0x214) / denom);
+  int32_t const qx = static_cast<int32_t>(*reinterpret_cast<float const *>(self + 0x20c) / denom);
+  *reinterpret_cast<int32_t *>(self + 0x13c) = center.x + qx;
+  *reinterpret_cast<int32_t *>(self + 0x140) = center.y + qy;
+  *reinterpret_cast<int32_t *>(self + 0x144) = center.z + qz;
+  return;
 }
 
 void ContainerWorkshop::calculateConnectMap()
@@ -332,8 +347,32 @@ WCoord ContainerWorkshop::getCenterPos(int a1, int a2, int a3)
   return out;
 }
 
-void ContainerWorkshop::getFromPartInfo(WCoord, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord&)
+void ContainerWorkshop::getFromPartInfo(WCoord a1, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord& a2)
 {
+  WCoord const base = GetAbsoluteStartPos();
+  gnustl_abi::Vec &out = *reinterpret_cast<gnustl_abi::Vec *>(&a2);
+  out.end = out.begin;
+  uint32_t const *it = reinterpret_cast<uint32_t const *>(static_cast<uintptr_t>(f0238_ptr));
+  uint32_t const *const end = reinterpret_cast<uint32_t const *>(static_cast<uintptr_t>(f023c_ptr));
+  for (; it != end; it += 3) {
+    uint32_t const key = it[1];
+    if ((it[2] & 0xffu) == (uint32_t)'2') {
+      continue;
+    }
+    if ((static_cast<int32_t>(key) >> 10) + base.x != a1.x ||
+        static_cast<int32_t>((key >> 5) & 0x1fu) + base.y != a1.y ||
+        static_cast<int32_t>(key & 0x1fu) + base.z != a1.z) {
+      continue;
+    }
+    uint32_t const packed = it[0];
+    WCoord item;
+    item.x = (static_cast<int32_t>(packed) >> 10) + base.x;
+    item.y = static_cast<int32_t>((packed >> 5) & 0x1fu) + base.y;
+    item.z = static_cast<int32_t>(packed & 0x1fu) + base.z;
+    uint32_t const at = gnustl_abi::vec_push_slot(out, sizeof(WCoord));
+    *reinterpret_cast<WCoord *>(static_cast<uintptr_t>(at)) = item;
+  }
+  return;
 }
 
 int ContainerWorkshop::getOriGroupid(WCoord const&)
@@ -346,8 +385,32 @@ int ContainerWorkshop::getPartsNum(int, bool)
   return (int)0;
 }
 
-void ContainerWorkshop::getToPartInfo(WCoord, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord&)
+void ContainerWorkshop::getToPartInfo(WCoord a1, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord& a2)
 {
+  WCoord const base = GetAbsoluteStartPos();
+  gnustl_abi::Vec &out = *reinterpret_cast<gnustl_abi::Vec *>(&a2);
+  out.end = out.begin;
+  uint32_t const *it = reinterpret_cast<uint32_t const *>(static_cast<uintptr_t>(f0238_ptr));
+  uint32_t const *const end = reinterpret_cast<uint32_t const *>(static_cast<uintptr_t>(f023c_ptr));
+  for (; it != end; it += 3) {
+    uint32_t const key = it[0];
+    if ((it[2] & 0xffu) == (uint32_t)'2') {
+      continue;
+    }
+    if ((static_cast<int32_t>(key) >> 10) + base.x != a1.x ||
+        static_cast<int32_t>((key >> 5) & 0x1fu) + base.y != a1.y ||
+        static_cast<int32_t>(key & 0x1fu) + base.z != a1.z) {
+      continue;
+    }
+    uint32_t const packed = it[1];
+    WCoord item;
+    item.x = (static_cast<int32_t>(packed) >> 10) + base.x;
+    item.y = static_cast<int32_t>((packed >> 5) & 0x1fu) + base.y;
+    item.z = static_cast<int32_t>(packed & 0x1fu) + base.z;
+    uint32_t const at = gnustl_abi::vec_push_slot(out, sizeof(WCoord));
+    *reinterpret_cast<WCoord *>(static_cast<uintptr_t>(at)) = item;
+  }
+  return;
 }
 
 void ContainerWorkshop::goInOutVehicleWorkshop(int)

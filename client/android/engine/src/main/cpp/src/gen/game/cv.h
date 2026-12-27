@@ -149,7 +149,7 @@ void getPerspectiveTransform(_cg_tmpl_cv_Point_float_const, _cg_tmpl_cv_Point_fl
 undefined4 getPerspectiveTransform(cv::_InputArray const&, cv::_InputArray const&);  // 0x01719a80
 void getRotationMatrix2D(_cg_tmpl_cv_Point_float, double, double);  // 0x0170a218
 void getRowSumFilter(int, int, int, int);  // 0x01807898
-void getSeqElem(CvSeq const*, int);  // 0x017580ec
+signed char* getSeqElem(CvSeq const*, int);  // 0x017580ec
 void getTextSize(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int, double, int, int*);  // 0x01824420
 undefined4 getThreadNum();  // 0x016cc8ec
 longlong getTickCount();  // 0x016e2298

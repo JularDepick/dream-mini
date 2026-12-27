@@ -3,6 +3,7 @@
 #include "gen/game/BluePrint.h"
 #include "gen/game/WCoord.h"
 #include "gen/th_abi.h"
+#include "gen/gnustl_abi.h"
 
 BluePrint::BluePrint()
 {
@@ -29,10 +30,33 @@ BluePrint::~BluePrint()
 {
 }
 
+void BluePrint::addMaterial(int a1)
+{
+  /* 原库按 0x24 字节条目查首字段 id, 命中则第二字段加一; 未命中追加新条目. */
+  gnustl_abi::Vec &vec = *reinterpret_cast<gnustl_abi::Vec *>(reinterpret_cast<char *>(this) + 0x6c);
+  uint32_t const count = gnustl_abi::vec_size(vec, 0x24);
+  for (uint32_t i = 0; i < count; ++i) {
+    int32_t *const entry = reinterpret_cast<int32_t *>(static_cast<uintptr_t>(vec.begin + i * 0x24));
+    if (entry[0] == a1) {
+      entry[1] += 1;
+      return;
+    }
+  }
+  uint32_t const at = gnustl_abi::vec_push_slot(vec, 0x24);
+  int32_t *const entry = reinterpret_cast<int32_t *>(static_cast<uintptr_t>(at));
+  entry[0] = a1;
+  entry[1] = 1;
+  entry[2] = -1;
+  entry[3] = 0;
+  for (int i = 4; i < 9; ++i) {
+    entry[i] = 0;
+  }
+  return;
+}
+
 void BluePrint::addMaterial(WorldContainer*)
 {
 }
-
 undefined4 BluePrint::buildBluePrintOneBlock(World*, WCoord, int, ContainerBuildBluePrint*, int)
 {
   return (undefined4)0;

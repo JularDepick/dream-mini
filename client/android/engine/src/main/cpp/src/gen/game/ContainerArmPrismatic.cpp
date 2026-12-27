@@ -144,8 +144,29 @@ undefined4 ContainerArmPrismatic::getBindUnit()
   return (*(unsigned int *)((char *)thAt<0x50>(this)));
 }
 
-void ContainerArmPrismatic::setActionerStep(int, int)
+void ContainerArmPrismatic::setActionerStep(int a1, int a2)
 {
+  /* 原库: +0x64 为 1/4 时返回, 相同步长不重复设置, 其余按差值整数除法更新 +0x94..+0x9c. */
+  uintptr_t const self = reinterpret_cast<uintptr_t>(this);
+  int32_t const mode = *reinterpret_cast<int32_t const *>(self + 0x64);
+  if (mode == 1 || mode == 4) {
+    return;
+  }
+  int32_t const oldStep = *reinterpret_cast<int32_t const *>(self + 0x84);
+  if (oldStep == a1) {
+    return;
+  }
+  *reinterpret_cast<int32_t *>(self + 0x70) = a1;
+  int32_t const delta = a1 > oldStep ? a1 - oldStep : oldStep - a1;
+  int32_t const divided = a2 / delta;
+  if (divided > 0) {
+    *reinterpret_cast<int32_t *>(self + 0x94) = divided;
+  } else {
+    *reinterpret_cast<int32_t *>(self + 0x94) = 1;
+    *reinterpret_cast<int32_t *>(self + 0x9c) = 1;
+  }
+  *reinterpret_cast<int32_t *>(self + 0x98) = 0;
+  return;
 }
 
 // ---- setBindJoint @ 00dcf1ac

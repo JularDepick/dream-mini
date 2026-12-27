@@ -7,6 +7,8 @@
 #include "gen/render/Ogre_BoxBound.h"
 #include "gen/render/Ogre_Vector3.h"
 #include "gen/th_abi.h"
+#include "gen/gnustl_abi.h"
+#include "ogre/utils/OgreLockSection.h"
 
 #include <cstdint>
 #include <cstring>
@@ -316,6 +318,39 @@ void BlockGeomTemplate::loadFromXML(Ogre::XMLNode&)
 
 void BlockGeomTemplate::loadMeshSync()
 {
+  /* 原库加锁后遍历 +0x40 的 16 字节模型配置表, 有文件名走模型加载, 空文件名但已有子网格时走非模型加载; 最后逐个析构并清空表. */
+  char *const self = reinterpret_cast<char *>(this);
+  if (*reinterpret_cast<uint8_t *>(self + 0x4c) != 0) {
+    return;
+  }
+  Ogre::LockSection *const lock = *reinterpret_cast<Ogre::LockSection **>(self + 8);
+  Ogre::lockIf(lock);
+  gnustl_abi::Vec &models = *reinterpret_cast<gnustl_abi::Vec *>(self + 0x40);
+  if (models.begin == models.end) {
+    Ogre::unlockIf(lock);
+    return;
+  }
+  uint32_t const begin = models.begin;
+  uint32_t const end = models.end;
+  for (uint32_t rec = begin; rec != end; rec += 0x10) {
+    uint32_t const rep = *reinterpret_cast<uint32_t const *>(static_cast<uintptr_t>(rec));
+    if (rep != 0 && gnustl_abi::length(rep) != 0) {
+      loadMeshSyncModelFile(gnustl_abi::data(rep), *reinterpret_cast<_cg_tmpl_std_vector_BlockGeomTemplate_MeshConfig_std_allocator_BlockGeomTemplate_MeshConfig *>(static_cast<uintptr_t>(rec + 4)));
+    } else {
+      uint32_t const meshBegin = *reinterpret_cast<uint32_t const *>(static_cast<uintptr_t>(rec + 4));
+      uint32_t const meshEnd = *reinterpret_cast<uint32_t const *>(static_cast<uintptr_t>(rec + 8));
+      if (meshBegin != meshEnd) {
+        loadMeshSyncNotModelFile(*reinterpret_cast<BlockGeomTemplate::MeshConfig *>(static_cast<uintptr_t>(meshBegin)));
+      }
+    }
+  }
+  for (uint32_t rec = begin; rec != end; rec += 0x10) {
+    reinterpret_cast<BlockGeomTemplate::ModelConfig *>(static_cast<uintptr_t>(rec))->~ModelConfig();
+  }
+  models.end = models.begin;
+  *reinterpret_cast<uint8_t *>(self + 0x4c) = 1;
+  Ogre::unlockIf(lock);
+  return;
 }
 
 void BlockGeomTemplate::loadMeshSyncModelFile(char const*, _cg_tmpl_std_vector_BlockGeomTemplate_MeshConfig_std_allocator_BlockGeomTemplate_MeshConfig&)

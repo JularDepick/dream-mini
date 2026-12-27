@@ -11,6 +11,8 @@
 #include "gen/render/Ogre_PhysXScene.h"
 #include "gen/render/cv_RNG.h"
 
+extern "C" signed char* cvGetSeqElem(CvSeq const* seq, int index);
+
 void cv::Canny(cv::_InputArray const&, cv::_OutputArray const&, double, double, int, bool)
 {
 }
@@ -587,8 +589,10 @@ void cv::getRowSumFilter(int, int, int, int)
 {
 }
 
-void cv::getSeqElem(CvSeq const*, int)
+signed char* cv::getSeqElem(CvSeq const* a1, int a2)
 {
+  /* 原库为单条尾调用转发到已实现的 cvGetSeqElem, 保留返回指针. */
+  return cvGetSeqElem(a1, a2);
 }
 
 void cv::getTextSize(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int, double, int, int*)
