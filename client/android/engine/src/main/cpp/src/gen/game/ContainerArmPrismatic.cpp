@@ -4,6 +4,8 @@
 #include "gen/th_abi.h"
 #include "gen/game/WCoord.h"
 
+extern "C" int32_t g_nIntervalTime = 0;
+
 ContainerArmPrismatic::ContainerArmPrismatic()
 {
 }
@@ -196,8 +198,20 @@ void ContainerArmPrismatic::setBindUnit(ActorMechaUnit* arg1)
   return;
 }
 
-void ContainerArmPrismatic::setPower(int)
+void ContainerArmPrismatic::setPower(int arg1)
 {
+  f0090_u32 = (uint32_t)arg1;
+  if (f0064_u32 == 1) {
+    f009c_u32 = 1;
+    if (arg1 == 0) {
+      f0098_u32 = 0;
+    } else {
+      int32_t r = g_nIntervalTime / arg1;
+      if (r < 1) r = 1;
+      f0094_u32 = (uint32_t)r;
+    }
+  }
+  return;
 }
 
 static_assert(sizeof(ContainerArmPrismatic_layout32) == 176, "sizeof mismatch for ContainerArmPrismatic");

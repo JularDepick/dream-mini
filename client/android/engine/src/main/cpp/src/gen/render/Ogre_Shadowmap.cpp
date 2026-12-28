@@ -2,6 +2,7 @@
 // 对照 temp/trials/decompile-all/out/Ogre__Shadowmap.c 逐函数落地.
 // 指针槽口径: 4 字节槽留在对象体, 真实指针登记在 render_ptr_slot 侧表.
 #include "gen/render/Ogre_Shadowmap.h"
+#include "ogre/core/OgreSingleton.h"
 #include "gen/render/Ogre_EffectObject.h"
 #include "gen/render/Ogre_RuntimeClass.h"
 
@@ -14,9 +15,8 @@ namespace Ogre {
 
 Ogre::RuntimeClass Ogre::Shadowmap::m_RTTI("Shadowmap", &Ogre::EffectObject::m_RTTI, 100, 0);
 
-// 原库 Ogre::Singleton<Ogre::Shadowmap>::ms_Singleton @0x020c6438 的宿主替身:
+// 原库 Ogre::Singleton<Ogre::Shadowmap>::ms_Singleton @0x020c6438:
 // 构造把 this 写进该槽, 析构清 0 (原库单例槽是裸 4 字节指针).
-static Ogre::Shadowmap* g_shadowmapSingleton = 0;
 
 // ---- Shadowmap @ 00e9a25c
 // 原库: 写单例槽 -> 写 vptr(编译器自动) -> Matrix4 默认构造(+0x04) -> 初始化尾段:
@@ -24,7 +24,7 @@ static Ogre::Shadowmap* g_shadowmapSingleton = 0;
 //   +0x58 -1, +0x54 1.0f, +0x44/+0x6c 清 0, +0x5c 1.0f, 再 new Camera 挂到 +0x68.
 Shadowmap::Shadowmap()
 {
-  g_shadowmapSingleton = this;
+  Ogre::Singleton<Ogre::Shadowmap>::ms_Singleton = this;
   mShadowTextureSlot = 0;
   mDirectionX = 0.0f;
   mDirectionY = -0.70710677f;  // 镜像字面量 0xbf3504f3
@@ -51,7 +51,7 @@ Shadowmap::~Shadowmap()
     Ogre::RenderSlot::Clear(this, 0x68);
   }
   onLostDevice();
-  g_shadowmapSingleton = 0;
+  Ogre::Singleton<Ogre::Shadowmap>::ms_Singleton = 0;
 }
 
 // ---- queryShaderEnv @ 00e98c28

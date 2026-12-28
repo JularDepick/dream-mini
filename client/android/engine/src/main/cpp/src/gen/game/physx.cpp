@@ -3,7 +3,16 @@
 #include "gen/game/physx.h"
 #include "gen/physics/physx_ptr_slot.h"
 #include "gen/physics/physx_shdfnd.h"
+#include <cmath>
 #include <cstring>
+
+namespace physx {
+float gMaxHitActorAcceleration = 0.0f;
+float gPointRejectAngleThreshold = 0.0f;
+float gNormalRejectAngleThreshold = 0.0f;
+bool gApplyForces = false;
+uint32_t gPxvOffsetTable[3] = {0, 0, 0};
+}
 
 int physx::ComputeCubemapNearestOffset(physx::PxVec3 const&, unsigned int)
 {
@@ -408,16 +417,27 @@ void physx::PxVehicleSetBasisVectors(physx::PxVec3 const&, physx::PxVec3 const&)
 {
 }
 
-void physx::PxVehicleSetMaxHitActorAcceleration(float)
+void physx::PxVehicleSetMaxHitActorAcceleration(float arg1)
 {
+  gMaxHitActorAcceleration = arg1;
+  return;
 }
 
-void physx::PxVehicleSetSweepHitRejectionAngles(float, float)
+void physx::PxVehicleSetSweepHitRejectionAngles(float arg1, float arg2)
 {
+  gPointRejectAngleThreshold = std::cos(arg1);
+  gNormalRejectAngleThreshold = std::cos(arg2);
+  return;
 }
 
-void physx::PxVehicleSetUpdateMode(physx::PxVehicleUpdateMode::Enum)
+void physx::PxVehicleSetUpdateMode(physx::PxVehicleUpdateMode::Enum arg1)
 {
+  if (arg1 == 0) {
+    gApplyForces = false;
+  } else if (arg1 == 1) {
+    gApplyForces = true;
+  }
+  return;
 }
 
 void physx::PxVehicleShiftOrigin(physx::PxVec3 const&, unsigned int, physx::PxVehicleWheels**)
@@ -529,8 +549,13 @@ undefined4 physx::PxcGetMaterialShapeShape(physx::PxsShapeCore const*, physx::Px
   return (undefined4)0;
 }
 
-void physx::PxvInit(physx::PxvOffsetTable const&)
+void physx::PxvInit(physx::PxvOffsetTable const& arg1)
 {
+  uint32_t const *const src = reinterpret_cast<uint32_t const *>(&arg1);
+  gPxvOffsetTable[0] = src[0];
+  gPxvOffsetTable[1] = src[1];
+  gPxvOffsetTable[2] = src[2];
+  return;
 }
 
 void physx::PxvRegisterHeightFields()

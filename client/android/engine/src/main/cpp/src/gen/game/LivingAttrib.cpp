@@ -3,8 +3,12 @@
 #include "gen/game/LivingAttrib.h"
 #include "gen/game/BackPackGrid.h"
 #include "gen/th_abi.h"
+#include "game/DefManager.h"
+#include "game/ModManager.h"
 #include "stubs.h"
 #include "gen/game/_rebuild32.h"
+
+extern "C" undefined4 *g_DefManager_singleton;
 
 LivingAttrib::LivingAttrib()
 {
@@ -168,8 +172,17 @@ undefined4 LivingAttrib::addEnchant(int slot, int enchantId, int level)
   return grid->addEnchant(enchantId * 100 + level, true);
 }
 
-void LivingAttrib::addEquipBuff(int)
+void LivingAttrib::addEquipBuff(int arg1)
 {
+  ModManager *const mods = reinterpret_cast<ModManager *>(g_DefManager_singleton);
+  int statusId = 0;
+  if (mods != 0) {
+    statusId = mods->addEquipStatus(arg1);
+  }
+  if (statusId > 0) {
+    addBuff(statusId, arg1, -1, 0);
+  }
+  return;
 }
 
 // ---- addModAttrib @ 00cc1744 ----
@@ -188,8 +201,21 @@ void LivingAttrib::addNormalEffect(ActorBuff*, EffectInfo const&, BuffEffectDef 
 {
 }
 
-void LivingAttrib::addOneEffect(ActorBuff*, EffectInfo const&)
+void LivingAttrib::addOneEffect(ActorBuff* arg1, EffectInfo const& arg2)
 {
+  if (0 < *reinterpret_cast<int const *>(&arg2)) {
+    DefManager *const defs = reinterpret_cast<DefManager *>(g_DefManager_singleton);
+    if (defs == 0) return;
+    uint32_t const raw = defs->getBuffEffectDef(*reinterpret_cast<int const *>(&arg2));
+    if (raw == 0) return;
+    BuffEffectDef const *const def = reinterpret_cast<BuffEffectDef const *>((uintptr_t)raw);
+    if (*(reinterpret_cast<char const *>((uintptr_t)raw) + 0x284) == 1) {
+      addNormalEffect(arg1, arg2, def);
+    } else {
+      addSpecialEffect(arg1, arg2, def);
+    }
+  }
+  return;
 }
 
 int * LivingAttrib::addOxygen(float)

@@ -5,6 +5,8 @@
 #include "gen/game/Chunk.h"
 #include "game/World.h"
 #include "gen/game/WCoord.h"
+#include "gen/lua/LuaInterface.h"
+#include "ogre/core/OgreSingleton.h"
 
 BlockAlienTotem::BlockAlienTotem()
 {
@@ -74,8 +76,19 @@ void BlockAlienTotem::destroySafeArea(int, World*, WCoord const&, int)
   // 同 createSafeArea: 依赖未定名 func_0x00d91198(...), 整处跳过.
 }
 
-void BlockAlienTotem::enableSafeArea(World*, WCoord const&)
+void BlockAlienTotem::enableSafeArea(World* arg1, WCoord const& arg2)
 {
+  if (arg1 == 0) return;
+  if (arg1->isRemoteMode()) return;
+  uint32_t const data =
+      static_cast<uint32_t>(arg1->getBlockData(reinterpret_cast<uintptr_t>(&arg2)));
+  arg1->setBlockData(reinterpret_cast<uintptr_t>(&arg2), static_cast<int>(data | 4u), 3);
+  LuaInterface *const lua = Ogre::Singleton<LuaInterface>::ms_Singleton;
+  if (lua == 0) return;
+  uintptr_t const lc = static_cast<uintptr_t>(static_cast<uint32_t>(lua->get_lua_const()));
+  if (lc == 0) return;
+  createSafeArea(arg1, arg2, *reinterpret_cast<int32_t const *>(lc + 0x80));
+  return;
 }
 
 // ---- newObject @ 006c38e4 ----

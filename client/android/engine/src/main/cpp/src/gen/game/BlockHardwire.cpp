@@ -4,6 +4,8 @@
 #include "gen/th_abi.h"
 #include "gen/physics/CollisionDetect.h"
 #include "gen/game/WCoord.h"
+#include "game/World.h"
+#include "game/gt13_globals.h"
 
 // ---- BlockHardwire @ 00dbb6e4 ----
 BlockHardwire::BlockHardwire()
@@ -97,8 +99,24 @@ undefined4 BlockHardwire::outputWeakEnergy(World*, WCoord const&, DirectionType)
   return (undefined4)0;
 }
 
-void BlockHardwire::calEnergyRecursive(World*, WCoord const&)
+void BlockHardwire::calEnergyRecursive(World* arg1, WCoord const& arg2)
 {
+  if (arg1 == 0) return;
+  int const blockId = static_cast<int>(arg1->getBlockID(reinterpret_cast<uintptr_t>(&arg2)));
+  int id = static_cast<int>(f0008_u32);
+  if (blockId == id) {
+    if (!calculateCurEnergy(arg1, arg2)) return;
+    id = static_cast<int>(f0008_u32);
+  }
+  arg1->notifyBlockSides(reinterpret_cast<uintptr_t>(&arg2), id);
+  for (int i = 0; i < 6; i++) {
+    WCoord neighbor;
+    neighbor.x = arg2.x + g_DirectionCoord[i * 3];
+    neighbor.y = arg2.y + g_DirectionCoord[i * 3 + 1];
+    neighbor.z = arg2.z + g_DirectionCoord[i * 3 + 2];
+    arg1->notifyBlockSides(reinterpret_cast<uintptr_t>(&neighbor), static_cast<int>(f0008_u32));
+  }
+  return;
 }
 
 bool BlockHardwire::calculateCurEnergy(World*, WCoord const&)
@@ -111,8 +129,22 @@ undefined4 BlockHardwire::newObject()
   return (undefined4)0;
 }
 
-void BlockHardwire::notifyWireBlockAndSides(World*, WCoord const&)
+void BlockHardwire::notifyWireBlockAndSides(World* arg1, WCoord const& arg2)
 {
+  if (arg1 == 0) return;
+  if (static_cast<int>(arg1->getBlockID(reinterpret_cast<uintptr_t>(&arg2))) !=
+      static_cast<int>(f0008_u32)) {
+    return;
+  }
+  arg1->notifyBlockSides(reinterpret_cast<uintptr_t>(&arg2), static_cast<int>(f0008_u32));
+  for (int i = 0; i < 6; i++) {
+    WCoord neighbor;
+    neighbor.x = arg2.x + g_DirectionCoord[i * 3];
+    neighbor.y = arg2.y + g_DirectionCoord[i * 3 + 1];
+    neighbor.z = arg2.z + g_DirectionCoord[i * 3 + 2];
+    arg1->notifyBlockSides(reinterpret_cast<uintptr_t>(&neighbor), static_cast<int>(f0008_u32));
+  }
+  return;
 }
 
 unsigned char BlockHardwire::m_ProvidePower = 0;

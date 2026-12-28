@@ -5,6 +5,8 @@
 #include "gen/game/BaseSection.h"
 #include "game/ClientActor.h"
 #include "gen/game/WCoord.h"
+#include "game/World.h"
+#include "game/gt13_globals.h"
 
 BlockElectricResist::BlockElectricResist()
 {
@@ -124,8 +126,22 @@ int * BlockElectricResist::newObject()
   return (int *)new BlockElectricResist();
 }
 
-void BlockElectricResist::notifyWireNeighborsOfNeighborChange(World*, WCoord const&)
+void BlockElectricResist::notifyWireNeighborsOfNeighborChange(World* arg1, WCoord const& arg2)
 {
+  if (arg1 == 0) return;
+  if (static_cast<int>(arg1->getBlockID(reinterpret_cast<uintptr_t>(&arg2))) !=
+      static_cast<int>(f0008_u32)) {
+    return;
+  }
+  arg1->notifyBlockSides(reinterpret_cast<uintptr_t>(&arg2), static_cast<int>(f0008_u32));
+  for (int i = 0; i < 6; i++) {
+    WCoord neighbor;
+    neighbor.x = arg2.x + g_DirectionCoord[i * 3];
+    neighbor.y = arg2.y + g_DirectionCoord[i * 3 + 1];
+    neighbor.z = arg2.z + g_DirectionCoord[i * 3 + 2];
+    arg1->notifyBlockSides(reinterpret_cast<uintptr_t>(&neighbor), static_cast<int>(f0008_u32));
+  }
+  return;
 }
 
 void BlockElectricResist::updateAndPropagatePower(World*, WCoord const&)

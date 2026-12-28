@@ -2,7 +2,9 @@
 // class: ActorLiving
 #include "gen/game/ActorLiving.h"
 #include "gen/game/LivingAttrib.h"
+#include "gen/game/ActorBody.h"
 #include "gen/th_abi.h"
+#include "ogre/core/OgreLog.h"
 #include <ctime>
 
 static intptr_t uRam00d63510 = 0;
@@ -305,6 +307,12 @@ byte ActorLiving::canActorBeSeen(ClientActor*)
 
 undefined4 ActorLiving::detachUIModelView(int)
 {
+  Ogre::LogSetCurParam("F:/trunk/env2/client/miniGame/iworld/actors/ClientActorLiving.cpp", 0x1be, 2);
+  Ogre::LogMessage("ActorLiving::detachUIModelView:%p", f01d4_u32);
+  if (f01d4_u32 != 0) {
+    reinterpret_cast<ActorBody *>((uintptr_t)f01d4_u32)->detachUIModelView(nullptr, 0);
+  }
+  return (undefined4)0;
 }
 
 undefined4 ActorLiving::getAtkingTarget()

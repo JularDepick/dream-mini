@@ -3,6 +3,10 @@
 #include "gen/game/BlockScene.h"
 #include "gen/th_abi.h"
 #include "gen/render/Ogre_WorldPos.h"
+#include "gen/render/Ogre_Light.h"
+#include "gen/render/Ogre_Shadowmap.h"
+#include "gen/render/Ogre_Vector3.h"
+#include "ogre/core/OgreSingleton.h"
 
 BlockScene::BlockScene()
 {
@@ -198,8 +202,19 @@ void BlockScene::setSkyLightColor(Ogre::ColourValue const& arg1)
   return;
 }
 
-void BlockScene::setSkyLightDir(Ogre::Vector3 const&)
+void BlockScene::setSkyLightDir(Ogre::Vector3 const& arg1)
 {
+  if (f0054_u32 != 0) {
+    reinterpret_cast<Ogre::Light *>((uintptr_t)f0054_u32)->setDirection(arg1);
+  }
+  Ogre::Shadowmap *const shadow =
+      Ogre::Singleton<Ogre::Shadowmap>::ms_Singleton;
+  if (shadow != 0) {
+    shadow->mDirectionX = -arg1.x;
+    shadow->mDirectionY = -arg1.y;
+    shadow->mDirectionZ = -arg1.z;
+  }
+  return;
 }
 
 // ---- setTorchLightColor @ 00de5784

@@ -3,6 +3,7 @@
 #include "gen/game/ActorDouDuMount.h"
 #include "gen/game/_rebuild32.h"
 #include "gen/th_abi.h"
+#include "gen/render/Ogre_ScriptVM.h"
 
 static intptr_t iRam00ce7c00 = 0;
 
@@ -89,6 +90,17 @@ undefined4 ActorDouDuMount::OnActorDouDuDismounted()
 
 undefined4 ActorDouDuMount::OnActorDouDuMounted()
 {
+  if (f0428_u8 == 0 && f0210_ptr != 0) {
+    int32_t const v = *reinterpret_cast<int32_t *>((uintptr_t)f0210_ptr);
+    if (static_cast<uint32_t>(v + 0xfffff262u) < 4u) {
+      f0428_u8 = 1;
+      Ogre::ScriptVM *const vm = Ogre::ScriptVM::game();
+      if (vm != 0) {
+        vm->callFunction("onActorDouDuMounted", (char const *)0);
+      }
+    }
+  }
+  return (undefined4)0;
 }
 
 undefined4 ActorDouDuMount::getSetZoomTime()

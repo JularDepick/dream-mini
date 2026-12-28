@@ -13,6 +13,8 @@
 #include "gen/render/Ogre_ModelData.h"
 #include "gen/th_abi.h"
 #include "gen/game/Ogre.h"
+#include "gen/game/FullyCustomModelMgr.h"
+#include "ogre/core/OgreSingleton.h"
 
 
 
@@ -370,8 +372,13 @@ void AbsBodyAR::loadMapCustomModelData(long long, int)
 {
 }
 
-void AbsBodyAR::loadMapFullyCustomModelData(long long, int)
+void AbsBodyAR::loadMapFullyCustomModelData(long long arg1, int arg2)
 {
+  FullyCustomModelMgr *const mgr = Ogre::Singleton<FullyCustomModelMgr>::ms_Singleton;
+  if (mgr != 0) {
+    mgr->loadMapFullyCustomModelData(arg1, arg2, 0);
+  }
+  return;
 }
 
 void AbsBodyAR::loadRecordedKeyFrames()
@@ -732,6 +739,13 @@ void AbsBodyAR::stopRecording()
 
 void AbsBodyAR::switchFittingSDKPoints()
 {
+  uintptr_t const model = rbGetPtrSlot(f0080_u32);
+  if (model != 0) {
+    uint8_t *const flag = reinterpret_cast<uint8_t *>(model + 0x118);
+    *flag = (uint8_t)(*flag ^ 1);
+    showGameTips(*flag == 0 ? "SDK points fitting OFF" : "SDK points fitting ON");
+  }
+  return;
 }
 
 // ---- switchPlayingDemo @ 0x00fa79b8 ----
@@ -748,6 +762,9 @@ void AbsBodyAR::switchPlayingDemo(char const*)
 
 void AbsBodyAR::switchUseWorldCenter()
 {
+  f01d0_u8 = (uint8_t)(f01d0_u8 ^ 1);
+  showGameTips(f01d0_u8 == 0 ? "world center REMOVED" : "world center USED");
+  return;
 }
 
 // ---- testModelData @ 00fa8d50

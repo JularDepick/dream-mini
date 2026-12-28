@@ -16,6 +16,7 @@
 
 FullyCustomModelMgr::FullyCustomModelMgr()
 {
+  Ogre::Singleton<FullyCustomModelMgr>::ms_Singleton = this;
   *(uint32_t *)((char *)this + 0x0) = 0;
   *(uint32_t *)((char *)this + 0x4) = 0;
   *(uint32_t *)((char *)this + 0x20) = 0;
@@ -67,6 +68,9 @@ FullyCustomModelMgr::FullyCustomModelMgr()
 
 FullyCustomModelMgr::~FullyCustomModelMgr()
 {
+  if (Ogre::Singleton<FullyCustomModelMgr>::ms_Singleton == this) {
+    Ogre::Singleton<FullyCustomModelMgr>::ms_Singleton = 0;
+  }
 }
 
 void FullyCustomModelMgr::addCustomBone(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)

@@ -8,6 +8,7 @@
 #include "gen/game/ActorVehicleAssemble.h"
 #include "gen/game/ClientActor.h"
 #include "gen/th_abi.h"
+#include "game/DefManager.h"
 #include "gen/game/FloatingTextMgr.h"
 #include "gen/physics/physx_BigConvexData.h"
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
@@ -145,8 +146,18 @@ undefined4 VehicleMgr::checkIfSpecialBlockCanPlace(ClientPlayer*, int, int, int,
   return (undefined4)0;
 }
 
+extern "C" undefined4 *g_DefManager_singleton;
+
 void VehicleMgr::clearItemDef()
 {
+  DefManager *const defs = reinterpret_cast<DefManager *>(g_DefManager_singleton);
+  if (defs == 0) return;
+  uintptr_t const begin = (uintptr_t)f0034_ptr;
+  uintptr_t const end = (uintptr_t)f0038_ptr;
+  for (uintptr_t p = begin; p != end; p += 4) {
+    defs->removeCustomItemDef(*reinterpret_cast<int32_t const *>(p), 5, false, 0);
+  }
+  return;
 }
 
 void VehicleMgr::clearVehicleEndLink(long long)
