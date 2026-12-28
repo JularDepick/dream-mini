@@ -1,29 +1,55 @@
 #include "prelude.h"
 #include "src/game/ClientAccountMgr.h"
+#include "src/game/ModManager.h"
 #include "mps_stubs.h"
 #include "pb/generated/game_hc_pb.h"
 #include "pb/generated/game_ch_pb.h"
 #include "pb/generated/game_common_pb.h"
 #include <cstdarg>
+#include <cstring>
 #include <new>
+#include "game/ClientActor.h"
 #include "game/ClientManager.h"
 #include "game/WorldManager.h"
+#include "gen/game/AccountData.h"
+#include "gen/game/ActorLocoMotion.h"
 #include "gen/game/BaseSettingManager.h"
 #include "gen/game/GameUI.h"
+#include "gen/game/LivingLocoMotion.h"
+#include "gen/game/Ogre.h"
 #include "gen/game/TransferMgr.h"
+#include "game/GameEventQue.h"
 
 extern "C" intptr_t GetScreenUIScale(...) { return 0; }
 extern "C" intptr_t MeasureDistance_ShowText(...) { return 0; }
 extern "C" intptr_t __gnu_thumb1_case_uqi(...) { return 0; }
 extern "C" intptr_t restoreGridData(...) { return 0; }
 extern "C" intptr_t stub_AccountData_getOWScore(...) { return 0; }
-extern "C" intptr_t stub_AccountData_getVipInfo(...) { return 0; }
+extern "C" intptr_t stub_AccountData_getVipInfo(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *data = reinterpret_cast<AccountData *>(va_arg(ap, uintptr_t));
+  va_end(ap);
+  return data != nullptr ? static_cast<intptr_t>(data->getVipInfo()) : 0;
+}
 extern "C" intptr_t stub_AchievementManager_getAchievementState(...) { return 0; }
 extern "C" intptr_t stub_AchievementManager_loadWorldAchievements(...) { return 0; }
 extern "C" intptr_t stub_AchievementManager_reset(...) { return 0; }
 extern "C" intptr_t stub_ActorDragon_ActorDragon(...) { return 0; }
 extern "C" intptr_t stub_ActorDragon_init(...) { return 0; }
-extern "C" intptr_t stub_ActorLocoMotion_setRotatePitch(...) { return 0; }
+extern "C" intptr_t stub_ActorLocoMotion_setRotatePitch(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *motion = reinterpret_cast<ActorLocoMotion *>(va_arg(ap, uintptr_t));
+  uint32_t angleBits = va_arg(ap, uint32_t);
+  va_end(ap);
+  if (motion != 0) {
+    float angle;
+    std::memcpy(&angle, &angleBits, sizeof(angle));
+    motion->setRotatePitch(angle);
+  }
+  return 0;
+}
 extern "C" intptr_t stub_ActorMechaUnit_setMotionFromServer(...) { return 0; }
 extern "C" intptr_t stub_ActorRocket_changeFuel(...) { return 0; }
 extern "C" intptr_t stub_ActorTrainCar_onSetRailFromServer(...) { return 0; }
@@ -45,8 +71,23 @@ extern "C" intptr_t stub_ClientAccountMgr_getRoleSkinModel(...) { va_list ap; va
 extern "C" intptr_t stub_ClientActorAttract_setBlockID(...) { return 0; }
 extern "C" intptr_t stub_ClientActorMgr_saveArchDataOnLeave(...) { return 0; }
 extern "C" intptr_t stub_ClientActorMgr_updateLoveAmbassadorIcon(...) { return 0; }
-extern "C" intptr_t stub_ClientActor_jumpOnce(...) { return 0; }
-extern "C" intptr_t stub_ClientActor_setAllActionAttrState(...) { return 0; }
+extern "C" intptr_t stub_ClientActor_jumpOnce(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *actor = reinterpret_cast<ClientActor *>(va_arg(ap, uintptr_t));
+  va_end(ap);
+  if (actor != 0) actor->jumpOnce();
+  return 0;
+}
+extern "C" intptr_t stub_ClientActor_setAllActionAttrState(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *actor = reinterpret_cast<ClientActor *>(va_arg(ap, uintptr_t));
+  uint32_t state = va_arg(ap, uint32_t);
+  va_end(ap);
+  if (actor != nullptr) actor->setAllActionAttrState(state);
+  return 0;
+}
 extern "C" intptr_t stub_ClientActor_setBodyEffectScale(...) { return 0; }
 extern "C" intptr_t stub_ClientCSMgr_leaveWorld(...) { return 0; }
 extern "C" intptr_t stub_ClientGame_ClientGame(...) { return 0; }
@@ -115,14 +156,77 @@ extern "C" intptr_t stub_FullyCustomModelMgr_loadOneModFullyCustomRes(...) { ret
 extern "C" intptr_t stub_FullyCustomModelMgr_preMapFullyCustomModelData(...) { return 0; }
 extern "C" intptr_t stub_GameCamera_setBobbing(...) { return 0; }
 extern "C" intptr_t stub_GameCamera_setScreenSize(...) { return 0; }
-extern "C" intptr_t stub_GameEventQue_allocEvent(...) { return 0; }
-extern "C" intptr_t stub_GameEventQue_postChatEvent(...) { return 0; }
-extern "C" intptr_t stub_GameEventQue_postCloseEditActorModel(...) { return 0; }
-extern "C" intptr_t stub_GameEventQue_postEnterWater(...) { return 0; }
-extern "C" intptr_t stub_GameEventQue_postNeedContainerPassword(...) { return 0; }
-extern "C" intptr_t stub_GameEventQue_postPlayerGainLevelExp(...) { return 0; }
-extern "C" intptr_t stub_GameEventQue_postPreOpenEditFCMUI(...) { return 0; }
-extern "C" intptr_t stub_GameEventQue_pushEvent(...) { return 0; }
+extern "C" intptr_t stub_GameEventQue_allocEvent(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  return que != 0 ? static_cast<intptr_t>(que->allocEvent()) : 0;
+}
+extern "C" intptr_t stub_GameEventQue_postChatEvent(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  int channel = va_arg(ap, int);
+  const char *sender = (const char *)(uintptr_t)va_arg(ap, uintptr_t);
+  const char *content = (const char *)(uintptr_t)va_arg(ap, uintptr_t);
+  int first = va_arg(ap, int);
+  int second = va_arg(ap, int);
+  va_end(ap);
+  if (que != 0) {
+    que->postChatEvent(channel, sender, content != 0 ? content : "", first, second);
+  }
+  return 0;
+}
+extern "C" intptr_t stub_GameEventQue_postCloseEditActorModel(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  if (que != 0) que->postCloseEditActorModel();
+  return 0;
+}
+extern "C" intptr_t stub_GameEventQue_postEnterWater(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  int inWater = va_arg(ap, int);
+  va_end(ap);
+  if (que != 0) que->postEnterWater(inWater != 0);
+  return 0;
+}
+extern "C" intptr_t stub_GameEventQue_postNeedContainerPassword(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  int first = va_arg(ap, int);
+  int second = va_arg(ap, int);
+  int third = va_arg(ap, int);
+  int fourth = va_arg(ap, int);
+  va_end(ap);
+  if (que != 0) que->postNeedContainerPassword(first, second, third, fourth);
+  return 0;
+}
+extern "C" intptr_t stub_GameEventQue_postPlayerGainLevelExp(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  int first = va_arg(ap, int);
+  int second = va_arg(ap, int);
+  va_end(ap);
+  if (que != 0) que->postPlayerGainLevelExp(first, second);
+  return 0;
+}
+extern "C" intptr_t stub_GameEventQue_postPreOpenEditFCMUI(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  int value = va_arg(ap, int);
+  va_end(ap);
+  if (que != 0) que->postPreOpenEditFCMUI(value);
+  return 0;
+}
+extern "C" intptr_t stub_GameEventQue_pushEvent(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  auto *event = (GameEvent *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  if (que != 0) que->pushEvent(event);
+  return 0;
+}
 extern "C" intptr_t stub_GameMakerManager_clearDataByResetRound(...) { return 0; }
 extern "C" intptr_t stub_GameMakerManager_getFixedPoint(...) { return 0; }
 extern "C" intptr_t stub_GameMakerManager_getNumTeam(...) { return 0; }
@@ -147,7 +251,13 @@ extern "C" intptr_t stub_InputManager_getCursorPos(...) { return 0; }
 extern "C" intptr_t stub_InputManager_lockFPSMouse(...) { return 0; }
 extern "C" intptr_t stub_InputManager_setCursorPos(...) { return 0; }
 extern "C" intptr_t stub_ItemIconMgr_clear(...) { return 0; }
-extern "C" intptr_t stub_LivingLocoMotion_clearTarget(...) { return 0; }
+extern "C" intptr_t stub_LivingLocoMotion_clearTarget(...) {
+  va_list ap; va_start(ap, 0);
+  auto *motion = (LivingLocoMotion *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  if (motion != 0) motion->clearTarget();
+  return 0;
+}
 extern "C" intptr_t stub_MapEditManager_RecoverCmdByClient(...) { return 0; }
 extern "C" intptr_t stub_MapEditManager_RevokeCmdByClient(...) { return 0; }
 extern "C" intptr_t stub_MessageLite_ParseFromArray(...) { return 0; }
@@ -155,7 +265,15 @@ extern "C" intptr_t stub_MiniCodeManager_initShortcuts(...) { return 0; }
 extern "C" intptr_t stub_MinimapRenderer_clearResources(...) { return 0; }
 extern "C" intptr_t stub_MinimapRenderer_projectPointToScreen(...) { return 0; }
 extern "C" intptr_t stub_MinimapRenderer_setCenter(...) { return 0; }
-extern "C" intptr_t stub_ModManager_getMapModByIndex(...) { return 0; }
+extern "C" intptr_t stub_ModManager_getMapModByIndex(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *mgr = reinterpret_cast<ModManager *>(va_arg(ap, uintptr_t));
+  int index = va_arg(ap, int);
+  va_end(ap);
+  if (mgr == 0) return 0;
+  return mgr->getMapModByIndex(index);
+}
 extern "C" intptr_t stub_ModManager_loadMapUseDownloadRes(...) { return 0; }
 extern "C" intptr_t stub_ModManager_loadMapUseDownloadResByPath(...) { return 0; }
 extern "C" intptr_t stub_ModManager_saveMapUseDownloadRes(...) { return 0; }
@@ -163,8 +281,14 @@ extern "C" intptr_t stub_MpPlayerControl_MpPlayerControl(...) { return 0; }
 extern "C" intptr_t stub_MpPlayerControl_onCloseContainer(...) { return 0; }
 extern "C" intptr_t stub_MpPlayerControl_onCloseDialogue(...) { return 0; }
 extern "C" intptr_t stub_Ogre_OppoHyperBoostGameActionLoading(...) { return 0; }
-extern "C" intptr_t stub_Ogre_OppoHyperBoostGameSceneEnd(...) { return 0; }
-extern "C" intptr_t stub_Ogre_OppoHyperBoostGameSceneStart(...) { return 0; }
+extern "C" intptr_t stub_Ogre_OppoHyperBoostGameSceneEnd(...) {
+  Ogre::OppoHyperBoostGameSceneEnd();
+  return 0;
+}
+extern "C" intptr_t stub_Ogre_OppoHyperBoostGameSceneStart(...) {
+  Ogre::OppoHyperBoostGameSceneStart();
+  return 0;
+}
 extern "C" intptr_t stub_Ogre_SetScreenBrightness(...) { return 0; }
 extern "C" intptr_t stub_PB_AccountHorseCH_PB_AccountHorseCH(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::ch::PB_AccountHorseCH(); return 0; }
 extern "C" intptr_t stub_PB_AccountHorseHC_PB_AccountHorseHC(...) { va_list ap; va_start(ap,0); uintptr_t p=va_arg(ap,uintptr_t); va_end(ap); new ((void*)p) game::hc::PB_AccountHorseHC(); return 0; }
@@ -391,8 +515,24 @@ extern "C" intptr_t stub_WorldManager_WorldManager(...) { return 0; }
 extern "C" intptr_t stub_WorldManager_addNewVillageTotem(...) { return 0; }
 extern "C" intptr_t stub_WorldManager_createWorld(...) { return 0; }
 extern "C" intptr_t stub_WorldManager_doActualTeleport(...) { return 0; }
-extern "C" intptr_t stub_WorldManager_getTotemPoint(...) { return 0; }
-extern "C" intptr_t stub_WorldManager_getTotemPointMap(...) { return 0; }
+extern "C" intptr_t stub_WorldManager_getTotemPoint(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *mgr = reinterpret_cast<WorldManager *>(va_arg(ap, uintptr_t));
+  int index = va_arg(ap, int);
+  va_end(ap);
+  if (mgr == 0) return 0;
+  return static_cast<intptr_t>(mgr->getTotemPoint(index));
+}
+extern "C" intptr_t stub_WorldManager_getTotemPointMap(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *mgr = reinterpret_cast<WorldManager *>(va_arg(ap, uintptr_t));
+  int index = va_arg(ap, int);
+  va_end(ap);
+  if (mgr == 0) return 0;
+  return static_cast<intptr_t>(mgr->getTotemPointMap(index));
+}
 extern "C" intptr_t stub_WorldManager_getTotemPointNum(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(WorldManager*)(uintptr_t)p0; return (int)(intptr_t)o->getTotemPointNum(); }
 extern "C" intptr_t stub_WorldManager_loadFromFile(...) { return 0; }
 extern "C" intptr_t stub_WorldManager_loadGlobal(...) { return 0; }

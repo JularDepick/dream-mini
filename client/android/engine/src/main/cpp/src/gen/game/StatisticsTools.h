@@ -24,7 +24,7 @@ public:
   void expenseMiniCoin(char*, int, float);  // 0x00ab7f6c
   void gameAction(StatisticsActionId, int, ...);  // 0x00ab8568
   void gameEvent(char const*, char const*, char const*, char const*, char const*, char const*, char const*);  // 0x00ab7f08
-  int getInstance();  // 0x00ab7e30
+  static int getInstance();  // 0x00ab7e30
   void joinRoom(bool, int, int, char const*, char const*, char const*);  // 0x00ab9bd0
   void joinRoomSucceed(int);  // 0x00aba0e0
   void launchGame(int);  // 0x00ab7fc0

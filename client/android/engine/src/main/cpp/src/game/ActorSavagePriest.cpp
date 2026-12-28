@@ -354,7 +354,7 @@ void ActorSavagePriest::onDie() {
     fld_0x54_u32() = 0;
     fld_0x1b8_u32() = 0;
     fld_0x1bc_u32() = 0;
-    stub_ActorBody_setCurAnim(fld_0x70_u32(), 3);
+    stub_ActorBody_setCurAnim(fld_0x70_u32(), 3, 0);
   }
 }
 

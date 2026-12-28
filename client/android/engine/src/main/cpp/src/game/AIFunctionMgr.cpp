@@ -175,12 +175,12 @@ int AIFunctionMgr::GetItemOwnedCount(uintptr_t p1, int n2, bool b3) {
         iVar1 = 0;
       }
       else {
-        iVar1 = stub_BackPackGrid_getNum();
+        iVar1 = stub_BackPackGrid_getNum(iVar1);
       }
       iVar9 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iVar9 + iRam00a55f3c), *(uint32_t *)(uintptr_t)(iVar9 + iRam00a55f40), 0, *(uint32_t *)(uintptr_t)(iVar9 + iRam00a55f3c), *(uint32_t *)(uintptr_t)(iVar9 + iRam00a55f40));
       if ((((iVar9 == 0) || (piVar2 = *(int **)(uintptr_t)(iVar9 + 0xb0), piVar2 == (int *)(uintptr_t)0x0)) ||
           (iVar9 = ((FnPtr_t)(*(void **)(uintptr_t)(*piVar2 + 0x48)))(piVar2,5), iVar9 == 0)) ||
-         ((iVar3 = stub_BackPackGrid_isEmpty(), iVar3 != 0 ||
+         ((iVar3 = stub_BackPackGrid_isEmpty(iVar9), iVar3 != 0 ||
           (iVar3 = ((BackPackGrid*)(uintptr_t)(iVar9))->getItemID(), n2 != iVar3)))) {
         return iVar1;
       }
@@ -213,7 +213,7 @@ int AIFunctionMgr::GetItemOwnedCount(uintptr_t p1, int n2, bool b3) {
       do {
         iVar3 = stub_PackContainer_getGridByItemID(iVar9, *piVar2);
         if (iVar3 != 0) {
-          iVar3 = stub_BackPackGrid_getNum();
+          iVar3 = stub_BackPackGrid_getNum(iVar3);
           iVar1 = iVar1 + iVar3;
         }
         piVar2 = (decltype(piVar2))(uintptr_t)(piVar2 + 1);
@@ -240,11 +240,11 @@ int AIFunctionMgr::GetItemOwnedCount(uintptr_t p1, int n2, bool b3) {
         iVar8 = *(int *)(uintptr_t)((int)(uintptr_t)aiStack_80 + iVar3);
         iVar5 = stub_PackContainer_getGridByItemID(iVar1, iVar8);
         if (iVar5 != 0) {
-          iVar5 = stub_BackPackGrid_getNum();
+          iVar5 = stub_BackPackGrid_getNum(iVar5);
           iVar9 = iVar9 + iVar5;
         }
         if (((piVar2 != (int *)(uintptr_t)0x0) && (iVar5 = ((FnPtr_t)(*(void **)(uintptr_t)(*piVar2 + 0x48)))(piVar2,5), iVar5 != 0)
-            ) && ((iVar6 = stub_BackPackGrid_isEmpty(), iVar6 == 0 &&
+            ) && ((iVar6 = stub_BackPackGrid_isEmpty(iVar5), iVar6 == 0 &&
                   (iVar6 = ((BackPackGrid*)(uintptr_t)(iVar5))->getItemID(), iVar8 == iVar6)))) {
           iVar5 = ((BackPackGrid*)(uintptr_t)(iVar5))->getNum();
           iVar9 = iVar9 + iVar5;
@@ -269,11 +269,11 @@ int AIFunctionMgr::GetItemOwnedCount(uintptr_t p1, int n2, bool b3) {
         iVar8 = *(int *)(uintptr_t)((int)(uintptr_t)aiStack_80 + iVar3);
         iVar5 = stub_PackContainer_getGridByItemID(iVar1, iVar8);
         if (iVar5 != 0) {
-          iVar5 = stub_BackPackGrid_getNum();
+          iVar5 = stub_BackPackGrid_getNum(iVar5);
           iVar9 = iVar9 + iVar5;
         }
         if (((piVar2 != (int *)(uintptr_t)0x0) && (iVar5 = ((FnPtr_t)(*(void **)(uintptr_t)(*piVar2 + 0x48)))(piVar2,5), iVar5 != 0)
-            ) && ((iVar6 = stub_BackPackGrid_isEmpty(), iVar6 == 0 &&
+            ) && ((iVar6 = stub_BackPackGrid_isEmpty(iVar5), iVar6 == 0 &&
                   (iVar6 = ((BackPackGrid*)(uintptr_t)(iVar5))->getItemID(), iVar8 == iVar6)))) {
           iVar5 = ((BackPackGrid*)(uintptr_t)(iVar5))->getNum();
           iVar9 = iVar9 + iVar5;
@@ -301,12 +301,12 @@ int AIFunctionMgr::GetItemOwnedCount(uintptr_t p1, int n2, bool b3) {
         iVar8 = *(int *)(uintptr_t)((int)(uintptr_t)aiStack_80 + iVar3);
         iVar5 = stub_PackContainer_getGridByItemID(iVar1, iVar8);
         if (iVar5 != 0) {
-          iVar5 = stub_BackPackGrid_getNum();
+          iVar5 = stub_BackPackGrid_getNum(iVar5);
           iVar9 = iVar9 + iVar5;
         }
         if ((((piVar2 != (int *)(uintptr_t)0x0) &&
              (iVar5 = ((FnPtr_t)(*(void **)(uintptr_t)(*piVar2 + 0x48)))(piVar2,5), iVar5 != 0)) &&
-            (iVar6 = stub_BackPackGrid_isEmpty(), iVar6 == 0)) &&
+            (iVar6 = stub_BackPackGrid_isEmpty(iVar5), iVar6 == 0)) &&
            (iVar6 = ((BackPackGrid*)(uintptr_t)(iVar5))->getItemID(), iVar8 == iVar6)) {
           iVar5 = ((BackPackGrid*)(uintptr_t)(iVar5))->getNum();
           iVar9 = iVar9 + iVar5;
@@ -334,11 +334,11 @@ int AIFunctionMgr::GetItemOwnedCount(uintptr_t p1, int n2, bool b3) {
         iVar8 = *(int *)(uintptr_t)((int)(uintptr_t)aiStack_80 + iVar3);
         iVar5 = stub_PackContainer_getGridByItemID(iVar1, iVar8);
         if (iVar5 != 0) {
-          iVar5 = stub_BackPackGrid_getNum();
+          iVar5 = stub_BackPackGrid_getNum(iVar5);
           iVar9 = iVar9 + iVar5;
         }
         if (((piVar2 != (int *)(uintptr_t)0x0) && (iVar5 = ((FnPtr_t)(*(void **)(uintptr_t)(*piVar2 + 0x48)))(piVar2,5), iVar5 != 0)
-            ) && ((iVar6 = stub_BackPackGrid_isEmpty(), iVar6 == 0 &&
+            ) && ((iVar6 = stub_BackPackGrid_isEmpty(iVar5), iVar6 == 0 &&
                   (iVar6 = ((BackPackGrid*)(uintptr_t)(iVar5))->getItemID(), iVar8 == iVar6)))) {
           iVar5 = ((BackPackGrid*)(uintptr_t)(iVar5))->getNum();
           iVar9 = iVar9 + iVar5;
@@ -364,11 +364,11 @@ int AIFunctionMgr::GetItemOwnedCount(uintptr_t p1, int n2, bool b3) {
       iVar8 = *(int *)(uintptr_t)((int)(uintptr_t)aiStack_80 + iVar3);
       iVar5 = stub_PackContainer_getGridByItemID(iVar1, iVar8);
       if (iVar5 != 0) {
-        iVar5 = stub_BackPackGrid_getNum();
+        iVar5 = stub_BackPackGrid_getNum(iVar5);
         iVar9 = iVar9 + iVar5;
       }
       if (((piVar2 != (int *)(uintptr_t)0x0) && (iVar5 = ((FnPtr_t)(*(void **)(uintptr_t)(*piVar2 + 0x48)))(piVar2,5), iVar5 != 0))
-         && ((iVar6 = stub_BackPackGrid_isEmpty(), iVar6 == 0 &&
+         && ((iVar6 = stub_BackPackGrid_isEmpty(iVar5), iVar6 == 0 &&
              (iVar6 = ((BackPackGrid*)(uintptr_t)(iVar5))->getItemID(), iVar8 == iVar6)))) {
         iVar5 = ((BackPackGrid*)(uintptr_t)(iVar5))->getNum();
         iVar9 = iVar9 + iVar5;
@@ -403,7 +403,7 @@ int AIFunctionMgr::GetEmptyGridCount(uintptr_t p1) {
     while (iVar4 < (((piVar1[4] - piVar1[3] )>> 2)) * -0x11111111) {
       while(true) {
         iVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar1 + 8)))(piVar1,iVar4));
-        if ((iVar2 == 0) || (iVar2 = stub_BackPackGrid_getNum(), iVar2 < 1)) {
+        if ((iVar2 == 0) || (iVar2 = stub_BackPackGrid_getNum(iVar2), iVar2 < 1)) {
           iVar6 = iVar6 + 1;
         }
         iVar4 = iVar4 + 1;
@@ -464,7 +464,7 @@ int AIFunctionMgr::GetOwnedFoodCount(uintptr_t p1) {
   iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iVar8 + iRam00a56264), *(uint32_t *)(uintptr_t)(iVar8 + iRam00a56268), 0, *(uint32_t *)(uintptr_t)(iVar8 + iRam00a56264), *(uint32_t *)(uintptr_t)(iVar8 + iRam00a56268));
   if ((((iVar1 != 0) && (piVar4 = *(int **)(uintptr_t)(iVar1 + 0xb0), piVar4 != (int *)(uintptr_t)0x0)) &&
       (iVar1 = ((FnPtr_t)(*(void **)(uintptr_t)(*piVar4 + 0x48)))(piVar4,5), iVar1 != 0)) &&
-     (iVar5 = stub_BackPackGrid_isEmpty(), iVar5 == 0)) {
+     (iVar5 = stub_BackPackGrid_isEmpty(iVar1), iVar5 == 0)) {
     uVar6 = **(uint32_t **)(uintptr_t)(iVar8 + iRam00a56260);
     uVar3 = ((BackPackGrid*)(uintptr_t)(iVar1))->getItemID();
     iVar8 = stub_DefManager_getFoodDef(uVar6, uVar3);
@@ -874,7 +874,7 @@ int AIFunctionMgr::TakeItem(uintptr_t p1, int n2, int n3, int n4, int n5, int n6
         do {
           if (iStack_44 == 0) break;
           iVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar9 + 8)))(piVar9,iVar10 + iRam00a56950));
-          if (((iVar2 != 0) && (iVar3 = stub_BackPackGrid_isEmpty(), iVar3 == 0)) &&
+          if (((iVar2 != 0) && (iVar3 = stub_BackPackGrid_isEmpty(iVar2), iVar3 == 0)) &&
              ((iVar3 = ((BackPackGrid*)(uintptr_t)(iVar2))->getItemID(), n5 == iVar3 ||
               ((b7 != '\0' &&
                (*(int *)(uintptr_t)(*(int *)(uintptr_t)(iVar2 + 0x24) + 0x150) == n5)))))) {
@@ -933,7 +933,7 @@ uint32_t AIFunctionMgr::StoreItem(uintptr_t p1, int n2, int n3, int n4, int n5, 
     if (iVar1 == 0) {
       return 0;
     }
-    iVar3 = stub_BackPackGrid_getNum();
+    iVar3 = stub_BackPackGrid_getNum(iVar1);
     if (iVar3 < (int)(uintptr_t)n6) {
       n6 = ((BackPackGrid*)(uintptr_t)(iVar1))->getNum();
     }
@@ -985,7 +985,7 @@ uint32_t AIFunctionMgr::StoreAllItem(uintptr_t p1, int n2, int n3, int n4) {
         }
         while(true) {
           iVar3 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar1 + 8)))(piVar1,iVar8));
-          if (((iVar3 != 0) && (iVar4 = stub_BackPackGrid_isEmpty(), iVar4 == 0)) &&
+          if (((iVar3 != 0) && (iVar4 = stub_BackPackGrid_isEmpty(iVar3), iVar4 == 0)) &&
              (iVar4 = ((BackPackGrid*)(uintptr_t)(iVar3))->getNum(), 0 < iVar4)) {
             uVar5 = ((BackPackGrid*)(uintptr_t)(iVar3))->getItemID();
             iVar4 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar2 + 0x90)))(piVar2,uVar5));
@@ -1967,7 +1967,7 @@ uint32_t AIFunctionMgr::GetNearestPlayerPos(uintptr_t p1, uintptr_t p2, int n3, 
       uVar1 = *(uint32_t *)(uintptr_t)(iVar3 + 0xe4);
       __fldd((uintptr_t)__b_p2, 0) = *(uint32_t *)(uintptr_t)(iVar3 + 0xe0);
       __fldd((uintptr_t)__b_p2, (1) * 4) = uVar1;
-      puVar4 = (decltype(puVar4))(uintptr_t)((uint32_t *)(uintptr_t)stub_ClientActor_getPosition());
+      puVar4 = (decltype(puVar4))(uintptr_t)((uint32_t *)(uintptr_t)stub_ClientActor_getPosition(__b_p1));
       uVar1 = __idiv(*puVar4, 100);
       __fldd((uintptr_t)__b_p4, 0) = uVar1;
       iVar5 = stub_ClientActor_getPosition(iVar3);
@@ -2965,7 +2965,7 @@ int AIFunctionMgr::giveItem(int n1, int n2, uintptr_t p3, uintptr_t p4, bool b5)
     if (iVar1 == 5) {
       uVar10 = *(uint32_t *)(uintptr_t)(iVar12 + iRam00a58d74);
       iVar1 = __dynamic_cast(__b_p4, uVar10, *(uint32_t *)(uintptr_t)(iVar12 + iRam00a58d7c), 0);
-      if ((iVar1 != 0) && (iVar1 = stub_ClientPlayer_getBackPack(), iVar1 != 0)) {
+      if ((iVar1 != 0) && (iVar1 = stub_ClientPlayer_getBackPack(iVar1), iVar1 != 0)) {
         if (b5 == '\0') {
           iVar3 = (uintptr_t)(((ClientActor *)__b_p3)->getBags());
           if (iVar3 == 0) {
@@ -3105,7 +3105,7 @@ uintptr_t AIFunctionMgr::giveAllItem(uintptr_t p1, uintptr_t p2) {
     iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p2, 0) + 0x140)))(__b_p2));
     if (iVar1 == 5) {
       iVar1 = __dynamic_cast(__b_p2, *(uint32_t *)(uintptr_t)(iVar13 + iRam00a59048), *(uint32_t *)(uintptr_t)(iVar13 + iRam00a5904c), 0);
-      if (((iVar1 != 0) && (iVar1 = stub_ClientPlayer_getBackPack(), iVar1 != 0)) &&
+      if (((iVar1 != 0) && (iVar1 = stub_ClientPlayer_getBackPack(iVar1), iVar1 != 0)) &&
          ((iVar3 = ((ClientActor *)__b_p1)->getBags(), iVar3 != 0 &&
           (iVar11 = *(int *)(uintptr_t)(iVar3 + 0xc), (((*(int *)(uintptr_t)(iVar3 + 0x10) - iVar11 )>> 2)) * 0x11111111 != 0)
           ))) {
@@ -4800,7 +4800,7 @@ uint32_t AIFunctionMgr::GetNearestActorPos(uintptr_t p1, int n2, uintptr_t p3, i
     }
     if ((iVar1 != 0) && (iVar1 = getActorByObjId((uintptr_t)(this), __b_p1), iVar1 != 0))
     {
-      puVar2 = (decltype(puVar2))(uintptr_t)((uint32_t *)(uintptr_t)stub_ClientActor_getPosition());
+      puVar2 = (decltype(puVar2))(uintptr_t)((uint32_t *)(uintptr_t)stub_ClientActor_getPosition(__b_p1));
       uVar3 = __idiv(*puVar2, 100);
       __fldd((uintptr_t)__b_p6, 0) = uVar3;
       iVar4 = stub_ClientActor_getPosition(iVar1);
@@ -4884,7 +4884,7 @@ int AIFunctionMgr::getNearBoxItemCount(uintptr_t p1, int n2, uintptr_t p3) {
           if (iVar3 != 0) {
             do {
               iVar3 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar2 + 8)))(piVar2,uVar10 + iRam00a5ae64));
-              if (((iVar3 != 0) && (iVar4 = stub_BackPackGrid_isEmpty(), iVar4 == 0)) &&
+              if (((iVar3 != 0) && (iVar4 = stub_BackPackGrid_isEmpty(iVar3), iVar4 == 0)) &&
                  (iVar4 = ((BackPackGrid*)(uintptr_t)(iVar3))->getNum(), 0 < iVar4)) {
                 iVar4 = ((BackPackGrid*)(uintptr_t)(iVar3))->getItemID();
                 if (n2 == iVar4) {
@@ -4943,7 +4943,7 @@ LAB_00a5aebc:
       }
       do {
         iVar3 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar2 + 8)))(piVar2,iVar10));
-        if (((iVar3 != 0) && (iVar4 = stub_BackPackGrid_isEmpty(), iVar4 == 0)) &&
+        if (((iVar3 != 0) && (iVar4 = stub_BackPackGrid_isEmpty(iVar3), iVar4 == 0)) &&
            (iVar4 = ((BackPackGrid*)(uintptr_t)(iVar3))->getNum(), 0 < iVar4)) {
           ((BackPackGrid*)(uintptr_t)(iVar3))->getNum();
           iVar4 = ((BackPackGrid*)(uintptr_t)(iVar3))->getItemID();
@@ -4987,7 +4987,7 @@ uint32_t AIFunctionMgr::eatHandFood(uintptr_t p1, uintptr_t p2) {
        (iVar1 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b010), *(uint32_t *)(uintptr_t)((uintptr_t)iRam00a5b014), 0), iVar1 != 0)) &&
       (piVar2 = *(int **)(uintptr_t)(iVar1 + 0xb0), piVar2 != (int *)(uintptr_t)0x0)) &&
      ((iVar1 = ((FnPtr_t)(*(void **)(uintptr_t)(*piVar2 + 0x48)))(piVar2,5), iVar1 != 0 &&
-      (iVar3 = stub_BackPackGrid_isEmpty(), iVar3 == 0)))) {
+      (iVar3 = stub_BackPackGrid_isEmpty(iVar1), iVar3 == 0)))) {
     uVar5 = **(uint32_t **)(uintptr_t)((uintptr_t)iRam00a5b018);
     uVar4 = ((BackPackGrid*)(uintptr_t)(iVar1))->getItemID();
     iVar3 = stub_DefManager_getFoodDef(uVar5, uVar4);
@@ -5128,7 +5128,7 @@ uint32_t AIFunctionMgr::getMaxHp(uintptr_t p1) {
     uVar2 = 0;
   }
   else {
-    uVar2 = stub_ActorAttrib_getMaxHP();
+    uVar2 = stub_ActorAttrib_getMaxHP(*(uintptr_t *)(iVar1 + 0xb0));
   }
   return uVar2;
 }
@@ -6274,7 +6274,7 @@ LAB_00a5c050:
             return 0;
           }
           iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)n2 + 8)))(n2,iVar6));
-          if (((iVar1 != 0) && (iVar2 = stub_BackPackGrid_isEmpty(), iVar2 == 0)) &&
+          if (((iVar1 != 0) && (iVar2 = stub_BackPackGrid_isEmpty(iVar1), iVar2 == 0)) &&
              (iVar2 = ((BackPackGrid*)(uintptr_t)(iVar1))->getNum(), 0 < iVar2)) {
             uVar3 = ((BackPackGrid*)(uintptr_t)(iVar1))->getItemID();
             uVar4 = ((BackPackGrid*)(uintptr_t)(iVar1))->getNum();
@@ -6454,7 +6454,7 @@ void AIFunctionMgr::stealItem(uintptr_t p1, uintptr_t p2) {
   if ((__b_p1 != 0) && (__b_p2 != 0)) {
     uVar7 = *(uint32_t *)(uintptr_t)(iVar6 + iRam00a5c5d4);
     iVar1 = __dynamic_cast(__b_p1, uVar7, *(uint32_t *)(uintptr_t)(iVar6 + iRam00a5c5d8), 0);
-    if ((iVar1 != 0) && (iVar2 = stub_ClientPlayer_getBackPack(), iVar2 != 0)) {
+    if ((iVar1 != 0) && (iVar2 = stub_ClientPlayer_getBackPack(iVar1), iVar2 != 0)) {
       piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_BackPack_getContainer(iVar2, 0));
       iVar4 = __dynamic_cast(__b_p2, uVar7, *(uint32_t *)(uintptr_t)(iVar6 + iRam00a5c5dc), 0);
       if (((iVar4 != 0) && (piVar8 = *(int **)(uintptr_t)(iVar4 + 0xb0), piVar8 != (int *)(uintptr_t)0x0)) &&
@@ -7391,7 +7391,7 @@ LAB_00a5da32:
       if (iVar9 < (((piVar1[4] - piVar1[3] )>> 2)) * -0x11111111) {
         do {
           iVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar1 + 8)))(piVar1,iVar9));
-          if (((iVar2 != 0) && (iVar3 = stub_BackPackGrid_isEmpty(), iVar3 == 0)) &&
+          if (((iVar2 != 0) && (iVar3 = stub_BackPackGrid_isEmpty(iVar2), iVar3 == 0)) &&
              (iVar3 = ((BackPackGrid*)(uintptr_t)(iVar2))->getNum(), 0 < iVar3)) {
             uStack_50 = ((BackPackGrid*)(uintptr_t)(iVar2))->getItemID();
             if (n2 != 1) {
@@ -7686,7 +7686,7 @@ LAB_00a5df58:
             if (uVar14 < (uint)(uintptr_t)((((piVar2[4] - piVar2[3] )>> 2)) * -0x11111111)) {
               do {
                 iVar4 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar2 + 8)))(piVar2,uVar14));
-                if (((iVar4 != 0) && (iVar5 = stub_BackPackGrid_isEmpty(), iVar5 == 0)) &&
+                if (((iVar4 != 0) && (iVar5 = stub_BackPackGrid_isEmpty(iVar4), iVar5 == 0)) &&
                    (iVar5 = ((BackPackGrid*)(uintptr_t)(iVar4))->getNum(), 0 < iVar5)) {
                   uVar13 = ((BackPackGrid*)(uintptr_t)(iVar4))->getItemID();
                   if (uVar13 == puVar6[4]) {
@@ -8179,7 +8179,7 @@ LAB_00a5e83a:
             goto LAB_00a5e75e;
           }
           iVar4 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar2 + 8)))(piVar2,uVar13));
-          if (((iVar4 != 0) && (iVar5 = stub_BackPackGrid_isEmpty(), iVar5 == 0)) &&
+          if (((iVar4 != 0) && (iVar5 = stub_BackPackGrid_isEmpty(iVar4), iVar5 == 0)) &&
              (iVar5 = ((BackPackGrid*)(uintptr_t)(iVar4))->getNum(), 0 < iVar5)) {
             iVar5 = ((BackPackGrid*)(uintptr_t)(iVar4))->getItemID();
             if (iVar5 == piVar9[4]) {

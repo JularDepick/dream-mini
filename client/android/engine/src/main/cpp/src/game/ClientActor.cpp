@@ -627,7 +627,7 @@ uint64_t ClientActor::getCurObjId() {
 // ---- showNickName @ 00d4efd4  (_ZN11ClientActor12showNickNameEb)
 void ClientActor::showNickName(bool b1) {
   if (fld_0x70_i32() != 0) {
-    stub_ActorBody_setVisibleDispayName();
+    stub_ActorBody_setVisibleDispayName(fld_0x70_u32(), b1);
   }
   return;
 }
@@ -2333,7 +2333,7 @@ void ClientActor::tick() {
       fld_0x54_u32() = 0;
     }
     if ((fld_0xbc_u32() != 0) && (*(char *)((int)((uintptr_t)this + ((0x31) * 4))) == '\0')) {
-      iVar2 = stub_NavigationPath_noPath();
+      iVar2 = stub_NavigationPath_noPath(fld_0xbc_u32());
       if (iVar2 != 0) {
         stub_NavigationPath_clearPathEntity(fld_0xbc_u32());
         this->setCanControl((bool)(1));
@@ -2969,7 +2969,7 @@ int ClientActor::getPathHideRange() {
     }
     else if (fld_0xc8_i32() == 1) {
       uVar3 = *(uint32_t *)(iVar1 + 8);
-      uVar2 = stub_ActorAttrib_getMaxHP();
+      uVar2 = stub_ActorAttrib_getMaxHP(iVar1);
       uVar2 = __fb(__asf(uVar2) * __asf(uRam00d51648));
       __fb(__asf(uVar3) - __asf(uVar2));
       iVar1 = ((int32_t)__asf(0));
@@ -3409,7 +3409,7 @@ uint32_t * ClientActor::getRiddenBindPos(uintptr_t p1) {
   uint32_t uVar10;
   uint64_t uVar11;
 
-  if (((*(int *)(__b_p1 + 0x70) == 0) || (iVar1 = stub_ActorBody_getEntity(), iVar1 == 0)) ||
+  if (((*(int *)(__b_p1 + 0x70) == 0) || (iVar1 = stub_ActorBody_getEntity(*(uint32_t *)(uintptr_t)(__b_p1 + 0x70)), iVar1 == 0)) ||
      (iVar1 = ((ActorBody*)(uintptr_t)(*(uint32_t *)(__b_p1 + 0x70)))->getEntity(), *(int *)(iVar1 + 0x184) == 0))
   {
     iVar1 = *(int *)(__b_p1 + 0xa8);
@@ -5303,7 +5303,7 @@ void ClientActor::leaveWorld(bool b1) {
     this->setRidingActor((uintptr_t)(0));
     ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x1f8)))(this);
     if (fld_0x70_u32() != 0) {
-      stub_ActorBody_onLeaveWorld();
+      stub_ActorBody_onLeaveWorld(fld_0x70_u32());
     }
     if ((b1 == 0) && ((char)fld_0x8_u32() != '\0')) {
       iVar1 = fld_0x90_u32();
@@ -6105,7 +6105,7 @@ LAB_00d55a4a:
   }
   else {
     if (fld_0x70_u32() == 0) goto LAB_00d55b50;
-    iStack_3c = stub_ActorBody_getMotionCount();
+    iStack_3c = stub_ActorBody_getMotionCount(fld_0x70_u32());
     iVar5 = 0;
   }
   if (0 < iStack_3c) {
@@ -6676,7 +6676,7 @@ LAB_00d5682a:
     do {
       iVar10 = stub_World_getChunk_2(fld_0x90_u32(), piVar15[uStack_58 * 2], piVar15[uStack_58 * 2 + 1]);
       if (iVar10 != 0) {
-        iVar14 = stub_Chunk_getTopFilledSegment();
+        iVar14 = stub_Chunk_getTopFilledSegment(iVar10);
         uVar7 = iVar13 + n3 + 1;
         uStack_5c = iVar14 + 0xfU;
         if ((int)uVar7 < (int)(iVar14 + 0xfU)) {
@@ -6902,7 +6902,7 @@ LAB_00d56c7e:
     do {
       iVar11 = stub_World_getChunk_2(fld_0x90_u32(), piVar12[uStack_58 * 2], piVar12[uStack_58 * 2 + 1]);
       if (iVar11 != 0) {
-        iVar14 = stub_Chunk_getTopFilledSegment();
+        iVar14 = stub_Chunk_getTopFilledSegment(iVar11);
         uVar8 = iVar13 + n3 + 1;
         uStack_5c = iVar14 + 0xfU;
         if ((int)uVar8 < (int)(iVar14 + 0xfU)) {

@@ -978,7 +978,7 @@ void ClientPlayer::updateHPProgress(void)
     }
   }
   else {
-    iVar1 = stub_ActorBody_getHPVisible();
+    iVar1 = stub_ActorBody_getHPVisible((uintptr_t)BASE->f_0070);
     if (((char)(long)BASE->f_01fc == '\0') && (iVar1 == 0)) {
       return;
     }
@@ -3623,7 +3623,7 @@ int ClientPlayer::storeItem(int param_1, int param_2)
   int iVar2;
   int iVar3;
 
-  if ((((param_1 < 0) || (param_2 < 1)) || (iVar1 = stub_m_getBackPack(), iVar1 == 0)) ||
+  if ((((param_1 < 0) || (param_2 < 1)) || (iVar1 = this->getBackPack(), iVar1 == 0)) ||
      (iVar2 = stub_BackPack_index2Grid(iVar1,param_1), iVar2 == 0)) {
     iVar2 = -1;
   }
@@ -4186,7 +4186,7 @@ void ClientPlayer::addCurToolDuration(intptr_t param_1,undefined4 param_2,undefi
   int iVar3;
   undefined4 *puVar4;
   
-  uVar1 = stub_m_getBackPack();
+  uVar1 = this->getBackPack();
   iVar2 = stub_m_getCurShortcut(param_1);
   iVar3 = stub_m_getShortcutStartIndex(param_1);
   iVar2 = stub_BackPack_index2Grid(uVar1,iVar2 + iVar3);
@@ -4453,7 +4453,7 @@ int ClientPlayer::repair(int param_2, int param_3, int param_4)
         if ((BASE->f_00b0 != 0) &&
            (iVar6 = __dynamic_cast(BASE->f_00b0,*(undefined4 *)(uintptr_t)((uintptr_t)iRam0093ed30),
                                    *(undefined4 *)(uintptr_t)((uintptr_t)iRam0093ed34),0), iVar6 != 0)) {
-          uVar3 = stub_PlayerAttrib_getExp();
+          uVar3 = stub_PlayerAttrib_getExp(iVar6);
           iVar7 = __aeabi_idiv(uVar3,100);
           if ((iVar5 <= iVar7) && (iVar7 = stub_BackPack_getGridToolType(iVar1,param_2), -1 < iVar7)) {
             uVar3 = stub_BackPack_getGridItem(iVar1,param_2);
@@ -4925,7 +4925,7 @@ void ClientPlayer::moveOneBlockSizeOnTrigger(void)
   
   if ((**(int **)(uintptr_t)((uintptr_t)iRam0093f3e4) != 0) &&
      (*(int *)(intptr_t)(**(int **)(uintptr_t)((uintptr_t)iRam0093f3e4) + 0x18) != 0)) {
-    iVar1 = stub_m_getUin();
+    iVar1 = this->getUin();
     piVar2 = (int *)(uintptr_t)((uintptr_t)iRam0093f3e8);
     stub_ObserverEvent_ObserverEvent(aiStack_e8);
     iVar3 = *piVar2;
@@ -6450,7 +6450,7 @@ void ClientPlayer::UpgradeForTrigger(void)
   int iVar3;
   int aiStack_e8 [54];
   
-  iVar1 = stub_m_getUin();
+  iVar1 = this->getUin();
   piVar2 = (int *)(uintptr_t)((uintptr_t)iRam009424a4);
   stub_ObserverEvent_ObserverEvent(aiStack_e8);
   iVar3 = *piVar2;
@@ -8337,7 +8337,7 @@ void ClientPlayer::defeatActorOnTrigger(undefined4 param_1, undefined4 param_2, 
   
   if ((**(int **)(uintptr_t)((uintptr_t)iRam00944e3c) != 0) &&
      (*(int *)(intptr_t)(**(int **)(uintptr_t)((uintptr_t)iRam00944e3c) + 0x18) != 0)) {
-    iVar1 = stub_m_getUin();
+    iVar1 = this->getUin();
     piVar2 = (int *)(uintptr_t)((uintptr_t)iRam00944e40);
     stub_ObserverEvent_ObserverEvent(aiStack_f0);
     iVar3 = *piVar2;
@@ -8368,7 +8368,7 @@ void ClientPlayer::attackOnTrigger(void)
   
   if ((**(int **)(uintptr_t)((uintptr_t)iRam00944ecc) != 0) &&
      (*(int *)(intptr_t)(**(int **)(uintptr_t)((uintptr_t)iRam00944ecc) + 0x18) != 0)) {
-    iVar1 = stub_m_getUin();
+    iVar1 = this->getUin();
     piVar2 = (int *)(uintptr_t)((uintptr_t)iRam00944ed0);
     stub_ObserverEvent_ObserverEvent(aiStack_e8);
     iVar3 = *piVar2;
@@ -8396,7 +8396,7 @@ void ClientPlayer::attackHitOnTrigger(undefined4 param_1, undefined4 param_2, un
   
   if ((**(int **)(uintptr_t)((uintptr_t)iRam00944f74) != 0) &&
      (*(int *)(intptr_t)(**(int **)(uintptr_t)((uintptr_t)iRam00944f74) + 0x18) != 0)) {
-    iVar1 = stub_m_getUin();
+    iVar1 = this->getUin();
     piVar2 = (int *)(uintptr_t)((uintptr_t)iRam00944f78);
     stub_ObserverEvent_ObserverEvent(aiStack_f0);
     iVar3 = *piVar2;
@@ -8428,7 +8428,7 @@ void ClientPlayer::damageActorToTrigger(undefined4 param_1, undefined4 param_2, 
   
   if ((**(int **)(uintptr_t)((uintptr_t)iRam00945030) != 0) &&
      (*(int *)(intptr_t)(**(int **)(uintptr_t)((uintptr_t)iRam00945030) + 0x18) != 0)) {
-    iVar1 = stub_m_getUin();
+    iVar1 = this->getUin();
     uVar2 = __aeabi_i2f(param_6);
     piVar3 = (int *)(uintptr_t)((uintptr_t)iRam00945034);
     stub_ObserverEvent_ObserverEvent(aiStack_f8);
@@ -16635,7 +16635,7 @@ LAB_00965c4a:
           if (iVar4 == 0) {
             return -1;
           }
-          uVar5 = stub_PlayerAttrib_getExp();
+          uVar5 = stub_PlayerAttrib_getExp(iVar4);
           iVar6 = __aeabi_idiv(uVar5,100);
           if (iVar6 < iVar3) {
             return -1;

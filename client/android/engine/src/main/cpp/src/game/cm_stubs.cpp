@@ -10,12 +10,19 @@
 #include <new>
 #include "gen/render/Ogre_ScriptVM.h"
 #include "gen/game/GameUI.h"
+#include "game/GameEventQue.h"
 #include "gen/game/ObserverEventManager.h"
+#include "gen/game/PerfSampler.h"
 #include "gen/game/UIActorBodyMgr.h"
 #include "gen/game/MapMarkingMgr.h"
 #include "gen/game/ItemIconMgr.h"
 #include "gen/game/AchievementManager.h"
+#include "gen/game/CameraManager.h"
+#include "gen/game/DebugDataMgr.h"
+#include "gen/game/MainMenuStage.h"
 #include "gen/game/Ogre.h"
+#include "gen/game/ScopedPerfSampler.h"
+#include "game/Clock.h"
 #include "gen/gnustl_abi.h"
 #include <cstdarg>
 #include <android/log.h>
@@ -78,7 +85,13 @@ extern "C" int stub_CWebp_ARPictureHasAlpha(...) { return 0; }
 extern "C" int stub_CWebp_cropARRGBA2Webp(...) { return 0; }
 extern "C" int stub_CWebp_cropArPng2Wepb(...) { return 0; }
 extern "C" int stub_CameraManager_CameraManager(...) { return 0; }
-extern "C" int stub_CameraManager_tick(...) { return 0; }
+extern "C" int stub_CameraManager_tick(...) {
+  va_list ap; va_start(ap, 0);
+  auto *manager = (CameraManager *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  if (manager != 0) manager->tick();
+  return 0;
+}
 extern "C" int stub_CameraManager_update(...) { return 0; }
 extern "C" int stub_ChannelList_isCollapsableDevice(...) { return 0; }
 extern "C" int stub_ClientAccountMgr_ClientAccountMgr(...) { return 0; }
@@ -109,7 +122,14 @@ extern "C" int stub_ClientDiagnoseMgr_zipAndUploadSpecFile(...) { return 0; }
 extern "C" int stub_ClientDnsResolver_dnsCallback(...) { return 0; }
 extern "C" int stub_ClientMob_initBreedItem(...) { return 0; }
 extern "C" int stub_Clock_Clock(...) { return 0; }
-extern "C" int stub_Clock_update(...) { return 0; }
+extern "C" int stub_Clock_update(...) {
+  va_list ap; va_start(ap, 0);
+  auto *clock = (Clock *)(uintptr_t)va_arg(ap, uintptr_t);
+  int delta = va_arg(ap, int);
+  va_end(ap);
+  if (clock != 0) clock->update(delta);
+  return 0;
+}
 extern "C" int stub_ColourValue_getColorQuad(...) { return 0; }
 extern "C" int stub_CompressTool_uncompressZip(...) { return 0; }
 extern "C" int stub_CustomModelMgr_CustomModelMgr(...) { return 0; }
@@ -124,8 +144,24 @@ extern "C" int stub_CutScenesMgr_CutScenesMgr(...) { return 0; }
 extern "C" int stub_CutScenesMgr_tick(...) { return 0; }
 extern "C" int stub_CutScenesMgr_update(...) { return 0; }
 extern "C" int stub_DebugDataMgr_DebugDataMgr(...) { return 0; }
-extern "C" int stub_DebugDataMgr_setDebugRenderer(...) { return 0; }
-extern "C" int stub_DebugDataMgr_setEnablePHY(...) { return 0; }
+extern "C" int stub_DebugDataMgr_setDebugRenderer(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *mgr = reinterpret_cast<DebugDataMgr *>(va_arg(ap, uintptr_t));
+  auto *renderer = reinterpret_cast<Ogre::DebugRenderer *>(va_arg(ap, uintptr_t));
+  va_end(ap);
+  if (mgr != nullptr) mgr->setDebugRenderer(renderer);
+  return 0;
+}
+extern "C" int stub_DebugDataMgr_setEnablePHY(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *mgr = reinterpret_cast<DebugDataMgr *>(va_arg(ap, uintptr_t));
+  bool enabled = va_arg(ap, int) != 0;
+  va_end(ap);
+  if (mgr != nullptr) mgr->setEnablePHY(enabled);
+  return 0;
+}
 extern "C" int stub_DebugRenderer_DebugRenderer(...) { return 0; }
 extern "C" int stub_DefManager_DefManager(...) { return 0; }
 extern "C" int stub_DefManager_getFileToLoadDef(...) { return 0; }
@@ -168,14 +204,69 @@ extern "C" int stub_FullyCustomModelMgr_FullyCustomModelMgr(...) { return 0; }
 extern "C" int stub_FullyCustomModelMgr_tick(...) { return 0; }
 extern "C" int stub_FullyCustomModelMgr_update(...) { return 0; }
 extern "C" int stub_GameEventQue_GameEventQue(...) { return 0; }
-extern "C" int stub_GameEventQue_freeEvent(...) { return 0; }
-extern "C" int stub_GameEventQue_getEventName(...) { return 0; }
-extern "C" int stub_GameEventQue_popEvent(...) { return 0; }
-extern "C" int stub_GameEventQue_postAvatarInfo(...) { return 0; }
-extern "C" int stub_GameEventQue_postLoadDeveloperInfo(...) { return 0; }
-extern "C" int stub_GameEventQue_postLoadProgress(...) { return 0; }
-extern "C" int stub_GameEventQue_postOnCtrlCallback(...) { return 0; }
-extern "C" int stub_GameEventQue_postSimpleEvent(...) { return 0; }
+extern "C" int stub_GameEventQue_freeEvent(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  auto *event = (GameEvent *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  if (que != 0) que->freeEvent(event);
+  return 0;
+}
+extern "C" int stub_GameEventQue_getEventName(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  auto *event = (GameEvent *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  return que != 0 ? static_cast<int>(que->getEventName(event)) : 0;
+}
+extern "C" int stub_GameEventQue_popEvent(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  return que != 0 ? static_cast<int>(que->popEvent()) : 0;
+}
+extern "C" int stub_GameEventQue_postAvatarInfo(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  const char *path = (const char *)(uintptr_t)va_arg(ap, uintptr_t);
+  int avatarType = va_arg(ap, int);
+  va_end(ap);
+  if (que != 0) que->postAvatarInfo(path, avatarType);
+  return 0;
+}
+extern "C" int stub_GameEventQue_postLoadDeveloperInfo(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  if (que != 0) que->postLoadDeveloperInfo();
+  return 0;
+}
+extern "C" int stub_GameEventQue_postLoadProgress(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  int first = va_arg(ap, int);
+  int second = va_arg(ap, int);
+  va_end(ap);
+  if (que != 0) que->postLoadProgress(first, second);
+  return 0;
+}
+extern "C" int stub_GameEventQue_postOnCtrlCallback(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  const char *first = (const char *)(uintptr_t)va_arg(ap, uintptr_t);
+  const char *second = (const char *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  if (que != 0) que->postOnCtrlCallback(first, second);
+  return 0;
+}
+extern "C" int stub_GameEventQue_postSimpleEvent(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  int eventId = va_arg(ap, int);
+  va_end(ap);
+  if (que != 0) que->postSimpleEvent(eventId);
+  return 0;
+}
 extern "C" int stub_GameNetManager_setRentPassword(...) { return 0; }
 extern "C" int stub_GameNetManager_tick(...) { return 0; }
 extern "C" int stub_GameSettings_GameSettings(...) { return 0; }
@@ -261,7 +352,15 @@ extern "C" int stub_LockSection_Unlock(...) { return 0; }
 extern "C" int stub_LuaInterface_LuaInterface(...) { return 0; }
 extern "C" int stub_LuaInterface_setRentLuaLogFlag(...) { return 0; }
 extern "C" int stub_MainMenuStage_MainMenuStage(...) { return 0; }
-extern "C" int stub_MainMenuStage_setClickEffectEnabled(...) { return 0; }
+extern "C" int stub_MainMenuStage_setClickEffectEnabled(...) {
+  va_list ap;
+  va_start(ap, 0);
+  va_arg(ap, uintptr_t);
+  bool enabled = va_arg(ap, int) != 0;
+  va_end(ap);
+  MainMenuStage::setClickEffectEnabled(enabled);
+  return 0;
+}
 extern "C" int stub_MapEditManager_MapEditManager(...) { return 0; }
 extern "C" int stub_MapEditManager_Tick(...) { return 0; }
 extern "C" int stub_MapMarkingMgr_MapMarkingMgr(...)
@@ -360,7 +459,15 @@ extern "C" int stub_Ogre_GetNetworkState(...) { return 0; }
 extern "C" int stub_Ogre_GetProcessUsedMemory(...) { return 0; }
 extern "C" int stub_Ogre_GetSchemeJson(...) { return 0; }
 extern "C" int stub_Ogre_GetTimeStamp(...) { return (int)Ogre::GetTimeStamp(); }
-extern "C" int stub_Ogre_HotfixCopyFile(...) { return 0; }
+extern "C" int stub_Ogre_HotfixCopyFile(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *source = reinterpret_cast<const char *>(va_arg(ap, uintptr_t));
+  auto *target = reinterpret_cast<const char *>(va_arg(ap, uintptr_t));
+  va_end(ap);
+  Ogre::HotfixCopyFile(source, target);
+  return 0;
+}
 extern "C" int stub_Ogre_IsAppExist(...) { return 0; }
 extern "C" int stub_Ogre_IsAppInstall(...) { return 0; }
 extern "C" int stub_Ogre_JumpToOppoGameCenter(...) { return 0; }
@@ -369,7 +476,20 @@ extern "C" int stub_Ogre_OnClickCopy(...) { return 0; }
 extern "C" int stub_Ogre_OnOpenMiniProgram(...) { return 0; }
 extern "C" int stub_Ogre_OnOpenMiniProgramWithType(...) { return 0; }
 extern "C" int stub_Ogre_OnScreenCaptureCallback(...) { return 0; }
-extern "C" int stub_Ogre_OnStatisticsGameEvent(...) { return 0; }
+extern "C" int stub_Ogre_OnStatisticsGameEvent(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *p0 = reinterpret_cast<const char *>(va_arg(ap, uintptr_t));
+  auto *p1 = reinterpret_cast<const char *>(va_arg(ap, uintptr_t));
+  auto *p2 = reinterpret_cast<const char *>(va_arg(ap, uintptr_t));
+  auto *p3 = reinterpret_cast<const char *>(va_arg(ap, uintptr_t));
+  auto *p4 = reinterpret_cast<const char *>(va_arg(ap, uintptr_t));
+  auto *p5 = reinterpret_cast<const char *>(va_arg(ap, uintptr_t));
+  auto *p6 = reinterpret_cast<const char *>(va_arg(ap, uintptr_t));
+  va_end(ap);
+  Ogre::OnStatisticsGameEvent(p0, p1, p2, p3, p4, p5, p6);
+  return 0;
+}
 extern "C" int stub_Ogre_PopMessageBox(...) { return 0; }
 extern "C" int stub_Ogre_PullTPApp(...) { return 0; }
 extern "C" int stub_Ogre_SaveAccount(...) { return 0; }
@@ -392,7 +512,9 @@ extern "C" int stub_PerfSampler__pushLabel(...) { return 0; }
 extern "C" int stub_PerfSampler_alloc(...) { return 0; }
 extern "C" int stub_PerfSampler_endFrame(...) { return 0; }
 extern "C" int stub_PerfSampler_frameStarted(...) { return 0; }
-extern "C" int stub_PerfSampler_instance(...) { return 0; }
+extern "C" int stub_PerfSampler_instance(...) {
+  return static_cast<int>(PerfSampler::instance());
+}
 extern "C" int stub_PerfSampler_startFrame(...) { return 0; }
 extern "C" int stub_PermitsManager_PermitsManager(...) { return 0; }
 extern "C" int stub_PlatformSdkManager_create(...) { return (int)(uintptr_t)PlatformSdkManager::create(); }
@@ -427,7 +549,14 @@ extern "C" int stub_SandBoxManager_tick(...) { return 0; }
 extern "C" int stub_SceneManager_addSceneRenderer(...) { return 0; }
 extern "C" int stub_SceneManager_doFrame(...) { return 0; }
 extern "C" int stub_SceneRenderer_setClearParams(...) { return 0; }
-extern "C" int stub_ScopedPerfSampler_ScopedPerfSampler(...) { return 0; }
+extern "C" int stub_ScopedPerfSampler_ScopedPerfSampler(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *sampler = reinterpret_cast<ScopedPerfSampler *>(va_arg(ap, uintptr_t));
+  va_end(ap);
+  if (sampler != 0) new (sampler) ScopedPerfSampler();
+  return reinterpret_cast<intptr_t>(sampler);
+}
 extern "C" int stub_ScriptSupportMgr_Destroy(...) { return 0; }
 extern "C" int stub_ScriptSupportMgr_Initialize(...) { return 0; }
 extern "C" int stub_ScriptSupportMgr_ScriptSupportMgr(...) { return 0; }

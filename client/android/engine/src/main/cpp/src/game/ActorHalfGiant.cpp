@@ -369,7 +369,7 @@ LAB_00cfc5be:
     }
     stub_ActorBody_setCurAnim(fld_0x70_u32(), 0, 0);
     uVar4 = *(uint32_t *)(uintptr_t)(fld_0xb0_u32() + 8);
-    uVar2 = stub_ActorAttrib_getMaxHP();
+    uVar2 = stub_ActorAttrib_getMaxHP(fld_0xb0_u32());
     iVar1 = (__asf(uVar4) == __asf(uVar2));
     if (iVar1 == 0) {
     }
@@ -406,7 +406,7 @@ LAB_00cfc552:
         }
       }
       uVar4 = *(uint32_t *)(uintptr_t)(fld_0xb0_u32() + 8);
-      uVar2 = stub_ActorAttrib_getMaxHP();
+      uVar2 = stub_ActorAttrib_getMaxHP(fld_0xb0_u32());
       iVar1 = (__asf(uVar4) < __asf(uVar2));
       if (iVar1 == 0) goto LAB_00cfc552;
     }
@@ -450,7 +450,7 @@ LAB_00cfc552:
       __idivmod(fld_0x264_u32(), 0x14);
       if (extraout_r1 == 0) goto LAB_00cfc5be;
       uVar4 = *(uint32_t *)(uintptr_t)(fld_0xb0_u32() + 8);
-      uVar2 = stub_ActorAttrib_getMaxHP();
+      uVar2 = stub_ActorAttrib_getMaxHP(fld_0xb0_u32());
       iVar1 = (__asf(uVar4) < __asf(uVar2));
       if (iVar1 == 0) goto LAB_00cfc4f4;
     }

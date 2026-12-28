@@ -2250,7 +2250,7 @@ void ClientMonster::updateHPProgress() {
     }
   }
   else {
-    iVar1 = stub_ActorBody_getHPVisible();
+    iVar1 = stub_ActorBody_getHPVisible(fld_0x70_u32());
     if (((char)fld_0x1fc_u32() == '\0') && (iVar1 == 0)) {
       return;
     }
@@ -2978,7 +2978,7 @@ void ClientMonster::wakeUp() {
   int iStack_24;
 
   *(uint32_t *)(fld_0xa8_i32() + 0x2c) = 0;
-  piVar1 = (int *)stub_ClientActor_getPosition();
+  piVar1 = (int *)stub_ClientActor_getPosition((uintptr_t)this);
   iVar4 = *piVar1;
   iVar2 = stub_func_0x00a37b20(iVar4,100);
   iVar3 = piVar1[1];
@@ -4494,7 +4494,7 @@ uint32_t ClientMonster::findNearRandomBlock(int n1, uintptr_t p2, int n3, int n4
   int iStack_30;
   int iStack_2c;
 
-  piVar1 = (int *)stub_ClientActor_getPosition();
+  piVar1 = (int *)stub_ClientActor_getPosition((uintptr_t)this);
   iVar10 = *piVar1;
   iVar2 = stub_func_0x00a37b20(iVar10,100);
   iVar11 = piVar1[1];
@@ -4663,7 +4663,7 @@ uint32_t ClientMonster::onFeed(int n1, uint32_t v2, uint32_t v3) {
   }
   else {
     uVar5 = *(uint32_t *)(fld_0xb0_i32() + 8);
-    uVar2 = stub_ActorAttrib_getMaxHP();
+    uVar2 = stub_ActorAttrib_getMaxHP(fld_0xb0_u32());
     iVar3 = stub_func_0x00a37d60(uVar5,uVar2);
     if (iVar3 == 0) {
       uVar2 = 0xffffffff;
@@ -7487,7 +7487,7 @@ void ClientMonster::mobHPTick() {
     stub_func_0x0064249c(0);
   }
   else {
-    iVar1 = stub_ActorBody_getHPVisible();
+    iVar1 = stub_ActorBody_getHPVisible(fld_0x70_u32());
     iVar2 = stub_func_0x0064249c(0);
     iVar3 = fld_0x200_i32();
     if (iVar3 <= fld_0x204_i32()) {
@@ -7810,7 +7810,7 @@ void ClientMonster::saveMob(uintptr_t p1) {
   do {
     iVar7 = ((FnPtr_t)(*(void **)(*piVar17 + 0x48)))(piVar17,iVar16);
     iVar13 = iVar12;
-    if ((iVar7 != 0) && (iVar8 = stub_BackPackGrid_isEmpty(), iVar8 == 0)) {
+    if ((iVar7 != 0) && (iVar8 = stub_BackPackGrid_isEmpty(iVar7), iVar8 == 0)) {
       iVar13 = iVar12 + 1;
       uVar9 = stub_BackPackGrid_saveWithIndex(iVar7, __b_p1);
       auStack_140[iVar12] = uVar9;
@@ -7837,7 +7837,7 @@ void ClientMonster::saveMob(uintptr_t p1) {
     do {
       iVar7 = ((FnPtr_t)(*(void **)(*piVar17 + 8)))(piVar17,iVar16);
       iVar13 = iVar12;
-      if ((iVar7 != 0) && (iVar8 = stub_BackPackGrid_isEmpty(), iVar8 == 0)) {
+      if ((iVar7 != 0) && (iVar8 = stub_BackPackGrid_isEmpty(iVar7), iVar8 == 0)) {
         iVar13 = iVar12 + 1;
         uVar9 = stub_BackPackGrid_saveWithIndex(iVar7, __b_p1);
         puVar1[iVar12] = uVar9;

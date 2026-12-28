@@ -3067,7 +3067,7 @@ int iVar1;
   ;
   iVar1 = objId2ActorOnClient(extraout_r1, iStack_18, iStack_18 >> 0x1f);
   if (iVar1 != 0) {
-    stub_ClientActor_jumpOnce();
+    stub_ClientActor_jumpOnce(iVar1);
   }
   reinterpret_cast<game::hc::PB_PlayerCommonSetHC*>(reinterpret_cast<void*>(auStack_28))->~PB_PlayerCommonSetHC();
   return;
@@ -3995,9 +3995,9 @@ int iVar1;
     sendError2Client(n1, 0x10);
   }
   else if (*(int *)(iVar1 + 0xbc) != 0) {
-    stub_NavigationPath_clearMoveForward();
+    stub_NavigationPath_clearMoveForward(*(uint32_t *)(iVar1 + 0xbc));
     if (*(int *)(iVar1 + 0xa8) != 0) {
-      stub_LivingLocoMotion_clearTarget();
+      stub_LivingLocoMotion_clearTarget(*(uint32_t *)(iVar1 + 0xa8));
     }
   }
   return;

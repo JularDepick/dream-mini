@@ -29,7 +29,7 @@ public:
   undefined1 frameStarted();  // 0x00eaea9c
   undefined4 index();  // 0x00eaea58
   void init(char const*, int);  // 0x00eae35c
-  undefined4 instance();  // 0x00eae350
+  static undefined4 instance();  // 0x00eae350
   uint isOn();  // 0x00eae400
   bool isPaused();  // 0x00eae3f4
   undefined4 max_count();  // 0x00eae34c

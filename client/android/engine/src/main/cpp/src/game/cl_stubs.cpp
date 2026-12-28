@@ -1,5 +1,10 @@
 #include "prelude.h"
 #include "src/game/ActorLocoMotion.h"
+#include "src/game/ClientActorMgr.h"
+#include "src/game/ObserverEvent.h"
+#include "gen/game/ActorBody.h"
+#include "gen/game/ActorLiving.h"
+#include "gen/game/BTreeIns.h"
 #include "stubs.h"
 #include "cl_stubs.h"
 #include "gen/game/MobAttrib.h"
@@ -26,11 +31,39 @@ extern "C" int stub_ActorBody_createHPChangeText(...) { return 0; }
 extern "C" int stub_ActorBody_detachUIModelView(...) { return 0; }
 extern "C" int stub_ActorBody_exchangePartFace(...) { return 0; }
 extern "C" int stub_ActorBody_initMonster(...) { return 0; }
-extern "C" int stub_ActorBody_seqType2ID(...) { return 0; }
-extern "C" int stub_ActorBody_setScale(...) { return 0; }
+extern "C" int stub_ActorBody_seqType2ID(...) {
+  va_list ap; va_start(ap, 0);
+  auto *body = (ActorBody *)(uintptr_t)va_arg(ap, uintptr_t);
+  int type = va_arg(ap, int);
+  va_end(ap);
+  return body != 0 ? static_cast<int>(body->seqType2ID(type)) : 0;
+}
+extern "C" int stub_ActorBody_setScale(...) {
+  va_list ap; va_start(ap, 0);
+  auto *body = (ActorBody *)(uintptr_t)va_arg(ap, uintptr_t);
+  uint32_t scaleBits = va_arg(ap, uint32_t);
+  va_end(ap);
+  float scale;
+  std::memcpy(&scale, &scaleBits, sizeof(scale));
+  if (body != 0) body->setScale(scale);
+  return 0;
+}
 extern "C" int stub_ActorLiving_attackedFrom(...) { return 0; }
-extern "C" int stub_ActorLiving_isSameTeam(...) { return 0; }
-extern "C" int stub_ActorLiving_leaveWorld(...) { return 0; }
+extern "C" int stub_ActorLiving_isSameTeam(...) {
+  va_list ap; va_start(ap, 0);
+  auto *self = (ActorLiving *)(uintptr_t)va_arg(ap, uintptr_t);
+  auto *other = (ActorLiving *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  return self != 0 ? static_cast<int>(self->isSameTeam(other)) : 0;
+}
+extern "C" int stub_ActorLiving_leaveWorld(...) {
+  va_list ap; va_start(ap, 0);
+  auto *self = (ActorLiving *)(uintptr_t)va_arg(ap, uintptr_t);
+  int leaveFlag = va_arg(ap, int);
+  va_end(ap);
+  if (self != 0) self->leaveWorld(leaveFlag != 0);
+  return 0;
+}
 extern "C" int stub_ActorLiving_playDeathSound(...) { return 0; }
 extern "C" int stub_ActorLiving_playHurtSound(...) { return 0; }
 extern "C" int stub_ActorLiving_playStepSound(...) { return 0; }
@@ -46,13 +79,34 @@ extern "C" int stub_BTManager_CreateBTreeForTarget(...) { return 0; }
 extern "C" int stub_BTManager_CreateBlackboard(...) { return 0; }
 extern "C" int stub_BTManager_DestoryBlackboard(...) { return 0; }
 extern "C" int stub_BTManager_DestroyBTree(...) { return 0; }
-extern "C" int stub_BTreeIns_Reset(...) { return 0; }
-extern "C" int stub_BTreeIns_SetActive(...) { return 0; }
+extern "C" int stub_BTreeIns_Reset(...) {
+  va_list ap; va_start(ap, 0);
+  auto *tree = (BTreeIns *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  if (tree != 0) tree->Reset();
+  return 0;
+}
+extern "C" int stub_BTreeIns_SetActive(...) {
+  va_list ap; va_start(ap, 0);
+  auto *tree = (BTreeIns *)(uintptr_t)va_arg(ap, uintptr_t);
+  int active = va_arg(ap, int);
+  va_end(ap);
+  if (tree != 0) tree->SetActive(active != 0);
+  return 0;
+}
 extern "C" int stub_BackPackGrid_saveWithIndex(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(BackPackGrid*)(uintptr_t)p0; auto b=(flatbuffers::FlatBufferBuilder*)(uintptr_t)p1; return (int)(intptr_t)o->saveWithIndex(*b); }
 extern "C" int stub_BackPackGrid_setEnchants(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); uintptr_t p2=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(BackPackGrid*)(uintptr_t)p0; o->setEnchants(p1,(int const*)p2); return 0; }
 extern "C" int stub_BaseSettingManager_isOpenLevelModel(...) { return 0; }
 extern "C" int stub_ClientActorArrow_shootArrow(...) { return 0; }
-extern "C" int stub_ClientActorMgr_addMobSpawnNum(...) { return 0; }
+extern "C" int stub_ClientActorMgr_addMobSpawnNum(...) {
+  va_list ap; va_start(ap, 0);
+  auto *mgr = (ClientActorMgr *)(uintptr_t)va_arg(ap, uintptr_t);
+  int type = va_arg(ap, int);
+  int delta = va_arg(ap, int);
+  va_end(ap);
+  if (mgr != 0) mgr->addMobSpawnNum(type, delta);
+  return 0;
+}
 extern "C" int stub_ClientActorMgr_minDistToPlayer(...) { return 0; }
 extern "C" int stub_ClientActor_ActorCreateOnTrigger(...) { return 0; }
 extern "C" int stub_ClientActor_attackedFromType(...) { return 0; }
@@ -105,8 +159,23 @@ extern "C" int stub_MobAttrib_getMaxFood(...) { va_list ap; va_start(ap,0); uint
 extern "C" int stub_MobAttrib_onCurToolUsed(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); auto o=(MobAttrib*)(uintptr_t)p0; o->onCurToolUsed(p1); return 0; }
 extern "C" int stub_MobAttrib_setBagItem(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); uintptr_t p2=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(MobAttrib*)(uintptr_t)p0; o->setBagItem(p1,(BackPackGrid*)(uintptr_t)p2); return 0; }
 extern "C" int stub_MpGameSurviveCdnResMgr_hasRes(...) { return 0; }
-extern "C" int stub_ObserverEvent_SetData_ActorAttr(...) { return 0; }
-extern "C" int stub_ObserverEvent_SetData_Plot(...) { return 0; }
+extern "C" int stub_ObserverEvent_SetData_ActorAttr(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *o = (ObserverEvent *)(uintptr_t)va_arg(ap, uintptr_t);
+  int attr = va_arg(ap, int);
+  int value = va_arg(ap, int);
+  va_end(ap);
+  return o != 0 ? o->SetData_ActorAttr((OBACTORATTR)attr, value) : 0;
+}
+extern "C" int stub_ObserverEvent_SetData_Plot(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *o = (ObserverEvent *)(uintptr_t)va_arg(ap, uintptr_t);
+  int value = va_arg(ap, int);
+  va_end(ap);
+  return o != 0 ? o->SetData_Plot(value) : 0;
+}
 extern "C" int stub_PackContainer_getItemCount(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); auto o=(PackContainer*)(uintptr_t)p0; return o->getItemCount(p1); }
 extern "C" int stub_PackContainer_removeItemByCount(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); int p2=va_arg(ap,int); va_end(ap); auto o=(PackContainer*)(uintptr_t)p0; o->removeItemByCount(p1,p2); return 0; }
 extern "C" int stub_PlayerAttrib_addLevelModelExp(...) { return 0; }

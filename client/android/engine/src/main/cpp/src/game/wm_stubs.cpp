@@ -2,7 +2,14 @@
 #include "wm_stubs.h"
 #include "gen/gnustl_abi.h"
 #include <cstdarg>
+#include <new>
 #include "game/ClientAccountMgr.h"
+#include "game/ClientActorMgr.h"
+#include "game/ObserverEvent.h"
+#include "gen/game/CameraManager.h"
+#include "gen/game/Ogre.h"
+#include "gen/game/Section.h"
+#include "gen/game/VillageInfo.h"
 
 extern "C" int AddBossToMapData(...) { return 0; }
 extern "C" int IsBlockCollideWithRay(...) { return 0; }
@@ -60,15 +67,19 @@ extern "C" int stub_CameraConfig_CameraConfig(...) { return 0; }
 extern "C" int stub_CameraConfig_CameraConfig_2(...) { return 0; }
 extern "C" int stub_CameraConfig_getCameraLookDir(...) { return 0; }
 extern "C" int stub_CameraConfig_getCameraPosition(...) { return 0; }
-extern "C" int stub_CameraConfig_getFov(...) { return 0; }
-extern "C" int stub_CameraConfig_getOption(...) { return 0; }
 extern "C" int stub_CameraConfig_load(...) { return 0; }
 extern "C" int stub_CameraConfig_save(...) { return 0; }
 extern "C" int stub_CameraConfig_setCameraLookDir(...) { return 0; }
 extern "C" int stub_CameraConfig_setCameraPosition(...) { return 0; }
-extern "C" int stub_CameraConfig_setFov(...) { return 0; }
-extern "C" int stub_CameraConfig_setOption(...) { return 0; }
-extern "C" int stub_CameraManager_switchCameraControleType(...) { return 0; }
+extern "C" int stub_CameraManager_switchCameraControleType(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *mgr = reinterpret_cast<CameraManager *>(va_arg(ap, uintptr_t));
+  auto type = static_cast<CameraControlType>(va_arg(ap, int));
+  va_end(ap);
+  if (mgr != nullptr) mgr->switchCameraControleType(type);
+  return 0;
+}
 extern "C" int stub_ChangeModelMgr_Clear(...) { return 0; }
 extern "C" int stub_ChunkGenAirIsland_ChunkGenAirIsland(...) { return 0; }
 extern "C" int stub_ChunkGenCustomize_ChunkGenCustomize(...) { return 0; }
@@ -120,8 +131,23 @@ extern "C" int stub_ClientActorArrow_shootArrowAuto(...) { return 0; }
 extern "C" int stub_ClientActorImpulse_shootImpulseAuto(...) { return 0; }
 extern "C" int stub_ClientActorMgr_ClientActorMgr(...) { return 0; }
 extern "C" int stub_ClientActorMgr_areAllPlayersAsleep(...) { return 0; }
-extern "C" int stub_ClientActorMgr_getIthPlayer(...) { return 0; }
-extern "C" int stub_ClientActorMgr_getNumPlayer(...) { return 0; }
+extern "C" int stub_ClientActorMgr_getIthPlayer(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *mgr = reinterpret_cast<ClientActorMgr *>(va_arg(ap, uintptr_t));
+  int index = va_arg(ap, int);
+  va_end(ap);
+  if (mgr == 0) return 0;
+  return reinterpret_cast<intptr_t>(mgr->getIthPlayer(index));
+}
+extern "C" int stub_ClientActorMgr_getNumPlayer(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *mgr = reinterpret_cast<ClientActorMgr *>(va_arg(ap, uintptr_t));
+  va_end(ap);
+  if (mgr == 0) return 0;
+  return mgr->getNumPlayer();
+}
 extern "C" int stub_ClientActorMgr_isActorExist(...) { return 0; }
 extern "C" int stub_ClientActorMgr_prepareTick(...) { return 0; }
 extern "C" int stub_ClientActorMgr_resetByToggleGameMakerMode(...) { return 0; }
@@ -288,8 +314,23 @@ extern "C" int stub_MpGameSurviveCdnResMgr_tick(...) { return 0; }
 extern "C" int stub_NpcShopDef_NpcShopDef(...) { return 0; }
 extern "C" int stub_OSThread_OSThread(...) { return 0; }
 extern "C" int stub_ObjectEventManager_ObjectEventManager(...) { return 0; }
-extern "C" int stub_ObserverEvent_SetData_Time(...) { return 0; }
-extern "C" int stub_Ogre_OppoHyperBoostGameActionBurst(...) { return 0; }
+extern "C" int stub_ObserverEvent_SetData_Time(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *o = (ObserverEvent *)(uintptr_t)va_arg(ap, uintptr_t);
+  int first = va_arg(ap, int);
+  int second = va_arg(ap, int);
+  va_end(ap);
+  return o != 0 ? o->SetData_Time(first, second) : 0;
+}
+extern "C" int stub_Ogre_OppoHyperBoostGameActionBurst(...) {
+  va_list ap;
+  va_start(ap, 0);
+  int action = va_arg(ap, int);
+  va_end(ap);
+  Ogre::OppoHyperBoostGameActionBurst(action);
+  return 0;
+}
 extern "C" int stub_PB_ActorTeleportHC_PB_ActorTeleportHC(...) { return 0; }
 extern "C" int stub_PB_CloudRoomStatusTimeHC_PB_CloudRoomStatusTimeHC(...) { return 0; }
 extern "C" int stub_PB_CloudServerChangeHC_PB_CloudServerChangeHC(...) { return 0; }
@@ -332,7 +373,14 @@ extern "C" int stub_ScriptSupportMgr_EnterSupportScripts(...) { return 0; }
 extern "C" int stub_ScriptSupportMgr_LoadSupportScripts(...) { return 0; }
 extern "C" int stub_ScriptSupportMgr_ReleaseRealSupportScripts(...) { return 0; }
 extern "C" int stub_Section_setMeshInvalid(...) { return 0; }
-extern "C" int stub_Section_setPhyInvalid(...) { return 0; }
+extern "C" int stub_Section_setPhyInvalid(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *section = reinterpret_cast<Section *>(va_arg(ap, uintptr_t));
+  va_end(ap);
+  if (section != nullptr) section->setPhyInvalid();
+  return 0;
+}
 extern "C" int stub_StatisticRainforest_load(...) { return 0; }
 extern "C" int stub_StatisticRainforest_save(...) { return 0; }
 extern "C" int stub_TransferMgr_leaveWorld(...) { return 0; }
@@ -340,7 +388,14 @@ extern "C" int stub_UndoOperationManager_saveJimuRunOperationSaveSubOper(...) { 
 extern "C" int stub_UndoOperationSetBlock_UndoOperationSetBlock(...) { return 0; }
 extern "C" int stub_VehicleConfig_VehicleConfig(...) { return 0; }
 extern "C" int stub_VehicleMgr_leaveWorld(...) { return 0; }
-extern "C" int stub_VillageInfo_VillageInfo(...) { return 0; }
+extern "C" int stub_VillageInfo_VillageInfo(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *info = reinterpret_cast<VillageInfo *>(va_arg(ap, uintptr_t));
+  va_end(ap);
+  if (info != 0) new (info) VillageInfo();
+  return reinterpret_cast<intptr_t>(info);
+}
 extern "C" int stub_WorldBonFire_getMeatNum(...) { return 0; }
 extern "C" int stub_WorldContainerMgr_WorldContainerMgr(...) { return 0; }
 extern "C" int stub_WorldGlobal_Verify(...) { return 0; }

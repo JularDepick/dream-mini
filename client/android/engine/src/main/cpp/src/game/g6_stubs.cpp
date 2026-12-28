@@ -2,7 +2,10 @@
 #include "stubs.h"
 #include "g6_stubs.h"
 #include "gen/game/BackPackGrid.h"
+#include "gen/game/ObserverEvent.h"
 #include "gen/game/WorldBed.h"
+#include "game/ClientPlayer.h"
+#include "game/GameEventQue.h"
 #include <cstdarg>
 
 extern "C" intptr_t stub_AIFunctionMgr_getDisposition(...) { return 0; }
@@ -37,7 +40,13 @@ extern "C" intptr_t stub_ClientMob_getDisplayName(...) { return 0; }
 extern "C" intptr_t stub_ClientMob_initMobBody(...) { return 0; }
 extern "C" intptr_t stub_ClientMob_load(...) { return 0; }
 extern "C" intptr_t stub_ClientPlayer_ReportKillBoss(...) { return 0; }
-extern "C" intptr_t stub_ClientPlayer_getCurShortcut(...) { return 0; }
+extern "C" intptr_t stub_ClientPlayer_getCurShortcut(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *player = reinterpret_cast<ClientPlayer *>(va_arg(ap, uintptr_t));
+  va_end(ap);
+  return player != nullptr ? static_cast<intptr_t>(player->getCurShortcut()) : -1;
+}
 extern "C" intptr_t stub_DefManager_getHomeAnimalDef(...) { return 0; }
 extern "C" intptr_t stub_DefManager_getMonsters(...) { return 0; }
 extern "C" intptr_t stub_DefManager_getPetDef(...) { return 0; }
@@ -52,10 +61,39 @@ extern "C" intptr_t stub_FBSave_CreateActorHalfGiant(...) { return 0; }
 extern "C" intptr_t stub_FBSave_CreateActorPet(...) { return 0; }
 extern "C" intptr_t stub_FBSave_CreateActorVillager(...) { return 0; }
 extern "C" intptr_t stub_FileManager_isFileExist(...) { return 0; }
-extern "C" intptr_t stub_GameEventQue_postBossState(...) { return 0; }
-extern "C" intptr_t stub_GameEventQue_postGameDialogue(...) { return 0; }
-extern "C" intptr_t stub_GameEventQue_postMissionComplete(...) { return 0; }
-extern "C" intptr_t stub_GameEventQue_postOpenHomeNpc(...) { return 0; }
+extern "C" intptr_t stub_GameEventQue_postBossState(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  int first = va_arg(ap, int);
+  int second = va_arg(ap, int);
+  va_end(ap);
+  if (que != 0) que->postBossState(first, second);
+  return 0;
+}
+extern "C" intptr_t stub_GameEventQue_postGameDialogue(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  int dialogue = va_arg(ap, int);
+  va_end(ap);
+  if (que != 0) que->postGameDialogue(dialogue);
+  return 0;
+}
+extern "C" intptr_t stub_GameEventQue_postMissionComplete(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  int mission = va_arg(ap, int);
+  va_end(ap);
+  if (que != 0) que->postMissionComplete(mission);
+  return 0;
+}
+extern "C" intptr_t stub_GameEventQue_postOpenHomeNpc(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  int npc = va_arg(ap, int);
+  va_end(ap);
+  if (que != 0) que->postOpenHomeNpc(npc);
+  return 0;
+}
 extern "C" intptr_t stub_HomeLandMgr_GetPrayStage(...) { return 0; }
 extern "C" intptr_t stub_HomeLandMgr_InteractPrayTree(...) { return 0; }
 extern "C" intptr_t stub_HomeLandMgr_createMobIcon(...) { return 0; }
@@ -72,7 +110,18 @@ extern "C" intptr_t stub_MiniCodeCoord_toWCoord(...) { return 0; }
 extern "C" intptr_t stub_MiniCodeManager_notifyPosChanged(...) { return 0; }
 extern "C" intptr_t stub_MiniCodeManager_worldPos2BlockPos(...) { return 0; }
 extern "C" intptr_t stub_MotionControl_update(...) { return 0; }
-extern "C" intptr_t stub_ObserverEvent_SetData_HelperObjid(...) { return 0; }
+extern "C" intptr_t stub_ObserverEvent_SetData_HelperObjid(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *event = (ObserverEvent *)(uintptr_t)va_arg(ap, uintptr_t);
+  (void)va_arg(ap, int);
+  uint32_t low = va_arg(ap, uint32_t);
+  uint32_t high = va_arg(ap, uint32_t);
+  va_end(ap);
+  if (event == 0) return 0;
+  int64_t id = (int64_t)((uint64_t)high << 32 | low);
+  return event->SetData_HelperObjid(id);
+}
 extern "C" intptr_t stub_SouvenirMotion_attachPhysActor(...) { return 0; }
 extern "C" intptr_t stub_SouvenirMotion_detachPhysActor(...) { return 0; }
 extern "C" intptr_t stub_StatisticRainforest_reportKillBossByOldInterface(...) { return 0; }

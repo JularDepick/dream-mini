@@ -1,6 +1,8 @@
 #include "prelude.h"
 #include <android/log.h>
+#include <new>
 
+#include "game/GameEventQue.h"
 #include "gen/th_abi.h"
 #include "cm_rt.h"
 #include "cm_stubs.h"
@@ -407,7 +409,8 @@ LAB_0066ba76:
 void ClientManager::postOnCtrlCallback(uintptr_t p1, uintptr_t p2) {
   uintptr_t __b_p1 = (uintptr_t)p1;
   uintptr_t __b_p2 = (uintptr_t)p2;
-  stub_GameEventQue_postOnCtrlCallback(**(uint32_t **)((uintptr_t)iRam0066bab0));
+  stub_GameEventQue_postOnCtrlCallback(**(uint32_t **)((uintptr_t)iRam0066bab0),
+                                       __b_p1, __b_p2);
   return;
 }
 
@@ -653,7 +656,8 @@ void ClientManager::onHandleGameEvent(uintptr_t p1) {
 
   iVar3 = fld_0x90_i32();
   if ((iVar3 != 0) && (fld_0x14_i32() != 0)) {
-    uVar1 = stub_GameEventQue_getEventName();
+    uVar1 = reinterpret_cast<GameEventQue *>(fld_0x14_u32())
+                ->getEventName(reinterpret_cast<GameEvent *>(__b_p1));
     stub_GameUI_SendEvent(iVar3, uVar1);
   }
   piVar2 = __ptr<int *>(fld_0x78_u32());
@@ -8020,7 +8024,7 @@ __attribute__((noinline)) uint32_t ClientManager::initGameData() {
   stub_func_0x00a37a0c(0x2c);
   stub_ArchiveManager_ArchiveManager();
   iVar6 = stub_func_0x00a37a0c(0x3c);
-  stub_GameEventQue_GameEventQue();
+  new ((void *)(uintptr_t)iVar6) GameEventQue();
   fld_0x14_u32() = iVar6;
   iVar6 = stub_PlatformSdkManager_create();
   fld_0x3c_u32() = iVar6;
@@ -9185,7 +9189,7 @@ LAB_0067b78e:
         stub_GameNetManager_tick();
       }
       if (fld_0x98_u32() != 0) {
-        stub_CameraManager_tick();
+        stub_CameraManager_tick(fld_0x98_u32());
       }
       stub_ClientCSMgr_tick(fld_0x9c_u32());
       handleEvents();

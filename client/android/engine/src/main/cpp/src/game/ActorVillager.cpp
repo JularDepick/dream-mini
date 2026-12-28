@@ -706,7 +706,7 @@ LAB_00d4d22c:
                 uStack_164 = puVar12[1];
                 uStack_15c = puVar12[2];
               }
-              stub_ObserverEvent_SetData_EventObj(auStack_100);
+              stub_ObserverEvent_SetData_EventObj(auStack_100, extraout_r1, fld_0xe0_u32(), fld_0xe4_u32());
               stub_ObserverEvent_SetData_ToObj(auStack_100, extraout_r1, uStack_170, uStack_16c);
               stub_ObserverEvent_SetData_HelperObjid(auStack_100, extraout_r1_00, fld_0xe0_u32(), fld_0xe4_u32());
               uVar11 = __fb((float)(int32_t)__w32(uVar11));
@@ -1092,7 +1092,7 @@ uint8_t ActorVillager::giveFood(uintptr_t p1) {
             return (uint8_t)(1);
           }
           stub_ClientPlayer_getBackPack(__b_p1);
-          iVar2 = stub_BackPack_getShortcutStartIndex();
+          iVar2 = stub_BackPack_getShortcutStartIndex(stub_ClientPlayer_getBackPack(__b_p1));
           iVar4 = stub_ClientPlayer_getCurShortcut(__b_p1);
           uVar1 = stub_ClientPlayer_getBackPack(__b_p1);
           stub_BackPack_afterChangeGrid(uVar1, iVar2 + iVar4);
@@ -1147,7 +1147,7 @@ LAB_00d48caa:
                            *(uint32_t *)(uintptr_t)(iVar3 + 0x34));
         if (0 < iVar1) {
           stub_ClientPlayer_getBackPack(__b_p1);
-          iVar1 = stub_BackPack_getShortcutStartIndex();
+          iVar1 = stub_BackPack_getShortcutStartIndex(stub_ClientPlayer_getBackPack(__b_p1));
           iVar8 = stub_ClientPlayer_getCurShortcut(__b_p1);
           iVar9 = stub_ClientPlayer_getBackPack(__b_p1);
           if (iVar9 != 0) {
@@ -1309,7 +1309,7 @@ LAB_00d48f30:
       iVar4 = stub_ClientPlayer_getBackPack(__b_p1);
       if (iVar4 != 0) {
         stub_ClientPlayer_getBackPack(__b_p1);
-        iVar4 = stub_BackPack_getShortcutStartIndex();
+        iVar4 = stub_BackPack_getShortcutStartIndex(stub_ClientPlayer_getBackPack(__b_p1));
         iVar10 = stub_ClientPlayer_getCurShortcut(__b_p1);
         uVar2 = stub_ClientPlayer_getBackPack(__b_p1);
         stub_BackPack_afterChangeGrid(uVar2, iVar4 + iVar10);
@@ -1845,7 +1845,7 @@ LAB_00d49e1c:
           iVar2 = stub_ClientPlayer_getBackPack(__b_p1);
           if (iVar2 != 0) {
             stub_ClientPlayer_getBackPack(__b_p1);
-            iVar2 = stub_BackPack_getShortcutStartIndex();
+            iVar2 = stub_BackPack_getShortcutStartIndex(stub_ClientPlayer_getBackPack(__b_p1));
             iVar4 = stub_ClientPlayer_getCurShortcut(__b_p1);
             uVar1 = stub_ClientPlayer_getBackPack(__b_p1);
             stub_BackPack_afterChangeGrid(uVar1, iVar2 + iVar4);
@@ -2787,7 +2787,7 @@ LAB_00d4b4f6:
           iVar4 = stub_ClientPlayer_getBackPack(__b_p1);
           if (iVar4 != 0) {
             stub_ClientPlayer_getBackPack(__b_p1);
-            iVar4 = stub_BackPack_getShortcutStartIndex();
+            iVar4 = stub_BackPack_getShortcutStartIndex(stub_ClientPlayer_getBackPack(__b_p1));
             iVar6 = stub_ClientPlayer_getCurShortcut(__b_p1);
             uVar8 = stub_ClientPlayer_getBackPack(__b_p1);
             stub_BackPack_afterChangeGrid(uVar8, iVar4 + iVar6);

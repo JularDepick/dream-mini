@@ -17,7 +17,7 @@ public:
   void createRolePosOper(int, WCoord, float, WCoord, float);  // 0x00fceba4
   int createSetBlockOper(WCoord, int, int, int, int);  // 0x00fceb64
   uint curInxIsVaild(bool);  // 0x00fce928
-  int getInstance();  // 0x00fcfdb0
+  static int getInstance();  // 0x00fcfdb0
   void getUndoRedoUseful(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, int, int);  // 0x00fce828
   int getUseftulOperSize();  // 0x00fcec08
   undefined1 isSwitchOpen();  // 0x00fce800

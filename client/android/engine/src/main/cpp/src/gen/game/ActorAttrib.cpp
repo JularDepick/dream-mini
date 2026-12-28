@@ -95,7 +95,7 @@ undefined4 ActorAttrib::getImmuneTypeByAttackType(int)
 
 undefined4 ActorAttrib::getMaxHP()
 {
-  return (undefined4)0;
+  return f000c_u32;
 }
 
 // ---- getSpeedAtt @ 0x00cc1060 ----
@@ -110,7 +110,7 @@ undefined4 ActorAttrib::setHpForTrigger(float a1)
 {
   /* 原库把传入血量与上限取小后写到 +0x8; 值不大于 0 且 +0x4 的对象存在时,
      经该对象虚表槽 0x98 通知一次. */
-  const float maxHP = static_cast<float>(getMaxHP());
+  const float maxHP = rb_asf(getMaxHP());
   const float value = (a1 > maxHP) ? maxHP : a1;
   f0008_f32 = value;
   if (value <= 0.0f && f0004_ptr != 0) {
@@ -130,8 +130,33 @@ void ActorAttrib::setImmuneType(int a1, bool a2)
   *thAt<0x24, uint32_t>(this) = a2 ? (v | t) : (v & ~t);
 }
 
-undefined4 ActorAttrib::setMaxHP(float)
+undefined4 ActorAttrib::setMaxHP(float value)
 {
+  if (!(value >= 0.0f) || value == 0.0f || f0004_ptr == 0) {
+    return 0;
+  }
+
+  f000c_u32 = rb_fb(value);
+  if (value < rb_asf(f0008_f32)) {
+    f0008_f32 = value;
+    uintptr_t owner = f0004_ptr;
+    if (owner != 0) {
+      using HpNotifyFn = void (*)(uintptr_t, int, float);
+      uintptr_t vtable = *reinterpret_cast<uintptr_t *>(owner);
+      HpNotifyFn notify = reinterpret_cast<HpNotifyFn>(
+          *reinterpret_cast<uintptr_t *>(vtable + 0xd0));
+      notify(owner, 2, value);
+    }
+  }
+
+  uintptr_t owner = f0004_ptr;
+  *reinterpret_cast<uint32_t *>(owner + 0x140) |= 1u;
+  uintptr_t vtable = *reinterpret_cast<uintptr_t *>(owner);
+  using HpNotifyFn = void (*)(uintptr_t, int, float);
+  HpNotifyFn notify = reinterpret_cast<HpNotifyFn>(
+      *reinterpret_cast<uintptr_t *>(vtable + 0xd0));
+  notify(owner, 1, value);
+  return 0;
 }
 
 // ---- setSpeedAtt @ 0x00cc1044 ----

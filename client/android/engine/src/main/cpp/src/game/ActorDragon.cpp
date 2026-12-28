@@ -813,8 +813,8 @@ void ActorDragon::shootFireball(uintptr_t p1, bool b2) {
     piStack_84 = (int *)(uintptr_t)0x0;
     uVar11 = 0;
     while(true) {
-      ((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0xa8)))();
-      uVar5 = stub_ClientActorMgr_getNumPlayer();
+      uVar3 = (uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0xa8)))();
+      uVar5 = stub_ClientActorMgr_getNumPlayer(uVar3);
       if (uVar5 <= uVar11) break;
       uVar3 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0xa8)))());
       piVar6 = (int *)(uintptr_t)stub_ClientActorMgr_getIthPlayer(uVar3, uVar11);
@@ -982,8 +982,8 @@ void ActorDragon::summonMonsters(int n1) {
   iVar8 = piVar1[2];
   do {
     while(true) {
-      ((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0xa8)))();
-      uVar2 = stub_ClientActorMgr_getNumPlayer();
+      uVar3 = (uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0xa8)))();
+      uVar2 = stub_ClientActorMgr_getNumPlayer(uVar3);
       if (uVar2 <= uVar9) {
       }
       uVar3 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0xa8)))());

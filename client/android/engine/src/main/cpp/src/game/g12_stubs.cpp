@@ -2,8 +2,13 @@
 #include "stubs.h"
 #include "g12_stubs.h"
 #include "gen/game/BackPackGrid.h"
+#include "gen/game/Block.h"
+#include "gen/game/MechaSection.h"
+#include "gen/game/MechaSectionMesh.h"
 #include "gen/game/VehicleAssembleLocoMotion.h"
+#include "game/GameEventQue.h"
 #include <cstdarg>
+#include <cstring>
 
 extern "C" intptr_t CreateContainerVec(...) { return 0; }
 extern "C" intptr_t CreateWorldVehicleContainerFromUnionType(...) { return 0; }
@@ -34,8 +39,24 @@ extern "C" intptr_t stub_BackPackGrid_reset(...) { return 0; }
 extern "C" intptr_t stub_BackPackGrid_setIndex(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); auto o=(BackPackGrid*)(uintptr_t)p0; o->setIndex(p1); return 0; }
 extern "C" intptr_t stub_BlockMaterialMgr_getGeomTemplate(...) { return 0; }
 extern "C" intptr_t stub_BlockMaterial_isBuddyBlockID_2(...) { return 0; }
-extern "C" intptr_t stub_Block_setAllData(...) { return 0; }
-extern "C" intptr_t stub_Block_setData(...) { return 0; }
+extern "C" intptr_t stub_Block_setAllData(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *block = reinterpret_cast<Block *>(va_arg(ap, uintptr_t));
+  int data = va_arg(ap, int);
+  va_end(ap);
+  if (block != 0) block->setAllData(data);
+  return 0;
+}
+extern "C" intptr_t stub_Block_setData(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *block = reinterpret_cast<Block *>(va_arg(ap, uintptr_t));
+  int data = va_arg(ap, int);
+  va_end(ap);
+  if (block != 0) block->setData(data);
+  return 0;
+}
 extern "C" intptr_t stub_Camera_getViewRayByScreenPt(...) { return 0; }
 extern "C" intptr_t stub_ClientActorMgr_spawnActor_3(...) { return 0; }
 extern "C" intptr_t stub_ClientActor_findEmptyRiddenIndex(...) { return 0; }
@@ -84,8 +105,23 @@ extern "C" intptr_t stub_FBSave_CreateChunkContainers(...) { return 0; }
 extern "C" intptr_t stub_FBSave_CreateVABlockData(...) { return 0; }
 extern "C" intptr_t stub_FBSave_CreateVehicleBlockLine(...) { return 0; }
 extern "C" intptr_t stub_FlatBufferBuilder_Finish(...) { return 0; }
-extern "C" intptr_t stub_GameEventQue_postCloseContainer(...) { return 0; }
-extern "C" intptr_t stub_GameEventQue_postEventResult(...) { return 0; }
+extern "C" intptr_t stub_GameEventQue_postCloseContainer(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  int container = va_arg(ap, int);
+  va_end(ap);
+  if (que != 0) que->postCloseContainer(container);
+  return 0;
+}
+extern "C" intptr_t stub_GameEventQue_postEventResult(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  int first = va_arg(ap, int);
+  int second = va_arg(ap, int);
+  va_end(ap);
+  if (que != 0) que->postEventResult(first, second);
+  return 0;
+}
 extern "C" intptr_t stub_HorseLocomotion_setSpecialGravity(...) { return 0; }
 extern "C" intptr_t stub_LivingAttrib_getBuffIndex(...) { return 0; }
 extern "C" intptr_t stub_LivingAttrib_getBuffInfo(...) { return 0; }
@@ -99,9 +135,32 @@ extern "C" intptr_t stub_Matrix4_makeSRTMatrix(...) { return 0; }
 extern "C" intptr_t stub_Matrix4_quickInverse(...) { return 0; }
 extern "C" intptr_t stub_Matrix4_transformCoord(...) { return 0; }
 extern "C" intptr_t stub_Matrix4_transformNormal(...) { return 0; }
-extern "C" intptr_t stub_MechaSectionMesh_setLight(...) { return 0; }
+extern "C" intptr_t stub_MechaSectionMesh_setLight(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *mesh = reinterpret_cast<MechaSectionMesh *>(va_arg(ap, uintptr_t));
+  uint32_t light1Bits = va_arg(ap, uint32_t);
+  uint32_t light2Bits = va_arg(ap, uint32_t);
+  va_end(ap);
+  if (mesh != 0) {
+    float light1;
+    float light2;
+    std::memcpy(&light1, &light1Bits, sizeof(light1));
+    std::memcpy(&light2, &light2Bits, sizeof(light2));
+    mesh->setLight(light1, light2);
+  }
+  return 0;
+}
 extern "C" intptr_t stub_MechaSection_addBlock(...) { return 0; }
-extern "C" intptr_t stub_MechaSection_setVehicleWorld(...) { return 0; }
+extern "C" intptr_t stub_MechaSection_setVehicleWorld(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *section = reinterpret_cast<MechaSection *>(va_arg(ap, uintptr_t));
+  auto *world = reinterpret_cast<VehicleWorld *>(va_arg(ap, uintptr_t));
+  va_end(ap);
+  if (section != nullptr) section->setVehicleWorld(world);
+  return 0;
+}
 extern "C" intptr_t stub_Ogre_Matrix4_operatorMulAssign(...) { return 0; }
 extern "C" intptr_t stub_Ogre_Quaternion_operatorEqual(...) { return 0; }
 extern "C" intptr_t stub_Ogre_Quaternion_operatorMulAssign(...) { return 0; }
@@ -131,14 +190,26 @@ extern "C" intptr_t stub_VehicleAssembleLocoMotion_attachPhysVehicleArticulation
 extern "C" intptr_t stub_VehicleAssembleLocoMotion_calculateCarPos(...) { return 0; }
 extern "C" intptr_t stub_VehicleAssembleLocoMotion_forceGearChange(...) { return 0; }
 extern "C" intptr_t stub_VehicleAssembleLocoMotion_getAccelAnalog(...) { return 0; }
-extern "C" intptr_t stub_VehicleAssembleLocoMotion_getActualSpeed(...) { return 0; }
+extern "C" intptr_t stub_VehicleAssembleLocoMotion_getActualSpeed(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *motion = reinterpret_cast<VehicleAssembleLocoMotion *>(va_arg(ap, uintptr_t));
+  va_end(ap);
+  return motion != nullptr ? static_cast<intptr_t>(motion->getActualSpeed()) : 0;
+}
 extern "C" intptr_t stub_VehicleAssembleLocoMotion_getBrakeAnalog(...) { return 0; }
 extern "C" intptr_t stub_VehicleAssembleLocoMotion_getCurrentGear(...) { return 0; }
 extern "C" intptr_t stub_VehicleAssembleLocoMotion_getEngineRotationSpeed(...) { return 0; }
 extern "C" intptr_t stub_VehicleAssembleLocoMotion_getGroupIdWithPhysIndex(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); if (p0 == 0) return 0; auto o=(VehicleAssembleLocoMotion*)(uintptr_t)p0; return (intptr_t)o->getGroupIdWithPhysIndex(p1); }
 extern "C" intptr_t stub_VehicleAssembleLocoMotion_getIsInAir(...) { return 0; }
 extern "C" intptr_t stub_VehicleAssembleLocoMotion_getPhysIndexWithGroupId(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); if (p0 == 0) return 0; auto o=(VehicleAssembleLocoMotion*)(uintptr_t)p0; return (intptr_t)o->getPhysIndexWithGroupId(p1); }
-extern "C" intptr_t stub_VehicleAssembleLocoMotion_getSpeed(...) { return 0; }
+extern "C" intptr_t stub_VehicleAssembleLocoMotion_getSpeed(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *motion = reinterpret_cast<VehicleAssembleLocoMotion *>(va_arg(ap, uintptr_t));
+  va_end(ap);
+  return motion != nullptr ? static_cast<intptr_t>(motion->getSpeed()) : 0;
+}
 extern "C" intptr_t stub_VehicleAssembleLocoMotion_getSteerLeftAnalog(...) { return 0; }
 extern "C" intptr_t stub_VehicleAssembleLocoMotion_getSteerRightAnalog(...) { return 0; }
 extern "C" intptr_t stub_VehicleAssembleLocoMotion_reset(...) { return 0; }

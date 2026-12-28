@@ -187,7 +187,7 @@ LAB_00d1aa58:
     do {
       iVar3 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar8 + 0x48)))(piVar8,iVar11));
       iVar9 = iVar7;
-      if ((iVar3 != 0) && (iVar4 = stub_BackPackGrid_isEmpty(), iVar4 == 0)) {
+      if ((iVar3 != 0) && (iVar4 = stub_BackPackGrid_isEmpty(iVar3), iVar4 == 0)) {
         iVar9 = iVar7 + 1;
         uVar5 = stub_BackPackGrid_saveWithIndex(iVar3, __b_p1);
         auStack_170[iVar7] = uVar5;
@@ -211,7 +211,7 @@ LAB_00d1aa58:
       do {
         iVar3 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar6 + 8)))(piVar6,iVar11));
         iVar9 = iVar7;
-        if ((iVar3 != 0) && (iVar4 = stub_BackPackGrid_isEmpty(), iVar4 == 0)) {
+        if ((iVar3 != 0) && (iVar4 = stub_BackPackGrid_isEmpty(iVar3), iVar4 == 0)) {
           iVar9 = iVar7 + 1;
           uVar5 = stub_BackPackGrid_saveWithIndex(iVar3, __b_p1);
           puVar1[iVar7] = uVar5;

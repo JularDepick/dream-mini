@@ -1263,7 +1263,7 @@ uint32_t ModManager::getMonsterIdByName(uintptr_t p1) {
 
 // ---- getAllModCount @ 0080cf78  (_ZN10ModManager14getAllModCountEv)
 int ModManager::getAllModCount() {
-((fld_0x160_i32() - fld_0x15c_i32() )>> 2);
+  return (fld_0x160_i32() - fld_0x15c_i32()) >> 2;
 }
 
 // ---- getMod @ 0080cf8c  (_ZN10ModManager6getModEi)
@@ -4571,7 +4571,7 @@ bool ModManager::readModJsonFileByPath(uintptr_t p1, uintptr_t p2) {
 
 // ---- getMapModCount @ 00811c4c  (_ZN10ModManager14getMapModCountEv)
 int ModManager::getMapModCount() {
-((fld_0x118_i32() - fld_0x114_i32() )>> 2);
+  return (fld_0x118_i32() - fld_0x114_i32()) >> 2;
 }
 
 // ---- getMapModByIndex @ 00811c60  (_ZN10ModManager16getMapModByIndexEi)

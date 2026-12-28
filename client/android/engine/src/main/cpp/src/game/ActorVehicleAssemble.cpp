@@ -5368,7 +5368,7 @@ LAB_00d483de:
        (piVar5 = (int *)(uintptr_t)__dynamic_cast(iVar2, uStack_40, *(uint32_t *)(uintptr_t)(iVar7 + iRam00d48498), 0),
        piVar5 != (int *)(uintptr_t)0x0)) {
       pcVar8 = (decltype(pcVar8))(uintptr_t)(*(FnPtr_t *)(uintptr_t)(*piVar5 + 0x4d8));
-      uVar3 = stub_ClientPlayer_getCurShortcut();
+      uVar3 = stub_ClientPlayer_getCurShortcut((uintptr_t)piVar5);
       (*pcVar8)(piVar5,uVar3);
     }
   }
@@ -8817,7 +8817,7 @@ uint32_t ActorVehicleAssemble::getCurActualSpeed() {
     uVar2 = 0;
   }
   else {
-    uVar2 = stub_VehicleAssembleLocoMotion_getActualSpeed();
+    uVar2 = stub_VehicleAssembleLocoMotion_getActualSpeed((uintptr_t)iVar1);
   }
   return uVar2;
 }
@@ -8834,7 +8834,7 @@ uint32_t ActorVehicleAssemble::getCurSpeedShow() {
       uVar2 = 0x3f000000;
     }
     else {
-      uVar2 = stub_VehicleAssembleLocoMotion_getSpeed();
+      uVar2 = stub_VehicleAssembleLocoMotion_getSpeed((uintptr_t)iVar1);
       uVar2 = __fb(__asf((uint32_t)(uintptr_t)uVar2) / __asf((uint32_t)(uintptr_t)uRam00d2475c));
       uVar2 = __fb(__asf((uint32_t)(uintptr_t)uVar2) + __asf(0x3f000000));
     }

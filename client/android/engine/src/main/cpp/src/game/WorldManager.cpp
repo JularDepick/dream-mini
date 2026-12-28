@@ -8531,8 +8531,8 @@ void WorldManager::sendWGlobalUpdate() {
       }
       uVar5 = 0;
       while( true ) {
-        ((FnPtr_t)(*(void **)(*piVar4 + 0xa8)))(piVar4);
-        uVar1 = stub_ClientActorMgr_getNumPlayer();
+        uVar2 = (uintptr_t)((FnPtr_t)(*(void **)(*piVar4 + 0xa8)))(piVar4);
+        uVar1 = stub_ClientActorMgr_getNumPlayer(uVar2);
         if (uVar1 <= uVar5) break;
         uVar2 = ((FnPtr_t)(*(void **)(*piVar4 + 0xa8)))(piVar4);
         stub_ClientActorMgr_getIthPlayer(uVar2, uVar5);
@@ -9721,7 +9721,7 @@ LAB_009bcb38:
       if ((iVar13 - 3U & 0xfffffffd) == 0) {
         uVar1 = extraout_r1;
         if (*piVar12 != 0) {
-          piVar6 = (int *)stub_ClientActor_getPosition();
+          piVar6 = (int *)stub_ClientActor_getPosition((uintptr_t)*piVar12);
           iVar7 = *piVar6;
           iVar9 = __idiv(iVar7, 100);
           iVar9 = iVar9 + (iVar9 * -100 + iVar7 >> 0x1f);
@@ -9819,7 +9819,7 @@ LAB_009bcfe2:
     if (iVar9 != 4) goto LAB_009bcae2;
 LAB_009bd080:
     if (*piVar12 != 0) {
-      piVar8 = (int *)stub_ClientActor_getPosition();
+      piVar8 = (int *)stub_ClientActor_getPosition((uintptr_t)*piVar12);
       iVar9 = *piVar8;
       iVar13 = __idiv(iVar9, 100);
       iVar13 = iVar13 + (iVar9 + iVar13 * -100 >> 0x1f);

@@ -1894,7 +1894,7 @@ void ClientAccountMgr::clearWatchOW() {
 
 // ---- getWatchOwNum @ 00a00af0  (_ZN16ClientAccountMgr13getWatchOwNumEv)
 int ClientAccountMgr::getWatchOwNum() {
-((fld_0x60_i32() - fld_0x5c_i32() )>> 2);
+  return (fld_0x60_i32() - fld_0x5c_i32()) >> 2;
 }
 
 // ---- getWatchOWOffset @ 00a00afc  (_ZN16ClientAccountMgr16getWatchOWOffsetEv)
@@ -2052,7 +2052,7 @@ LAB_00a00d2e:
 
 // ---- getAttentionOwNum @ 00a00d48  (_ZN16ClientAccountMgr17getAttentionOwNumEv)
 int ClientAccountMgr::getAttentionOwNum() {
-((fld_0x78_i32() - fld_0x74_i32() )>> 2);
+  return (fld_0x78_i32() - fld_0x74_i32()) >> 2;
 }
 
 // ---- getAttentionWorldDesc @ 00a00d54  (_ZN16ClientAccountMgr21getAttentionWorldDescEi)
@@ -3153,7 +3153,7 @@ uint8_t ClientAccountMgr::isSearchMapFinished(int n1) {
 
 // ---- getSearchedMapNum @ 00a02124  (_ZN16ClientAccountMgr17getSearchedMapNumEv)
 int ClientAccountMgr::getSearchedMapNum() {
-((fld_0xa0_i32() - fld_0x9c_i32() )>> 2);
+  return (fld_0xa0_i32() - fld_0x9c_i32()) >> 2;
 }
 
 // ---- getSearchMapResult @ 00a02134  (_ZN16ClientAccountMgr18getSearchMapResultEi)
@@ -4899,7 +4899,7 @@ uintptr_t ClientAccountMgr::requestRoomListByCollect() {
 
 // ---- getNumRoom @ 00a052c0  (_ZN16ClientAccountMgr10getNumRoomEv)
 int ClientAccountMgr::getNumRoom() {
-((fld_0xe0_i32() - fld_0xdc_i32() )>> 2);
+  return (fld_0xe0_i32() - fld_0xdc_i32()) >> 2;
 }
 
 // ---- getIthRoom @ 00a052d0  (_ZN16ClientAccountMgr10getIthRoomEi)
@@ -4945,7 +4945,7 @@ LAB_00a0531c:
 
 // ---- getNumHotRoom @ 00a05320  (_ZN16ClientAccountMgr13getNumHotRoomEv)
 int ClientAccountMgr::getNumHotRoom() {
-((fld_0xf8_i32() - fld_0xf4_i32() )>> 2);
+  return (fld_0xf8_i32() - fld_0xf4_i32()) >> 2;
 }
 
 // ---- getHotRoomDesc @ 00a05330  (_ZN16ClientAccountMgr14getHotRoomDescEi)
@@ -5386,7 +5386,7 @@ int ClientAccountMgr::getRoomListEarliestCreateTime() {
 
 // ---- getNumRecentlyOpendOwnerRoom @ 00a05d5c  (_ZN16ClientAccountMgr28getNumRecentlyOpendOwnerRoomEv)
 int ClientAccountMgr::getNumRecentlyOpendOwnerRoom() {
-((fld_0xec_i32() - fld_0xe8_i32() )>> 2);
+  return (fld_0xec_i32() - fld_0xe8_i32()) >> 2;
 }
 
 // ---- findRecentlyOpendOwnerRoom @ 00a05d6c  (_ZN16ClientAccountMgr26findRecentlyOpendOwnerRoomEiSs)

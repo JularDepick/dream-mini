@@ -370,7 +370,7 @@ LAB_00cfa86e:
   uVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)fld_0x90_u32() + 0xa8)))());
   fld_0x2ac_u32() = fld_0x2ac_u32() + 1;
   uVar7 = *(uint32_t *)(uintptr_t)(fld_0xb0_u32() + 8);
-  uVar4 = stub_ActorAttrib_getMaxHP();
+  uVar4 = stub_ActorAttrib_getMaxHP(fld_0xb0_u32());
   uVar4 = __fb(__asf(uVar7) / __asf(uVar4));
   iVar1 = (__asf(uVar4) < __asf(fld_0x2d8_u32()));
   if (iVar1 == 0) {
@@ -469,7 +469,7 @@ LAB_00cfae26:
     if (iVar1 == 0) {
       stub_ActorBody_setCurAnim(fld_0x70_u32(), 0, 0);
       uVar4 = *(uint32_t *)(uintptr_t)(fld_0xb0_u32() + 8);
-      uVar2 = stub_ActorAttrib_getMaxHP();
+      uVar2 = stub_ActorAttrib_getMaxHP(fld_0xb0_u32());
       iVar1 = (__asf(uVar4) == __asf(uVar2));
       if (iVar1 == 0) {
       }
@@ -567,7 +567,7 @@ LAB_00cfac92:
   iVar1 = findPlayerToAttack();
   if (iVar1 == 0) {
     uVar4 = *(uint32_t *)(uintptr_t)(fld_0xb0_u32() + 8);
-    uVar2 = stub_ActorAttrib_getMaxHP();
+    uVar2 = stub_ActorAttrib_getMaxHP(fld_0xb0_u32());
     iVar1 = (__asf(uVar4) < __asf(uVar2));
     if (iVar1 == 0) {
     }
@@ -1605,8 +1605,8 @@ void ActorGiant::shootFireball(uintptr_t p1) {
     piStack_5c = (int *)(uintptr_t)0x0;
     uVar9 = 0;
     while(true) {
-      ((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0xa8)))();
-      uVar4 = stub_ClientActorMgr_getNumPlayer();
+      uVar2 = (uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0xa8)))();
+      uVar4 = stub_ClientActorMgr_getNumPlayer(uVar2);
       if (uVar4 <= uVar9) break;
       uVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0xa8)))());
       piVar5 = (int *)(uintptr_t)stub_ClientActorMgr_getIthPlayer(uVar2, uVar9);

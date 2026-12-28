@@ -1576,7 +1576,7 @@ LAB_00d023de:
           }
         }
         if (((((char)fld_0x320_u32() != '\0') && (fld_0x70_u32() != 0)) &&
-            (iVar1 = stub_ActorBody_getEntity(), iVar1 != 0)) &&
+            (iVar1 = stub_ActorBody_getEntity(fld_0x70_u32()), iVar1 != 0)) &&
            (iVar1 = ((ActorBody*)(uintptr_t)(fld_0x70_u32()))->getEntity(), *(int *)(uintptr_t)(iVar1 + 0x218) != 0)) {
           fld_0x320_u8() = 0;
           iVar1 = getHorseSkill(0x27, 0);
@@ -1621,7 +1621,7 @@ void ActorHorse::update(float f1) {
 
   ClientLiving::update((uintptr_t)this);
   if ((((*(char *)(uintptr_t)(((uintptr_t)this) + iRam00cfde7c) != '\0') && (fld_0x70_i32() != 0)) &&
-      (iVar1 = stub_ActorBody_getEntity(), iVar1 != 0)) && (fld_0xa8_i32() != 0)) {
+      (iVar1 = stub_ActorBody_getEntity(fld_0x70_u32()), iVar1 != 0)) && (fld_0xa8_i32() != 0)) {
     piVar2 = (int *)(uintptr_t)((ActorBody*)(uintptr_t)(fld_0x70_u32()))->getEntity();
     iVar6 = fld_0xa8_i32();
     iVar7 = *(int *)(uintptr_t)(iVar6 + 0x6c);
@@ -1902,7 +1902,7 @@ uint32_t ActorHorse::interact(uintptr_t p1, bool b2, bool b3) {
         uVar2 = stub_ClientPlayer_getBackPack(__b_p1);
         iVar1 = stub_ClientPlayer_getCurShortcut(__b_p1);
         stub_ClientPlayer_getBackPack(__b_p1);
-        iVar3 = stub_BackPack_getShortcutStartIndex();
+        iVar3 = stub_BackPack_getShortcutStartIndex(uVar2);
         uVar2 = stub_BackPack_index2Grid(uVar2, iVar1 + iVar3);
         equipSaddle_2(uVar2);
         uVar4 = stub_ClientPlayer_getBackPack(__b_p1);
@@ -2145,7 +2145,7 @@ uint32_t * ActorHorse::getRiddenBindPos(uintptr_t p1) {
 
   if ((((1 < *(int *)(uintptr_t)(__b_p1 + 0x3f8)) &&
        (iVar1 = stub_ClientActor_findRiddenIndex(__b_p1, v2, v2, *(int *)(uintptr_t)(__b_p1 + 0x3f8), v3),
-       *(int *)(uintptr_t)(__b_p1 + 0x70) != 0)) && (iVar2 = stub_ActorBody_getEntity(), iVar2 != 0)) &&
+       *(int *)(uintptr_t)(__b_p1 + 0x70) != 0)) && (iVar2 = stub_ActorBody_getEntity(*(uint32_t *)(uintptr_t)(__b_p1 + 0x70)), iVar2 != 0)) &&
      (iVar2 = ((ActorBody*)(uintptr_t)(*(uint32_t *)(uintptr_t)(__b_p1 + 0x70)))->getEntity(), *(int *)(uintptr_t)(iVar2 + 0x184) != 0))
   {
     stub_ActorBody_getBindPointPos(this, *(uint32_t *)(uintptr_t)(__b_p1 + 0x70), iVar1 + 200, 0);

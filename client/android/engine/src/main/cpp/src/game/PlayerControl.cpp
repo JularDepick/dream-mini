@@ -9,6 +9,8 @@
 #include "ClientManager.h"
 #include "ActorLocoMotion.h"       // 批次四: getLookDir 直调 ActorLocoMotion::getLookDir
 #include "gen/game/WCoord.h"       // 批次四: WCoord 按值形参/返回值 (12 字节)
+#include "gen/game/CameraConfig.h"
+#include <cstring>
 
 
 #define PCF ((ClientPlayer_fields *)(void *)this)
@@ -17,7 +19,7 @@
 // --no-undefined, 由差分用例覆盖面保证不受影响).
 extern "C" int stub_CameraModel_showMoveDir(...);
 extern "C" int stub_CameraModel_isShowMoveDir(...);
-extern "C" int stub_CameraConfig_getOption(...);
+extern "C" int stub_CameraConfig_getOption(void *self, unsigned char option);
 
 // ---- setMoveForward @ 0096db9c  (_ZN13PlayerControl14setMoveForwardEf)  vt[98]
 void PlayerControl::setMoveForward(float param_2)
@@ -156,7 +158,7 @@ undefined4 PlayerControl::getCurCameraConfig()
 // ---- getCameraConfigOption @ 0096ec98  (_ZN13PlayerControl21getCameraConfigOptionEh)
 void PlayerControl::getCameraConfigOption(unsigned char param_1)
 {
-  stub_CameraConfig_getOption((uintptr_t)subobj_0x738(), param_1);
+  stub_CameraConfig_getOption((void *)(uintptr_t)subobj_0x738(), param_1);
   return;
 }
 
@@ -369,6 +371,27 @@ void PlayerControl::resetInput()
 extern "C" float stub_CameraConfig_getFov(void *self);
 extern "C" void stub_CameraConfig_setFov(void *self, float f);
 extern "C" void stub_CameraConfig_setOption(void *self, unsigned char n, unsigned char v);
+
+extern "C" int stub_CameraConfig_getOption(void *self, unsigned char option) {
+  if (self == 0) return 0;
+  return static_cast<int>(reinterpret_cast<CameraConfig *>(self)->getOption(option));
+}
+
+extern "C" void stub_CameraConfig_setOption(void *self, unsigned char option, unsigned char value) {
+  if (self != 0) reinterpret_cast<CameraConfig *>(self)->setOption(option, value);
+}
+
+extern "C" float stub_CameraConfig_getFov(void *self) {
+  if (self == 0) return 0.0f;
+  uint32_t bits = reinterpret_cast<CameraConfig *>(self)->getFov();
+  float fov;
+  std::memcpy(&fov, &bits, sizeof(fov));
+  return fov;
+}
+
+extern "C" void stub_CameraConfig_setFov(void *self, float fov) {
+  if (self != 0) reinterpret_cast<CameraConfig *>(self)->setFov(fov);
+}
 extern "C" void stub_CameraConfig_setCameraPosition(void *self, void const *coord);
 extern "C" void stub_GameCamera_setFov(void *self, float f);
 extern "C" void stub_GameEventQue_postInfoTips(void *self, int a, int b);
@@ -559,7 +582,7 @@ void PlayerControl::OnPlayerEyeOutOfWater()
 // 原库: bp=this->getBackPack(); BackPack::setItem(bp,p1,p2,p3,p4)
 void PlayerControl::setItem(int param_1, int param_2, int param_3, char const *param_4)
 {
-  void *bp = (void *)(uintptr_t)ClientPlayer::getBackPack();
+  void *bp = (void *)(uintptr_t)this->getBackPack();
   stub_BackPack_setItem(bp, param_1, param_2, param_3, param_4);
   return;
 }
@@ -628,7 +651,7 @@ bool PlayerControl::isSkillCD()
 void PlayerControl::setItemWithoutLimit(int param_1, int param_2, int param_3,
                                         char const *param_4, char const *param_5)
 {
-  void *bp = (void *)(uintptr_t)ClientPlayer::getBackPack();
+  void *bp = (void *)(uintptr_t)this->getBackPack();
   stub_BackPack_setItemWithoutLimit(bp, param_1, param_2, param_3, param_4, param_5);
   return;
 }

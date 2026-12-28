@@ -1,22 +1,34 @@
 #include "stubs.h"
 #include "game/ClientActor.h"
 #include "game/ClientManager.h"
+#include "game/ClientPlayer.h"
+#include "game/GameEventQue.h"
+#include "game/ObserverEvent.h"
+#include "game/gi_string.h"
 #include "gen/fs/ArchiveTempMgr.h"
 #include "gen/fs/FileAutoClose.h"
 #include "gen/fs/FBSave.h"
 #include "gen/game/AccountData.h"
+#include "gen/game/HomeLandMgr.h"
 #include "gen/game/ActorAttrib.h"
 #include "gen/game/ActorBody.h"
+#include "gen/game/ActorLocoMotion.h"
 #include "gen/game/BackPack.h"
 #include "gen/game/BackPackGrid.h"
+#include "gen/game/ChunkRandGen.h"
+#include "gen/game/ClientMob.h"
 #include "gen/game/DefManager.h"
 #include "gen/game/LivingAttrib.h"
 #include "gen/game/PackContainer.h"
+#include "gen/game/StatisticsTools.h"
+#include "gen/game/UndoOperationManager.h"
+#include "gen/render/Ogre_Timer.h"
 #include "game/World.h"
 #include "gen/game/PlayerAttrib.h"
 #include "gen/game/PlayerLevelMode.h"
 #include <cstdarg>
 #include <cstring>
+#include <new>
 #include <vector>
 
 // Definitions of the registered stubs. Kept in one place so the strict link
@@ -62,7 +74,13 @@ extern "C" int stub_LivingLocoMotion_canDoJump(...) { return (int)0; }
 extern "C" unsigned int iRam00939358 = 0;
 extern "C" unsigned int uRam0093935c = 0;
 extern "C" unsigned int iRam00939360 = 0;
-extern "C" intptr_t stub_ClientActor_getPosition(...) { return (int)0; }
+extern "C" intptr_t stub_ClientActor_getPosition(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *actor = reinterpret_cast<ClientActor *>(va_arg(ap, uintptr_t));
+  va_end(ap);
+  return actor != 0 ? actor->getPosition() : 0;
+}
 extern "C" unsigned int iRam00939364 = 0;
 extern "C" unsigned int iRam00939368 = 0;
 extern "C" unsigned int iRam0093936c = 0;
@@ -106,19 +124,36 @@ extern "C" int __aeabi_fcmple(...) { return (int)0; }
 extern "C" unsigned int iRam0093991c = 0;
 extern "C" unsigned int iRam00939920 = 0;
 extern "C" unsigned int iRam00939924 = 0;
-extern "C" int stub_ActorBody_getHPVisible(...) { return (int)0; }
+extern "C" int stub_ActorBody_getHPVisible(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *body = (ActorBody *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  return body != 0 ? static_cast<int>(body->getHPVisible()) : 0;
+}
 extern "C" unsigned int iRam00939a78 = 0;
 extern "C" intptr_t stub_ClientManager_getCurGame(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ClientManager*)(uintptr_t)p0; return (int)(intptr_t)o->getCurGame(); }
 extern "C" unsigned int iRam00939a7c = 0;
 extern "C" int stub_ActorBody_setHPVisible(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); if (p0 != 0) ((ActorBody*)(uintptr_t)p0)->setHPVisible(p1 != 0); return 0; }
-extern "C" int stub_ActorBody_setHPColor(...) { return (int)0; }
+extern "C" int stub_ActorBody_setHPColor(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *body = reinterpret_cast<ActorBody *>(va_arg(ap, uintptr_t));
+  int r = va_arg(ap, int);
+  int g = va_arg(ap, int);
+  int b = va_arg(ap, int);
+  int a = va_arg(ap, int);
+  va_end(ap);
+  if (body != 0) body->setHPColor(r, g, b, a);
+  return 0;
+}
 extern "C" unsigned int iRam00939a80 = 0;
 extern "C" unsigned int iRam00939a84 = 0;
 extern "C" unsigned int iRam00939a88 = 0;
 extern "C" unsigned int iRam00939a8c = 0;
 extern "C" int __aeabi_fcmplt(...) { return (int)0; }
 extern "C" int __aeabi_fcmpgt(...) { return (int)0; }
-extern "C" int stub_ActorAttrib_getMaxHP(...) { return (int)0; }
+extern "C" int stub_ActorAttrib_getMaxHP(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); if (p0 == 0) return 0; auto o=(ActorAttrib*)(uintptr_t)p0; return (int)o->getMaxHP(); }
 extern "C" int stub_ActorBody_setHPVale(...) { return (int)0; }
 extern "C" int new__(...) { return (int)0; }
 extern "C" int func_0x0064240c(...) { return (int)0; }
@@ -256,9 +291,25 @@ extern "C" unsigned int iRam0093bf50 = 0;
 extern "C" unsigned int iRam0093bf54 = 0;
 extern "C" unsigned int iRam0093bf8c = 0;
 extern "C" unsigned int iRam0093bf90 = 0;
-extern "C" int stub_ClientActor_setNeedClear(...) { return (int)0; }
+extern "C" int stub_ClientActor_setNeedClear(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *actor = (ClientActor *)(uintptr_t)va_arg(ap, uintptr_t);
+  int clear = va_arg(ap, int);
+  va_end(ap);
+  if (actor != 0) actor->setNeedClear(clear);
+  return 0;
+}
 extern "C" int stub_ClientMob_createFromDef(...) { return (int)0; }
-extern "C" int stub_ClientMob_setTamedOwnerUin(...) { return (int)0; }
+extern "C" int stub_ClientMob_setTamedOwnerUin(...) {
+  va_list ap;
+  va_start(ap, 0);
+  uintptr_t self = (uintptr_t)va_arg(ap, uintptr_t);
+  int uin = va_arg(ap, int);
+  va_end(ap);
+  if (self != 0) ((ClientMob *)(uintptr_t)self)->setTamedOwnerUin(uin);
+  return 0;
+}
 extern "C" int GetNearMobSpawnPos(...) { return (int)0; }
 extern "C" unsigned int uRam0093c0a4 = 0;
 extern "C" int stub_ClientActorMgr_spawnActor(...) { return (int)0; }
@@ -326,13 +377,22 @@ extern "C" int stub_PlayerAttrib_stub_m_getEquipItemDuration(...) { return (int)
 extern "C" unsigned int iRam0093d02c = 0;
 extern "C" unsigned int iRam0093d030 = 0;
 extern "C" unsigned int iRam0093d034 = 0;
-extern "C" int stub_ChunkRandGen__dorand48(...) { return (int)0; }
+extern "C" int stub_ChunkRandGen__dorand48(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *random = (ChunkRandGen *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  if (random != 0) random->_dorand48();
+  return 0;
+}
 extern "C" int stub_World_getTopSolidOrLiquidBlock(...) { return (int)0; }
 extern "C" unsigned int iRam0093d01c = 0;
 extern "C" unsigned int uRam0093d024 = 0;
 extern "C" unsigned int iRam0093d020 = 0;
 extern "C" unsigned int iRam0093d028 = 0;
-extern "C" int stub_Ogre_Timer_getSystemTick(...) { return (int)0; }
+extern "C" int stub_Ogre_Timer_getSystemTick(...) {
+  return Ogre::Timer::getSystemTick();
+}
 extern "C" unsigned int iRam0093d248 = 0;
 extern "C" int GenRandomInt_2(...) { return (int)0; }
 extern "C" unsigned int iRam0093d434 = 0;
@@ -344,9 +404,35 @@ extern "C" unsigned int iRam0093d4d8 = 0;
 extern "C" int stub_World_getTerrainType(...) { return (int)0; }
 extern "C" unsigned int iRam0093d4dc = 0;
 extern "C" int stub_HomeLandMgr_getSpawnBlockPos(...) { return (int)0; }
-extern "C" int stub_HomeLandMgr_getSpawnRotateRaw(...) { return (int)0; }
-extern "C" int stub_ActorLocoMotion_setRotateRaw(...) { return (int)0; }
-extern "C" int stub_ClientActor_addRef(...) { return (int)0; }
+extern "C" int stub_HomeLandMgr_getSpawnRotateRaw(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *mgr = reinterpret_cast<HomeLandMgr *>(va_arg(ap, uintptr_t));
+  va_end(ap);
+  return mgr != nullptr ? static_cast<int>(mgr->getSpawnRotateRaw()) : 0;
+}
+extern "C" int stub_ActorLocoMotion_setRotateRaw(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *motion = reinterpret_cast<ActorLocoMotion *>(va_arg(ap, uintptr_t));
+  uint32_t angleBits = va_arg(ap, uint32_t);
+  va_end(ap);
+  if (motion != 0) {
+    float angle;
+    std::memcpy(&angle, &angleBits, sizeof(angle));
+    motion->setRotateRaw(angle);
+  }
+  return 0;
+}
+extern "C" int stub_ClientActor_addRef(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *actor = (ClientActor *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  if (actor == 0) return 0;
+  actor->addRef();
+  return actor->fld_0x8c_i32();
+}
 extern "C" unsigned int iRam0093d7e8 = 0;
 extern "C" unsigned int iRam0093d7ec = 0;
 extern "C" intptr_t stub_WorldManager_getOrCreateWorld(...) { return (int)0; }
@@ -385,7 +471,14 @@ extern "C" unsigned int uRam0093dd34 = 0;
 extern "C" unsigned int uRam0093dd38 = 0;
 extern "C" unsigned int uRam0093dd3c = 0;
 extern "C" unsigned int uRam0093dd40 = 0;
-extern "C" int stub_m_getBackPack(...) { return (int)0; }
+extern "C" int stub_m_getBackPack(...) {
+  va_list ap;
+  va_start(ap, 0);
+  uintptr_t self = (uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  if (self == 0) return 0;
+  return (int)(intptr_t)((ClientPlayer *)self)->getBackPack();
+}
 extern "C" int stub_BackPack_index2Grid(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); auto o=(BackPack*)(uintptr_t)p0; return (int)(intptr_t)o->index2Grid(p1); }
 extern "C" int stub_BackPack_addStorageItem(...) { return (int)0; }
 extern "C" int stub_BackPack_removeItem(...) { return (int)0; }
@@ -405,7 +498,7 @@ extern "C" unsigned int iRam0093e4c4 = 0;
 extern "C" int stub_BackPack_getGridMaxDuration(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); auto o=(BackPack*)(uintptr_t)p0; return (int)o->getGridMaxDuration(p1); }
 extern "C" int stub_BackPack_getGridDuration(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); auto o=(BackPack*)(uintptr_t)p0; return (int)o->getGridDuration(p1); }
 extern "C" unsigned int iRam0093e508 = 0;
-extern "C" int stub_BackPack_getGridNum(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); auto o=(BackPack*)(uintptr_t)p0; return (int)o->getGridNum(p1); }
+extern "C" int stub_BackPack_getGridNum(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); va_end(ap); auto o=(BackPack*)(uintptr_t)p0; return o != nullptr ? (int)o->getGridNum(p1) : 0; }
 extern "C" int stub_m_getCurShortcut(...) { return (int)0; }
 extern "C" int stub_m_getShortcutStartIndex(...) { return (int)0; }
 extern "C" unsigned int iRam0093e5b0 = 0;
@@ -437,7 +530,7 @@ extern "C" int stub_BackPackGrid_getMaxDuration(...) { va_list ap; va_start(ap,0
 extern "C" unsigned int iRam0093ed2c = 0;
 extern "C" unsigned int iRam0093ed30 = 0;
 extern "C" unsigned int iRam0093ed34 = 0;
-extern "C" int stub_PlayerAttrib_getExp(...) { return (int)0; }
+extern "C" int stub_PlayerAttrib_getExp(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); if (p0 == 0) return 0; auto o=(PlayerAttrib*)(uintptr_t)p0; return (int)o->getExp(); }
 extern "C" unsigned int iRam0093ed38 = 0;
 extern "C" int stub_BackPack_mendItem(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); int p2=va_arg(ap,int); va_end(ap); auto o=(BackPack*)(uintptr_t)p0; o->mendItem(p1,p2); return 0; }
 extern "C" unsigned int iRam0093eeb8 = 0;
@@ -464,15 +557,58 @@ extern "C" unsigned int iRam0093f2c8 = 0;
 extern "C" unsigned int iRam0093f2cc = 0;
 extern "C" unsigned int iRam0093f354 = 0;
 extern "C" unsigned int iRam0093f358 = 0;
-extern "C" int stub_ObserverEvent_ObserverEvent(...) { return (int)0; }
-extern "C" int stub_ObserverEvent_SetData_EventObj(...) { return (int)0; }
-extern "C" int stub_ObserverEvent_SetData_ToObj(...) { return (int)0; }
-extern "C" int stub_ObserverEvent_SetData_Hurt(...) { return (int)0; }
+extern "C" int stub_ObserverEvent_ObserverEvent(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *event = (ObserverEvent *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  if (event != 0) new (event) ObserverEvent();
+  return (int)(uintptr_t)event;
+}
+extern "C" int stub_ObserverEvent_SetData_EventObj(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *event = (ObserverEvent *)(uintptr_t)va_arg(ap, uintptr_t);
+  (void)va_arg(ap, int);
+  uint32_t low = va_arg(ap, uint32_t);
+  uint32_t high = va_arg(ap, uint32_t);
+  va_end(ap);
+  if (event == 0) return 0;
+  int64_t id = (int64_t)((uint64_t)high << 32 | low);
+  return event->SetData_EventObj(id);
+}
+extern "C" int stub_ObserverEvent_SetData_ToObj(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *event = (ObserverEvent *)(uintptr_t)va_arg(ap, uintptr_t);
+  (void)va_arg(ap, int);
+  uint32_t low = va_arg(ap, uint32_t);
+  uint32_t high = va_arg(ap, uint32_t);
+  va_end(ap);
+  if (event == 0) return 0;
+  int64_t id = (int64_t)((uint64_t)high << 32 | low);
+  return event->SetData_ToObj(id);
+}
+extern "C" int stub_ObserverEvent_SetData_Hurt(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *o = (ObserverEvent *)(uintptr_t)va_arg(ap, uintptr_t);
+  int value = va_arg(ap, int);
+  va_end(ap);
+  return o != 0 ? o->SetData_Hurt(value) : 0;
+}
 extern "C" unsigned int iRam0093f35c = 0;
 extern "C" unsigned int iRam0093f360 = 0;
 extern "C" int stub_ObserverEvent_dtorObserverEvent(...) { return (int)0; }
 extern "C" unsigned int iRam0093f3e4 = 0;
-extern "C" int stub_m_getUin(...) { return (int)0; }
+extern "C" int stub_m_getUin(...) {
+  va_list ap;
+  va_start(ap, 0);
+  uintptr_t self = (uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  if (self == 0) return 0;
+  return (int)((ClientPlayer *)self)->getUin();
+}
 extern "C" unsigned int iRam0093f3e8 = 0;
 extern "C" unsigned int iRam0093f3ec = 0;
 extern "C" unsigned int iRam0093f3f0 = 0;
@@ -666,7 +802,14 @@ extern "C" int func_0x00642454(...) { return (int)0; }
 extern "C" uintptr_t register0x00000054 = 0;
 extern "C" unsigned int iRam00941aac = 0;
 extern "C" unsigned int iRam00941ab0 = 0;
-extern "C" int stub_ActorBody_onLeaveWorld(...) { return (int)0; }
+extern "C" int stub_ActorBody_onLeaveWorld(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *body = reinterpret_cast<ActorBody *>(va_arg(ap, uintptr_t));
+  va_end(ap);
+  if (body != 0) body->onLeaveWorld();
+  return 0;
+}
 extern "C" int stub_ActorBody_dtorActorBody(...) { return (int)0; }
 extern "C" unsigned int iRam009416ac = 0;
 extern "C" intptr_t stub_DefManager_getMonsterDef(...) { return (int)0; }
@@ -676,7 +819,15 @@ extern "C" int func_0x00941f7c(...) { return (int)0; }
 extern "C" int stub_ChangeModelMgr_GetInstancePtr(...) { return (int)0; }
 extern "C" int func_0x00941e5c(...) { return (int)0; }
 extern "C" unsigned int iRam009416bc = 0;
-extern "C" int stub_ActorBody_setCustomDiffuseTexture(...) { return (int)0; }
+extern "C" int stub_ActorBody_setCustomDiffuseTexture(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *body = reinterpret_cast<ActorBody *>(va_arg(ap, uintptr_t));
+  const char *texture = reinterpret_cast<const char *>(va_arg(ap, uintptr_t));
+  va_end(ap);
+  if (body != 0) body->setCustomDiffuseTexture(texture);
+  return 0;
+}
 extern "C" unsigned int iRam009416c0 = 0;
 extern "C" int stub_ActorBody_stub_m_setCustomModel(...) { return (int)0; }
 extern "C" unsigned int iRam009416b0 = 0;
@@ -693,7 +844,15 @@ extern "C" unsigned int iRam00941e78 = 0;
 extern "C" unsigned int iRam00941e7c = 0;
 extern "C" unsigned int iRam00941e80 = 0;
 extern "C" unsigned int iRam00941e84 = 0;
-extern "C" int stub_ActorBody_setNeedUpdateSkin(...) { return (int)0; }
+extern "C" int stub_ActorBody_setNeedUpdateSkin(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *body = reinterpret_cast<ActorBody *>(va_arg(ap, uintptr_t));
+  bool need = va_arg(ap, int) != 0;
+  va_end(ap);
+  if (body != 0) body->setNeedUpdateSkin(need);
+  return 0;
+}
 extern "C" unsigned int iRam00941e88 = 0;
 extern "C" unsigned int iRam00941e8c = 0;
 extern "C" int stub_ActorBody_showNecklace(...) { return (int)0; }
@@ -707,7 +866,16 @@ extern "C" int stub_m_ChangeNameObjHeight(...) { return (int)0; }
 extern "C" unsigned int iRam00941abc = 0;
 extern "C" int stub_ActorBody_setNeedUpdateAnim(...) { return (int)0; }
 extern "C" int stub_ActorBody_playAnimCheck(...) { return (int)0; }
-extern "C" int stub_ActorBody_setCurAnim(...) { return (int)0; }
+extern "C" int stub_ActorBody_setCurAnim(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *body = reinterpret_cast<ActorBody *>(va_arg(ap, uintptr_t));
+  int anim = va_arg(ap, int);
+  int layer = va_arg(ap, int);
+  va_end(ap);
+  if (body != 0) body->setCurAnim(anim, layer);
+  return 0;
+}
 extern "C" int stub_ActorBody_onEnterWorld(...) { return (int)0; }
 extern "C" unsigned int iRam0094207c = 0;
 extern "C" unsigned int iRam00941eb4 = 0;
@@ -742,15 +910,45 @@ extern "C" unsigned int iRam009416f4 = 0;
 extern "C" unsigned int iRam009420a8 = 0;
 extern "C" int stub_LivingAttrib_removeEquipBuff(...) { return (int)0; }
 extern "C" unsigned int iRam00942110 = 0;
-extern "C" int stub_ObserverEvent_SetData_Content(...) { return (int)0; }
+extern "C" int stub_ObserverEvent_SetData_Content(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *o = (ObserverEvent *)(uintptr_t)va_arg(ap, uintptr_t);
+  uint32_t strObj = va_arg(ap, uint32_t);
+  va_end(ap);
+  if (o == 0) return 0;
+  uint32_t token = strObj != 0 ? gis::readW(strObj) : 0;
+  std::string text = gis::toStd(token);
+  return o->SetData_Content(text);
+}
 extern "C" unsigned int iRam00942114 = 0;
 extern "C" unsigned int iRam00942118 = 0;
 extern "C" unsigned int iRam0094212c = 0;
 extern "C" unsigned int iRam00942278 = 0;
 extern "C" int stub_World_CheckBlockSettingEnable(...) { return (int)0; }
 extern "C" unsigned int iRam0094227c = 0;
-extern "C" int stub_ObserverEvent_SetData_Block(...) { return (int)0; }
-extern "C" int stub_ObserverEvent_SetData_Position(...) { return (int)0; }
+extern "C" int stub_ObserverEvent_SetData_Block(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *o = (ObserverEvent *)(uintptr_t)va_arg(ap, uintptr_t);
+  int value = va_arg(ap, int);
+  va_end(ap);
+  return o != 0 ? o->SetData_Block(value) : 0;
+}
+extern "C" int stub_ObserverEvent_SetData_Position(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *o = (ObserverEvent *)(uintptr_t)va_arg(ap, uintptr_t);
+  uint32_t x = va_arg(ap, uint32_t);
+  uint32_t y = va_arg(ap, uint32_t);
+  uint32_t z = va_arg(ap, uint32_t);
+  va_end(ap);
+  float fx, fy, fz;
+  std::memcpy(&fx, &x, sizeof(fx));
+  std::memcpy(&fy, &y, sizeof(fy));
+  std::memcpy(&fz, &z, sizeof(fz));
+  return o != 0 ? o->SetData_Position(fx, fy, fz) : 0;
+}
 extern "C" unsigned int iRam00942280 = 0;
 extern "C" unsigned int iRam00942284 = 0;
 extern "C" unsigned int iRam0094240c = 0;
@@ -801,7 +999,16 @@ extern "C" unsigned int uRam00942ad8 = 0;
 extern "C" unsigned int uRam00942adc = 0;
 extern "C" unsigned int uRam00942ae0 = 0;
 extern "C" unsigned int iRam00942ae4 = 0;
-extern "C" int stub_ObserverEvent_SetData_Item(...) { return (int)0; }
+extern "C" int stub_ObserverEvent_SetData_Item(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *o = (ObserverEvent *)(uintptr_t)va_arg(ap, uintptr_t);
+  int first = va_arg(ap, int);
+  int second = va_arg(ap, int);
+  int third = va_arg(ap, int);
+  va_end(ap);
+  return o != 0 ? o->SetData_Item(first, second, third) : 0;
+}
 extern "C" unsigned int iRam00942ae8 = 0;
 extern "C" unsigned int iRam00942aec = 0;
 extern "C" unsigned int iRam00942ba4 = 0;
@@ -1006,7 +1213,14 @@ extern "C" unsigned int iRam00944d20 = 0;
 extern "C" int stub_PlayerStateManager_setStateReal(...) { return (int)0; }
 extern "C" unsigned int iRam00944e3c = 0;
 extern "C" unsigned int iRam00944e40 = 0;
-extern "C" int stub_ObserverEvent_SetData_TargetActorID(...) { return (int)0; }
+extern "C" int stub_ObserverEvent_SetData_TargetActorID(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *o = (ObserverEvent *)(uintptr_t)va_arg(ap, uintptr_t);
+  int value = va_arg(ap, int);
+  va_end(ap);
+  return o != 0 ? o->SetData_TargetActorID(value) : 0;
+}
 extern "C" unsigned int iRam00944e44 = 0;
 extern "C" unsigned int iRam00944e48 = 0;
 extern "C" unsigned int iRam00944ecc = 0;
@@ -1091,7 +1305,15 @@ extern "C" unsigned int iRam009462e4 = 0;
 extern "C" unsigned int uRam009462e8 = 0;
 extern "C" unsigned int iRam009462ec = 0;
 extern "C" unsigned int iRam009462f0 = 0;
-extern "C" int stub_ObserverEvent_SetData_Buff(...) { return (int)0; }
+extern "C" int stub_ObserverEvent_SetData_Buff(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *o = (ObserverEvent *)(uintptr_t)va_arg(ap, uintptr_t);
+  int first = va_arg(ap, int);
+  int second = va_arg(ap, int);
+  va_end(ap);
+  return o != 0 ? o->SetData_Buff(first, second) : 0;
+}
 extern "C" unsigned int iRam009462f4 = 0;
 extern "C" unsigned int iRam009462f8 = 0;
 extern "C" unsigned int iRam0094639c = 0;
@@ -1636,7 +1858,9 @@ extern "C" unsigned int iRam00955860 = 0;
 extern "C" unsigned int iRam00955864 = 0;
 extern "C" int stub_HomeLandMgr_canEditBlock(...) { return (int)0; }
 extern "C" unsigned int iRam00955868 = 0;
-extern "C" int stub_UndoOperationManager_getInstance(...) { return (int)0; }
+extern "C" int stub_UndoOperationManager_getInstance(...) {
+  return UndoOperationManager::getInstance();
+}
 extern "C" int stub_UndoOperationManager_saveSetBlockOperation(...) { return (int)0; }
 extern "C" unsigned int iRam00955ae8 = 0;
 extern "C" unsigned int iRam00955aec = 0;
@@ -1678,7 +1902,14 @@ extern "C" int stub_ActorBody_playAnim(...) { return (int)0; }
 extern "C" unsigned int uRam00955f24 = 0;
 extern "C" unsigned int iRam00955fd4 = 0;
 extern "C" unsigned int uRam00955fd8 = 0;
-extern "C" int stub_ActorBody_playAttack(...) { return (int)0; }
+extern "C" int stub_ActorBody_playAttack(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *body = reinterpret_cast<ActorBody *>(va_arg(ap, uintptr_t));
+  va_end(ap);
+  if (body != 0) body->playAttack();
+  return 0;
+}
 extern "C" int stub_ClientActor_getBindingActor(...) { return (int)0; }
 extern "C" unsigned int iRam00956168 = 0;
 extern "C" unsigned int iRam0095616c = 0;
@@ -1889,7 +2120,7 @@ extern "C" int stub_game_hc_PB_PlayerSleepHC_dtorPB_PlayerSleepHC(...) { return 
 extern "C" unsigned int iRam00959e80 = 0;
 extern "C" unsigned int iRam00959e84 = 0;
 extern "C" unsigned int uRam00959e94 = 0;
-extern "C" int stub_World_blockExists(...) { return (int)0; }
+extern "C" int stub_World_blockExists(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); if (p0 == 0) return 0; return (int)((World*)(uintptr_t)p0)->blockExists(p1); }
 extern "C" unsigned int uRam00959e7c = 0;
 extern "C" unsigned int iRam00959e74 = 0;
 extern "C" unsigned int uRam00959e78 = 0;
@@ -1972,7 +2203,17 @@ extern "C" unsigned int iRam0095af20 = 0;
 extern "C" unsigned int iRam0095af28 = 0;
 extern "C" int func_0x0187109c(...) { return (int)0; }
 extern "C" unsigned int iRam0095af08 = 0;
-extern "C" int stub_ObserverEvent_SetData_VirtualKey(...) { return (int)0; }
+extern "C" int stub_ObserverEvent_SetData_VirtualKey(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *o = (ObserverEvent *)(uintptr_t)va_arg(ap, uintptr_t);
+  uint32_t strObj = va_arg(ap, uint32_t);
+  va_end(ap);
+  if (o == 0) return 0;
+  uint32_t token = strObj != 0 ? gis::readW(strObj) : 0;
+  std::string text = gis::toStd(token);
+  return o->SetData_VirtualKey(text);
+}
 extern "C" unsigned int iRam0095af0c = 0;
 extern "C" int stub_game_ch_PB_InputKeyCH_PB_InputKeyCH(...) { return (int)0; }
 extern "C" unsigned int iRam0095af10 = 0;
@@ -1993,7 +2234,14 @@ extern "C" unsigned int iRam0095b4f4 = 0;
 extern "C" int stub_World_findNearActors(...) { return (int)0; }
 extern "C" int func_0x00951d48(...) { return (int)0; }
 extern "C" int func_0x00950400(...) { return (int)0; }
-extern "C" int stub_ObserverEvent_SetData_Act(...) { return (int)0; }
+extern "C" int stub_ObserverEvent_SetData_Act(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *o = (ObserverEvent *)(uintptr_t)va_arg(ap, uintptr_t);
+  int value = va_arg(ap, int);
+  va_end(ap);
+  return o != 0 ? o->SetData_Act(value) : 0;
+}
 extern "C" unsigned int iRam0095b4f8 = 0;
 extern "C" unsigned int iRam0095b4fc = 0;
 extern "C" int func_0x00726b24(...) { return (int)0; }
@@ -2006,7 +2254,14 @@ extern "C" unsigned int iRam0095b5b0 = 0;
 extern "C" unsigned int iRam0095b5a8 = 0;
 extern "C" unsigned int iRam0095b5ac = 0;
 extern "C" unsigned int iRam0095b624 = 0;
-extern "C" int stub_ObserverEvent_SetData_PlayerMotion(...) { return (int)0; }
+extern "C" int stub_ObserverEvent_SetData_PlayerMotion(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *o = (ObserverEvent *)(uintptr_t)va_arg(ap, uintptr_t);
+  int value = va_arg(ap, int);
+  va_end(ap);
+  return o != 0 ? o->SetData_PlayerMotion((OBPLAYERMOTION)value) : 0;
+}
 extern "C" unsigned int iRam0095b628 = 0;
 extern "C" unsigned int iRam0095b62c = 0;
 extern "C" int stub_game_hc_PB_UseItemByHomelandHC_PB_UseItemByHomelandHC(...) { return (int)0; }
@@ -2101,7 +2356,7 @@ extern "C" int stub_ActorBody_onRevive(...) { return (int)0; }
 extern "C" unsigned int iRam0095c64c = 0;
 extern "C" unsigned int uRam0095c908 = 0;
 extern "C" int stub_GameMakerManager_onPlayerInit(...) { return (int)0; }
-extern "C" int stub_ActorAttrib_setMaxHP(...) { return (int)0; }
+extern "C" int stub_ActorAttrib_setMaxHP(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uint32_t bits=va_arg(ap,uint32_t); va_end(ap); if (p0 == 0) return 0; float value; memcpy(&value,&bits,sizeof(value)); auto o=(ActorAttrib*)(uintptr_t)p0; return (int)o->setMaxHP(value); }
 extern "C" unsigned int iRam0095c658 = 0;
 extern "C" unsigned int iRam0095c8fc = 0;
 extern "C" unsigned int iRam0095c65c = 0;
@@ -2226,7 +2481,14 @@ extern "C" int stub_StatisticRainforest_StatisticRainforest(...) { return (int)0
 extern "C" unsigned int iRam0095df28 = 0;
 extern "C" int stub_StatisticRainforest_onCondition_MonsterKillPlayer(...) { return (int)0; }
 extern "C" unsigned int iRam0095df2c = 0;
-extern "C" int stub_ObserverEvent_SetData_Actor(...) { return (int)0; }
+extern "C" int stub_ObserverEvent_SetData_Actor(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *o = (ObserverEvent *)(uintptr_t)va_arg(ap, uintptr_t);
+  int value = va_arg(ap, int);
+  va_end(ap);
+  return o != 0 ? o->SetData_Actor(value) : 0;
+}
 extern "C" unsigned int iRam0095df30 = 0;
 extern "C" int stub_ClientActor_isTriggerCreatureType(...) { return (int)0; }
 extern "C" unsigned int iRam0095df34 = 0;
@@ -2389,7 +2651,9 @@ extern "C" int stub_ClientManager_getStatistics(...) { return (int)0; }
 extern "C" int stub_ClientManager_setStatistics(...) { return (int)0; }
 extern "C" unsigned int iRam0095fa5c = 0;
 extern "C" unsigned int iRam0095f974 = 0;
-extern "C" int stub_StatisticsTools_getInstance(...) { return (int)0; }
+extern "C" int stub_StatisticsTools_getInstance(...) {
+  return StatisticsTools::getInstance();
+}
 extern "C" unsigned int iRam0095f978 = 0;
 extern "C" unsigned int iRam0095f97c = 0;
 extern "C" unsigned int iRam0095f980 = 0;
@@ -2455,7 +2719,15 @@ extern "C" unsigned int uRam00960684 = 0;
 extern "C" int stub_game_hc_PB_PlayerFreezingHC_dtorPB_PlayerFreezingHC(...) { return (int)0; }
 extern "C" unsigned int iRam009607a4 = 0;
 extern "C" unsigned int iRam009607a8 = 0;
-extern "C" int stub_ObserverEvent_SetData_PlayerAttr(...) { return (int)0; }
+extern "C" int stub_ObserverEvent_SetData_PlayerAttr(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *o = (ObserverEvent *)(uintptr_t)va_arg(ap, uintptr_t);
+  int attr = va_arg(ap, int);
+  int value = va_arg(ap, int);
+  va_end(ap);
+  return o != 0 ? o->SetData_PlayerAttr((OBACTORATTR)attr, value) : 0;
+}
 extern "C" unsigned int iRam009607ac = 0;
 extern "C" int stub_game_ch_PB_TRIGGERPLAYERATTRICH_PB_TRIGGERPLAYERATTRICH(...) { return (int)0; }
 extern "C" unsigned int uRam009607b0 = 0;
@@ -2775,7 +3047,16 @@ extern "C" int stub_Ogre_LogMessage(...) { return (int)0; }
 extern "C" int stub_EffectManager_playParticleEffect(...) { return (int)0; }
 extern "C" int stub_WorldManager_transferPlayer(...) { return (int)0; }
 extern "C" int stub_ClientManager_IsCurrentUserOuterChecker(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(ClientManager*)(uintptr_t)p0; return (int)(intptr_t)o->IsCurrentUserOuterChecker(); }
-extern "C" int stub_ActorBody_setHPTextrueName(...) { return (int)0; }
+extern "C" int stub_ActorBody_setHPTextrueName(...) {
+  va_list ap;
+  va_start(ap, 0);
+  uintptr_t self = (uintptr_t)va_arg(ap, uintptr_t);
+  const char *background = (const char *)(uintptr_t)va_arg(ap, uintptr_t);
+  const char *fill = (const char *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  if (self != 0) ((ActorBody *)(uintptr_t)self)->setHPTextrueName(background, fill);
+  return 0;
+}
 extern "C" int stub_WorldManager_teleportPlayer(...) { return (int)0; }
 extern "C" int stub_MotionControl_pushback_walkUp(...) { return (int)0; }
 extern "C" int stub_MotionControl_pushback_walkAlongY(...) { return (int)0; }
@@ -2785,7 +3066,17 @@ extern "C" intptr_t stub_DefManager_getRoleSkinDef(...) { return (int)0; }
 extern "C" int stub_DefManager_getRoleDef(...) { return (int)0; }
 extern "C" int stub_ClientManager_isEducationLiteGame(...) { return (int)0; }
 extern "C" int stub_PermitsManager_getRandSpawnMode(...) { return (int)0; }
-extern "C" int stub_GameEventQue_postBackpackChange(...) { return (int)0; }
+extern "C" int stub_GameEventQue_postBackpackChange(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  int index = va_arg(ap, int);
+  va_end(ap);
+  if (que != 0) {
+    que->postBackpackChange(index);
+  }
+  return 0;
+}
 extern "C" int stub_Ogre_ScriptVM_setUserTypePointer(...) { return (int)0; }
 extern "C" int stub_ObserverEventManager_OnTriggerEvent(...) { return (int)0; }
 extern "C" int stub_Ogre_XMLData_getRootNode(...) { return (int)0; }
@@ -2802,11 +3093,24 @@ extern "C" int stub_ActorBody_showSkin(...) { return (int)0; }
 extern "C" int func_0x01871b44(...) { return (int)0; }
 extern "C" int stub_Ogre_FileManager_gamePath2StdioPath(...) { return (int)0; }
 extern "C" int stub_ClientActorProjectile_playMotion(...) { return (int)0; }
-extern "C" int stub_GameEventQue_postPlayerAttrChange(...) { return (int)0; }
+extern "C" int stub_GameEventQue_postPlayerAttrChange(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  if (que != 0) que->postPlayerAttrChange();
+  return 0;
+}
 extern "C" int stub_ClientAccountMgr_getCurWorldDesc(...) { return (int)0; }
 extern "C" int stub_DefManager_getNpcPlotDef(...) { return (int)0; }
 extern "C" int stub_CameraModel_playItemMotion(...) { return (int)0; }
-extern "C" int stub_GameEventQue_postArchievement_SurviveDay(...) { return (int)0; }
+extern "C" int stub_GameEventQue_postArchievement_SurviveDay(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  int day = va_arg(ap, int);
+  va_end(ap);
+  if (que != 0) que->postArchievement_SurviveDay(day);
+  return 0;
+}
 extern "C" int __aeabi_ldivmod(...) { return (int)0; }
 extern "C" int stub_ClientAccountMgr_stub_m_getUin(...) { return (int)0; }
 extern "C" int stub_LivingAttrib_hasStatusEffect(...) { return (int)0; }
@@ -2814,14 +3118,48 @@ extern "C" int stub_GameEventQue_stub_m_postInfoTips(...) { return (int)0; }
 extern "C" int func_0x0187020c(...) { return (int)0; }
 extern "C" int stub_MotionControl_dtorMotionControl(...) { return (int)0; }
 extern "C" int stub_GameNetManager_sendBroadCast(...) { return (int)0; }
-extern "C" int stub_GameEventQue_postOpenEditActorModel(...) { return (int)0; }
-extern "C" int stub_GameEventQue_postOpenEditFullyCustomModel(...) { return (int)0; }
-extern "C" int stub_GameEventQue_postShapeShiftInfo(...) { return (int)0; }
+extern "C" int stub_GameEventQue_postOpenEditActorModel(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  if (que != 0) que->postOpenEditActorModel();
+  return 0;
+}
+extern "C" int stub_GameEventQue_postOpenEditFullyCustomModel(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  int open = va_arg(ap, int);
+  va_end(ap);
+  if (que != 0) que->postOpenEditFullyCustomModel(open != 0);
+  return 0;
+}
+extern "C" int stub_GameEventQue_postShapeShiftInfo(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  int value = va_arg(ap, int);
+  va_end(ap);
+  if (que != 0) que->postShapeShiftInfo(value != 0);
+  return 0;
+}
 extern "C" int stub_VehicleMgr_resetWorkshopConnectCoreBlock(...) { return (int)0; }
 extern "C" int stub_GameNetManager_sendToHost(...) { return (int)0; }
 extern "C" int stub_ClientAccountMgr_getRoleModel(...) { return (int)0; }
-extern "C" int stub_GameEventQue_postOpenPlotDialogue(...) { return (int)0; }
-extern "C" int stub_GameEventQue_postRidingChange(...) { return (int)0; }
+extern "C" int stub_GameEventQue_postOpenPlotDialogue(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  int plot = va_arg(ap, int);
+  va_end(ap);
+  if (que != 0) que->postOpenPlotDialogue(plot);
+  return 0;
+}
+extern "C" int stub_GameEventQue_postRidingChange(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  int actor = va_arg(ap, int);
+  va_end(ap);
+  if (que != 0) que->postRidingChange(actor);
+  return 0;
+}
 extern "C" int func_0x00642460(...) { return (int)0; }
 extern "C" int stub_DefManager_getTriggerActBySrcAct(...) { return (int)0; }
 extern "C" int stub_PlayerControl_triggerHeadshotTip(...) { return (int)0; }
@@ -2833,11 +3171,30 @@ extern "C" int stub_DefManager_getTriggerActDef(...) { return (int)0; }
 extern "C" int __aeabi_ddiv(...) { return (int)0; }
 extern "C" int stub_ClientManager_getGameData(...) { return (int)0; }
 extern "C" int stub_TransferMgr_syncTransferData(...) { return (int)0; }
-extern "C" int stub_GameEventQue_postClosePlotDialogue(...) { return (int)0; }
+extern "C" int stub_GameEventQue_postClosePlotDialogue(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  if (que != 0) que->postClosePlotDialogue();
+  return 0;
+}
 extern "C" int stub_MotionControl_stub_m_update(...) { return (int)0; }
-extern "C" int stub_GameEventQue_postFinishPlaySound(...) { return (int)0; }
+extern "C" int stub_GameEventQue_postFinishPlaySound(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  if (que != 0) que->postFinishPlaySound();
+  return 0;
+}
 extern "C" int stub_HomeLandMgr_isHomelandAnimals(...) { return (int)0; }
-extern "C" int stub_GameEventQue_postPlayerDigBlockEnd(...) { return (int)0; }
+extern "C" int stub_GameEventQue_postPlayerDigBlockEnd(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  int block = va_arg(ap, int);
+  va_end(ap);
+  if (que != 0) que->postPlayerDigBlockEnd(block);
+  return 0;
+}
 extern "C" int stub_BackPack_replaceItem(...) {
   va_list ap;
   va_start(ap,0);
@@ -2906,11 +3263,25 @@ extern "C" unsigned int iRam00a63014 = 0;
 extern "C" int stub_m_checkArchiveMd5(...) { return (int)0; }
 extern "C" unsigned int uRam00a63018 = 0;
 extern "C" int stub_FBSave_RoleArchData_Verify(...) { return (int)0; }
-extern "C" int stub_ClientPlayer_getBackPack(...) { return (int)0; }
+extern "C" int stub_ClientPlayer_getBackPack(...) {
+  va_list ap;
+  va_start(ap, 0);
+  uintptr_t self = (uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  if (self == 0) return 0;
+  return (int)(intptr_t)((ClientPlayer *)(uintptr_t)self)->getBackPack();
+}
 extern "C" int stub_m_getNeedSyncPlayerAttr(...) { return (int)0; }
 extern "C" unsigned int iRam00a633a8 = 0;
 extern "C" unsigned int iRam00a633ac = 0;
-extern "C" int stub_BackPack_getShortcutStartIndex(...) { return (int)0; }
+extern "C" int stub_BackPack_getShortcutStartIndex(...) {
+  va_list ap;
+  va_start(ap, 0);
+  uintptr_t self = (uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  if (self == 0) return 0;
+  return (int)((BackPack *)(uintptr_t)self)->getShortcutStartIndex();
+}
 extern "C" int stub_m_checkAllSaveItemCanGet(...) { return (int)0; }
 extern "C" int stub_ActorAttrib_setHpForTrigger(...) { return (int)0; }
 extern "C" int stub_PlayerAttrib_setFoodMaxLevel(...) { return (int)0; }
@@ -3072,12 +3443,26 @@ extern "C" int stub_GameCamera_setFov(...) { return (int)0; }
 // GameCamera::setMode(GameCamera*,int): 相机子系统未实装; 受控 0 表示未切换成功,
 // 调用方(setViewMode)不再写第三视角视距, 与 "相机拒绝切模式" 同一行为.
 extern "C" int stub_GameCamera_setMode(...) { return (int)0; }
-// GameEventQue::postEnchantResult: 事件队列投递未重建; 受控 0 不投递.
-extern "C" int stub_GameEventQue_postEnchantResult(...) { return (int)0; }
+extern "C" int stub_GameEventQue_postEnchantResult(...) {
+  va_list ap;
+  va_start(ap, 0);
+  uintptr_t self = (uintptr_t)va_arg(ap, uintptr_t);
+  int result = va_arg(ap, int);
+  va_end(ap);
+  if (self != 0) ((GameEventQue *)(uintptr_t)self)->postEnchantResult(result);
+  return 0;
+}
 // GameEventQue::postInfoTips(int,int): 事件队列投递未重建; 受控 0 不投递.
 extern "C" int stub_GameEventQue_postInfoTips(...) { return (int)0; }
-// GameEventQue::postRepairResult: 事件队列投递未重建; 受控 0 不投递.
-extern "C" int stub_GameEventQue_postRepairResult(...) { return (int)0; }
+extern "C" int stub_GameEventQue_postRepairResult(...) {
+  va_list ap;
+  va_start(ap, 0);
+  uintptr_t self = (uintptr_t)va_arg(ap, uintptr_t);
+  int result = va_arg(ap, int);
+  va_end(ap);
+  if (self != 0) ((GameEventQue *)(uintptr_t)self)->postRepairResult(result);
+  return 0;
+}
 // GameSettings::setOneKeyBindState(bool,int): 设置项存储未重建; 受控 0 无副作用.
 extern "C" int stub_GameSettings_setOneKeyBindState(...) { return (int)0; }
 // WorldManager::buyNpcShopSku: 世界管理器侧交易未重建; 受控 0 表示未成交.

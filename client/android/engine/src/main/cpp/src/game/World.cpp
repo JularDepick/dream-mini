@@ -10932,20 +10932,17 @@ void World::create(uintptr_t p1, uint16_t v2, int n3, int n4) {
        (*(int *)(**(int **)(iVar10 + iRam009eb784) + 0x60) != 5)) {
       iVar2 = stub_WorldManager_getIsEmptyFlatCreated();
       if (iVar2 == 0) {
-        if ((*piVar9 != 0) && (iVar2 = stub_ClientPlayer_getBackPack(), iVar2 != 0)) {
-          uVar6 = stub_ClientPlayer_getBackPack(*piVar9);
+        if ((*piVar9 != 0) && (iVar2 = stub_ClientPlayer_getBackPack(*piVar9), iVar2 != 0)) {
+          uVar6 = iVar2;
           stub_BackPack_setItem(uVar6, uRam009eb78c, 1000, 1, (uintptr_t)iRam009eb788);
         }
       }
-      else if ((*piVar9 != 0) && (iVar2 = stub_ClientPlayer_getBackPack(), iVar2 != 0)) {
-        uVar6 = stub_ClientPlayer_getBackPack(*piVar9);
-        stub_ClientPlayer_getBackPack(*piVar9);
-        iVar2 = stub_BackPack_getShortcutStartIndex();
+      else if ((*piVar9 != 0) && (iVar2 = stub_ClientPlayer_getBackPack(*piVar9), iVar2 != 0)) {
+        uVar6 = iVar2;
+        iVar2 = stub_BackPack_getShortcutStartIndex(uVar6);
         iVar2 = stub_BackPack_getGridItem(uVar6, iVar2 + 1);
         if (iVar2 == 0) {
-          uVar6 = stub_ClientPlayer_getBackPack(*piVar9);
-          stub_ClientPlayer_getBackPack(*piVar9);
-          uVar4 = stub_BackPack_getShortcutStartIndex();
+          uVar4 = stub_BackPack_getShortcutStartIndex(uVar6);
           stub_BackPack_removeItem(uVar6, uVar4, 1);
         }
       }

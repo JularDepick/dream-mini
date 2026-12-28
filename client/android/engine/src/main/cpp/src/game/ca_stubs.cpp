@@ -1,13 +1,18 @@
 #include "prelude.h"
 #include "src/game/ActorVehicleAssemble.h"
+#include "src/game/ObserverEvent.h"
 #include "ca_stubs.h"
 #include "gen/data/google_protobuf_internal_StringTypeHandlerBase.h"
+#include "gen/game/ActorBody.h"
 #include "gen/game/Chunk.h"
+#include "gen/game/ChunkRandGen.h"
+#include "gen/game/NavigationPath.h"
 #include "gen/gnustl_abi.h"
 #include <cmath>
 
 #include <cstdarg>
 #include <cstdlib>
+#include <cstring>
 
 extern "C" int CanMonbSpawnHere(...) { return 0; }
 extern "C" int CheckMotionValid(...) { return 0; }
@@ -26,17 +31,51 @@ extern "C" int stub_ActorBall_isPhysics(...) { return 0; }
 extern "C" int stub_ActorBasketBall_bePushWithPlayer(...) { return 0; }
 extern "C" int stub_ActorBody_addIdleAnimal(...) { return 0; }
 extern "C" int stub_ActorBody_getBindPointPos(...) { return 0; }
-extern "C" int stub_ActorBody_getEntity(...) { return 0; }
-extern "C" int stub_ActorBody_getMotionCount(...) { return 0; }
-extern "C" int stub_ActorBody_getMotionNameByIndex(...) { return 0; }
+extern "C" int stub_ActorBody_getEntity(...) {
+  va_list ap; va_start(ap, 0);
+  auto *body = (ActorBody *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  return body != 0 ? static_cast<int>(body->getEntity()) : 0;
+}
+extern "C" int stub_ActorBody_getMotionCount(...) {
+  va_list ap; va_start(ap, 0);
+  auto *body = (ActorBody *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  return body != 0 ? static_cast<int>(body->getMotionCount()) : 0;
+}
+extern "C" int stub_ActorBody_getMotionNameByIndex(...) {
+  va_list ap; va_start(ap, 0);
+  auto *body = (ActorBody *)(uintptr_t)va_arg(ap, uintptr_t);
+  int first = va_arg(ap, int);
+  int second = va_arg(ap, int);
+  va_end(ap);
+  return body != 0 ? static_cast<int>(body->getMotionNameByIndex(first, second)) : 0;
+}
 extern "C" int stub_ActorBody_getMotionScale(...) { return 0; }
 extern "C" int stub_ActorBody_onCull(...) { return 0; }
 extern "C" int stub_ActorBody_rotateBodyTo(...) { return 0; }
 extern "C" int stub_ActorBody_rotateTo(...) { return 0; }
 extern "C" int stub_ActorBody_setLookAt(...) { return 0; }
 extern "C" int stub_ActorBody_setLookAt_2(...) { return 0; }
-extern "C" int stub_ActorBody_setMotionScale(...) { return 0; }
-extern "C" int stub_ActorBody_setVisibleDispayName(...) { return 0; }
+extern "C" int stub_ActorBody_setMotionScale(...) {
+  va_list ap; va_start(ap, 0);
+  auto *body = (ActorBody *)(uintptr_t)va_arg(ap, uintptr_t);
+  const char *motion = (const char *)(uintptr_t)va_arg(ap, uintptr_t);
+  uint32_t scaleBits = va_arg(ap, uint32_t);
+  va_end(ap);
+  float scale;
+  std::memcpy(&scale, &scaleBits, sizeof(scale));
+  if (body != 0) body->setMotionScale(motion, scale);
+  return 0;
+}
+extern "C" int stub_ActorBody_setVisibleDispayName(...) {
+  va_list ap; va_start(ap, 0);
+  auto *body = (ActorBody *)(uintptr_t)va_arg(ap, uintptr_t);
+  int visible = va_arg(ap, int);
+  va_end(ap);
+  if (body != 0) body->setVisibleDispayName(visible != 0);
+  return 0;
+}
 extern "C" int stub_ActorBody_stopMotion_2(...) { return 0; }
 extern "C" int stub_ActorBody_tick(...) { return 0; }
 extern "C" int stub_ActorBody_update(...) { return 0; }
@@ -65,11 +104,25 @@ extern "C" int stub_Block_moveCollide(...) { return 0; }
 extern "C" int stub_ChangeModelMgr_ActorEnterWorld(...) { return 0; }
 extern "C" int stub_ChangeModelMgr_addChangeActor(...) { return 0; }
 extern "C" int stub_ChangeModelMgr_changeActorModel(...) { return 0; }
-extern "C" int stub_ChunkRandGen_getFloat(...) { return 0; }
+extern "C" int stub_ChunkRandGen_getFloat(...) {
+  va_list ap; va_start(ap, 0);
+  auto *random = (ChunkRandGen *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  if (random == 0) return 0;
+  float value = random->getFloat();
+  int bits;
+  std::memcpy(&bits, &value, sizeof(bits));
+  return bits;
+}
 extern "C" int stub_ChunkViewer_makeViewChunks(...) { return 0; }
 extern "C" int stub_Chunk_addActor(...) { return 0; }
 extern "C" int stub_Chunk_getBlock(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=va_arg(ap,int); int p2=va_arg(ap,int); int p3=va_arg(ap,int); va_end(ap); if (p0 == 0) return 0; auto o=(Chunk*)(uintptr_t)p0; return (int)(intptr_t)o->getBlock(p1,p2,p3); }
-extern "C" int stub_Chunk_getTopFilledSegment(...) { return 0; }
+extern "C" int stub_Chunk_getTopFilledSegment(...) {
+  va_list ap; va_start(ap, 0);
+  auto *chunk = (Chunk *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  return chunk != 0 ? chunk->getTopFilledSegment() : 0;
+}
 extern "C" int stub_Chunk_removeActor(...) { return 0; }
 extern "C" int stub_ClientActorMgr_spawnItem_2(...) { return 0; }
 extern "C" int stub_ClientActorMgr_spawnSpecialLetterItem(...) { return 0; }
@@ -108,13 +161,37 @@ extern "C" int stub_MiniCodeManager_removeAllRoles(...) { return 0; }
 extern "C" int stub_MiniCodeRole_updateChunkView(...) { return 0; }
 extern "C" int stub_Model_setTexture(...) { return 0; }
 extern "C" int stub_NavigationPath_NavigationPath(...) { return 0; }
-extern "C" int stub_NavigationPath_clearMoveForward(...) { return 0; }
-extern "C" int stub_NavigationPath_clearPathEntity(...) { return 0; }
-extern "C" int stub_NavigationPath_noPath(...) { return 0; }
+extern "C" int stub_NavigationPath_clearMoveForward(...) {
+  va_list ap; va_start(ap, 0);
+  auto *path = (NavigationPath *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  if (path != 0) path->clearMoveForward();
+  return 0;
+}
+extern "C" int stub_NavigationPath_clearPathEntity(...) {
+  va_list ap; va_start(ap, 0);
+  auto *path = (NavigationPath *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  if (path != 0) path->clearPathEntity();
+  return 0;
+}
+extern "C" int stub_NavigationPath_noPath(...) {
+  va_list ap; va_start(ap, 0);
+  auto *path = (NavigationPath *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  return path != 0 ? static_cast<int>(path->noPath()) : 1;
+}
 extern "C" int stub_NavigationPath_tick(...) { return 0; }
 extern "C" int stub_NavigationPath_tryMoveTo(...) { return 0; }
 extern "C" int stub_NavigationPath_tryMoveTo_2(...) { return 0; }
-extern "C" int stub_ObserverEvent_SetData_Effect(...) { return 0; }
+extern "C" int stub_ObserverEvent_SetData_Effect(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *o = (ObserverEvent *)(uintptr_t)va_arg(ap, uintptr_t);
+  int value = va_arg(ap, int);
+  va_end(ap);
+  return o != 0 ? o->SetData_Effect(value) : 0;
+}
 extern "C" int stub_PB_ActorAnimHC_PB_ActorAnimHC(...) { return 0; }
 extern "C" int stub_PB_ActorBindHC_PB_ActorBindHC(...) { return 0; }
 extern "C" int stub_PB_ActorBodyTextureHC_PB_ActorBodyTextureHC(...) { return 0; }

@@ -784,12 +784,11 @@ LAB_00d667ec:
 
 // ---- addMobSpawnNum @ 00d6689c  (_ZN14ClientActorMgr14addMobSpawnNumEii)
 void ClientActorMgr::addMobSpawnNum(int n1, int n2) {
-  uintptr_t p_this = (uintptr_t)this;
-  if (n1 < 9) {
-    p_this = ((uintptr_t)p_this) + n1 * 4;
-    fld_0x64_i32() = n2 + fld_0x64_i32();
+  if (static_cast<unsigned int>(n1) < 9) {
+    int32_t *counter = reinterpret_cast<int32_t *>(
+        reinterpret_cast<char *>(this) + 0x64 + n1 * sizeof(int32_t));
+    *counter += n2;
   }
-  return;
 }
 
 // ---- findPlayerByUin @ 00d668b0  (_ZN14ClientActorMgr15findPlayerByUinEi)
@@ -1366,7 +1365,7 @@ ClientPlayer *ClientActorMgr::getOccupiedPlayer(uintptr_t p1, int n2) {
     do {
       pVar11 = getIthPlayer(uVar10);
       if ((*(uint *)((uintptr_t)pVar11 + 0x98) & 1 << (n2 & 0xff)) != 0) {
-        piVar3 = (int *)stub_ClientActor_getPosition();
+        piVar3 = (int *)stub_ClientActor_getPosition((uintptr_t)pVar11);
         iVar9 = *piVar3;
         iVar4 = __idiv(iVar9, 100);
         iVar7 = piVar3[1];
@@ -3248,7 +3247,7 @@ void ClientActorMgr::trySpawnLoveAmbassador() {
        (((iVar7 - ((int)uVar12 >> 0x1f)) + (uint)(uVar12 <= extraout_r1) |
         (((int)uStack_bc >> 0x1f) - iVar7) + (uint)(extraout_r1 <= uStack_bc)) & 0xff) == 0)))) &&
      ((int)uStack_bc <= (int)extraout_r1)) {
-    piVar2 = (int *)stub_ClientActor_getPosition();
+    piVar2 = (int *)stub_ClientActor_getPosition((uintptr_t)**(int **)((uintptr_t)iRam00d69c60));
     iVar20 = *piVar2;
     iVar7 = __idiv(iVar20, 100);
     iVar21 = piVar2[1];

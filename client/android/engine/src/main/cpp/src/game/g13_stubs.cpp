@@ -8,9 +8,13 @@
 #include "g13_stubs.h"
 #include "gen/gnustl_abi.h"
 #include "gen/game/PackContainer.h"
+#include "gen/game/MiniCodeManager.h"
+#include "gen/game/MiniCodeFileManager.h"
 #include <cstdarg>
 #include "game/ClientAccountMgr.h"
+#include "game/ClientActor.h"
 #include "game/ClientManager.h"
+#include "game/GameEventQue.h"
 
 extern "C" intptr_t CopyMyWorldData(...) { return 0; }
 extern "C" intptr_t VectorTableLookup(...) { return 0; }
@@ -76,7 +80,13 @@ extern "C" intptr_t stub_ClientActor_dropItemToward(...) { return 0; }
 extern "C" intptr_t stub_ClientActor_dropItem_2(...) { return 0; }
 extern "C" intptr_t stub_ClientActor_findNearestActor(...) { return 0; }
 extern "C" intptr_t stub_ClientActor_findNearestBlock_2(...) { return 0; }
-extern "C" intptr_t stub_ClientActor_getFaceYaw(...) { return 0; }
+extern "C" intptr_t stub_ClientActor_getFaceYaw(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *actor = reinterpret_cast<ClientActor *>(va_arg(ap, uintptr_t));
+  va_end(ap);
+  return actor != nullptr ? actor->getFaceYaw() : 0;
+}
 extern "C" intptr_t stub_ClientActor_rotateBodyToActor(...) { return 0; }
 extern "C" intptr_t stub_ClientActor_setHeadDisplayIcon(...) { return 0; }
 extern "C" intptr_t stub_ClientActor_setLookAt(...) { return 0; }
@@ -193,16 +203,84 @@ extern "C" intptr_t stub_FileManager_renamePkgFolder(...) { return 0; }
 extern "C" intptr_t stub_FullyCustomModelMgr_copyModelFileByModDir(...) { return 0; }
 extern "C" intptr_t stub_FurnaceDef_operator_assign(...) { return 0; }
 extern "C" intptr_t stub_GameEventQue_postCreateWorldByTmp(...) { return 0; }
-extern "C" intptr_t stub_GameEventQue_postEnterGame(...) { return 0; }
-extern "C" intptr_t stub_GameEventQue_postEnterGame2New(...) { return 0; }
-extern "C" intptr_t stub_GameEventQue_postModListChange(...) { return 0; }
-extern "C" intptr_t stub_GameEventQue_postPingRoom(...) { return 0; }
-extern "C" intptr_t stub_GameEventQue_postPokedexChange(...) { return 0; }
-extern "C" intptr_t stub_GameEventQue_postRSConnect(...) { return 0; }
-extern "C" intptr_t stub_GameEventQue_postRSRentConnect(...) { return 0; }
-extern "C" intptr_t stub_GameEventQue_postUpdateRoom(...) { return 0; }
+extern "C" intptr_t stub_GameEventQue_postEnterGame(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  int first = va_arg(ap, int);
+  int second = va_arg(ap, int);
+  va_end(ap);
+  if (que != 0) que->postEnterGame(first != 0, second);
+  return 0;
+}
+extern "C" intptr_t stub_GameEventQue_postEnterGame2New(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  int first = va_arg(ap, int);
+  int second = va_arg(ap, int);
+  va_end(ap);
+  if (que != 0) que->postEnterGame2New(first != 0, second);
+  return 0;
+}
+extern "C" intptr_t stub_GameEventQue_postModListChange(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  if (que != 0) que->postModListChange();
+  return 0;
+}
+extern "C" intptr_t stub_GameEventQue_postPingRoom(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  int first = va_arg(ap, int);
+  int second = va_arg(ap, int);
+  va_end(ap);
+  if (que != 0) que->postPingRoom(first, second);
+  return 0;
+}
+extern "C" intptr_t stub_GameEventQue_postPokedexChange(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  if (que != 0) que->postPokedexChange();
+  return 0;
+}
+extern "C" intptr_t stub_GameEventQue_postRSConnect(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  int first = va_arg(ap, int);
+  int second = va_arg(ap, int);
+  va_end(ap);
+  if (que != 0) que->postRSConnect(first, second);
+  return 0;
+}
+extern "C" intptr_t stub_GameEventQue_postRSRentConnect(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  int state = va_arg(ap, int);
+  const char *room = (const char *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  if (que != 0) que->postRSRentConnect(state, room);
+  return 0;
+}
+extern "C" intptr_t stub_GameEventQue_postUpdateRoom(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  int first = va_arg(ap, int);
+  int second = va_arg(ap, int);
+  va_end(ap);
+  if (que != 0) que->postUpdateRoom(first, second);
+  return 0;
+}
 extern "C" intptr_t stub_GameEventQue_postWorldChange(...) { return 0; }
-extern "C" intptr_t stub_GameEventQue_postWorldListChange(...) { return 0; }
+extern "C" intptr_t stub_GameEventQue_postWorldListChange(...) {
+  va_list ap; va_start(ap, 0);
+  auto *que = (GameEventQue *)(uintptr_t)va_arg(ap, uintptr_t);
+  int first = va_arg(ap, int);
+  int second = va_arg(ap, int);
+  va_end(ap);
+  if (que != 0) que->postWorldListChange(first != 0, second);
+  return 0;
+}
 extern "C" intptr_t stub_GameMakerManager_doGameEnd(...) { return 0; }
 extern "C" intptr_t stub_GameMakerManager_setPlayersResults(...) { return 0; }
 extern "C" intptr_t stub_GameMakerManager_setTeamDieTimes(...) { return 0; }
@@ -292,13 +370,62 @@ extern "C" intptr_t stub_MiniCodeAlgorithm_generateBlocksPosAtCube(...) { return
 extern "C" intptr_t stub_MiniCodeAlgorithm_generateBlocksPosAtLine(...) { return 0; }
 extern "C" intptr_t stub_MiniCodeAlgorithm_generateBlocksPosAtSphereInner(...) { return 0; }
 extern "C" intptr_t stub_MiniCodeAlgorithm_generateBlocksPosAtSphereOuter(...) { return 0; }
-extern "C" intptr_t stub_MiniCodeFileManager_copyDirectory(...) { return 0; }
-extern "C" intptr_t stub_MiniCodeFileManager_copyFile(...) { return 0; }
-extern "C" intptr_t stub_MiniCodeFileManager_createDirectory(...) { return 0; }
+extern "C" intptr_t stub_MiniCodeFileManager_copyDirectory(...) {
+  va_list ap;
+  va_start(ap, 0);
+  uintptr_t self = (uintptr_t)va_arg(ap, uintptr_t);
+  const char *src = (const char *)(uintptr_t)va_arg(ap, uintptr_t);
+  const char *dst = (const char *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  ((MiniCodeFileManager *)(uintptr_t)self)->copyDirectory(src, dst);
+  return 0;
+}
+extern "C" intptr_t stub_MiniCodeFileManager_copyFile(...) {
+  va_list ap;
+  va_start(ap, 0);
+  uintptr_t self = (uintptr_t)va_arg(ap, uintptr_t);
+  const char *src = (const char *)(uintptr_t)va_arg(ap, uintptr_t);
+  const char *dst = (const char *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  return (intptr_t)((MiniCodeFileManager *)(uintptr_t)self)->copyFile(src, dst);
+}
+extern "C" intptr_t stub_MiniCodeFileManager_createDirectory(...) {
+  va_list ap;
+  va_start(ap, 0);
+  uintptr_t self = (uintptr_t)va_arg(ap, uintptr_t);
+  const char *path = (const char *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  ((MiniCodeFileManager *)(uintptr_t)self)->createDirectory(path);
+  return 0;
+}
 extern "C" intptr_t stub_MiniCodeFileManager_getInstance(...) { return 0; }
-extern "C" intptr_t stub_MiniCodeFileManager_isExist(...) { return 0; }
-extern "C" intptr_t stub_MiniCodeFileManager_removeDirectory(...) { return 0; }
-extern "C" intptr_t stub_MiniCodeFileManager_writeToFile(...) { return 0; }
+extern "C" intptr_t stub_MiniCodeFileManager_isExist(...) {
+  va_list ap;
+  va_start(ap, 0);
+  uintptr_t self = (uintptr_t)va_arg(ap, uintptr_t);
+  const char *path = (const char *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  return (intptr_t)((MiniCodeFileManager *)(uintptr_t)self)->isExist(path);
+}
+extern "C" intptr_t stub_MiniCodeFileManager_removeDirectory(...) {
+  va_list ap;
+  va_start(ap, 0);
+  uintptr_t self = (uintptr_t)va_arg(ap, uintptr_t);
+  const char *path = (const char *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  ((MiniCodeFileManager *)(uintptr_t)self)->removeDirectory(path);
+  return 0;
+}
+extern "C" intptr_t stub_MiniCodeFileManager_writeToFile(...) {
+  va_list ap;
+  va_start(ap, 0);
+  uintptr_t self = (uintptr_t)va_arg(ap, uintptr_t);
+  const char *path = (const char *)(uintptr_t)va_arg(ap, uintptr_t);
+  const char *data = (const char *)(uintptr_t)va_arg(ap, uintptr_t);
+  int size = (int)va_arg(ap, uint32_t);
+  va_end(ap);
+  return (intptr_t)((MiniCodeFileManager *)(uintptr_t)self)->writeToFile(path, data, size);
+}
 extern "C" intptr_t stub_MiniCodeManager_checkPositionAvailable(...) { return 0; }
 extern "C" intptr_t stub_MiniCodeManager_createModForEdu(...) { return 0; }
 extern "C" intptr_t stub_MiniCodeManager_downloadFile(...) { return 0; }
@@ -311,8 +438,24 @@ extern "C" intptr_t stub_MiniCodeManager_getStrPos(...) { return 0; }
 extern "C" intptr_t stub_MiniCodeManager_onGainFocus(...) { return 0; }
 extern "C" intptr_t stub_MiniCodeManager_playChosenEffect(...) { return 0; }
 extern "C" intptr_t stub_MiniCodeManager_removeChosenEffect(...) { return 0; }
-extern "C" intptr_t stub_MiniCodeManager_setAutoSaveFlag(...) { return 0; }
-extern "C" intptr_t stub_MiniCodeManager_setAutoSaveFlagLong(...) { return 0; }
+extern "C" intptr_t stub_MiniCodeManager_setAutoSaveFlag(...) {
+  va_list ap;
+  va_start(ap, 0);
+  uintptr_t self = (uintptr_t)va_arg(ap, uintptr_t);
+  int enabled = va_arg(ap, int);
+  va_end(ap);
+  if (self != 0) ((MiniCodeManager *)(uintptr_t)self)->setAutoSaveFlag(enabled != 0);
+  return 0;
+}
+extern "C" intptr_t stub_MiniCodeManager_setAutoSaveFlagLong(...) {
+  va_list ap;
+  va_start(ap, 0);
+  uintptr_t self = (uintptr_t)va_arg(ap, uintptr_t);
+  int enabled = va_arg(ap, int);
+  va_end(ap);
+  if (self != 0) ((MiniCodeManager *)(uintptr_t)self)->setAutoSaveFlagLong(enabled != 0);
+  return 0;
+}
 extern "C" intptr_t stub_MiniCodeManager_setPlayerInitInfo(...) { return 0; }
 extern "C" intptr_t stub_MiniCodeManager_setRTInputMode(...) { return 0; }
 extern "C" intptr_t stub_MiniCodeManager_setRule(...) { return 0; }
@@ -403,10 +546,32 @@ extern "C" intptr_t stub_ModManager_getAllocateId(...) { return 0; }
 extern "C" intptr_t stub_ModManager_getEncryptFlag(...) { return 0; }
 extern "C" intptr_t stub_ModManager_getIdBase(...) { return 0; }
 extern "C" intptr_t stub_ModManager_getListFileByPath(...) { return 0; }
-extern "C" intptr_t stub_ModManager_getMapDefaultModUUID(...) { return 0; }
+extern "C" intptr_t stub_ModManager_getMapDefaultModUUID(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *mgr = reinterpret_cast<ModManager *>(va_arg(ap, uintptr_t));
+  va_end(ap);
+  if (mgr == 0) return 0;
+  return mgr->getMapDefaultModUUID();
+}
 extern "C" intptr_t stub_ModManager_getMapModByUUID(...) { return 0; }
-extern "C" intptr_t stub_ModManager_getMapModCount(...) { return 0; }
-extern "C" intptr_t stub_ModManager_getMapModDescByIndex(...) { return 0; }
+extern "C" intptr_t stub_ModManager_getMapModCount(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *mgr = reinterpret_cast<ModManager *>(va_arg(ap, uintptr_t));
+  va_end(ap);
+  if (mgr == 0) return 0;
+  return mgr->getMapModCount();
+}
+extern "C" intptr_t stub_ModManager_getMapModDescByIndex(...) {
+  va_list ap;
+  va_start(ap, 0);
+  auto *mgr = reinterpret_cast<ModManager *>(va_arg(ap, uintptr_t));
+  int index = va_arg(ap, int);
+  va_end(ap);
+  if (mgr == 0) return 0;
+  return mgr->getMapModDescByIndex(index);
+}
 extern "C" intptr_t stub_ModManager_getModByUUID(...) { return 0; }
 extern "C" intptr_t stub_ModManager_getModDescByUUID(...) { return 0; }
 extern "C" intptr_t stub_ModManager_getNpcShopChangeConfigStatus(...) { return 0; }

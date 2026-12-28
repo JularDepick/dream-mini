@@ -7382,7 +7382,7 @@ void MiniCodeActionDealer::action_notifyfaceYawChanged(uintptr_t p1, uintptr_t p
     }
     else {
       uVar8 = fld_0x0_u32();
-      uVar5 = stub_ClientActor_getFaceYaw();
+      uVar5 = stub_ClientActor_getFaceYaw(iVar2);
       stub_MiniCodeManager_notifyPosChanged(uVar8, uVar4, uVar5);
       stub_func_0x0187157c(__b_p2, (uintptr_t)iRam00fed8f4, 3);
     }
@@ -10389,7 +10389,7 @@ void MiniCodeActionDealer::action_rotate(uintptr_t p1, uintptr_t p2, uintptr_t p
       uVar10 = puVar3[1];
       getJimuIDFromJson((uintptr_t)(&iStack_44), (uintptr_t)(this));
       if ((iVar2 != 0) && (iVar7 = stub_MiniCodeManager_getRoleByObjId(fld_0x0_u32(), iVar2), iVar7 != 0)) {
-        uVar5 = stub_ClientActor_getFaceYaw();
+        uVar5 = stub_ClientActor_getFaceYaw(iVar7);
         __aeabi_d2iz(uVar9, uVar10);
         uVar9 = __aeabi_i2f();
         uVar10 = stub_ClientActor_getFaceYaw(iVar7);
@@ -16437,7 +16437,7 @@ void MiniCodeActionDealer::action_getRotation(uintptr_t p1, uintptr_t p2, uintpt
     uVar3 = __aeabi_d2iz(*puVar2, puVar2[1]);
     iVar7 = stub_MiniCodeManager_getRoleByObjId(fld_0x0_u32(), uVar3);
     if (iVar7 != 0) {
-      uVar3 = stub_ClientActor_getFaceYaw();
+      uVar3 = stub_ClientActor_getFaceYaw(iVar7);
       stub_func_0x0185d3c8(aiStack_e4, 0x18);
       uVar3 = ((int32_t)__asf(uVar3));
       stub_func_0x0185af7c(aiStack_e4 + 2, uVar3);
