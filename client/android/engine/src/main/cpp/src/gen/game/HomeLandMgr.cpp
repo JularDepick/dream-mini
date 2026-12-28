@@ -5,6 +5,12 @@
 #include "pb/generated/game_hc_pb.h"
 #include "pb/generated/game_ch_pb.h"
 #include "gen/game/WCoord.h"
+#include "gen/render/Ogre_ScriptVM.h"
+#include "game/DefManager.h"
+#include "game/ClientActor.h"
+#include "gen/net/netrt_globals.h"
+
+extern "C" undefined4 *g_DefManager_singleton;
 
 HomeLandMgr::HomeLandMgr()
 {
@@ -172,8 +178,23 @@ int HomeLandMgr::IsInChunkOfType(HomeLandRegionType, int, int)
   return (int)0;
 }
 
-void HomeLandMgr::IsSelfInChunkOfType(HomeLandRegionType)
+// ---- IsSelfInChunkOfType @ 0x00b0a434 ----
+int HomeLandMgr::IsSelfInChunkOfType(HomeLandRegionType type)
 {
+  /* 原库取 g_pPlayerCtrl 与 this+0x38 判空, 再按自身坐标的 x/z 每 1600 归块后转 IsInChunkOfType. */
+  ClientActor *const player = netrt::gsingleton<ClientActor>(netrt::kSlotPlayerCtrl);
+  if (player == 0 || f0038_ptr == 0) {
+    return 0;
+  }
+  int32_t const *const pos = reinterpret_cast<int32_t const *>(
+      static_cast<uintptr_t>(player->getPosition()));
+  int32_t const qx = pos[0] / 100;
+  int32_t const qz = pos[2] / 100;
+  int32_t cx = (qx + static_cast<int32_t>(static_cast<uint32_t>(qx >> 31) >> 28)) >> 4;
+  cx -= static_cast<int32_t>(static_cast<uint32_t>(qx - cx * 16) >> 31);
+  int32_t cz = (qz + static_cast<int32_t>(static_cast<uint32_t>(qz >> 31) >> 28)) >> 4;
+  cz -= static_cast<int32_t>(static_cast<uint32_t>(qz - cz * 16) >> 31);
+  return IsInChunkOfType(type, cx, cz);
 }
 
 void HomeLandMgr::ItemPickUpFailed(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
@@ -570,6 +591,19 @@ void HomeLandMgr::updateFarmLand(FarmLandData)
 
 void HomeLandMgr::updateHomeChestNpcModel()
 {
+  Ogre::ScriptVM *const vm = Ogre::ScriptVM::game();
+  if (vm == 0) return;
+  int32_t npcId = 0;
+  vm->callFunction("GetHomeChestNpcId", ">i", &npcId);
+  DefManager *const defs = reinterpret_cast<DefManager *>(g_DefManager_singleton);
+  if (defs == 0) return;
+  int const def = defs->getHomeNpcDef(5, npcId);
+  if (def != 0) {
+    createNpc(5, npcId, *reinterpret_cast<long long *>(reinterpret_cast<char *>(this) + 0x160),
+              *reinterpret_cast<int const *>(reinterpret_cast<char *>(def) + 0xc),
+              *reinterpret_cast<int const *>(reinterpret_cast<char *>(def) + 0x10));
+  }
+  return;
 }
 
 void HomeLandMgr::updateHomeLandLivesDropList(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, RankAnimalDropData, bool)

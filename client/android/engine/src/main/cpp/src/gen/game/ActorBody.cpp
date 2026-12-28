@@ -16,7 +16,15 @@
 #include "gen/render/Ogre_Vector3.h"
 #include "gen/render/Ogre_Text3D.h"
 #include "gen/render/Ogre_Entity.h"
+#include "gen/render/Ogre_SequenceMap.h"
+#include "game/DefManager.h"
+#include "game/PlayerControl.h"
+#include "game/World.h"
+#include "ogre/core/OgreSingleton.h"
 
+static int32_t iTiClientActor = 0; /* 原库 GOT 槽 0x01bb68b8, typeinfo for ClientActor */
+static int32_t iTiClientPlayer = 0; /* 原库 GOT 槽 0x01bb6900, typeinfo for ClientPlayer */
+static int32_t iTiPlayerControl = 0; /* 原库 GOT 槽 0x01bb694c, typeinfo for PlayerControl */
 static intptr_t iRam00cd3f30 = 0;
 static intptr_t iRam00cd404c = 0;
 static intptr_t iRam00cd4050 = 0;
@@ -307,6 +315,12 @@ void ActorBody::attachUIModelView(ModelView*, int, bool)
 
 void ActorBody::checkAndNewHPOBJ()
 {
+  if (f0124_ptr == 0) {
+    Ogre::ProgressBarIn3D *const bar = new Ogre::ProgressBarIn3D(
+        "img_blood_strip_board_b.png", "img_blood_white.png");
+    rbSetPtrSlot(f0124_ptr, reinterpret_cast<uintptr_t>(bar));
+  }
+  return;
 }
 
 void ActorBody::checkMeshToShow()
@@ -369,6 +383,31 @@ void ActorBody::checkSeqMustPlayAnim()
 
 void ActorBody::clearAction()
 {
+  if (f0148_u32 == 0x47u) {
+    setCurAnim(-1, 0);
+  }
+  if (f0060_ptr != 0) {
+    Ogre::Entity *const entity = reinterpret_cast<Ogre::Entity *>(rbGetPtrSlot(f0060_ptr));
+    if (entity != 0) {
+      entity->stopMotion(0x7530);
+    }
+  }
+  /* +0x11c 是 COW 串槽, 空串时回退默认表情. */
+  uint32_t const faceStr = f011c_u32;
+  if (faceStr == 0 ||
+      reinterpret_cast<netrt::cow::Rep const *>(static_cast<uintptr_t>(faceStr) -
+                                               sizeof(netrt::cow::Rep))->length == 0) {
+    setFaceExpression(-1);
+  }
+  if (f003c_ptr != 0) {
+    uintptr_t const cast = __dynamic_cast(
+        rbGetPtrSlot(f003c_ptr),
+        *reinterpret_cast<uint32_t *>(&iTiClientActor),
+        *reinterpret_cast<uint32_t *>(&iTiPlayerControl), 0);
+    if (cast != 0) {
+      reinterpret_cast<PlayerControl *>(cast)->recoverActView();
+    }
+  }
 }
 
 void ActorBody::clearEquipItems()
@@ -826,8 +865,23 @@ void ActorBody::playAnimBySeqId(int, int)
 {
 }
 
-void ActorBody::playAnimCheck(int, int)
+void ActorBody::playAnimCheck(int a1, int a2)
 {
+  int const converted = actionIDConversion(a1);
+  if (a1 != converted) {
+    Ogre::SequenceMap *const seqMap =
+        Ogre::Singleton<Ogre::SequenceMap>::ms_Singleton;
+    if (seqMap != 0) {
+      seqMap->copySequenceDesc(a1, converted);
+    }
+  }
+  f0158_u32 = static_cast<uint32_t>(converted);
+  if (f0060_ptr != 0) {
+    Ogre::Entity *const entity = reinterpret_cast<Ogre::Entity *>(rbGetPtrSlot(f0060_ptr));
+    if (entity != 0) {
+      entity->playAnim(converted, a2);
+    }
+  }
 }
 
 // ---- playAttack @ 0x00cdc3b4 ----
@@ -1013,12 +1067,69 @@ void ActorBody::setAchieveVisible(bool arg1)
   return;
 }
 
-void ActorBody::setAct(int)
+void ActorBody::setAct(int a1)
 {
+  f0238_u32 = static_cast<uint32_t>(a1);
+  if (a1 <= 0) {
+    return;
+  }
+  DefManager *const dm = Ogre::Singleton<DefManager>::ms_Singleton;
+  if (dm == 0) {
+    return;
+  }
+  int *const playActDef = dm->getPlayActDef(a1);
+  if (playActDef == 0) {
+    return;
+  }
+  f0260_u32 = *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(playActDef) + 8);
+  if (f003c_ptr == 0) {
+    return;
+  }
+  uintptr_t const cast = __dynamic_cast(
+      rbGetPtrSlot(f003c_ptr),
+      *reinterpret_cast<uint32_t *>(&iTiClientActor),
+      *reinterpret_cast<uint32_t *>(&iTiClientPlayer), 0);
+  if (cast == 0 || f0044_ptr == 0) {
+    return;
+  }
+  World *const world = reinterpret_cast<World *>(rbGetPtrSlot(f0044_ptr));
+  if (world == 0 || world->isRemoteMode()) {
+    return;
+  }
+  reinterpret_cast<ClientPlayer *>(cast)->playActionOnTrigger(static_cast<int>(f0238_u32), 0);
 }
 
-void ActorBody::setActTrigger(int)
+void ActorBody::setActTrigger(int a1)
 {
+  f023c_u32 = static_cast<uint32_t>(a1);
+  if (a1 <= 0) {
+    return;
+  }
+  DefManager *const dm = Ogre::Singleton<DefManager>::ms_Singleton;
+  if (dm == 0) {
+    return;
+  }
+  int const triggerActDef = dm->getTriggerActDef(a1);
+  if (triggerActDef == 0) {
+    return;
+  }
+  uintptr_t const defAddr = static_cast<uintptr_t>(static_cast<uint32_t>(triggerActDef));
+  f0260_u32 = *reinterpret_cast<uint32_t *>(defAddr + 0x10);
+  if (f003c_ptr == 0) {
+    return;
+  }
+  uintptr_t const cast = __dynamic_cast(
+      rbGetPtrSlot(f003c_ptr),
+      *reinterpret_cast<uint32_t *>(&iTiClientActor),
+      *reinterpret_cast<uint32_t *>(&iTiClientPlayer), 0);
+  if (cast == 0 || f0044_ptr == 0) {
+    return;
+  }
+  World *const world = reinterpret_cast<World *>(rbGetPtrSlot(f0044_ptr));
+  if (world == 0 || world->isRemoteMode()) {
+    return;
+  }
+  reinterpret_cast<ClientPlayer *>(cast)->playActionOnTrigger(0, static_cast<int>(f023c_u32));
 }
 
 // ---- setBodyAmbient @ 0x00cd4a2c ----
@@ -1153,8 +1264,14 @@ void ActorBody::setHairColor(char const*, unsigned int, int)
 {
 }
 
-void ActorBody::setHighlight(bool)
+void ActorBody::setHighlight(bool arg1)
 {
+  uintptr_t const model = rbGetPtrSlot(f0048_ptr);
+  if (model != 0) {
+    reinterpret_cast<Ogre::Model *>(model)->setSelfEmissive(
+        arg1 ? &Ogre::ColourValue::White : 0);
+  }
+  return;
 }
 
 // ---- setIsInUI @ 00cd718c
@@ -1296,12 +1413,35 @@ void ActorBody::showAvatarPartModel(int arg1)
   return;
 }
 
-void ActorBody::showNecklace(int)
+void ActorBody::showNecklace(int arg1)
 {
+  f01c5_u8 = (uint8_t)arg1;
+  if (rbGetPtrSlot(f0048_ptr) == 0) return;
+  static char const* const kNames[4] = { "necklace01", "necklace02", "necklace03", 0 };
+  for (int i = 1; i < 4; i++) {
+    uintptr_t const model = rbGetPtrSlot(f0048_ptr);
+    if (model == 0) break;
+    char* const token = Ogre::FixedString::insert(kNames[i - 1], -1);
+    reinterpret_cast<Ogre::Model *>(model)->showSkin(Ogre::FixedString(token), i == arg1);
+    Ogre::FixedString::release(token);
+  }
+  return;
 }
 
-void ActorBody::showSaddle(int)
+void ActorBody::showSaddle(int arg1)
 {
+  if (arg1 < 0) return;
+  f01c4_u8 = (uint8_t)arg1;
+  if (rbGetPtrSlot(f0048_ptr) == 0) return;
+  static char const* const kNames[4] = { "saddle01", "saddle02", "saddle03", "saddle04" };
+  for (int i = 1; i < 5; i++) {
+    uintptr_t const model = rbGetPtrSlot(f0048_ptr);
+    if (model == 0) break;
+    char* const token = Ogre::FixedString::insert(kNames[i - 1], -1);
+    reinterpret_cast<Ogre::Model *>(model)->showSkin(Ogre::FixedString(token), i == arg1);
+    Ogre::FixedString::release(token);
+  }
+  return;
 }
 
 void ActorBody::showSkin(char const*, bool)

@@ -5,6 +5,9 @@
 #include "gen/game/CTriggerPositionToolManager.h"
 #include "gen/game/EffectParticle.h"
 #include "gen/game/WCoord.h"
+#include "gen/game/GameEventQue.h"
+#include "gen/net/netrt_globals.h"
+#include "game/World.h"
 
 CTriggerObjLibManager::CTriggerObjLibManager()
 {
@@ -181,8 +184,28 @@ void CTriggerObjLibManager::SetAreaColorId(int uuid, int colorId)
   return;
 }
 
-void CTriggerObjLibManager::SetPreviewPos(WCoord&, int)
+void CTriggerObjLibManager::SetPreviewPos(WCoord& arg1, int arg2)
 {
+  if (f0028_u32 != static_cast<uint32_t>(arg1.x) ||
+      f002c_u32 != static_cast<uint32_t>(arg1.y) ||
+      f0030_u32 != static_cast<uint32_t>(arg1.z)) {
+    f0028_u32 = static_cast<uint32_t>(arg1.x);
+    f002c_u32 = static_cast<uint32_t>(arg1.y);
+    f0030_u32 = static_cast<uint32_t>(arg1.z);
+    if (arg2 == 1) {
+      CTriggerAreaToolManager *const mgr =
+          reinterpret_cast<CTriggerAreaToolManager *>((uintptr_t)getAreaToolMgr());
+      if (mgr != 0) mgr->UpdatePreviewPos(arg1);
+    } else if (arg2 == 2) {
+      GameEventQue *const que = netrt::gameEventQue();
+      if (que != 0) que->postToolModeAreaPreviewPos(2, 1, arg1.x, arg1.y, arg1.z);
+    } else if (arg2 == 3) {
+      GameEventQue *const que = netrt::gameEventQue();
+      if (que != 0) que->postToolModeAreaPreviewPos(3, 1, arg1.x, arg1.y, arg1.z);
+    }
+    UpdatePreviewEffect(arg1, arg2);
+  }
+  return;
 }
 
 // ---- UnlockAreaUUIDs @ 00b17620
@@ -192,8 +215,14 @@ void CTriggerObjLibManager::UnlockAreaUUIDs()
   return;
 }
 
-void CTriggerObjLibManager::UpdateAreaRect(World*, unsigned int)
+void CTriggerObjLibManager::UpdateAreaRect(World* arg1, unsigned int arg2)
 {
+  if (f0044_u8 == 0 || arg1 == 0) return;
+  uint32_t const mapId = arg1->getCurMapID();
+  CTriggerAreaToolManager *const mgr = reinterpret_cast<CTriggerAreaToolManager *>(
+      (uintptr_t)getAreaToolManagerByMapID(static_cast<int>(mapId), false));
+  if (mgr != 0) mgr->UpdateRect(arg1, arg2);
+  return;
 }
 
 void CTriggerObjLibManager::UpdatePreviewEffect(WCoord& a1, int a2)
@@ -337,6 +366,28 @@ void CTriggerObjLibManager::onGotoToolMode(bool, int)
 
 void CTriggerObjLibManager::onLeaveWorld()
 {
+  if (f0038_u32 != 0) {
+    *reinterpret_cast<uint8_t *>(reinterpret_cast<char *>((uintptr_t)f0038_u32) + 4) = 1;
+  }
+  f0038_u32 = 0;
+  if (f003c_u32 != 0) {
+    *reinterpret_cast<uint8_t *>(reinterpret_cast<char *>((uintptr_t)f003c_u32) + 4) = 1;
+  }
+  f003c_u32 = 0;
+  if (f0040_u32 != 0) {
+    *reinterpret_cast<uint8_t *>(reinterpret_cast<char *>((uintptr_t)f0040_u32) + 4) = 1;
+  }
+  f0040_u32 = 0;
+  if (f000c_u32 != 0) {
+    reinterpret_cast<CTriggerPositionToolManager *>((uintptr_t)f000c_u32)->ClearEffect();
+  }
+  World *const world = reinterpret_cast<World *>((uintptr_t)f0008_ptr);
+  if (world == 0) return;
+  uint32_t const mapId = world->getCurMapID();
+  CTriggerAreaToolManager *const mgr = reinterpret_cast<CTriggerAreaToolManager *>(
+      (uintptr_t)getAreaToolManagerByMapID(static_cast<int>(mapId), false));
+  if (mgr != 0) mgr->ClearEffect();
+  return;
 }
 
 void CTriggerObjLibManager::onShowOrHideEffect(bool)

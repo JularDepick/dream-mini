@@ -5,7 +5,9 @@
 #include "gen/fullrt.h"
 #include "common/stubs.h"
 #include "gen/game/PlayerSetter.h"
+#include "gen/game/GameMakerManager.h"
 #include "gen/th_abi.h"
+#include "ogre/core/OgreLog.h"
 
 BaseSettingManager::BaseSettingManager()
 {
@@ -294,8 +296,19 @@ undefined4 BaseSettingManager::save(flatbuffers::FlatBufferBuilder&)
   return (undefined4)0;
 }
 
-void BaseSettingManager::setCustomFuncState(int, bool, int)
+void BaseSettingManager::setCustomFuncState(int arg1, bool arg2, int arg3)
 {
+  if (arg3 == -1) {
+    reinterpret_cast<PlayerSetter *>((uintptr_t)f0004_u32)->setCustomFuncState(arg1, arg2);
+  } else if ((unsigned int)arg3 < 7u) {
+    reinterpret_cast<PlayerSetter *>((char *)this + arg3 * 0x70 + 8)
+        ->setCustomFuncState(arg1, arg2);
+  } else {
+    Ogre::LogSetCurParam("F:/trunk/env2/client/miniGame/iworld/mod/GameMakerManager.cpp", 0xd8f, 8);
+    Ogre::LogMessage("BaseSettingManager::setCustomFuncState error! teamid=%d, funcType=%d",
+                     arg3, arg1);
+  }
+  return;
 }
 
 // ---- setLevelExp @ 0x0079f988 ----
@@ -358,8 +371,18 @@ void BaseSettingManager::setPlayerAttrState(int arg1, bool arg2)
   return;
 }
 
-void BaseSettingManager::setPlayerBaseAttr(PRIME_ATTR_TYPE, float, int)
+void BaseSettingManager::setPlayerBaseAttr(PRIME_ATTR_TYPE arg1, float arg2, int arg3)
 {
+  if (arg3 == -1) {
+    reinterpret_cast<PlayerSetter *>((uintptr_t)f0004_u32)->setBaseAttr(arg1, arg2);
+  } else if ((unsigned int)arg3 < 7u) {
+    reinterpret_cast<PlayerSetter *>((char *)this + arg3 * 0x70 + 8)
+        ->setBaseAttr(arg1, arg2);
+  } else {
+    Ogre::LogSetCurParam("F:/trunk/env2/client/miniGame/iworld/mod/GameMakerManager.cpp", 0xc64, 8);
+    Ogre::LogMessage("BaseSettingManager::setPlayerBaseAttr error! teamid=%d", arg3);
+  }
+  return;
 }
 
 void BaseSettingManager::setPlayerBaseItem(int, int, int, int)
@@ -391,8 +414,34 @@ void BaseSettingManager::setPlayerBaseModelData(char const* param_2, int param_3
   return;
 }
 
-void BaseSettingManager::setPlayerPermit(int, bool, int)
+// ---- setPlayerPermit @ 0x007a7658 ----
+void BaseSettingManager::setPlayerPermit(int arg1, bool arg2, int arg3)
 {
+  if (arg3 == -1) {
+    reinterpret_cast<PlayerSetter *>((uintptr_t)f0004_u32)->setPermitState(arg1, arg2);
+    uintptr_t const world = static_cast<uintptr_t>(*reinterpret_cast<uint32_t const *>(this));
+    GameMakerManager *const gm = reinterpret_cast<GameMakerManager *>(
+        static_cast<uintptr_t>(*reinterpret_cast<uint32_t const *>(world + 0x18)));
+    if (gm != 0) {
+      int rule;
+      if (arg1 == 2) {
+        rule = 6;
+      } else if (arg1 == 8) {
+        rule = 5;
+      } else if (arg1 == 4) {
+        rule = 7;
+      } else {
+        return;
+      }
+      gm->setGameRule(rule, arg2 ? 1 : 2, 0.0f);
+    }
+  } else if ((uint32_t)arg3 < 7u) {
+    reinterpret_cast<PlayerSetter *>((char *)this + arg3 * 0x70 + 8)->setPermitState(arg1, arg2);
+  } else {
+    Ogre::LogSetCurParam("F:/trunk/env2/client/miniGame/iworld/mod/GameMakerManager.cpp", 0xd40, 8);
+    Ogre::LogMessage("BaseSettingManager::setPlayerPermit error! teamid=%d, pType=%d", arg3, arg1);
+  }
+  return;
 }
 
 void BaseSettingManager::setTeamAssignMode(int arg1)

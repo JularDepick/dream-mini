@@ -25,7 +25,7 @@ public:
   bool IsCurLevelSelfBuild(int, int, int);  // 0x00b06da4
   bool IsHomeLandWorld();  // 0x00b06d80
   int IsInChunkOfType(HomeLandRegionType, int, int);  // 0x00b0a39c
-  void IsSelfInChunkOfType(HomeLandRegionType);  // 0x00b0a434
+  int IsSelfInChunkOfType(HomeLandRegionType);  // 0x00b0a434
   void ItemPickUpFailed(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00b072e4
   void SetPrayHostUin(int);  // 0x00b06e38
   void SetPrayStage(int);  // 0x00b070b8

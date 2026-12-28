@@ -26,7 +26,7 @@ public:
   void sendWholeChunkToPlayer(ChunkViewer*, int, int, char const*);  // 0x009a06c4
   void setChunk(Chunk*);  // 0x009a0bac
   // ---- static data members ----
-  static unsigned int m_DirtyWatchers;
+  static unsigned int m_DirtyWatchers[3];
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0000_u32;  // 0x00 真字段 (~ChunkViewerList 访问 *param_1)
   unsigned int f0004_ptr;  // certain

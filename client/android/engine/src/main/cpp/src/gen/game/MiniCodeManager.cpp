@@ -9,6 +9,7 @@
 #include "gen/input/MiniCodeKeyEvent.h"
 #include "gen/th_abi.h"
 #include "game/World.h"
+#include "ogre/core/OgreRoot.h"
 
 #include <cstring>
 #include <ctime>
@@ -19,6 +20,11 @@
 #include "gen/game/ModManager.h"
 #include "gen/game/World.h"
 #include "gen/render/Ogre_ScriptVM.h"
+#include "game/PlayerControl.h"
+#include "game/ClientManager.h"
+#include "gen/net/netrt_globals.h"
+
+extern "C" undefined4 *g_DefManager_singleton;
 MiniCodeManager::MiniCodeManager()
 {
   *(uint32_t *)((char *)this + 0x4) = 0;
@@ -424,8 +430,13 @@ int MiniCodeManager::loadEduScript(long long, char const*, int)
   return (int)0;
 }
 
+// ---- loadTerrainMod @ 0x00fc6820 ----
 void MiniCodeManager::loadTerrainMod()
 {
+  /* 原库经 GOT 槽 0x01bb670c -> 0x01bf8488 取 ModManager 单例, 以 this+0xb8 调 loadMod_Minicode. */
+  ModManager *const mods = reinterpret_cast<ModManager *>(g_DefManager_singleton);
+  mods->loadMod_Minicode(static_cast<uintptr_t>(*thAt<0xb8, uint32_t>(this)));
+  return;
 }
 
 
@@ -466,8 +477,14 @@ void MiniCodeManager::onResume()
   return;
 }
 
-void MiniCodeManager::playBGM(bool)
+void MiniCodeManager::playBGM(bool arg1)
 {
+  f00d0_u8 = (uint8_t)arg1;
+  Ogre::Root *const root = Ogre::Root::getSingleton();
+  if (root == 0) return;
+  root->setGlobalMusicVolume(arg1 ? 1.0f : 0.0f);
+  root->setGlobalSoundVolume(1.0f);
+  return;
 }
 
 void MiniCodeManager::playChosenEffect(MiniCodeRole*)
@@ -631,8 +648,23 @@ void MiniCodeManager::setTimerId(int arg1)
   return;
 }
 
-void MiniCodeManager::setView(int, bool)
+// ---- setView @ 0x00fc5630 ----
+void MiniCodeManager::setView(int arg1, bool arg2)
 {
+  if ((int32_t)(*thAt<0x4, uint32_t>(this)) <= 3) {
+    uintptr_t const pc = static_cast<uintptr_t>(*thAt<0x58, uint32_t>(this));
+    if (pc != 0) {
+      reinterpret_cast<PlayerControl *>(pc)->setViewMode(arg1, false);
+    }
+    *thAt<0x4, int32_t>(this) = 3;
+  }
+  if (arg1 < 4 && arg2 != 0) {
+    ClientManager *const client = netrt::clientManager();
+    if (client != 0) {
+      client->setGameData(reinterpret_cast<uintptr_t>("view"), arg1 + 1);
+    }
+  }
+  return;
 }
 
 void MiniCodeManager::setWeather(int a1)

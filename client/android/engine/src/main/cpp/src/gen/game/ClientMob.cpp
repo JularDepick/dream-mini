@@ -120,6 +120,9 @@
 #include "gen/game/BTreeIns.h"
 #include "gen/game/BackPackGrid.h"
 #include "gen/game/DefManager.h"
+#include "gen/game/EffectManager.h"
+#include "gen/game/WCoord.h"
+#include "game/World.h"
 #include "game/ClientActorMgr.h"
 #include "gen/game/MobAttrib.h"
 
@@ -2073,12 +2076,50 @@ undefined4 * ClientMob::placeBlock(int, int, int, int, int, float, float, float)
   return (undefined4 *)0;
 }
 
-void ClientMob::playBlockDigSound(int, int, int, int)
+namespace {
+char const *mobBlockSound(DefManager *defs, int blockId, bool place)
 {
+  char const *const kDefault = "blockd.grass";
+  if (defs == 0) return kDefault;
+  int const def = static_cast<int>(defs->getBlockDef(blockId, true));
+  if (def == 0) return kDefault;
+  char const *const base = reinterpret_cast<char const *>(static_cast<uintptr_t>(def));
+  if (place && base[0x138] != '\0') return base + 0x138;
+  if (base[0xf8] != '\0') return base + 0xf8;
+  return kDefault;
+}
+}  // namespace
+
+void ClientMob::playBlockDigSound(int blockId, int x, int y, int z)
+{
+  DefManager *const defs = reinterpret_cast<DefManager *>(g_DefManager_singleton);
+  char const *const sound = mobBlockSound(defs, blockId, false);
+  World *const world = reinterpret_cast<World *>(static_cast<uintptr_t>(f0090_ptr));
+  if (world == 0) return;
+  EffectManager *const em = reinterpret_cast<EffectManager *>((uintptr_t)world->getEffectMgr());
+  if (em == 0) return;
+  WCoord pos;
+  pos.x = x * 100 + 0x32;
+  pos.y = y * 100 + 0x32;
+  pos.z = z * 100 + 0x32;
+  em->playSound(pos, sound, static_cast<GSOUND_TYPE>(1), 3);
+  return;
 }
 
-void ClientMob::playBlockPlaceSound(int, int, int, int)
+void ClientMob::playBlockPlaceSound(int blockId, int x, int y, int z)
 {
+  DefManager *const defs = reinterpret_cast<DefManager *>(g_DefManager_singleton);
+  char const *const sound = mobBlockSound(defs, blockId, true);
+  World *const world = reinterpret_cast<World *>(static_cast<uintptr_t>(f0090_ptr));
+  if (world == 0) return;
+  EffectManager *const em = reinterpret_cast<EffectManager *>((uintptr_t)world->getEffectMgr());
+  if (em == 0) return;
+  WCoord pos;
+  pos.x = x * 100 + 0x32;
+  pos.y = y * 100 + 0x32;
+  pos.z = z * 100 + 0x32;
+  em->playSound(pos, sound, static_cast<GSOUND_TYPE>(2), 3);
+  return;
 }
 
 void ClientMob::playInteractionEffect()
@@ -2091,8 +2132,22 @@ void ClientMob::playInteractionEffect()
   return;
 }
 
-void ClientMob::playTameEffect(bool)
+void ClientMob::playTameEffect(bool arg1)
 {
+  uintptr_t const self = reinterpret_cast<uintptr_t>(this);
+  uintptr_t const fn = *reinterpret_cast<uintptr_t const *>(
+      *reinterpret_cast<uintptr_t const *>(self) + thVSlot<0x148>());
+  if (arg1) {
+    playBodyEffect(6, true, fn);
+  } else {
+    playBodyEffect(7, true, fn);
+  }
+  World *const world = reinterpret_cast<World *>(static_cast<uintptr_t>(f0090_ptr));
+  if (world == 0) return;
+  EffectManager *const em = reinterpret_cast<EffectManager *>((uintptr_t)world->getEffectMgr());
+  if (em == 0) return;
+  em->playSoundAtActor(this, arg1 ? "ui.info.tame_success" : "ui.info.tame_failed", 1.0f, 1.0f, 3);
+  return;
 }
 
 // ---- removeAiTaskTempt @ 0x00684c98 ----

@@ -88,8 +88,26 @@ undefined4 ClientActorImpulse::getShootingPlayer()
 {
 }
 
-undefined4 ClientActorImpulse::onAttackActor(ClientActor*)
+undefined4 ClientActorImpulse::onAttackActor(ClientActor* arg1)
 {
+  if (arg1 != 0) {
+    int32_t const target0 =
+        *reinterpret_cast<int32_t const *>(reinterpret_cast<char const *>(arg1) + 0xe0);
+    int32_t const target1 =
+        *reinterpret_cast<int32_t const *>(reinterpret_cast<char const *>(arg1) + 0xe4);
+    if (static_cast<int32_t>(f01f8_u32) == target0 &&
+        static_cast<int32_t>(f01fc_u32) == target1) {
+      if (static_cast<int32_t>(f0244_u32) < 1) return (undefined4)0;
+    }
+    if (static_cast<int32_t>(f0118_u32) != target0 ||
+        static_cast<int32_t>(f011c_u32) != target1) {
+      useItemSkill(reinterpret_cast<uintptr_t>(arg1), 0, 0);
+      doTrigger();
+      onImpactWithActor(reinterpret_cast<uintptr_t>(arg1));
+      setNeedClear(0);
+    }
+  }
+  return (undefined4)0;
 }
 
 int * ClientActorImpulse::shootImpulseAuto(int, World*, WCoord const&, Ogre::Vector3 const&, float, float, long long)

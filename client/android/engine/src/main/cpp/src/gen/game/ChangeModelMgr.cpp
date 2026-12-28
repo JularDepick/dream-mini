@@ -2,6 +2,8 @@
 // class: ChangeModelMgr
 #include "gen/game/ChangeModelMgr.h"
 #include "gen/game/ActorBody.h"
+#include "game/phys_globals.h"
+#include "game/WorldManager.h"
 #include "gen/th_abi.h"
 
 // ---- ChangeModelMgr @ 0x00a68df8 ----
@@ -127,8 +129,14 @@ void ChangeModelMgr::load(long long arg1)
   return;
 }
 
+// ---- notifiyModel @ 0x00a68e48 ----
 void ChangeModelMgr::notifiyModel(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
 {
+  /* 原库取 g_WorldMgr 非空时调 WorldManager::isRemote, 返回值丢弃. */
+  if (g_WorldMgr != 0) {
+    reinterpret_cast<WorldManager *>(g_WorldMgr)->isRemote();
+  }
+  return;
 }
 
 

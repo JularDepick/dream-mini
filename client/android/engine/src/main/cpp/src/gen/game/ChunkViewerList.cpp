@@ -38,8 +38,31 @@ void ChunkViewerList::clearDirtyWatchers()
   return;
 }
 
+// ---- flushSendUpdate @ 0x009a10a8 ----
 void ChunkViewerList::flushSendUpdate()
 {
+  /* 原库遍历 m_DirtyWatchers 首尾槽指向的列表数组逐项刷新广播, 结束后把尾指针拉回首. */
+  uintptr_t begin = rbGetPtrSlot(m_DirtyWatchers[0]);
+  uintptr_t end = rbGetPtrSlot(m_DirtyWatchers[1]);
+  uint32_t count = static_cast<uint32_t>((end - begin) >> 2);
+  if (count == 0) {
+    return;
+  }
+  for (uint32_t i = 0; i < count; ++i) {
+    uint32_t const elemTok = *reinterpret_cast<uint32_t const *>(begin + i * 4);
+    ChunkViewerList *const list = reinterpret_cast<ChunkViewerList *>(rbGetPtrSlot(elemTok));
+    if (list != 0) {
+      list->sendChunkUpdateToPlayers();
+    }
+    begin = rbGetPtrSlot(m_DirtyWatchers[0]);
+    end = rbGetPtrSlot(m_DirtyWatchers[1]);
+    count = static_cast<uint32_t>((end - begin) >> 2);
+  }
+  if (count != 0) {
+    uintptr_t const beginNow = rbGetPtrSlot(m_DirtyWatchers[0]);
+    rbSetPtrSlot(m_DirtyWatchers[1], beginNow);
+  }
+  return;
 }
 
 void ChunkViewerList::logSendWholeChunk(ChunkViewer*, int, int, int, int)
@@ -139,7 +162,7 @@ void ChunkViewerList::setChunk(Chunk* a1)
   return;
 }
 
-unsigned int ChunkViewerList::m_DirtyWatchers = 0;
+unsigned int ChunkViewerList::m_DirtyWatchers[3] = {0, 0, 0};
 
 static_assert(sizeof(ChunkViewerList_layout32) == 1536, "sizeof mismatch for ChunkViewerList");
 static_assert(offsetof(ChunkViewerList_layout32, f0000_u32) == 0, "offset mismatch");
