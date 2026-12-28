@@ -1,6 +1,11 @@
 // LUA-01 批内跨类桩定义, 见 lua_batch_stubs.h.
 #include "gen/lua/lua_batch_stubs.h"
 
+#include <cstdarg>
+
+#include "game/GameEventQue.h"
+#include "gen/net/netrt_globals.h"
+
 extern "C" intptr_t lua_stub_Array_Array(...) { return 0; }
 extern "C" intptr_t lua_stub_Array_Array_2(...) { return 0; }
 extern "C" intptr_t lua_stub_Array_import(...) { return 0; }
@@ -15,8 +20,20 @@ extern "C" intptr_t lua_stub_ClientCSMgr_removeAccAndHistoryArchiveByUin(...) { 
 extern "C" intptr_t lua_stub_FileManager_getStdioRoot(...) { return 0; }
 extern "C" intptr_t lua_stub_FileManager_isStdioDirExist(...) { return 0; }
 extern "C" intptr_t lua_stub_FileManager_makeStdioDir(...) { return 0; }
-extern "C" intptr_t lua_stub_GameEventQue_allocEvent(...) { return 0; }
-extern "C" intptr_t lua_stub_GameEventQue_pushEvent(...) { return 0; }
+extern "C" intptr_t lua_stub_GameEventQue_allocEvent(...) {
+  GameEventQue *que = netrt::gameEventQue();
+  return que != 0 ? static_cast<intptr_t>(que->allocEvent()) : 0;
+}
+extern "C" intptr_t lua_stub_GameEventQue_pushEvent(...) {
+  va_list ap;
+  va_start(ap, 0);
+  (void)va_arg(ap, uintptr_t);
+  auto *event = (GameEvent *)(uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  GameEventQue *que = netrt::gameEventQue();
+  if (que != 0) que->pushEvent(event);
+  return 0;
+}
 extern "C" intptr_t lua_stub_LockSection_Lock(...) { return 0; }
 extern "C" intptr_t lua_stub_LockSection_LockSection(...) { return 0; }
 extern "C" intptr_t lua_stub_LockSection_Unlock(...) { return 0; }
