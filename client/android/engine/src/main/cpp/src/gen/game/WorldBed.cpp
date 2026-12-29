@@ -4,8 +4,16 @@
 #include "gen/game/WCoord.h"
 #include "gen/th_abi.h"
 #include "gen/game/World.h"
+#include "gen/game/VehicleWorld.h"
+#include "gen/game/EffectManager.h"
 #include "gen/game/_rebuild32.h"
 #include "gen/th_abi.h"
+#include "game/cm_rt.h"
+#include "game/WorldManager.h"
+#include "game/phys_globals.h"
+
+static int32_t iTiWorldBedWorld = 0; /* 原库 GOT 槽 0x01bb6bc0, typeinfo for World */
+static int32_t iTiWorldBedVehicleWorld = 0; /* 原库 GOT 槽 0x01bb6bc4, typeinfo for VehicleWorld */
 
 WorldBed::WorldBed()
 {
@@ -23,8 +31,31 @@ WorldBed::~WorldBed()
   return;
 }
 
-void WorldBed::enterWorld(World*)
+// ---- enterWorld @ 00722ee4
+void WorldBed::enterWorld(World* w)
 {
+  if (w->isVehicleWorld() != 0) {
+    uintptr_t const cast = __dynamic_cast(
+        w, *reinterpret_cast<uint32_t *>(&iTiWorldBedWorld),
+        *reinterpret_cast<uint32_t *>(&iTiWorldBedVehicleWorld), 0);
+    rbSetPtrSlot(*thAt<0x24, uint32_t>(this), cast);
+    uint32_t const real = reinterpret_cast<VehicleWorld *>(cast)->getRealWorld();
+    rbSetPtrSlot(*thAt<0x20, uint32_t>(this), static_cast<uintptr_t>(real));
+  } else {
+    rbSetPtrSlot(*thAt<0x20, uint32_t>(this), reinterpret_cast<uintptr_t>(w));
+  }
+  WorldManager *const wm = reinterpret_cast<WorldManager *>(g_WorldMgr);
+  if (wm != 0) {
+    uint16_t const st = static_cast<uint16_t>(wm->getVillageBedStatus(
+        *thAt<0x28, uint32_t>(this), static_cast<int64_t>(*thAt<0x2c, uint32_t>(this)),
+        static_cast<int>(*thAt<0x30, uint32_t>(this))));
+    *thAt<0x58, uint16_t>(this) = st;
+    if (st == 0) {
+      *thAt<0x50, uint32_t>(this) = 0;
+      *thAt<0x54, uint32_t>(this) = 0;
+    }
+  }
+  updateBedEffect();
 }
 
 // ---- leaveWorld @ 007286f8 ----
@@ -119,12 +150,51 @@ void WorldBed::stopBedEffect()
   }
 }
 
-void WorldBed::stopBedEffectByBlockdata(int)
+// ---- stopBedEffectByBlockdata @ 00722f80
+void WorldBed::stopBedEffectByBlockdata(int data)
 {
+  if ((data & 4) != 0) {
+    return;
+  }
+  WCoord const pos = getEffectPos(data);
+  char const *name = 0;
+  switch (*thAt<0x58, int16_t>(this)) {
+    case 1: name = "particles/mob_3200_agonal.ent"; break;
+    case 2: name = "particles/mob_3200_die.ent"; break;
+    case 3: name = "particles/mob_3200_betray.ent"; break;
+    case 4: name = "particles/mob_3200_normal.ent"; break;
+    default: return;
+  }
+  World *const world = reinterpret_cast<World *>(rbGetPtrSlot(*thAt<0x20, uint32_t>(this)));
+  EffectManager *const em = reinterpret_cast<EffectManager *>(
+      static_cast<uintptr_t>(world->getEffectMgr()));
+  em->stopParticleEffect(name, pos);
 }
 
+// ---- updateBedEffect @ 00722dd8
 void WorldBed::updateBedEffect()
 {
+  World *const world = reinterpret_cast<World *>(rbGetPtrSlot(*thAt<0x20, uint32_t>(this)));
+  if (world == 0) {
+    return;
+  }
+  int const data = world->getBlockData((uintptr_t)thAt<0x28>(this));
+  if ((data & 4) != 0) {
+    return;
+  }
+  WCoord const pos = getEffectPos(data);
+  char const *name = 0;
+  switch (*thAt<0x58, int16_t>(this)) {
+    case 1: name = "particles/mob_3200_agonal.ent"; break;
+    case 2: name = "particles/mob_3200_die.ent"; break;
+    case 3: name = "particles/mob_3200_betray.ent"; break;
+    case 4: name = "particles/mob_3200_normal.ent"; break;
+    default: return;
+  }
+  EffectManager *const em = reinterpret_cast<EffectManager *>(
+      static_cast<uintptr_t>(world->getEffectMgr()));
+  em->playParticleEffect(name, pos, 0x7fffffff, 0.0f, 0.0f, true, 0x10, 0,
+                         static_cast<Ogre::ColorQuad>(0xffffffffu), (char *)0);
 }
 
 static_assert(sizeof(WorldBed_layout32) == 92, "sizeof mismatch for WorldBed");

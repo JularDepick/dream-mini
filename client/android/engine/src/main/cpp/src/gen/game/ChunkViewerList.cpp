@@ -3,6 +3,9 @@
 #include "gen/game/ChunkViewerList.h"
 #include "gen/game/_rebuild32.h"
 #include "gen/game/Chunk.h"
+#include "gen/game/ChunkViewer.h"
+#include "gen/net/GameNetManager.h"
+#include "ogre/core/OgreLog.h"
 #include "game/World.h"
 #include "data/RecordPkgManager.h"
 
@@ -65,8 +68,45 @@ void ChunkViewerList::flushSendUpdate()
   return;
 }
 
-void ChunkViewerList::logSendWholeChunk(ChunkViewer*, int, int, int, int)
+// ---- logSendWholeChunk @ 0099f348 ----
+void ChunkViewerList::logSendWholeChunk(ChunkViewer *viewer, int a2, int a3, int a4, int a5)
 {
+  GameNetManager *const net = GameNetManager::getInstance();
+  if (net == nullptr) {
+    return;
+  }
+  int32_t const serverUin = static_cast<int32_t>(net->getServerUin());
+  if (viewer == nullptr) {
+    int32_t *it = reinterpret_cast<int32_t *>(rbGetPtrSlot(f0004_ptr));
+    int32_t *const end = reinterpret_cast<int32_t *>(rbGetPtrSlot(f0008_ptr));
+    if (it == end) {
+      return;
+    }
+    while (it != end) {
+      ChunkViewer *const cur =
+          reinterpret_cast<ChunkViewer *>(rbGetPtrSlot(static_cast<uint32_t>(it[0])));
+      int32_t const curUin =
+          (cur != nullptr) ? static_cast<int32_t>(cur->f0018_u32) : 0;
+      if (serverUin != curUin && 0 < curUin && it[1] != 0) {
+        Ogre::LogSetCurParam(
+            "F:/trunk/env2/client/miniGame/iworld/worlddata/ChunkViewer.cpp", 0x15d, 2);
+        Ogre::LogMessage(
+            "sendWholeChunk: to=%d, inittype=%d, sectionflags=%d, index=(%d,%d)", curUin,
+            a2, a3, a4, a5);
+      }
+      it += 2;
+    }
+    return;
+  }
+  int32_t const viewerUin = static_cast<int32_t>(viewer->f0018_u32);
+  if (serverUin != viewerUin) {
+    Ogre::LogSetCurParam(
+        "F:/trunk/env2/client/miniGame/iworld/worlddata/ChunkViewer.cpp", 0x152, 2);
+    Ogre::LogMessage(
+        "sendWholeChunk: to=%d, inittype=%d, sectionflags=%d, index=(%d,%d)", viewerUin,
+        a2, a3, a4, a5);
+  }
+  return;
 }
 
 undefined4 ChunkViewerList::needSendChunkChange(ChunkViewer*)

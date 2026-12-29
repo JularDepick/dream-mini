@@ -5,6 +5,9 @@
 #include "gen/game/LightningMgr.h"
 #include "gen/th_abi.h"
 #include "game/gp8_rt.h"
+#include "game/phys_globals.h"
+#include "game/WorldManager.h"
+#include "game/WCoord.h"
 
 namespace {
 
@@ -130,8 +133,13 @@ void Environment::addLightning(WCoord *arg1, WCoord *arg2)
   return;
 }
 
-void Environment::addWeaterForecastBlock(WCoord const&)
+// ---- addWeaterForecastBlock @ 009d8b08
+void Environment::addWeaterForecastBlock(WCoord const& a1)
 {
+  /* +0x8c 起的 vector<WCoord> 追加一个坐标. */
+  std::vector<WCoord> *const v =
+      reinterpret_cast<std::vector<WCoord> *>(thAt<0x8c, uint32_t>(this));
+  v->push_back(a1);
 }
 
 void Environment::calConvertWeather(int arg1, int& arg2)
@@ -209,8 +217,18 @@ void Environment::notifyLightning2Tracking(WCoord&, ClientActor*)
 {
 }
 
-void Environment::removeWeaterForecastBlock(WCoord const&)
+// ---- removeWeaterForecastBlock @ 009d8bf8
+void Environment::removeWeaterForecastBlock(WCoord const& a1)
 {
+  /* 在 +0x8c 的 vector<WCoord> 中按三轴全等查到首个匹配项并 erase 掉. */
+  std::vector<WCoord> *const v =
+      reinterpret_cast<std::vector<WCoord> *>(thAt<0x8c, uint32_t>(this));
+  for (std::vector<WCoord>::iterator it = v->begin(); it != v->end(); ++it) {
+    if (it->x == a1.x && it->y == a1.y && it->z == a1.z) {
+      v->erase(it);
+      break;
+    }
+  }
 }
 
 // ---- resetRainThunder @ 009d828c
@@ -227,8 +245,12 @@ void Environment::save(WorldMapData*)
 {
 }
 
-void Environment::setDark(bool)
+// ---- setDark @ 009d82ac
+void Environment::setDark(bool a1)
 {
+  /* 写 +0x4e 的暗化开关后通知 WorldManager 刷新世界全局状态. */
+  *thAt<0x4e, uint8_t>(this) = static_cast<uint8_t>(a1);
+  reinterpret_cast<WorldManager *>(g_WorldMgr)->sendWGlobalUpdate();
 }
 
 // ---- toggleRain @ 009d829c

@@ -3,6 +3,12 @@
 #include "gen/game/ContainerActioner.h"
 #include "gen/th_abi.h"
 #include "gen/game/WCoord.h"
+#include "game/World.h"
+#include "gen/game/ContainerMecha.h"
+#include "gen/game/WorldContainerMgr.h"
+
+static int32_t iTiWorldContainer = 0; /* 原库 GOT 槽 0x01bb6920, typeinfo for WorldContainer */
+static int32_t iTiContainerMecha = 0; /* 原库 GOT 槽 0x01bb7328, typeinfo for ContainerMecha */
 
 ContainerActioner::ContainerActioner()
 {
@@ -110,8 +116,27 @@ int ContainerActioner::FindNextActiveLine(int)
   return (int)0;
 }
 
-void ContainerActioner::ResetCtrledBlocks(World*)
+void ContainerActioner::ResetCtrledBlocks(World* arg1)
 {
+  /* 逐个零件按坐标取容器并转成机甲方块, 命中则置控制位并清零两个槽. */
+  int32_t const count = getActionerPartsCount();
+  for (int32_t i = 0; i < count; ++i) {
+    int32_t const part = getActionPartDef(i);
+    WorldContainerMgr *const mgr = (WorldContainerMgr *)(uintptr_t)arg1->getContainerMgr();
+    WorldContainer *const c = (WorldContainer *)(uintptr_t)mgr->getContainer(
+        *reinterpret_cast<WCoord const *>(static_cast<uintptr_t>(static_cast<uint32_t>(part))));
+    if (c == 0) {
+      continue;
+    }
+    ContainerMecha *const mecha = (ContainerMecha *)__dynamic_cast(c,
+        *reinterpret_cast<uint32_t *>(&iTiWorldContainer),
+        *reinterpret_cast<uint32_t *>(&iTiContainerMecha), 0);
+    if (mecha != 0) {
+      mecha->f0068_u32 = 1;
+      mecha->f0070_u32 = 0;
+      *thAt<0x6c, uint8_t>(mecha) = 0;
+    }
+  }
 }
 
 undefined4 ContainerActioner::getBanList(_cg_tmpl_std_vector_int_std_allocator_int&)

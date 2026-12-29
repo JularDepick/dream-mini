@@ -5,6 +5,78 @@
 #include "gen/game/_rebuild32.h"
 #include "gen/game/BackPackGrid.h"
 #include "gen/game/WCoord.h"
+#include "gen/game/VehicleContainerMecha.h"
+#include "gen/game/ContainerArmPrismatic.h"
+#include "gen/game/ContainerWorkshop.h"
+#include "gen/game/WorldContainerMgr.h"
+#include "gen/game/VehicleMgr.h"
+#include "game/World.h"
+#include "game/WorldContainer.h"
+#include "game/cm_rt.h"
+#include "ogre/core/OgreSingleton.h"
+#include "gen/gnustl_abi.h"
+#include <cstring>
+
+static int32_t iTiWorldContainer = 0; /* 原库 GOT 槽 0x01bb6920, typeinfo for WorldContainer */
+static int32_t iTiContainerMecha = 0; /* 原库 GOT 槽 0x01bb7328, typeinfo for ContainerMecha */
+static int32_t iTiContainerWorkshop = 0; /* 原库 GOT 槽 0x01bb732c, typeinfo for ContainerWorkshop */
+static int32_t iTiContainerArmPrismatic = 0; /* 原库 GOT 槽 0x01bb91a8, typeinfo for ContainerArmPrismatic */
+
+namespace {
+
+/* 取世界容器管理器, 按其虚槽 5 (getContainer) 定位坐标处容器. */
+WorldContainer *vcGetContainer(World *world, WCoord const &coord)
+{
+  WorldContainerMgr *const mgr = reinterpret_cast<WorldContainerMgr *>(
+      static_cast<uintptr_t>(world->getContainerMgr()));
+  return reinterpret_cast<WorldContainer *>(
+      static_cast<uintptr_t>(static_cast<uint32_t>(mgr->getContainer(coord))));
+}
+
+/* 19x19 车间网格内按旋转号换算坐标, 原算法在 VehicleMgr::convertWcoordByRotate(0x00a817f0). */
+WCoord vcRotateCoord(int rotate, WCoord in)
+{
+  WCoord out = in;
+  switch (rotate) {
+    case 1:
+      out.x = 19 - in.z;
+      out.z = in.x;
+      break;
+    case 2:
+      out.x = 19 - in.x;
+      out.z = 19 - in.z;
+      break;
+    case 3:
+      out.x = in.z;
+      out.z = 19 - in.x;
+      break;
+    default:
+      break;
+  }
+  return out;
+}
+
+/* 部件列表元素数: (end - begin) 按 0x128 字节元素换算. */
+int32_t vcPartsCount(void *self)
+{
+  char const *const begin = rbPtrCast<char>(*thAt<0x50, uint32_t>(self));
+  char const *const end = rbPtrCast<char>(*thAt<0x54, uint32_t>(self));
+  return static_cast<int32_t>((end - begin) / 0x128);
+}
+
+/* 从部件列表擦除 pos 处元素, 返回同一位置的新迭代指针. */
+char *vcErasePart(void *self, char *pos)
+{
+  uint32_t &endSlot = *thAt<0x54, uint32_t>(self);
+  char *end = rbPtrCast<char>(endSlot);
+  if (pos + 0x128 != end) {
+    ::memmove(pos, pos + 0x128, static_cast<size_t>(end - (pos + 0x128)));
+  }
+  rbSetPtrSlot(endSlot, reinterpret_cast<uintptr_t>(end - 0x128));
+  return pos;
+}
+
+}  // namespace
 
 VehicleContainerActioner::VehicleContainerActioner()
 {
@@ -46,8 +118,68 @@ undefined4 VehicleContainerActioner::canAddToChunk(Chunk* arg1)
   return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x24))) == 0);
 }
 
+// ---- updateTick @ 0xd89068
 void VehicleContainerActioner::updateTick()
 {
+  /* f0024 (世界) 有效且列表非空时, 先取自身坐标的供电状态, 再逐部件取容器并动态转型:
+     机械臂容器走 UpdateTick_ArmContainer, 机甲容器按 +0xc 记号分发 TResolute/Mecha. */
+  World *const world = reinterpret_cast<World *>(
+      static_cast<uintptr_t>(*thAt<0x24, uint32_t>(this)));
+  if (world == 0) {
+    return;
+  }
+  uint32_t const beginSlot = *thAt<0x50, uint32_t>(this);
+  uint32_t const endSlot = *thAt<0x54, uint32_t>(this);
+  char *const begin = rbPtrCast<char>(beginSlot);
+  char *const end = rbPtrCast<char>(endSlot);
+  if (begin == end) {
+    return;
+  }
+  bool const powered = world->isBlockIndirectlyGettingPowered(
+      reinterpret_cast<uintptr_t>(thAt<0x28>(this))) != 0;
+  for (char *part = begin; part != end; part += 0x128) {
+    WCoord const &coord = *reinterpret_cast<WCoord const *>(part);
+    VehicleContainerMecha *mecha = 0;
+    ContainerArmPrismatic *arm = 0;
+    bool active = false;
+    WorldContainer *const c1 = vcGetContainer(world, coord);
+    if (c1 != 0) {
+      mecha = reinterpret_cast<VehicleContainerMecha *>(__dynamic_cast(c1,
+          *reinterpret_cast<uint32_t *>(&iTiWorldContainer),
+          *reinterpret_cast<uint32_t *>(&iTiContainerMecha), 0));
+      WorldContainer *const c2 = vcGetContainer(world, coord);
+      if (c2 != 0) {
+        arm = reinterpret_cast<ContainerArmPrismatic *>(__dynamic_cast(c2,
+            *reinterpret_cast<uint32_t *>(&iTiWorldContainer),
+            *reinterpret_cast<uint32_t *>(&iTiContainerArmPrismatic), 0));
+        active = (mecha != 0) || (arm != 0);
+      } else {
+        active = (mecha != 0);
+      }
+    } else {
+      WorldContainer *const c2 = vcGetContainer(world, coord);
+      if (c2 != 0) {
+        arm = reinterpret_cast<ContainerArmPrismatic *>(__dynamic_cast(c2,
+            *reinterpret_cast<uint32_t *>(&iTiWorldContainer),
+            *reinterpret_cast<uint32_t *>(&iTiContainerArmPrismatic), 0));
+        active = (arm != 0);
+      }
+    }
+    if (!active) {
+      continue;
+    }
+    int32_t const index = static_cast<int32_t>((part - begin) / 0x128);
+    if (arm != 0) {
+      UpdateTick_ArmContainer(index, powered);
+    } else if (mecha != 0) {
+      if (*reinterpret_cast<int32_t const *>(part + 0xc) == 0x487) {
+        UpdateTick_TResolute(index, powered, mecha);
+      } else {
+        UpdateTick_MechaContainer(index, powered, mecha);
+      }
+    }
+  }
+  return;
 }
 
 undefined4 VehicleContainerActioner::updateActionerData(char const*, WCoord, int)
@@ -63,8 +195,71 @@ void VehicleContainerActioner::AddNewPart(WCoord, int)
 {
 }
 
+// ---- ClearPartData @ 0x00d87ccc
 void VehicleContainerActioner::ClearPartData()
 {
+  /* 仅 f0024 为空且 f0020 世界存在时, 清掉落在机甲/机械臂容器内的部件并通知区块与方块的更新. */
+  if (*thAt<0x24, uint32_t>(this) != 0) {
+    return;
+  }
+  World *const world = reinterpret_cast<World *>(
+      static_cast<uintptr_t>(*thAt<0x20, uint32_t>(this)));
+  if (world == 0) {
+    return;
+  }
+  uint32_t &beginSlot = *thAt<0x50, uint32_t>(this);
+  uint32_t &endSlot = *thAt<0x54, uint32_t>(this);
+  char *begin = rbPtrCast<char>(beginSlot);
+  char *end = rbPtrCast<char>(endSlot);
+  if (end - begin <= 0x127) {
+    rbSetPtrSlot(endSlot, reinterpret_cast<uintptr_t>(begin));
+    return;
+  }
+  int32_t index = 0;
+  for (;;) {
+    begin = rbPtrCast<char>(beginSlot);
+    char *const part = begin + static_cast<ptrdiff_t>(index) * 0x128;
+    WCoord const coord = *reinterpret_cast<WCoord const *>(part);
+    bool remove = false;
+    WorldContainer *const c1 = vcGetContainer(world, coord);
+    if (c1 != 0) {
+      uintptr_t const t1 = __dynamic_cast(c1,
+          *reinterpret_cast<uint32_t *>(&iTiWorldContainer),
+          *reinterpret_cast<uint32_t *>(&iTiContainerMecha), 0);
+      WorldContainer *const c2 = vcGetContainer(world, coord);
+      if (c2 != 0) {
+        uintptr_t const t2 = __dynamic_cast(c2,
+            *reinterpret_cast<uint32_t *>(&iTiWorldContainer),
+            *reinterpret_cast<uint32_t *>(&iTiContainerArmPrismatic), 0);
+        remove = (t1 != 0) || (t2 != 0);
+      } else {
+        remove = (t1 != 0);
+      }
+    } else {
+      WorldContainer *const c2 = vcGetContainer(world, coord);
+      if (c2 != 0) {
+        uintptr_t const t2 = __dynamic_cast(c2,
+            *reinterpret_cast<uint32_t *>(&iTiWorldContainer),
+            *reinterpret_cast<uint32_t *>(&iTiContainerArmPrismatic), 0);
+        remove = (t2 != 0);
+      }
+    }
+    if (remove) {
+      uint32_t const chunk = world->getChunk(reinterpret_cast<uintptr_t>(thAt<0x28>(this)));
+      if (chunk != 0) {
+        *reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(chunk) + 0x55e) = 1;
+      }
+      this->afterDeletePart(world, coord);
+      world->markBlockForUpdate(reinterpret_cast<uintptr_t>(&coord), true);
+    }
+    ++index;
+    begin = rbPtrCast<char>(beginSlot);
+    end = rbPtrCast<char>(endSlot);
+    if (index >= static_cast<int32_t>((end - begin) / 0x128)) {
+      rbSetPtrSlot(endSlot, reinterpret_cast<uintptr_t>(begin));
+      return;
+    }
+  }
 }
 
 void VehicleContainerActioner::ContinueWorkingAction(int, bool)
@@ -228,8 +423,33 @@ void VehicleContainerActioner::TransferBanListToMap()
 {
 }
 
+// ---- UpdatePartNotExist @ 0x00d8b14c
 void VehicleContainerActioner::UpdatePartNotExist()
 {
+  /* 逐部件经世界的 getBlockID 取坐标处方块, 世界为空或方块为 0 则从列表擦除. */
+  uint32_t &beginSlot = *thAt<0x50, uint32_t>(this);
+  uint32_t &endSlot = *thAt<0x54, uint32_t>(this);
+  char *part = rbPtrCast<char>(beginSlot);
+  while (part != rbPtrCast<char>(endSlot)) {
+    World *world = reinterpret_cast<World *>(
+        static_cast<uintptr_t>(*thAt<0x24, uint32_t>(this)));
+    if (world == 0) {
+      world = reinterpret_cast<World *>(
+          static_cast<uintptr_t>(*thAt<0x20, uint32_t>(this)));
+    }
+    bool remove = (world == 0);
+    if (!remove) {
+      if (world->getBlockID(reinterpret_cast<uintptr_t>(part)) == 0) {
+        remove = true;
+      }
+    }
+    if (remove) {
+      part = vcErasePart(this, part);
+      continue;
+    }
+    part += 0x128;
+  }
+  return;
 }
 
 void VehicleContainerActioner::UpdateTick_ArmContainer(int, bool)
@@ -253,8 +473,41 @@ byte VehicleContainerActioner::checkifCanWorking(VehiclePartAction*)
   return (byte)0;
 }
 
-void VehicleContainerActioner::convertPostoWCoord(WCoord, bool, int)
+// ---- convertPostoWCoord @ 0x00d879cc
+void VehicleContainerActioner::convertPostoWCoord(WCoord a1, bool a2, int a3)
 {
+  /* 仅 f0024 为空且世界存在时, 对每个部件: 需要旋转则按 a3 旋转后加 a1, 否则直接加 a1. */
+  if (*thAt<0x24, uint32_t>(this) != 0) {
+    return;
+  }
+  if (*thAt<0x20, uint32_t>(this) == 0) {
+    return;
+  }
+  uint32_t &beginSlot = *thAt<0x50, uint32_t>(this);
+  uint32_t &endSlot = *thAt<0x54, uint32_t>(this);
+  char *part = rbPtrCast<char>(beginSlot);
+  char *const end = rbPtrCast<char>(endSlot);
+  if (part == end) {
+    return;
+  }
+  for (; part != end; part += 0x128) {
+    int32_t *const c = reinterpret_cast<int32_t *>(part);
+    if (a2) {
+      WCoord in;
+      in.x = c[0];
+      in.y = c[1];
+      in.z = c[2];
+      WCoord const out = vcRotateCoord(a3, in);
+      c[0] = out.x + a1.x;
+      c[1] = out.y + a1.y;
+      c[2] = out.z + a1.z;
+    } else {
+      c[0] += a1.x;
+      c[1] += a1.y;
+      c[2] += a1.z;
+    }
+  }
+  return;
 }
 
 // ---- getPartPosByIndex @ 0x00d8a718 ----
@@ -282,8 +535,90 @@ void VehicleContainerActioner::parseStrData(_cg_tmpl_std_basic_string_char_std_c
 {
 }
 
+// ---- refreshData @ 0xd8a55c
 void VehicleContainerActioner::refreshData()
 {
+  /* f0024 为空且 f0020 世界存在时, 以 VehicleMgr +0x4c 处中心坐标找车间容器,
+     对每个部件按车间部件坐标表过滤: 方块可识别且坐标串一致则保留, 否则擦除. */
+  if (*thAt<0x24, uint32_t>(this) != 0) {
+    return;
+  }
+  World *const world = reinterpret_cast<World *>(
+      static_cast<uintptr_t>(*thAt<0x20, uint32_t>(this)));
+  if (world == 0) {
+    return;
+  }
+  VehicleMgr *const vm = Ogre::Singleton<VehicleMgr>::ms_Singleton;
+  WCoord center;
+  center.x = static_cast<int32_t>(*thAt<0x4c, uint32_t>(vm));
+  center.y = static_cast<int32_t>(*thAt<0x50, uint32_t>(vm));
+  center.z = static_cast<int32_t>(*thAt<0x54, uint32_t>(vm));
+  WorldContainer *const container = vcGetContainer(world, center);
+  if (container == 0) {
+    return;
+  }
+  ContainerWorkshop *const workshop = reinterpret_cast<ContainerWorkshop *>(__dynamic_cast(
+      container, *reinterpret_cast<uint32_t *>(&iTiWorldContainer),
+      *reinterpret_cast<uint32_t *>(&iTiContainerWorkshop), 0));
+  if (workshop == 0) {
+    return;
+  }
+  WCoord const here = *thAt<0x28, WCoord>(this);
+  if (workshop->checkIfBlockInWorkshop(here) == 0) {
+    return;
+  }
+  int32_t const oldCount = vcPartsCount(this);
+  gnustl_abi::Vec list;
+  gnustl_abi::vec_ctor(list);
+  workshop->getToPartInfo(here,
+      *reinterpret_cast<_cg_tmpl_std_vector_WCoord_std_allocator_WCoord *>(&list));
+  uint32_t &beginSlot = *thAt<0x50, uint32_t>(this);
+  uint32_t &endSlot = *thAt<0x54, uint32_t>(this);
+  char *part = rbPtrCast<char>(beginSlot);
+  for (;;) {
+    char *const end = rbPtrCast<char>(endSlot);
+    if (part == end) {
+      break;
+    }
+    bool found = false;
+    if (list.begin != list.end) {
+      for (uint32_t cur = list.begin; cur != list.end; cur += 0xc) {
+        int32_t const blockId = static_cast<int32_t>(
+            world->getBlockID(static_cast<uintptr_t>(cur)));
+        bool const accepted = ((blockId & ~2) == 0x3f0) || (blockId == 0x489) ||
+            (static_cast<uint32_t>(blockId - 0x486) <= 1u) ||
+            (static_cast<uint32_t>(blockId - 0x48c) <= 3u);
+        if (!accepted) {
+          continue;
+        }
+        int32_t const *const entry = reinterpret_cast<int32_t const *>(
+            static_cast<uintptr_t>(cur));
+        int32_t const *const fields = reinterpret_cast<int32_t const *>(part);
+        if (fields[0] == entry[0] && fields[1] == entry[1] &&
+            fields[2] == entry[2] && fields[3] == blockId) {
+          found = true;
+          break;
+        }
+      }
+    }
+    if (found) {
+      part += 0x128;
+      continue;
+    }
+    part = vcErasePart(this, part);
+  }
+  int32_t const newCount = vcPartsCount(this);
+  if (newCount != oldCount) {
+    uint32_t const chunk = world->getChunk(reinterpret_cast<uintptr_t>(thAt<0x28>(this)));
+    if (chunk != 0) {
+      *reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(chunk) + 0x55e) = 1;
+    }
+    world->markBlockForUpdate(reinterpret_cast<uintptr_t>(thAt<0x28>(this)), true);
+  }
+  if (list.begin != 0) {
+    ::operator delete(reinterpret_cast<void *>(static_cast<uintptr_t>(list.begin)));
+  }
+  return;
 }
 
 static_assert(sizeof(VehicleContainerActioner_layout32) == 136, "sizeof mismatch for VehicleContainerActioner");

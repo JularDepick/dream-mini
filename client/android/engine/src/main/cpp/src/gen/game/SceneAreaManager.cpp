@@ -6,6 +6,31 @@
 #include "gen/game/SceneArea.h"
 #include "gen/th_abi.h"
 
+namespace {
+
+// std::_Rb_tree_increment (原库 0x00a37a00): 中序后继; 末尾回到头结点.
+uintptr_t sceneAreaRbIncrement(uintptr_t node)
+{
+  if (*reinterpret_cast<uint32_t *>(node + 0xc) != 0) {
+    node = *reinterpret_cast<uint32_t *>(node + 0xc);
+    while (*reinterpret_cast<uint32_t *>(node + 8) != 0) {
+      node = *reinterpret_cast<uint32_t *>(node + 8);
+    }
+    return node;
+  }
+  uintptr_t y = *reinterpret_cast<uint32_t *>(node + 4);
+  while (node == *reinterpret_cast<uint32_t *>(y + 0xc)) {
+    node = y;
+    y = *reinterpret_cast<uint32_t *>(y + 4);
+  }
+  if (*reinterpret_cast<uint32_t *>(node + 0xc) != y) {
+    node = y;
+  }
+  return node;
+}
+
+}  // namespace
+
 SceneAreaManager::SceneAreaManager()
 {
   *(uint32_t *)((char *)this + 0xc) = 0;
@@ -42,8 +67,18 @@ SceneAreaManager::~SceneAreaManager()
 {
 }
 
-void SceneAreaManager::CheckIfPosInArea(unsigned int, int, int, int)
+// ---- CheckIfPosInArea @ 00e1f264
+bool SceneAreaManager::CheckIfPosInArea(unsigned int areaId, int x, int y, int z)
 {
+  /* 取区域对象后调其虚槽 vt[6] CheckPositionInArea(x, y, z). */
+  uintptr_t const area = static_cast<uintptr_t>(GetSceneArea(areaId));
+  if (area == 0) {
+    return false;
+  }
+  typedef uint32_t (*CheckFn)(uintptr_t, int, int, int);
+  CheckFn const fn = reinterpret_cast<CheckFn>(
+      *reinterpret_cast<uintptr_t *>(*reinterpret_cast<uintptr_t *>(area) + thVSlot<0x18>()));
+  return fn(area, x, y, z) != 0;
 }
 
 void SceneAreaManager::CheckObjInArea(unsigned int, long long)
@@ -268,8 +303,24 @@ void SceneAreaManager::replaceAreaRangeBlock(int, int, int, int, int, int, int, 
 {
 }
 
+// ---- tick @ 00e1ee78
 void SceneAreaManager::tick()
 {
+  /* 同步 Lua 后中序遍历区域树 (头结点在 +0xc, 最左节点槽在 +0x14), 逐个调区域虚槽 vt[2] update, 再 buildBlock. */
+  SyncLua();
+  uintptr_t const end = reinterpret_cast<uintptr_t>(thAt<0xc>(this));
+  uintptr_t node = *reinterpret_cast<uintptr_t *>(thAt<0x14>(this));
+  while (node != end) {
+    uintptr_t const area = *reinterpret_cast<uintptr_t *>(node + 0x14);
+    if (area != 0) {
+      typedef void (*UpdateFn)(uintptr_t);
+      UpdateFn const fn = reinterpret_cast<UpdateFn>(
+          *reinterpret_cast<uintptr_t *>(*reinterpret_cast<uintptr_t *>(area) + thVSlot<0x8>()));
+      fn(area);
+    }
+    node = sceneAreaRbIncrement(node);
+  }
+  buildBlock();
 }
 
 static_assert(sizeof(SceneAreaManager_layout32) == 52, "sizeof mismatch for SceneAreaManager");

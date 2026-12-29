@@ -3,7 +3,17 @@
 #include "gen/game/TombStoneContainer.h"
 #include "gen/th_abi.h"
 #include "gen/game/_rebuild32.h"
+#include "gen/game/BlockTombTone.h"
+#include "gen/game/BackPackGrid.h"
+#include "gen/render/Ogre_Quaternion.h"
+#include "gen/render/Ogre_WorldPos.h"
 #include "game/ClientPlayer.h"
+#include "game/World.h"
+#include "game/cm_rt.h"
+
+/* 原库源 typeinfo 槽 (镜像 0x01b7d200 / 0x01b8d0dc), 运行期填充; 恒等 __dynamic_cast 只取占位. */
+static int32_t g_tombTiWorld = 0;
+static int32_t g_tombTiVehicleWorld = 0;
 
 
 TombStoneContainer::TombStoneContainer()
@@ -43,8 +53,32 @@ undefined4 TombStoneContainer::getGridCount()
   return 1;
 }
 
-void TombStoneContainer::enterWorld(World*)
+// ---- enterWorld @ 0070d3ad
+void TombStoneContainer::enterWorld(World* a1)
 {
+  /* 非载具世界直接记到 f0020; 载具世界先动态转到 VehicleWorld 存 f0024, 再取其 getRealWorld 结果记 f0020.
+     f0020 非空且方块材质 f0050 存在时重算文字变换并把材质 +0x100 的显示时长置 1600. */
+  World *world = a1;
+  if (world->isVehicleWorld() != 0) {
+    uintptr_t const vw = __dynamic_cast(
+        reinterpret_cast<void *>(world),
+        *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g_tombTiWorld)),
+        *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g_tombTiVehicleWorld)), 0);
+    f0024_ptr = static_cast<uint32_t>(vw);
+    uintptr_t const vt = *reinterpret_cast<uintptr_t *>(vw);
+    typedef uint32_t (*GetRealWorldFn)(uintptr_t);
+    GetRealWorldFn const getRealWorld = reinterpret_cast<GetRealWorldFn>(
+        *reinterpret_cast<uintptr_t *>(vt + thVSlot<0xe8>()));
+    world = reinterpret_cast<World *>(static_cast<uintptr_t>(getRealWorld(vw)));
+  }
+  f0020_ptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(world));
+  if (world == 0) {
+    return;
+  }
+  if (f0050_u32 != 0) {
+    applyBlockDir();
+    *reinterpret_cast<float *>(static_cast<uintptr_t>(f0050_u32) + 0x100) = 1600.0f;
+  }
 }
 
 // ---- leaveWorld @ 0070c95c
@@ -170,8 +204,23 @@ void TombStoneContainer::addItemByCount(int, int, _cg_tmpl_std_basic_string_char
 {
 }
 
+// ---- applyBlockDir @ 0070d37c
 void TombStoneContainer::applyBlockDir()
 {
+  /* 世界与方块材质都在时, 以全零位置 + 单位四元数 (0,0,0,1) 调材质 computeTextXform 计算文字变换. */
+  if (f0020_ptr == 0 || f0050_u32 == 0) {
+    return;
+  }
+  unsigned char buf[0x24];
+  __builtin_memset(buf, 0, sizeof(buf));
+  *reinterpret_cast<float *>(buf + 0x18) = 1.0f;
+  BlockTombTone *const block = reinterpret_cast<BlockTombTone *>(static_cast<uintptr_t>(f0050_u32));
+  block->computeTextXform(
+      *reinterpret_cast<Ogre::WorldPos *>(buf),
+      *reinterpret_cast<Ogre::Quaternion *>(buf + 0xc),
+      reinterpret_cast<World *>(static_cast<uintptr_t>(f0020_ptr)),
+      reinterpret_cast<VehicleWorld *>(static_cast<uintptr_t>(f0024_ptr)),
+      *thAt<0x28, WCoord const>(this));
 }
 
 // ---- canEdit @ 0x0070d444 ----
@@ -226,8 +275,15 @@ void TombStoneContainer::setFontColor(int arg1, int arg2, int arg3)
   return;
 }
 
-void TombStoneContainer::setGridItemId(int)
+// ---- setGridItemId @ 0070d504
+void TombStoneContainer::setGridItemId(int a1)
 {
+  /* 往 +0x74 的内嵌格写入 a1: 数量 1, 耐久 -1, 两个串槽都是字面量 "s"; 随后调虚槽 vt[3](f0004). */
+  BackPackGrid *const grid = reinterpret_cast<BackPackGrid *>(thAt<0x74>(this));
+  grid->setItem(a1, 1, -1, 0, 1, 0, "s", "s");
+  uintptr_t const vt = *reinterpret_cast<uintptr_t *>(this);
+  reinterpret_cast<void (*)(TombStoneContainer *, uint32_t)>(
+      *reinterpret_cast<uintptr_t *>(vt + thVSlot<0xc>()))(this, f0004_u32);
 }
 
 void TombStoneContainer::splitItemUserData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)

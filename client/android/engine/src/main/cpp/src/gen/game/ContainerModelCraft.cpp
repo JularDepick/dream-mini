@@ -3,6 +3,23 @@
 #include "gen/game/ContainerModelCraft.h"
 #include "gen/th_abi.h"
 #include "game/gp8_rt.h"
+#include "game/World.h"
+#include "game/WCoord.h"
+#include "game/cm_rt.h"
+#include "game/phys_globals.h"
+#include "gen/game/BackPackGrid.h"
+#include "gen/game/EffectManager.h"
+#include "gen/game/GameEventQue.h"
+#include "gen/net/netrt_globals.h"
+
+/* 原库源 typeinfo 槽 (镜像 0x01b7d200 / 0x01b8d0dc), 运行期填充; 恒等 __dynamic_cast 只取占位. */
+static int32_t g_cmcTiWorld = 0;
+static int32_t g_cmcTiVehicleWorld = 0;
+
+/* 原库 playParticleEffect 返回粒子句柄, 头文件按 void 声明, 这里按原始符号取回 r0. */
+extern "C" int effectManagerPlayParticleEffect(EffectManager *self, char const *p1, WCoord const &p2,
+    int p3, float p4, float p5, bool p6, int p7, int p8, Ogre::ColorQuad p9, char *p10)
+    __asm__("_ZN13EffectManager18playParticleEffectEPKcRK6WCoordiffbiiN4Ogre9ColorQuadEPc");
 
 namespace {
 
@@ -51,8 +68,13 @@ undefined4 ContainerModelCraft::canPutItem(int arg1)
   return ((((int32_t)(*(unsigned int *)((char *)thAt<0x4>(this)))) + 1) != arg1);
 }
 
+// ---- onAttachUI @ 0x00704a58 ----
 void ContainerModelCraft::onAttachUI()
 {
+  f0008_u8 = 1;
+  netrt::gameEventQue()->postBackpackChange(0x7148);
+  netrt::gameEventQue()->postBackpackChange(0x7149);
+  netrt::gameEventQue()->postBackPackAttribChange();
 }
 
 // ---- onDetachUI @ 00703e24
@@ -62,8 +84,78 @@ void ContainerModelCraft::onDetachUI()
   return;
 }
 
-void ContainerModelCraft::enterWorld(World*)
+// ---- enterWorld @ 0x00704a88 ----
+void ContainerModelCraft::enterWorld(World* a1)
 {
+  /* 非载具世界直接记 f0020; 载具世界动态转到 VehicleWorld 记 f0024, 取真实世界记 f0020.
+     创造模式且背包非空时放一个合成台物品并刷新网格; 方块 ID 为 0x476 且标志位满足时按
+     容器坐标与朝向在材质处生成 hand 粒子, 句柄写入 f0108. */
+  World *const origWorld = a1;
+  if (a1->isVehicleWorld() != 0) {
+    uintptr_t const vw = __dynamic_cast(
+        reinterpret_cast<void *>(a1),
+        *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g_cmcTiWorld)),
+        *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g_cmcTiVehicleWorld)), 0);
+    gpSetPtrSlot(*thAt<0x24, unsigned int>(this), vw);
+    uintptr_t const vt = *reinterpret_cast<uintptr_t *>(vw);
+    typedef uint32_t (*GetRealWorldFn)(uintptr_t);
+    GetRealWorldFn const getRealWorld = reinterpret_cast<GetRealWorldFn>(
+        *reinterpret_cast<uintptr_t *>(vt + thVSlot<0xe8>()));
+    World *const real = reinterpret_cast<World *>(static_cast<uintptr_t>(getRealWorld(vw)));
+    gpSetPtrSlot(*thAt<0x20, unsigned int>(this), reinterpret_cast<uintptr_t>(real));
+  } else {
+    gpSetPtrSlot(*thAt<0x20, unsigned int>(this), reinterpret_cast<uintptr_t>(a1));
+  }
+  if (origWorld->isGodMode() != 0) {
+    BackPackGrid *const grid = reinterpret_cast<BackPackGrid *>(reinterpret_cast<char *>(this) + 0x50);
+    if (!grid->isEmpty()) {
+      grid->setItem(0x2e2f, 1, -1, nullptr, 1, 0, "", "");
+      afterChangeGrid(0x7148);
+    }
+  }
+  World *const realWorld = reinterpret_cast<World *>(gpGetPtrSlot(*thAt<0x20, unsigned int>(this)));
+  uint32_t const blockId = realWorld->getBlockID(reinterpret_cast<uintptr_t>(
+      reinterpret_cast<char *>(this) + 0x28));
+  if (blockId != 0x476u) {
+    return;
+  }
+  if (*reinterpret_cast<uint8_t *>(reinterpret_cast<char *>(this) + 0x110) == 0) {
+    return;
+  }
+  if (f0108_u32 != 0) {
+    return;
+  }
+  uintptr_t const wm = reinterpret_cast<uintptr_t>(g_WorldMgr);
+  uintptr_t const params = *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(wm) + 0x48);
+  int32_t const base = *reinterpret_cast<int32_t *>(params + 0x408);
+  WCoord pos;
+  pos.x = static_cast<int32_t>(f00e8_u32) * 100 + static_cast<int32_t>(f00dc_u32) * 50;
+  pos.y = (static_cast<int32_t>(f00ec_u32) + base) * 100;
+  pos.z = static_cast<int32_t>(f00f0_u32) * 100 + static_cast<int32_t>(f00e4_u32) * 50;
+  int32_t angle = 0xb4;
+  switch (f00f4_u32) {
+    case 0:
+      angle = 0xb4;
+      break;
+    case 1:
+      angle = 0;
+      break;
+    case 2:
+      angle = 0x5a;
+      break;
+    case 3:
+      angle = 0x10e;
+      break;
+    default:
+      angle = 0;
+      break;
+  }
+  EffectManager *const em = reinterpret_cast<EffectManager *>(
+      static_cast<uintptr_t>(realWorld->getEffectMgr()));
+  f0108_u32 = static_cast<uint32_t>(effectManagerPlayParticleEffect(
+      em, "particles/hand.ent", pos, 0, static_cast<float>(angle), 0.0f, false, 0x40, 0,
+      static_cast<Ogre::ColorQuad>(0xffffffffu), (char *)0));
+  return;
 }
 
 // ---- leaveWorld @ 00703e48 ----
@@ -139,8 +231,13 @@ void ContainerModelCraft::ProductOne()
 {
 }
 
-void ContainerModelCraft::ProductResult(int)
+// ---- ProductResult @ 0x00705a04 ----
+void ContainerModelCraft::ProductResult(int a1)
 {
+  BackPackGrid *const grid = reinterpret_cast<BackPackGrid *>(reinterpret_cast<char *>(this) + 0x8c);
+  int const num = static_cast<int>(grid->getNum());
+  grid->setItem(a1, num + 1, -1, nullptr, 1, 0, "", "");
+  afterChangeGrid(0x7149);
 }
 
 void ContainerModelCraft::setDim(int, int)

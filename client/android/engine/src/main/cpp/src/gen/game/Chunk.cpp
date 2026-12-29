@@ -9,8 +9,171 @@
 #include "gen/game/_rebuild32.h"
 #include "gen/th_abi.h"
 #include "game/World.h"
+#include "game/ClientActor.h"
+#include "game/WCoord.h"
+#include "game/gt13_globals.h"
 #include "gen/render/Ogre_PhysXScene.h"
 #include <new>
+#include <vector>
+
+namespace {
+
+/* 原库 Chunk+0x594 的 std::set<unsigned int> 按 32 位镜像操作: 树对象 0x18 字节,
+   头结点在 +4 (色/+4 根/+8 最左/+0xc 最右), 计数在 +0x14; 节点 0x14 字节, 键在 +0x10. */
+inline uint32_t chR32(uint32_t uAddr)
+{
+  return *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(uAddr));
+}
+
+inline void chW32(uint32_t uAddr, uint32_t uVal)
+{
+  *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(uAddr)) = uVal;
+}
+
+inline uint32_t chRbLeft(uint32_t uNode) { return chR32(uNode + 0x08); }
+inline uint32_t chRbRight(uint32_t uNode) { return chR32(uNode + 0x0c); }
+inline uint32_t chRbParent(uint32_t uNode) { return chR32(uNode + 0x04); }
+inline uint32_t chRbColor(uint32_t uNode) { return chR32(uNode + 0x00); }
+
+/* _Rb_tree_rotate_left: 以 uX 为轴, 右子顶上, 根变动回写头结点 +4. */
+void chRbRotateLeft(uint32_t uX, uint32_t uHeader)
+{
+  uint32_t const uRoot = chR32(uHeader + 0x04);
+  uint32_t const uY = chRbRight(uX);
+  chW32(uX + 0x0c, chRbLeft(uY));
+  if (chRbLeft(uY) != 0) {
+    chW32(chRbLeft(uY) + 0x04, uX);
+  }
+  uint32_t const uParent = chRbParent(uX);
+  chW32(uY + 0x04, uParent);
+  if (uX == uRoot) {
+    chW32(uHeader + 0x04, uY);
+  } else if (uX == chRbLeft(uParent)) {
+    chW32(uParent + 0x08, uY);
+  } else {
+    chW32(uParent + 0x0c, uY);
+  }
+  chW32(uY + 0x08, uX);
+  chW32(uX + 0x04, uY);
+}
+
+/* _Rb_tree_rotate_right: 左子顶上 (左旋镜像). */
+void chRbRotateRight(uint32_t uX, uint32_t uHeader)
+{
+  uint32_t const uRoot = chR32(uHeader + 0x04);
+  uint32_t const uY = chRbLeft(uX);
+  chW32(uX + 0x08, chRbRight(uY));
+  if (chRbRight(uY) != 0) {
+    chW32(chRbRight(uY) + 0x04, uX);
+  }
+  uint32_t const uParent = chRbParent(uX);
+  chW32(uY + 0x04, uParent);
+  if (uX == uRoot) {
+    chW32(uHeader + 0x04, uY);
+  } else if (uX == chRbRight(uParent)) {
+    chW32(uParent + 0x0c, uY);
+  } else {
+    chW32(uParent + 0x08, uY);
+  }
+  chW32(uY + 0x0c, uX);
+  chW32(uX + 0x04, uY);
+}
+
+/* _Rb_tree_insert_and_rebalance (原库 0x0185ec2c): 挂新节点并做红黑修正 (红 0 / 黑 1). */
+void chRbInsertRebalance(bool bLeft, uint32_t uNode, uint32_t uParent, uint32_t uHeader)
+{
+  chW32(uNode + 0x04, uParent);
+  chW32(uNode + 0x08, 0);
+  chW32(uNode + 0x0c, 0);
+  chW32(uNode + 0x00, 0);
+  if (bLeft) {
+    chW32(uParent + 0x08, uNode);
+    if (uParent == uHeader) {
+      chW32(uHeader + 0x04, uNode);
+      chW32(uHeader + 0x0c, uNode);
+    } else if (uParent == chRbLeft(uHeader)) {
+      chW32(uHeader + 0x08, uNode);
+    }
+  } else {
+    chW32(uParent + 0x0c, uNode);
+    if (uParent == chRbRight(uHeader)) {
+      chW32(uHeader + 0x0c, uNode);
+    }
+  }
+  uint32_t uX = uNode;
+  while (uX != chR32(uHeader + 0x04) && chRbColor(chRbParent(uX)) == 0) {
+    uint32_t const uGrand = chRbParent(chRbParent(uX));
+    if (chRbParent(uX) == chRbLeft(uGrand)) {
+      uint32_t const uUncle = chRbRight(uGrand);
+      if (uUncle != 0 && chRbColor(uUncle) == 0) {
+        chW32(chRbParent(uX) + 0x00, 1);
+        chW32(uUncle + 0x00, 1);
+        chW32(uGrand + 0x00, 0);
+        uX = uGrand;
+      } else {
+        if (uX == chRbRight(chRbParent(uX))) {
+          uX = chRbParent(uX);
+          chRbRotateLeft(uX, uHeader);
+        }
+        chW32(chRbParent(uX) + 0x00, 1);
+        chW32(uGrand + 0x00, 0);
+        chRbRotateRight(uGrand, uHeader);
+      }
+    } else {
+      uint32_t const uUncle = chRbLeft(uGrand);
+      if (uUncle != 0 && chRbColor(uUncle) == 0) {
+        chW32(chRbParent(uX) + 0x00, 1);
+        chW32(uUncle + 0x00, 1);
+        chW32(uGrand + 0x00, 0);
+        uX = uGrand;
+      } else {
+        if (uX == chRbLeft(chRbParent(uX))) {
+          uX = chRbParent(uX);
+          chRbRotateRight(uX, uHeader);
+        }
+        chW32(chRbParent(uX) + 0x00, 1);
+        chW32(uGrand + 0x00, 0);
+        chRbRotateLeft(uGrand, uHeader);
+      }
+    }
+  }
+  chW32(chRbParent(uHeader) + 0x00, 1);
+}
+
+/* _Rb_tree_decrement (原库 0x0185ebb0): 取中序前驱. */
+uint32_t chRbDecrement(uint32_t uNode)
+{
+  if (chRbLeft(uNode) != 0) {
+    uNode = chRbLeft(uNode);
+    while (chRbRight(uNode) != 0) {
+      uNode = chRbRight(uNode);
+    }
+    return uNode;
+  }
+  uint32_t uParent = chRbParent(uNode);
+  while (chRbLeft(uParent) == uNode) {
+    uNode = uParent;
+    uParent = chRbParent(uParent);
+  }
+  return uParent;
+}
+
+/* 原库 search block 记录 0x10 字节: +0 类型 (查找键), +4 起是位置表 std::vector<uint16_t>. */
+struct ChunkSearchBlock
+{
+  int f0000_type;
+  std::vector<uint16_t> f0004_positions;
+};
+
+/* 原库 +0x550 / +0x5ac 的三指针向量 (begin/finish/end_of_storage) 按宿主 vector 操作. */
+template <unsigned int LOG, typename T>
+inline std::vector<T> *chunkVec(void *pSelf)
+{
+  return reinterpret_cast<std::vector<T> *>(thAt<LOG>(pSelf));
+}
+
+}
+
 
 Chunk::Chunk()
 {
@@ -198,12 +361,32 @@ void Chunk::addActor(ClientActor*)
 {
 }
 
-void Chunk::addContainer(WorldContainer*)
+// ---- addContainer @ 009cab60
+void Chunk::addContainer(WorldContainer* container)
 {
+  /* 原库内联 vector<WorldContainer*>::push_back: +0x550 begin/+0x554 end/+0x558 cap. */
+  chunkVec<0x550, WorldContainer *>(this)->push_back(container);
 }
 
-void Chunk::addSearchBlock(int, int, int, int)
+// ---- addSearchBlock @ 009cc6c4
+void Chunk::addSearchBlock(int a1, int a2, int a3, int a4)
 {
+  /* 位置按 (a2<<8)|(a3<<4)|a1 压成 16 位; 无同型记录时新建记录并挂进 +0x5ac 列表,
+     已有同型记录且位置未命中时追加到记录内的位置表. */
+  uint16_t const pos = static_cast<uint16_t>((a2 << 8) + (a3 << 4) + a1);
+  int out = 0;
+  int *const rec = findSearchBlockIndex(a1, a2, a3, a4, out);
+  if (rec == 0) {
+    ChunkSearchBlock *const node = new ChunkSearchBlock();
+    node->f0000_type = a4;
+    node->f0004_positions.push_back(pos);
+    chunkVec<0x5ac, ChunkSearchBlock *>(this)->push_back(node);
+    return;
+  }
+  if (out >= 0) {
+    return;
+  }
+  reinterpret_cast<ChunkSearchBlock *>(rec)->f0004_positions.push_back(pos);
 }
 
 int Chunk::calBlockLightValue(int, int, int, int, int*)
@@ -387,16 +570,87 @@ undefined4 Chunk::loadFromBuffer(char const*, unsigned int, unsigned int, World*
   return (undefined4)0;
 }
 
-void Chunk::markLightDirty(unsigned char, unsigned char, unsigned char, unsigned char)
+// ---- markLightDirty @ 0x009cc990 ----
+void Chunk::markLightDirty(unsigned char a1, unsigned char a2, unsigned char a3, unsigned char a4)
 {
+  /* 原库取第 a3>>4 段的 Section: 段内 +0x50+a1*12 的位图向量为空时补齐 0x80 项,
+     再把 (a4<<4)|(a2<<8)|(a3&0xf) 位置位; 首次置位时把段内 +0x68+a1*4 的计数加一. */
+  Section *const section = reinterpret_cast<Section *>(static_cast<uintptr_t>(
+      *(uint32_t *)((char *)thAt<0x5c0>(this) + ((static_cast<int>(a3) >> 4) << 2))));
+  std::vector<uint32_t> *const mask = reinterpret_cast<std::vector<uint32_t> *>(
+      (char *)thAt<0x50>(section) + static_cast<int>(a1) * 12);
+  if (mask->empty()) {
+    mask->resize(0x80, 0);
+  }
+  uint32_t const bit = (static_cast<uint32_t>(a4) << 4) |
+                       (static_cast<uint32_t>(a2) << 8) |
+                       (static_cast<uint32_t>(a3) & 0xfu);
+  uint32_t &word = (*mask)[bit >> 5];
+  uint32_t const flag = 1u << (bit & 0x1fu);
+  if ((word & flag) == 0) {
+    word |= flag;
+    reinterpret_cast<int32_t *>(thAt<0x68>(section))[a1] += 1;
+  }
+  return;
 }
 
-void Chunk::markLightDirtySuspended(unsigned char, unsigned char, unsigned char, unsigned char)
+// ---- markLightDirtySuspended @ 009ca50c
+void Chunk::markLightDirtySuspended(unsigned char a1, unsigned char a2, unsigned char a3, unsigned char a4)
 {
+  /* +0x594 的挂起集合 (std::set<unsigned int> 的 32 位镜像) 已满 0x3e7 项时丢弃;
+     键 = (a1<<16)|(a2<<12)|(a4<<8)|a3, 键已存在时不重复插入. */
+  if (*thAt<0x5a8, uint32_t>(this) > 0x3e7u) {
+    return;
+  }
+  uint32_t const key = (static_cast<uint32_t>(a1) << 16) | (static_cast<uint32_t>(a2) << 12) |
+                       (static_cast<uint32_t>(a4) << 8) | static_cast<uint32_t>(a3);
+  uint32_t const header = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(thAt<0x598>(this)));
+  uint32_t y = header;
+  uint32_t x = *thAt<0x59c, uint32_t>(this);
+  bool comp = true;
+  while (x != 0) {
+    y = x;
+    comp = key < chR32(x + 0x10);
+    x = comp ? chRbLeft(x) : chRbRight(x);
+  }
+  if (comp) {
+    if (y != *thAt<0x5a0, uint32_t>(this)) {
+      uint32_t const pred = chRbDecrement(y);
+      if (key <= chR32(pred + 0x10)) {
+        return;
+      }
+    }
+  } else if (key <= chR32(y + 0x10)) {
+    return;
+  }
+  if (y == 0) {
+    return;
+  }
+  bool const insertLeft = (y == header) ? true : (key < chR32(y + 0x10));
+  uint32_t const node = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(::operator new(0x14)));
+  chW32(node + 0x10, key);
+  chRbInsertRebalance(insertLeft, node, y, header);
+  *thAt<0x5a8, uint32_t>(this) += 1;
 }
 
-void Chunk::markNeighbourLightDirty(int, int, int, int)
+// ---- markNeighbourLightDirty @ 0x009cca30 ----
+void Chunk::markNeighbourLightDirty(int a1, int a2, int a3, int a4)
 {
+  /* 按六个方向偏移找 3x3 邻块槽, 命中的邻块以本块内坐标转调 markLightDirty. */
+  uint32_t const *const neighbours = thAt<0x524, uint32_t>(this);
+  for (int i = 0; i < 6; ++i) {
+    int32_t const nx = a2 + g_DirectionCoord[i * 3];
+    int32_t const ny = a3 + g_DirectionCoord[i * 3 + 1];
+    int32_t const nz = a4 + g_DirectionCoord[i * 3 + 2];
+    uint32_t const target = neighbours[(nz >> 4) * 3 + (nx >> 4)];
+    if (target != 0 && static_cast<uint32_t>(ny) < 0x100u) {
+      reinterpret_cast<Chunk *>(static_cast<uintptr_t>(target))
+          ->markLightDirty(static_cast<unsigned char>(a1),
+                           static_cast<unsigned char>(nx & 0xf),
+                           static_cast<unsigned char>(ny & 0xff),
+                           static_cast<unsigned char>(nz & 0xf));
+    }
+  }
 }
 
 char Chunk::needSave(bool)
@@ -432,8 +686,20 @@ void Chunk::relightBlock(int, int, int)
 {
 }
 
-void Chunk::removeActor(ClientActor*)
+// ---- removeActor @ 009cab1c
+void Chunk::removeActor(ClientActor* actor)
 {
+  /* 清 actor 的块内标记; 非玩家 (getObjType() != 5) 扣减 +0x54c 计数,
+     再从 actor+0x10 记录的段里移除并把块标脏 (+0x55e). */
+  *reinterpret_cast<uint8_t *>(reinterpret_cast<char *>(actor) + 0x8) = 0;
+  if (actor->getObjType() != 5) {
+    *thAt<0x54c, uint32_t>(this) -= 1;
+  }
+  uint32_t const secIdx = actor->fld_0x10_u32();
+  Section *const section = reinterpret_cast<Section *>(static_cast<uintptr_t>(
+      thAt<0x5c0, uint32_t>(this)[secIdx]));
+  section->removeActor(actor);
+  *thAt<0x55e, uint8_t>(this) = 1;
 }
 
 void Chunk::removeContainer(WorldContainer*, bool)
@@ -475,8 +741,37 @@ int Chunk::setBlockData(int, int, int, int)
   return (int)0;
 }
 
-void Chunk::setBlockLight(int, int, int, int, int)
+// ---- setBlockLight @ 009cbca0
+void Chunk::setBlockLight(int a1, int a2, int a3, int a4, int a5)
 {
+  /* a1: 光照类型 (0=日光, 1=方块光, 其余忽略), a2/a3/a4: x/y/z, a5: 0..15 亮度.
+     目标段未分配方块表时先 allocBlocks + generateSkylightMap; 写前把块标脏. */
+  Section *const section = reinterpret_cast<Section *>(static_cast<uintptr_t>(
+      thAt<0x5c0, uint32_t>(this)[static_cast<unsigned>(a3) >> 4]));
+  if (section->f001c_ptr == 0) {
+    section->allocBlocks();
+    generateSkylightMap();
+  }
+  *thAt<0x55e, uint8_t>(this) = 1;
+  if (a1 != 1) {
+    if (a1 != 0) {
+      return;
+    }
+    World *const world = reinterpret_cast<World *>(static_cast<uintptr_t>(*thAt<0x600, uintptr_t>(this)));
+    if (!world->hasSky()) {
+      return;
+    }
+  }
+  uint8_t *blocks = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(section->f001c_ptr));
+  if (blocks == 0) {
+    section->allocBlocks();
+    blocks = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(section->f001c_ptr));
+  }
+  uint32_t const index = (static_cast<uint32_t>(a2) | (static_cast<uint32_t>(a4) << 4)) |
+                         ((static_cast<uint32_t>(a3) & 0xfu) << 8);
+  uint32_t const shift = static_cast<uint32_t>(a1) << 2;
+  blocks[index] = static_cast<uint8_t>((blocks[index] & ~(0x0fu << shift)) |
+                                       ((static_cast<uint32_t>(a5) & 0x0fu) << shift));
 }
 
 void Chunk::updateRelightChecks()
@@ -497,8 +792,33 @@ byte Chunk::updateSkylight()
   return (byte)(*thAt<0x4, uint8_t>(this) ^ 1);
 }
 
-void Chunk::updateSkylightNeighborHeight(int, int, int, int)
+// ---- updateSkylightNeighborHeight @ 009cb198
+void Chunk::updateSkylightNeighborHeight(int a1, int a2, int a3, int a4)
 {
+  /* 高度区间 [a3, a4): 先验 (a1±16, ±16, a2±16) 的方块范围存在, 存在则逐层通知世界重算光照列并置脏. */
+  if (a4 <= a3) {
+    return;
+  }
+  World *const world = reinterpret_cast<World *>(static_cast<uintptr_t>(*thAt<0x600, uintptr_t>(this)));
+  WCoord lower;
+  lower.x = a1 - 16;
+  lower.y = -16;
+  lower.z = a2 - 16;
+  WCoord upper;
+  upper.x = a1 + 16;
+  upper.y = 16;
+  upper.z = a2 + 16;
+  if (!world->checkChunksExist(reinterpret_cast<uintptr_t>(&lower), reinterpret_cast<uintptr_t>(&upper))) {
+    return;
+  }
+  WCoord pos;
+  pos.x = a1;
+  pos.z = a2;
+  for (int32_t y = a3; y != a4; ++y) {
+    pos.y = y;
+    world->blockLightingChange(0, reinterpret_cast<uintptr_t>(&pos));
+  }
+  *thAt<0x55e, uint8_t>(this) = 1;
 }
 
 void Chunk::updateSkylight_do()

@@ -15,7 +15,7 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~SceneAreaManager();  // vt[0..1]
   // ---- non-virtual member functions ----
-  void CheckIfPosInArea(unsigned int, int, int, int);  // 0x00e1f264
+  bool CheckIfPosInArea(unsigned int, int, int, int);  // 0x00e1f264
   void CheckObjInArea(unsigned int, long long);  // 0x00e1e5dc
   void ClearAllBlock(unsigned int, int);  // 0x00e1f2f4
   void ClearAllBlockAreaRange(int, int, int, int, int, int, int);  // 0x00e1e6c4

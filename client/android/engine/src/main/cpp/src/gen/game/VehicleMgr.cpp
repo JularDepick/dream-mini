@@ -4,16 +4,28 @@
 #include "gen/game/_rebuild32.h"
 #include "gen/game/WCoord.h"
 #include "gen/game/ContainerWorkshop.h"
+#include "gen/game/WorldContainerMgr.h"
 #include "game/World.h"
 #include "gen/game/ActorVehicleAssemble.h"
 #include "gen/game/ClientActor.h"
 #include "gen/th_abi.h"
 #include "game/DefManager.h"
+#include "game/PlayerControl.h"
+#include "game/cm_rt.h"
+#include "game/g16_globals.h"
+#include "game/ClientActorMgr.h"
+#include "gen/net/netrt_globals.h"
+#include "gen/net/GameNetManager.h"
+#include "gen/gnustl_abi.h"
+#include "pb/generated/game_hc_pb.h"
 #include "gen/game/FloatingTextMgr.h"
 #include "gen/physics/physx_BigConvexData.h"
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
 #include "gen/render/Ogre_PhysXScene.h"
 #include <cstring>
+
+static int32_t g_vmTiClientMob = 0;               /* 原库 GOT 槽 0x01bb68b0, typeinfo for ClientMob */
+static int32_t g_vmTiActorVehicleAssemble = 0;    /* 原库 GOT 槽 0x01bb6970, typeinfo for ActorVehicleAssemble */
 
 VehicleMgr::VehicleMgr()
 {
@@ -97,8 +109,42 @@ void VehicleMgr::buildVehicleOneBlock(World*, WCoord, WCoord, int, ContainerWork
 {
 }
 
+// ---- caculateConnectByLua @ 0x00a82540 ----
 void VehicleMgr::caculateConnectByLua()
 {
+  PlayerControl *const pc = reinterpret_cast<PlayerControl *>(g_cm_hostPlayer);
+  if (pc == 0) {
+    return;
+  }
+  World *const world = pc->fld_0x90_world();
+  if (world == 0) {
+    return;
+  }
+  if (*thAt<0x4c, uint32_t>(this) == 0 &&
+      *thAt<0x50, uint32_t>(this) == 0 &&
+      *thAt<0x54, uint32_t>(this) == 0) {
+    return;
+  }
+  WorldContainerMgr *const mgr =
+      reinterpret_cast<WorldContainerMgr *>(static_cast<uintptr_t>(world->getContainerMgr()));
+  if (mgr == 0) {
+    return;
+  }
+  uintptr_t const container = static_cast<uintptr_t>(
+      static_cast<uint32_t>(mgr->getContainer(*thAt<0x4c, WCoord>(this))));
+  if (container == 0) {
+    return;
+  }
+  uintptr_t const cast = __dynamic_cast(
+      reinterpret_cast<void *>(container),
+      *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g16TiWorldContainer)),
+      *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g16TiContainerWorkshop)), 0);
+  if (cast == 0) {
+    return;
+  }
+  ContainerWorkshop *const workshop = reinterpret_cast<ContainerWorkshop *>(cast);
+  workshop->calculateConnectMap();
+  workshop->genVehicleBlockNode(false);
 }
 
 // ---- caculateRotateType @ 0x00a81a28 ----
@@ -160,8 +206,46 @@ void VehicleMgr::clearItemDef()
   return;
 }
 
-void VehicleMgr::clearVehicleEndLink(long long)
+// ---- clearVehicleEndLink @ 0x00a82144 ----
+void VehicleMgr::clearVehicleEndLink(long long arg)
 {
+  /* +0xc8/+0xcc/+0xd0 三字段全零表示无待清除链接; +0xc0 起的 64 位编号非零且与实参一致时,
+     若编号为正, 经 g_pPlayerCtrl 的世界取 ActorMgr 查对应 mob, 命中载具装配体则将其 +0x83ac 置 -1. */
+  if ((f00c8_u32 | f00cc_u32 | f00d0_u32) == 0) {
+    return;
+  }
+  uint64_t const storedKey = static_cast<uint64_t>(f00c0_u32) |
+      (static_cast<uint64_t>(f00c4_u32) << 32);
+  if (storedKey == 0) {
+    return;
+  }
+  if (arg != 0 && storedKey != static_cast<uint64_t>(arg)) {
+    return;
+  }
+  PlayerControl *const pc = netrt::gsingleton<PlayerControl>(netrt::kSlotPlayerCtrl);
+  if (pc != 0) {
+    World *const world = pc->fld_0x90_world();
+    if (world != 0 && static_cast<int64_t>(storedKey) > 0) {
+      ClientActorMgr *const actorMgr = reinterpret_cast<ClientActorMgr *>(
+          static_cast<uintptr_t>(world->getActorMgr()));
+      ClientActor *const mob = actorMgr->findMobByWID(static_cast<int64_t>(storedKey));
+      if (mob != 0) {
+        void *const cast = reinterpret_cast<void *>(__dynamic_cast(
+            mob,
+            *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g_vmTiClientMob)),
+            *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g_vmTiActorVehicleAssemble)), 0));
+        if (cast != 0) {
+          *reinterpret_cast<int32_t *>(reinterpret_cast<char *>(cast) + 0x83ac) = -1;
+        }
+      }
+    }
+  }
+  f00c0_u32 = 0;
+  f00c4_u32 = 0;
+  f00c8_u32 = 0;
+  f00cc_u32 = 0;
+  f00d0_u32 = 0;
+  return;
 }
 
 void VehicleMgr::clearWorkshopBlock(World* a1, WCoord& a2, WCoord& a3, ContainerWorkshop* a4)
@@ -202,8 +286,46 @@ void VehicleMgr::clearWorkshopBlock(World* a1, WCoord& a2, WCoord& a3, Container
   return;
 }
 
+// ---- clearWorkshopEndLink @ 0x00a821fc ----
 void VehicleMgr::clearWorkshopEndLink()
 {
+  /* +0xc8..0xd0 与 +0x4c..0x54 (工坊坐标) 均有值时才清理: 先清 +0xc8..0xd0,
+     再经玩家世界取容器管理器按 +0x4c 坐标查容器, 命中工坊容器则把 +0x260 置 -1. */
+  if ((f00c8_u32 | f00cc_u32 | f00d0_u32) == 0) {
+    return;
+  }
+  if ((f004c_u32 | f0050_u32 | f0054_u32) == 0) {
+    return;
+  }
+  f00c8_u32 = 0;
+  f00cc_u32 = 0;
+  f00d0_u32 = 0;
+  PlayerControl *const pc = netrt::gsingleton<PlayerControl>(netrt::kSlotPlayerCtrl);
+  if (pc == 0) {
+    return;
+  }
+  World *const world = pc->fld_0x90_world();
+  if (world == 0) {
+    return;
+  }
+  WorldContainerMgr *const mgr = reinterpret_cast<WorldContainerMgr *>(
+      static_cast<uintptr_t>(world->getContainerMgr()));
+  if (mgr == 0) {
+    return;
+  }
+  uintptr_t const container = static_cast<uintptr_t>(
+      mgr->getContainer(*thAt<0x4c, WCoord>(this)));
+  if (container == 0) {
+    return;
+  }
+  void *const cast = reinterpret_cast<void *>(__dynamic_cast(
+      reinterpret_cast<void *>(container),
+      *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g16TiWorldContainer)),
+      *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g16TiContainerWorkshop)), 0));
+  if (cast != 0) {
+    *reinterpret_cast<int32_t *>(reinterpret_cast<char *>(cast) + 0x260) = -1;
+  }
+  return;
 }
 
 // ---- converBlockPosByPlaceDir @ 0x00a811a0 ----
@@ -532,8 +654,55 @@ void VehicleMgr::renderVehicleUnendLink()
 {
 }
 
-void VehicleMgr::resetWorkshopConnectCoreBlock(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord&)
+// ---- resetWorkshopConnectCoreBlock @ 0x00a823b8 ----
+void VehicleMgr::resetWorkshopConnectCoreBlock(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord &coords)
 {
+  /* 需玩家控制/世界存在, 工坊坐标与待重置工坊列表非空且坐标向量非空;
+     逐个未标记工坊检查坐标向量中的方块是否在工坊内, 命中后重算连接图并重建载具节点. */
+  PlayerControl *const pc = netrt::gsingleton<PlayerControl>(netrt::kSlotPlayerCtrl);
+  if (pc == 0) {
+    return;
+  }
+  World *const world = pc->fld_0x90_world();
+  if (world == 0) {
+    return;
+  }
+  if ((f004c_u32 | f0050_u32 | f0054_u32) == 0) {
+    return;
+  }
+  if (((f002c_ptr - f0028_ptr) >> 2) == 0) {
+    return;
+  }
+  gnustl_abi::Vec &cv = *reinterpret_cast<gnustl_abi::Vec *>(&coords);
+  if (gnustl_abi::vec_size(cv, sizeof(WCoord)) == 0) {
+    return;
+  }
+  if (world->getContainerMgr() == 0) {
+    return;
+  }
+  for (uint32_t i = 0;; i++) {
+    uint32_t const begin = f0028_ptr;
+    uint32_t const end = f002c_ptr;
+    uint32_t const count = (end - begin) >> 2;
+    if (i >= count) {
+      break;
+    }
+    uint32_t const *const wsArr = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(begin));
+    ContainerWorkshop *const ws = reinterpret_cast<ContainerWorkshop *>(
+        static_cast<uintptr_t>(wsArr[i]));
+    if (ws == 0 || ws->f009c_u8 != 0) {
+      continue;
+    }
+    for (uint32_t off = cv.begin; off != cv.end; off += sizeof(WCoord)) {
+      WCoord const &coord = *reinterpret_cast<WCoord const *>(static_cast<uintptr_t>(off));
+      if (ws->checkIfBlockInWorkshop(coord) != 0) {
+        ws->calculateConnectMap();
+        ws->genVehicleBlockNode(false);
+        break;
+      }
+    }
+  }
+  return;
 }
 
 void VehicleMgr::saveOriginalFB(ClientPlayer*, void *, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, int)
@@ -561,8 +730,16 @@ void VehicleMgr::syncPlayerAllVehicleItemidByHost(_cg_tmpl_std_vector_int_std_al
 {
 }
 
-void VehicleMgr::syncPlayerOneVehicleItemid(int)
+// ---- syncPlayerOneVehicleItemid @ 0x00a89ed8 ----
+void VehicleMgr::syncPlayerOneVehicleItemid(int item)
 {
+  game::hc::PB_VehicleItemIdHC msg;
+  msg.add_ItemID(item);
+  GameNetManager *const netMgr = GameNetManager::getInstance();
+  netMgr->sendBroadCast(static_cast<game::common::ePBMsgCode>(0x13da),
+                        *reinterpret_cast<google::protobuf::Message const *>(&msg), 0, true,
+                        static_cast<PacketReliability>(3));
+  return;
 }
 
 void VehicleMgr::syncPlayerOneVehicleItemidByHost(int)

@@ -3,6 +3,20 @@
 #include "gen/game/ContainerImportModel.h"
 #include "gen/th_abi.h"
 #include "game/gp8_rt.h"
+#include "game/World.h"
+#include "game/cm_rt.h"
+#include "gen/game/BlockDef.h"
+#include "gen/game/DefManager.h"
+#include "gen/game/GameEventQue.h"
+#include "gen/net/netrt_globals.h"
+#include "gen/net/netrt_string_cow.h"
+#include "gen/render/Ogre_MovableObject.h"
+#include "ogre/core/OgreSingleton.h"
+#include <cstring>
+
+/* 原库源 typeinfo 槽 (镜像 0x01b7d200 / 0x01b8d0dc), 运行期填充; 恒等 __dynamic_cast 只取占位. */
+static int32_t g_ciTiWorld = 0;
+static int32_t g_ciTiVehicleWorld = 0;
 
 namespace {
 
@@ -44,8 +58,11 @@ undefined4 ContainerImportModel::canPutItem(int arg1)
   return 1;
 }
 
+// ---- onAttachUI @ 0x00dd9728 ----
 void ContainerImportModel::onAttachUI()
 {
+  f0008_u8 = 1;
+  netrt::gameEventQue()->postBackPackAttribChange();
 }
 
 // ---- onDetachUI @ 00dd9680
@@ -55,8 +72,43 @@ void ContainerImportModel::onDetachUI()
   return;
 }
 
-void ContainerImportModel::enterWorld(World*)
+// ---- enterWorld @ 0x00dd9768 ----
+void ContainerImportModel::enterWorld(World* a1)
 {
+  /* 非载具世界直接记 f0020; 载具世界先动态转到 VehicleWorld 记 f0024, 再取真实世界记 f0020.
+     随后按 this+0x28 的坐标取方块定义, 几何名等于 importmodel 且 f0050 为空时刷新实体. */
+  World *world = a1;
+  if (world->isVehicleWorld() != 0) {
+    uintptr_t const vw = __dynamic_cast(
+        reinterpret_cast<void *>(world),
+        *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g_ciTiWorld)),
+        *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g_ciTiVehicleWorld)), 0);
+    gpSetPtrSlot(*thAt<0x24, unsigned int>(this), vw);
+    uintptr_t const vt = *reinterpret_cast<uintptr_t *>(vw);
+    typedef uint32_t (*GetRealWorldFn)(uintptr_t);
+    GetRealWorldFn const getRealWorld = reinterpret_cast<GetRealWorldFn>(
+        *reinterpret_cast<uintptr_t *>(vt + thVSlot<0xe8>()));
+    world = reinterpret_cast<World *>(static_cast<uintptr_t>(getRealWorld(vw)));
+  }
+  gpSetPtrSlot(*thAt<0x20, unsigned int>(this), reinterpret_cast<uintptr_t>(world));
+  uint32_t const blockId = world->getBlockID(reinterpret_cast<uintptr_t>(
+      reinterpret_cast<char *>(this) + 0x28));
+  DefManager *const dm = Ogre::Singleton<DefManager>::ms_Singleton;
+  uintptr_t const def = static_cast<uintptr_t>(
+      static_cast<uint32_t>(dm->getBlockDef(static_cast<int>(blockId), true)));
+  if (def != 0) {
+    uint32_t const slot = *reinterpret_cast<uint32_t const *>(def + 0xac);
+    char const *const name = reinterpret_cast<char const *>(static_cast<uintptr_t>(slot));
+    uint32_t const len = *reinterpret_cast<uint32_t const *>(name - 0xc);
+    if (len == 11 && std::memcmp(name, "importmodel", 11) == 0) {
+      if (*thAt<0x50, unsigned int>(this) == 0) {
+        updateEntity();
+      }
+      return;
+    }
+  }
+  f005c_u8 = 1;
+  return;
 }
 
 // ---- leaveWorld @ 00dd9694
@@ -155,8 +207,33 @@ void ContainerImportModel::updateEntity()
 {
 }
 
-void ContainerImportModel::changeModelDir(int)
+// ---- changeModelDir @ 0x00dd9cc0 ----
+void ContainerImportModel::changeModelDir(int a1)
 {
+  uintptr_t const raw = gameSlotOf(*thAt<0x50, unsigned int>(this));
+  if (raw == 0) {
+    return;
+  }
+  f0058_u32 = static_cast<uint32_t>(a1);
+  Ogre::MovableObject *const obj = reinterpret_cast<Ogre::MovableObject *>(raw);
+  switch (a1) {
+    case 0:
+      obj->mQuat.setEulerAngle(90.0f, 0.0f, 0.0f);
+      break;
+    case 1:
+      obj->mQuat.setEulerAngle(270.0f, 0.0f, 0.0f);
+      break;
+    case 2:
+      obj->mQuat.setEulerAngle(0.0f, 0.0f, 0.0f);
+      break;
+    case 3:
+      obj->mQuat.setEulerAngle(180.0f, 0.0f, 0.0f);
+      break;
+    default:
+      return;
+  }
+  obj->invalidWorldCache();
+  return;
 }
 
 static_assert(sizeof(ContainerImportModel_layout32) == 344, "sizeof mismatch for ContainerImportModel");

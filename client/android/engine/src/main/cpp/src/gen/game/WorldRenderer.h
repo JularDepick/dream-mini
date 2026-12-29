@@ -26,7 +26,7 @@ public:
   void doBlockRandomEffects(WCoord const&);  // 0x009efc3c
   WorldRenderer_RgbaV16 getCurAmbient();  // 0x009ef1dc
   WorldRenderer_RgbaV16 getCurSkyLight();  // 0x009eefcc
-  void getCurTorchLight();  // 0x009ef020
+  WorldRenderer_RgbaV16 getCurTorchLight();  // 0x009ef020, sret 16B
   undefined4 * getLighting(WCoord const&);  // 0x009ef038
   int * getRenderLines(long, WCoord const&);  // 0x009f058c
   void removeGlobalEffect(int);  // 0x009f045c

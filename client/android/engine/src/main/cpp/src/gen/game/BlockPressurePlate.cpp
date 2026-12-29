@@ -7,6 +7,23 @@
 #include "gen/game/WCoord.h"
 #include "gen/physics/CollisionDetect.h"
 #include "game/World.h"
+#include "game/gt13_globals.h"
+#include "game/cm_rt.h"
+#include "gen/game/BlockGeomTemplate.h"
+#include "gen/game/SectionMesh.h"
+#include "gen/game/SectionSubMesh.h"
+#include "gen/game/RenderBlockMaterial.h"
+#include "gen/game/BlockTickMgr.h"
+#include "gen/game/EffectManager.h"
+#include <cstring>
+
+/* 原库源 typeinfo 槽 (镜像 0x01b7d200 / 0x01b8d0dc), 运行期填充; 恒等 __dynamic_cast 只取占位. */
+static int32_t g_ppTiWorld = 0;
+static int32_t g_ppTiVehicleWorld = 0;
+
+/* 原库 0xd23358 ActorVehicleAssemble::convertWcoord(WCoord, bool), WCoord 经 r0 隐藏返回槽. */
+extern "C" void actorVehicleConvertWcoord(WCoord *out, void *self, WCoord pos, bool flag)
+    __asm__("_ZN20ActorVehicleAssemble13convertWcoordE6WCoordb");
 
 /* 原库经虚槽调用的放置判定, 按原始符号绑定. */
 extern "C" uint32_t pressurePlateCanPutOntoPos(void *self, void *proxy, WCoord const &pos)
@@ -27,8 +44,19 @@ BlockPressurePlate::~BlockPressurePlate()
   return;
 }
 
-void BlockPressurePlate::init(int)
+// ---- init @ 0x006d4e0c ----
+void BlockPressurePlate::init(int a1)
 {
+  ModelBlockMaterial::init(a1);
+  if (a1 == 0x2c7) {
+    f00b0_u32 = 0;
+  } else if (a1 == 0x2c9) {
+    f00b0_u32 = 3;
+  } else {
+    f00b0_u32 = 1;
+  }
+  f00a8_u32 = 0xffffffffu;
+  f00ac_u32 = 0xffffffffu;
 }
 
 // ---- getClassName @ 0x006d3f58
@@ -43,8 +71,35 @@ int BlockPressurePlate::getGeomName()
   return (int)(uintptr_t)"pressure";
 }
 
-void BlockPressurePlate::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+// ---- createBlockMesh @ 0x006d41cc ----
+void BlockPressurePlate::createBlockMesh(BaseSection *a1, WCoord const &a2, SectionMesh *a3)
 {
+  float light[8];
+  for (int i = 0; i < 8; ++i) {
+    light[i] = 0.0f;
+  }
+  a1->getBlockVertexLight(a2, light);
+  int const *const c = reinterpret_cast<int const *>(&a2);
+  uint16_t const *const block = a1->getBlock(c[0], c[1], c[2]);
+  uint32_t const data = static_cast<uint32_t>(*block);
+  RenderBlockMaterial *mat =
+      reinterpret_cast<RenderBlockMaterial *>(static_cast<uintptr_t>(f00a4_u32));
+  SectionSubMesh *const sub = reinterpret_cast<SectionSubMesh *>(
+      static_cast<uintptr_t>(a3->getSubMesh(mat, false)));
+  unsigned char info[0xa4];
+  std::memset(info, 0, sizeof(info));
+  info[0x7f] = 1;
+  BlockGeomTemplate *const tmpl =
+      reinterpret_cast<BlockGeomTemplate *>(static_cast<uintptr_t>(f0014_u32));
+  tmpl->getFaceVerts(*reinterpret_cast<BlockGeomMeshInfo *>(info),
+                     (data >> 12) & 1u, 1.0f, 0, 2,
+                     static_cast<int>((data >> 12) & 2u), nullptr, 0, false);
+  mat = reinterpret_cast<RenderBlockMaterial *>(static_cast<uintptr_t>(f00a4_u32));
+  if (mat->f0024_u32 == 0) {
+    mat->gainResource(2);
+  }
+  sub->addGeomBlockLight(*reinterpret_cast<BlockGeomMeshInfo *>(info), &a2, light, nullptr,
+                         reinterpret_cast<float const *>(static_cast<uintptr_t>(mat->f0024_u32)));
 }
 
 void BlockPressurePlate::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
@@ -202,12 +257,87 @@ int BlockPressurePlate::getProtoBlockGeomID(int *arg1, int *arg2)
   return 1;
 }
 
-void BlockPressurePlate::setStateIfMobInteractsWithPlate(World*, WCoord const&, int)
+// ---- setStateIfMobInteractsWithPlate @ 0x006d4c08 ----
+void BlockPressurePlate::setStateIfMobInteractsWithPlate(World *a1, WCoord const &a2, int a3)
 {
+  int const newState = static_cast<int>(getPlateState(a1, a2));
+  bool const oldPositive = a3 > 0;
+  bool const newPositive = newState > 0;
+  if (newState != a3) {
+    int const data = a1->getBlockData(reinterpret_cast<uintptr_t>(&a2));
+    a1->setBlockData(reinterpret_cast<uintptr_t>(&a2),
+                     (data & 2) | (newPositive ? 1 : 0), 2);
+    doNotify(a1, a2);
+    a1->markBlockForUpdate(reinterpret_cast<uintptr_t>(&a2),
+                           reinterpret_cast<uintptr_t>(&a2), true);
+  }
+  WCoord vehiclePos;
+  vehiclePos.x = 0;
+  vehiclePos.y = 0;
+  vehiclePos.z = 0;
+  WCoord gridPos;
+  gridPos.x = a2.x * 100 + 0x32;
+  gridPos.y = a2.y * 100 + 0xa;
+  gridPos.z = a2.z * 100 + 0x32;
+  if (a1->isVehicleWorld() != 0) {
+    uintptr_t const vw = __dynamic_cast(
+        reinterpret_cast<void *>(a1),
+        *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g_ppTiWorld)),
+        *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g_ppTiVehicleWorld)), 0);
+    void *const veh = reinterpret_cast<void *>(static_cast<uintptr_t>(
+        *reinterpret_cast<uint32_t *>(vw + 0x614)));
+    actorVehicleConvertWcoord(&vehiclePos, veh, a2, false);
+  }
+  if (oldPositive > newPositive) {
+    bool const veh = a1->isVehicleWorld() != 0;
+    EffectManager *const em = reinterpret_cast<EffectManager *>(
+        static_cast<uintptr_t>(a1->getEffectMgr()));
+    if (veh) {
+      em->playSound(vehiclePos, "misc.click", 0.3f, 0.5f, 3, -1);
+    } else {
+      em->playSound(gridPos, "misc.click", 0.3f, 0.6f, 3, -1);
+    }
+    return;
+  }
+  if (oldPositive < newPositive) {
+    bool const veh = a1->isVehicleWorld() != 0;
+    EffectManager *const em = reinterpret_cast<EffectManager *>(
+        static_cast<uintptr_t>(a1->getEffectMgr()));
+    if (veh) {
+      em->playSound(vehiclePos, "misc.click", 0.3f, 0.6f, 3, -1);
+    } else {
+      em->playSound(gridPos, "misc.click", 0.3f, 0.6f, 3, -1);
+    }
+    return;
+  }
+  if (!newPositive) {
+    return;
+  }
+  BlockTickMgr *const mgr = reinterpret_cast<BlockTickMgr *>(
+      static_cast<uintptr_t>(a1->getBlockTickMgr()));
+  mgr->scheduleBlockUpdate(a2, static_cast<int>(f0008_u32),
+                           static_cast<int>(getTickInterval()), 0);
 }
 
-void BlockPressurePlate::doNotify(World*, WCoord const&)
+// ---- doNotify @ 006d42f4 ----
+void BlockPressurePlate::doNotify(World *a1, WCoord const &a2)
 {
+  int32_t const data = a1->getBlockData(reinterpret_cast<uintptr_t>(&a2));
+  uint32_t const blockId = *thAt<0x8, uint32_t>(this);
+  a1->notifyBlockSides(reinterpret_cast<uintptr_t>(&a2), static_cast<int>(blockId));
+  a1->notifyBlockLine(reinterpret_cast<uintptr_t>(&a2), static_cast<int>(blockId), true);
+  WCoord neighbor;
+  if ((data & 2) != 0) {
+    neighbor.x = a2.x + g_DirectionCoord[15];
+    neighbor.y = a2.y + g_DirectionCoord[16];
+    neighbor.z = a2.z + g_DirectionCoord[17];
+  } else {
+    neighbor.x = a2.x + g_DirectionCoord[12];
+    neighbor.y = a2.y + g_DirectionCoord[13];
+    neighbor.z = a2.z + g_DirectionCoord[14];
+  }
+  a1->notifyBlockSides(reinterpret_cast<uintptr_t>(&neighbor), static_cast<int>(blockId));
+  return;
 }
 
 undefined4 BlockPressurePlate::getPlateState(World*, WCoord const&)

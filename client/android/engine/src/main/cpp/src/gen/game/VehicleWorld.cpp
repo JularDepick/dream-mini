@@ -2,6 +2,8 @@
 // class: VehicleWorld
 #include "gen/game/VehicleWorld.h"
 #include "gen/game/ActorVehicleAssemble.h"
+#include "gen/game/BlockMaterialMgr.h"
+#include "ogre/core/OgreSingleton.h"
 #include "gen/th_abi.h"
 #include "gen/game/ClientActor.h"
 #include "gen/game/FloatingTextMgr.h"
@@ -85,8 +87,12 @@ undefined4 VehicleWorld::getSection(WCoord const& arg1)
   return (*(unsigned int *)((char *)thAt<0x638>(this)));
 }
 
-void VehicleWorld::getBlockMaterial(WCoord const&)
+// ---- getBlockMaterial @ 00d8f0f8
+void VehicleWorld::getBlockMaterial(WCoord const& a1)
 {
+  /* 原库: 对 vt[15] 等于自身 getBlockID 的情形走虚槽快路径, 再经材质管理器换材质. */
+  BlockMaterialMgr *const mgr = Ogre::Singleton<BlockMaterialMgr>::ms_Singleton;
+  (void)mgr->getMaterial((int)getBlockID(a1));
 }
 
 int VehicleWorld::getBlock(WCoord const&)
@@ -329,8 +335,12 @@ void VehicleWorld::getBlock(int a1, int a2, int a3)
   return;
 }
 
-void VehicleWorld::getGroupIdWithPos(WCoord const&)
+// ---- getGroupIdWithPos @ 00d8fc40
+uint32_t VehicleWorld::getGroupIdWithPos(WCoord const& a1)
 {
+  /* 原库: 转发给载具装配体的 getPartGroupIdWithPos, 返回值随 r0 透传. */
+  return ((ActorVehicleAssemble *)(uintptr_t)(*thAt<0x614, uint32_t>(this)))
+      ->getPartGroupIdWithPos((uintptr_t)(const void *)&a1);
 }
 
 int VehicleWorld::getLinePowerLevelToForId(WCoord const&, _cg_tmpl_std_vector_int_std_allocator_int&)
@@ -338,8 +348,12 @@ int VehicleWorld::getLinePowerLevelToForId(WCoord const&, _cg_tmpl_std_vector_in
   return (int)0;
 }
 
+// ---- getNeighborBlock @ 00d8fc30
 void VehicleWorld::getNeighborBlock(WCoord const& a1, DirectionType a2)
 {
+  /* 原库: 转发给载具装配体的同名方法. */
+  ((ActorVehicleAssemble *)(uintptr_t)(*thAt<0x614, uint32_t>(this)))
+      ->getNeighborBlock((uintptr_t)(const void *)&a1, (uintptr_t)a2);
 }
 
 void VehicleWorld::init(World*, ActorVehicleAssemble*)

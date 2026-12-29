@@ -4,6 +4,14 @@
 #include "gen/game/WCoord.h"
 #include <new>
 #include "gen/physics/CollisionDetect.h"
+#include "game/World.h"
+#include "gen/game/Chunk.h"
+#include "gen/game/WorldContainer.h"
+#include "gen/game/WorldContainerMgr.h"
+#include "gen/game/WorldEffectContainer.h"
+
+static int32_t iTiWorldContainer = 0; /* 原库 GOT 槽 0x01bb6920, typeinfo for WorldContainer */
+static int32_t iTiWorldEffectContainer = 0; /* 原库 GOT 槽 0x01bb7494, typeinfo for WorldEffectContainer */
 
 BlockTeamSpawnPoint::BlockTeamSpawnPoint()
 {
@@ -81,8 +89,35 @@ int * BlockTeamSpawnPoint::newObject()
   return (int *)new BlockTeamSpawnPoint();
 }
 
-void BlockTeamSpawnPoint::removeContainer(World*, WCoord const&)
+void BlockTeamSpawnPoint::removeContainer(World* arg1, WCoord const& arg2)
 {
+  /* 原库每处取容器管理器/块都是独立虚调用, 调用次数参与差分口径. */
+  if (arg1->getContainerMgr() == 0) {
+    return;
+  }
+  WorldContainerMgr *const mgr = (WorldContainerMgr *)(uintptr_t)arg1->getContainerMgr();
+  WorldContainer *const c = (WorldContainer *)(uintptr_t)mgr->getContainer(arg2);
+  if (c == 0) {
+    return;
+  }
+  WorldEffectContainer *const eff = (WorldEffectContainer *)__dynamic_cast(c,
+      *reinterpret_cast<uint32_t *>(&iTiWorldContainer),
+      *reinterpret_cast<uint32_t *>(&iTiWorldEffectContainer), 0);
+  if (eff == 0) {
+    return;
+  }
+  WorldContainerMgr *const mgr2 = (WorldContainerMgr *)(uintptr_t)arg1->getContainerMgr();
+  if (mgr2 != 0) {
+    mgr2->removeContainerByChunk(eff);
+  }
+  if (arg1->isVehicleWorld() != 0) {
+    return;
+  }
+  if (arg1->getChunk((uintptr_t)&arg2) == 0) {
+    return;
+  }
+  Chunk *const chunk = (Chunk *)(uintptr_t)arg1->getChunk((uintptr_t)&arg2);
+  chunk->removeContainer(eff, true);
 }
 
 static_assert(sizeof(BlockTeamSpawnPoint_layout32) == 4, "sizeof mismatch for BlockTeamSpawnPoint");

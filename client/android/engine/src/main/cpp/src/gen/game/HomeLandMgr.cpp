@@ -6,11 +6,32 @@
 #include "pb/generated/game_ch_pb.h"
 #include "gen/game/WCoord.h"
 #include "gen/render/Ogre_ScriptVM.h"
+#include "gen/game/WorldContainerMgr.h"
+#include "gen/game/WorldSignsContainer.h"
 #include "game/DefManager.h"
 #include "game/ClientActor.h"
+#include "game/ClientActorMgr.h"
+#include "game/ActorPray.h"
+#include "game/ActorHomeNpc.h"
+#include "game/ActorLocoMotion.h"
+#include "game/World.h"
+#include "game/WorldManager.h"
+#include "game/ClientManager.h"
+#include "game/phys_globals.h"
+#include "game/g16_globals.h"
 #include "gen/net/netrt_globals.h"
+#include "gen/net/GameNetManager.h"
+#include "gen/gnustl_abi.h"
+#include <cstdio>
+#include <cstring>
 
 extern "C" undefined4 *g_DefManager_singleton;
+
+/* 原库目标 typeinfo 槽 (镜像 0x01b6fbf0, typeinfo for WorldSignsContainer), GOT 间接槽, 运行期填充. */
+static int32_t g_homeLandTiWorldSignsContainer = 0;
+
+/* 原库 0x00e9c81c Ogre::UIThreadTask::addTask(Ogre::Task*), 非静态成员却只收任务指针. */
+extern "C" void ogreUIThreadTaskAddTask(void *task) __asm__("_ZN4Ogre12UIThreadTask7addTaskEPNS_4TaskE");
 
 HomeLandMgr::HomeLandMgr()
 {
@@ -144,8 +165,52 @@ uint HomeLandMgr::ClickHomeLandFarmland(WCoord const&, bool)
   return (uint)0;
 }
 
+// ---- CreatePrayTree @ 00b06e48 ----
 void HomeLandMgr::CreatePrayTree()
 {
+  World *const world = reinterpret_cast<World *>(static_cast<uintptr_t>(f0038_ptr));
+  if (world == 0) {
+    return;
+  }
+  ClientActorMgr *const mgr = reinterpret_cast<ClientActorMgr *>(
+      static_cast<uintptr_t>(world->getActorMgr()));
+  uint64_t const widRaw = (static_cast<uint64_t>(f0034_u32) << 32) | f0030_u32;
+  ClientActor *const existing = mgr->findActorByWID(static_cast<int64_t>(widRaw));
+  if (existing != 0) {
+    mgr->despawnActor(reinterpret_cast<uintptr_t>(existing));
+  }
+  uint32_t const stage = f0020_u32;
+  if (((stage - 3u) & 0xfffffffdu) == 0u) {
+    return;
+  }
+  DefManager *const defs = reinterpret_cast<DefManager *>(g_DefManager_singleton);
+  int defAddr = 0;
+  if (static_cast<int32_t>(stage) < 2) {
+    defAddr = defs->getHomeNpcDefByIndex(3, 0);
+  } else {
+    defAddr = defs->getHomeNpcDefByIndex(3, 1);
+  }
+  if (defAddr == 0) {
+    return;
+  }
+  char const *const def = reinterpret_cast<char const *>(static_cast<uintptr_t>(defAddr));
+  ActorPray *const pray = new ActorPray();
+  pray->playAnimById(0);
+  pray->init(*reinterpret_cast<int const *>(def));
+  pray->setPrayState(static_cast<int>(stage));
+  WCoord pos;
+  pos.x = *reinterpret_cast<int const *>(def + 0x14) * 100 + 0x32;
+  pos.y = *reinterpret_cast<int const *>(def + 0x18) * 100;
+  pos.z = *reinterpret_cast<int const *>(def + 0x1c) * 100 + 0x32;
+  ActorLocoMotion *const motion = reinterpret_cast<ActorLocoMotion *>(
+      static_cast<uintptr_t>(pray->fld_0xa8_u32()));
+  motion->gotoPosition(pos, 0.0f, 0.0f);
+  ClientActorMgr *const spawnMgr = reinterpret_cast<ClientActorMgr *>(
+      static_cast<uintptr_t>(world->getActorMgr()));
+  spawnMgr->spawnActor(reinterpret_cast<uintptr_t>(pray));
+  f0030_u32 = pray->fld_0xe0_u32();
+  f0034_u32 = pray->fld_0xe4_u32();
+  return;
 }
 
 // ---- GetPrayStage @ 00b06f58
@@ -159,8 +224,55 @@ undefined4 HomeLandMgr::GetPrayTreeID()
   return (*(unsigned int *)((char *)thAt<0x20>(this)));
 }
 
-void HomeLandMgr::InteractPrayTree(int)
+// ---- InteractPrayTree @ 00b0f978 ----
+void HomeLandMgr::InteractPrayTree(int arg1)
 {
+  if (netrt::gsingleton<ClientActor>(netrt::kSlotPlayerCtrl) == 0) {
+    return;
+  }
+  int32_t const stage = static_cast<int32_t>(f0020_u32);
+  if (static_cast<uint32_t>(arg1) == f0028_u32) {
+    if (stage == 2) {
+      Ogre::ScriptVM::game()->callFunction("NotifyOpenPray", "");
+    } else if (stage <= 1) {
+      Ogre::ScriptVM::game()->callFunction("NotifyRipeTime", "i", f0028_u32);
+    } else if (stage == 4) {
+      Ogre::ScriptVM::game()->callFunction(
+          "NotifyReqPray", "si",
+          reinterpret_cast<char const *>(static_cast<uintptr_t>(f0024_ptr)), f0028_u32);
+    }
+    return;
+  }
+  if (stage <= 2) {
+    char const *const treeId =
+        reinterpret_cast<char const *>(static_cast<uintptr_t>(f0024_ptr));
+    if (treeId == 0 || treeId[0] == '\0') {
+      return;
+    }
+    game::ch::PB_PrayTreeTimeCH pb;
+    pb.set_uin(arg1);
+    pb.set_stage(stage);
+    GameNetManager::getInstance()->sendToHost(
+        game::common::PB_HOME_PRAY_TIME_CH,
+        *reinterpret_cast<google::protobuf::Message const *>(&pb), 0,
+        static_cast<PacketReliability>(3), static_cast<PacketPriority>(1));
+  }
+  if (stage != 4) {
+    return;
+  }
+  char const *const treeId =
+      reinterpret_cast<char const *>(static_cast<uintptr_t>(f0024_ptr));
+  if (treeId == 0 || treeId[0] == '\0') {
+    return;
+  }
+  game::hc::PB_PrayTreeReqHC pb;
+  pb.set_Uin(static_cast<int32_t>(f0028_u32));
+  pb.set_stage(stage);
+  pb.set_treeId(treeId);
+  GameNetManager::getInstance()->sendToClient(
+      arg1, game::common::PB_HOME_PRAY_REQ_HC,
+      *reinterpret_cast<google::protobuf::Message const *>(&pb), 0, true,
+      static_cast<PacketReliability>(3), static_cast<PacketPriority>(1), 0);
 }
 
 bool HomeLandMgr::IsCurLevelSelfBuild(int, int, int)
@@ -265,8 +377,16 @@ void HomeLandMgr::SyncPrayErrorToClinet(int arg1)
   return;
 }
 
-void HomeLandMgr::SyncPrayStageToClient(int)
+// ---- SyncPrayStageToClient @ 00b0f500 ----
+void HomeLandMgr::SyncPrayStageToClient(int arg1)
 {
+  SetPrayStage(arg1);
+  game::hc::PB_PrayTreeStageHC pb;
+  pb.set_stage(arg1);
+  GameNetManager::getInstance()->sendBroadCast(
+      game::common::PB_HOME_PRAY_TREE_STATE_HC,
+      *reinterpret_cast<google::protobuf::Message const *>(&pb), 0, true,
+      static_cast<PacketReliability>(3));
 }
 
 void HomeLandMgr::SyncPrayTreeInfoToClient(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int)
@@ -281,8 +401,34 @@ void HomeLandMgr::UpdateHomeLandRanchInfosFromHost(game::hc::PB_HomelandRanchInf
 {
 }
 
-void HomeLandMgr::UpdateHomeLandRanchOneAnimalFromClient(game::ch::PB_HomeLandRanchUpdateAnimalStateCH)
+// ---- UpdateHomeLandRanchOneAnimalFromClient @ 00b06f70 ----
+void HomeLandMgr::UpdateHomeLandRanchOneAnimalFromClient(game::ch::PB_HomeLandRanchUpdateAnimalStateCH pb)
 {
+  if (pb.enterstate_ == 2) {
+    char buf[132];
+    sprintf(buf, "%lld", static_cast<long long>(pb.objid_));
+    Ogre::ScriptVM *const vm = Ogre::ScriptVM::game();
+    vm->callFunction("HomeLivingEnterHungerState", "ss", pb.serverid().c_str(), buf);
+    return;
+  }
+  if (pb.enterstate_ == 3 && g_WorldMgr != 0) {
+    char buf[132];
+    sprintf(buf, "%lld", static_cast<long long>(pb.objid_));
+    WorldManager *const wm = reinterpret_cast<WorldManager *>(g_WorldMgr);
+    int const actorAddr = wm->findActorByWID(static_cast<int64_t>(pb.objid_));
+    if (actorAddr == 0) {
+      return;
+    }
+    char const *const serverId = pb.serverid().c_str();
+    ClientActor *const actor = reinterpret_cast<ClientActor *>(
+        static_cast<uintptr_t>(actorAddr));
+    int32_t const *const pos = reinterpret_cast<int32_t const *>(
+        static_cast<uintptr_t>(actor->getPosition()));
+    Ogre::ScriptVM *const vm = Ogre::ScriptVM::game();
+    vm->callFunction("HomeLivingEnterMatureState", "ssiii", serverId, buf,
+                     pos[0], pos[1], pos[2]);
+  }
+  return;
 }
 
 uint HomeLandMgr::canEditBlock(World*, WCoord const&)
@@ -320,8 +466,72 @@ undefined4 HomeLandMgr::createMobIcon(int)
   return (undefined4)0;
 }
 
-void HomeLandMgr::createNpc(int, int, long long&, int, int)
+// ---- createNpc @ 00b07710 ----
+void HomeLandMgr::createNpc(int a1, int a2, long long& a3, int a4, int a5)
 {
+  if (f0038_ptr == 0) {
+    return;
+  }
+  World *const world = reinterpret_cast<World *>(static_cast<uintptr_t>(f0038_ptr));
+  DefManager *const defs = reinterpret_cast<DefManager *>(g_DefManager_singleton);
+  int defAddr = 0;
+  if (a2 < 1) {
+    defAddr = defs->getHomeNpcDefByIndex(a1, 0);
+  } else {
+    defAddr = defs->getHomeNpcDef(a1, a2);
+  }
+  if (defAddr == 0) {
+    return;
+  }
+  char const *const def = reinterpret_cast<char const *>(static_cast<uintptr_t>(defAddr));
+  int const defId = *reinterpret_cast<int const *>(def);
+  if (*reinterpret_cast<int const *>(def + 0xc) != a4 ||
+      *reinterpret_cast<int const *>(def + 0x10) != a5) {
+    return;
+  }
+  if (a2 > 0 && defId != a2) {
+    return;
+  }
+  ClientActorMgr *const mgr = reinterpret_cast<ClientActorMgr *>(
+      static_cast<uintptr_t>(world->getActorMgr()));
+  ClientActor *const existing = mgr->findActorByWID(static_cast<int64_t>(a3));
+  if (existing != 0) {
+    mgr->despawnActor(reinterpret_cast<uintptr_t>(existing));
+  }
+  int32_t const bx = *reinterpret_cast<int32_t const *>(def + 0x14);
+  int32_t const by = *reinterpret_cast<int32_t const *>(def + 0x18);
+  int32_t const bz = *reinterpret_cast<int32_t const *>(def + 0x1c);
+  float const angle = *reinterpret_cast<float const *>(def + 0x20);
+  ActorHomeNpc *const npc = new ActorHomeNpc();
+  npc->setOpenType(static_cast<uintptr_t>(a1));
+  npc->init(defId);
+  ClientActorMgr *const spawnMgr = reinterpret_cast<ClientActorMgr *>(
+      static_cast<uintptr_t>(world->getActorMgr()));
+  spawnMgr->spawnActor(reinterpret_cast<uintptr_t>(npc));
+  WCoord pos;
+  pos.x = bx * 100 + 0x32;
+  pos.y = by * 100;
+  pos.z = bz * 100 + 0x32;
+  ActorLocoMotion *const motion = reinterpret_cast<ActorLocoMotion *>(
+      static_cast<uintptr_t>(npc->fld_0xa8_u32()));
+  motion->gotoPosition(pos, angle, 0.0f);
+  if (a1 == 5) {
+    npc->initHomeFruitEffect();
+  }
+  reinterpret_cast<uint32_t *>(&a3)[0] = npc->fld_0xe0_u32();
+  reinterpret_cast<uint32_t *>(&a3)[1] = npc->fld_0xe4_u32();
+  if (*reinterpret_cast<int const *>(def + 0x30) == 1) {
+    Ogre::ScriptVM *const vm = Ogre::ScriptVM::game();
+    vm->callFunction("FHomeNpc_SetAi", "u[ClientMob]iiii", npc, a1,
+                     *reinterpret_cast<int const *>(def + 0x24),
+                     *reinterpret_cast<int const *>(def + 0x28),
+                     *reinterpret_cast<int const *>(def + 0x2c));
+  }
+  if (a1 == 5) {
+    Ogre::ScriptVM *const vm = Ogre::ScriptVM::game();
+    vm->callFunction("FHomeChestNpc_ReportEvent", "u[ClientMob]", npc);
+  }
+  return;
 }
 
 void HomeLandMgr::destroyHomeLandLives(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
@@ -333,8 +543,26 @@ undefined4 HomeLandMgr::feedHungeryAninmal()
   return (undefined4)0;
 }
 
-void HomeLandMgr::feedPet(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+// ---- feedPet @ 0x00b07c24 ----
+void HomeLandMgr::feedPet(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a1)
 {
+  /* 原库在家园世界内取 g_pPlayerCtrl 的 ActorMgr, 按 uin 查 Actor, 命中后经虚表槽 0x2ac 传 (0x75, 0, 0x7f). */
+  if (!IsHomeLandWorld()) {
+    return;
+  }
+  ClientActor *const player = netrt::gsingleton<ClientActor>(netrt::kSlotPlayerCtrl);
+  if (player == 0 || player->getActorMgr() == 0) {
+    return;
+  }
+  ClientActorMgr *const mgr = reinterpret_cast<ClientActorMgr *>(
+      static_cast<uintptr_t>(player->getActorMgr()));
+  ClientActor *const mob = mgr->findMobByServerID(reinterpret_cast<uintptr_t>(&a1));
+  if (mob != 0) {
+    reinterpret_cast<void (*)(void *, int, int, int)>(
+        *reinterpret_cast<uintptr_t *>(*reinterpret_cast<uintptr_t *>(mob) + 0x2ac))(
+        mob, 0x75, 0, 0x7f);
+  }
+  return;
 }
 
 void HomeLandMgr::findNearestAnimal()
@@ -416,12 +644,60 @@ void HomeLandMgr::initHomelandPetInfo(HomelandPetData)
 {
 }
 
-void HomeLandMgr::initHomelandRank(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+// ---- initHomelandRank @ 0x00b078d4 ----
+void HomeLandMgr::initHomelandRank(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a1)
 {
+  /* 原库在 f0038_ptr 的世界取 (-22,31,-20) 的容器; 是 WorldSignsContainer 时清 +0x58 并 setText. */
+  if (f0038_ptr == 0) {
+    return;
+  }
+  World *const world = reinterpret_cast<World *>(static_cast<uintptr_t>(f0038_ptr));
+  WorldContainerMgr *const mgr = reinterpret_cast<WorldContainerMgr *>(
+      static_cast<uintptr_t>(world->getContainerMgr()));
+  WCoord coord;
+  coord.x = -22;
+  coord.y = 31;
+  coord.z = -20;
+  uintptr_t const container = static_cast<uintptr_t>(
+      static_cast<uint32_t>(mgr->getContainer(coord)));
+  if (container == 0) {
+    return;
+  }
+  uintptr_t const signs = __dynamic_cast(reinterpret_cast<void *>(container),
+      *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g16TiWorldContainer)),
+      *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g_homeLandTiWorldSignsContainer)), 0);
+  if (signs != 0) {
+    *reinterpret_cast<uint32_t *>(signs + 0x58) = 0;
+    reinterpret_cast<WorldSignsContainer *>(signs)->setText(a1.c_str());
+  }
+  return;
 }
 
-void HomeLandMgr::initHomelandSign(int, int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+// ---- initHomelandSign @ 0x00b08524 ----
+void HomeLandMgr::initHomelandSign(int a1, int a2, int a3,
+                                   _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a4)
 {
+  /* 原库不判世界空, 直接按 (a1,a2,a3) 找 WorldSignsContainer, 清 +0x58 并把 a4 文本写入. */
+  World *const world = reinterpret_cast<World *>(static_cast<uintptr_t>(f0038_ptr));
+  WorldContainerMgr *const mgr = reinterpret_cast<WorldContainerMgr *>(
+      static_cast<uintptr_t>(world->getContainerMgr()));
+  WCoord coord;
+  coord.x = a1;
+  coord.y = a2;
+  coord.z = a3;
+  uintptr_t const container = static_cast<uintptr_t>(
+      static_cast<uint32_t>(mgr->getContainer(coord)));
+  if (container == 0) {
+    return;
+  }
+  uintptr_t const signs = __dynamic_cast(reinterpret_cast<void *>(container),
+      *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g16TiWorldContainer)),
+      *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g_homeLandTiWorldSignsContainer)), 0);
+  if (signs != 0) {
+    *reinterpret_cast<uint32_t *>(signs + 0x58) = 0;
+    reinterpret_cast<WorldSignsContainer *>(signs)->setText(a4.c_str());
+  }
+  return;
 }
 
 undefined4 HomeLandMgr::isCanPlant(WCoord const&, int)
@@ -514,8 +790,18 @@ void HomeLandMgr::requestHomeLandInfoAfterChunkLoad(World*, int, int)
 {
 }
 
+// ---- saveHomeLandFBS @ 00b08320
 void HomeLandMgr::saveHomeLandFBS()
 {
+  /* 非 GM 模式下新建 4 字节任务对象(原库本函数内局部类 SaveHomeLandFBSTask, 虚表 0x01b53d88)并投递到 UI 线程队列. */
+  WorldManager *const wm = reinterpret_cast<WorldManager *>(g_WorldMgr);
+  if (wm != 0 && wm->isGameMakerMode()) {
+    return;
+  }
+  uint32_t *const task = reinterpret_cast<uint32_t *>(::operator new(4));
+  *task = 0x01b53d88u;
+  ogreUIThreadTaskAddTask(task);
+  return;
 }
 
 // ---- setFarmChangeBlock @ 00b07d9c
@@ -560,12 +846,72 @@ void HomeLandMgr::setTranverseChunkSwitch(bool a1)
   return;
 }
 
-void HomeLandMgr::showUnEditTip(World*, int)
+// ---- showUnEditTip @ 00b08424 ----
+void HomeLandMgr::showUnEditTip(World* world, int arg2)
 {
+  uint32_t const now = *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(world) + 4);
+  if (now - f01d8_u32 <= 0xau) {
+    f01d8_u32 = now;
+    return;
+  }
+  switch (arg2) {
+    case 1:
+      netrt::clientManager()->showGameTips(0xa289, 3, true);
+      if (f01dc_u8 == 0) {
+        f01dc_u8 = 1;
+        Ogre::ScriptVM::game()->callFunction("Homeland_OpenUpgradeGarden", "");
+      }
+      break;
+    case 2:
+      netrt::clientManager()->showGameTips(0xa28a, 3, true);
+      break;
+    case 3:
+      netrt::clientManager()->showGameTips(0xa28b, 3, true);
+      break;
+    default:
+      break;
+  }
+  f01d8_u32 = *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(world) + 4);
 }
 
 void HomeLandMgr::spawnNewAnimal(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, WCoord)
 {
+}
+
+// ---- spawnNewAnimal(string&, int, int, int, bool) @ 00b0975c ----
+void HomeLandMgr::spawnNewAnimal(
+    _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a1,
+    int a2, int a3, int a4, bool a5)
+{
+  if (a5) {
+    uint32_t const keyRep = gnustl_abi::create_rep(static_cast<uint32_t>(a1.size()));
+    if (!a1.empty()) {
+      ::memcpy(reinterpret_cast<void *>(static_cast<uintptr_t>(keyRep)), a1.data(), a1.size());
+    }
+    uint32_t keySlot = keyRep;
+    uintptr_t const tree = reinterpret_cast<uintptr_t>(thAt<0x3c, void>(this));
+    uintptr_t const node = gnustl_abi::rb_find_str(
+        static_cast<uint32_t>(tree),
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&keySlot)));
+    if (node != tree + 4) {
+      WorldManager *const wm = reinterpret_cast<WorldManager *>(g_WorldMgr);
+      if (wm != 0) {
+        int64_t const wid = static_cast<int64_t>(
+            (static_cast<uint64_t>(*reinterpret_cast<uint32_t *>(node + 0x34)) << 32) |
+            static_cast<uint32_t>(*reinterpret_cast<uint32_t *>(node + 0x30)));
+        int const mob = wm->findMobByWID(wid);
+        if (mob != 0) {
+          reinterpret_cast<ClientActor *>(static_cast<uintptr_t>(mob))->setNeedClear(0);
+        }
+      }
+    }
+    gnustl_abi::dispose_rep(keyRep - 12);
+  }
+  WCoord pos;
+  pos.x = a2;
+  pos.y = a3;
+  pos.z = a4;
+  spawnNewAnimal(a1, pos);
 }
 
 int HomeLandMgr::spawnPet(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool, unsigned int, unsigned int, unsigned int, WCoord, ClientPlayer*)

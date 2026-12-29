@@ -5,7 +5,16 @@
 #include <new>
 #include "gen/game/WCoord.h"
 #include "game/World.h"
+#include "gen/game/VehicleWorld.h"
+#include "gen/game/ContainerActioner.h"
+#include "gen/game/WorldContainer.h"
+#include "gen/game/WorldContainerMgr.h"
+#include "game/gt13_globals.h"
+#include "gen/th_abi.h"
 #include "gen/physics/CollisionDetect.h"
+
+static int32_t iTiWorldContainer = 0; /* 原库 GOT 槽 0x01bb6920, typeinfo for WorldContainer */
+static int32_t iTiContainerActioner = 0; /* 原库 GOT 槽 0x01bb92f8, typeinfo for ContainerActioner */
 
 // ---- BlockActioner @ 00d90910 ----
 BlockActioner::BlockActioner()
@@ -155,12 +164,55 @@ undefined4 BlockActioner::newObject()
   return (undefined4)0;
 }
 
-void BlockActioner::onNotifyVehicleWorld(VehicleWorld*, WCoord const&, int)
+void BlockActioner::onNotifyVehicleWorld(VehicleWorld* world, WCoord const& coord, int)
 {
+  WorldContainerMgr *const mgr = (WorldContainerMgr *)(uintptr_t)world->getContainerMgr();
+  WorldContainer *const c = (WorldContainer *)(uintptr_t)mgr->getContainer(coord);
+  if (c == 0) {
+    return;
+  }
+  /* 原库 __dynamic_cast 的目标类型是 ContainerActioner, 直接调用目标 0xd891e4 是
+     VehicleContainerActioner::MakesureMainOperate. */
+  ContainerActioner *const actioner = (ContainerActioner *)__dynamic_cast(c,
+      *reinterpret_cast<uint32_t *>(&iTiWorldContainer),
+      *reinterpret_cast<uint32_t *>(&iTiContainerActioner), 0);
+  if (actioner == 0) {
+    return;
+  }
+  reinterpret_cast<VehicleContainerActioner *>(actioner)->MakesureMainOperate();
 }
 
-void BlockActioner::onNotifyWorld(World*, WCoord const&, int)
+void BlockActioner::onNotifyWorld(World* world, WCoord const& coord, int)
 {
+  uint32_t const powered = world->isBlockIndirectlyGettingPowered((uintptr_t)&coord);
+  WorldContainerMgr *const mgr = (WorldContainerMgr *)(uintptr_t)world->getContainerMgr();
+  WorldContainer *const c = (WorldContainer *)(uintptr_t)mgr->getContainer(coord);
+  if (c == 0) {
+    return;
+  }
+  ContainerActioner *const actioner = (ContainerActioner *)__dynamic_cast(c,
+      *reinterpret_cast<uint32_t *>(&iTiWorldContainer),
+      *reinterpret_cast<uint32_t *>(&iTiContainerActioner), 0);
+  if (actioner == 0) {
+    return;
+  }
+  *thAt<0x70, uint8_t>(actioner) = static_cast<uint8_t>(powered);
+  uint32_t const data = static_cast<uint32_t>(world->getBlockData((uintptr_t)&coord));
+  uint32_t dir = data & 0xcu;
+  if (dir == 8u) {
+    dir = 5u;
+  } else if (dir != 4u) {
+    dir = data;
+  }
+  WCoord neighbor;
+  neighbor.x = coord.x + g_DirectionCoord[dir * 3u];
+  neighbor.y = coord.y + g_DirectionCoord[dir * 3u + 1u];
+  neighbor.z = coord.z + g_DirectionCoord[dir * 3u + 2u];
+  if (world->isBlockNormalCube((uintptr_t)&neighbor) != 0) {
+    return;
+  }
+  dropBlockAsItem(world, coord, static_cast<int>(data), (BLOCK_MINE_TYPE)1, 1.0f);
+  world->setBlockAir((uintptr_t)&coord, 3);
 }
 
 undefined4 BlockActioner::onTriggerVehicleWorld(VehicleWorld* world, WCoord const& coord, DirectionType dir, ClientPlayer* player, Ogre::Vector3 const& dirVec)

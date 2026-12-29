@@ -5,6 +5,9 @@
 #include "gen/th_abi.h"
 #include <cstring>
 #include "game/gp8_rt.h"
+#include "game/World.h"
+#include "gen/game/VehicleMgr.h"
+#include "ogre/core/OgreSingleton.h"
 #include "gen/gnustl_abi.h"
 
 ContainerWorkshop::ContainerWorkshop()
@@ -460,8 +463,39 @@ void ContainerWorkshop::initMachine()
   return;
 }
 
+// ---- interruptVehicleBuild @ 0x0070f71c ----
 void ContainerWorkshop::interruptVehicleBuild()
 {
+  /* 原库仅在 f009c 已启动且 f00a0 非负时: 清 f009c, 预块网格非空先清网格,
+     再经车辆管理器单例中断建造, 并把已复位标志与地图号同步给客户端. */
+  if (f009c_u8 == 0 || static_cast<int32_t>(f00a0_u32) < 0) {
+    return;
+  }
+  f009c_u8 = 0;
+  uintptr_t const begin = gpGetPtrSlot(*thAt<0xec, uint32_t>(this));
+  uintptr_t const end = gpGetPtrSlot(*thAt<0xf0, uint32_t>(this));
+  if (((static_cast<intptr_t>(end) - static_cast<intptr_t>(begin)) >> 2) != 0) {
+    clearPreBlocksMesh();
+  }
+  VehicleMgr *const mgr = Ogre::Singleton<VehicleMgr>::ms_Singleton;
+  if (mgr == 0) {
+    return;
+  }
+  World *const world = reinterpret_cast<World *>(gpGetPtrSlot(f0020_ptr));
+  WCoord first;
+  first.x = static_cast<int32_t>(f00bc_u32);
+  first.y = static_cast<int32_t>(f00c0_u32);
+  first.z = static_cast<int32_t>(f00c4_u32);
+  WCoord second;
+  second.x = static_cast<int32_t>(f00b0_u32);
+  second.y = static_cast<int32_t>(f00b4_u32);
+  second.z = static_cast<int32_t>(f00b8_u32);
+  mgr->interruptVehicleBuild(
+      world, first, second, static_cast<int>(f00a0_u32), this, static_cast<int>(f00f8_u32),
+      *thAt<0xfc, _cg_tmpl_std_vector_BlockData_std_allocator_BlockData>(this));
+  mgr->sendBuildInfoToClient(false, static_cast<int>(world->getCurMapID()),
+                             *thAt<0x28, WCoord>(this));
+  return;
 }
 
 undefined4 ContainerWorkshop::isVehicleBlockRope(WCoord const& a1)
@@ -631,8 +665,27 @@ void ContainerWorkshop::showCarDirArrowEffect(WCoord const&, WCoord&, int)
 {
 }
 
-void ContainerWorkshop::startBlocksByClient(int)
+void ContainerWorkshop::startBlocksByClient(int arg1)
 {
+  /* 远端模式不启动; 预块网格非空先清; 标志与进度槽都满足门控时置位并经单例通知车辆管理器. */
+  World *const world = reinterpret_cast<World *>(gpGetPtrSlot(f0020_ptr));
+  if (world->isRemoteMode()) {
+    return;
+  }
+  if (gpGetPtrSlot(*thAt<0xec, uint32_t>(this)) != gpGetPtrSlot(*thAt<0xf0, uint32_t>(this))) {
+    clearPreBlocksMesh();
+  }
+  if (f009c_u8 != 0 && static_cast<int32_t>(f00a0_u32) >= 0) {
+    return;
+  }
+  f009c_u8 = 1;
+  f00a0_u32 = 0;
+  f0230_u32 = static_cast<uint32_t>(arg1);
+  f022c_u8 = 1;
+  VehicleMgr *const mgr = Ogre::Singleton<VehicleMgr>::ms_Singleton;
+  if (mgr != 0) {
+    mgr->sendBuildInfoToClient(true, static_cast<int>(world->getCurMapID()), *thAt<0x28, WCoord>(this));
+  }
 }
 
 void ContainerWorkshop::syncPreBlocks(int)

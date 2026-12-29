@@ -3,8 +3,33 @@
 #include "gen/game/StatisticRainforest.h"
 #include "gen/th_abi.h"
 #include "gen/game/StatisticBlockUsedNum.h"
+#include "gen/game/StatisticTempleScene.h"
+#include "gen/game/StatisticBaldachineScene.h"
+#include "gen/net/netrt_globals.h"
+#include <cstdio>
 
 static intptr_t iRam00a36d60 = 0;
+
+namespace {
+
+// 原库 g_pPlayerCtrl (0x01c00c40) 的 +0x90 对象虚槽 vt[2]: 返回非 0 表示跳过本次统计.
+bool srShouldSkipByPlayerCtrl()
+{
+  void *const pc = netrt::gsingleton<void>(netrt::kSlotPlayerCtrl);
+  if (pc == 0) {
+    return false;
+  }
+  uintptr_t const comp = *reinterpret_cast<uint32_t const *>(reinterpret_cast<uintptr_t>(pc) + 0x90);
+  if (comp == 0) {
+    return false;
+  }
+  uintptr_t const vptr = *reinterpret_cast<uintptr_t const *>(comp);
+  int const ret = reinterpret_cast<int (*)(uintptr_t)>(
+      *reinterpret_cast<uintptr_t const *>(vptr + thVSlot<0x8>()))(comp);
+  return ret != 0;
+}
+
+}  // namespace
 
 StatisticRainforest::StatisticRainforest()
 {
@@ -95,24 +120,45 @@ void StatisticRainforest::load(WorldMapData*)
   return;
 }
 
-void StatisticRainforest::onCondition_BaldachineGenerate(WCoord const&, WCoord const&, bool)
+// ---- onCondition_BaldachineGenerate @ 0x00a392d4
+void StatisticRainforest::onCondition_BaldachineGenerate(WCoord const& a1, WCoord const& a2, bool a3)
 {
+  if (srShouldSkipByPlayerCtrl()) {
+    return;
+  }
+  char *const self = reinterpret_cast<char *>(this);
+  *reinterpret_cast<uint8_t *>(self + 0x108) = 1;
+  reinterpret_cast<StatisticBaldachineScene *>(self + 0xa0)->onAddAABB(a1, a2, a3);
 }
 
 void StatisticRainforest::onCondition_GetProp(int, int)
 {
 }
 
-void StatisticRainforest::onCondition_MonsterKillPlayer(int)
+// ---- onCondition_MonsterKillPlayer @ 0x00a3706c
+void StatisticRainforest::onCondition_MonsterKillPlayer(int a1)
 {
+  if (!isNeedReportMonsterId(a1)) {
+    return;
+  }
+  char buf[0x20];
+  std::sprintf(buf, "%d", a1);
+  statisticToWorldWithCommonParams(0x455, buf, "2");
 }
 
 void StatisticRainforest::onCondition_PlayerExitGame()
 {
 }
 
-void StatisticRainforest::onCondition_PlayerKillMonster(int)
+// ---- onCondition_PlayerKillMonster @ 0x00a37024
+void StatisticRainforest::onCondition_PlayerKillMonster(int a1)
 {
+  if (!isNeedReportMonsterId(a1)) {
+    return;
+  }
+  char buf[0x20];
+  std::sprintf(buf, "%d", a1);
+  statisticToWorldWithCommonParams(0x455, buf, "1");
 }
 
 void StatisticRainforest::onCondition_PlayerMove(World*, int, WCoord const&)
@@ -126,8 +172,16 @@ void StatisticRainforest::onCondition_PlayerMove(World*, int, WCoord const&)
   return;
 }
 
-void StatisticRainforest::onCondition_TempleGenerate(WCoord const&, WCoord const&)
+// ---- onCondition_TempleGenerate @ 0x00a371c8
+void StatisticRainforest::onCondition_TempleGenerate(WCoord const& a1, WCoord const& a2)
 {
+  if (srShouldSkipByPlayerCtrl()) {
+    return;
+  }
+  char *const self = reinterpret_cast<char *>(this);
+  *reinterpret_cast<uint8_t *>(self + 0x108) = 1;
+  reinterpret_cast<StatisticTempleScene *>(self + 0x6c)->onAddAABB(a1, a2);
+  statisticToWorldWithCommonParams(0x451, "", "");
 }
 
 void StatisticRainforest::onCondition_TerrgenGenerate(Chunk*)

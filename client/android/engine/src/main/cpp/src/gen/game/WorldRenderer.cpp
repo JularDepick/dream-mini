@@ -11,6 +11,230 @@
 #include "gen/physics/physx_BigConvexData.h"
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
 #include "gen/render/Ogre_PhysXScene.h"
+#include <new>
+
+namespace {
+
+// 原库全局槽 0x020c1db8 g_TorchLightColor (16 字节当前火把光色).
+unsigned int g_TorchLightColor[4] = {0, 0, 0, 0};
+
+inline unsigned int wrRbR(uintptr_t a) { return *reinterpret_cast<uint32_t *>(a); }
+inline void wrRbW(uintptr_t a, unsigned int v) { *reinterpret_cast<uint32_t *>(a) = v; }
+
+// std::_Rb_tree<int/long, pair<..., T*>>::find (原库 0x009f0428 / 0x009f03b4):
+// 哨兵 = header, 根 = header+4, 左 +8, 右 +0xc, 键 +0x10, 值 +0x14; 键为 4 字节有符号.
+uintptr_t wrRbFind(uintptr_t header, unsigned int key)
+{
+  uintptr_t x = wrRbR(header + 4);
+  uintptr_t y = header;
+  while (x != 0) {
+    if ((int32_t)wrRbR(x + 0x10) < (int32_t)key) {
+      x = wrRbR(x + 0xc);
+    } else {
+      y = x;
+      x = wrRbR(x + 8);
+    }
+  }
+  if (y == header || (int32_t)key < (int32_t)wrRbR(y + 0x10)) {
+    return header;
+  }
+  return y;
+}
+
+uintptr_t wrRbMin(uintptr_t x)
+{
+  while (wrRbR(x + 8) != 0) {
+    x = wrRbR(x + 8);
+  }
+  return x;
+}
+
+uintptr_t wrRbMax(uintptr_t x)
+{
+  while (wrRbR(x + 0xc) != 0) {
+    x = wrRbR(x + 0xc);
+  }
+  return x;
+}
+
+void wrRbRotateLeft(uintptr_t x, uintptr_t header)
+{
+  uintptr_t const root = wrRbR(header + 4);
+  uintptr_t const y = wrRbR(x + 0xc);
+  wrRbW(x + 0xc, wrRbR(y + 8));
+  if (wrRbR(y + 8) != 0) {
+    wrRbW(wrRbR(y + 8) + 4, x);
+  }
+  uintptr_t const parent = wrRbR(x + 4);
+  wrRbW(y + 4, parent);
+  if (x == root) {
+    wrRbW(header + 4, y);
+  } else if (x == wrRbR(parent + 8)) {
+    wrRbW(parent + 8, y);
+  } else {
+    wrRbW(parent + 0xc, y);
+  }
+  wrRbW(y + 8, x);
+  wrRbW(x + 4, y);
+}
+
+void wrRbRotateRight(uintptr_t x, uintptr_t header)
+{
+  uintptr_t const root = wrRbR(header + 4);
+  uintptr_t const y = wrRbR(x + 8);
+  wrRbW(x + 8, wrRbR(y + 0xc));
+  if (wrRbR(y + 0xc) != 0) {
+    wrRbW(wrRbR(y + 0xc) + 4, x);
+  }
+  uintptr_t const parent = wrRbR(x + 4);
+  wrRbW(y + 4, parent);
+  if (x == root) {
+    wrRbW(header + 4, y);
+  } else if (x == wrRbR(parent + 0xc)) {
+    wrRbW(parent + 0xc, y);
+  } else {
+    wrRbW(parent + 8, y);
+  }
+  wrRbW(y + 0xc, x);
+  wrRbW(x + 4, y);
+}
+
+// std::_Rb_tree_rebalance_for_erase (原库 0x0185eda4): 摘下 z 并做红黑修正, 返回真正删除的结点.
+// 颜色约定 0=红, 1=黑.
+uintptr_t wrRbEraseRebalance(uintptr_t header, uintptr_t z)
+{
+  uintptr_t const rootSlot = header + 4;
+  uintptr_t const leftmostSlot = header + 8;
+  uintptr_t const rightmostSlot = header + 0xc;
+  uintptr_t y = z;
+  uintptr_t x = 0;
+  uintptr_t xParent = 0;
+  if (wrRbR(y + 8) == 0) {
+    x = wrRbR(y + 0xc);
+  } else if (wrRbR(y + 0xc) == 0) {
+    x = wrRbR(y + 8);
+  } else {
+    y = wrRbR(y + 0xc);
+    while (wrRbR(y + 8) != 0) {
+      y = wrRbR(y + 8);
+    }
+    x = wrRbR(y + 0xc);
+  }
+  if (y != z) {
+    // 后继 y 顶替 z 的位置.
+    wrRbW(wrRbR(z + 8) + 4, y);
+    wrRbW(y + 8, wrRbR(z + 8));
+    if (y != wrRbR(z + 0xc)) {
+      xParent = wrRbR(y + 4);
+      if (x != 0) {
+        wrRbW(x + 4, wrRbR(y + 4));
+      }
+      wrRbW(wrRbR(y + 4) + 8, x);
+      wrRbW(y + 0xc, wrRbR(z + 0xc));
+      wrRbW(wrRbR(z + 0xc) + 4, y);
+    } else {
+      xParent = y;
+    }
+    if (wrRbR(rootSlot) == z) {
+      wrRbW(rootSlot, y);
+    } else if (wrRbR(wrRbR(z + 4) + 8) == z) {
+      wrRbW(wrRbR(z + 4) + 8, y);
+    } else {
+      wrRbW(wrRbR(z + 4) + 0xc, y);
+    }
+    wrRbW(y + 4, wrRbR(z + 4));
+    unsigned int const color = wrRbR(y);
+    wrRbW(y, wrRbR(z));
+    wrRbW(z, color);
+    y = z;
+  } else {
+    xParent = wrRbR(y + 4);
+    if (x != 0) {
+      wrRbW(x + 4, wrRbR(y + 4));
+    }
+    if (wrRbR(rootSlot) == z) {
+      wrRbW(rootSlot, x);
+    } else if (wrRbR(wrRbR(z + 4) + 8) == z) {
+      wrRbW(wrRbR(z + 4) + 8, x);
+    } else {
+      wrRbW(wrRbR(z + 4) + 0xc, x);
+    }
+    if (wrRbR(leftmostSlot) == z) {
+      wrRbW(leftmostSlot, wrRbR(z + 0xc) == 0 ? wrRbR(z + 4) : wrRbMin(x));
+    }
+    if (wrRbR(rightmostSlot) == z) {
+      wrRbW(rightmostSlot, wrRbR(z + 8) == 0 ? wrRbR(z + 4) : wrRbMax(x));
+    }
+  }
+  if (wrRbR(y) != 0) {
+    // 被摘结点是黑色: 从 x 一侧上溯修正.
+    while (x != wrRbR(rootSlot) && (x == 0 || wrRbR(x) == 1)) {
+      if (x == wrRbR(xParent + 8)) {
+        uintptr_t w = wrRbR(xParent + 0xc);
+        if (wrRbR(w) == 0) {
+          wrRbW(w, 1);
+          wrRbW(xParent, 0);
+          wrRbRotateLeft(xParent, header);
+          w = wrRbR(xParent + 0xc);
+        }
+        if ((wrRbR(w + 8) == 0 || wrRbR(wrRbR(w + 8)) == 1) &&
+            (wrRbR(w + 0xc) == 0 || wrRbR(wrRbR(w + 0xc)) == 1)) {
+          wrRbW(w, 0);
+          x = xParent;
+          xParent = wrRbR(xParent);
+        } else {
+          if (wrRbR(w + 0xc) == 0 || wrRbR(wrRbR(w + 0xc)) == 1) {
+            wrRbW(wrRbR(w + 8), 1);
+            wrRbW(w, 0);
+            wrRbRotateRight(w, header);
+            w = wrRbR(xParent + 0xc);
+          }
+          wrRbW(w, wrRbR(xParent));
+          wrRbW(xParent, 1);
+          if (wrRbR(w + 0xc) != 0) {
+            wrRbW(wrRbR(w + 0xc), 1);
+          }
+          wrRbRotateLeft(xParent, header);
+          break;
+        }
+      } else {
+        uintptr_t w = wrRbR(xParent + 8);
+        if (wrRbR(w) == 0) {
+          wrRbW(w, 1);
+          wrRbW(xParent, 0);
+          wrRbRotateRight(xParent, header);
+          w = wrRbR(xParent + 8);
+        }
+        if ((wrRbR(w + 0xc) == 0 || wrRbR(wrRbR(w + 0xc)) == 1) &&
+            (wrRbR(w + 8) == 0 || wrRbR(wrRbR(w + 8)) == 1)) {
+          wrRbW(w, 0);
+          x = xParent;
+          xParent = wrRbR(xParent);
+        } else {
+          if (wrRbR(w + 8) == 0 || wrRbR(wrRbR(w + 8)) == 1) {
+            wrRbW(wrRbR(w + 0xc), 1);
+            wrRbW(w, 0);
+            wrRbRotateLeft(w, header);
+            w = wrRbR(xParent + 8);
+          }
+          wrRbW(w, wrRbR(xParent));
+          wrRbW(xParent, 1);
+          if (wrRbR(w + 8) != 0) {
+            wrRbW(wrRbR(w + 8), 1);
+          }
+          wrRbRotateRight(xParent, header);
+          break;
+        }
+      }
+    }
+    if (x != 0) {
+      wrRbW(x, 1);
+    }
+  }
+  return y;
+}
+
+}  // namespace
 
 WorldRenderer::WorldRenderer()
 {
@@ -73,8 +297,15 @@ WorldRenderer_RgbaV16 WorldRenderer::getCurSkyLight()
   return ret;
 }
 
-void WorldRenderer::getCurTorchLight()
+// ---- getCurTorchLight @ 0x009ef020
+WorldRenderer_RgbaV16 WorldRenderer::getCurTorchLight()
 {
+  WorldRenderer_RgbaV16 ret;
+  ret.v[0] = g_TorchLightColor[0];
+  ret.v[1] = g_TorchLightColor[1];
+  ret.v[2] = g_TorchLightColor[2];
+  ret.v[3] = g_TorchLightColor[3];
+  return ret;
 }
 
 undefined4 * WorldRenderer::getLighting(WCoord const&)
@@ -87,12 +318,48 @@ int * WorldRenderer::getRenderLines(long, WCoord const&)
   return 0;
 }
 
-void WorldRenderer::removeGlobalEffect(int)
+// ---- removeGlobalEffect @ 0x009f045c
+void WorldRenderer::removeGlobalEffect(int arg1)
 {
+  char *const self = reinterpret_cast<char *>(this);
+  uintptr_t const header = (uintptr_t)self + 0x44;
+  uintptr_t const node = wrRbFind(header, (unsigned int)arg1);
+  if (node == header) {
+    return;
+  }
+  uintptr_t const obj = wrRbR(node + 0x14);
+  uintptr_t const vptr = *reinterpret_cast<uintptr_t const *>(obj);
+  reinterpret_cast<void (*)(uintptr_t)>(
+      *reinterpret_cast<uintptr_t const *>(vptr + thVSlot<0x38>()))(obj);
+  uintptr_t const obj2 = wrRbR(node + 0x14);
+  uintptr_t const vptr2 = *reinterpret_cast<uintptr_t const *>(obj2);
+  reinterpret_cast<void (*)(uintptr_t)>(
+      *reinterpret_cast<uintptr_t const *>(vptr2 + thVSlot<0x4>()))(obj2);
+  uintptr_t const dead = wrRbEraseRebalance(header, node);
+  ::operator delete(reinterpret_cast<void *>(dead));
+  *reinterpret_cast<int32_t *>(self + 0x54) -= 1;
 }
 
-void WorldRenderer::removeRenderLines(long)
+// ---- removeRenderLines @ 0x009f03e8
+void WorldRenderer::removeRenderLines(long arg1)
 {
+  char *const self = reinterpret_cast<char *>(this);
+  uintptr_t const header = (uintptr_t)self + 0x1c;
+  uintptr_t const node = wrRbFind(header, (unsigned int)arg1);
+  if (node == header) {
+    return;
+  }
+  uintptr_t const obj = wrRbR(node + 0x14);
+  uintptr_t const vptr = *reinterpret_cast<uintptr_t const *>(obj);
+  reinterpret_cast<void (*)(uintptr_t)>(
+      *reinterpret_cast<uintptr_t const *>(vptr + thVSlot<0x38>()))(obj);
+  uintptr_t const obj2 = wrRbR(node + 0x14);
+  uintptr_t const vptr2 = *reinterpret_cast<uintptr_t const *>(obj2);
+  reinterpret_cast<void (*)(uintptr_t)>(
+      *reinterpret_cast<uintptr_t const *>(vptr2 + thVSlot<0x4>()))(obj2);
+  uintptr_t const dead = wrRbEraseRebalance(header, node);
+  ::operator delete(reinterpret_cast<void *>(dead));
+  *reinterpret_cast<int32_t *>(self + 0x2c) -= 1;
 }
 
 // ---- setCloudDensity @ 009eefbc ----
@@ -110,8 +377,22 @@ void WorldRenderer::setGlobalEffectPos(int, int, int, int)
 {
 }
 
-void WorldRenderer::setGlobalEffectScale(int, float, float, float)
+// ---- setGlobalEffectScale @ 0x009f04e0
+void WorldRenderer::setGlobalEffectScale(int arg1, float arg2, float arg3, float arg4)
 {
+  char *const self = reinterpret_cast<char *>(this);
+  uintptr_t const header = (uintptr_t)self + 0x44;
+  uintptr_t const node = wrRbFind(header, (unsigned int)arg1);
+  if (node == header) {
+    return;
+  }
+  uintptr_t const obj = wrRbR(node + 0x14);
+  *reinterpret_cast<float *>(obj + 0x24) = arg2;
+  *reinterpret_cast<float *>(obj + 0x28) = arg3;
+  *reinterpret_cast<float *>(obj + 0x2c) = arg4;
+  uintptr_t const vptr = *reinterpret_cast<uintptr_t const *>(obj);
+  reinterpret_cast<void (*)(uintptr_t)>(
+      *reinterpret_cast<uintptr_t const *>(vptr + thVSlot<0x44>()))(obj);
 }
 
 // ---- setWireBlockPos @ 0x009efdac ----

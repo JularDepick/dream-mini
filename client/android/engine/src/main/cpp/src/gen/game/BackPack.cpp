@@ -6,9 +6,19 @@
 #include "gen/game/_rebuild32.h"
 #include "gen/game/BackPackGrid.h"
 #include "gen/game/PackContainer.h"
+#include "gen/game/WCoord.h"
 #include "game/DefManager.h"
+#include "game/ModManager.h"
+#include "game/World.h"
+#include "game/cm_rt.h"
+#include "game/g16_globals.h"
+#include "ogre/core/OgreSingleton.h"
+#include <map>
 
 extern "C" undefined4 *g_DefManager_singleton;
+
+/* 原库源 typeinfo 槽 (镜像 0x01b6e800, typeinfo for BaseContainer), GOT 间接槽, 运行期填充. */
+static int32_t g_backPackTiBaseContainer = 0;
 
 BackPack::BackPack()
 {
@@ -45,12 +55,52 @@ void BackPack::ItemChangeForTrigger(bool, WCoord&, int, int, int)
 {
 }
 
-void BackPack::ItemChangeForTrigger(bool, int, int, int)
+// ---- ItemChangeForTrigger @ 0x009c6bb4 ----
+void BackPack::ItemChangeForTrigger(bool a1, int a2, int a3, int a4)
 {
+  /* 原库要求宿主玩家与世界存在且处于创造运行模式: 按 a2 取容器, 若可转成 WorldContainer
+     则取其 +0x28/+0x2c/+0x30 的坐标, 无则坐标归零; 以该坐标取方块号后转 5 参重载. */
+  uintptr_t const player = *reinterpret_cast<uintptr_t const *>(reinterpret_cast<char *>(this) + 0x0);
+  if (player == 0) {
+    return;
+  }
+  uintptr_t const worldAddr =
+      static_cast<uintptr_t>(*reinterpret_cast<uint32_t const *>(player + 0x90));
+  if (worldAddr == 0) {
+    return;
+  }
+  World *const world = reinterpret_cast<World *>(worldAddr);
+  if (world->isGameMakerRunMode() == 0) {
+    return;
+  }
+  WCoord coord;
+  coord.x = 0;
+  coord.y = 0;
+  coord.z = 0;
+  uint32_t const container = static_cast<uint32_t>(getContainer(a2));
+  if (container != 0) {
+    uintptr_t const cast = __dynamic_cast(
+        reinterpret_cast<void *>(static_cast<uintptr_t>(container)),
+        *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g_backPackTiBaseContainer)),
+        *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g16TiWorldContainer)), 0);
+    if (cast != 0) {
+      coord.x = *reinterpret_cast<int32_t const *>(cast + 0x28);
+      coord.y = *reinterpret_cast<int32_t const *>(cast + 0x2c);
+      coord.z = *reinterpret_cast<int32_t const *>(cast + 0x30);
+    }
+  }
+  int const blockId = static_cast<int>(world->getBlockID(reinterpret_cast<uintptr_t>(&coord)));
+  ItemChangeForTrigger(a1, coord, blockId, a3, a4);
+  return;
 }
 
-void BackPack::addBackPackData(int, int, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int const&)
+// ---- addBackPackData @ 009c4d1c
+void BackPack::addBackPackData(int a1, int a2, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int const& a3)
 {
+  /* 在 map 中找到键 a1 则值加 a2, 否则插入新项赋 a2 (与 map[a1] += a2 等价). */
+  std::map<int, int> *const m = reinterpret_cast<std::map<int, int> *>(
+      const_cast<void *>(reinterpret_cast<void const *>(&a3)));
+  (*m)[a1] += a2;
 }
 
 undefined4 BackPack::addCraftProduct(CraftingDef const*, PackContainer*, int)
@@ -90,8 +140,22 @@ int BackPack::addItem(int a1, int a2, int a3, int a4, int const* a5, void* a6, c
   return total;
 }
 
-void BackPack::addItemToEquip(int, int, int)
+// ---- addItemToEquip @ 009c1ec0
+void BackPack::addItemToEquip(int a1, int a2, int a3)
 {
+  /* a2 须落在装备格区间 [8000, 8999]; 若原格有物先通知脱装备, 再 setItem(itemId, slot, count, ""), 最后通知穿上. */
+  if (static_cast<uint32_t>(a2 - 8000) > 999u) {
+    return;
+  }
+  uintptr_t const grid = static_cast<uintptr_t>(static_cast<uint32_t>(index2Grid(a2)));
+  if (grid != 0) {
+    uintptr_t const player = *reinterpret_cast<uintptr_t const *>(reinterpret_cast<char const *>(this));
+    int const itemId = static_cast<int>(reinterpret_cast<BackPackGrid *>(grid)->getItemID());
+    reinterpret_cast<ClientPlayer *>(player)->onDisApplyEquips(itemId);
+  }
+  setItem(a1, a2, a3, "");
+  uintptr_t const player = *reinterpret_cast<uintptr_t const *>(reinterpret_cast<char const *>(this));
+  reinterpret_cast<ClientPlayer *>(player)->onApplyEquips(a1);
 }
 
 int BackPack::addItemWithPickUp(int, int, int, int, int const*, void*, char const*)
@@ -672,8 +736,20 @@ void BackPack::removeItem(int, int)
 {
 }
 
-void BackPack::removeItemFromEquip(int, int)
+// ---- removeItemFromEquip @ 009c7308
+void BackPack::removeItemFromEquip(int a1, int a2)
 {
+  /* a1 须落在装备格区间 [8000, 8999]; 原格有物先通知脱装备, 再走 removeItem(slot, count). */
+  if (static_cast<uint32_t>(a1 - 8000) > 999u) {
+    return;
+  }
+  uintptr_t const grid = static_cast<uintptr_t>(static_cast<uint32_t>(index2Grid(a1)));
+  if (grid != 0) {
+    uintptr_t const player = *reinterpret_cast<uintptr_t const *>(reinterpret_cast<char const *>(this));
+    int const itemId = static_cast<int>(reinterpret_cast<BackPackGrid *>(grid)->getItemID());
+    reinterpret_cast<ClientPlayer *>(player)->onDisApplyEquips(itemId);
+  }
+  removeItem(a1, a2);
 }
 
 int BackPack::removeItemInNormalPack(int itemId, int count)
@@ -808,8 +884,35 @@ void BackPack::updateCraftContainer(int, int, int)
 {
 }
 
-void BackPack::updateProductContainer(int)
+// ---- updateProductContainer @ 0x009c6264 ----
+void BackPack::updateProductContainer(int a1)
 {
+  /* 原库按 a1 取容器并 initGrids: 先遍历 ModManager +8 链表逐条 addCraftProduct,
+     再遍历 DefManager 的配方, 跳过 ModManager 已提供同编号的配方, 最后 sortPack. */
+  uint32_t const container = static_cast<uint32_t>(getContainer(a1));
+  if (container == 0) {
+    return;
+  }
+  PackContainer *const pack = reinterpret_cast<PackContainer *>(static_cast<uintptr_t>(container));
+  pack->initGrids(a1);
+  ModManager *const modMgr = Ogre::Singleton<ModManager>::ms_Singleton;
+  for (uintptr_t node = static_cast<uintptr_t>(modMgr->fld_0x8_u32()); node != 0;
+       node = *reinterpret_cast<uintptr_t const *>(node)) {
+    addCraftProduct(reinterpret_cast<CraftingDef const *>(node + 8), pack, a1);
+  }
+  DefManager *const defs = reinterpret_cast<DefManager *>(g_DefManager_singleton);
+  int count = defs->getCraftingDefNum();
+  for (int i = 0; i < count; ++i) {
+    uintptr_t const defPtr =
+        static_cast<uintptr_t>(static_cast<uint32_t>(defs->getCraftingDefByIndex(i)));
+    if (defPtr != 0 &&
+        modMgr->tryGetCraftingDef(static_cast<int>(*reinterpret_cast<uint32_t const *>(defPtr))) == 0) {
+      addCraftProduct(reinterpret_cast<CraftingDef const *>(defPtr), pack, a1);
+    }
+    count = defs->getCraftingDefNum();
+  }
+  sortPack(a1, false);
+  return;
 }
 
 // ---- validateItems @ 009c1b68

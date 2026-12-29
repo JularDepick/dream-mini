@@ -144,8 +144,54 @@ void BlockElectricResist::notifyWireNeighborsOfNeighborChange(World* arg1, WCoor
   return;
 }
 
-void BlockElectricResist::updateAndPropagatePower(World*, WCoord const&)
+// ---- updateAndPropagatePower @ 00da30d8 ----
+void BlockElectricResist::updateAndPropagatePower(World *world, WCoord const &pos)
 {
+  uint32_t const blockId = *thAt<0x8, uint32_t>(this);
+  if (world->getBlockID(reinterpret_cast<uintptr_t>(&pos)) != blockId) {
+    return;
+  }
+  uint32_t const data =
+      static_cast<uint32_t>(world->getBlockData(reinterpret_cast<uintptr_t>(&pos)));
+  uint32_t const dirBits = data & 7u;
+  WCoord p1;
+  WCoord p2;
+  uint32_t v1 = 0;
+  uint32_t v2 = 0;
+  uint32_t extraBits = 0;
+  if ((data & 8u) != 0u) {
+    p1.x = pos.x + g_DirectionCoord[6];
+    p1.y = pos.y + g_DirectionCoord[7];
+    p1.z = pos.z + g_DirectionCoord[8];
+    p2.x = pos.x + g_DirectionCoord[9];
+    p2.y = pos.y + g_DirectionCoord[10];
+    p2.z = pos.z + g_DirectionCoord[11];
+    v1 = world->getIndirectPowerLevelTo(reinterpret_cast<uintptr_t>(&p1), 3);
+    v2 = world->getIndirectPowerLevelTo(reinterpret_cast<uintptr_t>(&p2), 2);
+    extraBits = data & 8u;
+  } else {
+    p1.x = pos.x + g_DirectionCoord[0];
+    p1.y = pos.y + g_DirectionCoord[1];
+    p1.z = pos.z + g_DirectionCoord[2];
+    p2.x = pos.x + g_DirectionCoord[3];
+    p2.y = pos.y + g_DirectionCoord[4];
+    p2.z = pos.z + g_DirectionCoord[5];
+    v1 = world->getIndirectPowerLevelTo(reinterpret_cast<uintptr_t>(&p1), 1);
+    v2 = world->getIndirectPowerLevelTo(reinterpret_cast<uintptr_t>(&p2), 0);
+  }
+  int32_t const maxPower = (static_cast<int32_t>(v1) >= static_cast<int32_t>(v2))
+                               ? static_cast<int32_t>(v1)
+                               : static_cast<int32_t>(v2);
+  uint32_t const newPower =
+      (maxPower < 0) ? 0u : ((static_cast<uint32_t>(maxPower) & 0xfu) >> 1);
+  if (dirBits == newPower) {
+    return;
+  }
+  world->setBlockData(reinterpret_cast<uintptr_t>(&pos),
+                      static_cast<int>(newPower | extraBits), 2);
+  world->notifyBlock(reinterpret_cast<uintptr_t>(&p1), static_cast<int>(blockId), false);
+  world->notifyBlock(reinterpret_cast<uintptr_t>(&p2), static_cast<int>(blockId), false);
+  return;
 }
 
 static_assert(sizeof(BlockElectricResist_layout32) == 12, "sizeof mismatch for BlockElectricResist");

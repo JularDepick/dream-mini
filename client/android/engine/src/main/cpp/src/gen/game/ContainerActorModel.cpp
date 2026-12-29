@@ -3,6 +3,21 @@
 #include "gen/game/ContainerActorModel.h"
 #include "gen/th_abi.h"
 #include "game/gp8_rt.h"
+#include "game/World.h"
+#include "game/ClientPlayer.h"
+#include "game/cm_rt.h"
+#include "gen/game/CustomActorModelData.h"
+#include "gen/game/CustomModelMgr.h"
+#include "gen/game/GameEventQue.h"
+#include "gen/net/GameNetManager.h"
+#include "gen/net/netrt_globals.h"
+#include "ogre/core/OgreSingleton.h"
+#include "pb/generated/game_hc_pb.h"
+#include "pb/generated/game_common_pb.h"
+
+/* 原库源 typeinfo 槽 (镜像 0x01b7d200 / 0x01b8d0dc), 运行期填充; 恒等 __dynamic_cast 只取占位. */
+static int32_t g_camTiWorld = 0;
+static int32_t g_camTiVehicleWorld = 0;
 
 namespace {
 
@@ -44,8 +59,11 @@ undefined4 ContainerActorModel::canPutItem(int arg1)
   return 1;
 }
 
+// ---- onAttachUI @ 0x00dcb5d8 ----
 void ContainerActorModel::onAttachUI()
 {
+  f0008_u8 = 1;
+  netrt::gameEventQue()->postBackPackAttribChange();
 }
 
 // ---- onDetachUI @ 00dcb5ac
@@ -55,8 +73,28 @@ void ContainerActorModel::onDetachUI()
   return;
 }
 
-void ContainerActorModel::enterWorld(World*)
+// ---- enterWorld @ 0x00dcb648 ----
+void ContainerActorModel::enterWorld(World* a1)
 {
+  /* 非载具世界直接记 f0020; 载具世界先动态转到 VehicleWorld 记 f0024, 再取真实世界记 f0020.
+     f0050 为空且在载具世界(或世界非载具)时走 updateEntity 虚槽刷新实体. */
+  World *world = a1;
+  if (world->isVehicleWorld() != 0) {
+    uintptr_t const vw = __dynamic_cast(
+        reinterpret_cast<void *>(world),
+        *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g_camTiWorld)),
+        *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g_camTiVehicleWorld)), 0);
+    gpSetPtrSlot(*thAt<0x24, unsigned int>(this), vw);
+    uintptr_t const vt = *reinterpret_cast<uintptr_t *>(vw);
+    typedef uint32_t (*GetRealWorldFn)(uintptr_t);
+    GetRealWorldFn const getRealWorld = reinterpret_cast<GetRealWorldFn>(
+        *reinterpret_cast<uintptr_t *>(vt + thVSlot<0xe8>()));
+    world = reinterpret_cast<World *>(static_cast<uintptr_t>(getRealWorld(vw)));
+  }
+  gpSetPtrSlot(*thAt<0x20, unsigned int>(this), reinterpret_cast<uintptr_t>(world));
+  if (*thAt<0x50, unsigned int>(this) == 0) {
+    updateEntity();
+  }
 }
 
 // ---- leaveWorld @ 00dcb5c0
@@ -111,8 +149,30 @@ undefined4 ContainerActorModel::getItemAndAttrib(_cg_tmpl_google_protobuf_Repeat
   return 0;
 }
 
-void ContainerActorModel::syncCustomActorModelData(ClientPlayer*)
+// ---- syncCustomActorModelData @ 0x00dcd5d8 ----
+void ContainerActorModel::syncCustomActorModelData(ClientPlayer* a1)
 {
+  /* 玩家打开 UI 时把本容器的位置与地图号发给客户端; 否则交给 CustomModelMgr 记当前编辑数据. */
+  if (a1->hasUIControl() == 0) {
+    game::hc::PB_OpenEditActorModelHC pb;
+    game::common::PB_Vector3 *const pos = pb.mutable_ContainerPos();
+    pos->set_X(static_cast<int32_t>(*thAt<0x28, uint32_t>(this)));
+    pos->set_Y(static_cast<int32_t>(*thAt<0x2c, uint32_t>(this)));
+    pos->set_Z(static_cast<int32_t>(*thAt<0x30, uint32_t>(this)));
+    World *const world = reinterpret_cast<World *>(static_cast<uintptr_t>(*thAt<0x90, uint32_t>(a1)));
+    pb.set_MapID(static_cast<int32_t>(world->getCurMapID()));
+    GameNetManager::getInstance()->sendToClient(
+        static_cast<int>(a1->getUin()), game::common::PB_OPEN_EDIT_ACTORMODEL_HC,
+        *reinterpret_cast<google::protobuf::Message const *>(&pb), 0, true,
+        static_cast<PacketReliability>(3), static_cast<PacketPriority>(1), 0);
+    return;
+  }
+  CustomModelMgr *const mgr = Ogre::Singleton<CustomModelMgr>::ms_Singleton;
+  if (mgr == 0) {
+    return;
+  }
+  mgr->setCurEditActorModelData(*reinterpret_cast<CustomActorModelData *>(
+      reinterpret_cast<char *>(this) + 0x54));
 }
 
 void ContainerActorModel::updateCustomActorModelData(CustomActorModelData&)
