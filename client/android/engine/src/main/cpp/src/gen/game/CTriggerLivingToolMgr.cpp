@@ -5,9 +5,23 @@
 #include "gen/game/WCoord.h"
 #include "game/World.h"
 #include "game/ClientActorMgr.h"
+#include "gen/net/netrt_globals.h"
+#include "game/ClientManager.h"
+#include "game/SurviveGame.h"
+#include "game/ClientPlayer.h"
+#include "game/cm_rt.h"
 #include "gen/gnustl_abi.h"
 #include <cstdint>
 #include <cstring>
+
+static int32_t iTiClientGame = 0; /* 原库 GOT 槽 0x01bb67f4, typeinfo for ClientGame */
+static int32_t iTiSurviveGame = 0; /* 原库 GOT 槽 0x01bb67f8, typeinfo for SurviveGame */
+
+static inline int32_t floorDiv100(int32_t v)
+{
+  int32_t const q = v / 100;
+  return (v - q * 100 < 0) ? (q - 1) : q;
+}
 
 CTriggerLivingToolMgr::CTriggerLivingToolMgr()
 {
@@ -151,8 +165,48 @@ undefined4 CTriggerLivingToolMgr::getMainPlayer()
   return (undefined4)0;
 }
 
-void CTriggerLivingToolMgr::gotoLivingPos(int)
+// ---- gotoLivingPos @ 00b139d0 ----
+void CTriggerLivingToolMgr::gotoLivingPos(int id)
 {
+  int32_t *it = reinterpret_cast<int32_t *>(
+      static_cast<uintptr_t>(*thAt<0x10, uint32_t>(this)));
+  int32_t *const end = reinterpret_cast<int32_t *>(
+      static_cast<uintptr_t>(*thAt<0x14, uint32_t>(this)));
+  if (it == end) {
+    return;
+  }
+  while (*it != id) {
+    it += 10;
+    if (it == end) {
+      return;
+    }
+  }
+  ClientManager *const manager = netrt::clientManager();
+  if (manager == nullptr) {
+    return;
+  }
+  uint32_t const gameAddr = manager->getCurGame();
+  if (gameAddr == 0) {
+    return;
+  }
+  uintptr_t const cast = __dynamic_cast(
+      static_cast<uintptr_t>(gameAddr), *reinterpret_cast<uint32_t *>(&iTiClientGame),
+      *reinterpret_cast<uint32_t *>(&iTiSurviveGame), 0);
+  if (cast == 0) {
+    return;
+  }
+  uint32_t const playerAddr =
+      reinterpret_cast<SurviveGame *>(cast)->getMainPlayer();
+  if (playerAddr == 0) {
+    return;
+  }
+  WCoord target;
+  target.x = floorDiv100(it[6]);
+  target.y = floorDiv100(it[7]);
+  target.z = floorDiv100(it[8]);
+  reinterpret_cast<ClientPlayer *>(static_cast<uintptr_t>(playerAddr))
+      ->gotoBlockPos(reinterpret_cast<intptr_t>(&target));
+  return;
 }
 
 void CTriggerLivingToolMgr::leaveWorld()

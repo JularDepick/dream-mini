@@ -3,6 +3,406 @@
 #include "gen/game/PermitsManager.h"
 #include "gen/th_abi.h"
 #include "gen/gnustl_abi.h"
+#include "gen/net/GameNetManager.h"
+#include "gen/net/netrt_globals.h"
+#include "gen/render/Ogre_ScriptVM.h"
+#include "game/ClientManager.h"
+#include "game/ClientPlayer.h"
+#include "game/WorldManager.h"
+#include "game/phys_globals.h"
+#include "pb/generated/game_ch_pb.h"
+#include "pb/generated/game_common_pb.h"
+#include "pb/generated/game_hc_pb.h"
+#include <vector>
+
+namespace {
+
+/* 原库红黑树节点: +0 颜色(0 红 1 黑), +4 父, +8 左, +0xc 右, +0x10 键, +0x14 值. */
+inline uintptr_t pmPtr(uintptr_t addr)
+{
+  return static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(addr));
+}
+
+inline void pmSetPtr(uintptr_t addr, uintptr_t ptr)
+{
+  *reinterpret_cast<uint32_t *>(addr) = static_cast<uint32_t>(ptr);
+}
+
+inline uint32_t &pmColor(uintptr_t node)
+{
+  return *reinterpret_cast<uint32_t *>(node);
+}
+
+inline void pmRotateLeft(uintptr_t x, uintptr_t header)
+{
+  uintptr_t const rootSlot = header + 4;
+  uintptr_t const y = pmPtr(x + 0xc);
+  uintptr_t const beta = pmPtr(y + 8);
+  pmSetPtr(x + 0xc, beta);
+  if (beta != 0) {
+    pmSetPtr(beta + 4, x);
+  }
+  uintptr_t const xp = pmPtr(x + 4);
+  pmSetPtr(y + 4, xp);
+  if (x == pmPtr(rootSlot)) {
+    pmSetPtr(rootSlot, y);
+  } else if (x == pmPtr(xp + 8)) {
+    pmSetPtr(xp + 8, y);
+  } else {
+    pmSetPtr(xp + 0xc, y);
+  }
+  pmSetPtr(y + 8, x);
+  pmSetPtr(x + 4, y);
+}
+
+inline void pmRotateRight(uintptr_t x, uintptr_t header)
+{
+  uintptr_t const rootSlot = header + 4;
+  uintptr_t const y = pmPtr(x + 8);
+  uintptr_t const beta = pmPtr(y + 0xc);
+  pmSetPtr(x + 8, beta);
+  if (beta != 0) {
+    pmSetPtr(beta + 4, x);
+  }
+  uintptr_t const xp = pmPtr(x + 4);
+  pmSetPtr(y + 4, xp);
+  if (x == pmPtr(rootSlot)) {
+    pmSetPtr(rootSlot, y);
+  } else if (x == pmPtr(xp + 8)) {
+    pmSetPtr(xp + 8, y);
+  } else {
+    pmSetPtr(xp + 0xc, y);
+  }
+  pmSetPtr(y + 0xc, x);
+  pmSetPtr(x + 4, y);
+}
+
+template <typename KeyT>
+uintptr_t pmFindKey(uintptr_t treeBase, KeyT key)
+{
+  uintptr_t const header = treeBase + 4;
+  uintptr_t x = pmPtr(header + 4);
+  while (x != 0) {
+    KeyT const k = *reinterpret_cast<KeyT *>(x + 0x10);
+    if (key < k) {
+      x = pmPtr(x + 8);
+    } else if (k < key) {
+      x = pmPtr(x + 0xc);
+    } else {
+      return x;
+    }
+  }
+  return 0;
+}
+
+template <typename KeyT>
+uintptr_t pmInsertUnique(uintptr_t treeBase, KeyT key, uint32_t nodeSize, bool &inserted)
+{
+  uintptr_t const header = treeBase + 4;
+  uintptr_t root = pmPtr(header + 4);
+  uintptr_t parent = header;
+  bool left = true;
+  uintptr_t cur = root;
+  while (cur != 0) {
+    parent = cur;
+    KeyT const k = *reinterpret_cast<KeyT *>(cur + 0x10);
+    if (key < k) {
+      left = true;
+      cur = pmPtr(cur + 8);
+    } else if (k < key) {
+      left = false;
+      cur = pmPtr(cur + 0xc);
+    } else {
+      inserted = false;
+      return cur;
+    }
+  }
+  uintptr_t const node = reinterpret_cast<uintptr_t>(::operator new(nodeSize));
+  pmColor(node) = 0;
+  pmSetPtr(node + 4, parent);
+  pmSetPtr(node + 8, 0);
+  pmSetPtr(node + 0xc, 0);
+  *reinterpret_cast<KeyT *>(node + 0x10) = key;
+  if (nodeSize >= 0x18) {
+    *reinterpret_cast<uint32_t *>(node + 0x14) = 0;
+  }
+  if (root == 0) {
+    pmSetPtr(header + 4, node);
+    pmSetPtr(header + 8, node);
+    pmSetPtr(header + 0xc, node);
+    pmColor(node) = 1;
+    *reinterpret_cast<uint32_t *>(header + 0x10) += 1;
+    inserted = true;
+    return node;
+  }
+  if (left) {
+    pmSetPtr(parent + 8, node);
+  } else {
+    pmSetPtr(parent + 0xc, node);
+  }
+  if (pmPtr(header + 8) == 0 || (left && pmPtr(header + 8) == parent)) {
+    pmSetPtr(header + 8, node);
+  }
+  if (pmPtr(header + 0xc) == 0 || (!left && pmPtr(header + 0xc) == parent)) {
+    pmSetPtr(header + 0xc, node);
+  }
+  cur = node;
+  for (;;) {
+    uintptr_t const parentNode = pmPtr(cur + 4);
+    if (cur == pmPtr(header + 4) || pmColor(parentNode) != 0) {
+      break;
+    }
+    uintptr_t const grand = pmPtr(parentNode + 4);
+    if (parentNode == pmPtr(grand + 8)) {
+      uintptr_t const uncle = pmPtr(grand + 0xc);
+      if (uncle != 0 && pmColor(uncle) == 0) {
+        pmColor(parentNode) = 1;
+        pmColor(uncle) = 1;
+        pmColor(grand) = 0;
+        cur = grand;
+      } else {
+        if (cur == pmPtr(parentNode + 0xc)) {
+          cur = parentNode;
+          pmRotateLeft(cur, header);
+        }
+        pmColor(pmPtr(cur + 4)) = 1;
+        pmColor(grand) = 0;
+        pmRotateRight(grand, header);
+      }
+    } else {
+      uintptr_t const uncle = pmPtr(grand + 8);
+      if (uncle != 0 && pmColor(uncle) == 0) {
+        pmColor(parentNode) = 1;
+        pmColor(uncle) = 1;
+        pmColor(grand) = 0;
+        cur = grand;
+      } else {
+        if (cur == pmPtr(parentNode + 8)) {
+          cur = parentNode;
+          pmRotateRight(cur, header);
+        }
+        pmColor(pmPtr(cur + 4)) = 1;
+        pmColor(grand) = 0;
+        pmRotateLeft(grand, header);
+      }
+    }
+  }
+  pmColor(pmPtr(header + 4)) = 1;
+  *reinterpret_cast<uint32_t *>(header + 0x10) += 1;
+  inserted = true;
+  return node;
+}
+
+inline uintptr_t pmEraseNode(uintptr_t treeBase, uintptr_t z)
+{
+  uintptr_t const header = treeBase + 4;
+  uintptr_t const rootSlot = header + 4;
+  uintptr_t const leftmostSlot = header + 8;
+  uintptr_t const rightmostSlot = header + 0xc;
+  uintptr_t y = z;
+  uintptr_t x = 0;
+  uintptr_t xParent = 0;
+  if (pmPtr(y + 8) == 0) {
+    x = pmPtr(y + 0xc);
+    xParent = pmPtr(y + 4);
+    if (x != 0) {
+      pmSetPtr(x + 4, pmPtr(y + 4));
+    }
+    if (pmPtr(rootSlot) == y) {
+      pmSetPtr(rootSlot, x);
+    } else if (pmPtr(pmPtr(y + 4) + 8) == y) {
+      pmSetPtr(pmPtr(y + 4) + 8, x);
+    } else {
+      pmSetPtr(pmPtr(y + 4) + 0xc, x);
+    }
+  } else if (pmPtr(y + 0xc) == 0) {
+    x = pmPtr(y + 8);
+    xParent = pmPtr(y + 4);
+    if (x != 0) {
+      pmSetPtr(x + 4, pmPtr(y + 4));
+    }
+    if (pmPtr(rootSlot) == y) {
+      pmSetPtr(rootSlot, x);
+    } else if (pmPtr(pmPtr(y + 4) + 8) == y) {
+      pmSetPtr(pmPtr(y + 4) + 8, x);
+    } else {
+      pmSetPtr(pmPtr(y + 4) + 0xc, x);
+    }
+  } else {
+    y = pmPtr(y + 0xc);
+    while (pmPtr(y + 8) != 0) {
+      y = pmPtr(y + 8);
+    }
+    x = pmPtr(y + 0xc);
+    if (y != pmPtr(z + 0xc)) {
+      xParent = pmPtr(y + 4);
+      if (x != 0) {
+        pmSetPtr(x + 4, pmPtr(y + 4));
+      }
+      pmSetPtr(pmPtr(y + 4) + 8, x);
+      pmSetPtr(y + 0xc, pmPtr(z + 0xc));
+      pmSetPtr(pmPtr(z + 0xc) + 4, y);
+    } else {
+      xParent = y;
+    }
+    if (pmPtr(rootSlot) == z) {
+      pmSetPtr(rootSlot, y);
+    } else if (pmPtr(pmPtr(z + 4) + 8) == z) {
+      pmSetPtr(pmPtr(z + 4) + 8, y);
+    } else {
+      pmSetPtr(pmPtr(z + 4) + 0xc, y);
+    }
+    pmSetPtr(y + 4, pmPtr(z + 4));
+    uint32_t const tmpColor = pmColor(y);
+    pmColor(y) = pmColor(z);
+    pmColor(z) = tmpColor;
+    y = z;
+  }
+  if (pmPtr(leftmostSlot) == y) {
+    uintptr_t const yr = pmPtr(y + 0xc);
+    if (yr == 0) {
+      pmSetPtr(leftmostSlot, pmPtr(y + 4));
+    } else {
+      uintptr_t m = yr;
+      while (pmPtr(m + 8) != 0) {
+        m = pmPtr(m + 8);
+      }
+      pmSetPtr(leftmostSlot, m);
+    }
+  }
+  if (pmPtr(rightmostSlot) == y) {
+    uintptr_t const yl = pmPtr(y + 8);
+    if (yl == 0) {
+      pmSetPtr(rightmostSlot, pmPtr(y + 4));
+    } else {
+      uintptr_t m = yl;
+      while (pmPtr(m + 0xc) != 0) {
+        m = pmPtr(m + 0xc);
+      }
+      pmSetPtr(rightmostSlot, m);
+    }
+  }
+  if (pmColor(y) == 1) {
+    uintptr_t cur = x;
+    uintptr_t parent = xParent;
+    while (cur != pmPtr(rootSlot) && (cur == 0 || pmColor(cur) == 1)) {
+      if (cur == pmPtr(parent + 8)) {
+        uintptr_t w = pmPtr(parent + 0xc);
+        if (pmColor(w) == 0) {
+          pmColor(w) = 1;
+          pmColor(parent) = 0;
+          pmRotateLeft(parent, header);
+          w = pmPtr(parent + 0xc);
+        }
+        uintptr_t const wl = pmPtr(w + 8);
+        uintptr_t const wr = pmPtr(w + 0xc);
+        bool const leftBlack = (wl == 0 || pmColor(wl) == 1);
+        bool const rightBlack = (wr == 0 || pmColor(wr) == 1);
+        if (leftBlack && rightBlack) {
+          pmColor(w) = 0;
+          cur = parent;
+          parent = pmPtr(cur + 4);
+        } else {
+          if (wr == 0 || pmColor(wr) == 1) {
+            if (wl != 0) {
+              pmColor(wl) = 1;
+            }
+            pmColor(w) = 0;
+            pmRotateRight(w, header);
+            w = pmPtr(parent + 0xc);
+          }
+          pmColor(w) = pmColor(parent);
+          pmColor(parent) = 1;
+          uintptr_t const wr2 = pmPtr(w + 0xc);
+          if (wr2 != 0) {
+            pmColor(wr2) = 1;
+          }
+          pmRotateLeft(parent, header);
+          break;
+        }
+      } else {
+        uintptr_t w = pmPtr(parent + 8);
+        if (pmColor(w) == 0) {
+          pmColor(w) = 1;
+          pmColor(parent) = 0;
+          pmRotateRight(parent, header);
+          w = pmPtr(parent + 8);
+        }
+        uintptr_t const wl = pmPtr(w + 8);
+        uintptr_t const wr = pmPtr(w + 0xc);
+        bool const leftBlack = (wl == 0 || pmColor(wl) == 1);
+        bool const rightBlack = (wr == 0 || pmColor(wr) == 1);
+        if (leftBlack && rightBlack) {
+          pmColor(w) = 0;
+          cur = parent;
+          parent = pmPtr(cur + 4);
+        } else {
+          if (wl == 0 || pmColor(wl) == 1) {
+            if (wr != 0) {
+              pmColor(wr) = 1;
+            }
+            pmColor(w) = 0;
+            pmRotateLeft(w, header);
+            w = pmPtr(parent + 8);
+          }
+          pmColor(w) = pmColor(parent);
+          pmColor(parent) = 1;
+          uintptr_t const wl2 = pmPtr(w + 8);
+          if (wl2 != 0) {
+            pmColor(wl2) = 1;
+          }
+          pmRotateRight(parent, header);
+          break;
+        }
+      }
+    }
+    if (cur != 0) {
+      pmColor(cur) = 1;
+    }
+  }
+  return y;
+}
+
+template <typename KeyT>
+bool pmEraseKey(uintptr_t treeBase, KeyT key)
+{
+  uintptr_t const node = pmFindKey<KeyT>(treeBase, key);
+  if (node == 0) {
+    return false;
+  }
+  uintptr_t const removed = pmEraseNode(treeBase, node);
+  ::operator delete(reinterpret_cast<void *>(removed));
+  *reinterpret_cast<uint32_t *>(treeBase + 4 + 0x10) -= 1;
+  return true;
+}
+
+void pmEraseSubtree(uintptr_t node)
+{
+  if (node == 0) {
+    return;
+  }
+  pmEraseSubtree(pmPtr(node + 0xc));
+  uintptr_t const left = pmPtr(node + 8);
+  ::operator delete(reinterpret_cast<void *>(node));
+  pmEraseSubtree(left);
+}
+
+template <typename Fn>
+bool pmInorderWhile(uintptr_t node, Fn &fn)
+{
+  if (node == 0) {
+    return true;
+  }
+  if (!pmInorderWhile(pmPtr(node + 8), fn)) {
+    return false;
+  }
+  if (!fn(node)) {
+    return false;
+  }
+  return pmInorderWhile(pmPtr(node + 0xc), fn);
+}
+
+} /* namespace */
 
 PermitsManager::PermitsManager()
 {
@@ -40,8 +440,23 @@ bool PermitsManager::HasSetPlayerPermit(int)
   return (bool)0;
 }
 
-void PermitsManager::banItem(int, bool)
+/* ---- banItem @ 00a6ea50 ---- */
+void PermitsManager::banItem(int arg1, bool arg2)
 {
+  if (arg2 && *reinterpret_cast<uint8_t *>(this) != 0) {
+    return;
+  }
+  bool const banned = isItemBan(arg1) != 0;
+  if (arg2 == banned) {
+    return;
+  }
+  uintptr_t const treeBase = reinterpret_cast<uintptr_t>(this) + 0x0c;
+  if (arg2) {
+    bool inserted = false;
+    pmInsertUnique<int32_t>(treeBase, static_cast<int32_t>(arg1), 0x14, inserted);
+  } else {
+    pmEraseKey<int32_t>(treeBase, static_cast<int32_t>(arg1));
+  }
 }
 
 bool PermitsManager::canCSPermit(int, int, int)
@@ -85,8 +500,17 @@ int PermitsManager::changeToRealHost(int hostUin)
   return hostUin;
 }
 
+/* ---- clearMutePlayers @ 00a71008 ---- */
 void PermitsManager::clearMutePlayers()
 {
+  uintptr_t const treeBase = reinterpret_cast<uintptr_t>(this) + 0x3c;
+  uintptr_t const header = treeBase + 4;
+  pmEraseSubtree(pmPtr(header + 4));
+  pmSetPtr(header + 4, 0);
+  pmSetPtr(header + 8, header);
+  pmSetPtr(header + 0xc, header);
+  *reinterpret_cast<uint32_t *>(header + 0x10) = 0;
+  sendPermitMsg(0);
 }
 
 // ---- getAllMuteMode @ 00a6e7b0
@@ -285,8 +709,23 @@ bool PermitsManager::isUinInSpeakingWhitelitst(unsigned int uin)
   return (bool)(node != end ? 1u : 0u);
 }
 
-void PermitsManager::leaveRoom(int)
+/* ---- leaveRoom @ 00a6f97c ---- */
+void PermitsManager::leaveRoom(int arg1)
 {
+  ClientManager *const client = netrt::clientManager();
+  if (client == 0 || client->getRoomHostType() != 2u) {
+    return;
+  }
+  int const hostUin = changeToRealHost(arg1);
+  uintptr_t const treeBase = reinterpret_cast<uintptr_t>(this) + 0x70;
+  uintptr_t const node = pmFindKey<int32_t>(treeBase, hostUin);
+  if (node == 0) {
+    return;
+  }
+  saveCSPermitData(hostUin);
+  uintptr_t const removed = pmEraseNode(treeBase, node);
+  ::operator delete(reinterpret_cast<void *>(removed));
+  *reinterpret_cast<uint32_t *>(treeBase + 4 + 0x10) -= 1;
 }
 
 int PermitsManager::loadCSPermitData(int)
@@ -359,8 +798,16 @@ void PermitsManager::sendCSClientPermitMsg(int)
 {
 }
 
-void PermitsManager::sendCSHostAutoMuteMsg(int)
+/* ---- sendCSHostAutoMuteMsg @ 00a71e80 ---- */
+void PermitsManager::sendCSHostAutoMuteMsg(int arg1)
 {
+  game::ch::PB_CSRentRoomAutoMuteCH msg;
+  msg.set_SpamPreventionMinutes(static_cast<uint32_t>(arg1));
+  GameNetManager *const net = GameNetManager::getInstance();
+  net->sendToHost(
+      static_cast<game::common::ePBMsgCode>(0x1798),
+      *reinterpret_cast<google::protobuf::Message const *>(&msg), 0,
+      static_cast<PacketReliability>(3), static_cast<PacketPriority>(1));
 }
 
 void PermitsManager::sendCSHostPermitMsg(int, int, bool, int, bool)
@@ -375,8 +822,62 @@ void PermitsManager::sendCSOneAuthorityToHost(int, int, int)
 {
 }
 
-void PermitsManager::sendPermitMsg(int)
+/* ---- sendPermitMsg @ 00a70da4 ---- */
+void PermitsManager::sendPermitMsg(int arg1)
 {
+  if (*reinterpret_cast<uint8_t *>(reinterpret_cast<char *>(this) + 1) == 0) {
+    return;
+  }
+  Ogre::ScriptVM *const vm = Ogre::ScriptVM::game();
+  if (vm != 0) {
+    vm->callFunction("OnChangePermits", "i", arg1);
+  }
+  game::hc::PB_PlayerPermitHC msg;
+  msg.set_RoomFlags(*reinterpret_cast<uint32_t const *>(reinterpret_cast<char const *>(this) + 4));
+  msg.set_SpamPreventionMinutes(
+      *reinterpret_cast<uint32_t const *>(reinterpret_cast<char const *>(this) + 8));
+  uintptr_t const banBase = reinterpret_cast<uintptr_t>(this) + 0x0c;
+  auto addBan = [&msg](uintptr_t node) -> bool {
+    msg.add_BanItems(*reinterpret_cast<int32_t const *>(node + 0x10));
+    return msg.BanItems_size() <= 31;
+  };
+  pmInorderWhile(pmPtr(banBase + 4 + 4), addBan);
+  uintptr_t const muteBase = reinterpret_cast<uintptr_t>(this) + 0x3c;
+  auto addMute = [&msg](uintptr_t node) -> bool {
+    msg.add_MutePlayerlist(*reinterpret_cast<uint32_t const *>(node + 0x10));
+    return true;
+  };
+  pmInorderWhile(pmPtr(muteBase + 4 + 4), addMute);
+  uintptr_t const whiteBase = reinterpret_cast<uintptr_t>(this) + 0x24;
+  auto addWhite = [&msg](uintptr_t node) -> bool {
+    msg.add_PlayerSpeakingWhitelist(*reinterpret_cast<uint32_t const *>(node + 0x10));
+    return true;
+  };
+  pmInorderWhile(pmPtr(whiteBase + 4 + 4), addWhite);
+  if (arg1 == 0) {
+    WorldManager *const wm = reinterpret_cast<WorldManager *>(g_WorldMgr);
+    if (wm != 0) {
+      std::vector<ClientPlayer *> players;
+      wm->getAllPlayers(reinterpret_cast<uintptr_t>(&players));
+      for (ClientPlayer *const player : players) {
+        uint32_t const uin = player->getUin();
+        msg.set_PlayerFlags(getPlayerPermits(static_cast<int>(uin)));
+        GameNetManager *const net = GameNetManager::getInstance();
+        net->sendToClient(
+            static_cast<int>(uin),
+            static_cast<game::common::ePBMsgCode>(0xfba),
+            *reinterpret_cast<google::protobuf::Message const *>(&msg), 0, true,
+            static_cast<PacketReliability>(3), static_cast<PacketPriority>(1), 0);
+      }
+      return;
+    }
+  }
+  msg.set_PlayerFlags(getPlayerPermits(arg1));
+  GameNetManager *const net = GameNetManager::getInstance();
+  net->sendToClient(
+      arg1, static_cast<game::common::ePBMsgCode>(0xfba),
+      *reinterpret_cast<google::protobuf::Message const *>(&msg), 0, true,
+      static_cast<PacketReliability>(3), static_cast<PacketPriority>(1), 0);
 }
 
 void PermitsManager::setAllMuteMode(bool arg1)
@@ -470,12 +971,36 @@ void PermitsManager::setPlayerMute(unsigned int)
 {
 }
 
-void PermitsManager::setPlayerMute(unsigned int, bool)
+/* ---- setPlayerMute @ 00a71620 ---- */
+void PermitsManager::setPlayerMute(unsigned int arg1, bool arg2)
 {
+  uintptr_t const treeBase = reinterpret_cast<uintptr_t>(this) + 0x3c;
+  if (arg2) {
+    bool inserted = false;
+    pmInsertUnique<uint32_t>(treeBase, arg1, 0x14, inserted);
+  } else {
+    pmEraseKey<uint32_t>(treeBase, arg1);
+  }
+  ClientManager *const client = netrt::clientManager();
+  if (client != 0 && client->getRoomHostType() == 2u) {
+    sendCSHostPermitMsg(static_cast<int>(arg1), 6, arg2, 0, false);
+    return;
+  }
+  setPlayerGamePermits(static_cast<int>(arg1), 2, 6, arg2);
+  sendPermitMsg(static_cast<int>(arg1));
 }
 
-void PermitsManager::setPlayerPermits(int, int)
+/* ---- setPlayerPermits @ 00a6fc58 ---- */
+void PermitsManager::setPlayerPermits(int arg1, int arg2)
 {
+  if (*reinterpret_cast<uint8_t *>(this) != 0) {
+    return;
+  }
+  uintptr_t const treeBase = reinterpret_cast<uintptr_t>(this) + 0x54;
+  bool inserted = false;
+  uintptr_t const node = pmInsertUnique<int32_t>(
+      treeBase, arg1, 0x18, inserted);
+  *reinterpret_cast<int32_t *>(node + 0x14) = arg2;
 }
 
 // ---- setRandSpawnMode @ 00a6e78c ----
@@ -503,8 +1028,17 @@ void PermitsManager::setSpamPreventionMinutes(int arg1)
   return;
 }
 
-void PermitsManager::setUinSpeakingWhitelist(unsigned int, bool)
+/* ---- setUinSpeakingWhitelist @ 00a70fc8 ---- */
+void PermitsManager::setUinSpeakingWhitelist(unsigned int arg1, bool arg2)
 {
+  uintptr_t const treeBase = reinterpret_cast<uintptr_t>(this) + 0x24;
+  if (arg2) {
+    bool inserted = false;
+    pmInsertUnique<uint32_t>(treeBase, arg1, 0x14, inserted);
+  } else {
+    pmEraseKey<uint32_t>(treeBase, arg1);
+  }
+  sendPermitMsg(static_cast<int>(arg1));
 }
 
 void PermitsManager::updateCSPermitMsgByClient(int, game::ch::PB_CSPlayerPermitCH&)

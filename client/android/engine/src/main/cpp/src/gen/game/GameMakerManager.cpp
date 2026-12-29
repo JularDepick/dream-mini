@@ -6,7 +6,24 @@
 #include "gen/game/WCoord.h"
 #include "gen/gnustl_abi.h"
 #include "gen/game/Ogre.h"
+#include "gen/game/BackPack.h"
+#include "gen/game/BaseSettingManager.h"
+#include "gen/game/MiniCodeManager.h"
+#include "gen/game/ObserverEvent.h"
+#include "gen/game/ObserverEventManager.h"
+#include "gen/game/WorldContainerMgr.h"
+#include "gen/net/GameNetManager.h"
+#include "gen/net/netrt_globals.h"
+#include "game/ActorLocoMotion.h"
+#include "game/ClientActorMgr.h"
+#include "game/ClientPlayer.h"
+#include "game/World.h"
+#include "game/WorldManager.h"
+#include "game/phys_globals.h"
+#include "ogre/core/OgreSingleton.h"
+#include "pb/generated/game_hc_pb.h"
 #include <cstring>
+#include <list>
 #include <vector>
 
 namespace {
@@ -16,6 +33,12 @@ struct GameItemEntry {
   uint32_t nameRep;
 };
 static_assert(sizeof(GameItemEntry) == 0x20, "GameItemEntry layout");
+
+/* 原库条目 0x14 字节: 规则模组以 20 字节步长拷入 vector. */
+struct GameRuleModEntry {
+  unsigned char bytes[0x14];
+};
+static_assert(sizeof(GameRuleModEntry) == 0x14, "GameRuleModEntry layout");
 }  // namespace
 
 GameMakerManager::GameMakerManager()
@@ -431,8 +454,15 @@ void GameMakerManager::addGameReviveItem(GameInitItem const& a1)
   return;
 }
 
-void GameMakerManager::addRuleMod(GameRuleMod const&)
+void GameMakerManager::addRuleMod(GameRuleMod const& a1)
 {
+  /* 原库把 0x14 字节的规则模组条目压入 +0x48 的 vector, 容量不足翻倍. */
+  std::vector<GameRuleModEntry>& vec =
+      *reinterpret_cast<std::vector<GameRuleModEntry> *>(reinterpret_cast<char *>(this) + 0x48);
+  GameRuleModEntry entry;
+  std::memcpy(entry.bytes, reinterpret_cast<char const *>(&a1), 0x14);
+  vec.push_back(entry);
+  return;
 }
 
 void GameMakerManager::addTeamDieTimes(int p1)
@@ -450,8 +480,23 @@ void GameMakerManager::addTeamDieTimes(int p1)
   return;
 }
 
-void GameMakerManager::addTeamScore(int, int)
+void GameMakerManager::addTeamScore(int team, int score)
 {
+  /* 阶段 5 或队伍越界直接返回; 累加队伍分数后按规则 0x2b/0x2c 判定通关. */
+  if (f0060_u32 == 5u) return;
+  if ((uint32_t)team > 6u) return;
+  int32_t& teamScore = *reinterpret_cast<int32_t *>(
+      reinterpret_cast<char *>(this) + 0xaf0 + (uintptr_t)(uint32_t)team * 0x10);
+  teamScore += score;
+  if (!(rb_asf((uint32_t)getRuleOptionVal((GAMEMAKER_RULE)0x2b)) > 0.0f)) return;
+  int32_t& accum = *reinterpret_cast<int32_t *>(
+      reinterpret_cast<char *>(this) + 0xafc + (uintptr_t)(uint32_t)team * 0x10);
+  accum += score;
+  float const target = rb_asf((uint32_t)getRuleOptionVal((GAMEMAKER_RULE)0x2c));
+  if (!(static_cast<float>(accum) >= target)) return;
+  accum = 0;
+  f005c_u32 = f0058_u32;
+  setCustomGameStage((CGAME_STAGE_TYPE)5, 0);
 }
 
 void GameMakerManager::allPlayerGotoSpawnPoint(bool)
@@ -462,20 +507,54 @@ void GameMakerManager::allPlayerInit()
 {
 }
 
-void GameMakerManager::appendFixedPoint(int, WCoord const&)
+void GameMakerManager::appendFixedPoint(int team, WCoord const& w)
 {
+  /* 队伍 999 忽略; 越界记日志; 否则写入该队固定点槽 (0x408 + team*12 + 4). */
+  if (team == 999) return;
+  if ((uint32_t)team > 6u) {
+    Ogre::LogSetCurParam("F:/trunk/env2/client/miniGame/iworld/mod/GameMakerManager.cpp", 0x96a, 8);
+    Ogre::LogMessage("GameMakerManager::appendFixedPoint error! teamid=%d", team);
+    return;
+  }
+  char *const slot = reinterpret_cast<char *>(this) + (uintptr_t)(uint32_t)team * 0xc + 0x408;
+  *reinterpret_cast<int32_t *>(slot + 4) = w.x;
+  *reinterpret_cast<int32_t *>(slot + 8) = w.y;
+  *reinterpret_cast<int32_t *>(slot + 0xc) = w.z;
 }
 
-void GameMakerManager::appendInitialPoint(int, WCoord const&)
+void GameMakerManager::appendInitialPoint(int team, WCoord const& w)
 {
+  /* 越界记日志; 否则写入该队初始点槽 (0x70 + team*12). */
+  if ((uint32_t)team > 6u) {
+    Ogre::LogSetCurParam("F:/trunk/env2/client/miniGame/iworld/mod/GameMakerManager.cpp", 0x6b0, 8);
+    Ogre::LogMessage("GameMakerManager::appendInitialPoint error! teamid=%d", team);
+    return;
+  }
+  char *const slot = reinterpret_cast<char *>(this) + (uintptr_t)(uint32_t)team * 0xc + 0x70;
+  *reinterpret_cast<int32_t *>(slot) = w.x;
+  *reinterpret_cast<int32_t *>(slot + 4) = w.y;
+  *reinterpret_cast<int32_t *>(slot + 8) = w.z;
 }
 
 void GameMakerManager::appendPrePoint(int, WCoord const&)
 {
 }
 
-void GameMakerManager::appendReadyInitialPoint(int, WCoord const&)
+void GameMakerManager::appendReadyInitialPoint(int team, WCoord const& w)
 {
+  /* 越界记日志; 否则向该队准备初始点链表尾部追加不重复的坐标. */
+  if ((uint32_t)team > 6u) {
+    Ogre::LogSetCurParam("F:/trunk/env2/client/miniGame/iworld/mod/GameMakerManager.cpp", 0x99a, 8);
+    Ogre::LogMessage("GameMakerManager::appendReadyInitialPoint error! teamid=%d", team);
+    return;
+  }
+  std::list<WCoord>* const lists =
+      reinterpret_cast<std::list<WCoord> *>(rbGetPtrSlot(f0064_ptr));
+  std::list<WCoord>& list = lists[(uint32_t)team];
+  for (WCoord const& pt : list) {
+    if (pt.x == w.x && pt.y == w.y && pt.z == w.z) return;
+  }
+  list.push_back(w);
 }
 
 void GameMakerManager::appendSpawnPoint(int, WCoord const&)
@@ -507,14 +586,58 @@ undefined4 GameMakerManager::checkLifeNum(int)
 
 void GameMakerManager::clearDataByResetRound()
 {
+  /* 重置回合: 清容器; 非远程再清怪物, 并把除本机外玩家的 uin 列表随 ResetRoundHC 下发. */
+  WorldManager* const wm = reinterpret_cast<WorldManager *>(rbGetPtrSlot(f0020_u32));
+  World* const world = reinterpret_cast<World *>(
+      static_cast<uintptr_t>(wm->getWorld(0)));
+  uintptr_t const containerMgr = static_cast<uintptr_t>(world->getContainerMgr());
+  if (containerMgr != 0) {
+    reinterpret_cast<WorldContainerMgr *>(containerMgr)->clearContainers();
+  }
+  if (world->isRemoteMode()) return;
+  uintptr_t const actorMgr = static_cast<uintptr_t>(world->getActorMgr());
+  if (actorMgr != 0) {
+    reinterpret_cast<ClientActorMgr *>(actorMgr)->clearMobs();
+  }
+
+  game::hc::PB_ResetRoundHC msg;
+  std::vector<int> uins;
+  std::vector<ClientPlayer*> players;
+  WorldManager* const globalWm = reinterpret_cast<WorldManager *>(g_WorldMgr);
+  globalWm->getAllPlayers(reinterpret_cast<uintptr_t>(&players));
+  ClientPlayer* const localPlayer = netrt::gsingleton<ClientPlayer>(netrt::kSlotPlayerCtrl);
+  for (ClientPlayer* const player : players) {
+    if (player->getUin() == localPlayer->getUin()) continue;
+    uins.push_back(static_cast<int>(player->getUin()));
+  }
+  if (!uins.empty()) {
+    GameNetManager::getInstance()->sendToClientMulti(
+        uins.data(), static_cast<int>(uins.size()),
+        static_cast<game::common::ePBMsgCode>(0x1399),
+        (*(google::protobuf::Message *)(uintptr_t)(&msg)), 0, true,
+        static_cast<PacketReliability>(3), static_cast<PacketPriority>(1), 0);
+  }
 }
 
 void GameMakerManager::clearEventScripts()
 {
+  /* 把 +0x54 的事件脚本串赋成空区间 ("", 0), 再清 WES 函数指针. */
+  gnustl_abi::assign_range(f0054_u32, "", 0);
+  clearWESFuncs();
 }
 
 void GameMakerManager::clearWESFuncs()
 {
+  /* 逐个清除 ScriptVM 中 13 个 WES 脚本用户类型指针. */
+  static char const *const kNames[] = {
+      "wes_gamestart", "wes_gameend", "wes_gamerun", "wes_game_timeover",
+      "wes_player_die", "wes_player_revive", "wes_enter_teamid", "wes_gameload",
+      "wes_player_init", "wes_on_chunkgen", "wes_gamestart_client",
+      "wes_gamerun_client", "wes_gameend_client"};
+  Ogre::ScriptVM* const vm = Ogre::ScriptVM::game();
+  for (char const *const name : kNames) {
+    vm->clearUserTypePointer(name);
+  }
 }
 
 void GameMakerManager::confirmInitialPoint()
@@ -523,6 +646,20 @@ void GameMakerManager::confirmInitialPoint()
 
 void GameMakerManager::doGameEnd()
 {
+  /* 教育版强制结束并清阶段; 否则仅当前阶段非 4 时同步玩家信息并切到阶段 4. */
+  MiniCodeManager* const mgr = reinterpret_cast<MiniCodeManager *>(
+      static_cast<uintptr_t>(static_cast<uint32_t>(MiniCodeManager::getInstance())));
+  if (mgr->isEduVersion() != 0) {
+    WorldManager* const wm = reinterpret_cast<WorldManager *>(rbGetPtrSlot(f0020_u32));
+    wm->syncAllPlayerInfo(0, false);
+    setCustomGameStage((CGAME_STAGE_TYPE)4, 0);
+    f0060_u32 = 0;
+    return;
+  }
+  if (f0060_u32 == 4u) return;
+  WorldManager* const wm = reinterpret_cast<WorldManager *>(rbGetPtrSlot(f0020_u32));
+  wm->syncAllPlayerInfo(0, false);
+  setCustomGameStage((CGAME_STAGE_TYPE)4, 0);
 }
 
 void GameMakerManager::doGameEndWithWinner(int)
@@ -533,12 +670,37 @@ void GameMakerManager::doGamePreStart()
 {
 }
 
-void GameMakerManager::eraseFixedPoint(int, WCoord const&)
+void GameMakerManager::eraseFixedPoint(int team, WCoord const& w)
 {
+  /* 队伍 999 忽略; 越界记日志; 匹配坐标则把该格复原为未设置哨兵 (0,-1,0). */
+  if (team == 999) return;
+  if ((uint32_t)team > 6u) {
+    Ogre::LogSetCurParam("F:/trunk/env2/client/miniGame/iworld/mod/GameMakerManager.cpp", 0x976, 8);
+    Ogre::LogMessage("GameMakerManager::eraseFixedPoint error! teamid=%d", team);
+    return;
+  }
+  char *const slot = reinterpret_cast<char *>(this) + (uintptr_t)(uint32_t)team * 0xc + 0x408;
+  int32_t *const pt = reinterpret_cast<int32_t *>(slot + 4);
+  if (pt[0] != w.x || pt[1] != w.y || pt[2] != w.z) return;
+  pt[0] = 0;
+  pt[1] = -1;
+  pt[2] = 0;
 }
 
-void GameMakerManager::eraseInitialPoint(int, WCoord const&)
+void GameMakerManager::eraseInitialPoint(int team, WCoord const& w)
 {
+  /* 越界记日志; 匹配坐标则把该队初始点复原为未设置哨兵 (0,-1,0). */
+  if ((uint32_t)team > 6u) {
+    Ogre::LogSetCurParam("F:/trunk/env2/client/miniGame/iworld/mod/GameMakerManager.cpp", 0x6bf, 8);
+    Ogre::LogMessage("GameMakerManager::eraseInitialPoint error! teamid=%d", team);
+    return;
+  }
+  int32_t *const pt = reinterpret_cast<int32_t *>(
+      reinterpret_cast<char *>(this) + (uintptr_t)(uint32_t)team * 0xc + 0x70);
+  if (pt[0] != w.x || pt[1] != w.y || pt[2] != w.z) return;
+  pt[0] = 0;
+  pt[1] = -1;
+  pt[2] = 0;
 }
 
 void GameMakerManager::erasePrePoint(int, WCoord const&)
@@ -585,8 +747,24 @@ int * GameMakerManager::findGameRuleMod(RULEMOD_TYPE type)
   return piVar3;
 }
 
-void GameMakerManager::getFixedPoint(int)
+WCoord GameMakerManager::getFixedPoint(int team)
 {
+  /* 越界记日志并返回哨兵 (0,-1,0); 否则返回该队固定点槽 (0x408 + team*12 + 4). */
+  WCoord out;
+  if ((uint32_t)team > 6u) {
+    Ogre::LogSetCurParam("F:/trunk/env2/client/miniGame/iworld/mod/GameMakerManager.cpp", 0x983, 8);
+    Ogre::LogMessage("GameMakerManager::getFixedPoint error! teamid=%d", team);
+    out.x = 0;
+    out.y = -1;
+    out.z = 0;
+    return out;
+  }
+  char const *const slot = reinterpret_cast<char const *>(this) +
+      (uintptr_t)(uint32_t)team * 0xc + 0x408;
+  out.x = *reinterpret_cast<int32_t const *>(slot + 4);
+  out.y = *reinterpret_cast<int32_t const *>(slot + 8);
+  out.z = *reinterpret_cast<int32_t const *>(slot + 0xc);
+  return out;
 }
 
 undefined4 * GameMakerManager::getInitialPoint(int)
@@ -700,16 +878,61 @@ void GameMakerManager::initPlayerAttr(ClientPlayer*)
 {
 }
 
-void GameMakerManager::initPlayerBaseItem(ClientPlayer*, int, int)
+void GameMakerManager::initPlayerBaseItem(ClientPlayer* player, int start, int team)
 {
+  /* 按队伍自定义基础物品配置补齐背包, 无有效物品的格写入空物品. */
+  WorldManager* const wm = reinterpret_cast<WorldManager *>(rbGetPtrSlot(f0020_u32));
+  BaseSettingManager* const setting = reinterpret_cast<BaseSettingManager *>(
+      static_cast<uintptr_t>(wm->fld_0x20_u32()));
+  if (setting == 0) return;
+  if (setting->getCustomFuncState(8, team) == 0) return;
+  int const count = start == 0 ? 30 : (start == 8000 ? 5 : 8);
+  int const end = start + count;
+  for (int i = start; i < end; ++i) {
+    uintptr_t const item = static_cast<uintptr_t>(setting->getPlayerBaseItem(i, team));
+    if (item != 0 && *reinterpret_cast<uint16_t const *>(item) != 0) {
+      int const id = static_cast<int>(*reinterpret_cast<uint16_t const *>(item));
+      int const flag = static_cast<int>(*reinterpret_cast<uint8_t const *>(item + 4));
+      BackPack* const pack = reinterpret_cast<BackPack *>(
+          static_cast<uintptr_t>(player->getBackPack()));
+      pack->setItem(id, i, flag, "");
+    } else {
+      BackPack* const pack = reinterpret_cast<BackPack *>(
+          static_cast<uintptr_t>(player->getBackPack()));
+      pack->setItem(0, i, 0, "");
+    }
+  }
 }
 
-void GameMakerManager::initPlayerDir(ClientPlayer*)
+void GameMakerManager::initPlayerDir(ClientPlayer* player)
 {
+  /* 取玩家队伍的配置朝向作为 raw 旋转, 并把俯仰角清零. */
+  uint32_t const team = *reinterpret_cast<uint32_t const *>(
+      reinterpret_cast<char const *>(player) + 0x1c4);
+  uint32_t const raw = *reinterpret_cast<uint32_t const *>(
+      reinterpret_cast<char const *>(this) + 0x7a8 + (uintptr_t)team * 0x78);
+  ActorLocoMotion* const loco = reinterpret_cast<ActorLocoMotion *>(
+      static_cast<uintptr_t>(*reinterpret_cast<uint32_t const *>(
+          reinterpret_cast<char const *>(player) + 0xa8)));
+  loco->setRotateRaw(rb_asf(raw));
+  loco->setRotatePitch(0.0f);
 }
 
-void GameMakerManager::initPlayerPermit(ClientPlayer*)
+void GameMakerManager::initPlayerPermit(ClientPlayer* player)
 {
+  /* 从世界设置取该队许可状态, 清 0x400 位后写回玩家 +0x13c. */
+  if (player == 0) return;
+  WorldManager* const wm = reinterpret_cast<WorldManager *>(g_WorldMgr);
+  if (wm == 0) return;
+  BaseSettingManager* const setting = reinterpret_cast<BaseSettingManager *>(
+      static_cast<uintptr_t>(wm->fld_0x20_u32()));
+  if (setting == 0) return;
+  uint32_t const team = *reinterpret_cast<uint32_t const *>(
+      reinterpret_cast<char const *>(player) + 0x1c4);
+  uint32_t const state = static_cast<uint32_t>(
+      setting->getPermitStatesValue(static_cast<int>(team)));
+  *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(player) + 0x13c) =
+      state & 0xfbffu;
 }
 
 void GameMakerManager::load(FBSave::GameMakerData const*)
@@ -726,6 +949,13 @@ void GameMakerManager::loadGameRule(FBSave::CustomGameRule const*)
 
 void GameMakerManager::onGameLoad()
 {
+  /* 非远程且为 GameMaker 运行模式时触发加载脚本并广播 Game.Load 事件. */
+  WorldManager* const wm = reinterpret_cast<WorldManager *>(rbGetPtrSlot(f0020_u32));
+  if (wm->isRemote() != 0) return;
+  if (!wm->isGameMakerRunMode()) return;
+  callEventScript((WEVENT_SCRIPT_TYPE)7, 0, 0, 0, 0, 0);
+  ObserverEvent event;
+  Ogre::Singleton<ObserverEventManager>::ms_Singleton->OnTriggerEvent("Game.Load", &event);
 }
 
 void GameMakerManager::onGameStart(bool, int)
@@ -801,8 +1031,25 @@ void GameMakerManager::setPlayersResults(int, int)
 {
 }
 
-void GameMakerManager::setTeamDieTimes(int, int)
+void GameMakerManager::setTeamDieTimes(int team, int times)
 {
+  /* 999 忽略; 负队伍号写满 7 队; 0..6 写单队; 其余记日志. */
+  if (team == 999) return;
+  if (team < 0) {
+    for (int i = 0; i < 7; ++i) {
+      *reinterpret_cast<int32_t *>(
+          reinterpret_cast<char *>(this) + 0xaf8 + (uintptr_t)i * 0x10) = times;
+    }
+    return;
+  }
+  if (team > 6) {
+    Ogre::LogSetCurParam("F:/trunk/env2/client/miniGame/iworld/mod/GameMakerManager.cpp", 0x93e, 8);
+    Ogre::LogMessage("GameMakerManager::setTeamDieTimes_int_int error! teamid=%d,times=%d",
+                     team, times);
+    return;
+  }
+  *reinterpret_cast<int32_t *>(
+      reinterpret_cast<char *>(this) + 0xaf8 + (uintptr_t)team * 0x10) = times;
 }
 
 void GameMakerManager::setTeamResults(int, int)
@@ -825,6 +1072,18 @@ void GameMakerManager::tickRunMode()
 
 void GameMakerManager::tickRunModeClient()
 {
+  /* 阶段 3 时触发客户端运行事件; 准备帧可见后每 20 帧调用 TeamSelectedUpdate. */
+  if (f0060_u32 == 3u) {
+    callEventScript((WEVENT_SCRIPT_TYPE)0xb, 0, 0, 0, 0, 0);
+  }
+  if (getNeedShowPrepareFrame(1) != 0) return;
+  if (getNeedShowPrepareFrame(2) == 0) return;
+  int32_t const old = *reinterpret_cast<int32_t *>(
+      reinterpret_cast<char *>(this) + 0xb78);
+  *reinterpret_cast<int32_t *>(reinterpret_cast<char *>(this) + 0xb78) = old - 1;
+  if (old % 20 != 0) return;
+  Ogre::ScriptVM* const vm = Ogre::ScriptVM::game();
+  vm->callFunction("TeamSelectedUpdate", "i", (old + 0x13) / 20);
 }
 
 static_assert(sizeof(GameMakerManager_layout32) == 2932, "sizeof mismatch for GameMakerManager");

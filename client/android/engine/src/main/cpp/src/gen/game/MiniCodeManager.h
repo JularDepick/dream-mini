@@ -58,7 +58,7 @@ public:
   undefined1 getRule(int);  // 0x00fc6e5c
   void getSimilarity(char const*, char const*, char const*, bool);  // 0x00fc6a64
   undefined4 getSpecialItemDealer();  // 0x00fc6a5c
-  void getStrPos(int, int, int);  // 0x00fc5740
+  std::string getStrPos(int, int, int);  // 0x00fc5740 原库按值回传 string (sret)
   void getWorldLua(long long);  // 0x00fc4898
   void initShortcuts();  // 0x00fc4bc0
   undefined4 isEduScriptExist(long long, char const*);  // 0x00fc6eec, 返回槽在 r0

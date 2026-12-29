@@ -3,6 +3,15 @@
 #include "gen/game/Texture.h"
 #include "gen/th_abi.h"
 #include "gen/game/_rebuild32.h"
+#include "gen/render/Ogre_UIRenderer.h"
+#include "gen/game/FrameManager.h"
+#include "ogre/core/OgreRoot.h"
+#include <cmath>
+
+/* 原库 0x020e2900 全局单例指针槽 (g_pDisplay), 定义在 gen_globals_image.cpp. */
+extern uint32_t iRam020e2900;
+/* 原库 GOT 具名全局 g_pFrameMgr, 定义在 RichText.cpp. */
+extern "C" void *g_pFrameMgr;
 
 Texture::Texture()
 {
@@ -193,8 +202,49 @@ void Texture::CopyNineSquareUV(Texture* p1)
   *reinterpret_cast<int16_t *>(dst + 0x152) = s2;
 }
 
+// ---- DrawAsBackDrop @ 00f3fed0 ----
 void Texture::DrawAsBackDrop()
 {
+  int32_t screenParam = 0;
+  FrameManager *const frameMgr = static_cast<FrameManager *>(g_pFrameMgr);
+  uint32_t const blendFlags = *thAt<0xb4, uint32_t>(this);
+  uint32_t const leftRaw = *thAt<0x2c, uint32_t>(this);
+  uint32_t const rightRaw = *thAt<0x34, uint32_t>(this);
+  if ((blendFlags & 0x10u) != 0u && frameMgr != nullptr &&
+      static_cast<int32_t>(frameMgr->f0008_u32) ==
+          static_cast<int32_t>(rightRaw - leftRaw)) {
+    Ogre::Root *const root = Ogre::Root::getSingleton();
+    if (root != nullptr) {
+      screenParam = root->getScreenParam();
+    }
+  }
+  Ogre::UIRenderer *const renderer =
+      reinterpret_cast<Ogre::UIRenderer *>(static_cast<uintptr_t>(iRam020e2900));
+  renderer->BeginDraw(
+      reinterpret_cast<void *>(static_cast<uintptr_t>(*thAt<0xa0, uint32_t>(this))),
+      static_cast<Ogre::BlendModeType>(*thAt<0xa8, uint32_t>(this)), nullptr, 0.0f,
+      static_cast<int>(blendFlags),
+      static_cast<int>(static_cast<int16_t>(*thAt<0xd6, uint16_t>(this))));
+  int32_t const left = static_cast<int32_t>(leftRaw);
+  int32_t const top = static_cast<int32_t>(*thAt<0x30, uint32_t>(this));
+  int32_t const right = static_cast<int32_t>(rightRaw);
+  int32_t const bottom = static_cast<int32_t>(*thAt<0x38, uint32_t>(this));
+  float const x = static_cast<float>(left) - static_cast<float>(screenParam);
+  float const y = static_cast<float>(top);
+  float const w = static_cast<float>(right - left) +
+                  static_cast<float>(screenParam << 1);
+  float const h = static_cast<float>(bottom - top);
+  TextureUV uv;
+  uv.v[0] = static_cast<int16_t>(static_cast<uint16_t>(*thAt<0xc0, uint32_t>(this)));
+  uv.v[1] = static_cast<int16_t>(static_cast<uint16_t>(*thAt<0xc4, uint32_t>(this)));
+  uint16_t const edgeUv = *thAt<0xe2, uint16_t>(this);
+  uv.v[2] = static_cast<int16_t>(edgeUv);
+  uv.v[3] = static_cast<int16_t>(edgeUv);
+  uv.v[4] = 0;
+  uv.v[5] = 0;
+  AddDrawRect(x, y, w, h, *thAt<0xb0, uint32_t>(this), uv, 0u, true);
+  renderer->EndDraw();
+  return;
 }
 
 void Texture::DrawAsCenter()
@@ -225,8 +275,134 @@ void Texture::DrawBaseTriangle(Ogre::Vector2*, Ogre::Vector2*, int, float)
 {
 }
 
-void Texture::DrawBaseTriangleReverse(Ogre::Vector2*, Ogre::Vector2*, int, float)
+namespace {
+
+/* 角度倾斜系数: deg = atan(ratio) 转度, 按 (angle * deg) 或 (deg - angle * deg) 缩放后再转弧度求 tan. */
+float textureSkewTan(float ratio, float angle, bool oneMinus)
 {
+  float const deg =
+      static_cast<float>(std::atan(static_cast<double>(ratio))) * rb_asf(0x42652ee1u);
+  float const scaled = oneMinus ? (deg - angle * deg) : (angle * deg);
+  float const rad = scaled * rb_asf(0x3c8efa35u);
+  return static_cast<float>(std::tan(static_cast<double>(rad)));
+}
+
+/* 按方向编号 (param3 - 1) 生成三个顶点的 (x,y) 浮点对: v0 固定为 (x,y). */
+void textureFillTriangle(float *out, float x, float y, float w, float h, float angle, int idx)
+{
+  bool const ratioWH = (idx == 0 || idx == 3 || idx == 4 || idx == 7);
+  bool const oneMinus = (idx & 1) != 0;
+  float const ratio = ratioWH ? (w / h) : (h / w);
+  float const t = textureSkewTan(ratio, angle, oneMinus);
+  float vx1 = x;
+  float vy1 = y;
+  float vx2 = x;
+  float vy2 = y;
+  switch (idx) {
+    case 0:
+      vy1 = y - h;
+      vx2 = x - h * t;
+      vy2 = y - h;
+      break;
+    case 1:
+      vx1 = x - w;
+      vy1 = y - h;
+      vx2 = x - w;
+      vy2 = y - w * t;
+      break;
+    case 2:
+      vx1 = x - w;
+      vx2 = x - w;
+      vy2 = y + w * t;
+      break;
+    case 3:
+      vx1 = x - w;
+      vy1 = y + h;
+      vx2 = x - h * t;
+      vy2 = y + h;
+      break;
+    case 4:
+      vy1 = y + h;
+      vx2 = x + h * t;
+      vy2 = y + h;
+      break;
+    case 5:
+      vx1 = x + w;
+      vy1 = y + h;
+      vx2 = x + w;
+      vy2 = y + w * t;
+      break;
+    case 6:
+      vx1 = x + w;
+      vx2 = x + w;
+      vy2 = y - w * t;
+      break;
+    case 7:
+      vx1 = x + w;
+      vy1 = y - h;
+      vx2 = x + h * t;
+      vy2 = y - h;
+      break;
+    default:
+      break;
+  }
+  out[0] = x;
+  out[1] = y;
+  out[2] = vx1;
+  out[3] = vy1;
+  out[4] = vx2;
+  out[5] = vy2;
+}
+
+}
+
+// ---- DrawBaseTriangleReverse @ 00f41ec8 ----
+void Texture::DrawBaseTriangleReverse(Ogre::Vector2 *arg1, Ogre::Vector2 *arg2, int arg3,
+                                      float arg4)
+{
+  if (arg1 == 0 || arg2 == 0) {
+    return;
+  }
+  int32_t const left = *thAt<0x2c, int32_t>(this);
+  int32_t const top = *thAt<0x30, int32_t>(this);
+  int32_t const right = *thAt<0x34, int32_t>(this);
+  int32_t const bottom = *thAt<0x38, int32_t>(this);
+  float w = static_cast<float>(right - left);
+  float h = static_cast<float>(bottom - top);
+  float uSize = static_cast<float>(*thAt<0xc8, int32_t>(this));
+  float vSize = static_cast<float>(*thAt<0xcc, int32_t>(this));
+  float u0 = static_cast<float>(*thAt<0xc0, int32_t>(this));
+  float v0 = static_cast<float>(*thAt<0xc4, int32_t>(this));
+  float x0 = static_cast<float>(left);
+  float y0 = static_cast<float>(top);
+  if (static_cast<int16_t>(*thAt<0x154, uint16_t>(this)) == 7) {
+    w *= 0.5f;
+    h *= 0.5f;
+    x0 += w;
+    y0 += h;
+    uSize *= 0.5f;
+    vSize *= 0.5f;
+    u0 += uSize;
+    v0 += vSize;
+  }
+  int const idx = arg3 - 1;
+  if (idx < 0 || idx > 7) {
+    return;
+  }
+  float *const outPos = reinterpret_cast<float *>(arg1);
+  float *const outUv = reinterpret_cast<float *>(arg2);
+  textureFillTriangle(outPos, x0, y0, w, h, arg4, idx);
+  textureFillTriangle(outUv, u0, v0, uSize, vSize, arg4, idx);
+  Ogre::UIRenderer *const renderer =
+      reinterpret_cast<Ogre::UIRenderer *>(static_cast<uintptr_t>(iRam020e2900));
+  renderer->StretchTriangle(
+      *reinterpret_cast<Ogre::Vector2 *>(outPos + 4),
+      *reinterpret_cast<Ogre::Vector2 *>(outUv + 4),
+      *reinterpret_cast<Ogre::Vector2 *>(outPos),
+      *reinterpret_cast<Ogre::Vector2 *>(outUv),
+      *reinterpret_cast<Ogre::Vector2 *>(outPos + 2),
+      *reinterpret_cast<Ogre::Vector2 *>(outUv + 2), 0xffffffffu);
+  return;
 }
 
 void Texture::FixedNineSquareUVOffset(int a1, int a2)
@@ -313,8 +489,13 @@ void Texture::MirrorVertically()
   return;
 }
 
-void Texture::ReleaseTexture(char const*)
+void Texture::ReleaseTexture(char const* arg1)
 {
+  if (arg1 != 0 && *arg1 != '\0') {
+    Ogre::UIRenderer *const renderer =
+        reinterpret_cast<Ogre::UIRenderer *>(static_cast<uintptr_t>(iRam020e2900));
+    renderer->destroyUIByPath(arg1);
+  }
 }
 
 // ---- Rotate180 @ 00f3ecd4
@@ -530,8 +711,31 @@ void Texture::SetTexture(Ogre::Resource*)
 {
 }
 
-void Texture::SetTexture(char const*, bool, bool)
+// ---- SetTexture @ 00f3ed38 ----
+void Texture::SetTexture(char const *arg1, bool arg2, bool arg3)
 {
+  Ogre::UIRenderer *const renderer =
+      reinterpret_cast<Ogre::UIRenderer *>(static_cast<uintptr_t>(iRam020e2900));
+  if (arg1 == 0 || *arg1 == '\0') {
+    renderer->ReleaseUIRes(
+        reinterpret_cast<void *>(static_cast<uintptr_t>(*thAt<0xa0, uint32_t>(this))));
+    *thAt<0xa0, uint32_t>(this) = static_cast<uint32_t>(renderer->GetNullTexture());
+    return;
+  }
+  uint32_t const oldRes = *thAt<0xa0, uint32_t>(this);
+  int *const newRes = renderer->CreateTexture(
+      arg1, reinterpret_cast<int *>(thAt<0xb8>(this)),
+      reinterpret_cast<int *>(thAt<0xbc>(this)), true, false, arg3);
+  *thAt<0xa0, uint32_t>(this) =
+      static_cast<uint32_t>(reinterpret_cast<uintptr_t>(newRes));
+  renderer->ReleaseUIRes(reinterpret_cast<void *>(static_cast<uintptr_t>(oldRes)));
+  if (arg2) {
+    *thAt<0xc0, uint32_t>(this) = 0;
+    *thAt<0xc4, uint32_t>(this) = 0;
+    *thAt<0xc8, uint32_t>(this) = 0;
+    *thAt<0xcc, uint32_t>(this) = 0;
+  }
+  return;
 }
 
 // ---- SetTextureCentrally @ 00f3f0b8 ----
@@ -543,8 +747,19 @@ void Texture::SetTextureCentrally(char const *arg1, bool)
   return;
 }
 
-void Texture::SetTextureHuires(void*)
+void Texture::SetTextureHuires(void* arg1)
 {
+  if (arg1 != 0) {
+    Ogre::UIRenderer *const renderer =
+        reinterpret_cast<Ogre::UIRenderer *>(static_cast<uintptr_t>(iRam020e2900));
+    renderer->AddRef(arg1);
+  }
+  if (f00a0_u32 != 0) {
+    Ogre::UIRenderer *const renderer =
+        reinterpret_cast<Ogre::UIRenderer *>(static_cast<uintptr_t>(iRam020e2900));
+    renderer->ReleaseUIRes(reinterpret_cast<void *>(static_cast<uintptr_t>(f00a0_u32)));
+  }
+  f00a0_u32 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg1));
 }
 
 void Texture::SetTextureHuiresXml(char const*)
@@ -620,8 +835,19 @@ void Texture::setMask(Ogre::Resource*)
 {
 }
 
-void Texture::setMask(char const*)
+void Texture::setMask(char const* arg1)
 {
+  if (arg1 == 0 || *arg1 == '\0') {
+    return;
+  }
+  uint32_t const oldMask = f00a4_u32;
+  Ogre::UIRenderer *const renderer =
+      reinterpret_cast<Ogre::UIRenderer *>(static_cast<uintptr_t>(iRam020e2900));
+  int outW;
+  int outH;
+  int *const mask = renderer->CreateTexture(arg1, &outW, &outH, true, false, false);
+  f00a4_u32 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mask));
+  renderer->ReleaseUIRes(reinterpret_cast<void *>(static_cast<uintptr_t>(oldMask)));
 }
 
 // ---- setUvType @ 00f43084

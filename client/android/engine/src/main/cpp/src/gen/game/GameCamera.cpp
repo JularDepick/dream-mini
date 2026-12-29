@@ -8,6 +8,15 @@
 #include "gen/game/CameraModel.h"
 #include "gen/th_abi.h"
 #include "gen/render/Ogre_CameraAnimation.h"
+#include "gen/game/ChannelList.h"
+#include "gen/net/netrt_globals.h"
+#include "ogre/core/OgreSingleton.h"
+#include "gen/game/_rebuild32.h"
+#include "game/PlayerControl.h"
+#include "game/ClientManager.h"
+#include "game/World.h"
+#include "data/RecordPkgManager.h"
+#include "gen/render/Ogre_ScriptVM.h"
 
 GameCamera::GameCamera()
 {
@@ -155,6 +164,12 @@ undefined4 * GameCamera::getEyePos()
 
 Ogre::Vector3 GameCamera::getPosition()
 {
+  // 0x0072b8bc: 相机非空时取引擎相机 +0x8/+0xc/+0x10 三轴, 否则返回零向量.
+  uint32_t const cam = f0020_ptr;
+  if (cam == 0) {
+    return Ogre::Vector3();
+  }
+  return *reinterpret_cast<Ogre::Vector3 const *>(static_cast<uintptr_t>(cam) + 8);
 }
 
 undefined4 * GameCamera::getRotation()
@@ -177,8 +192,20 @@ void GameCamera::moveSide(float)
 {
 }
 
-void GameCamera::moveUp(float)
+void GameCamera::moveUp(float arg1)
 {
+  // 0x0072cdf8: 移动端(ClientManager::isMobile)位移放大 10 倍, 沿相机自身 Y 轴平移.
+  float dist = arg1;
+  ClientManager *const client = netrt::clientManager();
+  if (client != 0 && client->isMobile()) {
+    dist = dist * 10.0f;
+  }
+  uint32_t const cam = f0020_ptr;
+  if (cam != 0) {
+    Ogre::Vector3 const offset(0.0f, dist, 0.0f);
+    reinterpret_cast<Ogre::Camera *>(static_cast<uintptr_t>(cam))->moveCamera(offset);
+  }
+  return;
 }
 
 // ---- playAnim @ 0x0072d118
@@ -237,12 +264,47 @@ void GameCamera::setCameraMode(CameraModel* arg1)
   return;
 }
 
-void GameCamera::setFov(float)
+void GameCamera::setFov(float arg1)
 {
+  // 0x0072b730: 折叠屏设备(ChannelList::isCollapsableDevice)视野按 1.7 缩放, 再同步三个视野槽.
+  float fov = arg1;
+  ChannelList *const channels = Ogre::Singleton<ChannelList>::ms_Singleton;
+  if (channels != 0 && channels->isCollapsableDevice() != 0) {
+    fov = fov * 1.7f;
+  }
+  f0050_u32 = rb_fb(fov);
+  f0054_u32 = rb_fb(fov);
+  f0094_u32 = rb_fb(fov);
+  if (rb_asf(f008c_u32) == 0.0f) {
+    f0090_u32 = 0;
+  }
+  return;
 }
 
-void GameCamera::setMode(CameraControlMode)
+void GameCamera::setMode(CameraControlMode arg1)
 {
+  // 0x0072b7a8: 记录模式; 无本地玩家或录像回放中直接返回, 否则按模式重置并应用相机配置.
+  f001c_u32 = static_cast<uint32_t>(arg1);
+  PlayerControl *const pc = netrt::gsingleton<PlayerControl>(netrt::kSlotPlayerCtrl);
+  if (pc == 0) {
+    return;
+  }
+  RecordPkgManager *const recorder = RecordPkgManager::getInstance();
+  if (recorder->isRecordPlaying() != 0) {
+    return;
+  }
+  if (static_cast<int32_t>(arg1) == 5) {
+    pc->resetCurCameraConfig(true);
+    pc->applyCurCameraConfig();
+    return;
+  }
+  pc->resetCurCameraConfig(false);
+  World *const world = pc->fld_0x90_world();
+  if (world != 0 && world->getCameraEditState() != 0) {
+    Ogre::ScriptVM::game()->callFunction("CameraFrameCloseBtn_OnClick", "s", world);
+  }
+  pc->applyCurCameraConfig();
+  return;
 }
 
 // ---- setPosition @ 0072cb58
@@ -298,6 +360,11 @@ void GameCamera::tick()
 
 void GameCamera::trigerFPSHandAnimation()
 {
+  // 0x0072b8d8: 置 +0x9 标志并记录当前启动时长到 +0xa0.
+  f0009_u8 = 1;
+  ClientManager *const client = netrt::clientManager();
+  f00a0_u32 = client != 0 ? client->timeSinceStartup() : 0;
+  return;
 }
 
 void GameCamera::update(float, World*)

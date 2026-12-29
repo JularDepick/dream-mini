@@ -5,7 +5,9 @@
 #include "gen/game/WCoord.h"
 #include "gen/game/MapEditPreview.h"
 #include "gen/th_abi.h"
+#include "gen/render/Ogre_ScriptVM.h"
 #include "game/gp8_rt.h"
+#include <cstdio>
 
 namespace {
 
@@ -238,12 +240,26 @@ void MapEditManager::ExcutePasteCmd(_cg_tmpl_std_vector_MapEdittPreBlocksData_st
 {
 }
 
+// ---- GetBeginPos @ 0x0078d1a4
 WCoord MapEditManager::GetBeginPos()
 {
+  uintptr_t const area = gameSlotOf(*thAt<0x10, unsigned int>(this));
+  WCoord pos;
+  pos.x = *reinterpret_cast<int32_t const *>(area + 0xc);
+  pos.y = *reinterpret_cast<int32_t const *>(area + 0x10);
+  pos.z = *reinterpret_cast<int32_t const *>(area + 0x14);
+  return pos;
 }
 
+// ---- GetCenterPos @ 0x0078d194
 WCoord MapEditManager::GetCenterPos()
 {
+  uintptr_t const area = gameSlotOf(*thAt<0x10, unsigned int>(this));
+  WCoord pos;
+  pos.x = *reinterpret_cast<int32_t const *>(area + 0x0);
+  pos.y = *reinterpret_cast<int32_t const *>(area + 0x4);
+  pos.z = *reinterpret_cast<int32_t const *>(area + 0x8);
+  return pos;
 }
 
 // ---- GetCmd @ 0078d934 ----
@@ -273,8 +289,15 @@ undefined4 MapEditManager::GetCurEditParam()
   return (*(unsigned int *)((char *)thAt<0xc>(this)));
 }
 
+// ---- GetEndPos @ 0x0078d1b4
 WCoord MapEditManager::GetEndPos()
 {
+  uintptr_t const area = gameSlotOf(*thAt<0x10, unsigned int>(this));
+  WCoord pos;
+  pos.x = *reinterpret_cast<int32_t const *>(area + 0x18);
+  pos.y = *reinterpret_cast<int32_t const *>(area + 0x1c);
+  pos.z = *reinterpret_cast<int32_t const *>(area + 0x20);
+  return pos;
 }
 
 bool MapEditManager::GetIsCopyedArea()
@@ -311,12 +334,24 @@ undefined1 MapEditManager::GetIsStartEdit()
   return (*(unsigned char *)((char *)thAt<0x4>(this)));
 }
 
+// ---- Init @ 0x0078ca90
 void MapEditManager::Init()
 {
+  Ogre::ScriptVM *const vm = Ogre::ScriptVM::game();
+  vm->callFunction("GetMapEditMaxCmdDataSize", ">i",
+                   reinterpret_cast<char *>(this) + 0x58);
+  Ogre::ScriptVM *const vm2 = Ogre::ScriptVM::game();
+  uintptr_t const preview = gameSlotOf(*thAt<0x7c, unsigned int>(this));
+  vm2->callFunction("GetMapEditPreLimit", "u[MapEditPreviewLimit]",
+                    *reinterpret_cast<uint32_t const *>(preview + 4));
+  if (*thAt<0x58, unsigned int>(this) == 0) {
+    *thAt<0x58, unsigned int>(this) = 1;
+  }
 }
 
 void MapEditManager::IntToChar(int a1, char* a2)
 {
+  std::sprintf(a2, "%d", a1);
 }
 
 bool MapEditManager::IsPlayerCtrlExist()
@@ -324,8 +359,11 @@ bool MapEditManager::IsPlayerCtrlExist()
   return (bool)0;
 }
 
+// ---- OrganizeEditParam @ 0x0078cad8
 void MapEditManager::OrganizeEditParam()
 {
+  Ogre::ScriptVM *const vm = Ogre::ScriptVM::game();
+  vm->callFunction("GetMapEditParam", "u[MAP_EDIT_PARAM]", *thAt<0x8, unsigned int>(this));
 }
 
 void MapEditManager::RecoverCmd()

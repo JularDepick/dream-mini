@@ -8,6 +8,14 @@
 #include "gen/types.h"
 #include "gen/game/Frame.h"
 
+struct ModelAngle
+{
+  bool agSwitch;
+  float xAngle;
+  float yAngle;
+  float zAngle;
+};
+
 class ModelView : public Frame
 {
 public:
@@ -43,7 +51,7 @@ public:
   void getCameraPosition(int&, int&, int&);  // 0x00f2b834
   undefined4 getCameraYaw();  // 0x00f2b824
   undefined4 getCurTran();  // 0x00f2b598
-  void getModelAngle(int);  // 0x00f2b064
+  ModelAngle getModelAngle(int);  // 0x00f2b064, 返回 16 字节结构 (sret)
   void getNewPosition(float, float, float, float, float, float, float&, float&, float&);  // 0x00f2b1a4
   void getNewRotationEuler(float, float, float, float&, float&, float&);  // 0x00f2b2cc
   void getPointToScreen(float&, float&, ActorBody*, int, int);  // 0x00f2c8d8

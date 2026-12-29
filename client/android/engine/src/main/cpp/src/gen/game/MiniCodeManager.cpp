@@ -8,12 +8,15 @@
 #include "gen/game/MiniCodeRole.h"
 #include "gen/input/MiniCodeKeyEvent.h"
 #include "gen/th_abi.h"
+#include "gen/gnustl_abi.h"
 #include "game/World.h"
 #include "ogre/core/OgreRoot.h"
 
 #include <cstring>
 #include <ctime>
 #include <new>
+#include <sstream>
+#include <string>
 
 #include "data/RecordPkgManager.h"
 
@@ -22,9 +25,34 @@
 #include "gen/render/Ogre_ScriptVM.h"
 #include "game/PlayerControl.h"
 #include "game/ClientManager.h"
+#include "game/DefManager.h"
+#include "game/SurviveGame.h"
+#include "gen/game/PCControl.h"
+#include "ogre/core/OgreLog.h"
 #include "gen/net/netrt_globals.h"
+#include "game/wm_stubs.h"
+#include "game/g13_stubs.h"
 
 extern "C" undefined4 *g_DefManager_singleton;
+float delayTimeForSoundReset1 = 3.0f;
+float delayTimeForSoundReset2 = 10.0f;
+int32_t posArrowX[3] = {0, 0, 0};
+int32_t posArrowY[3] = {0, 0, 0};
+int32_t posArrowZ[3] = {0, 0, 0};
+
+namespace {
+
+inline void miniCallVoidVirtual(uintptr_t obj, std::size_t vtableOffset)
+{
+  if (obj == 0) {
+    return;
+  }
+  uintptr_t const vtbl = *reinterpret_cast<uintptr_t *>(obj);
+  reinterpret_cast<void (*)(void *)>(
+      *reinterpret_cast<uintptr_t *>(vtbl + vtableOffset))(reinterpret_cast<void *>(obj));
+}
+
+}  // namespace
 MiniCodeManager::MiniCodeManager()
 {
   *(uint32_t *)((char *)this + 0x4) = 0;
@@ -120,8 +148,44 @@ undefined4 MiniCodeManager::getModuleFileDir()
   return (*(unsigned int *)((char *)thAt<0xac>(this)));
 }
 
-void MiniCodeManager::miniCodeCallBack(int, char const*, int)
+// ---- miniCodeCallBack @ 00fc446c
+void MiniCodeManager::miniCodeCallBack(int arg1, char const *arg2, int type)
 {
+  if (type == 0) {
+    uintptr_t const cb = static_cast<uintptr_t>(*thAt<0x1c, uint32_t>(this));
+    if (cb != 0) {
+      reinterpret_cast<void (*)(int32_t, char const *)>(cb)(arg1, arg2);
+    }
+    return;
+  }
+  if (type != 1 && type != 2 && type != 3) {
+    return;
+  }
+  Ogre::ScriptVM *vm = 0;
+  std::string cmd;
+  if (type == 2) {
+    cmd = "_G._tMiniCodeContentFromScratchJs_.SSEvent_CB('";
+    if (arg2 != 0) {
+      cmd.append(arg2, ::strlen(arg2));
+    }
+    cmd += "');";
+    vm = Ogre::ScriptVM::game();
+  } else {
+    cmd = "threadpool:notify(";
+    std::ostringstream idStream;
+    idStream << arg1;
+    cmd += idStream.str();
+    cmd += ", [[";
+    if (arg2 != 0) {
+      cmd.append(arg2, ::strlen(arg2));
+    }
+    cmd += "]]);";
+    vm = (type == 3) ? Ogre::ScriptVM::s_DeveloperScriptVM : Ogre::ScriptVM::game();
+  }
+  int result = 0;
+  std::string out1;
+  std::string out2;
+  vm->callStringForMiniCode_Task(cmd.c_str(), result, out1, out2);
 }
 
 void MiniCodeManager::setReqDeleteUrl(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
@@ -145,8 +209,28 @@ void MiniCodeManager::asynRespond(char const*)
 {
 }
 
-void MiniCodeManager::changeToEditModeAndSave(long long)
+// ---- changeToEditModeAndSave @ 00fc6540
+void MiniCodeManager::changeToEditModeAndSave(long long wid)
 {
+  ClientCSMgr *const csm = netrt::gsingleton<ClientCSMgr>(0x020c20b8u);
+  /* 原库: findWorldDesc(wid) 取世界描述, 状态 3 -> 1 或 5 -> 4 后 saveOWDesc(wid);
+     ClientCSMgr 两个入口尚未重建, 按既有做法走空桩. */
+  uintptr_t const desc = static_cast<uintptr_t>(
+      stub_ClientCSMgr_findWorldDesc(csm, static_cast<int>(wid & 0xffffffff),
+                                     static_cast<int>(wid >> 32)));
+  if (desc == 0) {
+    return;
+  }
+  uint16_t *const state = reinterpret_cast<uint16_t *>(desc + 0xd0);
+  if (*state == 5) {
+    *state = 4;
+  } else if (*state == 3) {
+    *state = 1;
+  } else {
+    return;
+  }
+  stub_ClientCSMgr_saveOWDesc(csm, static_cast<int>(wid & 0xffffffff),
+                              static_cast<int>(wid >> 32));
 }
 
 uint MiniCodeManager::checkBlock(int, int, int, int)
@@ -386,8 +470,9 @@ undefined4 MiniCodeManager::getSpecialItemDealer()
   return (*(unsigned int *)((char *)thAt<0xc0>(this)));
 }
 
-void MiniCodeManager::getStrPos(int, int, int)
+std::string MiniCodeManager::getStrPos(int, int, int)
 {
+  return std::string();
 }
 
 void MiniCodeManager::getWorldLua(long long)
@@ -441,16 +526,127 @@ void MiniCodeManager::loadTerrainMod()
 
 
 
-void MiniCodeManager::notifyPosChanged(int, float)
+// ---- notifyPosChanged @ 00fc5bf0
+void MiniCodeManager::notifyPosChanged(int objId, float value)
 {
+  if (!isEduVersion()) {
+    return;
+  }
+  int32_t x = 0;
+  int32_t y = 0;
+  int32_t z = 0;
+  if (objId == 0) {
+    x = *thAt<0x6c, int32_t>(this);
+    y = *thAt<0x70, int32_t>(this);
+    z = *thAt<0x74, int32_t>(this);
+  } else {
+    uintptr_t const role = static_cast<uintptr_t>(getRoleByObjId(objId));
+    if (role == 0) {
+      uintptr_t const cb = static_cast<uintptr_t>(*thAt<0x1c, uint32_t>(this));
+      if (cb != 0) {
+        reinterpret_cast<void (*)(int32_t, char const *)>(cb)(-12, "[-1]");
+      }
+      return;
+    }
+    x = *reinterpret_cast<int32_t const *>(role + 0x2cc);
+    y = *reinterpret_cast<int32_t const *>(role + 0x2d0);
+    z = *reinterpret_cast<int32_t const *>(role + 0x2d4);
+  }
+  std::string const pos = getStrPos(x, y, z);
+  std::ostringstream idStream;
+  idStream << objId;
+  std::string cmd = "[0,";
+  cmd += idStream.str();
+  cmd += ",\"";
+  cmd += pos;
+  if (value == -1.0f) {
+    cmd += "\"]";
+  } else {
+    std::ostringstream valueStream;
+    valueStream << static_cast<double>(value);
+    cmd += "\",";
+    cmd += valueStream.str();
+    cmd += "]";
+  }
+  uintptr_t const cb = static_cast<uintptr_t>(*thAt<0x1c, uint32_t>(this));
+  if (cb != 0) {
+    reinterpret_cast<void (*)(int32_t, char const *)>(cb)(-12, cmd.c_str());
+  }
 }
 
+// ---- onGainFocus @ 00fc7d7c ----
 void MiniCodeManager::onGainFocus()
 {
+  Ogre::ScriptVM::game()->callFunction("OnGainFocus_MiniCode", "");
+  if (f0110_u32 != 0) {
+    return;
+  }
+  Ogre::LogSetCurParam("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeManager.cpp", 0x7de, 2);
+  Ogre::LogMessage("GIE_GAINFOCUS And Enter StarMode");
+  PlayerControl *const player = reinterpret_cast<PlayerControl *>(
+      static_cast<uintptr_t>(*thAt<0x58, uint32_t>(this)));
+  uintptr_t const pcControl = *reinterpret_cast<uint32_t *>(
+      reinterpret_cast<char *>(player) + 0x6f4);
+  reinterpret_cast<PCControl *>(pcControl)->setSightModel(1);
+  ClientManager *const client = netrt::clientManager();
+  uintptr_t const game = static_cast<uintptr_t>(client->getCurGame());
+  uintptr_t const vtbl = *reinterpret_cast<uintptr_t *>(game);
+  uintptr_t const inGame = reinterpret_cast<uintptr_t (*)(void *)>(
+      *reinterpret_cast<uintptr_t *>(vtbl + thVSlot<0x18>()))(
+      reinterpret_cast<void *>(game));
+  if (inGame != 0) {
+    Ogre::ScriptVM::game()->callFunction("AccelKey_OEM_3", "");
+    reinterpret_cast<SurviveGame *>(static_cast<uintptr_t>(client->getCurGame()))
+        ->ResetOperateState();
+  }
+  uintptr_t const cb = static_cast<uintptr_t>(*thAt<0x1c, uint32_t>(this));
+  reinterpret_cast<void (*)(int32_t, uintptr_t)>(cb)(
+      -13, reinterpret_cast<uintptr_t>("[0, 1]"));
 }
 
+// ---- onLeaveWorld @ 00fc8ea0 ----
 void MiniCodeManager::onLeaveWorld()
 {
+  if (isEduVersion()) {
+    f0090_u8 = 0;
+    removeChosenEffect();
+    miniCallVoidVirtual(static_cast<uintptr_t>(f0084_ptr), thVSlot<0x38>());
+    miniCallVoidVirtual(static_cast<uintptr_t>(f0088_ptr), thVSlot<0x38>());
+    miniCallVoidVirtual(static_cast<uintptr_t>(f008c_ptr), thVSlot<0x38>());
+    if (f0084_ptr != 0) {
+      miniCallVoidVirtual(static_cast<uintptr_t>(f0084_ptr), thVSlot<0x4>());
+      f0084_ptr = 0;
+    }
+    if (f0088_ptr != 0) {
+      miniCallVoidVirtual(static_cast<uintptr_t>(f0088_ptr), thVSlot<0x4>());
+      f0088_ptr = 0;
+    }
+    if (f008c_ptr != 0) {
+      miniCallVoidVirtual(static_cast<uintptr_t>(f008c_ptr), thVSlot<0x4>());
+      f008c_ptr = 0;
+    }
+    if (f0078_ptr != 0) {
+      miniCallVoidVirtual(static_cast<uintptr_t>(f0078_ptr), thVSlot<0x4>());
+      f0078_ptr = 0;
+    }
+    if (f007c_ptr != 0) {
+      miniCallVoidVirtual(static_cast<uintptr_t>(f007c_ptr), thVSlot<0x4>());
+      f007c_ptr = 0;
+    }
+    if (f0080_ptr != 0) {
+      miniCallVoidVirtual(static_cast<uintptr_t>(f0080_ptr), thVSlot<0x4>());
+      f0080_ptr = 0;
+    }
+    f00c8_u32 = 0xffffffffu;
+    clearUndoRedoBlocksInfo();
+    f0128_u32 = 0;
+  }
+  f000d_u8 = 0;
+  releaseEduScript();
+  removeAllRoles();
+  f0058_ptr = 0;
+  delayTimeForSoundReset1 = 3.0f;
+  delayTimeForSoundReset2 = 10.0f;
 }
 
 void MiniCodeManager::onLeaveWorldBefore()
@@ -487,8 +683,24 @@ void MiniCodeManager::playBGM(bool arg1)
   return;
 }
 
-void MiniCodeManager::playChosenEffect(MiniCodeRole*)
+// ---- playChosenEffect @ 00fc69f0 ----
+void MiniCodeManager::playChosenEffect(MiniCodeRole *role)
 {
+  if (!isEduVersion()) {
+    return;
+  }
+  removeChosenEffect();
+  *thAt<0xbc, uint32_t>(this) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(role));
+  DefManager *const defs = reinterpret_cast<DefManager *>(g_DefManager_singleton);
+  int *const def = defs->getParticleDef(0x49b);
+  if (def == 0) {
+    return;
+  }
+  *reinterpret_cast<float *>(reinterpret_cast<char *>(role) + 0x2f4) = 5.0f;
+  char buf[0x100];
+  ::strcpy(buf, reinterpret_cast<char const *>(static_cast<uintptr_t>(
+      *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(def) + 0x1c))));
+  role->playBodyEffectForTrigger(reinterpret_cast<uintptr_t>(buf), 0.9f, true);
 }
 
 // ---- registerEventByKey @ 00fc76c8 ----
@@ -505,20 +717,110 @@ void MiniCodeManager::releaseEduScript()
   return;
 }
 
+// ---- removeAllRoles @ 00fc6578 ----
 void MiniCodeManager::removeAllRoles()
 {
+  if (f000d_u8 != 0) {
+    return;
+  }
+  gnustl_abi::Vec &roles = *thAt<0x10, gnustl_abi::Vec>(this);
+  uint32_t const count = (roles.end - roles.begin) >> 2;
+  if (count == 0) {
+    return;
+  }
+  uintptr_t const copy = reinterpret_cast<uintptr_t>(::operator new(count * 4));
+  ::memcpy(reinterpret_cast<void *>(copy),
+           reinterpret_cast<void const *>(static_cast<uintptr_t>(roles.begin)), count * 4);
+  for (uint32_t i = 0; i < count; ++i) {
+    uint32_t const roleAddr = *reinterpret_cast<uint32_t *>(copy + i * 4);
+    MiniCodeRole *const role =
+        reinterpret_cast<MiniCodeRole *>(static_cast<uintptr_t>(roleAddr));
+    role->leaveWorld(false);
+    role->release();
+  }
+  ::operator delete(reinterpret_cast<void *>(copy));
 }
 
+// ---- removeChosenEffect @ 00fc6998 ----
 void MiniCodeManager::removeChosenEffect()
 {
+  if (!isEduVersion()) {
+    return;
+  }
+  uint32_t &chosen = *thAt<0xbc, uint32_t>(this);
+  if (chosen == 0) {
+    return;
+  }
+  DefManager *const defs = reinterpret_cast<DefManager *>(g_DefManager_singleton);
+  int *const def = defs->getParticleDef(0x49b);
+  char buf[0x100];
+  ::strcpy(buf, reinterpret_cast<char const *>(static_cast<uintptr_t>(
+      *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(def) + 0x1c))));
+  ClientActor *const role = reinterpret_cast<ClientActor *>(static_cast<uintptr_t>(chosen));
+  role->stopBodyEffectForTrigger(reinterpret_cast<uintptr_t>(buf), true);
+  chosen = 0;
 }
 
 void MiniCodeManager::reset(PlayerControl*)
 {
 }
 
-void MiniCodeManager::setArrowsPosition(Ogre::WorldPos const&)
+// ---- setArrowsPosition @ 00fc6450 ----
+void MiniCodeManager::setArrowsPosition(Ogre::WorldPos const &arg1)
 {
+  if (f0090_u8 == 0) {
+    return;
+  }
+  char const *const src = reinterpret_cast<char const *>(&arg1);
+  int32_t const x = *reinterpret_cast<int32_t const *>(src);
+  int32_t const y = *reinterpret_cast<int32_t const *>(src + 4);
+  int32_t const z = *reinterpret_cast<int32_t const *>(src + 8);
+  posArrowX[0] = x + 0x578;
+  posArrowX[1] = y;
+  posArrowX[2] = z;
+  posArrowY[0] = x;
+  posArrowY[1] = y + 0x708;
+  posArrowY[2] = z;
+  posArrowZ[0] = x;
+  posArrowZ[1] = y;
+  posArrowZ[2] = z + 0x578;
+  uintptr_t const arrowX = static_cast<uintptr_t>(f0078_ptr);
+  if (arrowX != 0) {
+    *reinterpret_cast<int32_t *>(arrowX + 8) = posArrowX[0];
+    *reinterpret_cast<int32_t *>(arrowX + 0xc) = posArrowX[1];
+    *reinterpret_cast<int32_t *>(arrowX + 0x10) = posArrowX[2];
+    miniCallVoidVirtual(arrowX, thVSlot<0x44>());
+  }
+  uintptr_t const arrowY = static_cast<uintptr_t>(f007c_ptr);
+  if (arrowY != 0) {
+    *reinterpret_cast<int32_t *>(arrowY + 8) = posArrowY[0];
+    *reinterpret_cast<int32_t *>(arrowY + 0xc) = posArrowY[1];
+    *reinterpret_cast<int32_t *>(arrowY + 0x10) = posArrowY[2];
+    miniCallVoidVirtual(arrowY, thVSlot<0x44>());
+  }
+  uintptr_t const arrowZ = static_cast<uintptr_t>(f0080_ptr);
+  if (arrowZ != 0) {
+    *reinterpret_cast<int32_t *>(arrowZ + 8) = posArrowZ[0];
+    *reinterpret_cast<int32_t *>(arrowZ + 0xc) = posArrowZ[1];
+    *reinterpret_cast<int32_t *>(arrowZ + 0x10) = posArrowZ[2];
+    miniCallVoidVirtual(arrowZ, thVSlot<0x44>());
+  }
+  uint8_t const show =
+      netrt::clientManager()->getGameData(reinterpret_cast<uintptr_t>("minicode_show_arrow"))
+          ? 1
+          : 0;
+  uintptr_t const overlay84 = static_cast<uintptr_t>(f0084_ptr);
+  if (overlay84 != 0) {
+    *reinterpret_cast<uint8_t *>(overlay84 + 0xc3) = show;
+  }
+  uintptr_t const overlay88 = static_cast<uintptr_t>(f0088_ptr);
+  if (overlay88 != 0) {
+    *reinterpret_cast<uint8_t *>(overlay88 + 0xc3) = show;
+  }
+  uintptr_t const overlay8c = static_cast<uintptr_t>(f008c_ptr);
+  if (overlay8c != 0) {
+    *reinterpret_cast<uint8_t *>(overlay8c + 0xc3) = show;
+  }
 }
 
 void MiniCodeManager::setAutoSaveFlag(bool a1)

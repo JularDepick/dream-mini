@@ -4,8 +4,11 @@
 #include "gen/game/_rebuild32.h"
 #include "gen/game/CoordInteract.h"
 #include "gen/render/Ogre_Model.h"
+#include "gen/render/Ogre_Entity.h"
 #include "gen/render/Ogre_Camera.h"
 #include "gen/render/Ogre_Vector3.h"
+#include "gen/render/Ogre_UIRenderer.h"
+#include "ogre/core/OgreRoot.h"
 #include "gen/th_abi.h"
 #include "gen/game/ActorBody.h"
 #include "gen/game/ClientActor.h"
@@ -14,6 +17,14 @@
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
 #include "gen/render/Ogre_PhysXScene.h"
 #include "game/gp8_rt.h"
+#include "gen/gnustl_abi.h"
+
+extern uint32_t iRam020e2900; /* 原库 0x020e2900 全局单例指针槽 (g_pDisplay) */
+extern "C" int32_t DEFAULT_UI_WIDTH = 0; /* 原库 0x020e2884 全局 UI 宽 */
+extern "C" int32_t DEFAULT_UI_HEIGHT = 0; /* 原库 0x020e2894 全局 UI 高 */
+static int32_t iTiOgreMovableObject = 0; /* 原库 GOT 槽 0x01bb91e0, typeinfo for Ogre::MovableObject */
+static int32_t iTiOgreModel = 0; /* 原库 GOT 槽 0x01bb9f3c, typeinfo for Ogre::Model */
+static int32_t iTiOgreEntity = 0; /* 原库 GOT 槽 0x01bb9f38, typeinfo for Ogre::Entity */
 
 namespace {
 
@@ -26,6 +37,21 @@ namespace {
 inline uintptr_t gameSlotOf(unsigned int const &slot)
 {
   return gpGetPtrSlot(slot);
+}
+
+inline float quatCompOf(Ogre::Quaternion const &q, std::size_t off)
+{
+  float f;
+  __builtin_memcpy(&f, reinterpret_cast<char const *>(&q) + off, 4);
+  return f;
+}
+
+inline Ogre::Quaternion quatOf4(float x, float y, float z, float w)
+{
+  Ogre::Quaternion q;
+  float const v[4] = {x, y, z, w};
+  __builtin_memcpy(&q, v, sizeof v);
+  return q;
 }
 
 }  // namespace
@@ -184,12 +210,57 @@ undefined4 ModelView::OnInputMessage(Ogre::InputEvent const&)
   return;
 }
 
+// ---- FullDraw @ 00f2aec8 ----
 void ModelView::FullDraw()
 {
+  Ogre::Root *const root = Ogre::Root::getSingleton();
+  int32_t const width = root->getScreenWidth();
+  int32_t const height = root->getScreenHeight();
+  uintptr_t const camSlot = gameSlotOf(*thAt<0x16c, uint32_t>(this));
+  uintptr_t const sceneSlot = gameSlotOf(*thAt<0x170, uint32_t>(this));
+  if (camSlot == 0 || sceneSlot == 0) {
+    return;
+  }
+  Ogre::Camera *const camera = reinterpret_cast<Ogre::Camera *>(camSlot);
+  camera->setRatio(static_cast<float>(width) / static_cast<float>(height));
+  camera->setViewport(0.0f, 0.0f, static_cast<float>(width),
+                      static_cast<float>(height), 0.0f, 1.0f);
+  camera->update(0);
+  Ogre::UIRenderer *const display =
+      reinterpret_cast<Ogre::UIRenderer *>(static_cast<uintptr_t>(iRam020e2900));
+  display->FlushDraw();
+  display->renderSceneToUI(reinterpret_cast<Ogre::GameScene *>(sceneSlot), camera, false);
 }
 
+// ---- NormalDraw @ 00f2ae08 ----
 void ModelView::NormalDraw()
 {
+  int32_t const left = static_cast<int32_t>(*thAt<0x2c, uint32_t>(this));
+  int32_t const top = static_cast<int32_t>(*thAt<0x30, uint32_t>(this));
+  int32_t const right = static_cast<int32_t>(*thAt<0x34, uint32_t>(this));
+  int32_t const bottom = static_cast<int32_t>(*thAt<0x38, uint32_t>(this));
+  int32_t const width = right - left;
+  int32_t const height = bottom - top;
+  if (height == 0 || width == 0) {
+    return;
+  }
+  uintptr_t const camSlot = gameSlotOf(*thAt<0x16c, uint32_t>(this));
+  if (camSlot == 0) {
+    return;
+  }
+  uintptr_t const sceneSlot = gameSlotOf(*thAt<0x170, uint32_t>(this));
+  if (sceneSlot == 0) {
+    return;
+  }
+  Ogre::Camera *const camera = reinterpret_cast<Ogre::Camera *>(camSlot);
+  camera->setRatio(static_cast<float>(width) / static_cast<float>(height));
+  camera->setViewport(static_cast<float>(left), static_cast<float>(top),
+                      static_cast<float>(width), static_cast<float>(height), 0.0f, 1.0f);
+  camera->update(0);
+  Ogre::UIRenderer *const display =
+      reinterpret_cast<Ogre::UIRenderer *>(static_cast<uintptr_t>(iRam020e2900));
+  display->FlushDraw();
+  display->renderSceneToUI(reinterpret_cast<Ogre::GameScene *>(sceneSlot), camera, true);
 }
 
 void ModelView::addBackgroundEffect(char const*, float, float, float)
@@ -206,12 +277,50 @@ void ModelView::bindActorToAnchor(int arg1, int arg2)
   return;
 }
 
-void ModelView::bindCoordInteract(int, char*)
+// ---- bindCoordInteract @ 00f2b0e8 ----
+void ModelView::bindCoordInteract(int arg1, char* arg2)
 {
+  if (static_cast<unsigned int>(arg1) >= 6u) {
+    return;
+  }
+  uint32_t const anchorSlot = *reinterpret_cast<uint32_t *>(
+      reinterpret_cast<char *>(this) + thSlotBias + static_cast<std::size_t>(arg1) * 0x30 + 0x18c);
+  uintptr_t const anchor = gameSlotOf(anchorSlot);
+  if (anchor == 0) {
+    return;
+  }
+  uintptr_t const coord = gameSlotOf(*thAt<0x2e8, unsigned int>(this));
+  if (coord == 0) {
+    return;
+  }
+  uintptr_t const cast = __dynamic_cast(anchor,
+      *reinterpret_cast<uint32_t *>(&iTiOgreMovableObject),
+      *reinterpret_cast<uint32_t *>(&iTiOgreEntity), 0);
+  reinterpret_cast<CoordInteract *>(coord)->BindToModel(
+      reinterpret_cast<Ogre::Entity *>(cast), arg2);
 }
 
-void ModelView::bindCoordInteract2Anchor(int, int)
+// ---- bindCoordInteract2Anchor @ 00f2b09c ----
+void ModelView::bindCoordInteract2Anchor(int arg1, int arg2)
 {
+  if (static_cast<unsigned int>(arg1) >= 6u) {
+    return;
+  }
+  uint32_t const anchorSlot = *reinterpret_cast<uint32_t *>(
+      reinterpret_cast<char *>(this) + thSlotBias + static_cast<std::size_t>(arg1) * 0x30 + 0x18c);
+  uintptr_t const anchor = gameSlotOf(anchorSlot);
+  if (anchor == 0) {
+    return;
+  }
+  uintptr_t const coord = gameSlotOf(*thAt<0x2e8, unsigned int>(this));
+  if (coord == 0) {
+    return;
+  }
+  uintptr_t const cast = __dynamic_cast(anchor,
+      *reinterpret_cast<uint32_t *>(&iTiOgreMovableObject),
+      *reinterpret_cast<uint32_t *>(&iTiOgreEntity), 0);
+  reinterpret_cast<CoordInteract *>(coord)->BindToModelByAnchorId(
+      reinterpret_cast<Ogre::Entity *>(cast), arg2);
 }
 
 undefined4 * ModelView::calActorPos(int)
@@ -307,8 +416,19 @@ undefined4 ModelView::getCurTran()
   return p->getCurTran();
 }
 
-void ModelView::getModelAngle(int)
+// ---- getModelAngle @ 00f2b064 ----
+ModelAngle ModelView::getModelAngle(int arg1)
 {
+  ModelAngle out = {false, 0.0f, 0.0f, 0.0f};
+  char *const slot = reinterpret_cast<char *>(this) + thOffset<0x1ac>() +
+                     static_cast<std::size_t>(arg1) * 0x30;
+  if (*reinterpret_cast<uint8_t *>(slot) != 0) {
+    out.agSwitch = true;
+    out.xAngle = *reinterpret_cast<float *>(slot + 4);
+    out.yAngle = *reinterpret_cast<float *>(slot + 8);
+    out.zAngle = *reinterpret_cast<float *>(slot + 12);
+  }
+  return out;
 }
 
 void ModelView::getNewPosition(float, float, float, float, float, float, float&, float&, float&)
@@ -332,8 +452,20 @@ unsigned char _lcl[0x45C];
   return;
 }
 
-void ModelView::getPosition(float&, float&, float&)
+// ---- getPosition @ 00f2b15c ----
+void ModelView::getPosition(float& a1, float& a2, float& a3)
 {
+  uintptr_t const coord = gameSlotOf(*thAt<0x2e8, uint32_t>(this));
+  if (coord == 0) {
+    a1 = 0.0f;
+    a2 = 0.0f;
+    a3 = 0.0f;
+    return;
+  }
+  Ogre::Vector3 const pos = reinterpret_cast<CoordInteract *>(coord)->getPosition();
+  a1 = pos.x;
+  a2 = pos.y;
+  a3 = pos.z;
 }
 
 // ---- getRotateAngle @ 00f2b5f0 ----
@@ -346,16 +478,52 @@ undefined4 ModelView::getRotateAngle(int arg1)
   return 0;
 }
 
-void ModelView::getRotation(float&, float&, float&, float&)
+// ---- getRotation @ 00f2b3f4 ----
+void ModelView::getRotation(float& a1, float& a2, float& a3, float& a4)
 {
+  uintptr_t const coord = gameSlotOf(*thAt<0x2e8, uint32_t>(this));
+  if (coord == 0) {
+    a1 = 0.0f;
+    a2 = 0.0f;
+    a3 = 0.0f;
+    a4 = 1.0f;
+    return;
+  }
+  Ogre::Quaternion const q = reinterpret_cast<CoordInteract *>(coord)->getRotation();
+  a1 = quatCompOf(q, 0);
+  a2 = quatCompOf(q, 4);
+  a3 = quatCompOf(q, 8);
+  a4 = quatCompOf(q, 12);
 }
 
-void ModelView::getRotationEuler(float&, float&, float&)
+// ---- getRotationEuler @ 00f2b28c ----
+void ModelView::getRotationEuler(float& a1, float& a2, float& a3)
 {
+  uintptr_t const coord = gameSlotOf(*thAt<0x2e8, uint32_t>(this));
+  if (coord == 0) {
+    a1 = 0.0f;
+    a2 = 0.0f;
+    a3 = 0.0f;
+    return;
+  }
+  Ogre::Quaternion q = reinterpret_cast<CoordInteract *>(coord)->getRotation();
+  Ogre::Quaternion::QuaternionToEuler(q, &a1, &a2, &a3);
 }
 
-void ModelView::getScale(float&, float&, float&)
+// ---- getScale @ 00f2b440 ----
+void ModelView::getScale(float& a1, float& a2, float& a3)
 {
+  uintptr_t const coord = gameSlotOf(*thAt<0x2e8, uint32_t>(this));
+  if (coord == 0) {
+    a1 = 0.0f;
+    a2 = 0.0f;
+    a3 = 0.0f;
+    return;
+  }
+  Ogre::Vector3 const s = reinterpret_cast<CoordInteract *>(coord)->getScale();
+  a1 = s.x;
+  a2 = s.y;
+  a3 = s.z;
 }
 
 // ---- getScene @ 00f2ae00
@@ -395,8 +563,42 @@ void ModelView::moveUp(float a1)
 
 }
 
-void ModelView::playActorAnim(int, int)
+// ---- playActorAnim @ 00f2cf3c ----
+void ModelView::playActorAnim(int arg1, int arg2)
 {
+  int32_t key = arg2;
+  uintptr_t const tree = reinterpret_cast<uintptr_t>(thAt<0x2b4, void>(this));
+  uintptr_t const node = gnustl_abi::rb_find_int(
+      static_cast<uint32_t>(tree),
+      static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&key)));
+  if (node != tree + 4) {
+    ActorBody *const body = reinterpret_cast<ActorBody *>(static_cast<uintptr_t>(
+        *reinterpret_cast<uint32_t *>(node + 0x14)));
+    body->playAnimBySeqId(arg1, -1);
+    return;
+  }
+  if (static_cast<uint32_t>(arg2) > 5u) {
+    return;
+  }
+  uint32_t const anchorSlot = *reinterpret_cast<uint32_t *>(
+      reinterpret_cast<char *>(this) + thSlotBias + static_cast<std::size_t>(arg2) * 0x30 + 0x18c);
+  uintptr_t const anchor = gameSlotOf(anchorSlot);
+  if (anchor == 0) {
+    return;
+  }
+  uintptr_t const model = __dynamic_cast(anchor,
+      *reinterpret_cast<uint32_t *>(&iTiOgreMovableObject),
+      *reinterpret_cast<uint32_t *>(&iTiOgreModel), 0);
+  if (model != 0) {
+    reinterpret_cast<Ogre::Model *>(model)->playAnim(arg1, 1.0f, 1.0f, -1);
+    return;
+  }
+  uintptr_t const entity = __dynamic_cast(anchor,
+      *reinterpret_cast<uint32_t *>(&iTiOgreMovableObject),
+      *reinterpret_cast<uint32_t *>(&iTiOgreEntity), 0);
+  if (entity != 0) {
+    reinterpret_cast<Ogre::Entity *>(entity)->playAnim(arg1, -1);
+  }
 }
 
 // ---- playBackgroundAnim @ 00f2b5b0 ----
@@ -498,8 +700,17 @@ void ModelView::setBackgroundPos(float a1, float a2, float a3)
   return;
 }
 
-void ModelView::setBackrroundRotate(float, float, float)
+// ---- setBackrroundRotate @ 00f2bf94 ----
+void ModelView::setBackrroundRotate(float a1, float a2, float a3)
 {
+  uintptr_t const model = gameSlotOf(*thAt<0x178, uint32_t>(this));
+  if (model == 0) {
+    return;
+  }
+  reinterpret_cast<Ogre::MovableObject *>(model)->mQuat.setEulerAngle(a1, a2, a3);
+  uintptr_t const vtbl = *reinterpret_cast<uintptr_t *>(model);
+  reinterpret_cast<void (*)(void *)>(
+      *reinterpret_cast<uintptr_t *>(vtbl + thVSlot<0x44>()))(reinterpret_cast<void *>(model));
 }
 
 void ModelView::setCameraAngle(float, float, float)
@@ -526,8 +737,12 @@ void ModelView::setCameraPosition(int arg1, int arg2, int arg3)
   return;
 }
 
-void ModelView::setCameraWidthFov(float)
+// ---- setCameraWidthFov @ 00f2ba94 ----
+void ModelView::setCameraWidthFov(float arg1)
 {
+  Ogre::Camera *const camera = reinterpret_cast<Ogre::Camera *>(
+      gameSlotOf(*thAt<0x16c, uint32_t>(this)));
+  camera->setWidthFov(arg1, DEFAULT_UI_WIDTH, DEFAULT_UI_HEIGHT);
 }
 
 // ---- setCoordScale @ 00f2b544 ----
@@ -621,12 +836,25 @@ void ModelView::setRotateSpeed(float arg1, int arg2)
   return;
 }
 
-void ModelView::setRotation(float, float, float, float)
+// ---- setRotation @ 00f2b4e4 ----
+void ModelView::setRotation(float a1, float a2, float a3, float a4)
 {
+  uintptr_t const coord = gameSlotOf(*thAt<0x2e8, uint32_t>(this));
+  if (coord == 0) {
+    return;
+  }
+  reinterpret_cast<CoordInteract *>(coord)->setRotation(quatOf4(a1, a2, a3, a4));
 }
 
-void ModelView::setRotationEuler(float, float, float)
+// ---- setRotationEuler @ 00f2b4a8 ----
+void ModelView::setRotationEuler(float a1, float a2, float a3)
 {
+  uintptr_t const coord = gameSlotOf(*thAt<0x2e8, uint32_t>(this));
+  if (coord == 0) {
+    return;
+  }
+  Ogre::Quaternion const q = Ogre::Quaternion::XYZAngleToQuat(a1, a2, a3);
+  reinterpret_cast<CoordInteract *>(coord)->setRotation(q);
 }
 
 // ---- setScale @ 00f2b510 ----
@@ -639,8 +867,42 @@ void ModelView::setRotationEuler(float, float, float)
   return;
 }
 
-void ModelView::stopActorAnim(int, int)
+// ---- stopActorAnim @ 00f2cfe0 ----
+void ModelView::stopActorAnim(int arg1, int arg2)
 {
+  int32_t key = arg2;
+  uintptr_t const tree = reinterpret_cast<uintptr_t>(thAt<0x2b4, void>(this));
+  uintptr_t const node = gnustl_abi::rb_find_int(
+      static_cast<uint32_t>(tree),
+      static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&key)));
+  if (node != tree + 4) {
+    ActorBody *const body = reinterpret_cast<ActorBody *>(static_cast<uintptr_t>(
+        *reinterpret_cast<uint32_t *>(node + 0x14)));
+    body->stopAnimBySeqId(arg1);
+    return;
+  }
+  if (static_cast<uint32_t>(arg2) > 5u) {
+    return;
+  }
+  uint32_t const anchorSlot = *reinterpret_cast<uint32_t *>(
+      reinterpret_cast<char *>(this) + thSlotBias + static_cast<std::size_t>(arg2) * 0x30 + 0x18c);
+  uintptr_t const anchor = gameSlotOf(anchorSlot);
+  if (anchor == 0) {
+    return;
+  }
+  uintptr_t const model = __dynamic_cast(anchor,
+      *reinterpret_cast<uint32_t *>(&iTiOgreMovableObject),
+      *reinterpret_cast<uint32_t *>(&iTiOgreModel), 0);
+  if (model != 0) {
+    reinterpret_cast<Ogre::Model *>(model)->stopAnim(arg1);
+    return;
+  }
+  uintptr_t const entity = __dynamic_cast(anchor,
+      *reinterpret_cast<uint32_t *>(&iTiOgreMovableObject),
+      *reinterpret_cast<uint32_t *>(&iTiOgreEntity), 0);
+  if (entity != 0) {
+    reinterpret_cast<Ogre::Entity *>(entity)->stopAnim(arg1);
+  }
 }
 
 // ---- stopBackgroundAnim @ 00f2b5dc ----

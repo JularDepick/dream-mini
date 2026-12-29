@@ -200,6 +200,11 @@ public:
     // orig: 0x0067fa9c / 0x0067faa0
     void setViewSize(float value) { mViewSize = value; }
     float getViewSize() const { return mViewSize; }
+    // 原库 ModelView::FullDraw 直接读 +0x5c/+0x60 的屏幕宽高.
+    int32_t getScreenWidth() const { return mScreenWidth; }
+    int32_t getScreenHeight() const { return mScreenHeight; }
+    // 原库 Texture::DrawAsBackDrop 直接读 +0x64 的屏幕参数.
+    int32_t getScreenParam() const { return mScreenParam; }
 
     FileManager* getFileManager() const { return mFileManager; }
     FileManagerWeb* getFileManagerWeb() const { return mFileManagerWeb; }

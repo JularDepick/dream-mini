@@ -3843,7 +3843,8 @@ enum SubModType : int32_t { SubModType_placeholder = 0 };
 enum SyncFlag : int32_t { SyncFlag_placeholder = 0 };
 enum TERRAIN_TYPE : int32_t { TERRAIN_TYPE_placeholder = 0 };
 enum TEXTURE_DRAW_TYPE : int32_t { TEXTURE_DRAW_TYPE_placeholder = 0 };
-enum TextureUV : int32_t { TextureUV_placeholder = 0 };
+/* 原库 TextureUV 为按值传递的 12 字节结构体 (AddDrawRect 读 6 个 int16, FixedUVOffset 步长 0xc), 4 字节占位 enum 放不下. */
+struct TextureUV { int16_t v[6]; };
 enum UIButtonKey : int32_t { UIButtonKey_placeholder = 0 };
 enum UIFont : int32_t { UIFont_placeholder = 0 };
 enum UI_LANG_VER : int32_t { UI_LANG_VER_placeholder = 0 };

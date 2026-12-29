@@ -2,6 +2,61 @@
 // class: PackingFullyCustomModelMgr
 #include "gen/game/PackingFullyCustomModelMgr.h"
 #include "gen/th_abi.h"
+#include "gen/gnustl_abi.h"
+#include "game/DefManager.h"
+#include "game/ClientPlayer.h"
+#include "game/cm_rt.h"
+
+extern "C" undefined4 *g_DefManager_singleton;
+
+namespace {
+
+// 原库 std::_Rb_tree<WCoord,...>::_M_erase (0x0077193c): 后序删结点, 值平凡.
+void pfcmEraseReviewTree(uint32_t node)
+{
+  while (node != 0) {
+    pfcmEraseReviewTree(*reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(node + 0xc)));
+    uint32_t const left = *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(node + 8));
+    ::operator delete(reinterpret_cast<void *>(static_cast<uintptr_t>(node)));
+    node = left;
+  }
+}
+
+// 原库审查表清空段: 删树结点, 复位容器与缓存字段.
+void pfcmResetReviewTree(PackingFullyCustomModelMgr *self)
+{
+  pfcmEraseReviewTree(self->f0008_u32);
+  uint32_t const header = static_cast<uint32_t>(
+      reinterpret_cast<uintptr_t>(&self->f0004_u32));
+  self->f0008_u32 = 0;
+  self->f000c_u32 = header;
+  self->f0010_u32 = header;
+  self->f0014_u32 = 0;
+  self->f0018_u32 = 0;
+  self->f001c_u32 = 0xffffffffu;
+  self->f0020_u32 = 0;
+  self->f0024_u32 = 0;
+  self->f0028_u32 = 0xffffffffu;
+  self->f002c_u32 = 0;
+  self->f0030_u32 = 0xffffffffu;
+  self->f0034_u8 = 0;
+}
+
+// 物品定义 +0xec 处的 COW 串转宿主 std::string.
+std::string pfcmItemModelPath(uint32_t def)
+{
+  uint32_t const rep = *reinterpret_cast<uint32_t const *>(static_cast<uintptr_t>(def) + 0xec);
+  std::string path;
+  if (rep != 0) {
+    uint32_t const n = gnustl_abi::length(rep);
+    if (n != 0) {
+      path.assign(gnustl_abi::data(rep), n);
+    }
+  }
+  return path;
+}
+
+}  // namespace
 
 PackingFullyCustomModelMgr::PackingFullyCustomModelMgr()
 {
@@ -179,8 +234,22 @@ uint PackingFullyCustomModelMgr::getRealPlaceDir(int arg1, int arg2)
   return 0;
 }
 
-void PackingFullyCustomModelMgr::handlePackingFcmItemUseResult(int)
+// ---- handlePackingFcmItemUseResult @ 00773e68
+void PackingFullyCustomModelMgr::handlePackingFcmItemUseResult(int result)
 {
+  if (result != 1) {
+    return;
+  }
+  ClientPlayer *const player = reinterpret_cast<ClientPlayer *>(g_cm_hostPlayer);
+  int const itemId = (player != 0) ? static_cast<int>(player->getCurToolID()) : 0;
+  DefManager *const defs = reinterpret_cast<DefManager *>(g_DefManager_singleton);
+  uint32_t const def = (defs != 0) ? defs->getItemDef(itemId, false) : 0;
+  if (def != 0 && *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(def) + 0x130) == 0xb) {
+    updatePackingFcmReview(pfcmItemModelPath(def));
+    return;
+  }
+  pfcmResetReviewTree(this);
+  clearReviewMesh();
 }
 
 // ---- isLimit @ 0077153c
@@ -214,8 +283,18 @@ int PackingFullyCustomModelMgr::moveResPackingFcmToMap(_cg_tmpl_std_basic_string
   return (int)0;
 }
 
-void PackingFullyCustomModelMgr::onShortcutChange(int)
+// ---- onShortcutChange @ 00773d88
+void PackingFullyCustomModelMgr::onShortcutChange(int itemId)
 {
+  if (f0014_u32 != 0) {
+    pfcmResetReviewTree(this);
+    clearReviewMesh();
+  }
+  DefManager *const defs = reinterpret_cast<DefManager *>(g_DefManager_singleton);
+  uint32_t const def = (defs != 0) ? defs->getItemDef(itemId, false) : 0;
+  if (def != 0 && *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(def) + 0x130) == 0xb) {
+    updatePackingFcmReview(pfcmItemModelPath(def));
+  }
 }
 
 undefined4 PackingFullyCustomModelMgr::packingFcmItem_OnUse(ClientPlayer*, World*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
@@ -247,8 +326,13 @@ void PackingFullyCustomModelMgr::syncPackingFcmByCreateNew()
   return;
 }
 
+// ---- tick @ 00773d14
 void PackingFullyCustomModelMgr::tick()
 {
+  if (f0014_u32 == 0) {
+    return;
+  }
+  updatePackingFcmReview(std::string(""));
 }
 
 void PackingFullyCustomModelMgr::updatePackingFcmReview(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)

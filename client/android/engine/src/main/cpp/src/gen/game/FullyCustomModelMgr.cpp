@@ -12,7 +12,14 @@
 #include "ogre/core/OgreFixedString.h"
 #include "gen/render/Ogre_Model.h"
 #include "gen/render/render_ptr_slot.h"
+#include "gen/net/netrt_globals.h"
+#include "gen/net/RoomSyncResMgr.h"
+#include "gen/net/GameNetManager.h"
+#include "game/ClientAccountMgr.h"
+#include "pb/generated/game_ch_pb.h"
+#include "pb/generated/game_common_pb.h"
 #include <cstdio>
+#include <cstring>
 
 FullyCustomModelMgr::FullyCustomModelMgr()
 {
@@ -462,8 +469,33 @@ void FullyCustomModelMgr::refreshIcon()
 {
 }
 
+// ---- removeEditFailModel @ 0075b2d8 ----
 void FullyCustomModelMgr::removeEditFailModel()
 {
+  /* 在 f0008..f000c 的模型指针数组中查找 f0004 指向的模型: 命中则析构释放该模型,
+     置空后把后续元素前移并收缩尾指针; 首处命中即返回. */
+  uint32_t *const begin = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(f0008_ptr));
+  uint32_t *end = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(f000c_ptr));
+  if (begin == end) {
+    return;
+  }
+  uint32_t const target = f0004_u32;
+  for (uint32_t *it = begin; it != end; ++it) {
+    if (*it == target) {
+      if (target != 0) {
+        delete reinterpret_cast<FullyCustomModel *>(static_cast<uintptr_t>(target));
+      }
+      *it = 0;
+      uint32_t *const next = it + 1;
+      if (end != next) {
+        std::memmove(it, next, static_cast<size_t>(end - next) * sizeof(uint32_t));
+      }
+      end -= 1;
+      f000c_ptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(end));
+      return;
+    }
+  }
+  return;
 }
 
 void FullyCustomModelMgr::removeFCMByMod(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, GameMod*)
@@ -483,8 +515,14 @@ void FullyCustomModelMgr::reqDownloadFile(_cg_tmpl_std_basic_string_char_std_cha
 {
 }
 
-void FullyCustomModelMgr::reqDownloadUrl(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+// ---- reqDownloadUrl @ 00764400 ----
+void FullyCustomModelMgr::reqDownloadUrl(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a1)
 {
+  RoomSyncResMgr *const mgr = netrt::roomSyncResMgr();
+  if (mgr == 0) {
+    return;
+  }
+  mgr->reqDownloadUrlToHost(static_cast<RoomResType>(1), a1);
 }
 
 void FullyCustomModelMgr::reqUploadFullyCustomModel(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
@@ -600,8 +638,30 @@ void FullyCustomModelMgr::syncCloseUI2Client(int, int, WCoord, int, _cg_tmpl_std
 {
 }
 
-void FullyCustomModelMgr::syncCloseUI2Host(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+// ---- syncCloseUI2Host @ 00762c20 ----
+void FullyCustomModelMgr::syncCloseUI2Host(
+    int a1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a2, int a3,
+    _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a4,
+    _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a5,
+    _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a6)
 {
+  /* 账号状态不为 2 时不发消息; 否则组装 CriticalHit 关闭自定义模型编辑界面消息上交宿主. */
+  ClientAccountMgr *const acct = netrt::accountMgr();
+  if (acct == 0 || acct->fld_0xd4_u32() != 2) {
+    return;
+  }
+  game::ch::PB_CloseFullyCustomModelUICH pb;
+  pb.set_OperateType(a1);
+  pb.set_Url(a2);
+  pb.set_version(a3);
+  pb.set_Skey(a4);
+  pb.set_Name(a5);
+  pb.set_Desc(a6);
+  GameNetManager::getInstance()->sendToHost(
+      game::common::PB_CLOSE_FULLYCUSTOMMODEL_UI_CH,
+      *reinterpret_cast<google::protobuf::Message const *>(&pb), 0,
+      static_cast<PacketReliability>(3), static_cast<PacketPriority>(1));
+  return;
 }
 
 void FullyCustomModelMgr::syncPreOpenEditUI2Client(int, int)

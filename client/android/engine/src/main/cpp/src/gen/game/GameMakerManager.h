@@ -42,7 +42,7 @@ public:
   void eraseReadyInitialPoint(int, WCoord const&);  // 0x0079dd2c
   void eraseSpawnPoint(int, WCoord const&);  // 0x0079bfc8
   int * findGameRuleMod(RULEMOD_TYPE);  // 0x0079d364
-  void getFixedPoint(int);  // 0x0079d484
+  WCoord getFixedPoint(int);  // 0x0079d484, sret 12B
   undefined4 * getInitialPoint(int);  // 0x0079c3a0
   uint getMaxTeamScore();  // 0x0079c930
   byte getNeedShowPrepareFrame(int);  // 0x0079f580

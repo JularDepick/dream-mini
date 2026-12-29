@@ -4,6 +4,9 @@
 #include "gen/game/CameraManager.h"
 #include "ogre/core/OgreSingleton.h"
 #include "gen/th_abi.h"
+#include "gen/net/netrt_globals.h"
+#include "gen/render/Ogre_ScriptVM.h"
+#include "game/PlayerControl.h"
 
 CutScenesMgr::CutScenesMgr()
 {
@@ -20,10 +23,22 @@ CutScenesMgr::~CutScenesMgr()
 
 void CutScenesMgr::disableInput()
 {
+  // 0x00a6b614: 取 g_pPlayerCtrl, 非空则 setInputActive(false).
+  PlayerControl *const pc = netrt::gsingleton<PlayerControl>(netrt::kSlotPlayerCtrl);
+  if (pc != 0) {
+    pc->setInputActive(false);
+  }
+  return;
 }
 
 void CutScenesMgr::enableInput()
 {
+  // 0x00a6b5f8: 取 g_pPlayerCtrl, 非空则 setInputActive(true).
+  PlayerControl *const pc = netrt::gsingleton<PlayerControl>(netrt::kSlotPlayerCtrl);
+  if (pc != 0) {
+    pc->setInputActive(true);
+  }
+  return;
 }
 
 
@@ -34,8 +49,10 @@ undefined4 CutScenesMgr::getTimer(int arg1)
   return *(undefined4 *)(arg1 * 4 + ((int32_t)f000c_u32));
 }
 
-void CutScenesMgr::lerpCamera(int, int, int, float, float, float, float, float)
+void CutScenesMgr::lerpCamera(int a1, int a2, int a3, float a4, float a5, float a6, float a7, float a8)
 {
+  // 0x00a6b468: 经 CameraManager 单例原样转发全部实参.
+  Ogre::Singleton<CameraManager>::ms_Singleton->lerpCamera(a1, a2, a3, a4, a5, a6, a7, a8);
 }
 
 void CutScenesMgr::load(char const*)
@@ -97,10 +114,21 @@ void CutScenesMgr::stopTimer(int a1)
 
 void CutScenesMgr::tick()
 {
+  // 0x00a6b3fc: 未开始(负值)直接返回; 否则调脚本 TickCutscene(当前段), 返回 false 则置 -1.
+  if ((int32_t)f0000_u32 < 0) {
+    return;
+  }
+  uint8_t done = 0;
+  Ogre::ScriptVM::game()->callFunction("TickCutscene", "i>b", f0000_u32, &done);
+  if (done == 0) {
+    f0000_u32 = 0xffffffffu;
+  }
 }
 
-void CutScenesMgr::translateCamera(int, int, int, float, float, float, float, float)
+void CutScenesMgr::translateCamera(int a1, int a2, int a3, float a4, float a5, float a6, float a7, float a8)
 {
+  // 0x00a6b43c: 经 CameraManager 单例原样转发全部实参.
+  Ogre::Singleton<CameraManager>::ms_Singleton->translateCamera(a1, a2, a3, a4, a5, a6, a7, a8);
 }
 
 void // ---- update @ 0x00a6b4bc ----

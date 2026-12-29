@@ -2,13 +2,29 @@
 // class: DebugDataMgr
 #include "gen/game/DebugDataMgr.h"
 #include "gen/game/CameraManager.h"
+#include "gen/game/GameUI.h"
+#include "ogre/core/OgreSingleton.h"
 #include "game/Clock.h"
+#include "gen/render/Ogre_ColourValue.h"
+#include "gen/render/Ogre_DebugRenderer.h"
+#include "gen/render/Ogre_WorldPos.h"
+#include "gen/game/PerfSampler.h"
+#include "gen/net/netrt_globals.h"
+#include "gen/game/_rebuild32.h"
+#include "ogre/core/OgreLog.h"
+#include "game/ClientManager.h"
 
 
 static int32_t iRam00a348dc = 0;
 
 /* 原库这些槽保存时钟单例指针, 转写侧持零初值副本. */
 static uintptr_t g_debugClock = 0;
+
+/* 原库 0x020c4160 的物理项计数槽 (g_all_physxitem), 转写侧持零初值副本. */
+static int32_t g_all_physxitem = 0;
+
+/* 原库 0x00ed10c8 Ogre::FileLogManager::decryptLogFile(char const*), 上游头未声明该成员. */
+extern "C" undefined4 ogreFileLogManagerDecryptLogFile(char const*) __asm__("_ZN4Ogre14FileLogManager14decryptLogFileEPKc");
 
 /* 原库 0x00a348dc 处的全局槽, 转写侧持零初值副本. */
 
@@ -43,16 +59,50 @@ undefined4 DebugDataMgr::closePanel()
   return (undefined4)0;
 }
 
-undefined4 DebugDataMgr::decryptLogFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+undefined4 DebugDataMgr::decryptLogFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a1)
 {
+  // 0x00a35408: 取 std::string 的数据指针转 Ogre::FileLogManager::decryptLogFile.
+  return ogreFileLogManagerDecryptLogFile(a1.c_str());
 }
 
 void DebugDataMgr::drawBounds(CollideAABB const*)
 {
 }
 
-void DebugDataMgr::drawCamera(Ogre::WorldPos&, Ogre::Quaternion&)
+// ---- drawCamera @ 00a34ad4 ----
+void DebugDataMgr::drawCamera(Ogre::WorldPos &param_2, Ogre::Quaternion &)
 {
+  uint32_t const whiteColor = static_cast<uint32_t>(Ogre::ColourValue::White.getAsBGRA());
+  uint32_t const greenColor = static_cast<uint32_t>(Ogre::ColourValue::Green.getAsRGBA());
+  int32_t const *const pos = reinterpret_cast<int32_t const *>(&param_2);
+  int32_t const cx = pos[0];
+  int32_t const cy = pos[1];
+  int32_t const cz = pos[2];
+  int32_t pts[8][3];
+  for (int i = 0; i < 8; ++i) {
+    pts[i][0] = cx + ((i & 1) != 0 ? 500 : -500);
+    pts[i][1] = cy + ((i & 2) != 0 ? 500 : -500);
+    pts[i][2] = cz + ((i & 4) != 0 ? 500 : -500);
+  }
+  Ogre::DebugRenderer *const renderer =
+      reinterpret_cast<Ogre::DebugRenderer *>(static_cast<uintptr_t>(f0010_u32));
+  auto const addLine = [renderer, &pts](int a, int b, uint32_t color) {
+    renderer->addLine(reinterpret_cast<Ogre::WorldPos const &>(pts[a]),
+                      reinterpret_cast<Ogre::WorldPos const &>(pts[b]), color, 0.0f, true);
+  };
+  addLine(0, 1, whiteColor);
+  addLine(1, 3, whiteColor);
+  addLine(3, 2, whiteColor);
+  addLine(2, 0, whiteColor);
+  addLine(4, 5, greenColor);
+  addLine(5, 7, greenColor);
+  addLine(7, 6, greenColor);
+  addLine(6, 4, greenColor);
+  addLine(0, 4, whiteColor);
+  addLine(1, 5, whiteColor);
+  addLine(3, 7, whiteColor);
+  addLine(2, 6, whiteColor);
+  return;
 }
 
 float DebugDataMgr::getCameraFov()
@@ -77,6 +127,12 @@ undefined4 DebugDataMgr::getCameraRot()
 
 void DebugDataMgr::getMapStability()
 {
+  // 0x00a34ce8: 1 - n/(n+50), 乘 100 后取整; 原库结果经 r0 返回, 声明为 void 仅计算.
+  int32_t const n = g_all_physxitem;
+  double const ratio = static_cast<double>(n) / static_cast<double>(n + 0x32);
+  int32_t const stability = static_cast<int32_t>((1.0 - ratio) * 100.0);
+  (void)stability;
+  return;
 }
 
 undefined4 * DebugDataMgr::getRelativePos()
@@ -106,6 +162,19 @@ void DebugDataMgr::play()
 
 void DebugDataMgr::renderInfoSwitchFPS()
 {
+  // 0x00a34c9c: 翻转 +0x19 开关; 客户端开启性能采样时按新状态启停 PerfSampler.
+  f0019_u8 = static_cast<uint8_t>(f0019_u8 ^ 1);
+  ClientManager *const client = netrt::clientManager();
+  if (client != 0 && reinterpret_cast<uint8_t *>(&client->fld_0x130_u32())[1] != 0) {
+    PerfSampler *const sampler =
+        reinterpret_cast<PerfSampler *>(static_cast<uintptr_t>(PerfSampler::instance()));
+    if (f0019_u8 == 0) {
+      sampler->start();
+    } else {
+      sampler->close();
+    }
+  }
+  return;
 }
 
 // ---- renderInfoSwitchPhysx @ 00a34cd8
@@ -180,10 +249,44 @@ void DebugDataMgr::showTerrBisect(bool arg1)
 
 void DebugDataMgr::speedDown()
 {
+  // 0x00a35194: 时钟倍率减 0.1; 低于 0.1 放弃, 恰为 1.0 时记日志, 再写回.
+  ClientManager *const client = netrt::clientManager();
+  if (client == 0) {
+    return;
+  }
+  Clock *const clock = reinterpret_cast<Clock *>(
+      static_cast<uintptr_t>(client->fld_0xb8_u32()));
+  float const next = rb_asf(clock->getTimeScale()) - 0.1f;
+  if (next < 0.1f) {
+    return;
+  }
+  if (next == 1.0f) {
+    Ogre::LogSetCurParam("F:/trunk/env2/client/miniGame/iworld/gameplay/DebugDataMgr.cpp", 0x23e, 2);
+    Ogre::LogMessage("Reset Time speed!");
+  }
+  clock->setTimeScale(next);
+  return;
 }
 
 void DebugDataMgr::speedUp()
 {
+  // 0x00a35124: 时钟倍率加 0.1; 超过 3.0 放弃, 恰为 1.0 时记日志, 再写回.
+  ClientManager *const client = netrt::clientManager();
+  if (client == 0) {
+    return;
+  }
+  Clock *const clock = reinterpret_cast<Clock *>(
+      static_cast<uintptr_t>(client->fld_0xb8_u32()));
+  float const next = rb_asf(clock->getTimeScale()) + 0.1f;
+  if (next > 3.0f) {
+    return;
+  }
+  if (next == 1.0f) {
+    Ogre::LogSetCurParam("F:/trunk/env2/client/miniGame/iworld/gameplay/DebugDataMgr.cpp", 0x22f, 2);
+    Ogre::LogMessage("Reset Time speed!");
+  }
+  clock->setTimeScale(next);
+  return;
 }
 
 void DebugDataMgr::step()
@@ -209,6 +312,14 @@ void DebugDataMgr::switchCameraControlType(int a1)
 
 void DebugDataMgr::toggleDebugMenu()
 {
+  /* 翻转 +0x1c 开关: 关时隐藏, 开时显示调试菜单面板. */
+  uint8_t const value = static_cast<uint8_t>(*reinterpret_cast<uint8_t *>(reinterpret_cast<char *>(this) + 0x1c) ^ 1);
+  *reinterpret_cast<uint8_t *>(reinterpret_cast<char *>(this) + 0x1c) = value;
+  if (value == 0) {
+    Ogre::Singleton<GameUI>::ms_Singleton->HideUIPanel("DebugMenuFrame");
+  } else {
+    Ogre::Singleton<GameUI>::ms_Singleton->ShowUIPanel("DebugMenuFrame");
+  }
 }
 
 // ---- toggleRenderDraw @ 00a348c8 ----

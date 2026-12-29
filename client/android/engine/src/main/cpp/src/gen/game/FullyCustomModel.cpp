@@ -140,8 +140,22 @@ undefined4 * FullyCustomModel::getPackingFcmDim()
   return 0;
 }
 
-void FullyCustomModel::getPackingIconPitchAndRollByYaw(float, float&, float&)
+// ---- getPackingIconPitchAndRollByYaw @ 0074e678
+void FullyCustomModel::getPackingIconPitchAndRollByYaw(float yaw, float& pitch, float& roll)
 {
+  /* 按打包图标朝向 (yaw 取 -45/45/135 三档, 其余为第四档) 输出俯仰与翻滚角, 各为 ±15 度. */
+  if (yaw == -45.0f) {
+    pitch = -15.0f;
+    roll = 15.0f;
+    return;
+  }
+  if (yaw == 45.0f) {
+    pitch = -15.0f;
+    roll = -15.0f;
+    return;
+  }
+  pitch = 15.0f;
+  roll = (yaw == 135.0f) ? -15.0f : 15.0f;
 }
 
 void FullyCustomModel::getSubCMRealMaxPos(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)

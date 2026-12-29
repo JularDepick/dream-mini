@@ -21,9 +21,9 @@ public:
   void Euler(float, float, float);  // 0x00e59d00
   undefined4 * EulerAngle();  // 0x00e59b68
   undefined4 * QuaternionToEuler(Ogre::Quaternion const&);  // 0x00e5ace4
-  void QuaternionToEuler(Ogre::Quaternion&, float*, float*, float*);  // 0x00e5a828
+  static void QuaternionToEuler(Ogre::Quaternion&, float*, float*, float*);  // 0x00e5a828
   Ogre::Quaternion Slerp(Ogre::Quaternion const&, Ogre::Quaternion const&, float);  // 0x00e59ed4
-  Ogre::Quaternion XYZAngleToQuat(float, float, float);  // 0x00e5b780
+  static Ogre::Quaternion XYZAngleToQuat(float, float, float);  // 0x00e5b780
   uint compressToInt();  // 0x00e5c530
   void decompressFromInt(unsigned int);  // 0x00e5c5f0
   // 0x00e5aed0/af6c/b010: 原库把 param_1 当 sret 输出缓冲, 连续写 3 个 float 后返回 param_1.
