@@ -10,8 +10,27 @@
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
 #include "gen/render/Ogre_PhysXScene.h"
 #include "gen/render/cv_RNG.h"
+#include "gen/render/cv_OutputArray.h"
+
+#include <cmath>
+#include <cstdlib>
+#include <cstring>
 
 extern "C" signed char* cvGetSeqElem(CvSeq const* seq, int index);
+
+namespace {
+/* 对应原库 noArray() 的空输出占位, 供原库以 noArray() 转调的包装函数使用. */
+cv::_OutputArray const& emptyOutputArray()
+{
+  static cv::_OutputArray empty;
+  return empty;
+}
+}
+
+namespace cv {
+/* 原库 0x01bf4d24 的开关字节, 初值为 1. */
+unsigned char useOptimizedFlag = 1;
+}
 
 void cv::Canny(cv::_InputArray const&, cv::_OutputArray const&, double, double, int, bool)
 {
@@ -280,8 +299,19 @@ void cv::convertAndUnrollScalar(cv::Mat const&, int, unsigned char*, unsigned in
 {
 }
 
-void cv::convertData_(void const*, void*, int)
+void cv::convertData_(void const* a1, void* a2, int a3)
 {
+  /* uchar -> uchar 逐字节搬运. */
+  unsigned char const* src = static_cast<unsigned char const*>(a1);
+  unsigned char* dst = static_cast<unsigned char*>(a2);
+  if (a3 == 1) {
+    dst[0] = src[0];
+    return;
+  }
+  for (int i = 0; i < a3; i++) {
+    dst[i] = src[i];
+  }
+  return;
 }
 
 void cv::convertMaps(cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&, cv::_OutputArray const&, int, bool)
@@ -292,8 +322,15 @@ void cv::convertScaleAbs(cv::_InputArray const&, cv::_OutputArray const&, double
 {
 }
 
-void cv::convertScaleData_(void const*, void*, int, double, double)
+void cv::convertScaleData_(void const* a1, void* a2, int a3, double a4, double a5)
 {
+  /* uchar -> float: (double)src[i] * alpha + beta 后转回 float. */
+  unsigned char const* src = static_cast<unsigned char const*>(a1);
+  float* dst = static_cast<float*>(a2);
+  for (int i = 0; i < a3; i++) {
+    dst[i] = static_cast<float>(static_cast<double>(src[i]) * a4 + a5);
+  }
+  return;
 }
 
 void cv::convexHull(cv::_InputArray const&, cv::_OutputArray const&, bool, bool)
@@ -409,8 +446,13 @@ void cv::exp(cv::_InputArray const&, cv::_OutputArray const&)
 {
 }
 
-void cv::exp(float const*, float*, int)
+void cv::exp(float const* a1, float* a2, int a3)
 {
+  /* 原库逐元素计算指数, 中间用 double 运算后截断回 float. */
+  for (int i = 0; i < a3; i++) {
+    a2[i] = static_cast<float>(std::exp(static_cast<double>(a1[i])));
+  }
+  return;
 }
 
 void cv::extractChannel(cv::_InputArray const&, cv::_OutputArray const&, int)
@@ -421,12 +463,23 @@ void cv::extractImageCOI(void const*, cv::_OutputArray const&, int)
 {
 }
 
-void cv::fastAtan2(float const*, float const*, float*, int, bool)
+void cv::fastAtan2(float const* a1, float const* a2, float* a3, int a4, bool a5)
 {
+  /* 原库按角度估算 atan2(y, x), angleInDegrees 为假时乘 pi/180 转弧度. */
+  for (int i = 0; i < a4; i++) {
+    double const angle = std::atan2(static_cast<double>(a1[i]), static_cast<double>(a2[i]));
+    a3[i] = static_cast<float>(a5 ? angle * (180.0 / 3.14159265358979323846) : angle);
+  }
+  return;
 }
 
 void cv::fastFree(void* a1)
 {
+  /* 原库从指针前 4 字节取出实际分配块再释放. */
+  if (a1 != nullptr) {
+    std::free(*reinterpret_cast<void**>(reinterpret_cast<char*>(a1) - 4));
+  }
+  return;
 }
 
 uint cv::fastMalloc(unsigned int)
@@ -454,8 +507,11 @@ void cv::findContours(cv::_OutputArray const&, cv::_OutputArray const&, cv::_Out
 {
 }
 
-void cv::findContours(cv::_OutputArray const&, cv::_OutputArray const&, int, int, _cg_tmpl_cv_Point_int)
+void cv::findContours(cv::_OutputArray const& a1, cv::_OutputArray const& a2, int a3, int a4, _cg_tmpl_cv_Point_int a5)
 {
+  /* 原库以空 hierarchy 转调六参 findContours. */
+  cv::findContours(a1, a2, emptyOutputArray(), a3, a4, a5);
+  return;
 }
 
 void cv::findNonZero(cv::_InputArray const&, cv::_OutputArray const&)
@@ -658,8 +714,11 @@ void cv::integral(cv::_InputArray const&, cv::_OutputArray const&, cv::_OutputAr
 {
 }
 
-void cv::integral(cv::_InputArray const&, cv::_OutputArray const&, int)
+void cv::integral(cv::_InputArray const& a1, cv::_OutputArray const& a2, int a3)
 {
+  /* 原库以 (src, sum, noArray, noArray, sdepth) 转调五参重载; 五参未落地时经四参空 sqsum 转调. */
+  cv::integral(a1, a2, emptyOutputArray(), a3);
+  return;
 }
 
 void cv::integral_(double const*, unsigned int, double*, unsigned int, double*, unsigned int, double*, unsigned int, _cg_tmpl_cv_Size_int, int)
@@ -715,16 +774,28 @@ void cv::log(cv::_InputArray const&, cv::_OutputArray const&)
 {
 }
 
-void cv::log(float const*, float*, int)
+void cv::log(float const* a1, float* a2, int a3)
 {
+  /* 原库逐元素计算自然对数, 中间用 double 运算后截断回 float. */
+  for (int i = 0; i < a3; i++) {
+    a2[i] = static_cast<float>(std::log(static_cast<double>(a1[i])));
+  }
+  return;
 }
 
 void cv::magnitude(cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&)
 {
 }
 
-void cv::magnitude(float const*, float const*, float*, int)
+void cv::magnitude(float const* a1, float const* a2, float* a3, int a4)
 {
+  /* 逐元素 sqrt(x * x + y * y). */
+  for (int i = 0; i < a4; i++) {
+    float const x = a1[i];
+    float const y = a2[i];
+    a3[i] = std::sqrt(x * x + y * y);
+  }
+  return;
 }
 
 void cv::matchShapes(cv::_InputArray const&, cv::_InputArray const&, int, double)
@@ -1089,8 +1160,11 @@ void cv::setNumThreads(int arg1)
   return;
 }
 
-void cv::setUseOptimized(bool)
+void cv::setUseOptimized(bool a1)
 {
+  /* 原库写开关字节并按开/关切换 CPU 派发函数表与特性位; 派发表未建模, 仅维护开关. */
+  cv::useOptimizedFlag = static_cast<unsigned char>(a1);
+  return;
 }
 
 uint cv::solve(cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&, int)

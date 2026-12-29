@@ -3,11 +3,22 @@
 #include "gen/net/netrt_globals.h"
 #include "gen/game/Ogre.h"
 #include "game/ClientManager.h"
+#include "gen/render/Ogre_Archive.h"
 #include "gen/render/Ogre_FixedString.h"
+#include "gen/render/Ogre_Model.h"
+#include "gen/render/Ogre_ModelData.h"
+#include "gen/render/Ogre_ResourceManager.h"
+#include "gen/render/Ogre_TextureData.h"
 #include "gen/render/Ogre_Vector3.h"
+#include "gen/render/Ogre_WebSocket.h"
 #include "gen/game/WorldDesc.h"
+#include "gen/physics/physx_PxShape.h"
+#include "gen/physics/physx_shdfnd_Foundation.h"
 #include "gen/th_abi.h"
+#include "ogre/core/OgreSingleton.h"
+#include <cstdlib>
 #include <cstring>
+#include <string>
 #include <time.h>
 
 // 平台 JNI 转发的 C 链接声明 (定义在 OgrePlatformJNI.cpp).
@@ -79,6 +90,26 @@ bool OnOpenMiniProgramJNI();
 bool OnOpenMiniProgramWithTypeJNI(int);
 int GameHasTPPayJNI();
 void OnSetGameEnvJNI();
+std::string GetUniqueDeviceIDJNI();
+std::string SetPayExtendParamsJNI(int);
+void BrowserShowWebpageJNI(const char*, int);
+bool SendTextMessageJNI(const char*, const char*);
+float GetScreenDpiJNI();
+lws* lws_get_context(lws*) __attribute__((weak));
+void* lws_context_user(lws*) __attribute__((weak));
+lws* lws_get_context(lws*) { return nullptr; }
+void* lws_context_user(lws*) { return nullptr; }
+}
+
+namespace {
+/* 原库在数据段保存的三处平台回调槽, 由对应注册函数写入后由下面入口转发. */
+void (*s_onCameraQRScannedCallback)(int, std::string const&) = nullptr;
+void (*s_onContactPersonsCallback)(int) = nullptr;
+void (*s_onImagePickedCallback)(bool) = nullptr;
+/* 原库 m_pClientEnv / m_pClientVersion / m_statisticsJson 全局槽的宿主替身. */
+int s_clientEnv = 0;
+char* s_clientVersion = nullptr;
+void* s_statisticsJson = nullptr;
 }
 
 // ---- AddQQFriend @ 0x00ee06cc ----
@@ -139,8 +170,11 @@ bool Ogre::BindObjLessThan(_cg_ns_Ogre_Entity_BindObj *arg1, _cg_ns_Ogre_Entity_
   return less;
 }
 
-void Ogre::BrowserShowWebpage(char const*, int)
+void Ogre::BrowserShowWebpage(char const* a1, int a2)
 {
+  LogSetCurParam("F:/trunk/env2/client/miniGame/OgreMainExt/OgreOSUtility.cpp", 0xa87, 2);
+  LogMessage("BrowserShowWebpage: '%s' type: %d", a1, a2);
+  BrowserShowWebpageJNI(a1, a2);
 }
 
 // ---- BuglyLog @ 0x00ee057c ----
@@ -307,8 +341,21 @@ void Ogre::GameVibrate(int p0)
   VibrateJNI(p0);
 }
 
-void Ogre::GenerateUniqueDeviceID(char*, int)
+void Ogre::GenerateUniqueDeviceID(char* a1, int a2)
 {
+  std::string const deviceId = GetUniqueDeviceIDJNI();
+  if (deviceId.empty()) {
+    LogSetCurParam("F:/trunk/env2/client/miniGame/OgreMainExt/OgreOSUtility.cpp", 0x885, 2);
+    LogMessage("GenerateUniqueDeviceID is nil");
+    a1[0] = '0';
+    a1[1] = '\0';
+    return;
+  }
+  LogSetCurParam("F:/trunk/env2/client/miniGame/OgreMainExt/OgreOSUtility.cpp", 0x880, 2);
+  LogMessage("DeviceID=%s", deviceId.c_str());
+  strncpy(a1, deviceId.c_str(), (size_t)a2);
+  a1[a2 - 1] = '\0';
+  return;
 }
 
 undefined4 Ogre::GetAccount()
@@ -447,8 +494,14 @@ std::string Ogre::GetSchemeJson()
   return GetSchemeJsonJNI();
 }
 
-void Ogre::GetScreenDpi()
+float Ogre::GetScreenDpi()
 {
+  /* 原库缓存槽初值 -1.0f, 首次调用后写回 GetScreenDpiJNI 结果. */
+  static float cachedDpi = -1.0f;
+  if (cachedDpi == -1.0f) {
+    cachedDpi = GetScreenDpiJNI();
+  }
+  return cachedDpi;
 }
 
 undefined4 Ogre::GetShouQParams()
@@ -659,6 +712,10 @@ void Ogre::OnClickCopy(char* p0)
 
 void Ogre::OnContactPersons(int a1)
 {
+  /* 原库直接调用 QueryContactPersons 登记的回调指针. */
+  if (s_onContactPersonsCallback != nullptr) {
+    s_onContactPersonsCallback(a1);
+  }
 }
 
 
@@ -897,6 +954,19 @@ void Ogre::ReleasePointerArray(_cg_tmpl_std_vector_GameMod_std_allocator_GameMod
 {
 }
 
+void Ogre::ReleasePointerArray(_cg_tmpl_std_vector_MonsterWidget_std_allocator_MonsterWidget& a1)
+{
+  /* 原库遍历指针向量, 对每个元素按虚表槽 1 调删除析构, 收尾把尾指针收到首指针. */
+  std::vector<void*>& vec = reinterpret_cast<std::vector<void*>&>(a1);
+  for (size_t i = 0; i < vec.size(); ++i) {
+    void* const p = vec[i];
+    void** const vt = *reinterpret_cast<void***>(p);
+    reinterpret_cast<void (*)(void*)>(vt[1])(p);
+  }
+  vec.clear();
+  return;
+}
+
 // ---- SaveAccount @ 0x00ee04d8 ----
 void Ogre::SaveAccount(char const* param_2)
 {
@@ -931,24 +1001,43 @@ void Ogre::SegmentReduction(float const*, unsigned int const*, unsigned int, uns
 {
 }
 
-void Ogre::SendTextMessage(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
+void Ogre::SendTextMessage(std::string const& a1, std::string const& a2)
 {
+  SendTextMessageJNI(a1.c_str(), a2.c_str());
 }
 
 void Ogre::SerializeBindObj(Ogre::Archive&, Ogre::BINDOBJ_T&, int)
 {
 }
 
-void Ogre::SerializeExternalTexture(Ogre::Archive&, Ogre::TextureData*&)
+void Ogre::SerializeExternalTexture(Ogre::Archive& a1, Ogre::TextureData*& a2)
 {
+  Ogre::FixedString name;
+  if (a1.isLoading()) {
+    a1.readResPath(name);
+    Ogre::ResourceManager* const rm = Ogre::Singleton<Ogre::ResourceManager>::ms_Singleton;
+    a2 = reinterpret_cast<Ogre::TextureData*>(rm->blockLoad(name, 0));
+    if (a2 != nullptr) {
+      a2->mFlag0c = 0;
+    }
+  } else {
+    if (a2 != nullptr) {
+      name = a2->getResourceName();
+    }
+    a1.writeResPath(name);
+  }
+  Ogre::FixedString::release(const_cast<char*>(name.c_str()));
+  return;
 }
 
 void Ogre::SetClientEnv(int a1)
 {
+  s_clientEnv = a1;
 }
 
 void Ogre::SetClientVersion(char* a1)
 {
+  s_clientVersion = a1;
 }
 
 // ---- SetCrashReportUserId @ 0x00ee0584 ----
@@ -965,8 +1054,26 @@ void Ogre::SetMobileLang(int p0)
   SetMobileLangJNI(p0);
 }
 
-void Ogre::SetPayExtendParams(int, char*, int)
+void Ogre::SetPayExtendParams(int a1, char* a2, int a3)
 {
+  if (a2 != nullptr) {
+    a2[0] = '\0';
+  }
+  std::string const value = SetPayExtendParamsJNI(a1);
+  if (value.empty()) {
+    return;
+  }
+  char const* const text = value.c_str();
+  LogSetCurParam("F:/trunk/env2/client/miniGame/OgreMainExt/OgreOSUtility.cpp", 0xa65, 2);
+  LogMessage("SetPayExtendParams[%d]: '%s'", a1, text);
+  size_t const len = strlen(text);
+  if ((int)len >= a3) {
+    strncpy(a2, text, (size_t)(a3 - 1));
+    a2[a3 - 1] = '\0';
+  } else {
+    memcpy(a2, text, len + 1);
+  }
+  return;
 }
 
 
@@ -978,6 +1085,7 @@ void Ogre::SetShaderCacheReportFun(void * a1)
 
 void Ogre::SetStatisticsJson(void * a1)
 {
+  s_statisticsJson = a1;
 }
 
 // ---- ShareToQQ @ 0x00ee06a0 ----
@@ -1084,20 +1192,48 @@ void Ogre::Vector3_to_Vec3f(ozcollide::Vec3f &arg1, Ogre::Vector3 const &arg2)
   return;
 }
 
-void Ogre::VehicleSetupDrivableShapeQueryFilterData(physx::PxFilterData*)
+void Ogre::VehicleSetupDrivableShapeQueryFilterData(physx::PxFilterData* a1)
 {
+  if (a1->word3 != 0) {
+    physx::shdfnd::Foundation::getInstance().error(4,
+        "F:/trunk/env2/client/miniGame/iworld/physics/vehicle/OgreVehicleSceneQuery.cpp", 0xd,
+        "word3 is reserved for filter data for vehicle raycast queries");
+  }
+  a1->word3 = 0xffff0000u;
 }
 
-void Ogre::VehicleSetupNonDrivableShapeQueryFilterData(physx::PxFilterData*)
+void Ogre::VehicleSetupNonDrivableShapeQueryFilterData(physx::PxFilterData* a1)
 {
+  if (a1->word3 != 0) {
+    physx::shdfnd::Foundation::getInstance().error(4,
+        "F:/trunk/env2/client/miniGame/iworld/physics/vehicle/OgreVehicleSceneQuery.cpp", 0x13,
+        "word3 is reserved for filter data for vehicle raycast queries");
+  }
+  a1->word3 = 0x0000ffffu;
 }
 
-void Ogre::VehicleSetupVehicleShapeQueryFilterData(physx::PxFilterData*)
+void Ogre::VehicleSetupVehicleShapeQueryFilterData(physx::PxFilterData* a1)
 {
+  if (a1->word3 != 0) {
+    physx::shdfnd::Foundation::getInstance().error(4,
+        "F:/trunk/env2/client/miniGame/iworld/physics/vehicle/OgreVehicleSceneQuery.cpp", 0x19,
+        "word3 is reserved for filter data for vehicle raycast queries");
+  }
+  a1->word3 = 0x0000ffffu;
 }
 
-void Ogre::WS_Callback(lws*, lws_callback_reasons, void*, void*, unsigned int)
+void Ogre::WS_Callback(lws* a1, lws_callback_reasons a2, void* a3, void* a4, unsigned int a5)
 {
+  if (a1 == nullptr) {
+    return;
+  }
+  lws* const ctx = lws_get_context(a1);
+  void* const user = lws_context_user(ctx);
+  if (user == nullptr) {
+    return;
+  }
+  reinterpret_cast<Ogre::WebSocket*>(user)->onSocketCallback(a1, (int)a2, a3, a4, a5);
+  return;
 }
 
 // ---- WindowBrowserCloseWebpage @ 0x00ee063c ----
@@ -1127,8 +1263,9 @@ void Ogre::addForceAtPosInternal(physx::PxRigidBody&, physx::PxVec3 const&, phys
   return;
 }
 
-void * Ogre::alloc(unsigned int)
+void * Ogre::alloc(unsigned int a1)
 {
+  return std::malloc((size_t)a1);
 }
 
 void Ogre::blend2(Ogre::Vector3, Ogre::Vector3, float)
@@ -1316,8 +1453,24 @@ bool Ogre::iswide(int)
   return (bool)0;
 }
 
-void Ogre::loadModelFromFile(Ogre::FixedString const&)
+Ogre::Model* Ogre::loadModelFromFile(Ogre::FixedString const& a1)
 {
+  Ogre::ResourceManager* const rm = Ogre::Singleton<Ogre::ResourceManager>::ms_Singleton;
+  if (rm == nullptr) {
+    return nullptr;
+  }
+  Ogre::BaseObject* res = reinterpret_cast<Ogre::BaseObject*>(rm->blockLoad(a1, 0));
+  if (res == nullptr) {
+    LogSetCurParam("F:/trunk/env2/client/miniGame/OgreMainExt/OgreModel.cpp", 0xbb2, 8);
+    LogMessage("failed to load: %s", a1.c_str());
+    return nullptr;
+  }
+  if (res->isKindOf(&Ogre::ModelData::m_RTTI) == 0) {
+    return nullptr;
+  }
+  Ogre::Model* const model = new Ogre::Model(reinterpret_cast<Ogre::ModelData*>(res), false);
+  res->release();
+  return model;
 }
 
 void Ogre::luaL_openextlibs(lua_State*)
@@ -1329,33 +1482,55 @@ int Ogre::nVertex2nPrimitive(Ogre::PrimitiveType, unsigned int)
   return (int)0;
 }
 
-void Ogre::onCameraQRScanned(int a1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const a2)
+void Ogre::onCameraQRScanned(int a1, std::string const& a2)
 {
+  /* 原库调用 ShowCameraQRScanner 登记的回调指针, 未登记时不动作. */
+  if (s_onCameraQRScannedCallback != nullptr) {
+    s_onCameraQRScannedCallback(a1, a2);
+  }
 }
 
-void Ogre::onImagePicked(int)
+void Ogre::onImagePicked(int a1)
 {
+  /* 原库调用 ShowImagePicker 登记的回调, 传 result == 0 作为成功标志. */
+  if (s_onImagePickedCallback != nullptr) {
+    s_onImagePickedCallback(a1 == 0);
+  }
 }
 
-void Ogre::release(void*)
+void Ogre::release(void* a1)
 {
+  std::free(a1);
 }
 
-void * Ogre::resize(void*, unsigned int)
+void * Ogre::resize(void* a1, unsigned int a2)
 {
+  return std::realloc(a1, (size_t)a2);
 }
 
 void Ogre::setCCDActive(physx::PxShape& a1, physx::PxRigidBody* a2)
 {
+  (void)a2;
+  physx::PxFilterData data = a1.getQueryFilterData();
+  data.word3 |= 0x20000000u;
+  a1.setQueryFilterData(data);
 }
 
 void Ogre::setCCTFlag(physx::PxShape& a1, physx::PxRigidBody* a2)
 {
+  (void)a2;
+  physx::PxFilterData data = a1.getQueryFilterData();
+  data.word3 |= 0x40000000u;
+  a1.setQueryFilterData(data);
 }
 
 
 void Ogre::setVehicleFlag(physx::PxShape& a1, physx::PxRigidBody* a2)
 {
+  (void)a2;
+  physx::PxFilterData data = a1.getQueryFilterData();
+  data.word3 |= 0x80000000u;
+  a1.setQueryFilterData(data);
 }
 
 void Ogre::setupAlphaTable()

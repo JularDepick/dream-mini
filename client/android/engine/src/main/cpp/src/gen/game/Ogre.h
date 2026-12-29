@@ -70,7 +70,7 @@ undefined4 GetProcessUsedMemory();  // 0x00ee0054
 std::string GetQQUserInfo();  // 0x00ee06b8
 undefined4 GetSHA512String(char const*);  // 0x00ee04e4
 std::string GetSchemeJson();  // 0x00ee03b0
-void GetScreenDpi();  // 0x00ee06ec
+float GetScreenDpi();  // 0x00ee06ec
 undefined4 GetShouQParams();  // 0x00ee0500
 undefined4 GetSpecialReviewMode();  // 0x00ee08dc
 undefined4 GetTimeStamp();  // 0x00ee0908
@@ -162,7 +162,7 @@ void PopMessageBox(char const*, char const*);  // 0x00ee004c
 void PullTPApp(char const*, char const*);  // 0x00ee03bc
 void QueryContactPersons(void *);  // 0x00ee079c
 void ReleasePointerArray(_cg_tmpl_std_vector_GameMod_std_allocator_GameMod);  // 0x00813484
-void ReleasePointerArray(_cg_tmpl_std_vector_MonsterWidget_std_allocator_MonsterWidget);  // 0x009f3de4
+void ReleasePointerArray(_cg_tmpl_std_vector_MonsterWidget_std_allocator_MonsterWidget&);  // 0x009f3de4
 void SaveAccount(char const*);  // 0x00ee04d8
 void SaveImageToPng(char const*, unsigned int, unsigned int, unsigned int, char*);  // 0x00ef1184
 void SavevideoWithphoto(char const*);  // 0x00ee0278
@@ -243,7 +243,7 @@ uint isCCDActive(physx::PxFilterData&);  // 0x00b1a788
 uint isCCTFlag(physx::PxFilterData&);  // 0x00b1a7b8
 uint isVehicleFlag(physx::PxFilterData&);  // 0x00b1a7e8
 bool iswide(int);  // 0x00ead460
-void loadModelFromFile(Ogre::FixedString const&);  // 0x00ed95f4
+Ogre::Model* loadModelFromFile(Ogre::FixedString const&);  // 0x00ed95f4
 void luaL_openextlibs(lua_State*);  // 0x00ee5b58
 int nVertex2nPrimitive(Ogre::PrimitiveType, unsigned int);  // 0x00e82154
 void onCameraQRScanned(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00ee08b4

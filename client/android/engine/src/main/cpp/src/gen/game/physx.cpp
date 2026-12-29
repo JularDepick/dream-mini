@@ -3,6 +3,8 @@
 #include "gen/game/physx.h"
 #include "gen/physics/physx_ptr_slot.h"
 #include "gen/physics/physx_shdfnd.h"
+#include "gen/physics/physx_shdfnd_Foundation.h"
+#include "gen/physics/physx_Gu.h"
 #include <cmath>
 #include <cstring>
 
@@ -12,7 +14,27 @@ float gPointRejectAngleThreshold = 0.0f;
 float gNormalRejectAngleThreshold = 0.0f;
 bool gApplyForces = false;
 uint32_t gPxvOffsetTable[3] = {0, 0, 0};
+
+/* 原库 .bss 里的车辆默认基向量与速度阈值标量 (resetVehicleToleranceScale 逐字清零). */
+float gRightDefault = 0.0f;
+float gUpDefault = 0.0f;
+float gForwardDefault = 0.0f;
+float gThresholdForwardSpeedForWheelAngleIntegration = 0.0f;
+float gRecipThresholdForwardSpeedForWheelAngleIntegration = 0.0f;
+float gMinLatSpeedForTireModel = 0.0f;
+
+/* 原库 .bss 的两张窄相接触方法表 (0xc4 字节): 高度场回调登记在 +0x18/+0x50/+0x6c/+0x88 槽. */
+unsigned char g_ContactMethodTable[0xc4] = {};
+unsigned char g_PCMContactMethodTable[0xc4] = {};
 }
+
+/* 原库 PxGetFoundation() 未进本仓头文件, 按原符号绑定. */
+extern "C" physx::shdfnd::Foundation *pxGetFoundation() __asm__("_Z15PxGetFoundationv");
+/* 原库 PxVehicleUpdates 尾转 PxVehicleUpdate::update(同参) 的实现. */
+extern "C" void pxVehicleUpdateDispatch(float, physx::PxVec3 const&, physx::PxVehicleDrivableSurfaceToTireFrictionPairs const&,
+                                        unsigned int, physx::PxVehicleWheels**, physx::PxVehicleWheelQueryResult*,
+                                        physx::PxVehicleConcurrentUpdateData*)
+    __asm__("_ZN5physx15PxVehicleUpdate6updateEfRKNS_6PxVec3ERKNS_43PxVehicleDrivableSurfaceToTireFrictionPairsEjPPNS_15PxVehicleWheelsEPNS_25PxVehicleWheelQueryResultEPNS_29PxVehicleConcurrentUpdateDataE");
 
 int physx::ComputeCubemapNearestOffset(physx::PxVec3 const&, unsigned int)
 {
@@ -59,8 +81,21 @@ void physx::NpArticulationJointGetBodiesFromScb(physx::Scb::ArticulationJoint& s
   b = (physx::Scb::Body*)(uintptr_t)(second + 0x30);
 }
 
-void physx::NpConstraintGetRigidObjectsFromScb(physx::Scb::Constraint const&, physx::Scb::RigidObject*&, physx::Scb::RigidObject*&)
+// ---- NpConstraintGetRigidObjectsFromScb @ 012d3a94 ----
+void physx::NpConstraintGetRigidObjectsFromScb(physx::Scb::Constraint const &scb,
+                                               physx::Scb::RigidObject *&a,
+                                               physx::Scb::RigidObject *&b)
 {
+  /* scb 头前 0x10 字节是 NpConstraint 内嵌对象头: 经虚槽 0x1c getActors 取两端 PxRigidActor,
+     再各 +0x30 转成 Scb::RigidObject (空指针保持为空). */
+  uintptr_t const np = reinterpret_cast<uintptr_t>(&scb) - 0x10;
+  uint32_t actor0 = 0;
+  uint32_t actor1 = 0;
+  uintptr_t const vt = *reinterpret_cast<uintptr_t const *>(np);
+  uintptr_t const fn = *reinterpret_cast<uintptr_t const *>(vt + 0x1c);
+  reinterpret_cast<void (*)(uintptr_t, uint32_t *, uint32_t *)>(fn)(np, &actor0, &actor1);
+  a = reinterpret_cast<physx::Scb::RigidObject *>(static_cast<uintptr_t>(actor0 != 0 ? actor0 + 0x30 : 0));
+  b = reinterpret_cast<physx::Scb::RigidObject *>(static_cast<uintptr_t>(actor1 != 0 ? actor1 + 0x30 : 0));
 }
 
 void physx::NpDestroy(physx::Scb::Base&)
@@ -82,8 +117,17 @@ unsigned int physx::NpRigidStaticGetShapes(physx::Scb::RigidStatic&, void* const
   return 0u;
 }
 
-void physx::NpSetArticulationOnJoint(physx::PxArticulationJointBase&, physx::PxArticulationImpl&)
+// ---- NpSetArticulationOnJoint @ 012c4f48 ----
+void physx::NpSetArticulationOnJoint(physx::PxArticulationJointBase &joint, physx::PxArticulationImpl &impl)
 {
+  /* 关节的 getImpl() (虚槽 0x30, 默认实现返回 this+8): 把实现体 +0x178 指向 impl 内的 SCB 头 (&impl+0xc). */
+  uintptr_t const jp = reinterpret_cast<uintptr_t>(&joint);
+  uintptr_t const vt = *reinterpret_cast<uintptr_t const *>(jp);
+  typedef uintptr_t (*GetImplFn)(uintptr_t);
+  GetImplFn const getImpl = *reinterpret_cast<GetImplFn const *>(vt + 0x30);
+  uintptr_t const implObj = getImpl(jp);
+  *reinterpret_cast<uint32_t *>(implObj + 0x178) =
+      static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&impl) + 0xc);
 }
 
 void physx::NpShapeDecRefCount(physx::Scb::Shape& shape)
@@ -133,8 +177,48 @@ void physx::NpShapeIncRefCount(physx::Scb::Shape& shape)
   return;
 }
 
-void physx::PxCloseVehicleSDK(physx::PxSerializationRegistry*)
+// ---- PxCloseVehicleSDK @ 013ac2a8 ----
+void physx::PxCloseVehicleSDK(physx::PxSerializationRegistry *registry)
 {
+  /* 关闭车辆 SDK: 释放 Foundation 引用, 复位车辆容差/默认值与注册表指针.
+     注册表与 PxInitVehicleSDK 时不一致则报错返回; 否则把注册表里 0x201..0x204 的四类对象
+     按两条虚槽 (0x4 / 0x14) 各取一遍并释放 (对象虚槽 0x20 清理 + 分配器 deallocate). */
+  physx::shdfnd::Foundation::decRefCount();
+  resetVehicleToleranceScale();
+  setVehicleDefaults();
+  physx::PxSerializationRegistry *const saved = reinterpret_cast<physx::PxSerializationRegistry *>(
+      static_cast<uintptr_t>(resetSerializationRegistryPtr()));
+  if (saved != registry) {
+    physx::shdfnd::Foundation &f = physx::shdfnd::Foundation::getInstance();
+    f.error(4u,
+            "E:\\env1\\client\\sdk\\PhysX-4.1\\src\\physx\\source\\physxvehicle\\src\\PxVehicleSDK.cpp",
+            0x61,
+            "PxCloseVehicleSDK called with different PxSerializationRegistry instance than PxInitVehicleSDK.");
+    return;
+  }
+  if (registry == 0) {
+    return;
+  }
+  uintptr_t const reg = reinterpret_cast<uintptr_t>(registry);
+  uintptr_t const regVt = *reinterpret_cast<uintptr_t const *>(reg);
+  typedef uintptr_t (*RegistryLookupFn)(uintptr_t, uint32_t);
+  RegistryLookupFn const lookups[2] = {
+      *reinterpret_cast<RegistryLookupFn const *>(regVt + 0x4),
+      *reinterpret_cast<RegistryLookupFn const *>(regVt + 0x14),
+  };
+  for (int group = 0; group < 2; ++group) {
+    for (uint32_t i = 0; i < 4; ++i) {
+      uintptr_t const obj = lookups[group](reg, 0x201u + i);
+      if (obj == 0) {
+        continue;
+      }
+      uintptr_t const ov = *reinterpret_cast<uintptr_t const *>(obj);
+      reinterpret_cast<void (*)(uintptr_t)>(*reinterpret_cast<uintptr_t const *>(ov + 0x20))(obj);
+      physx::shdfnd::Foundation *const f = pxGetFoundation();
+      physx::PxAllocatorCallback &alloc = f->getAllocatorCallback();
+      alloc.deallocate(reinterpret_cast<void *>(obj));
+    }
+  }
 }
 
 uint physx::PxComputeHeightFieldPenetration(physx::PxVec3&, float&, physx::PxGeometry const&, physx::PxTransform const&, physx::PxHeightFieldGeometry const&, physx::PxTransform const&, unsigned int, unsigned int*)
@@ -460,8 +544,11 @@ void physx::PxVehicleUpdateSingleVehicleAndStoreTelemetryData(float, physx::PxVe
 {
 }
 
-void physx::PxVehicleUpdates(float, physx::PxVec3 const&, physx::PxVehicleDrivableSurfaceToTireFrictionPairs const&, unsigned int, physx::PxVehicleWheels**, physx::PxVehicleWheelQueryResult*, physx::PxVehicleConcurrentUpdateData*)
+// ---- PxVehicleUpdates @ 013eee68 ----
+void physx::PxVehicleUpdates(float a1, physx::PxVec3 const &a2, physx::PxVehicleDrivableSurfaceToTireFrictionPairs const &a3, unsigned int a4, physx::PxVehicleWheels **a5, physx::PxVehicleWheelQueryResult *a6, physx::PxVehicleConcurrentUpdateData *a7)
 {
+  /* 尾转 PxVehicleUpdate::update(同参) (0x13eec30). */
+  pxVehicleUpdateDispatch(a1, a2, a3, a4, a5, a6, a7);
 }
 
 int physx::PxcCacheLocalContacts(physx::PxcNpThreadContext&, physx::Gu::Cache&, physx::PxTransform const&, physx::PxTransform const&, void * const&, physx::Gu::GeometryUnion const&, physx::Gu::GeometryUnion const&)
@@ -558,8 +645,19 @@ void physx::PxvInit(physx::PxvOffsetTable const& arg1)
   return;
 }
 
+// ---- PxvRegisterHeightFields @ 011e9af4 ----
 void physx::PxvRegisterHeightFields()
 {
+  /* 把 8 个高度场窄相回调登记进两张接触方法表 (普通 / PCM):
+     +0x18 球 / +0x50 胶囊 / +0x6c 盒 / +0x88 凸包. */
+  *reinterpret_cast<uintptr_t *>(g_ContactMethodTable + 0x18) = reinterpret_cast<uintptr_t>(&physx::Gu::contactSphereHeightfield);
+  *reinterpret_cast<uintptr_t *>(g_ContactMethodTable + 0x50) = reinterpret_cast<uintptr_t>(&physx::Gu::contactCapsuleHeightfield);
+  *reinterpret_cast<uintptr_t *>(g_ContactMethodTable + 0x6c) = reinterpret_cast<uintptr_t>(&physx::Gu::contactBoxHeightfield);
+  *reinterpret_cast<uintptr_t *>(g_ContactMethodTable + 0x88) = reinterpret_cast<uintptr_t>(&physx::Gu::contactConvexHeightfield);
+  *reinterpret_cast<uintptr_t *>(g_PCMContactMethodTable + 0x18) = reinterpret_cast<uintptr_t>(&physx::Gu::pcmContactSphereHeightField);
+  *reinterpret_cast<uintptr_t *>(g_PCMContactMethodTable + 0x50) = reinterpret_cast<uintptr_t>(&physx::Gu::pcmContactCapsuleHeightField);
+  *reinterpret_cast<uintptr_t *>(g_PCMContactMethodTable + 0x6c) = reinterpret_cast<uintptr_t>(&physx::Gu::pcmContactBoxHeightField);
+  *reinterpret_cast<uintptr_t *>(g_PCMContactMethodTable + 0x88) = reinterpret_cast<uintptr_t>(&physx::Gu::pcmContactConvexHeightField);
 }
 
 // ---- PxvTerm @ 0x012ec82c ----
@@ -684,8 +782,21 @@ int physx::convexHullCrop(physx::ConvexHull const&, physx::PxPlane const&, float
   return (int)0;
 }
 
+// ---- createMemoryManager @ 012ffee8 ----
 void physx::createMemoryManager()
 {
+  /* 向全局分配器要 16 字节 (NonTrackedAlloc, PxsDefaultMemoryManager.cpp:71), 后三个字清零;
+     原库把 +0 写回 PxsDefaultMemoryManager 的虚表地址, 按口径跳过. */
+  void *const mem = physx::shdfnd::getAllocator().allocate(0x10,
+      "NonTrackedAlloc",
+      "E:\\env1\\client\\sdk\\PhysX-4.1\\src\\physx\\source\\lowlevel\\software\\src\\PxsDefaultMemoryManager.cpp",
+      0x47);
+  if (mem == 0) {
+    return;
+  }
+  *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(mem) + 4) = 0;
+  *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(mem) + 8) = 0;
+  *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(mem) + 0xc) = 0;
 }
 
 int * physx::createNphaseImplementationContext(physx::PxsContext&, physx::IG::IslandSim*)
@@ -697,8 +808,20 @@ void physx::createQuantizer()
 {
 }
 
-void physx::createSimulationController(physx::PxsSimulationControllerCallback*)
+// ---- createSimulationController @ 012bff48 ----
+void physx::createSimulationController(physx::PxsSimulationControllerCallback *callback)
 {
+  /* 向全局分配器要 8 字节 (NonTrackedAlloc, ScSimulationController.cpp:37), +4 存回调指针;
+     原库把 +0 写回 ScSimulationController 的虚表地址, 按口径跳过. */
+  void *const mem = physx::shdfnd::getAllocator().allocate(8,
+      "NonTrackedAlloc",
+      "E:\\env1\\client\\sdk\\PhysX-4.1\\src\\physx\\source\\simulationcontroller\\src\\ScSimulationController.cpp",
+      0x25);
+  if (mem == 0) {
+    return;
+  }
+  *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(mem) + 4) =
+      static_cast<uint32_t>(reinterpret_cast<uintptr_t>(callback));
 }
 
 void physx::enable3WMode(unsigned int, unsigned int, bool, physx::PxVehicleWheelsSimData&, physx::PxVehicleWheelsDynData&, physx::PxVehicleDriveSimData4W&)
@@ -839,8 +962,106 @@ int physx::processDigitalValue(unsigned int, physx::PxVehicleKeySmoothingData co
   return (int)0;
 }
 
-void physx::processGears(float, physx::PxVehicleGearsData const&, physx::PxVehicleDriveDynData&)
+// ---- processGears @ 013d2410 ----
+void physx::processGears(float dt, physx::PxVehicleGearsData const &gears, physx::PxVehicleDriveDynData &dyn)
 {
+  /* 自动换挡状态机: dyn+0x44 当前挡 / +0x48 目标挡 / +0x50 换挡计时(float) / +0x41,+0x42 自动挡标志,
+     gears+0x84 最高挡序号 / +0x88 换挡用时(float). 计时超过用时则换到目标挡并清标志, 否则累加计时. */
+  unsigned char *const d = reinterpret_cast<unsigned char *>(&dyn);
+  unsigned char const *const g = reinterpret_cast<unsigned char const *>(&gears);
+  uint32_t *const curGear = reinterpret_cast<uint32_t *>(d + 0x44);
+  uint32_t *const tgtGear = reinterpret_cast<uint32_t *>(d + 0x48);
+  float *const switchTimer = reinterpret_cast<float *>(d + 0x50);
+
+  auto tail = [&](uint32_t target) {
+    float const timer = *switchTimer;
+    if (timer > *reinterpret_cast<float const *>(g + 0x88)) {
+      *curGear = target;
+      d[0x42] = 0;
+      d[0x41] = 0;
+      *switchTimer = 0.0f;
+      return;
+    }
+    *switchTimer = timer + dt;
+  };
+
+  uint32_t cur;
+  uint32_t target;
+  if (d[0x41] != 0) {
+    cur = *curGear;
+    if (*reinterpret_cast<uint32_t const *>(g + 0x84) - 1 != cur) {
+      target = *tgtGear;
+      if (cur == target) {
+        if (cur <= 1) {
+          *tgtGear = 2;
+          *curGear = 1;
+          *switchTimer = 0.0f;
+          tail(2);
+          return;
+        }
+        uint32_t const next = cur + 1;
+        *tgtGear = next;
+        *curGear = 1;
+        *switchTimer = 0.0f;
+        if (d[0x42] == 0) {
+          if (next != 1) {
+            tail(next);
+          }
+          return;
+        }
+        if (1 != next) {
+          tail(next);
+          return;
+        }
+        *tgtGear = 0;
+        *curGear = 1;
+        *switchTimer = 0.0f;
+        tail(0);
+        return;
+      }
+      if (d[0x42] != 0 && cur == 0) {
+        if (target != cur) {
+          tail(target);
+        }
+        return;
+      }
+      tail(target);
+      return;
+    }
+  } else {
+    cur = *curGear;
+  }
+  if (d[0x42] != 0) {
+    if (cur == 0) {
+      target = *tgtGear;
+      if (target != cur) {
+        tail(target);
+      }
+      return;
+    }
+    target = *tgtGear;
+    if (cur != target) {
+      tail(target);
+      return;
+    }
+    uint32_t const ip = cur - 1;
+    if (ip <= 1) {
+      *tgtGear = 0;
+      *curGear = 1;
+      *switchTimer = 0.0f;
+      tail(0);
+      return;
+    }
+    *tgtGear = ip;
+    *curGear = 1;
+    *switchTimer = 0.0f;
+    tail(ip);
+    return;
+  }
+  target = *tgtGear;
+  if (target != cur) {
+    tail(target);
+  }
 }
 
 void physx::processSuspTireWheels(unsigned int, physx::ProcessSuspWheelTireConstData const&, physx::ProcessSuspWheelTireInputData const&, physx::ProcessSuspWheelTireOutputData&)
@@ -951,8 +1172,16 @@ undefined4 physx::resetSerializationRegistryPtr()
   return (undefined4)0;
 }
 
+// ---- resetVehicleToleranceScale @ 013cf098 ----
 void physx::resetVehicleToleranceScale()
 {
+  /* 把 6 个车辆基向量/速度阈值标量清零. */
+  gRightDefault = 0.0f;
+  gUpDefault = 0.0f;
+  gForwardDefault = 0.0f;
+  gThresholdForwardSpeedForWheelAngleIntegration = 0.0f;
+  gRecipThresholdForwardSpeedForWheelAngleIntegration = 0.0f;
+  gMinLatSpeedForTireModel = 0.0f;
 }
 
 int * physx::resolveConstraintPtr(physx::PxDeserializationContext&, physx::PxConstraint*, physx::PxConstraintConnector*, physx::PxConstraintShaderTable&)

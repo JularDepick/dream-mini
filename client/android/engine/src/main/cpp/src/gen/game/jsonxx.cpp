@@ -2,6 +2,8 @@
 // namespace: jsonxx
 #include "gen/game/jsonxx.h"
 #include "gen/data/jsonxx_Array.h"
+#include "gen/data/jsonxx_Object.h"
+#include "gen/data/jsonxx_Value.h"
 #include "gen/game/ClientActor.h"
 #include "gen/game/FloatingTextMgr.h"
 #include "gen/physics/physx_BigConvexData.h"
@@ -22,8 +24,16 @@ void jsonxx::parse_array(_cg_tmpl_std_basic_istream_char_std_char_traits_char& s
   a.parse(s);
 }
 
-void jsonxx::parse_bool(_cg_tmpl_std_basic_istream_char_std_char_traits_char&, bool&)
+// ---- parse_bool @ 0163987c
+void jsonxx::parse_bool(_cg_tmpl_std_basic_istream_char_std_char_traits_char& s, bool& b)
 {
+  if (match("true", s)) {
+    b = true;
+    return;
+  }
+  if (match("false", s)) {
+    b = false;
+  }
 }
 
 undefined4 jsonxx::parse_comment(_cg_tmpl_std_basic_istream_char_std_char_traits_char&)
@@ -46,8 +56,10 @@ bool jsonxx::parse_number(_cg_tmpl_std_basic_istream_char_std_char_traits_char&,
   return (bool)0;
 }
 
-void jsonxx::parse_object(_cg_tmpl_std_basic_istream_char_std_char_traits_char&, jsonxx::Object&)
+// ---- parse_object @ 0163d3d4
+void jsonxx::parse_object(_cg_tmpl_std_basic_istream_char_std_char_traits_char& s, jsonxx::Object& o)
 {
+  o.parse(s);
 }
 
 int jsonxx::parse_string(_cg_tmpl_std_basic_istream_char_std_char_traits_char&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
@@ -55,8 +67,10 @@ int jsonxx::parse_string(_cg_tmpl_std_basic_istream_char_std_char_traits_char&, 
   return 0;
 }
 
-void jsonxx::parse_value(_cg_tmpl_std_basic_istream_char_std_char_traits_char&, jsonxx::Value&)
+// ---- parse_value @ 0163d53c
+void jsonxx::parse_value(_cg_tmpl_std_basic_istream_char_std_char_traits_char& s, jsonxx::Value& v)
 {
+  v.parse(s);
 }
 
 int * jsonxx::reformat(_cg_tmpl_std_basic_istream_char_std_char_traits_char&)
