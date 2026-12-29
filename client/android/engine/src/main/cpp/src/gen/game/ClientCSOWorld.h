@@ -37,8 +37,8 @@ public:
   undefined4 getWorldBackupDir(long long);  // 0x00a21518
   int getWorldBackupInfo(int);  // 0x00a23214
   int getWorldBackupInfoNum();  // 0x00a231bc
-  void getWorldBackupThumbPath(WorldBackupInfo const&);  // 0x00a21574
-  void getWorldBackupZipPath(WorldBackupInfo const&);  // 0x00a21540
+  _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char getWorldBackupThumbPath(WorldBackupInfo const&);  // 0x00a21574, sret 串
+  _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char getWorldBackupZipPath(WorldBackupInfo const&);  // 0x00a21540, sret 串
   int getWorldOrdinaryBackupInfoNum();  // 0x00a231dc
   undefined4 isDownloading();  // 0x00a213bc
   undefined4 isGmCommandsEnabled();  // 0x00a213e4

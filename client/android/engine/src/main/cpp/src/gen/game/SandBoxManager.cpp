@@ -2,7 +2,9 @@
 // class: SandBoxManager
 #include "gen/game/SandBoxManager.h"
 #include "gen/game/TEventHandle.h"
+#include "gen/game/IEventSandboxCallbackExcute.h"
 #include "gen/th_abi.h"
+#include "ogre/utils/OgreLockSection.h"
 
 SandBoxManager::SandBoxManager()
 {
@@ -63,16 +65,57 @@ undefined4 SandBoxManager::doAction_(int, char const*)
   return (undefined4)0;
 }
 
+// ---- registerAllActionFuncs @ 0x009f378c ----
 void SandBoxManager::registerAllActionFuncs()
 {
+  typedef void (SandBoxManager::*ActionFn)(int, jsonxx::Array *,
+      _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char &);
+  typedef _cg_tmpl_void_SandBoxManager_int_jsonxx_Array_std_basic_string_char_std_char_traits_char_std_allocator_char ActionSlot;
+  ActionFn getState = &SandBoxManager::action_get_enginestate;
+  ActionFn setAuth = &SandBoxManager::action_set_accountauth;
+  addAction(0x7530u, reinterpret_cast<ActionSlot &>(getState));
+  addAction(0x7531u, reinterpret_cast<ActionSlot &>(setAuth));
+  return;
 }
 
-void SandBoxManager::setSandBoxManagerCallbackfun(void *)
+// ---- setSandBoxManagerCallbackfun @ 0x009f2fa0 ----
+void SandBoxManager::setSandBoxManagerCallbackfun(void *cb)
 {
+  /* 回调槽放 +4; 旧回调对象释放后新铺 8 字节的 IEventSandboxCallbackExcute 并挂到 +8. */
+  f0004_u32 = (uint32_t)(uintptr_t)cb;
+  if (f0008_ptr != 0) {
+    ::operator delete((void *)(uintptr_t)f0008_ptr);
+  }
+  IEventSandboxCallbackExcute *const obj =
+      reinterpret_cast<IEventSandboxCallbackExcute *>(::operator new(thSize(8)));
+  ::new (reinterpret_cast<void *>(obj)) IEventSandboxCallbackExcute();
+  *thAt<0x4, uint32_t>(obj) = (uint32_t)(uintptr_t)cb;
+  f0008_ptr = (uint32_t)(uintptr_t)obj;
+  return;
 }
 
-void SandBoxManager::subscibeEvent(int)
+// ---- subscibeEvent @ 0x009f2fcc ----
+void SandBoxManager::subscibeEvent(int id)
 {
+  /* +0x5c 加锁, 向 +0x54 的 std::list 尾插一条 {id, 1} 挂起指令. */
+  struct PendingEvent {
+    PendingEvent *next;
+    PendingEvent *prev;
+    int32_t id;
+    int32_t enable;
+  };
+  Ogre::LockSection *const lock = reinterpret_cast<Ogre::LockSection *>(thAt<0x5c>(this));
+  Ogre::lockIf(lock);
+  PendingEvent *const head = thAt<0x54, PendingEvent>(this);
+  PendingEvent *const node = reinterpret_cast<PendingEvent *>(::operator new(sizeof(PendingEvent)));
+  node->next = head;
+  node->prev = head->prev;
+  node->id = id;
+  node->enable = 1;
+  head->prev->next = node;
+  head->prev = node;
+  Ogre::unlockIf(lock);
+  return;
 }
 
 // ---- subscibe_ @ 0x009f3300 ----
@@ -86,8 +129,28 @@ void SandBoxManager::tick()
 {
 }
 
-void SandBoxManager::unSubscibeEvent(int)
+// ---- unSubscibeEvent @ 0x009f3014 ----
+void SandBoxManager::unSubscibeEvent(int id)
 {
+  /* 同 subscibeEvent, 挂起指令标记改为 0 表示退订. */
+  struct PendingEvent {
+    PendingEvent *next;
+    PendingEvent *prev;
+    int32_t id;
+    int32_t enable;
+  };
+  Ogre::LockSection *const lock = reinterpret_cast<Ogre::LockSection *>(thAt<0x5c>(this));
+  Ogre::lockIf(lock);
+  PendingEvent *const head = thAt<0x54, PendingEvent>(this);
+  PendingEvent *const node = reinterpret_cast<PendingEvent *>(::operator new(sizeof(PendingEvent)));
+  node->next = head;
+  node->prev = head->prev;
+  node->id = id;
+  node->enable = 0;
+  head->prev->next = node;
+  head->prev = node;
+  Ogre::unlockIf(lock);
+  return;
 }
 
 // ---- unSubscibe_ @ 0x009f3318 ----

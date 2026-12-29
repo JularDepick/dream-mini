@@ -3,8 +3,27 @@
 #include "gen/game/ClientBuddyMgr.h"
 #include "gen/th_abi.h"
 #include "gen/game/BuddyInfo.h"
+#include "gen/game/GameEventQue.h"
+#include "gen/net/netrt_globals.h"
+#include "game/g13_stubs.h"
 #include "game/gp8_rt.h"
 #include <cstring>
+
+namespace {
+
+// 原库 GOT 槽 0x01bb7728 指向的全局指针槽 (g_CSMgr2, 0x020c20b8) 存 ClientCSMgr 单例.
+ClientCSMgr *ClientCSMgrInstance()
+{
+  return netrt::gsingleton<ClientCSMgr>(0x020c20b8u);
+}
+
+// 尚无重建实现的 ClientCSMgr 入口: 按既有做法本地空桩.
+static inline intptr_t stub_ClientCSMgr_removeNewChatUin(...) { return 0; }
+static inline intptr_t stub_ClientCSMgr_isNewChatUin(...) { return 0; }
+static inline intptr_t stub_ClientCSMgr_getNewChatType(...) { return 0; }
+static inline intptr_t stub_ClientCSMgr_memoOWorld(...) { return 0; }
+
+}  // namespace
 
 ClientBuddyMgr::ClientBuddyMgr()
 {
@@ -34,8 +53,10 @@ void ClientBuddyMgr::ClearWatchBuddy()
   }
 }
 
-void ClientBuddyMgr::addFriendChat(int, char*)
+// ---- addFriendChat @ 0x00a095c0
+void ClientBuddyMgr::addFriendChat(int a1, char* a2)
 {
+  stub_ClientCSMgr_addFriendChat(ClientCSMgrInstance(), a1, a2);
 }
 
 // ---- answerAddBuddy @ 00a093ac
@@ -184,8 +205,10 @@ undefined4 ClientBuddyMgr::getFriendChat(int)
   return (undefined4)0;
 }
 
-void ClientBuddyMgr::getNewChatType()
+// ---- getNewChatType @ 0x00a09648
+int ClientBuddyMgr::getNewChatType()
 {
+  return (int)stub_ClientCSMgr_getNewChatType(ClientCSMgrInstance());
 }
 
 // ---- getNormalBuddy @ 00a093ec
@@ -217,16 +240,22 @@ undefined4 ClientBuddyMgr::isBuddy(int)
   return (*(unsigned int *)((char *)(const void *)this + 0xc));
 }
 
-void ClientBuddyMgr::isNewChatUin(int)
+// ---- isNewChatUin @ 0x00a09634
+bool ClientBuddyMgr::isNewChatUin(int a1)
 {
+  return stub_ClientCSMgr_isNewChatUin(ClientCSMgrInstance(), a1) != 0;
 }
 
-undefined4 ClientBuddyMgr::memoOWorld(long long, char const*)
+// ---- memoOWorld @ 0x00a0942c
+undefined4 ClientBuddyMgr::memoOWorld(long long a1, char const* a2)
 {
+  return (undefined4)stub_ClientCSMgr_memoOWorld(ClientCSMgrInstance(), a1, a2);
 }
 
-void ClientBuddyMgr::removeNewChatUin(int)
+// ---- removeNewChatUin @ 0x00a09620
+void ClientBuddyMgr::removeNewChatUin(int a1)
 {
+  stub_ClientCSMgr_removeNewChatUin(ClientCSMgrInstance(), a1);
 }
 
 undefined4 ClientBuddyMgr::removeOneBuddy(int)
@@ -240,8 +269,15 @@ void ClientBuddyMgr::requestBuddyChg(int arg1, int arg2)
   return;
 }
 
-void ClientBuddyMgr::sendPrivateChat(int, char const*)
+// ---- sendPrivateChat @ 0x00a093b0
+void ClientBuddyMgr::sendPrivateChat(int a1, char const* a2)
 {
+  undefined4 const found = findBuddy(a1);
+  if (found == 0) {
+    return;
+  }
+  reinterpret_cast<BuddyInfo *>((uintptr_t)found)->addChatInfo(false, a2);
+  netrt::gameEventQue()->postBuddyChat(a1);
 }
 
 void ClientBuddyMgr::setBuddyChatMsg(tagOfflineChatDetail*)

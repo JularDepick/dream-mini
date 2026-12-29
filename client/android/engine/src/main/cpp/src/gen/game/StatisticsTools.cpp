@@ -3,6 +3,7 @@
 #include "gen/game/StatisticsTools.h"
 #include "gen/game/Ogre.h"
 #include "gen/net/Mini_HttpReportMgr.h"
+#include "gen/render/Ogre_ScriptVM.h"
 #include "ogre/core/OgreSingleton.h"
 
 StatisticsTools::StatisticsTools()
@@ -18,8 +19,13 @@ StatisticsTools::~StatisticsTools()
 {
 }
 
-void StatisticsTools::appleGameEvent(int, char const*)
+// ---- appleGameEvent @ 00ab8ac4
+void StatisticsTools::appleGameEvent(int a1, char const* a2)
 {
+  /* 原库取 ScriptVM::game(), 非空时调 lua 函数 statisticsGameEvent 传入 (i, s) 两个实参. */
+  if (Ogre::ScriptVM::game() != 0) {
+    Ogre::ScriptVM::game()->callFunction("statisticsGameEvent", "is", a1, a2);
+  }
 }
 
 // ---- appsFlyer @ 00ab7fa0 ----
@@ -125,8 +131,15 @@ void StatisticsTools::post(_cg_tmpl_std_basic_string_char_std_char_traits_char_s
   Ogre::Singleton<Mini::HttpReportMgr>::ms_Singleton->reportPost(arg1);
 }
 
+// ---- resetJoinRoomExParam @ 00aba0a8
 void StatisticsTools::resetJoinRoomExParam()
 {
+  /* 首字节置 1 表启用, +4 清零, +8/+c/+10 三个串槽都清成空串. */
+  *reinterpret_cast<uint8_t *>(reinterpret_cast<char *>(this) + 0x0) = 1;
+  *(uint32_t *)((char *)this + 0x4) = 0;
+  *reinterpret_cast<std::string *>(reinterpret_cast<char *>(this) + 0x8) = std::string();
+  *reinterpret_cast<std::string *>(reinterpret_cast<char *>(this) + 0xc) = std::string();
+  *reinterpret_cast<std::string *>(reinterpret_cast<char *>(this) + 0x10) = std::string();
 }
 
 // ---- rewardMiniCoin @ 00ab7f60 ----
@@ -145,8 +158,15 @@ void StatisticsTools::send(bool, bool arg2)
   }
 }
 
-void StatisticsTools::setJoinRoomExParam(bool, int, char const*, char const*, char const*)
+// ---- setJoinRoomExParam @ 00ab9b88
+void StatisticsTools::setJoinRoomExParam(bool a1, int a2, char const* a3, char const* a4, char const* a5)
 {
+  /* 首字节存布尔, +4 存整数, +8/+c/+10 三个串槽分别赋 a3/a4/a5. */
+  *reinterpret_cast<uint8_t *>(reinterpret_cast<char *>(this) + 0x0) = static_cast<uint8_t>(a1);
+  *(uint32_t *)((char *)this + 0x4) = static_cast<uint32_t>(a2);
+  *reinterpret_cast<std::string *>(reinterpret_cast<char *>(this) + 0x8) = std::string(a3);
+  *reinterpret_cast<std::string *>(reinterpret_cast<char *>(this) + 0xc) = std::string(a4);
+  *reinterpret_cast<std::string *>(reinterpret_cast<char *>(this) + 0x10) = std::string(a5);
 }
 
 unsigned int StatisticsTools::s_pInstance = 0;

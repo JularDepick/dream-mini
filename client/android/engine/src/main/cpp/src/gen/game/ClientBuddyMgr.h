@@ -32,13 +32,13 @@ public:
   undefined4 getCloseBuddy(int);  // 0x00a093e4
   undefined4 getCreditNumToday();  // 0x00a093f0
   undefined4 getFriendChat(int);  // 0x00a095a8
-  void getNewChatType();  // 0x00a09648
+  int getNewChatType();  // 0x00a09648
   undefined4 getNormalBuddy(int);  // 0x00a093ec
   undefined4 getNumCloseBuddy();  // 0x00a093e0
   undefined4 getNumNormalBuddy();  // 0x00a093e8
   undefined4 getWatchBuddyInfo();  // 0x00a09600
   undefined4 isBuddy(int);  // 0x00a095d4
-  void isNewChatUin(int);  // 0x00a09634
+  bool isNewChatUin(int);  // 0x00a09634
   undefined4 memoOWorld(long long, char const*);  // 0x00a0942c
   void removeNewChatUin(int);  // 0x00a09620
   undefined4 removeOneBuddy(int);  // 0x00a09248

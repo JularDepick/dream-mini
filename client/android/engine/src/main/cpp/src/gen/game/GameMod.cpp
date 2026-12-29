@@ -2,7 +2,206 @@
 // class: GameMod
 #include "gen/game/GameMod.h"
 #include "gen/game/MonsterDef.h"
+#include "gen/gnustl_abi.h"
 #include "gen/th_abi.h"
+#include <new>
+
+namespace {
+
+// std::_Rb_tree_increment (原库 0x00a37a00): 中序后继; 末尾回到头结点.
+uintptr_t gmRbIncrement(uintptr_t node)
+{
+  if (*reinterpret_cast<uint32_t *>(node + 0xc) != 0) {
+    node = *reinterpret_cast<uint32_t *>(node + 0xc);
+    while (*reinterpret_cast<uint32_t *>(node + 8) != 0) {
+      node = *reinterpret_cast<uint32_t *>(node + 8);
+    }
+    return node;
+  }
+  uintptr_t y = *reinterpret_cast<uint32_t *>(node + 4);
+  while (node == *reinterpret_cast<uint32_t *>(y + 0xc)) {
+    node = y;
+    y = *reinterpret_cast<uint32_t *>(y + 4);
+  }
+  if (*reinterpret_cast<uint32_t *>(node + 0xc) != y) {
+    node = y;
+  }
+  return node;
+}
+
+inline uint32_t gmRd32(uint32_t addr)
+{
+  return *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(addr));
+}
+
+inline void gmWr32(uint32_t addr, uint32_t v)
+{
+  *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(addr)) = v;
+}
+
+// std::_Rb_tree 左旋 / 右旋, 结点颜色 +0 / 父 +4 / 左 +8 / 右 +0xc.
+void gmRbRotateLeft(uint32_t x, uint32_t header)
+{
+  uint32_t const root = gmRd32(header + 4);
+  uint32_t const y = gmRd32(x + 0xc);
+  gmWr32(x + 0xc, gmRd32(y + 8));
+  if (gmRd32(y + 8) != 0) {
+    gmWr32(gmRd32(y + 8) + 4, x);
+  }
+  uint32_t const parent = gmRd32(x + 4);
+  gmWr32(y + 4, parent);
+  if (x == root) {
+    gmWr32(header + 4, y);
+  } else if (x == gmRd32(parent + 8)) {
+    gmWr32(parent + 8, y);
+  } else {
+    gmWr32(parent + 0xc, y);
+  }
+  gmWr32(y + 8, x);
+  gmWr32(x + 4, y);
+}
+
+void gmRbRotateRight(uint32_t x, uint32_t header)
+{
+  uint32_t const root = gmRd32(header + 4);
+  uint32_t const y = gmRd32(x + 8);
+  gmWr32(x + 8, gmRd32(y + 0xc));
+  if (gmRd32(y + 0xc) != 0) {
+    gmWr32(gmRd32(y + 0xc) + 4, x);
+  }
+  uint32_t const parent = gmRd32(x + 4);
+  gmWr32(y + 4, parent);
+  if (x == root) {
+    gmWr32(header + 4, y);
+  } else if (x == gmRd32(parent + 0xc)) {
+    gmWr32(parent + 0xc, y);
+  } else {
+    gmWr32(parent + 8, y);
+  }
+  gmWr32(y + 0xc, x);
+  gmWr32(x + 4, y);
+}
+
+// _Rb_tree_insert_and_rebalance (原库 0x0185ec2c): 挂接新结点并保持红黑性质.
+void gmRbInsertRebalance(bool left, uint32_t node, uint32_t parent, uint32_t header)
+{
+  gmWr32(node + 4, parent);
+  gmWr32(node + 8, 0);
+  gmWr32(node + 0xc, 0);
+  gmWr32(node + 0, 0);
+  if (left) {
+    gmWr32(parent + 8, node);
+    if (parent == header) {
+      gmWr32(header + 4, node);
+      gmWr32(header + 0xc, node);
+    } else if (parent == gmRd32(header + 8)) {
+      gmWr32(header + 8, node);
+    }
+  } else {
+    gmWr32(parent + 0xc, node);
+    if (parent == gmRd32(header + 0xc)) {
+      gmWr32(header + 0xc, node);
+    }
+  }
+  uint32_t x = node;
+  while (x != gmRd32(header + 4) && gmRd32(gmRd32(x + 4)) == 0) {
+    uint32_t const grand = gmRd32(gmRd32(x + 4) + 4);
+    if (gmRd32(x + 4) == gmRd32(grand + 8)) {
+      uint32_t const uncle = gmRd32(grand + 0xc);
+      if (uncle != 0 && gmRd32(uncle) == 0) {
+        gmWr32(gmRd32(x + 4), 1);
+        gmWr32(uncle, 1);
+        gmWr32(grand, 0);
+        x = grand;
+      } else {
+        if (x == gmRd32(gmRd32(x + 4) + 0xc)) {
+          x = gmRd32(x + 4);
+          gmRbRotateLeft(x, header);
+        }
+        gmWr32(gmRd32(x + 4), 1);
+        gmWr32(grand, 0);
+        gmRbRotateRight(grand, header);
+      }
+    } else {
+      uint32_t const uncle = gmRd32(grand + 8);
+      if (uncle != 0 && gmRd32(uncle) == 0) {
+        gmWr32(gmRd32(x + 4), 1);
+        gmWr32(uncle, 1);
+        gmWr32(grand, 0);
+        x = grand;
+      } else {
+        if (x == gmRd32(gmRd32(x + 4) + 8)) {
+          x = gmRd32(x + 4);
+          gmRbRotateRight(x, header);
+        }
+        gmWr32(gmRd32(x + 4), 1);
+        gmWr32(grand, 0);
+        gmRbRotateLeft(grand, header);
+      }
+    }
+  }
+  gmWr32(gmRd32(header + 4), 1);
+}
+
+// map<string,int> (树头位于 map+4) 插入新键结点: 返回结点地址.
+uint32_t gmStrIntMapInsert(uint32_t tree, uint32_t keyRep)
+{
+  uint32_t const header = tree + 4;
+  uint32_t parent = header;
+  uint32_t cur = gmRd32(header + 4);
+  bool left = true;
+  while (cur != 0) {
+    parent = cur;
+    uint32_t const curKey = gmRd32(cur + 0x10);
+    if (gnustl_abi::rb_str_compare(curKey, keyRep) < 0) {
+      left = false;
+      cur = gmRd32(cur + 0xc);
+    } else {
+      left = true;
+      cur = gmRd32(cur + 8);
+    }
+  }
+  uint32_t const node = static_cast<uint32_t>(
+      reinterpret_cast<uintptr_t>(::operator new(0x18)));
+  gmWr32(node + 0x10, keyRep);
+  gmWr32(node + 0x14, 0);
+  gmRbInsertRebalance(left, node, parent, header);
+  gmWr32(header + 0x10, gmRd32(header + 0x10) + 1);
+  return node;
+}
+
+// map<string, vector<string>> 的 _M_erase (原库 0x007aedfc): 键 +0x10, 值 vector 在 +0x14..+0x1c.
+void gmEraseStrVecTree(uint32_t node)
+{
+  while (node != 0) {
+    gmEraseStrVecTree(gmRd32(node + 0xc));
+    uint32_t const left = gmRd32(node + 8);
+    uint32_t const begin = gmRd32(node + 0x14);
+    uint32_t const end = gmRd32(node + 0x18);
+    for (uint32_t it = begin; it != end; it += 4) {
+      gnustl_abi::dispose(gmRd32(it));
+    }
+    if (begin != 0) {
+      ::operator delete(reinterpret_cast<void *>(static_cast<uintptr_t>(begin)));
+    }
+    gnustl_abi::dispose(gmRd32(node + 0x10));
+    ::operator delete(reinterpret_cast<void *>(static_cast<uintptr_t>(node)));
+    node = left;
+  }
+}
+
+// map<string, vector<string>>::clear (原库 0x007aeeb8).
+void gmClearStrVecMap(uintptr_t tree)
+{
+  gmEraseStrVecTree(*reinterpret_cast<uint32_t *>(tree + 8));
+  *reinterpret_cast<uint32_t *>(tree + 8) = 0;
+  uint32_t const header = static_cast<uint32_t>(tree + 4);
+  *reinterpret_cast<uint32_t *>(tree + 0xc) = header;
+  *reinterpret_cast<uint32_t *>(tree + 0x10) = header;
+  *reinterpret_cast<uint32_t *>(tree + 0x14) = 0;
+}
+
+}  // namespace
 
 GameMod::GameMod()
 {
@@ -263,8 +462,24 @@ GameMod::~GameMod()
 {
 }
 
-void GameMod::InnerId2OldKey(int, int)
+// ---- InnerId2OldKey @ 0x007b015c ----
+_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char
+GameMod::InnerId2OldKey(int a1, int a2)
 {
+  typedef _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char String;
+  uintptr_t const tree = reinterpret_cast<uintptr_t>(thAt<0x4bc, unsigned char>(this));
+  int32_t const outerKey = (int32_t)a1;
+  uintptr_t const outerNode = gnustl_abi::rb_find_int(tree, (uintptr_t)&outerKey);
+  if (outerNode == tree + 4) {
+    return String();
+  }
+  int32_t const innerKey = (int32_t)a2;
+  uintptr_t const innerTree = outerNode + 0x14;
+  uintptr_t const innerNode = gnustl_abi::rb_find_int(innerTree, (uintptr_t)&innerKey);
+  if (innerNode == innerTree + 4) {
+    return String();
+  }
+  return *reinterpret_cast<String const *>(innerNode + 0x14);
 }
 
 void GameMod::addActorEgg(MonsterDef, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
@@ -275,8 +490,33 @@ void GameMod::addCustomModelByMod(int, _cg_tmpl_std_basic_string_char_std_char_t
 {
 }
 
-void GameMod::addCustomModelRef(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool)
+// ---- addCustomModelRef @ 007c0d0c
+void GameMod::addCustomModelRef(
+    int type, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char name,
+    bool save)
 {
+  if ((uint32_t)type > 3) {
+    return;
+  }
+  uintptr_t const tree = reinterpret_cast<uintptr_t>(thAt<0x580, unsigned char>(this));
+  uint32_t const keyRep = gnustl_abi::create_rep((uint32_t)name.size());
+  if (!name.empty()) {
+    ::memcpy(reinterpret_cast<void *>(static_cast<uintptr_t>(keyRep)), name.data(), name.size());
+  }
+  uint32_t keySlot = keyRep;
+  uintptr_t const node = static_cast<uintptr_t>(gnustl_abi::rb_find_str(
+      static_cast<uint32_t>(tree),
+      static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&keySlot))));
+  if (node != tree + 4) {
+    *reinterpret_cast<int32_t *>(node + 0x14) += 1;
+    gnustl_abi::dispose_rep(keyRep - 0xc);
+  } else {
+    uint32_t const new_node = gmStrIntMapInsert(static_cast<uint32_t>(tree), keyRep);
+    *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(new_node + 0x14)) = 1;
+  }
+  if (save) {
+    saveCusomModelRef();
+  }
 }
 
 void GameMod::addDownLoadResArchive(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, ResourceDefineType)
@@ -377,8 +617,13 @@ void GameMod::clearAllocatedID()
   return;
 }
 
+// ---- clearCustomResInfo @ 007aef84
 void GameMod::clearCustomResInfo()
 {
+  gmClearStrVecMap(reinterpret_cast<uintptr_t>(thAt<0x504, unsigned char>(this)));
+  gmClearStrVecMap(reinterpret_cast<uintptr_t>(thAt<0x51c, unsigned char>(this)));
+  gmClearStrVecMap(reinterpret_cast<uintptr_t>(thAt<0x534, unsigned char>(this)));
+  gmClearStrVecMap(reinterpret_cast<uintptr_t>(thAt<0x54c, unsigned char>(this)));
 }
 
 void GameMod::clearExportKeyInnedIdMap()
@@ -489,8 +734,22 @@ undefined4 GameMod::getSize()
   return (undefined4)0;
 }
 
-void GameMod::getSlotDir(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
+// ---- getSlotDir @ 0x007ac808 ----
+void GameMod::getSlotDir(int a1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char& a2)
 {
+  a2.assign("", 0);
+  switch (a1) {
+    case 2: a2.assign("block", 5); break;
+    case 3: a2.assign("actor", 5); break;
+    case 4: a2.assign("item", 4); break;
+    case 5: a2.assign("crafting", 8); break;
+    case 6: a2.assign("furnace", 7); break;
+    case 7: a2.assign("plot", 4); break;
+    case 8: a2.assign("status", 6); break;
+    case 9: a2.assign("task", 4); break;
+    case 10: a2.assign("shop", 4); break;
+    default: break;
+  }
 }
 
 bool GameMod::hasCustomRes(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
@@ -634,8 +893,19 @@ void GameMod::resetEnableFlag(bool)
 {
 }
 
-void GameMod::resetEnableMod(DefDisCardType)
+// ---- resetEnableMod @ 0x007ab978 ----
+void GameMod::resetEnableMod(DefDisCardType arg1)
 {
+  uintptr_t const header = reinterpret_cast<uintptr_t>(thAt<0x418, unsigned char>(this));
+  uintptr_t node = static_cast<uintptr_t>(*thAt<0x420, unsigned int>(this));
+  uint32_t const mask = (uint32_t)arg1;
+  while (node != header) {
+    uint32_t const flags = *reinterpret_cast<uint32_t *>(node + 0x14);
+    if ((flags & mask) != 0) {
+      *reinterpret_cast<uint32_t *>(node + 0x14) = flags & ~mask;
+    }
+    node = gmRbIncrement(node);
+  }
 }
 
 bool GameMod::saveAllocatedIds()

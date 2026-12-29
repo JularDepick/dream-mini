@@ -3,6 +3,15 @@
 #include "gen/game/MainMenuStage.h"
 #include "gen/types.h"
 #include "gen/game/ClientGame.h"
+#include "gen/game/GameUI.h"
+#include "gen/render/Ogre_InputManager.h"
+#include "gen/render/Ogre_NormalSceneRenderer.h"
+#include "gen/render/Ogre_UIRenderer.h"
+#include "ogre/core/OgreSingleton.h"
+#include <cstring>
+#include <new>
+
+extern "C" intptr_t GetScreenUIScale(...);
 
 static int32_t iRam00a2b804 = 0;
 static int32_t iRam00a2b810 = 0;
@@ -66,8 +75,45 @@ void MainMenuStage::beginGame()
 }
 
 // ---- createClickPos @ 00a2c6d4
-void MainMenuStage::createClickPos(int, int)
+void MainMenuStage::createClickPos(int x, int y)
 {
+  uintptr_t const self = reinterpret_cast<uintptr_t>(ui01_zero);
+  uint32_t *const begin = reinterpret_cast<uint32_t *>(self + 0x18);
+  uint32_t *const end = reinterpret_cast<uint32_t *>(self + 0x1c);
+  uint32_t *const cap = reinterpret_cast<uint32_t *>(self + 0x20);
+  if (*end != *cap) {
+    uint32_t const slot = *end;
+    if (slot != 0) {
+      *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(slot)) = 0;
+      *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(slot + 4)) = static_cast<uint32_t>(x);
+      *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(slot + 8)) = static_cast<uint32_t>(y);
+    }
+    *end += 0xc;
+    return;
+  }
+  uint32_t const oldBegin = *begin;
+  uint32_t const oldBytes = *end - oldBegin;
+  uint32_t const oldCount = oldBytes / 12;
+  uint32_t const newCount = oldCount != 0 ? oldCount * 2 : 1;
+  uint32_t const newBytes = newCount * 12;
+  uint32_t const newBegin = static_cast<uint32_t>(
+      reinterpret_cast<uintptr_t>(::operator new(newBytes)));
+  uint32_t const elem = newBegin + oldBytes;
+  if (elem != 0) {
+    *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(elem)) = 0;
+    *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(elem + 4)) = static_cast<uint32_t>(x);
+    *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(elem + 8)) = static_cast<uint32_t>(y);
+  }
+  if (oldBytes != 0 && oldBegin != 0) {
+    ::memcpy(reinterpret_cast<void *>(static_cast<uintptr_t>(newBegin)),
+             reinterpret_cast<void const *>(static_cast<uintptr_t>(oldBegin)), oldBytes);
+  }
+  if (oldBegin != 0) {
+    ::operator delete(reinterpret_cast<void *>(static_cast<uintptr_t>(oldBegin)));
+  }
+  *begin = newBegin;
+  *end = newBegin + oldBytes + 0xc;
+  *cap = newBegin + newBytes;
 }
 
 // ---- getGameStage @ 00a2b840
@@ -141,11 +187,67 @@ undefined4 MainMenuStage::onInputEvent(Ogre::InputEvent const&)
 // ---- reloadScene @ 00a2c094
 void MainMenuStage::reloadScene()
 {
+  uintptr_t const self = reinterpret_cast<uintptr_t>(ui01_zero);
+  if (*reinterpret_cast<uint32_t *>(self + 0x24) != 0) {
+    return;
+  }
+  if (*reinterpret_cast<uint32_t *>(self + 0x4) == 0) {
+    return;
+  }
+  if (*reinterpret_cast<uint32_t *>(self + 0x10) == 0) {
+    return;
+  }
+  Ogre::InputManager *const input = Ogre::Singleton<Ogre::InputManager>::ms_Singleton;
+  if (input != 0) {
+    input->lockFPSMouse(false);
+  }
+  GameUI *const ui = Ogre::Singleton<GameUI>::ms_Singleton;
+  if (ui != 0) {
+    ui->SetCurrentCursor("normal");
+  }
+  Ogre::NormalSceneRenderer *const renderer =
+      Ogre::Singleton<Ogre::NormalSceneRenderer>::ms_Singleton;
+  if (renderer != 0) {
+    *thAt<0x244, uint32_t>(renderer) = *reinterpret_cast<uint32_t *>(self + 0x14);
+    *thAt<0x264, uint32_t>(renderer) = *reinterpret_cast<uint32_t *>(self + 0x10);
+  }
 }
 
 // ---- renderUIEffect @ 00a2c3c0
 void MainMenuStage::renderUIEffect()
 {
+  uintptr_t const self = reinterpret_cast<uintptr_t>(ui01_zero);
+  if (ui01_zero[0x4c] == 0) {
+    return;
+  }
+  float const scale = ui01_asf(static_cast<uint32_t>(GetScreenUIScale()));
+  Ogre::UIRenderer *const ui = Ogre::Singleton<Ogre::UIRenderer>::ms_Singleton;
+  if (ui == 0) {
+    return;
+  }
+  ui->BeginDraw(reinterpret_cast<void *>(static_cast<uintptr_t>(
+                    *reinterpret_cast<uint32_t *>(self + 0xc))),
+                static_cast<Ogre::BlendModeType>(2),
+                reinterpret_cast<void *>(static_cast<uintptr_t>(0)), 0.0f, 0, 0);
+  uint32_t const begin = *reinterpret_cast<uint32_t *>(self + 0x18);
+  uint32_t const end = *reinterpret_cast<uint32_t *>(self + 0x1c);
+  for (uint32_t it = begin; it != end; it += 0xc) {
+    float const t = *reinterpret_cast<float const *>(static_cast<uintptr_t>(it));
+    float factor = 32.0f;
+    if (t >= 0.0f && t < 0.25f) {
+      factor = t * 700.0f + 32.0f;
+    }
+    float const radius = factor * scale * 0.5f;
+    float const fx = static_cast<float>(
+                         *reinterpret_cast<int32_t const *>(static_cast<uintptr_t>(it + 4))) -
+                     radius;
+    float const fy = static_cast<float>(
+                         *reinterpret_cast<int32_t const *>(static_cast<uintptr_t>(it + 8))) -
+                     radius;
+    ui->StretchRect(fx, fy, radius, radius, 0xffffffffu, 0, 0, 0, 0,
+                    static_cast<Ogre::UiUvType>(0), 0.0f);
+  }
+  ui->EndDraw();
 }
 
 void MainMenuStage::setClickEffectEnabled(bool a1)

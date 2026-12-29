@@ -16,7 +16,7 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~GameMod();  // vt[5..6]
   // ---- non-virtual member functions ----
-  void InnerId2OldKey(int, int);  // 0x007b015c
+  _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char InnerId2OldKey(int, int);  // 0x007b015c, sret 串
   void addActorEgg(MonsterDef, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x007b28f0
   void addCustomModelByMod(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x007c2918
   void addCustomModelRef(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool);  // 0x007c0d0c

@@ -9,6 +9,11 @@
 #include "pb/generated/game_ch_pb.h"
 #include "pb/generated/game_common_pb.h"
 
+extern "C" void mp_clientPlayerPlayMusicByTrigger(void *, char const *, float, float, int)
+    __asm__("_ZN12ClientPlayer18playMusicByTriggerEPKcffb");
+extern "C" void mp_clientPlayerStopMusicByTrigger(void *, char const *)
+    __asm__("_ZN12ClientPlayer18stopMusicByTriggerEPKc");
+
 // ---- getNumPlayers @ 00a2cb90  (_ZN13MpGameSurvive13getNumPlayersEv)
 uint32_t MpGameSurvive::getNumPlayers() {
 return (fld_0xac_i32() - fld_0xa8_i32() >> 2) + 1;
@@ -1352,8 +1357,21 @@ int iVar1;
   return;
 }
 
-// ---- handleSpecialItemUse2Client @ 00a9c6a8  (_ZN13MpGameSurvive27handleSpecialItemUse2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
+// ---- handleSpecialItemUse2Client @ 00a9c6a8  (_ZN13MpGameSurvive27handleSpecialItemUse2ClientERK11tagPackData)
 void MpGameSurvive::handleSpecialItemUse2Client(uintptr_t p1) {
+  uintptr_t __b_p1 = (uintptr_t)p1;
+  game::hc::PB_SpecialItemUseHC msg;
+  msg.ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4));
+  int32_t const itemId = msg.ItemId();
+  if (itemId >= 0) {
+    uintptr_t const vm = (uintptr_t)stub_ScriptVM_game();
+    stub_ScriptVM_callFunction(vm, (uintptr_t)"SetAccountItemTips", (uintptr_t)"ii",
+                               itemId, msg.ItemNum());
+  } else if (fld_0x6c_i32() != 0) {
+    uintptr_t const vm = (uintptr_t)stub_ScriptVM_game();
+    stub_ScriptVM_callFunction(vm, (uintptr_t)"ClientStarConvertSuccess", (uintptr_t)"");
+  }
+  return;
 }
 
 // ---- handleLeaveRoomInfo2Client @ 00a9c734  (_ZN13MpGameSurvive26handleLeaveRoomInfo2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
@@ -2397,8 +2415,23 @@ int iVar1;
 void MpGameSurvive::handleActorBodyTexture2Client(uintptr_t p1) {
 }
 
-// ---- handlePlayerAddAvartar2Client @ 00a9e828  (_ZN13MpGameSurvive29handlePlayerAddAvartar2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
+// ---- handlePlayerAddAvartar2Client @ 00a9e828  (_ZN13MpGameSurvive29handlePlayerAddAvartar2ClientERK11tagPackData)
 void MpGameSurvive::handlePlayerAddAvartar2Client(uintptr_t p1) {
+  uintptr_t __b_p1 = (uintptr_t)p1;
+  stub_RecordPkgManager_getInstance();
+  int const recording = stub_RecordPkgManager_isRecordPlaying();
+  if (recording == 0) {
+    return;
+  }
+  game::hc::PB_PlayerAddAvartarHC msg;
+  msg.ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4));
+  uintptr_t const player = (uintptr_t)uin2Player(msg.Uin());
+  if (player != 0 && *(uint32_t *)(player + 0x70) != 0) {
+    uintptr_t const vm = (uintptr_t)stub_ScriptVM_game();
+    stub_ScriptVM_callFunction(vm, (uintptr_t)"AddAvatarInfoByRecord", (uintptr_t)"iii",
+                               msg.Uin(), msg.avatarmodel(), msg.index());
+  }
+  return;
 }
 
 // ---- handlePlayerChangeModel2Client @ 00a9e8b4  (_ZN13MpGameSurvive30handlePlayerChangeModel2ClientERK11tagPackData)
@@ -2990,8 +3023,25 @@ uint8_t auStack_24 [16];
 void MpGameSurvive::handlePlayerAttrScale2Client(uintptr_t p1) {
 }
 
-// ---- handleTriggerMusic2Client @ 00aa1f5c  (_ZN13MpGameSurvive25handleTriggerMusic2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
+// ---- handleTriggerMusic2Client @ 00aa1f5c  (_ZN13MpGameSurvive25handleTriggerMusic2ClientERK11tagPackData)
 void MpGameSurvive::handleTriggerMusic2Client(uintptr_t p1) {
+  uintptr_t __b_p1 = (uintptr_t)p1;
+  game::hc::PB_TriggerMusicHC msg;
+  msg.ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4));
+  ClientPlayer *const player = reinterpret_cast<ClientPlayer *>(
+      static_cast<uintptr_t>(uin2Player(msg.objid())));
+  if (player != 0) {
+    int32_t const state = msg.PlayState();
+    if (state == 1) {
+      std::string name = msg.Name();
+      mp_clientPlayerPlayMusicByTrigger(player, name.c_str(), msg.Volume(), msg.Pitch(),
+                                        msg.IsLoop() ? 1 : 0);
+    } else if (state == 2) {
+      std::string name = msg.Name();
+      mp_clientPlayerStopMusicByTrigger(player, name.c_str());
+    }
+  }
+  return;
 }
 
 // ---- handleTriggerOpenStore2Client @ 00aa2034  (_ZN13MpGameSurvive29handleTriggerOpenStore2ClientERK11tagPackData)
@@ -3525,8 +3575,24 @@ int iVar1;
   return;
 }
 
-// ---- handlePrayTimeHost @ 00aa3c64  (_ZN13MpGameSurvive18handlePrayTimeHostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
+// ---- handlePrayTimeHost @ 00aa3c64  (_ZN13MpGameSurvive18handlePrayTimeHostEiRK11tagPackData)
 void MpGameSurvive::handlePrayTimeHost(int n1, uintptr_t p2) {
+  uintptr_t __b_p2 = (uintptr_t)p2;
+  (void)n1;
+  game::ch::PB_PrayTreeTimeCH msg;
+  msg.ParseFromArray(reinterpret_cast<const void*>(__b_p2 + 6), *(uint16_t *)(__b_p2 + 4));
+  uintptr_t const vm = (uintptr_t)stub_ScriptVM_game();
+  if (vm == 0) {
+    return;
+  }
+  if (msg.stage() == 2) {
+    uintptr_t const vm2 = (uintptr_t)stub_ScriptVM_game();
+    stub_ScriptVM_callFunction(vm2, (uintptr_t)"NotifyFinishTime", (uintptr_t)"i", msg.uin());
+  } else {
+    uintptr_t const vm2 = (uintptr_t)stub_ScriptVM_game();
+    stub_ScriptVM_callFunction(vm2, (uintptr_t)"NotifyRipeTime", (uintptr_t)"i", msg.uin());
+  }
+  return;
 }
 
 // ---- handlePlayerArch2Client @ 00aa3cf0  (_ZN13MpGameSurvive23handlePlayerArch2ClientERK11tagPackData)
