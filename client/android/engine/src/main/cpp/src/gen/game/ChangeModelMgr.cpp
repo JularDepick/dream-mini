@@ -2,9 +2,13 @@
 // class: ChangeModelMgr
 #include "gen/game/ChangeModelMgr.h"
 #include "gen/game/ActorBody.h"
+#include "gen/game/AccountData.h"
+#include "gen/net/netrt_globals.h"
 #include "game/phys_globals.h"
 #include "game/WorldManager.h"
+#include "game/ClientAccountMgr.h"
 #include "gen/th_abi.h"
+#include <cstdlib>
 
 // ---- ChangeModelMgr @ 0x00a68df8 ----
 ChangeModelMgr::ChangeModelMgr()
@@ -106,12 +110,56 @@ void ChangeModelMgr::changeOffcialModelActor(ActorBody* p2, _cg_tmpl_std_basic_s
   return;
 }
 
-void ChangeModelMgr::changeRoleModelActor(ActorBody*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, float)
+// ---- changeRoleModelActor @ 0x00a696b4 ----
+void ChangeModelMgr::changeRoleModelActor(ActorBody* arg1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char arg2, float)
 {
+  if (arg1 == 0) {
+    return;
+  }
+  ClientAccountMgr *const mgr = netrt::accountMgr();
+  if (mgr == 0) {
+    return;
+  }
+  AccountData *const data = reinterpret_cast<AccountData *>(static_cast<uintptr_t>(mgr->fld_0xac_u32()));
+  int8_t const genre = *reinterpret_cast<int8_t const *>(
+      static_cast<uintptr_t>(mgr->fld_0x10_u32()) + 0x40);
+  int32_t genius = static_cast<int32_t>(data->getGenuisLv(static_cast<char>(genre)));
+  if (genius < 0) {
+    genius = 0;
+  }
+  int32_t const id = std::atoi(arg2.c_str());
+  uint32_t const model = (static_cast<uint32_t>(id - 1) <= 0xeu) ? static_cast<uint32_t>(id) : 1u;
+  uint32_t const lv = (genius <= 0xf) ? static_cast<uint32_t>(genius) << 4 : 0u;
+  arg1->initPlayer(static_cast<int>(model | lv), 0, nullptr, 0);
+  *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(arg1) + 0x110) = 1;
+  arg1->setScale(1.0f);
+  return;
 }
 
-void ChangeModelMgr::changeSkinModelActor(ActorBody*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, float)
+// ---- changeSkinModelActor @ 0x00a69724 ----
+void ChangeModelMgr::changeSkinModelActor(ActorBody* arg1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char arg2, float)
 {
+  if (arg1 == 0) {
+    return;
+  }
+  ClientAccountMgr *const mgr = netrt::accountMgr();
+  if (mgr == 0) {
+    return;
+  }
+  AccountData *const data = reinterpret_cast<AccountData *>(static_cast<uintptr_t>(mgr->fld_0xac_u32()));
+  int32_t const genre = static_cast<int8_t>(*reinterpret_cast<int8_t const *>(
+      static_cast<uintptr_t>(mgr->fld_0x10_u32()) + 0x40));
+  data->getGenuisLv(static_cast<char>(genre));
+  int32_t const id = std::atoi(arg2.c_str());
+  int32_t skin = genre;
+  if (genre == 0 || static_cast<uint32_t>(genre - 1) > 0xeu) {
+    skin = 1;
+  }
+  uint32_t const high = (static_cast<uint32_t>(id) <= 0xffu) ? static_cast<uint32_t>(id) << 8 : 0u;
+  arg1->initPlayer(static_cast<int>(high | static_cast<uint32_t>(skin)), 0, nullptr, 0);
+  *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(arg1) + 0x110) = 1;
+  arg1->setScale(1.0f);
+  return;
 }
 
 // ---- checkDownModel @ 00a69098

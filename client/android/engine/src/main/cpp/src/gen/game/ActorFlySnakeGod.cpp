@@ -11,6 +11,8 @@
 #include "gen/game/NavigationPath.h"
 #include "gen/th_abi.h"
 #include "gen/game/ClientActor.h"
+#include "gen/game/WCoord.h"
+#include "gen/game/EffectManager.h"
 
 ActorFlySnakeGod::ActorFlySnakeGod()
 {
@@ -254,8 +256,22 @@ void ActorFlySnakeGod::tryWildWindSkill()
   return;
 }
 
+// ---- wildWindSkill @ 0x00cf3c2c ----
 void ActorFlySnakeGod::wildWindSkill()
 {
+  WCoord const *const cur = reinterpret_cast<WCoord const *>(static_cast<uintptr_t>(getPosition()));
+  *thAt<0x290, uint32_t>(this) = static_cast<uint32_t>(cur->x);
+  *thAt<0x294, uint32_t>(this) = static_cast<uint32_t>(cur->y);
+  *thAt<0x298, uint32_t>(this) = static_cast<uint32_t>(cur->z);
+  World *const world = reinterpret_cast<World *>(static_cast<uintptr_t>(f0090_ptr));
+  EffectManager *const em = (world == 0)
+      ? 0
+      : reinterpret_cast<EffectManager *>(static_cast<uintptr_t>(world->getEffectMgr()));
+  WCoord const *const pos = reinterpret_cast<WCoord const *>(static_cast<uintptr_t>(getPosition()));
+  if (em != 0) {
+    em->playSound(*pos, "ent.3878.flap", 1.0f, 1.0f, 3, -1);
+  }
+  playAnim(0x33, false, 0x7f);
 }
 
 static_assert(sizeof(ActorFlySnakeGod_layout32) == 732, "sizeof mismatch for ActorFlySnakeGod");

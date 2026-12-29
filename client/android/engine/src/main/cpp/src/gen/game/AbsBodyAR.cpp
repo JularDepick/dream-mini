@@ -2,21 +2,34 @@
 // class: AbsBodyAR
 #include "gen/game/AbsBodyAR.h"
 #include <cstring>
+#include <string>
 #include "gen/render/Ogre_ScriptVM.h"
 #include "gen/lua/lua_registry.h"
 #include "gen/game/_rebuild32.h"
 #include "gen/game/ActorBody.h"
 #include "gen/game/AbsBodyARDemo.h"
+#include "gen/game/CustomMotion.h"
 #include "gen/game/LayoutFrame.h"
 #include "gen/game/ModelView.h"
+#include "gen/game/FrameManager.h"
 #include "gen/game/AbsARSkeletonTree.h"
 #include "gen/render/Ogre_ModelData.h"
+#include "gen/render/Ogre_AnimationData.h"
+#include "gen/render/Ogre_BGTask.h"
 #include "gen/th_abi.h"
 #include "gen/game/Ogre.h"
 #include "gen/game/FullyCustomModelMgr.h"
+#include "gen/net/netrt_globals.h"
+#include "game/ClientManager.h"
 #include "ogre/core/OgreSingleton.h"
+#include "platform/JavaMethodInvoker.h"
+#include <cstdio>
 
-
+extern "C" void *g_pFrameMgr;
+/* 原库按静态口径调用: BGThreadTask::addTask 的 r0 直接是任务对象而不是 this. */
+extern "C" void absBodyARAddBgTask(Ogre::BGTask *task) __asm__("_ZN4Ogre12BGThreadTask7addTaskEPNS_6BGTaskE");
+/* 原库构造参数是 vector 指针 (generate 头把该形参类型收成了指针值型). */
+extern "C" void *absBodyARNewInsertKeyframesTask(void *mem, void *pKeyframes, void *pBody, int nSeq) __asm__("_ZN21InsertKeyframesBGTaskC1EPSt6vectorI19LoadedBoneKeyframesSaIS1_EEP9ActorBodyi");
 
 static intptr_t uRam00fa74d4 = 0;
 
@@ -25,6 +38,8 @@ static int32_t iRam00fa7940 = 0;
 static int32_t iRam00fa7f38 = 0;
 static int32_t iRam00fa7f3c = 0;
 static int32_t iRam00fa8d6c = 0;
+static int32_t iTiLayoutFrame = 0; /* 原库 GOT 槽 typeinfo for LayoutFrame */
+static int32_t iTiModelView = 0; /* 原库 GOT 槽 typeinfo for ModelView */
 
 AbsBodyAR::AbsBodyAR()
 {
@@ -203,12 +218,42 @@ void AbsBodyAR::addHighlightBone(char const* param_2)
   return;
 }
 
-void AbsBodyAR::bindModelViewLeft(char const*)
+// ---- bindModelViewLeft @ 0x00fa700c ----
+void AbsBodyAR::bindModelViewLeft(char const* arg1)
 {
+  if (arg1 == 0) {
+    return;
+  }
+  FrameManager *const fm = static_cast<FrameManager *>(g_pFrameMgr);
+  uintptr_t view = 0;
+  if (fm != 0) {
+    uintptr_t const frame = static_cast<uintptr_t>(fm->FindLayoutFrame(arg1));
+    if (frame != 0) {
+      view = __dynamic_cast(frame, *reinterpret_cast<uint32_t *>(&iTiLayoutFrame),
+                            *reinterpret_cast<uint32_t *>(&iTiModelView), 0);
+    }
+  }
+  rbSetPtrSlot(f0170_u32, view);
+  return;
 }
 
-void AbsBodyAR::bindModelViewRight(char const*)
+// ---- bindModelViewRight @ 0x00fa7050 ----
+void AbsBodyAR::bindModelViewRight(char const* arg1)
 {
+  if (arg1 == 0) {
+    return;
+  }
+  FrameManager *const fm = static_cast<FrameManager *>(g_pFrameMgr);
+  uintptr_t view = 0;
+  if (fm != 0) {
+    uintptr_t const frame = static_cast<uintptr_t>(fm->FindLayoutFrame(arg1));
+    if (frame != 0) {
+      view = __dynamic_cast(frame, *reinterpret_cast<uint32_t *>(&iTiLayoutFrame),
+                            *reinterpret_cast<uint32_t *>(&iTiModelView), 0);
+    }
+  }
+  rbSetPtrSlot(f0174_u32, view);
+  return;
 }
 
 void AbsBodyAR::copyRecordingData(ActorBody*, Ogre::AnimationData*)
@@ -220,8 +265,25 @@ int * AbsBodyAR::create(int)
   return 0;
 }
 
-void AbsBodyAR::createLoadingActorBodies(char const*, int, char const*, int)
+// ---- createLoadingActorBodies @ 0xfa88b8
+void AbsBodyAR::createLoadingActorBodies(char const *a1, int a2, char const *a3, int a4)
 {
+  /* 左/中两个加载用身体: 先按头像体建 (+0x188), 再按自定义模型建 (+0x18c);
+     自定义模型的资源名要补成 entity/custommodel/<文件>.fcm. */
+  if (f0188_u32 == 0) {
+    int const body = newAvatarActorBody(a1, a2);
+    f0188_u32 = body;
+    onPostCreateActorBody(reinterpret_cast<ActorBody *>(static_cast<uintptr_t>(body)), 0x16e3c7, 0x3e8);
+  }
+  if (f018c_u32 != 0) {
+    return;
+  }
+  std::string path(a3);
+  path.insert(0, "entity/custommodel/", 19);
+  path += ".fcm";
+  undefined4 const body = newFullyCustomModelActorBody(path.c_str(), a3, a4);
+  f018c_u32 = static_cast<uint32_t>(body);
+  onPostCreateActorBody(reinterpret_cast<ActorBody *>(static_cast<uintptr_t>(body)), 0x16e3c7, 0x3e8);
 }
 
 void AbsBodyAR::defaultBindHighlights(ActorBody*)
@@ -360,12 +422,30 @@ undefined1 AbsBodyAR::isRecording()
   return (*(unsigned char *)((char *)thAt<0x1d5>(this)));
 }
 
-void AbsBodyAR::loadCustomMotion(char const*, int)
+// ---- loadCustomMotion @ 0xfa7e3c
+void AbsBodyAR::loadCustomMotion(char const *a1, int a2)
 {
+  /* 模型已有 0x16e3c8 号动画数据时跳过; 否则新建 CustomMotion, 加载动作串并绑定模型数据, 用后销毁. */
+  ActorBody *const body = reinterpret_cast<ActorBody *>(static_cast<uintptr_t>(f0178_u32));
+  Ogre::ModelData *const model = reinterpret_cast<Ogre::ModelData *>(static_cast<uintptr_t>(body->getModelData()));
+  if (model == 0) {
+    return;
+  }
+  if (model->findAnimationDataBySequenceId(0x16e3c8) != 0) {
+    return;
+  }
+  CustomMotion *const motion = new CustomMotion();
+  motion->load(std::string(a1), a2);
+  motion->setMotionData(model, 0x16e3c8, static_cast<Ogre::AnimPlayMode>(0));
+  motion->~CustomMotion();
+  ::operator delete(motion);
 }
 
-void AbsBodyAR::loadKeyFrames(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+// ---- loadKeyFrames @ 0xfa87c8
+void AbsBodyAR::loadKeyFrames(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a1)
 {
+  /* 把传入的串拷一份后转调虚槽 vt[2] onChooseKeyFrameFile, 临时串按 COW 规则释放. */
+  this->onChooseKeyFrameFile(a1);
 }
 
 void AbsBodyAR::loadMapCustomModelData(long long, int)
@@ -381,8 +461,17 @@ void AbsBodyAR::loadMapFullyCustomModelData(long long arg1, int arg2)
   return;
 }
 
+// ---- loadRecordedKeyFrames @ 0xfa878c
 void AbsBodyAR::loadRecordedKeyFrames()
 {
+  /* 已在加载/失败态 (f01d8_u8 置位) 时跳过; 否则反射调用 GameBaseActivity.chooseARKeyFrameFile()V. */
+  if (f01d8_u8 != 0) {
+    return;
+  }
+  JavaMethodInvokerBuilder *const builder = JavaMethodInvokerFactory::newGameActivityStaticMethodInvoker();
+  builder->setMethodName("chooseARKeyFrameFile");
+  builder->setSignature("()V");
+  builder->call();
 }
 
 void AbsBodyAR::loadToCustomMotion(char const*)
@@ -425,8 +514,15 @@ void AbsBodyAR::onCompleteInsertingRecordedKeyFrames()
   return;
 }
 
-void AbsBodyAR::onCompleteLoadingRecordedKeyFrames(_cg_tmpl_std_vector_LoadedBoneKeyframes_std_allocator_LoadedBoneKeyframes*)
+// ---- onCompleteLoadingRecordedKeyFrames @ 0xfa8d70
+void AbsBodyAR::onCompleteLoadingRecordedKeyFrames(_cg_tmpl_std_vector_LoadedBoneKeyframes_std_allocator_LoadedBoneKeyframes *a1)
 {
+  /* 提示加载完成并清标志, 再把关键帧插帧任务投给后台线程 (序列号 0x16e3c7). */
+  showGameTips("loading finished");
+  f01d8_u8 = 0;
+  void *const task = ::operator new(0x14);
+  absBodyARNewInsertKeyframesTask(task, a1, reinterpret_cast<void *>(static_cast<uintptr_t>(f0178_u32)), 0x16e3c7);
+  absBodyARAddBgTask(reinterpret_cast<Ogre::BGTask *>(task));
 }
 
 // ---- onLoadRecordedKeyFramesFail @ 0x00fa8d54 ----
@@ -702,8 +798,22 @@ void AbsBodyAR::setUseWorldCenter(bool arg1)
   return;
 }
 
+// ---- showCurLoopPlayingRow @ 0x00fa7194 ----
 void AbsBodyAR::showCurLoopPlayingRow()
 {
+  /* 原库格式化当前循环播放行号后转交 ClientManager 虚槽 vt[25] (callLuaString). */
+  AbsBodyARDemo *const demo = rbPtrCast<AbsBodyARDemo>(f0084_u32);
+  if (demo == 0) {
+    return;
+  }
+  int const row = demo->getIndex();
+  char buf[64];
+  std::sprintf(buf, "AREnginePresenter:displayCurLoopPlayingRow(%d)", row);
+  ClientManager *const client = netrt::clientManager();
+  if (client != 0) {
+    client->callLuaString(reinterpret_cast<uintptr_t>(buf));
+  }
+  return;
 }
 
 // ---- showGameTips @ 00fa7190
@@ -733,8 +843,19 @@ void AbsBodyAR::stopPlayingDemo()
   return;
 }
 
+// ---- stopRecording @ 0xfa8a38
 void AbsBodyAR::stopRecording()
 {
+  /* 录制中才收尾: 优化关键帧, 把 0x16e3c7 号动画结束时间设为已录时长, 最后清录制标志. */
+  if (f01d5_u8 == 0) {
+    return;
+  }
+  Ogre::AnimationData *const anim = reinterpret_cast<Ogre::AnimationData *>(static_cast<uintptr_t>(f0190_u32));
+  if (anim != 0) {
+    anim->optimizeKeyframes();
+    anim->setEndTime(0x16e3c7, static_cast<unsigned int>(getRecordedTicks()));
+  }
+  f01d5_u8 = 0;
 }
 
 void AbsBodyAR::switchFittingSDKPoints()

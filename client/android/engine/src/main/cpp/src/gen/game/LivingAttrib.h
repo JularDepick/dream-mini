@@ -65,7 +65,7 @@ public:
   void execStatusEffect(ActorBuff*);  // 0x00cc4f3c
   float getActorAttValueWithStatus(int, float);  // 0x00cc444c, 返回槽在 r0
   int getArmorBaseLua(int);  // 0x00cc1af8
-  void getArmorPoint(ATTACK_TYPE);  // 0x00cc1b28
+  float getArmorPoint(ATTACK_TYPE);  // 0x00cc1b28, 原库浮点经 r0 返回
   void getArmorPointLua(int);  // 0x00cc1d18
   float getAromrPointWithStatus(ATTACK_TYPE, float);  // 0x00cc4c04, 返回槽在 r0
   undefined4 getAttackAndDefenseBase(int, bool);  // 0x00cc1db0

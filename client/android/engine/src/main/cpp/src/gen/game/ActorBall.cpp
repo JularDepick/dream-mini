@@ -7,6 +7,11 @@
 #include "gen/game/_rebuild32.h"
 #include "gen/render/Ogre_FixedString.h"
 #include "gen/render/Ogre_Entity.h"
+#include "gen/render/Ogre_RigidBaseActor.h"
+#include "gen/game/EffectManager.h"
+#include "gen/game/WCoord.h"
+#include "game/World.h"
+#include "game/phys_globals.h"
 #include <cmath>
 
 ActorBall::ActorBall()
@@ -208,8 +213,41 @@ undefined4 ActorBall::kickedByPlayer(int, float, ClientPlayer*)
 {
 }
 
+// ---- playSoundByPhysCollision @ 0x00ccb89c ----
 undefined4 ActorBall::playSoundByPhysCollision()
 {
+  BallLocoMotion *loco = reinterpret_cast<BallLocoMotion *>(static_cast<uintptr_t>(f00a8_ptr));
+  if (loco == 0) {
+    return 0;
+  }
+  Ogre::RigidBaseActor *rigid =
+      reinterpret_cast<Ogre::RigidBaseActor *>(static_cast<uintptr_t>(*thAt<0xf4, uint32_t>(loco)));
+  if (rigid == 0) {
+    return 0;
+  }
+  Ogre::Vector3 const vel = rigid->GetLinearVelocity();
+  float const speed = std::sqrt(vel.x * vel.x + vel.y * vel.y + vel.z * vel.z);
+  float threshold = 0.0f;
+  if (g_WorldMgr != 0) {
+    uintptr_t const params = *reinterpret_cast<uint32_t *>(static_cast<char *>(g_WorldMgr) + 0x48);
+    if (params != 0) {
+      threshold = *reinterpret_cast<float *>(params + 0x1b4);
+    }
+  }
+  if (!(threshold < speed)) {
+    return 0;
+  }
+  World *world = reinterpret_cast<World *>(static_cast<uintptr_t>(f0090_ptr));
+  if (world == 0) {
+    return 0;
+  }
+  EffectManager *em = reinterpret_cast<EffectManager *>(static_cast<uintptr_t>(world->getEffectMgr()));
+  if (em == 0) {
+    return 0;
+  }
+  WCoord const *pos = reinterpret_cast<WCoord const *>(static_cast<uintptr_t>(getPosition()));
+  em->playSound(*pos, "ent.3420.kick1", 1.0f, 1.0f, 6, -1);
+  return 0;
 }
 
 undefined4 ActorBall::tryCatchBall(ClientPlayer*)

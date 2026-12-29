@@ -120,8 +120,33 @@ undefined4 ClientActorLaser::initFlySound()
   return (undefined4)46;
 }
 
-undefined4 ClientActorLaser::onAttackActor(ClientActor*)
+undefined4 ClientActorLaser::onAttackActor(ClientActor* arg1)
 {
+  uint32_t const shooter = this->getShootingActor();
+  if (shooter == 0 || arg1 == nullptr) {
+    return 0;
+  }
+  if (*thAt<0xe0, uint32_t>(arg1) == *thAt<0x1f8, uint32_t>(this) &&
+      *thAt<0xe4, uint32_t>(arg1) == *thAt<0x1fc, uint32_t>(this)) {
+    return 0;
+  }
+  useItemSkill(reinterpret_cast<uintptr_t>(arg1), 0, 0);
+  this->doTrigger();
+  uint32_t attackData[15] = {0};
+  attackData[0] = 1;
+  char const *const def = reinterpret_cast<char const *>(*thAt<0x1dc, uintptr_t>(this));
+  float const damage = *reinterpret_cast<float const *>(def + 0x12c);
+  *reinterpret_cast<float *>(&attackData[1]) = damage;
+  reinterpret_cast<uint8_t *>(attackData)[0x11] = 1;
+  attackData[7] = static_cast<uint32_t>(
+      __idiv(*reinterpret_cast<int32_t const *>(def + 0x130), 1000));
+  attackData[8] = static_cast<uint32_t>(
+      static_cast<uint32_t>(__idivmod(*reinterpret_cast<int32_t const *>(def + 0x134), 1000) >> 32));
+  if (attackData[7] != 0 || damage != 0.0f) {
+    arg1->attackedFrom(reinterpret_cast<uintptr_t>(attackData),
+                       static_cast<uintptr_t>(shooter));
+  }
+  return 0;
 }
 
 static_assert(sizeof(ClientActorLaser_layout32) == 648, "sizeof mismatch for ClientActorLaser");

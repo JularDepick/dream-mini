@@ -5,8 +5,14 @@
 #include "gen/game/_rebuild32.h"
 #include "gen/render/Ogre_FixedString.h"
 #include "gen/render/Ogre_Entity.h"
+#include "gen/render/Ogre_RigidBaseActor.h"
 #include "gen/game/World.h"
+#include "gen/game/WCoord.h"
 #include "gen/th_abi.h"
+#include "game/ClientActorMgr.h"
+#include "game/ClientPlayer.h"
+#include "ogre/core/OgreVector3.h"
+#include <math.h>
 
 ActorBasketBall::ActorBasketBall()
 {
@@ -100,8 +106,13 @@ undefined4 ActorBasketBall::canBePushed()
   return ((*(unsigned char *)((char *)thAt<0x1d8>(this))) ^ 1);
 }
 
+// ---- onClear @ 00ccffb8
 void ActorBasketBall::onClear()
 {
+  if (!isPhysics()) {
+    return;
+  }
+  playParticles((uintptr_t)"10021.ent", 100, 0, true);
 }
 
 void ActorBasketBall::moveToPosition(WCoord const& arg1, Ogre::Quaternion& arg2, int arg3)
@@ -173,8 +184,35 @@ void ActorBasketBall::setUnbindPos()
   ActorBasketBall::adjustBallPos(*thAt<0x1F4, uint32_t>(this));
 }
 
+// ---- resetRound @ 00ccd468
 void ActorBasketBall::resetRound()
 {
+  int32_t *const timer = thAt<0x1cc, int32_t>(this);
+  if (*timer <= 0) {
+    *timer = 0xd;
+  }
+  if (*thAt<0x1c0, uint32_t>(this) == 0 || *thAt<0x1c4, int32_t>(this) < 0 ||
+      *thAt<0x1c8, uint32_t>(this) == 0) {
+    return;
+  }
+  uintptr_t const bind = static_cast<uintptr_t>(getBindingActor());
+  if (bind != 0) {
+    int64_t const neg = -(*reinterpret_cast<int64_t const *>(bind + 0xe0));
+    WCoord zero;
+    zero.x = 0;
+    zero.y = 0;
+    zero.z = 0;
+    setBindInfo(neg, zero, false);
+  }
+  BasketBallLocoMotion *const ball = reinterpret_cast<BasketBallLocoMotion *>(
+      static_cast<uintptr_t>(f00a8_ptr));
+  *thAt<0x7c, int32_t>(ball) = 0;
+  *thAt<0x80, int32_t>(ball) = 0;
+  *thAt<0x84, int32_t>(ball) = 0;
+  ball->detachPhysActor();
+  ball->setPosition(*thAt<0x1c0, int32_t>(this), *thAt<0x1c4, int32_t>(this),
+                    *thAt<0x1c8, int32_t>(this));
+  ball->attachPhysActor();
 }
 
 undefined4 ActorBasketBall::adjustBallPos(int)
@@ -230,8 +268,55 @@ void ActorBasketBall::doBallPath(int, int, float, ClientPlayer*, float, WCoord c
 {
 }
 
+// ---- doPassFollow @ 00cce59c
 void ActorBasketBall::doPassFollow()
 {
+  World *const world = reinterpret_cast<World *>(static_cast<uintptr_t>(f0090_ptr));
+  if (world == 0 || world->isRemoteMode()) {
+    return;
+  }
+  if (*thAt<0x1da, uint8_t>(this) == 0) {
+    return;
+  }
+  BasketBallLocoMotion *const ball = reinterpret_cast<BasketBallLocoMotion *>(
+      static_cast<uintptr_t>(f00a8_ptr));
+  if (ball == 0) {
+    return;
+  }
+  ClientActorMgr *const mgr = reinterpret_cast<ClientActorMgr *>(
+      static_cast<uintptr_t>(world->getActorMgr()));
+  ClientPlayer *const player = mgr->findPlayerByUin((int)*thAt<0x220, uint32_t>(this));
+  if (player == 0) {
+    return;
+  }
+  WCoord const *const toPos = reinterpret_cast<WCoord const *>(
+      static_cast<uintptr_t>(player->getPosition()));
+  int32_t const dx = *thAt<0x1f8, int32_t>(this) * 100 + 0x32 - toPos->x;
+  int32_t const dy = *thAt<0x1fc, int32_t>(this) * 100 - toPos->y;
+  int32_t const dz = *thAt<0x200, int32_t>(this) * 100 + 0x32 - toPos->z;
+  int32_t const dist = (int32_t)sqrtf((float)(dx * dx + dy * dy + dz * dz));
+  if (dist > 300) {
+    *thAt<0x1da, uint8_t>(this) = 0;
+    return;
+  }
+  WCoord const *const selfPos = reinterpret_cast<WCoord const *>(
+      static_cast<uintptr_t>(getPosition()));
+  float const fdx = (float)(toPos->x - selfPos->x);
+  float const fdy = (float)(toPos->y - selfPos->y);
+  float const fdz = (float)(toPos->z - selfPos->z);
+  ball->f007c_f32 = fdx;
+  ball->f0080_f32 = fdy;
+  ball->f0084_f32 = fdz;
+  float adjustY = fdy;
+  if (toPos->y - selfPos->y + 0x31 >= 0) {
+    adjustY = fdy + 100.0f;
+    ball->f0080_f32 = adjustY;
+  }
+  Ogre::RigidBaseActor *const rigid =
+      reinterpret_cast<Ogre::RigidBaseActor *>(*thAt<0xf4, uintptr_t>(ball));
+  Ogre::Vector3 const vel(fdx * 10.0f * 0.5f, adjustY * 10.0f * 0.5f,
+                          fdz * 10.0f * 0.5f);
+  rigid->SetLinearVelocity(vel);
 }
 
 undefined4 ActorBasketBall::doPlayerPick(PlayerControl*, int&, float&, float&, WCoord&)

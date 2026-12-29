@@ -17,6 +17,11 @@
 #include "gen/game/BackPackGrid.h"
 #include "gen/game/LivingAttrib.h"
 #include "gen/game/PermitsManager.h"
+#include "gen/game/GameMakerManager.h"
+#include "gen/game/BackPack.h"
+#include "gen/game/HomeLandMgr.h"
+#include "game/phys_globals.h"
+#include "ogre/core/OgreSingleton.h"
 
 #define BASE ((ClientPlayer_base_fields *)(void *)this)
 #define SELF ((ClientPlayer_own_fields *)(void *)(&_own))
@@ -5105,6 +5110,79 @@ void ClientPlayer::getCurDorsumID(intptr_t param_1,undefined4 param_2,undefined4
 //@FUNC 0x93fccc GotoTeamPos
 void ClientPlayer::GotoTeamPos(int param_2)
 {
+  /* 原库: 团队准备点/出生点/初始点三级回退得到目标格, 规则 0x17 非 0 时先跳块, 再向追踪条目同步移动. */
+  WorldManager *const wm = reinterpret_cast<WorldManager *>(g_WorldMgr);
+  if (wm == nullptr) {
+    return;
+  }
+  int32_t point[3] = {0, 0, 0};
+  stub_WorldManager_getTeamPrePoint(reinterpret_cast<uintptr_t>(point),
+                                    reinterpret_cast<uintptr_t>(wm),
+                                    reinterpret_cast<uintptr_t>(this), param_2);
+  GameMakerManager *const gmm = reinterpret_cast<GameMakerManager *>(
+      static_cast<uintptr_t>(wm->fld_0x18_u32()));
+  bool needInitial = false;
+  if (point[1] < 0) {
+    if (gmm == nullptr) {
+      int32_t spawn[3] = {0, 0, 0};
+      stub_WorldManager_getTeamSpawnPoint(reinterpret_cast<uintptr_t>(spawn),
+                                          reinterpret_cast<uintptr_t>(wm),
+                                          reinterpret_cast<uintptr_t>(this), param_2);
+      return;
+    }
+    needInitial = true;
+  } else {
+    if (gmm == nullptr) {
+      return;
+    }
+    needInitial = (gmm->f0060_u32 == 3);
+  }
+  if (needInitial) {
+    if (stub_GameMakerManager_hasInitialPoint(reinterpret_cast<uintptr_t>(gmm), param_2) == 0) {
+      int32_t spawn[3] = {0, 0, 0};
+      stub_WorldManager_getTeamSpawnPoint(reinterpret_cast<uintptr_t>(spawn),
+                                          reinterpret_cast<uintptr_t>(wm),
+                                          reinterpret_cast<uintptr_t>(this), param_2);
+      point[0] = spawn[0];
+      point[1] = spawn[1];
+      point[2] = spawn[2];
+      if (gmm == nullptr) {
+        return;
+      }
+    } else {
+      int32_t check[3] = {0, 0, 0};
+      stub_GameMakerManager_getInitialPoint(reinterpret_cast<uintptr_t>(check),
+                                            reinterpret_cast<uintptr_t>(gmm), param_2);
+      int32_t initial[3] = {0, 0, 0};
+      stub_GameMakerManager_getInitialPoint(reinterpret_cast<uintptr_t>(initial),
+                                            reinterpret_cast<uintptr_t>(gmm),
+                                            check[1] < 0 ? 0 : param_2);
+      point[0] = initial[0];
+      point[1] = initial[1];
+      point[2] = initial[2];
+    }
+  }
+  uint32_t const ruleVal = static_cast<uint32_t>(
+      stub_GameMakerManager_getRuleOptionVal(reinterpret_cast<uintptr_t>(gmm), 0x17));
+  if (__aeabi_fcmpeq(ruleVal, 0) != 0) {
+    return;
+  }
+  World *const world = reinterpret_cast<World *>(static_cast<uintptr_t>(BASE->f_0090));
+  this->gotoBlockPos(reinterpret_cast<int *>(world), point, 0);
+  MpActorManager *const manager = reinterpret_cast<MpActorManager *>(
+      static_cast<uintptr_t>(world->fld_0x5b8_u32()));
+  intptr_t const entry = stub_MpActorManager_getTrackerEntry(
+      reinterpret_cast<uintptr_t>(manager), 0u,
+      static_cast<uint32_t>(BASE->f_00e0), static_cast<uint32_t>(BASE->f_00e4));
+  if (entry == 0) {
+    return;
+  }
+  uintptr_t const uin = static_cast<uintptr_t>(this->getUin());
+  uintptr_t const loco = static_cast<uintptr_t>(BASE->f_00a8);
+  stub_MpActorTrackerEntry_sendActorMovementToClient(
+      static_cast<uintptr_t>(entry), uin, reinterpret_cast<uintptr_t>(this),
+      *reinterpret_cast<uint32_t *>(loco + 0xc),
+      *reinterpret_cast<uint32_t *>(loco + 0x10));
 }
 //@END
 
@@ -15440,6 +15518,21 @@ bool ClientPlayer::checkActionAttrState(int p1)
 //@FUNC 0x95c270 discardItem
 void ClientPlayer::discardItem(int param_2, int param_3)
 {
+  /* 家园世界走 removeItem; 其它世界先过动作属性检查, 通过后才丢弃. */
+  HomeLandMgr *const homeLandMgr = Ogre::Singleton<HomeLandMgr>::ms_Singleton;
+  if (homeLandMgr != 0 && homeLandMgr->IsHomeLandWorld()) {
+    reinterpret_cast<BackPack *>(static_cast<uintptr_t>(this->getBackPack()))
+        ->removeItem(param_2, param_3);
+    return;
+  }
+  WorldManager *const worldMgr = reinterpret_cast<WorldManager *>(g_WorldMgr);
+  if (worldMgr != 0 && worldMgr->fld_0x18_u32() != 0) {
+    if (!this->checkActionAttrState(0x800)) {
+      return;
+    }
+  }
+  reinterpret_cast<BackPack *>(static_cast<uintptr_t>(this->getBackPack()))
+      ->discardItem(param_2, param_3);
 }
 //@END
 

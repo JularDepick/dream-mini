@@ -3,6 +3,11 @@
 #include "gen/game/ClientActorThrowable.h"
 #include "gen/render/Ogre_CullResult.h"
 #include "gen/th_abi.h"
+#include "gen/fullrt.h"
+#include "game/ClientPlayer.h"
+
+static int32_t iTiClientActor = 0; /* 原库 GOT 槽 0x01bb68b8, typeinfo for ClientActor */
+static int32_t iTiClientPlayer = 0; /* 原库 GOT 槽 0x01bb6900, typeinfo for ClientPlayer */
 
 ClientActorThrowable::ClientActorThrowable()
 {
@@ -102,8 +107,27 @@ undefined4 ClientActorThrowable::onImpact(ClientActor*, WCoord const*)
 {
 }
 
-undefined4 ClientActorThrowable::setShootingActor(ClientActor*)
+// ---- setShootingActor @ 0x00d742d4 ----
+undefined4 ClientActorThrowable::setShootingActor(ClientActor* arg1)
 {
+  *thAt<0x1b8, uint32_t>(this) = 0;
+  if (arg1 == 0) {
+    *thAt<0x1c0, uint32_t>(this) = 0;
+    *thAt<0x1c4, uint32_t>(this) = 0;
+    return (undefined4)0;
+  }
+  *thAt<0x1c0, uint32_t>(this) = *thAt<0xe0, uint32_t>(arg1);
+  *thAt<0x1c4, uint32_t>(this) = *thAt<0xe4, uint32_t>(arg1);
+  uintptr_t const cast = __dynamic_cast(reinterpret_cast<uintptr_t>(arg1),
+      *reinterpret_cast<uint32_t *>(&iTiClientActor),
+      *reinterpret_cast<uint32_t *>(&iTiClientPlayer), 0);
+  if (cast == 0) {
+    return (undefined4)0;
+  }
+  undefined4 const genius =
+      reinterpret_cast<ClientPlayer *>(cast)->getGeniusValue(0, nullptr);
+  *thAt<0x1b8, uint32_t>(this) = genius;
+  return genius;
 }
 
 int ClientActorThrowable::throwItem(World*, ClientActor*, int)

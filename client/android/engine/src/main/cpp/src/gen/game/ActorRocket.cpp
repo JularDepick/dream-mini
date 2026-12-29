@@ -5,6 +5,10 @@
 #include "gen/th_abi.h"
 #include "gen/game/WCoord.h"
 #include "gen/game/EffectManager.h"
+#include "game/World.h"
+
+static int32_t iTiClientActor = 0; /* 原库 GOT 槽 0x01bb68b8, typeinfo for ClientActor */
+static int32_t iTiClientPlayer = 0; /* 原库 GOT 槽 0x01bb6900, typeinfo for ClientPlayer */
 
 ActorRocket::ActorRocket()
 {
@@ -224,6 +228,35 @@ int ActorRocket::checkRided(ClientActor*, bool)
 
 undefined4 ActorRocket::collisionByBlock()
 {
+  uint32_t const state = f01c4_u32;
+  if (((state - 2u) & 0xfffffffdu) == 0u && static_cast<int32_t>(f01cc_u32) > 9) {
+    this->playParticles(reinterpret_cast<uintptr_t>("rocket_boom.ent"), 100, 0, true);
+    this->playSound(reinterpret_cast<uintptr_t>("misc.explode1"), 1.0f, 1.0f, 3);
+    World *const world = reinterpret_cast<World *>(rbGetPtrSlot(f0090_ptr));
+    world->createExplosion(reinterpret_cast<uintptr_t>(this),
+                           static_cast<uintptr_t>(static_cast<uint32_t>(this->getPosition())),
+                           8, false, true, 0);
+    uint32_t const ridden = this->getRiddenByActor(0);
+    if (ridden != 0) {
+      uintptr_t const cast = __dynamic_cast(
+          static_cast<uintptr_t>(ridden),
+          *reinterpret_cast<uint32_t *>(&iTiClientActor),
+          *reinterpret_cast<uint32_t *>(&iTiClientPlayer), 0);
+      if (cast != 0) {
+        this->changeState((ROCKET_STATE)0, false, false);
+        reinterpret_cast<ClientActor *>(cast)->mountActor(
+            reinterpret_cast<ClientActor *>(static_cast<uintptr_t>(0)), true, -1);
+      }
+    }
+    this->setNeedClear(0);
+  } else if (state == 3u) {
+    uintptr_t const loco = rbGetPtrSlot(f00a8_u32);
+    if (loco != 0 && *reinterpret_cast<uint8_t *>(loco + 0xa8) != 0 &&
+        static_cast<int32_t>(f01cc_u32) > 4) {
+      this->changeState((ROCKET_STATE)0, false, false);
+    }
+  }
+  return (undefined4)0;
 }
 
 int ActorRocket::create(World*, int, int, int, float, float, float)

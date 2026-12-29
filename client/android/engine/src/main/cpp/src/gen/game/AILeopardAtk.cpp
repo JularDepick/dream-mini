@@ -6,6 +6,7 @@
 #include "gen/game/ClientMob.h"
 #include "gen/game/ClientActorMgr.h"
 #include "gen/th_abi.h"
+#include "game/World.h"
 
 AILeopardAtk::AILeopardAtk()
 {
@@ -105,8 +106,30 @@ bool AILeopardAtk::atkDist(ClientActor*)
   return (bool)0;
 }
 
-void AILeopardAtk::attackTarget(_cg_ns_AILeopardAtk_AtkStatus, bool)
+// ---- attackTarget @ 0x006b281c ----
+void AILeopardAtk::attackTarget(_cg_ns_AILeopardAtk_AtkStatus status, bool flag)
 {
+  uint32_t const statusVal = *reinterpret_cast<uint32_t const *>(&status);
+  uintptr_t const mobRaw = static_cast<uintptr_t>(*thAt<0x8, uint32_t>(this));
+  uintptr_t const worldRaw = *thAtU<0x90, uint32_t>(mobRaw);
+  if (worldRaw == 0) {
+    reset();
+    return;
+  }
+  uintptr_t mob = mobRaw;
+  if (flag) {
+    damageActor();
+    mob = static_cast<uintptr_t>(*thAt<0x8, uint32_t>(this));
+  }
+  reinterpret_cast<ClientMob *>(mob)->playAnim(2, false, 0x7f);
+  World *const world = reinterpret_cast<World *>(worldRaw);
+  if (world->getEffectMgr() != 0) {
+    uintptr_t const def = *thAtU<0x210, uint32_t>(mob);
+    if (def != 0) {
+      reinterpret_cast<ClientActor *>(mob)->playSound(def + 0x320, 1.0f, 1.0f, 6);
+    }
+  }
+  *thAt<0x4c, uint32_t>(this) = statusVal;
 }
 
 void AILeopardAtk::damageActor()

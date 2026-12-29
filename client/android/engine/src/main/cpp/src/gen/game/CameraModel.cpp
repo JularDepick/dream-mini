@@ -3,7 +3,10 @@
 #include "gen/game/CameraModel.h"
 #include "gen/game/_rebuild32.h"
 #include "gen/render/Ogre_Model.h"
+#include "gen/render/Ogre_FixedString.h"
+#include "game/DefManager.h"
 #include "game/World.h"
+#include "ogre/core/OgreSingleton.h"
 #include "gen/th_abi.h"
 
 CameraModel::CameraModel()
@@ -201,8 +204,44 @@ void CameraModel::setMoveTarget(WCoord const& arg1, int arg2)
   return;
 }
 
-void CameraModel::show(bool)
+// ---- show @ 00ddec80 ----
+void CameraModel::show(bool arg1)
 {
+  if (f0034_u8 == static_cast<uint8_t>(arg1)) {
+    return;
+  }
+  if (f0004_ptr == 0) {
+    return;
+  }
+  f0034_u8 = static_cast<uint8_t>(arg1);
+  if (f0024_ptr != 0) {
+    *(uint8_t *)(static_cast<uintptr_t>(f0024_ptr) + 0xc3) = static_cast<uint8_t>(arg1);
+  }
+  if (f0078_ptr != 0) {
+    *(uint8_t *)(static_cast<uintptr_t>(f0078_ptr) + 0xc3) = static_cast<uint8_t>(arg1);
+  }
+  if (!arg1 || f002c_u32 != 0) {
+    *(uint8_t *)(static_cast<uintptr_t>(f0004_ptr) + 0xc3) = 0;
+    return;
+  }
+  if (f0024_ptr == 0) {
+    char *const token = Ogre::FixedString::insert("hand02", -1);
+    reinterpret_cast<Ogre::Model *>(static_cast<uintptr_t>(f0004_ptr))
+        ->showSkin(Ogre::FixedString(token), false);
+    Ogre::FixedString::release(token);
+    *(uint8_t *)(static_cast<uintptr_t>(f0004_ptr) + 0xc3) = 1;
+    return;
+  }
+  DefManager *const dm = Ogre::Singleton<DefManager>::ms_Singleton;
+  if (dm->getGunDef(*reinterpret_cast<int *>(static_cast<uintptr_t>(f0024_ptr) + 0x114)) == 0) {
+    *(uint8_t *)(static_cast<uintptr_t>(f0004_ptr) + 0xc3) = 0;
+    return;
+  }
+  char *const token = Ogre::FixedString::insert("hand02", -1);
+  reinterpret_cast<Ogre::Model *>(static_cast<uintptr_t>(f0004_ptr))
+      ->showSkin(Ogre::FixedString(token), true);
+  Ogre::FixedString::release(token);
+  *(uint8_t *)(static_cast<uintptr_t>(f0004_ptr) + 0xc3) = 1;
 }
 
 // ---- showMoveDir @ 00ddff84

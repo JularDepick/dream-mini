@@ -4,10 +4,25 @@
 #include "gen/game/LivingAttrib.h"
 #include "gen/game/ActorBody.h"
 #include "gen/th_abi.h"
+#include "gen/game/_rebuild32.h"
+#include "gen/game/MpActorManager.h"
+#include "gen/game/WCoord.h"
+#include "gen/net/netrt_globals.h"
+#include "pb/generated/game_hc_pb.h"
 #include "ogre/core/OgreLog.h"
+#include "game/ActorLocoMotion.h"
+#include "game/ClientPlayer.h"
+#include "game/ClientManager.h"
+#include "game/World.h"
+#include <cstring>
 #include <ctime>
 
 static intptr_t uRam00d63510 = 0;
+static int32_t iTiClientActor = 0; /* 原库 GOT 槽 0x01bb68b8, typeinfo for ClientActor */
+static int32_t iTiClientPlayer = 0; /* 原库 GOT 槽 0x01bb6900, typeinfo for ClientPlayer */
+static int32_t iTiActorLiving = 0; /* 原库 GOT 槽 0x01bb68bc, typeinfo for ActorLiving */
+static int32_t iTiClientGame = 0; /* 原库 GOT 槽 0x01bb67f4, typeinfo for ClientGame */
+static int32_t iTiMpGameSurvive = 0; /* 原库 GOT 槽 0x01bb7714, typeinfo for MpGameSurvive */
 
 ActorLiving::ActorLiving()
 {
@@ -73,8 +88,27 @@ undefined4 ActorLiving::canBePushed()
   return f0018_u32 >> 0x1f;
 }
 
-void ActorLiving::moveToPosition(WCoord const&, float, float, int)
+// ---- moveToPosition @ 0x00d633ec
+void ActorLiving::moveToPosition(WCoord const& a1, float a2, float a3, int a4)
 {
+  /* 记录目标坐标与两个朝向/速度参数到 +0x1d8..+0x1e8; 第 4 参在 MpGameSurvive 局内按 +0xf8 偏移修正后写 +0x1ec. */
+  int32_t value = a4;
+  if (netrt::clientManager() != 0 && netrt::clientManager()->getCurGame() != 0) {
+    uintptr_t const game = static_cast<uintptr_t>(netrt::clientManager()->getCurGame());
+    uintptr_t const cast = __dynamic_cast(reinterpret_cast<void *>(game),
+        *reinterpret_cast<uint32_t *>(&iTiClientGame),
+        *reinterpret_cast<uint32_t *>(&iTiMpGameSurvive), 0);
+    if (cast != 0) {
+      value = a4 + *reinterpret_cast<int32_t *>(cast + 0xf8);
+    }
+  }
+  f01d8_u32 = static_cast<uint32_t>(a1.x);
+  f01dc_u32 = static_cast<uint32_t>(a1.y);
+  f01e0_u32 = static_cast<uint32_t>(a1.z);
+  f01e4_u32 = rb_fb(a2);
+  f01e8_u32 = rb_fb(a3);
+  f01ec_u32 = static_cast<uint32_t>(value);
+  return;
 }
 
 
@@ -116,8 +150,19 @@ void ActorLiving::updateScale()
   // 原库只经 vptr+0x12c 取函数指针并做多实参间接调用; vptr 区跳过, 目标签名不定, 跳过整个函数.
 }
 
-void ActorLiving::setCustomScale(float)
+// ---- setCustomScale @ 0x00d63350
+void ActorLiving::setCustomScale(float a1)
 {
+  /* 自定义体型缩放到 [0.1, 50], 写入 +0x1f4 后经虚槽 0x134 (updateScale) 刷新生效. */
+  float scale = a1;
+  if (scale > 50.0f) {
+    scale = 50.0f;
+  } else if (scale < 0.1f) {
+    scale = 0.1f;
+  }
+  f01f4_f32 = scale;
+  updateScale();
+  return;
 }
 
 
@@ -276,8 +321,49 @@ void ActorLiving::setTeam(int arg1)
   return;
 }
 
-void ActorLiving::doActualItemSkillAttack(ClientActor*, ATTACK_TYPE, int)
+// ---- doActualItemSkillAttack @ 0x00d63580
+void ActorLiving::doActualItemSkillAttack(ClientActor* a1, ATTACK_TYPE a2, int a3)
 {
+  /* 目标存活且可受道具攻击时组 0x3c 字节攻击数据, 按其攻击目标类型叠加修正, 再走目标 attackedFrom 虚槽 0x70. */
+  if (a1 == 0) {
+    return;
+  }
+  if (a1->isDead()) {
+    return;
+  }
+  if (a1->canAttackWithItem() == 0) {
+    return;
+  }
+  uint32_t const targetType = a1->getAttackTargetType();
+  uint8_t data[0x3c];
+  ::memset(data, 0, 0x3c);
+  *reinterpret_cast<uint8_t *>(data + 0x11) = 1;
+  *reinterpret_cast<int32_t *>(data + 0x0) = static_cast<int32_t>(a2);
+  *reinterpret_cast<float *>(data + 0x4) = static_cast<float>(a3);
+  if (static_cast<int32_t>(targetType) <= 4) {
+    LivingAttrib *const attrib = reinterpret_cast<LivingAttrib *>(
+        static_cast<uintptr_t>(*thAt<0xb0, uint32_t>(this)));
+    float const mod = rb_asf(attrib->getModAttrib(static_cast<int>(targetType) + 9));
+    *reinterpret_cast<float *>(data + 0xc) =
+        rb_asf(*reinterpret_cast<uint32_t *>(data + 0xc)) + mod;
+  }
+  uint8_t flag = 0;
+  if (*reinterpret_cast<float const *>(thAt<0x24>(this)) > 0.0f) {
+    ActorLocoMotion *const motion = reinterpret_cast<ActorLocoMotion *>(
+        static_cast<uintptr_t>(*thAt<0xa8, uint32_t>(this)));
+    if (motion->fld_0xa8_u8() == 0 && motion->isOnLadder() == 0 &&
+        motion->fld_0xa9_u8() == 0) {
+      flag = (f0038_u32 | f003c_u32) == 0 ? 1 : 0;
+    }
+  }
+  *reinterpret_cast<uint8_t *>(data + 0x10) = flag;
+  uintptr_t const cast = __dynamic_cast(reinterpret_cast<void *>(this),
+      *reinterpret_cast<uint32_t *>(&iTiActorLiving),
+      *reinterpret_cast<uint32_t *>(&iTiClientPlayer), 0);
+  *reinterpret_cast<uint32_t *>(data + 0x34) = static_cast<uint32_t>(cast);
+  a1->attackedFrom(reinterpret_cast<uintptr_t>(data),
+                   reinterpret_cast<uintptr_t>(this));
+  return;
 }
 
 
@@ -362,16 +448,104 @@ undefined4 ActorLiving::isNeedAddOxygenBuff()
   return (undefined4)0;
 }
 
+// ---- livingHPtick @ 00d63970 ----
 void ActorLiving::livingHPtick()
 {
+  int32_t bloodSwitch = 0;
+  ClientManager *const client = netrt::clientManager();
+  if (client != nullptr) {
+    bloodSwitch = static_cast<int32_t>(client->getGameData((uintptr_t)"bloodswitch"));
+  }
+  int32_t ruleValue = 0;
+  float ruleRate = 1.0f;
+  uintptr_t const player = reinterpret_cast<uintptr_t>(netrt::gsingleton<ClientActor>(netrt::kSlotPlayerCtrl));
+  World *world = nullptr;
+  if (player != 0) {
+    world = reinterpret_cast<World *>(*thAtU<0x90, uint32_t>(player));
+  }
+  bool newFlag = false;
+  if (world != nullptr) {
+    world->getRuleOptionID(0x32, reinterpret_cast<uintptr_t>(&ruleValue),
+                           reinterpret_cast<uintptr_t>(&ruleRate));
+    if (bloodSwitch == 1 && ruleRate == 1.0f) {
+      newFlag = true;
+    }
+  } else if (bloodSwitch == 1) {
+    newFlag = true;
+  }
+  uint8_t *const switchSlot = reinterpret_cast<uint8_t *>(&f01fc_u32);
+  uint8_t const oldFlag = *switchSlot;
+  *switchSlot = newFlag ? 1 : 0;
+  if (oldFlag != (newFlag ? 1 : 0)) {
+    f0208_u8 = 1;
+  }
+  if (player != 0) {
+    uint32_t const playerTeam = *reinterpret_cast<uint32_t *>(player + 0x1c4);
+    if (f020c_u32 == 0xffffffffu) {
+      f020c_u32 = playerTeam;
+    } else if (f020c_u32 != playerTeam) {
+      f020c_u32 = playerTeam;
+      f0208_u8 = 1;
+    }
+  }
+  if (checkNeedTickFactorForHPProgress() != 0) {
+    f0208_u8 = 1;
+  }
+  if (f0208_u8 != 0) {
+    updateHPProgress();
+    f0208_u8 = 0;
+  }
 }
 
-void ActorLiving::notifyPlayAnim2Tracking(int, bool, int)
+// ---- notifyPlayAnim2Tracking @ 0x00d6566c
+void ActorLiving::notifyPlayAnim2Tracking(int a1, bool a2, int a3)
 {
+  /* 非远端模式下把 ActorAnimHC(actorid=自身 WID, anim=a1, anim1=a3) 经世界的 MpActorManager 广播给追踪玩家. */
+  World *const world = reinterpret_cast<World *>(
+      static_cast<uintptr_t>(*thAt<0x90, uint32_t>(this)));
+  if (world->isRemoteMode() != 0) {
+    return;
+  }
+  game::hc::PB_ActorAnimHC pb;
+  uint64_t const actorId =
+      (static_cast<uint64_t>(*thAt<0xe4, uint32_t>(this)) << 32) |
+      static_cast<uint64_t>(*thAt<0xe0, uint32_t>(this));
+  pb.set_actorid(actorId);
+  pb.set_anim(a1);
+  pb.set_anim1(a3);
+  MpActorManager *const mgr = reinterpret_cast<MpActorManager *>(
+      static_cast<uintptr_t>(world->fld_0x5b8_u32()));
+  mgr->sendMsgToTrackingPlayers(static_cast<game::common::ePBMsgCode>(0xbbf),
+      *reinterpret_cast<google::protobuf::Message const *>(&pb),
+      reinterpret_cast<ClientActor *>(this), a2, static_cast<PacketReliability>(1));
+  return;
 }
 
-void ActorLiving::setAtkingTarget(ClientActor*)
+// ---- setAtkingTarget @ 00d63b70 ----
+void ActorLiving::setAtkingTarget(ClientActor* arg1)
 {
+  if (arg1 == 0) {
+    *thAt<0x1b8, uint32_t>(this) = 0;
+    *thAt<0x1bc, uint32_t>(this) = 0;
+    *thAt<0x1c0, uint32_t>(this) = 0;
+    return;
+  }
+  /* 目标是玩家时优先取其坐骑的 WID, 否则取目标自身的 +0xe0 双字. */
+  uint64_t value;
+  if (arg1->getObjType() == 5) {
+    uintptr_t const cast = __dynamic_cast(reinterpret_cast<uintptr_t>(arg1),
+        *reinterpret_cast<uint32_t *>(&iTiClientActor),
+        *reinterpret_cast<uint32_t *>(&iTiClientPlayer), 0);
+    if (cast != 0 && reinterpret_cast<ClientPlayer *>(cast)->getRidingVehicle() != 0) {
+      value = reinterpret_cast<ClientPlayer *>(cast)->getRidingVehicle();
+    } else {
+      value = *thAt<0xe0, uint64_t>(arg1);
+    }
+  } else {
+    value = *thAt<0xe0, uint64_t>(arg1);
+  }
+  *thAt<0x1b8, uint64_t>(this) = value;
+  *thAt<0x1c0, uint32_t>(this) = *thAt<0x4, uint32_t>(this);
 }
 
 // ---- setHPProgressDirty @ 00d64fa0

@@ -4,6 +4,10 @@
 #include "gen/game/_rebuild32.h"
 #include "gen/render/Ogre_CullResult.h"
 #include "gen/th_abi.h"
+#include "game/World.h"
+#include "gen/game/WorldContainerMgr.h"
+#include "gen/game/ContainerRailKnot.h"
+#include "game/g15_globals.h"
 
 ActorTrainCar::ActorTrainCar()
 {
@@ -178,8 +182,33 @@ bool ActorTrainCar::isHead()
   return (int)(*thAt<0x1bc, uint32_t>(this) + 0xffffca16u) == 0;
 }
 
-undefined4 ActorTrainCar::onSetRailFromPlayerCtrl(WCoord const&, int, float, int, float, float, float)
+undefined4 ActorTrainCar::onSetRailFromPlayerCtrl(WCoord const& a1, int a2, float a3, int a4, float a5, float a6, float a7)
 {
+  char *const body = reinterpret_cast<char *>(*thAt<0xa8, uintptr_t>(this));
+  World *const world = reinterpret_cast<World *>(*thAt<0x90, uintptr_t>(this));
+  WorldContainerMgr *const mgr =
+      reinterpret_cast<WorldContainerMgr *>(static_cast<uintptr_t>(world->getContainerMgr()));
+  int const c = mgr->getContainer(a1);
+  if (c == 0 ||
+      __dynamic_cast(reinterpret_cast<void *>(static_cast<uintptr_t>(c)),
+                     *reinterpret_cast<uint32_t *>(&g15TiRailKnotSource),
+                     *reinterpret_cast<uint32_t *>(&g15TiRailKnotTarget), 0) == 0) {
+    *reinterpret_cast<uint32_t *>(body + 0x114) = 0;
+    *reinterpret_cast<uint32_t *>(body + 0x118) = 0xffffffffu;
+    *reinterpret_cast<uint32_t *>(body + 0x11c) = 0;
+  } else {
+    int32_t const *const p = reinterpret_cast<int32_t const *>(&a1);
+    *reinterpret_cast<int32_t *>(body + 0x114) = p[0];
+    *reinterpret_cast<int32_t *>(body + 0x118) = p[1];
+    *reinterpret_cast<int32_t *>(body + 0x11c) = p[2];
+    *reinterpret_cast<int32_t *>(body + 0x120) = a2;
+  }
+  *reinterpret_cast<float *>(body + 0x124) = a3;
+  *reinterpret_cast<uint8_t *>(body + 0x128) = static_cast<uint8_t>(a4 & 1);
+  *reinterpret_cast<float *>(body + 0x7c) = a5;
+  *reinterpret_cast<float *>(body + 0x80) = a6;
+  *reinterpret_cast<float *>(body + 0x84) = a7;
+  return 0;
 }
 
 undefined4 ActorTrainCar::onSetRailFromServer(WCoord const& a1, int a2, float a3, long long a4,

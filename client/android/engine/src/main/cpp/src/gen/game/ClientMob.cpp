@@ -7,6 +7,9 @@
 #include "gen/game/AIWizardProjectileAttack.h"
 #include "gen/game/AIGhostBombAttack.h"
 #include "gen/game/AIGhostIceAttack.h"
+#include "gen/game/AIGhostBumpAttack.h"
+#include "gen/game/AILayEggs.h"
+#include "gen/game/AITempt.h"
 #include "gen/game/AIProjectileAttack.h"
 #include "gen/game/AIArrowAttack.h"
 #include "gen/game/_rebuild32.h"
@@ -125,8 +128,34 @@
 #include "game/World.h"
 #include "game/ClientActorMgr.h"
 #include "gen/game/MobAttrib.h"
+#include "gen/net/GameNetManager.h"
+#include "gen/net/netrt_globals.h"
+#include "gen/game/ObserverEvent.h"
+#include "gen/game/ObserverEventManager.h"
+#include "gen/render/Ogre_Text3D.h"
+#include "gen/render/Ogre_ScriptVM.h"
+#include "pb/generated/game_common_pb.h"
+#include "game/WorldManager.h"
+#include "game/phys_globals.h"
+#include "game/ClientManager.h"
+#include "gen/game/BlockMaterialMgr.h"
+#include "ogre/core/OgreSingleton.h"
+#include <cstdio>
+#include <cstring>
+#include <string>
+#include <vector>
 
 extern "C" undefined4 *g_DefManager_singleton;
+
+static int32_t iTiActorAttrib = 0; /* 原库 GOT 槽 typeinfo for ActorAttrib */
+static int32_t iTiMobAttrib = 0; /* 原库 GOT 槽 typeinfo for MobAttrib */
+
+/* 原库 DefManager::checkItemCrc 未进本仓头文件, 按原符号绑定. */
+extern "C" int defManagerCheckItemCrc(DefManager *defs, int itemId) __asm__("_ZN10DefManager12checkItemCrcEi");
+
+/* 原库 ActorLocoMotion::getBrightness 的实参/返回值是 float (头文件生成成了 void). */
+extern "C" float actorLocoMotionGetBrightness(void *loco) __asm__("_ZN15ActorLocoMotion13getBrightnessEv");
+int GenRandomInt(int);
 
 ClientMob::ClientMob()
 {
@@ -563,8 +592,235 @@ undefined4 ClientMob::GetBlackboardID()
   return uVar1;
 }
 
+// ---- MobTick @ 0x69cd54
 void ClientMob::MobTick()
 {
+  /* 非远程世界才跑 AI 与状态机: 更新 AI 任务, 清理死亡残留, 面向目标, 递减各冷却/提示计时器,
+     按需求/饥饿/存活状态调用 Lua 与特效, 尾部递减声音与提示计时器. */
+  World *const world = reinterpret_cast<World *>(static_cast<uintptr_t>(f0090_ptr));
+  if (world == 0 || world->isRemoteMode()) {
+    return;
+  }
+  if (f00bc_u32 == 0) {
+    NavigationPath *const path = new NavigationPath(this);
+    f00bc_u32 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(path));
+  }
+  if (*thAt<0x254, uint32_t>(this) != 0) {
+    reinterpret_cast<AITask *>(static_cast<uintptr_t>(*thAt<0x254, uint32_t>(this)))->onUpdateTasks();
+  }
+  if (*thAt<0x258, uint32_t>(this) != 0) {
+    reinterpret_cast<AITask *>(static_cast<uintptr_t>(*thAt<0x258, uint32_t>(this)))->onUpdateTasks();
+  }
+  if (isDead()) {
+    if (*thAt<0x254, uint32_t>(this) != 0) {
+      reinterpret_cast<AITask *>(static_cast<uintptr_t>(*thAt<0x254, uint32_t>(this)))->clearAllRunningTasks();
+      *thAt<0x254, uint32_t>(this) = 0;
+    }
+    if (*thAt<0x258, uint32_t>(this) != 0) {
+      reinterpret_cast<AITask *>(static_cast<uintptr_t>(*thAt<0x258, uint32_t>(this)))->clearAllRunningTasks();
+      *thAt<0x258, uint32_t>(this) = 0;
+    }
+  }
+  int32_t const f4c = static_cast<int32_t>(*thAt<0x4c, uint32_t>(this));
+  uint32_t const f48 = *thAt<0x48, uint32_t>(this);
+  if (f4c > 0 || (f4c == 0 && f48 != 0)) {
+    ClientActor *const target = reinterpret_cast<ClientActor *>(
+        static_cast<uintptr_t>(getToAttackTarget()));
+    if (target != 0) {
+      faceActor(reinterpret_cast<uintptr_t>(target), 30.0f, 30.0f);
+    }
+  }
+
+  int32_t hitCounter = static_cast<int32_t>(*thAt<0x214, uint32_t>(this));
+  if (hitCounter != 0) {
+    bool const fromNegative = hitCounter < 0;
+    hitCounter += fromNegative ? 1 : -1;
+    *thAt<0x214, uint32_t>(this) = static_cast<uint32_t>(hitCounter);
+    if (hitCounter == 0 && fromNegative) {
+      mobAdult();
+      *reinterpret_cast<uint8_t *>(reinterpret_cast<char *>(this) + 0x294) = 0;
+    }
+  }
+  if (hitCounter != 0) {
+    *thAt<0x238, uint32_t>(this) = 0;
+  } else {
+    int32_t r = static_cast<int32_t>(*thAt<0x238, uint32_t>(this));
+    if (r > 0) {
+      r -= 1;
+      *thAt<0x238, uint32_t>(this) = static_cast<uint32_t>(r);
+      if (r % 10 == 0) {
+        uint32_t const def = (f0210_ptr != 0)
+            ? *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(f0210_ptr)) : 0;
+        if (def != 0xd48) {
+          playParticles(reinterpret_cast<uintptr_t>("1004.ent"), 100, 0, true);
+        }
+      }
+    } else if (r != 0) {
+      *thAt<0x238, uint32_t>(this) = static_cast<uint32_t>(r + 1);
+    }
+  }
+  int32_t const v23c = static_cast<int32_t>(*thAt<0x23c, uint32_t>(this));
+  if (v23c > 0) {
+    *thAt<0x23c, uint32_t>(this) = static_cast<uint32_t>(v23c - 1);
+  }
+
+  uint8_t *const flag246 = reinterpret_cast<uint8_t *>(reinterpret_cast<char *>(this) + 0x246);
+  if (*flag246 != 0) {
+    if ((f48 | static_cast<uint32_t>(f4c)) == 0) {
+      *flag246 = 0;
+    }
+  } else if ((f48 | static_cast<uint32_t>(f4c)) != 0 && *thAt<0x240, uint32_t>(this) == 0) {
+    *flag246 = 1;
+  }
+
+  int32_t const f18 = static_cast<int32_t>(*thAt<0x18, uint32_t>(this));
+  if (!isDead() && f18 < 0) {
+    if (*reinterpret_cast<uint8_t *>(reinterpret_cast<char *>(this) + 0x244) != 0) {
+      pickUpLoot();
+    }
+    int32_t const rnd = GenRandomInt(0x1770);
+    int32_t counter = static_cast<int32_t>(*thAt<0x22c, uint32_t>(this));
+    if (rnd < counter) {
+      counter -= 719;
+      *thAt<0x22c, uint32_t>(this) = static_cast<uint32_t>(counter);
+      uint32_t const def = (f0210_ptr != 0)
+          ? *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(f0210_ptr)) : 0;
+      if (static_cast<uint32_t>(def - 3010) > 6 &&
+          *reinterpret_cast<uint8_t *>(reinterpret_cast<char *>(this) + 0x144) == 0) {
+        uintptr_t const fn = *reinterpret_cast<uintptr_t const *>(
+            *reinterpret_cast<uintptr_t const *>(this) + thVSlot<0x2ec>());
+        ((void (*)(void *))fn)(this);
+      }
+    } else {
+      *thAt<0x22c, uint32_t>(this) = static_cast<uint32_t>(counter + 1);
+    }
+  }
+
+  *thAt<0x224, uint32_t>(this) += 1;
+  if (world->getCurMapID() <= 1) {
+    float const bri = actorLocoMotionGetBrightness(
+        reinterpret_cast<void *>(static_cast<uintptr_t>(*thAt<0xa8, uint32_t>(this))));
+    if (bri > 0.5f) {
+      *thAt<0x224, uint32_t>(this) += 2;
+    }
+  }
+  ClientActorMgr *const mgr = reinterpret_cast<ClientActorMgr *>(
+      static_cast<uintptr_t>(world->getActorMgr()));
+  int const dist = mgr->minDistToPlayer(
+      static_cast<uintptr_t>(static_cast<uint32_t>(getPosition())), 0, false);
+  int const distBlocks = dist / 100;
+
+  if (canDespawn()) {
+    if (getDefID() != 0xbcd) {
+      if (distBlocks > 0x5f) {
+        setNeedClear(0);
+        goto l_mobtick_69cec4;
+      }
+      if (distBlocks > 0x17 &&
+          static_cast<int32_t>(*thAt<0x224, uint32_t>(this)) > 0x258 &&
+          GenRandomInt(0x320) == 0) {
+        setNeedClear(0);
+        if (static_cast<int32_t>(*thAt<0x228, uint32_t>(this)) > 0) {
+          goto l_mobtick_69cece;
+        }
+        goto l_mobtick_69cee8;
+      }
+    }
+  }
+
+l_mobtick_69cec4:
+  if (static_cast<int32_t>(*thAt<0x228, uint32_t>(this)) > 0) {
+    int32_t const v = static_cast<int32_t>(*thAt<0x228, uint32_t>(this)) - 1;
+    *thAt<0x228, uint32_t>(this) = static_cast<uint32_t>(v);
+    if (v == 0) {
+      goto l_mobtick_69d07a;
+    }
+  }
+  goto l_mobtick_69cedc;
+
+l_mobtick_69cece:
+  {
+    int32_t const v = static_cast<int32_t>(*thAt<0x228, uint32_t>(this)) - 1;
+    *thAt<0x228, uint32_t>(this) = static_cast<uint32_t>(v);
+    if (v != 0) {
+      goto l_mobtick_69cedc;
+    }
+  }
+  goto l_mobtick_69d07a;
+
+l_mobtick_69d07a:
+  setNeedClear(0);
+  {
+    MobAttrib *const attrib = reinterpret_cast<MobAttrib *>(static_cast<uintptr_t>(f00b0_ptr));
+    float const foodValue = *reinterpret_cast<float *>(reinterpret_cast<char *>(attrib) + 8);
+    if (foodValue == 1.0f) {
+      onDie();
+    }
+  }
+  goto l_mobtick_69cedc;
+
+l_mobtick_69cedc:
+  if (distBlocks <= 0x17) {
+    *thAt<0x224, uint32_t>(this) = 0;
+  }
+
+l_mobtick_69cee8:
+  {
+    MobAttrib *const attrib = reinterpret_cast<MobAttrib *>(static_cast<uintptr_t>(f00b0_ptr));
+    float *const slot = reinterpret_cast<float *>(reinterpret_cast<char *>(attrib) + 0xa4);
+    if (*slot > 0.0f) {
+      float const reduce = static_cast<float>(static_cast<int32_t>(attrib->getFoodReduce()));
+      *slot = *slot - reduce / 20.0f;
+      if (*slot < 0.0f) {
+        *slot = 0.0f;
+      }
+    }
+  }
+
+  uint32_t const def = (f0210_ptr != 0)
+      ? *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(f0210_ptr)) : 0;
+  if (def == 0xbcd) {
+    int32_t v0 = 0xbcd;
+    int32_t v1 = 0;
+    int32_t v2 = 0;
+    int32_t v3 = 0;
+    char fnInfo[64];
+    std::sprintf(fnInfo, "F%d_GetInfo", 0xbcd);
+    Ogre::ScriptVM::game()->callFunction(fnInfo, "i>iiii", 0, &v0, &v1, &v2, &v3);
+    uint32_t const needTicks = static_cast<uint32_t>(v2) * 1000u;
+    WorldManager *const wm = reinterpret_cast<WorldManager *>(g_WorldMgr);
+    int32_t const startTicks = static_cast<int32_t>(wm->fld_0x178_u32());
+    int32_t const limitTicks = wm->fld_0x134_i32();
+    if (limitTicks >= startTicks + static_cast<int32_t>(needTicks)) {
+      setNeedClear(0);
+      char fnItemId[64];
+      char fnItemCount[64];
+      std::sprintf(fnItemId, "F%d_SetCurNeedItemId", v0);
+      std::sprintf(fnItemCount, "F%d_SetCurNeedItemCount", v0);
+      Ogre::ScriptVM::game()->callFunction(fnItemId, "i", 0);
+      Ogre::ScriptVM::game()->callFunction(fnItemCount, "i", 0);
+      wm->fld_0x178_u32() = 0;
+    }
+  }
+
+  {
+    uint16_t *const counter = reinterpret_cast<uint16_t *>(reinterpret_cast<char *>(this) + 0x2b4);
+    if (static_cast<int16_t>(*counter) > 0) {
+      uint16_t const v = static_cast<uint16_t>(*counter - 1);
+      *counter = v;
+      if (v == 0x19) {
+        float const f = GenRandomFloat() * 0.4f + 0.8f;
+        playSound(reinterpret_cast<uintptr_t>("ent.3200.freedom1"), 1.0f, 1.0f / f, 3);
+      } else if (v == 0) {
+        if (checkIfSavageSleeping() != 0) {
+          transToNewSavage();
+        }
+      }
+    }
+  }
+  if (static_cast<int32_t>(*thAt<0x264, uint32_t>(this)) > 0) {
+    *thAt<0x264, uint32_t>(this) -= 1;
+  }
 }
 
 bool ClientMob::OpenBTreeForTest()
@@ -1320,8 +1576,15 @@ void ClientMob::addAiTaskGhostBombAttack(int arg1, float arg2, int arg3, int arg
   reinterpret_cast<AITask *>((uintptr_t)task)->addTask(arg1, atk);
 }
 
-void ClientMob::addAiTaskGhostBumpAttack(int, int, int, int, int, float, float, float, int)
+void ClientMob::addAiTaskGhostBumpAttack(int arg1, int arg2, int arg3, int arg4, int arg5, float arg6, float arg7, float arg8, int arg9)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(arg1, new AIGhostBumpAttack(this, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9));
+  return;
 }
 
 void ClientMob::addAiTaskGhostIceAttack(int arg1, float arg2, int arg3, int arg4, int arg5, int arg6, float arg7, int arg8, int arg9)
@@ -1384,8 +1647,30 @@ void ClientMob::addAiTaskLayEggInNest(int a1, int a2, int a3, int a4)
   return;
 }
 
-void ClientMob::addAiTaskLayEggs(int, int, char const*, int, int, int, int, int, int)
+// ---- addAiTaskLayEggs @ 0x00684fd4 ----
+void ClientMob::addAiTaskLayEggs(int arg1, int arg2, char const* arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9)
 {
+  /* 原库按正值探测把坐标/参数拼进两组至多 3 项的整型数组, 再交给 AILayEggs 构造. */
+  AITask *taskList = reinterpret_cast<AITask *>(f0254_u32);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    f0254_u32 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(taskList));
+  }
+  int pos1[3] = {arg4, 0, 0};
+  int pos2[3] = {arg5, 0, 0};
+  int count = 1;
+  if (arg6 > 0) {
+    pos1[1] = arg6;
+    pos2[1] = arg7;
+    count = 2;
+  }
+  if (arg8 > 0) {
+    pos1[count] = arg8;
+    pos2[count] = arg9;
+    count++;
+  }
+  taskList->addTask(arg1, new AILayEggs(this, arg2, count, pos1, pos2, arg3));
+  return;
 }
 
 void ClientMob::addAiTaskLookIdle(int a1, int a2)
@@ -1679,8 +1964,15 @@ void ClientMob::addAiTaskTargetSpecificEntity(int a1, int a2, int a3)
   return;
 }
 
-void ClientMob::addAiTaskTempt(int, float, int, bool)
+void ClientMob::addAiTaskTempt(int arg1, float arg2, int arg3, bool arg4)
 {
+  AITask *taskList = *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254);
+  if (taskList == 0) {
+    taskList = new AITask(this);
+    *reinterpret_cast<AITask **>(reinterpret_cast<char *>(this) + 0x254) = taskList;
+  }
+  taskList->addTask(arg1, new AITempt(this, arg2, arg3, arg4));
+  return;
 }
 
 void ClientMob::addAiTaskTransfiguration(int a1, int a2, int a3)
@@ -1802,8 +2094,50 @@ void ClientMob::addInitEquip(int a1, int a2, int a3)
   }
 }
 
-void ClientMob::addOpenDialogueUIN(int)
+// ---- addOpenDialogueUIN @ 0x69c678
+void ClientMob::addOpenDialogueUIN(int a1)
 {
+  /* +0x27c 的开启对话 UIN 表已含 a1 时不动; 首次加入时播 NPC_talk 动作, 且当该 UIN 对应野人的
+     NPC 剧情定义时触发 Plot.begin 观察者事件. */
+  std::vector<int> *const uins = reinterpret_cast<std::vector<int> *>(thAt<0x27c>(this));
+  for (size_t i = 0; i < uins->size(); ++i) {
+    if ((*uins)[i] == a1) {
+      return;
+    }
+  }
+  uins->push_back(a1);
+  if (uins->size() == 1) {
+    uintptr_t const fn = *reinterpret_cast<uintptr_t const *>(
+        *reinterpret_cast<uintptr_t const *>(this) + thVSlot<0x124>());
+    ((void (*)(void *, char const *, bool))fn)(this, "NPC_talk", true);
+  }
+  if (f0210_ptr == 0) {
+    return;
+  }
+  uint32_t const selfDef = *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(f0210_ptr));
+  DefManager *const defs = Ogre::Singleton<DefManager>::ms_Singleton;
+  int const count = defs->getNpcPlotDefNum();
+  int const idsTok = defs->getNpcPlotIds();
+  int const *const ids = *reinterpret_cast<int *const *>(static_cast<uintptr_t>(idsTok));
+  for (int i = 0; i < count; ++i) {
+    uintptr_t const plotDef = static_cast<uintptr_t>(
+        defs->getNpcPlotDef(static_cast<int>(ids[i])));
+    if (plotDef == 0) {
+      continue;
+    }
+    if (*reinterpret_cast<uint32_t *>(plotDef + 0xc) != selfDef) {
+      continue;
+    }
+    ObserverEvent event;
+    event.SetData_EventObj(static_cast<long long>(a1));
+    uint64_t const toObj = (static_cast<uint64_t>(*thAt<0xe4, uint32_t>(this)) << 32) |
+                           static_cast<uint64_t>(*thAt<0xe0, uint32_t>(this));
+    event.SetData_ToObj(static_cast<long long>(toObj));
+    event.SetData_Plot(*reinterpret_cast<int32_t *>(plotDef));
+    event.SetData_TargetActorID(static_cast<int>(getDefID()));
+    Ogre::Singleton<ObserverEventManager>::ms_Singleton->OnTriggerEvent("Plot.begin", &event);
+    return;
+  }
 }
 
 void ClientMob::applyDisplayName()
@@ -1842,12 +2176,58 @@ int * ClientMob::createFromDef(int, int)
   return 0;
 }
 
-void ClientMob::destroyBlock(WCoord const&, bool)
+// ---- destroyBlock @ 0x6839d4
+void ClientMob::destroyBlock(WCoord const &coord, bool a2)
 {
+  /* 远程模式不处理; 非远程时查方块定义并通知世界破坏方块, a2 为真时加播破坏特效与音效. */
+  World *const world = reinterpret_cast<World *>(static_cast<uintptr_t>(f0090_ptr));
+  if (world->isRemoteMode()) {
+    return;
+  }
+  int const blockId = static_cast<int>(world->getBlockID(reinterpret_cast<uintptr_t>(&coord)));
+  DefManager *const defs = Ogre::Singleton<DefManager>::ms_Singleton;
+  if (defManagerCheckItemCrc(defs, blockId) == 0) {
+    return;
+  }
+  (void)world->getBlockData(reinterpret_cast<uintptr_t>(&coord));
+  (void)Ogre::Singleton<BlockMaterialMgr>::ms_Singleton->getMaterial(blockId);
+  int const def = defs->getBlockDef(blockId, true);
+  char const *const base = reinterpret_cast<char const *>(static_cast<uintptr_t>(def));
+  if (!a2) {
+    world->mobDestroyBlock(reinterpret_cast<uintptr_t>(&coord));
+    return;
+  }
+  WCoord pos;
+  pos.x = coord.x * 100 + 0x32;
+  pos.y = coord.y * 100 + 0x32;
+  pos.z = coord.z * 100 + 0x32;
+  EffectManager *const em = reinterpret_cast<EffectManager *>(
+      static_cast<uintptr_t>(world->getEffectMgr()));
+  em->playBlockDestroyEffect(0, pos, static_cast<DirectionType>(0), 0x28, 0);
+  world->mobDestroyBlock(reinterpret_cast<uintptr_t>(&coord));
+  if (base[0xf8] == '\0') {
+    return;
+  }
+  EffectManager *const em2 = reinterpret_cast<EffectManager *>(
+      static_cast<uintptr_t>(world->getEffectMgr()));
+  char const *const sound = (base[0xf8] != '\0') ? (base + 0xf8) : "blockd.grass";
+  em2->playSound(pos, sound, static_cast<GSOUND_TYPE>(1), 3);
 }
 
+// ---- dropBagsAll @ 0x6831a8
 void ClientMob::dropBagsAll()
 {
+  /* 动作系属性位移转到 MobAttrib 后丢光背包全部物品. */
+  uintptr_t const attrib = static_cast<uintptr_t>(f00b0_ptr);
+  if (attrib == 0) {
+    return;
+  }
+  uintptr_t const cast = __dynamic_cast(attrib,
+      *reinterpret_cast<uint32_t *>(&iTiActorAttrib),
+      *reinterpret_cast<uint32_t *>(&iTiMobAttrib), 0);
+  if (cast != 0) {
+    reinterpret_cast<MobAttrib *>(cast)->dropBagsItems();
+  }
 }
 
 undefined4 ClientMob::findNearRandomBlock(int blockId, WCoord & out, int radius, int yRange, int tries)
@@ -2271,8 +2651,18 @@ void ClientMob::setImmuneToFire(int arg1)
   return;
 }
 
-void ClientMob::setRandWildmanName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+// ---- setRandWildmanName @ 0x69dec4
+void ClientMob::setRandWildmanName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a1)
 {
+  /* +0x2b8 的名字非空或传入串为空时跳过; 否则把传入串转交 setDisplayName 应用. */
+  std::string &cur = *reinterpret_cast<std::string *>(reinterpret_cast<char *>(this) + 0x2b8);
+  if (cur.compare("") != 0) {
+    return;
+  }
+  if (a1.compare("") == 0) {
+    return;
+  }
+  setDisplayName(a1);
 }
 
 // ---- setSheared @ 0x0069d3f8 ----
@@ -2311,12 +2701,63 @@ void ClientMob::showSkin(char const *arg1, bool arg2)
   return;
 }
 
+// ---- syscActorDisplayNameFromHost @ 0x69e7e0
 void ClientMob::syscActorDisplayNameFromHost()
 {
+  /* 仅野人 (定义号 0xbcd) 同步: 只填 mobId, itemId/itemCount 置 0 后发主机. */
+  if (f0210_ptr == 0) {
+    return;
+  }
+  int32_t const defId = *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(f0210_ptr));
+  if (defId != 0xbcd) {
+    return;
+  }
+  game::common::PB_MobDisplayData msg;
+  msg.set_mobId(defId);
+  msg.set_itemId(0);
+  msg.set_itemCount(0);
+  GameNetManager *const net = GameNetManager::getInstance();
+  net->sendToHost(static_cast<game::common::ePBMsgCode>(0x13c6),
+                  *reinterpret_cast<google::protobuf::Message const *>(&msg), 0,
+                  static_cast<PacketReliability>(3), static_cast<PacketPriority>(1));
 }
 
-void ClientMob::syscActorDisplayNameToClient(bool)
+// ---- syscActorDisplayNameToClient @ 0x69e6c4
+void ClientMob::syscActorDisplayNameToClient(bool a1)
 {
+  /* 仅野人 (定义号 0xbcd) 同步: 用 Lua 取所需物品/动画, 组 PB_MobDisplayData 广播给客户端. */
+  if (f0210_ptr == 0) {
+    return;
+  }
+  int32_t const defId = *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(f0210_ptr));
+  if (defId != 0xbcd) {
+    return;
+  }
+  game::common::PB_MobDisplayData msg;
+  int32_t itemId = 0;
+  int32_t itemCount = 0;
+  int32_t itemCountEx = 0;
+  int32_t animId = 0;
+  char fnId[64];
+  char fnCount[64];
+  char fnAnim[64];
+  std::sprintf(fnId, "F%d_GetCurNeedItemIdWithOutRandom", defId);
+  Ogre::ScriptVM::game()->callFunction(fnId, ">i", &itemId);
+  if (a1) {
+    itemId = 0;
+  }
+  std::sprintf(fnCount, "F%d_GetCurNeedItemCount", defId);
+  Ogre::ScriptVM::game()->callFunction(fnCount, ">ii", &itemCount, &itemCountEx);
+  std::sprintf(fnAnim, "F%d_GetCurAnimId", defId);
+  Ogre::ScriptVM::game()->callFunction(fnAnim, ">i", &animId);
+  msg.set_mobId(defId);
+  msg.set_itemId(itemId);
+  msg.set_itemCount(itemCount);
+  msg.set_animId(animId);
+  GameNetManager *const net = GameNetManager::getInstance();
+  net->sendBroadCast(static_cast<game::common::ePBMsgCode>(0x13c5),
+                     *reinterpret_cast<google::protobuf::Message const *>(&msg), 0,
+                     true, static_cast<PacketReliability>(3));
 }
 
 void ClientMob::transToNewSavage()
@@ -2333,8 +2774,52 @@ ClientMob::tryMoveToXYZ(int a1, int a2, int a3, float a4)
   reinterpret_cast<NavigationPath *>((uintptr_t)(*(uint32_t *)((char *)thAt<0xbc>(this))))->tryMoveTo(a1,a2,a3,a4,-1,-1,false);
 }
 
-void ClientMob::updateActorDisplayName(int, int, int, int)
+// ---- updateActorDisplayName @ 0x687084
+void ClientMob::updateActorDisplayName(int a1, int a2, int a3, int a4)
 {
+  /* a1 必须是野人 (0xbcd); a4 非 0 时先播该序号的动画; a2 为 0 时只把世界全局值抄进身体,
+     否则按 Lua 查到的需求数刷新头顶文本/图标, 最后重置 AI 提示任务. */
+  if (a1 != 0xbcd) {
+    return;
+  }
+  ActorBody *const body = reinterpret_cast<ActorBody *>(static_cast<uintptr_t>(f0070_u32));
+  if (a4 != 0) {
+    body->playAnimBySeqId(a4, -1);
+  }
+  if (a2 == 0) {
+    *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(body) + 0x12c) =
+        *reinterpret_cast<uint32_t *>(static_cast<char *>(g_WorldMgr) + 0x134);
+    return;
+  }
+  int32_t needCount = 0;
+  int32_t extra = 0;
+  char fn[64];
+  std::sprintf(fn, "F%d_GetCurNeedItemCount", 0xbcd);
+  Ogre::ScriptVM::game()->callFunction(fn, ">ii", &needCount, &extra);
+  needCount = a3;
+  if (netrt::gsingleton<void>(netrt::kSlotPlayerCtrl) != 0) {
+    int32_t refs[7] = {0};
+    int const icon = netrt::clientManager()->getItemIcon(a2,
+        reinterpret_cast<uintptr_t>(&refs[0]), reinterpret_cast<uintptr_t>(&refs[1]),
+        reinterpret_cast<uintptr_t>(&refs[2]), reinterpret_cast<uintptr_t>(&refs[3]),
+        reinterpret_cast<uintptr_t>(&refs[4]), reinterpret_cast<uintptr_t>(&refs[5]),
+        reinterpret_cast<uintptr_t>(&refs[6]));
+    if (icon != 0) {
+      Ogre::Text3D *const text = reinterpret_cast<Ogre::Text3D *>(static_cast<uintptr_t>(
+          *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(body) + 0x120)));
+      text->setVisible(true);
+      *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(text) + 0x150) = static_cast<uint32_t>(icon);
+      *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(text) + 0x15c) = 0xffffffffu;
+      *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(text) + 0x160) = 0x3eu;
+      *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(text) + 0x164) = 0x3eu;
+      char buf[64];
+      std::sprintf(buf, "%d/%d", static_cast<int>(needCount), static_cast<int>(extra));
+      std::string *const name = reinterpret_cast<std::string *>(reinterpret_cast<char *>(text) + 0x114);
+      name->assign(buf, std::strlen(buf));
+    }
+  }
+  removeAiTaskTempt(reinterpret_cast<AIBase *>(static_cast<uintptr_t>(f029c_u32)));
+  addAiTaskTempt(3, 1.0f, a2, false);
 }
 
 void ClientMob::updateBound()

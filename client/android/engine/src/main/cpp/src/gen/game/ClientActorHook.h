@@ -28,7 +28,7 @@ public:
   virtual void onImpactWithActor(ClientActor*);  // vt[160]
   virtual void onImpactWithBlock(WCoord const*, int);  // vt[161]
   // ---- non-virtual member functions ----
-  void getShootingPlayer();  // 0x00d5fe14
+  undefined4 getShootingPlayer();  // 0x00d5fe14
   void onAttackActor(ClientActor*);  // 0x00d5fe44
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[140];

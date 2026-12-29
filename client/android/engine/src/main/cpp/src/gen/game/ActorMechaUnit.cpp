@@ -4,6 +4,10 @@
 #include "gen/game/MechaLocoMotion.h"
 #include "gen/game/_rebuild32.h"
 #include "gen/th_abi.h"
+#include "gen/game/EffectManager.h"
+#include "gen/net/netrt_globals.h"
+#include "game/World.h"
+#include <new>
 
 ActorMechaUnit::ActorMechaUnit()
 {
@@ -162,6 +166,24 @@ void ActorMechaUnit::onArriveTarget()
 
 void ActorMechaUnit::onCollideStop()
 {
+  if (f01f4_u32 != 0) {
+    return;
+  }
+  f01f4_u32 = 0x28;
+  int32_t posBuf[3];
+  posBuf[0] = static_cast<int32_t>(f01dc_u32) * 100 + 0x32;
+  posBuf[1] = static_cast<int32_t>(f01e0_u32) * 100 + 0x32;
+  posBuf[2] = static_cast<int32_t>(f01e4_u32) * 100 + 0x32;
+  WCoord const &pos = *reinterpret_cast<WCoord const *>(posBuf);
+  World *const world = reinterpret_cast<World *>(rbGetPtrSlot(f0090_ptr));
+  EffectManager *const em1 =
+      reinterpret_cast<EffectManager *>(static_cast<uintptr_t>(world->getEffectMgr()));
+  em1->playParticleEffect("particles/item_1008_1.ent", pos, 0x28, 0.0f, 0.0f, true, 0x10, 0,
+                          static_cast<Ogre::ColorQuad>(0xffffffffu),
+                          (char *)0);
+  EffectManager *const em2 =
+      reinterpret_cast<EffectManager *>(static_cast<uintptr_t>(world->getEffectMgr()));
+  em2->playSound(pos, "misc.mechaslider_error", 1.0f, 1.0f, 3, -1);
 }
 
 void ActorMechaUnit::pushOneActor(ClientActor*)
@@ -228,8 +250,37 @@ void ActorMechaUnit::turnDir()
   return;
 }
 
+// ---- updatePushedObjects @ 00d08b84 ----
 void ActorMechaUnit::updatePushedObjects()
 {
+  int32_t box[6] = {0, 0, 0, 0, 0, 0};
+  reinterpret_cast<MechaLocoMotion *>(rbGetPtrSlot(f00a8_ptr))
+      ->getCollideBox(*reinterpret_cast<CollideAABB *>(box));
+  box[0] -= 1;
+  box[1] -= 1;
+  box[2] -= 1;
+  box[3] += 2;
+  box[4] += 2;
+  box[5] += 2;
+  uint32_t actors[3] = {0, 0, 0};
+  World *const world = reinterpret_cast<World *>(rbGetPtrSlot(f0090_ptr));
+  world->getActorsInBox(reinterpret_cast<uintptr_t>(actors),
+                        reinterpret_cast<uintptr_t>(box), -1, false);
+  int32_t const count = static_cast<int32_t>(actors[1] - actors[0]) >> 2;
+  for (int32_t i = 0; i < count; ++i) {
+    uintptr_t const actorRaw =
+        static_cast<uintptr_t>(actors[0] + static_cast<uint32_t>(i * 4));
+    ClientActor *const actor = reinterpret_cast<ClientActor *>(
+        static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(actorRaw)));
+    if (actor->getObjType() == 0x1d) continue;
+    if (actor->getObjType() == 0x2f) continue;
+    if (world->isRemoteMode() != 0 &&
+        actor != netrt::gsingleton<ClientActor>(netrt::kSlotPlayerCtrl)) continue;
+    pushOneActor(actor);
+  }
+  if (actors[0] != 0) {
+    ::operator delete(reinterpret_cast<void *>(static_cast<uintptr_t>(actors[0])));
+  }
 }
 
 static_assert(sizeof(ActorMechaUnit_layout32) == 524, "sizeof mismatch for ActorMechaUnit");

@@ -5,6 +5,11 @@
 #include "gen/game/ClientActor.h"
 #include "gen/game/ClientMob.h"
 #include "gen/game/ClientActorMgr.h"
+#include "gen/game/WCoord.h"
+#include "gen/game/LivingLocoMotion.h"
+#include "gen/th_abi.h"
+#include "game/World.h"
+#include "game/gt13_globals.h"
 
 AIPetFollowOwner::AIPetFollowOwner()
 {
@@ -65,8 +70,42 @@ undefined4 AIPetFollowOwner::isInHomeLand(WCoord const&)
 {
 }
 
-undefined4 AIPetFollowOwner::tryGotoPos(WCoord const&)
+undefined4 AIPetFollowOwner::tryGotoPos(WCoord const& pos)
 {
+  uintptr_t const mob = static_cast<uintptr_t>(f0008_ptr);
+  World *const world = reinterpret_cast<World *>(*thAtU<0x90, uint32_t>(mob));
+  for (int32_t dx = -2; dx <= 2; ++dx) {
+    for (int32_t dz = -2; dz <= 2; ++dz) {
+      if (dx >= -1 && dx <= 1 && dz >= -1 && dz <= 1) continue;
+      WCoord cell;
+      cell.x = pos.x + dx;
+      cell.y = pos.y;
+      cell.z = pos.z + dz;
+      WCoord check;
+      check.x = cell.x + g_DirectionCoord[12];
+      check.y = cell.y + g_DirectionCoord[13];
+      check.z = cell.z + g_DirectionCoord[14];
+      if (world->doesBlockHaveSolidTopSurface(reinterpret_cast<uintptr_t>(&check)) == 0) continue;
+      if (world->isBlockNormalCube(reinterpret_cast<uintptr_t>(&cell)) != 0) continue;
+      WCoord check2;
+      check2.x = cell.x + g_DirectionCoord[15];
+      check2.y = cell.y + g_DirectionCoord[16];
+      check2.z = cell.z + g_DirectionCoord[17];
+      if (world->isBlockNormalCube(reinterpret_cast<uintptr_t>(&check2)) != 0) continue;
+      WCoord target;
+      target.x = cell.x * 100 + 50;
+      target.y = cell.y * 100;
+      target.z = cell.z * 100 + 50;
+      LivingLocoMotion *const motion =
+          reinterpret_cast<LivingLocoMotion *>(*thAtU<0xa8, uint32_t>(mob));
+      motion->gotoPosition(target,
+                           *reinterpret_cast<float const *>(reinterpret_cast<uintptr_t>(motion) + 0xc),
+                           *reinterpret_cast<float const *>(reinterpret_cast<uintptr_t>(motion) + 0x10));
+      reinterpret_cast<NavigationPath *>(*thAtU<0xbc, uint32_t>(mob))->clearPathEntity();
+      return (undefined4)0;
+    }
+  }
+  return (undefined4)0;
 }
 
 AIPetFollowOwner::AIPetFollowOwner(ClientMob* a1, float a2, int a3, int a4)

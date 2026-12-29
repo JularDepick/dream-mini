@@ -17,9 +17,20 @@
 #include "gen/render/Ogre_Text3D.h"
 #include "gen/render/Ogre_Entity.h"
 #include "gen/render/Ogre_SequenceMap.h"
+#include "gen/render/Ogre_Texture.h"
+#include "gen/render/Ogre_ResourceManager.h"
+#include "gen/render/Ogre_ModelData.h"
+#include "gen/render/Ogre_BaseAnimationData.h"
+#include "gen/render/Ogre_AnimationData.h"
+#include "gen/render/render_ptr_slot.h"
+#include "gen/game/CustomMotionMgr.h"
+#include "gen/game/BlockMaterialMgr.h"
+#include "gen/game/EffectManager.h"
 #include "game/DefManager.h"
+#include <cstdio>
 #include "game/PlayerControl.h"
 #include "game/World.h"
+#include "game/WCoord.h"
 #include "ogre/core/OgreSingleton.h"
 
 static int32_t iTiClientActor = 0; /* 原库 GOT 槽 0x01bb68b8, typeinfo for ClientActor */
@@ -229,6 +240,223 @@ ActorBody::ActorBody()
   *(uint8_t *)((char *)this + 0x318) = 0;
 }
 
+// ---- ActorBody(ClientActor*) @ 0x00cdafe4 ----
+ActorBody::ActorBody(ClientActor* arg1)
+{
+  rbSetPtrSlot(f003c_ptr, (uintptr_t)arg1);
+  /* 原库这里写回 ActorBody 虚表指针, 按重建口径跳过. */
+  f000c_u32 = 0xbf800000u;
+  f0018_u32 = 0xbf800000u;
+  f0004_u32 = 0;
+  f0008_u32 = 0;
+  f0010_u32 = 0;
+  f0014_u32 = 0;
+  f001c_u32 = 0;
+  f0020_u32 = 0;
+  f0024_u32 = 0;
+  f0028_u32 = 0;
+  f0044_ptr = 0;
+  f0048_ptr = 0;
+  f0058_u32 = 0;
+  f005c_u32 = 0;
+  f0060_ptr = 0;
+  f0110_u32 = 0;
+  f0114_u32 = 0;
+  f0118_u32 = 0;
+  netrt::cow::init_empty_slot(reinterpret_cast<netrt::cow::Slot *>(&f011c_u32));
+  f0120_ptr = 0;
+  f0124_ptr = 0;
+  f0128_u32 = 0;
+  f0130_u32 = 0;
+  f0138_u32 = 0;
+  f013c_u32 = 0;
+  f0140_u8 = 0;
+  f0143_u8 = 0;
+  f0144_u8 = 1;
+  f0145_u8 = 1;
+  f0146_u8 = 0;
+  f0158_u32 = 0xffffffffu;
+  f015c_u8 = 0;
+  f015d_u8 = 0;
+  f0160_u32 = 0;
+  f0164_u32 = 0;
+  f0168_u32 = 0x3f800000u;
+  f017c_u32 = 0;
+  f0180_ptr = 0;
+  f0184_u32 = 0;
+  f0188_u32 = 0;
+  f018c_u32 = 0;
+  netrt::cow::init_empty_slot(reinterpret_cast<netrt::cow::Slot *>(&f0190_u32));
+  f0194_u32 = 0;
+  f0198_ptr = 0;
+  netrt::cow::init_empty_slot(reinterpret_cast<netrt::cow::Slot *>(&f019c_u32));
+  netrt::cow::assign_range(reinterpret_cast<netrt::cow::Slot *>(&f019c_u32), "", 0);
+  f01b0_u32 = 0x3f800000u;
+  f01b4_u32 = 0x3f800000u;
+  *(uint8_t *)((char *)this + 0x1c0) = 0;
+  f01c1_u8 = 0;
+  f01c2_u8 = 0;
+  f01c3_u8 = 0;
+  f01c4_u8 = 0;
+  f01c5_u8 = 0;
+  f01cc_u32 = 0;
+  f01d0_u32 = 0;
+  f01dc_u32 = 0;
+  f01e0_u32 = 0;
+  f01e4_u32 = 0;
+  f01ec_u32 = 0;
+  f01f0_u32 = 0;
+  f01f4_u32 = 0;
+  f01fc_u32 = 0;
+  f0200_u32 = 0;
+  f020c_u32 = 0;
+  rbSetPtrSlot(f0204_u32, (uintptr_t)((char *)this + 0x1fc));
+  rbSetPtrSlot(f0208_u32, (uintptr_t)((char *)this + 0x1fc));
+  f0214_u32 = 0;
+  f0218_u32 = 0;
+  f0224_u32 = 0;
+  rbSetPtrSlot(f021c_u32, (uintptr_t)((char *)this + 0x214));
+  rbSetPtrSlot(f0220_u32, (uintptr_t)((char *)this + 0x214));
+  f0228_u32 = 0;
+  f022c_u32 = 0;
+  f0230_u32 = 0;
+  f0238_u32 = 0xffffffffu;
+  f023c_u32 = 0xffffffffu;
+  f0248_u32 = 0;
+  f024c_u32 = 0;
+  f0258_u32 = 0;
+  rbSetPtrSlot(f0250_u32, (uintptr_t)((char *)this + 0x248));
+  rbSetPtrSlot(f0254_u32, (uintptr_t)((char *)this + 0x248));
+  f025c_u16 = 0;
+  f0260_u32 = 0xffffffffu;
+  f0268_u32 = 0;
+  f026c_u32 = 0;
+  f0278_u32 = 0;
+  rbSetPtrSlot(f0270_u32, (uintptr_t)((char *)this + 0x268));
+  rbSetPtrSlot(f0274_u32, (uintptr_t)((char *)this + 0x268));
+  f0280_u32 = 0;
+  f0284_u32 = 0;
+  f0290_u32 = 0;
+  rbSetPtrSlot(f0288_u32, (uintptr_t)((char *)this + 0x280));
+  rbSetPtrSlot(f028c_u32, (uintptr_t)((char *)this + 0x280));
+  f0298_u32 = 0;
+  f029c_u32 = 0;
+  f02a0_u32 = 0;
+  f02a4_u32 = 0;
+  f02a8_u32 = 0;
+  f02ac_u32 = 0;
+  f0294_u32 = 0xffffffffu;
+  f02b0_u32 = 0;
+  netrt::cow::init_empty_slot(reinterpret_cast<netrt::cow::Slot *>(&f02bc_u32));
+  netrt::cow::assign_range(reinterpret_cast<netrt::cow::Slot *>(&f02bc_u32), "", 0);
+  f02d4_u32 = 0;
+  f02d8_u32 = 0;
+  f02e4_u32 = 0;
+  rbSetPtrSlot(f02dc_u32, (uintptr_t)((char *)this + 0x2d4));
+  rbSetPtrSlot(f02e0_u32, (uintptr_t)((char *)this + 0x2d4));
+  f02f8_ptr = 0;
+  f02fc_ptr = 0;
+  f0300_ptr = 0;
+  f030c_u8 = 0;
+  f0310_ptr = 0;
+  f0314_u32 = 0x41800000u;
+  f0318_u8 = 0;
+  f002c_u32 = 0;
+  f0030_f32 = rb_asf(0x00000000u);
+  f0148_u32 = 0xffffffffu;
+  f014c_u32 = 0xffffffffu;
+  f0150_u32 = 0xffffffffu;
+  f0154_u32 = 0xffffffffu;
+  f016c_u32 = 0;
+  f0170_u32 = 0;
+  f0174_u32 = 0;
+  f0178_u32 = 0x42960000u;
+  f0147_u8 = 0;
+  f01d4_u8 = 1;
+  f01d6_u8 = 0;
+  f004c_ptr = 0;
+  f0141_u8 = 0;
+  f0142_u8 = 0;
+  f01d8_u32 = 0x14u;
+  f0134_u32 = 0xffffd8f1u;
+  f01d5_u8 = 0;
+  f0054_ptr = 0;
+  f0050_ptr = 0;
+  f0040_ptr = 0;
+  f01b8_u32 = 0;
+  f01bc_u32 = 0x3f800000u;
+  f01e8_u8 = 1;
+  f01e9_u8 = 1;
+  f0234_u8 = 0;
+  f01a4_ptr = 0;
+  f01a0_ptr = 0;
+  f01a8_u32 = 0;
+  f01ac_u32 = 0;
+  f01c8_u32 = 0;
+  *(uint8_t *)((char *)this + 0x240) = 0;
+  f012c_u32 = 0;
+  f02b4_u32 = 0;
+  f0034_u8 = 0;
+  *(uint8_t *)((char *)this + 0x2b9) = 1;
+  f02b8_u8 = 0;
+  *(uint8_t *)((char *)this + 0x2ba) = 0;
+  f02c0_u32 = 0;
+  f02c4_u32 = 0;
+  f02c8_u32 = 0;
+  f02cc_u8 = 0;
+  f02e8_u8 = 0;
+  f02ec_u32 = 0;
+  f02f0_u32 = 0;
+  f010c_ptr = 0;
+  f0064_u32 = 0;
+  f00ac_u32 = 0;
+  f0068_u32 = 0;
+  f00b0_u32 = 0;
+  f006c_u32 = 0;
+  f00b4_u32 = 0;
+  f00f4_u32 = 0;
+  *(uint32_t *)((char *)this + 0x70) = 0;
+  f00b8_u32 = 0;
+  f0074_u32 = 0;
+  f00bc_u32 = 0;
+  f0078_u32 = 0;
+  f00c0_u32 = 0;
+  f00f8_u32 = 0;
+  f007c_u32 = 0;
+  f00c4_u32 = 0;
+  f0080_u32 = 0;
+  f00c8_u32 = 0;
+  f0084_u32 = 0;
+  f00cc_u32 = 0;
+  f00fc_u32 = 0;
+  f0088_u32 = 0;
+  f00d0_u32 = 0;
+  f008c_u32 = 0;
+  f00d4_u32 = 0;
+  *(uint32_t *)((char *)this + 0x90) = 0;
+  f00d8_u32 = 0;
+  f0100_u32 = 0;
+  f0094_u32 = 0;
+  f00dc_u32 = 0;
+  f0098_u32 = 0;
+  f00e0_u32 = 0;
+  f009c_u32 = 0;
+  f00e4_u32 = 0;
+  f0104_u32 = 0;
+  f00a0_u32 = 0;
+  f00e8_u32 = 0;
+  f00a4_u32 = 0;
+  f00ec_u32 = 0;
+  f00a8_u32 = 0;
+  f00f0_u32 = 0;
+  f0108_u32 = 0;
+  f0304_u8 = 0;
+  f0308_u32 = 0;
+  f0038_u32 = 0x10u;
+  *(uint8_t *)((char *)this + 0x319) = 0;
+  return;
+}
+
 ActorBody::~ActorBody()
 {
 }
@@ -250,8 +478,19 @@ void ActorBody::ParseAvatarInfo(jsonxx::Object&)
 {
 }
 
+// ---- ReleaseUIEquipmentPartDef @ 0x00cda5dc ----
 void ActorBody::ReleaseUIEquipmentPartDef()
 {
+  /* 原库: +0x10c 的对象存在时, 先按其 +0x10 的 COW 串槽做 dispose, 再 operator delete
+     该对象并清 +0x10c 槽. */
+  uintptr_t const obj = rbGetPtrSlot(f010c_ptr);
+  if (obj == 0) {
+    return;
+  }
+  netrt::cow::dispose_slot(reinterpret_cast<netrt::cow::Slot *>(obj + 0x10));
+  ::operator delete(reinterpret_cast<void *>(obj));
+  f010c_ptr = 0;
+  return;
 }
 
 int ActorBody::actionIDConversion(int)
@@ -259,8 +498,37 @@ int ActorBody::actionIDConversion(int)
   return (int)0;
 }
 
-void ActorBody::addAnimModel(int)
+// ---- addAnimModel @ 0x00cdcf94 ----
+void ActorBody::addAnimModel(int arg1)
 {
+  /* 原库只接受 2/3: 先经模型虚表槽 1 释放旧 +0x48 模型并清槽, 再按
+     "entity/player/player12/body.omod" 与 sprintf("entity/player/body0%d.oanim", arg1)
+     经 BlockMaterialMgr::getModel(..., 0x200) 取新模型, 交给 +0x60 实体 load 并清动画状态. */
+  if ((uint32_t)(arg1 - 2) > 1u) {
+    return;
+  }
+  if (f0048_ptr != 0) {
+    uintptr_t const oldModel = rbGetPtrSlot(f0048_ptr);
+    uintptr_t const vtbl = *reinterpret_cast<uintptr_t *>(oldModel);
+    reinterpret_cast<void (*)(void *)>(*reinterpret_cast<uintptr_t *>(vtbl + 4))(
+        reinterpret_cast<void *>(oldModel));
+    f0048_ptr = 0;
+  }
+  char modelPath[0x100] = "entity/player/player12/body.omod";
+  char animPath[0x100];
+  std::sprintf(animPath, "entity/player/body0%d.oanim", arg1);
+  BlockMaterialMgr *const mgr = Ogre::Singleton<BlockMaterialMgr>::ms_Singleton;
+  uintptr_t const model =
+      static_cast<uintptr_t>(mgr->getModel(modelPath, animPath, 0x200));
+  rbSetPtrSlot(f0048_ptr, model);
+  if (model == 0) {
+    return;
+  }
+  Ogre::Entity *const entity =
+      reinterpret_cast<Ogre::Entity *>(rbGetPtrSlot(f0060_ptr));
+  entity->load(reinterpret_cast<_cg_ns_Ogre_Model *>(model));
+  setCurAnim(0, 0);
+  return;
 }
 
 uint ActorBody::addAvatarPartModel(int, int)
@@ -333,6 +601,24 @@ void ActorBody::checkModelResLoad()
 
 void ActorBody::checkReplaceTexture()
 {
+  /* 原库: 仅当 +0x141 标志置位且 +0x48 模型非空时, 用 g_DiffuseTex 重设漫反射贴图,
+     释放旧贴图槽并把标志清零. */
+  if (f0141_u8 == 0) {
+    return;
+  }
+  Ogre::Model *const model = reinterpret_cast<Ogre::Model *>(rbGetPtrSlot(f0048_ptr));
+  if (model == 0) {
+    return;
+  }
+  Ogre::Texture *const tex = reinterpret_cast<Ogre::Texture *>(rbGetPtrSlot(f004c_ptr));
+  char *const unitToken = Ogre::FixedString::insert("g_DiffuseTex", -1);
+  model->setTexture(Ogre::FixedString(unitToken), tex, (char const *)0, (Ogre::TextureData *)0);
+  Ogre::FixedString::release(unitToken);
+  if (tex != 0) {
+    tex->release();
+    f004c_ptr = 0;
+  }
+  f0141_u8 = 0;
 }
 
 void ActorBody::checkSeqMustPlayAnim()
@@ -688,8 +974,23 @@ undefined4 ActorBody::initPlayer(int, int, char const*, int)
   return (undefined4)0;
 }
 
+// ---- initWildmanMob @ 0x00cdab84 ----
 void ActorBody::initWildmanMob()
 {
+  /* 原库: 角色与模型槽都在时, 若 +0x2bc 的 COW 串(与空串 compare)非空则先
+     setHairColor(串数据指针, +0x2c4, +0x2c0), 随后 +0x2c8 为正则 setFaceModel(+0x2c8). */
+  if (f003c_ptr == 0 || f0048_ptr == 0) {
+    return;
+  }
+  char const *const hairName =
+      reinterpret_cast<char const *>(static_cast<uintptr_t>(f02bc_u32));
+  if (hairName[0] != '\0') {
+    setHairColor(hairName, f02c4_u32, (int)f02c0_u32);
+  }
+  if ((int)f02c8_u32 > 0) {
+    setFaceModel((int)f02c8_u32);
+  }
+  return;
 }
 
 undefined4 ActorBody::insertMotionToModel(int)
@@ -848,8 +1149,45 @@ void ActorBody::onRevive()
   return;
 }
 
-void ActorBody::playAct(int)
+void ActorBody::playAct(int p1)
 {
+  DefManager *const dm = Ogre::Singleton<DefManager>::ms_Singleton;
+  if (dm == 0) {
+    return;
+  }
+  int *const playActDef = dm->getPlayActDef(p1);
+  if (playActDef == 0) {
+    return;
+  }
+  if (f0148_u32 == 0x47u) {
+    setCurAnim(-1, 0);
+  }
+  if (f0060_ptr != 0) {
+    Ogre::Entity *const entity = reinterpret_cast<Ogre::Entity *>(rbGetPtrSlot(f0060_ptr));
+    if (entity != 0) {
+      entity->stopMotion(0x7530);
+    }
+  }
+  f0238_u32 = static_cast<uint32_t>(p1);
+  f023c_u32 = 0xffffffffu;
+  if (f011c_u32 == 0 ||
+      reinterpret_cast<netrt::cow::Rep const *>(static_cast<uintptr_t>(f011c_u32) -
+                                               sizeof(netrt::cow::Rep))->length == 0) {
+    setFaceExpression(-1);
+  }
+  if (f003c_ptr != 0) {
+    uintptr_t const cast = __dynamic_cast(
+        rbGetPtrSlot(f003c_ptr),
+        *reinterpret_cast<uint32_t *>(&iTiClientActor),
+        *reinterpret_cast<uint32_t *>(&iTiClientPlayer), 0);
+    if (cast != 0 && f0044_ptr != 0) {
+      World *const world = reinterpret_cast<World *>(rbGetPtrSlot(f0044_ptr));
+      if (world != 0 && !world->isRemoteMode()) {
+        reinterpret_cast<ClientPlayer *>(cast)->playActionOnTrigger(
+            static_cast<int>(f0238_u32), 0);
+      }
+    }
+  }
 }
 
 int ActorBody::playAnim(int)
@@ -857,8 +1195,75 @@ int ActorBody::playAnim(int)
   return (int)0;
 }
 
-void ActorBody::playAnimByMotionId(int, bool)
+// ---- playAnimByMotionId @ 00cdcda8 ----
+void ActorBody::playAnimByMotionId(int motionId, bool flag)
 {
+  if (f0048_ptr == 0) {
+    f02f0_u32 = static_cast<uint32_t>(motionId);
+    f02f4_u8 = flag ? 1 : 0;
+    return;
+  }
+  f02f0_u32 = 0;
+  CustomMotionMgr *const mgr = Ogre::Singleton<CustomMotionMgr>::ms_Singleton;
+  if (mgr == nullptr) {
+    return;
+  }
+  if (mgr->f0028_u32 == 0) {
+    return;
+  }
+  Ogre::Model *const customModel =
+      reinterpret_cast<Ogre::Model *>(rbGetPtrSlot(mgr->f0028_u32));
+  Ogre::ModelData *const customData =
+      Ogre::RenderSlot::Ptr<Ogre::ModelData>(customModel, 0x118, customModel->f0118_ptr);
+  uintptr_t const begin = *thAt<0x24, uint32_t>(customData);
+  uintptr_t const end = *thAt<0x28, uint32_t>(customData);
+  uint32_t const groups = static_cast<uint32_t>(static_cast<int32_t>(end - begin) >> 3);
+  int32_t const count = static_cast<int32_t>(groups * 0xAAAAAAABu);
+  if (count == 0) {
+    return;
+  }
+  uintptr_t elem = begin;
+  for (int32_t i = 0; i < count; ++i, elem += 0x18) {
+    uintptr_t const anim = rbGetPtrSlot(*reinterpret_cast<uint32_t *>(elem));
+    Ogre::BaseAnimationData *const animData = reinterpret_cast<Ogre::BaseAnimationData *>(anim);
+    uintptr_t const seqBegin = *thAtU<0x20, uint32_t>(anim);
+    uintptr_t const seqEnd = *thAtU<0x24, uint32_t>(anim);
+    int32_t const seqCount = static_cast<int32_t>(static_cast<uint32_t>(seqEnd - seqBegin) >> 4);
+    if (seqCount == 0) {
+      continue;
+    }
+    bool matched = false;
+    for (int32_t j = 0; j < seqCount; ++j) {
+      if (*reinterpret_cast<int32_t *>(seqBegin + static_cast<uintptr_t>(j) * 0x10) == motionId) {
+        matched = true;
+        break;
+      }
+    }
+    if (!matched) {
+      continue;
+    }
+    for (int32_t j = 0; j < seqCount; ++j) {
+      if (*reinterpret_cast<int32_t *>(seqBegin + static_cast<uintptr_t>(j) * 0x10) != motionId) {
+        continue;
+      }
+      uintptr_t const seq = static_cast<uintptr_t>(static_cast<uint32_t>(
+          animData->getSequence(static_cast<unsigned int>(j))));
+      *reinterpret_cast<int32_t *>(seq + 0xc) = flag ? 0 : 2;
+    }
+    Ogre::Model *const bodyModel =
+        reinterpret_cast<Ogre::Model *>(rbGetPtrSlot(f0048_ptr));
+    Ogre::ModelData *const bodyData =
+        Ogre::RenderSlot::Ptr<Ogre::ModelData>(bodyModel, 0x118, bodyModel->f0118_ptr);
+    bodyData->addAnimation(reinterpret_cast<Ogre::AnimationData *>(anim), false);
+    uintptr_t const entityRaw = rbGetPtrSlot(f0060_ptr);
+    if (entityRaw != 0) {
+      uintptr_t const vtbl = *reinterpret_cast<uintptr_t *>(entityRaw);
+      reinterpret_cast<void (*)(void *, int, int)>(
+          *reinterpret_cast<uintptr_t *>(vtbl + 0x30))(reinterpret_cast<void *>(entityRaw), 0, -1);
+    }
+    playAnimCheck(motionId, -1);
+    return;
+  }
 }
 
 void ActorBody::playAnimBySeqId(int, int)
@@ -1151,6 +1556,28 @@ undefined4 ActorBody::setBodyColor(unsigned int, bool)
 
 void ActorBody::setBodyComplexion()
 {
+  Ogre::ResourceManager *const rm = Ogre::Singleton<Ogre::ResourceManager>::ms_Singleton;
+  if (rm == 0) {
+    return;
+  }
+  uint32_t const loadFlag = (rm->saveMemory() == 0) ? 0x200u : 0xa00u;
+  char path[260];
+  snprintf(path, sizeof(path), "%s/1.png", "entity/player/1000_1");
+  char *const pathToken = Ogre::FixedString::insert(path, -1);
+  Ogre::Texture *const tex =
+      reinterpret_cast<Ogre::Texture *>(rm->blockLoad(Ogre::FixedString(pathToken), (int)loadFlag));
+  Ogre::FixedString::release(pathToken);
+  Ogre::Model *const model = reinterpret_cast<Ogre::Model *>(rbGetPtrSlot(f0048_ptr));
+  if (model == 0) {
+    return;
+  }
+  model->setOverlayMask((Ogre::Texture *)0, (Ogre::ColourValue *)0);
+  char *const texToken = Ogre::FixedString::insert("g_DiffuseTex", -1);
+  model->setTexture(Ogre::FixedString(texToken), tex, (char const *)0, (Ogre::TextureData *)0);
+  Ogre::FixedString::release(texToken);
+  if (tex != 0) {
+    tex->release();
+  }
 }
 
 void ActorBody::setCurAnim(int a1, int a2)
@@ -1397,8 +1824,96 @@ void ActorBody::shareShift(bool a1)
   show(a1 ? 0 : 1, true);
 }
 
-void ActorBody::show(bool, bool)
+// ---- show @ 0x00cd7348 ----
+void ActorBody::show(bool arg1, bool arg2)
 {
+  /* 原库防抖: 可见请求且 +0x34 已置位时直接返回; 写模型 +0xc3 可见字节,
+     仅当 +0x2b9 状态相对 arg1 变化才继续: 按 arg2 决定是否同步 Text3D 可见,
+     解绑 +0x58/+0x5c/+0x54(可见时再分别按 0x65/0x6a/0x69 绑定),
+     并遍历 +0x64 起 6 组 3 槽的装备对象, 解绑后按配对槽 +0x48 重绑. */
+  if (arg1 && f0034_u8 != 0) {
+    return;
+  }
+  uintptr_t const model = rbGetPtrSlot(f0048_ptr);
+  if (model != 0) {
+    *(uint8_t *)(model + 0xc3) = (uint8_t)(arg1 ? 1 : 0);
+  }
+  uint8_t *const flagSlot = reinterpret_cast<uint8_t *>((char *)this + 0x2b9);
+  uint8_t const flag = (uint8_t)(arg1 ? 1 : 0);
+  if (*flagSlot == flag) {
+    return;
+  }
+  *flagSlot = flag;
+  uintptr_t const text3d = rbGetPtrSlot(f0120_ptr);
+  if (!arg2 && text3d != 0) {
+    reinterpret_cast<Ogre::Text3D *>(text3d)->setVisible(arg1);
+  }
+  if (f0058_u32 != 0) {
+    Ogre::Entity *const entity =
+        reinterpret_cast<Ogre::Entity *>(rbGetPtrSlot(f0060_ptr));
+    if (entity == 0) {
+      return;
+    }
+    entity->unbindObject(
+        reinterpret_cast<Ogre::MovableObject *>(rbGetPtrSlot(f0058_u32)));
+    if (arg1) {
+      reinterpret_cast<Ogre::Entity *>(rbGetPtrSlot(f0060_ptr))->bindObject(
+          0x65u, reinterpret_cast<Ogre::MovableObject *>(rbGetPtrSlot(f0058_u32)),
+          0, 0);
+    }
+  }
+  if (f005c_u32 != 0) {
+    Ogre::Entity *const entity =
+        reinterpret_cast<Ogre::Entity *>(rbGetPtrSlot(f0060_ptr));
+    if (entity == 0) {
+      return;
+    }
+    entity->unbindObject(
+        reinterpret_cast<Ogre::MovableObject *>(rbGetPtrSlot(f005c_u32)));
+    if (arg1) {
+      reinterpret_cast<Ogre::Entity *>(rbGetPtrSlot(f0060_ptr))->bindObject(
+          0x6au, reinterpret_cast<Ogre::MovableObject *>(rbGetPtrSlot(f005c_u32)),
+          0, 0);
+    }
+  }
+  if (f0054_ptr != 0) {
+    Ogre::Entity *const entity =
+        reinterpret_cast<Ogre::Entity *>(rbGetPtrSlot(f0060_ptr));
+    if (entity == 0) {
+      return;
+    }
+    entity->unbindObject(
+        reinterpret_cast<Ogre::MovableObject *>(rbGetPtrSlot(f0054_ptr)));
+    if (arg1) {
+      reinterpret_cast<Ogre::Entity *>(rbGetPtrSlot(f0060_ptr))->bindObject(
+          0x69u, reinterpret_cast<Ogre::MovableObject *>(rbGetPtrSlot(f0054_ptr)),
+          0, 0);
+    }
+  }
+  Ogre::Entity *const entity =
+      reinterpret_cast<Ogre::Entity *>(rbGetPtrSlot(f0060_ptr));
+  if (entity == 0) {
+    return;
+  }
+  for (unsigned int base = 0x64; base < 0xac; base += 0xc) {
+    for (unsigned int i = 0; i < 3; i++) {
+      uint32_t *const slot =
+          reinterpret_cast<uint32_t *>((char *)this + base + i * 4);
+      if (*slot == 0) {
+        continue;
+      }
+      Ogre::Entity *const ent =
+          reinterpret_cast<Ogre::Entity *>(rbGetPtrSlot(f0060_ptr));
+      ent->unbindObject(
+          reinterpret_cast<Ogre::MovableObject *>(rbGetPtrSlot(*slot)));
+      if (arg1) {
+        ent->bindObject(
+            *reinterpret_cast<uint32_t *>((char *)slot + 0x48),
+            reinterpret_cast<Ogre::MovableObject *>(rbGetPtrSlot(*slot)), 0, 0);
+      }
+    }
+  }
+  return;
 }
 
 // ---- showAvatarPartModel @ 0x00cd8378 ----
@@ -1496,8 +2011,114 @@ void ActorBody::stopAnimBySeqId(int arg1)
   return;
 }
 
-void ActorBody::stopEffect(ACTORBODY_EFFECT)
+static void stopEntityMotionByName(Ogre::Entity *entity, char const *name)
 {
+  char *const token = Ogre::FixedString::insert(name, -1);
+  entity->stopMotion(Ogre::FixedString(token));
+  Ogre::FixedString::release(token);
+  return;
+}
+
+// ---- stopEffect @ 0x00cd7c0c ----
+void ActorBody::stopEffect(ACTORBODY_EFFECT arg1)
+{
+  /* 原库按 ACTORBODY_EFFECT 分派: 0 清实体叠加色, 2 空操作; 其余多为按固定动作名
+     insert->stopMotion->release; 0x16 另对 +0x54 实体停 item_12253_1, 再经
+     World 虚槽 0x20 取 EffectManager, 用 +0x3c 角色坐标播 misc.jetpack_3. */
+  if (arg1 == (ACTORBODY_EFFECT)0) {
+    if (f0060_ptr != 0) {
+      reinterpret_cast<Ogre::Entity *>(rbGetPtrSlot(f0060_ptr))
+          ->setOverlayColor((Ogre::ColourValue *)0);
+    }
+    return;
+  }
+  if (f0060_ptr == 0) {
+    return;
+  }
+  Ogre::Entity *const entity =
+      reinterpret_cast<Ogre::Entity *>(rbGetPtrSlot(f0060_ptr));
+  switch ((int)arg1) {
+  case 2:
+    return;
+  case 0x16: {
+    uintptr_t const weapon = rbGetPtrSlot(f0054_ptr);
+    if (weapon == 0) {
+      return;
+    }
+    stopEntityMotionByName(reinterpret_cast<Ogre::Entity *>(weapon), "item_12253_1");
+    World *const world = reinterpret_cast<World *>(rbGetPtrSlot(f0044_ptr));
+    uintptr_t const effectMgr = static_cast<uintptr_t>(world->getEffectMgr());
+    ClientActor *const actor =
+        reinterpret_cast<ClientActor *>(rbGetPtrSlot(f003c_ptr));
+    WCoord const *const pos = reinterpret_cast<WCoord const *>(
+        static_cast<uintptr_t>(actor->getPosition()));
+    reinterpret_cast<EffectManager *>(effectMgr)->playSound(
+        *pos, "misc.jetpack_3", 1.0f, 1.5f, 3, -1);
+    return;
+  }
+  case 0x1:
+    stopEntityMotionByName(entity, "BUFF_FIRE_1");
+    return;
+  case 0xa:
+    stopEntityMotionByName(entity, "mob_3401_3");
+    return;
+  case 0x12:
+    stopEntityMotionByName(entity, "horse_3433_fly");
+    return;
+  case 0x14:
+    stopEntityMotionByName(entity, "horse_3438_fly");
+    return;
+  case 0x15:
+    stopEntityMotionByName(entity, "mob_3409_1");
+    return;
+  case 0x1b:
+    stopEntityMotionByName(entity, "mob_3401_2");
+    return;
+  case 0x1c:
+    stopEntityMotionByName(entity, "mob_3401_1");
+    return;
+  case 0x1d:
+    stopEntityMotionByName(entity, "mob_3402_1");
+    return;
+  case 0x1f:
+    stopEntityMotionByName(entity, "mob_3401_4");
+    return;
+  case 0x20:
+    stopEntityMotionByName(entity, "3407_1");
+    return;
+  case 0x21:
+    stopEntityMotionByName(entity, "31051_1");
+    return;
+  case 0x22:
+    stopEntityMotionByName(entity, "mob_3102_2");
+    return;
+  case 0x23:
+    stopEntityMotionByName(entity, "mob_3102_1");
+    return;
+  case 0x25:
+    stopEntityMotionByName(entity, "mob_3416_1");
+    return;
+  case 0x26:
+    stopEntityMotionByName(entity, "ball_shoot_charge");
+    return;
+  case 0x27:
+    stopEntityMotionByName(entity, "ball_shoot_release");
+    return;
+  case 0x28:
+    stopEntityMotionByName(entity, "ench_fall");
+    return;
+  case 0x29:
+    stopEntityMotionByName(entity, "item_hudun");
+    return;
+  case 0x2b:
+    stopEntityMotionByName(entity, "ball_shoot_charge");
+    return;
+  case 0x2c:
+    stopEntityMotionByName(entity, "item_lanqiuxuli");
+    return;
+  default:
+    return;
+  }
 }
 
 void ActorBody::stopEffectParticle(bool a1)

@@ -4,6 +4,11 @@
 #include "game/World.h"
 #include "gen/th_abi.h"
 #include "game/ClientActor.h"
+#include "game/ClientActorMgr.h"
+#include "game/cm_rt.h"
+
+static int32_t iTiClientActor = 0; /* 原库 GOT 槽 0x01bb68b8, typeinfo for ClientActor */
+static int32_t iTiClientActorBlockLaser = 0; /* 原库 GOT 槽 0x01bb73f8, typeinfo for ClientActorBlockLaser */
 
 /* 原库全局随机函数, 声明在通用运行库. */
 extern "C" float GenRandomFloat();
@@ -145,8 +150,50 @@ void ClientActorBlockLaser::resetSpeed()
 {
 }
 
-void ClientActorBlockLaser::setPower(int)
+// ---- setPower @ 00d5dff0 ----
+void ClientActorBlockLaser::setPower(int param2)
 {
+  World *const world =
+      reinterpret_cast<World *>(static_cast<uintptr_t>(*thAt<0x90, uint32_t>(this)));
+  uint32_t const widLow = *thAt<0x258, uint32_t>(this);
+  uint32_t const widHigh = *thAt<0x25c, uint32_t>(this);
+  if ((widLow | widHigh) != 0u && world != nullptr) {
+    ClientActorMgr *const actorMgr = reinterpret_cast<ClientActorMgr *>(
+        static_cast<uintptr_t>(world->getActorMgr()));
+    if (actorMgr != nullptr) {
+      uint64_t const packed = (static_cast<uint64_t>(widHigh) << 32) | widLow;
+      ClientActor *const actor = actorMgr->findActorByWID(static_cast<int64_t>(packed));
+      if (actor != nullptr) {
+        uintptr_t const cast = __dynamic_cast(
+            reinterpret_cast<uintptr_t>(actor),
+            *reinterpret_cast<uint32_t *>(&iTiClientActor),
+            *reinterpret_cast<uint32_t *>(&iTiClientActorBlockLaser), 0);
+        if (cast != 0) {
+          if (*thAt<0x260, uint32_t>(this) == static_cast<uint32_t>(param2)) {
+            return;
+          }
+          reinterpret_cast<ClientActorBlockLaser *>(cast)->setNeedClearEx(0);
+        }
+      }
+    }
+  }
+  uint32_t oldPower = *thAt<0x260, uint32_t>(this);
+  if (static_cast<int32_t>(oldPower) < param2) {
+    resetSpeed();
+    oldPower = *thAt<0x260, uint32_t>(this);
+  }
+  if (oldPower != static_cast<uint32_t>(param2)) {
+    *thAt<0x260, uint32_t>(this) = static_cast<uint32_t>(param2);
+    World *const ownerWorld =
+        reinterpret_cast<World *>(static_cast<uintptr_t>(*thAt<0x90, uint32_t>(this)));
+    uintptr_t const powerPos = reinterpret_cast<uintptr_t>(thAt<0x268, uint32_t>(this));
+    ownerWorld->setSpecialBlockPower(powerPos, 0);
+    ownerWorld->notifyBlockSides(powerPos, 0);
+    *thAt<0x268, uint32_t>(this) = 0;
+    *thAt<0x26c, uint32_t>(this) = 0;
+    *thAt<0x270, uint32_t>(this) = 0;
+  }
+  return;
 }
 
 int * ClientActorBlockLaser::shootBlockLaserByBlock(World*, int, WCoord const&, int, float, int, WCoord const&, ClientActorBlockLaser*)

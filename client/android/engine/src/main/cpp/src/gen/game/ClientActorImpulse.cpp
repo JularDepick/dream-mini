@@ -4,6 +4,10 @@
 #include "gen/game/_rebuild32.h"
 #include "gen/render/Ogre_CullResult.h"
 #include "gen/th_abi.h"
+#include "gen/fullrt.h"
+
+static int32_t iTiClientActor = 0; /* 原库 GOT 槽 0x01bb68b8, typeinfo for ClientActor */
+static int32_t iTiClientPlayer = 0; /* 原库 GOT 槽 0x01bb6900, typeinfo for ClientPlayer */
 
 // ---- ClientActorImpulse @ 00d613a8 ----
 ClientActorImpulse::ClientActorImpulse()
@@ -84,8 +88,19 @@ undefined4 ClientActorImpulse::passActor()
   return 1;
 }
 
+// ---- getShootingPlayer @ 0x00d613d4 ----
 undefined4 ClientActorImpulse::getShootingPlayer()
 {
+  /* 原库虚表槽 0x250 取射击者, 再 dynamic_cast 成 ClientPlayer. */
+  uint32_t const actor =
+      ((uint32_t (*)(void *))(*(uintptr_t *)(*(uintptr_t *)this + thVSlot<0x250>())))((void *)this);
+  if (actor == 0) {
+    return (undefined4)0;
+  }
+  uintptr_t const player = __dynamic_cast(static_cast<uintptr_t>(actor),
+      *reinterpret_cast<uint32_t *>(&iTiClientActor),
+      *reinterpret_cast<uint32_t *>(&iTiClientPlayer), 0);
+  return (undefined4)player;
 }
 
 undefined4 ClientActorImpulse::onAttackActor(ClientActor* arg1)
@@ -103,7 +118,7 @@ undefined4 ClientActorImpulse::onAttackActor(ClientActor* arg1)
         static_cast<int32_t>(f011c_u32) != target1) {
       useItemSkill(reinterpret_cast<uintptr_t>(arg1), 0, 0);
       doTrigger();
-      onImpactWithActor(reinterpret_cast<uintptr_t>(arg1));
+      onImpactWithActor(arg1);
       setNeedClear(0);
     }
   }
