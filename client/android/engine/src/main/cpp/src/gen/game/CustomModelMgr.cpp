@@ -535,6 +535,8 @@ void CustomModelMgr::leaveWorld()
 
 void CustomModelMgr::loadCustomActor(int, int)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void CustomModelMgr::loadCustomActor(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)

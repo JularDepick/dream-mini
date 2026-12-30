@@ -715,6 +715,8 @@ void Texture::SetTexUV(int arg1, int arg2, int arg3, int arg4)
 
 void Texture::SetTexture(Ogre::Resource*)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- SetTexture @ 00f3ed38 ----

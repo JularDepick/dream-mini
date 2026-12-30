@@ -909,6 +909,8 @@ void physx::integrateWheelRotationAngles(float, float, float, float, float const
 
 void physx::intersectCylinderPlane(physx::PxTransform const&, physx::PxQuat const&, float, physx::PxVec3 const&, physx::PxVec3 const&, float, float, float, physx::PxVec4 const&, bool, float&, physx::PxVec3&)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void physx::intersectCylinderPlane(physx::PxTransform const&, physx::PxVec3, float, float, float, physx::PxVec4 const&, bool, float&, physx::PxVec3&)

@@ -136,6 +136,8 @@ undefined4 XMLManager::getTextureHuires(char const*)
 
 void XMLManager::loadTextureTile(char const*, char const*, _cg_tmpl_Ogre_TRect_int&)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 undefined4 XMLManager::loadTextureTile(char const*, char const*, int&, int&, _cg_tmpl_Ogre_TRect_int&)

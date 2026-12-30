@@ -226,6 +226,8 @@ int VehicleWorld::getBlockPowerInput(WCoord const&)
 
 void VehicleWorld::isBlockProvidingPowerTo(WCoord const&, DirectionType)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void VehicleWorld::isBlockProvidingPowerTo(WCoord const&, WCoord const&)

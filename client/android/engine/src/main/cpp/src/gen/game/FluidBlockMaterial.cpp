@@ -177,6 +177,8 @@ undefined4 FluidBlockMaterial::getFlowDecay(World*, WCoord const&)
 
 void FluidBlockMaterial::getFlowVector(BaseSection*, WCoord const&)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 Ogre::Vector3 FluidBlockMaterial::getFlowVector(World*, WCoord const&)

@@ -284,6 +284,9 @@ void Ogre::DeletePointerArray(std::vector<WorldDesc *> &a1)
 
 void Ogre::Direction2PitchYaw(float*, float*, Ogre::Vector3 const&)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
+
 }
 
 
@@ -639,6 +642,8 @@ void Ogre::KEYFRAME_HERMITE(Ogre::Vector3&, float, Ogre::Vector3 const&, Ogre::V
 
 void Ogre::Lerp(Ogre::ParticleEmitterFrameData&, Ogre::ParticleEmitterFrameData const&, Ogre::ParticleEmitterFrameData const&, float)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void Ogre::Lerp(Ogre::UIFaceVert const&, Ogre::UIFaceVert const&, float)
@@ -1016,6 +1021,9 @@ void Ogre::ScanImage(char const* p0)
 
 void Ogre::SegmentReduction(Ogre::Quaternion const*, unsigned int const*, unsigned int, unsigned int, char*, float)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
+
 }
 
 void Ogre::SegmentReduction(Ogre::Vector3 const*, unsigned int const*, unsigned int, unsigned int, char*, float)
@@ -1136,6 +1144,9 @@ void Ogre::ShowImagePicker(char const*, void *, int, bool, int, int)
 
 void Ogre::Slerp(Ogre::Vector3 const&, Ogre::Vector3 const&, float)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
+
 }
 
 int Ogre::SqrDistance(Ogre::Ray const&, Ogre::Segment const&, float*, float*)
@@ -1189,6 +1200,9 @@ void Ogre::ThreadSleep(unsigned int ms)
 
 void Ogre::TransformUV(Ogre::Vector2&, Ogre::Vector2 const&, Ogre::Vector2 const&, Ogre::Vector2 const&, Ogre::Vector4 const&)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
+
 }
 
 

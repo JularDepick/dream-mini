@@ -34,6 +34,9 @@ void SimulationEventCallback::onSleep(physx::PxActor**, unsigned int)
 
 void SimulationEventCallback::onContact(physx::PxContactPairHeader const&, physx::PxContactPair const*, unsigned int)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
+
 }
 
 // ---- onTrigger @ 0x009ea2f8

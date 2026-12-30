@@ -5,6 +5,8 @@
 
 void DataStructures::Map()
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 uint DataStructures::Map(int const&, _cg_tmpl_DataStructures_Map_int_RakNet_HuffmanEncodingTree_int_DataStructures_defaultMapKeyComparison_int_int_const_int_const_MapNode_const)

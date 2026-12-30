@@ -35,6 +35,8 @@ LandBasedPathFinder::~LandBasedPathFinder()
 
 void LandBasedPathFinder::createEntityPathTo(ClientActor*, WCoord const&, int, int)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void LandBasedPathFinder::createEntityPathTo(ClientActor* a1, ClientActor* a2, int a3, int a4)

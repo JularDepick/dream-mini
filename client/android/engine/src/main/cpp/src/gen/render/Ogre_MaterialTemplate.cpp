@@ -213,7 +213,10 @@ void MaterialTemplate::getShaderTechnique(Ogre::ContextMacro& macro, unsigned in
   tech->mBuckets[bucket] = created;
   tech->mShaderCount = tech->mShaderCount + 1;
 }
-void MaterialTemplate::getRequiredParams(Ogre::ShaderParamUsage**, Ogre::ContextMacro&, unsigned int, Ogre::RenderUsage) { }
+void MaterialTemplate::getRequiredParams(Ogre::ShaderParamUsage**, Ogre::ContextMacro&, unsigned int, Ogre::RenderUsage) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
+}
 
 // ================= static 兼容包装 =================
 // Ogre_Material.cpp(非本批范围)按 'Ogre::MaterialTemplate::函数(self, ...)' 调用;

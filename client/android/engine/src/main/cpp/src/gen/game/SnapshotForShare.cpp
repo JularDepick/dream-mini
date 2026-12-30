@@ -69,6 +69,8 @@ void SnapshotForShare::onRestoreDevice()
 
 void SnapshotForShare::requestSaveSnapshot()
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void SnapshotForShare::requestSaveSnapshot(int, int, bool)

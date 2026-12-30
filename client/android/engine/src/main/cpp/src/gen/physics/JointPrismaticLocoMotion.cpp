@@ -37,6 +37,9 @@ void JointPrismaticLocoMotion::tick()
 
 void JointPrismaticLocoMotion::endSlide(bool)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
+
 }
 
 undefined4 JointPrismaticLocoMotion::getCurSlidePos()
@@ -83,6 +86,9 @@ void JointPrismaticLocoMotion::setSlideLen(int length)
 
 void JointPrismaticLocoMotion::setSlidePos(float)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
+
 }
 
 // ---- setSpeed @ 0x00e44ef8 ----
@@ -95,6 +101,9 @@ void JointPrismaticLocoMotion::setSpeed(float speed)
 
 void JointPrismaticLocoMotion::startSlide()
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
+
 }
 
 void JointPrismaticLocoMotion::stopSlide()

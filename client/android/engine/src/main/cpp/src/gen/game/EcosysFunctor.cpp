@@ -60,6 +60,8 @@ bool EcosysFunctor::canGenerateOre(int a1)
 
 void EcosysFunctor::doFunction()
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- doFunction @ 00e0a460 ----

@@ -735,6 +735,9 @@ int PermitsManager::loadCSPermitData(int)
 
 void PermitsManager::onCSAuthorityReset(game::hc::PB_CSAuthorityHC&)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
+
 }
 
 void PermitsManager::onCSAuthorityReset(int, int, int)

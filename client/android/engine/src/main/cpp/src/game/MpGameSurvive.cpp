@@ -426,6 +426,8 @@ int iVar1;
 
 // ---- fillCurWorldDesc @ 00a91ee4  (_ZN13MpGameSurvive16fillCurWorldDescEPN4game6common12PB_WorldDescE) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::fillCurWorldDesc(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- clientLogin @ 00a92430  (_ZN13MpGameSurvive11clientLoginExRKN4game6common11PB_OWGlobalERKNS1_11PB_RoleDataE)
@@ -512,6 +514,8 @@ int iVar1;
 
 // ---- downloadIntroInfo @ 00a93678  (_ZN13MpGameSurvive17downloadIntroInfoERKSs) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::downloadIntroInfo(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- clientUpdateLoad @ 00a937fc  (_ZN13MpGameSurvive16clientUpdateLoadEv) [占位] 真实实现待第 2/3 批
@@ -640,6 +644,8 @@ return;
 
 // ---- terminateMPGame @ 00a97e8c  (_ZN13MpGameSurvive15terminateMPGameEi) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::terminateMPGame(int n1, uint32_t v2, uint32_t v3) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- onClientConnectFailed @ 00a97efc  (_ZN13MpGameSurvive21onClientConnectFailedEi)
@@ -694,26 +700,38 @@ return;
 
 // ---- loadCacheChunkData @ 00a987f0  (_ZN13MpGameSurvive18loadCacheChunkDataERK10ChunkIOCmd) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::loadCacheChunkData(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- onPlayerTeleport @ 00a98a00  (_ZN13MpGameSurvive16onPlayerTeleportEP12ClientPlayeri6WCoord) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::onPlayerTeleport(uintptr_t p1, int n2, uintptr_t v3) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleSyncChunkData2Client @ 00a98b0c  (_ZN13MpGameSurvive26handleSyncChunkData2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleSyncChunkData2Client(uintptr_t p1, uint32_t v2, uint32_t v3, uint32_t v4, uint32_t v5, uint32_t v6, uint32_t v7, uint32_t v8, uint32_t v9) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleBlockUpdate2Client @ 00a9903c  (_ZN13MpGameSurvive24handleBlockUpdate2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleBlockUpdate2Client(uintptr_t p1, uint32_t v2, uint32_t v3, uint32_t v4, uint32_t v5, uint32_t v6, uint32_t v7, uint32_t v8, uint32_t v9, uint32_t v10, uint32_t v11, uint32_t v12, uint32_t v13, uint32_t v14, uint32_t v15, uint32_t v16, uint32_t v17, uint32_t v18, uint32_t v19, uint32_t v20, uint32_t v21, uint32_t v22, uint32_t v23, uint32_t v24, uint32_t v25, uint32_t v26) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleRoleEnterWorld2Client @ 00a997b0  (_ZN13MpGameSurvive27handleRoleEnterWorld2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleRoleEnterWorld2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleActorEnterAoi2Client @ 00a99c74  (_ZN13MpGameSurvive26handleActorEnterAoi2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleActorEnterAoi2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleActorLeaveAoi2Client @ 00a9a484  (_ZN13MpGameSurvive26handleActorLeaveAoi2ClientERK11tagPackData)
@@ -744,6 +762,8 @@ int iVar1;
 
 // ---- handleActorMove2Client @ 00a9a518  (_ZN13MpGameSurvive22handleActorMove2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleActorMove2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleVehicleMove2Client @ 00a9a65c  (_ZN13MpGameSurvive24handleVehicleMove2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
@@ -937,6 +957,8 @@ int iVar1;
 
 // ---- handleActorBuffChange2Client @ 00a9adb4  (_ZN13MpGameSurvive28handleActorBuffChange2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleActorBuffChange2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handlePlayerAttrChange2Client @ 00a9ae78  (_ZN13MpGameSurvive29handlePlayerAttrChange2ClientERK11tagPackData)
@@ -970,6 +992,8 @@ uint32_t uVar1;
 
 // ---- handleActorAnim2Client @ 00a9af08  (_ZN13MpGameSurvive22handleActorAnim2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleActorAnim2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleChat2Client @ 00a9b164  (_ZN13MpGameSurvive17handleChat2ClientERK11tagPackData)
@@ -1036,14 +1060,20 @@ uint8_t auStack_28 [16];
 
 // ---- handleHorseSkillCD2Client @ 00a9b2ac  (_ZN13MpGameSurvive25handleHorseSkillCD2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleHorseSkillCD2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleWGlobalUpdate2Client @ 00a9b3f4  (_ZN13MpGameSurvive26handleWGlobalUpdate2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleWGlobalUpdate2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handlePlayerInfoUpdate2Client @ 00a9b4e0  (_ZN13MpGameSurvive29handlePlayerInfoUpdate2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handlePlayerInfoUpdate2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleCGameStage2Client @ 00a9b9fc  (_ZN13MpGameSurvive23handleCGameStage2ClientERK11tagPackData)
@@ -1067,6 +1097,8 @@ int iVar1;
 
 // ---- handlePlayerPermits2Client @ 00a9ba60  (_ZN13MpGameSurvive26handlePlayerPermits2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handlePlayerPermits2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleGameTips2Client @ 00a9bb1c  (_ZN13MpGameSurvive21handleGameTips2ClientERK11tagPackData)
@@ -1108,6 +1140,8 @@ uint8_t auStack_2c [16];
 
 // ---- handlePlayWeaponEffectClient @ 00a9bbdc  (_ZN13MpGameSurvive28handlePlayWeaponEffectClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handlePlayWeaponEffectClient(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleScriptVars2Client @ 00a9bc88  (_ZN13MpGameSurvive23handleScriptVars2ClientERK11tagPackData)
@@ -1135,6 +1169,8 @@ int iVar1;
 
 // ---- handlePlayEffect2Client @ 00a9bcf4  (_ZN13MpGameSurvive23handlePlayEffect2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handlePlayEffect2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleEffectScale2Client @ 00a9c288  (_ZN13MpGameSurvive24handleEffectScale2ClientERK11tagPackData)
@@ -1577,6 +1613,8 @@ int *piVar1;
 
 // ---- handlePlayerSleep2Client @ 00a9cb48  (_ZN13MpGameSurvive24handlePlayerSleep2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handlePlayerSleep2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleMobBodyChange2Client @ 00a9cc78  (_ZN13MpGameSurvive26handleMobBodyChange2ClientERK11tagPackData)
@@ -1622,6 +1660,8 @@ uint8_t auStack_24 [16];
 
 // ---- handleBackPackGridUpdate2Client @ 00a9cd54  (_ZN13MpGameSurvive31handleBackPackGridUpdate2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleBackPackGridUpdate2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleBackPackGridEquipWeapon2Client @ 00a9ce80  (_ZN13MpGameSurvive36handleBackPackGridEquipWeapon2ClientERK11tagPackData)
@@ -1705,6 +1745,8 @@ uint8_t auStack_28 [20];
 
 // ---- handleOpenContainer2Client @ 00a9cfe8  (_ZN13MpGameSurvive26handleOpenContainer2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleOpenContainer2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleCloseContainer2Client @ 00a9d258  (_ZN13MpGameSurvive27handleCloseContainer2ClientERK11tagPackData)
@@ -1760,6 +1802,8 @@ int iVar1;
 
 // ---- handleActorEquipItem2Client @ 00a9d378  (_ZN13MpGameSurvive27handleActorEquipItem2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleActorEquipItem2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleEnchantSuccess2Client @ 00a9d4ac  (_ZN13MpGameSurvive27handleEnchantSuccess2ClientERK11tagPackData)
@@ -1856,6 +1900,8 @@ int iVar1;
 
 // ---- handleSyncTotemPoint2Client @ 00a9d724  (_ZN13MpGameSurvive27handleSyncTotemPoint2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleSyncTotemPoint2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleInviteJoinRoomClient @ 00a9d7fc  (_ZN13MpGameSurvive26handleInviteJoinRoomClientERK11tagPackData)
@@ -1899,6 +1945,8 @@ int iVar1;
 
 // ---- handleSpectatorMode2Client @ 00a9d8d4  (_ZN13MpGameSurvive26handleSpectatorMode2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleSpectatorMode2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleSpectatorType2Client @ 00a9da68  (_ZN13MpGameSurvive26handleSpectatorType2ClientERK11tagPackData)
@@ -2299,6 +2347,8 @@ int iVar1;
 
 // ---- handleStatistic2Client @ 00a9e2f4  (_ZN13MpGameSurvive22handleStatistic2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleStatistic2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleHorsreFlyState2Client @ 00a9e4b0  (_ZN13MpGameSurvive27handleHorsreFlyState2ClientERK11tagPackData)
@@ -2430,6 +2480,8 @@ int iVar1;
 
 // ---- handleActorBodyTexture2Client @ 00a9e760  (_ZN13MpGameSurvive29handleActorBodyTexture2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleActorBodyTexture2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handlePlayerAddAvartar2Client @ 00a9e828  (_ZN13MpGameSurvive29handlePlayerAddAvartar2ClientERK11tagPackData)
@@ -2477,6 +2529,8 @@ int iVar1;
 
 // ---- handlePlayerTransformSkinModel2Client @ 00a9e930  (_ZN13MpGameSurvive37handlePlayerTransformSkinModel2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handlePlayerTransformSkinModel2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handlePlayerAvartarColor2Client @ 00a9eac4  (_ZN13MpGameSurvive31handlePlayerAvartarColor2ClientERK11tagPackData)
@@ -2514,10 +2568,14 @@ int iVar1;
 
 // ---- handlePlayAct2Client @ 00a9eb60  (_ZN13MpGameSurvive20handlePlayAct2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handlePlayAct2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handlePlayerSkin2Client @ 00a9ecd4  (_ZN13MpGameSurvive23handlePlayerSkin2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handlePlayerSkin2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleMeasureDistance2Client @ 00a9ed98  (_ZN13MpGameSurvive28handleMeasureDistance2ClientERK11tagPackData)
@@ -2565,6 +2623,8 @@ uint32_t uVar1;
 
 // ---- handleBluePrintPreBlock2Client @ 00a9ee48  (_ZN13MpGameSurvive30handleBluePrintPreBlock2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleBluePrintPreBlock2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handlePlayerBodyColor2Client @ 00a9eefc  (_ZN13MpGameSurvive28handlePlayerBodyColor2ClientERK11tagPackData)
@@ -2591,14 +2651,20 @@ int iVar1;
 
 // ---- handleCustomModelPre2Client @ 00a9ef74  (_ZN13MpGameSurvive27handleCustomModelPre2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleCustomModelPre2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleCustomModel2Client @ 00a9f118  (_ZN13MpGameSurvive24handleCustomModel2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleCustomModel2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleCustomItemIDs2Client @ 00a9fcd4  (_ZN13MpGameSurvive26handleCustomItemIDs2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleCustomItemIDs2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handlePlayerSpawnPoint2Client @ 00aa020c  (_ZN13MpGameSurvive29handlePlayerSpawnPoint2ClientERK11tagPackData)
@@ -2727,6 +2793,8 @@ uint8_t auStack_2c [32];
 
 // ---- handleSyncLoveAmbassadorIcon2Client @ 00aa04d8  (_ZN13MpGameSurvive35handleSyncLoveAmbassadorIcon2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleSyncLoveAmbassadorIcon2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleNpcShopRespGetInfo2Client @ 00aa05d4  (_ZN13MpGameSurvive31handleNpcShopRespGetInfo2ClientERK11tagPackData)
@@ -2812,14 +2880,20 @@ uintptr_t MpGameSurvive::handleCloseEditActorModel2Client(uintptr_t p1) {
 
 // ---- handleCustomActorModelData2Client @ 00aa0c04  (_ZN13MpGameSurvive33handleCustomActorModelData2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleCustomActorModelData2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleVehiclePreBlock2Client @ 00aa11b8  (_ZN13MpGameSurvive28handleVehiclePreBlock2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleVehiclePreBlock2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleVehicleAllItemid2Client @ 00aa12e0  (_ZN13MpGameSurvive29handleVehicleAllItemid2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleVehicleAllItemid2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleVehicleOneItemid2Client @ 00aa14b8  (_ZN13MpGameSurvive29handleVehicleOneItemid2ClientERK11tagPackData)
@@ -2840,6 +2914,8 @@ uint8_t auStack_2c [16];
 
 // ---- handleVehicleAttribChange2Client @ 00aa1520  (_ZN13MpGameSurvive32handleVehicleAttribChange2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleVehicleAttribChange2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleWorkshopItemInfo2Client @ 00aa1674  (_ZN13MpGameSurvive29handleWorkshopItemInfo2ClientERK11tagPackData)
@@ -2861,14 +2937,20 @@ uint8_t auStack_30 [32];
 
 // ---- handleWorkshopBuild2Client @ 00aa16d8  (_ZN13MpGameSurvive26handleWorkshopBuild2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleWorkshopBuild2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleVehicleAssembleBlockAll2Client @ 00aa17a0  (_ZN13MpGameSurvive36handleVehicleAssembleBlockAll2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleVehicleAssembleBlockAll2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleVehicleAssembleBlockUpdate2Client @ 00aa18a8  (_ZN13MpGameSurvive39handleVehicleAssembleBlockUpdate2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleVehicleAssembleBlockUpdate2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleGameRule2Client @ 00aa1a64  (_ZN13MpGameSurvive21handleGameRule2ClientERK11tagPackData)
@@ -2975,6 +3057,8 @@ int *piVar1;
 
 // ---- handlePlayerSetAttr2Client @ 00aa1c90  (_ZN13MpGameSurvive26handlePlayerSetAttr2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handlePlayerSetAttr2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handlePlayerLevelMode2Client @ 00aa1d74  (_ZN13MpGameSurvive28handlePlayerLevelMode2ClientERK11tagPackData)
@@ -3038,6 +3122,8 @@ uint8_t auStack_24 [16];
 
 // ---- handlePlayerAttrScale2Client @ 00aa1eb0  (_ZN13MpGameSurvive28handlePlayerAttrScale2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handlePlayerAttrScale2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleTriggerMusic2Client @ 00aa1f5c  (_ZN13MpGameSurvive25handleTriggerMusic2ClientERK11tagPackData)
@@ -3142,14 +3228,20 @@ int iVar1;
 
 // ---- handleOpenEditFullyCustomModel2Client @ 00aa21d4  (_ZN13MpGameSurvive37handleOpenEditFullyCustomModel2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleOpenEditFullyCustomModel2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleCloseEditFullyCustomModel2Client @ 00aa2334  (_ZN13MpGameSurvive38handleCloseEditFullyCustomModel2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleCloseEditFullyCustomModel2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleRespDownLoadRes2Client @ 00aa2484  (_ZN13MpGameSurvive28handleRespDownLoadRes2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleRespDownLoadRes2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handlePreOpenEditFCMUI2Client @ 00aa258c  (_ZN13MpGameSurvive29handlePreOpenEditFCMUI2ClientERK11tagPackData)
@@ -3250,6 +3342,8 @@ LAB_00aa27a2:
 
 // ---- handleVehicleAssembleLineOperate2Client @ 00aa27e0  (_ZN13MpGameSurvive39handleVehicleAssembleLineOperate2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleVehicleAssembleLineOperate2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleVehicleBindActor2Client @ 00aa28d0  (_ZN13MpGameSurvive29handleVehicleBindActor2ClientERK11tagPackData)
@@ -3341,6 +3435,8 @@ int iVar1;
 
 // ---- handlePackingFCMData2Client @ 00aa2aa4  (_ZN13MpGameSurvive27handlePackingFCMData2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handlePackingFCMData2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handlePlayerCloudRoomStatusTime2Client @ 00aa2e04  (_ZN13MpGameSurvive38handlePlayerCloudRoomStatusTime2ClientERK11tagPackData)
@@ -3356,6 +3452,8 @@ void MpGameSurvive::handlePlayerCloudRoomStatusTime2Client(uintptr_t p1) {
 
 // ---- handleSensorContainerData2Client @ 00aa2e8c  (_ZN13MpGameSurvive32handleSensorContainerData2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleSensorContainerData2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleDoorData2Client @ 00aa305c  (_ZN13MpGameSurvive21handleDoorData2ClientERK11tagPackData)
@@ -3414,6 +3512,8 @@ int iVar1;
 
 // ---- handleVillagerBodyChange2Client @ 00aa31e4  (_ZN13MpGameSurvive31handleVillagerBodyChange2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleVillagerBodyChange2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleTameActor2Client @ 00aa3398  (_ZN13MpGameSurvive22handleTameActor2ClientERK11tagPackData)
@@ -3448,6 +3548,8 @@ int *piVar1;
 
 // ---- handleVillagerCloth2Client @ 00aa3438  (_ZN13MpGameSurvive26handleVillagerCloth2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleVillagerCloth2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleActorHeadDisplayIcon2Client @ 00aa353c  (_ZN13MpGameSurvive33handleActorHeadDisplayIcon2ClientERK11tagPackData)
@@ -3503,6 +3605,8 @@ int *piVar1;
 
 // ---- handleVillageTotemTip2Client @ 00aa3648  (_ZN13MpGameSurvive28handleVillageTotemTip2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleVillageTotemTip2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleVillageTotemActive2Client @ 00aa3708  (_ZN13MpGameSurvive31handleVillageTotemActive2ClientERK11tagPackData)
@@ -3537,10 +3641,14 @@ int *piVar1;
 
 // ---- handleImportModel2Client @ 00aa37a0  (_ZN13MpGameSurvive24handleImportModel2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleImportModel2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handlePrayInfoClient @ 00aa3a64  (_ZN13MpGameSurvive20handlePrayInfoClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handlePrayInfoClient(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handlePrayTreeStageClient @ 00aa3b2c  (_ZN13MpGameSurvive25handlePrayTreeStageClientERK11tagPackData)
@@ -3671,6 +3779,8 @@ uint32_t uVar1;
 
 // ---- handleRoleInfo2Client_Edu @ 00aa3e20  (_ZN13MpGameSurvive25handleRoleInfo2Client_EduERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleRoleInfo2Client_Edu(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleLightning2Client @ 00aa3ee8  (_ZN13MpGameSurvive22handleLightning2ClientERK11tagPackData)
@@ -3703,6 +3813,8 @@ int iVar1;
 
 // ---- handleInteractMobPack2Client @ 00aa3f74  (_ZN13MpGameSurvive28handleInteractMobPack2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleInteractMobPack2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleUpdateMobBackpack2Client @ 00aa4088  (_ZN13MpGameSurvive30handleUpdateMobBackpack2ClientERK11tagPackData)
@@ -3782,6 +3894,8 @@ uint8_t auStack_28 [16];
 
 // ---- handleChangeGraphics2Client @ 00aa4204  (_ZN13MpGameSurvive27handleChangeGraphics2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleChangeGraphics2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleShapeAdditionAnim2Client @ 00aa4524  (_ZN13MpGameSurvive30handleShapeAdditionAnim2ClientERK11tagPackData)
@@ -3899,6 +4013,8 @@ int iVar1;
 
 // ---- handleChangeActorModel2Client @ 00aa4778  (_ZN13MpGameSurvive29handleChangeActorModel2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleChangeActorModel2Client(uintptr_t p1) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleNotifiyAvtarModel2Client @ 00aa48e4  (_ZN13MpGameSurvive30handleNotifiyAvtarModel2ClientERK11tagPackData)
@@ -3981,6 +4097,8 @@ return;
 
 // ---- onPlayerLeave @ 00aa516c  (_ZN13MpGameSurvive13onPlayerLeaveEi) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::onPlayerLeave(int n1, uint32_t v2, uint32_t v3, uint32_t v4, uint32_t v5) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- checkPlayerByMsg2Host @ 00aa5480  (_ZN13MpGameSurvive21checkPlayerByMsg2HostEib)
@@ -4192,18 +4310,26 @@ LAB_00aa5986:
 
 // ---- handleRoleEnterWorld2Host @ 00aa59bc  (_ZN13MpGameSurvive25handleRoleEnterWorld2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleRoleEnterWorld2Host(int n1, uintptr_t p2, uint32_t v3, uint32_t v4, uint32_t v5, uint32_t v6, uint32_t v7, uint32_t v8, uint32_t v9, uint32_t v10, uint32_t v11, uint32_t v12, uint32_t v13, uint32_t v14, uint32_t v15, uint32_t v16, uint32_t v17, uint32_t v18, uint32_t v19, uint32_t v20, uint32_t v21, uint32_t v22, uint32_t v23, uint32_t v24, uint32_t v25, uint32_t v26, uint32_t v27, uint32_t v28, uint32_t v29, uint32_t v30, uint32_t v31, uint32_t v32) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleRoleLeaveWorld2Host @ 00aa6234  (_ZN13MpGameSurvive25handleRoleLeaveWorld2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleRoleLeaveWorld2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleRoleMove2Host @ 00aa6340  (_ZN13MpGameSurvive19handleRoleMove2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleRoleMove2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleSyncChunkData2Host @ 00aa68cc  (_ZN13MpGameSurvive24handleSyncChunkData2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleSyncChunkData2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleActorRevive2Host @ 00aa6a34  (_ZN13MpGameSurvive22handleActorRevive2HostEiRK11tagPackData)
@@ -4280,14 +4406,20 @@ int *piVar1;
 
 // ---- handleRoleGotoPos2Host @ 00aa6bd0  (_ZN13MpGameSurvive22handleRoleGotoPos2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleRoleGotoPos2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleBlockInteract2Host @ 00aa6cb8  (_ZN13MpGameSurvive24handleBlockInteract2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleBlockInteract2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handlePlayerAltarLuckyDraw2Host @ 00aa6e14  (_ZN13MpGameSurvive31handlePlayerAltarLuckyDraw2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handlePlayerAltarLuckyDraw2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleBlockPunch2Host @ 00aa6f04  (_ZN13MpGameSurvive21handleBlockPunch2HostEiRK11tagPackData)
@@ -4383,6 +4515,8 @@ int iVar1;
 
 // ---- handleItemSkillUse2Host @ 00aa70d8  (_ZN13MpGameSurvive23handleItemSkillUse2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleItemSkillUse2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleSpecialItemUse2Host @ 00aa751c  (_ZN13MpGameSurvive25handleSpecialItemUse2HostEiRK11tagPackData)
@@ -4457,6 +4591,8 @@ int *piVar1;
 
 // ---- handleActorAnim2Host @ 00aa767c  (_ZN13MpGameSurvive20handleActorAnim2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleActorAnim2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleAccountHorse2Host @ 00aa7918  (_ZN13MpGameSurvive23handleAccountHorse2HostEiRK11tagPackData)
@@ -4486,6 +4622,8 @@ int *piVar1;
 
 // ---- handleBackPackGridSwap2Host @ 00aa79b0  (_ZN13MpGameSurvive27handleBackPackGridSwap2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleBackPackGridSwap2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleBackPackGridDiscard2Host @ 00aa7a98  (_ZN13MpGameSurvive30handleBackPackGridDiscard2HostEiRK11tagPackData)
@@ -4508,6 +4646,8 @@ int iVar1;
 
 // ---- handleBackPackGridEquipWeapon2Host @ 00aa7af4  (_ZN13MpGameSurvive34handleBackPackGridEquipWeapon2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleBackPackGridEquipWeapon2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleBackPackSort2Host @ 00aa7c0c  (_ZN13MpGameSurvive23handleBackPackSort2HostEiRK11tagPackData)
@@ -4575,6 +4715,8 @@ int iVar1;
 
 // ---- handleBackPackMoveItem2Host @ 00aa7d6c  (_ZN13MpGameSurvive27handleBackPackMoveItem2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleBackPackMoveItem2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleCraftItem2Host @ 00aa7e2c  (_ZN13MpGameSurvive20handleCraftItem2HostEiRK11tagPackData)
@@ -4609,18 +4751,26 @@ int iVar1;
 
 // ---- handleEnchantItem2Host @ 00aa7ec4  (_ZN13MpGameSurvive22handleEnchantItem2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleEnchantItem2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleEnchantItemRandom2Host @ 00aa8090  (_ZN13MpGameSurvive28handleEnchantItemRandom2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleEnchantItemRandom2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleRepairItem2Host @ 00aa81f4  (_ZN13MpGameSurvive21handleRepairItem2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleRepairItem2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleLootItem2Host @ 00aa83a8  (_ZN13MpGameSurvive19handleLootItem2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleLootItem2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleStoreItem2Host @ 00aa848c  (_ZN13MpGameSurvive20handleStoreItem2HostEiRK11tagPackData)
@@ -4654,6 +4804,8 @@ int iVar1;
 
 // ---- handleNeedContainerPassword2Host @ 00aa854c  (_ZN13MpGameSurvive32handleNeedContainerPassword2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleNeedContainerPassword2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleNpcTrade2Host @ 00aa86c8  (_ZN13MpGameSurvive19handleNpcTrade2HostEiRK11tagPackData)
@@ -4680,6 +4832,8 @@ int *piVar1;
 
 // ---- handleChat2Host @ 00aa8734  (_ZN13MpGameSurvive15handleChat2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleChat2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleYMVoice2Host @ 00aa89b0  (_ZN13MpGameSurvive18handleYMVoice2HostEiRK11tagPackData)
@@ -4724,6 +4878,8 @@ int iVar1;
 
 // ---- handlePlayerMount2Host @ 00aa8a58  (_ZN13MpGameSurvive22handlePlayerMount2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handlePlayerMount2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handlePlayerMoveInput2Host @ 00aa8b60  (_ZN13MpGameSurvive26handlePlayerMoveInput2HostEiRK11tagPackData)
@@ -4777,6 +4933,8 @@ int iVar1;
 
 // ---- handleHeartBeat2Host @ 00aa8c58  (_ZN13MpGameSurvive20handleHeartBeat2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleHeartBeat2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleGunSpread2Host @ 00aa8d6c  (_ZN13MpGameSurvive20handleGunSpread2HostEiRK11tagPackData)
@@ -4852,10 +5010,14 @@ int *piVar1;
 
 // ---- handleTrainMove2Host @ 00aa8ee8  (_ZN13MpGameSurvive20handleTrainMove2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleTrainMove2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleSyncGridUserData2Host @ 00aa8fe8  (_ZN13MpGameSurvive27handleSyncGridUserData2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleSyncGridUserData2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleYMChangeRole2Host @ 00aa911c  (_ZN13MpGameSurvive23handleYMChangeRole2HostEiRK11tagPackData)
@@ -4882,10 +5044,14 @@ int iVar1;
 
 // ---- handleSpectatorMode2Host @ 00aa9194  (_ZN13MpGameSurvive24handleSpectatorMode2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleSpectatorMode2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleSpectatorType2Host @ 00aa9274  (_ZN13MpGameSurvive24handleSpectatorType2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleSpectatorType2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleSetSpetatorPlayer2Host @ 00aa9354  (_ZN13MpGameSurvive28handleSetSpetatorPlayer2HostEiRK11tagPackData)
@@ -4926,6 +5092,8 @@ int iVar1;
 
 // ---- handleActorTeleport2Host @ 00aa9430  (_ZN13MpGameSurvive24handleActorTeleport2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleActorTeleport2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleSetPlayerModelAni2Host @ 00aa956c  (_ZN13MpGameSurvive28handleSetPlayerModelAni2HostEiRK11tagPackData)
@@ -4999,6 +5167,8 @@ int iVar1;
 
 // ---- handleSetBobblingToSpectator2Host @ 00aa96b0  (_ZN13MpGameSurvive33handleSetBobblingToSpectator2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleSetBobblingToSpectator2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleBallOperate2Host @ 00aa9774  (_ZN13MpGameSurvive22handleBallOperate2HostEiRK11tagPackData)
@@ -5203,14 +5373,20 @@ int *piVar1;
 
 // ---- handleRocketTeleport2Host @ 00aa9ba4  (_ZN13MpGameSurvive25handleRocketTeleport2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleRocketTeleport2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handlePlayAct2Host @ 00aa9c3c  (_ZN13MpGameSurvive18handlePlayAct2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handlePlayAct2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handlePlayerSkin2Host @ 00aa9dd8  (_ZN13MpGameSurvive21handlePlayerSkin2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handlePlayerSkin2Host(int n1, uintptr_t p2, uint32_t v3, uint32_t v4, uint32_t v5) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleAnswerTask2Host @ 00aa9f38  (_ZN13MpGameSurvive21handleAnswerTask2HostEiRK11tagPackData)
@@ -5262,10 +5438,14 @@ int *piVar1;
 
 // ---- handleCreateBlueprint2Host @ 00aaa028  (_ZN13MpGameSurvive26handleCreateBlueprint2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleCreateBlueprint2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleSaveTombStone2Host @ 00aaa134  (_ZN13MpGameSurvive24handleSaveTombStone2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleSaveTombStone2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleDeformationSkin2Host @ 00aaa2b0  (_ZN13MpGameSurvive26handleDeformationSkin2HostEiRK11tagPackData)
@@ -5552,10 +5732,14 @@ int iVar1;
 
 // ---- handleNpcShopGetInfo2Host @ 00aaa894  (_ZN13MpGameSurvive25handleNpcShopGetInfo2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleNpcShopGetInfo2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleNpcShopBuySku2Host @ 00aaa958  (_ZN13MpGameSurvive24handleNpcShopBuySku2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleNpcShopBuySku2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleCloseEditActorModel2Host @ 00aaaa3c  (_ZN13MpGameSurvive30handleCloseEditActorModel2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
@@ -5565,6 +5749,8 @@ uintptr_t MpGameSurvive::handleCloseEditActorModel2Host(int n1, uintptr_t p2) {
 
 // ---- handlePackGiftItemChg2Host @ 00aab2c0  (_ZN13MpGameSurvive26handlePackGiftItemChg2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handlePackGiftItemChg2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleVehiclePreBlock2Host @ 00aab4d0  (_ZN13MpGameSurvive26handleVehiclePreBlock2HostEiRK11tagPackData)
@@ -5678,14 +5864,20 @@ int iVar1;
 
 // ---- handleVehicleAttribChange2Host @ 00aab708  (_ZN13MpGameSurvive30handleVehicleAttribChange2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleVehicleAttribChange2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleWorkshopItemInfo2Host @ 00aab7e0  (_ZN13MpGameSurvive27handleWorkshopItemInfo2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleWorkshopItemInfo2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handlePlayerVehicleMoveInput2Host @ 00aab8b0  (_ZN13MpGameSurvive33handlePlayerVehicleMoveInput2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handlePlayerVehicleMoveInput2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handlePlayerResetVehicle2Host @ 00aab990  (_ZN13MpGameSurvive29handlePlayerResetVehicle2HostEiRK11tagPackData)
@@ -5916,10 +6108,14 @@ int iVar1;
 
 // ---- handleReqDownloadResUrl2Host @ 00aabda4  (_ZN13MpGameSurvive28handleReqDownloadResUrl2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleReqDownloadResUrl2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleCloseFullyCustomModelUI2Host @ 00aabe84  (_ZN13MpGameSurvive34handleCloseFullyCustomModelUI2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleCloseFullyCustomModelUI2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handlePlayTriggerSound2Host @ 00aac484  (_ZN13MpGameSurvive27handlePlayTriggerSound2HostEiRK11tagPackData)
@@ -6030,18 +6226,26 @@ int iVar1;
 
 // ---- handleVehicleAssembleLine2Host @ 00aac6f8  (_ZN13MpGameSurvive30handleVehicleAssembleLine2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleVehicleAssembleLine2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleVehicleAssembleLineOperate2Host @ 00aac834  (_ZN13MpGameSurvive37handleVehicleAssembleLineOperate2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleVehicleAssembleLineOperate2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleUpdateActionerData2Host @ 00aac914  (_ZN13MpGameSurvive29handleUpdateActionerData2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleUpdateActionerData2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleVehicleWorkshopLine2Host @ 00aaca70  (_ZN13MpGameSurvive30handleVehicleWorkshopLine2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleVehicleWorkshopLine2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleCloudServerChangePlayerTeam2Host @ 00aacba0  (_ZN13MpGameSurvive38handleCloudServerChangePlayerTeam2HostEiRK11tagPackData)
@@ -6069,14 +6273,20 @@ int iVar1;
 
 // ---- handleCloudServerAutoMute2Host @ 00aacc1c  (_ZN13MpGameSurvive30handleCloudServerAutoMute2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleCloudServerAutoMute2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleWorkshopLineUpdate2Host @ 00aaccd8  (_ZN13MpGameSurvive29handleWorkshopLineUpdate2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleWorkshopLineUpdate2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleMapEditHandle2Host @ 00aacdb0  (_ZN13MpGameSurvive24handleMapEditHandle2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleMapEditHandle2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleMapEditRevoke2Host @ 00aacf30  (_ZN13MpGameSurvive24handleMapEditRevoke2HostEiRK11tagPackData)
@@ -6106,6 +6316,8 @@ int iVar1;
 
 // ---- handleCloudRoomKickOff2Host @ 00aacfbc  (_ZN13MpGameSurvive27handleCloudRoomKickOff2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleCloudRoomKickOff2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleUsePackingFCMItem2Host @ 00aad0cc  (_ZN13MpGameSurvive28handleUsePackingFCMItem2HostEiRK11tagPackData)
@@ -6136,6 +6348,8 @@ int *piVar1;
 
 // ---- handleCreatePackingCM2Host @ 00aad158  (_ZN13MpGameSurvive26handleCreatePackingCM2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleCreatePackingCM2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handlePlayerInputContent2Host @ 00aad3cc  (_ZN13MpGameSurvive29handlePlayerInputContent2HostEiRK11tagPackData)
@@ -6195,6 +6409,8 @@ int iVar1;
 
 // ---- handleSensorContainerData2Host @ 00aad53c  (_ZN13MpGameSurvive30handleSensorContainerData2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleSensorContainerData2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleCarryActor2Host @ 00aad708  (_ZN13MpGameSurvive21handleCarryActor2HostEiRK11tagPackData)
@@ -6237,6 +6453,8 @@ int *piVar1;
 
 // ---- handleVillagerModifyName2Host @ 00aad7d8  (_ZN13MpGameSurvive29handleVillagerModifyName2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleVillagerModifyName2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleCustomModelPre2Host @ 00aad93c  (_ZN13MpGameSurvive25handleCustomModelPre2HostEiRK11tagPackData)
@@ -6305,6 +6523,8 @@ int *piVar1;
 
 // ---- handleRolePushArch2Host @ 00aada9c  (_ZN13MpGameSurvive23handleRolePushArch2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleRolePushArch2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- handleSummonPet2Host @ 00aadef0  (_ZN13MpGameSurvive20handleSummonPet2HostEiRK11tagPackData)
@@ -6366,6 +6586,8 @@ int iVar1;
 
 // ---- handleRequestAvtarModel2Host @ 00aae048  (_ZN13MpGameSurvive28handleRequestAvtarModel2HostEiRK11tagPackData) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::handleRequestAvtarModel2Host(int n1, uintptr_t p2) {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- reloadScene @ -  [反编译缺失: 空体占位]

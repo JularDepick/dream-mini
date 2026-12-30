@@ -107,6 +107,8 @@ void SnapshotMgr::onRestoreDevice()
 
 void SnapshotMgr::requestSnapshot()
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- requestSnapshot @ 009f7674

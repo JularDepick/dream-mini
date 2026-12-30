@@ -409,6 +409,8 @@ void FullyCustomModelMgr::loadOneModFullyCustomRes(_cg_tmpl_std_basic_string_cha
 
 void FullyCustomModelMgr::loadResFullyCustomModel()
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 int FullyCustomModelMgr::moveFcmRes(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, FullyCustomModel*, ResourceFolderSetInfo*)

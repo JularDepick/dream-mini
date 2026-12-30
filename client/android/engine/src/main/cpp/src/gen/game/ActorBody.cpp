@@ -959,6 +959,8 @@ void ActorBody::initFullyCustomActor(int, FullyCustomModel*, _cg_tmpl_std_basic_
 
 void ActorBody::initMonster(_cg_ns_Ogre_Model*, float, bool, char const*, char const*)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void ActorBody::initMonster(char const*, float, bool, char const*, char const*, bool)
@@ -1747,6 +1749,8 @@ void ActorBody::setDispayName(char const*, int, int)
 
 void ActorBody::setFaceExpression(int)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void ActorBody::setFaceExpression(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char arg1)

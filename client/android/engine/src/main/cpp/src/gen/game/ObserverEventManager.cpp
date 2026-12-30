@@ -37,6 +37,8 @@ void ObserverEventManager::RegisterEvent(char const*, ObserverEventListen*, void
 
 void ObserverEventManager::UnregisterEvent(char const*)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void ObserverEventManager::UnregisterEvent(char const*, ObserverEventListen*)

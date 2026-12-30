@@ -913,6 +913,8 @@ void HomeLandMgr::showUnEditTip(World* world, int arg2)
 
 void HomeLandMgr::spawnNewAnimal(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, WCoord)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 // ---- spawnNewAnimal(string&, int, int, int, bool) @ 00b0975c ----

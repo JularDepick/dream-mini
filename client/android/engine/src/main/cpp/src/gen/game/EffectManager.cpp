@@ -180,6 +180,8 @@ int * EffectManager::playPosSound(WCoord const&, char const*, float, float, bool
 
 void EffectManager::playSound(WCoord const&, char const*, GSOUND_TYPE, int)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void EffectManager::playSound(WCoord const&, char const*, float, float, int, int)

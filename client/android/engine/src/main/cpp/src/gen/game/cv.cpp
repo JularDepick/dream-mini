@@ -43,18 +43,27 @@ unsigned char useOptimizedFlag = 1;
 
 void cv::Canny(cv::_InputArray const&, cv::_OutputArray const&, double, double, int, bool)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void cv::Cholesky(double*, unsigned int, int, double*, unsigned int, int)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void cv::GaussianBlur(cv::_InputArray const&, cv::_OutputArray const&, _cg_tmpl_cv_Size_int, double, double, int)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void cv::HuMoments(cv::Moments const&, cv::_OutputArray const&)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
+
 }
 
 void cv::HuMoments(cv::Moments const&, double*)
@@ -72,6 +81,8 @@ void cv::JacobiImpl_(float*, unsigned int, float*, float*, unsigned int, int, un
 
 void cv::JacobiSVDImpl_(double*, unsigned int, double*, double*, unsigned int, int, int, int, double, double)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 int cv::LU(double*, unsigned int, int, double*, unsigned int, int)
@@ -81,14 +92,20 @@ int cv::LU(double*, unsigned int, int, double*, unsigned int, int)
 
 void cv::LUT(cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&, int)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void cv::Laplacian(cv::_InputArray const&, cv::_OutputArray const&, int, int, double, double, int)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void cv::Mahalanobis(cv::_InputArray const&, cv::_InputArray const&, cv::_InputArray const&)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void cv::Mahalonobis(cv::_InputArray const &a, cv::_InputArray const &b, cv::_InputArray const &c)
@@ -99,18 +116,26 @@ void cv::Mahalonobis(cv::_InputArray const &a, cv::_InputArray const &b, cv::_In
 
 void cv::PCABackProject(cv::_InputArray const&, cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void cv::PCACompute(cv::_InputArray const&, cv::_OutputArray const&, cv::_OutputArray const&, int)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void cv::PCAComputeVar(cv::_InputArray const&, cv::_OutputArray const&, cv::_OutputArray const&, double)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void cv::PCAProject(cv::_InputArray const&, cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 undefined8 cv::PSNR(cv::_InputArray const&, cv::_InputArray const&)
@@ -132,10 +157,14 @@ void cv::SVDecomp(cv::_InputArray const& a1, cv::_OutputArray const& a2, cv::_Ou
 
 void cv::Scharr(cv::_InputArray const&, cv::_OutputArray const&, int, int, int, double, double, int)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void cv::Sobel(cv::_InputArray const&, cv::_OutputArray const&, int, int, int, int, double, double, int)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 undefined4 cv::abs(cv::Mat const&)
@@ -150,22 +179,32 @@ undefined4 * cv::abs(cv::MatExpr const&)
 
 void cv::absdiff(cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void cv::adaptiveThreshold(cv::_InputArray const&, cv::_OutputArray const&, double, int, int, int, double)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void cv::add(cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&, cv::_InputArray const&, int)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void cv::addWeighted(cv::_InputArray const&, double, cv::_InputArray const&, double, double, cv::_OutputArray const&, int)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void cv::approxPolyDP(cv::_InputArray const&, cv::_OutputArray const&, double, bool)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 undefined8 cv::arcLength(cv::_InputArray const&, bool)
@@ -175,26 +214,38 @@ undefined8 cv::arcLength(cv::_InputArray const&, bool)
 
 void cv::batchDistance(cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&, int, cv::_OutputArray const&, int, int, cv::_InputArray const&, int, bool)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void cv::bilateralFilter(cv::_InputArray const&, cv::_OutputArray const&, int, double, double, int)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void cv::bitwise_and(cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&, cv::_InputArray const&)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void cv::bitwise_not(cv::_InputArray const&, cv::_OutputArray const&, cv::_InputArray const&)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void cv::bitwise_or(cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&, cv::_InputArray const&)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void cv::bitwise_xor(cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&, cv::_InputArray const&)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void cv::blur(cv::_InputArray const& a1, cv::_OutputArray const& a2, _cg_tmpl_cv_Size_int a3, _cg_tmpl_cv_Point_int a4, int a5)
@@ -216,10 +267,15 @@ undefined4 * cv::boundingRect(cv::_InputArray const&)
 
 void cv::boxFilter(cv::_InputArray const&, cv::_OutputArray const&, int, _cg_tmpl_cv_Size_int, _cg_tmpl_cv_Point_int, bool, int)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void cv::calcBackProject(cv::Mat const*, int, int const*, _cg_ns_cv_SparseMat&, cv::_OutputArray const&, float const**, double, bool)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
+
 }
 
 void cv::calcBackProject(cv::Mat const*, int, int const*, cv::_InputArray const&, cv::_OutputArray const&, float const**, double, bool)
@@ -232,6 +288,9 @@ void cv::calcBackProject(cv::_InputArray const&, _cg_tmpl_std_vector_int_std_all
 
 void cv::calcCovarMatrix(cv::Mat const*, int, cv::Mat&, cv::Mat&, int, int)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
+
 }
 
 void cv::calcCovarMatrix(cv::_InputArray const&, cv::_OutputArray const&, cv::_OutputArray const&, int, int)
@@ -240,6 +299,9 @@ void cv::calcCovarMatrix(cv::_InputArray const&, cv::_OutputArray const&, cv::_O
 
 void cv::calcHist(cv::Mat const*, int, int const*, cv::_InputArray const&, _cg_ns_cv_SparseMat&, int, int const*, float const**, bool, bool)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
+
 }
 
 void cv::calcHist(cv::Mat const*, int, int const*, cv::_InputArray const&, cv::_OutputArray const&, int, int const*, float const**, bool, bool)
@@ -252,6 +314,8 @@ void cv::calcHist(cv::_InputArray const&, _cg_tmpl_std_vector_int_std_allocator_
 
 void cv::cartToPolar(cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&, cv::_OutputArray const&, bool)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 undefined1 cv::checkHardwareSupport(int)
@@ -276,6 +340,8 @@ bool cv::checkScalar(cv::Mat const&, int, int, int)
 
 void cv::circle(cv::Mat&, _cg_tmpl_cv_Point_int, int, _cg_tmpl_cv_Scalar_double_const const&, int, int, int)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void cv::clearSeq(CvSeq* seq)
@@ -285,10 +351,14 @@ void cv::clearSeq(CvSeq* seq)
 
 void cv::clipLine(_cg_tmpl_cv_Rect_int, _cg_tmpl_cv_Point_int, _cg_tmpl_cv_Point_int)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void cv::compare(cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&, int)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 int cv::compareHist(cv::_InputArray const&, cv::_InputArray const&, int)
@@ -298,6 +368,8 @@ int cv::compareHist(cv::_InputArray const&, cv::_InputArray const&, int)
 
 void cv::completeSymm(cv::_OutputArray const&, bool)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 undefined8 cv::contourArea(cv::_InputArray const&, bool)
@@ -307,6 +379,8 @@ undefined8 cv::contourArea(cv::_InputArray const&, bool)
 
 void cv::convertAndUnrollScalar(cv::Mat const&, int, unsigned char*, unsigned int)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void cv::convertData_(void const* a1, void* a2, int a3)
@@ -326,10 +400,14 @@ void cv::convertData_(void const* a1, void* a2, int a3)
 
 void cv::convertMaps(cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&, cv::_OutputArray const&, int, bool)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void cv::convertScaleAbs(cv::_InputArray const&, cv::_OutputArray const&, double, double)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void cv::convertScaleData_(void const* a1, void* a2, int a3, double a4, double a5)
@@ -345,14 +423,20 @@ void cv::convertScaleData_(void const* a1, void* a2, int a3, double a4, double a
 
 void cv::convexHull(cv::_InputArray const&, cv::_OutputArray const&, bool, bool)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void cv::convexityDefects(cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void cv::copyMakeBorder(cv::_InputArray const&, cv::_OutputArray const&, int, int, int, int, int, _cg_tmpl_cv_Scalar_double_const const&)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 int cv::countNonZero(cv::_InputArray const&)
@@ -362,6 +446,8 @@ int cv::countNonZero(cv::_InputArray const&)
 
 void cv::createBoxFilter(int, int, _cg_tmpl_cv_Size_int, _cg_tmpl_cv_Point_int, bool, int)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 int * cv::createCLAHE(double, _cg_tmpl_cv_Size_int)
@@ -371,10 +457,14 @@ int * cv::createCLAHE(double, _cg_tmpl_cv_Size_int)
 
 void cv::createDerivFilter(int, int, int, int, int, int)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void cv::createGaussianFilter(int, _cg_tmpl_cv_Size_int, double, double, int)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void cv::createLinearFilter(int, int, cv::_InputArray const&, _cg_tmpl_cv_Point_int, double, int, int, _cg_tmpl_cv_Scalar_double_const const&)
@@ -418,6 +508,9 @@ void cv::dft(cv::_InputArray const&, cv::_OutputArray const&, int, int)
 
 void cv::divide(cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&, double, int)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
+
 }
 
 void cv::divide(double, cv::_InputArray const&, cv::_OutputArray const&, int)
@@ -430,6 +523,9 @@ void cv::drawContours(cv::_OutputArray const&, cv::_InputArray const&, int, _cg_
 
 void cv::eigen(cv::_InputArray const& a1, cv::_OutputArray const& a2, cv::_OutputArray const& a3, int a4, int a5)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
+
 }
 
 void cv::eigen(cv::_InputArray const&, cv::_OutputArray const&, int, int)
@@ -454,6 +550,8 @@ void cv::error(cv::Exception const&)
 
 void cv::exp(cv::_InputArray const&, cv::_OutputArray const&)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void cv::exp(float const* a1, float* a2, int a3)
@@ -503,6 +601,9 @@ void cv::fillConvexPoly(cv::_OutputArray const&, cv::_InputArray const&, _cg_tmp
 
 void cv::fillPoly(cv::Mat&, _cg_tmpl_cv_Point_int_const const*, int const*, int, _cg_tmpl_cv_Scalar_double_const const&, int, int, _cg_tmpl_cv_Point_int)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
+
 }
 
 void cv::fillPoly(cv::_OutputArray const&, cv::_InputArray const&, _cg_tmpl_cv_Scalar_double_const, int, int, _cg_tmpl_cv_Point_int)
@@ -515,6 +616,8 @@ void cv::filter2D(cv::_InputArray const&, cv::_OutputArray const&, int, cv::_Inp
 
 void cv::findContours(cv::_OutputArray const&, cv::_OutputArray const&, cv::_OutputArray const&, int, int, _cg_tmpl_cv_Point_int)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void cv::findContours(cv::_OutputArray const& a1, cv::_OutputArray const& a2, int a3, int a4, _cg_tmpl_cv_Point_int a5)
@@ -684,6 +787,9 @@ undefined8 cv::getTickFrequency()
 
 void cv::hconcat(cv::Mat const*, unsigned int, cv::_OutputArray const&)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
+
 }
 
 void cv::hconcat(cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&)
@@ -734,6 +840,9 @@ void cv::integral(cv::_InputArray const& a1, cv::_OutputArray const& a2, int a3)
 
 void cv::integral_(double const*, unsigned int, double*, unsigned int, double*, unsigned int, double*, unsigned int, _cg_tmpl_cv_Size_int, int)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
+
 }
 
 void cv::integral_(float const*, unsigned int, double*, unsigned int, double*, unsigned int, double*, unsigned int, _cg_tmpl_cv_Size_int, int)
@@ -783,6 +892,8 @@ void cv::line(cv::Mat&, _cg_tmpl_cv_Point_int, _cg_tmpl_cv_Point_int, _cg_tmpl_c
 
 void cv::log(cv::_InputArray const&, cv::_OutputArray const&)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void cv::log(float const* a1, float* a2, int a3)
@@ -796,6 +907,8 @@ void cv::log(float const* a1, float* a2, int a3)
 
 void cv::magnitude(cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 void cv::magnitude(float const* a1, float const* a2, float* a3, int a4)
@@ -857,6 +970,9 @@ void cv::medianBlur(cv::_InputArray const&, cv::_OutputArray const&, int)
 
 void cv::merge(cv::Mat const*, unsigned int, cv::_OutputArray const&)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
+
 }
 
 void cv::merge(cv::_InputArray const&, cv::_OutputArray const&)
@@ -912,6 +1028,9 @@ void cv::minMaxLoc(cv::_InputArray const&, double*, double*, _cg_tmpl_cv_Point_i
 
 void cv::mixChannels(cv::Mat const*, unsigned int, cv::Mat*, unsigned int, int const*, unsigned int)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
+
 }
 
 void cv::mixChannels(cv::_InputArray const&, cv::_InputArray const&, _cg_tmpl_std_vector_int_std_allocator_int_const)
@@ -946,6 +1065,9 @@ int cv::noArray()
 
 void cv::norm(cv::_InputArray const&, cv::_InputArray const&, int, cv::_InputArray const&)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
+
 }
 
 void cv::norm(cv::_InputArray const&, int, cv::_InputArray const&)
@@ -1023,6 +1145,9 @@ void cv::polarToCart(cv::_InputArray const&, cv::_InputArray const&, cv::_Output
 
 void cv::polylines(cv::Mat&, _cg_tmpl_cv_Point_int_const const*, int const*, int, bool, _cg_tmpl_cv_Scalar_double_const const&, int, int, int)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
+
 }
 
 void cv::polylines(cv::_OutputArray const&, cv::_InputArray const&, bool, _cg_tmpl_cv_Scalar_double_const, int, int, int)
@@ -1070,6 +1195,9 @@ void cv::randu(cv::_OutputArray const& a1, cv::_InputArray const& a2, cv::_Input
 
 void cv::read(cv::FileNode const&, cv::Mat&, cv::Mat const&)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
+
 }
 
 void cv::read(cv::FileNode const&, _cg_ns_cv_SparseMat&, _cg_ns_cv_SparseMat&)
@@ -1095,6 +1223,9 @@ void cv::remap(cv::_InputArray const&, cv::_OutputArray const&, cv::_InputArray 
 
 void cv::render(cv::GlArrays const&, int, _cg_tmpl_cv_Scalar_double)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
+
 }
 
 void cv::render(cv::GlTexture const&, _cg_tmpl_cv_Rect_double, _cg_tmpl_cv_Rect_double)
@@ -1208,6 +1339,8 @@ void cv::sortIdx(cv::_InputArray const&, cv::_OutputArray const&, int)
 
 void cv::sorted_vector()
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
 }
 
 undefined4 cv::sorted_vector(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, void *)
@@ -1217,6 +1350,9 @@ undefined4 cv::sorted_vector(_cg_tmpl_std_basic_string_char_std_char_traits_char
 
 void cv::split(cv::Mat const&, cv::Mat*)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
+
 }
 
 void cv::split(cv::Mat const&, _cg_tmpl_std_vector_cv_Mat_std_allocator_cv_Mat&)
@@ -1304,6 +1440,9 @@ undefined1 cv::useOptimized()
 
 void cv::vBinOp16(short const*, unsigned int, short const*, unsigned int, short*, unsigned int, _cg_tmpl_cv_Size_int)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
+
 }
 
 void cv::vBinOp16(unsigned short const*, unsigned int, unsigned short const*, unsigned int, unsigned short*, unsigned int, _cg_tmpl_cv_Size_int)
@@ -1328,6 +1467,9 @@ void cv::vBinOp8(signed char const*, unsigned int, signed char const*, unsigned 
 
 void cv::vconcat(cv::Mat const*, unsigned int, cv::_OutputArray const&)
 {
+  volatile unsigned int _keep = 0u;
+  (void)_keep;
+
 }
 
 void cv::vconcat(cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&)
