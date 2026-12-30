@@ -2,6 +2,9 @@
 // class: FlatPieceMaterial
 #include "gen/game/FlatPieceMaterial.h"
 #include "gen/game/RenderBlockMaterial.h"
+#include "gen/th_abi.h"
+#include "gen/game/BlockMaterialMgr.h"
+#include "ogre/core/OgreSingleton.h"
 
 // ---- FlatPieceMaterial @ 00dabbac ----
 FlatPieceMaterial::FlatPieceMaterial()
@@ -14,8 +17,22 @@ FlatPieceMaterial::~FlatPieceMaterial()
 {
 }
 
-void FlatPieceMaterial::init(int)
+void FlatPieceMaterial::init(int arg1)
 {
+  /* 0x00dabbcc: 基类 init 后, 若 m_LoadOnlyLogic 未置位则以定义名(+0xb0)与 GameMod(+0x1c4)
+     创建渲染材质 (类型 1, 绘制类型 1) 存入 +0xa4. */
+  BlockMaterial::init(arg1);
+  if (BlockMaterial::m_LoadOnlyLogic != 0) {
+    return;
+  }
+  uint32_t const def = *thAt<0xc, uint32_t>(this);
+  BlockMaterialMgr *const mgr = Ogre::Singleton<BlockMaterialMgr>::ms_Singleton;
+  char const *const name = reinterpret_cast<char const *>(
+      static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(def + 0xb0))));
+  GameMod *const gameMod = reinterpret_cast<GameMod *>(
+      static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(def + 0x1c4))));
+  *thAt<0xa4, uint32_t>(this) = static_cast<uint32_t>(
+      mgr->createRenderMaterial(name, gameMod, 1, static_cast<BlockDrawType>(1), 0, 0));
 }
 
 // ---- getGeomName @ 0x00dab73c

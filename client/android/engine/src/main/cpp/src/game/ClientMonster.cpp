@@ -2770,13 +2770,10 @@ int ClientMonster::canSpawnHere(uintptr_t p1, uintptr_t p2) {
 }
 
 // ---- getAttackDist @ 0067fc14  (_ZN9ClientMob13getAttackDistEv)
-void ClientMonster::getAttackDist() {
-  uintptr_t v1 = 0;
-  uintptr_t v2 = 0;
-  uintptr_t v3 = 0;
-  stub_func_0x00a37cf4(*(uint32_t *)(fld_0x210_i32() + 0x144),uRam0067fc2c,
-                  fld_0x210_i32(),0x144,v3);
-  return;
+float ClientMonster::getAttackDist() {
+  uintptr_t const attrib = static_cast<uintptr_t>(fld_0x210_i32());
+  float const base = *reinterpret_cast<float const *>(attrib + 0x144);
+  return base * 100.0f;
 }
 
 // ---- doProjectileAttack @ 006872c0  (_ZN9ClientMob18doProjectileAttackEP11ClientActorifii)

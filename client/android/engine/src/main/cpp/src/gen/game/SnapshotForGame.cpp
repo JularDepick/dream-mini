@@ -4,6 +4,7 @@
 #include "ogre/core/OgreSingleton.h"
 #include "gen/render/Ogre_RenderSystem.h"
 #include "gen/th_abi.h"
+#include "gen/gnustl_abi.h"
 
 SnapshotForGame::SnapshotForGame()
 {
@@ -138,8 +139,22 @@ void SnapshotForGame::saveSnapshotByPath(char const*)
 {
 }
 
-void SnapshotForGame::setCurOwid(long long, int)
+void SnapshotForGame::setCurOwid(long long owid, int arg2)
 {
+  /* 0x009f5d74: 记录 owid(+0x10 8 字节) 与 +0x18 参数, 清空 +0x38 处的树并复位其哨兵, 再同步 +0x30 = +0x2c. */
+  char *const self = reinterpret_cast<char *>(this);
+  *reinterpret_cast<int64_t *>(self + 0x10) = static_cast<int64_t>(owid);
+  *reinterpret_cast<int32_t *>(self + 0x18) = arg2;
+  uint32_t const root = *reinterpret_cast<uint32_t *>(self + 0x40);
+  if (root != 0) {
+    gnustl_abi::rb_erase_trivial(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this) + 0x38), root);
+  }
+  *reinterpret_cast<uint32_t *>(self + 0x40) = 0;
+  *reinterpret_cast<uint32_t *>(self + 0x4c) = 0;
+  uint32_t const sentinel = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self + 0x3c));
+  *reinterpret_cast<uint32_t *>(self + 0x44) = sentinel;
+  *reinterpret_cast<uint32_t *>(self + 0x48) = sentinel;
+  *reinterpret_cast<uint32_t *>(self + 0x30) = *reinterpret_cast<uint32_t *>(self + 0x2c);
 }
 
 void SnapshotForGame::update()

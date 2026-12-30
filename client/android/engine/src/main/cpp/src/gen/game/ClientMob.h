@@ -63,7 +63,7 @@ public:
   virtual void updateHPProgress();  // vt[180]
   virtual undefined4 init(int);  // vt[181]
   virtual int canSpawnHere(World*, WCoord const&);  // vt[182]
-  virtual void getAttackDist();  // vt[183]
+  virtual float getAttackDist();  // vt[183]
   virtual void doProjectileAttack(ClientActor*, int, float, int, int);  // vt[184]
   virtual undefined4 sleepInBed(WCoord const&);  // vt[185]
   virtual void wakeUp();  // vt[186]

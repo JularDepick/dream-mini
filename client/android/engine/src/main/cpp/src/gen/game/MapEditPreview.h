@@ -38,7 +38,7 @@ public:
   void getPreBlocksWithParam(MAP_EDIT_PARAM*, MAP_EDIT_POS*, ClientPlayer*);  // 0x00794498
   void getPreContainBlockId();  // 0x007932ec
   int getSection(WCoord);  // 0x0079685c
-  void getSectionOrigin(WCoord);  // 0x007938f8
+  WCoord getSectionOrigin(WCoord);  // 0x007938f8
   int * getStackCopyPreBlocks();  // 0x007936b8
   void getStackCopyPreBlocksWithParam(MAP_EDIT_PARAM*, MAP_EDIT_POS*);  // 0x00795950
   int handleStackDirection(MAP_EDIT_POS*);  // 0x00792c8c

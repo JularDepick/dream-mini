@@ -213,8 +213,14 @@ int MapEditPreview::getSection(WCoord)
   return (int)0;
 }
 
-void MapEditPreview::getSectionOrigin(WCoord)
+WCoord MapEditPreview::getSectionOrigin(WCoord pos)
 {
+  /* 0x007938f8: 三轴坐标各自向 -inf 按 16 对齐 (Section 粒度). */
+  WCoord out;
+  out.x = pos.x & ~15;
+  out.y = pos.y & ~15;
+  out.z = pos.z & ~15;
+  return out;
 }
 
 int * MapEditPreview::getStackCopyPreBlocks()

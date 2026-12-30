@@ -3,6 +3,8 @@
 #include "gen/game/SolidBlockMaterial.h"
 #include "gen/th_abi.h"
 #include "gen/game/BaseSection.h"
+#include "gen/game/BlockMaterialMgr.h"
+#include "ogre/core/OgreSingleton.h"
 
 // ---- SolidBlockMaterial @ 006c20dc ----
 SolidBlockMaterial::SolidBlockMaterial()
@@ -16,8 +18,21 @@ SolidBlockMaterial::~SolidBlockMaterial()
 {
 }
 
-void SolidBlockMaterial::init(int)
+void SolidBlockMaterial::init(int arg1)
 {
+  /* 0x006c1964: 基类 init 后, 若 isUseCustomModel() 非零则以定义名(+0xb0)与 GameMod(+0x1c4)
+     创建渲染材质 (类型 1, 绘制类型 9) 存入 +0xa4. */
+  BlockMaterial::init(arg1);
+  if (isUseCustomModel() != 0) {
+    uint32_t const def = *thAt<0xc, uint32_t>(this);
+    BlockMaterialMgr *const mgr = Ogre::Singleton<BlockMaterialMgr>::ms_Singleton;
+    char const *const name = reinterpret_cast<char const *>(
+        static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(def + 0xb0))));
+    GameMod *const gameMod = reinterpret_cast<GameMod *>(
+        static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(def + 0x1c4))));
+    *thAt<0xa4, uint32_t>(this) = static_cast<uint32_t>(
+        mgr->createRenderMaterial(name, gameMod, 1, static_cast<BlockDrawType>(9), 0, 0));
+  }
 }
 
 int SolidBlockMaterial::getGeomName()

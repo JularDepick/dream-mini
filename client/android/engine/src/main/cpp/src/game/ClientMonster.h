@@ -73,7 +73,7 @@ public:
   // ---- 本类新增虚槽 ----
   virtual uint32_t init(int n1);  // vt[181] 新增
   virtual int canSpawnHere(uintptr_t p1, uintptr_t p2);  // vt[182] 新增
-  virtual void getAttackDist();  // vt[183] 新增
+  virtual float getAttackDist();  // vt[183] 新增
   virtual void doProjectileAttack(uintptr_t p1, int n2, float f3, int n4, int n5);  // vt[184] 新增
   virtual uint32_t sleepInBed(uintptr_t p1);  // vt[185] 新增
   virtual void wakeUp();  // vt[186] 新增

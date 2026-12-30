@@ -123,6 +123,7 @@
 #include "gen/game/BTreeIns.h"
 #include "gen/game/BackPackGrid.h"
 #include "gen/game/DefManager.h"
+#include "gen/game/GameMakerManager.h"
 #include "gen/game/EffectManager.h"
 #include "gen/game/WCoord.h"
 #include "game/World.h"
@@ -473,8 +474,23 @@ uint ClientMob::isSameTeam(ActorLiving*)
   return (uint)0;
 }
 
-void ClientMob::addGameScoreByRule(GAMEMAKER_RULE, int)
+void ClientMob::addGameScoreByRule(GAMEMAKER_RULE rule, int delta)
 {
+  /* 0x00680340: 取世界管理器 +0x18 的 GameMakerManager; 规则系数乘增量取整后加到本对象 +0x1c4 队伍. */
+  WorldManager *const wm = reinterpret_cast<WorldManager *>(g_WorldMgr);
+  if (wm == 0) {
+    return;
+  }
+  GameMakerManager *const gm = reinterpret_cast<GameMakerManager *>(
+      static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(wm) + 0x18)));
+  if (gm == 0) {
+    return;
+  }
+  uint32_t const optBits = gm->getRuleOptionVal(rule);
+  float opt;
+  __builtin_memcpy(&opt, &optBits, sizeof(opt));
+  int32_t const score = static_cast<int32_t>(opt * static_cast<float>(delta));
+  gm->addTeamScore(static_cast<int32_t>(*thAt<0x1c4, uint32_t>(this)), score);
 }
 
 undefined4 ClientMob::newActorBody()
@@ -522,8 +538,12 @@ int ClientMob::canSpawnHere(World*, WCoord const&)
   return (int)0;
 }
 
-void ClientMob::getAttackDist()
+float ClientMob::getAttackDist()
 {
+  /* 0x0067fc14: 攻击距离取属性对象 +0x144 的浮点值乘 100.0f. */
+  uintptr_t const attrib = *thAt<0x210, uintptr_t>(this);
+  float const base = *reinterpret_cast<float const *>(attrib + 0x144);
+  return base * 100.0f;
 }
 
 void ClientMob::doProjectileAttack(ClientActor*, int, float, int, int)

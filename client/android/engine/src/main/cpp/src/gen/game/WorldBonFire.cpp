@@ -4,6 +4,7 @@
 #include "gen/th_abi.h"
 #include "gen/game/_rebuild32.h"
 #include "gen/game/World.h"
+#include "gen/gnustl_abi.h"
 
 WorldBonFire::WorldBonFire()
 {
@@ -263,6 +264,17 @@ void WorldBonFire::unbindAllActors()
 
 void WorldBonFire::wakeMobAndEndAttract()
 {
+  /* 0x00727274: 清空 +0xb4 处的树, 复位哨兵与计数, 再调 changeAttractState(0). */
+  uint32_t const root = *thAt<0xbc, uint32_t>(this);
+  if (root != 0) {
+    gnustl_abi::rb_erase_trivial(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this) + 0xb4), root);
+  }
+  uint32_t const sentinel = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(thAt<0xb8>(this)));
+  *thAt<0xc0, uint32_t>(this) = sentinel;
+  *thAt<0xbc, uint32_t>(this) = 0;
+  *thAt<0xc4, uint32_t>(this) = sentinel;
+  *thAt<0xc8, uint32_t>(this) = 0;
+  changeAttractState(0);
 }
 
 static_assert(sizeof(WorldBonFire_layout32) == 244, "sizeof mismatch for WorldBonFire");
