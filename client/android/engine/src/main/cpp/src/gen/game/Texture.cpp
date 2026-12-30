@@ -4,6 +4,8 @@
 #include "gen/th_abi.h"
 #include "gen/game/_rebuild32.h"
 #include "gen/render/Ogre_UIRenderer.h"
+#include "gen/render/Ogre_Resource.h"
+#include "gen/render/Ogre_Texture.h"
 #include "gen/game/FrameManager.h"
 #include "ogre/core/OgreRoot.h"
 #include <cmath>
@@ -835,8 +837,20 @@ undefined4 Texture::getRelWidth()
   return (*(unsigned int *)((char *)thAt<0xb8>(this)));
 }
 
-void Texture::setMask(Ogre::Resource*)
+void Texture::setMask(Ogre::Resource* arg1)
 {
+  if (arg1 == 0) {
+    return;
+  }
+  uint32_t const oldMask = f00a4_u32;
+  Ogre::UIRenderer *const renderer =
+      reinterpret_cast<Ogre::UIRenderer *>(static_cast<uintptr_t>(iRam020e2900));
+  int outA;
+  int outB;
+  int const handle = renderer->AddTextureRes(arg1->getResourceName().c_str(),
+      reinterpret_cast<Ogre::Texture *>(arg1), &outA, &outB, 0);
+  f00a4_u32 = static_cast<uint32_t>(handle);
+  renderer->ReleaseUIRes(reinterpret_cast<void *>(static_cast<uintptr_t>(oldMask)));
 }
 
 void Texture::setMask(char const* arg1)

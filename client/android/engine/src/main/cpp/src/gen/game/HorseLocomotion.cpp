@@ -33,8 +33,26 @@ void HorseLocomotion::tick()
   LivingLocoMotion::tick();
 }
 
-void HorseLocomotion::getCollideBox(CollideAABB&)
+void HorseLocomotion::getCollideBox(CollideAABB& out)
 {
+  /* 0x00cfd6c4: +0xa4 对象 +0x40/+0x44 全零时取本对象 +0x28, 否则取 +0x3c0 对象 +4;
+     随后以 +0x24 半宽与 +0x3c/+0x40/+0x44/+0x2c 四项填充包围盒. */
+  uintptr_t const sub = *thAt<0xa4, uintptr_t>(this);
+  uint32_t center;
+  if ((*reinterpret_cast<uint32_t *>(sub + 0x40) | *reinterpret_cast<uint32_t *>(sub + 0x44)) != 0) {
+    center = *reinterpret_cast<uint32_t *>(*reinterpret_cast<uint32_t *>(sub + 0x3c0) + 4);
+  } else {
+    center = *thAt<0x28, uint32_t>(this);
+  }
+  int32_t const size = *thAt<0x24, int32_t>(this);
+  int32_t const half = (size + (size >> 31)) >> 1;
+  int32_t *const o = reinterpret_cast<int32_t *>(&out);
+  o[0] = *thAt<0x3c, int32_t>(this) - half;
+  o[1] = *thAt<0x40, int32_t>(this) - *thAt<0x2c, int32_t>(this);
+  o[2] = *thAt<0x44, int32_t>(this) - half;
+  o[3] = size;
+  o[4] = (int32_t)center;
+  o[5] = size;
 }
 
 undefined4 HorseLocomotion::canWalkOnLiquid(bool)

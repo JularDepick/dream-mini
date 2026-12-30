@@ -5,6 +5,7 @@
 #include "gen/render/Ogre_CullResult.h"
 #include "gen/game/_rebuild32.h"
 #include "gen/game/OrbLocoMotion.h"
+#include "gen/game/PlayerAttrib.h"
 
 typedef uintptr_t (*ui01_Fn)(...);
 
@@ -100,8 +101,21 @@ void ActorExpOrb::update(float)
 {
 }
 
-void ActorExpOrb::onCollideWithPlayer(ClientPlayer*)
+void ActorExpOrb::onCollideWithPlayer(ClientPlayer* player)
 {
+  /* 0x00cef5d4: +0x1c0 剩余计时未走完直接返回; 世界 vt[27] isGodMode 为 0 时把 +0x1bc 的经验
+     加到玩家 +0xb0 的属性对象; 随后调用玩家 vt[235] onPickupItem(this), 并给本对象置清理标记 10. */
+  if ((int32_t)f01c0_u32 > 0) {
+    return;
+  }
+  uintptr_t const world = *thAt<0x90, uintptr_t>(this);
+  uint32_t const god = (reinterpret_cast<uint32_t (*)(uintptr_t)>(*(uintptr_t *)(*(uintptr_t *)world + thVSlot<0x6c>())))(world);
+  if (god == 0) {
+    PlayerAttrib *const attrib = reinterpret_cast<PlayerAttrib *>(static_cast<uintptr_t>(*thAt<0xb0, uint32_t>(player)));
+    attrib->addExp((int32_t)f01bc_u32);
+  }
+  (reinterpret_cast<void (*)(uintptr_t, uintptr_t)>(*(uintptr_t *)(*(uintptr_t *)player + thVSlot<0x3ac>())))(reinterpret_cast<uintptr_t>(player), reinterpret_cast<uintptr_t>(this));
+  ClientActor::setNeedClear(10);
 }
 
 // ---- needWalkEffects @ 00cef44c
