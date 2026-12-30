@@ -2,6 +2,10 @@
 // class: GunLogical
 #include "gen/game/GunLogical.h"
 #include "gen/render/Ogre_Vector3.h"
+#include "gen/fullrt.h"
+
+static int32_t iTiClientPlayer = 0; /* 原库 GOT 槽 0x01bb6900, typeinfo for ClientPlayer */
+static int32_t iTiPlayerControl = 0; /* 原库 GOT 槽 0x01bb694c, typeinfo for PlayerControl */
 
 GunLogical::GunLogical()
 {
@@ -96,6 +100,15 @@ void GunLogical::reset()
 
 void GunLogical::resetRecoil()
 {
+  /* 0x0096c8cc: 把 +4 的持有者按 ClientPlayer->PlayerControl 转换后, 取 +0x60c 对象 +4 槽写回本对象 +0x2c. */
+  uintptr_t const owner = *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(this) + 4);
+  if (owner == 0) {
+    return;
+  }
+  uintptr_t const ctrl = __dynamic_cast(owner, *reinterpret_cast<uint32_t *>(&iTiClientPlayer),
+      *reinterpret_cast<uint32_t *>(&iTiPlayerControl), 0);
+  uintptr_t const p = *reinterpret_cast<uint32_t *>(ctrl + 0x60c);
+  *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(this) + 0x2c) = *reinterpret_cast<uint32_t *>(p + 4);
 }
 
 void GunLogical::setGunDef(GunDef const*)

@@ -2,6 +2,7 @@
 // class: BlockDirectionCommond
 #include "gen/game/BlockDirectionCommond.h"
 #include "gen/game/BaseSection.h"
+#include "gen/th_abi.h"
 
 BlockDirectionCommond::BlockDirectionCommond()
 {
@@ -50,8 +51,14 @@ undefined4 BlockDirectionCommond::getPlaceBlockData(World*, WCoord const&, Direc
   return (undefined4)(((d - 4u) <= 1u) ? 0u : d);
 }
 
-void BlockDirectionCommond::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+void BlockDirectionCommond::onBlockPlacedBy(World* world, WCoord const& pos, ClientPlayer* player)
 {
+  /* 0x00da1398: 取向移动器 +0xc 的朝向角, (yaw+180)/45+0.5 取整后 &7 为方向, 以数据层 2 写入方块. */
+  void *const p = reinterpret_cast<void *>(player);
+  uintptr_t const loco = *thAt<0xa8, uintptr_t>(p);
+  float const yaw = *reinterpret_cast<float const *>(loco + 0xc);
+  int32_t const dir = static_cast<int32_t>((yaw + 180.0f) / 45.0f + 0.5f) & 7;
+  (reinterpret_cast<void (*)(void *, void const *, int32_t, int32_t)>(*(uintptr_t *)(*(uintptr_t *)world + thVSlot<0x50>())))(world, &pos, dir, 2);
 }
 
 undefined4 BlockDirectionCommond::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

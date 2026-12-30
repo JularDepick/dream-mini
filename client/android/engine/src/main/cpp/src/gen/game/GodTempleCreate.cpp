@@ -155,6 +155,27 @@ void GodTempleCreate::initXZperiphery()
 
 void GodTempleCreate::initYAxisLayer()
 {
+  /* 0x00db5a44: 按配置 +0x8 的步长与 +0x10 的层数, 把每层起止区间展开写入 +0x10 数组,
+     计数存 +0x14, 随后调 initXZperiphery(). */
+  void *const cfg = reinterpret_cast<void *>(static_cast<uintptr_t>(*thAt<0x4, uint32_t>(this)));
+  int32_t const step = *reinterpret_cast<int32_t *>(static_cast<char *>(cfg) + 8);
+  int32_t const layers = *reinterpret_cast<int32_t *>(static_cast<char *>(cfg) + 0x10);
+  *thAt<0x14, int32_t>(this) = -1;
+  if (layers > 0) {
+    int32_t base = step;
+    for (int32_t i = 0; i < layers; ++i) {
+      if (step > 0) {
+        for (int32_t v = base - step; v < base; ++v) {
+          int32_t const idx = *thAt<0x14, int32_t>(this) + 1;
+          *thAt<0x14, int32_t>(this) = idx;
+          uint32_t const arr = *thAt<0x10, uint32_t>(this);
+          *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(arr + static_cast<uint32_t>(idx) * 4)) = v;
+        }
+      }
+      base += step;
+    }
+  }
+  initXZperiphery();
 }
 
 bool GodTempleCreate::isSpecialBlockSignRoomPos(int signBlockID)

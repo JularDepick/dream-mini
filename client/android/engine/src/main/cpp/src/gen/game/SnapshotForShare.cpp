@@ -5,6 +5,7 @@
 #include "gen/render/Ogre_RenderSystem.h"
 #include "gen/th_abi.h"
 #include "gen/gnustl_abi.h"
+#include "gen/render/Ogre_ScriptVM.h"
 
 SnapshotForShare::SnapshotForShare()
 {
@@ -100,6 +101,22 @@ void SnapshotForShare::setParam(int idx, _cg_tmpl_std_basic_string_char_std_char
 
 void SnapshotForShare::update()
 {
+  /* 0x009f6788: +0x38 就绪且 +0x2d 标志非零时, 渲染系统 +0x44 非零才动作: 清 +0x2d,
+     回调脚本 "OnSnapshotForShareFinished();", 重置设备丢失标记并置 +0x2c. */
+  if (f0038_ptr == 0 || f002d_u8 == 0) {
+    return;
+  }
+  Ogre::RenderSystem *const rs = Ogre::Singleton<Ogre::RenderSystem>::ms_Singleton;
+  if (*thAt<0x44, uint8_t>(rs) == 0) {
+    return;
+  }
+  f002d_u8 = 0;
+  Ogre::ScriptVM::game()->callString("OnSnapshotForShareFinished();", 0);
+  *thAt<0x40, int32_t>(rs) = -1;
+  *thAt<0x3c, uint32_t>(rs) = 0;
+  *thAt<0x44, uint8_t>(rs) = 0;
+  *thAt<0x45, uint8_t>(rs) = 0;
+  f002c_u8 = 1;
 }
 
 static_assert(sizeof(SnapshotForShare_layout32) == 60, "sizeof mismatch for SnapshotForShare");

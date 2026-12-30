@@ -96,8 +96,17 @@ void HomeLandAreaEffect::SetWorld(World *world)
   }
 }
 
-void HomeLandAreaEffect::UpdateSceneEffect(SceneEffectManager*)
+void HomeLandAreaEffect::UpdateSceneEffect(SceneEffectManager* mgr)
 {
+  /* 0x00e27b9c: 先清全部场景效果, 再按 +0x38..+0x3c 的 16 字节槽逐项重建. */
+  ClearAllSceneEffects(mgr);
+  uint32_t i = *thAt<0x38, uint32_t>(this);
+  uint32_t const end = *thAt<0x3c, uint32_t>(this);
+  while (i != end) {
+    int32_t const *const p = reinterpret_cast<int32_t const *>(static_cast<uintptr_t>(i));
+    CreateSceneEffect(mgr, p[0], p[1], p[2], p[3]);
+    i += 0x10;
+  }
 }
 
 static_assert(sizeof(HomeLandAreaEffect_layout32) == 80, "sizeof mismatch for HomeLandAreaEffect");

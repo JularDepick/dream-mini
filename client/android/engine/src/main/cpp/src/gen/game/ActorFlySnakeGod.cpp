@@ -68,8 +68,22 @@ void ActorFlySnakeGod::saveBossData(WorldBossData* a2)
   out[5] = f0280_u32;
 }
 
-void ActorFlySnakeGod::loadBossData(WorldBossData*)
+void ActorFlySnakeGod::loadBossData(WorldBossData* data)
 {
+  /* 0x00cf35d4: 依次恢复 +0xb0 对象 +8、+0x22c 与 +0x278/+0x27c/+0x280 三个坐标槽,
+     最后生成 0..360 度随机角并经 +0xa8 对象虚槽 5 下发. */
+  uint32_t const *const in = reinterpret_cast<uint32_t const *>(data);
+  uintptr_t const pb = rbGetPtrSlot(f00b0_ptr);
+  *reinterpret_cast<uint32_t *>(pb + 8) = in[1];
+  *thAt<0x22c, uint32_t>(this) = in[2];
+  *thAt<0x278, uint32_t>(this) = in[3];
+  *thAt<0x27c, uint32_t>(this) = in[4];
+  *thAt<0x280, uint32_t>(this) = in[5];
+  uintptr_t const obj = rbGetPtrSlot(f00a8_ptr);
+  uintptr_t const fn = *reinterpret_cast<uintptr_t *>(*reinterpret_cast<uintptr_t *>(obj) + 0x14);
+  float const angle = rb_asf(static_cast<uint32_t>(GenRandomFloat())) * 360.0f;
+  reinterpret_cast<void (*)(uintptr_t, uintptr_t, float, uint32_t)>(fn)(
+      obj, static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(thAt<0x278>(this))), angle, 0);
 }
 
 // ---- getBlockPathWeight @ 00cf3500
