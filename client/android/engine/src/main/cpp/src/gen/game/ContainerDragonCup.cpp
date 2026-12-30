@@ -3,6 +3,7 @@
 #include "gen/game/ContainerDragonCup.h"
 #include "gen/th_abi.h"
 #include "game/gp8_rt.h"
+#include "game/phys_globals.h"
 
 namespace {
 
@@ -88,6 +89,38 @@ undefined4 ContainerDragonCup::load(void const*)
 
 void ContainerDragonCup::updateTick()
 {
+  uint32_t v = f0050_u32;
+  if (v == 0) {
+    uint8_t const active = static_cast<uint8_t>(checkActive());
+    if (f0054_u8 != active) {
+      WorldManager *const wm = reinterpret_cast<WorldManager *>(g_WorldMgr);
+      if (active == 0) {
+        *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(wm) + 8) = 0;
+        *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(wm) + 0xc) = 0xffffffffu;
+        *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(wm) + 0x10) = 0;
+        uintptr_t const fx = gameSlotOf(f0058_u32);
+        if (fx != 0) {
+          *reinterpret_cast<uint8_t *>(fx + 4) = 1;
+          f0058_u32 = 0;
+        }
+      } else {
+        *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(wm) + 8) = f0028_u32;
+        *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(wm) + 0xc) = f002c_u32;
+        *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(wm) + 0x10) = f0030_u32;
+        if (gameSlotOf(f0058_u32) == 0) {
+          World *const world = reinterpret_cast<World *>(static_cast<uintptr_t>(f0020_ptr));
+          createFX(world);
+        }
+      }
+      f0054_u8 = active;
+    }
+    v = f0050_u32;
+  }
+  v += 1;
+  if (v > 0x13) {
+    v = 0;
+  }
+  f0050_u32 = v;
 }
 
 bool ContainerDragonCup::checkActive()

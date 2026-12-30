@@ -18,7 +18,7 @@ public:
   virtual void getRandomTreeGen(ChunkRandGen*);  // vt[4]
   // ---- non-virtual member functions ----
   int * createEcosystem(BiomeDef const*);  // 0x0098f1c8
-  void getGrassColor();  // 0x0098ebf4
+  uint32_t getGrassColor();  // 0x0098ebf4
   undefined4 getLeafColor();  // 0x0098ec18
   int getSpawnMobs(MOB_TYPE, int);  // 0x0098ec24
   // ---- fields (offset / type / confidence), from struct-extract ----

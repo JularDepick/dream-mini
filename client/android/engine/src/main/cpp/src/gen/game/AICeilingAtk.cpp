@@ -5,6 +5,8 @@
 #include "gen/game/ClientActor.h"
 #include "gen/game/ClientMob.h"
 #include "common/stubs.h"
+#include "gen/game/WCoord.h"
+#include "gen/game/ClientActorMgr.h"
 
 AICeilingAtk::AICeilingAtk()
 {
@@ -38,6 +40,35 @@ void AICeilingAtk::start()
 
 void AICeilingAtk::reset()
 {
+  uintptr_t const mob = *thAt<8, uintptr_t>(this);
+  uintptr_t const path = *reinterpret_cast<uintptr_t *>(mob + 0xbc);
+  if (path != 0) {
+    reinterpret_cast<NavigationPath *>(path)->clearPathEntity();
+  }
+  int32_t const lo = *thAt<0x18, uint32_t>(this);
+  int32_t const hi = *thAt<0x1c, uint32_t>(this);
+  if ((lo | hi) != 0) {
+    uintptr_t const mgr = reinterpret_cast<ClientActor *>(mob)->getActorMgr();
+    if (mgr != 0) {
+      ClientPlayer *const player = reinterpret_cast<ClientActorMgr *>(mgr)->findPlayerByUin(lo);
+      if (player != 0) {
+        *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(player) + 0x458) = 0;
+      }
+    }
+  }
+  *reinterpret_cast<uint8_t *>(mob + 0xcc) = 1;
+  WCoord w = {};
+  w.x = 0;
+  w.y = 0x78;
+  w.z = 0;
+  int64_t const bindId = -((int64_t)lo | ((int64_t)hi << 32));
+  (*(void (*)(void *, int64_t, WCoord const *, bool))(
+      *reinterpret_cast<uintptr_t *>(mob) + thVSlot<0x228>()))(
+          reinterpret_cast<void *>(mob), bindId, &w, false);
+  *thAt<0x28, uint32_t>(this) = 0;
+  *reinterpret_cast<uint8_t *>(reinterpret_cast<char *>(this) + 0x20) = 0;
+  *thAt<0x18, uint32_t>(this) = 0;
+  *thAt<0x1c, uint32_t>(this) = 0;
 }
 
 void AICeilingAtk::update()

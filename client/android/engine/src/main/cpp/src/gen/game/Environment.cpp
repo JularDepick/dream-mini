@@ -13,6 +13,8 @@
 #include "pb/generated/game_common_pb.h"
 #include "gen/game/MpActorManager.h"
 #include "game/ClientPlayer.h"
+#include "game/World.h"
+#include "gen/game/WCoord.h"
 
 namespace {
 
@@ -324,6 +326,26 @@ void Environment::toggleThunder()
 
 void Environment::updateWeaterForecastBlock()
 {
+  if (f0004_ptr == 0) {
+    return;
+  }
+  World *const world = reinterpret_cast<World *>(static_cast<uintptr_t>(f0004_ptr));
+  WCoord *it = reinterpret_cast<WCoord *>(static_cast<uintptr_t>(f008c_ptr));
+  while (it != reinterpret_cast<WCoord *>(static_cast<uintptr_t>(f0090_ptr))) {
+    uint32_t const id = (*(uint32_t (*)(void *, WCoord const *))(
+        *(uintptr_t *)world + thVSlot<0x3c>()))(world, it);
+    if (id == 0x245) {
+      (*(void (*)(void *, WCoord const *, bool))(*(uintptr_t *)world + thVSlot<0x68>()))(
+          world, it, true);
+      ++it;
+      continue;
+    }
+    WCoord *const end = reinterpret_cast<WCoord *>(static_cast<uintptr_t>(f0090_ptr));
+    for (WCoord *p = it; p + 1 < end; ++p) {
+      *p = p[1];
+    }
+    f0090_ptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(end - 1));
+  }
 }
 
 void Environment::updateWeather()

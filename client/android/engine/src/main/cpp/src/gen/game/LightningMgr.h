@@ -18,7 +18,7 @@ public:
   void addLightning(WCoord*, WCoord*);  // 0x00deb1f8
   void addRect(int, WCoord, WCoord const&);  // 0x00deb408
   void effectToActor(WCoord*, WCoord*);  // 0x00deb120
-  void getLightningImpactFactor(WCoord);  // 0x00deb38c
+  float getLightningImpactFactor(WCoord);  // 0x00deb38c
   int getLightningNum();  // 0x00deb36c
   void update(unsigned int);  // 0x00deb6e0
   // ---- fields (offset / type / confidence), from struct-extract ----

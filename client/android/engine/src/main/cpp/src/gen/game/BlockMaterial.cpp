@@ -6,6 +6,9 @@
 #include "gen/game/WCoord.h"
 #include "game/World.h"
 #include "gen/game/ClientActorMgr.h"
+#include "ogre/core/OgreSingleton.h"
+#include "gen/game/BlockMaterialMgr.h"
+#include "gen/render/Ogre_FixedString.h"
 
 BlockMaterial::BlockMaterial()
 {
@@ -87,6 +90,17 @@ void BlockMaterial::init(int)
 
 void BlockMaterial::changeGeom()
 {
+  char const *const geom = reinterpret_cast<char const *>(static_cast<uintptr_t>(getGeomName()));
+  if (geom == 0 || geom[0] == 0) {
+    return;
+  }
+  Ogre::FixedString const fs(geom);
+  BlockMaterialMgr *const mgr = Ogre::Singleton<BlockMaterialMgr>::ms_Singleton;
+  undefined4 const tpl = mgr->getGeomTemplate(fs);
+  Ogre::FixedString::release(const_cast<char *>(fs.c_str()));
+  if (tpl != 0) {
+    f0014_u32 = static_cast<uint32_t>(tpl);
+  }
 }
 
 // ---- hasGeom @ 006c0948

@@ -107,8 +107,23 @@ void HomlandPlantContainer::setIsBeHarvest(bool arg1)
   return;
 }
 
-void HomlandPlantContainer::setText3DPos(WCoord)
+void HomlandPlantContainer::setText3DPos(WCoord coord)
 {
+  f0094_u32 = static_cast<uint32_t>(coord.x);
+  *thAt<0x98, uint32_t>(this) = static_cast<uint32_t>(coord.y);
+  *thAt<0x9c, uint32_t>(this) = static_cast<uint32_t>(coord.z);
+  uintptr_t const obj = gameSlotOf(f0050_ptr);
+  if (obj == 0 || *thAt<0x84, uint8_t>(this) == 0) {
+    return;
+  }
+  int32_t const px = (static_cast<int32_t>(f0028_u32) * 100 + 0x32 + coord.x) * 10;
+  int32_t const py = (static_cast<int32_t>(f002c_u32) * 100 + 0x32 + coord.y) * 10;
+  int32_t const pz = (static_cast<int32_t>(f0030_u32) * 100 + 0x32 + coord.z) * 10;
+  *reinterpret_cast<int32_t *>(obj + 8) = px;
+  *reinterpret_cast<int32_t *>(obj + 0xc) = py;
+  *reinterpret_cast<int32_t *>(obj + 0x10) = pz;
+  (*(void (*)(void *))(*reinterpret_cast<uintptr_t *>(obj) + thVSlot<0x44>()))(
+      reinterpret_cast<void *>(obj));
 }
 
 static_assert(sizeof(HomlandPlantContainer_layout32) == 168, "sizeof mismatch for HomlandPlantContainer");

@@ -459,8 +459,24 @@ uint VehicleMgr::getRealPosByBit(int arg1, int arg2)
   return v;
 }
 
-void VehicleMgr::goInOutVehicleWorkshop(bool, WCoord)
+void VehicleMgr::goInOutVehicleWorkshop(bool b, WCoord coord)
 {
+  if (!b || (f004c_u32 == static_cast<uint32_t>(coord.x) &&
+             f0050_u32 == static_cast<uint32_t>(coord.y) &&
+             f0054_u32 == static_cast<uint32_t>(coord.z))) {
+    clearWorkshopEndLink();
+    f004c_u32 = 0;
+    f0050_u32 = 0;
+    f0054_u32 = 0;
+  } else {
+    f004c_u32 = static_cast<uint32_t>(coord.x);
+    f0050_u32 = static_cast<uint32_t>(coord.y);
+    f0054_u32 = static_cast<uint32_t>(coord.z);
+  }
+  *reinterpret_cast<uint64_t *>(reinterpret_cast<char *>(this) + 0xc0) = 0;
+  f00e0_ptr = 0;
+  f00e4_ptr = 0;
+  f00e8_ptr = 0;
 }
 
 void VehicleMgr::interruptVehicleBuild(World*, WCoord, WCoord, int, ContainerWorkshop*, int, _cg_tmpl_std_vector_BlockData_std_allocator_BlockData&)

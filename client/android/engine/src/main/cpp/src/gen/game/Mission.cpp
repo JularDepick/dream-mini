@@ -4,6 +4,7 @@
 #include "gen/game/WCoord.h"
 #include "gen/th_abi.h"
 #include "gen/game/ISearch.h"
+#include "gen/game/Astar.h"
 
 Mission::Mission()
 {
@@ -47,6 +48,13 @@ void Mission::createASEnvironmentOptions()
 
 void Mission::createSearch()
 {
+  uintptr_t const old = f0050_ptr;
+  if (old != 0) {
+    delete reinterpret_cast<Astar *>(old);
+    f0050_ptr = 0;
+  }
+  Astar *const search = new Astar(1.0, 2, 0, static_cast<int>(f0004_u32));
+  f0050_ptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(search));
 }
 
 void Mission::getMap(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord, WCoord, WCoord)

@@ -3,6 +3,9 @@
 #include "gen/game/ContainerWorksite.h"
 #include "gen/game/WCoord.h"
 #include "gen/th_abi.h"
+#include "game/ClientManager.h"
+#include "ogre/core/OgreSingleton.h"
+#include "gen/physics/PhysicsBuildingAssemble.h"
 
 ContainerWorksite::ContainerWorksite()
 {
@@ -93,8 +96,14 @@ void ContainerWorksite::calculateConnectMap()
 {
 }
 
-void ContainerWorksite::createMachine(World*, WCoord, WCoord, int)
+void ContainerWorksite::createMachine(World* world, WCoord c1, WCoord c2, int a4)
 {
+  ClientManager *const cm = Ogre::Singleton<ClientManager>::ms_Singleton;
+  if (cm == nullptr || cm->getApiId() != 0x3e7u) {
+    return;
+  }
+  int *const result = PhysicsBuildingAssemble::create(world, c1, c2, a4, this);
+  f009c_u32 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(result));
 }
 
 // ---- initMachine @ 0x0071c0fc ----

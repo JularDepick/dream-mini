@@ -2,6 +2,8 @@
 // class: ContainerOneQuarterBlock
 #include "gen/game/ContainerOneQuarterBlock.h"
 #include "gen/th_abi.h"
+#include <cstring>
+#include <new>
 
 ContainerOneQuarterBlock::ContainerOneQuarterBlock()
 {
@@ -75,8 +77,97 @@ void ContainerOneQuarterBlock::convertRotateByBluePrint(int arg1)
   }
 }
 
-void ContainerOneQuarterBlock::addBlockDataByPlace(int, Ogre::Vector3 const&, bool, int)
+void ContainerOneQuarterBlock::addBlockDataByPlace(int a1, Ogre::Vector3 const& pos, bool b, int a4)
 {
+  int32_t cur = static_cast<int32_t>(f0050_u32);
+  if (cur < 0) {
+    int32_t np = cur;
+    if (static_cast<uint32_t>(a1 - 4) <= 1u) {
+      np = 0;
+    } else if (a1 <= 1) {
+      np = 1;
+    } else if (static_cast<uint32_t>(a1 - 2) <= 1u) {
+      np = 2;
+    }
+    if (np != cur) {
+      f0050_u32 = static_cast<uint32_t>(np);
+    }
+  }
+  int32_t const index = static_cast<int32_t>(getPlacePosIndex(pos, b, a4));
+  if (index < 0) {
+    return;
+  }
+  if (f0058_u32 == f005c_u32) {
+    uint32_t const capBytes = f005c_u32 - f0054_u32;
+    uint32_t const newCapBytes = capBytes == 0 ? 16 : capBytes * 2;
+    void *const mem = ::operator new(newCapBytes);
+    uint32_t const used = f0058_u32 - f0054_u32;
+    if (used != 0) {
+      ::memcpy(mem, reinterpret_cast<void *>(static_cast<uintptr_t>(f0054_u32)), used);
+    }
+    if (f0054_u32 != 0) {
+      ::operator delete(reinterpret_cast<void *>(static_cast<uintptr_t>(f0054_u32)));
+    }
+    f0054_u32 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem));
+    f0058_u32 = f0054_u32 + used;
+    f005c_u32 = f0054_u32 + newCapBytes;
+  }
+  *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(f0058_u32)) = index;
+  f0058_u32 += 4;
+}
+
+void ContainerOneQuarterBlock::getBlockGeomID(int* out1, int* out2)
+{
+  uint32_t *const begin = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(f0054_u32));
+  uint32_t *const end = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(f0058_u32));
+  size_t const n = static_cast<size_t>(end - begin);
+  for (size_t i = 0; i < n; ++i) {
+    uint32_t const v = begin[i];
+    if (f0050_u32 == 0) {
+      out1[i] = static_cast<int>(v);
+      out2[i] = static_cast<int>(v);
+    } else {
+      uint32_t const sign = v >> 31;
+      int32_t const first = (static_cast<int32_t>(v + sign) >> 1) + 1;
+      int32_t const low = static_cast<int32_t>((v + sign) & 1u) - static_cast<int32_t>(sign);
+      uint32_t const mode = f0050_u32;
+      uint32_t const msign = mode >> 31;
+      int32_t const base = (static_cast<int32_t>(mode + msign) >> 1) << 1;
+      out1[i] = first;
+      out2[i] = base + low;
+    }
+  }
+}
+
+void ContainerOneQuarterBlock::changeDataByRotateBluePrint(int a1)
+{
+  uint32_t *const begin = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(f0054_u32));
+  uint32_t *const end = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(f0058_u32));
+  size_t const n = static_cast<size_t>(end - begin);
+  uint32_t const r7 = static_cast<uint32_t>(a1) & ~4u;
+  uint32_t const r8 = static_cast<uint32_t>(a1 - 3);
+  for (size_t i = 0; i < n; ++i) {
+    int32_t const mode = static_cast<int32_t>(f0050_u32);
+    if (static_cast<uint32_t>(mode - 1) > 1u) {
+      continue;
+    }
+    bool change = false;
+    if (r7 == 2) {
+      change = true;
+    } else if (mode == 1) {
+      if (r8 <= 1u || a1 == 1) {
+        change = true;
+      }
+    } else if (mode == 2) {
+      if (a1 == 5 || a1 == 1) {
+        change = true;
+      }
+    }
+    if (change) {
+      uint32_t v = begin[i];
+      begin[i] = (v & 1u) != 0 ? v - 1 : v + 1;
+    }
+  }
 }
 
 undefined4 ContainerOneQuarterBlock::canPlacedAgain(Ogre::Vector3 const&, bool, int)
@@ -84,17 +175,9 @@ undefined4 ContainerOneQuarterBlock::canPlacedAgain(Ogre::Vector3 const&, bool, 
   return (undefined4)0;
 }
 
-void ContainerOneQuarterBlock::changeDataByRotateBluePrint(int)
-{
-}
-
 undefined4 ContainerOneQuarterBlock::createCollideData(CollisionDetect*, WCoord const&)
 {
   return (undefined4)0;
-}
-
-void ContainerOneQuarterBlock::getBlockGeomID(int*, int*)
-{
 }
 
 undefined4 ContainerOneQuarterBlock::getPlacePosIndex(Ogre::Vector3 const&, bool, int)

@@ -5,6 +5,7 @@
 #include "gen/game/_rebuild32.h"
 #include <new>
 #include "gen/th_abi.h"
+#include <cmath>
 
 LightningMgr::LightningMgr()
 {
@@ -43,8 +44,19 @@ void LightningMgr::effectToActor(WCoord*, WCoord*)
 {
 }
 
-void LightningMgr::getLightningImpactFactor(WCoord)
+float LightningMgr::getLightningImpactFactor(WCoord coord)
 {
+  float result = 0.0f;
+  for (uintptr_t p = *thAt<4, uintptr_t>(this); p != *thAt<8, uintptr_t>(this); p += 0x1c) {
+    int32_t const dx = coord.x - *reinterpret_cast<int32_t *>(p);
+    int32_t const dz = coord.z - *reinterpret_cast<int32_t *>(p + 8);
+    float const dist = std::sqrt(static_cast<float>(dx * dx + dz * dz));
+    float const factor = 1.0f - dist / 14000.0f;
+    if (factor > 0.0f) {
+      result = factor;
+    }
+  }
+  return result;
 }
 
 // ---- getLightningNum @ 00deb36c

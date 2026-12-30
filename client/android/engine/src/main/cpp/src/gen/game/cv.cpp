@@ -17,6 +17,15 @@
 #include <cstring>
 
 extern "C" signed char* cvGetSeqElem(CvSeq const* seq, int index);
+extern "C" void cvSeqPush(CvSeq*, void const*);
+extern "C" void cvSeqPop(CvSeq*, void*);
+extern "C" void cvSeqPushFront(CvSeq*, void const*);
+extern "C" void cvSeqPopFront(CvSeq*, void*);
+extern "C" void cvSeqRemove(CvSeq*, int);
+extern "C" void cvClearSeq(CvSeq*);
+extern "C" void cvSeqInsertSlice(CvSeq*, int, void const*);
+extern "C" void cvSeqRemoveSlice(CvSeq*, CvSlice);
+extern "C" void cvWriteReal(void*, double);
 
 namespace {
 /* 对应原库 noArray() 的空输出占位, 供原库以 noArray() 转调的包装函数使用. */
@@ -269,8 +278,9 @@ void cv::circle(cv::Mat&, _cg_tmpl_cv_Point_int, int, _cg_tmpl_cv_Scalar_double_
 {
 }
 
-void cv::clearSeq(CvSeq*)
+void cv::clearSeq(CvSeq* seq)
 {
+  cvClearSeq(seq);
 }
 
 void cv::clipLine(_cg_tmpl_cv_Rect_int, _cg_tmpl_cv_Point_int, _cg_tmpl_cv_Point_int)
@@ -1115,32 +1125,39 @@ void cv::sepFilter2D(cv::_InputArray const&, cv::_OutputArray const&, int, cv::_
 {
 }
 
-void cv::seqInsertSlice(CvSeq*, int, void const*)
+void cv::seqInsertSlice(CvSeq* seq, int index, void const* array)
 {
+  cvSeqInsertSlice(seq, index, array);
 }
 
-void cv::seqPop(CvSeq*, void*)
+void cv::seqPop(CvSeq* seq, void* elem)
 {
+  cvSeqPop(seq, elem);
 }
 
-void cv::seqPopFront(CvSeq*, void*)
+void cv::seqPopFront(CvSeq* seq, void* elem)
 {
+  cvSeqPopFront(seq, elem);
 }
 
-void cv::seqPush(CvSeq*, void const*)
+void cv::seqPush(CvSeq* seq, void const* elem)
 {
+  cvSeqPush(seq, elem);
 }
 
-void cv::seqPushFront(CvSeq*, void const*)
+void cv::seqPushFront(CvSeq* seq, void const* elem)
 {
+  cvSeqPushFront(seq, elem);
 }
 
-void cv::seqRemove(CvSeq*, int)
+void cv::seqRemove(CvSeq* seq, int index)
 {
+  cvSeqRemove(seq, index);
 }
 
-void cv::seqRemoveSlice(CvSeq*, CvSlice)
+void cv::seqRemoveSlice(CvSeq* seq, CvSlice slice)
 {
+  cvSeqRemoveSlice(seq, slice);
 }
 
 void * cv::setBreakOnError(bool)
@@ -1332,6 +1349,7 @@ void cv::write(cv::FileStorage&, _cg_tmpl_std_basic_string_char_std_char_traits_
 {
 }
 
-void cv::writeScalar(cv::FileStorage&, double)
+void cv::writeScalar(cv::FileStorage& fs, double value)
 {
+  cvWriteReal(*reinterpret_cast<void **>(reinterpret_cast<char *>(&fs) + 4), value);
 }

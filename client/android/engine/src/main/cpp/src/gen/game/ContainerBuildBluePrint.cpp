@@ -156,8 +156,18 @@ undefined4 ContainerBuildBluePrint::getBPDataStr()
   return (undefined4)0;
 }
 
-void ContainerBuildBluePrint::setRateByPower(int)
+void ContainerBuildBluePrint::setRateByPower(int power)
 {
+  if (power <= 0) {
+    *reinterpret_cast<int32_t *>(reinterpret_cast<char *>(this) + 0x46c4) = -1;
+  } else {
+    int32_t &v = *reinterpret_cast<int32_t *>(reinterpret_cast<char *>(this) + 0x46c8);
+    if (v == -2) {
+      v = 0;
+    }
+    *reinterpret_cast<int32_t *>(reinterpret_cast<char *>(this) + 0x46c4) = 0x10 - power;
+  }
+  markRelativeBlocksForUpdate();
 }
 
 undefined4 ContainerBuildBluePrint::outsideWorkArea()

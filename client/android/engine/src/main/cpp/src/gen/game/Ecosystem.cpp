@@ -77,8 +77,14 @@ int * Ecosystem::createEcosystem(BiomeDef const*)
   return 0;
 }
 
-void Ecosystem::getGrassColor()
+uint32_t Ecosystem::getGrassColor()
 {
+  uint32_t const v = *reinterpret_cast<uint32_t *>(*thAt<4, uintptr_t>(this) + 0x64);
+  uint32_t out = v & 0xff00ffffu;
+  out |= (v << 24) >> 8;
+  out &= ~0xffu;
+  out |= (v << 8) >> 24;
+  return out;
 }
 
 undefined4 Ecosystem::getLeafColor()

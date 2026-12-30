@@ -4,6 +4,10 @@
 #include "gen/game/BlockTransfer.h"
 #include "game/ClientPlayer.h"
 #include "gen/game/RenderBlockMaterial.h"
+#include "gen/game/BlockMaterial.h"
+#include "gen/game/WorldContainerMgr.h"
+#include "gen/game/WorldTransferContainer.h"
+#include "game/World.h"
 
 // ---- BlockTransfer @ 006efe60 ----
 BlockTransfer::BlockTransfer()
@@ -58,12 +62,47 @@ undefined4 BlockTransfer::createContainer(World*, WCoord const&)
   return (undefined4)0;
 }
 
-void BlockTransfer::onBlockAdded(World*, WCoord const&)
+void BlockTransfer::onBlockAdded(World* world, WCoord const& pos)
 {
+  BlockMaterial::onBlockAdded(world, pos);
+  WorldContainerMgr *const mgr = reinterpret_cast<WorldContainerMgr *>(
+      static_cast<uintptr_t>(world->getContainerMgr()));
+  uintptr_t const container = mgr == nullptr ? 0 :
+      (*(uintptr_t (*)(void *, WCoord const *))(*(uintptr_t *)mgr + thVSlot<0x14>()))(mgr, &pos);
+  bool isTransfer = false;
+  if (container != 0) {
+    uint32_t const type = (*(uint32_t (*)(void *))(*(uintptr_t *)container + thVSlot<0x3c>()))(
+        reinterpret_cast<void *>(container));
+    isTransfer = type == 0x34;
+  }
+  if (!isTransfer && mgr != nullptr) {
+    WorldTransferContainer *const nc = new WorldTransferContainer(
+        pos, static_cast<int>(world->getCurMapID()));
+    (*(void (*)(void *, void *, bool))(*(uintptr_t *)mgr + 8))(mgr, nc, true);
+  }
+  needNotify(world, pos);
+  world->notifyBlockSides(reinterpret_cast<uintptr_t>(&pos), static_cast<int>(f0008_u32));
 }
 
-void BlockTransfer::onBlockRemoved(World*, WCoord const&, int, int)
+void BlockTransfer::onBlockRemoved(World* world, WCoord const& pos, int a3, int a4)
 {
+  BlockMaterial::onBlockRemoved(world, pos, a3, a4);
+  WorldContainerMgr *const mgr = reinterpret_cast<WorldContainerMgr *>(
+      static_cast<uintptr_t>(world->getContainerMgr()));
+  uintptr_t const container = mgr == nullptr ? 0 :
+      (*(uintptr_t (*)(void *, WCoord const *))(*(uintptr_t *)mgr + thVSlot<0x14>()))(mgr, &pos);
+  if (container != 0) {
+    uint32_t const type = (*(uint32_t (*)(void *))(*(uintptr_t *)container + thVSlot<0x3c>()))(
+        reinterpret_cast<void *>(container));
+    if (type == 0x34) {
+      *reinterpret_cast<uint32_t *>(container + 0x50) = 0;
+      *reinterpret_cast<uint32_t *>(container + 0x54) = 0;
+      *reinterpret_cast<uint32_t *>(container + 0x58) = 0;
+      *reinterpret_cast<uint32_t *>(container + 0x60) = 0;
+      (*(void (*)(void *, WCoord const *))(*(uintptr_t *)mgr + thVSlot<0xc>()))(mgr, &pos);
+    }
+  }
+  world->notifyBlockSides(reinterpret_cast<uintptr_t>(&pos), static_cast<int>(f0008_u32));
 }
 
 // ---- onBlockPlacedBy @ 006efa0c ----

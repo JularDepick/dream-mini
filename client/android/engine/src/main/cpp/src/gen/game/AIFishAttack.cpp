@@ -7,6 +7,9 @@
 #include "game/ClientPlayer.h"
 #include "game/World.h"
 #include "gen/th_abi.h"
+#include "gen/game/WCoord.h"
+#include "gen/game/ClientActorMgr.h"
+#include "gen/game/ClientActor.h"
 
 
 
@@ -53,6 +56,17 @@ int AIFishAttack::continueRun()
 
 void AIFishAttack::start()
 {
+  *thAt<0x24, uint32_t>(this) = 0;
+  uintptr_t const data = *thAt<0x10, uintptr_t>(this);
+  *reinterpret_cast<uint32_t *>(data + 0x13c) = *thAt<0xc, uint32_t>(this);
+  *reinterpret_cast<uint8_t *>(data + 0x134) = 1;
+  ClientActor *const mob = reinterpret_cast<ClientActor *>(*thAt<8, uintptr_t>(this));
+  ClientActor *const target = reinterpret_cast<ClientActor *>(static_cast<uintptr_t>(mob->getToAttackTarget()));
+  WCoord const *const pos = reinterpret_cast<WCoord const *>(static_cast<uintptr_t>(target->getPosition()));
+  *reinterpret_cast<int32_t *>(data + 0x118) = pos->x;
+  *reinterpret_cast<int32_t *>(data + 0x11c) = pos->y + 100;
+  *reinterpret_cast<int32_t *>(data + 0x120) = pos->z;
+  *reinterpret_cast<uint32_t *>(data + 0x158) |= 0x800u;
 }
 
 // ---- reset @ 006ad454

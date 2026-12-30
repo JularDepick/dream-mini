@@ -16,7 +16,7 @@ public:
   virtual void init(World*, WCoord, WCoord, int, ContainerWorksite*);  // vt[2]
   // ---- non-virtual member functions ----
   void create();  // 0x00d7afc8
-  int * create(World*, WCoord, WCoord, int, ContainerWorksite*);  // 0x00d7b1a8
+  static int * create(World*, WCoord, WCoord, int, ContainerWorksite*);  // 0x00d7b1a8
   void initBlocks();  // 0x00d7ae58
   // ---- fields (offset / type / confidence), from struct-extract ----
   // f0004_unknown: width unknown (guess)

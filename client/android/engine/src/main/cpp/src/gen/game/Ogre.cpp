@@ -408,8 +408,13 @@ undefined4 Ogre::GetEnvParamName(int)
   return (undefined4)0;
 }
 
-void Ogre::GetMachineLocation(double&, double&)
+extern "C" double GetLocationLongitude();
+extern "C" double GetLocationLatitude();
+
+void Ogre::GetMachineLocation(double& longitude, double& latitude)
 {
+  longitude = GetLocationLongitude();
+  latitude = GetLocationLatitude();
 }
 
 int Ogre::GetMaterialProperName(Ogre::ENV_ParamEnum)

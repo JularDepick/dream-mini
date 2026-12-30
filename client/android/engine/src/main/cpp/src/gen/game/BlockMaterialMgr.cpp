@@ -11,6 +11,7 @@
 #include "gen/gnustl_abi.h"
 #include "game/DefManager.h"
 #include "ogre/core/OgreSingleton.h"
+#include "gen/physics/BlockMaterialMgrBGLoadTask.h"
 
 extern "C" undefined4 *g_DefManager_singleton;
 
@@ -206,8 +207,13 @@ undefined4 BlockMaterialMgr::initStep(int)
   return (undefined4)0;
 }
 
+extern "C" void bmLoadTaskAdd(Ogre::BGTask *) __asm__("_ZN4Ogre12BGThreadTask7addTaskEPNS_6BGTaskE");
+
 undefined4 BlockMaterialMgr::loadGeom()
 {
+  BlockMaterialMgrBGLoadTask *const task = new BlockMaterialMgrBGLoadTask();
+  bmLoadTaskAdd(task);
+  return (undefined4)0;
 }
 
 int BlockMaterialMgr::loadGeomFile()

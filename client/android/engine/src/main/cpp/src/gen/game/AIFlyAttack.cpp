@@ -6,6 +6,8 @@
 #include "gen/th_abi.h"
 #include "gen/game/ActorVision.h"
 #include "gen/game/ClientActor.h"
+#include "gen/game/WCoord.h"
+#include "gen/game/ClientActorMgr.h"
 
 
 
@@ -58,6 +60,28 @@ int AIFlyAttack::continueRun()
 
 void AIFlyAttack::start()
 {
+  *thAt<0x24, uint32_t>(this) = 0;
+  uintptr_t const data = *thAt<0x10, uintptr_t>(this);
+  if (data == 0) {
+    return;
+  }
+  *reinterpret_cast<uint32_t *>(data + 0x13c) = *thAt<0xc, uint32_t>(this);
+  *reinterpret_cast<uint8_t *>(data + 0x134) = 1;
+  uintptr_t const mobRaw = *thAt<8, uintptr_t>(this);
+  if (mobRaw == 0) {
+    return;
+  }
+  ClientActor *const mob = reinterpret_cast<ClientActor *>(mobRaw);
+  uintptr_t const targetRaw = static_cast<uintptr_t>(mob->getToAttackTarget());
+  if (targetRaw == 0) {
+    return;
+  }
+  ClientActor *const target = reinterpret_cast<ClientActor *>(targetRaw);
+  WCoord const *const pos = reinterpret_cast<WCoord const *>(static_cast<uintptr_t>(target->getPosition()));
+  *reinterpret_cast<int32_t *>(data + 0x118) = pos->x;
+  *reinterpret_cast<int32_t *>(data + 0x11c) = pos->y + 100;
+  *reinterpret_cast<int32_t *>(data + 0x120) = pos->z;
+  *reinterpret_cast<uint32_t *>(data + 0x158) |= 0x800u;
 }
 
 // ---- reset @ 006adf9c

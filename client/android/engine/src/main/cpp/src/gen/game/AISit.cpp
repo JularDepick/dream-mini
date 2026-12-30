@@ -2,6 +2,8 @@
 // class: AISit
 #include "gen/game/AISit.h"
 #include "gen/th_abi.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/NavigationPath.h"
 
 
 
@@ -26,6 +28,24 @@ undefined4 AISit::willRun()
 
 void AISit::start()
 {
+  uintptr_t const mob = *thAt<8, uintptr_t>(this);
+  uintptr_t const obj = *reinterpret_cast<uintptr_t *>(mob + 0x210);
+  if (obj != 0 && *reinterpret_cast<int32_t *>(obj) == 0xdb2) {
+    uint32_t const vol = (*(uint32_t (*)(void *))(
+        *reinterpret_cast<uintptr_t *>(mob) + thVSlot<0x290>()))(reinterpret_cast<void *>(mob));
+    uint32_t const pitch = (*(uint32_t (*)(void *))(
+        *reinterpret_cast<uintptr_t *>(mob) + thVSlot<0x294>()))(reinterpret_cast<void *>(mob));
+    float fvol;
+    float fpitch;
+    __builtin_memcpy(&fvol, &vol, sizeof(fvol));
+    __builtin_memcpy(&fpitch, &pitch, sizeof(fpitch));
+    reinterpret_cast<ClientActor *>(mob)->playSound((uintptr_t)"ent.3506.sit", fvol, fpitch, 3);
+  }
+  uintptr_t const path = *reinterpret_cast<uintptr_t *>(mob + 0xbc);
+  if (path != 0) {
+    reinterpret_cast<NavigationPath *>(path)->clearPathEntity();
+  }
+  *thAtU<0x98, uint32_t>(mob) |= 0x200u;
 }
 
 // ---- reset @ 0x006ba040 ----

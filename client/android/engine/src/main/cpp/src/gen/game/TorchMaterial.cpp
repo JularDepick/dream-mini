@@ -7,6 +7,8 @@
 #include "gen/game/BlockGeomTemplate.h"
 #include "gen/physics/CollisionDetect.h"
 #include <cstdint>
+#include "game/World.h"
+#include "game/gt13_globals.h"
 
 typedef uintptr_t (*r94UiFn)(...);
 
@@ -90,8 +92,32 @@ void TorchMaterial::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
 {
 }
 
-void TorchMaterial::onNotify(World*, WCoord const&, int)
+void TorchMaterial::onNotify(World* world, WCoord const& pos, int)
 {
+  if (checkDrop(world, pos) != 0) {
+    return;
+  }
+  if (world->getCurMapID() > 1) {
+    return;
+  }
+  if (f0008_u32 != 0x331) {
+    return;
+  }
+  for (int i = 0; i < 6; ++i) {
+    WCoord np;
+    np.x = pos.x + g_DirectionCoord[3 * i];
+    np.y = pos.y + g_DirectionCoord[3 * i + 1];
+    np.z = pos.z + g_DirectionCoord[3 * i + 2];
+    uint32_t const id = (*(uint32_t (*)(void *, WCoord const *))(
+        *(uintptr_t *)world + thVSlot<0x3c>()))(world, &np);
+    if (id == 0x14) {
+      return;
+    }
+  }
+  uint32_t const data = (*(uint32_t (*)(void *, WCoord const *))(
+      *(uintptr_t *)world + thVSlot<0x40>()))(world, &pos);
+  world->setBlockAll(reinterpret_cast<uintptr_t>(&pos), 0x416,
+                     static_cast<int>(data), 3, false);
 }
 
 uint TorchMaterial::canPutOntoPos(WorldProxy*, WCoord const&)

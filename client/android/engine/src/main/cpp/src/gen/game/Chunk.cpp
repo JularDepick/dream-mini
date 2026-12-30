@@ -821,8 +821,21 @@ void Chunk::updateSkylightNeighborHeight(int a1, int a2, int a3, int a4)
   *thAt<0x55e, uint8_t>(this) = 1;
 }
 
+void updateSkylightFast(Chunk *chunk);
+
 void Chunk::updateSkylight_do()
 {
+  uint32_t box[6];
+  box[0] = f0110_u32 - 8;
+  box[1] = f0114_u32 - 8;
+  box[2] = f0118_u32 - 8;
+  box[3] = f0110_u32 + 0x18;
+  box[4] = f0114_u32 + 0x18;
+  box[5] = f0118_u32 + 0x18;
+  void *const world = reinterpret_cast<void *>(static_cast<uintptr_t>(f0600_ptr));
+  if ((*(uint32_t (*)(void *, void *))(*(uintptr_t *)world + thVSlot<0x24>()))(world, box) != 0) {
+    updateSkylightFast(this);
+  }
 }
 
 unsigned char Chunk::ms_RelightBlock = 0;

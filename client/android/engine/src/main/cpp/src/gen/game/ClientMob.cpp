@@ -463,6 +463,19 @@ void ClientMob::playHurtSound()
 
 void ClientMob::playDeathSound()
 {
+  uintptr_t const body = *thAt<0x210, uint32_t>(this);
+  char const *const name = reinterpret_cast<char const *>(body + 0x260);
+  if (*reinterpret_cast<int8_t const *>(name) == 0) {
+    ActorLiving::playDeathSound();
+    return;
+  }
+  uintptr_t const vt = *reinterpret_cast<uintptr_t *>(this);
+  uint32_t const pitchBits = (*(uint32_t (*)(void *))(vt + thVSlot<0x294>()))(this);
+  uint32_t const volBits = (*(uint32_t (*)(void *))(vt + thVSlot<0x290>()))(this);
+  union { uint32_t u; float f; } vol, pitch;
+  vol.u = volBits;
+  pitch.u = pitchBits;
+  playSound(reinterpret_cast<uintptr_t>(name), vol.f, pitch.f, 3);
 }
 
 void ClientMob::playStepSound()

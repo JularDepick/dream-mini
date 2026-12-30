@@ -3,6 +3,8 @@
 #include "gen/game/AISleep.h"
 #include "gen/game/ClientActor.h"
 #include "gen/th_abi.h"
+#include "gen/game/NavigationPath.h"
+#include "stubs.h"
 
 
 
@@ -51,6 +53,18 @@ int AISleep::continueRun()
    而 GenRandomFloat 在全仓无声明 (见 ClientActorBlockLaser.cpp 同因跳过), 故留空. */
 void AISleep::start()
 {
+  uintptr_t const mob = *thAt<8, uintptr_t>(this);
+  *thAt<0xc, uint32_t>(this) = *thAt<0x10, uint32_t>(this);
+  uintptr_t const path = *reinterpret_cast<uintptr_t *>(mob + 0xbc);
+  if (path != 0) {
+    reinterpret_cast<NavigationPath *>(path)->clearPathEntity();
+  }
+  *thAtU<0x98, uint32_t>(mob) |= 0x800u;
+  (*(void (*)(uintptr_t, int32_t))(
+      *reinterpret_cast<uintptr_t *>(mob) + thVSlot<0x148>()))(mob, 0x1d);
+  float const u = GenRandomFloat() * 0.4f + 0.8f;
+  float const v = GenRandomFloat() * 0.4f + 0.8f;
+  reinterpret_cast<ClientActor *>(mob)->playSound((uintptr_t)"ent.3402.sleep", u, v, 3);
 }
 
 /* 0x006ba9d8: 清 f000c, 清 mob+0x98 的 0x800 位, 再经虚槽 0x14c 给 mob 传 0x1d. */

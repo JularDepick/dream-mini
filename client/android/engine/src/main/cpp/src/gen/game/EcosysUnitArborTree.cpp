@@ -3,6 +3,7 @@
 #include "gen/game/EcosysUnitArborTree.h"
 #include "gen/game/WCoord.h"
 #include "gen/th_abi.h"
+#include "gen/game/ChunkRandGen.h"
 
 EcosysUnitArborTree::EcosysUnitArborTree()
 {
@@ -76,8 +77,22 @@ bool EcosysUnitArborTree::generateBranchLeafData(_cg_ns_EcosysUnitArborTree_Gene
   return (bool)0;
 }
 
-void EcosysUnitArborTree::generateBranchLeafLarge(_cg_ns_EcosysUnitArborTree_GenerateInfo&, WCoord const&, WCoord const&)
+void EcosysUnitArborTree::generateBranchLeafLarge(_cg_ns_EcosysUnitArborTree_GenerateInfo& info,
+    WCoord const& a, WCoord const& b)
 {
+  reinterpret_cast<ChunkRandGen *>(static_cast<uintptr_t>(
+      *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(&info) + 4)))->_dorand48();
+  WCoord pos;
+  pos.x = a.x;
+  pos.y = b.y;
+  pos.z = a.z;
+  ChunkRandGen *const rng = reinterpret_cast<ChunkRandGen *>(static_cast<uintptr_t>(
+      *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(&info) + 4)));
+  if ((*reinterpret_cast<uint16_t *>(reinterpret_cast<char *>(rng) + 2) & 1) != 0) {
+    generateBranchLeafBucket(info, pos);
+  } else {
+    generateBranchLeafUmbrella(info, pos);
+  }
 }
 
 undefined4 EcosysUnitArborTree::generateBranchLeafSmall(_cg_ns_EcosysUnitArborTree_GenerateInfo& info, WCoord const& center)

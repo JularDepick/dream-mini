@@ -2,6 +2,7 @@
 // class: UndoOperationManager
 #include "gen/game/UndoOperationManager.h"
 #include "gen/game/WCoord.h"
+#include "gen/game/UndoOperation.h"
 
 UndoOperationManager::UndoOperationManager()
 {
@@ -28,8 +29,9 @@ void UndoOperationManager::clearJimuMap(_cg_tmpl_std_basic_string_char_std_char_
 {
 }
 
-void UndoOperationManager::createRolePosOper(int, WCoord, float, WCoord, float)
+int UndoOperationManager::createRolePosOper(int, WCoord, float, WCoord, float)
 {
+  return 0;
 }
 
 int UndoOperationManager::createSetBlockOper(WCoord, int, int, int, int)
@@ -113,8 +115,13 @@ void UndoOperationManager::saveOperation(UndoOperation*, bool, int)
 {
 }
 
-void UndoOperationManager::saveRolePosOperation(int, WCoord, float, WCoord, float)
+void UndoOperationManager::saveRolePosOperation(int a1, WCoord c1, float f1, WCoord c2, float f2)
 {
+  if (isSwitchOpen() != 0) {
+    UndoOperation *const oper = reinterpret_cast<UndoOperation *>(static_cast<uintptr_t>(
+        createRolePosOper(a1, c1, f1, c2, f2)));
+    saveOperation(oper, true, -1);
+  }
 }
 
 void UndoOperationManager::saveSetBlockOperation(WCoord arg1, int arg2, int arg3, int arg4, int arg5)
