@@ -6,8 +6,8 @@
 #include "gen/types.h"
 
 namespace ozcollide {
-void distancePointToBox(ozcollide::Vec3f const&, ozcollide::Box const&, ozcollide::Vec3f*);  // 0x01191fd4
-void distancePointToLine(ozcollide::Vec3f const&, ozcollide::Vec3f const&, ozcollide::Vec3f const&, ozcollide::Vec3f*);  // 0x0119213c
+float distancePointToBox(ozcollide::Vec3f const&, ozcollide::Box const&, ozcollide::Vec3f*);  // 0x01191fd4
+float distancePointToLine(ozcollide::Vec3f const&, ozcollide::Vec3f const&, ozcollide::Vec3f const&, ozcollide::Vec3f*);  // 0x0119213c
 float intersectRayBox(ozcollide::Vec3f const&, ozcollide::Vec3f const&, ozcollide::Box const&, float&, float&);  // 0x0118d784
 void intersectRaySphere(ozcollide::Vec3f const&, ozcollide::Vec3f const&, ozcollide::Vec3f const&, float);  // 0x01192498
 bool intersectionLinePlane(ozcollide::Vec3f const&, ozcollide::Vec3f const&, ozcollide::Plane const&, ozcollide::Vec3f*);  // 0x0118dd78

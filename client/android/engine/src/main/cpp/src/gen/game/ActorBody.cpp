@@ -2354,6 +2354,14 @@ void ActorBody::updateLookAt()
 
 void ActorBody::updatePlayAnim()
 {
+  /* 0x00ce2210: +0x3c 角色非空时取虚槽 getRunWalkFactor 的位模式转 float, 转发给带参重载. */
+  if (f003c_ptr != 0) {
+    ClientActor *const actor = reinterpret_cast<ClientActor *>(static_cast<uintptr_t>(f003c_ptr));
+    uint32_t const bits = actor->getRunWalkFactor();
+    float factor;
+    std::memcpy(&factor, &bits, sizeof(factor));
+    updatePlayAnim(factor);
+  }
 }
 
 void ActorBody::updateRenderYawOffset()

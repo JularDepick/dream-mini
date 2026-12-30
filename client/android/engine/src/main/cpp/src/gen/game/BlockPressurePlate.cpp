@@ -137,8 +137,12 @@ undefined4 BlockPressurePlate::getTickRandomly()
   return 1;
 }
 
-void BlockPressurePlate::blockTick(World*, WCoord const&)
+void BlockPressurePlate::blockTick(World* world, WCoord const& pos)
 {
+  /* 0x006d3f98: 世界方块数据位 0 置位时, 调 setStateIfMobInteractsWithPlate(..., 15). */
+  if ((static_cast<uint32_t>(world->getBlockData(reinterpret_cast<uintptr_t>(&pos))) & 1u) != 0u) {
+    setStateIfMobInteractsWithPlate(world, pos, 15);
+  }
 }
 
 // ---- getTickInterval @ 006d3f74

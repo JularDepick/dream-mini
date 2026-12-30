@@ -147,7 +147,8 @@ undefined4 ActorLiving::getScale()
 // ---- updateScale @ 00d63340
 void ActorLiving::updateScale()
 {
-  // 原库只经 vptr+0x12c 取函数指针并做多实参间接调用; vptr 区跳过, 目标签名不定, 跳过整个函数.
+  /* 原库只经 vptr+0x12c (槽 75 setScale) 以 0.0f 调用, 走正常虚调用. */
+  setScale(0.0f);
 }
 
 // ---- setCustomScale @ 0x00d63350

@@ -9,6 +9,10 @@
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
 #include "gen/render/Ogre_PhysXScene.h"
 
+/* 原库自由函数, 仓库未生成声明, 本地补原型. */
+void findBlockIn6Direction(World *world, int a2,
+    _cg_tmpl_std_vector_WCoord_std_allocator_WCoord &out, WCoord const &pos, int a5);
+
 WorldMeasureDistance::WorldMeasureDistance()
 {
 }
@@ -73,6 +77,18 @@ void WorldMeasureDistance::updateDisplay(float)
 
 void WorldMeasureDistance::OnBlockChanged()
 {
+  /* 0x0072167c: 清空 +0x54 的 WCoord 向量 (尾=头), 按 +0x24 世界或 +0x20 备用对象
+     调 findBlockIn6Direction(+0x50 参数, 向量, +0x28 坐标, 0x13 或 0x40). */
+  f0058_ptr = f0054_ptr;
+  int const p50 = static_cast<int>(f0050_u32);
+  _cg_tmpl_std_vector_WCoord_std_allocator_WCoord *const vec =
+      reinterpret_cast<_cg_tmpl_std_vector_WCoord_std_allocator_WCoord *>(thAt<0x54>(this));
+  WCoord const *const coord = reinterpret_cast<WCoord const *>(thAt<0x28>(this));
+  if (f0024_ptr != 0) {
+    findBlockIn6Direction(reinterpret_cast<World *>(static_cast<uintptr_t>(f0024_ptr)), p50, *vec, *coord, 0x13);
+  } else if (f0020_ptr != 0) {
+    findBlockIn6Direction(reinterpret_cast<World *>(static_cast<uintptr_t>(f0020_ptr)), p50, *vec, *coord, 0x40);
+  }
 }
 
 void WorldMeasureDistance::UpdateFindPos()

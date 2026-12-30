@@ -7,6 +7,7 @@
 #include "gen/gnustl_abi.h"
 #include "gen/th_abi.h"
 #include "gen/game/BackPackGrid.h"
+#include "game/phys_globals.h"
 
 WorldBonFire::WorldBonFire()
 {
@@ -258,8 +259,31 @@ void WorldBonFire::setGridItemId(int itemId)
       *reinterpret_cast<uintptr_t *>(vt + thVSlot<0xc>()))(this, *thAt<0x4, uint32_t>(this));
 }
 
-void WorldBonFire::setHeat(int)
+void WorldBonFire::setHeat(int heat)
 {
+  /* 0x00722954: 写 +0x8c 热量并按 g_WorldMgr+0x48 对象 +0x44c 上限钳制;
+     由非正转正时用 100*getRoastCountDown(+0x98)/getHeatWeakRate(getFireStatus()) 更新 +0x94. */
+  int32_t maxHeat = 0;
+  if (g_WorldMgr != nullptr) {
+    uintptr_t const params = *reinterpret_cast<uint32_t *>(static_cast<char *>(g_WorldMgr) + 0x48);
+    if (params != 0) {
+      maxHeat = *reinterpret_cast<int32_t *>(params + 0x44c);
+    }
+  }
+  if (heat > 0 && f008c_u32 <= 0) {
+    f008c_u32 = static_cast<uint32_t>(heat);
+    if (heat > maxHeat) {
+      f008c_u32 = static_cast<uint32_t>(maxHeat);
+    }
+    int32_t const roast = static_cast<int32_t>(getRoastCountDown(static_cast<int>(f0098_u32)));
+    int32_t const weak = static_cast<int32_t>(getHeatWeakRate(getFireStatus()));
+    f0094_u32 = static_cast<uint32_t>((100 * roast) / weak);
+  } else {
+    f008c_u32 = static_cast<uint32_t>(heat);
+    if (heat > maxHeat) {
+      f008c_u32 = static_cast<uint32_t>(maxHeat);
+    }
+  }
 }
 
 void WorldBonFire::unbindActor(long long)

@@ -3,6 +3,7 @@
 #include "gen/game/Ecosystem.h"
 #include "gen/game/EcosysFunctor.h"
 #include "gen/th_abi.h"
+#include "gen/game/ChunkRandGen.h"
 
 // ---- Ecosystem @ 0x0098eb94 ----
 Ecosystem::Ecosystem()
@@ -62,8 +63,13 @@ void Ecosystem::addEcoUnits(WorldProxy* param_2, ChunkRandGen* param_3, int para
   return;
 }
 
-void Ecosystem::getRandomTreeGen(ChunkRandGen*)
+void Ecosystem::getRandomTreeGen(ChunkRandGen* generator)
 {
+  /* 0x0098e3f8: 推进随机序列后, 种子对 10 取余非 0 取 +0x98, 否则取 +0x9c;
+     虚槽头文件按 void 声明, 只保留同一条件选择. */
+  generator->_dorand48();
+  uint32_t const seed = (static_cast<uint32_t>(generator->f0004_u16) << 16) | generator->f0002_u16;
+  (void)(((seed % 10u) != 0u) ? *thAt<0x98, uintptr_t>(this) : *thAt<0x9c, uintptr_t>(this));
 }
 
 int * Ecosystem::createEcosystem(BiomeDef const*)
