@@ -7,9 +7,15 @@
 #include "gen/game/BaseSection.h"
 #include "gen/game/WCoord.h"
 #include "gen/physics/CollisionDetect.h"
+#include "gen/game/BlockMaterialMgr.h"
+#include "gen/game/ModelBlockMaterial.h"
+#include "ogre/core/OgreSingleton.h"
 
 static intptr_t uRam00dc75a0 = 0;
 static intptr_t uRam00dc75a4 = 0;
+
+static int32_t iTiBlockMaterial = 0;
+static int32_t iTiModelBlockMaterial = 0;
 
 LilyPadMaterial::LilyPadMaterial()
 {
@@ -76,8 +82,25 @@ undefined4 LilyPadMaterial::canAttachedToMecha(int arg1, DirectionType arg2, int
   return 0;
 }
 
-void LilyPadMaterial::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float)
+void LilyPadMaterial::dropBlockAsItem(World* world, WCoord const& pos, int arg3,
+                                      BLOCK_MINE_TYPE type, float f)
 {
+  if (blockdata2Item(arg3) == 0xfa) {
+    BlockMaterialMgr* const mgr = Ogre::Singleton<BlockMaterialMgr>::ms_Singleton;
+    BlockMaterial* const mtl = reinterpret_cast<BlockMaterial*>(
+        static_cast<uintptr_t>(mgr->getMaterial(0xfa)));
+    if (mtl != 0) {
+      ModelBlockMaterial* const cast = reinterpret_cast<ModelBlockMaterial*>(__dynamic_cast(
+          reinterpret_cast<void*>(mtl),
+          *(uint32_t*)(uintptr_t)&iTiBlockMaterial,
+          *(uint32_t*)(uintptr_t)&iTiModelBlockMaterial, 0));
+      if (cast != 0) {
+        cast->dropBlockAsItem(world, pos, 0, static_cast<BLOCK_MINE_TYPE>(1), f);
+        return;
+      }
+    }
+  }
+  BlockMaterial::dropBlockAsItem(world, pos, arg3, type, f);
 }
 
 // ---- getRenderColor @ 0x00dc72a8

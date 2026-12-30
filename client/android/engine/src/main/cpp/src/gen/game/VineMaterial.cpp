@@ -4,7 +4,7 @@
 #include "gen/th_abi.h"
 #include "gen/game/_rebuild32.h"
 #include "gen/game/RenderBlockMaterial.h"
-
+#include "game/World.h"
 VineMaterial::VineMaterial()
 {
 }
@@ -59,8 +59,16 @@ undefined4 VineMaterial::getPlaceBlockData(World*, WCoord const&, DirectionType 
   return (undefined4)arg3;
 }
 
-void VineMaterial::onNotify(World*, WCoord const&, int)
+void VineMaterial::onNotify(World* world, WCoord const& pos, int)
 {
+  if (world->onServer() == 0) {
+    return;
+  }
+  if (canVineStay(world, pos) != 0) {
+    return;
+  }
+  dropBlockAsItem(world, pos, 0, static_cast<BLOCK_MINE_TYPE>(1), 1.0f);
+  world->setBlockAir(reinterpret_cast<uintptr_t>(&pos), 3);
 }
 
 bool VineMaterial::canPutOntoFace(WorldProxy*, WCoord const&, int)

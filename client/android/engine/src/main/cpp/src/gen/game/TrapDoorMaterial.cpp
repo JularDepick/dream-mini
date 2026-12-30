@@ -7,6 +7,11 @@
 #include "gen/th_abi.h"
 #include "gen/game/BlockMaterialMgr.h"
 #include "ogre/core/OgreSingleton.h"
+#include "gen/game/VehicleWorld.h"
+#include "game/ActorVehicleAssemble.h"
+
+static int32_t iTiWorld = 0;
+static int32_t iTiVehicleWorld = 0;
 
 TrapDoorMaterial::TrapDoorMaterial()
 {
@@ -199,8 +204,24 @@ int * TrapDoorMaterial::newObject()
   return (int *)new TrapDoorMaterial();
 }
 
-void TrapDoorMaterial::onPoweredBlockChange(World*, WCoord const&, bool)
+void TrapDoorMaterial::onPoweredBlockChange(World* world, WCoord const& pos, bool powered)
 {
+  uintptr_t const at = reinterpret_cast<uintptr_t>(&pos);
+  int const data = world->getBlockData(at);
+  if (((data >> 3) & 1) == static_cast<int>(powered)) {
+    return;
+  }
+  world->setBlockData(at, data ^ 8, 3);
+  if (world->isVehicleWorld() == 0) {
+    return;
+  }
+  VehicleWorld* const vw = reinterpret_cast<VehicleWorld*>(__dynamic_cast(
+      reinterpret_cast<void*>(world),
+      *(uint32_t*)(uintptr_t)&iTiWorld,
+      *(uint32_t*)(uintptr_t)&iTiVehicleWorld, 0));
+  ActorVehicleAssemble* const asm_ = reinterpret_cast<ActorVehicleAssemble*>(
+      *thAt<0x614, uint32_t>(vw));
+  asm_->changeDistortionmesh(reinterpret_cast<uintptr_t>(&pos));
 }
 
 static_assert(sizeof(TrapDoorMaterial_layout32) == 168, "sizeof mismatch for TrapDoorMaterial");

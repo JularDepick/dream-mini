@@ -8,7 +8,7 @@
 #include "gen/game/WorldContainerMgr.h"
 #include "gen/game/ContainerOneQuarterBlock.h"
 #include "gen/physics/CollisionDetect.h"
-
+#include "gen/game/StatisticRainforest.h"
 static int32_t iTiWorldContainer = 0; /* 原库 GOT 槽 0x01bb6920, typeinfo for WorldContainer */
 static int32_t iTiContainerOneQuarterBlock = 0; /* 原库 GOT 槽 0x01bb73a8, typeinfo for ContainerOneQuarterBlock */
 
@@ -82,8 +82,16 @@ undefined4 BlockOneQuarter::hasContainer()
   return 1;
 }
 
-void BlockOneQuarter::onBlockAdded(World*, WCoord const&)
+void BlockOneQuarter::onBlockAdded(World* world, WCoord const& pos)
 {
+  BlockMaterial::onBlockAdded(world, pos);
+  StatisticRainforest* stat = reinterpret_cast<StatisticRainforest*>(
+      static_cast<uintptr_t>(StatisticRainforest::instance));
+  if (stat == 0) {
+    stat = new StatisticRainforest();
+    StatisticRainforest::instance = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(stat));
+  }
+  stat->onCondition_AddBlock(static_cast<int>(*thAt<8, int>(this)), 1);
 }
 
 void BlockOneQuarter::onBlockRemoved(World*, WCoord const&, int, int)

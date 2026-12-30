@@ -2,7 +2,7 @@
 // class: BlockSticker
 #include "gen/game/BlockSticker.h"
 #include "gen/th_abi.h"
-
+#include "game/World.h"
 // ---- BlockSticker @ 006eade4 ----
 BlockSticker::BlockSticker()
 {
@@ -40,8 +40,16 @@ void BlockSticker::onBlockPlacedBy(World* a1, WCoord const& a2, ClientPlayer* a3
   ((void (*)(uintptr_t, World*, WCoord const&, uint32_t, ClientPlayer*, void*))(*(uintptr_t*)(vt + thVSlot<0xa8>())))((uintptr_t)this, a1, a2, 0u, a3, zero);
 }
 
-void BlockSticker::onNotify(World*, WCoord const&, int)
+void BlockSticker::onNotify(World* world, WCoord const& pos, int)
 {
+  if (world->onServer() == 0) {
+    return;
+  }
+  if (canStickerStay(world, pos) != 0) {
+    return;
+  }
+  dropBlockAsItem(world, pos, 0, static_cast<BLOCK_MINE_TYPE>(1), 1.0f);
+  world->setBlockAir(reinterpret_cast<uintptr_t>(&pos), 3);
 }
 
 bool BlockSticker::canPutOntoFace(WorldProxy*, WCoord const&, int)

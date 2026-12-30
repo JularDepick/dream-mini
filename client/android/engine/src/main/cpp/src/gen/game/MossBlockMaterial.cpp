@@ -2,7 +2,7 @@
 // class: MossBlockMaterial
 #include "gen/game/MossBlockMaterial.h"
 #include "gen/game/RenderBlockMaterial.h"
-
+#include "game/World.h"
 MossBlockMaterial::MossBlockMaterial()
 {
 }
@@ -40,8 +40,16 @@ undefined4 MossBlockMaterial::getPlaceBlockData(World*, WCoord const&, Direction
   return (undefined4)arg3;
 }
 
-void MossBlockMaterial::onNotify(World*, WCoord const&, int)
+void MossBlockMaterial::onNotify(World* world, WCoord const& pos, int)
 {
+  if (world->onServer() == 0) {
+    return;
+  }
+  if (canStay(world, pos) != 0) {
+    return;
+  }
+  dropBlockAsItem(world, pos, 0, static_cast<BLOCK_MINE_TYPE>(1), 1.0f);
+  world->setBlockAir(reinterpret_cast<uintptr_t>(&pos), 3);
 }
 
 bool MossBlockMaterial::canPutOntoFace(WorldProxy*, WCoord const&, int)
