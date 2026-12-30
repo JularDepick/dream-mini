@@ -42,6 +42,29 @@ void AIHunger::start()
 
 void AIHunger::reset()
 {
+  f0020_u32 = 0;
+  uintptr_t const mob = static_cast<uintptr_t>(f0008_ptr);
+  if (mob == 0) {
+    return;
+  }
+  *reinterpret_cast<uint32_t *>(mob + 0x98) &= 0xff7fffffU;
+  if (f0018_u32 == 0) {
+    (*(void (**)(uintptr_t, char const *, uint32_t))(
+        *reinterpret_cast<uintptr_t *>(mob) + thVSlot<0x128>()))(mob, "NPCAI_hungry", 1);
+    return;
+  }
+  if (f0018_u32 != 1) {
+    return;
+  }
+  uintptr_t const body = static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(mob + 0x70));
+  if (body == 0) {
+    return;
+  }
+  uintptr_t const p = static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(body + 0x120));
+  *reinterpret_cast<uint32_t *>(p + 0x150) = 0;
+  *reinterpret_cast<uint32_t *>(p + 0x15c) = 0xffffffffU;
+  *reinterpret_cast<uint32_t *>(p + 0x160) = 62;
+  *reinterpret_cast<uint32_t *>(p + 0x164) = 62;
 }
 
 void AIHunger::update()

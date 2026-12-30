@@ -6,6 +6,9 @@
 #include <cstring>
 #include "stubs.h"
 
+static int32_t iTiActorLocoMotion = 0;
+static int32_t iTiFlyLocomotion = 0;
+
 
 
 static int32_t iRam006bf32c = 0;
@@ -113,6 +116,32 @@ void AIWizardProjectileAttack::start()
 
 void AIWizardProjectileAttack::reset()
 {
+  f0010_u32 = 0;
+  f0014_u32 = 0;
+  f001c_u32 = 0xffffffffU;
+  f0028_u32 = 0;
+  uintptr_t const mob = static_cast<uintptr_t>(f0008_ptr);
+  if (mob == 0) {
+    return;
+  }
+  uint32_t const loco = *reinterpret_cast<uint32_t *>(mob + 0xa8);
+  if (loco == 0) {
+    return;
+  }
+  uintptr_t const cast = reinterpret_cast<uintptr_t>(__dynamic_cast(
+      reinterpret_cast<void *>(static_cast<uintptr_t>(loco)),
+      *reinterpret_cast<uint32_t *>(&iTiActorLocoMotion),
+      *reinterpret_cast<uint32_t *>(&iTiFlyLocomotion), 0));
+  if (cast == 0) {
+    return;
+  }
+  *reinterpret_cast<float *>(cast + 0x13c) = 1.0f;
+  *reinterpret_cast<uint8_t *>(cast + 0x134) = 0;
+  uint32_t v = *reinterpret_cast<uint32_t *>(cast + 0x158);
+  if ((v & 0x800) == 0x800) {
+    v ^= 0x800;
+  }
+  *reinterpret_cast<uint32_t *>(cast + 0x158) = v;
 }
 
 void AIWizardProjectileAttack::update()

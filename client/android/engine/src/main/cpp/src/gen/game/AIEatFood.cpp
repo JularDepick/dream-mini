@@ -40,6 +40,28 @@ void AIEatFood::start()
 
 void AIEatFood::reset()
 {
+  uintptr_t const mob = static_cast<uintptr_t>(f0008_ptr);
+  if (f0028_u8 == 0) {
+    *reinterpret_cast<uint32_t *>(mob + 0x98) &= 0xff7fffffU;
+    if (f0014_u32 == 0) {
+      (*(void (**)(uintptr_t, char const *, uint32_t))(
+          *reinterpret_cast<uintptr_t *>(mob) + thVSlot<0x128>()))(mob, "NPCAI_hungry", 1);
+    } else if (f0014_u32 == 1) {
+      uintptr_t const body = static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(mob + 0x70));
+      if (body != 0) {
+        uintptr_t const p = static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(body + 0x120));
+        *reinterpret_cast<uint32_t *>(p + 0x150) = 0;
+        *reinterpret_cast<uint32_t *>(p + 0x15c) = 0xffffffffU;
+        *reinterpret_cast<uint32_t *>(p + 0x160) = 62;
+        *reinterpret_cast<uint32_t *>(p + 0x164) = 62;
+      }
+    }
+  } else {
+    *reinterpret_cast<uint32_t *>(mob + 0x98) &= 0xffffdfffU;
+  }
+  f0024_u32 = 0;
+  f0020_u32 = 0;
+  f0028_u8 = 0;
 }
 
 void AIEatFood::update()
