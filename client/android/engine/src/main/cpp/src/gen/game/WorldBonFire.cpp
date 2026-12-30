@@ -5,6 +5,8 @@
 #include "gen/game/_rebuild32.h"
 #include "gen/game/World.h"
 #include "gen/gnustl_abi.h"
+#include "gen/th_abi.h"
+#include "gen/game/BackPackGrid.h"
 
 WorldBonFire::WorldBonFire()
 {
@@ -246,8 +248,14 @@ void WorldBonFire::modArrive()
   return;
 }
 
-void WorldBonFire::setGridItemId(int)
+void WorldBonFire::setGridItemId(int itemId)
 {
+  /* 0x00728a68: 往 +0x50 内嵌 BackPackGrid 写数量 1/耐久 -1/空串两槽, 再调 afterChangeGrid(+4 值). */
+  BackPackGrid *const grid = reinterpret_cast<BackPackGrid *>(thAt<0x50>(this));
+  grid->setItem(itemId, 1, -1, 0, 1, 0, "", "");
+  uintptr_t const vt = *reinterpret_cast<uintptr_t *>(this);
+  reinterpret_cast<void (*)(WorldBonFire *, uint32_t)>(
+      *reinterpret_cast<uintptr_t *>(vt + thVSlot<0xc>()))(this, *thAt<0x4, uint32_t>(this));
 }
 
 void WorldBonFire::setHeat(int)

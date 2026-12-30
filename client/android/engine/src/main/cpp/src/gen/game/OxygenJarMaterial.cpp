@@ -86,8 +86,15 @@ unsigned char _lcl[0x440];
   return;
 }
 
-void OxygenJarMaterial::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float)
+void OxygenJarMaterial::dropBlockAsItem(World* world, WCoord const& pos, int arg3, BLOCK_MINE_TYPE, float)
 {
+  /* 0x006d16ec: 挖掘类型 arg3 对 5 取余, 余 4 取方块定义 +0x64 否则 +0x5c 作为掉落物 id,
+     以数量 1 交给 BlockMaterial::doDropItem. */
+  uint32_t const rem = static_cast<uint32_t>(arg3) % 5u;
+  uint32_t const def = *thAt<0xc, uint32_t>(this);
+  uint32_t const off = (rem == 4u) ? 0x64u : 0x5cu;
+  int32_t const itemId = *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(def + off));
+  BlockMaterial::doDropItem(world, pos, itemId, 1, 0);
 }
 
 // ---- newObject @ 006c5060 ----

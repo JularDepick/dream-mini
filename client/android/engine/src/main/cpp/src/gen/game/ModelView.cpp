@@ -5,6 +5,7 @@
 #include "gen/game/CoordInteract.h"
 #include "gen/render/Ogre_Model.h"
 #include "gen/render/Ogre_Entity.h"
+#include "ogre/core/OgreFixedString.h"
 #include "gen/render/Ogre_Camera.h"
 #include "gen/render/Ogre_Vector3.h"
 #include "gen/render/Ogre_UIRenderer.h"
@@ -915,8 +916,28 @@ void ModelView::stopBackgroundAnim(int)
   return;
 }
 
-void ModelView::stopEffect(char const*, int)
+void ModelView::stopEffect(char const* name, int arg2)
 {
+  /* 0x00f2c720: 槽位合法且对应对象动态转为 Ogre::Entity 时, 用驻留动作名调 stopMotion 并释放引用. */
+  if (arg2 > 5) {
+    return;
+  }
+  uint32_t const slot = *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(this) + thSlotBias
+      + static_cast<std::size_t>(arg2) * 0x30 + 0x18c);
+  uintptr_t const anchor = gameSlotOf(slot);
+  if (anchor == 0) {
+    return;
+  }
+  uintptr_t const entity = __dynamic_cast(anchor,
+      *reinterpret_cast<uint32_t *>(&iTiOgreMovableObject),
+      *reinterpret_cast<uint32_t *>(&iTiOgreEntity), 0);
+  if (entity == 0) {
+    return;
+  }
+  char *const data = Ogre::FixedString::insert(name, -1);
+  Ogre::FixedString fs(data);
+  reinterpret_cast<Ogre::Entity *>(entity)->stopMotion(fs);
+  Ogre::FixedString::release(data);
 }
 
 // ---- unbindCoordInteract @ 00f2b134 ----
