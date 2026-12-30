@@ -1,5 +1,6 @@
 #include "ClientPlayer.h"
 #include "gen/game/PlayerStateManager.h"
+#include "gen/game/LivingLocoMotion.h"
 #include "gen/th_abi.h"
 #include "ClientActor.h"
 #include "ClientActorMgr.h"
@@ -636,6 +637,21 @@ void ClientPlayer::walkStrafing(int p1, int p2)
 //@FUNC 0x93919c jumpOnce
 void ClientPlayer::jumpOnce(void)
 {
+  /* 0x93919c: 基类 jumpOnce; 移动组件存在且 canDoJump 为真时,
+     播 0x4 号动画并 doJump, 再写 +5 跳跃标志与 +8 计数. */
+  ClientActor::jumpOnce();
+  LivingLocoMotion *const loco =
+      reinterpret_cast<LivingLocoMotion *>(static_cast<uintptr_t>(*thAt<0xa8, uint32_t>(this)));
+  if (loco == 0) {
+    return;
+  }
+  if (loco->canDoJump() == 0) {
+    return;
+  }
+  this->playAnim(4, false, 0x7f);
+  loco->doJump();
+  *reinterpret_cast<uint8_t *>(reinterpret_cast<char *>(loco) + 5) = 1;
+  *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(loco) + 8) = 10;
 }
 //@END
 
@@ -12371,6 +12387,15 @@ LAB_00955274:
 //@FUNC 0x95544c calFallMotion
 void ClientPlayer::calFallMotion(float param_2, bool param_3)
 {
+  /* 0x95544c: 无 UI 控制直接返回; +0x90 对象虚槽 8 非零也返回; 否则转基类. */
+  if (this->hasUIControl() == 0) {
+    return;
+  }
+  int *const p = reinterpret_cast<int *>(static_cast<uintptr_t>(*thAt<0x90, uint32_t>(this)));
+  if ((*(int (**)(int *))(*p + 8))(p) != 0) {
+    return;
+  }
+  ClientActor::calFallMotion(param_2, param_3);
 }
 //@END
 
