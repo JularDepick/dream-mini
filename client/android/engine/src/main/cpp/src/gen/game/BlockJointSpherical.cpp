@@ -42,12 +42,14 @@ int BlockJointSpherical::getGeomName()
   return (int)(uintptr_t)"spherical";
 }
 
-void BlockJointSpherical::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void BlockJointSpherical::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
-void BlockJointSpherical::createBlockMeshEx(BaseSection*, WCoord const&, SectionMesh*)
+void BlockJointSpherical::createBlockMeshEx(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMeshEx(arg0, arg1, arg2);
 }
 
 

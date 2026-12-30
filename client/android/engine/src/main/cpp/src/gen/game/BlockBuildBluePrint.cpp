@@ -84,8 +84,9 @@ void BlockBuildBluePrint::onBlockRemoved(World* world, WCoord const& coord, int 
   mgr->destroyContainer(coord);
 }
 
-void BlockBuildBluePrint::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+void BlockBuildBluePrint::onBlockPlacedBy(World* arg0, WCoord const& arg1, ClientPlayer* arg2)
 {
+  BlockMaterial::onBlockPlacedBy(arg0, arg1, arg2);
 }
 
 undefined4 BlockBuildBluePrint::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
@@ -117,8 +118,9 @@ void BlockBuildBluePrint::onNotify(World* world, WCoord const& pos, int)
   }
 }
 
-void BlockBuildBluePrint::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float)
+void BlockBuildBluePrint::dropBlockAsItem(World* arg0, WCoord const& arg1, int arg2, BLOCK_MINE_TYPE arg3, float arg4)
 {
+  BlockMaterial::dropBlockAsItem(arg0, arg1, arg2, arg3, arg4);
 }
 
 undefined4 BlockBuildBluePrint::canDestroy(World*, WCoord const&)

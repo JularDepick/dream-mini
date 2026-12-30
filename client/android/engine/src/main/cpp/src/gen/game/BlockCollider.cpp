@@ -17,8 +17,9 @@ BlockCollider::~BlockCollider()
   return;
 }
 
-void BlockCollider::init(int)
+void BlockCollider::init(int arg0)
 {
+  BasicBlockMaterial::init(arg0);
 }
 
 // ---- getClassName @ 0x00d9d888

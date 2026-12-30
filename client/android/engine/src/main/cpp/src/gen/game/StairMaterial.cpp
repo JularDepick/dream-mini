@@ -29,12 +29,14 @@ int StairMaterial::getGeomName()
   return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)thAt<0xc>(this))) + 0xb4));
 }
 
-void StairMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void StairMaterial::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
-void StairMaterial::createCollideData(CollisionDetect*, World*, WCoord const&)
+void StairMaterial::createCollideData(CollisionDetect* arg0, World* arg1, WCoord const& arg2)
 {
+  BlockMaterial::createCollideData(arg0, arg1, arg2);
 }
 
 bool StairMaterial::hasSolidTopSurface(int p1)

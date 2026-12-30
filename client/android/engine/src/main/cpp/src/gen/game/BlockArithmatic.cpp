@@ -27,8 +27,9 @@ int BlockArithmatic::getGeomName()
   return (int)(uintptr_t)"comparator";
 }
 
-void BlockArithmatic::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void BlockArithmatic::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
 // ---- hasContainer @ 00da3f8c
@@ -92,8 +93,9 @@ undefined4 BlockArithmatic::getOutputPowerStrength(World*, WCoord const&, int)
   return (undefined4)0;
 }
 
-void BlockArithmatic::updateOnNeighborChange(World*, WCoord const&, int)
+void BlockArithmatic::updateOnNeighborChange(World* arg0, WCoord const& arg1, int arg2)
 {
+  BlockElectricUnit::updateOnNeighborChange(arg0, arg1, arg2);
 }
 
 // ---- getDelayTicks @ 00da3f90

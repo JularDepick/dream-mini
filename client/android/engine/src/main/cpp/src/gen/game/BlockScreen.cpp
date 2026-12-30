@@ -54,8 +54,9 @@ int BlockScreen::getGeomName()
   return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)thAt<0xc>(this))) + 0xb0));
 }
 
-void BlockScreen::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void BlockScreen::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
 undefined4 BlockScreen::createBlockProtoMesh(int)
@@ -102,8 +103,9 @@ uint BlockScreen::canBlocksMovement(World* world, WCoord const& pos)
   return (~(data >> 3)) & 1u;
 }
 
-void BlockScreen::onNotify(World*, WCoord const&, int)
+void BlockScreen::onNotify(World* arg0, WCoord const& arg1, int arg2)
 {
+  BlockMaterial::onNotify(arg0, arg1, arg2);
 }
 
 uint BlockScreen::canPutOntoPos(WorldProxy*, WCoord const&)

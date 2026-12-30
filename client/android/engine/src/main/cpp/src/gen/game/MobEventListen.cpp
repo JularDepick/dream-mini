@@ -14,8 +14,9 @@ MobEventListen::~MobEventListen()
   ActorEventListen::~ActorEventListen();
 }
 
-void MobEventListen::OnEvent(char const*, ObserverEvent const*)
+void MobEventListen::OnEvent(char const* arg0, ObserverEvent const* arg1)
 {
+  ActorEventListen::OnEvent(arg0, arg1);
 }
 
 undefined1 MobEventListen::Init()

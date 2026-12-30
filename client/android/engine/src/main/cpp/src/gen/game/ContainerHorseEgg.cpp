@@ -88,6 +88,7 @@ undefined4 ContainerHorseEgg::load(void const*)
 
 void ContainerHorseEgg::updateTick()
 {
+  WorldContainer::updateTick();
 }
 
 int ContainerHorseEgg::getLeftBroodTicks()

@@ -37,8 +37,9 @@ int BlockRope::getGeomName()
   return (int)(uintptr_t)"rope";
 }
 
-void BlockRope::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void BlockRope::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
 undefined4 BlockRope::createBlockProtoMesh(int)

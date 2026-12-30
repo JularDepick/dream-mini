@@ -60,8 +60,9 @@ undefined4 BlockSigns::getPlaceBlockData(World*, WCoord const&, DirectionType ar
   return (undefined4)(((d - 4u) <= 1u) ? 0u : d);
 }
 
-void BlockSigns::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+void BlockSigns::onBlockPlacedBy(World* arg0, WCoord const& arg1, ClientPlayer* arg2)
 {
+  BlockMaterial::onBlockPlacedBy(arg0, arg1, arg2);
 }
 
 undefined4 BlockSigns::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

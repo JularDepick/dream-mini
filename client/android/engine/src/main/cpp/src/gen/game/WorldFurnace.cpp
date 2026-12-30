@@ -100,6 +100,7 @@ undefined4 WorldFurnace::getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrFi
 
 void WorldFurnace::updateTick()
 {
+  WorldContainer::updateTick();
 }
 
 // ---- dropItems @ 0x0071fec8 ----

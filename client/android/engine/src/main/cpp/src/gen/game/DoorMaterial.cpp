@@ -133,8 +133,9 @@ undefined4 DoorMaterial::onTrigger(World*, WCoord const&, DirectionType, ClientP
   return (undefined4)0;
 }
 
-void DoorMaterial::onNotify(World*, WCoord const&, int)
+void DoorMaterial::onNotify(World* arg0, WCoord const& arg1, int arg2)
 {
+  BlockMaterial::onNotify(arg0, arg1, arg2);
 }
 
 uint DoorMaterial::canPutOntoPos(WorldProxy*, WCoord const&)

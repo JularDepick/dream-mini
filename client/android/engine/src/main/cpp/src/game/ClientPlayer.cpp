@@ -11388,6 +11388,7 @@ LAB_00953008:
 //@FUNC 0x953144 leaveWorld
 void ClientPlayer::leaveWorld(bool param_1)
 {
+  ClientLiving::leaveWorld(param_1);
 }
 //@END
 

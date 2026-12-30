@@ -133,6 +133,7 @@ undefined4 WorldEffectContainer::load(void const* p1)
 
 void WorldEffectContainer::updateTick()
 {
+  WorldContainer::updateTick();
 }
 
 void WorldEffectContainer::createFx()

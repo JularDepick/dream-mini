@@ -23,12 +23,14 @@ int BlockBangalore::getClassName() const
   return (int)(uintptr_t)"BlockBangalore";
 }
 
-void BlockBangalore::onBlockAdded(World*, WCoord const&)
+void BlockBangalore::onBlockAdded(World* arg0, WCoord const& arg1)
 {
+  BlockMaterial::onBlockAdded(arg0, arg1);
 }
 
-void BlockBangalore::onBlockRemoved(World*, WCoord const&, int, int)
+void BlockBangalore::onBlockRemoved(World* arg0, WCoord const& arg1, int arg2, int arg3)
 {
+  BlockMaterial::onBlockRemoved(arg0, arg1, arg2, arg3);
 }
 
 // ---- onBlockDestroyedBy @ 006ecadc ----

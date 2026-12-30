@@ -20,8 +20,9 @@ FarmlandBlockMaterial::~FarmlandBlockMaterial()
 {
 }
 
-void FarmlandBlockMaterial::init(int)
+void FarmlandBlockMaterial::init(int arg0)
 {
+  BlockMaterial::init(arg0);
 }
 
 // ---- getClassName @ 0x00da9144

@@ -18,12 +18,14 @@ EcosystemJungle::~EcosystemJungle()
 {
 }
 
-void EcosystemJungle::init(BiomeDef const*)
+void EcosystemJungle::init(BiomeDef const* arg0)
 {
+  Ecosystem::init(arg0);
 }
 
-void EcosystemJungle::addEcoUnits(WorldProxy*, ChunkRandGen*, int, int)
+void EcosystemJungle::addEcoUnits(WorldProxy* arg0, ChunkRandGen* arg1, int arg2, int arg3)
 {
+  Ecosystem::addEcoUnits(arg0, arg1, arg2, arg3);
 }
 
 // ---- getRandomTreeGen @ 0x0098e664 ----

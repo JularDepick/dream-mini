@@ -24,8 +24,9 @@ BlockTransfer::~BlockTransfer()
 {
 }
 
-void BlockTransfer::init(int)
+void BlockTransfer::init(int arg0)
 {
+  BasicBlockMaterial::init(arg0);
 }
 
 // ---- getClassName @ 0x006ef9cc
@@ -41,8 +42,9 @@ void BlockTransfer::update(unsigned a1)
   reinterpret_cast<RenderBlockMaterial *>((uintptr_t)(*thAt<0xE0, uint32_t>(this)))->setTextureFrame((a1 + *thAt<0xEC, uint32_t>(this)));
 }
 
-void BlockTransfer::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void BlockTransfer::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BasicBlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
 // ---- isLiquid @ 006ef9e0

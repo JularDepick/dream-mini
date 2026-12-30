@@ -191,8 +191,9 @@ void VehicleContainerMgr::addContainerByServer(WorldContainer* container)
       (*reinterpret_cast<void *const *const *>(container))[12])(container, *reinterpret_cast<void **>(self + 0x34));
 }
 
-void VehicleContainerMgr::doDeleteContainer(WorldContainer*)
+void VehicleContainerMgr::doDeleteContainer(WorldContainer* arg0)
 {
+  WorldContainerMgr::doDeleteContainer(arg0);
 }
 
 void VehicleContainerMgr::getContainersVec(_cg_tmpl_std_vector_WorldContainer_std_allocator_WorldContainer&)

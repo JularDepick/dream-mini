@@ -22,8 +22,9 @@ BlockTotem::~BlockTotem()
 {
 }
 
-void BlockTotem::init(int)
+void BlockTotem::init(int arg0)
 {
+  BlockMaterial::init(arg0);
 }
 
 // ---- getClassName @ 0x006ef50c
@@ -32,8 +33,9 @@ int BlockTotem::getClassName() const
   return (int)(uintptr_t)"BlockTotem";
 }
 
-void BlockTotem::onPlayRandEffect(World*, WCoord const&)
+void BlockTotem::onPlayRandEffect(World* arg0, WCoord const& arg1)
 {
+  BlockMaterial::onPlayRandEffect(arg0, arg1);
 }
 
 void BlockTotem::onBlockAdded(World *world, WCoord const &pos)

@@ -47,6 +47,7 @@ undefined4 WorldContainerHydarm::load(void const*)
 
 void WorldContainerHydarm::updateTick()
 {
+  WorldContainer::updateTick();
 }
 
 void WorldContainerHydarm::clearPistonTileEntity()

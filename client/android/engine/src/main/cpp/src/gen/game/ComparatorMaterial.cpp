@@ -30,8 +30,9 @@ int ComparatorMaterial::getGeomName()
   return (int)(uintptr_t)"comparator";
 }
 
-void ComparatorMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void ComparatorMaterial::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
 // ---- hasContainer @ 00da4b7c
@@ -103,8 +104,9 @@ undefined4 ComparatorMaterial::getOutputPowerStrength(World*, WCoord const&, int
   return (undefined4)0;
 }
 
-void ComparatorMaterial::updateOnNeighborChange(World*, WCoord const&, int)
+void ComparatorMaterial::updateOnNeighborChange(World* arg0, WCoord const& arg1, int arg2)
 {
+  BlockElectricUnit::updateOnNeighborChange(arg0, arg1, arg2);
 }
 
 // ---- getDelayTicks @ 00da4b80

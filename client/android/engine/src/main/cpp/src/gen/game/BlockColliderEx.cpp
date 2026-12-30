@@ -22,8 +22,9 @@ int BlockColliderEx::getClassName() const
   return (int)(uintptr_t)"BlockColliderEx";
 }
 
-void BlockColliderEx::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void BlockColliderEx::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BasicBlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
 // ---- getRenderType @ 00d9d8bc

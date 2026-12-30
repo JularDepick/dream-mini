@@ -92,8 +92,9 @@ undefined4 BlockRopeHeader::getPlaceBlockData(World*, WCoord const&, DirectionTy
   return (undefined4)arg3;
 }
 
-void BlockRopeHeader::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+void BlockRopeHeader::onBlockPlacedBy(World* arg0, WCoord const& arg1, ClientPlayer* arg2)
 {
+  BlockMaterial::onBlockPlacedBy(arg0, arg1, arg2);
 }
 
 

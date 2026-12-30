@@ -24,12 +24,14 @@ int FenceMaterial::getClassName() const
   return (int)(uintptr_t)"FenceMaterial";
 }
 
-void FenceMaterial::createCollideData(CollisionDetect*, World*, WCoord const&)
+void FenceMaterial::createCollideData(CollisionDetect* arg0, World* arg1, WCoord const& arg2)
 {
+  BlockMaterial::createCollideData(arg0, arg1, arg2);
 }
 
-void FenceMaterial::createPickData(CollisionDetect*, World*, WCoord const&)
+void FenceMaterial::createPickData(CollisionDetect* arg0, World* arg1, WCoord const& arg2)
 {
+  ModelBlockMaterial::createPickData(arg0, arg1, arg2);
 }
 
 // ---- canBlocksMovement @ 006c2d40
@@ -63,8 +65,9 @@ undefined4 FenceMaterial::onActorCollidedWithBlock(World* p1, WCoord const& p2, 
   return (undefined4)1;
 }
 
-void FenceMaterial::hasActorCollided(World*, WCoord const&, bool)
+void FenceMaterial::hasActorCollided(World* arg0, WCoord const& arg1, bool arg2)
 {
+  BlockMaterial::hasActorCollided(arg0, arg1, arg2);
 }
 
 int FenceMaterial::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)

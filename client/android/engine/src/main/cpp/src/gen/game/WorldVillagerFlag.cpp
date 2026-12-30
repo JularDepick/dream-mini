@@ -22,8 +22,9 @@ WorldVillagerFlag::~WorldVillagerFlag()
   return;
 }
 
-void WorldVillagerFlag::enterWorld(World*)
+void WorldVillagerFlag::enterWorld(World* w)
 {
+  WorldContainer::enterWorld(w);
 }
 
 void WorldVillagerFlag::leaveWorld()

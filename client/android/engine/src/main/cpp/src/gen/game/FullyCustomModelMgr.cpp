@@ -380,6 +380,10 @@ undefined4 FullyCustomModelMgr::isEdited(_cg_tmpl_std_basic_string_char_std_char
 
 void FullyCustomModelMgr::leaveWorld()
 {
+  clearEquipResFullyModels();
+  clearMapFullyModels();
+  clearPreviewResFullyModels();
+  clearResFullyModels();
 }
 
 undefined4 FullyCustomModelMgr::loadCusMotion(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int)

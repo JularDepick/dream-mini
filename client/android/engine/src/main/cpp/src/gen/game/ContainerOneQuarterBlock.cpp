@@ -17,8 +17,9 @@ ContainerOneQuarterBlock::~ContainerOneQuarterBlock()
 {
 }
 
-void ContainerOneQuarterBlock::enterWorld(World*)
+void ContainerOneQuarterBlock::enterWorld(World* w)
 {
+  WorldContainer::enterWorld(w);
 }
 
 // ---- getObjType @ 00706018

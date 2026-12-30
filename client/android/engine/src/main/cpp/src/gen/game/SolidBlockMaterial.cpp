@@ -40,8 +40,9 @@ int SolidBlockMaterial::getGeomName()
   return (int)0;
 }
 
-void SolidBlockMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void SolidBlockMaterial::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
 undefined4 SolidBlockMaterial::createBlockProtoMesh(int)
@@ -49,8 +50,9 @@ undefined4 SolidBlockMaterial::createBlockProtoMesh(int)
   return (undefined4)0;
 }
 
-void SolidBlockMaterial::createCollideData(CollisionDetect*, World*, WCoord const&)
+void SolidBlockMaterial::createCollideData(CollisionDetect* arg0, World* arg1, WCoord const& arg2)
 {
+  BlockMaterial::createCollideData(arg0, arg1, arg2);
 }
 
 // ---- isOpaqueCube @ 006c0a98

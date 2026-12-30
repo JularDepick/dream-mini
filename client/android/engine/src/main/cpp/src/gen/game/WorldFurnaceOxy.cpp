@@ -29,8 +29,9 @@ WorldFurnaceOxy::~WorldFurnaceOxy()
   return;
 }
 
-void WorldFurnaceOxy::afterChangeGrid(int)
+void WorldFurnaceOxy::afterChangeGrid(int arg0)
 {
+  WorldFurnace::afterChangeGrid(arg0);
 }
 
 void WorldFurnaceOxy::onAttachUI()
@@ -97,6 +98,7 @@ undefined4 WorldFurnaceOxy::getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPt
 
 void WorldFurnaceOxy::updateTick()
 {
+  WorldContainer::updateTick();
 }
 
 undefined4 WorldFurnaceOxy::getAttrib(int attr)
@@ -155,6 +157,7 @@ void WorldFurnaceOxy::deleteOxy()
 
 void WorldFurnaceOxy::meltOnce()
 {
+  WorldFurnace::meltOnce();
 }
 
 void WorldFurnaceOxy::onHeatOnOff()

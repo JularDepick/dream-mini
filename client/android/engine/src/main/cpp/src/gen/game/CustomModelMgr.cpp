@@ -529,6 +529,8 @@ undefined4 CustomModelMgr::isWaitDelCustomItem(int)
 
 void CustomModelMgr::leaveWorld()
 {
+  clearCustomItemByLeaveWorld();
+  clearDownLoadResArchive();
 }
 
 void CustomModelMgr::loadCustomActor(int, int)

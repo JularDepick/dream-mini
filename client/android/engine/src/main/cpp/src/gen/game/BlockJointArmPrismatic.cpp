@@ -31,8 +31,9 @@ BlockJointArmPrismatic::~BlockJointArmPrismatic()
 {
 }
 
-void BlockJointArmPrismatic::init(int)
+void BlockJointArmPrismatic::init(int arg0)
 {
+  BlockMaterial::init(arg0);
 }
 
 // ---- getClassName @ 0x00dc26d8
@@ -47,8 +48,9 @@ int BlockJointArmPrismatic::getGeomName()
   return (int)(uintptr_t)"arm_prismatic";
 }
 
-void BlockJointArmPrismatic::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void BlockJointArmPrismatic::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
 void BlockJointArmPrismatic::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)

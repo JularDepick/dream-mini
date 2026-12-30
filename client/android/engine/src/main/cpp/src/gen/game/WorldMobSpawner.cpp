@@ -181,7 +181,7 @@ undefined4 WorldMobSpawner::load(void const *arg1)
 
 void WorldMobSpawner::updateTick()
 {
-
+  WorldContainer::updateTick();
 }
 
 

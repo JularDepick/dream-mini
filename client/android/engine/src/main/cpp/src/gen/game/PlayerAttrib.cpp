@@ -67,8 +67,9 @@ undefined4 PlayerAttrib::getMoveSpeed(int)
   return (undefined4)0;
 }
 
-void PlayerAttrib::addHP(float)
+void PlayerAttrib::addHP(float arg0)
 {
+  ActorAttrib::addHP(arg0);
 }
 
 // ---- clearrevive @ 00cc9634 ----
@@ -82,8 +83,9 @@ void PlayerAttrib::addHP(float)
   return;
 }
 
-void PlayerAttrib::staminaUsed(float)
+void PlayerAttrib::staminaUsed(float arg0)
 {
+  LivingAttrib::staminaUsed(arg0);
 }
 
 void PlayerAttrib::equip(EQUIP_SLOT_TYPE, int, int)
@@ -158,9 +160,9 @@ void PlayerAttrib::dropEquipItems()
 }
 
 
-void PlayerAttrib::dropEquipItemsToChest(int)
+void PlayerAttrib::dropEquipItemsToChest(int arg0)
 {
-
+  LivingAttrib::dropEquipItemsToChest(arg0);
 }
 
 
@@ -173,8 +175,9 @@ undefined4 PlayerAttrib::getEquipGrid(EQUIP_SLOT_TYPE p1)
   return (undefined4)reinterpret_cast<BackPack *>(bp)->index2Grid(idx);
 }
 
-void PlayerAttrib::ApplyWeaponEnchantEffect(ActorBody*)
+void PlayerAttrib::ApplyWeaponEnchantEffect(ActorBody* arg0)
 {
+  LivingAttrib::ApplyWeaponEnchantEffect(arg0);
 }
 
 void PlayerAttrib::SyncWeaponEnchantEffect()

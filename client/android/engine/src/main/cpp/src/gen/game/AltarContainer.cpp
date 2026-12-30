@@ -68,6 +68,7 @@ undefined4 AltarContainer::getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtr
 
 void AltarContainer::updateTick()
 {
+  WorldContainer::updateTick();
 }
 
 // ---- getContainerName @ 0x00dcddbc

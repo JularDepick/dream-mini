@@ -46,8 +46,9 @@ void EffectModel::tick()
   return;
 }
 
-void EffectModel::update(float)
+void EffectModel::update(float arg0)
 {
+  BaseEffect::update(arg0);
 }
 
 undefined4 EffectModel::addAvatarPartModel(int, int)

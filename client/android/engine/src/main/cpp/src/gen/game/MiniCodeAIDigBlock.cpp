@@ -27,6 +27,7 @@ void MiniCodeAIDigBlock::start()
 
 void MiniCodeAIDigBlock::update()
 {
+  AIDigBlock::update();
 }
 
 void MiniCodeAIDigBlock::onFinished()

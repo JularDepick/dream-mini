@@ -98,8 +98,9 @@ void MeasureDistanceMaterial::onBlockRemoved(World *arg1, WCoord const &arg2, in
   return;
 }
 
-void MeasureDistanceMaterial::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+void MeasureDistanceMaterial::onBlockPlacedBy(World* arg0, WCoord const& arg1, ClientPlayer* arg2)
 {
+  BlockMaterial::onBlockPlacedBy(arg0, arg1, arg2);
 }
 
 undefined4 MeasureDistanceMaterial::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

@@ -185,8 +185,9 @@ undefined4 ModelItemMesh::hasAnimPlaying(int animId)
   return (undefined4)0;
 }
 
-void ModelItemMesh::switchModel(int, int)
+void ModelItemMesh::switchModel(int arg0, int arg1)
 {
+  BaseItemMesh::switchModel(arg0, arg1);
 }
 
 // ---- setInstanceAmbient @ 0x00b04088 ----

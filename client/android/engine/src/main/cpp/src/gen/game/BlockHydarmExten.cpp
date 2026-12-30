@@ -44,12 +44,14 @@ void BlockHydarmExten::createCollideData(CollisionDetect* a1, World* a2, WCoord 
   return;
 }
 
-void BlockHydarmExten::onBlockRemoved(World*, WCoord const&, int, int)
+void BlockHydarmExten::onBlockRemoved(World* arg0, WCoord const& arg1, int arg2, int arg3)
 {
+  BlockMaterial::onBlockRemoved(arg0, arg1, arg2, arg3);
 }
 
-void BlockHydarmExten::onNotify(World*, WCoord const&, int)
+void BlockHydarmExten::onNotify(World* arg0, WCoord const& arg1, int arg2)
 {
+  BlockMaterial::onNotify(arg0, arg1, arg2);
 }
 
 // ---- canPutOntoPos @ 00dc16c4

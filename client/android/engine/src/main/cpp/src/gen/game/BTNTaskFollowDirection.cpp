@@ -42,8 +42,9 @@ undefined4 BTNTaskFollowDirection::SetParam(_cg_tmpl_std_basic_string_char_std_c
   return (undefined4)0;
 }
 
-void BTNTaskFollowDirection::OnStart(BTNodeRunData const&)
+void BTNTaskFollowDirection::OnStart(BTNodeRunData const& arg0)
 {
+  BTNodeTask::OnStart(arg0);
 }
 
 // ---- OnEnd @ 00fc4070

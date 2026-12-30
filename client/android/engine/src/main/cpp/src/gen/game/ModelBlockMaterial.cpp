@@ -39,8 +39,9 @@ undefined4 ModelBlockMaterial::getDefaultGeomName()
   return (undefined4)0;
 }
 
-void ModelBlockMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void ModelBlockMaterial::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
 undefined4 ModelBlockMaterial::createBlockProtoMesh(int)
@@ -61,8 +62,9 @@ undefined4 ModelBlockMaterial::getDestroyTexture(Block* a1, BlockTexDesc& a2)
   return (undefined4)rm->f0024_u32;
 }
 
-void ModelBlockMaterial::createCollideData(CollisionDetect*, World*, WCoord const&)
+void ModelBlockMaterial::createCollideData(CollisionDetect* arg0, World* arg1, WCoord const& arg2)
 {
+  BlockMaterial::createCollideData(arg0, arg1, arg2);
 }
 
 void ModelBlockMaterial::createPickData(CollisionDetect* p1, World* p2, WCoord const& p3)

@@ -71,16 +71,19 @@ void TorchMaterial::createCollideData(CollisionDetect* aDetect, World* aWorld, W
   aDetect->addObstacle(wMin, wMax);
 }
 
-void TorchMaterial::onPlayRandEffect(World*, WCoord const&)
+void TorchMaterial::onPlayRandEffect(World* arg0, WCoord const& arg1)
 {
+  BlockMaterial::onPlayRandEffect(arg0, arg1);
 }
 
-void TorchMaterial::onBlockAdded(World*, WCoord const&)
+void TorchMaterial::onBlockAdded(World* arg0, WCoord const& arg1)
 {
+  BlockMaterial::onBlockAdded(arg0, arg1);
 }
 
-void TorchMaterial::onBlockRemoved(World*, WCoord const&, int, int)
+void TorchMaterial::onBlockRemoved(World* arg0, WCoord const& arg1, int arg2, int arg3)
 {
+  BlockMaterial::onBlockRemoved(arg0, arg1, arg2, arg3);
 }
 
 undefined4 TorchMaterial::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)
@@ -88,8 +91,9 @@ undefined4 TorchMaterial::getPlaceBlockData(World*, WCoord const&, DirectionType
   return (undefined4)0;
 }
 
-void TorchMaterial::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+void TorchMaterial::onBlockPlacedBy(World* arg0, WCoord const& arg1, ClientPlayer* arg2)
 {
+  BlockMaterial::onBlockPlacedBy(arg0, arg1, arg2);
 }
 
 void TorchMaterial::onNotify(World* world, WCoord const& pos, int)

@@ -105,6 +105,7 @@ void ContainerWorkshop::syncItemUserdata(ClientPlayer*)
 
 void ContainerWorkshop::updateTick()
 {
+  WorldContainer::updateTick();
 }
 
 void ContainerWorkshop::updateDisplay(float)

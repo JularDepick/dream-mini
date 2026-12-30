@@ -79,6 +79,7 @@ void WorldBonFire::syncItemUserdata(ClientPlayer*)
 
 void WorldBonFire::updateTick()
 {
+  WorldContainer::updateTick();
 }
 
 void WorldBonFire::dropItems()

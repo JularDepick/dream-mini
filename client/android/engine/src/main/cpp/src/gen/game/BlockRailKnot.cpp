@@ -22,8 +22,9 @@ BlockRailKnot::~BlockRailKnot()
 {
 }
 
-void BlockRailKnot::init(int)
+void BlockRailKnot::init(int arg0)
 {
+  BlockMaterial::init(arg0);
 }
 
 // ---- getClassName @ 0x006d4e7c
@@ -38,8 +39,9 @@ int BlockRailKnot::getGeomName()
   return (int)(uintptr_t)"railknot";
 }
 
-void BlockRailKnot::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void BlockRailKnot::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
 // ---- hasContainer @ 006d4e94
@@ -81,8 +83,9 @@ undefined4 BlockRailKnot::getPlaceBlockData(World*, WCoord const&, DirectionType
   return (undefined4)arg3;
 }
 
-void BlockRailKnot::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+void BlockRailKnot::onBlockPlacedBy(World* arg0, WCoord const& arg1, ClientPlayer* arg2)
 {
+  BlockMaterial::onBlockPlacedBy(arg0, arg1, arg2);
 }
 
 undefined4 BlockRailKnot::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
@@ -90,8 +93,9 @@ undefined4 BlockRailKnot::onTrigger(World*, WCoord const&, DirectionType, Client
   return (undefined4)0;
 }
 
-void BlockRailKnot::onNotify(World*, WCoord const&, int)
+void BlockRailKnot::onNotify(World* arg0, WCoord const& arg1, int arg2)
 {
+  BlockMaterial::onNotify(arg0, arg1, arg2);
 }
 
 

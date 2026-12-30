@@ -181,6 +181,7 @@ void ContainerActorModel::updateCustomActorModelData(CustomActorModelData&)
 
 void ContainerActorModel::updateTick()
 {
+  WorldContainer::updateTick();
 }
 
 void ContainerActorModel::updateDisplay(float a1)

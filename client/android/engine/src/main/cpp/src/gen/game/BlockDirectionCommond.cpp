@@ -54,12 +54,14 @@ void BlockDirectionCommond::createCollideData(CollisionDetect* a1, World* a2, WC
   ModelBlockMaterial::createCollideData(a1, a2, a3);
 }
 
-void BlockDirectionCommond::onBlockAdded(World*, WCoord const&)
+void BlockDirectionCommond::onBlockAdded(World* arg0, WCoord const& arg1)
 {
+  BlockMaterial::onBlockAdded(arg0, arg1);
 }
 
-void BlockDirectionCommond::onBlockRemoved(World*, WCoord const&, int, int)
+void BlockDirectionCommond::onBlockRemoved(World* arg0, WCoord const& arg1, int arg2, int arg3)
 {
+  BlockMaterial::onBlockRemoved(arg0, arg1, arg2, arg3);
 }
 
 undefined4 BlockDirectionCommond::getPlaceBlockData(World*, WCoord const&, DirectionType arg3, float, float, float, int)

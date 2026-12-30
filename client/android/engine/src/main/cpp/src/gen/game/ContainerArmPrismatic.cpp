@@ -83,6 +83,7 @@ undefined4 ContainerArmPrismatic::load(void const*)
 
 void ContainerArmPrismatic::updateTick()
 {
+  WorldContainer::updateTick();
 }
 
 // ---- updateDisplay @ 00dcebbc

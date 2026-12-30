@@ -60,8 +60,9 @@ int BlockClaw::getGeomName()
   return (int)(uintptr_t)"absorb_claws";
 }
 
-void BlockClaw::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void BlockClaw::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
 
@@ -114,8 +115,9 @@ undefined4 BlockClaw::onTrigger(World*, WCoord const&, DirectionType, ClientPlay
   return (undefined4)0;
 }
 
-void BlockClaw::onNotify(World*, WCoord const&, int)
+void BlockClaw::onNotify(World* arg0, WCoord const& arg1, int arg2)
 {
+  BlockMaterial::onNotify(arg0, arg1, arg2);
 }
 
 

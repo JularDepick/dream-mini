@@ -39,8 +39,9 @@ RecordEditCamera::~RecordEditCamera()
   return;
 }
 
-void RecordEditCamera::update(float)
+void RecordEditCamera::update(float arg0)
 {
+  TPSCamera::update(arg0);
 }
 
 undefined4 RecordEditCamera::onInputEvent(Ogre::InputEvent const&)

@@ -50,8 +50,9 @@ bool BlockBomb::getCollisionBoundingBox(CollideAABB&, World*, WCoord const&)
   return (bool)0;
 }
 
-void BlockBomb::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+void BlockBomb::onBlockPlacedBy(World* arg0, WCoord const& arg1, ClientPlayer* arg2)
 {
+  BlockMaterial::onBlockPlacedBy(arg0, arg1, arg2);
 }
 
 // ---- newObject @ 0x006c3004 ----

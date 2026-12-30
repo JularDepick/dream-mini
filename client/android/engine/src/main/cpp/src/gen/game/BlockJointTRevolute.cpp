@@ -27,8 +27,9 @@ BlockJointTRevolute::~BlockJointTRevolute()
   return;
 }
 
-void BlockJointTRevolute::init(int)
+void BlockJointTRevolute::init(int arg0)
 {
+  BlockMaterial::init(arg0);
 }
 
 // ---- getClassName @ 0x00dc3d08
@@ -43,12 +44,14 @@ int BlockJointTRevolute::getGeomName()
   return (int)(uintptr_t)"t_revolute";
 }
 
-void BlockJointTRevolute::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void BlockJointTRevolute::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
-void BlockJointTRevolute::createBlockMeshEx(BaseSection*, WCoord const&, SectionMesh*)
+void BlockJointTRevolute::createBlockMeshEx(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMeshEx(arg0, arg1, arg2);
 }
 
 void BlockJointTRevolute::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
@@ -117,12 +120,14 @@ undefined4 BlockJointTRevolute::onTrigger(World*, WCoord const&, DirectionType, 
   return (undefined4)0;
 }
 
-void BlockJointTRevolute::onNotifyVehicleWorld(VehicleWorld*, WCoord const&, int)
+void BlockJointTRevolute::onNotifyVehicleWorld(VehicleWorld* arg0, WCoord const& arg1, int arg2)
 {
+  BlockMechaRotater::onNotifyVehicleWorld(arg0, arg1, arg2);
 }
 
-void BlockJointTRevolute::onNotifyWorld(World*, WCoord const&, int)
+void BlockJointTRevolute::onNotifyWorld(World* arg0, WCoord const& arg1, int arg2)
 {
+  BlockMechaRotater::onNotifyWorld(arg0, arg1, arg2);
 }
 
 uint BlockJointTRevolute::onTriggerVehicleWorld(VehicleWorld*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

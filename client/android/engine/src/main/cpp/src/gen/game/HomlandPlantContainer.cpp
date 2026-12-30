@@ -32,8 +32,9 @@ HomlandPlantContainer::~HomlandPlantContainer()
 {
 }
 
-void HomlandPlantContainer::enterWorld(World*)
+void HomlandPlantContainer::enterWorld(World* w)
 {
+  WorldContainer::enterWorld(w);
 }
 
 // ---- leaveWorld @ 0x00dd7450 ----

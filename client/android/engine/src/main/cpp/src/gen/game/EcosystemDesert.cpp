@@ -10,8 +10,9 @@ EcosystemDesert::~EcosystemDesert()
 {
 }
 
-void EcosystemDesert::addEcoUnits(WorldProxy*, ChunkRandGen*, int, int)
+void EcosystemDesert::addEcoUnits(WorldProxy* arg0, ChunkRandGen* arg1, int arg2, int arg3)
 {
+  Ecosystem::addEcoUnits(arg0, arg1, arg2, arg3);
 }
 
 static_assert(sizeof(EcosystemDesert_layout32) == 188, "sizeof mismatch for EcosystemDesert");

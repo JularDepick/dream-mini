@@ -14,8 +14,9 @@ EcosystemHills::~EcosystemHills()
   return;
 }
 
-void EcosystemHills::addEcoUnits(WorldProxy*, ChunkRandGen*, int, int)
+void EcosystemHills::addEcoUnits(WorldProxy* arg0, ChunkRandGen* arg1, int arg2, int arg3)
 {
+  Ecosystem::addEcoUnits(arg0, arg1, arg2, arg3);
 }
 
 static_assert(sizeof(EcosystemHills_layout32) == 4, "sizeof mismatch for EcosystemHills");

@@ -204,6 +204,7 @@ undefined4 ContainerModelCraft::getItemAndAttrib(_cg_tmpl_google_protobuf_Repeat
 
 void ContainerModelCraft::updateTick()
 {
+  WorldContainer::updateTick();
 }
 
 void ContainerModelCraft::updateDisplay(float)

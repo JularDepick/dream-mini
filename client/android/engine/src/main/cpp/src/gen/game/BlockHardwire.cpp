@@ -75,8 +75,9 @@ int BlockHardwire::getGeomName()
   return (int)(uintptr_t)"hardwire";
 }
 
-void BlockHardwire::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void BlockHardwire::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
 // ---- createCollideData @ 00dba44c ----

@@ -43,6 +43,7 @@ undefined4 ContainerWorksite::load(void const*)
 
 void ContainerWorksite::updateTick()
 {
+  WorldContainer::updateTick();
 }
 
 void ContainerWorksite::updateDisplay(float)

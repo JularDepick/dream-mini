@@ -36,12 +36,14 @@ void VehicleBlockTickMgr::tick()
   return;
 }
 
-void VehicleBlockTickMgr::scheduleBlockUpdate(WCoord const&, int, int, int)
+void VehicleBlockTickMgr::scheduleBlockUpdate(WCoord const& arg0, int arg1, int arg2, int arg3)
 {
+  BlockTickMgr::scheduleBlockUpdate(arg0, arg1, arg2, arg3);
 }
 
-void VehicleBlockTickMgr::scheduleBlockUpdateFromLoad(WCoord const&, int, int, int)
+void VehicleBlockTickMgr::scheduleBlockUpdateFromLoad(WCoord const& arg0, int arg1, int arg2, int arg3)
 {
+  BlockTickMgr::scheduleBlockUpdateFromLoad(arg0, arg1, arg2, arg3);
 }
 
 int VehicleBlockTickMgr::isBlockTickScheduledThisTick(WCoord const&, int)
@@ -54,8 +56,9 @@ undefined4 VehicleBlockTickMgr::isBlockTickToScheduled(WCoord const&, int)
   return (undefined4)0;
 }
 
-void VehicleBlockTickMgr::addBlockEvent(WCoord const&, int, int, int)
+void VehicleBlockTickMgr::addBlockEvent(WCoord const& arg0, int arg1, int arg2, int arg3)
 {
+  BlockTickMgr::addBlockEvent(arg0, arg1, arg2, arg3);
 }
 
 void VehicleBlockTickMgr::sendApplyBlockEvents()
@@ -70,6 +73,7 @@ undefined4 VehicleBlockTickMgr::onBlockEventReceived(BlockEventData const&)
 
 void VehicleBlockTickMgr::updateScheduleBlocks()
 {
+  BlockTickMgr::updateScheduleBlocks();
 }
 
 static_assert(sizeof(VehicleBlockTickMgr_layout32) == 248, "sizeof mismatch for VehicleBlockTickMgr");

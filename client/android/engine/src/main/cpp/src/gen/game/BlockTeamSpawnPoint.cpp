@@ -94,8 +94,9 @@ undefined4 BlockTeamSpawnPoint::onTrigger(World*, WCoord const&, DirectionType, 
   return (undefined4)0;
 }
 
-void BlockTeamSpawnPoint::onNotify(World*, WCoord const&, int)
+void BlockTeamSpawnPoint::onNotify(World* arg0, WCoord const& arg1, int arg2)
 {
+  BlockMaterial::onNotify(arg0, arg1, arg2);
 }
 
 

@@ -16,16 +16,19 @@ EcosystemRainforest::~EcosystemRainforest()
 {
 }
 
-void EcosystemRainforest::init(BiomeDef const*)
+void EcosystemRainforest::init(BiomeDef const* arg0)
 {
+  Ecosystem::init(arg0);
 }
 
-void EcosystemRainforest::addEcoUnits(WorldProxy*, ChunkRandGen*, int, int)
+void EcosystemRainforest::addEcoUnits(WorldProxy* arg0, ChunkRandGen* arg1, int arg2, int arg3)
 {
+  Ecosystem::addEcoUnits(arg0, arg1, arg2, arg3);
 }
 
-void EcosystemRainforest::getRandomTreeGen(ChunkRandGen*)
+void EcosystemRainforest::getRandomTreeGen(ChunkRandGen* arg0)
 {
+  Ecosystem::getRandomTreeGen(arg0);
 }
 
 unsigned int EcosystemRainforest::totalWeight = 0;

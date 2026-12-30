@@ -32,8 +32,9 @@ int WindowsMaterial::getGeomName()
   return (int)(intptr_t)"windows";
 }
 
-void WindowsMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void WindowsMaterial::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
 undefined4 WindowsMaterial::createBlockProtoMesh(int)
@@ -41,8 +42,9 @@ undefined4 WindowsMaterial::createBlockProtoMesh(int)
   return (undefined4)0;
 }
 
-void WindowsMaterial::createCollideData(CollisionDetect*, World*, WCoord const&)
+void WindowsMaterial::createCollideData(CollisionDetect* arg0, World* arg1, WCoord const& arg2)
 {
+  BlockMaterial::createCollideData(arg0, arg1, arg2);
 }
 uint WindowsMaterial::canBlocksMovement(World* world, WCoord const& pos)
 {

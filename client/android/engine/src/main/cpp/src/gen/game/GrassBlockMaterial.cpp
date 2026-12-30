@@ -27,8 +27,9 @@ GrassBlockMaterial::~GrassBlockMaterial()
 {
 }
 
-void GrassBlockMaterial::init(int)
+void GrassBlockMaterial::init(int arg0)
 {
+  BlockMaterial::init(arg0);
 }
 
 // ---- getClassName @ 0x00db6960

@@ -80,8 +80,9 @@ undefined4 BlockEmitter::onTrigger(World*, WCoord const&, DirectionType, ClientP
   return (undefined4)0;
 }
 
-void BlockEmitter::onNotify(World*, WCoord const&, int)
+void BlockEmitter::onNotify(World* arg0, WCoord const& arg1, int arg2)
 {
+  BlockMaterial::onNotify(arg0, arg1, arg2);
 }
 
 // ---- canOutputQuantityEnergy @ 00da756c

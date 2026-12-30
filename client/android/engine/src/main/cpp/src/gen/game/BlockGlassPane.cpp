@@ -51,8 +51,9 @@ int BlockGlassPane::getGeomName()
   return (int)(uintptr_t)"glasspane";
 }
 
-void BlockGlassPane::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void BlockGlassPane::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
 void BlockGlassPane::createCollideData(CollisionDetect* aDetect, World* aWorld, WCoord const& aCoord)

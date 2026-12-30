@@ -22,8 +22,9 @@ int BlockFenceGate::getClassName() const
   return (int)(uintptr_t)"BlockFenceGate";
 }
 
-void BlockFenceGate::createCollideData(CollisionDetect*, World*, WCoord const&)
+void BlockFenceGate::createCollideData(CollisionDetect* arg0, World* arg1, WCoord const& arg2)
 {
+  BlockMaterial::createCollideData(arg0, arg1, arg2);
 }
 
 // ---- createPickData @ 00daa670
@@ -65,8 +66,9 @@ undefined4 BlockFenceGate::onActorCollidedWithBlock(World* p1, WCoord const& p2,
   return (undefined4)1;
 }
 
-void BlockFenceGate::onNotify(World*, WCoord const&, int)
+void BlockFenceGate::onNotify(World* arg0, WCoord const& arg1, int arg2)
 {
+  BlockMaterial::onNotify(arg0, arg1, arg2);
 }
 
 uint BlockFenceGate::canPutOntoPos(WorldProxy*, WCoord const&)
@@ -74,8 +76,9 @@ uint BlockFenceGate::canPutOntoPos(WorldProxy*, WCoord const&)
   return (uint)0;
 }
 
-void BlockFenceGate::hasActorCollided(World*, WCoord const&, bool)
+void BlockFenceGate::hasActorCollided(World* arg0, WCoord const& arg1, bool arg2)
 {
+  BlockMaterial::hasActorCollided(arg0, arg1, arg2);
 }
 
 undefined4 BlockFenceGate::getPhisicMeshBitWithWorld(World*, WCoord const&, int&, int&)

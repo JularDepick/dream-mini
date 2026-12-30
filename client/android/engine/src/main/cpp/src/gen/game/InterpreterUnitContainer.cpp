@@ -203,6 +203,7 @@ void InterpreterUnitContainer::disconnectBy(WCoord const& pos)
 
 void InterpreterUnitContainer::disconnectAll()
 {
+  RadioUnitContainer::disconnectAll();
 }
 
 undefined4 InterpreterUnitContainer::chkValidCol(int)

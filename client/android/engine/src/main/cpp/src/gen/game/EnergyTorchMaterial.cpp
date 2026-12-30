@@ -58,12 +58,14 @@ undefined4 EnergyTorchMaterial::getTickRandomly()
   return 1;
 }
 
-void EnergyTorchMaterial::blockTick(World*, WCoord const&)
+void EnergyTorchMaterial::blockTick(World* arg0, WCoord const& arg1)
 {
+  BlockMaterial::blockTick(arg0, arg1);
 }
 
-void EnergyTorchMaterial::onPlayRandEffect(World*, WCoord const&)
+void EnergyTorchMaterial::onPlayRandEffect(World* arg0, WCoord const& arg1)
 {
+  TorchMaterial::onPlayRandEffect(arg0, arg1);
 }
 
 // ---- getTickInterval @ 00da8c04
@@ -80,8 +82,9 @@ void EnergyTorchMaterial::onBlockRemoved(World*, WCoord const&, int, int)
 {
 }
 
-void EnergyTorchMaterial::onNotify(World*, WCoord const&, int)
+void EnergyTorchMaterial::onNotify(World* arg0, WCoord const& arg1, int arg2)
 {
+  BlockMaterial::onNotify(arg0, arg1, arg2);
 }
 
 undefined4 EnergyTorchMaterial::outputStrongEnergy(World*, WCoord const&, DirectionType)

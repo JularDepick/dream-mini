@@ -20,8 +20,9 @@ BlockElectricUnit::~BlockElectricUnit()
 {
 }
 
-void BlockElectricUnit::init(int)
+void BlockElectricUnit::init(int arg0)
 {
+  BlockMaterial::init(arg0);
 }
 
 void BlockElectricUnit::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
@@ -83,8 +84,9 @@ void BlockElectricUnit::onBlockDestroyedBy(World* world, WCoord const& coord, in
   }
 }
 
-void BlockElectricUnit::onNotify(World*, WCoord const&, int)
+void BlockElectricUnit::onNotify(World* arg0, WCoord const& arg1, int arg2)
 {
+  BlockMaterial::onNotify(arg0, arg1, arg2);
 }
 
 undefined4 BlockElectricUnit::outputStrongEnergy(World* p1, WCoord const& p2, DirectionType p3)

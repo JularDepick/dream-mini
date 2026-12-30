@@ -69,8 +69,9 @@ void BlockFourSizeSquarePicture::createCollideData(CollisionDetect* a1, World* a
   return;
 }
 
-void BlockFourSizeSquarePicture::onNotify(World*, WCoord const&, int)
+void BlockFourSizeSquarePicture::onNotify(World* arg0, WCoord const& arg1, int arg2)
 {
+  BlockMaterial::onNotify(arg0, arg1, arg2);
 }
 
 // ---- newObject @ 006c3e78

@@ -103,8 +103,9 @@ void VehicleAssembleLocoMotion::tick()
   PhysicsLocoMotion::tick();
 }
 
-void VehicleAssembleLocoMotion::update(float)
+void VehicleAssembleLocoMotion::update(float arg0)
 {
+  PhysicsLocoMotion::update(arg0);
 }
 
 // ---- handleWaterMovement @ 00d7e654

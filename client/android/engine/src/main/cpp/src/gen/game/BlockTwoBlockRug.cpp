@@ -24,8 +24,9 @@ int BlockTwoBlockRug::getClassName() const
   return (int)(uintptr_t)"BlockTwoBlockRug";
 }
 
-void BlockTwoBlockRug::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void BlockTwoBlockRug::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
 void BlockTwoBlockRug::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
@@ -43,8 +44,9 @@ void BlockTwoBlockRug::createCollideData(CollisionDetect* a1, World* a2, WCoord 
   return;
 }
 
-void BlockTwoBlockRug::onBlockRemoved(World*, WCoord const&, int, int)
+void BlockTwoBlockRug::onBlockRemoved(World* arg0, WCoord const& arg1, int arg2, int arg3)
 {
+  BlockMaterial::onBlockRemoved(arg0, arg1, arg2, arg3);
 }
 
 // ---- newObject @ 006c3480 ----

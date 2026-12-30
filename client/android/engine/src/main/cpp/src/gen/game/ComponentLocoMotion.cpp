@@ -31,8 +31,9 @@ ComponentLocoMotion::~ComponentLocoMotion()
 {
 }
 
-void ComponentLocoMotion::attachPhysActor(int)
+void ComponentLocoMotion::attachPhysActor(int arg0)
 {
+  PhysicsLocoMotion::attachPhysActor(arg0);
 }
 
 void ComponentLocoMotion::detachPhysActor()

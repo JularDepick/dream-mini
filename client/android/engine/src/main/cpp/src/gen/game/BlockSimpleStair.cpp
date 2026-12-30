@@ -20,8 +20,9 @@ int BlockSimpleStair::getClassName() const
   return (int)(uintptr_t)"BlockSimpleStair";
 }
 
-void BlockSimpleStair::createCollideData(CollisionDetect*, World*, WCoord const&)
+void BlockSimpleStair::createCollideData(CollisionDetect* arg0, World* arg1, WCoord const& arg2)
 {
+  BlockMaterial::createCollideData(arg0, arg1, arg2);
 }
 
 // ---- newObject @ 006c4068 ----

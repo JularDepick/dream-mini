@@ -32,8 +32,9 @@ int BlockOneQuarter::getClassName() const
   return (int)(uintptr_t)"BlockOneQuarter";
 }
 
-void BlockOneQuarter::createBlockMeshWithContainer(BaseSection*, WCoord const&, SectionMesh*, WorldContainer*)
+void BlockOneQuarter::createBlockMeshWithContainer(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2, WorldContainer* arg3)
 {
+  BlockMaterial::createBlockMeshWithContainer(arg0, arg1, arg2, arg3);
 }
 
 void BlockOneQuarter::createCollideData(CollisionDetect* collide, World* world, WCoord const& coord)
@@ -72,8 +73,9 @@ undefined4 BlockOneQuarter::canPlacedAgain(World*, int, Ogre::Vector3 const&, WC
   return (undefined4)0;
 }
 
-void BlockOneQuarter::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*, Ogre::Vector3 const&, bool, int)
+void BlockOneQuarter::onBlockPlacedBy(World* arg0, WCoord const& arg1, ClientPlayer* arg2, Ogre::Vector3 const& arg3, bool arg4, int arg5)
 {
+  BlockMaterial::onBlockPlacedBy(arg0, arg1, arg2, arg3, arg4, arg5);
 }
 
 // ---- hasContainer @ 006d0f38

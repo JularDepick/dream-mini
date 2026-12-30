@@ -67,8 +67,9 @@ void BlockModelCraft::onBlockRemoved(World* a1, WCoord const& a2, int a3, int a4
   return;
 }
 
-void BlockModelCraft::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+void BlockModelCraft::onBlockPlacedBy(World* arg0, WCoord const& arg1, ClientPlayer* arg2)
 {
+  BlockMaterial::onBlockPlacedBy(arg0, arg1, arg2);
 }
 
 undefined4 BlockModelCraft::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

@@ -86,8 +86,9 @@ undefined4 BlockTombTone::getPlaceBlockData(World*, WCoord const&, DirectionType
   return (undefined4)(((d - 4u) <= 1u) ? 0u : d);
 }
 
-void BlockTombTone::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+void BlockTombTone::onBlockPlacedBy(World* arg0, WCoord const& arg1, ClientPlayer* arg2)
 {
+  BlockMaterial::onBlockPlacedBy(arg0, arg1, arg2);
 }
 
 undefined4 BlockTombTone::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

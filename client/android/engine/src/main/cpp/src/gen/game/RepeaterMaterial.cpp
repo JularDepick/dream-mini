@@ -30,8 +30,9 @@ int RepeaterMaterial::getGeomName()
   return (int)(intptr_t)"repeater";
 }
 
-void RepeaterMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void RepeaterMaterial::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
 undefined4 RepeaterMaterial::createBlockProtoMesh(int)
@@ -46,8 +47,9 @@ bool RepeaterMaterial::isBuddyBlockID(int blockID)
   return ((uint32_t)((uint32_t)blockID + 0xFFFFFD42u) < 2u);
 }
 
-void RepeaterMaterial::blockTick(World*, WCoord const&)
+void RepeaterMaterial::blockTick(World* arg0, WCoord const& arg1)
 {
+  BlockMaterial::blockTick(arg0, arg1);
 }
 
 undefined4 RepeaterMaterial::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
@@ -158,8 +160,9 @@ undefined4 RepeaterMaterial::isPowerStateLocked(World* arg1, WCoord const& arg2,
   return (undefined4)((uint32_t)((iVar1 >> 0x1f) - iVar1) >> 0x1f);
 }
 
-void RepeaterMaterial::updateOnNeighborChange(World*, WCoord const&, int)
+void RepeaterMaterial::updateOnNeighborChange(World* arg0, WCoord const& arg1, int arg2)
 {
+  BlockElectricUnit::updateOnNeighborChange(arg0, arg1, arg2);
 }
 
 // ---- getDelayTicks @ 00da63a8

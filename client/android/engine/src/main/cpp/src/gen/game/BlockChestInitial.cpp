@@ -71,8 +71,9 @@ void BlockChestInitial::onBlockAdded(World *world, WCoord const &pos)
   return;
 }
 
-void BlockChestInitial::onBlockRemoved(World*, WCoord const&, int, int)
+void BlockChestInitial::onBlockRemoved(World* arg0, WCoord const& arg1, int arg2, int arg3)
 {
+  BlockMaterial::onBlockRemoved(arg0, arg1, arg2, arg3);
 }
 
 // ---- onBlockPlacedBy @ 0x00d9c4b0

@@ -49,8 +49,9 @@ int BlockStoneCore::getGeomName()
   return (int)(uintptr_t)"stonecore";
 }
 
-void BlockStoneCore::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void BlockStoneCore::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
 void BlockStoneCore::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)

@@ -23,6 +23,19 @@ WorldContainerMgr::~WorldContainerMgr()
 
 void WorldContainerMgr::updateTick()
 {
+  char *const self = reinterpret_cast<char *>(this);
+  char **const table = *reinterpret_cast<char ***>(self + 0xc);
+  uint32_t const count = *reinterpret_cast<uint32_t *>(self + 0x10);
+  if (table == 0) return;
+  for (uint32_t i = 0; i < count; ++i) {
+    for (char *node = table[i]; node != 0; node = *reinterpret_cast<char **>(node + 0x14)) {
+      void *const container = *reinterpret_cast<void **>(node + 0x10);
+      if (container != 0) {
+        void *const *const vt = *reinterpret_cast<void *const *const *>(container);
+        reinterpret_cast<void (*)(void *)>(vt[26])(container);
+      }
+    }
+  }
 }
 
 void WorldContainerMgr::updateDisplay(float dt)
@@ -110,6 +123,24 @@ void WorldContainerMgr::destroyContainer(WCoord const& coord)
 
 void WorldContainerMgr::clearContainers()
 {
+  char *const self = reinterpret_cast<char *>(this);
+  char **const table = *reinterpret_cast<char ***>(self + 0xc);
+  uint32_t const count = *reinterpret_cast<uint32_t *>(self + 0x10);
+  if (table == 0) return;
+  for (uint32_t i = 0; i < count; ++i) {
+    char *node = table[i];
+    table[i] = 0;
+    while (node != 0) {
+      char *const next = *reinterpret_cast<char **>(node + 0x14);
+      void *const container = *reinterpret_cast<void **>(node + 0x10);
+      if (container != 0) {
+        void *const *const vt = *reinterpret_cast<void *const *const *>(container);
+        reinterpret_cast<void (*)(void *)>(vt[1])(container);
+      }
+      ::operator delete(node);
+      node = next;
+    }
+  }
 }
 
 int WorldContainerMgr::getContainer(WCoord const&)

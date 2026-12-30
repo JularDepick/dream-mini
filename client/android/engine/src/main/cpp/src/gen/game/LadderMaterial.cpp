@@ -25,8 +25,9 @@ undefined4 LadderMaterial::getPlaceBlockData(World*, WCoord const&, DirectionTyp
   return (undefined4)0;
 }
 
-void LadderMaterial::onNotify(World*, WCoord const&, int)
+void LadderMaterial::onNotify(World* arg0, WCoord const& arg1, int arg2)
 {
+  BlockMaterial::onNotify(arg0, arg1, arg2);
 }
 
 uint LadderMaterial::canPutOntoPos(WorldProxy*, WCoord const&)

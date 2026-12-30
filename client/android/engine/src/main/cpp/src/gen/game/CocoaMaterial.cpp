@@ -56,8 +56,9 @@ int CocoaMaterial::getGeomName()
   return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)thAt<0xc>(this))) + 0xb4));
 }
 
-void CocoaMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void CocoaMaterial::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
 // ---- createBlockProtoMesh @ 00d9d27c
@@ -124,8 +125,9 @@ undefined4 CocoaMaterial::canAttachedToMecha(int, DirectionType, int, int)
   return (undefined4)0;
 }
 
-void CocoaMaterial::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float)
+void CocoaMaterial::dropBlockAsItem(World* arg0, WCoord const& arg1, int arg2, BLOCK_MINE_TYPE arg3, float arg4)
 {
+  BlockMaterial::dropBlockAsItem(arg0, arg1, arg2, arg3, arg4);
 }
 
 undefined4 CocoaMaterial::hasDestroyScore(int)

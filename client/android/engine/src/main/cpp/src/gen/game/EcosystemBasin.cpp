@@ -13,12 +13,14 @@ EcosystemBasin::~EcosystemBasin()
 {
 }
 
-void EcosystemBasin::init(BiomeDef const*)
+void EcosystemBasin::init(BiomeDef const* arg0)
 {
+  Ecosystem::init(arg0);
 }
 
-void EcosystemBasin::addEcoUnits(WorldProxy*, ChunkRandGen*, int, int)
+void EcosystemBasin::addEcoUnits(WorldProxy* arg0, ChunkRandGen* arg1, int arg2, int arg3)
 {
+  Ecosystem::addEcoUnits(arg0, arg1, arg2, arg3);
 }
 
 void EcosystemBasin::getRandomTreeGen(ChunkRandGen* generator)

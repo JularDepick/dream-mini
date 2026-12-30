@@ -91,8 +91,9 @@ void BlockTransferCore::onBlockRemoved(World* arg1, WCoord const& arg2, int, int
   return;
 }
 
-void BlockTransferCore::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+void BlockTransferCore::onBlockPlacedBy(World* arg0, WCoord const& arg1, ClientPlayer* arg2)
 {
+  BlockMaterial::onBlockPlacedBy(arg0, arg1, arg2);
 }
 
 undefined4 BlockTransferCore::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
@@ -100,8 +101,9 @@ undefined4 BlockTransferCore::onTrigger(World*, WCoord const&, DirectionType, Cl
   return (undefined4)0;
 }
 
-void BlockTransferCore::onNotify(World*, WCoord const&, int)
+void BlockTransferCore::onNotify(World* arg0, WCoord const& arg1, int arg2)
 {
+  BlockMaterial::onNotify(arg0, arg1, arg2);
 }
 
 

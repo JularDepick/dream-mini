@@ -78,6 +78,7 @@ undefined4 WorldSignsContainer::getItemAndAttrib(_cg_tmpl_google_protobuf_Repeat
 
 void WorldSignsContainer::updateTick()
 {
+  WorldContainer::updateTick();
 }
 
 // ---- updateDisplay @ 0x0070be68 ----

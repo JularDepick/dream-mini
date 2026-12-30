@@ -120,6 +120,7 @@ undefined4 WorldBlueprint::getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtr
 
 void WorldBlueprint::updateTick()
 {
+  WorldContainer::updateTick();
 }
 
 undefined4 WorldBlueprint::getAttrib(int attr)

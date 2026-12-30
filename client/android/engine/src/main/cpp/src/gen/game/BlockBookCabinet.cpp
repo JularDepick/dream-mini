@@ -33,12 +33,14 @@ int BlockBookCabinet::getGeomName()
   return (int)(uintptr_t)"bookcabinet";
 }
 
-void BlockBookCabinet::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void BlockBookCabinet::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
-void BlockBookCabinet::createCollideData(CollisionDetect*, World*, WCoord const&)
+void BlockBookCabinet::createCollideData(CollisionDetect* arg0, World* arg1, WCoord const& arg2)
 {
+  BlockMaterial::createCollideData(arg0, arg1, arg2);
 }
 
 // ---- hasContainer @ 00d966a4

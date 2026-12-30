@@ -31,8 +31,9 @@ undefined4 BlockBanana::getPlaceBlockData(World*, WCoord const&, DirectionType a
   return (undefined4)arg3;
 }
 
-void BlockBanana::onNotify(World*, WCoord const&, int)
+void BlockBanana::onNotify(World* arg0, WCoord const& arg1, int arg2)
 {
+  BlockMaterial::onNotify(arg0, arg1, arg2);
 }
 
 bool BlockBanana::canPutOntoFace(WorldProxy*, WCoord const&, int)

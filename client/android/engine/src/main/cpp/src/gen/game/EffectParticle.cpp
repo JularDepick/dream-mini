@@ -28,8 +28,9 @@ void EffectParticle::tick()
   BaseEffect::tick();
 }
 
-void EffectParticle::update(float)
+void EffectParticle::update(float arg0)
 {
+  BaseEffect::update(arg0);
 }
 
 bool EffectParticle::getPosition(WCoord&)

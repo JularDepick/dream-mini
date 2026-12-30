@@ -10,8 +10,9 @@ EcosystemIcePlains::~EcosystemIcePlains()
 {
 }
 
-void EcosystemIcePlains::addEcoUnits(WorldProxy*, ChunkRandGen*, int, int)
+void EcosystemIcePlains::addEcoUnits(WorldProxy* arg0, ChunkRandGen* arg1, int arg2, int arg3)
 {
+  Ecosystem::addEcoUnits(arg0, arg1, arg2, arg3);
 }
 
 static_assert(sizeof(EcosystemIcePlains_layout32) == 176, "sizeof mismatch for EcosystemIcePlains");

@@ -41,8 +41,9 @@ int FlatPieceMaterial::getGeomName()
   return (int)(uintptr_t)"flatpiece";
 }
 
-void FlatPieceMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void FlatPieceMaterial::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
 undefined4 FlatPieceMaterial::getDestroyTexture(Block* a1, BlockTexDesc& a2)
@@ -58,8 +59,9 @@ undefined4 FlatPieceMaterial::getDestroyTexture(Block* a1, BlockTexDesc& a2)
   return (undefined4)rm->f0024_u32;
 }
 
-void FlatPieceMaterial::createCollideData(CollisionDetect*, World*, WCoord const&)
+void FlatPieceMaterial::createCollideData(CollisionDetect* arg0, World* arg1, WCoord const& arg2)
 {
+  BlockMaterial::createCollideData(arg0, arg1, arg2);
 }
 
 

@@ -20,8 +20,9 @@ void JointTRevoluteLocoMotion::setAxisPose(int)
 {
 }
 
-void JointTRevoluteLocoMotion::setDriveTarget(float)
+void JointTRevoluteLocoMotion::setDriveTarget(float arg0)
 {
+  JointRevoluteLocoMotion::setDriveTarget(arg0);
 }
 
 static_assert(sizeof(JointTRevoluteLocoMotion_layout32) == 52, "sizeof mismatch for JointTRevoluteLocoMotion");

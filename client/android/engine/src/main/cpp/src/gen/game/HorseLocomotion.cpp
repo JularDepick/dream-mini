@@ -62,6 +62,7 @@ undefined4 HorseLocomotion::canWalkOnLiquid(bool)
 
 void HorseLocomotion::doJump()
 {
+  LivingLocoMotion::doJump();
 }
 
 undefined4 HorseLocomotion::getGravityFactor(bool a1)
@@ -92,8 +93,9 @@ undefined4 HorseLocomotion::getGravityFactor(bool a1)
   return 0x3F800000u;
 }
 
-void HorseLocomotion::moveEntityWithHeading(float, float)
+void HorseLocomotion::moveEntityWithHeading(float arg0, float arg1)
 {
+  LivingLocoMotion::moveEntityWithHeading(arg0, arg1);
 }
 
 undefined4 HorseLocomotion::checkSeatInWaterSkill(int)

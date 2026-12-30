@@ -170,6 +170,7 @@ void ContainerFullyCustomModel::updateFullyCustomModelData(_cg_tmpl_std_basic_st
 
 void ContainerFullyCustomModel::updateTick()
 {
+  WorldContainer::updateTick();
 }
 
 void ContainerFullyCustomModel::updateDisplay(float a1)

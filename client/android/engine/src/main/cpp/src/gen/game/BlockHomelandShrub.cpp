@@ -25,8 +25,9 @@ BlockHomelandShrub::~BlockHomelandShrub()
 {
 }
 
-void BlockHomelandShrub::init(int)
+void BlockHomelandShrub::init(int arg0)
 {
+  BlockMaterial::init(arg0);
 }
 
 // ---- getClassName @ 0x00dbf328
@@ -41,8 +42,9 @@ int BlockHomelandShrub::getGeomName()
   return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)thAt<0xc>(this))) + 0xb0));
 }
 
-void BlockHomelandShrub::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void BlockHomelandShrub::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
 // ---- hasContainer @ 00dbf334

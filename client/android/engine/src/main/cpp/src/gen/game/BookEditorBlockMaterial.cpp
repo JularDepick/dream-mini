@@ -57,8 +57,9 @@ undefined4 BookEditorBlockMaterial::createContainer(World*, WCoord const& arg2)
   return static_cast<undefined4>(reinterpret_cast<uintptr_t>(container));
 }
 
-void BookEditorBlockMaterial::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+void BookEditorBlockMaterial::onBlockPlacedBy(World* arg0, WCoord const& arg1, ClientPlayer* arg2)
 {
+  BlockMaterial::onBlockPlacedBy(arg0, arg1, arg2);
 }
 
 undefined4 BookEditorBlockMaterial::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

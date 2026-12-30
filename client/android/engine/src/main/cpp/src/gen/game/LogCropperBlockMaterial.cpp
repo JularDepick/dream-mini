@@ -21,12 +21,14 @@ int LogCropperBlockMaterial::getClassName() const
   return (int)(uintptr_t)"LogCropperBlockMaterial";
 }
 
-void LogCropperBlockMaterial::onBlockAdded(World*, WCoord const&)
+void LogCropperBlockMaterial::onBlockAdded(World* arg0, WCoord const& arg1)
 {
+  LogBlockMaterial::onBlockAdded(arg0, arg1);
 }
 
-void LogCropperBlockMaterial::onBlockRemoved(World*, WCoord const&, int, int)
+void LogCropperBlockMaterial::onBlockRemoved(World* arg0, WCoord const& arg1, int arg2, int arg3)
 {
+  LogBlockMaterial::onBlockRemoved(arg0, arg1, arg2, arg3);
 }
 
 // ---- newObject @ 006c42cc ----

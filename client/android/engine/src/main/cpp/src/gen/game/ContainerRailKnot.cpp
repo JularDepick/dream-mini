@@ -56,8 +56,9 @@ ContainerRailKnot::~ContainerRailKnot()
   return;
 }
 
-void ContainerRailKnot::enterWorld(World*)
+void ContainerRailKnot::enterWorld(World* w)
 {
+  WorldContainer::enterWorld(w);
 }
 
 void ContainerRailKnot::leaveWorld()

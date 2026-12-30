@@ -62,8 +62,9 @@ undefined4 BlockGoal::onTrigger(World*, WCoord const&, DirectionType, ClientPlay
   return (undefined4)0;
 }
 
-void BlockGoal::onNotify(World*, WCoord const&, int)
+void BlockGoal::onNotify(World* arg0, WCoord const& arg1, int arg2)
 {
+  BlockMaterial::onNotify(arg0, arg1, arg2);
 }
 
 undefined4 BlockGoal::newObject()

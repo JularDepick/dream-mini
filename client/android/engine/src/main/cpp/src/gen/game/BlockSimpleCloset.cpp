@@ -52,8 +52,9 @@ void BlockSimpleCloset::createCollideData(CollisionDetect* a1, World* a2, WCoord
   return;
 }
 
-void BlockSimpleCloset::onBlockRemoved(World*, WCoord const&, int, int)
+void BlockSimpleCloset::onBlockRemoved(World* arg0, WCoord const& arg1, int arg2, int arg3)
 {
+  BlockMaterial::onBlockRemoved(arg0, arg1, arg2, arg3);
 }
 
 undefined4 BlockSimpleCloset::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer* p4, Ogre::Vector3 const&)

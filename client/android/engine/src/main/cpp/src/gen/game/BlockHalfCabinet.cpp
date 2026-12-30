@@ -24,8 +24,9 @@ int BlockHalfCabinet::getClassName() const
   return (int)(uintptr_t)"BlockHalfCabinet";
 }
 
-void BlockHalfCabinet::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void BlockHalfCabinet::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
 // ---- createCollideData @ 0x00db9e28

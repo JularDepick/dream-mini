@@ -73,7 +73,12 @@ void WorldContainer::startVehicle()
   /* 原库为空实现(bx lr) */
   return;
 }
-void WorldContainer::leaveWorld() {}
+void WorldContainer::leaveWorld()
+{
+  *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(this) + 0x20u) = 0;
+  *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(this) + 0x24u) = 0;
+  resetOpenUINs();
+}
 undefined4 WorldContainer::canAddToChunk(Chunk *) { return 1; }
 undefined4 WorldContainer::getItemAndAttrib(uintptr_t, uintptr_t) { return 0; }
 void WorldContainer::syncItemUserdata(ClientPlayer *)

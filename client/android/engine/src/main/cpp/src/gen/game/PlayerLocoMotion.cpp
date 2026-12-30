@@ -73,6 +73,7 @@ PlayerLocoMotion::~PlayerLocoMotion()
 
 void PlayerLocoMotion::tick()
 {
+  LivingLocoMotion::tick();
 }
 
 // ---- gotoPosition @ 0x00980488
@@ -155,9 +156,9 @@ undefined4 PlayerLocoMotion::getGravityFactor(bool)
   return (undefined4)0;
 }
 
-void PlayerLocoMotion::moveEntityWithHeading(float, float)
+void PlayerLocoMotion::moveEntityWithHeading(float arg0, float arg1)
 {
-
+  LivingLocoMotion::moveEntityWithHeading(arg0, arg1);
 }
 
 

@@ -16,8 +16,9 @@ WorldGiantTotemContainer::~WorldGiantTotemContainer()
   return;
 }
 
-void WorldGiantTotemContainer::enterWorld(World*)
+void WorldGiantTotemContainer::enterWorld(World* w)
 {
+  WorldContainer::enterWorld(w);
 }
 
 // ---- leaveWorld @ 0x00dd7404 ----
@@ -68,6 +69,7 @@ undefined4 WorldGiantTotemContainer::load(void const *arg1)
 
 void WorldGiantTotemContainer::updateTick()
 {
+  WorldContainer::updateTick();
 }
 
 // ---- endActive @ 0x00dd71bc ----

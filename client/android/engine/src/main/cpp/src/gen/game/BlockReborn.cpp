@@ -43,8 +43,9 @@ void BlockReborn::onBlockPlacedBy(World* a1, WCoord const& a2, ClientPlayer* a3)
   return;
 }
 
-void BlockReborn::onBlockDestroyedBy(World*, WCoord const&, int, BLOCK_DESTROY_REASON_T, ClientActor*)
+void BlockReborn::onBlockDestroyedBy(World* arg0, WCoord const& arg1, int arg2, BLOCK_DESTROY_REASON_T arg3, ClientActor* arg4)
 {
+  BlockMaterial::onBlockDestroyedBy(arg0, arg1, arg2, arg3, arg4);
 }
 
 undefined4 BlockReborn::convertDataByRotate(int, int)

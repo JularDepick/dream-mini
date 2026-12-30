@@ -22,8 +22,9 @@ BlockRadioBase::~BlockRadioBase()
 {
 }
 
-void BlockRadioBase::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void BlockRadioBase::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
 // ---- hasContainer @ 00da5758
@@ -56,8 +57,9 @@ void BlockRadioBase::onBlockAdded(World* a1, WCoord const& a2)
   return;
 }
 
-void BlockRadioBase::onBlockRemoved(World*, WCoord const&, int, int)
+void BlockRadioBase::onBlockRemoved(World* arg0, WCoord const& arg1, int arg2, int arg3)
 {
+  BlockMaterial::onBlockRemoved(arg0, arg1, arg2, arg3);
 }
 
 void BlockRadioBase::onBlockPlacedBy(World* world, WCoord const& pos, ClientPlayer* player)

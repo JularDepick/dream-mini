@@ -25,8 +25,9 @@ WorldTransferContainer::~WorldTransferContainer()
   return;
 }
 
-void WorldTransferContainer::enterWorld(World*)
+void WorldTransferContainer::enterWorld(World* w)
 {
+  WorldContainer::enterWorld(w);
 }
 
 // ---- leaveWorld @ 0x0070e094 ----

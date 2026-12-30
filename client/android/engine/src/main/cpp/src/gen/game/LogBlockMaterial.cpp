@@ -66,8 +66,9 @@ undefined4 LogBlockMaterial::getPlaceBlockData(World*, WCoord const&, DirectionT
   }
 }
 
-void LogBlockMaterial::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+void LogBlockMaterial::onBlockPlacedBy(World* arg0, WCoord const& arg1, ClientPlayer* arg2)
 {
+  BlockMaterial::onBlockPlacedBy(arg0, arg1, arg2);
 }
 
 undefined4 LogBlockMaterial::convertDataByRotate(int, int)

@@ -26,8 +26,9 @@ MechaSectionMesh::~MechaSectionMesh()
 {
 }
 
-void MechaSectionMesh::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
+void MechaSectionMesh::render(Ogre::SceneRenderer* arg0, Ogre::ShaderEnvData const& arg1)
 {
+  SectionMesh::render(arg0, arg1);
 }
 
 void MechaSectionMesh::onCreate()

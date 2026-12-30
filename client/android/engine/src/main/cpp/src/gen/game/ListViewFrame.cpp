@@ -304,8 +304,9 @@ undefined4 ListViewFrame::OnInputMessage(Ogre::InputEvent const& p1)
 }
 
 // ---- scrollViewDidScroll @ 00f2a078
-void ListViewFrame::scrollViewDidScroll(SlidingFrame*, bool)
+void ListViewFrame::scrollViewDidScroll(SlidingFrame* arg0, bool arg1)
 {
+  SlidingFrame::scrollViewDidScroll(arg0, arg1);
 }
 
 // ---- touchBegan @ 00f28e40

@@ -30,8 +30,9 @@ int BlockElectricInterpreter::getClassName() const
   return (int)(uintptr_t)"BlockElectricInterpreter";
 }
 
-void BlockElectricInterpreter::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void BlockElectricInterpreter::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
 undefined4 BlockElectricInterpreter::createContainer(World*, WCoord const&)
@@ -39,8 +40,9 @@ undefined4 BlockElectricInterpreter::createContainer(World*, WCoord const&)
   return (undefined4)0;
 }
 
-void BlockElectricInterpreter::blockTick(World*, WCoord const&)
+void BlockElectricInterpreter::blockTick(World* arg0, WCoord const& arg1)
 {
+  BlockMaterial::blockTick(arg0, arg1);
 }
 
 void BlockElectricInterpreter::onBlockPlacedBy(World* world, WCoord const& pos, ClientPlayer* player)
@@ -68,8 +70,9 @@ undefined4 BlockElectricInterpreter::onTrigger(World*, WCoord const&, DirectionT
   return (undefined4)0;
 }
 
-void BlockElectricInterpreter::updateOnNeighborChange(World*, WCoord const&, int)
+void BlockElectricInterpreter::updateOnNeighborChange(World* arg0, WCoord const& arg1, int arg2)
 {
+  BlockRadioBase::updateOnNeighborChange(arg0, arg1, arg2);
 }
 
 // ---- newObject @ 006c4fc0

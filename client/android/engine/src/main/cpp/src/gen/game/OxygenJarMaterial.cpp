@@ -62,8 +62,9 @@ int OxygenJarMaterial::getGeomName()
   return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)thAt<0xc>(this))) + 0xb4));
 }
 
-void OxygenJarMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void OxygenJarMaterial::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
 undefined4 OxygenJarMaterial::createBlockProtoMesh(int)

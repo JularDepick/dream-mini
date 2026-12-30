@@ -15,8 +15,9 @@ ActorChassis::~ActorChassis()
   return;
 }
 
-void ActorChassis::save(flatbuffers::FlatBufferBuilder&)
+void ActorChassis::save(flatbuffers::FlatBufferBuilder& arg0)
 {
+  ActorComponent::save(arg0);
 }
 
 // ---- load @ 0x00ce5f6c ----

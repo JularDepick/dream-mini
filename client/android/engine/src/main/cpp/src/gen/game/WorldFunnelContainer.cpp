@@ -84,6 +84,7 @@ undefined4 WorldFunnelContainer::getItemAndAttrib(_cg_tmpl_google_protobuf_Repea
 
 void WorldFunnelContainer::updateTick()
 {
+  WorldContainer::updateTick();
 }
 
 // ---- dropItems @ 0x00dd5b18 ----

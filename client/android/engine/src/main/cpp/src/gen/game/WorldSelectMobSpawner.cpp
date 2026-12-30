@@ -68,8 +68,9 @@ void WorldSelectMobSpawner::onDetachUI()
   return;
 }
 
-void WorldSelectMobSpawner::enterWorld(World*)
+void WorldSelectMobSpawner::enterWorld(World* w)
 {
+  WorldContainer::enterWorld(w);
 }
 
 // ---- leaveWorld @ 007286b0 ----
@@ -106,7 +107,7 @@ undefined4 WorldSelectMobSpawner::load(void const*)
 
 void WorldSelectMobSpawner::updateTick()
 {
-
+  WorldContainer::updateTick();
 }
 
 

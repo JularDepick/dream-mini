@@ -20,8 +20,9 @@ int BlockGiantStone::getClassName() const
   return (int)(uintptr_t)"BlockGiantStone";
 }
 
-void BlockGiantStone::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+void BlockGiantStone::onBlockPlacedBy(World* arg0, WCoord const& arg1, ClientPlayer* arg2)
 {
+  BlockMaterial::onBlockPlacedBy(arg0, arg1, arg2);
 }
 
 // ---- newObject @ 006c4d10

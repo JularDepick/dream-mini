@@ -20,8 +20,9 @@ int BlockRug::getClassName() const
   return (int)(uintptr_t)"BlockRug";
 }
 
-void BlockRug::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void BlockRug::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
 // ---- createCollideData @ 00db0af4 ----
@@ -40,8 +41,9 @@ void BlockRug::createCollideData(CollisionDetect* a1, World*, WCoord const& a3)
   return;
 }
 
-void BlockRug::onBlockRemoved(World*, WCoord const&, int, int)
+void BlockRug::onBlockRemoved(World* arg0, WCoord const& arg1, int arg2, int arg3)
 {
+  BlockMaterial::onBlockRemoved(arg0, arg1, arg2, arg3);
 }
 
 undefined4 BlockRug::getPlaceDir(World*, WCoord const&, int)

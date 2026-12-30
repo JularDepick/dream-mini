@@ -34,8 +34,9 @@ BlockMusicBase::~BlockMusicBase()
     return;
 }
 
-void BlockMusicBase::init(int)
+void BlockMusicBase::init(int arg0)
 {
+  BasicBlockMaterial::init(arg0);
 }
 
 // ---- onBlockRemoved @ 006cfc0c

@@ -32,8 +32,9 @@ undefined4 BlockArbor::getPlaceBlockData(World*, WCoord const&, DirectionType ar
   return (undefined4)arg3;
 }
 
-void BlockArbor::onNotify(World*, WCoord const&, int)
+void BlockArbor::onNotify(World* arg0, WCoord const& arg1, int arg2)
 {
+  BlockMaterial::onNotify(arg0, arg1, arg2);
 }
 
 bool BlockArbor::canPutOntoFace(WorldProxy*, WCoord const&, int)

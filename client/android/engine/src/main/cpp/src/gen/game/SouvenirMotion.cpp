@@ -23,6 +23,7 @@ SouvenirMotion::~SouvenirMotion()
 
 void SouvenirMotion::tick()
 {
+  LivingLocoMotion::tick();
 }
 
 void SouvenirMotion::attachPhysActor()

@@ -240,6 +240,7 @@ void ClientMob::enterWorld(World*)
 
 void ClientMob::leaveWorld(bool a1)
 {
+  ActorLiving::leaveWorld(a1);
 }
 
 // ---- tick @ 0x0069d294 ----

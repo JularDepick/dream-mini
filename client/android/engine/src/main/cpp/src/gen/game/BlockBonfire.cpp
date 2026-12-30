@@ -180,8 +180,9 @@ void BlockBonfire::blockTick(World* a1, WCoord const& a2)
   return;
 }
 
-void BlockBonfire::onPlayRandEffect(World*, WCoord const&)
+void BlockBonfire::onPlayRandEffect(World* arg0, WCoord const& arg1)
 {
+  BlockMaterial::onPlayRandEffect(arg0, arg1);
 }
 
 // ---- getTickInterval @ 00d95890

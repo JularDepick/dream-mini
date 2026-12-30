@@ -37,8 +37,9 @@ undefined4 BlockBananaLeaf::onTrigger(World*, WCoord const&, DirectionType, Clie
   return (undefined4)0;
 }
 
-void BlockBananaLeaf::onNotify(World*, WCoord const&, int)
+void BlockBananaLeaf::onNotify(World* arg0, WCoord const& arg1, int arg2)
 {
+  BlockMaterial::onNotify(arg0, arg1, arg2);
 }
 
 // ---- canPutOntoFace @ 00d92dec ----

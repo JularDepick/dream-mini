@@ -88,8 +88,9 @@ undefined4 BlockSensorValue::createContainer(World*, WCoord const&)
   return (undefined4)0;
 }
 
-void BlockSensorValue::blockTick(World*, WCoord const&)
+void BlockSensorValue::blockTick(World* arg0, WCoord const& arg1)
 {
+  BlockMaterial::blockTick(arg0, arg1);
 }
 
 void BlockSensorValue::onBlockAdded(World* a1, WCoord const& a2)

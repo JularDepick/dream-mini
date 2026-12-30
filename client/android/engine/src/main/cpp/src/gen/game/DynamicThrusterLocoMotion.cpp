@@ -22,16 +22,19 @@ void DynamicThrusterLocoMotion::tick()
   DynamicLocoMotion::tick();
 }
 
-void DynamicThrusterLocoMotion::update(float)
+void DynamicThrusterLocoMotion::update(float arg0)
 {
+  DynamicLocoMotion::update(arg0);
 }
 
 void DynamicThrusterLocoMotion::updateQuat()
 {
+  DynamicLocoMotion::updateQuat();
 }
 
 void DynamicThrusterLocoMotion::updatePos()
 {
+  DynamicLocoMotion::updatePos();
 }
 
 static_assert(sizeof(DynamicThrusterLocoMotion_layout32) == 88, "sizeof mismatch for DynamicThrusterLocoMotion");

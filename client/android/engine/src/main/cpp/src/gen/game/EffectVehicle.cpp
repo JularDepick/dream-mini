@@ -18,8 +18,9 @@ EffectVehicle::~EffectVehicle()
   return;
 }
 
-void EffectVehicle::update(float)
+void EffectVehicle::update(float arg0)
 {
+  EffectParticle::update(arg0);
 }
 
 static_assert(sizeof(EffectVehicle_layout32) == 4, "sizeof mismatch for EffectVehicle");

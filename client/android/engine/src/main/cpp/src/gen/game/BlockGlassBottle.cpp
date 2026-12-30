@@ -29,8 +29,9 @@ undefined4 BlockGlassBottle::getPlaceBlockData(World*, WCoord const&, DirectionT
   return (undefined4)0;
 }
 
-void BlockGlassBottle::onBlockDestroyedBy(World*, WCoord const&, int, BLOCK_DESTROY_REASON_T, ClientActor*)
+void BlockGlassBottle::onBlockDestroyedBy(World* arg0, WCoord const& arg1, int arg2, BLOCK_DESTROY_REASON_T arg3, ClientActor* arg4)
 {
+  BlockMaterial::onBlockDestroyedBy(arg0, arg1, arg2, arg3, arg4);
 }
 
 // ---- getDrawType @ 00db4108

@@ -109,8 +109,9 @@ undefined4 BlockSensor::onTrigger(World*, WCoord const&, DirectionType, ClientPl
   return (undefined4)0;
 }
 
-void BlockSensor::onNotify(World*, WCoord const&, int)
+void BlockSensor::onNotify(World* arg0, WCoord const& arg1, int arg2)
 {
+  BlockMaterial::onNotify(arg0, arg1, arg2);
 }
 
 undefined4 BlockSensor::outputStrongEnergy(World* p1, WCoord const& p2, DirectionType p3)

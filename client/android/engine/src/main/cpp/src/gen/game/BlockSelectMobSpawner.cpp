@@ -66,8 +66,9 @@ undefined4 BlockSelectMobSpawner::createContainer(World*, WCoord const&)
   return (undefined4)0;
 }
 
-void BlockSelectMobSpawner::blockTick(World*, WCoord const&)
+void BlockSelectMobSpawner::blockTick(World* arg0, WCoord const& arg1)
 {
+  BlockMaterial::blockTick(arg0, arg1);
 }
 
 void BlockSelectMobSpawner::onBlockPlacedBy(World* a1, WCoord const& a2, ClientPlayer* a3)

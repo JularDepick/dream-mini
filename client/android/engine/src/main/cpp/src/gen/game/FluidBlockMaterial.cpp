@@ -19,8 +19,9 @@ FluidBlockMaterial::~FluidBlockMaterial()
 {
 }
 
-void FluidBlockMaterial::init(int)
+void FluidBlockMaterial::init(int arg0)
 {
+  BlockMaterial::init(arg0);
 }
 
 // ---- update @ 0x00dacadc
@@ -31,8 +32,9 @@ void FluidBlockMaterial::update(unsigned int a1)
   return;
 }
 
-void FluidBlockMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void FluidBlockMaterial::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
 undefined4 FluidBlockMaterial::getDestroyTexture(Block* a1, BlockTexDesc& a2)
@@ -97,8 +99,9 @@ undefined4 FluidBlockMaterial::getTickRandomly()
   return (undefined4)1;
 }
 
-void FluidBlockMaterial::onPlayRandEffect(World*, WCoord const&)
+void FluidBlockMaterial::onPlayRandEffect(World* arg0, WCoord const& arg1)
 {
+  BlockMaterial::onPlayRandEffect(arg0, arg1);
 }
 
 undefined4 FluidBlockMaterial::getTickInterval()

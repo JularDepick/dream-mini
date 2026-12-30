@@ -49,8 +49,9 @@ void BlockHomelandSculpture::createCollideData(CollisionDetect* a1, World* a2, W
   return;
 }
 
-void BlockHomelandSculpture::onBlockRemoved(World*, WCoord const&, int, int)
+void BlockHomelandSculpture::onBlockRemoved(World* arg0, WCoord const& arg1, int arg2, int arg3)
 {
+  BlockMaterial::onBlockRemoved(arg0, arg1, arg2, arg3);
 }
 
 // ---- newObject @ 006c4094 ----

@@ -170,8 +170,9 @@ int ModelView::GetTypeName()
   return (int)(uintptr_t)"ModelView";
 }
 
-void ModelView::UpdateSelf(float)
+void ModelView::UpdateSelf(float arg0)
 {
+  Frame::UpdateSelf(arg0);
 }
 
 // ---- Draw @ 00f2af64 ----

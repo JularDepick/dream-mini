@@ -21,12 +21,14 @@ int BlockSimpleCupBoard::getClassName() const
   return (int)(uintptr_t)"BlockSimpleCupBoard";
 }
 
-void BlockSimpleCupBoard::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+void BlockSimpleCupBoard::onBlockPlacedBy(World* arg0, WCoord const& arg1, ClientPlayer* arg2)
 {
+  BlockMaterial::onBlockPlacedBy(arg0, arg1, arg2);
 }
 
-void BlockSimpleCupBoard::onBlockDestroyedBy(World*, WCoord const&, int, BLOCK_DESTROY_REASON_T, ClientActor*)
+void BlockSimpleCupBoard::onBlockDestroyedBy(World* arg0, WCoord const& arg1, int arg2, BLOCK_DESTROY_REASON_T arg3, ClientActor* arg4)
 {
+  BlockMaterial::onBlockDestroyedBy(arg0, arg1, arg2, arg3, arg4);
 }
 
 // ---- onNotify @ 006e3510

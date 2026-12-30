@@ -24,8 +24,9 @@ WorldVillageTotem::~WorldVillageTotem()
   return;
 }
 
-void WorldVillageTotem::enterWorld(World*)
+void WorldVillageTotem::enterWorld(World* w)
 {
+  WorldContainer::enterWorld(w);
 }
 
 void WorldVillageTotem::leaveWorld()

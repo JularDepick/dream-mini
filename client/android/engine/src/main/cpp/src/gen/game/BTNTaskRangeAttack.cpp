@@ -36,8 +36,9 @@ undefined4 BTNTaskRangeAttack::SetParam(_cg_tmpl_std_basic_string_char_std_char_
   return (undefined4)0;
 }
 
-void BTNTaskRangeAttack::OnStart(BTNodeRunData const&)
+void BTNTaskRangeAttack::OnStart(BTNodeRunData const& arg0)
 {
+  BTNodeTask::OnStart(arg0);
 }
 
 // ---- OnEnd @ 00fc32f0

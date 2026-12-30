@@ -258,8 +258,11 @@ undefined1 PackingFullyCustomModelMgr::isLimit()
   return (*(unsigned char *)((char *)(const void *)this + 0x34));
 }
 
-void PackingFullyCustomModelMgr::leaveWorld(long long, int)
+void PackingFullyCustomModelMgr::leaveWorld(long long a1, int a2)
 {
+  (void)a1;
+  (void)a2;
+  clearReviewMesh();
 }
 
 void PackingFullyCustomModelMgr::loadMapPackingFcm(long long, int, int)

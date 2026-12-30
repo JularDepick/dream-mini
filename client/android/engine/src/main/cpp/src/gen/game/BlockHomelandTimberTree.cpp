@@ -25,8 +25,9 @@ BlockHomelandTimberTree::~BlockHomelandTimberTree()
 {
 }
 
-void BlockHomelandTimberTree::init(int)
+void BlockHomelandTimberTree::init(int arg0)
 {
+  BlockMaterial::init(arg0);
 }
 
 // ---- getClassName @ 0x00dc0244

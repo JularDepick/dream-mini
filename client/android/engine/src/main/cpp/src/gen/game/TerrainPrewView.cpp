@@ -75,8 +75,9 @@ int TerrainPrewView::GetTypeName()
   return (int)(intptr_t)"TerrainPrewView";
 }
 
-void TerrainPrewView::UpdateSelf(float)
+void TerrainPrewView::UpdateSelf(float arg0)
 {
+  LayoutFrame::UpdateSelf(arg0);
 }
 
 // ---- Draw @ 009f4c60 ----

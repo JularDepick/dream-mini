@@ -108,13 +108,15 @@ void SafeMultiEditBox::CopyMembers(SafeMultiEditBox* p1)
 }
 
 // ---- OnChar @ 00f0657c
-void SafeMultiEditBox::OnChar(Ogre::InputEvent const&, bool)
+void SafeMultiEditBox::OnChar(Ogre::InputEvent const& arg0, bool arg1)
 {
+  MultiEditBox::OnChar(arg0, arg1);
 }
 
 // ---- OnKeyDown @ 00f06600
-void SafeMultiEditBox::OnKeyDown(Ogre::InputEvent const&, bool)
+void SafeMultiEditBox::OnKeyDown(Ogre::InputEvent const& arg0, bool arg1)
 {
+  MultiEditBox::OnKeyDown(arg0, arg1);
 }
 
 static_assert(sizeof(SafeMultiEditBox_layout32) == 244, "sizeof mismatch for SafeMultiEditBox");

@@ -68,8 +68,9 @@ int FireBlockMaterial::getGeomName()
   return (int)(uintptr_t)"fire";
 }
 
-void FireBlockMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void FireBlockMaterial::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
 // ---- getTickRandomly @ 00daa684

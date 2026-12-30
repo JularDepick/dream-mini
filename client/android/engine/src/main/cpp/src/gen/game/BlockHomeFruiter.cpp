@@ -20,8 +20,9 @@ BlockHomeFruiter::~BlockHomeFruiter()
 {
 }
 
-void BlockHomeFruiter::init(int)
+void BlockHomeFruiter::init(int arg0)
 {
+  BlockMaterial::init(arg0);
 }
 
 // ---- getClassName @ 0x00dbbe4c
@@ -36,8 +37,9 @@ int BlockHomeFruiter::getGeomName()
   return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)thAt<0xc>(this))) + 0xb4));
 }
 
-void BlockHomeFruiter::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void BlockHomeFruiter::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
 void BlockHomeFruiter::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)

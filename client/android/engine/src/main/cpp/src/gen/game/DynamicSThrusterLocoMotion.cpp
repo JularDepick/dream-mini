@@ -18,16 +18,19 @@ void DynamicSThrusterLocoMotion::tick()
   DynamicLocoMotion::tick();
 }
 
-void DynamicSThrusterLocoMotion::update(float)
+void DynamicSThrusterLocoMotion::update(float arg0)
 {
+  DynamicLocoMotion::update(arg0);
 }
 
 void DynamicSThrusterLocoMotion::updateQuat()
 {
+  DynamicLocoMotion::updateQuat();
 }
 
 void DynamicSThrusterLocoMotion::updatePos()
 {
+  DynamicLocoMotion::updatePos();
 }
 
 DynamicSThrusterLocoMotion::DynamicSThrusterLocoMotion(VehicleDynamic*)

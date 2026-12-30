@@ -20,8 +20,9 @@ ContainerRegionReplicator::~ContainerRegionReplicator()
   return;
 }
 
-void ContainerRegionReplicator::enterWorld(World*)
+void ContainerRegionReplicator::enterWorld(World* w)
 {
+  WorldContainer::enterWorld(w);
 }
 
 void ContainerRegionReplicator::leaveWorld()

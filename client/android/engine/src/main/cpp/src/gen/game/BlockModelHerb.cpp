@@ -29,8 +29,9 @@ int BlockModelHerb::getClassName() const
   return (int)(uintptr_t)"BlockModelHerb";
 }
 
-void BlockModelHerb::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void BlockModelHerb::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
 void BlockModelHerb::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)

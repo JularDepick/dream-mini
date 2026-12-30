@@ -28,8 +28,9 @@ int FlowFluidMaterial::getClassName() const
   return (int)(uintptr_t)"FlowFluidMaterial";
 }
 
-void FlowFluidMaterial::blockTick(World*, WCoord const&)
+void FlowFluidMaterial::blockTick(World* arg0, WCoord const& arg1)
 {
+  BlockMaterial::blockTick(arg0, arg1);
 }
 
 void FlowFluidMaterial::onBlockAdded(World* world, WCoord const& pos)

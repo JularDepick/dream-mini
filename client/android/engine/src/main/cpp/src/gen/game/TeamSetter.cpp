@@ -19,8 +19,9 @@ void TeamSetter::load(FBSave::TeamSetterData const*)
 {
 }
 
-void TeamSetter::save(flatbuffers::FlatBufferBuilder&)
+void TeamSetter::save(flatbuffers::FlatBufferBuilder& arg0)
 {
+  PlayerSetter::save(arg0);
 }
 
 static_assert(sizeof(TeamSetter_layout32) == 112, "sizeof mismatch for TeamSetter");

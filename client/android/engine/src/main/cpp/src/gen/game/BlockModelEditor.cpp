@@ -155,8 +155,9 @@ void BlockModelEditor::onBlockPlacedBy(World* a1, WCoord const& a2, ClientPlayer
                                       idStr.c_str(), "", "", "", "", "");
 }
 
-void BlockModelEditor::onBlockDestroyedBy(World*, WCoord const&, int, BLOCK_DESTROY_REASON_T, ClientActor*)
+void BlockModelEditor::onBlockDestroyedBy(World* arg0, WCoord const& arg1, int arg2, BLOCK_DESTROY_REASON_T arg3, ClientActor* arg4)
 {
+  BlockMaterial::onBlockDestroyedBy(arg0, arg1, arg2, arg3, arg4);
 }
 
 undefined4 BlockModelEditor::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

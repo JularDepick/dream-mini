@@ -75,8 +75,9 @@ undefined4 BlockBed::onTrigger(World*, WCoord const&, DirectionType, ClientPlaye
   return (undefined4)0;
 }
 
-void BlockBed::onNotify(World*, WCoord const&, int)
+void BlockBed::onNotify(World* arg0, WCoord const& arg1, int arg2)
 {
+  BlockMaterial::onNotify(arg0, arg1, arg2);
 }
 
 undefined4 BlockBed::convertDataByRotate(int, int)

@@ -113,6 +113,7 @@ undefined4 ContainerBuildBluePrint::getItemAndAttrib(_cg_tmpl_google_protobuf_Re
 
 void ContainerBuildBluePrint::updateTick()
 {
+  WorldContainer::updateTick();
 }
 
 void ContainerBuildBluePrint::updateDisplay(float)

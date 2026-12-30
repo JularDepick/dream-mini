@@ -35,8 +35,9 @@ int LilyPadMaterial::getClassName() const
   return (int)(uintptr_t)"LilyPadMaterial";
 }
 
-void LilyPadMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void LilyPadMaterial::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
 void LilyPadMaterial::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
@@ -61,8 +62,9 @@ undefined4 LilyPadMaterial::onTrigger(World*, WCoord const&, DirectionType, Clie
   return (undefined4)0;
 }
 
-void LilyPadMaterial::onNotify(World*, WCoord const&, int)
+void LilyPadMaterial::onNotify(World* arg0, WCoord const& arg1, int arg2)
 {
+  BlockMaterial::onNotify(arg0, arg1, arg2);
 }
 
 uint LilyPadMaterial::canPutOntoPos(WorldProxy*, WCoord const&)

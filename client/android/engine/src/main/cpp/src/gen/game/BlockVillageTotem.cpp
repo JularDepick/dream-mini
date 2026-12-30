@@ -105,8 +105,9 @@ undefined4 BlockVillageTotem::onTrigger(World*, WCoord const&, DirectionType, Cl
   return (undefined4)0;
 }
 
-void BlockVillageTotem::onNotify(World*, WCoord const&, int)
+void BlockVillageTotem::onNotify(World* arg0, WCoord const& arg1, int arg2)
 {
+  BlockMaterial::onNotify(arg0, arg1, arg2);
 }
 
 uint BlockVillageTotem::canPutOntoPos(WorldProxy*, WCoord const&)

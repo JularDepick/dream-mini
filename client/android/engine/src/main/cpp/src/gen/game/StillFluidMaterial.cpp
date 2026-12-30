@@ -32,8 +32,9 @@ undefined4 StillFluidMaterial::getTickRandomly()
 }
 
 
-void StillFluidMaterial::blockTick(World*, WCoord const&)
+void StillFluidMaterial::blockTick(World* arg0, WCoord const& arg1)
 {
+  BlockMaterial::blockTick(arg0, arg1);
 }
 
 // ---- onNotify @ 00daefb4

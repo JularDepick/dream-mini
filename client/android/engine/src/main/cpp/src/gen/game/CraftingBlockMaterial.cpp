@@ -38,8 +38,9 @@ void CraftingBlockMaterial::createCollideData(CollisionDetect* a1, World* a2, WC
   return;
 }
 
-void CraftingBlockMaterial::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+void CraftingBlockMaterial::onBlockPlacedBy(World* arg0, WCoord const& arg1, ClientPlayer* arg2)
 {
+  BlockMaterial::onBlockPlacedBy(arg0, arg1, arg2);
 }
 
 undefined4 CraftingBlockMaterial::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

@@ -139,6 +139,9 @@ int * ImportCustomModelMgr::importResModelZip(_cg_tmpl_std_basic_string_char_std
 
 void ImportCustomModelMgr::leaveWorld()
 {
+  clearMapImportModels();
+  clearPreImportModels();
+  clearResImportModels();
 }
 
 void ImportCustomModelMgr::loadMapImportCustomModel(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)

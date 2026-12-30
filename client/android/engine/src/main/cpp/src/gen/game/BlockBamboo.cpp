@@ -25,8 +25,9 @@ int BlockBamboo::getGeomName()
   return (int)(uintptr_t)"bamboo";
 }
 
-void BlockBamboo::onNotify(World*, WCoord const&, int)
+void BlockBamboo::onNotify(World* arg0, WCoord const& arg1, int arg2)
 {
+  BlockMaterial::onNotify(arg0, arg1, arg2);
 }
 
 // ---- getBlockGeomID @ 0x00d92550

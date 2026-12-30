@@ -41,8 +41,9 @@ void BlockWorksite::onBlockRemoved(World*, WCoord const&, int, int)
 {
 }
 
-void BlockWorksite::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+void BlockWorksite::onBlockPlacedBy(World* arg0, WCoord const& arg1, ClientPlayer* arg2)
 {
+  BlockMaterial::onBlockPlacedBy(arg0, arg1, arg2);
 }
 
 undefined4 BlockWorksite::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

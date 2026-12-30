@@ -28,8 +28,9 @@ BlockMechaRotater::~BlockMechaRotater()
 {
 }
 
-void BlockMechaRotater::init(int)
+void BlockMechaRotater::init(int arg0)
 {
+  BlockMaterial::init(arg0);
 }
 
 // ---- getClassName @ 0x006cb4c8
@@ -44,8 +45,9 @@ int BlockMechaRotater::getGeomName()
   return (int)(uintptr_t)"mecha_rotate";
 }
 
-void BlockMechaRotater::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void BlockMechaRotater::createBlockMesh(BaseSection* arg0, WCoord const& arg1, SectionMesh* arg2)
 {
+  BlockMaterial::createBlockMesh(arg0, arg1, arg2);
 }
 
 // ---- hasContainer @ 006cb4e0
