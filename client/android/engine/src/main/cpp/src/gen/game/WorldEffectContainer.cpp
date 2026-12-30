@@ -6,6 +6,9 @@
 #include "gen/game/EffectParticle.h"
 #include "gen/game/_rebuild32.h"
 #include "game/gp8_rt.h"
+#include "gen/game/World.h"
+#include "gen/game/VehicleWorld.h"
+#include "gen/fullrt.h"
 
 namespace {
 
@@ -21,6 +24,9 @@ inline uintptr_t gameSlotOf(unsigned int const &slot)
 }
 
 }  // namespace
+
+static int32_t g_wecTiWorld = 0;
+static int32_t g_wecTiVehicleWorld = 0;
 
 WorldEffectContainer::WorldEffectContainer()
 {
@@ -38,8 +44,23 @@ WorldEffectContainer::~WorldEffectContainer()
   return;
 }
 
-void WorldEffectContainer::enterWorld(World*)
+void WorldEffectContainer::enterWorld(World* world)
 {
+  /* 0x006fe420: 非载具世界直接记 +0x20; 载具世界动态转 VehicleWorld 记 +0x24, 取其真实世界记 +0x20. */
+  if (world->isVehicleWorld() == 0) {
+    gpSetPtrSlot(*thAt<0x20, uint32_t>(this), reinterpret_cast<uintptr_t>(world));
+  } else {
+    uintptr_t const vw = __dynamic_cast(reinterpret_cast<void *>(world),
+        *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g_wecTiWorld)),
+        *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g_wecTiVehicleWorld)), 0);
+    gpSetPtrSlot(*thAt<0x24, uint32_t>(this), vw);
+    uintptr_t const vt = *reinterpret_cast<uintptr_t *>(vw);
+    typedef uint32_t (*GetRealWorldFn)(uintptr_t);
+    GetRealWorldFn const fn = reinterpret_cast<GetRealWorldFn>(
+        *reinterpret_cast<uintptr_t *>(vt + thVSlot<0xe8>()));
+    gpSetPtrSlot(*thAt<0x20, uint32_t>(this), static_cast<uintptr_t>(fn(vw)));
+  }
+  createFx();
 }
 
 // ---- leaveWorld @ 0x006fdf40 ----

@@ -2,6 +2,8 @@
 // class: RecoverState
 #include "gen/game/RecoverState.h"
 #include "gen/th_abi.h"
+#include "game/ClientPlayer.h"
+#include "ogre/core/OgreLog.h"
 
 RecoverState::RecoverState()
 {
@@ -37,6 +39,19 @@ undefined4 RecoverState::update(float)
 
 void RecoverState::doBeforeLeaving()
 {
+  /* 0x009841b8: 需要恢复时清标志并让玩家在 +0x25c 位置恢复方块(参数 0, 2); 随后清状态、
+     置计时 -1/清零并写日志定位. */
+  if (f002c_u8 != 0) {
+    f002c_u8 = 0;
+    ClientPlayer *const player = reinterpret_cast<ClientPlayer *>(static_cast<uintptr_t>(f0008_ptr));
+    player->recoverBlock(reinterpret_cast<int *>(thAt<0x25c>(player)), 0, 2);
+  }
+  f002d_u8 = 0;
+  f0034_u32 = 0xffffffffu;
+  f0048_u32 = 0;
+  f004c_u32 = 0;
+  Ogre::LogSetCurParam("F:/trunk/env2/client/miniGame/iworld/player/RecoverState.cpp", 0x100, 2);
+  Ogre::LogMessage("doBeforeLeaving");
 }
 
 uint RecoverState::isSame()

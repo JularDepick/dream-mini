@@ -2,6 +2,7 @@
 // class: ActorBody
 #include "gen/game/ActorBody.h"
 #include <cstring>
+#include <string>
 #include "gen/net/netrt_string_cow.h"
 #include "game/ClientPlayer.h"
 #include "gen/game/GunLogical.h"
@@ -1746,6 +1747,23 @@ void ActorBody::setDispayName(char const*, int, int)
 
 void ActorBody::setFaceExpression(int)
 {
+}
+
+void ActorBody::setFaceExpression(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char arg1)
+{
+  /* 0x00cdec6c: 依次比较 7 个表情名, 命中索引后转交整型重载. */
+  static char const *const kNames[7] = {
+      "face_100108", "face_100130", "face_100100", "face_100107",
+      "face_100155", "face_100159", "face_100158"};
+  int found = -1;
+  for (int i = 0; i < 7; ++i) {
+    if (arg1 == kNames[i]) {
+      found = i;
+    }
+  }
+  if (found != -1) {
+    setFaceExpression(found);
+  }
 }
 
 void ActorBody::setFaceModel(int)

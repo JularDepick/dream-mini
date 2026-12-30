@@ -7,6 +7,13 @@
 #include "gen/th_abi.h"
 #include "gen/th_abi.h"
 #include "gen/game/MobSpawnerBase.h"
+#include "gen/game/World.h"
+#include "gen/game/VehicleWorld.h"
+#include "game/gp8_rt.h"
+#include "gen/fullrt.h"
+
+static int32_t g_wmsTiWorld = 0;
+static int32_t g_wmsTiVehicleWorld = 0;
 
 WorldMobSpawner::WorldMobSpawner()
 {
@@ -37,8 +44,24 @@ WorldMobSpawner::~WorldMobSpawner()
 {
 }
 
-void WorldMobSpawner::enterWorld(World*)
+void WorldMobSpawner::enterWorld(World* world)
 {
+  /* 0x007036fc: 非载具世界记 +0x20; 载具世界动态转 VehicleWorld 记 +0x24, 真实世界记 +0x20,
+     最后交内嵌 MobSpawnerBase::onEnterWorld. */
+  if (world->isVehicleWorld() == 0) {
+    gpSetPtrSlot(*thAt<0x20, uint32_t>(this), reinterpret_cast<uintptr_t>(world));
+  } else {
+    uintptr_t const vw = __dynamic_cast(reinterpret_cast<void *>(world),
+        *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g_wmsTiWorld)),
+        *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g_wmsTiVehicleWorld)), 0);
+    gpSetPtrSlot(*thAt<0x24, uint32_t>(this), vw);
+    uintptr_t const vt = *reinterpret_cast<uintptr_t *>(vw);
+    typedef uint32_t (*GetRealWorldFn)(uintptr_t);
+    GetRealWorldFn const fn = reinterpret_cast<GetRealWorldFn>(
+        *reinterpret_cast<uintptr_t *>(vt + thVSlot<0xe8>()));
+    gpSetPtrSlot(*thAt<0x20, uint32_t>(this), static_cast<uintptr_t>(fn(vw)));
+  }
+  reinterpret_cast<MobSpawnerBase *>(thAt<0x50>(this))->onEnterWorld(world);
 }
 
 // ---- leaveWorld @ 00703530 ----

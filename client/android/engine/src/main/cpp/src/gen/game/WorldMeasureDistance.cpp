@@ -3,6 +3,10 @@
 #include "gen/game/WorldMeasureDistance.h"
 #include "gen/th_abi.h"
 #include "gen/game/_rebuild32.h"
+#include "gen/game/World.h"
+#include "gen/game/VehicleWorld.h"
+#include "game/gp8_rt.h"
+#include "gen/fullrt.h"
 #include "gen/game/ClientActor.h"
 #include "gen/game/FloatingTextMgr.h"
 #include "gen/physics/physx_BigConvexData.h"
@@ -12,6 +16,9 @@
 /* 原库自由函数, 仓库未生成声明, 本地补原型. */
 void findBlockIn6Direction(World *world, int a2,
     _cg_tmpl_std_vector_WCoord_std_allocator_WCoord &out, WCoord const &pos, int a5);
+
+static int32_t g_wmdTiWorld = 0;
+static int32_t g_wmdTiVehicleWorld = 0;
 
 WorldMeasureDistance::WorldMeasureDistance()
 {
@@ -25,8 +32,23 @@ WorldMeasureDistance::~WorldMeasureDistance()
 {
 }
 
-void WorldMeasureDistance::enterWorld(World*)
+void WorldMeasureDistance::enterWorld(World* world)
 {
+  /* 0x00721740: 非载具世界记 +0x20; 载具世界动态转 VehicleWorld 记 +0x24, 真实世界记 +0x20, 后刷新搜索位置. */
+  if (world->isVehicleWorld() == 0) {
+    gpSetPtrSlot(*thAt<0x20, uint32_t>(this), reinterpret_cast<uintptr_t>(world));
+  } else {
+    uintptr_t const vw = __dynamic_cast(reinterpret_cast<void *>(world),
+        *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g_wmdTiWorld)),
+        *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g_wmdTiVehicleWorld)), 0);
+    gpSetPtrSlot(*thAt<0x24, uint32_t>(this), vw);
+    uintptr_t const vt = *reinterpret_cast<uintptr_t *>(vw);
+    typedef uint32_t (*GetRealWorldFn)(uintptr_t);
+    GetRealWorldFn const fn = reinterpret_cast<GetRealWorldFn>(
+        *reinterpret_cast<uintptr_t *>(vt + thVSlot<0xe8>()));
+    gpSetPtrSlot(*thAt<0x20, uint32_t>(this), static_cast<uintptr_t>(fn(vw)));
+  }
+  UpdateFindPos();
 }
 
 // ---- leaveWorld @ 00728668 ----

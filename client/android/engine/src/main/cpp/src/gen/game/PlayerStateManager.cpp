@@ -3,6 +3,7 @@
 #include "gen/game/PlayerStateManager.h"
 #include "gen/th_abi.h"
 #include "gen/game/PlayerStateTrigger.h"
+#include "gen/game/PlayerStateActive.h"
 
 PlayerStateManager::PlayerStateManager()
 {
@@ -48,8 +49,24 @@ void PlayerStateManager::setState(PLAYERST_TYPE, bool)
 {
 }
 
-void PlayerStateManager::setStateReal(PLAYERST_TYPE, bool)
+void PlayerStateManager::setStateReal(PLAYERST_TYPE state, bool active)
 {
+  /* 0x009816dc: 状态表按 0x30 字节一项, 越界返回; 活动位相同返回, 否则写 setActive. */
+  if (static_cast<int32_t>(state) < 0) {
+    return;
+  }
+  uint32_t const begin = *thAt<0x8, uint32_t>(this);
+  uint32_t const end = *thAt<0xc, uint32_t>(this);
+  int32_t const count = static_cast<int32_t>((end - begin) >> 4) / 3;
+  if (static_cast<int32_t>(state) >= count) {
+    return;
+  }
+  PlayerStateActive *const item = reinterpret_cast<PlayerStateActive *>(
+      static_cast<uintptr_t>(begin) + static_cast<uintptr_t>(static_cast<uint32_t>(state)) * 0x30);
+  if (item->getActive() == static_cast<undefined1>(active ? 1 : 0)) {
+    return;
+  }
+  item->setActive(active);
 }
 
 // ---- tick @ 00981888 ----
