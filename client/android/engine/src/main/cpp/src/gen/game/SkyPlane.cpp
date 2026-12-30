@@ -273,9 +273,13 @@ undefined4 SkyPlane::getSunFOV()
   return (*(unsigned int *)((char *)(const void *)this + 0x31c));
 }
 
-void SkyPlane::getSunPosition(Ogre::Camera*)
+Ogre::Vector3 SkyPlane::getSunPosition(Ogre::Camera*)
 {
-
+  Ogre::Vector3 out;
+  out.x = *thAt<0x118, float>(this) * 200.0f;
+  out.y = *thAt<0x11c, float>(this) * 200.0f;
+  out.z = *thAt<0x120, float>(this) * 200.0f;
+  return out;
 }
 
 

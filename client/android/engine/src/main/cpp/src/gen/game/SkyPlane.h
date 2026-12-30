@@ -36,7 +36,7 @@ public:
   Ogre::ColourValue getSkyLight();  // 0x00dedc00, sret 16B
   Ogre::Vector3 getSunDirect();  // 0x00dee6b0, sret 12B
   undefined4 getSunFOV();  // 0x00dee6a8
-  void getSunPosition(Ogre::Camera*);  // 0x00dee6c8
+  Ogre::Vector3 getSunPosition(Ogre::Camera*);  // 0x00dee6c8, sret 12B
   int loadDayNightColor(char const*);  // 0x00deebb0
   void loadSkyColor(Ogre::TextureData*);  // 0x00ded630
   void setCloudDensity(int);  // 0x00dee680

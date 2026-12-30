@@ -203,9 +203,29 @@ void PlayerAttrib::addItemAttAction(int)
 {
 }
 
-void PlayerAttrib::addLevelModelExp(int)
+void PlayerAttrib::addLevelModelExp(int exp)
 {
-
+  /* 0x00cc3614: 有等级模式对象先给它加经验; 宿主 +0x90 槽虚槽 8 返回 0 时,
+     经宿主虚槽 0xd0 传 (0x1a, (float)exp). */
+  uintptr_t const mode = (uintptr_t)*thAt<0xc4, uint32_t>(this);
+  if (mode != 0) {
+    reinterpret_cast<PlayerLevelMode *>(mode)->AddExp(exp);
+  }
+  uintptr_t const host = (uintptr_t)*thAt<0x4, uint32_t>(this);
+  if (host == 0) {
+    return;
+  }
+  uintptr_t const obj = (uintptr_t)*thAt<0x90, uint32_t>(reinterpret_cast<void *>(host));
+  if (obj == 0) {
+    return;
+  }
+  uint32_t const state =
+      (*(uint32_t (**)(uintptr_t))(*reinterpret_cast<uintptr_t *>(obj) + thVSlot<8>()))(obj);
+  if (state != 0) {
+    return;
+  }
+  (*(void (**)(uintptr_t, uint32_t, float))(*reinterpret_cast<uintptr_t *>(host) + thVSlot<0xd0>()))(
+      host, 0x1a, static_cast<float>(exp));
 }
 
 
