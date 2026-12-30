@@ -47,6 +47,7 @@ void AIBumpAttack::reset()
 
 void AIBumpAttack::update()
 {
+  AIBase::update();
 }
 
 // ---- canInterruptInteract @ 006a55d8

@@ -121,6 +121,7 @@ void ParticleNode::resetUpdate(bool arg1, unsigned int)
 
 void ParticleNode::updateWorldCache()
 {
+  MovableObject::updateWorldCache();
 }
 
 void ParticleNode::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)

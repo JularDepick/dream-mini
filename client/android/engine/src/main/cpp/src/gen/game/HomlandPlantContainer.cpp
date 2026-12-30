@@ -74,6 +74,7 @@ undefined4 HomlandPlantContainer::load(void const*)
 
 void HomlandPlantContainer::updateDisplay(float)
 {
+  WorldContainer::updateDisplay(0.0f);
 }
 
 void HomlandPlantContainer::init()

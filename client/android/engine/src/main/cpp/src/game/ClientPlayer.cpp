@@ -5228,12 +5228,14 @@ undefined4 ClientPlayer::getCustomModel(undefined4 param_1, int param_2)
 //@FUNC 0x93fe14 updateBodyByFullyCustomModel
 void ClientPlayer::updateBodyByFullyCustomModel(void)
 {
+  ClientActor::updateBodyByFullyCustomModel();
 }
 //@END
 
 //@FUNC 0x93ff44 updateBodyByImportModel
 void ClientPlayer::updateBodyByImportModel(void)
 {
+  ClientActor::updateBodyByImportModel();
 }
 //@END
 
@@ -15900,6 +15902,7 @@ undefined4 ClientPlayer::attackCharge(int param_2)
 //@FUNC 0x95da38 onDie
 void ClientPlayer::onDie(void)
 {
+  ClientActor::onDie();
 }
 //@END
 

@@ -66,6 +66,7 @@ void ClientActorThrowable::load(uintptr_t p1, int n2)
 
 void ClientActorThrowable::update(float)
 {
+  ClientActor::update(0.0f);
 }
 
 // ---- onCollideWithPlayer @ 00d73e5c

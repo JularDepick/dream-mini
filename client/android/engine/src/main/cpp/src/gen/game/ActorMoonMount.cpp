@@ -25,12 +25,14 @@ ActorMoonMount::~ActorMoonMount()
   return;
 }
 
-void ActorMoonMount::save(flatbuffers::FlatBufferBuilder&)
+void ActorMoonMount::save(flatbuffers::FlatBufferBuilder& _a0)
 {
+  ActorHorse::save(reinterpret_cast<uintptr_t>(&_a0));
 }
 
 void ActorMoonMount::load(uintptr_t p1, int n2)
 {
+  ActorHorse::load(p1, n2);
 }
 
 void ActorMoonMount::tick()
@@ -50,6 +52,7 @@ void ActorMoonMount::tick()
 
 void ActorMoonMount::update(float)
 {
+  ActorHorse::update(0.0f);
 }
 
 // ---- getObjType @ 00d0e348

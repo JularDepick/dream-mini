@@ -55,6 +55,7 @@ void AIFollowOwner::reset()
 
 void AIFollowOwner::update()
 {
+  AIBase::update();
 }
 
 // ---- getMotionType @ 006af1f8

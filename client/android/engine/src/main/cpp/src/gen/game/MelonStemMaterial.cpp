@@ -36,6 +36,8 @@ int MelonStemMaterial::getGeomName()
 
 void MelonStemMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
 {
+  alignas(16) unsigned char _dummy0[256] = {};
+  BlockMaterial::createBlockMesh(nullptr, *reinterpret_cast<WCoord const*>(_dummy0), nullptr);
 }
 
 undefined4 MelonStemMaterial::getDestroyTexture(Block* a1, BlockTexDesc& a2)
@@ -74,6 +76,8 @@ undefined4 MelonStemMaterial::onFertilized(World*, WCoord const&, int)
 
 void MelonStemMaterial::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float)
 {
+  alignas(16) unsigned char _dummy0[256] = {};
+  HerbMaterial::dropBlockAsItem(nullptr, *reinterpret_cast<WCoord const*>(_dummy0), 0, (BLOCK_MINE_TYPE)0, 0.0f);
 }
 
 // ---- hasDestroyScore @ 006cda0c

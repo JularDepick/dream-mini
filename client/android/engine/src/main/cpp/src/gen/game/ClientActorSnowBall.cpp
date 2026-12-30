@@ -18,8 +18,9 @@ ClientActorSnowBall::~ClientActorSnowBall()
   return;
 }
 
-void ClientActorSnowBall::save(flatbuffers::FlatBufferBuilder&)
+void ClientActorSnowBall::save(flatbuffers::FlatBufferBuilder& _a0)
 {
+  ClientActorProjectile::save(reinterpret_cast<uintptr_t>(&_a0));
 }
 
 // ---- load @ 0x00d73c24 ----

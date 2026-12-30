@@ -75,6 +75,7 @@ undefined4 WorldBonFire::load(void const*)
 
 void WorldBonFire::syncItemUserdata(ClientPlayer*)
 {
+  WorldContainer::syncItemUserdata(nullptr);
 }
 
 void WorldBonFire::updateTick()
@@ -84,6 +85,7 @@ void WorldBonFire::updateTick()
 
 void WorldBonFire::dropItems()
 {
+  WorldContainer::dropItems();
 }
 
 undefined4 WorldBonFire::addItemByCount(int, int)
@@ -93,6 +95,7 @@ undefined4 WorldBonFire::addItemByCount(int, int)
 
 void WorldBonFire::removeItemByCount(int, int)
 {
+  WorldContainer::removeItemByCount(0, 0);
 }
 
 // ---- getGridNum @ 0071c908

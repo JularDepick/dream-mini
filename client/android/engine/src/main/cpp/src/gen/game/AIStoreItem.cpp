@@ -54,6 +54,7 @@ void AIStoreItem::reset()
 
 void AIStoreItem::update()
 {
+  AIBase::update();
 }
 
 undefined4 AIStoreItem::canStoreItem(ClientActor*, WCoord&, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)

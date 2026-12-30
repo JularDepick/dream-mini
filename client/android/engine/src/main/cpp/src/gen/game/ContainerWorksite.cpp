@@ -48,10 +48,12 @@ void ContainerWorksite::updateTick()
 
 void ContainerWorksite::updateDisplay(float)
 {
+  WorldContainer::updateDisplay(0.0f);
 }
 
 void ContainerWorksite::MakeCustoModel(int, char const*, char const*, int)
 {
+  WorldContainer::MakeCustoModel(0, nullptr, nullptr, 0);
 }
 
 undefined4 ContainerWorksite::getMachineAttribute(int a1, bool a2)

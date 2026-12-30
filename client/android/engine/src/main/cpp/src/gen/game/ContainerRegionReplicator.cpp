@@ -63,6 +63,7 @@ undefined4 ContainerRegionReplicator::load(void const*)
 
 void ContainerRegionReplicator::updateDisplay(float)
 {
+  WorldContainer::updateDisplay(0.0f);
 }
 
 void ContainerRegionReplicator::destoryKnot()

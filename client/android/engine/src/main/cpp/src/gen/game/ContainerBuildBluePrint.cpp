@@ -118,6 +118,7 @@ void ContainerBuildBluePrint::updateTick()
 
 void ContainerBuildBluePrint::updateDisplay(float)
 {
+  WorldContainer::updateDisplay(0.0f);
 }
 
 /* 0x00dd04b0: 世界管理器非空且为创造模式时不丢; 否则遍历 +0x50 起 300 个 0x3c 字节格子, 非空且数量>0 走 dropOneItem. */

@@ -53,6 +53,7 @@ MpPlayerControl::~MpPlayerControl()
 
 void MpPlayerControl::tick()
 {
+  ClientLiving::tick();
 }
 
 // ---- fall @ 00ab0c18
@@ -453,6 +454,7 @@ void MpPlayerControl::restoreSkin()
 
 void MpPlayerControl::tryMountActor(ClientActor*, short)
 {
+  PlayerControl::tryMountActor(nullptr, 0);
 }
 
 // ---- shapeShift @ 00ab113c

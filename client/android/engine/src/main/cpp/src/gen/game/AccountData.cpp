@@ -645,6 +645,7 @@ void AccountData::notifyServerClearCharge()
 
 void AccountData::save()
 {
+  saveAccountData(0);
 }
 
 void AccountData::saveAccountData(int)

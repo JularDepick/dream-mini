@@ -41,6 +41,8 @@ void HomelandPlantMaterial::createBlockMesh(BaseSection*, WCoord const&, Section
 
 void HomelandPlantMaterial::createCollideData(CollisionDetect*, World*, WCoord const&)
 {
+  alignas(16) unsigned char _dummy0[256] = {};
+  BlockMaterial::createCollideData(nullptr, nullptr, *reinterpret_cast<WCoord const*>(_dummy0));
 }
 
 // ---- hasContainer @ 00dbdb88

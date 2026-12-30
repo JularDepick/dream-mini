@@ -31,6 +31,7 @@ void RocketLocoMotion::prepareTick()
 
 void RocketLocoMotion::tick()
 {
+  ActorLocoMotion::tick();
 }
 
 // ---- update @ 00d12c5c

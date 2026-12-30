@@ -22,6 +22,7 @@ BombLocoMotion::~BombLocoMotion()
 
 void BombLocoMotion::tick()
 {
+  ActorLocoMotion::tick();
 }
 
 static_assert(sizeof(BombLocoMotion_layout32) == 244, "sizeof mismatch for BombLocoMotion");

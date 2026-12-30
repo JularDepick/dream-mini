@@ -23,6 +23,7 @@ HomelandLogMaterial::~HomelandLogMaterial()
 
 void HomelandLogMaterial::init(int)
 {
+  SolidBlockMaterial::init(0);
 }
 
 // ---- getClassName @ 0x00dbd310

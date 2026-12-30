@@ -78,6 +78,7 @@ void AIHatch::reset()
 
 void AIHatch::update()
 {
+  AIBase::update();
 }
 
 AIHatch::AIHatch(ClientMob* a1, int a2, int a3)

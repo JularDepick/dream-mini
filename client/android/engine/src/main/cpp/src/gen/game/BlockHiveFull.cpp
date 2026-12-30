@@ -22,6 +22,8 @@ int BlockHiveFull::getClassName() const
 
 void BlockHiveFull::onBlockDestroyedBy(World*, WCoord const&, int, BLOCK_DESTROY_REASON_T, ClientActor*)
 {
+  alignas(16) unsigned char _dummy0[256] = {};
+  BlockMaterial::onBlockDestroyedBy(nullptr, *reinterpret_cast<WCoord const*>(_dummy0), 0, (BLOCK_DESTROY_REASON_T)0, nullptr);
 }
 
 // ---- newObject @ 006c4b84 ----

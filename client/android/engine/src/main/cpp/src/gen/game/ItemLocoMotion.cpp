@@ -21,6 +21,7 @@ ItemLocoMotion::~ItemLocoMotion()
 
 void ItemLocoMotion::tick()
 {
+  ActorLocoMotion::tick();
 }
 
 static_assert(sizeof(ItemLocoMotion_layout32) == 244, "sizeof mismatch for ItemLocoMotion");

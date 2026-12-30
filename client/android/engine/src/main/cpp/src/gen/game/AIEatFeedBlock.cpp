@@ -47,6 +47,7 @@ void AIEatFeedBlock::reset()
 
 void AIEatFeedBlock::update()
 {
+  AIBase::update();
 }
 
 static_assert(sizeof(AIEatFeedBlock_layout32) == 36, "sizeof mismatch for AIEatFeedBlock");

@@ -36,6 +36,7 @@ int AIEatFood::continueRun()
 
 void AIEatFood::start()
 {
+  AIBase::start();
 }
 
 void AIEatFood::reset()
@@ -66,6 +67,7 @@ void AIEatFood::reset()
 
 void AIEatFood::update()
 {
+  AIBase::update();
 }
 
 static_assert(sizeof(AIEatFood_layout32) == 44, "sizeof mismatch for AIEatFood");

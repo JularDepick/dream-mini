@@ -48,6 +48,7 @@ void AIMate::reset()
 
 void AIMate::update()
 {
+  AIBase::update();
 }
 
 // ---- canInterruptInteract @ 006b3d68

@@ -124,6 +124,7 @@ undefined4 WorldFunnelContainer::getGridByItemID(int arg1)
 
 void WorldFunnelContainer::clear()
 {
+  WorldContainer::clear();
 }
 
 undefined4 WorldFunnelContainer::addItemByCount(int, int)
@@ -133,6 +134,7 @@ undefined4 WorldFunnelContainer::addItemByCount(int, int)
 
 void WorldFunnelContainer::removeItemByCount(int, int)
 {
+  WorldContainer::removeItemByCount(0, 0);
 }
 
 // ---- getGridNum @ 00dd5a68

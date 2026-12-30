@@ -26,6 +26,7 @@ CustomModelBGLoadTask::~CustomModelBGLoadTask()
 
 void CustomModelBGLoadTask::run()
 {
+  Task::run();
 }
 
 // ---- onComplete @ 0x00733364 ----

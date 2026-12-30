@@ -17,6 +17,7 @@ CustomMotionBGLoadTask::~CustomMotionBGLoadTask()
 
 void CustomMotionBGLoadTask::run()
 {
+  Task::run();
 }
 
 void CustomMotionBGLoadTask::onComplete()

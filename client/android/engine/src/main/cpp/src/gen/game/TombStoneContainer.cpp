@@ -158,6 +158,7 @@ undefined4 TombStoneContainer::getAttrib(int)
 
 void TombStoneContainer::removeItemByCount(int, int)
 {
+  WorldContainer::removeItemByCount(0, 0);
 }
 
 // ---- getEditFlag @ 0070c924

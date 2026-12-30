@@ -55,6 +55,7 @@ void AIBoom::reset()
 
 void AIBoom::update()
 {
+  AIBase::update();
 }
 
 // ---- canInterruptInteract @ 006a4f14

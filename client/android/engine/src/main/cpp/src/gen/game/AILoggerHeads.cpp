@@ -76,6 +76,7 @@ void AILoggerHeads::reset()
 
 void AILoggerHeads::update()
 {
+  AIBase::update();
 }
 
 AILoggerHeads::AILoggerHeads(ClientMob* a1, float a2, int a3)

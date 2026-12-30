@@ -136,6 +136,7 @@ undefined4 WorldBlueprint::getAttrib(int attr)
 
 void WorldBlueprint::StartWorking(char const*, char const*)
 {
+  WorldContainer::StartWorking(nullptr, nullptr);
 }
 
 // ---- getGridNum @ 0071c8a4

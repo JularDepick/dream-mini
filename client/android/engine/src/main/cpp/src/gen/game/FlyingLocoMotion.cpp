@@ -21,6 +21,7 @@ FlyingLocoMotion::~FlyingLocoMotion()
 
 void FlyingLocoMotion::tick()
 {
+  ActorLocoMotion::tick();
 }
 
 static_assert(sizeof(FlyingLocoMotion_layout32) == 168, "sizeof mismatch for FlyingLocoMotion");

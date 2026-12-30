@@ -21,12 +21,14 @@ ActorDouDuMount::~ActorDouDuMount()
   return;
 }
 
-void ActorDouDuMount::save(flatbuffers::FlatBufferBuilder&)
+void ActorDouDuMount::save(flatbuffers::FlatBufferBuilder& _a0)
 {
+  ActorHorse::save(reinterpret_cast<uintptr_t>(&_a0));
 }
 
 void ActorDouDuMount::load(uintptr_t p1, int n2)
 {
+  ActorHorse::load(p1, n2);
 }
 
 // ---- enterWorld @ 0x00ce9064 ----

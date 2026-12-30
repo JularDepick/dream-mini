@@ -16,6 +16,7 @@ BlockSimpleGoundTile::~BlockSimpleGoundTile()
 
 void BlockSimpleGoundTile::init(int)
 {
+  SolidBlockMaterial::init(0);
 }
 
 // ---- getClassName @ 0x006e3c20

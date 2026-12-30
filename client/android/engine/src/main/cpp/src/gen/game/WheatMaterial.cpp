@@ -67,6 +67,8 @@ int WheatMaterial::getGeomName()
 
 void WheatMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
 {
+  alignas(16) unsigned char _dummy0[256] = {};
+  BlockMaterial::createBlockMesh(nullptr, *reinterpret_cast<WCoord const*>(_dummy0), nullptr);
 }
 
 // ---- getDestroyTexture @ 0x006f3524 ----
@@ -89,6 +91,8 @@ undefined4 WheatMaterial::getDestroyTexture(Block *arg1, BlockTexDesc &arg2)
 
 void WheatMaterial::createCollideData(CollisionDetect*, World*, WCoord const&)
 {
+  alignas(16) unsigned char _dummy0[256] = {};
+  BlockMaterial::createCollideData(nullptr, nullptr, *reinterpret_cast<WCoord const*>(_dummy0));
 }
 
 // ---- getTickRandomly @ 006f33d4

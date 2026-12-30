@@ -14,6 +14,7 @@ FlyLocomotion::~FlyLocomotion()
 
 void FlyLocomotion::tick()
 {
+  ActorLocoMotion::tick();
 }
 
 void FlyLocomotion::collideWithNearbyActors()

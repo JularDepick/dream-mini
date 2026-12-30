@@ -73,6 +73,7 @@ void AIFlyBeg::reset()
 
 void AIFlyBeg::update()
 {
+  AIBase::update();
 }
 
 // ---- getMotionType @ 006ae31c

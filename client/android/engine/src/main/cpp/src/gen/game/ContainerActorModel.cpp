@@ -175,8 +175,9 @@ void ContainerActorModel::syncCustomActorModelData(ClientPlayer* a1)
       reinterpret_cast<char *>(this) + 0x54));
 }
 
-void ContainerActorModel::updateCustomActorModelData(CustomActorModelData&)
+void ContainerActorModel::updateCustomActorModelData(CustomActorModelData& _a0)
 {
+  WorldContainer::updateCustomActorModelData(reinterpret_cast<uintptr_t>(&_a0));
 }
 
 void ContainerActorModel::updateTick()

@@ -36,10 +36,12 @@ void BallLocoMotion::prepareTick()
 
 void BallLocoMotion::tick()
 {
+  ActorLocoMotion::tick();
 }
 
 void BallLocoMotion::update(float)
 {
+  ActorLocoMotion::update(0.0f);
 }
 
 void BallLocoMotion::setPosition(int a1, int a2, int a3)
@@ -67,6 +69,7 @@ void BallLocoMotion::setPosition(int a1, int a2, int a3)
 
 void BallLocoMotion::doPickThrough(ClientActor*)
 {
+  ActorLocoMotion::doPickThrough(nullptr);
 }
 
 // ---- getRotation @ 00cc9c24

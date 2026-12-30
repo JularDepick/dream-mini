@@ -72,6 +72,7 @@ void AILayEggInNest::reset()
 
 void AILayEggInNest::update()
 {
+  AIBase::update();
 }
 
 AILayEggInNest::AILayEggInNest(ClientMob* a1, int a2, int a3, int a4)

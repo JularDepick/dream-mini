@@ -42,6 +42,7 @@ void ActorLiving::leaveWorld(bool param_2)
 
 void ActorLiving::tick()
 {
+  ClientActor::tick();
 }
 
 // ---- update @ 00d65644
@@ -224,6 +225,7 @@ void ActorLiving::setRidingActor(ClientActor* arg1)
 
 void ActorLiving::addHPEffect(float)
 {
+  ClientActor::addHPEffect(0.0f);
 }
 
 

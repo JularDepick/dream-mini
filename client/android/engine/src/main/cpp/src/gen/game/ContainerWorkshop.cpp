@@ -101,6 +101,7 @@ undefined4 ContainerWorkshop::getItemAndAttrib(_cg_tmpl_google_protobuf_Repeated
 
 void ContainerWorkshop::syncItemUserdata(ClientPlayer*)
 {
+  WorldContainer::syncItemUserdata(nullptr);
 }
 
 void ContainerWorkshop::updateTick()
@@ -110,6 +111,7 @@ void ContainerWorkshop::updateTick()
 
 void ContainerWorkshop::updateDisplay(float)
 {
+  WorldContainer::updateDisplay(0.0f);
 }
 
 undefined4 ContainerWorkshop::getAttrib(int arg1)
@@ -127,6 +129,7 @@ undefined4 ContainerWorkshop::getAttrib(int arg1)
 
 void ContainerWorkshop::MakeCustoModel(int, char const*, char const*, int)
 {
+  WorldContainer::MakeCustoModel(0, nullptr, nullptr, 0);
 }
 
 undefined4 ContainerWorkshop::getMachineAttribute(int, bool)
@@ -141,10 +144,12 @@ undefined4 ContainerWorkshop::checkIfCanGenVehicle()
 
 void ContainerWorkshop::preVehicleBlock()
 {
+  WorldContainer::preVehicleBlock();
 }
 
 void ContainerWorkshop::buildVehicleBlock()
 {
+  WorldContainer::buildVehicleBlock();
 }
 
 // ---- getVehicleBuildInfo @ 0070f00c

@@ -46,14 +46,17 @@ void ActorMechaUnit::leaveWorld(bool param_2)
 
 void ActorMechaUnit::tick()
 {
+  ClientActor::tick();
 }
 
 void ActorMechaUnit::update(float)
 {
+  ClientActor::update(0.0f);
 }
 
-void ActorMechaUnit::applyActorCollision(ClientActor*)
+void ActorMechaUnit::applyActorCollision(ClientActor* _a0)
 {
+  ClientActor::applyActorCollision(reinterpret_cast<uintptr_t>(_a0));
 }
 
 // ---- onCull @ 00d0762c

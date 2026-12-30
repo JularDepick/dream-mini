@@ -105,6 +105,8 @@ SectionMesh::~SectionMesh()
 
 void SectionMesh::intersectRay(Ogre::IntersectType, Ogre::Ray const&, float*)
 {
+  alignas(16) unsigned char _dummy0[256] = {};
+  MovableObject::intersectRay((Ogre::IntersectType)0, *reinterpret_cast<Ogre::Ray const*>(_dummy0), nullptr);
 }
 
 // ---- render @ 009a8ecc ----

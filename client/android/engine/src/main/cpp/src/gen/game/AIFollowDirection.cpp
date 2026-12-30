@@ -30,6 +30,7 @@ int AIFollowDirection::continueRun()
 
 void AIFollowDirection::start()
 {
+  AIBase::start();
 }
 
 // ---- reset @ 006aeb58

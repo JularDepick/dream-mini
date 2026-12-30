@@ -57,6 +57,7 @@ void AITargetFollowingPlayer::reset()
 
 void AITargetFollowingPlayer::update()
 {
+  AIBase::update();
 }
 
 int AITargetFollowingPlayer::isSuitableTarget(ClientActor*)

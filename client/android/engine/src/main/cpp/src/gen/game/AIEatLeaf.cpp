@@ -47,6 +47,7 @@ void AIEatLeaf::reset()
 
 void AIEatLeaf::update()
 {
+  AIBase::update();
 }
 
 // ---- eatLeafBonus @ 0x006ac294 ----

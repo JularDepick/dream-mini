@@ -74,6 +74,8 @@ void BlockJarEx::onBlockDestroyedBy(World *world, WCoord const &pos, int, BLOCK_
 
 void BlockJarEx::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float)
 {
+  alignas(16) unsigned char _dummy0[256] = {};
+  BlockJar::dropBlockAsItem(nullptr, *reinterpret_cast<WCoord const*>(_dummy0), 0, (BLOCK_MINE_TYPE)0, 0.0f);
 }
 
 // ---- newObject @ 006c31ec ----

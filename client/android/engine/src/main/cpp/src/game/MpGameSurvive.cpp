@@ -119,6 +119,7 @@ int iVar1;
 
 // ---- endGame @ 00a91388  (_ZN13MpGameSurvive7endGameEb) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::endGame(bool b1) {
+  SurviveGame::endGame(b1);
 }
 
 // ---- isHost @ 00a914d0  (_ZN13MpGameSurvive6isHostEi)
@@ -148,6 +149,7 @@ uint32_t * MpGameSurvive::getPlayerBriefInfo(int n1) {
 
 // ---- unload @ 00a91834  (_ZN13MpGameSurvive6unloadE16GAME_RELOAD_TYPE) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::unload(uintptr_t v1) {
+  SurviveGame::unload(v1);
 }
 
 // ---- addPlayerBriefInfo @ 00a91b84  (_ZN13MpGameSurvive18addPlayerBriefInfoEi)
@@ -560,10 +562,12 @@ uint32_t uVar1;
 
 // ---- tick @ 00a946d8  (_ZN13MpGameSurvive4tickEv) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::tick() {
+  SurviveGame::tick();
 }
 
 // ---- sendChat @ 00a950b4  (_ZN13MpGameSurvive8sendChatEPKciii) [占位] 真实实现待第 2/3 批
 void MpGameSurvive::sendChat(uintptr_t p1, int n2, int n3, int n4) {
+  SurviveGame::sendChat(p1, n2, n3, n4);
 }
 
 // ---- RentChangePlayerTeam @ 00a9521c  (_ZN13MpGameSurvive20RentChangePlayerTeamEii)
@@ -6366,6 +6370,7 @@ void MpGameSurvive::handleRequestAvtarModel2Host(int n1, uintptr_t p2) {
 
 // ---- reloadScene @ -  [反编译缺失: 空体占位]
 void MpGameSurvive::reloadScene() {
+  ClientGame::reloadScene();
 }
 
 // ---- onGameEvent @ 00a9145c
@@ -6387,10 +6392,12 @@ void MpGameSurvive::onGameEvent(uintptr_t p1) {
 
 // ---- renderUIEffect @ -  [反编译缺失: 空体占位]
 void MpGameSurvive::renderUIEffect() {
+  ClientGame::renderUIEffect();
 }
 
 // ---- kickoff @ -  [反编译缺失: 空体占位]
 void MpGameSurvive::kickoff(int n1) {
+  ClientGame::kickoff(n1);
 }
 
 // ---- getMaxFPS @ -  [反编译缺失: 空体占位]

@@ -20,6 +20,7 @@ OrbLocoMotion::~OrbLocoMotion()
 
 void OrbLocoMotion::tick()
 {
+  ActorLocoMotion::tick();
 }
 
 static_assert(sizeof(OrbLocoMotion_layout32) == 244, "sizeof mismatch for OrbLocoMotion");

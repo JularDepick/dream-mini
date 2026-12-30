@@ -25,6 +25,7 @@ void ImageMesh::update(unsigned int arg1)
 
 void ImageMesh::updateWorldCache()
 {
+  MovableObject::updateWorldCache();
 }
 
 void ImageMesh::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)

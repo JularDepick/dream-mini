@@ -76,6 +76,7 @@ void AISavageSleep::reset()
 
 void AISavageSleep::update()
 {
+  AIBase::update();
 }
 
 // ---- canInterruptedByInteract @ 006b993c

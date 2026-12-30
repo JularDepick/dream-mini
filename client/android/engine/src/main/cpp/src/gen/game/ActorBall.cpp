@@ -71,18 +71,21 @@ void ActorBall::leaveWorld(bool p1)
 
 void ActorBall::tick()
 {
+  ClientActor::tick();
 }
 
 void ActorBall::update(float)
 {
+  ClientActor::update(0.0f);
 }
 
 void ActorBall::onCollideWithPlayer(ClientPlayer*)
 {
 }
 
-void ActorBall::collideWithActor(ClientActor*)
+void ActorBall::collideWithActor(ClientActor* _a0)
 {
+  ClientActor::collideWithActor(reinterpret_cast<uintptr_t>(_a0));
 }
 
 // ---- canBeCollidedWith @ 00cc9c08

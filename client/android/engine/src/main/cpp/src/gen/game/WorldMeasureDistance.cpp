@@ -95,6 +95,7 @@ undefined4 WorldMeasureDistance::load(void const *arg1)
 
 void WorldMeasureDistance::updateDisplay(float)
 {
+  WorldContainer::updateDisplay(0.0f);
 }
 
 void WorldMeasureDistance::OnBlockChanged()

@@ -96,10 +96,12 @@ void ActorRocket::enterWorld(World *param_2)
 
 void ActorRocket::tick()
 {
+  ClientActor::tick();
 }
 
 void ActorRocket::update(float)
 {
+  ClientActor::update(0.0f);
 }
 
 // ---- canBeCollidedWith @ 00d11b78

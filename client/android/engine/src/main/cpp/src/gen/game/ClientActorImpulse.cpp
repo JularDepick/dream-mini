@@ -25,12 +25,14 @@ ClientActorImpulse::~ClientActorImpulse()
   return;
 }
 
-void ClientActorImpulse::save(flatbuffers::FlatBufferBuilder&)
+void ClientActorImpulse::save(flatbuffers::FlatBufferBuilder& _a0)
 {
+  ClientActorProjectile::save(reinterpret_cast<uintptr_t>(&_a0));
 }
 
 void ClientActorImpulse::load(uintptr_t p1, int n2)
 {
+  ClientActorProjectile::load(p1, n2);
 }
 
 void ClientActorImpulse::tick()
@@ -53,6 +55,7 @@ void ClientActorImpulse::tick()
 
 void ClientActorImpulse::update(float)
 {
+  ClientActorProjectile::update(0.0f);
 }
 
 // ---- onCollideWithPlayer @ 00d61cd0 ----
@@ -80,8 +83,9 @@ void ClientActorImpulse::onCull(Ogre::CullResult *arg1, Ogre::CullFrustum *arg2)
   return;
 }
 
-void ClientActorImpulse::init(int, ClientActor*)
+void ClientActorImpulse::init(int _a0, ClientActor* _a1)
 {
+  ClientActorProjectile::init(_a0, reinterpret_cast<uintptr_t>(_a1));
 }
 
 // ---- onImpactWithActor @ 00d61cc8

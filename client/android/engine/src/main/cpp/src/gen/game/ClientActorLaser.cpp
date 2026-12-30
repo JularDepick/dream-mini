@@ -18,12 +18,14 @@ ClientActorLaser::~ClientActorLaser()
 {
 }
 
-void ClientActorLaser::save(flatbuffers::FlatBufferBuilder&)
+void ClientActorLaser::save(flatbuffers::FlatBufferBuilder& _a0)
 {
+  ClientActorProjectile::save(reinterpret_cast<uintptr_t>(&_a0));
 }
 
 void ClientActorLaser::load(uintptr_t p1, int n2)
 {
+  ClientActorProjectile::load(p1, n2);
 }
 
 // ---- needSaveInChunk @ 00d61e54
@@ -52,10 +54,12 @@ void ClientActorLaser::leaveWorld(bool arg1)
 
 void ClientActorLaser::tick()
 {
+  ClientActorProjectile::tick();
 }
 
 void ClientActorLaser::update(float)
 {
+  ClientActorProjectile::update(0.0f);
 }
 
 // ---- onCollideWithPlayer @ 00d62814 ----
@@ -82,8 +86,9 @@ int ClientActorLaser::getObjType()
   return 0x2e;
 }
 
-void ClientActorLaser::getViewBox(CollideAABB&)
+void ClientActorLaser::getViewBox(CollideAABB& _a0)
 {
+  ClientActor::getViewBox(reinterpret_cast<uintptr_t>(&_a0));
 }
 
 // ---- onImpactWithActor @ 0x00d627f4

@@ -58,6 +58,7 @@ void AITempt::reset()
 
 void AITempt::update()
 {
+  AIBase::update();
 }
 
 // ---- getMotionType @ 006bd7a0

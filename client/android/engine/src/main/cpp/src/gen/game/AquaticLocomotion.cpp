@@ -14,6 +14,7 @@ AquaticLocomotion::~AquaticLocomotion()
 
 void AquaticLocomotion::tick()
 {
+  ActorLocoMotion::tick();
 }
 
 void AquaticLocomotion::collideWithNearbyActors()

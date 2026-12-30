@@ -23,6 +23,8 @@ int SeaPlantMaterial::getClassName() const
 
 void SeaPlantMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
 {
+  alignas(16) unsigned char _dummy0[256] = {};
+  ColorHerbMaterial::createBlockMesh(nullptr, *reinterpret_cast<WCoord const*>(_dummy0), nullptr);
 }
 
 // ---- getTickRandomly @ 006df1e0
@@ -42,6 +44,8 @@ undefined4 SeaPlantMaterial::onTrigger(World*, WCoord const&, DirectionType, Cli
 
 void SeaPlantMaterial::onNotify(World*, WCoord const&, int)
 {
+  alignas(16) unsigned char _dummy0[256] = {};
+  HerbMaterial::onNotify(nullptr, *reinterpret_cast<WCoord const*>(_dummy0), 0);
 }
 
 // ---- onFertilized @ 006df400

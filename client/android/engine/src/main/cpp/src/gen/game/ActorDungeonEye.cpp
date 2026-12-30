@@ -72,10 +72,12 @@ void ActorDungeonEye::load(uintptr_t p1, int n2)
 
 void ActorDungeonEye::tick()
 {
+  ClientActor::tick();
 }
 
 void ActorDungeonEye::update(float)
 {
+  ClientActor::update(0.0f);
 }
 
 // ---- onCull @ 00cedb34 ----

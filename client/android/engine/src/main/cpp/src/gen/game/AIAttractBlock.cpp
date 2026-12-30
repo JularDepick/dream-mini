@@ -31,6 +31,7 @@ int AIAttractBlock::continueRun()
 
 void AIAttractBlock::start()
 {
+  AIBase::start();
 }
 
 // ---- reset @ 0x006a3e14
@@ -45,6 +46,7 @@ void AIAttractBlock::reset()
 
 void AIAttractBlock::update()
 {
+  AIBase::update();
 }
 
 bool AIAttractBlock::atkDist(ClientActor*)

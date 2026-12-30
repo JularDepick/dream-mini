@@ -73,6 +73,7 @@ void AICeilingAtk::reset()
 
 void AICeilingAtk::update()
 {
+  AIBase::update();
 }
 
 // ---- canInterruptedByInteract @ 006a5e30

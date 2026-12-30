@@ -76,8 +76,9 @@ void JointPrismaticLocoMotion::setSlideAxis(Ogre::JointAxis axis)
   }
 }
 
-void JointPrismaticLocoMotion::setSlideLen(int)
+void JointPrismaticLocoMotion::setSlideLen(int length)
 {
+  f0034_u32 = static_cast<unsigned int>(length);
 }
 
 void JointPrismaticLocoMotion::setSlidePos(float)
@@ -98,6 +99,9 @@ void JointPrismaticLocoMotion::startSlide()
 
 void JointPrismaticLocoMotion::stopSlide()
 {
+  if (f0004_ptr != 0u) {
+    f0014_f32 = 0.0f;
+  }
 }
 
 static_assert(sizeof(JointPrismaticLocoMotion_layout32) == 60, "sizeof mismatch for JointPrismaticLocoMotion");

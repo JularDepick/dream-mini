@@ -23,6 +23,7 @@ FallingGravelLocoMotion::~FallingGravelLocoMotion()
 
 void FallingGravelLocoMotion::tick()
 {
+  ActorLocoMotion::tick();
 }
 
 bool FallingGravelLocoMotion::canFallBelow(World*, WCoord const&)

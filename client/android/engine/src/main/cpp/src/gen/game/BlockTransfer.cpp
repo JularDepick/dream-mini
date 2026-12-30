@@ -128,6 +128,8 @@ undefined4 BlockTransfer::onActorCollidedWithBlock(World*, WCoord const&, Client
 
 void BlockTransfer::onNotify(World*, WCoord const&, int)
 {
+  alignas(16) unsigned char _dummy0[256] = {};
+  BlockMaterial::onNotify(nullptr, *reinterpret_cast<WCoord const*>(_dummy0), 0);
 }
 
 

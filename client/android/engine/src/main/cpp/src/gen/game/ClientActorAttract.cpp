@@ -14,12 +14,14 @@ ClientActorAttract::~ClientActorAttract()
 {
 }
 
-void ClientActorAttract::save(flatbuffers::FlatBufferBuilder&)
+void ClientActorAttract::save(flatbuffers::FlatBufferBuilder& _a0)
 {
+  ClientActorProjectile::save(reinterpret_cast<uintptr_t>(&_a0));
 }
 
 void ClientActorAttract::load(uintptr_t p1, int n2)
 {
+  ClientActorProjectile::load(p1, n2);
 }
 
 // ---- enterWorld @ 00d5d5e4
@@ -42,10 +44,12 @@ void ClientActorAttract::leaveWorld(bool arg1)
 
 void ClientActorAttract::tick()
 {
+  ClientActorProjectile::tick();
 }
 
 void ClientActorAttract::update(float)
 {
+  ClientActorProjectile::update(0.0f);
 }
 
 void ClientActorAttract::onCollideWithPlayer(ClientPlayer* a1)
@@ -90,8 +94,9 @@ void ClientActorAttract::getViewBox(CollideAABB& aabb)
   out[2] = (int)f01c8_u32;
 }
 
-void ClientActorAttract::init(int, ClientActor*)
+void ClientActorAttract::init(int _a0, ClientActor* _a1)
 {
+  ClientActorProjectile::init(_a0, reinterpret_cast<uintptr_t>(_a1));
 }
 
 // ---- onImpactWithActor @ 00d5d350

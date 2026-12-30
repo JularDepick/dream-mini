@@ -103,6 +103,7 @@ void AIFlyAttack::reset()
 
 void AIFlyAttack::update()
 {
+  AIBase::update();
 }
 
 // ---- canInterruptInteract @ 006adf98

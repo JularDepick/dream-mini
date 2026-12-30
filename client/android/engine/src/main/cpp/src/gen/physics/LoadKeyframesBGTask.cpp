@@ -21,6 +21,7 @@ LoadKeyframesBGTask::~LoadKeyframesBGTask()
 
 void LoadKeyframesBGTask::run()
 {
+  Task::run();
 }
 
 // ---- onComplete @ 0x00fab69c

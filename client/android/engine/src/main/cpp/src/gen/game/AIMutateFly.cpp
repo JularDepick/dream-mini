@@ -46,6 +46,7 @@ int AIMutateFly::continueRun()
 
 void AIMutateFly::start()
 {
+  AIBase::start();
 }
 
 void AIMutateFly::reset()

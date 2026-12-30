@@ -16,6 +16,7 @@ RiverLanternLocomotion::~RiverLanternLocomotion()
 
 void RiverLanternLocomotion::tick()
 {
+  ActorLocoMotion::tick();
 }
 
 static_assert(sizeof(RiverLanternLocomotion_layout32) == 272, "sizeof mismatch for RiverLanternLocomotion");

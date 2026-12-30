@@ -160,6 +160,7 @@ Ogre::RuntimeClass const* Ogre::ReflectEffect::getRTTI() const
 
 void ReflectEffect::onRestoreDevice()
 {
+  SceneRenderer::onRestoreDevice();
 }
 
 void ReflectEffect::caculateReflectCamera(Ogre::SceneRenderer*, Ogre::Camera*)

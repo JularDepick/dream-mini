@@ -157,6 +157,7 @@ undefined4 WorldSensorContainer::getGridByItemID(int arg1)
 
 void WorldSensorContainer::clear()
 {
+  WorldContainer::clear();
 }
 
 // ---- setSensorValue @ 0x0070b374 ----

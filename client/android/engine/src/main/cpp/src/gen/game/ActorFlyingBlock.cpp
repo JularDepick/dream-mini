@@ -48,6 +48,7 @@ void ActorFlyingBlock::tick()
 
 void ActorFlyingBlock::update(float)
 {
+  ClientActor::update(0.0f);
 }
 
 // ---- needWalkEffects @ 00cf63d4

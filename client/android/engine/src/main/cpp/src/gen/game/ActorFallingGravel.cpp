@@ -96,6 +96,7 @@ void ActorFallingGravel::tick()
 
 void ActorFallingGravel::update(float)
 {
+  ClientActor::update(0.0f);
 }
 
 // ---- needWalkEffects @ 00db7418

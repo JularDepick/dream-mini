@@ -155,6 +155,7 @@ undefined4 WorldStorageBox::getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPt
 
 void WorldStorageBox::syncItemUserdata(ClientPlayer*)
 {
+  WorldContainer::syncItemUserdata(nullptr);
 }
 
 // ---- dropItems @ 0x0071feec ----

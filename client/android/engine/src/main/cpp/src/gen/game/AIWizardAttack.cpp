@@ -69,6 +69,7 @@ void AIWizardAttack::reset()
 
 void AIWizardAttack::update()
 {
+  AIBase::update();
 }
 
 // ---- canInterruptInteract @ 006beb40

@@ -23,6 +23,8 @@ int RockOilBlockMaterial::getClassName() const
 
 void RockOilBlockMaterial::onPlayRandEffect(World*, WCoord const&)
 {
+  alignas(16) unsigned char _dummy0[256] = {};
+  BlockMaterial::onPlayRandEffect(nullptr, *reinterpret_cast<WCoord const*>(_dummy0));
 }
 
 // ---- newObject @ 006c4c8c ----

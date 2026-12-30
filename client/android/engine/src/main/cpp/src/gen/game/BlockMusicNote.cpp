@@ -43,6 +43,8 @@ int BlockMusicNote::getClassName() const
 
 void BlockMusicNote::onNotify(World*, WCoord const&, int)
 {
+  alignas(16) unsigned char _dummy0[256] = {};
+  BlockMaterial::onNotify(nullptr, *reinterpret_cast<WCoord const*>(_dummy0), 0);
 }
 
 // ---- newObject @ 006c4a7c

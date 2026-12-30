@@ -37,10 +37,12 @@ void ActorBomb::load(uintptr_t p1, int n2)
 
 void ActorBomb::tick()
 {
+  ClientActor::tick();
 }
 
 void ActorBomb::update(float)
 {
+  ClientActor::update(0.0f);
 }
 
 // ---- needWalkEffects @ 00ce4098

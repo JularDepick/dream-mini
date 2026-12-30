@@ -67,6 +67,7 @@ undefined4 WorldTransferContainer::load(void const*)
 
 void WorldTransferContainer::updateDisplay(float)
 {
+  WorldContainer::updateDisplay(0.0f);
 }
 
 void WorldTransferContainer::canShowEffect(World*)

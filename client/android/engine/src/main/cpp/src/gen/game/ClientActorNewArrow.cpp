@@ -14,12 +14,14 @@ ClientActorNewArrow::~ClientActorNewArrow()
   return;
 }
 
-void ClientActorNewArrow::save(flatbuffers::FlatBufferBuilder&)
+void ClientActorNewArrow::save(flatbuffers::FlatBufferBuilder& _a0)
 {
+  ClientActorProjectile::save(reinterpret_cast<uintptr_t>(&_a0));
 }
 
 void ClientActorNewArrow::load(uintptr_t p1, int n2)
 {
+  ClientActorProjectile::load(p1, n2);
 }
 
 // ---- getObjType @ 00d6b6d8

@@ -30,12 +30,14 @@ ActorShapeShiftHorse::~ActorShapeShiftHorse()
   return;
 }
 
-void ActorShapeShiftHorse::save(flatbuffers::FlatBufferBuilder&)
+void ActorShapeShiftHorse::save(flatbuffers::FlatBufferBuilder& _a0)
 {
+  ActorHorse::save(reinterpret_cast<uintptr_t>(&_a0));
 }
 
 void ActorShapeShiftHorse::load(uintptr_t p1, int n2)
 {
+  ActorHorse::load(p1, n2);
 }
 
 void ActorShapeShiftHorse::enterWorld(World* world)
@@ -50,10 +52,12 @@ void ActorShapeShiftHorse::enterWorld(World* world)
 
 void ActorShapeShiftHorse::tick()
 {
+  ActorHorse::tick();
 }
 
 void ActorShapeShiftHorse::update(float)
 {
+  ActorHorse::update(0.0f);
 }
 
 // ---- isForceTrack @ 00d14f3c

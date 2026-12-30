@@ -69,6 +69,7 @@ void AIWarning::reset()
 
 void AIWarning::update()
 {
+  AIBase::update();
 }
 
 bool AIWarning::atkDist(ClientActor*)

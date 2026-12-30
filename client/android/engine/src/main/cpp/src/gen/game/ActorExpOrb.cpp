@@ -99,6 +99,7 @@ void ActorExpOrb::tick()
 
 void ActorExpOrb::update(float)
 {
+  ClientActor::update(0.0f);
 }
 
 void ActorExpOrb::onCollideWithPlayer(ClientPlayer* player)

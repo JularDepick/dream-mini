@@ -57,6 +57,7 @@ undefined4 WorldBookCabinet::load(void const*)
 
 void WorldBookCabinet::syncItemUserdata(ClientPlayer*)
 {
+  WorldContainer::syncItemUserdata(nullptr);
 }
 
 // ---- dropItems @ 0x0071ff0c ----

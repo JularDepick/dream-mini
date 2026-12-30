@@ -45,6 +45,7 @@ void AIPickupItem::reset()
 
 void AIPickupItem::update()
 {
+  AIBase::update();
 }
 
 bool AIPickupItem::canPickupItem(ClientActor*, ClientActor*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)

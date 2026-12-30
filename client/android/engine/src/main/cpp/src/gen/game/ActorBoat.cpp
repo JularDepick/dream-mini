@@ -110,10 +110,12 @@ void ActorBoat::load(uintptr_t p1, int n2)
 
 void ActorBoat::tick()
 {
+  ClientActor::tick();
 }
 
 void ActorBoat::update(float)
 {
+  ClientActor::update(0.0f);
 }
 
 // ---- needWalkEffects @ 00cd25e0
@@ -168,8 +170,9 @@ undefined4 ActorBoat::canBeRided(ClientPlayer*)
   return (undefined4)0;
 }
 
-void ActorBoat::getRiderPosition(ClientActor*)
+void ActorBoat::getRiderPosition(ClientActor* _a0)
 {
+  ClientActor::getRiderPosition(reinterpret_cast<uintptr_t>(_a0));
 }
 
 // ---- getObjType @ 00cd2618

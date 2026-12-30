@@ -34,6 +34,8 @@ int FlowerGrowMaterial::getGeomName()
 
 void FlowerGrowMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
 {
+  alignas(16) unsigned char _dummy0[256] = {};
+  BlockMaterial::createBlockMesh(nullptr, *reinterpret_cast<WCoord const*>(_dummy0), nullptr);
 }
 
 undefined4 FlowerGrowMaterial::getDestroyTexture(Block* a1, BlockTexDesc& a2)
@@ -51,6 +53,8 @@ undefined4 FlowerGrowMaterial::getDestroyTexture(Block* a1, BlockTexDesc& a2)
 
 void FlowerGrowMaterial::createCollideData(CollisionDetect*, World*, WCoord const&)
 {
+  alignas(16) unsigned char _dummy0[256] = {};
+  BlockMaterial::createCollideData(nullptr, nullptr, *reinterpret_cast<WCoord const*>(_dummy0));
 }
 
 // ---- getTickRandomly @ 00dabc20

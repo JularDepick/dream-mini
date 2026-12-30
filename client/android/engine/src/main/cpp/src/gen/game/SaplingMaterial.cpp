@@ -33,6 +33,8 @@ int SaplingMaterial::getGeomName()
 
 void SaplingMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
 {
+  alignas(16) unsigned char _dummy0[256] = {};
+  ColorHerbMaterial::createBlockMesh(nullptr, *reinterpret_cast<WCoord const*>(_dummy0), nullptr);
 }
 
 // ---- getTickRandomly @ 006dd60c

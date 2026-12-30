@@ -21,6 +21,7 @@ BlockMesh::~BlockMesh()
 
 void BlockMesh::updateWorldCache()
 {
+  MovableObject::updateWorldCache();
 }
 
 void BlockMesh::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)

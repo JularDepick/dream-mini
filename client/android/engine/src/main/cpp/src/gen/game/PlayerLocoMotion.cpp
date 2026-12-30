@@ -118,14 +118,20 @@ bool PlayerLocoMotion::isOnLadder()
 
 void PlayerLocoMotion::moveFlying(float, float, float)
 {
+  ActorLocoMotion::moveFlying(0.0f, 0.0f, 0.0f);
 }
 
 void PlayerLocoMotion::addRealMove(CollideAABB const&, WCoord&)
 {
+  alignas(16) unsigned char _dummy0[256] = {};
+  alignas(16) unsigned char _dummy1[256] = {};
+  ActorLocoMotion::addRealMove(*reinterpret_cast<CollideAABB const*>(_dummy0), *reinterpret_cast<WCoord*>(_dummy1));
 }
 
 uint32_t PlayerLocoMotion::doMoveStep(Ogre::Vector3 const&)
 {
+  alignas(16) unsigned char _dummy0[256] = {};
+  return (uint32_t)ActorLocoMotion::doMoveStep(*reinterpret_cast<Ogre::Vector3 const*>(_dummy0));
 }
 
 undefined4 PlayerLocoMotion::findBottomBlock(int, WCoord&, long long&)

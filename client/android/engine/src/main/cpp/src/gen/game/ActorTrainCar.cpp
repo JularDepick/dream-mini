@@ -27,10 +27,12 @@ void ActorTrainCar::load(uintptr_t p1, int n2)
 
 void ActorTrainCar::tick()
 {
+  ClientActor::tick();
 }
 
 void ActorTrainCar::update(float)
 {
+  ClientActor::update(0.0f);
 }
 
 // ---- onCollideWithPlayer @ 00d1b424

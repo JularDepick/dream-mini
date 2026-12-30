@@ -84,6 +84,7 @@ undefined4 WorldEmitterContainer::getItemAndAttrib(_cg_tmpl_google_protobuf_Repe
 
 void WorldEmitterContainer::dropItems()
 {
+  WorldContainer::dropItems();
 }
 
 undefined4 WorldEmitterContainer::calComparatorInputOverride()

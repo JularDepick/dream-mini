@@ -59,10 +59,12 @@ void ActorRiverLantern::load(uintptr_t p1, int n2)
 
 void ActorRiverLantern::tick()
 {
+  ClientActor::tick();
 }
 
 void ActorRiverLantern::update(float)
 {
+  ClientActor::update(0.0f);
 }
 
 // ---- needWalkEffects @ 00d10c98

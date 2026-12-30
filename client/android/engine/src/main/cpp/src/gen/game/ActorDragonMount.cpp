@@ -19,12 +19,14 @@ ActorDragonMount::~ActorDragonMount()
   return;
 }
 
-void ActorDragonMount::save(flatbuffers::FlatBufferBuilder&)
+void ActorDragonMount::save(flatbuffers::FlatBufferBuilder& _a0)
 {
+  ActorHorse::save(reinterpret_cast<uintptr_t>(&_a0));
 }
 
 void ActorDragonMount::load(uintptr_t p1, int n2)
 {
+  ActorHorse::load(p1, n2);
 }
 
 void ActorDragonMount::tick()
@@ -47,6 +49,7 @@ void ActorDragonMount::tick()
 
 void ActorDragonMount::update(float)
 {
+  ActorHorse::update(0.0f);
 }
 
 // ---- getObjType @ 00cebafc

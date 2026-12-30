@@ -55,6 +55,7 @@ void AICraftItem::reset()
 
 void AICraftItem::update()
 {
+  AIBase::update();
 }
 
 int AICraftItem::checkCanCraft(ClientMob*, int)

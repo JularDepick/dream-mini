@@ -25,10 +25,14 @@ int GrayLeafMaterialFast::getClassName() const
 
 void GrayLeafMaterialFast::onBlockAdded(World*, WCoord const&)
 {
+  alignas(16) unsigned char _dummy0[256] = {};
+  BlockMaterial::onBlockAdded(nullptr, *reinterpret_cast<WCoord const*>(_dummy0));
 }
 
 void GrayLeafMaterialFast::onBlockRemoved(World*, WCoord const&, int, int)
 {
+  alignas(16) unsigned char _dummy0[256] = {};
+  GrayLeafMaterial::onBlockRemoved(nullptr, *reinterpret_cast<WCoord const*>(_dummy0), 0, 0);
 }
 
 // ---- newObject @ 0x006c5250 ----

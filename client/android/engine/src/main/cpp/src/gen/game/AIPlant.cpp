@@ -48,6 +48,7 @@ void AIPlant::reset()
 
 void AIPlant::update()
 {
+  AIBase::update();
 }
 
 undefined4 AIPlant::canPlant(ClientActor*, WCoord&, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)

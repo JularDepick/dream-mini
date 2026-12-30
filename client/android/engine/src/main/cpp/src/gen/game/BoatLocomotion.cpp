@@ -16,6 +16,7 @@ BoatLocomotion::~BoatLocomotion()
 
 void BoatLocomotion::tick()
 {
+  ActorLocoMotion::tick();
 }
 
 static_assert(sizeof(BoatLocomotion_layout32) == 272, "sizeof mismatch for BoatLocomotion");

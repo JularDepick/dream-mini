@@ -76,6 +76,7 @@ void AIEatThenMutate::reset()
 
 void AIEatThenMutate::update()
 {
+  AIBase::update();
 }
 
 AIEatThenMutate::AIEatThenMutate(ClientMob* a1, int a2, int a3, float a4, int a5, int a6, int a7, int a8)

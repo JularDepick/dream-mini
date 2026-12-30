@@ -55,6 +55,8 @@ int BlockChrismasBox::getClassName() const
 
 void BlockChrismasBox::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
 {
+  alignas(16) unsigned char _dummy0[256] = {};
+  ModelBlockMaterial::createBlockMesh(nullptr, *reinterpret_cast<WCoord const*>(_dummy0), nullptr);
 }
 
 undefined4 BlockChrismasBox::getDestroyTexture(Block* a1, BlockTexDesc& a2)

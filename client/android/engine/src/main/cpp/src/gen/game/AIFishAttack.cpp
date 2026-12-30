@@ -85,6 +85,7 @@ void AIFishAttack::reset()
 
 void AIFishAttack::update()
 {
+  AIBase::update();
 }
 
 // ---- canInterruptInteract @ 006ad44c

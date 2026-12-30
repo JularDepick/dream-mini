@@ -18,10 +18,12 @@ ActorFireBall::~ActorFireBall()
 
 void ActorFireBall::tick()
 {
+  ClientActor::tick();
 }
 
 void ActorFireBall::update(float)
 {
+  ClientActor::update(0.0f);
 }
 
 // ---- onCull @ 0x00cf085c ----

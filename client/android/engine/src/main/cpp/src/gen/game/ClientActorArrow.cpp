@@ -24,6 +24,7 @@ void ClientActorArrow::load(uintptr_t p1, int n2)
 
 void ClientActorArrow::update(float)
 {
+  ClientActor::update(0.0f);
 }
 
 void ClientActorArrow::onCollideWithPlayer(ClientPlayer*)

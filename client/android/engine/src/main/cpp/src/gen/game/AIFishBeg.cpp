@@ -70,6 +70,7 @@ void AIFishBeg::reset()
 
 void AIFishBeg::update()
 {
+  AIBase::update();
 }
 
 // ---- getMotionType @ 006ad770

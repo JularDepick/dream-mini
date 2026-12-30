@@ -65,8 +65,20 @@ void JointRevoluteLocoMotion::setEnd(bool end)
   f002c_u8 = end ? 1u : 0u;
 }
 
-void JointRevoluteLocoMotion::setRealAngle(int, bool)
+void JointRevoluteLocoMotion::setRealAngle(int angle, bool)
 {
+  if (mJoint == nullptr) {
+    return;
+  }
+  unsigned char* const joint = reinterpret_cast<unsigned char*>(mJoint);
+  if (*reinterpret_cast<uintptr_t*>(joint + 0x8) == 0u) {
+    return;
+  }
+  if (f0028_f32 == 0.0f) {
+    return;
+  }
+  float const radian = (static_cast<float>(angle) / f0028_f32) * 3.1415927f / 180.0f;
+  fixRadian(radian);
 }
 
 undefined4 JointRevoluteLocoMotion::setRotateDir(bool positive)

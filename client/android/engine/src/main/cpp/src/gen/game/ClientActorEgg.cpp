@@ -18,8 +18,9 @@ ClientActorEgg::~ClientActorEgg()
   return;
 }
 
-void ClientActorEgg::save(flatbuffers::FlatBufferBuilder&)
+void ClientActorEgg::save(flatbuffers::FlatBufferBuilder& _a0)
 {
+  ClientActorProjectile::save(reinterpret_cast<uintptr_t>(&_a0));
 }
 
 // ---- load @ 0x00d5f2e4 ----

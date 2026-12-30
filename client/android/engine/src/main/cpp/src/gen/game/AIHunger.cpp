@@ -38,6 +38,7 @@ int AIHunger::continueRun()
 
 void AIHunger::start()
 {
+  AIBase::start();
 }
 
 void AIHunger::reset()

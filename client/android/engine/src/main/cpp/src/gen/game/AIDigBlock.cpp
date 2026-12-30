@@ -41,10 +41,12 @@ void AIDigBlock::start()
 
 void AIDigBlock::reset()
 {
+  AIBase::reset();
 }
 
 void AIDigBlock::update()
 {
+  AIBase::update();
 }
 
 void AIDigBlock::canDigBlock(ClientActor*, WCoord&, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)

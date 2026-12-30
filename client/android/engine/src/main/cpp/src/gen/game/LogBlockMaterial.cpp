@@ -17,6 +17,7 @@ LogBlockMaterial::~LogBlockMaterial()
 
 void LogBlockMaterial::init(int)
 {
+  SolidBlockMaterial::init(0);
 }
 
 // ---- getClassName @ 0x00dc7838

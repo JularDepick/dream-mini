@@ -47,10 +47,14 @@ int BlockMusicLoop::getClassName() const
 
 void BlockMusicLoop::blockTick(World*, WCoord const&)
 {
+  alignas(16) unsigned char _dummy0[256] = {};
+  BlockMaterial::blockTick(nullptr, *reinterpret_cast<WCoord const*>(_dummy0));
 }
 
 void BlockMusicLoop::onNotify(World*, WCoord const&, int)
 {
+  alignas(16) unsigned char _dummy0[256] = {};
+  BlockMaterial::onNotify(nullptr, *reinterpret_cast<WCoord const*>(_dummy0), 0);
 }
 
 // getSegmentMask @ 006cfa74

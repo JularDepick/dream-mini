@@ -106,6 +106,7 @@ void ActorFirework::tick()
 
 void ActorFirework::update(float)
 {
+  ClientActor::update(0.0f);
 }
 
 // ---- needWalkEffects @ 00cf242c

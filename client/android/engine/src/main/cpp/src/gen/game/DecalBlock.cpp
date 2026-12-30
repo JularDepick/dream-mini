@@ -22,6 +22,7 @@ DecalBlock::~DecalBlock()
 
 void DecalBlock::updateWorldCache()
 {
+  MovableObject::updateWorldCache();
 }
 
 void DecalBlock::render(Ogre::SceneRenderer* p1, Ogre::ShaderEnvData const& p2)

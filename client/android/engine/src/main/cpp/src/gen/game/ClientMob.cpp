@@ -234,8 +234,9 @@ undefined4 ClientMob::getJumpLongest()
   return (undefined4)0;
 }
 
-void ClientMob::enterWorld(World*)
+void ClientMob::enterWorld(World* _a0)
 {
+  ClientActor::enterWorld(reinterpret_cast<uintptr_t>(_a0));
 }
 
 void ClientMob::leaveWorld(bool a1)
@@ -299,6 +300,7 @@ undefined1 ClientMob::isInvulnerable(ClientActor*)
 
 void ClientMob::onDie()
 {
+  ClientActor::onDie();
 }
 
 bool ClientMob::isDead()
@@ -419,8 +421,9 @@ undefined4 ClientMob::getBags()
   return (undefined4)reinterpret_cast<MobAttrib *>((uintptr_t)*(uint32_t *)((char *)thAt<0xb0>(this)))->getBags();
 }
 
-void ClientMob::setRiddenByActor(ClientActor*, int)
+void ClientMob::setRiddenByActor(ClientActor* _a0, int _a1)
 {
+  ClientActor::setRiddenByActor(reinterpret_cast<uintptr_t>(_a0), _a1);
 }
 
 undefined4 ClientMob::canAttackByItemSkill(int, ClientPlayer*)

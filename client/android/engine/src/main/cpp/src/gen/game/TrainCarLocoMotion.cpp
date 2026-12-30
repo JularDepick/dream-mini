@@ -31,10 +31,12 @@ void TrainCarLocoMotion::prepareTick()
 
 void TrainCarLocoMotion::tick()
 {
+  ActorLocoMotion::tick();
 }
 
 void TrainCarLocoMotion::update(float)
 {
+  ActorLocoMotion::update(0.0f);
 }
 
 // ---- gotoPosition @ 00d203fc

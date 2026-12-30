@@ -119,6 +119,7 @@ void ActorFallingSand::tick()
 
 void ActorFallingSand::update(float)
 {
+  ClientActor::update(0.0f);
 }
 
 // ---- needWalkEffects @ 00cefcd0

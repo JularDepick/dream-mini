@@ -40,6 +40,7 @@ void ActorFlySnakeGod::load(uintptr_t p1, int n2)
 
 void ActorFlySnakeGod::tick()
 {
+  ClientLiving::tick();
 }
 
 undefined4 ActorFlySnakeGod::attackedFrom(OneAttackData&, ClientActor*)
@@ -49,6 +50,7 @@ undefined4 ActorFlySnakeGod::attackedFrom(OneAttackData&, ClientActor*)
 
 void ActorFlySnakeGod::onDie()
 {
+  ClientActor::onDie();
 }
 
 // ---- getObjType @ 00cf34c8

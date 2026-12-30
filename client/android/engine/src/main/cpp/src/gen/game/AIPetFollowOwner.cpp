@@ -58,6 +58,7 @@ void AIPetFollowOwner::reset()
 
 void AIPetFollowOwner::update()
 {
+  AIBase::update();
 }
 
 // ---- getMotionType @ 006b684c

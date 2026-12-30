@@ -160,12 +160,14 @@ void VehicleWorld::notifyBlockSidesExceptDir(WCoord const&, int, DirectionType)
 {
 }
 
-void VehicleWorld::notifyBlock(WCoord const&, int, bool)
+void VehicleWorld::notifyBlock(WCoord const& _a0, int _a1, bool _a2)
 {
+  World::notifyBlock(reinterpret_cast<uintptr_t>(&_a0), _a1, _a2);
 }
 
-void VehicleWorld::notifyBlockLine(WCoord const&, int, bool)
+void VehicleWorld::notifyBlockLine(WCoord const& _a0, int _a1, bool _a2)
 {
+  World::notifyBlockLine(reinterpret_cast<uintptr_t>(&_a0), _a1, _a2);
 }
 
 // ---- createExplosion @ 0x00d8e928

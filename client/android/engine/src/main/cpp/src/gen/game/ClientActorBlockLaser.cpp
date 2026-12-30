@@ -25,12 +25,14 @@ ClientActorBlockLaser::~ClientActorBlockLaser()
   return;
 }
 
-void ClientActorBlockLaser::save(flatbuffers::FlatBufferBuilder&)
+void ClientActorBlockLaser::save(flatbuffers::FlatBufferBuilder& _a0)
 {
+  ClientActorProjectile::save(reinterpret_cast<uintptr_t>(&_a0));
 }
 
 void ClientActorBlockLaser::load(uintptr_t p1, int n2)
 {
+  ClientActorProjectile::load(p1, n2);
 }
 
 // ---- needSaveInChunk @ 00d5d618
@@ -57,6 +59,7 @@ void ClientActorBlockLaser::leaveWorld(bool arg1)
 
 void ClientActorBlockLaser::tick()
 {
+  ClientActorProjectile::tick();
 }
 
 // ---- update @ 00d5ed80

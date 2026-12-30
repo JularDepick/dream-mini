@@ -35,6 +35,8 @@ int RainbowGrassMaterial::getGeomName()
 
 void RainbowGrassMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
 {
+  alignas(16) unsigned char _dummy0[256] = {};
+  BlockMaterial::createBlockMesh(nullptr, *reinterpret_cast<WCoord const*>(_dummy0), nullptr);
 }
 
 undefined4 RainbowGrassMaterial::getDestroyTexture(Block*, BlockTexDesc&)

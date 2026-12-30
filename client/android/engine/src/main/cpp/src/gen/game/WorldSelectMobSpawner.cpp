@@ -113,6 +113,7 @@ void WorldSelectMobSpawner::updateTick()
 
 void WorldSelectMobSpawner::setBrushMonsterAttr(int, int, int, int, int, int, bool, bool)
 {
+  WorldContainer::setBrushMonsterAttr(0, 0, 0, 0, 0, 0, false, false);
 }
 
 void WorldSelectMobSpawner::getBrushMonsterAttr()

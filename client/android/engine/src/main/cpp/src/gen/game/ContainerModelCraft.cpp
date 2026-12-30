@@ -209,6 +209,7 @@ void ContainerModelCraft::updateTick()
 
 void ContainerModelCraft::updateDisplay(float)
 {
+  WorldContainer::updateDisplay(0.0f);
 }
 
 undefined4 ContainerModelCraft::getAttrib(int arg1)
@@ -226,6 +227,7 @@ undefined4 ContainerModelCraft::getAttrib(int arg1)
 
 void ContainerModelCraft::MakeCustoModel(int, char const*, char const*, int)
 {
+  WorldContainer::MakeCustoModel(0, nullptr, nullptr, 0);
 }
 
 void ContainerModelCraft::ProductOne()

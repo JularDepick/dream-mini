@@ -36,6 +36,7 @@ void BasketBallLocoMotion::prepareTick()
 
 void BasketBallLocoMotion::tick()
 {
+  ActorLocoMotion::tick();
 }
 
 // ---- update @ 00cd1c30
@@ -88,6 +89,7 @@ void BasketBallLocoMotion::setPosition(int a1, int a2, int a3)
 
 void BasketBallLocoMotion::doPickThrough(ClientActor*)
 {
+  ActorLocoMotion::doPickThrough(nullptr);
 }
 
 // ---- getRotation @ 00ccca04

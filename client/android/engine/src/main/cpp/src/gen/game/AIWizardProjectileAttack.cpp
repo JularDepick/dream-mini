@@ -112,6 +112,7 @@ int AIWizardProjectileAttack::continueRun()
 
 void AIWizardProjectileAttack::start()
 {
+  AIBase::start();
 }
 
 void AIWizardProjectileAttack::reset()
@@ -146,6 +147,7 @@ void AIWizardProjectileAttack::reset()
 
 void AIWizardProjectileAttack::update()
 {
+  AIBase::update();
 }
 
 static_assert(sizeof(AIWizardProjectileAttack_layout32) == 80, "sizeof mismatch for AIWizardProjectileAttack");

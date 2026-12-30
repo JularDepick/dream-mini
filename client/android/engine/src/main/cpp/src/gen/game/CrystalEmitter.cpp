@@ -22,6 +22,7 @@ CrystalEmitter::~CrystalEmitter()
 
 void CrystalEmitter::init(int)
 {
+  SolidBlockMaterial::init(0);
 }
 
 // ---- getClassName @ 0x00da0064

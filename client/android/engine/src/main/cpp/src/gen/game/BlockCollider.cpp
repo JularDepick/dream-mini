@@ -75,6 +75,8 @@ undefined4 BlockCollider::onActorCollidedWithBlock(World*, WCoord const&, Client
 
 void BlockCollider::onNotify(World*, WCoord const&, int)
 {
+  alignas(16) unsigned char _dummy0[256] = {};
+  BlockMaterial::onNotify(nullptr, *reinterpret_cast<WCoord const*>(_dummy0), 0);
 }
 
 undefined4 BlockCollider::outputStrongEnergy(World*, WCoord const&, DirectionType)

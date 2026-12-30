@@ -29,8 +29,9 @@ ClientActorHook::~ClientActorHook()
   return;
 }
 
-void ClientActorHook::save(flatbuffers::FlatBufferBuilder&)
+void ClientActorHook::save(flatbuffers::FlatBufferBuilder& _a0)
 {
+  ClientActorProjectile::save(reinterpret_cast<uintptr_t>(&_a0));
 }
 
 // ---- load @ 0x00d5f8e0 ----
@@ -123,10 +124,12 @@ void ClientActorHook::leaveWorld(bool arg1)
 
 void ClientActorHook::tick()
 {
+  ClientActorProjectile::tick();
 }
 
 void ClientActorHook::update(float)
 {
+  ClientActorProjectile::update(0.0f);
 }
 
 void ClientActorHook::onCollideWithPlayer(ClientPlayer*)
@@ -155,8 +158,9 @@ void ClientActorHook::getViewBox(CollideAABB& a1)
   return;
 }
 
-void ClientActorHook::init(int, ClientActor*)
+void ClientActorHook::init(int _a0, ClientActor* _a1)
 {
+  ClientActorProjectile::init(_a0, reinterpret_cast<uintptr_t>(_a1));
 }
 
 // ---- onImpactWithActor @ 00d600e4 ----
