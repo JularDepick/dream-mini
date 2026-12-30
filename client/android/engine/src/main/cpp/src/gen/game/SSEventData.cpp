@@ -172,8 +172,11 @@ undefined4 SSEventData::RegEvent(_cg_tmpl_std_basic_string_char_std_char_traits_
   return (undefined4)0;
 }
 
-void SSEventData::TransformEventName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
+void SSEventData::TransformEventName(std::string& name)
 {
+  size_t const pos = name.find('?');
+  if (pos == std::string::npos) return;
+  name.erase(pos);
 }
 
 /* 0x00f8d7fc: 递归清空两个注册树(+0x24 字符串->字符串, +0x3c 字符串->int), 重置树头与槽, 再经注册器解除全部事件. */

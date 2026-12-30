@@ -192,8 +192,9 @@ undefined4 PlayerAttrib::getKnockback(ATTACK_TYPE, ATTACK_TARGET_TYPE)
 }
 
 
-void PlayerAttrib::damageArmor(float, ClientActor*)
+void PlayerAttrib::damageArmor(float arg0, ClientActor* arg1)
 {
+  LivingAttrib::damageArmor(arg0, arg1);
 }
 
 void PlayerAttrib::addExp(int delta)

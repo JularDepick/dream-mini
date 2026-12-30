@@ -115,8 +115,9 @@ uint BlockVillageTotem::canPutOntoPos(WorldProxy*, WCoord const&)
   return (uint)0;
 }
 
-int BlockVillageTotem::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockVillageTotem::getBlockGeomID(int* arg0, int* arg1, BaseSection* arg2, WCoord const& arg3)
 {
+  return ModelBlockMaterial::getBlockGeomID(arg0, arg1, arg2, arg3);
 }
 
 void BlockVillageTotem::OnRecordBlockOwner(ClientPlayer*, World*, WCoord const&)

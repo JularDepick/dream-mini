@@ -1,3 +1,4 @@
+#include <map>
 #include "ClientPlayer.h"
 #include "gen/game/PlayerStateManager.h"
 #include "gen/game/LivingLocoMotion.h"
@@ -11067,12 +11068,16 @@ undefined4 * ClientPlayer::doPickPhysicsActorByItemSkill(undefined4 *param_1, in
 //@FUNC 0x9505d0 setSkillCD
 void ClientPlayer::setSkillCD(int param_2, float param_3)
 {
+  std::map<int, float>* const cds = reinterpret_cast<std::map<int, float>*>(reinterpret_cast<char*>(this) + 0x298);
+  (*cds)[param_2] = param_3;
 }
 //@END
 
 //@FUNC 0x950744 setItemSkillCD
 void ClientPlayer::setItemSkillCD(int param_2, float param_3)
 {
+  std::map<int, float>* const cds = reinterpret_cast<std::map<int, float>*>(reinterpret_cast<char*>(this) + 0x298);
+  (*cds)[param_2 + 0xf4240] = param_3;
 }
 //@END
 
@@ -16557,6 +16562,7 @@ void ClientPlayer::saveArchDataByTicks(undefined4 param_2, int param_3, undefine
 //@FUNC 0x962160 tick
 void ClientPlayer::tick(void)
 {
+  ClientLiving::tick();
 }
 //@END
 

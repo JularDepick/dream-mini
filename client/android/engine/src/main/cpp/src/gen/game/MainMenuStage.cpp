@@ -10,6 +10,7 @@
 #include "ogre/core/OgreSingleton.h"
 #include <cstring>
 #include <new>
+#include "gen/game/ChunkViewer.h"
 
 extern "C" intptr_t GetScreenUIScale(...);
 
@@ -289,6 +290,19 @@ void MainMenuStage::unload(GAME_RELOAD_TYPE)
 // ---- unloadBGWorld @ 00a2ca70
 void MainMenuStage::unloadBGWorld()
 {
+  char* const self = reinterpret_cast<char*>(ui01_zero);
+  void* const viewer = *reinterpret_cast<void**>(self + 0x28);
+  if (viewer != 0) {
+    reinterpret_cast<ChunkViewer*>(viewer)->~ChunkViewer();
+    ::operator delete(viewer);
+    *reinterpret_cast<void**>(self + 0x28) = 0;
+  }
+  void* const obj24 = *reinterpret_cast<void**>(self + 0x24);
+  if (obj24 != 0) {
+    void** const vt = *reinterpret_cast<void***>(obj24);
+    reinterpret_cast<void (*)(void*)>(vt[1])(obj24);
+    *reinterpret_cast<void**>(self + 0x24) = 0;
+  }
 }
 
 // ---- update @ 00a2ba6c

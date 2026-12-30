@@ -186,8 +186,14 @@ void EffectManager::playSound(WCoord const&, char const*, float, float, int, int
 {
 }
 
-void EffectManager::playSoundAtActor(ClientActor*, char const*, GSOUND_TYPE)
+void EffectManager::playSoundAtActor(ClientActor* actor, char const* sound, GSOUND_TYPE type)
 {
+  (void)type;
+  if (actor == 0 || sound == 0) return;
+  float const vol = 1.0f;
+  float const rate = 1.0f;
+  int const param = 0;
+  playSoundAtActor(actor, sound, vol, rate, param);
 }
 
 // ---- playSoundAtActor @ 0x009a44ec ----

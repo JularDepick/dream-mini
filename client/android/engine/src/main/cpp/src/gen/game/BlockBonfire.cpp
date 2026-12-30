@@ -255,8 +255,9 @@ undefined1 BlockBonfire::getBlockLightSrc(int)
   return (undefined1)0;
 }
 
-int BlockBonfire::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockBonfire::getBlockGeomID(int* arg0, int* arg1, BaseSection* arg2, WCoord const& arg3)
 {
+  return ModelBlockMaterial::getBlockGeomID(arg0, arg1, arg2, arg3);
 }
 
 // ---- getProtoBlockGeomID @ 0x00d958e4

@@ -769,16 +769,53 @@ void PermitsManager::onReset(bool arg1, int)
   return;
 }
 
-void PermitsManager::reset(bool, int, int const*, int)
+void PermitsManager::reset(bool a1, int a2, int const* items, int count)
 {
+  f0001_u8 = a1;
+  f0004_u32 = static_cast<uint32_t>(a2);
+  char* const self = reinterpret_cast<char*>(this);
+  gnustl_abi::rb_erase_trivial(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this) + 0xc), *reinterpret_cast<uint32_t*>(self + 0x14));
+  *reinterpret_cast<uint32_t*>(self + 0x14) = 0;
+  *reinterpret_cast<uint32_t*>(self + 0x18) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this) + 0x10);
+  *reinterpret_cast<uint32_t*>(self + 0x1c) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this) + 0x10);
+  *reinterpret_cast<uint32_t*>(self + 0x20) = 0;
+  gnustl_abi::rb_erase_trivial(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this) + 0x54), *reinterpret_cast<uint32_t*>(self + 0x5c));
+  *reinterpret_cast<uint32_t*>(self + 0x5c) = 0;
+  *reinterpret_cast<uint32_t*>(self + 0x60) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this) + 0x58);
+  *reinterpret_cast<uint32_t*>(self + 0x64) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this) + 0x58);
+  *reinterpret_cast<uint32_t*>(self + 0x68) = 0;
+  for (int i = 0; i < count; ++i) banItem(items[i], true);
 }
 
-void PermitsManager::resetBanItems(int const*, int)
+void PermitsManager::resetBanItems(int const* items, int count)
 {
+  char* const self = reinterpret_cast<char*>(this);
+  gnustl_abi::rb_erase_trivial(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this) + 0xc), *reinterpret_cast<uint32_t*>(self + 0x14));
+  *reinterpret_cast<uint32_t*>(self + 0x14) = 0;
+  *reinterpret_cast<uint32_t*>(self + 0x18) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this) + 0x10);
+  *reinterpret_cast<uint32_t*>(self + 0x1c) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this) + 0x10);
+  *reinterpret_cast<uint32_t*>(self + 0x20) = 0;
+  gnustl_abi::rb_erase_trivial(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this) + 0x54), *reinterpret_cast<uint32_t*>(self + 0x5c));
+  *reinterpret_cast<uint32_t*>(self + 0x5c) = 0;
+  *reinterpret_cast<uint32_t*>(self + 0x60) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this) + 0x58);
+  *reinterpret_cast<uint32_t*>(self + 0x64) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this) + 0x58);
+  *reinterpret_cast<uint32_t*>(self + 0x68) = 0;
+  for (int i = 0; i < count; ++i) banItem(items[i], true);
 }
 
-void PermitsManager::resetMutePlayers(unsigned int const*, int)
+void PermitsManager::resetMutePlayers(unsigned int const* players, int count)
 {
+  uintptr_t const tree = reinterpret_cast<uintptr_t>(this) + 0x3c;
+  uint32_t root = *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0x44);
+  gnustl_abi::rb_erase_trivial(static_cast<uint32_t>(tree), root);
+  *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0x44) = 0;
+  *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0x50) = 0;
+  *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0x48) = static_cast<uint32_t>(tree + 4);
+  *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0x4c) = static_cast<uint32_t>(tree + 4);
+  for (int i = 0; i < count; ++i) {
+    bool inserted = false;
+    pmInsertUnique<uint32_t>(tree, players[i], 0x14, inserted);
+  }
 }
 
 undefined4 PermitsManager::saveCSPermitData(int)

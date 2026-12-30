@@ -1634,8 +1634,10 @@ void MultiEditBox::OnCut()
 }
 
 // ---- OnKeyDown @ 00f2ed18
-void MultiEditBox::OnKeyDown(Ogre::InputEvent const&, bool)
+void MultiEditBox::OnKeyDown(Ogre::InputEvent const& e, bool b)
 {
+  (void)b;
+  Frame::OnKeyDown(e);
 }
 
 // ---- OnPaste @ 00f2e024

@@ -66,6 +66,17 @@ bool TreeInfo::CheckRange(float arg1, float arg2)
 
 void TreeInfo::Clear()
 {
+  uint32_t* const ref = reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0x24);
+  if (*ref != 0) {
+    *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(*ref) + 0x18) -= 1;
+    *ref = 0;
+  }
+  uint32_t const begin = *reinterpret_cast<uint32_t*>(this);
+  uint32_t const end = *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 4);
+  for (uint32_t cur = begin; cur != end; cur += 0x28) {
+    reinterpret_cast<TreeInfo*>(static_cast<uintptr_t>(cur))->Clear();
+  }
+  *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 4) = begin;
 }
 
 int * TreeInfo::GetNodeByPos(float, float)

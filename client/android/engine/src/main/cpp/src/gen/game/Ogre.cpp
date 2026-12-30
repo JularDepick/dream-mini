@@ -968,8 +968,15 @@ void Ogre::PullTPApp(char const* p0, char const* p1)
 }
 
 
-void Ogre::ReleasePointerArray(_cg_tmpl_std_vector_GameMod_std_allocator_GameMod)
+void Ogre::ReleasePointerArray(_cg_tmpl_std_vector_GameMod_std_allocator_GameMod a1)
 {
+  std::vector<void*>& vec = reinterpret_cast<std::vector<void*>&>(a1);
+  for (size_t i = 0; i < vec.size(); ++i) {
+    void* const p = vec[i];
+    void** const vt = *reinterpret_cast<void***>(p);
+    reinterpret_cast<void (*)(void*)>(vt[1])(p);
+  }
+  vec.clear();
 }
 
 void Ogre::ReleasePointerArray(_cg_tmpl_std_vector_MonsterWidget_std_allocator_MonsterWidget& a1)

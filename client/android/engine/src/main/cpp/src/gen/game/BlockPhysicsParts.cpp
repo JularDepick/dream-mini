@@ -277,8 +277,9 @@ undefined4 BlockPhysicsParts::getDrawType()
            __m<uint32_t>(&((BlockMaterial *)(uintptr_t)this)->f0008_u32) + iRam006d1d28 == 0;
 }
 
-int BlockPhysicsParts::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockPhysicsParts::getBlockGeomID(int* arg0, int* arg1, BaseSection* arg2, WCoord const& arg3)
 {
+  return ModelBlockMaterial::getBlockGeomID(arg0, arg1, arg2, arg3);
 }
 
 undefined4 BlockPhysicsParts::isBlockInWorkshop(World* world, WCoord pos)

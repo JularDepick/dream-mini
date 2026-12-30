@@ -8,6 +8,7 @@
 #include "game/ClientActor.h"
 #include "gen/render/Ogre_Quaternion.h"
 #include <cstring>
+#include <set>
 
 MpActorTrackerEntry::MpActorTrackerEntry()
 {
@@ -100,8 +101,14 @@ void MpActorTrackerEntry::removeEntryNextUpdate()
 {
 }
 
-void MpActorTrackerEntry::removeTrackingPlayer(ClientPlayer*)
+void MpActorTrackerEntry::removeTrackingPlayer(ClientPlayer* player)
 {
+  std::set<ClientPlayer*>* const players = reinterpret_cast<std::set<ClientPlayer*>*>(reinterpret_cast<char*>(this) + 0x4);
+  std::set<ClientPlayer*>::iterator const it = players->find(player);
+  if (it != players->end()) {
+    players->erase(it);
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0x18) -= 1;
+  }
 }
 
 void MpActorTrackerEntry::sendActorEnterToClient(int)

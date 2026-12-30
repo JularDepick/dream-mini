@@ -70,8 +70,9 @@ void FenceMaterial::hasActorCollided(World* arg0, WCoord const& arg1, bool arg2)
   BlockMaterial::hasActorCollided(arg0, arg1, arg2);
 }
 
-int FenceMaterial::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int FenceMaterial::getBlockGeomID(int* arg0, int* arg1, BaseSection* arg2, WCoord const& arg3)
 {
+  return ModelBlockMaterial::getBlockGeomID(arg0, arg1, arg2, arg3);
 }
 
 // ---- getProtoBlockGeomID @ 0x00da9724 ----

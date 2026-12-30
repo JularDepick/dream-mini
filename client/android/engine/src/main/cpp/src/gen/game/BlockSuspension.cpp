@@ -119,8 +119,9 @@ undefined4 BlockSuspension::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-int BlockSuspension::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockSuspension::getBlockGeomID(int* arg0, int* arg1, BaseSection* arg2, WCoord const& arg3)
 {
+  return ModelBlockMaterial::getBlockGeomID(arg0, arg1, arg2, arg3);
 }
 
 undefined4 BlockSuspension::newObject()

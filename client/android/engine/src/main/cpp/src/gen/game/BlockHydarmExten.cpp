@@ -82,8 +82,9 @@ undefined4 BlockHydarmExten::convertDirToData(int arg1, int arg2)
   return ((arg1 & 8) + arg2);
 }
 
-int BlockHydarmExten::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockHydarmExten::getBlockGeomID(int* arg0, int* arg1, BaseSection* arg2, WCoord const& arg3)
 {
+  return ModelBlockMaterial::getBlockGeomID(arg0, arg1, arg2, arg3);
 }
 
 // ---- newObject @ 006c313c ----

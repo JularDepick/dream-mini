@@ -720,8 +720,9 @@ void cv::insertImageCOI(cv::_InputArray const&, void*, int)
 {
 }
 
-void cv::integral(cv::_InputArray const&, cv::_OutputArray const&, cv::_OutputArray const&, int)
+void cv::integral(cv::_InputArray const& src, cv::_OutputArray const& sum, cv::_OutputArray const& sqsum, int sdepth)
 {
+  cv::integral(src, sum, sqsum, emptyOutputArray(), sdepth);
 }
 
 void cv::integral(cv::_InputArray const& a1, cv::_OutputArray const& a2, int a3)

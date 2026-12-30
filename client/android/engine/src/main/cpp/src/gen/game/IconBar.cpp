@@ -109,8 +109,9 @@ void IconBar::AddSpecialIcon(int arg1, int arg2, int arg3, int arg4, int arg5)
   entry[3] = arg5;
 }
 
-void IconBar::CopyMembers(IconBar*)
+void IconBar::CopyMembers(IconBar* src)
 {
+  Frame::CopyMembers(src);
 }
 
 // ---- SetBackgroundIcon @ 00f1f3bc

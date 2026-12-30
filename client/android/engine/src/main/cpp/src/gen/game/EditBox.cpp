@@ -1619,8 +1619,10 @@ void EditBox::OnCut()
 }
 
 // ---- OnKeyDown @ 00f079e0
-void EditBox::OnKeyDown(Ogre::InputEvent const&, bool)
+void EditBox::OnKeyDown(Ogre::InputEvent const& e, bool b)
 {
+  (void)b;
+  Frame::OnKeyDown(e);
 }
 
 // ---- OnPaste @ 00f072e0

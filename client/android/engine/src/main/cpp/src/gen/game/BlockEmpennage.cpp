@@ -43,8 +43,9 @@ undefined4 * BlockEmpennage::getPhisicMeshBit(BaseSection*, WCoord const&)
   return 0;
 }
 
-int BlockEmpennage::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockEmpennage::getBlockGeomID(int* arg0, int* arg1, BaseSection* arg2, WCoord const& arg3)
 {
+  return ModelBlockMaterial::getBlockGeomID(arg0, arg1, arg2, arg3);
 }
 
 bool BlockEmpennage::checkNeighborFlags(BlockMaterial* mtl, BaseSection* section, WCoord const& pos, DirectionType dir)

@@ -9,6 +9,7 @@
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
 #include "gen/render/Ogre_PhysXScene.h"
 #include <cstring>
+#include <set>
 
 // ---- StatisticSpecialScene @ 0x00a37400 ----
 StatisticSpecialScene::StatisticSpecialScene()
@@ -79,6 +80,12 @@ void StatisticSpecialScene::tick()
 
 void StatisticSpecialScene::change2Enter(int a1)
 {
+  std::set<int>* const players = reinterpret_cast<std::set<int>*>(reinterpret_cast<char*>(this) + 0x4);
+  players->insert(a1);
+  *reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(this) + 0x1c) = 1;
+  *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0x20) = 0;
+  void** const vt = *reinterpret_cast<void***>(this);
+  reinterpret_cast<void (*)(void*)>(vt[9])(this);
 }
 
 void StatisticSpecialScene::change2Exit(int)

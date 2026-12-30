@@ -22,8 +22,10 @@ RainSnowRenderable::~RainSnowRenderable()
 {
 }
 
-void RainSnowRenderable::update(unsigned int)
+void RainSnowRenderable::update(unsigned int a1)
 {
+  Ogre::MovableObject::update(a1);
+  updateWorldCache();
 }
 
 void RainSnowRenderable::render(Ogre::SceneRenderer* a1, Ogre::ShaderEnvData const& a2)

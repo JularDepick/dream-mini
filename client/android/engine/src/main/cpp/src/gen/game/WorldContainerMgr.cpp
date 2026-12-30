@@ -279,8 +279,26 @@ void WorldContainerMgr::generateChestItems(_cg_tmpl_std_vector_GenerateItemDesc_
 {
 }
 
-void WorldContainerMgr::getComparator(WCoord const&)
+void WorldContainerMgr::getComparator(WCoord const& coord)
 {
+  char* const self = reinterpret_cast<char*>(this);
+  char** const table = *reinterpret_cast<char***>(self + 0xc);
+  uint32_t const count = *reinterpret_cast<uint32_t*>(self + 0x10);
+  if (table == 0 || count == 0) return;
+  uint32_t const h = (31u * (31u * static_cast<uint32_t>(coord.x) + static_cast<uint32_t>(coord.z)) +
+                      static_cast<uint32_t>(coord.y) + 0x745fu) % count;
+  for (char* node = table[h]; node != 0; node = *reinterpret_cast<char**>(node + 0x14)) {
+    if (*reinterpret_cast<int32_t*>(node) == coord.x &&
+        *reinterpret_cast<int32_t*>(node + 4) == coord.y &&
+        *reinterpret_cast<int32_t*>(node + 8) == coord.z) {
+      void* const container = *reinterpret_cast<void**>(node + 0x10);
+      if (container != 0) {
+        void** const vt = *reinterpret_cast<void***>(container);
+        if (vt[29] != 0) reinterpret_cast<int (*)(void*)>(vt[29])(container);
+      }
+      return;
+    }
+  }
 }
 
 undefined4 WorldContainerMgr::getFurnace(int, int, int)

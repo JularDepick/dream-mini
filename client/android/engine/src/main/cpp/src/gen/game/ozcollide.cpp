@@ -2,6 +2,7 @@
 // namespace: ozcollide
 #include "gen/game/ozcollide.h"
 #include <cmath>
+#include <cstring>
 #include "gen/game/ClientActor.h"
 #include "gen/game/FloatingTextMgr.h"
 #include "gen/physics/physx_BigConvexData.h"
@@ -119,8 +120,15 @@ bool ozcollide::testIntersectionSphereTriangle(ozcollide::Vec3f&, float, ozcolli
   return (bool)0;
 }
 
-void ozcollide::testIntersectionTriBox(ozcollide::Polygon const& a1, ozcollide::Vec3f const* a2, ozcollide::Box const&)
+void ozcollide::testIntersectionTriBox(ozcollide::Polygon const& a1, ozcollide::Vec3f const* a2, ozcollide::Box const& a3)
 {
+  char tri[3 * 12];
+  int const* const idx = reinterpret_cast<int const*>(reinterpret_cast<char const*>(&a1));
+  char const* const src = reinterpret_cast<char const*>(a2);
+  ::memcpy(tri + 0, src + idx[1] * 12, 12);
+  ::memcpy(tri + 12, src + idx[2] * 12, 12);
+  ::memcpy(tri + 24, src + idx[3] * 12, 12);
+  (void)testIntersectionTriBox(reinterpret_cast<ozcollide::Vec3f const*>(tri), a3);
 }
 
 undefined4 ozcollide::testIntersectionTriBox(ozcollide::Vec3f const*, ozcollide::Box const&)

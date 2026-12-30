@@ -22,6 +22,14 @@ public:
   bool getString(MiniString const&, MiniString&);
   bool getVector(MiniString const&, std::vector<std::string>&);
   bool set(long long, MiniString const&);
+  bool set(bool, MiniString const&);
+  bool set(int32_t, MiniString const&);
+  bool set(uint32_t, MiniString const&);
+  bool set(float, MiniString const&);
+  bool set(double, MiniString const&);
+  bool set(char const*, MiniString const&);
+  bool set(MiniString const&, MiniString const&);
+  bool set(std::vector<std::string> const&, MiniString const&);
 };
 
 namespace {
@@ -174,24 +182,44 @@ void Mini::mmkvRemoveValuesForKeys(_cg_tmpl_std_vector_std_basic_string_char_std
   return;
 }
 
-void Mini::mmkvSet(char const*, bool, char const*, int)
+void Mini::mmkvSet(char const* a, bool b, char const* c, int d)
 {
+  MMKV* mmkv = reinterpret_cast<MMKV*>((uintptr_t)mmkv_obj_opaque(c, d));
+  if (mmkv == 0) return;
+  std::string key(a != 0 ? a : "");
+  (void)mmkv->set(b, key);
 }
 
-void Mini::mmkvSet(char const*, char const*, char const*, int)
+void Mini::mmkvSet(char const* a, char const* b, char const* c, int d)
 {
+  MMKV* mmkv = reinterpret_cast<MMKV*>((uintptr_t)mmkv_obj_opaque(c, d));
+  if (mmkv == 0) return;
+  std::string key(a != 0 ? a : "");
+  (void)mmkv->set(b, key);
 }
 
-void Mini::mmkvSet(char const*, double, char const*, int)
+void Mini::mmkvSet(char const* a, double b, char const* c, int d)
 {
+  MMKV* mmkv = reinterpret_cast<MMKV*>((uintptr_t)mmkv_obj_opaque(c, d));
+  if (mmkv == 0) return;
+  std::string key(a != 0 ? a : "");
+  (void)mmkv->set(b, key);
 }
 
-void Mini::mmkvSet(char const*, float, char const*, int)
+void Mini::mmkvSet(char const* a, float b, char const* c, int d)
 {
+  MMKV* mmkv = reinterpret_cast<MMKV*>((uintptr_t)mmkv_obj_opaque(c, d));
+  if (mmkv == 0) return;
+  std::string key(a != 0 ? a : "");
+  (void)mmkv->set(b, key);
 }
 
-void Mini::mmkvSet(char const*, int, char const*, int)
+void Mini::mmkvSet(char const* a, int b, char const* c, int d)
 {
+  MMKV* mmkv = reinterpret_cast<MMKV*>((uintptr_t)mmkv_obj_opaque(c, d));
+  if (mmkv == 0) return;
+  std::string key(a != 0 ? a : "");
+  (void)mmkv->set(b, key);
 }
 
 void Mini::mmkvSet(char const* p1, long long value, char const* p2, int p3)
@@ -203,12 +231,21 @@ void Mini::mmkvSet(char const* p1, long long value, char const* p2, int p3)
   (void)mmkv->set(value, key);
 }
 
-void Mini::mmkvSet(char const*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, char const*, int)
+void Mini::mmkvSet(char const* a, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const b, char const* c, int d)
 {
+  MMKV* mmkv = reinterpret_cast<MMKV*>((uintptr_t)mmkv_obj_opaque(c, d));
+  if (mmkv == 0) return;
+  std::string key(a != 0 ? a : "");
+  (void)mmkv->set(b, key);
 }
 
-void Mini::mmkvSet(char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char_const const&, char const*, int)
+void Mini::mmkvSet(char const* a, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char_const const& b, char const* c, int d)
 {
+  MMKV* mmkv = reinterpret_cast<MMKV*>((uintptr_t)mmkv_obj_opaque(c, d));
+  if (mmkv == 0) return;
+  std::string key(a != 0 ? a : "");
+  std::vector<std::string> const& vec = *reinterpret_cast<std::vector<std::string> const*>(&b);
+  (void)mmkv->set(vec, key);
 }
 
 void Mini::mmkvTotalSize(char const* p1, int p2)
