@@ -7,6 +7,7 @@
 #include "gen/game/WCoord.h"
 #include "game/World.h"
 #include <new>
+#include "gen/th_abi.h"
 
 static int32_t iTiWorldContainer = 0; /* 原库 GOT 槽 0x01bb6920, typeinfo for WorldContainer */
 static int32_t iTiContainerBuildBluePrint = 0; /* 原库 GOT 槽 0x01bb89e8, typeinfo for ContainerBuildBluePrint */
@@ -92,8 +93,28 @@ undefined4 BlockBuildBluePrint::onTrigger(World*, WCoord const&, DirectionType, 
   return (undefined4)0;
 }
 
-void BlockBuildBluePrint::onNotify(World*, WCoord const&, int)
+void BlockBuildBluePrint::onNotify(World* world, WCoord const& pos, int)
 {
+  if (world->getContainerMgr() == 0) {
+    return;
+  }
+  int const power = world->getStrongestIndirectPower(reinterpret_cast<uintptr_t>(&pos));
+  WorldContainerMgr* const mgr = reinterpret_cast<WorldContainerMgr*>(
+      static_cast<uintptr_t>(world->getContainerMgr()));
+  uintptr_t const container = static_cast<uintptr_t>(mgr->getContainer(pos));
+  if (container == 0) {
+    return;
+  }
+  ContainerBuildBluePrint* const cast = reinterpret_cast<ContainerBuildBluePrint*>(__dynamic_cast(
+      reinterpret_cast<void*>(container),
+      *(uint32_t*)(uintptr_t)&iTiWorldContainer,
+      *(uint32_t*)(uintptr_t)&iTiContainerBuildBluePrint, 0));
+  if (cast == 0) {
+    return;
+  }
+  if (power > 0 || *thAt<0x9c, uint32_t>(this) == 1) {
+    cast->setRateByPower(power);
+  }
 }
 
 void BlockBuildBluePrint::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float)

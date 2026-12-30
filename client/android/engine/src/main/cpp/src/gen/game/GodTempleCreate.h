@@ -40,7 +40,7 @@ public:
   void pushBlock2Buffer(BlockCoord const&);  // 0x00db5ad8
   undefined4 resume(World*, WorldMapData*);  // 0x00db6410
   void saveProgress(int);  // 0x00db5a80
-  void setBlockAir(World*, int, int, int);  // 0x00db5cdc
+  bool setBlockAir(World*, int, int, int);  // 0x00db5cdc
   void spawnBoss(World*);  // 0x00db5174
   undefined4 start(World*, WCoord const&, int);  // 0x00db626c
   void tryLoadTrunks(World*);  // 0x00db5264

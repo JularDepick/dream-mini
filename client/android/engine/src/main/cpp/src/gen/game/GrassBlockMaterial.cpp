@@ -2,6 +2,10 @@
 // class: GrassBlockMaterial
 #include "gen/game/GrassBlockMaterial.h"
 #include "gen/game/RenderBlockMaterial.h"
+#include "game/World.h"
+#include "game/WCoord.h"
+#include "game/gt13_globals.h"
+#include "gen/th_abi.h"
 
 GrassBlockMaterial::GrassBlockMaterial()
 {
@@ -60,12 +64,40 @@ void GrassBlockMaterial::onPlayRandEffect(World*, WCoord const&)
 {
 }
 
-void GrassBlockMaterial::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+void GrassBlockMaterial::onBlockPlacedBy(World* world, WCoord const& pos, ClientPlayer*)
 {
+  if (*thAt<8, int>(this) != 0x64) {
+    return;
+  }
+  if (world->getCurMapID() <= 1) {
+    return;
+  }
+  WCoord shifted;
+  shifted.x = pos.x + g_DirectionCoord[12];
+  shifted.y = pos.y + g_DirectionCoord[13];
+  shifted.z = pos.z + g_DirectionCoord[14];
+  if (world->getBlockID(reinterpret_cast<uintptr_t>(&shifted)) == 0x41a) {
+    return;
+  }
+  world->setBlockAll(reinterpret_cast<uintptr_t>(&pos), 0x77, 0, 3, false);
 }
 
-void GrassBlockMaterial::onNotify(World*, WCoord const&, int)
+void GrassBlockMaterial::onNotify(World* world, WCoord const& pos, int)
 {
+  if (*thAt<8, int>(this) != 0x64) {
+    return;
+  }
+  if (world->getCurMapID() <= 1) {
+    return;
+  }
+  WCoord shifted;
+  shifted.x = pos.x + g_DirectionCoord[12];
+  shifted.y = pos.y + g_DirectionCoord[13];
+  shifted.z = pos.z + g_DirectionCoord[14];
+  if (world->getBlockID(reinterpret_cast<uintptr_t>(&shifted)) == 0x41a) {
+    return;
+  }
+  world->setBlockAll(reinterpret_cast<uintptr_t>(&pos), 0x77, 0, 3, false);
 }
 
 uint GrassBlockMaterial::getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&)

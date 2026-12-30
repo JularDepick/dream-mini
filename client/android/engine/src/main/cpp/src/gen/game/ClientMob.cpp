@@ -467,6 +467,19 @@ void ClientMob::playDeathSound()
 
 void ClientMob::playStepSound()
 {
+  uintptr_t const body = *thAt<0x210, uint32_t>(this);
+  char const* const name = reinterpret_cast<char const*>(body + 0x2e0);
+  if (name[0] == 0) {
+    ActorLiving::playStepSound();
+    return;
+  }
+  uintptr_t const vt = *reinterpret_cast<uintptr_t*>(this);
+  uint32_t const volBits = (*(uint32_t (*)(void*))(vt + thVSlot<0x290>()))(this);
+  uint32_t const pitchBits = (*(uint32_t (*)(void*))(vt + thVSlot<0x294>()))(this);
+  union { uint32_t u; float f; } vol, pitch;
+  vol.u = volBits;
+  pitch.u = pitchBits;
+  playSound(reinterpret_cast<uintptr_t>(name), vol.f, pitch.f, 3);
 }
 
 uint ClientMob::isSameTeam(ActorLiving*)

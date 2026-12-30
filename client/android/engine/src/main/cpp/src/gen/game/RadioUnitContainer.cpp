@@ -84,6 +84,9 @@ undefined4 RadioUnitContainer::load(void const*)
 
 void RadioUnitContainer::onAttachToMech()
 {
+  setValueInt(0, 0);
+  setStateValueInt(0);
+  disconnectAll();
 }
 
 // ---- onDetachFromMech @ 0x00dddbb0

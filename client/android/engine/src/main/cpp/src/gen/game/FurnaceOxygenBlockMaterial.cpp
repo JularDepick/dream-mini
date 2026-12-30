@@ -3,6 +3,9 @@
 #include "gen/game/FurnaceOxygenBlockMaterial.h"
 #include "gen/th_abi.h"
 #include "game/ClientActor.h"
+#include "gen/game/EffectManager.h"
+#include "game/World.h"
+#include "gen/game/WCoord.h"
 
 FurnaceOxygenBlockMaterial::FurnaceOxygenBlockMaterial()
 {
@@ -36,8 +39,18 @@ void FurnaceOxygenBlockMaterial::blockTick(World*, WCoord const&)
 {
 }
 
-void FurnaceOxygenBlockMaterial::onPlayRandEffect(World*, WCoord const&)
+void FurnaceOxygenBlockMaterial::onPlayRandEffect(World* world, WCoord const& pos)
 {
+  if ((world->getBlockData(reinterpret_cast<uintptr_t>(&pos)) & 4) == 0) {
+    return;
+  }
+  EffectManager* const em = reinterpret_cast<EffectManager*>(
+      static_cast<uintptr_t>(world->getEffectMgr()));
+  WCoord wp;
+  wp.x = pos.x * 100 + 0x32;
+  wp.y = pos.y * 100 + 0x28;
+  wp.z = pos.z * 100 + 0x32;
+  em->playParticleEffect("particles/item_1045_work.ent", wp, 0x14, 0.0f, 0.0f, false, 0x10, 0, static_cast<Ogre::ColorQuad>(-1), 0);
 }
 
 // ---- getTickInterval @ 00db0230

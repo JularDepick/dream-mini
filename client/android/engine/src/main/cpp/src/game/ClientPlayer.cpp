@@ -23,6 +23,7 @@
 #include "gen/game/HomeLandMgr.h"
 #include "game/phys_globals.h"
 #include "ogre/core/OgreSingleton.h"
+#include "gen/game/EffectManager.h"
 
 #define BASE ((ClientPlayer_base_fields *)(void *)this)
 #define SELF ((ClientPlayer_own_fields *)(void *)(&_own))
@@ -14542,6 +14543,19 @@ void ClientPlayer::setLastTriggerBlock(int *param_2)
 //@FUNC 0x95a7ac fall
 void ClientPlayer::fall(float param_2)
 {
+  if (param_2 >= 300.0f) {
+    World* const world = *reinterpret_cast<World**>(reinterpret_cast<char*>(this) + 0x90);
+    EffectManager* const em = reinterpret_cast<EffectManager*>(
+        static_cast<uintptr_t>(world->getEffectMgr()));
+    WCoord const* const src = reinterpret_cast<WCoord const*>(
+        static_cast<uintptr_t>(getPosition()));
+    WCoord p;
+    p.x = src->x;
+    p.y = src->y - 5;
+    p.z = src->z;
+    em->playBlockDestroyEffect(0, p, static_cast<DirectionType>(5), 0x14, 0);
+  }
+  ClientActor::fall(param_2);
 }
 //@END
 

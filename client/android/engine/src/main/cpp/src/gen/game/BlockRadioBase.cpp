@@ -5,6 +5,12 @@
 #include "game/World.h"
 #include "gen/game/Chunk.h"
 #include "gen/game/WCoord.h"
+#include "gen/game/WorldContainerMgr.h"
+#include "gen/game/BlockTickMgr.h"
+#include "gen/game/RadioUnitContainer.h"
+
+static int32_t iTiWorldContainer = 0;
+static int32_t iTiRadioUnitContainer = 0;
 
 BlockRadioBase::BlockRadioBase()
 {
@@ -54,8 +60,27 @@ void BlockRadioBase::onBlockRemoved(World*, WCoord const&, int, int)
 {
 }
 
-void BlockRadioBase::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+void BlockRadioBase::onBlockPlacedBy(World* world, WCoord const& pos, ClientPlayer* player)
 {
+  if (world->isVehicleWorld() != 0) {
+    return;
+  }
+  BlockMaterial::onBlockPlacedBy(world, pos, player);
+  WorldContainerMgr* const mgr = reinterpret_cast<WorldContainerMgr*>(
+      static_cast<uintptr_t>(world->getContainerMgr()));
+  uintptr_t const container = static_cast<uintptr_t>(mgr->getContainer(pos));
+  if (container != 0) {
+    RadioUnitContainer* const cast = reinterpret_cast<RadioUnitContainer*>(__dynamic_cast(
+        reinterpret_cast<void*>(container),
+        *(uint32_t*)(uintptr_t)&iTiWorldContainer,
+        *(uint32_t*)(uintptr_t)&iTiRadioUnitContainer, 0));
+    if (cast != 0) {
+      cast->connectAll();
+    }
+  }
+  BlockTickMgr* const tickMgr = reinterpret_cast<BlockTickMgr*>(
+      static_cast<uintptr_t>(world->getBlockTickMgr()));
+  tickMgr->scheduleBlockUpdate(pos, *thAt<8, int32_t>(this), 2, 0);
 }
 
 undefined4 BlockRadioBase::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

@@ -2,6 +2,9 @@
 // class: BlockBambooShoot
 #include "gen/game/BlockBambooShoot.h"
 #include "gen/game/BaseSection.h"
+#include "game/World.h"
+#include "gen/game/WCoord.h"
+#include "gen/th_abi.h"
 
 BlockBambooShoot::BlockBambooShoot()
 {
@@ -35,8 +38,17 @@ void BlockBambooShoot::blockTick(World*, WCoord const&)
 {
 }
 
-void BlockBambooShoot::onNotify(World*, WCoord const&, int)
+void BlockBambooShoot::onNotify(World* world, WCoord const& pos, int arg3)
 {
+  BlockMaterial::onNotify(world, pos, arg3);
+  WorldProxy* const proxy = reinterpret_cast<WorldProxy*>(
+      static_cast<uintptr_t>(world->getWorldProxy()));
+  if (canStayOnPos(proxy, pos) != 0) {
+    return;
+  }
+  int const data = world->getBlockData(reinterpret_cast<uintptr_t>(&pos));
+  dropBlockAsItem(world, pos, data, BLOCK_MINE_TYPE(1), 1.0f);
+  world->setBlockAll(reinterpret_cast<uintptr_t>(&pos), 0, 0, 3, false);
 }
 
 undefined4 BlockBambooShoot::onFertilized(World*, WCoord const&, int)

@@ -4,6 +4,7 @@
 #include "gen/th_abi.h"
 #include "game/WCoord.h"
 #include "game/gp8_rt.h"
+#include "game/ClientActor.h"
 
 namespace {
 
@@ -36,8 +37,11 @@ void LandBasedPathFinder::createEntityPathTo(ClientActor*, WCoord const&, int, i
 {
 }
 
-void LandBasedPathFinder::createEntityPathTo(ClientActor*, ClientActor*, int, int)
+void LandBasedPathFinder::createEntityPathTo(ClientActor* a1, ClientActor* a2, int a3, int a4)
 {
+  WCoord const *const pos = reinterpret_cast<WCoord const *>(
+      static_cast<uintptr_t>(a2->getPosition()));
+  createEntityPathTo(a1, *pos, a3, a4);
 }
 
 void LandBasedPathFinder::addToPath(ClientActor*, PathFinderNode*, PathFinderNode*, WCoord const&, int, int)

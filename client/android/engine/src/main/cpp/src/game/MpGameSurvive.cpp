@@ -5,6 +5,7 @@
 #include "mps_stubs.h"
 #include "mps_globals.h"
 #include "MpGameSurvive.h"
+#include "gen/net/MpGameSurviveDownloadList.h"
 #include "pb/generated/game_hc_pb.h"
 #include "pb/generated/game_ch_pb.h"
 #include "pb/generated/game_common_pb.h"
@@ -6367,8 +6368,21 @@ void MpGameSurvive::handleRequestAvtarModel2Host(int n1, uintptr_t p2) {
 void MpGameSurvive::reloadScene() {
 }
 
-// ---- onGameEvent @ -  [反编译缺失: 空体占位]
+// ---- onGameEvent @ 00a9145c
 void MpGameSurvive::onGameEvent(uintptr_t p1) {
+  int32_t* const ev = reinterpret_cast<int32_t*>(p1);
+  if (ev[0] != 0x4d) {
+    return;
+  }
+  int32_t const id = ev[2];
+  int32_t const state = ev[3];
+  MpGameSurviveDownloadList* const list = reinterpret_cast<MpGameSurviveDownloadList*>(
+      reinterpret_cast<char*>(this) + 0xfc);
+  if (state > 0x63) {
+    list->OnSuccessed(id);
+  } else if (state < 0) {
+    list->OnFailed(id);
+  }
 }
 
 // ---- renderUIEffect @ -  [反编译缺失: 空体占位]

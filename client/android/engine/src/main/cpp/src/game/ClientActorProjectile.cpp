@@ -223,7 +223,14 @@ void ClientActorProjectile::stopEntityModelAnim(int n1)
     else reinterpret_cast<Ogre::Entity *>(entity)->stopAnim(n1);
   }
 }
-void ClientActorProjectile::stopMotion() {}
+// ---- stopMotion @ 00d6e9a4
+void ClientActorProjectile::stopMotion()
+{
+  uintptr_t entity = gpGetPtrSlot(fld_0x1f4_u32());
+  if (entity != 0) {
+    reinterpret_cast<Ogre::Entity *>(entity)->delayStopMotion(2, 5.0f);
+  }
+}
 // ---- stopMotion @ 00d6e9c0
 void ClientActorProjectile::stopMotion(uintptr_t p1)
 {

@@ -34,8 +34,27 @@ undefined4 ContainerBuildBluePrint::index2Grid(int idx)
 
 }
 
-void ContainerBuildBluePrint::afterChangeGrid(int)
+void ContainerBuildBluePrint::afterChangeGrid(int arg1)
 {
+  WorldContainer::afterChangeGrid(arg1);
+  if (f0008_u8 != 0) {
+    netrt::gameEventQue()->postBackpackChange(arg1);
+  }
+  if (*thAt<0x46d0, uint8_t>(this) != 0) {
+    return;
+  }
+  int32_t const v = *thAt<0x46c8, int32_t>(this);
+  bool ready = (v == -3 || v > 0);
+  if (!ready) {
+    if (checkMaterialEnough() != 0) {
+      ready = true;
+    } else if (g_WorldMgr != nullptr && reinterpret_cast<WorldManager*>(g_WorldMgr)->isGodMode()) {
+      ready = true;
+    }
+  }
+  if (ready) {
+    *thAt<0x46d0, uint8_t>(this) = 1;
+  }
 }
 
 // ---- canPutItem @ 00dd0394

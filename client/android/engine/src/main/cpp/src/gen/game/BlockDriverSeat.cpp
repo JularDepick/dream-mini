@@ -3,6 +3,15 @@
 #include "gen/game/BlockDriverSeat.h"
 #include "gen/th_abi.h"
 #include <new>
+#include "game/World.h"
+#include "gen/game/VehicleMgr.h"
+#include "ogre/core/OgreSingleton.h"
+#include "gen/game/WorldContainerMgr.h"
+#include "gen/game/ContainerWorkshop.h"
+#include "gen/game/WCoord.h"
+
+static int32_t iTiWorldContainer = 0;
+static int32_t iTiContainerWorkshop = 0;
 
 BlockDriverSeat::BlockDriverSeat()
 {
@@ -32,8 +41,32 @@ undefined4 BlockDriverSeat::createContainer(World*, WCoord const&)
   return (undefined4)0;
 }
 
-void BlockDriverSeat::onBlockRemoved(World*, WCoord const&, int, int)
+void BlockDriverSeat::onBlockRemoved(World* world, WCoord const& pos, int, int)
 {
+  if (world->isVehicleWorld() != 0) {
+    return;
+  }
+  VehicleMgr* const vm = Ogre::Singleton<VehicleMgr>::ms_Singleton;
+  WCoord center;
+  center.x = static_cast<int32_t>(*thAt<0x4c, uint32_t>(vm));
+  center.y = static_cast<int32_t>(*thAt<0x50, uint32_t>(vm));
+  center.z = static_cast<int32_t>(*thAt<0x54, uint32_t>(vm));
+  WorldContainerMgr* const mgr = reinterpret_cast<WorldContainerMgr*>(
+      static_cast<uintptr_t>(world->getContainerMgr()));
+  uintptr_t const container = static_cast<uintptr_t>(mgr->getContainer(center));
+  if (container == 0) {
+    return;
+  }
+  ContainerWorkshop* const cast = reinterpret_cast<ContainerWorkshop*>(__dynamic_cast(
+      reinterpret_cast<void*>(container),
+      *(uint32_t*)(uintptr_t)&iTiWorldContainer,
+      *(uint32_t*)(uintptr_t)&iTiContainerWorkshop, 0));
+  if (cast == 0) {
+    return;
+  }
+  if (cast->checkIfBlockInWorkshop(pos) != 0) {
+    cast->clearActionerContainerInfo();
+  }
 }
 
 undefined4 BlockDriverSeat::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

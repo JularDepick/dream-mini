@@ -3,6 +3,9 @@
 #include "gen/game/FarmlandBlockMaterial.h"
 #include "gen/game/RenderBlockMaterial.h"
 #include "gen/th_abi.h"
+#include "game/World.h"
+#include "game/WCoord.h"
+#include "game/gt13_globals.h"
 
 // ---- FarmlandBlockMaterial @ 00da935c ----
 FarmlandBlockMaterial::FarmlandBlockMaterial()
@@ -62,12 +65,44 @@ void FarmlandBlockMaterial::blockTick(World*, WCoord const&)
 {
 }
 
-void FarmlandBlockMaterial::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+void FarmlandBlockMaterial::onBlockPlacedBy(World* world, WCoord const& pos, ClientPlayer*)
 {
+  if (world->getCurMapID() <= 1) {
+    return;
+  }
+  WCoord shifted;
+  shifted.x = pos.x + g_DirectionCoord[12];
+  shifted.y = pos.y + g_DirectionCoord[13];
+  shifted.z = pos.z + g_DirectionCoord[14];
+  if (world->getBlockID(reinterpret_cast<uintptr_t>(&shifted)) == 0x41a) {
+    return;
+  }
+  world->setBlockAll(reinterpret_cast<uintptr_t>(&pos), 0x77, 0, 3, false);
 }
 
-void FarmlandBlockMaterial::onNotify(World*, WCoord const&, int)
+void FarmlandBlockMaterial::onNotify(World* world, WCoord const& pos, int arg3)
 {
+  BlockMaterial::onNotify(world, pos, arg3);
+  uintptr_t const w = reinterpret_cast<uintptr_t>(world);
+  int const solid = (*(int (*)(uintptr_t, int, int, int))(
+      *reinterpret_cast<uintptr_t *>(w) + thVSlot<0xbc>()))(w, pos.x, pos.y + 1, pos.z);
+  if (world->getCurMapID() <= 1) {
+    if (solid != 0) {
+      world->setBlockAll(reinterpret_cast<uintptr_t>(&pos), 0x65, 0, 3, false);
+    }
+    return;
+  }
+  if (solid != 0) {
+    world->setBlockAll(reinterpret_cast<uintptr_t>(&pos), 0x77, 0, 3, false);
+    return;
+  }
+  WCoord shifted;
+  shifted.x = pos.x + g_DirectionCoord[12];
+  shifted.y = pos.y + g_DirectionCoord[13];
+  shifted.z = pos.z + g_DirectionCoord[14];
+  if (world->getBlockID(reinterpret_cast<uintptr_t>(&shifted)) != 0x41a) {
+    world->setBlockAll(reinterpret_cast<uintptr_t>(&pos), 0x77, 0, 3, false);
+  }
 }
 
 uint FarmlandBlockMaterial::getFaceMtl(BiomeDef const*, DirectionType p2, int p3, BlockVector&)

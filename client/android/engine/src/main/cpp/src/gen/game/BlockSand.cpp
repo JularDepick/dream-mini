@@ -4,6 +4,9 @@
 #include "game/World.h"
 #include "gen/game/BlockTickMgr.h"
 #include <new>
+#include "gen/game/World.h"
+#include "gen/th_abi.h"
+#include "gen/game/WCoord.h"
 
 BlockSand::BlockSand()
 {
@@ -52,8 +55,11 @@ void BlockSand::onBlockAdded(World* a1, WCoord const& a2)
   return;
 }
 
-void BlockSand::onNotify(World*, WCoord const&, int)
+void BlockSand::onNotify(World* world, WCoord const& pos, int)
 {
+  BlockTickMgr* const mgr = reinterpret_cast<BlockTickMgr*>(
+      static_cast<uintptr_t>(world->getBlockTickMgr()));
+  mgr->scheduleBlockUpdate(pos, *thAt<8, int32_t>(this), static_cast<int>(getTickInterval()), 0);
 }
 
 // ---- onStartFalling @ 006dd240

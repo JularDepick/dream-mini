@@ -4,6 +4,15 @@
 #include "gen/game/WCoord.h"
 #include "gen/game/BaseSection.h"
 #include "gen/physics/CollisionDetect.h"
+#include "gen/game/VehicleMgr.h"
+#include "gen/game/WorldContainerMgr.h"
+#include "gen/game/ContainerWorkshop.h"
+#include "ogre/core/OgreSingleton.h"
+#include "gen/th_abi.h"
+#include "game/World.h"
+
+static int32_t iTiWorldContainer = 0;
+static int32_t iTiContainerWorkshop = 0;
 
 BlockRopeHeader::BlockRopeHeader()
 {
@@ -127,8 +136,27 @@ int BlockRopeHeader::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCo
   return 1;
 }
 
-undefined4 BlockRopeHeader::isBlockInWorkshop(World*, WCoord)
+undefined4 BlockRopeHeader::isBlockInWorkshop(World* world, WCoord pos)
 {
+  VehicleMgr* const vm = Ogre::Singleton<VehicleMgr>::ms_Singleton;
+  WCoord center;
+  center.x = static_cast<int32_t>(*thAt<0x4c, uint32_t>(vm));
+  center.y = static_cast<int32_t>(*thAt<0x50, uint32_t>(vm));
+  center.z = static_cast<int32_t>(*thAt<0x54, uint32_t>(vm));
+  WorldContainerMgr* const mgr = reinterpret_cast<WorldContainerMgr*>(
+      static_cast<uintptr_t>(world->getContainerMgr()));
+  uintptr_t const container = static_cast<uintptr_t>(mgr->getContainer(center));
+  if (container == 0) {
+    return 0;
+  }
+  ContainerWorkshop* const cast = reinterpret_cast<ContainerWorkshop*>(__dynamic_cast(
+      reinterpret_cast<void*>(container),
+      *(uint32_t*)(uintptr_t)&iTiWorldContainer,
+      *(uint32_t*)(uintptr_t)&iTiContainerWorkshop, 0));
+  if (cast == 0) {
+    return 0;
+  }
+  return cast->checkIfBlockInWorkshop(pos);
 }
 
 undefined4 BlockRopeHeader::isConnected(WCoord, World*)

@@ -2,6 +2,9 @@
 // class: FlowFluidMaterial
 #include "gen/game/FlowFluidMaterial.h"
 #include "gen/th_abi.h"
+#include "game/World.h"
+#include "gen/game/BlockTickMgr.h"
+#include "gen/game/WCoord.h"
 
 FlowFluidMaterial::FlowFluidMaterial()
 {
@@ -29,8 +32,15 @@ void FlowFluidMaterial::blockTick(World*, WCoord const&)
 {
 }
 
-void FlowFluidMaterial::onBlockAdded(World*, WCoord const&)
+void FlowFluidMaterial::onBlockAdded(World* world, WCoord const& pos)
 {
+  FluidBlockMaterial::onBlockAdded(world, pos);
+  if (world->getBlockID(reinterpret_cast<uintptr_t>(&pos)) != *thAt<8, uint32_t>(this)) {
+    return;
+  }
+  BlockTickMgr* const mgr = reinterpret_cast<BlockTickMgr*>(
+      static_cast<uintptr_t>(world->getBlockTickMgr()));
+  mgr->scheduleBlockUpdate(pos, *thAt<8, int32_t>(this), static_cast<int>(getTickInterval()), 0);
 }
 
 // ---- isFlowMaterial @ 00dae444

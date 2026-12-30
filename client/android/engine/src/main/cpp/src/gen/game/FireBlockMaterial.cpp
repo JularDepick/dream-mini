@@ -8,6 +8,7 @@
 #include "gen/game/BlockMaterial.h"
 #include "gen/game/BlockMaterialMgr.h"
 #include "ogre/core/OgreSingleton.h"
+#include "game/World.h"
 
 // ---- FireBlockMaterial @ 00daaa24 ----
 FireBlockMaterial::FireBlockMaterial()
@@ -101,8 +102,14 @@ void FireBlockMaterial::onBlockAdded(World*, WCoord const&)
 {
 }
 
-void FireBlockMaterial::onNotify(World*, WCoord const&, int)
+void FireBlockMaterial::onNotify(World* world, WCoord const& pos, int)
 {
+  WorldProxy* const proxy = reinterpret_cast<WorldProxy*>(
+      static_cast<uintptr_t>(world->getWorldProxy()));
+  if (canPutOntoPos(proxy, pos) != 0) {
+    return;
+  }
+  world->setBlockAir(reinterpret_cast<uintptr_t>(&pos), 3);
 }
 
 uint FireBlockMaterial::canPutOntoPos(WorldProxy*, WCoord const&)

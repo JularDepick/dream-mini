@@ -3,6 +3,10 @@
 #include "gen/game/BlockAlienCloud.h"
 #include "gen/lua/LuaInterface.h"
 #include "ogre/core/OgreSingleton.h"
+#include "game/World.h"
+#include "gen/game/BlockTickMgr.h"
+#include "gen/th_abi.h"
+#include "gen/game/WCoord.h"
 
 BlockAlienCloud::BlockAlienCloud()
 {
@@ -42,8 +46,18 @@ undefined4 BlockAlienCloud::getTickInterval()
   return *(undefined4 *)(lua + 0x98);
 }
 
-void BlockAlienCloud::onActorWalking(World*, WCoord const&, ClientActor*)
+void BlockAlienCloud::onActorWalking(World* world, WCoord const& pos, ClientActor* actor)
 {
+  int const objType = (*(int (*)(void*))(*(uintptr_t*)actor + thVSlot<0x140>()))(actor);
+  if (objType != 5) {
+    return;
+  }
+  BlockTickMgr* const mgr = reinterpret_cast<BlockTickMgr*>(
+      static_cast<uintptr_t>(world->getBlockTickMgr()));
+  if (mgr->isBlockTickToScheduled(pos, *thAt<8, int32_t>(this)) != 0) {
+    return;
+  }
+  mgr->scheduleBlockUpdate(pos, *thAt<8, int32_t>(this), 0, 0);
 }
 
 // ---- newObject @ 006c4c34 ----

@@ -49,6 +49,25 @@ void AILayEggInNest::start()
 
 void AILayEggInNest::reset()
 {
+  uintptr_t const mob = static_cast<uintptr_t>(f0008_u32);
+  uintptr_t const sec = static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(mob + 0x90));
+  if (static_cast<int32_t>(f000c_u32) > 0) {
+    uintptr_t const vt = *reinterpret_cast<uintptr_t *>(sec);
+    int32_t const r = (*(int32_t (**)(void *, uintptr_t))(
+        vt + thVSlot<0x3c>()))((void *)sec, reinterpret_cast<uintptr_t>(&f001c_u32));
+    if (r == static_cast<int32_t>(f0010_u32)) {
+      uintptr_t const vt2 = *reinterpret_cast<uintptr_t *>(sec);
+      int32_t const data = (*(int32_t (**)(void *, uintptr_t))(
+          vt2 + thVSlot<0x40>()))((void *)sec, reinterpret_cast<uintptr_t>(&f001c_u32));
+      (*(void (**)(void *, uintptr_t, int32_t, int32_t))(
+          vt2 + thVSlot<0x50>()))((void *)sec, reinterpret_cast<uintptr_t>(&f001c_u32), data & ~8, 3);
+    }
+  }
+  NavigationPath *const path = reinterpret_cast<NavigationPath *>(
+      static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(mob + 0xbc)));
+  path->clearPathEntity();
+  *reinterpret_cast<uint32_t *>(mob + 0x98) &= 0xfffff7ffU;
+  f000c_u32 = 0;
 }
 
 void AILayEggInNest::update()

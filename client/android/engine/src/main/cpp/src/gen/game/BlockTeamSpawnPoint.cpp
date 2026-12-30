@@ -9,6 +9,10 @@
 #include "gen/game/WorldContainer.h"
 #include "gen/game/WorldContainerMgr.h"
 #include "gen/game/WorldEffectContainer.h"
+#include "gen/game/GameMakerManager.h"
+#include "game/WorldManager.h"
+#include "game/phys_globals.h"
+#include "gen/th_abi.h"
 
 static int32_t iTiWorldContainer = 0; /* 原库 GOT 槽 0x01bb6920, typeinfo for WorldContainer */
 static int32_t iTiWorldEffectContainer = 0; /* 原库 GOT 槽 0x01bb7494, typeinfo for WorldEffectContainer */
@@ -61,8 +65,28 @@ void BlockTeamSpawnPoint::onBlockAdded(World*, WCoord const&)
 {
 }
 
-void BlockTeamSpawnPoint::onBlockRemoved(World*, WCoord const&, int, int)
+void BlockTeamSpawnPoint::onBlockRemoved(World* world, WCoord const& pos, int arg3, int arg4)
 {
+  BlockMaterial::onBlockRemoved(world, pos, arg3, arg4);
+  WorldManager* const wm = reinterpret_cast<WorldManager*>(g_WorldMgr);
+  if (!wm->isGameMakerMode()) {
+    return;
+  }
+  GameMakerManager* const maker = reinterpret_cast<GameMakerManager*>(
+      *reinterpret_cast<uint32_t*>(static_cast<char*>(g_WorldMgr) + 0x18));
+  uint32_t const id = *thAt<8, uint32_t>(this);
+  if (id == 0x437) {
+    return;
+  }
+  uint32_t const team = id - 0x430;
+  if (team <= 6) {
+    maker->eraseReadyInitialPoint(static_cast<int>(team), pos);
+    maker->eraseInitialPoint(static_cast<int>(team), pos);
+  } else {
+    int const other = static_cast<int>(id - 0x3de);
+    maker->eraseFixedPoint(other, pos);
+    maker->eraseSpawnPoint(other, pos);
+  }
 }
 
 undefined4 BlockTeamSpawnPoint::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

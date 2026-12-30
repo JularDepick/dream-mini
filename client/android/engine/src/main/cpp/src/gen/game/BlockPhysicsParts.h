@@ -28,7 +28,7 @@ public:
   virtual undefined4 getDrawType();  // vt[67] aligned-to-base:ModelBlockMaterial
   virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   // ---- non-virtual member functions ----
-  void isBlockInWorkshop(World*, WCoord);  // 0x006d23d8
+  undefined4 isBlockInWorkshop(World*, WCoord);  // 0x006d23d8
   int * newObject();  // 0x006c3a9c
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[4];

@@ -15,6 +15,12 @@
 #include "game/World.h"
 #include "gen/fullrt.h"
 #include "gen/th_abi.h"
+#include "gen/game/VehicleMgr.h"
+#include "gen/game/WorldContainerMgr.h"
+#include "ogre/core/OgreSingleton.h"
+
+static int32_t iTiWorldContainer = 0;
+static int32_t iTiContainerWorkshop = 0;
 
 extern "C" int32_t iRam006c3ac4;
 extern "C" int32_t iRam006d1cec;
@@ -275,8 +281,27 @@ int BlockPhysicsParts::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
-void BlockPhysicsParts::isBlockInWorkshop(World*, WCoord)
+undefined4 BlockPhysicsParts::isBlockInWorkshop(World* world, WCoord pos)
 {
+  VehicleMgr* const vm = Ogre::Singleton<VehicleMgr>::ms_Singleton;
+  WCoord center;
+  center.x = static_cast<int32_t>(*thAt<0x4c, uint32_t>(vm));
+  center.y = static_cast<int32_t>(*thAt<0x50, uint32_t>(vm));
+  center.z = static_cast<int32_t>(*thAt<0x54, uint32_t>(vm));
+  WorldContainerMgr* const mgr = reinterpret_cast<WorldContainerMgr*>(
+      static_cast<uintptr_t>(world->getContainerMgr()));
+  uintptr_t const container = static_cast<uintptr_t>(mgr->getContainer(center));
+  if (container == 0) {
+    return 0;
+  }
+  ContainerWorkshop* const cast = reinterpret_cast<ContainerWorkshop*>(__dynamic_cast(
+      reinterpret_cast<void*>(container),
+      *(uint32_t*)(uintptr_t)&iTiWorldContainer,
+      *(uint32_t*)(uintptr_t)&iTiContainerWorkshop, 0));
+  if (cast == 0) {
+    return 0;
+  }
+  return cast->checkIfBlockInWorkshop(pos);
 }
 
 // ---- newObject @ 006c3a9c

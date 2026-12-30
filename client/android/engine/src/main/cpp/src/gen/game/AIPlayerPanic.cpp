@@ -55,6 +55,19 @@ int AIPlayerPanic::continueRun()
 
 void AIPlayerPanic::start()
 {
+  uintptr_t const mob = f0008_ptr;
+  NavigationPath* const path = reinterpret_cast<NavigationPath*>(
+      *reinterpret_cast<uint32_t*>(mob + 0xbc));
+  path->tryMoveTo((int)f0024_u32, (int)f0028_u32, (int)f002c_u32,
+      *reinterpret_cast<float const*>(&f000c_u32), -1, -1, false);
+  (*(void (**)(uintptr_t, char const*, uint32_t))(
+      *reinterpret_cast<uintptr_t*>(mob) + thVSlot<0x124>()))(mob, "mob_3110_escape", 1);
+  uint32_t const volume = (*(uint32_t (**)(uintptr_t))(
+      *reinterpret_cast<uintptr_t*>(mob) + thVSlot<0x290>()))(mob);
+  uint32_t const pitch = (*(uint32_t (**)(uintptr_t))(
+      *reinterpret_cast<uintptr_t*>(mob) + thVSlot<0x294>()))(mob);
+  reinterpret_cast<ClientActor*>(mob)->playSound((uintptr_t)"ent.3110.escape",
+      *reinterpret_cast<float const*>(&volume), *reinterpret_cast<float const*>(&pitch), 3);
 }
 
 void AIPlayerPanic::reset()

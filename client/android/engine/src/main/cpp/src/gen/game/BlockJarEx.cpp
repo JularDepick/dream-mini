@@ -4,6 +4,10 @@
 #include "gen/game/GameEventQue.h"
 #include "gen/game/World.h"
 #include <new>
+#include "gen/game/EffectManager.h"
+#include "game/World.h"
+#include "gen/th_abi.h"
+extern "C" float GenRandomFloat();
 
 
 static int32_t iRam00dc24e0 = 0;
@@ -28,8 +32,23 @@ int BlockJarEx::getClassName() const
   return (int)(uintptr_t)"BlockJarEx";
 }
 
-void BlockJarEx::onPlayRandEffect(World*, WCoord const&)
+void BlockJarEx::onPlayRandEffect(World* world, WCoord const& pos)
 {
+  uintptr_t const w = reinterpret_cast<uintptr_t>(world);
+  int const id = (*(int (*)(uintptr_t, int, int, int))(
+      *reinterpret_cast<uintptr_t*>(w) + thVSlot<0xb4>()))(w, pos.x, pos.y, pos.z);
+  uint32_t const kind = static_cast<uint32_t>(id) - 0x413;
+  if (kind > 1) {
+    return;
+  }
+  EffectManager* const em = reinterpret_cast<EffectManager*>(
+      static_cast<uintptr_t>(world->getEffectMgr()));
+  WCoord wp;
+  wp.x = pos.x * 100 + 0x32;
+  wp.y = pos.y * 100;
+  wp.z = pos.z * 100 + 0x32;
+  float const angle = GenRandomFloat() * 360.0f;
+  em->playParticleEffect("particles/item_1043.ent", wp, 0x28, angle, 0.0f, false, 0x10, 0, static_cast<Ogre::ColorQuad>(-1), 0);
 }
 
 // ---- onBlockRemoved @ 00dc2304 ----

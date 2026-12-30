@@ -5,6 +5,14 @@
 #include "gen/game/World.h"
 #include "gen/game/WCoord.h"
 #include "gen/th_abi.h"
+#include "gen/game/GodStatueParams.h"
+
+static inline void gtPackBlockCoord(BlockCoord& out, uint16_t id, WCoord const& w)
+{
+  unsigned char* const p = reinterpret_cast<unsigned char*>(&out);
+  *reinterpret_cast<uint16_t*>(p) = id;
+  *reinterpret_cast<WCoord*>(p + 4) = w;
+}
 
 GodTempleCreate::GodTempleCreate()
 {
@@ -55,8 +63,24 @@ GodTempleCreate::~GodTempleCreate()
 {
 }
 
-void GodTempleCreate::buildAllTempleFoundation(World*)
+void GodTempleCreate::buildAllTempleFoundation(World* world)
 {
+  uintptr_t const cfg = *thAt<4, uintptr_t>(this);
+  int32_t const width = *reinterpret_cast<int32_t*>(cfg + 8);
+  int32_t const depth = *reinterpret_cast<int32_t*>(cfg + 0x10);
+  int32_t const maxY = static_cast<int32_t>(GodStatueParams::GOD_TEMPLE_START_FILL_HEIGHT);
+  int32_t const startY = static_cast<int32_t>(*thAt<8, uint32_t>(this) + 1);
+  for (int32_t y = startY; y <= maxY; ++y) {
+    for (int32_t z = 0; z < depth; ++z) {
+      for (int32_t x = 0; x < width; ++x) {
+        if (y >= 0) {
+          fillTempleBody(world, x, y, z);
+        } else {
+          fillTempleFoundation(world, x, y, z);
+        }
+      }
+    }
+  }
 }
 
 void GodTempleCreate::buildOneRoom(World*, VoxelModel*, WCoord const&)
@@ -100,8 +124,22 @@ void GodTempleCreate::fillTempleBody(World*, int, int, int)
 {
 }
 
-void GodTempleCreate::fillTempleFoundation(World*, int, int, int)
+void GodTempleCreate::fillTempleFoundation(World* world, int x, int y, int z)
 {
+  WCoord const w = getOffsetPos(x, y, z);
+  uintptr_t const mat = (*(uintptr_t (*)(void*, WCoord const*))(
+      *reinterpret_cast<uintptr_t*>(world) + thVSlot<0x30>()))(world, &w);
+  if (mat != 0) {
+    int const opaque = (*(int (*)(void*))(
+        *reinterpret_cast<uintptr_t*>(mat) + thVSlot<0x5c>()))(reinterpret_cast<void*>(mat));
+    if (opaque != 0) {
+      return;
+    }
+  }
+  *thAt<0x18, uint32_t>(this) = *thAt<0x18, uint32_t>(this) + 1;
+  BlockCoord bc;
+  gtPackBlockCoord(bc, 0x1a6, w);
+  pushBlock2Buffer(bc);
 }
 
 void GodTempleCreate::findStartPosY(World*, WCoord const&)
@@ -128,8 +166,14 @@ undefined4 GodTempleCreate::getTransRotateData(int, int)
   return (undefined4)0;
 }
 
-void GodTempleCreate::handleBlock(World*, int, int, int, int, int)
+void GodTempleCreate::handleBlock(World* world, int a2, int a3, int a4, int a5, int a6)
 {
+  *thAt<0x18, uint32_t>(this) = *thAt<0x18, uint32_t>(this) + 1;
+  int const rot = static_cast<int>(getTransRotateData(a5, a6));
+  WCoord const w = getOffsetPos(a2, a3, a4);
+  BlockCoord bc;
+  gtPackBlockCoord(bc, static_cast<uint16_t>((rot << 12) | a5), w);
+  pushBlock2Buffer(bc);
 }
 
 void GodTempleCreate::handleRoomBlock(World*, int, int, int, int, int)
@@ -228,8 +272,22 @@ void GodTempleCreate::saveProgress(int arg1)
   return;
 }
 
-void GodTempleCreate::setBlockAir(World*, int, int, int)
+bool GodTempleCreate::setBlockAir(World* world, int a2, int a3, int a4)
 {
+  bool const unbounded = (*thAt<0x6c, int32_t>(this) + 1 == 0);
+  if (!unbounded) {
+    if (a2 < *thAt<0x5c, int32_t>(this) || a2 > *thAt<0x64, int32_t>(this)) {
+      return false;
+    }
+    if (a4 < *thAt<0x60, int32_t>(this) || a4 > *thAt<0x68, int32_t>(this)) {
+      return false;
+    }
+  }
+  WCoord const w = getOffsetPos(a2, a3, a4);
+  BlockCoord bc;
+  gtPackBlockCoord(bc, 0, w);
+  pushBlock2Buffer(bc);
+  return true;
 }
 
 void GodTempleCreate::spawnBoss(World*)
