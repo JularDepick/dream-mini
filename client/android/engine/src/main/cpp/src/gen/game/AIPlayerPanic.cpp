@@ -59,6 +59,17 @@ void AIPlayerPanic::start()
 
 void AIPlayerPanic::reset()
 {
+  /* 0x006b83f8: 导航路径无路径时清路径实体, 恢复两个计时字段, 停脱身动作. */
+  uintptr_t const mob = static_cast<uintptr_t>(f0008_ptr);
+  NavigationPath *const path = reinterpret_cast<NavigationPath *>(
+      *reinterpret_cast<uint32_t *>(mob + 0xbc));
+  if (path->noPath() == 0) {
+    path->clearPathEntity();
+  }
+  f0014_u32 = f0018_u32;
+  f001c_u32 = f0020_u32;
+  (*(void (**)(uintptr_t, char const *, uint32_t))(
+      *reinterpret_cast<uintptr_t *>(mob) + thVSlot<0x128>()))(mob, "mob_3110_escape", 1);
 }
 
 void AIPlayerPanic::update()

@@ -3,6 +3,10 @@
 #include "gen/game/ContainerArmPrismatic.h"
 #include "gen/th_abi.h"
 #include "gen/game/WCoord.h"
+#include "gen/game/BlockMaterial.h"
+#include "gen/game/BlockMaterialMgr.h"
+#include "game/World.h"
+#include "ogre/core/OgreSingleton.h"
 
 extern "C" int32_t g_nIntervalTime = 0;
 
@@ -24,6 +28,24 @@ ContainerArmPrismatic::~ContainerArmPrismatic()
 
 void ContainerArmPrismatic::startVehicle()
 {
+  /* 0x00dced1c: 有世界对象时取 +0x28 位置方块, 用 BlockMaterialMgr::getMaterial(方块号)
+     找到材质并通知其 onNotify(世界, 位置, 方块号). */
+  if (f0024_ptr == 0) {
+    return;
+  }
+  uintptr_t const world = static_cast<uintptr_t>(f0024_ptr);
+  uintptr_t const vt = *reinterpret_cast<uintptr_t *>(world);
+  typedef uint16_t const *(*GetBlockFn)(void *, void *);
+  GetBlockFn const getBlock = reinterpret_cast<GetBlockFn>(
+      *reinterpret_cast<uintptr_t *>(vt + thVSlot<0x34>()));
+  uint16_t const *const block = getBlock(reinterpret_cast<void *>(world), thAt<0x28>(this));
+  uint32_t const id = static_cast<uint32_t>(*block) & 0xfffu;
+  BlockMaterialMgr *const mgr = Ogre::Singleton<BlockMaterialMgr>::ms_Singleton;
+  BlockMaterial *const mtl = reinterpret_cast<BlockMaterial *>(static_cast<uintptr_t>(mgr->getMaterial(static_cast<int>(id))));
+  if (mtl != nullptr) {
+    mtl->onNotify(reinterpret_cast<World *>(world),
+        *reinterpret_cast<WCoord const *>(thAt<0x28>(this)), static_cast<int>(id));
+  }
 }
 
 // ---- leaveWorld @ 00dcebac

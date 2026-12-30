@@ -3,6 +3,8 @@
 #include "gen/game/OxygenJarMaterial.h"
 #include "gen/th_abi.h"
 #include "gen/game/RenderBlockMaterial.h"
+#include "gen/game/BlockMaterialMgr.h"
+#include "ogre/core/OgreSingleton.h"
 
 // ---- OxygenJarMaterial @ 006d1a40 ----
 OxygenJarMaterial::OxygenJarMaterial()
@@ -19,8 +21,26 @@ OxygenJarMaterial::~OxygenJarMaterial()
 {
 }
 
-void OxygenJarMaterial::init(int)
+void OxygenJarMaterial::init(int arg1)
 {
+  /* 0x006d1a6c: ModelBlockMaterial::init 后若 m_LoadOnlyLogic 为 0, 以定义名/GameMod
+     批量创建 4 个渲染材质阶段到 +0xa8 并让 +0xa4 指首项后引用计数加一. */
+  ModelBlockMaterial::init(arg1);
+  if (BlockMaterial::m_LoadOnlyLogic != 0) {
+    return;
+  }
+  uint32_t const def = *thAt<0xc, uint32_t>(this);
+  BlockMaterialMgr *const mgr = Ogre::Singleton<BlockMaterialMgr>::ms_Singleton;
+  char const *const name = reinterpret_cast<char const *>(
+      static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(def + 0xb0))));
+  GameMod *const gameMod = reinterpret_cast<GameMod *>(
+      static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(def + 0x1c4))));
+  mgr->createRenderMaterialStages(reinterpret_cast<RenderBlockMaterial **>(thAt<0xa8>(this)),
+      4, gameMod, name, static_cast<BlockDrawType>(1), 0);
+  uint32_t const stage = *thAt<0xa8, uint32_t>(this);
+  *thAt<0xa4, uint32_t>(this) = stage;
+  uint32_t *const ref = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(stage) + 4);
+  *ref = *ref + 1;
 }
 
 // ---- getClassName @ 0x006d163c

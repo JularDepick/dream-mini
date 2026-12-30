@@ -5,6 +5,8 @@
 #include "game/ClientPlayer.h"
 #include "game/World.h"
 #include "gen/th_abi.h"
+#include "gen/game/BlockMaterialMgr.h"
+#include "ogre/core/OgreSingleton.h"
 
 TrapDoorMaterial::TrapDoorMaterial()
 {
@@ -64,8 +66,22 @@ undefined4 TrapDoorMaterial::onTrigger(World*, WCoord const&, DirectionType, Cli
   return (undefined4)0;
 }
 
-void TrapDoorMaterial::onNotify(World*, WCoord const&, int)
+void TrapDoorMaterial::onNotify(World* world, WCoord const& pos, int arg3)
 {
+  /* 0x006f137c: 先问世界该位是否间接充能; 有能则置开, 否则按 notify 方块材质可供电且
+     非本方块时置关. */
+  uint32_t const powered = world->isBlockIndirectlyGettingPowered(
+      reinterpret_cast<uintptr_t>(&pos));
+  if (powered != 0) {
+    onPoweredBlockChange(world, pos, true);
+    return;
+  }
+  BlockMaterialMgr *const mgr = Ogre::Singleton<BlockMaterialMgr>::ms_Singleton;
+  BlockMaterial *const mtl = reinterpret_cast<BlockMaterial *>(static_cast<uintptr_t>(mgr->getMaterial(arg3)));
+  if (mtl != nullptr && mtl->canProvidePower() != 0 &&
+      *thAt<0x8, uint32_t>(this) != static_cast<uint32_t>(arg3)) {
+    onPoweredBlockChange(world, pos, false);
+  }
 }
 
 // ---- convertDataByRotate @ 006f0fec ----
