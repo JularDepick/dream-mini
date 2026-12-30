@@ -53,8 +53,26 @@ void ContainerOneQuarterBlock::updateTick()
   return;
 }
 
-void ContainerOneQuarterBlock::convertRotateByBluePrint(int)
+void ContainerOneQuarterBlock::convertRotateByBluePrint(int arg1)
 {
+  if (*thAt<0x50, uint32_t>(this) - 1 > 1) {
+    return;
+  }
+  changeDataByRotateBluePrint(arg1);
+  if ((arg1 & ~2) == 1 || static_cast<unsigned int>(arg1 - 6) <= 1) {
+    if (*thAt<0x50, uint32_t>(this) == 1) {
+      *thAt<0x50, uint32_t>(this) = 2;
+    } else {
+      *thAt<0x50, uint32_t>(this) = 1;
+    }
+  }
+  uintptr_t const obj = *thAt<0x20, uint32_t>(this);
+  if (obj != 0) {
+    typedef void (*Fn)(void*, uintptr_t, int);
+    Fn const fn = reinterpret_cast<Fn>(*reinterpret_cast<uintptr_t*>(
+        *reinterpret_cast<uintptr_t*>(obj) + thVSlot<0x68>()));
+    fn(reinterpret_cast<void*>(obj), reinterpret_cast<uintptr_t>(thAt<0x28>(this)), 1);
+  }
 }
 
 void ContainerOneQuarterBlock::addBlockDataByPlace(int, Ogre::Vector3 const&, bool, int)

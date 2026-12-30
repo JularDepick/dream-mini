@@ -5,6 +5,12 @@
 #include "gen/game/BaseSection.h"
 #include "gen/physics/CollisionDetect.h"
 #include "gen/game/WCoord.h"
+#include "game/ClientPlayer.h"
+#include "game/ActorVehicleAssemble.h"
+#include "gen/game/VehicleWorld.h"
+
+static int32_t iTiWorld = 0;
+static int32_t iTiVehicleWorld = 0;
 
 // ---- BlockBed @ 006bff40 ----
 BlockBed::BlockBed()
@@ -107,8 +113,22 @@ int BlockBed::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord con
   return 1;
 }
 
-void BlockBed::doSleep(World*, ClientPlayer*, WCoord const&) const
+void BlockBed::doSleep(World* world, ClientPlayer* player, WCoord const& pos) const
 {
+  if (world != 0) {
+    VehicleWorld* const vw = reinterpret_cast<VehicleWorld*>(__dynamic_cast(
+        reinterpret_cast<void*>(world),
+        *(uint32_t*)(uintptr_t)&iTiWorld,
+        *(uint32_t*)(uintptr_t)&iTiVehicleWorld, 0));
+    if (vw != 0) {
+      ActorVehicleAssemble* const assemble = reinterpret_cast<ActorVehicleAssemble*>(
+          static_cast<uintptr_t>(*thAt<0x614, uint32_t>(vw)));
+      player->sleepInVehicleBed(reinterpret_cast<int*>(const_cast<WCoord*>(&pos)),
+                                reinterpret_cast<intptr_t>(assemble));
+      return;
+    }
+  }
+  player->sleep(reinterpret_cast<int*>(const_cast<WCoord*>(&pos)), 1);
 }
 
 // ---- IsBedOccupied @ 006bff60

@@ -614,8 +614,27 @@ void ModelView::playActorAnim(int arg1, int arg2)
   return;
 }
 
-void ModelView::playEffect(char const*, int)
+void ModelView::playEffect(char const* name, int arg2)
 {
+  if (arg2 > 5) {
+    return;
+  }
+  uint32_t const slot = *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(this) + thSlotBias
+      + static_cast<std::size_t>(arg2) * 0x30 + 0x18c);
+  uintptr_t const anchor = gameSlotOf(slot);
+  if (anchor == 0) {
+    return;
+  }
+  uintptr_t const entity = __dynamic_cast(anchor,
+      *reinterpret_cast<uint32_t *>(&iTiOgreMovableObject),
+      *reinterpret_cast<uint32_t *>(&iTiOgreEntity), 0);
+  if (entity == 0) {
+    return;
+  }
+  char *const data = Ogre::FixedString::insert(name, -1);
+  Ogre::FixedString fs(data);
+  reinterpret_cast<Ogre::Entity *>(entity)->playMotion(fs, true, 0);
+  Ogre::FixedString::release(data);
 }
 
 // ---- resetCoord @ 00f2b564 ----
