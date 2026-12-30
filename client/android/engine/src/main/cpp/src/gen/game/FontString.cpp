@@ -1260,8 +1260,12 @@ LAB_00f0d324:
 }
 
 // ---- SetTextColor @ 00f0d7e4
-void FontString::SetTextColor(unsigned int)
+void FontString::SetTextColor(unsigned int color)
 {
+  /* 0x00f0d9bc: ARGB 拆成 R/G/B 三通道转调 SetTextColor(int,int,int). */
+  SetTextColor(static_cast<int>((color >> 16) & 0xffu),
+               static_cast<int>((color >> 8) & 0xffu),
+               static_cast<int>(color & 0xffu));
 }
 
 // ---- SetTextColor @ 00f0d7e4

@@ -80,16 +80,34 @@ void HWBodyAR::clearWorldHipPosition()
   return;
 }
 
-void HWBodyAR::luaShowConfidence(IBodyARSDKData*)
+void HWBodyAR::luaShowConfidence(IBodyARSDKData* data)
 {
+  /* 0x00fac7c0: 数据非空时把 +0x1c/+0x20 两个字段转给 float* 重载. */
+  if (data == 0) {
+    return;
+  }
+  uint32_t const *const p = reinterpret_cast<uint32_t const *>(static_cast<void const *>(data));
+  luaShowConfidence(reinterpret_cast<float *>(static_cast<uintptr_t>(p[7])), static_cast<int32_t>(p[8]));
 }
 
-void HWBodyAR::luaShowCoordinates(IBodyARSDKData*)
+void HWBodyAR::luaShowCoordinates(IBodyARSDKData* data)
 {
+  /* 0x00fac668: 数据非空时把 +0x14/+0x18 两个字段转给 float* 重载. */
+  if (data == 0) {
+    return;
+  }
+  uint32_t const *const p = reinterpret_cast<uint32_t const *>(static_cast<void const *>(data));
+  luaShowCoordinates(reinterpret_cast<float *>(static_cast<uintptr_t>(p[5])), static_cast<int32_t>(p[6]));
 }
 
-void HWBodyAR::luaShowExistences(IBodyARSDKData*)
+void HWBodyAR::luaShowExistences(IBodyARSDKData* data)
 {
+  /* 0x00fac860: 数据非空时把 +0x24/+0x28 两个字段转给 int* 重载. */
+  if (data == 0) {
+    return;
+  }
+  uint32_t const *const p = reinterpret_cast<uint32_t const *>(static_cast<void const *>(data));
+  luaShowExistences(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(p[9])), static_cast<int32_t>(p[10]));
 }
 
 void HWBodyAR::luaShowSkeletonPoint(Ogre::Vector3*, int)

@@ -4,6 +4,7 @@
 #include "gen/th_abi.h"
 #include "gen/game/_rebuild32.h"
 #include "gen/game/SceneEffectManager.h"
+#include "gen/gnustl_abi.h"
 
 // ---- HomeLandAreaEffect @ 0x00e27a64 ----
 HomeLandAreaEffect::HomeLandAreaEffect()
@@ -55,6 +56,22 @@ void HomeLandAreaEffect::ClearAllSceneEffects(SceneEffectManager *mgr)
 
 void HomeLandAreaEffect::ClearAreaFrame()
 {
+  /* 0x00e27cc0: 清空 +0x20 处的树并复位哨兵, 把 +0x38 的缓存向量清空, 世界在位时再清场景效果. */
+  uint32_t const root = *thAt<0x28, uint32_t>(this);
+  if (root != 0) {
+    gnustl_abi::rb_erase_trivial(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this) + 0x20), root);
+  }
+  uint32_t const sentinel = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(thAt<0x24>(this)));
+  *thAt<0x28, uint32_t>(this) = 0;
+  *thAt<0x34, uint32_t>(this) = 0;
+  *thAt<0x2c, uint32_t>(this) = sentinel;
+  *thAt<0x30, uint32_t>(this) = sentinel;
+  *thAt<0x3c, uint32_t>(this) = *thAt<0x38, uint32_t>(this);
+  uintptr_t const world = rbGetPtrSlot(f0004_u32);
+  if (world != 0) {
+    uintptr_t const mgr = *reinterpret_cast<uintptr_t *>(world + 0x5b4);
+    ClearAllSceneEffects(reinterpret_cast<SceneEffectManager *>(mgr));
+  }
 }
 
 void HomeLandAreaEffect::CreateAreaFrame(SceneEffectManager*)

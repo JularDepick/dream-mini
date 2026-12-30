@@ -979,8 +979,10 @@ void PermitsManager::setPlayerGamePermits(int, int, int, bool)
 {
 }
 
-void PermitsManager::setPlayerMute(unsigned int)
+void PermitsManager::setPlayerMute(unsigned int uin)
 {
+  /* 0x00a71698: 取反当前禁言状态后转调 (uin, bool) 重载. */
+  setPlayerMute(uin, !isPlayerMute(uin));
 }
 
 /* ---- setPlayerMute @ 00a71620 ---- */
