@@ -11,10 +11,17 @@ namespace Ogre { undefined4 GetTimeStamp(); }
 using Ogre::GetTimeStamp;
 #include "ogre/utils/OgreDirVisitor.h"
 #include "ogre/utils/OgreFileManager.h"
+#include "gen/fullrt.h"
+#include "gen/net/netrt_globals.h"
+#include "game/ClientManager.h"
+#include "game/MpGameSurvive.h"
 
 namespace {
 ChunkIOMgr* gInstance = 0;
 }
+
+static int32_t iTiClientGame = 0; /* 原库 GOT 槽 0x01bb67f4, typeinfo for ClientGame */
+static int32_t iTiMpGameSurvive = 0; /* 原库 GOT 槽 0x01bb7714, typeinfo for MpGameSurvive */
 
 // ---- ChunkIOMgr @ 009d055c
 // orig: 0x009d055c
@@ -60,10 +67,34 @@ void ChunkIOMgr::onSaveChunk(ChunkIOCmd const& cmd)
 // 这些函数依赖 Chunk/WorldManager/MpGameSurvive/SetBlockChunkCache, 当前骨架保留行为空实现.
 // orig: 0x009cf4c0, 0x009cf5e0, 0x009cf628, 0x009d0278
 void ChunkIOMgr::onLoadChunk(ChunkIOCmd const&) {}
-// ---- onLoadCacheChunk @ 009cf5e0 (未还原: 依赖 MpGameSurvive::loadCacheChunkData)
-void ChunkIOMgr::onLoadCacheChunk(ChunkIOCmd const&) {}
-// ---- onSaveCacheChunk @ 009cf628 (未还原: 依赖 MpGameSurvive::saveCacheChunkData)
-void ChunkIOMgr::onSaveCacheChunk(ChunkIOCmd const&) {}
+// ---- onLoadCacheChunk @ 009cf5e0
+void ChunkIOMgr::onLoadCacheChunk(ChunkIOCmd const& cmd)
+{
+  if (netrt::clientManager() == 0 || netrt::clientManager()->getCurGame() == 0) {
+    return;
+  }
+  uintptr_t const game = static_cast<uintptr_t>(netrt::clientManager()->getCurGame());
+  uintptr_t const cast = __dynamic_cast(reinterpret_cast<void *>(game),
+      *reinterpret_cast<uint32_t *>(&iTiClientGame),
+      *reinterpret_cast<uint32_t *>(&iTiMpGameSurvive), 0);
+  if (cast != 0) {
+    reinterpret_cast<MpGameSurvive *>(cast)->loadCacheChunkData(reinterpret_cast<uintptr_t>(&cmd));
+  }
+}
+// ---- onSaveCacheChunk @ 009cf628
+void ChunkIOMgr::onSaveCacheChunk(ChunkIOCmd const& cmd)
+{
+  if (netrt::clientManager() == 0 || netrt::clientManager()->getCurGame() == 0) {
+    return;
+  }
+  uintptr_t const game = static_cast<uintptr_t>(netrt::clientManager()->getCurGame());
+  uintptr_t const cast = __dynamic_cast(reinterpret_cast<void *>(game),
+      *reinterpret_cast<uint32_t *>(&iTiClientGame),
+      *reinterpret_cast<uint32_t *>(&iTiMpGameSurvive), 0);
+  if (cast != 0) {
+    reinterpret_cast<MpGameSurvive *>(cast)->saveCacheChunkData(reinterpret_cast<uintptr_t>(&cmd));
+  }
+}
 // ---- onLoadUndoRedoChunk @ 009d0278 (未还原: 38 行)
 void ChunkIOMgr::onLoadUndoRedoChunk(ChunkIOCmd const&) {}
 

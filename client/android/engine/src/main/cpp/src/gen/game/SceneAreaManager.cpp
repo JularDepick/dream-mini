@@ -5,6 +5,7 @@
 #include "gen/gnustl_abi.h"
 #include "gen/game/SceneArea.h"
 #include "gen/th_abi.h"
+#include "common/stubs.h"
 
 namespace {
 
@@ -83,10 +84,20 @@ bool SceneAreaManager::CheckIfPosInArea(unsigned int areaId, int x, int y, int z
 
 void SceneAreaManager::CheckObjInArea(unsigned int, long long)
 {
+  /* 原库为空实现(bx lr) */
+  return;
 }
 
-void SceneAreaManager::ClearAllBlock(unsigned int, int)
+void SceneAreaManager::ClearAllBlock(unsigned int areaId, int a)
 {
+  /* 取区域对象直读矩形边界, 委托 ClearAllBlockAreaRange 清空范围块. */
+  uintptr_t const area = (uintptr_t)GetSceneArea(areaId);
+  if (area == 0) {
+    return;
+  }
+  ClearAllBlockAreaRange(*(uint32_t *)(area + 0x70), *(uint32_t *)(area + 0x74),
+                         *(uint32_t *)(area + 0x78), *(uint32_t *)(area + 0x7c),
+                         *(uint32_t *)(area + 0x80), *(uint32_t *)(area + 0x84), a);
 }
 
 void SceneAreaManager::ClearAllBlockAreaRange(int, int, int, int, int, int, int)
@@ -97,8 +108,16 @@ void SceneAreaManager::CopyAllBlockAreaRangeToArea(int, int, int, int, int, int,
 {
 }
 
-void SceneAreaManager::CopyAllBlockToArea(unsigned int, int, int, int)
+void SceneAreaManager::CopyAllBlockToArea(unsigned int areaId, int a, int b, int c)
 {
+  /* 取区域对象直读矩形边界, 委托 CopyAllBlockAreaRangeToArea 拷贝范围块. */
+  uintptr_t const area = (uintptr_t)GetSceneArea(areaId);
+  if (area == 0) {
+    return;
+  }
+  CopyAllBlockAreaRangeToArea(*(uint32_t *)(area + 0x70), *(uint32_t *)(area + 0x74),
+                              *(uint32_t *)(area + 0x78), *(uint32_t *)(area + 0x7c),
+                              *(uint32_t *)(area + 0x80), *(uint32_t *)(area + 0x84), a, b, c);
 }
 
 undefined4 SceneAreaManager::DestroySceneArea(unsigned int)
@@ -116,8 +135,16 @@ void SceneAreaManager::ExpandArea(unsigned int areaId, int x, int y, int z)
   }
 }
 
-void SceneAreaManager::FillAreaByBlock(unsigned int, int, int)
+void SceneAreaManager::FillAreaByBlock(unsigned int areaId, int a, int b)
 {
+  /* 取区域对象直读矩形边界, 委托 FillAreaRangeByBlock 填充范围块; 原库另有全局对象非空守卫, 该全局未建模. */
+  uintptr_t const area = (uintptr_t)GetSceneArea(areaId);
+  if (area == 0) {
+    return;
+  }
+  FillAreaRangeByBlock(*(uint32_t *)(area + 0x70), *(uint32_t *)(area + 0x74),
+                       *(uint32_t *)(area + 0x78), *(uint32_t *)(area + 0x7c),
+                       *(uint32_t *)(area + 0x80), *(uint32_t *)(area + 0x84), a, b);
 }
 
 void SceneAreaManager::FillAreaRangeByBlock(int, int, int, int, int, int, int, int)
@@ -166,8 +193,20 @@ undefined4 SceneAreaManager::GetAreaRectLength(unsigned int areaId, int& outX, i
   return 1;
 }
 
-void SceneAreaManager::GetAreaRectRange(unsigned int, int&, int&, int&, int&, int&, int&)
+void SceneAreaManager::GetAreaRectRange(unsigned int areaId, int& outMinX, int& outMinY, int& outMinZ, int& outMaxX, int& outMaxY, int& outMaxZ)
 {
+  /* 取区域对象后直读矩形边界 +0x70/0x74/0x78/0x7c/0x80/0x84 写回六个出参. */
+  uintptr_t const area = (uintptr_t)GetSceneArea(areaId);
+  if (area == 0) {
+    return;
+  }
+  outMinX = *(uint32_t *)(area + 0x70);
+  outMinY = *(uint32_t *)(area + 0x74);
+  outMinZ = *(uint32_t *)(area + 0x78);
+  outMaxX = *(uint32_t *)(area + 0x7c);
+  outMaxY = *(uint32_t *)(area + 0x80);
+  outMaxZ = *(uint32_t *)(area + 0x84);
+  return;
 }
 
 ulonglong SceneAreaManager::GetLockedObj(int)
@@ -231,8 +270,17 @@ void SceneAreaManager::LockAllObjsInAreaRange_Types(int, int, int, int, int, int
 {
 }
 
-void SceneAreaManager::RandomAreaPos(unsigned int, int&, int&, int&)
+void SceneAreaManager::RandomAreaPos(unsigned int areaId, int& outX, int& outY, int& outZ)
 {
+  /* 取区域对象后在三轴 [min, max] 区间各取随机点. */
+  uintptr_t const area = (uintptr_t)GetSceneArea(areaId);
+  if (area == 0) {
+    return;
+  }
+  outX = GenRandomInt(*(uint32_t *)(area + 0x70), *(uint32_t *)(area + 0x7c));
+  outY = GenRandomInt(*(uint32_t *)(area + 0x74), *(uint32_t *)(area + 0x80));
+  outZ = GenRandomInt(*(uint32_t *)(area + 0x78), *(uint32_t *)(area + 0x84));
+  return;
 }
 
 void SceneAreaManager::ReleaseSceneAreas()
@@ -295,8 +343,16 @@ int SceneAreaManager::lock_allobjInAreaRange(WCoord const&, WCoord const&, int, 
   return (int)0;
 }
 
-void SceneAreaManager::replaceAreaBlock(unsigned int, int, int, int)
+void SceneAreaManager::replaceAreaBlock(unsigned int areaId, int a, int b, int c)
 {
+  /* 取区域对象直读矩形边界, 委托 replaceAreaRangeBlock 替换范围块. */
+  uintptr_t const area = (uintptr_t)GetSceneArea(areaId);
+  if (area == 0) {
+    return;
+  }
+  replaceAreaRangeBlock(*(uint32_t *)(area + 0x70), *(uint32_t *)(area + 0x74),
+                        *(uint32_t *)(area + 0x78), *(uint32_t *)(area + 0x7c),
+                        *(uint32_t *)(area + 0x80), *(uint32_t *)(area + 0x84), a, b, c);
 }
 
 void SceneAreaManager::replaceAreaRangeBlock(int, int, int, int, int, int, int, int, int)

@@ -10,6 +10,10 @@
 #include "gen/physics/physx_BigConvexData.h"
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
 #include "gen/render/Ogre_PhysXScene.h"
+#include "gen/render/Ogre_BoxSphereBound.h"
+#include "gen/render/Ogre_FixedString.h"
+#include "gen/render/Ogre_Matrix4.h"
+#include "gen/render/Ogre_Vector3.h"
 #include "game/gp8_rt.h"
 
 namespace {
@@ -41,20 +45,99 @@ ModelItemMesh::~ModelItemMesh()
 {
 }
 
-void ModelItemMesh::update(unsigned int)
+// ---- update @ 0x00b03ffc ----
+void ModelItemMesh::update(unsigned int a1)
 {
+  /* 原库: f0140 实体优先, 为空退到 f013c 模型; 命中的对象先走虚槽 +0x44 再走虚槽 +0x2c (传 tick 值).
+     f0144 的第二个对象重复同一对调用. 每次调用前都重新读槽. */
+  if (*thAt<0x140, unsigned int>(this) != 0) {
+    uintptr_t obj = gameSlotOf(*thAt<0x140, unsigned int>(this));
+    (*(void (**)(uintptr_t, uint32_t))(*(uintptr_t *)obj + thVSlot<0x44>()))(obj, a1);
+    obj = gameSlotOf(*thAt<0x140, unsigned int>(this));
+    (*(void (**)(uintptr_t, uint32_t))(*(uintptr_t *)obj + thVSlot<0x2c>()))(obj, a1);
+  } else if (*thAt<0x13c, unsigned int>(this) != 0) {
+    uintptr_t obj = gameSlotOf(*thAt<0x13c, unsigned int>(this));
+    (*(void (**)(uintptr_t, uint32_t))(*(uintptr_t *)obj + thVSlot<0x44>()))(obj, a1);
+    obj = gameSlotOf(*thAt<0x13c, unsigned int>(this));
+    (*(void (**)(uintptr_t, uint32_t))(*(uintptr_t *)obj + thVSlot<0x2c>()))(obj, a1);
+  }
+  if (*thAt<0x144, unsigned int>(this) != 0) {
+    uintptr_t obj = gameSlotOf(*thAt<0x144, unsigned int>(this));
+    (*(void (**)(uintptr_t, uint32_t))(*(uintptr_t *)obj + thVSlot<0x44>()))(obj, a1);
+    obj = gameSlotOf(*thAt<0x144, unsigned int>(this));
+    (*(void (**)(uintptr_t, uint32_t))(*(uintptr_t *)obj + thVSlot<0x2c>()))(obj, a1);
+  }
+  return;
 }
 
+// ---- updateWorldCache @ 0x00b04244 ----
 void ModelItemMesh::updateWorldCache()
 {
+  /* 原库先走 Ogre::MovableObject::updateWorldCache, 再按 f0138 字节取两组包围球常量
+     (半长 100 / 120, 半径取其 sqrt(3) 倍), 用 +0x3c 的矩阵变换后写回 +0x98 的 7 个 float. */
+  Ogre::MovableObject::updateWorldCache();
+  Ogre::BoxSphereBound bound;
+  if (*thAt<0x138, uint8_t>(this) == 0) {
+    bound.center[0] = 0.0f;
+    bound.center[1] = 0.0f;
+    bound.center[2] = 0.0f;
+    bound.halfExtent[0] = 100.0f;
+    bound.halfExtent[1] = 100.0f;
+    bound.halfExtent[2] = 100.0f;
+    bound.radius = 173.205078125f;
+  } else {
+    bound.center[0] = 0.0f;
+    bound.center[1] = 0.0f;
+    bound.center[2] = 0.0f;
+    bound.halfExtent[0] = 120.0f;
+    bound.halfExtent[1] = 120.0f;
+    bound.halfExtent[2] = 120.0f;
+    bound.radius = 207.84609985351562f;
+  }
+  Ogre::BoxSphereBound const cached = bound.transformBy(
+      *reinterpret_cast<Ogre::Matrix4 const *>(thAt<0x3c, void>(this)));
+  *thAt<0x98, Ogre::BoxSphereBound>(this) = cached;
+  return;
 }
 
-void ModelItemMesh::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
+// ---- render @ 0x00b04044 ----
+void ModelItemMesh::render(Ogre::SceneRenderer* a1, Ogre::ShaderEnvData const& a2)
 {
+  /* 原库: 先渲染 f0140 实体 (为空退到 f013c 模型), 再渲染 f0144 对象; 都是虚槽 +0x4c. */
+  uintptr_t obj = gameSlotOf(*thAt<0x140, unsigned int>(this));
+  if (obj == 0) {
+    obj = gameSlotOf(*thAt<0x13c, unsigned int>(this));
+  }
+  if (obj != 0) {
+    (*(void (**)(uintptr_t, Ogre::SceneRenderer *, Ogre::ShaderEnvData const&))(
+        *(uintptr_t *)obj + thVSlot<0x4c>()))(obj, a1, a2);
+  }
+  uintptr_t const second = gameSlotOf(*thAt<0x144, unsigned int>(this));
+  if (second != 0) {
+    (*(void (**)(uintptr_t, Ogre::SceneRenderer *, Ogre::ShaderEnvData const&))(
+        *(uintptr_t *)second + thVSlot<0x4c>()))(second, a1, a2);
+  }
+  return;
 }
 
+// ---- playMotion @ 0x00b040b8 ----
 void ModelItemMesh::playMotion(char const* a1, bool a2, int a3, float a4)
 {
+  /* 原库: f0140 实体为空即返回; 否则先以 (a4,a4,a4) 设动作缩放, 再按驻留串调实体的
+     playMotion, 最后释放驻留串引用 (实体在两次调用之间重新读槽). */
+  if (gameSlotOf(*thAt<0x140, unsigned int>(this)) == 0) {
+    return;
+  }
+  Ogre::Vector3 const scale(a4, a4, a4);
+  reinterpret_cast<Ogre::Entity *>(gameSlotOf(*thAt<0x140, unsigned int>(this)))
+      ->setMotionScale(a1, scale);
+  char *const motion = Ogre::FixedString::insert(a1, -1);
+  Ogre::Entity *const entity =
+      reinterpret_cast<Ogre::Entity *>(gameSlotOf(*thAt<0x140, unsigned int>(this)));
+  Ogre::FixedString const fixed(motion);
+  entity->playMotion(fixed, a2, a3);
+  Ogre::FixedString::release(motion);
+  return;
 }
 
 // ---- playAnim @ 00b04190 ----
@@ -106,8 +189,15 @@ void ModelItemMesh::switchModel(int, int)
 {
 }
 
-void ModelItemMesh::setInstanceAmbient(Ogre::ColourValue)
+// ---- setInstanceAmbient @ 0x00b04088 ----
+void ModelItemMesh::setInstanceAmbient(Ogre::ColourValue a1)
 {
+  /* 原库: f013c 模型非空时把入参的 4 个 float 逐个写到模型 +0x218. */
+  uintptr_t const model = gameSlotOf(*thAt<0x13c, unsigned int>(this));
+  if (model != 0) {
+    *reinterpret_cast<Ogre::ColourValue *>(model + 0x218) = a1;
+  }
+  return;
 }
 
 // ---- setInstanceData @ 00b0417c ----
@@ -140,8 +230,9 @@ void ModelItemMesh::stopMotion(int a1)
   return;
 }
 
-void ModelItemMesh_subvt1::printMemStat(_cg_ph_sFILE*)
+void ModelItemMesh_subvt1::printMemStat(_cg_ph_sFILE* a1)
 {
+  reinterpret_cast<Ogre::RenderableObject *>(reinterpret_cast<char *>(this) + (-224))->Ogre::RenderableObject::printMemStat(a1);
 }
 
 void ModelItemMesh_subvt1::_vt1()

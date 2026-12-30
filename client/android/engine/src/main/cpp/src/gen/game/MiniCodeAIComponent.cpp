@@ -3,6 +3,7 @@
 #include "gen/game/MiniCodeAIComponent.h"
 #include "gen/game/_rebuild32.h"
 #include "gen/th_abi.h"
+#include "gen/game/NavigationPath.h"
 
 MiniCodeAIComponent::MiniCodeAIComponent()
 {
@@ -25,6 +26,18 @@ void MiniCodeAIComponent::generateNodeList()
 
 void MiniCodeAIComponent::moveToNextTarget()
 {
+  /* 原库 0x00fd05c0: 先清 +0x08 角色 +0xbc 导航路径的路径实体, 再把 +0x18 下标自增;
+     下标未越过 +0x0c/+0x10 的节点数组时取下一节点写 +0x1c 并调其虚槽 vt[5] (+0x14), 越界转 onFinished. */
+  reinterpret_cast<NavigationPath *>(*(uint32_t *)((uintptr_t)f0008_u32 + 0xbc))->clearPathEntity();
+  uint32_t const next = f0018_u32 + 1;
+  f0018_u32 = next;
+  if (next < ((f0010_ptr - f000c_ptr) >> 2)) {
+    uintptr_t const node = *(uint32_t *)(uintptr_t)(f000c_ptr + (next << 2));
+    f001c_ptr = (uint32_t)node;
+    (*(void (**)(uintptr_t))(*(uintptr_t *)node + thVSlot<0x14>()))(node);
+    return;
+  }
+  MiniCodeAIComponent::onFinished();
 }
 
 // ---- onAINodeFinished @ 00fd05f8 ----

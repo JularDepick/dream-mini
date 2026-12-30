@@ -66,8 +66,9 @@ void ShadowFaceRender::updateOrigin(WCoord const& arg1)
   return;
 }
 
-void ShadowFaceRender_subvt1::printMemStat(_cg_ph_sFILE*)
+void ShadowFaceRender_subvt1::printMemStat(_cg_ph_sFILE* a1)
 {
+  reinterpret_cast<Ogre::RenderableObject *>(reinterpret_cast<char *>(this) + (-224))->Ogre::RenderableObject::printMemStat(a1);
 }
 
 void ShadowFaceRender_subvt1::_vt1()

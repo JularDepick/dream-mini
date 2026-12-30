@@ -3,6 +3,7 @@
 #include "gen/game/InterpreterUnitContainer.h"
 #include "gen/th_abi.h"
 #include "gen/game/_rebuild32.h"
+#include "gen/gnustl_abi.h"
 #include "gen/game/WCoord.h"
 
 InterpreterUnitContainer::InterpreterUnitContainer()
@@ -119,8 +120,15 @@ undefined4 InterpreterUnitContainer::getItemAndAttrib(_cg_tmpl_google_protobuf_R
   return (undefined4)0;
 }
 
+/* 0x00dda2c8: +0x120/+0x124 是格子数组首尾 4 字节指针槽, 元素步长 0x3c, 逐个走 dropOneItem. */
 void InterpreterUnitContainer::dropItems()
 {
+  char *begin = rbPtrCast<char>(*thAt<0x120, uint32_t>(this));
+  char *end = rbPtrCast<char>(*thAt<0x124, uint32_t>(this));
+  for (char *grid = begin; grid != end; grid += 0x3c) {
+    WorldContainer::dropOneItem((uintptr_t)grid);
+  }
+  return;
 }
 
 // ---- onAttachToMech @ 0x00dda2ac ----
@@ -174,8 +182,23 @@ void InterpreterUnitContainer::setConnectSlot(int arg1, WCoord const &arg2, int 
   return;
 }
 
-void InterpreterUnitContainer::disconnectBy(WCoord const&)
+/* 0x00dda050: +0xa0 起 8 个 0x10 字节连接槽, 每槽首尾指针槽给出一段 0xc 步长的坐标数组,
+   命中坐标则把该元素第二字写成 -1 并结束. */
+void InterpreterUnitContainer::disconnectBy(WCoord const& pos)
 {
+  uint32_t *const slotEnd = thAt<0x120, uint32_t>(this);
+  for (uint32_t *slot = thAt<0xa0, uint32_t>(this); slot != slotEnd; slot += 4) {
+    char *const begin = rbPtrCast<char>(slot[0]);
+    char *const end = rbPtrCast<char>(slot[1]);
+    for (char *grid = begin; grid != end; grid += 0xc) {
+      int32_t *const elem = (int32_t *)grid;
+      if (elem[0] == pos.x && elem[1] == pos.y && elem[2] == pos.z) {
+        elem[1] = -1;
+        return;
+      }
+    }
+  }
+  return;
 }
 
 void InterpreterUnitContainer::disconnectAll()
@@ -233,8 +256,17 @@ void InterpreterUnitContainer::parseInputGrid(BackPackGrid*, _cg_tmpl_std_basic_
 {
 }
 
+/* 0x00ddadcc: f0020 非空时清 f006c, 把 +0x68/+0x70 两个 COW string 赋成空串(assign("",0)), 再把 f011c 置 -1. */
 void InterpreterUnitContainer::resetActiveInter()
 {
+  if (*thAt<0x20, uint32_t>(this) == 0) {
+    return;
+  }
+  *thAt<0x6c, uint32_t>(this) = 0;
+  gnustl_abi::assign_range(*thAt<0x68, uint32_t>(this), "", 0);
+  gnustl_abi::assign_range(*thAt<0x70, uint32_t>(this), "", 0);
+  *thAt<0x11c, int32_t>(this) = -1;
+  return;
 }
 
 static_assert(sizeof(InterpreterUnitContainer_layout32) == 376, "sizeof mismatch for InterpreterUnitContainer");

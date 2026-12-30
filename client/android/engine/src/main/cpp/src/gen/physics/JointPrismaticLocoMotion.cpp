@@ -3,6 +3,7 @@
 #include "gen/physics/JointPrismaticLocoMotion.h"
 
 #include "gen/th_abi.h"
+#include "game/g19_rt.h"
 
 JointPrismaticLocoMotion::JointPrismaticLocoMotion()
 {
@@ -83,8 +84,12 @@ void JointPrismaticLocoMotion::setSlidePos(float)
 {
 }
 
-void JointPrismaticLocoMotion::setSpeed(float)
+// ---- setSpeed @ 0x00e44ef8 ----
+void JointPrismaticLocoMotion::setSpeed(float speed)
 {
+  /* 入参速度除 SIMULATE_TIME_DIVISOR 后落 +0x14. */
+  f0014_f32 = speed / static_cast<float>(Ogre::SIMULATE_TIME_DIVISOR);
+  return;
 }
 
 void JointPrismaticLocoMotion::startSlide()

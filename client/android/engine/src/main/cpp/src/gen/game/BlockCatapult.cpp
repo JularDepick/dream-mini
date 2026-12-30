@@ -3,7 +3,11 @@
 #include "gen/game/BlockCatapult.h"
 #include "gen/game/WCoord.h"
 #include "gen/game/BaseSection.h"
+#include "gen/game/VehicleWorld.h"
 #include "gen/physics/CollisionDetect.h"
+
+static int32_t iTiWorld = 0; /* 原库 GOT 槽 0x01bb6bc0, typeinfo for World */
+static int32_t iTiVehicleWorld = 0; /* 原库 GOT 槽 0x01bb6bc4, typeinfo for VehicleWorld */
 
 BlockCatapult::BlockCatapult()
 {
@@ -61,8 +65,18 @@ undefined4 BlockCatapult::onTrigger(World*, WCoord const&, DirectionType, Client
   return (undefined4)0;
 }
 
-void BlockCatapult::onNotify(World*, WCoord const&, int)
+/* 0x00d9b9f0: world->isVehicleWorld() 为真时把 world 按 GOT 槽 0x01bb6bc0/0x01bb6bc4
+   的 typeinfo 转成 VehicleWorld 走 onNotifyVehicleWorld, 否则走 onNotifyWorld. */
+void BlockCatapult::onNotify(World* world, WCoord const& pos, int a3)
 {
+  if (world->isVehicleWorld() != 0) {
+    VehicleWorld *const vw = (VehicleWorld *)__dynamic_cast(world,
+        *reinterpret_cast<uint32_t *>(&iTiWorld),
+        *reinterpret_cast<uint32_t *>(&iTiVehicleWorld), 0);
+    onNotifyVehicleWorld(vw, world, pos, a3);
+    return;
+  }
+  onNotifyWorld(world, pos, a3);
 }
 
 bool BlockCatapult::canPutOntoFace(WorldProxy*, WCoord const&, int)

@@ -4,6 +4,8 @@
 #include "gen/game/WCoord.h"
 #include "gen/th_abi.h"
 #include "game/gp8_rt.h"
+#include "game/World.h"
+#include "gen/game/VehicleWorld.h"
 #include <cstring>
 
 namespace {
@@ -17,6 +19,9 @@ struct SeatPartData16
   uint8_t pad[3];
 };
 }
+
+static int32_t iTiWorld = 0;       /* 原库 GOT 槽 0x01bb6bc0, typeinfo for World */
+static int32_t iTiVehicleWorld = 0; /* 原库 GOT 槽 0x01bb6bc4, typeinfo for VehicleWorld */
 
 extern "C" intptr_t stub_func_0x006fc870(...);
 
@@ -46,8 +51,22 @@ void ContainerDriverSeat::onDetachUI()
   return;
 }
 
-void ContainerDriverSeat::enterWorld(World*)
+// ---- enterWorld @ 0x006fbb7c ----
+void ContainerDriverSeat::enterWorld(World* arg1)
 {
+  /* 非载具世界把世界指针存 +0x20 返回; 载具世界动态转型为 VehicleWorld 存 +0x24,
+     再经虚槽 58(getRealWorld) 取真实世界存 +0x20; 原库对 vt[58] 是否基类实现判等,
+     基类实现即直读 +0x610 字段. */
+  if (arg1->isVehicleWorld() == 0) {
+    f0020_ptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg1));
+    return;
+  }
+  VehicleWorld* const vw = reinterpret_cast<VehicleWorld*>(__dynamic_cast(
+      arg1, *reinterpret_cast<uint32_t*>(&iTiWorld),
+      *reinterpret_cast<uint32_t*>(&iTiVehicleWorld), 0));
+  f0024_ptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vw));
+  f0020_ptr = static_cast<uint32_t>(vw->getRealWorld());
+  return;
 }
 
 // ---- leaveWorld @ 006fde58 ----

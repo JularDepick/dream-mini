@@ -7,6 +7,14 @@
 #include "gp8_rt.h"
 #include "gp8_globals.h"
 #include "WorldContainer.h"
+#include "World.h"
+#include "gen/th_abi.h"
+#include "gen/gnustl_abi.h"
+#include "gen/game/BackPackGrid.h"
+#include "gen/game/ContainerBuildBluePrint.h"
+#include "game/DefManager.h"
+
+extern "C" undefined4 *g_DefManager_singleton;
 
 WorldContainer::WorldContainer()
 {
@@ -32,35 +40,183 @@ WorldContainer::~WorldContainer()
 undefined4 WorldContainer::index2Grid(int) { return 0; }
 void WorldContainer::afterChangeGrid(int) {}
 undefined4 WorldContainer::canPutItem(int) { return 0; }
-void WorldContainer::onAttachUI() {}
-void WorldContainer::onDetachUI() {}
-void WorldContainer::enterWorld(World *) {}
-void WorldContainer::startVehicle() {}
+void WorldContainer::onAttachUI()
+{
+  /* 原库为空实现(bx lr) */
+  return;
+}
+void WorldContainer::onDetachUI()
+{
+  /* 原库为空实现(bx lr) */
+  return;
+}
+void WorldContainer::enterWorld(World *p1)
+{
+  /* 0x00700720: 非载具世界直接把 world 记到 +0x20; 载具世界先按 GOT 0x01bb6bc0/0x01bb6bc4 的
+     typeinfo 转成 VehicleWorld 记到 +0x24, 再把虚槽 0xe8 的结果 (虚表命中 0x006dfe1c 时等价读 +0x610)
+     记到 +0x20. */
+  if (p1->isVehicleWorld() == 0) {
+    *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(this) + 0x20u) =
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p1));
+    return;
+  }
+  uintptr_t const vehicleWorld = __dynamic_cast(p1);
+  *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(this) + 0x24u) =
+      static_cast<uint32_t>(vehicleWorld);
+  uint32_t const inner = (reinterpret_cast<uint32_t (*)(uintptr_t)>(
+      *reinterpret_cast<uintptr_t *>(*reinterpret_cast<uintptr_t *>(vehicleWorld) + thVSlot<0xe8>())))(vehicleWorld);
+  *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(this) + 0x20u) = inner;
+  return;
+}
+void WorldContainer::startVehicle()
+{
+  /* 原库为空实现(bx lr) */
+  return;
+}
 void WorldContainer::leaveWorld() {}
 undefined4 WorldContainer::canAddToChunk(Chunk *) { return 1; }
 undefined4 WorldContainer::getItemAndAttrib(uintptr_t, uintptr_t) { return 0; }
-void WorldContainer::syncItemUserdata(ClientPlayer *) {}
-void WorldContainer::syncCustomActorModelData(ClientPlayer *) {}
+void WorldContainer::syncItemUserdata(ClientPlayer *)
+{
+  /* 原库为空实现(bx lr) */
+  return;
+}
+void WorldContainer::syncCustomActorModelData(ClientPlayer *)
+{
+  /* 原库为空实现(bx lr) */
+  return;
+}
 undefined4 WorldContainer::syncFullyCustomModelData(ClientPlayer *) { return 0; }
-void WorldContainer::updateCustomActorModelData(uintptr_t) {}
-void WorldContainer::updateFullyCustomModelData(uintptr_t) {}
-void WorldContainer::updateTick() {}
-void WorldContainer::updateDisplay(float) {}
-void WorldContainer::dropItems() {}
+void WorldContainer::updateCustomActorModelData(uintptr_t)
+{
+  /* 原库为空实现(bx lr) */
+  return;
+}
+void WorldContainer::updateFullyCustomModelData(uintptr_t)
+{
+  /* 原库为空实现(bx lr) */
+  return;
+}
+void WorldContainer::updateTick()
+{
+  /* 原库为空实现(bx lr) */
+  return;
+}
+void WorldContainer::updateDisplay(float)
+{
+  /* 原库为空实现(bx lr) */
+  return;
+}
+void WorldContainer::dropItems()
+{
+  /* 原库为空实现(bx lr) */
+  return;
+}
 undefined4 WorldContainer::calComparatorInputOverride() { return 0; }
-void WorldContainer::onAttachToMech() {}
-void WorldContainer::onDetachFromMech() {}
-void WorldContainer::addOpenUIN(int) {}
-void WorldContainer::removeOpenUIN(int) {}
+void WorldContainer::onAttachToMech()
+{
+  /* 原库为空实现(bx lr) */
+  return;
+}
+void WorldContainer::onDetachFromMech()
+{
+  /* 原库为空实现(bx lr) */
+  return;
+}
+void WorldContainer::addOpenUIN(int n1)
+{
+  /* 0x007282d4: 先按 0x0069b6f8 (相等谓词 find_if) 判重, 未命中才追加; +0xc/+0x10/+0x14 是
+     int 向量的首/尾/容量, 尾满时等价 0x006a8958 的 _M_emplace_back_aux. */
+  gnustl_abi::Vec &v = *reinterpret_cast<gnustl_abi::Vec *>(&fld_0xc_u32());
+  uint32_t const n = gnustl_abi::vec_size(v, 4);
+  for (uint32_t i = 0; i < n; ++i) {
+    if (*reinterpret_cast<int32_t *>(static_cast<uintptr_t>(v.begin) + i * 4) == n1) {
+      return;
+    }
+  }
+  *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(gnustl_abi::vec_push_slot(v, 4))) = n1;
+  return;
+}
+
+void WorldContainer::removeOpenUIN(int n1)
+{
+  /* 0x00728278: 与 std::remove + erase 等价, 不等于 n1 的元素依次前移, 尾指针按保留下来的个数前移. */
+  gnustl_abi::Vec &v = *reinterpret_cast<gnustl_abi::Vec *>(&fld_0xc_u32());
+  uint32_t const n = gnustl_abi::vec_size(v, 4);
+  uint32_t keep = 0;
+  for (uint32_t i = 0; i < n; ++i) {
+    int32_t const cur = *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(v.begin) + i * 4);
+    if (cur != n1) {
+      *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(v.begin) + keep * 4) = cur;
+      ++keep;
+    }
+  }
+  if (keep != n) {
+    v.end = v.begin + keep * 4;
+  }
+  return;
+}
 void WorldContainer::resetOpenUINs() {}
 undefined4 WorldContainer::checkPutItem(int, int) { return 0; }
 undefined4 WorldContainer::getGridByItemID(int) { return 0; }
-void WorldContainer::replaceGridByBluePrint(ContainerBuildBluePrint *) {}
+void WorldContainer::replaceGridByBluePrint(ContainerBuildBluePrint *bp)
+{
+  /* 0x0071cd98: 遍历 getGridNum() 个格子并跳过空格; 经 DefManager::getItemDef 命中物品定义后按蓝图
+     getReplaceGrid 取目标格; maxStack(定义 +0x144) < 2 或当前格已有附魔时拷贝蓝图格, 否则先把蓝图格
+     数量扣空; 目标格最终数量为 0 时 clear. 注: getReplaceGrid 原 ABI 返回格子指针, 头文件记为 int. */
+  DefManager *const dm = reinterpret_cast<DefManager *>(g_DefManager_singleton);
+  int32_t const count = static_cast<int32_t>(getGridNum());
+  for (int32_t i = 0; i < count; ++i) {
+    BackPackGrid *const grid = reinterpret_cast<BackPackGrid *>(
+        static_cast<uintptr_t>(index2Grid(i + static_cast<int>(fld_0x4_u32()))));
+    if (grid == 0 || grid->isEmpty()) {
+      continue;
+    }
+    if (dm == 0) {
+      continue;
+    }
+    uint32_t const itemDef = static_cast<uint32_t>(
+        dm->getItemDef(static_cast<int>(grid->getItemID()), false));
+    if (itemDef == 0) {
+      continue;
+    }
+    BackPackGrid *const rep = reinterpret_cast<BackPackGrid *>(
+        static_cast<uintptr_t>(bp->getReplaceGrid(static_cast<int>(grid->getItemID()))));
+    if (rep == 0) {
+      continue;
+    }
+    int32_t const maxStack =
+        *reinterpret_cast<int32_t const *>(static_cast<uintptr_t>(itemDef) + 0x144);
+    int32_t remain;
+    if (maxStack < 2 || static_cast<int32_t>(grid->getNumEnchant()) > 0) {
+      grid->clear();
+      grid->setItem(*rep, 1);
+      rep->addNum(-1);
+      remain = static_cast<int32_t>(rep->getNum());
+    } else {
+      remain = static_cast<int32_t>(rep->getNum());
+      rep->addNum(-remain);
+      remain = static_cast<int32_t>(rep->getNum());
+    }
+    if (remain < 1) {
+      rep->clear();
+    }
+  }
+  return;
+}
 undefined4 WorldContainer::getText() { return 0; }
-void WorldContainer::setText(const char *) {}
+void WorldContainer::setText(const char *)
+{
+  /* 原库为空实现(bx lr) */
+  return;
+}
 undefined4 WorldContainer::getAttrib(int) { return 0; }
 undefined4 WorldContainer::needSetPassword() { return 0; }
-void WorldContainer::setPassword(int) {}
+void WorldContainer::setPassword(int)
+{
+  /* 原库为空实现(bx lr) */
+  return;
+}
 undefined4 WorldContainer::getPassword() { return 0; }
 
 // ---- getBPFileName @ 006fdf70
@@ -79,34 +235,94 @@ undefined4 WorldContainer::getBPDataStr()
   return 0;
 }
 
-void WorldContainer::StartWorking(const char *, const char *) {}
-void WorldContainer::MakeCustoModel(int, const char *, const char *, int) {}
-void WorldContainer::setBrushMonsterAttr(int, int, int, int, int, int, bool, bool) {}
+void WorldContainer::StartWorking(const char *, const char *)
+{
+  /* 原库为空实现(bx lr) */
+  return;
+}
+void WorldContainer::MakeCustoModel(int, const char *, const char *, int)
+{
+  /* 原库为空实现(bx lr) */
+  return;
+}
+void WorldContainer::setBrushMonsterAttr(int, int, int, int, int, int, bool, bool)
+{
+  /* 原库为空实现(bx lr) */
+  return;
+}
 void WorldContainer::getBrushMonsterAttr() {}
-void WorldContainer::bindCustomAvatar(uintptr_t, uintptr_t, float, float, float, short, short, short) {}
-void WorldContainer::setRateByPower(int) {}
+void WorldContainer::bindCustomAvatar(uintptr_t, uintptr_t, float, float, float, short, short, short)
+{
+  /* 原库为空实现(bx lr) */
+  return;
+}
+void WorldContainer::setRateByPower(int)
+{
+  /* 原库为空实现(bx lr) */
+  return;
+}
 undefined4 WorldContainer::outsideWorkArea() { return 0; }
 undefined4 WorldContainer::getMachineAttribute(int, bool) { return 0; }
 undefined4 WorldContainer::checkIfCanGenVehicle() { return 0; }
-void WorldContainer::preVehicleBlock() {}
-void WorldContainer::buildVehicleBlock() {}
+void WorldContainer::preVehicleBlock()
+{
+  /* 原库为空实现(bx lr) */
+  return;
+}
+void WorldContainer::buildVehicleBlock()
+{
+  /* 原库为空实现(bx lr) */
+  return;
+}
 undefined4 WorldContainer::getVehicleBuildInfo() { return 0; }
-void WorldContainer::VehicleCentroidDisplay(bool) {}
-void WorldContainer::clear() {}
+void WorldContainer::VehicleCentroidDisplay(bool)
+{
+  /* 原库为空实现(bx lr) */
+  return;
+}
+void WorldContainer::clear()
+{
+  /* 原库为空实现(bx lr) */
+  return;
+}
 undefined4 WorldContainer::addItemByCount(int, int) { return 0; }
-void WorldContainer::removeItemByCount(int, int) {}
+void WorldContainer::removeItemByCount(int, int)
+{
+  /* 原库为空实现(bx lr) */
+  return;
+}
 undefined4 WorldContainer::updateActionerData(const char *, uintptr_t, int) { return 0; }
 void WorldContainer::getActionerDataStr(bool, uintptr_t) {}
-void WorldContainer::setSensorValue(int) {}
+void WorldContainer::setSensorValue(int)
+{
+  /* 原库为空实现(bx lr) */
+  return;
+}
 undefined4 WorldContainer::getSensorValue() { return 0; }
 undefined4 WorldContainer::getIsSensorRever() { return 0; }
-void WorldContainer::setIsSensorRever(bool) {}
-void WorldContainer::setSensorValueAndIsRever(int, bool) {}
+void WorldContainer::setIsSensorRever(bool)
+{
+  /* 原库为空实现(bx lr) */
+  return;
+}
+void WorldContainer::setSensorValueAndIsRever(int, bool)
+{
+  /* 原库为空实现(bx lr) */
+  return;
+}
 undefined4 WorldContainer::getEditFlag() { return 0; }
 undefined4 WorldContainer::getLootResultInfoSize() { return 0; }
 undefined4 WorldContainer::getLootResultInfoByType(int) { return 0; }
-void WorldContainer::setTombStoneTitle(uintptr_t) {}
-void WorldContainer::setTombStoneContent(uintptr_t) {}
+void WorldContainer::setTombStoneTitle(uintptr_t)
+{
+  /* 原库为空实现(bx lr) */
+  return;
+}
+void WorldContainer::setTombStoneContent(uintptr_t)
+{
+  /* 原库为空实现(bx lr) */
+  return;
+}
 undefined4 WorldContainer::getTombStoneTitle() { return 0; }
 undefined4 WorldContainer::getTombStoneContent() { return 0; }
 undefined4 WorldContainer::getMobGiftNum() { return 0; }
@@ -115,8 +331,16 @@ undefined4 WorldContainer::canEditFullyCustomModel() { return 0; }
 undefined4 WorldContainer::getGridNum() { return 0; }
 undefined4 WorldContainer::getBaseIndex() { return fld_0x4_u32(); }
 undefined4 WorldContainer::remoteMarkBlockForUpdate() { return 0; }
-void WorldContainer::resetEntityBySyncData(uintptr_t) {}
-void WorldContainer::convertRotateByBluePrint(int) {}
+void WorldContainer::resetEntityBySyncData(uintptr_t)
+{
+  /* 原库为空实现(bx lr) */
+  return;
+}
+void WorldContainer::convertRotateByBluePrint(int)
+{
+  /* 原库为空实现(bx lr) */
+  return;
+}
 undefined4 WorldContainer::doOpenContainer() { return 1; }
 
 // ---- getContainerName @ 006fba00

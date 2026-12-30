@@ -24,8 +24,19 @@ StatisticSpecialScene::StatisticSpecialScene()
   return;
 }
 
-void StatisticSpecialScene::onPlayerPosChange(int, WCoord const&, World*)
+/* 槽位: vt6=isPlayerIn, vt8=isPlayerInNowWhenBeforeIn, vt7=isPlayerInNowWhenBeforeOut, vt4=change2Enter, vt5=change2Exit. */
+void StatisticSpecialScene::onPlayerPosChange(int a1, WCoord const& a2, World* a3)
 {
+  if (isPlayerIn(a1)) {
+    if (!isPlayerInNowWhenBeforeIn(a2, a3)) {
+      change2Exit(a1);
+    }
+  } else {
+    if (!isPlayerInNowWhenBeforeOut(a2, a3)) {
+      change2Enter(a1);
+    }
+  }
+  return;
 }
 
 void StatisticSpecialScene::clear()

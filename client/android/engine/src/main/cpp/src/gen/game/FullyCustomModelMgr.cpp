@@ -17,6 +17,7 @@
 #include "gen/net/GameNetManager.h"
 #include "game/ClientAccountMgr.h"
 #include "pb/generated/game_ch_pb.h"
+#include "pb/generated/game_hc_pb.h"
 #include "pb/generated/game_common_pb.h"
 #include <cstdio>
 #include <cstring>
@@ -634,8 +635,26 @@ void FullyCustomModelMgr::setModelShow(_cg_tmpl_std_basic_string_char_std_char_t
   return;
 }
 
-void FullyCustomModelMgr::syncCloseUI2Client(int, int, WCoord, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void FullyCustomModelMgr::syncCloseUI2Client(int a1, int a2, WCoord pos, int a4,
+    _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char skey)
 {
+  /* 收件人编号非正才不下发; 组装关闭编辑界面消息(结果/地图编号/容器坐标/口令)上交客户端. */
+  if (a1 <= 0) {
+    return;
+  }
+  game::hc::PB_CloseFullyCustomModelUIHC pb;
+  pb.set_Result(a2);
+  pb.set_MapID(a4);
+  game::common::PB_Vector3 *const cpos = pb.mutable_ContainerPos();
+  cpos->set_X(pos.x);
+  cpos->set_Y(pos.y);
+  cpos->set_Z(pos.z);
+  pb.set_Skey(skey);
+  GameNetManager::getInstance()->sendToClient(
+      a1, game::common::PB_CLOSE_FULLYCUSTOMMODEL_UI_HC,
+      *reinterpret_cast<google::protobuf::Message const *>(&pb), 0, true,
+      static_cast<PacketReliability>(3), static_cast<PacketPriority>(1), 0);
+  return;
 }
 
 // ---- syncCloseUI2Host @ 00762c20 ----
@@ -664,8 +683,19 @@ void FullyCustomModelMgr::syncCloseUI2Host(
   return;
 }
 
-void FullyCustomModelMgr::syncPreOpenEditUI2Client(int, int)
+void FullyCustomModelMgr::syncPreOpenEditUI2Client(int a1, int a2)
 {
+  /* 收件人编号非正才不下发; 组装 PreOpen 编辑界面消息广播给对应客户端. */
+  if (a1 <= 0) {
+    return;
+  }
+  game::hc::PB_PreOpenEditFCMUIHC pb;
+  pb.set_State(a2);
+  GameNetManager::getInstance()->sendToClient(
+      a1, game::common::PB_PRE_OPEN_EDIT_FCM_UI,
+      *reinterpret_cast<google::protobuf::Message const *>(&pb), 0, true,
+      static_cast<PacketReliability>(3), static_cast<PacketPriority>(1), 0);
+  return;
 }
 
 void FullyCustomModelMgr::tick()

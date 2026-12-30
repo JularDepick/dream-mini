@@ -8,10 +8,14 @@
 #include "gen/game/Block.h"
 #include "gen/game/ClientActor.h"
 #include "gen/game/FloatingTextMgr.h"
+#include "gen/game/BlockMaterialMgr.h"
 #include "gen/physics/physx_BigConvexData.h"
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
 #include "gen/render/Ogre_PhysXScene.h"
 #include <cstring>
+#include <new>
+
+static int32_t g_ExistSectionMesh = 0; /* 原库 GOT 槽 0x01bb8c70 -> g_ExistSectionMesh */
 
 Section::Section()
 {
@@ -139,9 +143,38 @@ void Section::getMemStat(MemStat& a1)
   return;
 }
 
-void Section::addActor(ClientActor*)
+/* addActor @ 009d967c: 先给 actor 加引用, 再按 4 字节元素追加进 +0x38/+0x3c/+0x40 的原始数组, 满时容量翻倍并搬移. */
+void Section::addActor(ClientActor* actor)
 {
-
+  actor->addRef();
+  uint32_t const begin = *thAt<0x38, uint32_t>(this);
+  uint32_t const end = *thAt<0x3c, uint32_t>(this);
+  uint32_t const cap = *thAt<0x40, uint32_t>(this);
+  if (end != cap) {
+    if (end != 0) {
+      *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(end)) =
+          static_cast<uint32_t>(reinterpret_cast<uintptr_t>(actor));
+    }
+    *thAt<0x3c, uint32_t>(this) = end + 4;
+    return;
+  }
+  int32_t const count = static_cast<int32_t>(end - begin) >> 2;
+  uint32_t const newBytes = count == 0 ? 4u : static_cast<uint32_t>(count) * 8u;
+  uint32_t const newBegin =
+      static_cast<uint32_t>(reinterpret_cast<uintptr_t>(::operator new(newBytes)));
+  uint32_t *const oldBuf = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(begin));
+  uint32_t *const newBuf = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(newBegin));
+  for (int32_t i = 0; i < count; ++i) {
+    newBuf[i] = oldBuf[i];
+  }
+  newBuf[count] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(actor));
+  if (begin != 0) {
+    ::operator delete(reinterpret_cast<void *>(static_cast<uintptr_t>(begin)));
+  }
+  *thAt<0x38, uint32_t>(this) = newBegin;
+  *thAt<0x3c, uint32_t>(this) = newBegin + static_cast<uint32_t>(count + 1) * 4u;
+  *thAt<0x40, uint32_t>(this) = newBegin + newBytes;
+  return;
 }
 
 
@@ -171,8 +204,37 @@ void Section::allocBlocks()
   ::memset(light_buf, 0, 0x1000);
 }
 
+/* calNoneEmptyBlocks @ 0x009d99a0: 遍历本 section 全部 0x1000 个格位(每个 2 字节),
+   统计非空格位数(+0x2a), 并按材质虚槽 +0x80 的谓词结果统计另一类格位数(+0x2c).
+   方块缓冲未分配时回退读 +0x94 的默认数据字. */
 void Section::calNoneEmptyBlocks()
 {
+  *thAt<0x2a, uint16_t>(this) = 0;
+  *thAt<0x2c, uint16_t>(this) = 0;
+  BlockMaterialMgr *bmm = (BlockMaterialMgr *)0;
+  void *materialCmp = (void *)(uintptr_t)0x006bf9b5;
+  uint32_t blocks = *thAt<0x18, uint32_t>(this);
+  for (uint32_t off = 0; off < 0x2000; off += 2) {
+    uint16_t const entry = blocks ? *(uint16_t *)(static_cast<uintptr_t>(blocks) + off)
+                                  : *thAt<0x94, uint16_t>(this);
+    uint32_t const id = entry & 0xfff;
+    if (id != 0) {
+      uint16_t *cnt2a = reinterpret_cast<uint16_t *>((char *)this + 0x2a);
+      *cnt2a = (uint16_t)(*cnt2a + 1);
+    }
+    void *mat = (void *)(uintptr_t)bmm->getMaterial((int)(entry & 0xfff));
+    if (mat != 0) {
+      void *vptr = *(void **)mat;
+      void *vtfun = *(void **)((char *)vptr + 0x80);
+      if (vtfun != materialCmp) {
+        int const r = ((int (*)())vtfun)();
+        if (r != 0) {
+          uint16_t *cnt2c = reinterpret_cast<uint16_t *>((char *)this + 0x2c);
+          *cnt2c = (uint16_t)(*cnt2c + 1);
+        }
+      }
+    }
+  }
 }
 
 // ---- calVertexLights @ 0x009db30c
@@ -218,8 +280,23 @@ void Section::clearMinimapMesh()
   *thAt<0x30, unsigned char>(this) = 1;
 }
 
+/* clearRawMesh @ 009db2bc: +0x70 原始网格非空时计数减一, 清其 +0x138 标志字节, 以虚槽 +0x4 释放并清槽. */
 void Section::clearRawMesh()
 {
+  uint32_t const meshVal = *thAt<0x70, uint32_t>(this);
+  if (meshVal == 0) {
+    return;
+  }
+  g_ExistSectionMesh -= 1;
+  uintptr_t const mesh = static_cast<uintptr_t>(meshVal);
+  *thAtU<0x138, uint8_t>(mesh) = 0;
+  uint32_t const curVal = *thAt<0x70, uint32_t>(this);
+  if (curVal != 0) {
+    uintptr_t const cur = static_cast<uintptr_t>(curVal);
+    (*(void (**)(uintptr_t))(*(uintptr_t *)cur + thVSlot<0x4>()))(cur);
+    *thAt<0x70, uint32_t>(this) = 0;
+  }
+  return;
 }
 
 int * Section::createBluePrintPreMesh()
@@ -315,8 +392,28 @@ void Section::removeActor(ClientActor *actor)
   *thAt<0x3c, uintptr_t>(this) = (uintptr_t)(tail - 1);
 }
 
-void Section::setMeshInvalid(bool)
+/* setMeshInvalid @ 009db1c8: 先立 +0x2e 脏位, +0x70 网格就绪标志字节为 0 时计数减一并释放, 入参为真再清 +0x74 小地图网格. */
+void Section::setMeshInvalid(bool flag)
 {
+  *thAt<0x2e, uint8_t>(this) = 1;
+  uint32_t const meshVal = *thAt<0x70, uint32_t>(this);
+  if (meshVal != 0) {
+    uintptr_t const mesh = static_cast<uintptr_t>(meshVal);
+    if (*thAtU<0x138, uint8_t>(mesh) == 0) {
+      g_ExistSectionMesh -= 1;
+      (*(void (**)(uintptr_t))(*(uintptr_t *)mesh + thVSlot<0x4>()))(mesh);
+      *thAt<0x70, uint32_t>(this) = 0;
+    }
+  }
+  if (flag) {
+    *thAt<0x30, uint8_t>(this) = 1;
+    uintptr_t const minimap = *thAt<0x74, uintptr_t>(this);
+    if (minimap != 0) {
+      (*(void (**)(uintptr_t))(*(uintptr_t *)minimap + thVSlot<0x4>()))(minimap);
+      *thAt<0x74, uintptr_t>(this) = 0;
+    }
+  }
+  return;
 }
 
 // ---- setPhyInvalid @ 009db1c0

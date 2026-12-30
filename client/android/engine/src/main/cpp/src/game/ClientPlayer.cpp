@@ -3660,6 +3660,11 @@ void ClientPlayer::sortPack(int param_2)
 //@FUNC 0x93ddc0 sortStorageBox
 void ClientPlayer::sortStorageBox(void)
 {
+  /* 原库 0x93ddc0: 取背包对象, 非空时转 BackPack::sortStorageBox (0x9c5b2c). */
+  BackPack *const pack = reinterpret_cast<BackPack *>(static_cast<uintptr_t>(getBackPack()));
+  if (pack != 0) {
+    pack->sortStorageBox();
+  }
 }
 //@END
 

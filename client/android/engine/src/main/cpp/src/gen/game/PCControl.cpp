@@ -5,6 +5,11 @@
 #include "gen/render/Ogre_Timer.h"
 #include "gen/th_abi.h"
 #include "gen/gnustl_abi.h"
+#include "gen/game/MiniCodeManager.h"
+#include "gen/render/Ogre_InputManager.h"
+#include "ogre/core/OgreRoot.h"
+#include "ogre/core/OgreSingleton.h"
+#include <map>
 
 PCControl::PCControl()
 {
@@ -314,12 +319,64 @@ void PCControl::setSensitivity2(float arg1)
   return;
 }
 
-void PCControl::setSightModel(int)
+// ---- setSightModel @ 0x00a3d80c ----
+void PCControl::setSightModel(int a1)
 {
+  /* 非零时把光标移到屏幕中心并记下四组中心坐标; 置 f00d5 标志; 教育版经回调切输入模式:
+     标志非零发 "none"(模式 1), 否则发 "default"(模式 0). */
+  if (a1 != 0) {
+    Ogre::Root *const root = Ogre::Root::getSingleton();
+    int32_t const cx = root->getScreenWidth() / 2;
+    int32_t const cy = root->getScreenHeight() / 2;
+    Ogre::InputManager *const input = Ogre::Singleton<Ogre::InputManager>::ms_Singleton;
+    input->setCursorPos(cx, cy);
+    *thAt<0x138, int32_t>(this) = cx;
+    *thAt<0x13c, int32_t>(this) = cy;
+    *thAt<0x130, int32_t>(this) = cx;
+    *thAt<0x134, int32_t>(this) = cy;
+  }
+  *thAt<0xd5, uint8_t>(this) = static_cast<uint8_t>(a1 != 0 ? 1 : 0);
+  uintptr_t inst = static_cast<uintptr_t>(
+      static_cast<uint32_t>(MiniCodeManager::getInstance()));
+  MiniCodeManager *const mcm = reinterpret_cast<MiniCodeManager *>(inst);
+  if (mcm == 0 || mcm->isEduVersion() == 0) {
+    return;
+  }
+  uintptr_t const cb = static_cast<uintptr_t>(*thAt<0x1c, uint32_t>(mcm));
+  if (*thAt<0xd5, uint8_t>(this) != 0) {
+    reinterpret_cast<void (*)(int32_t, char const *)>(cb)(-0x1d, "[0, \"none\"]");
+    inst = static_cast<uintptr_t>(static_cast<uint32_t>(MiniCodeManager::getInstance()));
+    reinterpret_cast<MiniCodeManager *>(inst)->setRTInputMode(1, true);
+  } else {
+    reinterpret_cast<void (*)(int32_t, char const *)>(cb)(-0x1d, "[0, \"default\"]");
+    inst = static_cast<uintptr_t>(static_cast<uint32_t>(MiniCodeManager::getInstance()));
+    reinterpret_cast<MiniCodeManager *>(inst)->setRTInputMode(0, true);
+  }
 }
 
-void PCControl::setTriggerKeys(int, char)
+// ---- setTriggerKeys @ 0x00a40284 ----
+void PCControl::setTriggerKeys(int a1, char a2)
 {
+  /* 教育版运行模式直接放行; 否则只认 A/S/W/D 与 0x10/0x20 这组键.
+     模式 0x44 时在本类 +0xf4 的 map 里给该键建项 (值 0), 模式 0x55 时摘除该键. */
+  uintptr_t inst = static_cast<uintptr_t>(
+      static_cast<uint32_t>(MiniCodeManager::getInstance()));
+  MiniCodeManager *const mcm = reinterpret_cast<MiniCodeManager *>(inst);
+  bool pass = (mcm != 0 && mcm->isEduRunMode() != 0);
+  if (!pass) {
+    pass = (a1 == 0x41) || ((a1 & ~4) == 0x53) || (a1 == 0x44) ||
+           (((a1 - 0x10) & ~0x10) == 0);
+  }
+  if (!pass) {
+    return;
+  }
+  std::map<int, int> *const keys =
+      reinterpret_cast<std::map<int, int> *>(reinterpret_cast<char *>(this) + 0xf4);
+  if (a2 == 0x44) {
+    (*keys)[a1] = 0;
+  } else if (a2 == 0x55) {
+    keys->erase(a1);
+  }
 }
 
 // ---- showOperateUI @ 00a3d8c0

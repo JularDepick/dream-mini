@@ -3,6 +3,8 @@
 #include "gen/game/ClientActorArrow.h"
 #include "gen/render/Ogre_CullResult.h"
 #include "gen/th_abi.h"
+#include "gen/game/BlockMaterialMgr.h"
+#include "ogre/core/OgreSingleton.h"
 
 ClientActorArrow::ClientActorArrow()
 {
@@ -69,8 +71,33 @@ undefined4 ClientActorArrow::doAttackActor(ClientActor*, Ogre::Vector3&)
   return (undefined4)0;
 }
 
-void ClientActorArrow::init(ARROW_TYPE)
+void ClientActorArrow::init(ARROW_TYPE type)
 {
+  /* 原库 0x00d59be4: 箭头类型存 +0x1c4; 按类型经 BlockMaterialMgr::getEntity 取 omod 资源
+     存 +0x1d4; 随后对实体 +0x184 不透明节点写缩放/偏移 1.0,1.0,0,0. */
+  f01c4_u32 = (uint32_t)type;
+  char const* path = 0;
+  switch ((int)type) {
+    case 2: path = "particles/gongjian/body2.omod"; break;
+    case 1: path = "particles/gongjian/body.omod"; break;
+    case 3: path = "itemmods/12057/body.omod"; break;
+    default: break;
+  }
+  if (path != 0) {
+    BlockMaterialMgr *const mgr = Ogre::Singleton<BlockMaterialMgr>::ms_Singleton;
+    f01d4_ptr = (uint32_t)mgr->getEntity(path);
+  }
+  uintptr_t entity = f01d4_ptr;
+  if (entity != 0) {
+    uintptr_t sub = *(uintptr_t *)(entity + 0x184);
+    if (sub != 0) {
+      *(float *)(sub + 0x228) = 1.0f;
+      *(float *)(sub + 0x22c) = 1.0f;
+      *(float *)(sub + 0x230) = 0.0f;
+      *(float *)(sub + 0x234) = 0.0f;
+    }
+  }
+  return;
 }
 
 // ---- setShootingActor @ 00d59fe8

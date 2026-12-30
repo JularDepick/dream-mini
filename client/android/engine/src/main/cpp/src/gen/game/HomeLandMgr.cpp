@@ -17,6 +17,7 @@
 #include "game/World.h"
 #include "game/WorldManager.h"
 #include "game/ClientManager.h"
+#include "game/ClientAccountMgr.h"
 #include "game/phys_globals.h"
 #include "game/g16_globals.h"
 #include "gen/net/netrt_globals.h"
@@ -26,6 +27,9 @@
 #include <cstring>
 
 extern "C" undefined4 *g_DefManager_singleton;
+
+/* 原库 0x0067d9e9 gFunc_IsMyHomeGardenWorldType(long long, int), 受控桩. */
+extern "C" int gFunc_IsMyHomeGardenWorldType(...);
 
 /* 原库目标 typeinfo 槽 (镜像 0x01b6fbf0, typeinfo for WorldSignsContainer), GOT 间接槽, 运行期填充. */
 static int32_t g_homeLandTiWorldSignsContainer = 0;
@@ -389,12 +393,45 @@ void HomeLandMgr::SyncPrayStageToClient(int arg1)
       static_cast<PacketReliability>(3));
 }
 
-void HomeLandMgr::SyncPrayTreeInfoToClient(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int)
+// ---- SyncPrayTreeInfoToClient @ 00b0f404 ----
+void HomeLandMgr::SyncPrayTreeInfoToClient(int a1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a2, int a3)
 {
+  /* 先回写宿主编号/树编号/阶段到管理端, 再组装祈福树信息消息广播给周边客户端. */
+  SetPrayHostUin(a3);
+  SetPrayTreeID(a2);
+  SetPrayStage(a1);
+  game::hc::PB_PrayTreeInfoHC pb;
+  pb.set_stage(a1);
+  pb.set_treeId(a2);
+  pb.set_hostuin(a3);
+  GameNetManager::getInstance()->sendBroadCast(
+      game::common::PB_HOME_PRAY_INFO_HC,
+      *reinterpret_cast<google::protobuf::Message const *>(&pb), 0, true,
+      static_cast<PacketReliability>(3));
 }
 
-void HomeLandMgr::SyncPrayTreeTimeToClient(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+// ---- SyncPrayTreeTimeToClient @ 00b0f54c ----
+void HomeLandMgr::SyncPrayTreeTimeToClient(int a1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a2)
 {
+  /* g_pPlayerCtrl 为空则不下发; 本机祈福宿主编号与收件人一致时, 走脚本回调 ShowPrayTimeTip. */
+  ClientActor *const player = netrt::gsingleton<ClientActor>(netrt::kSlotPlayerCtrl);
+  if (player == 0) {
+    return;
+  }
+  if (f0028_u32 == static_cast<unsigned int>(a1)) {
+    Ogre::ScriptVM *const vm = Ogre::ScriptVM::game();
+    if (vm != 0) {
+      vm->callFunction("ShowPrayTimeTip", "is", f0020_u32, a2.c_str());
+    }
+    return;
+  }
+  game::hc::PB_PrayTreeTimeUpdateHC pb;
+  pb.set_stage(static_cast<int32_t>(f0020_u32));
+  pb.set_treeTime(a2);
+  GameNetManager::getInstance()->sendToClient(
+      a1, static_cast<game::common::ePBMsgCode>(0x17d0),
+      *reinterpret_cast<google::protobuf::Message const *>(&pb), 0, true,
+      static_cast<PacketReliability>(3), static_cast<PacketPriority>(1), 0);
 }
 
 void HomeLandMgr::UpdateHomeLandRanchInfosFromHost(game::hc::PB_HomelandRanchInfoHC)
@@ -919,8 +956,32 @@ int HomeLandMgr::spawnPet(int, _cg_tmpl_std_basic_string_char_std_char_traits_ch
   return (int)0;
 }
 
+// ---- tick @ 00b0cb2c ----
 void HomeLandMgr::tick()
 {
+  traverseSelfBuildChunk();
+  if (f0038_ptr == 0) {
+    return;
+  }
+  World *const world = reinterpret_cast<World *>(static_cast<uintptr_t>(f0038_ptr));
+  ClientAccountMgr *const acct = netrt::accountMgr();
+  if (acct == 0) {
+    return;
+  }
+  uint32_t const uin = acct->getUin();
+  uint64_t const worldId =
+      (static_cast<uint64_t>(*reinterpret_cast<uint32_t const *>(reinterpret_cast<char *>(world) + 0x0c)) << 32)
+      | *reinterpret_cast<uint32_t const *>(reinterpret_cast<char *>(world) + 0x08);
+  if (!gFunc_IsMyHomeGardenWorldType(worldId, static_cast<int>(uin))) {
+    return;
+  }
+  if (f01d4_u32 < 0x12du) {
+    f01d4_u32++;
+  } else {
+    f01d4_u32 = 0;
+    saveHomeLandFBS();
+    f01d4_u32++;
+  }
 }
 
 void HomeLandMgr::traverseSelfBuildChunk()

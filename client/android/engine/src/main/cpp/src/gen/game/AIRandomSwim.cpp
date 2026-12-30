@@ -5,6 +5,7 @@
 #include "gen/game/ActorLocoMotion.h"
 #include "gen/game/WCoord.h"
 #include "gen/th_abi.h"
+#include "common/stubs.h"
 
 
 
@@ -84,8 +85,32 @@ void AIRandomSwim::reset()
   return;
 }
 
+// ---- update @ 0x006b92bc ----
 void AIRandomSwim::update()
 {
+  /* 原库 f0010 自增; GenRandomInt(0,20) 命中 <=4 且 f0010 超过 f000c 后, 经 mob+0xa8 的
+     运动体在 this+0x18 处的坐标上找随机目标块; 命中后把目标块坐标写回 f0014 指向的生物,
+     再清零 f0010. 未命中或未达阈值时直接返回. */
+  f0010_u32 = f0010_u32 + 1;
+  if (GenRandomInt(0, 0x14) > 4) {
+    return;
+  }
+  if (f0010_u32 <= f000c_u32) {
+    return;
+  }
+  ActorLocoMotion *const loco =
+      reinterpret_cast<ActorLocoMotion *>(*(uint32_t *)((uintptr_t)f0008_u32 + 0xa8));
+  WCoord *const target = reinterpret_cast<WCoord *>(&f0018_u32);
+  /* 原库依据 loco 调用返回值是否为零决定是否写回目标, 桩头签名为 void, 此处按同文件先例忽略返回值. */
+  loco->findRandTargetBlock(*target, 8, 4, 0, 10);
+  if (f0014_u32 != 0) {
+    uint8_t *const mob = reinterpret_cast<uint8_t *>((uintptr_t)f0014_u32);
+    mob[0x134] = 1;
+    *(uint32_t *)(mob + 0x118) = f0018_u32;
+    *(uint32_t *)(mob + 0x11c) = f001c_u32;
+    *(uint32_t *)(mob + 0x120) = f0020_u32;
+  }
+  f0010_u32 = 0;
 }
 
 AIRandomSwim::AIRandomSwim(ClientMob* a1, int a2)

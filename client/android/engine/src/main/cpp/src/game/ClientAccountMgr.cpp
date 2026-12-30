@@ -573,18 +573,19 @@ uint32_t ClientAccountMgr::toggleWorldType(int64_t v1) {
 }
 
 // ---- getCurWorldDesc @ 009ff35c  (_ZN16ClientAccountMgr15getCurWorldDescEv)
-void ClientAccountMgr::getCurWorldDesc() {
+uint32_t ClientAccountMgr::getCurWorldDesc() {
   uint64_t uVar1;
+  uint32_t uFound;
 
   if (fld_0x3c_i32() == 1) {
     uVar1 = getHGWorldList();
-    stub_WorldList_findWorldDesc((int)(uintptr_t)uVar1, (int)((uint64_t)uVar1 >> 0x20), fld_0x30_u32(), fld_0x34_u32());
+    uFound = (uint32_t)(uintptr_t)stub_WorldList_findWorldDesc((int)(uintptr_t)uVar1, (int)((uint64_t)uVar1 >> 0x20), fld_0x30_u32(), fld_0x34_u32());
   }
   else {
     uVar1 = getMyWorldList();
-    stub_WorldList_findWorldDesc((int)(uintptr_t)uVar1, (int)((uint64_t)uVar1 >> 0x20), fld_0x30_u32(), fld_0x34_u32());
+    uFound = (uint32_t)(uintptr_t)stub_WorldList_findWorldDesc((int)(uintptr_t)uVar1, (int)((uint64_t)uVar1 >> 0x20), fld_0x30_u32(), fld_0x34_u32());
   }
-  return;
+  return uFound;
 }
 
 // ---- syncWorldDesc @ 009ff384  (_ZN16ClientAccountMgr13syncWorldDescExc)

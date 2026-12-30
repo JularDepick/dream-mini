@@ -3,6 +3,8 @@
 #include "gen/game/WorldFurnaceOxy.h"
 #include "gen/game/World.h"
 #include "gen/th_abi.h"
+#include "gen/game/GameEventQue.h"
+#include "gen/net/netrt_globals.h"
 
 WorldFurnaceOxy::WorldFurnaceOxy()
 {
@@ -33,6 +35,12 @@ void WorldFurnaceOxy::afterChangeGrid(int)
 
 void WorldFurnaceOxy::onAttachUI()
 {
+  f0008_u8 = 1;
+  netrt::gameEventQue()->postBackpackChange(0x5dc0);
+  netrt::gameEventQue()->postBackpackChange(0x5dc1);
+  netrt::gameEventQue()->postBackpackChange(0x5dc2);
+  netrt::gameEventQue()->postBackPackAttribChange();
+  return;
 }
 
 // ---- onDetachUI @ 0071c950

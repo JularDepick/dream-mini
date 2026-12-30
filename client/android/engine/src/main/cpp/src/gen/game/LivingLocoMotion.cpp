@@ -4,6 +4,12 @@
 #include "gen/th_abi.h"
 #include "gen/game/_rebuild32.h"
 
+namespace {
+/* 原库 RTTI 源/目标 typeinfo 取 GOT 槽 0x01bb68b8 / 0x01bb6900, 宿主侧按恒等转换占位. */
+static int32_t iTiClientActor = 0;
+static int32_t iTiClientPlayer = 0;
+}  // namespace
+
 LivingLocoMotion::LivingLocoMotion()
 {
 }
@@ -16,8 +22,60 @@ LivingLocoMotion::~LivingLocoMotion()
   return;
 }
 
+/* tick @ 006a0fd0, DB 里的 0069f2f8 为析构地址 */
 void LivingLocoMotion::tick()
 {
+  ActorLocoMotion::tick();
+  float const f98 = rb_asf(0x3f7ae148u);
+  float v7c = fld_0x7c_f32() * f98;
+  fld_0x7c_f32() = v7c;
+  float const v80 = fld_0x80_f32() * f98;
+  fld_0x80_f32() = v80;
+  float v84 = fld_0x84_f32() * f98;
+  fld_0x84_f32() = v84;
+  if (v7c < 0.0f) {
+    v7c = rb_asf(rb_fb(v7c) + 0x80000000u);
+  }
+  if (v7c < rb_asf(0x3f000000u)) {
+    fld_0x7c_f32() = 0.0f;
+  }
+  if (v84 < 0.0f) {
+    v84 = rb_asf(rb_fb(v84) + 0x80000000u);
+  }
+  if (v84 < rb_asf(0x3f000000u)) {
+    fld_0x84_f32() = 0.0f;
+  }
+  uintptr_t const vt = *reinterpret_cast<uintptr_t *>(this);
+  int const blocked = reinterpret_cast<int (*)(void *)>(
+      *reinterpret_cast<uintptr_t *>(vt + thVSlot<0x5c>()))(this);
+  if (blocked != 0) {
+    clearTarget();
+    *thAt<0xf8, uint32_t>(this) = 0;
+    *thAt<0xf4, uint32_t>(this) = 0;
+    fld_0x05_u8() = 0;
+  } else if (*thAt<0x118, float>(this) >= 0.0f) {
+    updateMoveTarget();
+  }
+  ClientActor *const actor = fld_0xa4_actor();
+  if (*thAt<0x8b, uint8_t>(actor) != 0) {
+    UpdateClimbTree();
+  } else {
+    updateJumping();
+    float const f8 = *thAt<0xf8, float>(this) * f98;
+    *thAt<0xf8, float>(this) = f8;
+    float const f4 = *thAt<0xf4, float>(this) * f98;
+    *thAt<0xf4, float>(this) = f4;
+    moveEntityWithHeading(f8, f4);
+  }
+  ClientActor *const actor2 = fld_0xa4_actor();
+  if (*thAt<0xa5, uint8_t>(actor2) != 0) {
+    float v = fld_0x80_f32();
+    if (v < 0.0f) {
+      fld_0x80_f32() = v * rb_asf(0x3f19999au);
+    }
+  }
+  collideWithNearbyActors();
+  return;
 }
 
 // ---- gotoPosition @ 006a11e8 ----
@@ -138,12 +196,64 @@ void LivingLocoMotion::setTarget(WCoord const& arg1, float arg2)
   return;
 }
 
+/* updateJetpackMove @ 0069fed4: +0x5 置位且 +0xa4 对象 +0x38/+0x3c 全零时, 可转成 ClientPlayer 则把 +0x80 乘 13.0. */
 void LivingLocoMotion::updateJetpackMove()
 {
+  if (fld_0x05_u8() == 0) {
+    return;
+  }
+  ClientActor *const actor = fld_0xa4_actor();
+  if ((*thAt<0x38, uint32_t>(actor) | *thAt<0x3c, uint32_t>(actor)) != 0) {
+    return;
+  }
+  uintptr_t const cast = __dynamic_cast(
+      actor, *reinterpret_cast<uint32_t *>(&iTiClientActor),
+      *reinterpret_cast<uint32_t *>(&iTiClientPlayer), 0);
+  if (cast != 0) {
+    fld_0x80_f32() = fld_0x80_f32() * rb_asf(0x41500000u);
+  }
+  return;
 }
 
+/* updateJumping @ 0069ff1c */
 void LivingLocoMotion::updateJumping()
 {
+  if (static_cast<int32_t>(fld_0x08_u32()) > 0) {
+    fld_0x08_u32() -= 1;
+  }
+  if (fld_0x05_u8() == 0 && fld_0x04_u8() == 0) {
+    fld_0x08_u32() = 0;
+    return;
+  }
+  ClientActor *const actor = fld_0xa4_actor();
+  if ((*thAt<0x38, uint32_t>(actor) | *thAt<0x3c, uint32_t>(actor)) != 0) {
+    fld_0x08_u32() = 0;
+    return;
+  }
+  bool useActor = fld_0xa9_u8() != 0;
+  if (!useActor) {
+    useActor = (fld_0xaa_u8() != 0) || (fld_0xab_u8() != 0);
+  }
+  if (!useActor) {
+    useActor = isOnLadder();
+  }
+  if (useActor) {
+    if (*thAt<0xcd, uint8_t>(actor) == 0) {
+      fld_0x80_f32() = fld_0x80_f32() + rb_asf(0x40800000u);
+    } else {
+      fld_0x80_f32() = fld_0x80_f32() - rb_asf(0x40800000u);
+    }
+    return;
+  }
+  if (fld_0x08_u32() != 0) {
+    return;
+  }
+  int32_t duration = 0;
+  if (prepareJump(duration) != 0) {
+    doJump();
+    fld_0x08_u32() = static_cast<uint32_t>(duration);
+  }
+  return;
 }
 
 undefined4 LivingLocoMotion::updateMoveTarget()

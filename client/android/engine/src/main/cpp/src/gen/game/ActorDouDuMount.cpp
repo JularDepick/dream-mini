@@ -84,8 +84,22 @@ void ActorDouDuMount::_vt206()
 {
 }
 
+// ---- OnActorDouDuDismounted @ 0x00ce7d84 ----
+// 与 OnActorDouDuMounted 互为反操作: 已挂载标记非 0 且挂载对象非空, 其对象头整字
+// 落在 [0xfffff262, 3] 区间时, 清掉挂载标记并回调 "onActorDouDuDismounted" 脚本事件.
 undefined4 ActorDouDuMount::OnActorDouDuDismounted()
 {
+  if (f0428_u8 != 0 && f0210_ptr != 0) {
+    int32_t const v = *reinterpret_cast<int32_t *>((uintptr_t)f0210_ptr);
+    if (static_cast<uint32_t>(v + 0xfffff262u) <= 3u) {
+      f0428_u8 = 0;
+      Ogre::ScriptVM *const vm = Ogre::ScriptVM::game();
+      if (vm != 0) {
+        vm->callFunction("onActorDouDuDismounted", (char const *)0);
+      }
+    }
+  }
+  return (undefined4)0;
 }
 
 undefined4 ActorDouDuMount::OnActorDouDuMounted()
@@ -153,24 +167,29 @@ void ActorDouDuMount::setZoomByUseSkill()
 {
 }
 
-void ActorDouDuMount_subvt1::index2Grid(int)
+void ActorDouDuMount_subvt1::index2Grid(int a1)
 {
+  reinterpret_cast<ActorHorse *>(reinterpret_cast<char *>(this) + (-716))->ActorHorse::index2Grid(a1);
 }
 
-void ActorDouDuMount_subvt1::afterChangeGrid(int)
+void ActorDouDuMount_subvt1::afterChangeGrid(int a1)
 {
+  reinterpret_cast<ActorHorse *>(reinterpret_cast<char *>(this) + (-716))->ActorHorse::afterChangeGrid(a1);
 }
 
-void ActorDouDuMount_subvt1::canPutItem(int)
+void ActorDouDuMount_subvt1::canPutItem(int a1)
 {
+  reinterpret_cast<ActorHorse *>(reinterpret_cast<char *>(this) + (-716))->ActorHorse::canPutItem(a1);
 }
 
 void ActorDouDuMount_subvt1::onAttachUI()
 {
+  reinterpret_cast<ActorContainerMob *>(reinterpret_cast<char *>(this) + (-716))->ActorContainerMob::onAttachUI();
 }
 
 void ActorDouDuMount_subvt1::onDetachUI()
 {
+  reinterpret_cast<ActorContainerMob *>(reinterpret_cast<char *>(this) + (-716))->ActorContainerMob::onDetachUI();
 }
 
 undefined4 ActorDouDuMount_subvt1::onInsertItem(BackPackGrid const&, int, int)
@@ -183,8 +202,9 @@ undefined4 ActorDouDuMount_subvt1::onExtractItem(int)
   return (undefined4)0;
 }
 
-void ActorDouDuMount_subvt1::onSubtractItem(BackPackGrid*, int)
+void ActorDouDuMount_subvt1::onSubtractItem(BackPackGrid* a1, int a2)
 {
+  reinterpret_cast<BaseContainer *>(this)->BaseContainer::onSubtractItem(reinterpret_cast<uintptr_t>(&a1), a2, 0);
 }
 
 undefined4 ActorDouDuMount_subvt1::getGridCount()

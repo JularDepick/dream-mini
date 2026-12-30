@@ -15,8 +15,15 @@ ActorEventListen::~ActorEventListen()
   return;
 }
 
-void ActorEventListen::OnEvent(char const*, ObserverEvent const*)
+static inline intptr_t stub_Ogre_LogSetCurParam(...) { return 0; }
+static inline intptr_t stub_Ogre_LogMessage(...) { return 0; }
+
+void ActorEventListen::OnEvent(char const *name, ObserverEvent const *)
 {
+  /* 原库 0x00d8ff08: 先置日志上下文 (本文件路径, 行 50, 级别 2), 再按默认分支打印未定义事件名. */
+  stub_Ogre_LogSetCurParam(
+      (uintptr_t)"F:/trunk/env2/client/miniGame/iworld/actors/event/ActorEventListen.cpp", 50, 2);
+  stub_Ogre_LogMessage((uintptr_t)"[OnEvent] not define : eventname=%s", (uintptr_t)name);
 }
 
 // ---- Init @ 00d8ff60

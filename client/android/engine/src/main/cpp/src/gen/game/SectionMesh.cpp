@@ -3,6 +3,7 @@
 #include "gen/game/SectionMesh.h"
 #include "gen/game/SectionSubMesh.h"
 #include "gen/game/WCoord.h"
+#include "gen/fs/MemStat.h"
 #include "gen/th_abi.h"
 #include "gen/game/_rebuild32.h"
 #include "gen/th_abi.h"
@@ -117,8 +118,22 @@ void SectionMesh::intersectRay(Ogre::IntersectType, Ogre::Ray const&, float*)
   return;
 }
 
-void SectionMesh::getMemStat(MemStat&)
+void SectionMesh::getMemStat(MemStat& a1)
 {
+  /* 先记自身 0x14c 字节, 再遍历 +0x114/+0x118 的子网格指针数组,
+     逐元素走虚槽 0x20 取其占用字节数累加, 最后 end(). */
+  MemStat *const stat = reinterpret_cast<MemStat *>(uintptr_t(&a1));
+  stat->begin();
+  stat->addSize(0x14cu);
+  unsigned int *const begin = reinterpret_cast<unsigned int *>(gameSlotOf(*thAt<0x114, unsigned int>(this)));
+  unsigned int *const end = reinterpret_cast<unsigned int *>(gameSlotOf(*thAt<0x118, unsigned int>(this)));
+  for (unsigned int *it = begin; it != end; ++it) {
+    SectionSubMesh *const elem = reinterpret_cast<SectionSubMesh *>(gameSlotOf(*it));
+    uintptr_t const sz =
+        (*(uintptr_t (*)(void *))(*(uintptr_t *)elem + thVSlot<0x20>()))((void *)elem);
+    stat->addSize(static_cast<unsigned int>(sz));
+  }
+  stat->end();
 }
 
 // ---- clearSectionOffset @ 009a82a4
@@ -250,8 +265,17 @@ void SectionMesh::setSectionOffsetY(int arg1)
   return;
 }
 
-void SectionMesh::setWorldBounds(WCoord const&, WCoord const&)
+void SectionMesh::setWorldBounds(WCoord const& a1, WCoord const& a2)
 {
+  /* 原库把两 WCoord 转浮点后各轴取中点存 +0x98..+0xa0, 半跨度存 +0xa4..+0xac. */
+  float *const base = reinterpret_cast<float *>(this);
+  base[0x98 / 4] = (static_cast<float>(a1.x) + static_cast<float>(a2.x)) / 2.0f;
+  base[0x9c / 4] = (static_cast<float>(a1.y) + static_cast<float>(a2.y)) / 2.0f;
+  base[0xa0 / 4] = (static_cast<float>(a1.z) + static_cast<float>(a2.z)) / 2.0f;
+  base[0xa4 / 4] = (static_cast<float>(a2.x) - static_cast<float>(a1.x)) / 2.0f;
+  base[0xa8 / 4] = (static_cast<float>(a2.y) - static_cast<float>(a1.y)) / 2.0f;
+  base[0xac / 4] = (static_cast<float>(a2.z) - static_cast<float>(a1.z)) / 2.0f;
+  return;
 }
 
 unsigned int SectionMesh::m_VertDecl = 0;
@@ -260,8 +284,9 @@ unsigned int SectionMesh::m_VertFmt = 0;
 
 unsigned char SectionMesh::ms_GenMeshForThread = 0;
 
-void SectionMesh_subvt1::printMemStat(_cg_ph_sFILE*)
+void SectionMesh_subvt1::printMemStat(_cg_ph_sFILE* a1)
 {
+  reinterpret_cast<Ogre::RenderableObject *>(reinterpret_cast<char *>(this) + (-224))->Ogre::RenderableObject::printMemStat(a1);
 }
 
 void SectionMesh_subvt1::_vt1()

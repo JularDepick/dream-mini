@@ -6,9 +6,12 @@
 #include "game/World.h"
 #include "gen/game/ContainerMecha.h"
 #include "gen/game/WorldContainerMgr.h"
+#include "gen/game/VehicleWorld.h"
 
 static int32_t iTiWorldContainer = 0; /* 原库 GOT 槽 0x01bb6920, typeinfo for WorldContainer */
 static int32_t iTiContainerMecha = 0; /* 原库 GOT 槽 0x01bb7328, typeinfo for ContainerMecha */
+static int32_t iTiWorld = 0; /* 原库 GOT 槽 0x01bb6bc0, typeinfo for World */
+static int32_t iTiVehicleWorld = 0; /* 原库 GOT 槽 0x01bb6bc4, typeinfo for VehicleWorld */
 
 ContainerActioner::ContainerActioner()
 {
@@ -47,8 +50,22 @@ void ContainerActioner::onDetachUI()
   return;
 }
 
-void ContainerActioner::enterWorld(World*)
+// ---- enterWorld @ 0x00dc8fcc
+void ContainerActioner::enterWorld(World* arg1)
 {
+  /* 原库 0x00dc8fcc: 先问世界是否载具世界; 不是则把世界指针存 +0x20 返回;
+     是则动态转型为 VehicleWorld 存 +0x24, 再经虚槽 58(getRealWorld) 取真实世界指针
+     存 +0x20; 原库对 vt[58] 是否为本类实现做了一次判等, 本类实现即直读 +0x610 字段. */
+  if (arg1->isVehicleWorld() == 0) {
+    f0020_ptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg1));
+    return;
+  }
+  VehicleWorld* const vw = reinterpret_cast<VehicleWorld*>(__dynamic_cast(
+      arg1, *reinterpret_cast<uint32_t*>(&iTiWorld),
+      *reinterpret_cast<uint32_t*>(&iTiVehicleWorld), 0));
+  f0024_ptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vw));
+  f0020_ptr = static_cast<uint32_t>(vw->getRealWorld());
+  return;
 }
 
 // ---- leaveWorld @ 00dc8f80 ----

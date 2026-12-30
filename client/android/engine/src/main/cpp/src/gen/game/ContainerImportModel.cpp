@@ -199,8 +199,49 @@ void ContainerImportModel::resetEntityBySyncData(_cg_tmpl_std_basic_string_char_
 {
 }
 
-void ContainerImportModel::convertRotateByBluePrint(int)
+void ContainerImportModel::convertRotateByBluePrint(int n1)
 {
+  /* 0x00dd9814: 按蓝图朝向 n1 在 f0058(0..3 模型朝向状态) 上迁移, 末尾走虚槽 vt[3]
+     afterChangeGrid(-1); 原库在槽位指向本类 afterChangeGrid 时跳过调用. */
+  uint32_t const s = f0058_u32;
+  switch (n1) {
+    case 1:
+      if (s == 0) f0058_u32 = 2;
+      else if (s == 1) f0058_u32 = 3;
+      else if (s == 2) f0058_u32 = 1;
+      break;
+    case 2:
+      if (s == 0) f0058_u32 = 1;
+      else if (s == 1) f0058_u32 = 0;
+      else if (s == 2) f0058_u32 = 3;
+      break;
+    case 3:
+      if (s == 0) f0058_u32 = 3;
+      else if (s == 1) f0058_u32 = 2;
+      else if (s == 2) f0058_u32 = 0;
+      break;
+    case 4:
+      if (s == 0) f0058_u32 = 1;
+      else if (s == 1) f0058_u32 = 0;
+      break;
+    case 5:
+      if (s == 2) f0058_u32 = 3;
+      break;
+    case 6:
+      if (s == 0) f0058_u32 = 3;
+      else if (s == 1) f0058_u32 = 2;
+      else if (s == 2) f0058_u32 = 1;
+      break;
+    case 7:
+      if (s == 0) f0058_u32 = 2;
+      else if (s == 1) f0058_u32 = 3;
+      else if (s == 2) f0058_u32 = 0;
+      break;
+    default:
+      break;
+  }
+  afterChangeGrid(-1);
+  return;
 }
 
 void ContainerImportModel::updateEntity()

@@ -2,6 +2,8 @@
 // class: SaplingMaterial
 #include "gen/game/SaplingMaterial.h"
 #include "gen/th_abi.h"
+#include "game/World.h"
+#include "game/gt13_globals.h"
 
 SaplingMaterial::SaplingMaterial()
 {
@@ -95,8 +97,28 @@ undefined4 SaplingMaterial::isSameSaplingAround(World*, int, int, int)
   return (undefined4)0;
 }
 
-void SaplingMaterial::markOrGrowMarked(World*, WCoord const&)
+// ---- markOrGrowMarked @ 006de4b0
+void SaplingMaterial::markOrGrowMarked(World* world, WCoord const& pos)
 {
+  if (f0008_u32 == 0x17cu) {
+    growSpecialThicketTree(world, pos);
+    return;
+  }
+  if (world->getBlockData(reinterpret_cast<uintptr_t>(&pos)) > 1) {
+    growTree(world, pos);
+    return;
+  }
+  if (CanTreeGrow(world, pos) == 0) {
+    return;
+  }
+  world->setBlockData(reinterpret_cast<uintptr_t>(&pos), 2, 6);
+  WCoord neighbor;
+  neighbor.x = pos.x + g_DirectionCoord[15];
+  neighbor.y = pos.y + g_DirectionCoord[16];
+  neighbor.z = pos.z + g_DirectionCoord[17];
+  world->setBlockAll(reinterpret_cast<uintptr_t>(&neighbor),
+      static_cast<int>(f0008_u32), 4, 3, false);
+  return;
 }
 
 // ---- newObject @ 006c41c4 ----

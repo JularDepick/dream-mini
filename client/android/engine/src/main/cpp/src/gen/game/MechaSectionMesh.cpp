@@ -43,8 +43,9 @@ void MechaSectionMesh::setLight(float arg1, float arg2)
   return;
 }
 
-void MechaSectionMesh_subvt1::printMemStat(_cg_ph_sFILE*)
+void MechaSectionMesh_subvt1::printMemStat(_cg_ph_sFILE* a1)
 {
+  reinterpret_cast<Ogre::RenderableObject *>(reinterpret_cast<char *>(this) + (-224))->Ogre::RenderableObject::printMemStat(a1);
 }
 
 void MechaSectionMesh_subvt1::_vt1()

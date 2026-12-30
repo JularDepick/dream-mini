@@ -35,6 +35,17 @@ void ActorMoonMount::load(uintptr_t p1, int n2)
 
 void ActorMoonMount::tick()
 {
+  ActorHorse::tick();
+  /* 两个冷却浮点各按 0.05f 递减, 余量不足 1e-5f 时归零. */
+  float *cd1 = thAt<0x41c, float>(this);
+  float v1 = *cd1 - 0.05f;
+  *cd1 = (v1 > 1e-5f) ? v1 : 0.0f;
+  float *cd2 = thAt<0x424, float>(this);
+  if (*cd2 > 1e-5f) {
+    float v2 = *cd2 - 0.05f;
+    *cd2 = (v2 > 1e-5f) ? v2 : 0.0f;
+  }
+  return;
 }
 
 void ActorMoonMount::update(float)
@@ -92,8 +103,24 @@ void ActorMoonMount::getHorseFlySkills(float *param_2)
   return;
 }
 
-void ActorMoonMount::checkBindPlayer(bool)
+void ActorMoonMount::checkBindPlayer(bool a1)
 {
+  ActorHorse::checkBindPlayer(a1);
+  /* +0x90 对象的虚槽 vt[8] 判定非空则返回; 否则 +0x2f4 计数大于 0 返回,
+     +0x210 首字技能号不在 {3479,3480} 返回, 最后置 needClear. */
+  uint32_t obj = *thAt<0x90, uint32_t>(this);
+  if (obj != 0) {
+    uint32_t vptr = *reinterpret_cast<uint32_t *>((uintptr_t)obj);
+    typedef uint32_t (*SlotPred)(uint32_t);
+    SlotPred fn = reinterpret_cast<SlotPred>(*reinterpret_cast<uint32_t *>((uintptr_t)vptr + 8));
+    if (fn(obj) != 0) return;
+  }
+  if (*thAt<0x2f4, int32_t>(this) > 0) return;
+  uint32_t mount = *thAt<0x210, uint32_t>(this);
+  int32_t skill = *reinterpret_cast<int32_t *>((uintptr_t)mount);
+  if ((uint32_t)(skill + 0xfffff269u) > 1) return;
+  ClientActor::setNeedClear(0);
+  return;
 }
 
 void ActorMoonMount::_vt205()
@@ -106,6 +133,18 @@ void ActorMoonMount::_vt206()
 
 void ActorMoonMount::OnActorMoonDismounted()
 {
+  /* 与 OnActorMoonMounted 对称: +0x430 置位且 +0x210 对象非空、其首字技能号在 {3479,3480} 内时,
+     清标志并回调 Lua onActorMoonDismounted. */
+  uint32_t obj = *thAt<0x210, uint32_t>(this);
+  if (*thAt<0x430, uint8_t>(this) != 0 && obj != 0) {
+    int32_t skill = *reinterpret_cast<int32_t *>((uintptr_t)obj);
+    if ((uint32_t)(skill + 0xfffff269u) <= 1) {
+      *thAt<0x430, uint8_t>(this) = 0;
+      Ogre::ScriptVM *vm = Ogre::ScriptVM::game();
+      vm->callFunction("onActorMoonDismounted", (const char *)0);
+    }
+  }
+  return;
 }
 
 void ActorMoonMount::OnActorMoonMounted()
@@ -155,24 +194,29 @@ void ActorMoonMount::setSkillCD(int n1, float f)
   }
 }
 
-void ActorMoonMount_subvt1::index2Grid(int)
+void ActorMoonMount_subvt1::index2Grid(int a1)
 {
+  reinterpret_cast<ActorHorse *>(reinterpret_cast<char *>(this) + (-716))->ActorHorse::index2Grid(a1);
 }
 
-void ActorMoonMount_subvt1::afterChangeGrid(int)
+void ActorMoonMount_subvt1::afterChangeGrid(int a1)
 {
+  reinterpret_cast<ActorHorse *>(reinterpret_cast<char *>(this) + (-716))->ActorHorse::afterChangeGrid(a1);
 }
 
-void ActorMoonMount_subvt1::canPutItem(int)
+void ActorMoonMount_subvt1::canPutItem(int a1)
 {
+  reinterpret_cast<ActorHorse *>(reinterpret_cast<char *>(this) + (-716))->ActorHorse::canPutItem(a1);
 }
 
 void ActorMoonMount_subvt1::onAttachUI()
 {
+  reinterpret_cast<ActorContainerMob *>(reinterpret_cast<char *>(this) + (-716))->ActorContainerMob::onAttachUI();
 }
 
 void ActorMoonMount_subvt1::onDetachUI()
 {
+  reinterpret_cast<ActorContainerMob *>(reinterpret_cast<char *>(this) + (-716))->ActorContainerMob::onDetachUI();
 }
 
 undefined4 ActorMoonMount_subvt1::onInsertItem(BackPackGrid const&, int, int)
@@ -185,8 +229,9 @@ undefined4 ActorMoonMount_subvt1::onExtractItem(int)
   return (undefined4)0;
 }
 
-void ActorMoonMount_subvt1::onSubtractItem(BackPackGrid*, int)
+void ActorMoonMount_subvt1::onSubtractItem(BackPackGrid* a1, int a2)
 {
+  reinterpret_cast<BaseContainer *>(this)->BaseContainer::onSubtractItem(reinterpret_cast<uintptr_t>(&a1), a2, 0);
 }
 
 undefined4 ActorMoonMount_subvt1::getGridCount()

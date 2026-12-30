@@ -27,8 +27,27 @@ undefined4 HWBodyARSDKData::getBoneCount()
   return 0xf;
 }
 
-undefined4 HWBodyARSDKData::copy(HWBodyARSDKData const*)
+undefined4 HWBodyARSDKData::copy(HWBodyARSDKData const* p1)
 {
+  /* 原库先逐字搬 +0x04/+0x08/+0x0c/+0x10, 再按源对象五个数组指针与长度重设本对象;
+     末尾 r0 原样透传最后一次 setCenter 的返回值. */
+  if (p1 == 0) {
+    return (undefined4)0;
+  }
+  *thAt<0x10, uint32_t>(this) = *thAt<0x10, uint32_t>(p1);
+  *thAt<0xc, uint32_t>(this) = *thAt<0xc, uint32_t>(p1);
+  *thAt<0x8, uint32_t>(this) = *thAt<0x8, uint32_t>(p1);
+  *thAt<0x4, uint32_t>(this) = *thAt<0x4, uint32_t>(p1);
+  setCoordinates(reinterpret_cast<float const *>(*thAt<0x14, uint32_t>(p1)),
+                 (int)*thAt<0x18, uint32_t>(p1));
+  setConfidences(reinterpret_cast<float const *>(*thAt<0x1c, uint32_t>(p1)),
+                 (int)*thAt<0x20, uint32_t>(p1));
+  setExistences(reinterpret_cast<int const *>(*thAt<0x24, uint32_t>(p1)),
+                (int)*thAt<0x28, uint32_t>(p1));
+  setViewMatrix(reinterpret_cast<float const *>(*thAt<0x2c, uint32_t>(p1)),
+                (int)*thAt<0x30, uint32_t>(p1));
+  return (undefined4)setCenter(reinterpret_cast<float const *>(*thAt<0x34, uint32_t>(p1)),
+                              (int)*thAt<0x38, uint32_t>(p1));
 }
 
 bool HWBodyARSDKData::isCenterValid()
@@ -61,8 +80,21 @@ void HWBodyARSDKData::onRecycle()
   return;
 }
 
-void HWBodyARSDKData::recycle(HWBodyARSDKData*)
+void HWBodyARSDKData::recycle(HWBodyARSDKData* p1)
 {
+  /* 池未满时把对象挂到空闲链头 (链域 +0x3c 串下一个) 并累加计数, 池满则就地析构再释放. */
+  if (p1 == 0) {
+    return;
+  }
+  if (s_PoolSize < s_MaxPoolSize) {
+    ++s_PoolSize;
+    *thAt<0x3c, uint32_t>(p1) = head;
+    head = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(p1));
+    return;
+  }
+  p1->~HWBodyARSDKData();
+  ::operator delete(reinterpret_cast<void *>(p1));
+  return;
 }
 
 int HWBodyARSDKData::setCenter(float const*, int)

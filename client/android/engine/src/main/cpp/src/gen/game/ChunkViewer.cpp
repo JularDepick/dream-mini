@@ -5,6 +5,7 @@
 #include "gen/game/WCoord.h"
 #include "gen/gnustl_abi.h"
 #include "data/RecordPkgManager.h"
+#include <algorithm>
 #include <cstdint>
 
 ChunkViewer::ChunkViewer()
@@ -151,6 +152,27 @@ void ChunkViewer::sortLoadChunks()
 
 void ChunkViewer::sortLoadChunks2()
 {
+  /* 原库先把中心 X/Z 写入比较基准全局 0x1c01284/0x1c01294, 再对 +0xc 的
+     ChunkIndex 向量(8 字节, x@0 z@4)按到中心的平方距离升序排序; 比较器
+     LessThan@0x99f019 的判据为 (x-cx)^2+(z-cz)^2 较小者靠前. */
+  uintptr_t const self = reinterpret_cast<uintptr_t>(this);
+  int32_t const cx = *reinterpret_cast<int32_t *>(self);
+  int32_t const cz = *reinterpret_cast<int32_t *>(self + 4);
+  *reinterpret_cast<int32_t *>(0x1c01284) = cx;
+  *reinterpret_cast<int32_t *>(0x1c01294) = cz;
+  gnustl_abi::Vec &chunks = *reinterpret_cast<gnustl_abi::Vec *>(self + 0x0c);
+  if ((chunks.end - chunks.begin) / 8 <= 1) {
+    return;
+  }
+  struct Idx { int32_t x; int32_t z; };
+  Idx *lo = reinterpret_cast<Idx *>(static_cast<uintptr_t>(chunks.begin));
+  Idx *hi = reinterpret_cast<Idx *>(static_cast<uintptr_t>(chunks.end));
+  std::sort(lo, hi, [cx, cz](Idx const &a, Idx const &b) {
+    int64_t da = (int64_t)(a.x - cx) * (a.x - cx) + (int64_t)(a.z - cz) * (a.z - cz);
+    int64_t db = (int64_t)(b.x - cx) * (b.x - cx) + (int64_t)(b.z - cz) * (b.z - cz);
+    return da < db;
+  });
+  return;
 }
 
 void ChunkViewer::updateChunkView(World* a1, WCoord const& a2, int a3)

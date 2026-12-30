@@ -81,8 +81,18 @@ char BTManager::LoadLuaScripts()
   return (char)0;
 }
 
+// ---- Release @ 0x00fb70b0 ----
 void BTManager::Release()
 {
+  // 原库先清 +0x04 的启用字节, 再用 +0x08 的脚本机注销 "BTCreator"/"BTreeCreator" 用户类型
+  // (第三实参为 0), 接着转 +0x10 的 BTreeCreator::Release, 最后调 lua 侧 BehaviorTreeRelease.
+  *thAt<0x4, uint8_t>(this) = 0;
+  Ogre::ScriptVM *const vm =
+      reinterpret_cast<Ogre::ScriptVM *>(static_cast<uintptr_t>(*thAt<0x8, uint32_t>(this)));
+  vm->setUserTypePointer("BTCreator", "BTreeCreator", 0);
+  reinterpret_cast<BTreeCreator *>((char *)thAt<0x10>(this))->Release();
+  vm->callFunction("BehaviorTreeRelease", "");
+  return;
 }
 
 // ---- Tick @ 0x00fb70f0 ----

@@ -4,6 +4,7 @@
 #include "gen/th_abi.h"
 #include "game/World.h"
 #include "gen/game/WCoord.h"
+#include "gen/game/WorldContainerMgr.h"
 
 ComparatorMaterial::ComparatorMaterial()
 {
@@ -52,8 +53,17 @@ void ComparatorMaterial::blockTick(World *world, WCoord const &pos)
   return;
 }
 
-void ComparatorMaterial::onBlockRemoved(World*, WCoord const&, int, int)
+void ComparatorMaterial::onBlockRemoved(World* a1, WCoord const& a2, int a3, int a4)
 {
+  /* 原库先转调 BlockMaterial::onBlockRemoved; 世界容器管理器非空时销毁该格容器; 最后通知输出方块. */
+  BlockMaterial::onBlockRemoved(a1, a2, a3, a4);
+  WorldContainerMgr *mgr =
+      reinterpret_cast<WorldContainerMgr *>(static_cast<uintptr_t>(a1->getContainerMgr()));
+  if (mgr != 0) {
+    mgr->destroyContainer(a2);
+  }
+  notifyOutputBlocks(a1, a2);
+  return;
 }
 
 undefined4 ComparatorMaterial::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

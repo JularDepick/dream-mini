@@ -1352,8 +1352,104 @@ void ActorBody::putonCustomEquipPart(EquipmentPartDef*, int, int)
 {
 }
 
-void ActorBody::putonNormalEquip(int)
+// ---- 0x00cd3df0 (无符号本地函数): 物品 -> 装备槽位 ----
+// 原库: DefManager::getToolDef(itemID) 命中时按 ToolDef +0x44 映射 (8->0, 9->1, 0xa->2,
+// 0xb->3, 0x10->4), 否则返回 6.
+static uint32_t getEquipSlotByItemId(int itemID)
 {
+  DefManager *const dm = Ogre::Singleton<DefManager>::ms_Singleton;
+  if (dm == 0) {
+    return 6;
+  }
+  uintptr_t const toolDef = static_cast<uintptr_t>(dm->getToolDef(itemID));
+  if (toolDef == 0) {
+    return 6;
+  }
+  switch (*reinterpret_cast<uint32_t *>(toolDef + 0x44)) {
+    case 8:
+      return 0;
+    case 9:
+      return 1;
+    case 0xa:
+      return 2;
+    case 0xb:
+      return 3;
+    case 0x10:
+      return 4;
+    default:
+      return 6;
+  }
+}
+
+// ---- putonNormalEquip @ 0x00cd8ce0 ----
+// 原库: 物品映射成槽位 (超过 5 返回); 取贴图路径后要求 +0x110 为正且字节 1 为 0, 记下槽位
+// 物品; 特殊武器物品 (0x2fde..0x2fee / 0x2fad..0x2fb2) 先解绑并释放 +0x54, 再把 pifeng01
+// 皮肤显示并设贴图; 其余先 getSkinPart/clearEquipSlot, 有物品时显示并设贴图再把
+// "%s%.2d" 皮肤隐藏, 物品为 0 时只显示 getSkinPart 得到的皮肤.
+void ActorBody::putonNormalEquip(int itemID)
+{
+  const uint32_t slot = getEquipSlotByItemId(itemID);
+  if ((int)slot > 5) {
+    return;
+  }
+  char skinBuf[0x40];
+  char pathBuf[0x100];
+  getTexPath(pathBuf, static_cast<EQUIP_SLOT_TYPE>(slot), itemID);
+  const uint32_t flag = f0110_u32;
+  if ((int)flag <= 0 || ((flag >> 8) & 0xff) != 0) {
+    return;
+  }
+  *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(this) + 0xf4 + slot * 4) = (uint32_t)itemID;
+  const bool special = ((uint32_t)(itemID - 0x2fde) <= 0x10u) || ((uint32_t)(itemID - 0x2fad) <= 5u);
+  if (special) {
+    uintptr_t obj = rbGetPtrSlot(f0054_ptr);
+    if (obj != 0) {
+      uintptr_t const ent = rbGetPtrSlot(f0060_ptr);
+      if (ent != 0) {
+        reinterpret_cast<Ogre::Entity *>(ent)->unbindObject(
+            reinterpret_cast<Ogre::MovableObject *>(obj));
+        obj = rbGetPtrSlot(f0054_ptr);
+      }
+      if (obj != 0) {
+        uintptr_t const vtbl = *reinterpret_cast<uintptr_t *>(obj);
+        reinterpret_cast<void (*)(void *)>(*reinterpret_cast<uintptr_t *>(vtbl + 4))(
+            reinterpret_cast<void *>(obj));
+      }
+      f0054_ptr = 0;
+    }
+    Ogre::Model *model = reinterpret_cast<Ogre::Model *>(rbGetPtrSlot(f0048_ptr));
+    char *token = Ogre::FixedString::insert("pifeng01", -1);
+    model->showSkin(Ogre::FixedString(token), true);
+    Ogre::FixedString::release(token);
+    model = reinterpret_cast<Ogre::Model *>(rbGetPtrSlot(f0048_ptr));
+    token = Ogre::FixedString::insert("pifeng01", -1);
+    model->setSkinTexture(Ogre::FixedString(token), pathBuf, 0x200);
+    Ogre::FixedString::release(token);
+    return;
+  }
+  getSkinPart(skinBuf, static_cast<EQUIP_SLOT_TYPE>(slot), itemID);
+  clearEquipSlot(static_cast<EQUIP_SLOT_TYPE>(slot));
+  if (itemID != 0) {
+    Ogre::Model *model = reinterpret_cast<Ogre::Model *>(rbGetPtrSlot(f0048_ptr));
+    char *token = Ogre::FixedString::insert(skinBuf, -1);
+    model->showSkin(Ogre::FixedString(token), true);
+    Ogre::FixedString::release(token);
+    model = reinterpret_cast<Ogre::Model *>(rbGetPtrSlot(f0048_ptr));
+    token = Ogre::FixedString::insert(skinBuf, -1);
+    model->setSkinTexture(Ogre::FixedString(token), pathBuf, 0x200);
+    Ogre::FixedString::release(token);
+    static char const* const kSlotSkinDirs[6] = {"helmet", "breast", "legging", "shoe", "pifeng", ""};
+    std::sprintf(skinBuf, "%s%.2d", kSlotSkinDirs[slot], 0);
+    model = reinterpret_cast<Ogre::Model *>(rbGetPtrSlot(f0048_ptr));
+    token = Ogre::FixedString::insert(skinBuf, -1);
+    model->showSkin(Ogre::FixedString(token), false);
+    Ogre::FixedString::release(token);
+    return;
+  }
+  Ogre::Model *const model = reinterpret_cast<Ogre::Model *>(rbGetPtrSlot(f0048_ptr));
+  char *const token = Ogre::FixedString::insert(skinBuf, -1);
+  model->showSkin(Ogre::FixedString(token), true);
+  Ogre::FixedString::release(token);
 }
 
 void ActorBody::releaseCustomEquip()
@@ -2200,8 +2296,39 @@ ActorBody::syncBackgroundLoad()
   }
 }
 
-void ActorBody::takeoffCustomEquip(int)
+void ActorBody::takeoffCustomEquip(int slot)
 {
+  /* 原库 0x00cd8f08: 槽位物品记于 +0xf4+slot*4; 普通装备先经 getEquipSlotByItemId 反查清槽,
+     随后清 0x64..0xa8 三组关联对象: 实体解绑后经虚表槽 1 释放并清槽及 +0x48 关联槽. */
+  char *const baseThis = reinterpret_cast<char *>(this);
+  uint32_t const equipped = *reinterpret_cast<uint32_t *>(baseThis + 0xf4 + (uint32_t)slot * 4u);
+  if (equipped != 0 && isNormalEquip((int)equipped) != 0) {
+    uint32_t const mapped = getEquipSlotByItemId((int)equipped);
+    if (mapped > 5u) {
+      *reinterpret_cast<uint32_t *>(baseThis + 0xf4 + (uint32_t)slot * 4u) = 0;
+    } else {
+      clearEquipSlot(static_cast<EQUIP_SLOT_TYPE>(mapped));
+      *reinterpret_cast<uint32_t *>(baseThis + 0xf4 + (uint32_t)slot * 4u) = 0;
+    }
+  }
+  for (uint32_t base = 0x64 + (uint32_t)slot * 12u; base < 0x70 + (uint32_t)slot * 12u; base += 4u) {
+    uintptr_t obj = *reinterpret_cast<uintptr_t *>(baseThis + base);
+    if (obj == 0) {
+      continue;
+    }
+    uintptr_t const ent = rbGetPtrSlot(f0060_ptr);
+    if (ent != 0) {
+      reinterpret_cast<Ogre::Entity *>(ent)->unbindObject(reinterpret_cast<Ogre::MovableObject *>(obj));
+    }
+    obj = *reinterpret_cast<uintptr_t *>(baseThis + base);
+    if (obj != 0) {
+      uintptr_t const vtbl = *reinterpret_cast<uintptr_t *>(obj);
+      reinterpret_cast<void (*)(void *)>(*reinterpret_cast<uintptr_t *>(vtbl + 4))(reinterpret_cast<void *>(obj));
+    }
+    *reinterpret_cast<uint32_t *>(baseThis + base) = 0;
+    *reinterpret_cast<uint32_t *>(baseThis + base + 0x48) = 0;
+  }
+  return;
 }
 
 void ActorBody::tick()

@@ -2,6 +2,8 @@
 // class: MpActorTrackerEntry
 #include "gen/game/MpActorTrackerEntry.h"
 #include "gen/th_abi.h"
+#include "gen/net/GameNetManager.h"
+#include "pb/generated/game_hc_pb.h"
 
 MpActorTrackerEntry::MpActorTrackerEntry()
 {
@@ -90,8 +92,16 @@ void MpActorTrackerEntry::sendActorEquipUpdateToClient(int, ClientActor*, int, i
 {
 }
 
-void MpActorTrackerEntry::sendActorLeaveToClient(int, long long)
+// ---- sendActorLeaveToClient @ 0x00a8e9d0
+void MpActorTrackerEntry::sendActorLeaveToClient(int uin, long long actorId)
 {
+  /* 组 ActorLeaveAOIHC(ObjID=64 位 actorId), 定向发给指定 uin; 可靠级 3, 优先级 1. */
+  game::hc::PB_ActorLeaveAOIHC pb;
+  pb.set_ObjID(static_cast<uint64_t>(actorId));
+  GameNetManager::getInstance()->sendToClient(uin,
+      static_cast<game::common::ePBMsgCode>(0x3f0),
+      *reinterpret_cast<google::protobuf::Message const *>(&pb), 0, true,
+      static_cast<PacketReliability>(3), static_cast<PacketPriority>(1), 0);
 }
 
 void MpActorTrackerEntry::sendActorMovementToClient(int, ClientActor*, float, float)

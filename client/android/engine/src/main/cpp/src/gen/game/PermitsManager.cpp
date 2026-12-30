@@ -818,8 +818,20 @@ void PermitsManager::sendCSOneAuthorityToClient(int, int, int)
 {
 }
 
-void PermitsManager::sendCSOneAuthorityToHost(int, int, int)
+/* ---- sendCSOneAuthorityToHost @ 00a716b8 ---- */
+void PermitsManager::sendCSOneAuthorityToHost(int a1, int a2, int a3)
 {
+  /* 组装单条云端权限: DataType=1, Authorities 追加一条(Uin/Type/Flag), 上交宿主. */
+  game::hc::PB_CSAuthorityHC pb;
+  pb.set_DataType(1);
+  game::common::PB_CSAuthorityData *const auth = pb.add_Authorities();
+  auth->set_Uin(a1);
+  auth->set_Type(a2);
+  auth->set_Flag(static_cast<uint32_t>(a3));
+  GameNetManager::getInstance()->sendToHost(
+      static_cast<game::common::ePBMsgCode>(0x1788),
+      *reinterpret_cast<google::protobuf::Message const *>(&pb), 0,
+      static_cast<PacketReliability>(3), static_cast<PacketPriority>(1));
 }
 
 /* ---- sendPermitMsg @ 00a70da4 ---- */

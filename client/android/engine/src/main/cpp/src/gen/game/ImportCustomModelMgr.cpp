@@ -195,8 +195,13 @@ void ImportCustomModelMgr::onSwitchAccountSucceed(int)
   return;
 }
 
-void ImportCustomModelMgr::preLoadMapImportCustomModelData(long long, int)
+// ---- preLoadMapImportCustomModelData @ 0x00769350 ----
+void ImportCustomModelMgr::preLoadMapImportCustomModelData(long long a1, int a2)
 {
+  /* 原库: +0 存 a1 高半(r2), +4 存 a2(r3); +0xc 取栈上传入的第三槽(当前签名未建模); 随后清空地图侧模型表. */
+  f0000_u32 = (uint32_t)((uint64_t)a1 >> 32);
+  f0004_u32 = (uint32_t)a2;
+  clearMapImportModels();
 }
 
 undefined4 ImportCustomModelMgr::reEncryptImportCustomModel(long long, int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)

@@ -2,6 +2,7 @@
 // class: AIBumpAttack
 #include "gen/game/AIBumpAttack.h"
 #include <cmath>
+#include "gen/th_abi.h"
 
 AIBumpAttack::AIBumpAttack()
 {
@@ -27,8 +28,21 @@ void AIBumpAttack::start()
 {
 }
 
+// ---- reset @ 0x006a573c ----
 void AIBumpAttack::reset()
 {
+  /* 原库 0x006a573c: 清本类 +0x14/+0x2c/+0x4c/+0x30/+0x34 五个计数槽, +0x24 置 0xc8,
+     清角色 +0x98 状态字的 0x400000 位, 最后调角色虚槽 vt[171] (+0x2ac) 传 (0, 0, 0x7f). */
+  f0014_u32 = 0;
+  f002c_u32 = 0;
+  f004c_u32 = 0;
+  f0030_u32 = 0;
+  f0034_u32 = 0;
+  f0024_u32 = 0xc8;
+  uintptr_t const actor = (uintptr_t)f0008_ptr;
+  *(uint32_t *)(actor + 0x98) &= 0xffbfffffU;
+  uintptr_t const vt = *(uintptr_t *)actor;
+  (*(void (*)(uintptr_t, uintptr_t, uintptr_t, uintptr_t))(vt + thVSlot<0x2ac>()))(actor, 0, 0, 0x7f);
 }
 
 void AIBumpAttack::update()

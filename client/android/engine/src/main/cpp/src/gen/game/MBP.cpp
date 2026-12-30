@@ -2,7 +2,25 @@
 // class: MBP
 #include "gen/game/MBP.h"
 #include "gen/game/BitArray.h"
+#include "gen/game/MBP_PairManager.h"
+#include "gen/game/Region.h"
+#include "gen/physics/physx_ptr_slot.h"
+#include "gen/physics/physx_shdfnd_Array.h"
 #include "gen/th_abi.h"
+
+namespace {
+/* MBP 区域记录 0x28 字节: +0x1c 区域对象指针槽 (与 BroadPhaseMBP::getRegions 视图一致). */
+struct MBPRegionRecordView
+{
+  unsigned int f0000_u32;   // +0x00
+  unsigned int mBounds[6];  // +0x04
+  unsigned int mRegionSlot; // +0x1c
+  unsigned int mActiveFlag; // +0x20
+  unsigned int mUserData;   // +0x24
+};
+static_assert(sizeof(MBPRegionRecordView) == 0x28, "MBP 区域记录步长");
+static_assert(offsetof(MBPRegionRecordView, mRegionSlot) == 0x1c, "MBP 区域记录 +0x1c");
+}
 
 MBP::MBP()
 {
@@ -49,8 +67,22 @@ uint MBP::addRegion(physx::PxBroadPhaseRegion const&, bool, physx::PxBounds3 con
   return (uint)0;
 }
 
-void MBP::addToOutOfBoundsArray(unsigned int)
+// ---- addToOutOfBoundsArray @ 0x01317828 ----
+// 原库: 越界对象数组为 +0x106c 起的三连 (data/size/capacity). 容量 (清 bit31) <= size 时
+// 调 Array<unsigned int>::growAndPushBack; 否则 data[size] = index 后 size++.
+void MBP::addToOutOfBoundsArray(unsigned int index)
 {
+  unsigned char *base = reinterpret_cast<unsigned char *>(this);
+  physx::shdfnd::ArrayHeader &arr = *reinterpret_cast<physx::shdfnd::ArrayHeader *>(base + 0x106c);
+  if ((arr.capacity & ~physx::shdfnd::kArrayNotOwnedBit) <= arr.size) {
+    reinterpret_cast<physx::shdfnd::Array<unsigned int> *>(&arr)->growAndPushBack(index);
+    return;
+  }
+  unsigned int *data = static_cast<unsigned int *>(physx_rt::ptrSlotGet(arr.data));
+  if (data != 0) {
+    data[arr.size] = index;
+  }
+  ++arr.size;
 }
 
 undefined4 MBP::finalize(physx::Bp::BroadPhaseMBP*)
@@ -58,8 +90,31 @@ undefined4 MBP::finalize(physx::Bp::BroadPhaseMBP*)
   return (undefined4)0;
 }
 
-void MBP::findOverlaps(physx::Bp::FilterGroup::Enum const*, bool const*)
+// ---- findOverlaps @ 0x013172a4 ----
+// 原库: 内嵌 MBP_PairManager (this+0x24) 的 +0x1c/+0x20/+0x24 依次写过滤组表, 对象数组槽,
+// 过滤 LUT; 再对每个带区域对象的记录调 Region::findOverlaps(pairManager).
+void MBP::findOverlaps(physx::Bp::FilterGroup::Enum const* groups, bool const* lut)
 {
+  unsigned char *base = reinterpret_cast<unsigned char *>(this);
+  const unsigned int nbRegions = *reinterpret_cast<const unsigned int *>(base);
+  const unsigned int objectsSlot = *reinterpret_cast<const unsigned int *>(base + 0x18);
+  physx_rt::ptrSlotSet(*reinterpret_cast<unsigned int *>(base + 0x40),
+      const_cast<physx::Bp::FilterGroup::Enum *>(groups));
+  *reinterpret_cast<unsigned int *>(base + 0x44) = objectsSlot;
+  physx_rt::ptrSlotSet(*reinterpret_cast<unsigned int *>(base + 0x48), const_cast<bool *>(lut));
+  const unsigned int regionsSlot = *reinterpret_cast<const unsigned int *>(base + 0xc);
+  if (nbRegions == 0) {
+    return;
+  }
+  MBP_PairManager *pairs = reinterpret_cast<MBP_PairManager *>(base + 0x24);
+  const unsigned char *cur = static_cast<const unsigned char *>(physx_rt::ptrSlotGet(regionsSlot));
+  for (unsigned int i = 0; i < nbRegions; ++i, cur += 0x28) {
+    const MBPRegionRecordView *record = reinterpret_cast<const MBPRegionRecordView *>(cur);
+    Region *region = static_cast<Region *>(physx_rt::ptrSlotGet(record->mRegionSlot));
+    if (region != 0) {
+      region->findOverlaps(*pairs);
+    }
+  }
 }
 
 // ---- freeBuffers @ 013170f8 ----
@@ -87,8 +142,24 @@ void MBP::preallocate(unsigned int, unsigned int, unsigned int)
 {
 }
 
+// ---- prepareOverlaps @ 0x0131a7bc ----
+// 原库: 对每个带区域对象的记录调 Region::prepareOverlaps.
 void MBP::prepareOverlaps()
 {
+  const unsigned char *base = reinterpret_cast<const unsigned char *>(this);
+  const unsigned int nbRegions = *reinterpret_cast<const unsigned int *>(base);
+  if (nbRegions == 0) {
+    return;
+  }
+  const unsigned int regionsSlot = *reinterpret_cast<const unsigned int *>(base + 0xc);
+  const unsigned char *cur = static_cast<const unsigned char *>(physx_rt::ptrSlotGet(regionsSlot));
+  for (unsigned int i = 0; i < nbRegions; ++i, cur += 0x28) {
+    const MBPRegionRecordView *record = reinterpret_cast<const MBPRegionRecordView *>(cur);
+    Region *region = static_cast<Region *>(physx_rt::ptrSlotGet(record->mRegionSlot));
+    if (region != 0) {
+      region->prepareOverlaps();
+    }
+  }
 }
 
 // ---- purgeHandles @ 0x01317138 ----

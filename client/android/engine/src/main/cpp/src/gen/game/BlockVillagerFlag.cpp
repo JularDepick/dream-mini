@@ -3,7 +3,10 @@
 #include "gen/game/BlockVillagerFlag.h"
 #include "gen/game/WCoord.h"
 #include "gen/game/BaseSection.h"
+#include "gen/game/BlockMaterialMgr.h"
+#include "ogre/core/OgreSingleton.h"
 #include "gen/physics/CollisionDetect.h"
+#include <cstdio>
 
 // ---- BlockVillagerFlag @ 006f25a4 ----
 BlockVillagerFlag::BlockVillagerFlag()
@@ -18,8 +21,21 @@ BlockVillagerFlag::~BlockVillagerFlag()
 {
 }
 
-void BlockVillagerFlag::init(int)
+// ---- init @ 0x006f28f4
+void BlockVillagerFlag::init(int arg1)
 {
+  ModelBlockMaterial::init(arg1);
+  BlockMaterialMgr *const mgr = Ogre::Singleton<BlockMaterialMgr>::ms_Singleton;
+  /* 方块定义 (+0xc) 里的 +0xb0 是方块名称串, +0x1c4 是所属 GameMod. */
+  uint32_t const def = f000c_u32;
+  char const *const baseName = (char const *)(uintptr_t)(*(uint32_t *)(uintptr_t)(def + 0xb0));
+  GameMod *const gameMod = (GameMod *)(uintptr_t)(*(uint32_t *)(uintptr_t)(def + 0x1c4));
+
+  f00a8_u32 = (uint32_t)mgr->createRenderMaterial(baseName, gameMod, 1, (BlockDrawType)0, 0, 0);
+  /* 第二个材质名是 "<方块名>_on", 画法类型换成 1. */
+  char onName[256];
+  std::sprintf(onName, "%s_on", baseName);
+  f00ac_u32 = (uint32_t)mgr->createRenderMaterial(onName, gameMod, 1, (BlockDrawType)1, 0, 0);
 }
 
 // ---- getClassName @ 0x006f21ec
@@ -34,8 +50,15 @@ int BlockVillagerFlag::getGeomName()
   return (int)(uintptr_t)"villagerflag";
 }
 
-void BlockVillagerFlag::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void BlockVillagerFlag::createBlockMesh(BaseSection *section, WCoord const &coord, SectionMesh *mesh)
 {
+  int32_t const *c = reinterpret_cast<int32_t const *>(&coord);
+  uint16_t const *cell = section->getBlock(c[0], c[1], c[2]);
+  uint16_t const v = *cell;
+  if (getPartIndex((int)(v >> 12)) != 0) {
+    return;
+  }
+  ModelBlockMaterial::createBlockMesh(section, coord, mesh);
 }
 
 void BlockVillagerFlag::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)

@@ -26,6 +26,16 @@ void ContainerRegionReplicator::enterWorld(World*)
 
 void ContainerRegionReplicator::leaveWorld()
 {
+  /* 原库 0x708f54: +0x20 所指对象虚槽 2 返回 0 时, 先标脏相对方块 (0x708f40). */
+  uint32_t const p = *thAt<0x20, uint32_t>(this);
+  if (p != 0) {
+    typedef int (*Vt2)(void *);
+    Vt2 const f = *reinterpret_cast<Vt2 const *>(*reinterpret_cast<uintptr_t const *>(p) +
+                                                thVSlot<0x8>());
+    if (f(reinterpret_cast<void *>(static_cast<uintptr_t>(p))) == 0) {
+      markRelativeBlocksForUpdate();
+    }
+  }
 }
 
 // ---- getObjType @ 00708e0c

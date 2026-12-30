@@ -2,6 +2,9 @@
 // class: BlockGiantBattleTotem
 #include "gen/game/BlockGiantBattleTotem.h"
 #include "gen/th_abi.h"
+#include "gen/game/BlockMaterialMgr.h"
+#include "ogre/core/OgreSingleton.h"
+#include <cstdio>
 
 // ---- BlockGiantBattleTotem @ 00db3610
 BlockGiantBattleTotem::BlockGiantBattleTotem()
@@ -16,8 +19,29 @@ BlockGiantBattleTotem::~BlockGiantBattleTotem()
 {
 }
 
-void BlockGiantBattleTotem::init(int)
+void BlockGiantBattleTotem::init(int n1)
 {
+  ModelBlockMaterial::init(n1);
+
+  uint32_t const def = *thAt<0xc, uint32_t>(this);
+  BlockMaterialMgr *const mgr = Ogre::Singleton<BlockMaterialMgr>::ms_Singleton;
+  GameMod *const gameMod = reinterpret_cast<GameMod *>(static_cast<uintptr_t>(
+      *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(def + 0x1c4))));
+  char buf[256];
+  char baseName[256];
+  int n3 = 0;
+  this->getBaseTexName(buf, reinterpret_cast<BlockDef const *>(def), n3);
+  snprintf(baseName, sizeof(baseName), "%s", buf);
+
+  snprintf(buf, sizeof(buf), "%s_red", baseName);
+  f00a8_u32 = (uint32_t)mgr->createRenderMaterial(
+      buf, gameMod, n3, static_cast<BlockDrawType>(0), 0, 0);
+  snprintf(buf, sizeof(buf), "%s_blue", baseName);
+  f00ac_u32 = (uint32_t)mgr->createRenderMaterial(
+      buf, gameMod, n3, static_cast<BlockDrawType>(0), 0, 0);
+  snprintf(buf, sizeof(buf), "%s_white", baseName);
+  f00b0_u32 = (uint32_t)mgr->createRenderMaterial(
+      buf, gameMod, n3, static_cast<BlockDrawType>(0), 0, 0);
 }
 
 // ---- getClassName @ 0x00db350c

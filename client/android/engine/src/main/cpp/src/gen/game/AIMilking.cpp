@@ -62,8 +62,18 @@ void AIMilking::start()
   return;
 }
 
+// ---- reset @ 0x006b4760
 void AIMilking::reset()
 {
+  /* 原库 0x006b4760: 清宿主 +0x98 的 0x8000 位, 走宿主虚槽 +0x14c 传行为号 0x1b,
+     最后把宿主 +0x268 的清零. 该槽在已恢复的 ClientActor 虚表映射之外, 按原库偏移直调. */
+  uintptr_t const owner = static_cast<uintptr_t>(f0008_ptr);
+  *reinterpret_cast<uint32_t *>(owner + 0x98) &= 0xFFFF7FFFu;
+  uintptr_t const fn = *reinterpret_cast<uintptr_t *>(
+      *reinterpret_cast<uintptr_t *>(owner) + thVSlot<0x14c>());
+  (reinterpret_cast<void (*)(uintptr_t, int)>(fn))(owner, 0x1b);
+  *reinterpret_cast<uint32_t *>(owner + 0x268) = 0;
+  return;
 }
 
 // ---- update @ 006b4690

@@ -4,10 +4,16 @@
 #include "game/phys_globals.h"
 #include "game/WorldManager.h"
 #include "gen/th_abi.h"
+#include "gen/net/GameNetManager.h"
+#include "gen/render/Ogre_ScriptVM.h"
+#include "pb/generated/game_hc_pb.h"
+#include "pb/generated/game_common_pb.h"
+#include "ogre/core/OgreSingleton.h"
 #include "gen/game/_rebuild32.h"
 #include "gen/game/WCoord.h"
 #include "gen/game/ActorVehicleAssemble.h"
 #include "gen/game/ClientActor.h"
+#include "game/ClientPlayer.h"
 #include "gen/game/FloatingTextMgr.h"
 #include "gen/physics/physx_BigConvexData.h"
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
@@ -166,12 +172,31 @@ void TransferMgr::notifyTransferUIByHost(game::hc::PB_OpenUIHC& param_2)
   return;
 }
 
-void TransferMgr::openTransferUI(bool, int, WCoord const&, ActorVehicleAssemble*)
+void TransferMgr::openTransferUI(bool a1, int a2, WCoord const& a3, ActorVehicleAssemble* a4)
 {
+  /* 仅当本次标记与 +8 记录不同且非 0 时, 按 (编号, 坐标, 载具) 查传送点并打开 UI, 末尾回写 +8 标记. */
+  int32_t const flag = a1 ? 1 : 0;
+  if (flag != 0 && flag != static_cast<int32_t>(*thAt<0x8, uint8_t>(this))) {
+    TransferMgr *const mgr = Ogre::Singleton<TransferMgr>::ms_Singleton;
+    const int id = (int)mgr->getTransferDefIDByMap(a2, a3, a4);
+    if (id > 0) {
+      Ogre::ScriptVM::game()->callFunction("OpenTransferUI_C", "i", id);
+    }
+  }
+  *thAt<0x8, uint8_t>(this) = static_cast<uint8_t>(flag);
 }
 
-void TransferMgr::openTransferUI(int, WCoord const&, ActorVehicleAssemble*)
+// ---- openTransferUI @ 0x00a72f54 ----
+// 原库: 经 Ogre::Singleton<TransferMgr>::ms_Singleton 按 (arg1, 坐标, 载具) 找传送点编号,
+// 编号为正时调 lua 脚本 OpenTransferUI_C("i", 编号).
+void TransferMgr::openTransferUI(int arg1, WCoord const& arg2, ActorVehicleAssemble* arg3)
 {
+  TransferMgr *const mgr = Ogre::Singleton<TransferMgr>::ms_Singleton;
+  const int id = (int)mgr->getTransferDefIDByMap(arg1, arg2, arg3);
+  if (id <= 0) {
+    return;
+  }
+  Ogre::ScriptVM::game()->callFunction("OpenTransferUI_C", "i", id);
 }
 
 void TransferMgr::parseTransfer(jsonxx::Object&, char const*)
@@ -243,12 +268,42 @@ undefined4 TransferMgr::updateTransferStatus(int status, WCoord const& pos, int 
   return 1;
 }
 
-void TransferMgr::updateTransferStatusByClient(game::hc::PB_TransferNameTipHC&)
+// ---- updateTransferStatusByClient @ 0x00a723f8 ----
+// 原库: 按 SrcID 查传送点记录, 找到则置 +0x1c 标志, 把消息里的名称/提示/显示名/状态
+// 写进记录 (+4/+8 串, +0x34 字节, +0xc 整数); isRemote 为假时把这条消息广播给主机.
+void TransferMgr::updateTransferStatusByClient(game::hc::PB_TransferNameTipHC& pb)
 {
+  char *const def = reinterpret_cast<char *>(this->getTransferDef(pb.SrcID(), false));
+  if (def == 0) {
+    return;
+  }
+  *thAt<0x1c, unsigned char>(this) = 1;
+  *reinterpret_cast<std::string *>(def + 4) = pb.TransferName();
+  *reinterpret_cast<std::string *>(def + 8) = pb.TransferTip();
+  *(def + 0x34) = pb.ShowName() ? 1 : 0;
+  *reinterpret_cast<int *>(def + 0xc) = pb.Status();
+  if (isRemote() == 0) {
+    GameNetManager *const net = GameNetManager::getInstance();
+    net->sendBroadCast(game::common::PB_TRANSFER_STATUS_HC,
+        *reinterpret_cast<google::protobuf::Message const *>(&pb), 0, true,
+        static_cast<PacketReliability>(3));
+  }
 }
 
-void TransferMgr::updateTransferStatusByHost(game::hc::PB_TransferNameTipHC&)
+// ---- updateTransferStatusByHost @ 0x00a723a8 ----
+// 原库: 按 SrcID 查传送点记录, 找到则置 +0x1c 标志, 把消息里的名称/提示/显示名/状态
+// 写进记录 (+4/+8 串, +0x34 字节, +0xc 整数).
+void TransferMgr::updateTransferStatusByHost(game::hc::PB_TransferNameTipHC& pb)
 {
+  char *const def = reinterpret_cast<char *>(this->getTransferDef(pb.SrcID(), false));
+  if (def == 0) {
+    return;
+  }
+  *thAt<0x1c, unsigned char>(this) = 1;
+  *reinterpret_cast<std::string *>(def + 4) = pb.TransferName();
+  *reinterpret_cast<std::string *>(def + 8) = pb.TransferTip();
+  *(def + 0x34) = pb.ShowName() ? 1 : 0;
+  *reinterpret_cast<int *>(def + 0xc) = pb.Status();
 }
 
 undefined4 TransferMgr::updateTransferVehicle(int, ActorVehicleAssemble*)
@@ -256,8 +311,32 @@ undefined4 TransferMgr::updateTransferVehicle(int, ActorVehicleAssemble*)
   return (undefined4)0;
 }
 
-void TransferMgr::useItemForTransfer(ClientPlayer*, int, int)
+void TransferMgr::useItemForTransfer(ClientPlayer* player, int a2, int a3)
 {
+  /* 创造模式或玩家为空时直接返回; 按 a2 查传送点记录, 遍历其内层列表, 命中 id=a3 且启用项后扣除背包物品. */
+  if (g_WorldMgr != 0 && reinterpret_cast<WorldManager *>(g_WorldMgr)->isGodMode()) {
+    return;
+  }
+  if (player == 0) {
+    return;
+  }
+  char *const def = reinterpret_cast<char *>(this->getTransferDef(a2, false));
+  if (def == 0) {
+    return;
+  }
+  uintptr_t begin = *reinterpret_cast<uint32_t *>(def + 0x38);
+  uintptr_t end = *reinterpret_cast<uint32_t *>(def + 0x3c);
+  for (uintptr_t e = begin; e != end; e += 0x18) {
+    int32_t *const elem = reinterpret_cast<int32_t *>(e);
+    if (elem[0] != a3) {
+      continue;
+    }
+    if (*reinterpret_cast<uint8_t *>(e + 0x14) == 0) {
+      continue;
+    }
+    player->removeBackpackItem(elem[2], elem[3]);
+    break;
+  }
 }
 
 undefined4 TransferMgr::writeToJsonFile(int, bool)

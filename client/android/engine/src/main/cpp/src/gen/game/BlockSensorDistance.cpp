@@ -6,6 +6,11 @@
 #include "gen/th_abi.h"
 #include "game/ClientPlayer.h"
 #include "gen/game/RenderBlockMaterial.h"
+#include "gen/game/BlockMaterial.h"
+#include "gen/game/BlockMaterialMgr.h"
+#include "ogre/core/OgreSingleton.h"
+#include "gen/game/WCoord.h"
+#include "game/gt13_globals.h"
 
 // ---- BlockSensorDistance @ 006e0a30 ----
 BlockSensorDistance::BlockSensorDistance()
@@ -22,8 +27,22 @@ BlockSensorDistance::~BlockSensorDistance()
 {
 }
 
-void BlockSensorDistance::init(int)
+// ---- init @ 0x006e1470 ----
+void BlockSensorDistance::init(int arg1)
 {
+  SolidBlockMaterial::init(arg1);
+  /* 与 DoorMaterial::init 同形: 无渲染物化开关置位时不再建材质. */
+  if (BlockMaterial::m_LoadOnlyLogic != 0) {
+    return;
+  }
+  /* 方块定义(+0xc)的 +0x1c4 是所属 GameMod, 四向红外材质各存一份. */
+  uint32_t const def = f000c_u32;
+  BlockMaterialMgr *const mgr = Ogre::Singleton<BlockMaterialMgr>::ms_Singleton;
+  GameMod *const mod = (GameMod *)(uintptr_t)(*(uint32_t *)(uintptr_t)(def + 0x1c4));
+  f00a8_u32 = (uint32_t)mgr->createRenderMaterial("infrared_top", mod, 1, (BlockDrawType)0, 0, 0);
+  f00ac_u32 = (uint32_t)mgr->createRenderMaterial("infrared_off", mod, 1, (BlockDrawType)0, 0, 0);
+  f00b0_u32 = (uint32_t)mgr->createRenderMaterial("infrared_bottom", mod, 1, (BlockDrawType)0, 0, 0);
+  f00b4_u32 = (uint32_t)mgr->createRenderMaterial("infrared_side", mod, 1, (BlockDrawType)0, 0, 0);
 }
 
 // ---- getClassName @ 0x006e058c
@@ -85,8 +104,25 @@ void BlockSensorDistance::onBlockAdded(World* a1, WCoord const& a2)
   return;
 }
 
-void BlockSensorDistance::onBlockRemoved(World*, WCoord const&, int, int)
+void BlockSensorDistance::onBlockRemoved(World* a1, WCoord const& a2, int, int)
 {
+  /* 原库: 世界非空时读本块数据保留低三位写回, notifyBlockSides 通知本格,
+     再沿 g_DirectionCoord 六个方向邻格各 notifyBlockSides 一次. */
+  if (a1 == 0) {
+    return;
+  }
+  uintptr_t const pos = reinterpret_cast<uintptr_t>(&a2);
+  int const data = a1->getBlockData(pos);
+  a1->setBlockData(pos, data & 7, 3);
+  a1->notifyBlockSides(pos, (int)f0008_u32);
+  int32_t const *c = reinterpret_cast<int32_t const *>(&a2);
+  for (int i = 0; i < 6; ++i) {
+    WCoord np;
+    np.x = c[0] + g_DirectionCoord[3 * i];
+    np.y = c[1] + g_DirectionCoord[3 * i + 1];
+    np.z = c[2] + g_DirectionCoord[3 * i + 2];
+    a1->notifyBlockSides(reinterpret_cast<uintptr_t>(&np), (int)f0008_u32);
+  }
 }
 
 void BlockSensorDistance::onBlockPlacedBy(World* a1, WCoord const& a2, ClientPlayer* a3)

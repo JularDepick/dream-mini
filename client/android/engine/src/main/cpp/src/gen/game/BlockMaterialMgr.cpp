@@ -8,6 +8,7 @@
 #include "gen/render/Ogre_FixedString.h"
 #include "gen/game/RenderBlockMaterial.h"
 #include "gen/game/BlockMaterial.h"
+#include "gen/gnustl_abi.h"
 #include "game/DefManager.h"
 #include "ogre/core/OgreSingleton.h"
 
@@ -294,8 +295,23 @@ BlockMaterialMgr::resetBlockSettingAtt()
   }
 }
 
-void BlockMaterialMgr::saveBlockSettingAtt(_cg_tmpl_std_vector_int_std_allocator_int&)
+void BlockMaterialMgr::saveBlockSettingAtt(_cg_tmpl_std_vector_int_std_allocator_int& outVec)
 {
+  /* 原库遍历 +0x134/+0x138 的材质指针向量, 对每个 f00a0 非负的材质,
+     把 f0008 + (f00a0 << 18) 打包压入输出 int 向量. */
+  gnustl_abi::Vec &out = *reinterpret_cast<gnustl_abi::Vec *>(&outVec);
+  uint32_t base = f0134_u32;
+  uint32_t const count = (f0138_u32 - base) >> 2;
+  for (uint32_t i = 0; i < count; i++) {
+    BlockMaterial *const mat = *reinterpret_cast<BlockMaterial **>(base + i * 4);
+    if (mat == 0) continue;
+    int const setting = (int)mat->f00a0_u32;
+    if (setting < 0) continue;
+    uint32_t const packed = mat->f0008_u32 + ((uint32_t)setting << 18);
+    uint32_t const at = gnustl_abi::vec_push_slot(out, 4);
+    *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(at)) = packed;
+  }
+  return;
 }
 
 void BlockMaterialMgr::tickCS()

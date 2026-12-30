@@ -3,6 +3,9 @@
 #include "gen/game/BlockClaw.h"
 #include "gen/game/VehicleWorld.h"
 #include "gen/th_abi.h"
+#include "gen/game/BlockMaterial.h"
+#include "gen/game/BlockMaterialMgr.h"
+#include "ogre/core/OgreSingleton.h"
 
 // ---- BlockClaw @ 0x00d9d0d0 ----
 BlockClaw::BlockClaw() : ModelBlockMaterial()
@@ -20,8 +23,29 @@ BlockClaw::~BlockClaw()
   return;
 }
 
-void BlockClaw::init(int)
+// ---- init @ 0x00d9d194
+// 先调 BlockMaterial::init; 无渲染物化开关置位时跳过; 否则以方块定义名拼 "_on"/"_off"
+// 两段后缀各建一次渲染材质, 结果分别存入 +0xa4 / +0xa8.
+void BlockClaw::init(int arg1)
 {
+  BlockMaterial::init(arg1);
+  if (BlockMaterial::m_LoadOnlyLogic != 0)
+  {
+    return;
+  }
+  uint32_t const def = f000c_u32;
+  BlockMaterialMgr *const mgr = Ogre::Singleton<BlockMaterialMgr>::ms_Singleton;
+  GameMod *const gameMod = reinterpret_cast<GameMod *>(static_cast<uintptr_t>(
+      *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(def + 0x1c4))));
+  char const *const baseName = reinterpret_cast<char const *>(static_cast<uintptr_t>(
+      *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(def + 0xb0))));
+  char buf[256];
+  snprintf(buf, sizeof(buf), "%s%s", baseName, "_on");
+  f00a4_u32 = static_cast<uint32_t>(mgr->createRenderMaterial(
+      buf, gameMod, 1, static_cast<BlockDrawType>(0), 0, 0));
+  snprintf(buf, sizeof(buf), "%s%s", baseName, "_off");
+  f00a8_u32 = static_cast<uint32_t>(mgr->createRenderMaterial(
+      buf, gameMod, 1, static_cast<BlockDrawType>(0), 0, 0));
 }
 
 // ---- getClassName @ 0x00d9ce1c

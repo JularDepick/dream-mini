@@ -45,6 +45,9 @@ void SceneArea::update()
 
 void SceneArea::getActorArray(tagOBJ_TYPE a1, _cg_tmpl_std_vector_long_long_std_allocator_long_long a2)
 {
+  /* 原库把对象类型映射成分组下标后, 交 +0x10 槽 (vt[4]) 按分组下标取该组 actor id 表. */
+  getActorArrayByIdx((int)objTypeToIndex(a1), a2);
+  return;
 }
 
 int SceneArea::getActorArrayByIdx(int, _cg_tmpl_std_vector_long_long_std_allocator_long_long&)

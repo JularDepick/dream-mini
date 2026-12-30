@@ -11,6 +11,9 @@
 #include "gen/physics/CollisionDetect.h"
 #include "game/World.h"
 
+static int32_t iTiWorld = 0; /* 原库 GOT 槽 0x01bb6bc0, typeinfo for World */
+static int32_t iTiVehicleWorld = 0; /* 原库 GOT 槽 0x01bb6bc4, typeinfo for VehicleWorld */
+
 // ---- BlockJointArmPrismatic @ 00dc294c ----
 BlockJointArmPrismatic::BlockJointArmPrismatic()
 {
@@ -122,8 +125,20 @@ undefined4 BlockJointArmPrismatic::onTrigger(World*, WCoord const&, DirectionTyp
   return (undefined4)0;
 }
 
-void BlockJointArmPrismatic::onNotify(World*, WCoord const&, int)
+/* 0x00dc3714: world 为空或按 typeinfo 转 VehicleWorld 失败时走 onNotifyWorld,
+   否则走 onNotifyVehicleWorld. 目标侧不建模 RTTI, 转换恒等. */
+void BlockJointArmPrismatic::onNotify(World* arg1, WCoord const& arg2, int arg3)
 {
+  if (arg1 != 0) {
+    VehicleWorld *const pVehicleWorld = reinterpret_cast<VehicleWorld *>(__dynamic_cast(arg1,
+        *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&iTiWorld)),
+        *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&iTiVehicleWorld)), 0));
+    if (pVehicleWorld != 0) {
+      onNotifyVehicleWorld(pVehicleWorld, arg2, arg3);
+      return;
+    }
+  }
+  onNotifyWorld(arg1, arg2, arg3);
 }
 
 

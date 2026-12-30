@@ -3,6 +3,7 @@
 #include "gen/game/BlockThicket.h"
 #include <new>
 #include "gen/game/BaseSection.h"
+#include "game/World.h"
 
 BlockThicket::BlockThicket()
 {
@@ -57,8 +58,16 @@ undefined4 BlockThicket::onActorCollidedWithBlock(World*, WCoord const&, ClientA
   return (undefined4)0;
 }
 
-void BlockThicket::onNotify(World*, WCoord const&, int)
+// ---- onNotify @ 0x006ed71c
+void BlockThicket::onNotify(World* w1, WCoord const& p2, int)
 {
+  /* 原库先取世界代理交给放置判定(虚槽 0xc4); 判定返回非零直接结束, 返回零时
+     先按 vt[0xf0] 掉落本体(数量 0, 挖掘类型 1, 速度 1.0f), 再把该格置为 3 号空气. */
+  WorldProxy* proxy = reinterpret_cast<WorldProxy*>(static_cast<uintptr_t>(w1->getWorldProxy()));
+  if (this->canPutOntoPos(proxy, p2) == 0) {
+    this->dropBlockAsItem(w1, p2, 0, static_cast<BLOCK_MINE_TYPE>(1), 1.0f);
+    w1->setBlockAir(reinterpret_cast<uintptr_t>(&p2), 3);
+  }
 }
 
 uint BlockThicket::canPutOntoPos(WorldProxy*, WCoord const&)

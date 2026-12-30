@@ -2,6 +2,8 @@
 // class: PythonScriptWrap
 #include "gen/game/PythonScriptWrap.h"
 #include "gen/th_abi.h"
+#include "ogre/utils/OgreFileManager.h"
+#include "ogre/utils/OgreDataStream.h"
 
 PythonScriptWrap::PythonScriptWrap()
 {
@@ -72,12 +74,29 @@ undefined4 PythonScriptWrap::CPy_Task2Python(char const*, char const*)
   return (undefined4)0;
 }
 
-void PythonScriptWrap::LoadPythonFile(char const*)
+// ---- LoadPythonFile @ 00f8cd9c
+// 原库经 FileManager::openFile 读整文件到新分配的 NUL 终止缓冲, 关闭后把缓冲交给
+// CPy_CallScript 并释放; 原库把 CPy_CallScript 的返回值留在 r0, 头签名为 void, 此处丢弃.
+void PythonScriptWrap::LoadPythonFile(char const* arg1)
 {
+  Ogre::DataStream *stream = Ogre::FileManager::getSingleton().openFile(arg1, true);
+  if (stream == 0) {
+    return;
+  }
+  size_t len = stream->size();
+  char *buf = new char[len + 1];
+  stream->read(buf, len);
+  buf[len] = 0;
+  stream->close();
+  CPy_CallScript(buf);
+  delete[] buf;
 }
 
+// ---- LoadPythonFileDef @ 0x00f8cdf8 ----
 void PythonScriptWrap::LoadPythonFileDef()
 {
+  /* 原库 0x00f8cdf8: 只把常量串 "luascript/scriptsupport/python/base.py" 转给 LoadPythonFile. */
+  LoadPythonFile("luascript/scriptsupport/python/base.py");
 }
 
 // ---- Update @ 0x00f8cd70 ----

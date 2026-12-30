@@ -5,9 +5,15 @@
 #include "gen/game/WCoord.h"
 #include "gen/game/LivingLocoMotion.h"
 #include "game/ClientActor.h"
+#include "gen/game/ClientMob.h"
 #include "game/World.h"
+#include "game/cm_rt.h"
 #include "game/gt13_globals.h"
 #include "gen/th_abi.h"
+
+/* 原库源 typeinfo 槽 (镜像 0x01bb68b8 / 0x01bb68b0), 运行期填充; 恒等 __dynamic_cast 只取占位. */
+static int32_t g_fbTiClientActor = 0;
+static int32_t g_fbTiClientMob = 0;
 
 BTNTaskFollow::BTNTaskFollow()
 {
@@ -35,8 +41,31 @@ undefined4 BTNTaskFollow::SetParam(_cg_tmpl_std_basic_string_char_std_char_trait
   return (undefined4)0;
 }
 
-void BTNTaskFollow::OnStart(BTNodeRunData const&)
+// ---- OnStart @ 0x00fc13d0 ----
+void BTNTaskFollow::OnStart(BTNodeRunData const& p1)
 {
+  BTNodeTask::OnStart(p1);
+  f0048_u32 = f0044_u32;
+  uintptr_t const mob = static_cast<uintptr_t>(f001c_ptr);
+  if (mob == 0) {
+    f0038_u32 = 0;
+    return;
+  }
+  uintptr_t const rep = __dynamic_cast(
+      reinterpret_cast<void *>(mob),
+      *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g_fbTiClientActor)),
+      *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g_fbTiClientMob)), 0);
+  f0038_u32 = static_cast<uint32_t>(rep);
+  if (rep == 0) {
+    return;
+  }
+  if (f004c_f32 == 0.0f) {
+    return;
+  }
+  /* rep +0x210 为未建模属性子对象, 其 +0x144 浮点字段按原库乘 100.0f 两次. */
+  uintptr_t const attrib = *reinterpret_cast<uintptr_t *>(rep + 0x210);
+  float const val = *reinterpret_cast<float *>(attrib + 0x144);
+  f004c_f32 = val * 100.0f * 100.0f;
 }
 
 // ---- OnEnd @ 00fc1434

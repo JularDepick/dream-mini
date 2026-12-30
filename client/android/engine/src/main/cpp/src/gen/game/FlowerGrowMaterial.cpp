@@ -2,6 +2,11 @@
 // class: FlowerGrowMaterial
 #include "gen/game/FlowerGrowMaterial.h"
 #include "gen/game/RenderBlockMaterial.h"
+#include "gen/game/BlockMaterial.h"
+#include "gen/game/WCoord.h"
+#include "game/World.h"
+
+extern "C" float GenRandomFloat();
 
 FlowerGrowMaterial::FlowerGrowMaterial()
 {
@@ -63,8 +68,19 @@ undefined4 FlowerGrowMaterial::onFertilized(World*, WCoord const&, int)
   return (undefined4)0;
 }
 
-void FlowerGrowMaterial::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float)
+// ---- dropBlockAsItem @ 0x00dabc7c ----
+void FlowerGrowMaterial::dropBlockAsItem(World* w1, WCoord const& p2, int n3, BLOCK_MINE_TYPE m4, float f5)
 {
+  /* 概率掷点: GenRandomFloat > f5 时不掉; 否则掉落物 id 取自本类 +0xc 槽所指结构:
+     采掘类型 > 6 取 +0x64, 否则取 +0x5c, 每堆数量 1. */
+  (void)n3;
+  float const r = GenRandomFloat();
+  if (r > f5) {
+    return;
+  }
+  uintptr_t const def = *(uint32_t *)((char *)this + 0xc);
+  int const itemId = m4 > 6 ? *(int *)(def + 0x64) : *(int *)(def + 0x5c);
+  BlockMaterial::doDropItem(w1, p2, itemId, 1, 0);
 }
 
 // ---- hasDestroyScore @ 00dabc40

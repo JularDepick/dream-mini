@@ -3,7 +3,11 @@
 #include "gen/game/FullyCustomModel.h"
 #include "gen/render/Ogre_Vector3.h"
 #include "gen/render/Ogre_Matrix4.h"
+#include "gen/render/Ogre_Model.h"
+#include "gen/render/Ogre_ColourValue.h"
 #include "gen/game/WCoord.h"
+#include <map>
+#include <string>
 
 FullyCustomModel::FullyCustomModel()
 {
@@ -69,8 +73,14 @@ void FullyCustomModel::changeCustomBoneName(_cg_tmpl_std_basic_string_char_std_c
 {
 }
 
-void FullyCustomModel::changeCustomBoneStandard(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool)
+// ---- changeCustomBoneStandard @ 0x0074e110 ----
+void FullyCustomModel::changeCustomBoneStandard(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a1, bool a2)
 {
+  int *const data = findFullyCustomBoneData(a1, nullptr);
+  if (data != 0) {
+    *reinterpret_cast<uint8_t *>(reinterpret_cast<char *>(data) + 0x66) =
+        static_cast<uint8_t>(a2 ? 1 : 0);
+  }
 }
 
 void FullyCustomModel::checkEditUseCMIsDownloaded(FullyCustomBoneData*)
@@ -293,8 +303,27 @@ void FullyCustomModel::setModelDataByPackingIcon(_cg_ns_Ogre_Entity*, FullyCusto
 {
 }
 
-void FullyCustomModel::setModelOverlayColor(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool)
+// ---- setModelOverlayColor @ 0x00752784 ----
+void FullyCustomModel::setModelOverlayColor(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a1, bool a2)
 {
+  /* 在 +0x34 的「名 -> 模型」映射里找该件: 标志为假清覆盖色 (传空), 为真设白色 (0,0,1,1). */
+  std::map<std::string, Ogre::Model *> *const models =
+      reinterpret_cast<std::map<std::string, Ogre::Model *> *>(
+          reinterpret_cast<char *>(this) + 0x34);
+  std::map<std::string, Ogre::Model *>::iterator const it = models->find(a1);
+  if (it == models->end()) {
+    return;
+  }
+  if (!a2) {
+    it->second->setOverlayColor(nullptr);
+  } else {
+    Ogre::ColourValue colour;
+    colour.mR = 0.0f;
+    colour.mG = 0.0f;
+    colour.mB = 1.0f;
+    colour.mA = 1.0f;
+    it->second->setOverlayColor(&colour);
+  }
 }
 
 void FullyCustomModel::setModelShow(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool)

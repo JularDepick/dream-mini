@@ -2,6 +2,10 @@
 // class: BlockJointSpherical
 #include "gen/game/BlockJointSpherical.h"
 #include "gen/th_abi.h"
+#include "game/World.h"
+
+static int32_t iTiWorld = 0; /* 原库 GOT 槽 0x01bb6bc0, typeinfo for World */
+static int32_t iTiVehicleWorld = 0; /* 原库 GOT 槽 0x01bb6bc4, typeinfo for VehicleWorld */
 
 // ---- BlockJointSpherical @ 00dc3bec ----
 BlockJointSpherical::BlockJointSpherical()
@@ -96,8 +100,20 @@ undefined4 BlockJointSpherical::onTrigger(World*, WCoord const&, DirectionType, 
   return (undefined4)0;
 }
 
-void BlockJointSpherical::onNotify(World*, WCoord const&, int)
+/* 0x00dc3c10: world 为空或按 typeinfo 转 VehicleWorld 失败时走 onNotifyWorld,
+   否则走 onNotifyVehicleWorld. 目标侧不建模 RTTI, 转换恒等. */
+void BlockJointSpherical::onNotify(World* arg1, WCoord const& arg2, int arg3)
 {
+  if (arg1 != 0) {
+    VehicleWorld *const pVehicleWorld = reinterpret_cast<VehicleWorld *>(__dynamic_cast(arg1,
+        *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&iTiWorld)),
+        *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&iTiVehicleWorld)), 0));
+    if (pVehicleWorld != 0) {
+      onNotifyVehicleWorld(pVehicleWorld, arg2, arg3);
+      return;
+    }
+  }
+  onNotifyWorld(arg1, arg2, arg3);
 }
 
 

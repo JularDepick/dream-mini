@@ -2,6 +2,10 @@
 // class: PassBallState
 #include "gen/game/PassBallState.h"
 #include "gen/th_abi.h"
+#include "gen/fullrt.h"
+
+static int32_t iTiClientActor = 0; /* 原库 GOT 槽 0x01bb68b8, typeinfo for ClientActor */
+static int32_t iTiActorBall = 0;   /* 原库 GOT 槽 0x01bb8994, typeinfo for ActorBall */
 
 PassBallState::PassBallState()
 {
@@ -51,6 +55,23 @@ undefined4 PassBallState::update(float)
 
 void PassBallState::doBeforeLeaving()
 {
+  uintptr_t owner = (uintptr_t)f0008_ptr;
+  /* vt[204] getCatchBall(): 取当前接住的球; 非空再向下转换为 ActorBall*. */
+  uintptr_t ball = (**(uintptr_t (**)(uintptr_t))(*(uintptr_t *)owner + thVSlot<0x330>()))(owner);
+  uintptr_t casted = 0;
+  if (ball != 0) {
+    casted = __dynamic_cast(reinterpret_cast<void *>(ball),
+        *reinterpret_cast<uint32_t *>(&iTiClientActor),
+        *reinterpret_cast<uint32_t *>(&iTiActorBall), 0);
+  }
+  if (f002c_f32 >= 0.0f) {
+    /* vt[202] doKickBall(int=7, float=f002c, ActorBall*=casted). */
+    uint32_t fbits = *reinterpret_cast<uint32_t *>(&f002c_f32);
+    (**(void (**)(uintptr_t, int, uint32_t, uintptr_t))(*(uintptr_t *)owner + thVSlot<0x328>()))(owner, 7, fbits, casted);
+  }
+  f002c_f32 = 0.0f;
+  f0030_u32 = 1;
+  return;
 }
 
 static_assert(sizeof(PassBallState_layout32) == 56, "sizeof mismatch for PassBallState");

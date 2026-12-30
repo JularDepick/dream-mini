@@ -135,6 +135,8 @@
 #include "gen/render/Ogre_Text3D.h"
 #include "gen/render/Ogre_ScriptVM.h"
 #include "pb/generated/game_common_pb.h"
+#include "pb/generated/game_hc_pb.h"
+#include "gen/game/MpActorManager.h"
 #include "game/WorldManager.h"
 #include "game/phys_globals.h"
 #include "game/ClientManager.h"
@@ -144,6 +146,7 @@
 #include <cstring>
 #include <string>
 #include <vector>
+#include "gen/game/MobEventListen.h"
 
 extern "C" undefined4 *g_DefManager_singleton;
 
@@ -438,6 +441,13 @@ undefined4 ClientMob::getDefID()
 
 void ClientMob::LoadActorEventListen()
 {
+  /* f01b4 槽已挂载监听则直接返回; 否则 operator new(0x10) 后 placement 构造 MobEventListen(this) */
+  if (f01b4_u32 != 0) {
+    return;
+  }
+  uintptr_t p = (uintptr_t)::operator new(0x10);
+  new ((void *)(uintptr_t)p) MobEventListen(this);
+  f01b4_u32 = (unsigned int)p;
 }
 
 undefined4 ClientMob::checkNeedTickFactorForHPProgress()
@@ -2422,8 +2432,28 @@ int ClientMob::mountActor(ClientActor*)
   return (int)0;
 }
 
+// ---- notifyBodyChange @ 0x0069d380
 void ClientMob::notifyBodyChange()
 {
+  /* 非远端模式下把 MobBodyChangeHC(自身 WID, 体色,  Sheared 位) 经世界 MpActorManager 广播给追踪玩家. */
+  World *const world = reinterpret_cast<World *>(
+      static_cast<uintptr_t>(*thAt<0x90, uint32_t>(this)));
+  if (world->isRemoteMode() != 0) {
+    return;
+  }
+  game::hc::PB_MobBodyChangeHC pb;
+  uint64_t const actorId =
+      (static_cast<uint64_t>(*thAt<0xe4, uint32_t>(this)) << 32) |
+      static_cast<uint64_t>(*thAt<0xe0, uint32_t>(this));
+  pb.set_ObjId(actorId);
+  pb.set_BodyColor(static_cast<int32_t>(f021c_u32));
+  pb.set_Sheared(static_cast<int32_t>((f0098_u32 >> 31) & 1u));
+  MpActorManager *const mgr = reinterpret_cast<MpActorManager *>(
+      static_cast<uintptr_t>(world->fld_0x5b8_u32()));
+  mgr->sendMsgToTrackingPlayers(static_cast<game::common::ePBMsgCode>(0xfa5),
+      *reinterpret_cast<google::protobuf::Message const *>(&pb),
+      reinterpret_cast<ClientActor *>(this), false,
+      static_cast<PacketReliability>(3));
 }
 
 void ClientMob::notifyVillagerChange(int, unsigned int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)

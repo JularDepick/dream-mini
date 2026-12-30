@@ -102,8 +102,13 @@ undefined4 ActorBall::canBePushed()
   return ((*(unsigned char *)((char *)thAt<0x1d4>(this))) ^ 1);
 }
 
+// ---- onClear @ 0x00ccb9f0 ----
 void ActorBall::onClear()
 {
+  if (!isPhysics()) {
+    return;
+  }
+  playParticles((uintptr_t)"10021.ent", 100, 0, true);
 }
 
 void ActorBall::moveToPosition(WCoord const& arg1, Ogre::Quaternion& arg2, int arg3)
@@ -169,8 +174,32 @@ void ActorBall::setBindInfo(long long, WCoord const&, bool)
 {
 }
 
+// ---- resetRound @ 0x00cca990 ----
 void ActorBall::resetRound()
 {
+  /* f01cc 非正先置 0xd, 再走 f00e0/f01c4/f01c8 非空判定链; 任一不满足直接返回. */
+  if ((int32_t)f01cc_u32 <= 0) {
+    f01cc_u32 = 0xd;
+  }
+  if (f00e0_u32 == 0 || (int32_t)f01c4_u32 < 0 || f01c8_u32 == 0) {
+    return;
+  }
+  uint32_t binding = getBindingActor();
+  if (binding != 0) {
+    int64_t const id = -((int64_t)f00e0_u32 | ((int64_t)f00e4_u32 << 32));
+    WCoord zeroCoord = {};
+    setBindInfo(id, zeroCoord, false);
+  }
+  BallLocoMotion *loco = reinterpret_cast<BallLocoMotion *>(static_cast<uintptr_t>(f00a8_ptr));
+  if (loco == 0) {
+    return;
+  }
+  loco->f007c_f32 = 0.0f;
+  loco->f0080_f32 = 0.0f;
+  loco->f0084_f32 = 0.0f;
+  loco->detachPhysActor();
+  loco->setPosition((int)f00e0_u32, (int)f01c4_u32, (int)f01c8_u32);
+  loco->attachPhysActor();
 }
 
 undefined4 ActorBall::bePushWithPlayer(ClientPlayer*)

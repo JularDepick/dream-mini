@@ -2,7 +2,42 @@
 // class: MpPlayerControl
 #include "gen/game/MpPlayerControl.h"
 #include "gen/game/WCoord.h"
+#include "gen/game/BackPack.h"
+#include "gen/game/ClientWorldContainer.h"
+#include "gen/game/ActorBody.h"
+#include "gen/game/ActorLiving.h"
+#include "gen/net/GameNetManager.h"
+#include "gen/render/Ogre_ScriptVM.h"
 #include "gen/th_abi.h"
+#include "game/World.h"
+#include "pb/generated/game_ch_pb.h"
+#include "pb/generated/game_common_pb.h"
+
+namespace {
+
+/* 原库 +0x90 世界槽 (ClientPlayer::f_0090); 解引用前不做空检查, 与原库一致. */
+World *mpWorld(void *obj)
+{
+  return reinterpret_cast<World *>(static_cast<uintptr_t>(*thAt<0x90, uint32_t>(obj)));
+}
+
+/* 原库 +0x70 身体对象槽 (ActorBody*). */
+ActorBody *mpBody(void *obj)
+{
+  return reinterpret_cast<ActorBody *>(static_cast<uintptr_t>(*thAt<0x70, uint32_t>(obj)));
+}
+
+/* 原库各处统一口径: game 网络管理器 sendToHost(码, 消息, 0, 1, 1). */
+template <typename T>
+void mpSendToHost(int code, T const &msg)
+{
+  GameNetManager::getInstance()->sendToHost(
+      static_cast<game::common::ePBMsgCode>(code),
+      *reinterpret_cast<google::protobuf::Message const *>(&msg), 0,
+      static_cast<PacketReliability>(1), static_cast<PacketPriority>(1));
+}
+
+}  // namespace
 
 MpPlayerControl::MpPlayerControl()
 {
@@ -20,12 +55,39 @@ void MpPlayerControl::tick()
 {
 }
 
-void MpPlayerControl::fall(float)
+// ---- fall @ 00ab0c18
+void MpPlayerControl::fall(float arg1)
 {
+  /* 原库 0x00ab0c18: 远端模式直接返回; 否则先转 ClientPlayer::fall,
+     再把落距取整后按 (2, 12, 0, 落距) 走 vt[187] 成就上报. */
+  if (mpWorld(this)->isRemoteMode()) {
+    return;
+  }
+  ClientPlayer::fall(arg1);
+  addAchievement(2, static_cast<ACHIEVEMENT_TYPE>(0xc), 0, static_cast<int32_t>(arg1));
 }
 
-void MpPlayerControl::playAnim(int, bool, int)
+// ---- playAnim @ 00aae318
+void MpPlayerControl::playAnim(int arg1, bool arg2, int arg3)
 {
+  /* 原库 0x00aae318: 非远端模式转 ActorLiving::playAnim (第三参恒为 0x7f);
+     远端模式组 PB_ActorAnimCH, 动作触发号取身体对象 +0x238/+0x23c, 发送后再驱动本地身体动作. */
+  if (!mpWorld(this)->isRemoteMode()) {
+    ClientLiving::playAnim(arg1, arg2, 0x7f);
+    return;
+  }
+  game::ch::PB_ActorAnimCH msg;
+  msg.set_anim(arg1);
+  msg.set_anim1(arg3);
+  ActorBody *const body = mpBody(this);
+  if (body != 0) {
+    msg.set_actid(static_cast<int32_t>(*thAt<0x238, uint32_t>(body)));
+    msg.set_actidTrigger(static_cast<int32_t>(*thAt<0x23c, uint32_t>(body)));
+  }
+  mpSendToHost(0xbbe, msg);
+  if (body != 0) {
+    body->playAnim(arg1);
+  }
 }
 
 int MpPlayerControl::interactActor(ClientActor*, int, bool)
@@ -50,8 +112,26 @@ void MpPlayerControl::doSpecialSkill()
 {
 }
 
-void MpPlayerControl::doKickBall(int, float, ClientActor*)
+// ---- doKickBall @ 00aaf63c
+void MpPlayerControl::doKickBall(int arg1, float arg2, ClientActor *arg3)
 {
+  /* 原库 0x00aaf63c: 先无条件转 PlayerControl::doKickBall, 远端模式再组 PB_BallOperateCH,
+     球体 ID 取目标对象 +0xe0 的 64 位槽 (目标为空时填 0). */
+  PlayerControl::doKickBall(arg1, arg2, arg3);
+  if (!mpWorld(this)->isRemoteMode()) {
+    return;
+  }
+  uint32_t actorLow = 0;
+  uint32_t actorHigh = 0;
+  if (arg3 != 0) {
+    actorLow = *thAt<0xe0, uint32_t>(arg3);
+    actorHigh = *thAt<0xe4, uint32_t>(arg3);
+  }
+  game::ch::PB_BallOperateCH msg;
+  msg.set_ActorID((static_cast<uint64_t>(actorHigh) << 32) | actorLow);
+  msg.set_Type(arg1);
+  msg.set_ExtendData(static_cast<int32_t>(arg2));
+  mpSendToHost(0x1397, msg);
 }
 
 undefined4 MpPlayerControl::doCatchBall(ClientActor*)
@@ -79,8 +159,20 @@ undefined4 MpPlayerControl::basketBallOPStart(int, ClientActor*)
   return (undefined4)0;
 }
 
-void MpPlayerControl::basketBallOPEnd(int, ClientActor*)
+// ---- basketBallOPEnd @ 00aaf8f8
+void MpPlayerControl::basketBallOPEnd(int arg1, ClientActor *arg2)
 {
+  /* 原库 0x00aaf8f8: 先无条件转 PlayerControl::basketBallOPEnd, 远端模式再组
+     PB_BasketBallOperate: 目标 ID 清零, 类型取第一实参, 扩展数据清零. */
+  PlayerControl::basketBallOPEnd(arg1, arg2);
+  if (!mpWorld(this)->isRemoteMode()) {
+    return;
+  }
+  game::common::PB_BasketBallOperate msg;
+  msg.set_ActorID(0);
+  msg.set_Type(arg1);
+  msg.set_ExtendData(0);
+  mpSendToHost(0x13ed, msg);
 }
 
 undefined4 MpPlayerControl::doRunDribbleRunBasketBall(ClientActor*)
@@ -97,8 +189,28 @@ void MpPlayerControl::doKickBasketBall(int, BasketballFall, float, ClientActor*,
 {
 }
 
-void MpPlayerControl::doThrowGravityActor(int, float, ClientActor*)
+// ---- doThrowGravityActor @ 00aafb58
+void MpPlayerControl::doThrowGravityActor(int arg1, float arg2, ClientActor *arg3)
 {
+  /* 原库 0x00aafb58: 先转 ClientPlayer::doThrowGravityActor (位型原样透传),
+     远端模式再组 PB_GravityOperateCH, 重力体 ID 取目标 +0xe0 的 64 位槽. */
+  ClientPlayer::doThrowGravityActor(static_cast<undefined4>(arg1),
+                                    static_cast<undefined4>(arg2),
+                                    static_cast<int>(reinterpret_cast<intptr_t>(arg3)));
+  if (!mpWorld(this)->isRemoteMode()) {
+    return;
+  }
+  uint32_t actorLow = 0;
+  uint32_t actorHigh = 0;
+  if (arg3 != 0) {
+    actorLow = *thAt<0xe0, uint32_t>(arg3);
+    actorHigh = *thAt<0xe4, uint32_t>(arg3);
+  }
+  game::ch::PB_GravityOperateCH msg;
+  msg.set_ActorID((static_cast<uint64_t>(actorHigh) << 32) | actorLow);
+  msg.set_Type(arg1);
+  msg.set_ExtendData(static_cast<int32_t>(arg2));
+  mpSendToHost(0x13b7, msg);
 }
 
 undefined4 MpPlayerControl::doCatchGravityActor(ClientActor*, int, int)
@@ -106,8 +218,20 @@ undefined4 MpPlayerControl::doCatchGravityActor(ClientActor*, int, int)
   return (undefined4)0;
 }
 
+// ---- beginChargeThrowGravityActor @ 00aafc64
 void MpPlayerControl::beginChargeThrowGravityActor()
 {
+  /* 原库 0x00aafc64: 先无条件转 ClientPlayer 同名实现, 远端模式再组空载
+     PB_GravityOperateCH (类型固定 0xd, ID 与扩展数据清零). */
+  ClientPlayer::beginChargeThrowGravityActor();
+  if (!mpWorld(this)->isRemoteMode()) {
+    return;
+  }
+  game::ch::PB_GravityOperateCH msg;
+  msg.set_ActorID(0);
+  msg.set_Type(0xd);
+  msg.set_ExtendData(0);
+  mpSendToHost(0x13b7, msg);
 }
 
 void MpPlayerControl::closeContainer()
@@ -120,8 +244,22 @@ void MpPlayerControl::closePlotDialogue()
   PlayerControl::closePlotDialogue();
 }
 
-void MpPlayerControl::doReload(int, int)
+// ---- doReload @ 00ab02e0
+void MpPlayerControl::doReload(int arg1, int arg2)
 {
+  /* 原库 0xab02e0: 远端模式组 PB_GunDoReloadCH (BulletID=第一参, Num=第二参) 发 0xbe5,
+     可靠性 3 / 优先级 1; 非远端转 ClientPlayer::doReload 本地实现. */
+  if (!mpWorld(this)->isRemoteMode()) {
+    ClientPlayer::doReload(arg1, arg2);
+    return;
+  }
+  game::ch::PB_GunDoReloadCH msg;
+  msg.set_BulletID(arg1);
+  msg.set_Num(arg2);
+  GameNetManager::getInstance()->sendToHost(
+      static_cast<game::common::ePBMsgCode>(0xbe5),
+      *reinterpret_cast<google::protobuf::Message const *>(&msg), 0,
+      static_cast<PacketReliability>(3), static_cast<PacketPriority>(1));
 }
 
 uint MpPlayerControl::revive(int, int, int, int)
@@ -143,8 +281,18 @@ int MpPlayerControl::gainItems(int, int, int)
   return (int)0;
 }
 
-void MpPlayerControl::sortPack(int)
+// ---- sortPack @ 00ab0348
+void MpPlayerControl::sortPack(int arg1)
 {
+  /* 原库 0x00ab0348: 非远端模式转 PlayerControl::sortPack; 远端模式组
+     PB_BackPackSortCH, 起始格位取第一实参. */
+  if (!mpWorld(this)->isRemoteMode()) {
+    PlayerControl::sortPack(arg1);
+    return;
+  }
+  game::ch::PB_BackPackSortCH msg;
+  msg.set_BaseIndex(arg1);
+  mpSendToHost(0xbd9, msg);
 }
 
 void MpPlayerControl::sortStorageBox()
@@ -190,24 +338,86 @@ int MpPlayerControl::useSpecialItem(int, int, int)
   return (int)0;
 }
 
-void MpPlayerControl::npcTrade(int, int, bool, int)
+// ---- npcTrade @ 00ab1018
+void MpPlayerControl::npcTrade(int arg1, int arg2, bool arg3, int arg4)
 {
+  /* 原库 0x00ab1018: 世界槽为空或非远端模式时转 ClientPlayer::npcTrade;
+     远端模式组 PB_NpcTradeCH: 操作类型/索引/看广告标志/奖励数量. */
+  World *const world = mpWorld(this);
+  if (world == 0 || !world->isRemoteMode()) {
+    ClientPlayer::npcTrade(arg1, arg2, arg3, arg4);
+    return;
+  }
+  game::ch::PB_NpcTradeCH msg;
+  msg.set_OpType(arg1);
+  msg.set_Index(arg2);
+  msg.set_WatchAD(static_cast<int32_t>(arg3));
+  msg.set_RewardNum(arg4);
+  mpSendToHost(0xfb7, msg);
 }
 
-void MpPlayerControl::starConvert(int)
+// ---- starConvert @ 00aafccc
+void MpPlayerControl::starConvert(int arg1)
 {
+  /* 原库 0x00aafccc: 非远端模式转 PlayerControl::starConvert; 远端模式组
+     PB_SpecialItemUseCH, 格位取第一实参取反. */
+  if (!mpWorld(this)->isRemoteMode()) {
+    PlayerControl::starConvert(arg1);
+    return;
+  }
+  game::ch::PB_SpecialItemUseCH msg;
+  msg.set_GridIndex(-arg1);
+  mpSendToHost(0x138a, msg);
 }
 
-void MpPlayerControl::summonAccountHorse(int)
+// ---- summonAccountHorse @ 00aae3a8
+void MpPlayerControl::summonAccountHorse(int arg1)
 {
+  /* 原库 0x00aae3a8: 非远端模式转 ClientPlayer::summonAccountHorse; 远端模式组
+     PB_AccountHorseCH (命令 1, 马匹 ID 取实参, 附带数据 0). */
+  if (!mpWorld(this)->isRemoteMode()) {
+    ClientPlayer::summonAccountHorse(arg1);
+    return;
+  }
+  game::ch::PB_AccountHorseCH msg;
+  msg.set_CmdType(1);
+  msg.set_HorseID(arg1);
+  msg.set_CmdData(0);
+  mpSendToHost(0xbea, msg);
 }
 
+// ---- accountHorseEgg @ 00aae410
 void MpPlayerControl::accountHorseEgg()
 {
+  /* 原库 0x00aae410: 非远端模式转 ClientPlayer::accountHorseEgg; 远端模式组
+     PB_AccountHorseCH (命令 2, 马匹 ID 与附带数据清零). */
+  if (!mpWorld(this)->isRemoteMode()) {
+    ClientPlayer::accountHorseEgg();
+    return;
+  }
+  game::ch::PB_AccountHorseCH msg;
+  msg.set_CmdType(2);
+  msg.set_HorseID(0);
+  msg.set_CmdData(0);
+  mpSendToHost(0xbea, msg);
 }
 
-void MpPlayerControl::completeTask(int)
+// ---- completeTask @ 00ab109c
+void MpPlayerControl::completeTask(int arg1)
 {
+  /* 原库 0x00ab109c: 世界槽为空时直接返回; 非远端模式转 PlayerControl::completeTask;
+     远端模式组 PB_CompleteTaskCH, 任务号取实参. */
+  World *const world = mpWorld(this);
+  if (world == 0) {
+    return;
+  }
+  if (!world->isRemoteMode()) {
+    PlayerControl::completeTask(arg1);
+    return;
+  }
+  game::ch::PB_CompleteTaskCH msg;
+  msg.set_TaskID(arg1);
+  mpSendToHost(0x13ab, msg);
 }
 
 undefined4 MpPlayerControl::playAct(int)
@@ -228,14 +438,24 @@ void MpPlayerControl::summonPet(int, _cg_tmpl_std_basic_string_char_std_char_tra
 {
 }
 
+// ---- restoreSkin @ 00ab1488
 void MpPlayerControl::restoreSkin()
 {
+  /* 原库 0x00ab1488: 非远端模式转 ClientPlayer::restoreSkin; 远端模式发空载
+     PB_PlayerRestoreTransformSkinCH. */
+  if (!mpWorld(this)->isRemoteMode()) {
+    ClientPlayer::restoreSkin();
+    return;
+  }
+  game::ch::PB_PlayerRestoreTransformSkinCH msg;
+  mpSendToHost(0x17c1, msg);
 }
 
 void MpPlayerControl::tryMountActor(ClientActor*, short)
 {
 }
 
+// ---- shapeShift @ 00ab113c
 void MpPlayerControl::shapeShift()
 {
 }
@@ -255,44 +475,159 @@ undefined4 MpPlayerControl::tryShapeShift(short)
   return (undefined4)0;
 }
 
-void MpPlayerControl::setCurShortcut(int)
+// ---- setCurShortcut @ 00ab0bb8
+void MpPlayerControl::setCurShortcut(int arg1)
 {
+  /* 原库 0x00ab0bb8: 先无条件转 PlayerControl::setCurShortcut, 远端模式再组
+     PB_BackPackEquipWeaponCH, 武器格位取实参. */
+  PlayerControl::setCurShortcut(arg1);
+  World *const world = mpWorld(this);
+  if (world == 0 || !world->isRemoteMode()) {
+    return;
+  }
+  game::ch::PB_BackPackEquipWeaponCH msg;
+  msg.set_GridId(arg1);
+  mpSendToHost(0xbc7, msg);
 }
 
-void MpPlayerControl::setContainerText(int, char const*)
+// ---- setContainerText @ 00aafda4
+void MpPlayerControl::setContainerText(int arg1, char const *arg2)
 {
+  /* 原库 0x00aafda4: 非远端模式转 PlayerControl::setContainerText (原库返回该调用的结果);
+     远端模式组 PB_SetContainerTextCH, 文本为空串时按空串下发. */
+  if (!mpWorld(this)->isRemoteMode()) {
+    PlayerControl::setContainerText(arg1, arg2);
+    return;
+  }
+  game::ch::PB_SetContainerTextCH msg;
+  msg.set_BaseIndex(arg1);
+  msg.set_Text((arg2 != 0) ? arg2 : "");
+  mpSendToHost(0xbcf, msg);
 }
 
-void MpPlayerControl::lootItem(int, int)
+// ---- lootItem @ 00aaff50
+void MpPlayerControl::lootItem(int arg1, int arg2)
 {
+  /* 原库 0x00aaff50: 非远端模式转 PlayerControl::lootItem; 远端模式组
+     PB_BackPackLootCH, 起始格位与数量取两实参. */
+  if (!mpWorld(this)->isRemoteMode()) {
+    PlayerControl::lootItem(arg1, arg2);
+    return;
+  }
+  game::ch::PB_BackPackLootCH msg;
+  msg.set_FromIndex(arg1);
+  msg.set_Num(arg2);
+  mpSendToHost(0xbd7, msg);
 }
 
-void MpPlayerControl::swapItem(int, int)
+// ---- swapItem @ 00aaffb8
+void MpPlayerControl::swapItem(int arg1, int arg2)
 {
+  /* 原库 0x00aaffb8: 世界槽为空或远端模式时组 PB_BackPackGridSwapCH 发送,
+     否则转 PlayerControl::swapItem. */
+  World *const world = mpWorld(this);
+  if (world != 0 && !world->isRemoteMode()) {
+    PlayerControl::swapItem(arg1, arg2);
+    return;
+  }
+  game::ch::PB_BackPackGridSwapCH msg;
+  msg.set_FromGridId(arg1);
+  msg.set_ToGridId(arg2);
+  mpSendToHost(0xbc1, msg);
 }
 
-void MpPlayerControl::mergeItem(int, int)
+// ---- mergeItem @ 00ab0024
+void MpPlayerControl::mergeItem(int arg1, int arg2)
 {
+  /* 原库 0x00ab0024: 非远端模式转 PlayerControl::mergeItem; 远端模式组
+     PB_BackPackGridSwapCH, 源格与目标格取两实参. */
+  if (!mpWorld(this)->isRemoteMode()) {
+    PlayerControl::mergeItem(arg1, arg2);
+    return;
+  }
+  game::ch::PB_BackPackGridSwapCH msg;
+  msg.set_FromGridId(arg1);
+  msg.set_ToGridId(arg2);
+  mpSendToHost(0xbc1, msg);
 }
 
-void MpPlayerControl::discardItem(int, int)
+// ---- discardItem @ 00ab008c
+void MpPlayerControl::discardItem(int arg1, int arg2)
 {
+  /* 原库 0x00ab008c: 非远端模式转 PlayerControl::discardItem; 远端模式组
+     PB_BackPackGridDiscardCH, 格位与数量取两实参. */
+  if (!mpWorld(this)->isRemoteMode()) {
+    PlayerControl::discardItem(arg1, arg2);
+    return;
+  }
+  game::ch::PB_BackPackGridDiscardCH msg;
+  msg.set_GridId(arg1);
+  msg.set_Num(arg2);
+  mpSendToHost(0xbc3, msg);
 }
 
-void MpPlayerControl::craftItem(int)
+// ---- craftItem @ 00ab0488
+void MpPlayerControl::craftItem(int arg1)
 {
+  /* 原库 0x00ab0488: 非远端模式转 PlayerControl::craftItem; 远端模式组
+     PB_CraftItemCH, 配方号取实参. */
+  if (!mpWorld(this)->isRemoteMode()) {
+    PlayerControl::craftItem(arg1);
+    return;
+  }
+  game::ch::PB_CraftItemCH msg;
+  msg.set_CraftId(arg1);
+  mpSendToHost(0xbdd, msg);
 }
 
-void MpPlayerControl::setItem(int, int, int, char const*)
+// ---- setItem @ 00ab0130
+void MpPlayerControl::setItem(int arg1, int arg2, int arg3, char const *arg4)
 {
+  /* 原库 0x00ab0130: 非远端模式转 PlayerControl::setItem (四参原样);
+     远端模式组 PB_BackPackSetItemCH, 只填物品 ID/目标格/数量, 第四参不下发. */
+  if (!mpWorld(this)->isRemoteMode()) {
+    PlayerControl::setItem(arg1, arg2, arg3, arg4);
+    return;
+  }
+  game::ch::PB_BackPackSetItemCH msg;
+  msg.set_ItemId(arg1);
+  msg.set_ToIndex(arg2);
+  msg.set_Num(arg3);
+  mpSendToHost(0xbda, msg);
 }
 
-void MpPlayerControl::setItemWithoutLimit(int, int, int, char const*, char const*)
+// ---- setItemWithoutLimit @ 00ab01ac
+void MpPlayerControl::setItemWithoutLimit(int arg1, int arg2, int arg3, char const *arg4,
+                                          char const *arg5)
 {
+  /* 原库 0x00ab01ac: 非远端模式转 PlayerControl::setItemWithoutLimit (五参原样);
+     远端模式组 PB_BackPackSetItemWithoutLimitCH: 物品 ID/目标格/第四条串/数量(第三参). */
+  if (!mpWorld(this)->isRemoteMode()) {
+    PlayerControl::setItemWithoutLimit(arg1, arg2, arg3, arg4, arg5);
+    return;
+  }
+  game::ch::PB_BackPackSetItemWithoutLimitCH msg;
+  msg.set_ItemId(arg1);
+  msg.set_ToIndex(arg2);
+  msg.set_Userdata_Str(arg4);
+  msg.set_Num(arg3);
+  mpSendToHost(0x13ca, msg);
 }
 
-void MpPlayerControl::moveItem(int, int, int)
+// ---- moveItem @ 00ab0268
+void MpPlayerControl::moveItem(int arg1, int arg2, int arg3)
 {
+  /* 原库 0x00ab0268: 非远端模式转 PlayerControl::moveItem; 远端模式组
+     PB_BackPackMoveItemCH, 源格/目标格/数量取三实参. */
+  if (!mpWorld(this)->isRemoteMode()) {
+    PlayerControl::moveItem(arg1, arg2, arg3);
+    return;
+  }
+  game::ch::PB_BackPackMoveItemCH msg;
+  msg.set_FromIndex(arg1);
+  msg.set_ToIndex(arg2);
+  msg.set_Num(arg3);
+  mpSendToHost(0xbc2, msg);
 }
 
 undefined4 MpPlayerControl::takeAccountItemsToHost(int, int)
@@ -305,8 +640,35 @@ void MpPlayerControl::resetActorBody()
   PlayerControl::resetActorBody();
 }
 
-void MpPlayerControl::tryCarryActor(ClientActor*, WCoord)
+// ---- tryCarryActor @ 00ab0e2c
+void MpPlayerControl::tryCarryActor(ClientActor *arg1, WCoord arg2)
 {
+  /* 原库 0x00ab0e2c: 非远端模式转 PlayerControl::tryCarryActor; 远端模式先看
+     +0x60/+0x64 两槽是否全零且无目标, 是则让身体对象播放攻击动作, 再组
+     PB_PlayerCarryActorCH: 目标 ID 取 +0xe0 的 64 位槽, 位姿取 WCoord 三分量. */
+  if (!mpWorld(this)->isRemoteMode()) {
+    PlayerControl::tryCarryActor(arg1, arg2);
+    return;
+  }
+  if ((*thAt<0x60, uint32_t>(this) | *thAt<0x64, uint32_t>(this)) == 0 && arg1 == 0) {
+    ActorBody *const body = mpBody(this);
+    if (body != 0) {
+      body->playAttack();
+    }
+  }
+  uint32_t actorLow = 0;
+  uint32_t actorHigh = 0;
+  if (arg1 != 0) {
+    actorLow = *thAt<0xe0, uint32_t>(arg1);
+    actorHigh = *thAt<0xe4, uint32_t>(arg1);
+  }
+  game::ch::PB_PlayerCarryActorCH msg;
+  msg.set_ActorID((static_cast<uint64_t>(actorHigh) << 32) | actorLow);
+  game::common::PB_Vector3 *const pos = msg.mutable_Pos();
+  pos->set_X(static_cast<int32_t>(*reinterpret_cast<int32_t const *>(&arg2)));
+  pos->set_Y(static_cast<int32_t>(*(reinterpret_cast<int32_t const *>(&arg2) + 1)));
+  pos->set_Z(static_cast<int32_t>(*(reinterpret_cast<int32_t const *>(&arg2) + 2)));
+  mpSendToHost(0x17ac, msg);
 }
 
 // ---- setRefreshType @ 00aae108
@@ -319,12 +681,39 @@ void MpPlayerControl::setRefreshType(int arg1)
   return;
 }
 
+// ---- onCloseContainer @ 00aae270
 void MpPlayerControl::onCloseContainer()
 {
+  /* 原库 0xaae270: 联机会话槽(+0x7f8)为空直接返回; 背包存在且容器首槽 [+4]>=0 时
+     解绑容器; 容器 reset(-1,0,0,0,0,0) 复位; 解除 "OpenedContainerMob" 类型指针,
+     最后清空 +0x7f8. */
+  ClientWorldContainer *const container =
+      reinterpret_cast<ClientWorldContainer *>(static_cast<uintptr_t>(*thAt<0x7f8, uint32_t>(this)));
+  if (container == 0) {
+    return;
+  }
+  BackPack *const bp = reinterpret_cast<BackPack *>(static_cast<uintptr_t>(getBackPack()));
+  if (bp != 0 && static_cast<int32_t>(*thAt<0x4, int32_t>(container)) >= 0) {
+    bp->detachContainer(container);
+  }
+  container->reset(-1, 0, 0, 0, 0, 0, 0);
+  Ogre::ScriptVM::game()->setUserTypePointer("OpenedContainerMob", "ActorContainerMob", 0);
+  *thAt<0x7f8, uint32_t>(this) = 0;
 }
 
+// ---- onCloseDialogue @ 00aae2d8
 void MpPlayerControl::onCloseDialogue()
 {
+  /* 原库 0x00aae2d8: +0x2f4 为正, 或 +0x2f4 为零而 +0x2f0 非零时, 先把
+     "OpenedDialogueMob" 用户类型指针按 "ClientMob" 解绑, 再把两槽清零. */
+  uint32_t &mobSlot = *thAt<0x2f0, uint32_t>(this);
+  uint32_t &flagSlot = *thAt<0x2f4, uint32_t>(this);
+  if (static_cast<int32_t>(flagSlot) > 0 ||
+      (flagSlot == 0 && mobSlot != 0)) {
+    Ogre::ScriptVM::game()->setUserTypePointer("OpenedDialogueMob", "ClientMob", 0);
+    mobSlot = 0;
+    flagSlot = 0;
+  }
 }
 
 void MpPlayerControl::onOpenContainer(ClientWorldContainer*)

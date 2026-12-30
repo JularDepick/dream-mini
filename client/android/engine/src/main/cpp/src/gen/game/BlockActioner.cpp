@@ -10,11 +10,24 @@
 #include "gen/game/WorldContainer.h"
 #include "gen/game/WorldContainerMgr.h"
 #include "game/gt13_globals.h"
+#include "game/ClientActor.h"
 #include "gen/th_abi.h"
 #include "gen/physics/CollisionDetect.h"
+#include "gen/game/BaseSection.h"
+#include "gen/game/SectionMesh.h"
+#include "gen/game/BlockGeomTemplate.h"
+#include "gen/game/RenderBlockMaterial.h"
+#include "gen/game/SectionSubMesh.h"
+
+/* 跨类调用原库 0x00782efc BlockGeomTemplate::getFaceVerts 形参链含未建模矩阵/网格描述,
+   与 BlockButton 同口径留变参空桩, 避免链接期未定义符号. */
+static inline intptr_t stub_BlockActioner_getFaceVerts(...) { return 0; }
 
 static int32_t iTiWorldContainer = 0; /* 原库 GOT 槽 0x01bb6920, typeinfo for WorldContainer */
 static int32_t iTiContainerActioner = 0; /* 原库 GOT 槽 0x01bb92f8, typeinfo for ContainerActioner */
+static int32_t iTiVehicleContainerActioner = 0; /* 原库 GOT 槽 0x01bb7330, typeinfo for VehicleContainerActioner */
+static int32_t iTiWorld = 0; /* 原库 GOT 槽 0x01bb6bc0, typeinfo for World */
+static int32_t iTiVehicleWorld = 0; /* 原库 GOT 槽 0x01bb6bc4, typeinfo for VehicleWorld */
 
 // ---- BlockActioner @ 00d90910 ----
 BlockActioner::BlockActioner()
@@ -50,8 +63,65 @@ int BlockActioner::getGeomName()
   return (int)(uintptr_t)"connector";
 }
 
-void BlockActioner::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+// ---- createBlockMesh @ 0x00d907b0 ----
+void BlockActioner::createBlockMesh(BaseSection* p1, WCoord const& p2, SectionMesh* p3)
 {
+  /* 取区块顶点光照; 经区块虚槽 0x14 读块状态半字, 高 12 位判朝向, 按 0/4/8 三档置标志位;
+     由本材料 f00a4 取渲染材质, SectionMesh::getSubMesh 取子网格; 清空几何信息本地量,
+     调 BlockGeomTemplate::getFaceVerts 生成顶点; 材质资源未就绪先 gainResource(2), 再把
+     几何信息连同光照写入子网格. */
+  uintptr_t section = (uintptr_t)p1;
+  uintptr_t coord = (uintptr_t)&p2;
+  uintptr_t mesh = (uintptr_t)p3;
+
+  float light[3] = { 0.0f, 0.0f, 0.0f };
+  reinterpret_cast<BaseSection*>(section)->getBlockVertexLight(*(WCoord const*)coord, light);
+
+  /* 区块虚槽 0x14: 返回块状态半字 (与 BlockButton 同口径, 未解析到具体子类方法). */
+  uint32_t sectionVt = *(uint32_t*)section;
+  uintptr_t (*getState)(uintptr_t, uint32_t, uint32_t, uint32_t) =
+      *(uintptr_t(*)(uintptr_t, uint32_t, uint32_t, uint32_t))(uintptr_t(sectionVt + 0x14));
+  uint16_t *puState = (uint16_t*)getState(section, *(uint32_t*)coord,
+      *(uint32_t*)(coord + 4), *(uint32_t*)(coord + 8));
+  uint32_t state = (uint32_t)(*puState) >> 0xc;
+
+  int32_t flagA = 0;
+  int32_t flagB = 0;
+  int32_t dirWord = 0;
+  uint32_t const dirBits = state & 0xc;
+  if (dirBits == 0) {
+    flagA = 1;
+    flagB = 0;
+    dirWord = (int32_t)state;
+  } else if (dirBits == 4) {
+    flagA = 0;
+    flagB = 0;
+    dirWord = -4;
+  } else {
+    flagA = 0;
+    flagB = 2;
+    dirWord = -8;
+  }
+
+  RenderBlockMaterial *const material =
+      reinterpret_cast<RenderBlockMaterial*>(f00a4_u32);
+  SectionSubMesh *const subMesh = reinterpret_cast<SectionSubMesh*>(
+      reinterpret_cast<SectionMesh*>(mesh)->getSubMesh(material, 0));
+
+  uint32_t info[0x10] = { 0 };
+  BlockGeomTemplate *const geom = reinterpret_cast<BlockGeomTemplate*>(f0014_u32);
+  stub_BlockActioner_getFaceVerts(geom, info, state >> 2 & 1, 0x3f800000u, dirWord,
+      flagB, flagA, 0, 0, 0);
+
+  uint32_t geomRes = *(uint32_t*)((uintptr_t)material + 0x24);
+  if (geomRes == 0) {
+    material->gainResource(2);
+    geomRes = *(uint32_t*)((uintptr_t)material + 0x24);
+  }
+  if (geomRes != 0) {
+    subMesh->addGeomBlockLight(*(BlockGeomMeshInfo*)info, (WCoord const*)coord, light,
+        0, (float const*)(uintptr_t)geomRes);
+  }
 }
 
 void BlockActioner::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
@@ -121,8 +191,23 @@ undefined4 BlockActioner::createContainer(World*, WCoord const& arg2)
   return static_cast<undefined4>(reinterpret_cast<uintptr_t>(container));
 }
 
-void BlockActioner::onBlockRemoved(World*, WCoord const&, int, int)
+/* 0x00d90b4c: 先尾续基类 BlockMaterial::onBlockRemoved, 再把本格容器 __dynamic_cast 到
+   VehicleContainerActioner(GOT 槽 0x01bb7330) 后调 ClearPartData. */
+void BlockActioner::onBlockRemoved(World* world, WCoord const& pos, int a3, int a4)
 {
+  BlockMaterial::onBlockRemoved(world, pos, a3, a4);
+  WorldContainerMgr *const mgr = (WorldContainerMgr *)(uintptr_t)world->getContainerMgr();
+  WorldContainer *const c = (WorldContainer *)(uintptr_t)mgr->getContainer(pos);
+  if (c == 0) {
+    return;
+  }
+  VehicleContainerActioner *const actioner = (VehicleContainerActioner *)__dynamic_cast(c,
+      *reinterpret_cast<uint32_t *>(&iTiWorldContainer),
+      *reinterpret_cast<uint32_t *>(&iTiVehicleContainerActioner), 0);
+  if (actioner == 0) {
+    return;
+  }
+  actioner->ClearPartData();
 }
 
 undefined4 BlockActioner::getPlaceBlockData(World*, WCoord const&, DirectionType arg3, float, float, float, int)
@@ -131,8 +216,21 @@ undefined4 BlockActioner::getPlaceBlockData(World*, WCoord const&, DirectionType
   return (undefined4)arg3;
 }
 
-void BlockActioner::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+/* 0x00d90554: 取 world->getBlockData(&pos) 与 player->getCurPlaceDir(), 按 4/5 两种朝向块
+   合成后经 world->setBlockData(&pos, data, 3) 写回. */
+void BlockActioner::onBlockPlacedBy(World* world, WCoord const& pos, ClientPlayer* player)
 {
+  int data = (int)world->getBlockData((uintptr_t)&pos);
+  int dir = (int)((ClientActor *)(uintptr_t)player)->getCurPlaceDir();
+  if (dir == 4) {
+    dir = 2;
+  }
+  if (data == 4) {
+    data |= dir;
+  } else if (data == 5) {
+    data = 8 | dir;
+  }
+  world->setBlockData((uintptr_t)&pos, data, 3);
 }
 
 undefined4 BlockActioner::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
@@ -140,8 +238,18 @@ undefined4 BlockActioner::onTrigger(World*, WCoord const&, DirectionType, Client
   return (undefined4)0;
 }
 
-void BlockActioner::onNotify(World*, WCoord const&, int)
+/* 0x00d90a50: world->isVehicleWorld() 为真时把 world 按 GOT 槽 0x01bb6bc0/0x01bb6bc4
+   的 typeinfo 转成 VehicleWorld 走 onNotifyVehicleWorld, 否则走 onNotifyWorld. */
+void BlockActioner::onNotify(World* world, WCoord const& pos, int a3)
 {
+  if (world->isVehicleWorld() != 0) {
+    VehicleWorld *const vw = (VehicleWorld *)__dynamic_cast(world,
+        *reinterpret_cast<uint32_t *>(&iTiWorld),
+        *reinterpret_cast<uint32_t *>(&iTiVehicleWorld), 0);
+    onNotifyVehicleWorld(vw, pos, a3);
+    return;
+  }
+  onNotifyWorld(world, pos, a3);
 }
 
 uint BlockActioner::canPutOntoPos(WorldProxy*, WCoord const&)

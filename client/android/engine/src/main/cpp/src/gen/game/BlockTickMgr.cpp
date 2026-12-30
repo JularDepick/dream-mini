@@ -44,6 +44,24 @@ BlockTickMgr::~BlockTickMgr()
 
 void BlockTickMgr::tick()
 {
+  /* 原库: +0x4 的世界对象为空, 或其虚表 +8 槽派发返回非零则直接返回;
+     否则依次执行方块 tick、计划更新、事件下发、帧变更刷新与光照 tick. */
+  uintptr_t const world = f0004_ptr;
+  if (world == 0) {
+    return;
+  }
+  uintptr_t const vptr = *reinterpret_cast<uintptr_t const *>(world);
+  uint32_t const skip = reinterpret_cast<uint32_t (*)(uintptr_t)>(
+      *reinterpret_cast<uintptr_t const *>(vptr + 8))(world);
+  if (skip != 0) {
+    return;
+  }
+  tickBlocks();
+  updateScheduleBlocks();
+  sendApplyBlockEvents();
+  flushFrameChangeBlocks();
+  tickBlockLighting();
+  return;
 }
 
 void BlockTickMgr::scheduleBlockUpdate(WCoord const&, int, int, int)

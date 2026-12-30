@@ -2,6 +2,10 @@
 // class: PlantAshFarmlandBlockMaterial
 #include "gen/game/PlantAshFarmlandBlockMaterial.h"
 #include "gen/game/RenderBlockMaterial.h"
+#include "gen/game/BlockMaterial.h"
+#include "gen/game/BlockMaterialMgr.h"
+#include "gen/game/SolidBlockMaterial.h"
+#include "ogre/core/OgreSingleton.h"
 #include "gen/th_abi.h"
 
 // ---- PlantAshFarmlandBlockMaterial @ 006d2920 ----
@@ -17,8 +21,25 @@ PlantAshFarmlandBlockMaterial::~PlantAshFarmlandBlockMaterial()
 {
 }
 
-void PlantAshFarmlandBlockMaterial::init(int)
+void PlantAshFarmlandBlockMaterial::init(int arg1)
 {
+  SolidBlockMaterial::init(arg1);
+  /* 无渲染物化开关为真时跳过材质生成(全局 0x1bb6bf8)。 */
+  if (BlockMaterial::m_LoadOnlyLogic != 0) {
+    return;
+  }
+  uint32_t const def = f000c_u32;
+  BlockMaterialMgr *const mgr = Ogre::Singleton<BlockMaterialMgr>::ms_Singleton;
+  GameMod *const gameMod = reinterpret_cast<GameMod *>(static_cast<uintptr_t>(
+      *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(def + 0x1c4))));
+  char const *const nameOn = reinterpret_cast<char const *>(static_cast<uintptr_t>(
+      *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(def + 0xb4))));
+  f00a8_u32 = static_cast<uint32_t>(mgr->createRenderMaterial(
+      nameOn, gameMod, 1, static_cast<BlockDrawType>(0), 0, 0));
+  char const *const nameOff = reinterpret_cast<char const *>(static_cast<uintptr_t>(
+      *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(def + 0xb0))));
+  f00ac_u32 = static_cast<uint32_t>(mgr->createRenderMaterial(
+      nameOff, gameMod, 1, static_cast<BlockDrawType>(0), 0, 0));
 }
 
 // ---- getClassName @ 0x006d2868

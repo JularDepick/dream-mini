@@ -29,6 +29,14 @@ CTriggerPositionToolManager::~CTriggerPositionToolManager()
 
 void CTriggerPositionToolManager::Clear()
 {
+  /* 原库置脏标记 +0x40=1; 遍历向量逐条释放记录 +0x14 的 COW 串引用, 尾指针归到首指针清空向量. */
+  *(uint8_t *)((char *)this + 0x40) = 1;
+  int *begin = (int *)*(uint32_t const *)(const void *)this;
+  int *end = ((int **)(const void *)this)[1];
+  for (int *p = begin; p != end; p += 8) {
+    gnustl_abi::dispose(*reinterpret_cast<uint32_t *>((char *)p + 0x14));
+  }
+  ((int **)(const void *)this)[1] = begin;
 }
 
 void CTriggerPositionToolManager::ClearEffect()

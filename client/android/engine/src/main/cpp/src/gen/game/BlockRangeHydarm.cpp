@@ -7,6 +7,7 @@
 #include "game/ClientPlayer.h"
 #include "gen/physics/CollisionDetect.h"
 #include "gen/game/WCoord.h"
+#include "gen/game/BaseSection.h"
 #include "game/World.h"
 
 BlockRangeHydarm::BlockRangeHydarm()
@@ -108,8 +109,33 @@ undefined4 BlockRangeHydarm::convertDirToData(int arg1, int arg2)
   return ((arg1 & 8) + arg2);
 }
 
-int BlockRangeHydarm::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+// ---- getBlockGeomID @ 0x006d6da0 ----
+int BlockRangeHydarm::getBlockGeomID(int* a1, int* a2, BaseSection* a3, WCoord const& a4)
 {
+  /* 与 BlockHydarmBase 同形: 取 packed 方块字高 4 位 (>>12) 分组, 低 3 位为 4/5 时
+     走特殊几何 (4 给 0x00020002, 5 给 2), 其余取低 2 位; 首格基准在 >>3 非零时加 3,
+     特殊几何再加 7, 第二格再叠加 +0xa8 标志位的有无 (有则 2, 无则 1);
+     返回值 2 - (>>3). */
+  int const* c = reinterpret_cast<int const*>(&a4);
+  uint16_t const* packed = a3->getBlock(c[0], c[1], c[2]);
+  uint32_t const v = static_cast<uint32_t>(*packed) >> 0xc;
+  uint32_t const low = v & 7u;
+  uint32_t const high = v >> 3u;
+  int32_t base = (high != 0) ? 3 : 0;
+  uint32_t geom;
+  if (low == 4u || low == 5u) {
+    base += 7;
+    geom = (low == 4u) ? 0x00020002u : 2u;
+  }
+  else {
+    geom = v & 3u;
+  }
+  a1[0] = base;
+  base += (f00a8_u8 != 0) ? 2 : 1;
+  a1[1] = base;
+  a2[0] = static_cast<int>(geom);
+  a2[1] = static_cast<int>(geom);
+  return 2 - static_cast<int>(high);
 }
 
 // ---- getProtoBlockGeomID @ 0x006d6dfc ----

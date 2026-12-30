@@ -1217,8 +1217,27 @@ void ListViewFrame::tableCellWillRecycle(Frame* p1)
 }
 
 // ---- updateCellAtIndex @ 00f2a004
-void ListViewFrame::updateCellAtIndex(int)
+void ListViewFrame::updateCellAtIndex(int n1)
 {
+  /* 越界(索引 < 0 或 >= 表内单元数)直接返回; 先把已在视图内的旧格子移出视线,
+     再取表模型格子, 为空记日志后返回; 最后登记索引并补建格子. */
+  int const count = (int32_t)this->numberOfCellsInTableView();
+  if (n1 < 0 || n1 >= count || count == 0) {
+    return;
+  }
+
+  Frame *const oldCell = reinterpret_cast<Frame *>((uintptr_t)this->cellAtIndex(n1));
+  if (oldCell != 0) {
+    this->_moveCellOutOfSight(oldCell, n1);
+  }
+
+  Frame *const cell = reinterpret_cast<Frame *>((uintptr_t)this->tableCellAtIndex(n1));
+  if (cell == 0) {
+    /* 原库 Ogre::LogSetCurParam(源文件, 行号, 2) 后 LogMessage("the cell is null"); 日志 helper 未建模, 仅保留空返回. */
+    return;
+  }
+  this->_setIndexForCell(n1, cell);
+  this->_addCellIfNecessary(cell);
 }
 
 static_assert(sizeof(ListViewFrame_layout32) == 628, "sizeof mismatch for ListViewFrame");

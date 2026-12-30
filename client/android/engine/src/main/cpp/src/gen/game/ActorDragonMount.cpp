@@ -3,6 +3,7 @@
 #include "gen/game/ActorDragonMount.h"
 #include "gen/th_abi.h"
 #include "gen/render/Ogre_ScriptVM.h"
+#include "game/World.h"
 
 ActorDragonMount::ActorDragonMount()
 {
@@ -28,6 +29,20 @@ void ActorDragonMount::load(uintptr_t p1, int n2)
 
 void ActorDragonMount::tick()
 {
+  /* 先调基类 tick; 两个技能 CD 浮点槽(+0x41c/+0x424)每 tick 减 0.05f,
+     余量低于 1e-5 视为归零(原库阈值字面量 0x3727c5ac=1e-5, 步长 0x3d4ccccd=0.05f). */
+  ActorHorse::tick();
+  float const eps = 1e-5f;
+  float const step = 0.05f;
+  float const cd1 = *thAt<0x41c, float>(this);
+  float const n1 = cd1 - step;
+  *thAt<0x41c, float>(this) = (n1 <= eps) ? 0.0f : n1;
+  float const cd2 = *thAt<0x424, float>(this);
+  if (cd2 > eps) {
+    float const n2 = cd2 - step;
+    *thAt<0x424, float>(this) = (n2 > eps) ? 0.0f : n2;
+  }
+  return;
 }
 
 void ActorDragonMount::update(float)
@@ -83,8 +98,28 @@ void ActorDragonMount::getHorseFlySkills(float*)
   return;
 }
 
-void ActorDragonMount::checkBindPlayer(bool)
+void ActorDragonMount::checkBindPlayer(bool b1)
 {
+  /* 原库先委派 ActorHorse::checkBindPlayer; 世界为远端模式、+0x2f4 计数>0、
+     或 +0x210 技能对象首字技能号不在 {0xd8e,0xd8f} 内时直接返回, 否则 setNeedClear(0). */
+  ActorHorse::checkBindPlayer(b1);
+  World *const world = reinterpret_cast<World *>(
+      static_cast<uintptr_t>(*thAt<0x90, uint32_t>(this)));
+  if (world != 0 && world->isRemoteMode() != 0) {
+    return;
+  }
+  if (*thAt<0x2f4, int32_t>(this) > 0) {
+    return;
+  }
+  uint32_t const obj = *thAt<0x210, uint32_t>(this);
+  if (obj != 0) {
+    int32_t const skill = *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(obj));
+    if (static_cast<uint32_t>(skill - 0xd8e) > 1u) {
+      return;
+    }
+  }
+  setNeedClear(0);
+  return;
 }
 
 void ActorDragonMount::_vt205()
@@ -97,6 +132,23 @@ void ActorDragonMount::_vt206()
 
 undefined4 ActorDragonMount::OnActorDragonDismounted()
 {
+  /* 原库: +0x430 置位、+0x210 技能指针非空且技能号在 {3470,3471} 内时,
+     清 +0x430 并回调 onActorDragonDismounted. */
+  if (*thAt<0x430, uint8_t>(this) == 0) {
+    return (undefined4)0;
+  }
+  uint32_t obj = *thAt<0x210, uint32_t>(this);
+  if (obj == 0) {
+    return (undefined4)0;
+  }
+  int32_t skill = *reinterpret_cast<int32_t *>((uintptr_t)obj);
+  if ((uint32_t)(skill - 0xd8e) >= 2u) {
+    return (undefined4)0;
+  }
+  *thAt<0x430, uint8_t>(this) = 0;
+  Ogre::ScriptVM *vm = Ogre::ScriptVM::game();
+  vm->callFunction("onActorDragonDismounted", (const char *)0);
+  return (undefined4)0;
 }
 
 void ActorDragonMount::OnActorDragonMounted()
@@ -165,24 +217,29 @@ void ActorDragonMount::setSkillCD(int, float arg2)
   return;
 }
 
-void ActorDragonMount_subvt1::index2Grid(int)
+void ActorDragonMount_subvt1::index2Grid(int a1)
 {
+  reinterpret_cast<ActorHorse *>(reinterpret_cast<char *>(this) + (-716))->ActorHorse::index2Grid(a1);
 }
 
-void ActorDragonMount_subvt1::afterChangeGrid(int)
+void ActorDragonMount_subvt1::afterChangeGrid(int a1)
 {
+  reinterpret_cast<ActorHorse *>(reinterpret_cast<char *>(this) + (-716))->ActorHorse::afterChangeGrid(a1);
 }
 
-void ActorDragonMount_subvt1::canPutItem(int)
+void ActorDragonMount_subvt1::canPutItem(int a1)
 {
+  reinterpret_cast<ActorHorse *>(reinterpret_cast<char *>(this) + (-716))->ActorHorse::canPutItem(a1);
 }
 
 void ActorDragonMount_subvt1::onAttachUI()
 {
+  reinterpret_cast<ActorContainerMob *>(reinterpret_cast<char *>(this) + (-716))->ActorContainerMob::onAttachUI();
 }
 
 void ActorDragonMount_subvt1::onDetachUI()
 {
+  reinterpret_cast<ActorContainerMob *>(reinterpret_cast<char *>(this) + (-716))->ActorContainerMob::onDetachUI();
 }
 
 undefined4 ActorDragonMount_subvt1::onInsertItem(BackPackGrid const&, int, int)
@@ -195,8 +252,9 @@ undefined4 ActorDragonMount_subvt1::onExtractItem(int)
   return (undefined4)0;
 }
 
-void ActorDragonMount_subvt1::onSubtractItem(BackPackGrid*, int)
+void ActorDragonMount_subvt1::onSubtractItem(BackPackGrid* a1, int a2)
 {
+  reinterpret_cast<BaseContainer *>(this)->BaseContainer::onSubtractItem(reinterpret_cast<uintptr_t>(&a1), a2, 0);
 }
 
 undefined4 ActorDragonMount_subvt1::getGridCount()

@@ -2,6 +2,7 @@
 // class: QuantizerImpl
 #include "gen/game/QuantizerImpl.h"
 #include "gen/th_abi.h"
+#include "gen/physics/physx_shdfnd.h"
 
 QuantizerImpl::QuantizerImpl()
 {
@@ -34,6 +35,10 @@ int QuantizerImpl::getDenormalizeCenter()
 
 void QuantizerImpl::release()
 {
+  /* 原库: 入口自比对虚槽 vt[5] 判断是否本类实例; 先析构自身, 再经 physx 全局分配器
+     虚槽 vt[3] +0xc 释放对象内存; 基类切片路径回退基类 release. */
+  this->~QuantizerImpl();
+  physx::shdfnd::getAllocator().deallocate(reinterpret_cast<void*>(this));
 }
 
 static_assert(sizeof(QuantizerImpl_layout32) == 52, "sizeof mismatch for QuantizerImpl");

@@ -6,6 +6,8 @@
 #include "gen/game/NavigationPath.h"
 #include "gen/game/ClientMob.h"
 #include "gen/game/ClientActorMgr.h"
+#include "gen/game/ActorLocoMotion.h"
+#include "gen/game/WCoord.h"
 
 AIMutateFly::AIMutateFly()
 {
@@ -48,6 +50,26 @@ void AIMutateFly::start()
 
 void AIMutateFly::reset()
 {
+  /* 原库 0x006b4ab4: +0x14 倒计时置 100, 清 actor +0x98 的第 3 位与 +0x31 字节; 把 +0x2c 的新
+     运动器按 actor 当前位置 gotoPosition(vt[5]), 实参两个浮点取新运动器 +0xc/+0x10 的位模式;
+     随后把旧运动器 +0x28 的 +0x7c/+0x80/+0x84 三分量搬到新运动器, 新运动器挂到 actor +0xa8;
+     actor +0x70 对象置 +0x1d4 标志; 最后清空 +0x2c. */
+  ClientActor *const mob = reinterpret_cast<ClientActor *>((uintptr_t)f0008_ptr);
+  f0014_u32 = 100;
+  *(uint32_t *)((uintptr_t)mob + 0x98) &= 0xfffffff7u;
+  *(uint8_t *)((uintptr_t)mob + 0x31) = 0;
+  ActorLocoMotion *const loco = reinterpret_cast<ActorLocoMotion *>((uintptr_t)f002c_ptr);
+  WCoord const &pos =
+      *reinterpret_cast<WCoord const *>(static_cast<uintptr_t>(mob->getPosition()));
+  loco->gotoPosition(pos, *reinterpret_cast<float const *>((uintptr_t)loco + 0xc),
+                     *reinterpret_cast<float const *>((uintptr_t)loco + 0x10));
+  ActorLocoMotion *const prev = reinterpret_cast<ActorLocoMotion *>((uintptr_t)f0028_ptr);
+  *(uint32_t *)((uintptr_t)loco + 0x7c) = *(uint32_t *)((uintptr_t)prev + 0x7c);
+  *(uint32_t *)((uintptr_t)loco + 0x80) = *(uint32_t *)((uintptr_t)prev + 0x80);
+  *(uint32_t *)((uintptr_t)loco + 0x84) = *(uint32_t *)((uintptr_t)prev + 0x84);
+  *(uint32_t *)((uintptr_t)mob + 0xa8) = (uint32_t)f002c_ptr;
+  *(uint8_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)mob + 0x70)) + 0x1d4) = 1;
+  f002c_ptr = 0;
 }
 
 // ---- update @ 006b4894

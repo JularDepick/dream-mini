@@ -52,8 +52,9 @@ unsigned int RainSnowRenderable::m_RainXCoord = 0;
 
 unsigned int RainSnowRenderable::m_RainZCoord = 0;
 
-void RainSnowRenderable_subvt1::printMemStat(_cg_ph_sFILE*)
+void RainSnowRenderable_subvt1::printMemStat(_cg_ph_sFILE* a1)
 {
+  reinterpret_cast<Ogre::RenderableObject *>(reinterpret_cast<char *>(this) + (-224))->Ogre::RenderableObject::printMemStat(a1);
 }
 
 void RainSnowRenderable_subvt1::_vt1()

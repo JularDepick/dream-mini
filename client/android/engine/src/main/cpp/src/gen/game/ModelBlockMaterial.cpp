@@ -64,8 +64,12 @@ void ModelBlockMaterial::createCollideData(CollisionDetect*, World*, WCoord cons
 {
 }
 
-void ModelBlockMaterial::createPickData(CollisionDetect*, World*, WCoord const&)
+void ModelBlockMaterial::createPickData(CollisionDetect* p1, World* p2, WCoord const& p3)
 {
+  /* 原库体: 未建模的全局守卫字节先置 0, 经虚槽 vt[14] +0x38 派发 createCollideData, 返回后置 1. */
+  uintptr_t const vt = *(uint32_t *)((char *)(const void *)this);
+  ((void (*)(uintptr_t, CollisionDetect *, World *, WCoord const &))(*(uint32_t *)(vt + 0x38)))((uintptr_t)this, p1, p2, p3);
+  return;
 }
 
 // ---- isOpaqueCube @ 006c0b58

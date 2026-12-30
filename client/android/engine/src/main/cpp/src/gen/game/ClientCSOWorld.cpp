@@ -6,7 +6,9 @@
 #include "gen/net/netrt_globals.h"
 #include "gen/net/HttpFileUpDownMgr.h"
 #include "game/cm_stubs.h"
+#include "gen/render/Ogre_ScriptVM.h"
 #include <cstdio>
+#include <cstring>
 
 namespace {
 
@@ -234,8 +236,15 @@ undefined4 ClientCSOWorld::loadWorldBackupInfos(long long)
 {
 }
 
-undefined4 ClientCSOWorld::notifyServerDownloadFinish(long long)
+undefined4 ClientCSOWorld::notifyServerDownloadFinish(long long worldId)
 {
+  Ogre::LogSetCurParam("F:/trunk/env2/client/miniGame/iworld/gameplay/ClientCSOWorld.cpp", 0x884, 2);
+  Ogre::LogMessage("notifyServerDownloadFinish: fromowid=%lld", worldId);
+  char buf[0x80];
+  std::memset(buf, 0, sizeof(buf));
+  std::sprintf(buf, "%lld", worldId);
+  Ogre::ScriptVM::game()->callFunction("ReqDownloadRet", "s", buf);
+  return (undefined4)0;
 }
 
 undefined4 ClientCSOWorld::onGameEvent(GameEvent*)

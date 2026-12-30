@@ -5,7 +5,11 @@
 #include <new>
 #include "gen/th_abi.h"
 #include "gen/game/BaseSection.h"
+#include "gen/game/WorldManager.h"
 #include "game/ClientActor.h"
+
+/* 原库全局二级槽 0x1bb681c: 指向 WorldManager 单例指针的槽, 转写侧持零初值副本. */
+static int32_t iRam01bb681c = 0;
 
 BlockChestInitial::BlockChestInitial()
 {
@@ -42,8 +46,29 @@ undefined4 BlockChestInitial::createContainer(World*, WCoord const& arg2)
   return static_cast<undefined4>(reinterpret_cast<uintptr_t>(container));
 }
 
-void BlockChestInitial::onBlockAdded(World*, WCoord const&)
+void BlockChestInitial::onBlockAdded(World *world, WCoord const &pos)
 {
+  /* 先转发 BlockMaterial 基类 onBlockAdded; 再经全局二级槽 0x1bb681c 取 WorldManager 单例,
+     其 +0x18 为指向两个 WCoord 槽(0x00 / 0x0c)的指针; 按本材质 f0008 块 ID(998/999)选槽写入坐标. */
+  BlockMaterial::onBlockAdded(world, pos);
+
+  WorldManager *wm = reinterpret_cast<WorldManager *>(**(int32_t **)((uintptr_t)iRam01bb681c));
+  if (wm == 0) return;
+  uint32_t target = wm->fld_0x18_u32();
+  if (target == 0) return;
+
+  int const *c = reinterpret_cast<int const *>(&pos);
+  int32_t *base = reinterpret_cast<int32_t *>(static_cast<uintptr_t>(target));
+  if (f0008_u32 == 0x3e6) {
+    base[0] = c[0];
+    base[1] = c[1];
+    base[2] = c[2];
+  } else if (f0008_u32 == 0x3e7) {
+    base[3] = c[0];
+    base[4] = c[1];
+    base[5] = c[2];
+  }
+  return;
 }
 
 void BlockChestInitial::onBlockRemoved(World*, WCoord const&, int, int)

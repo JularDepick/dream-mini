@@ -265,8 +265,30 @@ void BluePrint::setBluePrintData(World*, bool)
 {
 }
 
-void BluePrint::setDescInfo(WCoord const&, WCoord const&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool)
+// ---- setDescInfo @ 0x00e1fbe0
+void BluePrint::setDescInfo(WCoord const& a1, WCoord const& a2,
+    _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a3,
+    int a4,
+    _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a5,
+    bool a6)
 {
+  /* 原库 0x00e1fbe0: 先 setAreaInfo; a6 为假时把 a3 串共享到 +0x1c, a4 存 +0x20;
+     a6 为真时取 DefManager 字符串定义 0xdc2 的名称(先 strlen)写入 +0x1c, +0x20 置 1000;
+     最后 a5 串共享到 +0x24. */
+  setAreaInfo(a1, a2);
+  uint32_t &descA = *thAt<0x1c, uint32_t>(this);
+  uint32_t &descB = *thAt<0x24, uint32_t>(this);
+  if (a6 == 0) {
+    gnustl_abi::assign_share(descA, *reinterpret_cast<uint32_t const *>(&a3));
+    f0020_u32 = static_cast<uint32_t>(a4);
+  } else {
+    DefManager *const defs = reinterpret_cast<DefManager *>(g_DefManager_singleton);
+    char const *const name = reinterpret_cast<char const *>(defs->getStringDef(0xdc2));
+    uint32_t const n = static_cast<uint32_t>(::strlen(name));
+    gnustl_abi::assign_range(descA, name, n);
+    f0020_u32 = 0x3e8;
+  }
+  gnustl_abi::assign_share(descB, *reinterpret_cast<uint32_t const *>(&a5));
 }
 
 void BluePrint::updateHomeLandBackpak(int, World*)

@@ -13,6 +13,7 @@
 #include "gen/game/ClientActor.h"
 #include "gen/game/WCoord.h"
 #include "gen/game/EffectManager.h"
+#include <math.h>
 
 ActorFlySnakeGod::ActorFlySnakeGod()
 {
@@ -245,8 +246,45 @@ void ActorFlySnakeGod::sprintSkill()
 {
 }
 
+// ---- trySprintSkill @ 0x00cf45c8 ----
 void ActorFlySnakeGod::trySprintSkill()
 {
+  /* 原库: 取攻击目标, 把目标坐标记录到 +0x284/288/28c; 向寻路要路径, 无路置状态 6;
+     有路则按目标与自身距离是否超过 1200.0f 分流: 近则 readyFly(6.0f,20.0f),
+     远则 clearPathEntity 后 tryMoveTo 并置状态 5. 无目标时回查 getAtkingTarget. */
+  uint32_t target = getToAttackTarget();
+  if (target == 0) {
+    if (getAtkingTarget() == 0) {
+      clearAtkTarget();
+    }
+    return;
+  }
+  ClientActor *const tp = reinterpret_cast<ClientActor *>(static_cast<uintptr_t>(target));
+  int32_t const *const tpos = reinterpret_cast<int32_t const *>(static_cast<uintptr_t>(tp->getPosition()));
+  *thAt<0x284, uint32_t>(this) = static_cast<uint32_t>(tpos[0]);
+  *thAt<0x288, uint32_t>(this) = static_cast<uint32_t>(tpos[1]);
+  *thAt<0x28c, uint32_t>(this) = static_cast<uint32_t>(tpos[2]);
+  NavigationPath *const nav = reinterpret_cast<NavigationPath *>(static_cast<uintptr_t>(f00bc_u32));
+  uintptr_t path = reinterpret_cast<uintptr_t>(nav->getPathTo(
+      static_cast<int>(f0284_u32), static_cast<int>(f0288_u32),
+      static_cast<int>(f028c_u32), -1, -1));
+  if (path == 0) {
+    setStatus(static_cast<FlySnakeGodStatus>(6));
+    return;
+  }
+  int32_t const *const mpos = reinterpret_cast<int32_t const *>(static_cast<uintptr_t>(getPosition()));
+  int32_t const dx = tpos[0] - mpos[0];
+  int32_t const dy = tpos[1] - mpos[1];
+  int32_t const dz = tpos[2] - mpos[2];
+  float const dist = sqrtf(static_cast<float>(dx * dx + dy * dy + dz * dz));
+  if (dist <= 1200.0f) {
+    readyFly(6.0f, 20.0f);
+    return;
+  }
+  nav->clearPathEntity();
+  nav->tryMoveTo(static_cast<int>(f0284_u32), static_cast<int>(f0288_u32),
+                 static_cast<int>(f028c_u32), f0260_f32, -1, -1, false);
+  setStatus(static_cast<FlySnakeGodStatus>(5));
 }
 
 // ---- tryWildWindSkill @ 0x00cf42dc ----

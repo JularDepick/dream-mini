@@ -4,6 +4,11 @@
 #include "gen/game/WCoord.h"
 #include "gen/game/BaseSection.h"
 #include "gen/physics/CollisionDetect.h"
+#include "game/World.h"
+#include "gen/game/WorldContainerMgr.h"
+
+static int32_t iTiWorldContainer = 0; /* 原库 GOT 槽 0x01bb6920, typeinfo for WorldContainer */
+static int32_t iTiHomlandPlantContainer = 0; /* 原库 GOT 槽 0x01bb8ea4, typeinfo for HomlandPlantContainer */
 
 // ---- BlockHomelandTimberTree @ 00dc0464 ----
 BlockHomelandTimberTree::BlockHomelandTimberTree()
@@ -73,8 +78,27 @@ void BlockHomelandTimberTree::onBlockAdded(World*, WCoord const&)
 {
 }
 
-void BlockHomelandTimberTree::onBlockRemoved(World*, WCoord const&, int, int)
+// ---- onBlockRemoved @ 00dc0664
+void BlockHomelandTimberTree::onBlockRemoved(World* w1, WCoord const& p2, int n3, int n4)
 {
+  /* 先转调 BlockMaterial::onBlockRemoved; 再看世界容器管理器在 &p2 上的容器,
+     非空且 __dynamic_cast 到植物容器成功时调 destroyContainer(&p2). */
+  BlockMaterial::onBlockRemoved(w1, p2, n3, n4);
+  WorldContainerMgr* mgr =
+      reinterpret_cast<WorldContainerMgr*>(static_cast<uintptr_t>(w1->getContainerMgr()));
+  int container = mgr->getContainer(p2);
+  if (container == 0) {
+    return;
+  }
+  container = static_cast<int>(reinterpret_cast<uintptr_t>(__dynamic_cast(
+      reinterpret_cast<void*>(static_cast<uintptr_t>(container)),
+      *(uint32_t*)(uintptr_t)&iTiWorldContainer,
+      *(uint32_t*)(uintptr_t)&iTiHomlandPlantContainer, 0)));
+  if (container == 0) {
+    return;
+  }
+  mgr = reinterpret_cast<WorldContainerMgr*>(static_cast<uintptr_t>(w1->getContainerMgr()));
+  mgr->destroyContainer(p2);
 }
 
 // ---- getDrawType @ 00dc0250

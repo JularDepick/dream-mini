@@ -7,6 +7,9 @@
 #include "game/ClientPlayer.h"
 #include "game/World.h"
 #include "gen/game/BlockTickMgr.h"
+#include "gen/game/BlockMaterialMgr.h"
+#include "ogre/core/OgreSingleton.h"
+#include <cstdio>
 
 // ---- BlockSelectMobSpawner @ 006dfd1c ----
 BlockSelectMobSpawner::BlockSelectMobSpawner()
@@ -21,8 +24,23 @@ BlockSelectMobSpawner::~BlockSelectMobSpawner()
 {
 }
 
-void BlockSelectMobSpawner::init(int)
+void BlockSelectMobSpawner::init(int arg1)
 {
+  ModelBlockMaterial::init(arg1);
+  /* 无渲染物化开关置位时不再建材质; 否则定义名 +0xb0 直接建一次存 +0xa8,
+     定义名 +0xb4 拼 "_on" 再建一次存 +0xac, GameMod 取定义 +0x1c4. */
+  if (BlockMaterial::m_LoadOnlyLogic != 0) {
+    return;
+  }
+  uint32_t const def = f000c_u32;
+  BlockMaterialMgr *const mgr = Ogre::Singleton<BlockMaterialMgr>::ms_Singleton;
+  GameMod *const mod = (GameMod *)(uintptr_t)(*(uint32_t *)(uintptr_t)(def + 0x1c4));
+  f00a8_u32 = (uint32_t)mgr->createRenderMaterial(
+      (char const *)(uintptr_t)(*(uint32_t *)(uintptr_t)(def + 0xb0)), mod, 0, (BlockDrawType)0, 0, 0);
+  char onName[256];
+  std::sprintf(onName, "%s_on",
+      (char const *)(uintptr_t)(*(uint32_t *)(uintptr_t)(def + 0xb4)));
+  f00ac_u32 = (uint32_t)mgr->createRenderMaterial(onName, mod, 0, (BlockDrawType)0, 0, 0);
 }
 
 // ---- getClassName @ 0x006df828

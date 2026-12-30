@@ -9,6 +9,8 @@
 #include "gen/game/VehicleMgr.h"
 #include "ogre/core/OgreSingleton.h"
 #include "gen/gnustl_abi.h"
+#include "gen/game/GameEventQue.h"
+#include "gen/net/netrt_globals.h"
 
 ContainerWorkshop::ContainerWorkshop()
 {
@@ -36,6 +38,10 @@ undefined4 ContainerWorkshop::canPutItem(int itemID)
 
 void ContainerWorkshop::onAttachUI()
 {
+  /* 置 +0x8 UI 标志, 并经全局事件队列上报 0x80e8 背包变更事件. */
+  *thAt<0x8, uint8_t>(this) = 1;
+  netrt::gameEventQue()->postBackpackChange(0x80e8);
+  return;
 }
 
 

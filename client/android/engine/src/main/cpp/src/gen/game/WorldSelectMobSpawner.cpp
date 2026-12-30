@@ -225,6 +225,7 @@ void WorldSelectMobSpawner::refreshMonster()
 
 void WorldSelectMobSpawner_subvt1::getSpawnWorld()
 {
+  reinterpret_cast<WorldSelectMobSpawner *>(reinterpret_cast<char *>(this) + (-80))->WorldSelectMobSpawner::getSpawnWorld();
 }
 
 WCoord WorldSelectMobSpawner_subvt1::getSpawnCenter()
@@ -238,10 +239,12 @@ WCoord WorldSelectMobSpawner_subvt1::getSpawnCenter()
 
 void WorldSelectMobSpawner_subvt1::checkDataValid()
 {
+  reinterpret_cast<WorldSelectMobSpawner *>(reinterpret_cast<char *>(this) + (-80))->WorldSelectMobSpawner::checkDataValid();
 }
 
 void WorldSelectMobSpawner_subvt1::initSpawnDelay()
 {
+  reinterpret_cast<MobSpawnerBase *>(this)->MobSpawnerBase::initSpawnDelay();
 }
 
 void WorldSelectMobSpawner_subvt1::_vt4()

@@ -4,6 +4,7 @@
 #include "gen/game/ClientActor.h"
 #include "gen/game/NavigationPath.h"
 #include "gen/th_abi.h"
+#include "common/stubs.h"
 
 
 
@@ -62,8 +63,21 @@ void AISpecialAct::reset()
   return;
 }
 
+// ---- update @ 0x006bab34
 void AISpecialAct::update()
 {
+  /* 原库 0x006bab34: 计数递减到 0 保持 0; GenRandomInt(0,0x50) 命中 0 时播放进食音效;
+     计数为 2 时清掉 actor+0x98 上 f0018 对应的位, 再按 f001c 掉落 1 个物品. */
+  f000c_u32 = (f000c_u32 != 0) ? f000c_u32 - 1 : 0;
+  ClientActor *const actor = reinterpret_cast<ClientActor *>((uintptr_t)f0008_u32);
+  if (GenRandomInt(0, 0x50) == 0) {
+    actor->playSound((uintptr_t)"ent.3416.eat", 0x3F800000, 0x3F800000, 3);
+  }
+  if (f000c_u32 == 2) {
+    *(uint32_t *)((uintptr_t)actor + 0x98) =
+        *(uint32_t *)((uintptr_t)actor + 0x98) & ~(1u << (f0018_u32 & 0xff));
+    actor->dropItem(static_cast<int>(f001c_u32), 1);
+  }
 }
 
 AISpecialAct::AISpecialAct(ClientMob* a1, int a2, int a3, int a4, int a5)

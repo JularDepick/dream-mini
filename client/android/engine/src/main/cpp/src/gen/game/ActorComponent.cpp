@@ -29,6 +29,25 @@ void ActorComponent::save(flatbuffers::FlatBufferBuilder&)
 
 void ActorComponent::load(uintptr_t p1, int n2)
 {
+  /* 原库先按 flatbuffer 表解码字段 0 交给 loadActorCommon; 随后经 vt[159] (init) 派发,
+     实参取 +0x1bc 字段; 原库带"槽位仍指回基类 init 则跳过"守卫, 基类 init 为自赋值空操作,
+     观测上等价于直接虚派. 原库结束时把 1 写进 r0, gen 头把 load 登记为 void, 该返回槽不回传. */
+  (void)n2;
+  char *const base = reinterpret_cast<char *>(p1);
+  uintptr_t common = 0;
+  if (base != 0) {
+    char const *const vt = base - *reinterpret_cast<int32_t const *>(base);
+    uint16_t const vtSize = *reinterpret_cast<uint16_t const *>(vt);
+    if (vtSize > 4) {
+      uint16_t const off = *reinterpret_cast<uint16_t const *>(vt + 4);
+      char const *const field = base + off;
+      if (off != 0) {
+        common = (uintptr_t)(field + *reinterpret_cast<int32_t const *>(field));
+      }
+    }
+  }
+  ClientActor::loadActorCommon(common);
+  init((int)f01bc_u32);
 }
 
 // ---- enterWorld @ 0x00ce6918 ----

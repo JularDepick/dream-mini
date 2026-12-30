@@ -3,6 +3,15 @@
 #include "gen/game/WorldBlueprint.h"
 #include "gen/th_abi.h"
 #include "gen/game/WCoord.h"
+#include "game/gp8_rt.h"
+#include "game/World.h"
+#include "game/cm_rt.h"
+#include "gen/game/GameEventQue.h"
+#include "gen/net/netrt_globals.h"
+
+/* 原库源 typeinfo 槽 (镜像 0x01b7d200 / 0x01b8d0dc), 运行期填充; 恒等 __dynamic_cast 只取占位. */
+static int32_t g_wbTiWorld = 0;
+static int32_t g_wbTiVehicleWorld = 0;
 
 WorldBlueprint::WorldBlueprint()
 {
@@ -32,8 +41,13 @@ undefined4 WorldBlueprint::canPutItem(int arg1)
   return ((((int32_t)(*(unsigned int *)((char *)thAt<0x4>(this)))) + 1) != arg1);
 }
 
+// ---- onAttachUI @ 0x0071cc00 ----
 void WorldBlueprint::onAttachUI()
 {
+  f0008_u8 = 1;
+  netrt::gameEventQue()->postBackpackChange(0x6590);
+  netrt::gameEventQue()->postBackpackChange(0x6591);
+  netrt::gameEventQue()->postBackPackAttribChange();
 }
 
 // ---- onDetachUI @ 0071c958
@@ -49,8 +63,25 @@ undefined4 WorldBlueprint::onInsertItem(BackPackGrid const& arg1, int arg2, int 
   return 0;
 }
 
-void WorldBlueprint::enterWorld(World*)
+// ---- enterWorld @ 0x0071e2d4 ----
+void WorldBlueprint::enterWorld(World* a1)
 {
+  /* 非载具世界直接记 f0020; 载具世界动态转到 VehicleWorld 记 f0024, 再取真实世界记 f0020. */
+  if (a1->isVehicleWorld() == 0) {
+    gpSetPtrSlot(*thAt<0x20, unsigned int>(this), reinterpret_cast<uintptr_t>(a1));
+    return;
+  }
+  uintptr_t const vw = __dynamic_cast(
+      reinterpret_cast<void *>(a1),
+      *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g_wbTiWorld)),
+      *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g_wbTiVehicleWorld)), 0);
+  gpSetPtrSlot(*thAt<0x24, unsigned int>(this), vw);
+  uintptr_t const vt = *reinterpret_cast<uintptr_t *>(vw);
+  typedef uint32_t (*GetRealWorldFn)(uintptr_t);
+  GetRealWorldFn const getRealWorld = reinterpret_cast<GetRealWorldFn>(
+      *reinterpret_cast<uintptr_t *>(vt + thVSlot<0xe8>()));
+  World *const real = reinterpret_cast<World *>(static_cast<uintptr_t>(getRealWorld(vw)));
+  gpSetPtrSlot(*thAt<0x20, unsigned int>(this), reinterpret_cast<uintptr_t>(real));
 }
 
 // ---- leaveWorld @ 0x00728660 ----

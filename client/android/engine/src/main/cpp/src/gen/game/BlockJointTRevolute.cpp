@@ -3,6 +3,14 @@
 #include "gen/game/BlockJointTRevolute.h"
 #include "gen/game/WCoord.h"
 #include "gen/physics/CollisionDetect.h"
+#include "gen/game/BlockMaterial.h"
+#include "gen/game/WorldContainerMgr.h"
+#include "game/World.h"
+
+static int32_t iTiWorld = 0; /* 原库 GOT 槽 0x01bb6bc0, typeinfo for World */
+static int32_t iTiVehicleWorld = 0; /* 原库 GOT 槽 0x01bb6bc4, typeinfo for VehicleWorld */
+static int32_t iTiWorldContainer = 0; /* 原库 GOT 槽 0x01bb6920, typeinfo for WorldContainer */
+static int32_t iTiVehicleContainerMecha = 0; /* 原库 GOT 槽 0x01bb733c, typeinfo for VehicleContainerMecha */
 
 // ---- BlockJointTRevolute @ 00dc5638 ----
 BlockJointTRevolute::BlockJointTRevolute()
@@ -63,17 +71,50 @@ undefined4 BlockJointTRevolute::createContainer(World*, WCoord const&)
   return (undefined4)0;
 }
 
-void BlockJointTRevolute::onBlockRemoved(World*, WCoord const&, int, int)
+// ---- onBlockRemoved @ 0x00dc576c ----
+void BlockJointTRevolute::onBlockRemoved(World* w1, WCoord const& p2, int n3, int n4)
 {
+  /* 原库先转调 BlockMaterial::onBlockRemoved; 再看世界容器管理器在 &p2 上的容器, 非空且
+     __dynamic_cast 到 VehicleContainerMecha 成功时, 重新取管理器并 destroyContainer(&p2). */
+  BlockMaterial::onBlockRemoved(w1, p2, n3, n4);
+  WorldContainerMgr *mgr =
+      reinterpret_cast<WorldContainerMgr *>(static_cast<uintptr_t>(w1->getContainerMgr()));
+  int container = mgr->getContainer(p2);
+  if (container == 0) {
+    return;
+  }
+  container = static_cast<int>(reinterpret_cast<uintptr_t>(__dynamic_cast(
+      reinterpret_cast<void *>(static_cast<uintptr_t>(container)),
+      *(uint32_t *)(uintptr_t)&iTiWorldContainer,
+      *(uint32_t *)(uintptr_t)&iTiVehicleContainerMecha, 0)));
+  if (container == 0) {
+    return;
+  }
+  mgr = reinterpret_cast<WorldContainerMgr *>(static_cast<uintptr_t>(w1->getContainerMgr()));
+  mgr->destroyContainer(p2);
+}
+
+// ---- onNotify @ 0x00dc4aac ----
+void BlockJointTRevolute::onNotify(World* w1, WCoord const& p2, int n3)
+{
+  /* 原库在实参世界对象非空时先 __dynamic_cast 到 VehicleWorld: 成功转 onNotifyVehicleWorld
+     (vt[84]) 并带上转换结果, 失败转 onNotifyWorld (vt[85]); 世界对象为空时直接转
+     onNotifyWorld. */
+  if (w1 != 0) {
+    VehicleWorld *const vw = reinterpret_cast<VehicleWorld *>(__dynamic_cast(
+        reinterpret_cast<void *>(w1), *(uint32_t *)(uintptr_t)&iTiWorld,
+        *(uint32_t *)(uintptr_t)&iTiVehicleWorld, 0));
+    if (vw != 0) {
+      onNotifyVehicleWorld(vw, p2, n3);
+      return;
+    }
+  }
+  onNotifyWorld(w1, p2, n3);
 }
 
 undefined4 BlockJointTRevolute::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
 {
   return (undefined4)0;
-}
-
-void BlockJointTRevolute::onNotify(World*, WCoord const&, int)
-{
 }
 
 void BlockJointTRevolute::onNotifyVehicleWorld(VehicleWorld*, WCoord const&, int)

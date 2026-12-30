@@ -6,6 +6,8 @@
 #include <new>
 #include "gen/game/BaseSection.h"
 #include "gen/physics/CollisionDetect.h"
+#include "game/World.h"
+#include "game/gt13_globals.h"
 
 BlockSimpleSofa::BlockSimpleSofa()
 {
@@ -52,8 +54,45 @@ void BlockSimpleSofa::createCollideData(CollisionDetect* a1, World* a2, WCoord c
   return;
 }
 
-void BlockSimpleSofa::onNotify(World*, WCoord const&, int)
+// ---- onNotify @ 0x006e3eb0 ----
+void BlockSimpleSofa::onNotify(World* world, WCoord const& pos, int)
 {
+  /* 原库: 取本格 data, 低 2 位映射 g_DirectionCoord 方向下标(0->2,1->3,2->1,3->0);
+     按该偏移查邻格块号, 不等于本类 +0x8 字段时置空邻格; bit2 为 0 时再掉落本体,
+     bit2 为 1 时不掉落. */
+  int32_t const data = world->getBlockData((uintptr_t)&pos);
+  int32_t const low2 = data & 3;
+  int32_t dir;
+  if ((data & 4) == 0) {
+    /* bit2 清零分支: 低 2 位下标 0->2, 1->3, 2->1, 3->0. */
+    switch (low2) {
+      case 0: dir = 2; break;
+      case 1: dir = 3; break;
+      case 2: dir = 1; break;
+      default: dir = 0; break;
+    }
+  } else {
+    /* bit2 置位分支: 低 2 位下标 1->2, 2->0, 3->1. */
+    switch (low2) {
+      case 1: dir = 2; break;
+      case 2: dir = 0; break;
+      default: dir = 1; break;
+    }
+  }
+  int32_t const *const off = g_DirectionCoord + dir * 3;
+  WCoord npos;
+  npos.x = pos.x + off[0];
+  npos.y = pos.y + off[1];
+  npos.z = pos.z + off[2];
+  uint32_t const nid = world->getBlockID((uintptr_t)&npos);
+  if (nid == f0008_u32) {
+    return;
+  }
+  world->setBlockAir((uintptr_t)&npos, 3);
+  if ((data & 4) == 0) {
+    dropBlockAsItem(world, pos, data, (BLOCK_MINE_TYPE)1, 1.0f);
+  }
+  return;
 }
 
 undefined4 BlockSimpleSofa::convertDataByRotate(int, int)

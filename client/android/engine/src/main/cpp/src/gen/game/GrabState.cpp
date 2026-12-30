@@ -2,6 +2,7 @@
 // class: GrabState
 #include "gen/game/GrabState.h"
 #include "gen/th_abi.h"
+#include "game/phys_globals.h"
 
 GrabState::GrabState()
 {
@@ -34,8 +35,18 @@ GrabState::~GrabState()
 {
 }
 
+// ---- doBeforeEntering @ 0x00dfcc58
 void GrabState::doBeforeEntering()
 {
+  /* 原库 0x00dfcc58: 进入抓取状态时先通知 +0x8 的状态机宿主, 走其虚槽 +0x344, 实参 (0x12, 0);
+     再用世界管理器 +0x48 内层对象的 +0xc4 写本类 +0x2c, 并清 +0x30. */
+  uintptr_t host = static_cast<uintptr_t>(f0008_ptr);
+  uintptr_t fn = *(uintptr_t *)(*(uintptr_t *)host + thVSlot<0x344>());
+  (reinterpret_cast<void (*)(uintptr_t, int, int)>(fn))(host, 0x12, 0);
+  uintptr_t const inner = *reinterpret_cast<uint32_t *>(static_cast<char *>(g_WorldMgr) + 0x48);
+  *thAt<0x2c, uint32_t>(this) = *reinterpret_cast<uint32_t *>(inner + 0xc4);
+  *thAt<0x30, uint8_t>(this) = 0;
+  return;
 }
 
 undefined4 GrabState::update(float)

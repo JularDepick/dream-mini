@@ -12,8 +12,18 @@ StatisticTempleScene::StatisticTempleScene()
   *(uint32_t *)((char *)this + 0x30) = 0;
 }
 
-void StatisticTempleScene::onPlayerPosChange(int, WCoord const&, World*)
+/* 原库 0x00a36a80: 虚槽 +0x38 (isPosInSignedTrunks) 非零时转交 StatisticSpecialScene::onPlayerPosChange,
+   否则按虚槽 +0x18 (isPlayerIn) 判定, 在场景内再调虚槽 +0x14 (change2Exit). */
+void StatisticTempleScene::onPlayerPosChange(int a1, WCoord const& a2, World* a3)
 {
+  if (isPosInSignedTrunks(a2) != 0) {
+    StatisticSpecialScene::onPlayerPosChange(a1, a2, a3);
+    return;
+  }
+  if (isPlayerIn(a1) == 0) {
+    return;
+  }
+  change2Exit(a1);
 }
 
 // ---- clear @ 00a37548

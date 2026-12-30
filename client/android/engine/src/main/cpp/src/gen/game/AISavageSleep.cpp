@@ -59,8 +59,19 @@ void AISavageSleep::start()
   return;
 }
 
+// ---- reset @ 0x006b9b18
 void AISavageSleep::reset()
 {
+  /* 原库 0x006b9b18: 清本类 +0xc 的计时, 分两次清宿主 +0x98 的 0x2 位与 0x800 位,
+     再走宿主虚槽 +0x14c 传行为号 0x1d. 该槽在已恢复的 ClientActor 虚表映射之外, 按原库偏移直调. */
+  uintptr_t const owner = static_cast<uintptr_t>(*thAt<8, uint32_t>(this));
+  *thAt<0xc, uint32_t>(this) = 0;
+  *thAtU<0x98, uint32_t>(owner) = *thAtU<0x98, uint32_t>(owner) & 0xFFFFFFFDu;
+  *thAtU<0x98, uint32_t>(owner) = *thAtU<0x98, uint32_t>(owner) & 0xFFFFF7FFu;
+  uintptr_t const fn = *reinterpret_cast<uintptr_t *>(
+      *reinterpret_cast<uintptr_t *>(owner) + thVSlot<0x14c>());
+  (reinterpret_cast<void (*)(uintptr_t, int)>(fn))(owner, 0x1d);
+  return;
 }
 
 void AISavageSleep::update()

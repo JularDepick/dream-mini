@@ -38,8 +38,24 @@ int AIPanic::continueRun()
   return iVar1 == 0 ? 1 : 0;
 }
 
+// ---- start @ 0x006b5984 ----
 void AIPanic::start()
 {
+  /* 原库: 先让 f0008 的怪沿 f000c..f0018 记的目标点移动 (末三个参数 -1/-1/0);
+     再取怪 +0x210 的对象首字与 0xd55 比较, 相等才走怪的虚槽 +0x148 传 0xb;
+     两条路最后都把怪的 +0x247 字节置 1. */
+  uintptr_t const mob = *thAt<0x8, uint32_t>(this);
+  reinterpret_cast<NavigationPath *>((uintptr_t)*thAtU<0xBC, uint32_t>(mob))->tryMoveTo(
+      (int)*thAt<0xC, uint32_t>(this), (int)*thAt<0x10, uint32_t>(this),
+      (int)*thAt<0x14, uint32_t>(this), *reinterpret_cast<float *>(thAt<0x18, uint32_t>(this)),
+      0xffffffff, 0xffffffff, false);
+  uintptr_t const mode = *thAtU<0x210, uint32_t>(mob);
+  if (*reinterpret_cast<uint32_t *>(mode) == 0xd55u) {
+    (*(void (**)(uintptr_t, uint32_t))(
+        *reinterpret_cast<uintptr_t *>(mob) + thVSlot<0x148>()))(mob, 0xb);
+  }
+  *thAtU<0x247, uint8_t>(*thAt<0x8, uint32_t>(this)) = 0x1;
+  return;
 }
 
 // ---- reset @ 0x006b5818 ----

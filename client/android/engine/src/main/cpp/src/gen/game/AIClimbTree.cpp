@@ -163,6 +163,52 @@ void AIClimbTree::UpdateLeaveTree()
 
 void AIClimbTree::UpdateNavigateToTree()
 {
+  /* 原库: 先取本体坐标; 寻路无路径时直接返回. 否则算本体到目标(f0020/24/28)的平方距离,
+     经 __aeabi_dcmpgt 与阈值 12000.1 比较, 超过则置状态 5 返回. 未超则随机选叶填 WCoord,
+     失败返回; 目标改写为 叶坐标*100+50( y 仅 *100 ), 本体 +0x8b 置 1, 寻路器 +0x3c 置 100,
+     再 tryMoveTo; 失败置状态 5, 成功保存本体坐标( y 减 100 )并置状态 2. */
+  const uintptr_t actor = static_cast<uintptr_t>(f0008_ptr);
+  const uintptr_t pos = static_cast<uintptr_t>(reinterpret_cast<ClientActor *>(actor)->getPosition());
+  const int px = *reinterpret_cast<const int *>(pos);
+  const int py = *reinterpret_cast<const int *>(pos + 4);
+  const int pz = *reinterpret_cast<const int *>(pos + 8);
+  NavigationPath *const nav = reinterpret_cast<NavigationPath *>(
+      *reinterpret_cast<uintptr_t *>(reinterpret_cast<char *>(actor) + 0xbc));
+  if (nav->noPath() == 0) {
+    return;
+  }
+  /* 头文件 getSquareDistToPos 误标 void, 原库 ABI 实际返回 double 平方距离, 这里按真实 ABI 取返回值. */
+  typedef double (*SquareDistFn)(void *, double, double, double);
+  const SquareDistFn getSquareDist = reinterpret_cast<SquareDistFn>(0x00d51408);
+  const double dist2 = getSquareDist(reinterpret_cast<void *>(actor),
+      static_cast<double>(f0020_u32), static_cast<double>(f0024_u32),
+      static_cast<double>(f0028_u32));
+  const uint32_t far = (dist2 > 12000.099609375) ? 1U : 0U;
+  if (far != 0) {
+    f0038_u32 = 5;
+    return;
+  }
+  int leaves[3] = {0, 0, 0};
+  if (!FindRandomLeaves(*reinterpret_cast<WCoord *>(leaves))) {
+    return;
+  }
+  f0020_u32 = static_cast<uint32_t>(leaves[0] * 100 + 0x32);
+  f0024_u32 = static_cast<uint32_t>(leaves[1] * 100);
+  f0028_u32 = static_cast<uint32_t>(leaves[2] * 100 + 0x32);
+  *reinterpret_cast<unsigned char *>(reinterpret_cast<char *>(actor) + 0x8b) = 1;
+  nav->f003c_u32 = 100;
+  const int ok = nav->tryMoveTo(static_cast<int>(f0020_u32), static_cast<int>(f0024_u32),
+                                static_cast<int>(f0028_u32),
+                                *reinterpret_cast<const float *>(&f000c_u32), -1, -1, false);
+  if (ok == 0) {
+    f0038_u32 = 5;
+    return;
+  }
+  f002c_u32 = static_cast<uint32_t>(px);
+  f0030_u32 = static_cast<uint32_t>(py - 100);
+  f0034_u32 = static_cast<uint32_t>(pz);
+  f0038_u32 = 2;
+  return;
 }
 
 static_assert(sizeof(AIClimbTree_layout32) == 80, "sizeof mismatch for AIClimbTree");

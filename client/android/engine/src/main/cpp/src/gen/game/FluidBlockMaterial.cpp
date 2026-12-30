@@ -221,8 +221,13 @@ void FluidBlockMaterial::triggerLavaMixEffects(World*, WCoord const&)
 {
 }
 
-void FluidBlockMaterial::velocityToAddToEntity(World*, WCoord const&, Ogre::Vector3&)
+void FluidBlockMaterial::velocityToAddToEntity(World* world, WCoord const& pos, Ogre::Vector3& out)
 {
+  /* 原库 0x00dadc54: 先经 getFlowVector(World*, WCoord) 取流向向量, 再把三轴累加到出参. */
+  Ogre::Vector3 flow = getFlowVector(world, pos);
+  out.x += flow.x;
+  out.y += flow.y;
+  out.z += flow.z;
 }
 
 static_assert(sizeof(FluidBlockMaterial_layout32) == 328, "sizeof mismatch for FluidBlockMaterial");

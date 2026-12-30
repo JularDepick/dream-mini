@@ -2,6 +2,8 @@
 // class: BlockSimpleDoor
 #include "gen/game/BlockSimpleDoor.h"
 #include "gen/th_abi.h"
+#include "gen/game/BlockMaterialMgr.h"
+#include "ogre/core/OgreSingleton.h"
 #include <cstring>
 
 BlockSimpleDoor::BlockSimpleDoor()
@@ -16,8 +18,22 @@ BlockSimpleDoor::~BlockSimpleDoor()
   return;
 }
 
-void BlockSimpleDoor::init(int)
+void BlockSimpleDoor::init(int arg1)
 {
+  ModelBlockMaterial::init(arg1);
+  /* 与 DoorMaterial::init 同形: 无渲染物化开关置位时不再建材质. */
+  if (BlockMaterial::m_LoadOnlyLogic != 0) {
+    return;
+  }
+  /* 方块定义(+0xc)的 +0xb0 是名称串, 直接拷到缓冲(不像 DoorMaterial 拼 _upper 后缀);
+     +0x1c4 是所属 GameMod. */
+  uint32_t const def = f000c_u32;
+  char name[0x100];
+  std::strcpy(name, (char const *)(uintptr_t)(*(uint32_t *)(uintptr_t)(def + 0xb0)));
+  BlockMaterialMgr *const mgr = Ogre::Singleton<BlockMaterialMgr>::ms_Singleton;
+  f00a8_u32 = (uint32_t)mgr->createRenderMaterial(name,
+      (GameMod *)(uintptr_t)(*(uint32_t *)(uintptr_t)(def + 0x1c4)), 1,
+      (BlockDrawType)getDrawType(), 0, 0);
 }
 
 // ---- getClassName @ 0x00da195c

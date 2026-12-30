@@ -10,6 +10,7 @@
 #include "gen/game/ContainerWorkshop.h"
 #include "gen/game/WorldContainerMgr.h"
 #include "gen/game/VehicleMgr.h"
+#include "gen/game/VehicleWorld.h"
 #include "game/World.h"
 #include "game/WorldContainer.h"
 #include "game/cm_rt.h"
@@ -21,6 +22,8 @@ static int32_t iTiWorldContainer = 0; /* 原库 GOT 槽 0x01bb6920, typeinfo for
 static int32_t iTiContainerMecha = 0; /* 原库 GOT 槽 0x01bb7328, typeinfo for ContainerMecha */
 static int32_t iTiContainerWorkshop = 0; /* 原库 GOT 槽 0x01bb732c, typeinfo for ContainerWorkshop */
 static int32_t iTiContainerArmPrismatic = 0; /* 原库 GOT 槽 0x01bb91a8, typeinfo for ContainerArmPrismatic */
+static int32_t iTiWorld = 0; /* 原库 GOT 槽 0x01bb6bc0, typeinfo for World */
+static int32_t iTiVehicleWorld = 0; /* 原库 GOT 槽 0x01bb6bc4, typeinfo for VehicleWorld */
 
 namespace {
 
@@ -90,8 +93,19 @@ VehicleContainerActioner::~VehicleContainerActioner()
 {
 }
 
-void VehicleContainerActioner::enterWorld(World*)
+// ---- enterWorld @ 00d86dc4
+void VehicleContainerActioner::enterWorld(World* arg1)
 {
+  if (arg1->isVehicleWorld() == 0) {
+    f0020_ptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg1));
+    return;
+  }
+  VehicleWorld *const vw = reinterpret_cast<VehicleWorld *>(__dynamic_cast(
+      arg1, *reinterpret_cast<uint32_t *>(&iTiWorld),
+      *reinterpret_cast<uint32_t *>(&iTiVehicleWorld), 0));
+  f0024_ptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vw));
+  f0020_ptr = static_cast<uint32_t>(vw->getRealWorld());
+  return;
 }
 
 // ---- leaveWorld @ 00d8c488

@@ -3,6 +3,9 @@
 #include "gen/game/ContainerBuildBluePrint.h"
 #include "gen/th_abi.h"
 #include "gen/game/WCoord.h"
+#include "gen/game/BackPackGrid.h"
+#include "game/WorldManager.h"
+#include "game/phys_globals.h"
 
 ContainerBuildBluePrint::ContainerBuildBluePrint()
 {
@@ -89,8 +92,25 @@ void ContainerBuildBluePrint::updateDisplay(float)
 {
 }
 
+/* 0x00dd04b0: 世界管理器非空且为创造模式时不丢; 否则遍历 +0x50 起 300 个 0x3c 字节格子, 非空且数量>0 走 dropOneItem. */
 void ContainerBuildBluePrint::dropItems()
 {
+  if (g_WorldMgr != nullptr && reinterpret_cast<WorldManager *>(g_WorldMgr)->isGodMode()) {
+    return;
+  }
+  char *begin = reinterpret_cast<char *>(thAt<0x50>(this));
+  char *end = reinterpret_cast<char *>(thAt<0x46a0>(this));
+  for (char *grid = begin; grid != end; grid += 0x3c) {
+    BackPackGrid *g = reinterpret_cast<BackPackGrid *>(grid);
+    if (g->isEmpty()) {
+      continue;
+    }
+    if (g->getNum() <= 0) {
+      continue;
+    }
+    WorldContainer::dropOneItem((uintptr_t)grid);
+  }
+  return;
 }
 
 undefined4 ContainerBuildBluePrint::getText()

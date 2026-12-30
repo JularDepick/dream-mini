@@ -3553,7 +3553,7 @@ class MachineInfo { public: unsigned char _opaque[0x40]; };
 class MapIntroData { public: unsigned char _opaque[0x40]; };
 class MapMarkVertex { public: unsigned char _opaque[0x40]; };
 class ModPacketLoadInfo { public: unsigned char _opaque[0x40]; };
-class MotionCtrlParam { public: unsigned char _opaque[0x40]; };
+class MotionCtrlParam { public: unsigned char _opaque[0x48]; };
 class NpcShopInfo { public: unsigned char _opaque[0x40]; };
 class OneAttackData { public: unsigned char _opaque[0x40]; };
 class PackingCustomItemData { public: unsigned char _opaque[0x40]; };

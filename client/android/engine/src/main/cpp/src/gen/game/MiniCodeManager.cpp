@@ -32,6 +32,10 @@
 #include "gen/net/netrt_globals.h"
 #include "game/wm_stubs.h"
 #include "game/g13_stubs.h"
+#include "game/ClientActor.h"
+#include "game/ClientPlayer.h"
+#include "pb/generated/game_hc_pb.h"
+#include "pb/generated/game_common_pb.h"
 
 extern "C" undefined4 *g_DefManager_singleton;
 float delayTimeForSoundReset1 = 3.0f;
@@ -188,8 +192,10 @@ void MiniCodeManager::miniCodeCallBack(int arg1, char const *arg2, int type)
   vm->callStringForMiniCode_Task(cmd.c_str(), result, out1, out2);
 }
 
-void MiniCodeManager::setReqDeleteUrl(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
+void MiniCodeManager::setReqDeleteUrl(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const o1)
 {
+  // 原库 0xa1f148: r0 += 0xb0 后转 0x1871e84, 即 +0xb0 串槽的 COW 串拷贝赋值.
+  gnustl_abi::assign_share(*thAt<0xb0, uint32_t>(this), *reinterpret_cast<uint32_t const *>(&o1));
 }
 
 // ---- getRTInputMode @ 00fc4264
@@ -1058,8 +1064,44 @@ void MiniCodeManager::stopMiniCodeRTForSnapShot()
     return;
 }
 
-void MiniCodeManager::synRolesInfo2Client(float)
+void MiniCodeManager::synRolesInfo2Client(float arg1)
 {
+  /* 原库 0x00fc9938: 先校验局内对象与本地玩家 isHost, 累加 +0x50 计时, 满 1.0f 才向
+   * 其他客户端广播角色 objId/朝向; 角色向量在 this+0x10/+0x14, 元素为 4 字节角色指针. */
+  ClientManager *const client = netrt::clientManager();
+  if (client == nullptr) {
+    return;
+  }
+  if (*thAt<0xd4, uint32_t>(client) == 0) {
+    return;
+  }
+  ClientPlayer *const player =
+      reinterpret_cast<ClientPlayer *>(netrt::gsingleton<ClientActor>(netrt::kSlotPlayerCtrl));
+  if (player == nullptr || !player->isHost()) {
+    return;
+  }
+  f0050_f32 += arg1;
+  if (f0050_f32 < 1.0f) {
+    return;
+  }
+  f0050_f32 = 0.0f;
+
+  game::hc::PB_Edu_RolesInfoHC pb;
+  gnustl_abi::Vec &roles = *thAt<0x10, gnustl_abi::Vec>(this);
+  uint32_t const count = (roles.end - roles.begin) >> 2;
+  for (uint32_t i = 0; i < count; ++i) {
+    uint32_t const roleAddr = *reinterpret_cast<uint32_t *>(
+        static_cast<char *>(reinterpret_cast<void *>(static_cast<uintptr_t>(roles.begin))) + i * 4);
+    MiniCodeRole *const role = reinterpret_cast<MiniCodeRole *>(static_cast<uintptr_t>(roleAddr));
+    game::common::PB_Edu_RoleInfo *const info = pb.add_rolesInfo();
+    info->set_objId(role->fld_0x2e8_u32());
+    *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(info) + 0x14) =
+        reinterpret_cast<ClientActor *>(role)->getFaceYaw();
+  }
+
+  intptr_t const netMgr = stub_GameNetManager_getInstance();
+  stub_GameNetManager_sendBroadCast(netMgr,
+      static_cast<intptr_t>(game::common::PB_EDU_ROLEINFO_HC), &pb, 0, 1, 3);
 }
 
 void MiniCodeManager::tick()

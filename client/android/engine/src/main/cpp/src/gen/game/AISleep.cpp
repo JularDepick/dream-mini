@@ -47,12 +47,21 @@ int AISleep::continueRun()
   return uVar2;
 }
 
+/* 0x006ba910: 主体须调全局 GenRandomFloat 取两个随机量再经 soft-float 落点变换播出 "ent.3402.sleep",
+   而 GenRandomFloat 在全仓无声明 (见 ClientActorBlockLaser.cpp 同因跳过), 故留空. */
 void AISleep::start()
 {
 }
 
+/* 0x006ba9d8: 清 f000c, 清 mob+0x98 的 0x800 位, 再经虚槽 0x14c 给 mob 传 0x1d. */
 void AISleep::reset()
 {
+  *thAt<0xc, uint32_t>(this) = 0;
+  uintptr_t const mob = *thAt<0x8, uintptr_t>(this);
+  *thAtU<0x98, uint32_t>(mob) &= 0xfffff7ffu;
+  (reinterpret_cast<void (*)(uintptr_t, int32_t)>(
+      *reinterpret_cast<uintptr_t *>(*reinterpret_cast<uintptr_t *>(mob) + thVSlot<0x14c>())))(mob, 0x1d);
+  return;
 }
 
 // ---- update @ 0x006baa00 ----

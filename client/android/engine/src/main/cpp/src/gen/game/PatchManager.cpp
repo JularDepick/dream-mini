@@ -4,6 +4,7 @@
 #include "gen/game/PatchManager.h"
 #include "game/ClientManager.h"
 #include "gen/th_abi.h"
+#include "gen/render/Ogre_ScriptVM.h"
 #include "stubs.h"
 
 PatchManager::PatchManager()
@@ -57,8 +58,12 @@ undefined4 PatchManager::mergePatch()
   return;
 }
 
+// ---- popToNotify @ 0x00cbdc94
 void PatchManager::popToNotify()
 {
+  /* 原库 0x00cbdc94: 先取全局脚本机 (Ogre::ScriptVM::game), 调
+     callFunction("popViewToNotifyUpdate", ""), 无附加实参. */
+  Ogre::ScriptVM::game()->callFunction("popViewToNotifyUpdate", "");
 }
 
 void PatchManager::renameFiles()

@@ -20,8 +20,17 @@ FireworkLocoMotion::~FireworkLocoMotion()
   return;
 }
 
+// ---- tick @ 00cf3420 ----
 void FireworkLocoMotion::tick()
 {
+  // 原库先转基类 tick, 再把位置三分量各自加上速度三分量 (逐个 __aeabi_fadd),
+  // 最后以位置向量转虚槽 19 (doMoveStep).
+  ActorLocoMotion::tick();
+  f007c_f32 = f007c_f32 + f00f4_f32;
+  f0080_f32 = f0080_f32 + f00f8_f32;
+  f0084_f32 = f0084_f32 + f00fc_f32;
+  doMoveStep(*reinterpret_cast<Ogre::Vector3 const *>(&f007c_f32));
+  return;
 }
 
 // ---- setMovement @ 00cf2654

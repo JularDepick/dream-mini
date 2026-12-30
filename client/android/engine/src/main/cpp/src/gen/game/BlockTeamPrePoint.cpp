@@ -3,7 +3,11 @@
 #include "gen/game/BlockTeamPrePoint.h"
 #include "gen/game/WCoord.h"
 #include <new>
+#include "gen/game/GameMakerManager.h"
 #include "gen/physics/CollisionDetect.h"
+#include "gen/th_abi.h"
+#include "game/WorldManager.h"
+#include "game/phys_globals.h"
 
 BlockTeamPrePoint::BlockTeamPrePoint()
 {
@@ -53,8 +57,20 @@ void BlockTeamPrePoint::onBlockAdded(World*, WCoord const&)
 {
 }
 
-void BlockTeamPrePoint::onBlockRemoved(World*, WCoord const&, int, int)
+// ---- onBlockRemoved @ 0x006ecd78 ----
+void BlockTeamPrePoint::onBlockRemoved(World* p1, WCoord const& p2, int p3, int p4)
 {
+  // 原库先转基类 onBlockRemoved; 世界管理器处于造物模式时, 把本类 +0x08 的值减去 0x40c
+  // 得到的序号连同坐标交给世界管理器 +0x18 上的 GameMakerManager::erasePrePoint.
+  BlockMaterial::onBlockRemoved(p1, p2, p3, p4);
+  WorldManager *const wm = reinterpret_cast<WorldManager *>(g_WorldMgr);
+  if (!wm->isGameMakerMode()) {
+    return;
+  }
+  GameMakerManager *const maker = reinterpret_cast<GameMakerManager *>(
+      *reinterpret_cast<uint32_t *>(static_cast<char *>(g_WorldMgr) + 0x18));
+  maker->erasePrePoint(static_cast<int>(static_cast<int32_t>(f0008_u32) - 0x40c), p2);
+  return;
 }
 
 // ---- newObject @ 006c34d8 ----

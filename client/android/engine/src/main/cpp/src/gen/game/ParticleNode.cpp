@@ -2,6 +2,12 @@
 // class: ParticleNode
 #include "gen/game/ParticleNode.h"
 #include "gen/th_abi.h"
+#include "gen/render/Ogre_Material.h"
+#include "gen/render/Ogre_FixedString.h"
+#include "gen/render/Ogre_Matrix4.h"
+#include "game/cm_rt.h"
+#include <cstring>
+#include <cstdlib>
 
 ParticleNode::ParticleNode()
 {
@@ -85,8 +91,24 @@ ParticleNode::~ParticleNode()
 {
 }
 
-void ParticleNode::update(unsigned int)
+// ---- update @ 0x00f01ee4 ----
+void ParticleNode::update(unsigned int arg1)
 {
+  /* 先交基类 MovableObject::update; +0xc0 脏标记置位时虚调 updateWorldCache;
+     把 +0x3c 的矩阵拷到 +0x208, 取其缩放首分量存 +0x2c8; 末段按 arg1/1000.0f 得 dt 交 calculateUpdate. */
+  Ogre::MovableObject::update(arg1);
+  if (*thAt<0xc0, unsigned char>(this) != 0) {
+    updateWorldCache();
+  }
+  Ogre::Matrix4& dst = *reinterpret_cast<Ogre::Matrix4*>(thAt<0x208>(this));
+  Ogre::Matrix4 const& src = *reinterpret_cast<Ogre::Matrix4 const*>(thAt<0x3c>(this));
+  dst = src;
+  Ogre::Matrix4 scale;
+  dst.getScale(scale);
+  f02c8_f32 = scale.f0000_f32;
+  float const dt = static_cast<float>(arg1) / 1000.0f;
+  calculateUpdate(dt);
+  return;
 }
 
 // ---- resetUpdate @ 00efcbd8 ----
@@ -163,8 +185,24 @@ void ParticleNode::fillParticleVert(ParticleVertex*, unsigned short, unsigned sh
 {
 }
 
-void ParticleNode::genParticle(ParticleUnit&)
+// ---- genParticle @ 0x00efee1c ----
+void ParticleNode::genParticle(ParticleUnit& a1)
 {
+  /* 按 +0x118 的形状枚举分派到 平面/球/圆 生成; 随后随机取 0..360 的朝向角写 +0x38,
+     再做方向随机与公共变量填充. */
+  uint32_t const shape = *thAt<0x118, uint32_t>(this);
+  if (shape == 1) {
+    genParticleSphere(a1);
+  } else if (shape == 0) {
+    genParticlePlane(a1);
+  } else if (shape == 2) {
+    genParticleCircle(a1);
+  }
+  float const angle =
+      (static_cast<float>(std::rand()) * __asf(0x30000000u) * 360.0f) + 0.0f;
+  *reinterpret_cast<float *>(reinterpret_cast<char *>(&a1) + 0x38) = angle;
+  transformDirRandom(a1);
+  setParticleCommonVar(a1);
 }
 
 void ParticleNode::genParticleCircle(ParticleUnit&)
@@ -183,8 +221,16 @@ void ParticleNode::setParticleCommonVar(ParticleUnit&)
 {
 }
 
+// ---- setTexture @ 0x00efee78 ----
 void ParticleNode::setTexture(Ogre::Texture* a1, float const* a2)
 {
+  /* 对 +0x204 的材质设 g_DiffuseTex 贴图参数; 再把 4 个 float 的 UV 参数拷进 +0x2d0. */
+  Ogre::Material *const mat = reinterpret_cast<Ogre::Material *>(
+      static_cast<uintptr_t>(*thAt<0x204, uint32_t>(this)));
+  char *const token = Ogre::FixedString::insert("g_DiffuseTex", -1);
+  mat->setParamTexture(Ogre::FixedString(token), a1, 0);
+  Ogre::FixedString::release(token);
+  std::memcpy(thAt<0x2d0>(this), a2, 0x10);
 }
 
 void ParticleNode::transformDirRandom(ParticleUnit&)
@@ -241,8 +287,9 @@ void ParticleNode::updateParticles(float dt)
   }
 }
 
-void ParticleNode_subvt1::printMemStat(_cg_ph_sFILE*)
+void ParticleNode_subvt1::printMemStat(_cg_ph_sFILE* a1)
 {
+  reinterpret_cast<Ogre::RenderableObject *>(reinterpret_cast<char *>(this) + (-224))->Ogre::RenderableObject::printMemStat(a1);
 }
 
 void ParticleNode_subvt1::_vt1()

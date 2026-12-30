@@ -7,6 +7,7 @@
 
 #include <vector>
 
+#include "gen/render/Ogre_DpiScalePostEffect.h"
 #include "gen/render/Ogre_PostEffect.h"
 #include "gen/render/Ogre_RenderTexture.h"
 #include "gen/render/render_ptr_slot.h"
@@ -24,6 +25,35 @@ struct EffectListSlot
 
 const int kEffectListCount = 4;
 EffectListSlot g_effectLists[kEffectListCount];
+
+struct TempTargetListSlot
+{
+  void const* obj;
+  std::vector<Ogre::RenderTexture*>* vec;
+  bool used;
+};
+
+const int kTempTargetListCount = 4;
+TempTargetListSlot g_tempTargetLists[kTempTargetListCount];
+
+/* 待释放渲染目标链表侧表: 原库把节点挂在 +0x0c/+0x10 的 4 字节指针链表上. */
+TempTargetListSlot* TempTargetListAcquire(void const* obj)
+{
+  for (int i = 0; i < kTempTargetListCount; i++) {
+    if (g_tempTargetLists[i].used && g_tempTargetLists[i].obj == obj) {
+      return &g_tempTargetLists[i];
+    }
+  }
+  for (int i = 0; i < kTempTargetListCount; i++) {
+    if (!g_tempTargetLists[i].used) {
+      g_tempTargetLists[i].used = true;
+      g_tempTargetLists[i].obj = obj;
+      g_tempTargetLists[i].vec = new std::vector<Ogre::RenderTexture*>();
+      return &g_tempTargetLists[i];
+    }
+  }
+  return 0;
+}
 
 EffectListSlot* EffectListFind(void const* obj)
 {
@@ -164,8 +194,26 @@ void PostEffectMgr::onLostDevice()
 {
 }
 
-void PostEffectMgr::addPostEffect(Ogre::PostEffect*)
+/* addPostEffect @ 00e5260c: 原库把效果指针追加进 +0x14/+0x18/+0x1c 的 4 字节元素向量并维护三槽镜像. */
+void PostEffectMgr::addPostEffect(Ogre::PostEffect* effect)
 {
+  std::vector<Ogre::PostEffect*>* list =
+      static_cast<std::vector<Ogre::PostEffect*>*>(postEffectVector(true));
+  if (list == 0) {
+    return;
+  }
+  list->push_back(effect);
+  if (list->empty()) {
+    mEffectBegin = 0;
+    mEffectEnd = 0;
+    mEffectCap = 0;
+    return;
+  }
+  Ogre::PostEffect** data = &(*list)[0];
+  mEffectBegin = Ogre::RenderSlot::Value(data);
+  mEffectEnd = Ogre::RenderSlot::Value(data + list->size());
+  mEffectCap = Ogre::RenderSlot::Value(data + list->capacity());
+  return;
 }
 
 // ---- getMainWinTarget @ 0x00e52734
@@ -180,12 +228,35 @@ undefined4 PostEffectMgr::getFullSceneTempRenderTexture()
   return 0;
 }
 
-void PostEffectMgr::processDPIChanged(bool)
+/* processDPIChanged @ 00e52808: 开时槽空建 DpiScalePostEffect, 关时槽非空释放并清槽, 末尾统一走一次 onLostDevice. */
+void PostEffectMgr::processDPIChanged(bool enabled)
 {
+  if (enabled) {
+    if (Ogre::RenderSlot::Ptr<Ogre::PostEffect>(this, 0x28, mScaleDPIEffectSlot) == 0) {
+      Ogre::DpiScalePostEffect* effect = new Ogre::DpiScalePostEffect();
+      mScaleDPIEffectSlot = Ogre::RenderSlot::Put(this, 0x28, effect);
+    }
+  } else {
+    Ogre::PostEffect* effect =
+        Ogre::RenderSlot::Ptr<Ogre::PostEffect>(this, 0x28, mScaleDPIEffectSlot);
+    if (effect != 0) {
+      delete effect;
+      mScaleDPIEffectSlot = 0;
+    }
+  }
+  onLostDevice();
+  return;
 }
 
-void PostEffectMgr::releaseTempTarget(Ogre::RenderTexture*)
+/* releaseTempTarget @ 00e527e4: 原库新建含目标指针的链表节点插入 +0x0c 哨兵链表尾, +0x24 计数加一. */
+void PostEffectMgr::releaseTempTarget(Ogre::RenderTexture* target)
 {
+  TempTargetListSlot* e = TempTargetListAcquire(this);
+  if (e != 0) {
+    e->vec->push_back(target);
+  }
+  mUnk24 += 1;
+  return;
 }
 
 }  // namespace Ogre

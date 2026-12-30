@@ -2,6 +2,7 @@
 // class: RocketLocoMotion
 #include "gen/game/RocketLocoMotion.h"
 #include "gen/th_abi.h"
+#include "gen/render/Ogre_Quaternion.h"
 
 RocketLocoMotion::RocketLocoMotion()
 {
@@ -32,8 +33,28 @@ void RocketLocoMotion::tick()
 {
 }
 
-void RocketLocoMotion::update(float)
+// ---- update @ 00d12c5c
+void RocketLocoMotion::update(float f1)
 {
+  ActorLocoMotion::update(f1);
+  char *const base = reinterpret_cast<char *>(this);
+  float const t = *reinterpret_cast<float *>(base + 0x78) / 0.05f;
+  reinterpret_cast<Ogre::Quaternion *>(base + 0x108)->slerp(
+    *reinterpret_cast<Ogre::Quaternion const *>(base + 0x118),
+    *reinterpret_cast<Ogre::Quaternion const *>(base + 0x128), t);
+  int32_t const v6c = *reinterpret_cast<int32_t *>(base + 0x6c);
+  int32_t const v70 = *reinterpret_cast<int32_t *>(base + 0x70);
+  int32_t const v74 = *reinterpret_cast<int32_t *>(base + 0x74);
+  int32_t const v3c = *reinterpret_cast<int32_t *>(base + 0x3c);
+  int32_t const v40 = *reinterpret_cast<int32_t *>(base + 0x40);
+  int32_t const v44 = *reinterpret_cast<int32_t *>(base + 0x44);
+  *reinterpret_cast<int32_t *>(base + 0xfc) =
+      10 * v6c + static_cast<int32_t>(static_cast<float>(10 * v3c - 10 * v6c) * t);
+  *reinterpret_cast<int32_t *>(base + 0x100) =
+      10 * v70 + static_cast<int32_t>(static_cast<float>(10 * v40 - 10 * v70) * t);
+  *reinterpret_cast<int32_t *>(base + 0x104) =
+      10 * v74 + static_cast<int32_t>(static_cast<float>(10 * v44 - 10 * v74) * t);
+  return;
 }
 
 // ---- getRotation @ 00d11b94

@@ -19,8 +19,46 @@ void BlockArborLeafAction::onBlockDestroyedBy(World* p1, WCoord const& p2, int p
   return;
 }
 
-void BlockArborLeafAction::blockTick(World*, WCoord const&)
+// ---- blockTick @ 0x00d91dc0
+// 仅服务端执行: 取本格数据; 命中 f0008 掩码时按时间(<=0x2edf)清除 f0008 位写回;
+// 否则命中 f0004 掩码且时间 >0x2edf、世界子对象(+0x10)及其 +0x78 标志为空时写特殊方块.
+void BlockArborLeafAction::blockTick(World* world, WCoord const& coord)
 {
+  if (world->onServer() == 0)
+  {
+    return;
+  }
+  uint32_t const data = static_cast<uint32_t>(
+      world->getBlockData(reinterpret_cast<uintptr_t>(&coord)));
+  uint32_t const maskA = *thAt<0x4, uint32_t>(this);
+  uint32_t const maskB = *thAt<0x8, uint32_t>(this);
+  if ((maskB & data) != 0)
+  {
+    if (world->getTimeInDay() <= 0x2edf)
+    {
+      world->setBlockData(reinterpret_cast<uintptr_t>(&coord),
+          static_cast<int>(data & ~maskB), 2);
+    }
+    return;
+  }
+  if ((maskA & data) == 0)
+  {
+    return;
+  }
+  if (world->getTimeInDay() <= 0x2edf)
+  {
+    return;
+  }
+  uint32_t const sub = *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(world) + 0x10);
+  if (sub == 0)
+  {
+    return;
+  }
+  if (*reinterpret_cast<uint32_t *>(sub + 0x78) != 0)
+  {
+    return;
+  }
+  world->setBlockAll(reinterpret_cast<uintptr_t>(&coord), 0x18a, 0, 2, false);
 }
 
 // ---- onBlockAdded @ 00d91b9c

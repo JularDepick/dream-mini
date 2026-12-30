@@ -6,6 +6,10 @@
 #include "game/ClientPlayer.h"
 #include "gen/game/BaseSection.h"
 #include "gen/physics/CollisionDetect.h"
+#include "gen/game/BlockMaterialMgr.h"
+#include "game/gt13_globals.h"
+#include "game/gt13_rt.h"
+#include <cstring>
 
 // ---- BlockStoneCore @ 006eb200 ----
 BlockStoneCore::BlockStoneCore()
@@ -19,8 +23,18 @@ BlockStoneCore::~BlockStoneCore()
 {
 }
 
-void BlockStoneCore::init(int)
+/* 原库 0x006eb818: 把定义 +0xb4 的贴图名 strcpy 进 256 字节栈缓冲 (栈内 sp+0x10 到 sp+0x110),
+   再以该名与定义 +0x1c4 的渲染分类建渲染材质 (1, BlockDrawType 0, 0, 0), 结果存 +0xa8. */
+void BlockStoneCore::init(int n1)
 {
+  ModelBlockMaterial::init(n1);
+  uint32_t const def = *thAt<0xc, uint32_t>(this);
+  char name[256];
+  strcpy(name, reinterpret_cast<char const *>((uintptr_t)(*reinterpret_cast<uint32_t *>((char *)(uintptr_t)def + 0xb4))));
+  BlockMaterialMgr *const mgr = reinterpret_cast<BlockMaterialMgr *>((uintptr_t)g_gt13BlockMaterialMgrSingleton);
+  *thAt<0xa8, uint32_t>(this) = static_cast<uint32_t>(mgr->createRenderMaterial(
+      name, reinterpret_cast<GameMod *>((uintptr_t)(*reinterpret_cast<uint32_t *>((char *)(uintptr_t)def + 0x1c4))), 1,
+      static_cast<BlockDrawType>(0), 0, 0));
 }
 
 // ---- getClassName @ 0x006eaf6c

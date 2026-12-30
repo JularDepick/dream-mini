@@ -7,6 +7,8 @@
 #include "gen/game/EffectParticle.h"
 #include "gen/render/Ogre_ScriptVM.h"
 #include "game/World.h"
+#include "game/WCoord.h"
+#include "gen/game/BaseSection.h"
 #include "game/ClientPlayer.h"
 #include "src/game/ClientActor.h"
 #include "src/game/ClientPlayer.h"
@@ -54,12 +56,51 @@ int BlockMusicBox::getGeomName()
   return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)thAt<0xc>(this))) + 0xb4));
 }
 
-void BlockMusicBox::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void BlockMusicBox::createBlockMesh(BaseSection* arg1, WCoord const& arg2, SectionMesh* arg3)
 {
+  /* 先转基类建网格; vt[5] getBlock 取块项首字最高位作为显隐标志; 以 section 原点加格点按
+     100 单位/格换算局部坐标, 取世界效果管理器上的 yifu.ent 粒子, 已存在则按标志显隐,
+     否则新建粒子挂入效果管理器. */
+  ModelBlockMaterial::createBlockMesh(arg1, arg2, arg3);
+  uint16_t* pEntry = arg1->getBlock(arg2.x, arg2.y, arg2.z);
+  bool const show = ((((unsigned int)*pEntry) >> 15) & 1U) != 0;
+  WCoord origin = arg1->getOrigin();
+  World* world = reinterpret_cast<World*>(arg1->getWorld());
+  EffectManager* const mgr = reinterpret_cast<EffectManager*>(world->getEffectMgr());
+  if (mgr == 0) {
+    return;
+  }
+  WCoord local;
+  local.x = (origin.x + arg2.x) * 100 + 0x32;
+  local.y = (origin.y + arg2.y) * 100 + 0x32;
+  local.z = (origin.z + arg2.z) * 100 + 0x32;
+  int const existing = mgr->getParticleOnPos(local, "particles/yifu.ent");
+  if (existing != 0) {
+    reinterpret_cast<EffectParticle*>(existing)->show(show);
+    return;
+  }
+  EffectParticle* p = new EffectParticle(world, "particles/yifu.ent", local, 0, 0, 0,
+      static_cast<Ogre::ColorQuad>(0xffffffffu), 0);
+  mgr->addEffect(p);
+  return;
 }
 
-void BlockMusicBox::onBlockRemoved(World*, WCoord const&, int, int)
+void BlockMusicBox::onBlockRemoved(World* a1, WCoord const& a2, int, int)
 {
+  /* 取世界 vt[8] 效果管理器, 在 pos*100+0x32 局部坐标取 "particles/yifu.ent" 粒子, 非空置其对象 +0x04 字节位 1. */
+  EffectManager* const mgr = reinterpret_cast<EffectManager*>((uintptr_t)a1->getEffectMgr());
+  if (mgr == 0) {
+    return;
+  }
+  WCoord local;
+  local.x = a2.x * 100 + 0x32;
+  local.y = a2.y * 100 + 0x32;
+  local.z = a2.z * 100 + 0x32;
+  int const ret = mgr->getParticleOnPos(local, "particles/yifu.ent");
+  if (ret != 0) {
+    *(uint8_t*)((uintptr_t)ret + 4) = 1;
+  }
+  return;
 }
 
 void BlockMusicBox::onBlockPlacedBy(World* a1, WCoord const& a2, ClientPlayer* a3)

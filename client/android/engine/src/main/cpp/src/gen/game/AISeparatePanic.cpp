@@ -36,12 +36,39 @@ int AISeparatePanic::continueRun()
   return (int)((uint32_t)((v >> 0x1f) - v) >> 0x1f);
 }
 
+// ---- start @ 0x006b9ee0
 void AISeparatePanic::start()
 {
+  uintptr_t const mob = f0008_ptr;
+  NavigationPath *const path =
+      reinterpret_cast<NavigationPath *>(*(uint32_t *)(mob + 0xbc));
+  path->tryMoveTo((int)f000c_u32, (int)f0010_u32, (int)f0014_u32,
+      *reinterpret_cast<float const *>(&f0018_u32), -1, -1, false);
+  /* vt[73] playBodyEffect("mob_3110_escape", true) (全局 g_strEscapeMotionName) */
+  (*(void (**)(uintptr_t, char const *, uint32_t))(
+      *(uintptr_t *)mob + thVSlot<0x124>()))(mob, "mob_3110_escape", 1);
+  /* vt[164] getSoundVolume, vt[165] getSoundPitch, 再播放脱身音效 ent.3110.escape */
+  uint32_t const volume = (*(uint32_t (**)(uintptr_t))(
+      *(uintptr_t *)mob + thVSlot<0x290>()))(mob);
+  uint32_t const pitch = (*(uint32_t (**)(uintptr_t))(
+      *(uintptr_t *)mob + thVSlot<0x294>()))(mob);
+  reinterpret_cast<ClientActor *>(mob)->playSound((uintptr_t)"ent.3110.escape",
+      *reinterpret_cast<float const *>(&volume), *reinterpret_cast<float const *>(&pitch), 3);
 }
 
+// ---- reset @ 0x006b9fb8
 void AISeparatePanic::reset()
 {
+  uintptr_t const mob = f0008_ptr;
+  NavigationPath *const path =
+      reinterpret_cast<NavigationPath *>(*(uint32_t *)(mob + 0xbc));
+  if (path->noPath() == 0) {
+    path->clearPathEntity();
+  }
+  *thAtU<0x247, uint8_t>(mob) = 0;
+  /* vt[74] stopBodyEffect("mob_3110_escape", true) (全局 g_strEscapeMotionName) */
+  (*(void (**)(uintptr_t, char const *, uint32_t))(
+      *(uintptr_t *)mob + thVSlot<0x128>()))(mob, "mob_3110_escape", 1);
 }
 
 void AISeparatePanic::update()

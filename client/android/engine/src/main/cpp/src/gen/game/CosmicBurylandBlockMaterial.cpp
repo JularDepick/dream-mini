@@ -2,6 +2,8 @@
 // class: CosmicBurylandBlockMaterial
 #include "gen/game/CosmicBurylandBlockMaterial.h"
 #include "gen/game/BlockMaterial.h"
+#include "gen/th_abi.h"
+#include "gen/game/WCoord.h"
 #include "game/World.h"
 
 CosmicBurylandBlockMaterial::CosmicBurylandBlockMaterial()
@@ -38,6 +40,16 @@ void CosmicBurylandBlockMaterial::onBlockPlacedBy(World* arg1, WCoord const& arg
 
 void CosmicBurylandBlockMaterial::onNotify(World* a1, WCoord const& a2, int a3)
 {
+  /* 原库 0x00d9fe78: 先转 BlockMaterial::onNotify, 再以 (x, y+1, z) 调世界虚槽 vt[47] (+0xbc)
+     isBlockSolid (原库取返回值, 头文件声明为 void, 故按槽直调); 为真时以
+     (位置, 0x75, 0, 3, false) 调世界虚槽 vt[17] (+0x44) setBlockAll. */
+  BlockMaterial::onNotify(a1, a2, a3);
+  uintptr_t const world = reinterpret_cast<uintptr_t>(a1);
+  int const solid = (*(int (*)(uintptr_t, int, int, int))(*(uintptr_t *)world + thVSlot<0xbc>()))(
+      world, a2.x, a2.y + 1, a2.z);
+  if (solid != 0) {
+    a1->setBlockAll(reinterpret_cast<uintptr_t>(&a2), 0x75, 0, 3, false);
+  }
 }
 
 undefined1 CosmicBurylandBlockMaterial::isCropsNearby(World*, WCoord const&)

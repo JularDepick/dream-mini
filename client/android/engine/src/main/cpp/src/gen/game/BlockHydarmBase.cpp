@@ -5,6 +5,7 @@
 #include <new>
 #include "gen/physics/CollisionDetect.h"
 #include "gen/game/WCoord.h"
+#include "gen/game/BaseSection.h"
 
 /* 原库常量池 0x00dc16a8 处的字面量 0xfffffd32: init 先给实参加上该值再判零. */
 static int32_t iRam00dc16a8 = (int32_t)0xfffffd32u;
@@ -113,8 +114,33 @@ undefined4 BlockHydarmBase::convertDirToData(int arg1, int arg2)
   return ((arg1 & 8) + arg2);
 }
 
-int BlockHydarmBase::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+// ---- getBlockGeomID @ 0x00dc091c ----
+int BlockHydarmBase::getBlockGeomID(int* a1, int* a2, BaseSection* a3, WCoord const& a4)
 {
+  /* 原库先按 vt[5] getBlock(x, y, z) 取 packed 方块字, 取其高 4 位 (>>12) 分组:
+     低 3 位为 4/5 时走特殊几何 (低 3 位为 4 给 0x00020002, 为 5 给 2),
+     其余取低 2 位; 首格基准在 >>3 非零时加 3, 特殊几何再加 7, 第二格再叠加
+     +0xa8 标志位的有无 (有则 2, 无则 1); 返回值 2 - (>>3). */
+  int const* c = reinterpret_cast<int const*>(&a4);
+  uint16_t const* packed = a3->getBlock(c[0], c[1], c[2]);
+  uint32_t const v = static_cast<uint32_t>(*packed) >> 0xc;
+  uint32_t const low = v & 7u;
+  uint32_t const high = v >> 3u;
+  int32_t base = (high != 0) ? 3 : 0;
+  uint32_t geom;
+  if (low == 4u || low == 5u) {
+    base += 7;
+    geom = (low == 4u) ? 0x00020002u : 2u;
+  }
+  else {
+    geom = v & 3u;
+  }
+  a1[0] = base;
+  base += (f00a8_u8 != 0) ? 2 : 1;
+  a1[1] = base;
+  a2[0] = static_cast<int>(geom);
+  a2[1] = static_cast<int>(geom);
+  return 2 - static_cast<int>(high);
 }
 
 // ---- getProtoBlockGeomID @ 0x00dc0978 ----

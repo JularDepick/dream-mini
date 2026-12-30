@@ -2,6 +2,8 @@
 // class: BlockShotState
 #include "gen/game/BlockShotState.h"
 #include "gen/th_abi.h"
+#include "game/ClientPlayer.h"
+#include "game/phys_globals.h"
 
 BlockShotState::BlockShotState()
 {
@@ -36,8 +38,26 @@ BlockShotState::~BlockShotState()
 {
 }
 
+// ---- doBeforeEntering @ 0x00dfae2c
 void BlockShotState::doBeforeEntering()
 {
+  /* 原库 0x00dfae2c: 向宿主取一次天才值 (类型 0x22), 取回的浮点转整后等于 1 时把 +0x30 置 1,
+     +0x34 取世界管理器 +0x48 内层对象的 +0xf4; 否则 +0x30/+0x34 清零.
+     两条路径最后都写 +0x2c = 0.25f 与 +0x38 = 0. */
+  float fValue = 0.0f;
+  reinterpret_cast<ClientPlayer *>(static_cast<uintptr_t>(f0008_u32))
+      ->getGeniusValue(0x22, reinterpret_cast<undefined4 *>(&fValue));
+  if (static_cast<int32_t>(fValue) == 1) {
+    *thAt<0x30, uint8_t>(this) = 1;
+    uintptr_t const inner = *reinterpret_cast<uint32_t *>(static_cast<char *>(g_WorldMgr) + 0x48);
+    *thAt<0x34, uint32_t>(this) = *reinterpret_cast<uint32_t *>(inner + 0xf4);
+  } else {
+    *thAt<0x30, uint8_t>(this) = 0;
+    *thAt<0x34, uint32_t>(this) = 0;
+  }
+  *thAt<0x2c, float>(this) = 0.25f;
+  *thAt<0x38, uint32_t>(this) = 0;
+  return;
 }
 
 undefined4 BlockShotState::update(float)
@@ -45,8 +65,14 @@ undefined4 BlockShotState::update(float)
   return (undefined4)0;
 }
 
+// ---- doBeforeLeaving @ 0x00dfae18
 void BlockShotState::doBeforeLeaving()
 {
+  /* 原库 0x00dfae18: 退出格挡状态时通知 +0x8 的状态机宿主, 走其虚槽 +0x348, 实参 (0xf, 0).
+     该槽在已恢复的 ClientActor 虚表映射之外, 按原库偏移直接调用. */
+  uintptr_t host = *thAt<8, uintptr_t>(this);
+  uintptr_t fn = *(uintptr_t *)(*(uintptr_t *)host + thVSlot<0x348>());
+  (reinterpret_cast<void (*)(uintptr_t, int, int)>(fn))(host, 0xf, 0);
 }
 
 static_assert(sizeof(BlockShotState_layout32) == 60, "sizeof mismatch for BlockShotState");

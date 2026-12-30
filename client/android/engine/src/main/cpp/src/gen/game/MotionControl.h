@@ -15,7 +15,7 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~MotionControl();  // vt[0..1]
   // ---- non-virtual member functions ----
-  void makedata_jump();  // 0x00a3bd54
+  MotionCtrlParam makedata_jump();  // 0x00a3bd54, 原库经 sret 返回 0x48 字节
   void makedata_walkAlongY(int, int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00a3cd68
   void makedata_walkForward(int, int);  // 0x00a3c38c
   void makedata_walkRight(int, int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00a3cb70

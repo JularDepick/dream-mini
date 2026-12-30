@@ -5,6 +5,9 @@
 #include "gen/game/BlockMaterial.h"
 #include "gen/game/Chunk.h"
 #include "game/World.h"
+#include "gen/game/BaseSection.h"
+#include "gen/game/WCoord.h"
+#include "gen/th_abi.h"
 
 BlockReflectMirror::BlockReflectMirror()
 {
@@ -69,8 +72,13 @@ undefined4 BlockReflectMirror::getPlaceBlockData(World*, WCoord const&, Directio
   return (undefined4)(((d - 4u) <= 1u) ? 0u : d);
 }
 
-void BlockReflectMirror::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+/* 原库 0x006d8604: 取玩家 +0xa8 所指对象的 +0xc 朝向 (度), 经 __aeabi_fadd(180)/__aeabi_fdiv(22.5)/
+   __aeabi_fadd(0.5) 后 __aeabi_f2iz 取整并压到低 4 位, 作为方块数据写 2 号位 (World 虚槽 20). */
+void BlockReflectMirror::onBlockPlacedBy(World* a1, WCoord const& a2, ClientPlayer* a3)
 {
+  float const yaw = *reinterpret_cast<float *>((uintptr_t)(*thAt<0xa8, uint32_t>(a3) + 0xc));
+  int const dir = static_cast<int>((yaw + 180.0f) / 22.5f + 0.5f) & 0xf;
+  a1->setBlockData((uintptr_t)&a2, dir, 2);
 }
 
 undefined4 BlockReflectMirror::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
@@ -83,8 +91,15 @@ undefined4 BlockReflectMirror::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-int BlockReflectMirror::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+/* 原库 0x006d8658: 取 BaseSection 虚槽 5 (getBlock) 的方块数据, 高 4 位经 __aeabi_i2d 转 double 后
+   乘 22.5 加 6.0, 由 __aeabi_d2iz 截断成几何编号写 *a2; *a1 写 0, 恒返回 1. */
+int BlockReflectMirror::getBlockGeomID(int* a1, int* a2, BaseSection* a3, WCoord const& a4)
 {
+  uint16_t const *const p = a3->getBlock(a4.x, a4.y, a4.z);
+  int32_t const data = static_cast<int32_t>(*p >> 12);
+  *a1 = 0;
+  *a2 = static_cast<int>(static_cast<double>(data) * 22.5 + 6.0);
+  return 1;
 }
 
 // ---- getProtoBlockGeomID @ 0x006d86a0

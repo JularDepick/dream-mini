@@ -114,8 +114,10 @@ void TerrainPrewView::clearTempWorld()
 {
 }
 
-void TerrainPrewView::createRandomSeed(char*, int)
+void TerrainPrewView::createRandomSeed(char* buf, int)
 {
+  /* 原库 memcpy(buf, "aaaaaa", 7), 第二个整型实参未使用. */
+  __builtin_memcpy(buf, "aaaaaa", 7);
 }
 
 void TerrainPrewView::projectPointToScreen(int&, int&, WCoord const&, World*)

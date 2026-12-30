@@ -3,6 +3,13 @@
 #include "gen/game/ActorShapeShiftHorse.h"
 #include "gen/game/_rebuild32.h"
 #include "gen/th_abi.h"
+#include "game/World.h"
+#include "game/ClientActor.h"
+#include "game/ClientPlayer.h"
+#include "game/PlayerControl.h"
+#include "game/WorldManager.h"
+#include "game/phys_globals.h"
+#include "gen/game/GameCamera.h"
 
 
 static uint32_t iRam00d14fac = 0;
@@ -31,8 +38,14 @@ void ActorShapeShiftHorse::load(uintptr_t p1, int n2)
 {
 }
 
-void ActorShapeShiftHorse::enterWorld(World*)
+void ActorShapeShiftHorse::enterWorld(World* world)
 {
+  ActorHorse::enterWorld((uintptr_t)world);
+  /* 世界非远程模式且本对象 +0x434 标记置位时, 标记需要清理. */
+  if (!world->isRemoteMode() && *thAtRaw<0x434, unsigned char>(this) != 0) {
+    setNeedClear(1);
+  }
+  return;
 }
 
 void ActorShapeShiftHorse::tick()
@@ -172,26 +185,56 @@ void ActorShapeShiftHorse::setSkillCD(int arg1, float arg2)
 
 void ActorShapeShiftHorse::setZoomByUseSkill()
 {
+  /* 技能缩放时间非正直接返回; 记录时间后按坐骑者 WID 经 WorldManager 找控制者,
+     收窄到 PlayerControl, 把其相机 +0x50 浮点加 15.0f 后调 setZoomInOut(值, 5, 5). */
+  uint32_t const zoomTime = getSetZoomTime();
+  if (static_cast<int32_t>(zoomTime) <= 0) {
+    return;
+  }
+  f0428_u32 = zoomTime;
+  int64_t const wid = static_cast<int64_t>(getRiddenByActorID(0));
+  WorldManager *const wm = reinterpret_cast<WorldManager *>(g_WorldMgr);
+  uintptr_t const actor = wm == 0 ? 0 : static_cast<uintptr_t>(wm->findActorByWID(wid));
+  if (actor == 0) {
+    return;
+  }
+  uintptr_t const player = __dynamic_cast(actor, 0x01bb68b8u, 0x01bb6900u, 0);
+  if (player == 0) {
+    return;
+  }
+  uintptr_t const control = __dynamic_cast(player, 0x01bb6900u, 0x01bb694cu, 0);
+  if (control == 0) {
+    return;
+  }
+  GameCamera *const cam = reinterpret_cast<GameCamera *>(
+      static_cast<uintptr_t>(*(uint32_t *)(control + 0x60c)));
+  cam->setZoomInOut(*reinterpret_cast<float *>(&cam->f0050_u32) + 15.0f, 5, 5);
+  return;
 }
 
-void ActorShapeShiftHorse_subvt1::index2Grid(int)
+void ActorShapeShiftHorse_subvt1::index2Grid(int a1)
 {
+  reinterpret_cast<ActorHorse *>(reinterpret_cast<char *>(this) + (-716))->ActorHorse::index2Grid(a1);
 }
 
-void ActorShapeShiftHorse_subvt1::afterChangeGrid(int)
+void ActorShapeShiftHorse_subvt1::afterChangeGrid(int a1)
 {
+  reinterpret_cast<ActorHorse *>(reinterpret_cast<char *>(this) + (-716))->ActorHorse::afterChangeGrid(a1);
 }
 
-void ActorShapeShiftHorse_subvt1::canPutItem(int)
+void ActorShapeShiftHorse_subvt1::canPutItem(int a1)
 {
+  reinterpret_cast<ActorHorse *>(reinterpret_cast<char *>(this) + (-716))->ActorHorse::canPutItem(a1);
 }
 
 void ActorShapeShiftHorse_subvt1::onAttachUI()
 {
+  reinterpret_cast<ActorContainerMob *>(reinterpret_cast<char *>(this) + (-716))->ActorContainerMob::onAttachUI();
 }
 
 void ActorShapeShiftHorse_subvt1::onDetachUI()
 {
+  reinterpret_cast<ActorContainerMob *>(reinterpret_cast<char *>(this) + (-716))->ActorContainerMob::onDetachUI();
 }
 
 undefined4 ActorShapeShiftHorse_subvt1::onInsertItem(BackPackGrid const&, int, int)
@@ -204,8 +247,9 @@ undefined4 ActorShapeShiftHorse_subvt1::onExtractItem(int)
   return (undefined4)0;
 }
 
-void ActorShapeShiftHorse_subvt1::onSubtractItem(BackPackGrid*, int)
+void ActorShapeShiftHorse_subvt1::onSubtractItem(BackPackGrid* a1, int a2)
 {
+  reinterpret_cast<BaseContainer *>(this)->BaseContainer::onSubtractItem(reinterpret_cast<uintptr_t>(&a1), a2, 0);
 }
 
 undefined4 ActorShapeShiftHorse_subvt1::getGridCount()

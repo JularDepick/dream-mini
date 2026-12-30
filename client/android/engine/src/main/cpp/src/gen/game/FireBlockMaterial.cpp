@@ -3,6 +3,11 @@
 #include "gen/game/FireBlockMaterial.h"
 #include "gen/th_abi.h"
 #include "gen/game/RenderBlockMaterial.h"
+#include "gen/game/WCoord.h"
+#include "game/gt13_globals.h"
+#include "gen/game/BlockMaterial.h"
+#include "gen/game/BlockMaterialMgr.h"
+#include "ogre/core/OgreSingleton.h"
 
 // ---- FireBlockMaterial @ 00daaa24 ----
 FireBlockMaterial::FireBlockMaterial()
@@ -17,8 +22,28 @@ FireBlockMaterial::~FireBlockMaterial()
 {
 }
 
-void FireBlockMaterial::init(int)
+// ---- init @ 0x00dab4a0
+// 先调 BlockMaterial::init; m_LoadOnlyLogic 置位时不再建材质; 否则对 +0xb0 与 +0xb4 两个
+// 名称串各建一次渲染材质(第三实参 2, 绘制类型 7, 尾两实参 0), 结果分别存入 +0xa4 / +0xa8.
+void FireBlockMaterial::init(int arg1)
 {
+  BlockMaterial::init(arg1);
+  if (BlockMaterial::m_LoadOnlyLogic != 0)
+  {
+    return;
+  }
+  uint32_t const def = *thAt<0xc, uint32_t>(this);
+  BlockMaterialMgr *const mgr = Ogre::Singleton<BlockMaterialMgr>::ms_Singleton;
+  GameMod *const gameMod = reinterpret_cast<GameMod *>(static_cast<uintptr_t>(
+      *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(def + 0x1c4))));
+  f00a4_u32 = static_cast<uint32_t>(mgr->createRenderMaterial(
+      reinterpret_cast<char const *>(static_cast<uintptr_t>(
+          *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(def + 0xb0)))),
+      gameMod, 2, static_cast<BlockDrawType>(7), 0, 0));
+  f00a8_u32 = static_cast<uint32_t>(mgr->createRenderMaterial(
+      reinterpret_cast<char const *>(static_cast<uintptr_t>(
+          *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(def + 0xb4)))),
+      gameMod, 2, static_cast<BlockDrawType>(7), 0, 0));
 }
 
 // ---- getClassName @ 0x00daa678
@@ -90,8 +115,21 @@ uint FireBlockMaterial::canBlockCatchFire(WorldProxy*, WCoord const&)
   return (uint)0;
 }
 
-void FireBlockMaterial::canNeighborBurn(WorldProxy*, WCoord const&)
+// ---- canNeighborBurn @ 0x00daaf64
+// 遍历六个方向偏移, 邻居坐标 = 当前坐标 + 方向偏移; 任一邻居 canBlockCatchFire 为真即返回.
+void FireBlockMaterial::canNeighborBurn(WorldProxy* proxy, WCoord const& coord)
 {
+  for (int dir = 0; dir < 6; dir++)
+  {
+    WCoord neighbor;
+    neighbor.x = coord.x + g_DirectionCoord[dir * 3];
+    neighbor.y = coord.y + g_DirectionCoord[dir * 3 + 1];
+    neighbor.z = coord.z + g_DirectionCoord[dir * 3 + 2];
+    if (canBlockCatchFire(proxy, neighbor) != 0)
+    {
+      return;
+    }
+  }
 }
 
 undefined4 FireBlockMaterial::getChanceOfNeighborsEncouragingFire(World*, WCoord const&)

@@ -2,6 +2,7 @@
 // class: BlockHomelandSculpture
 #include "gen/game/BlockHomelandSculpture.h"
 #include "gen/game/WCoord.h"
+#include "gen/game/BaseSection.h"
 #include "gen/physics/CollisionDetect.h"
 
 BlockHomelandSculpture::BlockHomelandSculpture()
@@ -22,8 +23,15 @@ int BlockHomelandSculpture::getClassName() const
   return (int)(uintptr_t)"BlockHomelandSculpture";
 }
 
-void BlockHomelandSculpture::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+// ---- createBlockMesh @ 0x00dbf2c0
+void BlockHomelandSculpture::createBlockMesh(BaseSection* arg1, WCoord const& arg2, SectionMesh* arg3)
 {
+  /* 原库 vt[5] getBlock 返回 2 字节方块项指针 (具体 Section 内联为 [this+0x18]+索引*2,
+     +0x18 为空时取 +0x94); 项首字右移 12 后 bit12/13 未置位时回落基类建网格. */
+  uint16_t *pEntry = arg1->getBlock(arg2.x, arg2.y, arg2.z);
+  if ((((unsigned int)*pEntry >> 12) & 0xcU) == 0) {
+    ModelBlockMaterial::createBlockMesh(arg1, arg2, arg3);
+  }
 }
 
 void BlockHomelandSculpture::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)

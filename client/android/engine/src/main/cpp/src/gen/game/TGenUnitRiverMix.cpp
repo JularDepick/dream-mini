@@ -14,8 +14,14 @@ TGenUnitRiverMix::~TGenUnitRiverMix()
   return;
 }
 
-void TGenUnitRiverMix::resetWorldSeed(unsigned long long)
+void TGenUnitRiverMix::resetWorldSeed(unsigned long long seed)
 {
+  /* 0x30/0x34 为两个子生成器指针; 原库依次调用其 vt[2] resetWorldSeed, 再转发基类. */
+  TerrIDGenUnit *subA = g14Ptr<TerrIDGenUnit *>(__fld<0x30, uint32_t>(this));
+  TerrIDGenUnit *subB = g14Ptr<TerrIDGenUnit *>(__fld<0x34, uint32_t>(this));
+  subA->resetWorldSeed(seed);
+  subB->resetWorldSeed(seed);
+  TerrIDGenUnit::resetWorldSeed(seed);
 }
 
 void TGenUnitRiverMix::genTerrainIDs(_cg_tmpl_std_vector_int_std_allocator_int&, int, int, int, int)

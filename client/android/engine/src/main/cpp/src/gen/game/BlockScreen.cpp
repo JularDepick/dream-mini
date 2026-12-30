@@ -2,6 +2,12 @@
 // class: BlockScreen
 #include "gen/game/BlockScreen.h"
 #include "gen/th_abi.h"
+#include "gen/game/WCoord.h"
+#include "gen/physics/CollisionDetect.h"
+#include "gen/game/BlockMaterialMgr.h"
+#include "ogre/core/OgreSingleton.h"
+#include "game/World.h"
+#include <cstdio>
 
 // ---- BlockScreen @ 006dec28 ----
 BlockScreen::BlockScreen()
@@ -18,8 +24,22 @@ BlockScreen::~BlockScreen()
 {
 }
 
-void BlockScreen::init(int)
+void BlockScreen::init(int arg1)
 {
+  ModelBlockMaterial::init(arg1);
+  uint32_t const def = f000c_u32;
+  BlockMaterialMgr *const mgr = Ogre::Singleton<BlockMaterialMgr>::ms_Singleton;
+  GameMod *const mod = (GameMod *)(uintptr_t)(*(uint32_t *)(uintptr_t)(def + 0x1c4));
+  char grass[256];
+  std::sprintf(grass, "%s_screengrass",
+      (char const *)(uintptr_t)(*(uint32_t *)(uintptr_t)(def + 0xb0)));
+  /* 原库 vt[0x10c]=getDrawType 与自身地址比较, 被覆写时才虚调一次, 返回值丢弃; 本类槽位即 getDrawType, 不触发. */
+  f00a8_u32 = (uint32_t)mgr->createRenderMaterial(grass, mod, 1, (BlockDrawType)3, 0, 0);
+  f00ac_u32 = (uint32_t)mgr->createRenderMaterial(
+      (char const *)(uintptr_t)(*(uint32_t *)(uintptr_t)(def + 0xb0)), mod, 1, (BlockDrawType)0, 0, 0);
+  f00b0_u32 = (uint32_t)mgr->createRenderMaterial(
+      (char const *)(uintptr_t)(*(uint32_t *)(uintptr_t)(def + 0xb0)), mod, 1, (BlockDrawType)0, 0, 0);
+  return;
 }
 
 // ---- getClassName @ 0x006de6d0
@@ -43,8 +63,36 @@ undefined4 BlockScreen::createBlockProtoMesh(int)
   return (undefined4)0;
 }
 
-void BlockScreen::createCollideData(CollisionDetect*, World*, WCoord const&)
+void BlockScreen::createCollideData(CollisionDetect* arg1, World* arg2, WCoord const& arg3)
 {
+  /* 先解析放置朝向(0..3), 再以 1/100 格为单位给出薄板包围盒: 0/1 向沿 x 方向铺开,
+     2/3 向沿 z 方向铺开; 两向均为 y 方向占满一格. */
+  bool b9;
+  bool b10;
+  bool b11;
+  uint32_t const dir = ParseDoorData(arg2, arg3, b9, b10, b11);
+  int32_t const x = arg3.x * 100;
+  int32_t const y = arg3.y * 100;
+  int32_t const z = arg3.z * 100;
+  WCoord mn;
+  WCoord mx;
+  if (dir < 2) {
+    mn.x = x + 0x2a;
+    mn.y = y;
+    mn.z = z;
+    mx.x = x + 0x36;
+    mx.y = y + 100;
+    mx.z = z + 100;
+    arg1->addObstacle(mn, mx);
+  } else if (dir - 2 < 2) {
+    mn.x = x;
+    mn.y = y;
+    mn.z = z + 0x2a;
+    mx.x = x + 100;
+    mx.y = y + 100;
+    mx.z = z + 0x36;
+    arg1->addObstacle(mn, mx);
+  }
 }
 
 uint BlockScreen::canBlocksMovement(World* world, WCoord const& pos)
@@ -91,8 +139,11 @@ void BlockScreen::ignoreCheckUpBlockWhenNotify(bool arg1)
   return;
 }
 
-void BlockScreen::getBaseTexName(char*, BlockDef const*, int&)
+void BlockScreen::getBaseTexName(char* out, BlockDef const* def, int& n3)
 {
+  /* 原库置 n3=1, 按 "def[+0xb0]_screengrass" 拼贴图名; 返回值(out)由 void 签名丢弃. */
+  n3 = 1;
+  std::sprintf(out, "%s_screengrass", (char const *)(uintptr_t)(*(uint32_t *)(uintptr_t)((char const *)def + 0xb0)));
 }
 
 // ---- baseTexNeed4BitAlpha @ 006de6e0

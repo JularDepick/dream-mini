@@ -35,6 +35,21 @@ extern "C" void pxVehicleUpdateDispatch(float, physx::PxVec3 const&, physx::PxVe
                                         unsigned int, physx::PxVehicleWheels**, physx::PxVehicleWheelQueryResult*,
                                         physx::PxVehicleConcurrentUpdateData*)
     __asm__("_ZN5physx15PxVehicleUpdate6updateEfRKNS_6PxVec3ERKNS_43PxVehicleDrivableSurfaceToTireFrictionPairsEjPPNS_15PxVehicleWheelsEPNS_25PxVehicleWheelQueryResultEPNS_29PxVehicleConcurrentUpdateDataE");
+/* 其余自由函数尾转 PxVehicleUpdate 成员实现, 同样按原符号绑定. */
+extern "C" void pxVehicleUpdatePostDispatch(physx::PxVehicleConcurrentUpdateData const*, unsigned int, physx::PxVehicleWheels**)
+    __asm__("_ZN5physx15PxVehicleUpdate10updatePostEPKNS_29PxVehicleConcurrentUpdateDataEjPPNS_15PxVehicleWheelsE");
+extern "C" void pxVehicleShiftOriginDispatch(physx::PxVec3 const&, unsigned int, physx::PxVehicleWheels**)
+    __asm__("_ZN5physx15PxVehicleUpdate11shiftOriginERKNS_6PxVec3EjPPNS_15PxVehicleWheelsE");
+extern "C" void pxVehicleSuspensionRaycastsDispatch(physx::PxBatchQuery*, unsigned int, physx::PxVehicleWheels**, unsigned int,
+                                                    _cg_tmpl_physx_PxBatchQueryResult_physx_PxRaycastHit*, bool const*)
+    __asm__("_ZN5physx15PxVehicleUpdate18suspensionRaycastsEPNS_12PxBatchQueryEjPPNS_15PxVehicleWheelsEjPNS_18PxBatchQueryResultINS_12PxRaycastHitEEEPKb");
+extern "C" void pxVehicleSuspensionSweepsDispatch(physx::PxBatchQuery*, unsigned int, physx::PxVehicleWheels**, unsigned int,
+                                                  _cg_tmpl_physx_PxBatchQueryResult_physx_PxSweepHit*, unsigned short,
+                                                  bool const*, float, float)
+    __asm__("_ZN5physx15PxVehicleUpdate16suspensionSweepsEPNS_12PxBatchQueryEjPPNS_15PxVehicleWheelsEjPNS_18PxBatchQueryResultINS_10PxSweepHitEEEtPKbff");
+extern "C" void pxVehicleUpdateTelemetryDispatch(float, physx::PxVec3 const&, physx::PxVehicleDrivableSurfaceToTireFrictionPairs const&,
+                                                 physx::PxVehicleWheels*, physx::PxVehicleWheelQueryResult*, physx::PxVehicleTelemetryData&)
+    __asm__("_ZN5physx15PxVehicleUpdate40updateSingleVehicleAndStoreTelemetryDataEfRKNS_6PxVec3ERKNS_43PxVehicleDrivableSurfaceToTireFrictionPairsEPNS_15PxVehicleWheelsEPNS_25PxVehicleWheelQueryResultERNS_22PxVehicleTelemetryDataE");
 
 int physx::ComputeCubemapNearestOffset(physx::PxVec3 const&, unsigned int)
 {
@@ -304,8 +319,11 @@ void physx::PxVehicle4WEnable3WTadpoleMode(physx::PxVehicleWheelsSimData& simDat
   return;
 }
 
-void physx::PxVehicleComputeSprungMasses(unsigned int, physx::PxVec3 const*, physx::PxVec3 const&, float, unsigned int, float*)
+void physx::PxVehicleComputeSprungMasses(unsigned int a1, physx::PxVec3 const* a2, physx::PxVec3 const& a3, float a4, unsigned int a5, float* a6)
 {
+  /* 尾转同签名自由函数 computeSprungMasses (0x13cf140). */
+  computeSprungMasses(a1, a2, a3, a4, a5, a6);
+  return;
 }
 
 void physx::PxVehicleComputeTireForceDefault(void const*, float, float, float, float, float, float, float, float, float, float, float, float, float&, float&, float&, float&)
@@ -493,8 +511,11 @@ int physx::PxVehicleModifyWheelContacts(physx::PxVehicleWheels const&, unsigned 
   return (int)0;
 }
 
-void physx::PxVehiclePostUpdates(physx::PxVehicleConcurrentUpdateData const*, unsigned int, physx::PxVehicleWheels**)
+void physx::PxVehiclePostUpdates(physx::PxVehicleConcurrentUpdateData const* a1, unsigned int a2, physx::PxVehicleWheels** a3)
 {
+  /* 尾转 PxVehicleUpdate::updatePost(同参) (0x13ddba4). */
+  pxVehicleUpdatePostDispatch(a1, a2, a3);
+  return;
 }
 
 void physx::PxVehicleSetBasisVectors(physx::PxVec3 const&, physx::PxVec3 const&)
@@ -524,24 +545,40 @@ void physx::PxVehicleSetUpdateMode(physx::PxVehicleUpdateMode::Enum arg1)
   return;
 }
 
-void physx::PxVehicleShiftOrigin(physx::PxVec3 const&, unsigned int, physx::PxVehicleWheels**)
+void physx::PxVehicleShiftOrigin(physx::PxVec3 const& a1, unsigned int a2, physx::PxVehicleWheels** a3)
 {
+  /* 尾转 PxVehicleUpdate::shiftOrigin(同参) (0x13df704). */
+  pxVehicleShiftOriginDispatch(a1, a2, a3);
+  return;
 }
 
-void physx::PxVehicleSuspensionRaycasts(physx::PxBatchQuery*, unsigned int, physx::PxVehicleWheels**, unsigned int, _cg_tmpl_physx_PxBatchQueryResult_physx_PxRaycastHit*, bool const*)
+void physx::PxVehicleSuspensionRaycasts(physx::PxBatchQuery* a1, unsigned int a2, physx::PxVehicleWheels** a3, unsigned int a4,
+                                       _cg_tmpl_physx_PxBatchQueryResult_physx_PxRaycastHit* a5, bool const* a6)
 {
+  /* 尾转 PxVehicleUpdate::suspensionRaycasts(同参) (0x13dfc50). */
+  pxVehicleSuspensionRaycastsDispatch(a1, a2, a3, a4, a5, a6);
+  return;
 }
 
-void physx::PxVehicleSuspensionSweeps(physx::PxBatchQuery*, unsigned int, physx::PxVehicleWheels**, unsigned int, _cg_tmpl_physx_PxBatchQueryResult_physx_PxSweepHit*, unsigned short, bool const*, float, float)
+void physx::PxVehicleSuspensionSweeps(physx::PxBatchQuery* a1, unsigned int a2, physx::PxVehicleWheels** a3, unsigned int a4,
+                                      _cg_tmpl_physx_PxBatchQueryResult_physx_PxSweepHit* a5, unsigned short a6,
+                                      bool const* a7, float a8, float a9)
 {
+  /* 尾转 PxVehicleUpdate::suspensionSweeps(同参) (0x13e00f4). */
+  pxVehicleSuspensionSweepsDispatch(a1, a2, a3, a4, a5, a6, a7, a8, a9);
+  return;
 }
 
 void physx::PxVehicleUpdateCMassLocalPose(physx::PxTransform const&, physx::PxTransform const&, unsigned int, physx::PxVehicleWheels*)
 {
 }
 
-void physx::PxVehicleUpdateSingleVehicleAndStoreTelemetryData(float, physx::PxVec3 const&, physx::PxVehicleDrivableSurfaceToTireFrictionPairs const&, physx::PxVehicleWheels*, physx::PxVehicleWheelQueryResult*, physx::PxVehicleTelemetryData&)
+void physx::PxVehicleUpdateSingleVehicleAndStoreTelemetryData(float a1, physx::PxVec3 const& a2, physx::PxVehicleDrivableSurfaceToTireFrictionPairs const& a3,
+                                                               physx::PxVehicleWheels* a4, physx::PxVehicleWheelQueryResult* a5, physx::PxVehicleTelemetryData& a6)
 {
+  /* 尾转 PxVehicleUpdate::updateSingleVehicleAndStoreTelemetryData(同参) (0x13ee598). */
+  pxVehicleUpdateTelemetryDispatch(a1, a2, a3, a4, a5, a6);
+  return;
 }
 
 // ---- PxVehicleUpdates @ 013eee68 ----

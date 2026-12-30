@@ -3,8 +3,13 @@
 #include "gen/game/CocoaMaterial.h"
 #include "gen/th_abi.h"
 #include "gen/game/BaseSection.h"
+#include "gen/game/BlockMaterial.h"
+#include "gen/game/BlockMaterialMgr.h"
+#include "gen/game/WorldProxy.h"
 #include "gen/game/WCoord.h"
 #include "gen/game/RenderBlockMaterial.h"
+#include "game/World.h"
+#include "ogre/core/OgreSingleton.h"
 
 // ---- CocoaMaterial @ 00d9d808 ----
 CocoaMaterial::CocoaMaterial()
@@ -19,8 +24,24 @@ CocoaMaterial::~CocoaMaterial()
 {
 }
 
-void CocoaMaterial::init(int)
+// ---- init @ 0x00d9d830
+void CocoaMaterial::init(int arg1)
 {
+  BlockMaterial::init(arg1);
+  /* 原库入口先读无渲染物化开关 BlockMaterial::m_LoadOnlyLogic(0x01bfc5ec). */
+  if (BlockMaterial::m_LoadOnlyLogic != 0) {
+    return;
+  }
+  /* 拿方块定义(+0xc)的名称串与所属 GameMod, 按 3 段生成渲染材质并写进 +0xa8, +0xa4 另存一份. */
+  uint32_t const def = f000c_u32;
+  BlockMaterialMgr *const mgr = Ogre::Singleton<BlockMaterialMgr>::ms_Singleton;
+  mgr->createRenderMaterialStages(reinterpret_cast<RenderBlockMaterial **>(&f00a8_u32), 3,
+      (GameMod *)(uintptr_t)(*(uint32_t *)(uintptr_t)(def + 0x1c4)),
+      (char const *)(uintptr_t)(*(uint32_t *)(uintptr_t)(def + 0xb0)), (BlockDrawType)1, 0);
+  uint32_t const mtl = f00a8_u32;
+  f00a4_u32 = mtl;
+  /* 新建材质的 +0x4 是引用计数, 这里加一. */
+  *(uint32_t *)(uintptr_t)(mtl + 4) = *(uint32_t *)(uintptr_t)(mtl + 4) + 1;
 }
 
 // ---- getClassName @ 0x00d9d244
@@ -75,8 +96,17 @@ undefined4 CocoaMaterial::getPlaceBlockData(World*, WCoord const&, DirectionType
   return (undefined4)(((d & 1u) != 0) ? d - 1u : d + 1u);
 }
 
-void CocoaMaterial::onNotify(World*, WCoord const&, int)
+// ---- onNotify @ 0x00d9d4dc
+void CocoaMaterial::onNotify(World* world, WCoord const& pos, int)
 {
+  /* 原库对 World::getWorldProxy 做了投机去虚拟化(槽内仍是基类实现时直接内联取值), 语义等同虚调用. */
+  uint32_t const proxy = world->getWorldProxy();
+  if (canStayOnPos(reinterpret_cast<WorldProxy *>((uintptr_t)proxy), pos) != 0) {
+    return;
+  }
+  int32_t const data = world->getBlockData((uintptr_t)&pos);
+  dropBlockAsItem(world, pos, data, (BLOCK_MINE_TYPE)1, 1.0f);
+  world->setBlockAll((uintptr_t)&pos, 0, 0, 2, false);
 }
 
 undefined4 CocoaMaterial::onFertilized(World*, WCoord const&, int)

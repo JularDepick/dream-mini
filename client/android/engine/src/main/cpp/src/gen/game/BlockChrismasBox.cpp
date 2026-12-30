@@ -2,6 +2,10 @@
 // class: BlockChrismasBox
 #include "gen/game/BlockChrismasBox.h"
 #include "gen/game/RenderBlockMaterial.h"
+#include "gen/game/BlockMaterial.h"
+#include "gen/game/BlockMaterialMgr.h"
+#include "ogre/core/OgreSingleton.h"
+#include <cstdio>
 
 BlockChrismasBox::BlockChrismasBox()
 {
@@ -24,8 +28,23 @@ BlockChrismasBox::~BlockChrismasBox()
 {
 }
 
-void BlockChrismasBox::init(int)
+void BlockChrismasBox::init(int arg1)
 {
+  ModelBlockMaterial::init(arg1);
+  if (BlockMaterial::m_LoadOnlyLogic != 0) {
+    return;
+  }
+  uint32_t const def = f000c_u32;
+  BlockMaterialMgr *const mgr = Ogre::Singleton<BlockMaterialMgr>::ms_Singleton;
+  GameMod *const mod = (GameMod *)(uintptr_t)(*(uint32_t *)(uintptr_t)(def + 0x1c4));
+  for (int i = 0; i < 3; i++) {
+    char name[256];
+    std::sprintf(name, "%s%d",
+        (char const *)(uintptr_t)(*(uint32_t *)(uintptr_t)(def + 0xb0)), i);
+    uint32_t const mt = (uint32_t)mgr->createRenderMaterial(name, mod, 0, (BlockDrawType)0, 1, 0);
+    *(uint32_t *)((char *)this + 0xa8 + i * 4) = mt;
+  }
+  return;
 }
 
 // ---- getClassName @ 0x00dc2074

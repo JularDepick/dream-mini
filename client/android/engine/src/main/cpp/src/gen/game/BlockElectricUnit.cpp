@@ -4,6 +4,11 @@
 #include "gen/th_abi.h"
 #include "gen/physics/CollisionDetect.h"
 #include "gen/game/WCoord.h"
+#include "gen/game/BlockMaterial.h"
+#include "gen/game/BlockMaterialMgr.h"
+#include "ogre/core/OgreSingleton.h"
+#include "game/gt13_globals.h"
+#include "game/World.h"
 
 BlockElectricUnit::BlockElectricUnit()
 {
@@ -58,8 +63,24 @@ void BlockElectricUnit::onBlockPlacedBy(World* a1, WCoord const& a2, ClientPlaye
   return;
 }
 
-void BlockElectricUnit::onBlockDestroyedBy(World*, WCoord const&, int, BLOCK_DESTROY_REASON_T, ClientActor*)
+// ---- onBlockDestroyedBy @ 0x00da363c
+// f00a8 置位时, 对六个方向邻格逐一 notifyBlockSides, 携带本块 f0008 id.
+void BlockElectricUnit::onBlockDestroyedBy(World* world, WCoord const& coord, int a3,
+                                            BLOCK_DESTROY_REASON_T a4, ClientActor* a5)
 {
+  if (*thAt<0xa8, uint8_t>(this) == 0)
+  {
+    return;
+  }
+  uint32_t const id = *thAt<0x8, uint32_t>(this);
+  for (int i = 0; i < 6; i++)
+  {
+    WCoord neighbor;
+    neighbor.x = coord.x + g_DirectionCoord[i * 3];
+    neighbor.y = coord.y + g_DirectionCoord[i * 3 + 1];
+    neighbor.z = coord.z + g_DirectionCoord[i * 3 + 2];
+    world->notifyBlockSides(reinterpret_cast<uintptr_t>(&neighbor), static_cast<int>(id));
+  }
 }
 
 void BlockElectricUnit::onNotify(World*, WCoord const&, int)
@@ -112,12 +133,36 @@ void BlockElectricUnit::updateOnNeighborChange(World*, WCoord const&, int)
 {
 }
 
-void BlockElectricUnit::notifyOutputBlocks(World*, WCoord const&)
+// ---- notifyOutputBlocks @ 0x00da3558
+// 取本格数据低 2 位为方向; 按数据符号位把表项索引取 dir+1 或 dir-1; 先 notifyBlock 该方向邻格,
+// 再 notifyBlockSidesExceptDir 排除该方向通知其余邻格.
+void BlockElectricUnit::notifyOutputBlocks(World* world, WCoord const& coord)
 {
+  int32_t const data = world->getBlockData(reinterpret_cast<uintptr_t>(&coord));
+  uint32_t const dir = static_cast<uint32_t>(data & 3);
+  int32_t const idx = (data < 0) ? static_cast<int32_t>(dir) - 1 : static_cast<int32_t>(dir) + 1;
+  WCoord neighbor;
+  neighbor.x = coord.x + g_DirectionCoord[idx * 3];
+  neighbor.y = coord.y + g_DirectionCoord[idx * 3 + 1];
+  neighbor.z = coord.z + g_DirectionCoord[idx * 3 + 2];
+  uint32_t const id = *thAt<0x8, uint32_t>(this);
+  world->notifyBlock(reinterpret_cast<uintptr_t>(&neighbor), static_cast<int>(id), false);
+  world->notifyBlockSidesExceptDir(reinterpret_cast<uintptr_t>(&neighbor), static_cast<int>(id),
+      static_cast<uintptr_t>(dir));
 }
 
-void BlockElectricUnit::canSideBlockProvidePower(int)
+// ---- canSideBlockProvidePower @ 0x00da3620
+// 按 id 取材质后尾调其 vt[25] canProvidePower, 返回值弃用.
+void BlockElectricUnit::canSideBlockProvidePower(int a1)
 {
+  BlockMaterialMgr *const mgr = Ogre::Singleton<BlockMaterialMgr>::ms_Singleton;
+  BlockMaterial *const mat = reinterpret_cast<BlockMaterial *>(
+      static_cast<uintptr_t>(mgr->getMaterial(a1)));
+  if (mat == 0)
+  {
+    return;
+  }
+  (void)mat->canProvidePower();
 }
 
 int BlockElectricUnit::getMaxSidePower(World*, WCoord const&, int)

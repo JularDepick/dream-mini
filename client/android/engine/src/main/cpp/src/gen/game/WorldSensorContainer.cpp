@@ -2,9 +2,11 @@
 // class: WorldSensorContainer
 #include "gen/game/WorldSensorContainer.h"
 #include "gen/net/netrt.h"
+#include "gen/net/netrt_globals.h"
 #include "gen/th_abi.h"
 #include "gen/game/_rebuild32.h"
 #include "gen/game/BackPackGrid.h"
+#include "gen/game/GameEventQue.h"
 #include "gen/th_abi.h"
 
 WorldSensorContainer::WorldSensorContainer()
@@ -63,6 +65,14 @@ undefined4 WorldSensorContainer::canPutItem(int)
 
 void WorldSensorContainer::onAttachUI()
 {
+  /* 置 UI 附着标志, 逐格向事件队列下发背包变更事件(事件号基址 0x55f0 + 格位序号). */
+  f0008_u8 = 1;
+  int32_t count = ((int32_t)(*thAt<0x64, int32_t>(this)) - (int32_t)(*thAt<0x60, int32_t>(this))) >> 2;
+  count = -(int32_t)((uint32_t)count * 0x11111111u);
+  for (int32_t i = 0; i < count; ++i) {
+    netrt::gameEventQue()->postBackpackChange(i + 0x55f0);
+  }
+  return;
 }
 
 // ---- onDetachUI @ 00709ea0

@@ -89,8 +89,18 @@ undefined4 ChunkGenEarthCore::canMobSpawnHere(MonsterDef const*, World*, WCoord 
   return (undefined4)0;
 }
 
-void ChunkGenEarthCore::createChunkData(unsigned short*&, unsigned char*&, unsigned char*&, int, int)
+// ---- createChunkData @ 0x00e01bf0 ----
+void ChunkGenEarthCore::createChunkData(unsigned short*& arg1, unsigned char*& arg2, unsigned char*&, int arg4, int arg5)
 {
+  /* 原库先申请 0x10000 字节的方块表, 生成地形并按生态系替换方块; 再申请 0x100 字节的
+     附加表整体填 0x15, 最后把两张表分别写回前两个输出引用. 第三个引用原库未写. */
+  unsigned short *const blocks = (unsigned short *)::operator new[](0x10000);
+  generateTerrain(blocks, arg4, arg5);
+  replaceEcosysBlocks(arg4, arg5, blocks);
+  unsigned char *const extra = (unsigned char *)::operator new[](0x100);
+  ::memset(extra, 0x15, 0x100);
+  arg1 = blocks;
+  arg2 = extra;
 }
 
 // ---- generateTerrain @ 00e01bb8 ----

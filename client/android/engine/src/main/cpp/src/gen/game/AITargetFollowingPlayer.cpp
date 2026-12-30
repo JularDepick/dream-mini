@@ -46,6 +46,13 @@ void AITargetFollowingPlayer::start()
 
 void AITargetFollowingPlayer::reset()
 {
+  /* 原库 0x006bbd68: 先清目标对象 +0x98 的 0x80000 位, 再对该对象虚槽 vt[83] 传 0x20. */
+  typedef uintptr_t (*BehaviorFn)(...);
+  uintptr_t const actor = static_cast<uintptr_t>(f0018_ptr);
+  *reinterpret_cast<uint32_t *>(actor + 0x98) &= 0xFFF7FFFFU;
+  uintptr_t const vptr = *reinterpret_cast<uintptr_t *>(actor);
+  reinterpret_cast<BehaviorFn>(*reinterpret_cast<void **>(vptr + 0x14c))(actor, 0x20);
+  return;
 }
 
 void AITargetFollowingPlayer::update()

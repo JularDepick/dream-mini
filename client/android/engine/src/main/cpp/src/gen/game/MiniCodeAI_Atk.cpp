@@ -55,10 +55,12 @@ void MiniCodeAI_Atk::onArrived_vt18()
 
 void MiniCodeAI_Atk_subvt1::preTick()
 {
+  reinterpret_cast<MiniCodeAI_Atk *>(reinterpret_cast<char *>(this) + (-36))->MiniCodeAI_Atk::preTick();
 }
 
 void MiniCodeAI_Atk_subvt1::onArrived()
 {
+  reinterpret_cast<MiniCodeAI_Atk *>(reinterpret_cast<char *>(this) + (-36))->MiniCodeAI_Atk::onArrived();
 }
 
 void MiniCodeAI_Atk_subvt1::_vt4()

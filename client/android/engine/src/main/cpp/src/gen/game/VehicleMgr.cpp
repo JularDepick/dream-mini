@@ -714,16 +714,42 @@ undefined4 VehicleMgr::saveVehicleItemidFile()
   return (undefined4)0;
 }
 
-void VehicleMgr::sendBuildInfoToClient(bool, int, WCoord&)
+// ---- sendBuildInfoToClient @ 0x00a8b8f4 ----
+void VehicleMgr::sendBuildInfoToClient(bool a1, int a2, WCoord& a3)
 {
+  /* 组装工坊建造消息(是否建造/地图编号/容器坐标)广播给周边客户端. */
+  game::hc::PB_WorkshopBuildHC pb;
+  pb.set_Isbuild(a1);
+  pb.set_Mapid(a2);
+  game::common::PB_Vector3 *const pos = pb.mutable_ContainerPos();
+  int32_t const *const coord = reinterpret_cast<int32_t const *>(&a3);
+  pos->set_X(coord[0]);
+  pos->set_Y(coord[1]);
+  pos->set_Z(coord[2]);
+  GameNetManager::getInstance()->sendBroadCast(
+      game::common::PB_WORKSHOP_BUILD_HC,
+      *reinterpret_cast<google::protobuf::Message const *>(&pb), 0, true,
+      static_cast<PacketReliability>(3));
 }
 
 void VehicleMgr::setWorkShopItemInfoByHost(game::hc::PB_WorkshopItemInfoHC&)
 {
 }
 
-void VehicleMgr::syncPlayerAllVehicleItemid(int)
+void VehicleMgr::syncPlayerAllVehicleItemid(int uin)
 {
+  /* 遍历 +0x34/+0x38 的 std::vector<int> 物品 ID, 逐个填入 VehicleItemIdHC, 定向发给指定 uin. */
+  game::hc::PB_VehicleItemIdHC pb;
+  uint32_t *p = (uint32_t *)(uintptr_t)f0034_ptr;
+  uint32_t *end = (uint32_t *)(uintptr_t)f0038_ptr;
+  for (; p != end; ++p) {
+    pb.add_ItemID((int32_t)*p);
+  }
+  GameNetManager::getInstance()->sendToClient(
+      uin, static_cast<game::common::ePBMsgCode>(0x13d9),
+      *reinterpret_cast<google::protobuf::Message const *>(&pb), 0, true,
+      static_cast<PacketReliability>(3), static_cast<PacketPriority>(1), 0);
+  return;
 }
 
 void VehicleMgr::syncPlayerAllVehicleItemidByHost(_cg_tmpl_std_vector_int_std_allocator_int)

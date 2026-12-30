@@ -5,6 +5,12 @@
 #include "gen/game/BaseSection.h"
 #include "game/World.h"
 #include "gen/game/BlockTickMgr.h"
+#include "gen/game/BlockMaterial.h"
+#include "gen/game/BlockMaterialMgr.h"
+#include "ogre/core/OgreSingleton.h"
+#include "gen/game/WCoord.h"
+#include "game/gt13_globals.h"
+#include <cstdio>
 
 // ---- BlockSensorValue @ 006e1a34 ----
 BlockSensorValue::BlockSensorValue()
@@ -18,8 +24,21 @@ BlockSensorValue::~BlockSensorValue()
 {
 }
 
-void BlockSensorValue::init(int)
+void BlockSensorValue::init(int arg1)
 {
+  ModelBlockMaterial::init(arg1);
+  /* 无渲染物化开关 BlockMaterial::m_LoadOnlyLogic 置位时不再建材质; 否则用方块定义(+0xc)里
+     +0xb4 名称串拼 "<名>_on", +0x1c4 所属 GameMod, 建一次渲染材质存入 +0xa8. */
+  if (BlockMaterial::m_LoadOnlyLogic != 0) {
+    return;
+  }
+  uint32_t const def = f000c_u32;
+  BlockMaterialMgr *const mgr = Ogre::Singleton<BlockMaterialMgr>::ms_Singleton;
+  char onName[256];
+  std::sprintf(onName, "%s_on",
+      (char const *)(uintptr_t)(*(uint32_t *)(uintptr_t)(def + 0xb4)));
+  f00a8_u32 = (uint32_t)mgr->createRenderMaterial(onName,
+      (GameMod *)(uintptr_t)(*(uint32_t *)(uintptr_t)(def + 0x1c4)), 1, (BlockDrawType)0, 0, 0);
 }
 
 // ---- getClassName @ 0x006e1520
@@ -85,8 +104,25 @@ void BlockSensorValue::onBlockAdded(World* a1, WCoord const& a2)
   return;
 }
 
-void BlockSensorValue::onBlockRemoved(World*, WCoord const&, int, int)
+void BlockSensorValue::onBlockRemoved(World* a1, WCoord const& a2, int, int)
 {
+  /* 原库: 世界非空时读本块数据保留低三位写回, notifyBlockSides 通知本格,
+     再沿 g_DirectionCoord 六个方向邻格各 notifyBlockSides 一次. */
+  if (a1 == 0) {
+    return;
+  }
+  uintptr_t const pos = reinterpret_cast<uintptr_t>(&a2);
+  int const data = a1->getBlockData(pos);
+  a1->setBlockData(pos, data & 7, 3);
+  a1->notifyBlockSides(pos, (int)f0008_u32);
+  int32_t const *c = reinterpret_cast<int32_t const *>(&a2);
+  for (int i = 0; i < 6; ++i) {
+    WCoord np;
+    np.x = c[0] + g_DirectionCoord[3 * i];
+    np.y = c[1] + g_DirectionCoord[3 * i + 1];
+    np.z = c[2] + g_DirectionCoord[3 * i + 2];
+    a1->notifyBlockSides(reinterpret_cast<uintptr_t>(&np), (int)f0008_u32);
+  }
 }
 
 undefined4 BlockSensorValue::getPlaceBlockData(World*, WCoord const&, DirectionType arg3, float, float, float, int)

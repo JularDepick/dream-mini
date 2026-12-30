@@ -3,6 +3,7 @@
 #include <cstring>
 
 #include "data/RecordPkgManager.h"
+#include "gen/net/GameNetManager.h"
 #include "ogre/render/OgreMCIWrap.h"
 #include "ogre/render/OgreRecordSupport.h"
 #include "ogre/utils/OgreDirVisitor.h"
@@ -428,7 +429,20 @@ void RecordPkgManager::pushNetPkg(char* data, int32_t size)
 }
 
 // orig: 0x00785964
-void RecordPkgManager::executeCurMsg() {}
+void RecordPkgManager::executeCurMsg()
+{
+  /* 待处理回放包句柄槽 this+0x28c, 包体内 tagPackData 位于 +0x14. */
+  uint32_t *pending = (uint32_t *)(uintptr_t)((char *)this + 0x28c);
+  if (*pending) {
+    GameNetManager *net = GameNetManager::getInstance();
+    if (net) {
+      net->addPendingPkgOnClient(0,
+          (tagPackData const *)((char *)(uintptr_t)*pending + 0x14), true, 0);
+    }
+    ::operator delete((void *)(uintptr_t)*pending);
+    *pending = 0;
+  }
+}
 
 // orig: 0x007859a8
 bool RecordPkgManager::isRecordUin(int32_t uin)

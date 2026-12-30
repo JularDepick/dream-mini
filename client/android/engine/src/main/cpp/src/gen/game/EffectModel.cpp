@@ -3,6 +3,9 @@
 #include "gen/game/EffectModel.h"
 #include "gen/data/jsonxx_Object.h"
 #include "gen/th_abi.h"
+#include "gen/game/_rebuild32.h"
+#include "gen/render/Ogre_Model.h"
+#include "gen/render/Ogre_Entity.h"
 
 EffectModel::EffectModel()
 {
@@ -56,8 +59,21 @@ void EffectModel::parseAvatarInfo(jsonxx::Object)
 {
 }
 
-void EffectModel::playAnim(int)
+void EffectModel::playAnim(int a1)
 {
+  /* 原库 0x009a6440: +0x08 的 Model 非空时调它的 playAnim(anim, 1.0f, 1.0f, -1),
+     +0x24 的 Entity 非空时调它的 playAnim(anim, -1), 最后把 anim 记进 +0x20. */
+  Ogre::Model *const model =
+      reinterpret_cast<Ogre::Model *>(rbGetPtrSlot(*thAt<0x8, uint32_t>(this)));
+  if (model != 0) {
+    model->playAnim(a1, 1.0f, 1.0f, -1);
+  }
+  Ogre::Entity *const entity =
+      reinterpret_cast<Ogre::Entity *>(rbGetPtrSlot(*thAt<0x24, uint32_t>(this)));
+  if (entity != 0) {
+    entity->playAnim(a1, -1);
+  }
+  *thAt<0x20, int>(this) = a1;
 }
 
 // ---- setScale @ 0x009a6414

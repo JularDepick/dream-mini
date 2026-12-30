@@ -2,6 +2,8 @@
 // class: EffectParticle
 #include "gen/game/EffectParticle.h"
 #include "gen/th_abi.h"
+#include "gen/game/_rebuild32.h"
+#include "gen/render/Ogre_Entity.h"
 
 EffectParticle::EffectParticle()
 {
@@ -65,12 +67,41 @@ undefined1 EffectParticle::isShow()
   return uVar1;
 }
 
+// ---- setLoop @ 0x009a7058 ----
 void EffectParticle::setLoop(bool)
 {
+  /* 原库 0x009a7058: 对 +0x20 的实体逐个取动作 (getNumMotion / getIthMotion),
+     把每个动作的 +0x2c 写 1; 实体的动作数为 0 或实体为空则直接返回. */
+  uintptr_t const entity = rbGetPtrSlot(*thAt<0x20, uint32_t>(this));
+  if (entity == 0) {
+    return;
+  }
+  int const num = reinterpret_cast<Ogre::Entity *>(entity)->getNumMotion();
+  for (int i = 0; i < num; ++i) {
+    uintptr_t const motion = static_cast<uintptr_t>(
+        reinterpret_cast<Ogre::Entity *>(entity)->getIthMotion((unsigned int)i));
+    if (motion != 0) {
+      *(uint32_t *)(motion + 0x2c) = 1;
+    }
+  }
 }
 
-void EffectParticle::setPosition(float, float, float)
+// ---- setPosition @ 0x009a6f98 ----
+void EffectParticle::setPosition(float a1, float a2, float a3)
 {
+  /* 原库 0x009a6f98: 三个坐标各按 f2iz 截断成整数后乘 10, 依次写进 +0x20 动作对象的
+     +0x08/+0x0c/+0x10, 再调该动作的虚槽 vt[17] (+0x44); 动作对象为空则只算不写. */
+  int const ix = (int)a1;
+  int const iy = (int)a2;
+  int const iz = (int)a3;
+  uintptr_t const motion = rbGetPtrSlot(*thAt<0x20, uint32_t>(this));
+  if (motion == 0) {
+    return;
+  }
+  *(int *)(motion + 0x8) = ix * 10;
+  *(int *)(motion + 0xc) = iy * 10;
+  *(int *)(motion + 0x10) = iz * 10;
+  (*(void (*)(uintptr_t))(*(uintptr_t *)motion + thVSlot<0x44>()))(motion);
 }
 
 // ---- setRotation @ 0x009a6f78

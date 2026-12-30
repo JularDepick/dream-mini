@@ -6,6 +6,7 @@
 #include "gen/game/BlockMaterialMgr.h"
 
 #include "gen/game/WorldContainerMgr.h"
+#include "gen/game/ClientActorMgr.h"
 #include "game/gp8_rt.h"
 
 namespace {
@@ -180,6 +181,17 @@ void MainWorldProxy::scheduleImmediateBlockTick(int a1, WCoord const& a2)
 
 void MainWorldProxy::addDungeonChest(WCoord const& a1, int a2, int a3, ChunkRandGen const& a4)
 {
+  /* 原库 0x009c158c: 先把第 4 个实参指向的 6 字节生成器拷到栈上, 再向世界虚槽 vt[41] (+0xa4)
+     取容器管理器 (只透传位置); 管理器非空时用该副本的地址调 addDungeonChest(位置, a2, 副本). */
+  World *const world = reinterpret_cast<World *>(gameSlotOf(*thAt<0x4, unsigned int>(this)));
+  WorldContainerMgr *const mgr =
+      reinterpret_cast<WorldContainerMgr *>(static_cast<uintptr_t>(world->getContainerMgr()));
+  if (mgr == 0) {
+    return;
+  }
+  uint16_t const *const src = reinterpret_cast<uint16_t const *>(&a4);
+  uint16_t genCopy[3] = { src[0], src[1], src[2] };
+  mgr->addDungeonChest(a1, a2, reinterpret_cast<ChunkRandGen *>(genCopy));
 }
 
 
@@ -192,8 +204,13 @@ void MainWorldProxy::addStorageBox(int a1, int a2, int a3, int a4)
   }
 }
 
-void MainWorldProxy::spawnMob(WCoord const&, int, bool, bool)
+void MainWorldProxy::spawnMob(WCoord const& a1, int a2, bool a3, bool a4)
 {
+  /* 原库 0x009c15e4: 向世界虚槽 vt[42] (+0xa8) 取角色管理器, 再按 (位置, a2, a3, a4, -1.0f, 0) 转调它的 spawnMob. */
+  World *const world = reinterpret_cast<World *>(gameSlotOf(*thAt<0x4, unsigned int>(this)));
+  ClientActorMgr *const mgr =
+      reinterpret_cast<ClientActorMgr *>(static_cast<uintptr_t>(world->getActorMgr()));
+  mgr->spawnMob(reinterpret_cast<uintptr_t>(&a1), a2, a3, a4, -1.0f, 0);
 }
 
 void MainWorldProxy::setChunkDungeonPos(WCoord const& a, WCoord const& b)

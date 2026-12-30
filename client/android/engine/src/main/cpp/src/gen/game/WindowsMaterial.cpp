@@ -3,6 +3,8 @@
 #include "gen/game/WindowsMaterial.h"
 #include "gen/th_abi.h"
 #include "gen/game/World.h"
+#include "gen/game/WCoord.h"
+#include <cstring>
 
 WindowsMaterial::WindowsMaterial()
 {
@@ -180,8 +182,12 @@ undefined4 WindowsMaterial::getPhisicMeshBitWithWorld(World*, WCoord const&, int
   return (undefined4)0;
 }
 
-void WindowsMaterial::getBaseTexName(char*, BlockDef const*, int&)
+void WindowsMaterial::getBaseTexName(char* a1, BlockDef const* a2, int& a3)
 {
+  /* 原库把方块定义的材质名拷到输出缓冲并把计数置一. */
+  a3 = 1;
+  std::strcpy(a1, *reinterpret_cast<char const* const*>(reinterpret_cast<char const*>(a2) + 0xb0));
+  return;
 }
 
 uint WindowsMaterial::ParseWindowData(BaseSection*, WCoord const&, bool&, bool&, bool&)
@@ -206,8 +212,28 @@ int * WindowsMaterial::newObject()
   return (int *)new WindowsMaterial();
 }
 
-void WindowsMaterial::onPoweredBlockChange(World*, WCoord const&, bool)
+void WindowsMaterial::onPoweredBlockChange(World* arg1, WCoord const& arg2, bool arg3)
 {
+  /* 原库先解析三个状态位; 第二个状态位与开关实参相同则不动. 否则先把本格放置数据第 3 位取反
+     写回; 再按第一个状态位取上下相邻格, 仅当其方块 ID 等于本类记录的目标 ID 时同样取反写回. */
+  bool b9;
+  bool b10;
+  bool b11;
+  ParseWindowData(arg1, arg2, b9, b10, b11);
+  if (b10 == arg3) {
+    return;
+  }
+  uintptr_t const here = reinterpret_cast<uintptr_t>(&arg2);
+  arg1->setBlockData(here, arg1->getBlockData(here) ^ 8, 3);
+  WCoord next;
+  next.x = arg2.x;
+  next.y = arg2.y + (b9 ? -1 : 1);
+  next.z = arg2.z;
+  uintptr_t const there = reinterpret_cast<uintptr_t>(&next);
+  if (arg1->getBlockID(there) != f0008_u32) {
+    return;
+  }
+  arg1->setBlockData(there, arg1->getBlockData(there) ^ 8, 3);
 }
 
 static_assert(sizeof(WindowsMaterial_layout32) == 168, "sizeof mismatch for WindowsMaterial");

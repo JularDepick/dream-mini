@@ -6,6 +6,43 @@
 #include "gen/render/Ogre_Vector3.h"
 #include "gen/render/Ogre_MoveByTextMgr.h"
 #include "gen/game/FloatingTextMgr.h"
+#include "gen/net/GameNetManager.h"
+#include "gen/net/netrt_globals.h"
+#include "gen/game/WCoord.h"
+#include "gen/th_abi.h"
+#include "pb/generated/game_common_pb.h"
+#include "pb/generated/game_hc_pb.h"
+
+namespace {
+
+/* 原库 g_pPlayerCtrl (0x01c00c40) 的 +0x90 对象虚槽 vt[2] 返回非 0 时跳过本次同步. */
+bool gmShouldSkipByPlayerCtrl()
+{
+  void *const pc = netrt::gsingleton<void>(netrt::kSlotPlayerCtrl);
+  if (pc == 0) {
+    return false;
+  }
+  uintptr_t const comp =
+      *reinterpret_cast<uint32_t const *>(reinterpret_cast<uintptr_t>(pc) + 0x90);
+  if (comp == 0) {
+    return false;
+  }
+  uintptr_t const vptr = *reinterpret_cast<uintptr_t const *>(comp);
+  int const ret = reinterpret_cast<int (*)(uintptr_t)>(
+      *reinterpret_cast<uintptr_t const *>(vptr + thVSlot<0x8>()))(comp);
+  return ret != 0;
+}
+
+/* 把世界坐标写进 PB_GraphicsAttr 的 WordPos 嵌套消息 (三轴 has 位全置). */
+void gmSetWordPos(game::common::PB_GraphicsAttr *attr, WCoord const &pos)
+{
+  game::common::PB_Vector3 *v = attr->mutable_WordPos();
+  v->set_X(pos.x);
+  v->set_Y(pos.y);
+  v->set_Z(pos.z);
+}
+
+}  // namespace
 
 GraphicsMgr::GraphicsMgr()
 {
@@ -114,16 +151,89 @@ void GraphicsMgr::snycAllGraphics(int)
 {
 }
 
-void GraphicsMgr::snycCreateFloatingText(long long, int, WCoord const&, char const*, int, int, int, int)
+/* snycCreateFloatingText @ 00e1d038: 构造 PB_PlayGraphicsHC(Operateid=1) 的单个 Type=2 文本属性并经 sendBroadCast(0x17d9) 广播. */
+void GraphicsMgr::snycCreateFloatingText(long long bindObjID, int graphicsId,
+                                         WCoord const &pos, char const *title,
+                                         int fontSize, int groupId, int x2, int y2)
 {
+  if (gmShouldSkipByPlayerCtrl()) {
+    return;
+  }
+  game::hc::PB_PlayGraphicsHC msg;
+  msg.set_Operateid(1);
+  game::common::PB_GraphicsAttr *const attr = msg.add_graphicsinfo();
+  attr->set_grapicsid(graphicsId);
+  attr->set_Type(2);
+  attr->set_Title(title);
+  attr->set_Groupid(groupId);
+  attr->set_Fontsize(fontSize);
+  attr->set_bindObjID(static_cast<uint64_t>(bindObjID));
+  attr->set_x2(x2);
+  attr->set_y2(y2);
+  gmSetWordPos(attr, pos);
+  GameNetManager::getInstance()->sendBroadCast(
+      static_cast<game::common::ePBMsgCode>(0x17d9),
+      *reinterpret_cast<google::protobuf::Message const *>(&msg), 0, true,
+      static_cast<PacketReliability>(3));
+  return;
 }
 
-void GraphicsMgr::snycCreateGraphicsProgress(long long, int, WCoord const&, int, int, unsigned int, int, int, int)
+/* snycCreateGraphicsProgress @ 00e1d488: 构造 PB_PlayGraphicsHC(Operateid=1) 的单个 Type=3 进度条属性并经 sendBroadCast(0x17d9) 广播. */
+void GraphicsMgr::snycCreateGraphicsProgress(long long bindObjID, int graphicsId,
+                                             WCoord const &pos, int curVal,
+                                             int maxVal, unsigned int color,
+                                             int groupId, int x2, int y2)
 {
+  if (gmShouldSkipByPlayerCtrl()) {
+    return;
+  }
+  game::hc::PB_PlayGraphicsHC msg;
+  msg.set_Operateid(1);
+  game::common::PB_GraphicsAttr *const attr = msg.add_graphicsinfo();
+  attr->set_grapicsid(graphicsId);
+  attr->set_Type(3);
+  attr->set_Groupid(groupId);
+  attr->set_CurVal(curVal);
+  attr->set_MaxVal(maxVal);
+  attr->set_Color(static_cast<int32_t>(color));
+  attr->set_bindObjID(static_cast<uint64_t>(bindObjID));
+  attr->set_x2(x2);
+  attr->set_y2(y2);
+  gmSetWordPos(attr, pos);
+  GameNetManager::getInstance()->sendBroadCast(
+      static_cast<game::common::ePBMsgCode>(0x17d9),
+      *reinterpret_cast<google::protobuf::Message const *>(&msg), 0, true,
+      static_cast<PacketReliability>(3));
+  return;
 }
 
-void GraphicsMgr::snycCreateGraphicsText(long long, int, WCoord const&, char const*, int, int, int, int, int)
+/* snycCreateGraphicsText @ 00e1c960: 构造 PB_PlayGraphicsHC(Operateid=1) 的单个 Type=1 文本属性并经 sendBroadCast(0x17d9) 广播. */
+void GraphicsMgr::snycCreateGraphicsText(long long bindObjID, int graphicsId,
+                                         WCoord const &pos, char const *title,
+                                         int fontSize, int groupId, int apha,
+                                         int x2, int y2)
 {
+  if (gmShouldSkipByPlayerCtrl()) {
+    return;
+  }
+  game::hc::PB_PlayGraphicsHC msg;
+  msg.set_Operateid(1);
+  game::common::PB_GraphicsAttr *const attr = msg.add_graphicsinfo();
+  attr->set_grapicsid(graphicsId);
+  attr->set_Type(1);
+  attr->set_Title(title);
+  attr->set_Groupid(groupId);
+  attr->set_Apha(apha);
+  attr->set_Fontsize(fontSize);
+  attr->set_bindObjID(static_cast<uint64_t>(bindObjID));
+  attr->set_x2(x2);
+  attr->set_y2(y2);
+  gmSetWordPos(attr, pos);
+  GameNetManager::getInstance()->sendBroadCast(
+      static_cast<game::common::ePBMsgCode>(0x17d9),
+      *reinterpret_cast<google::protobuf::Message const *>(&msg), 0, true,
+      static_cast<PacketReliability>(3));
+  return;
 }
 
 void GraphicsMgr::snycRemoveGraphics(_cg_tmpl_std_vector_int_std_allocator_int_const const&)

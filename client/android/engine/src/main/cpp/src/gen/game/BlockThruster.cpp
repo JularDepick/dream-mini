@@ -7,6 +7,10 @@
 #include "gen/game/WCoord.h"
 #include "game/ClientPlayer.h"
 #include "gen/physics/CollisionDetect.h"
+#include "gen/game/BlockMaterial.h"
+#include "gen/game/BlockMaterialMgr.h"
+#include "ogre/core/OgreSingleton.h"
+#include <cstdio>
 
 BlockThruster::BlockThruster()
 {
@@ -21,8 +25,25 @@ BlockThruster::~BlockThruster()
   return;
 }
 
-void BlockThruster::init(int)
+void BlockThruster::init(int n1)
 {
+  ModelBlockMaterial::init(n1);
+  if (BlockMaterial::m_LoadOnlyLogic != 0) {
+    return;
+  }
+  uint32_t const def = *thAt<0xc, uint32_t>(this);
+  char const *const baseName = reinterpret_cast<char const *>(static_cast<uintptr_t>(
+      *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(def + 0xb0))));
+  char buf[256];
+  snprintf(buf, sizeof(buf), "%s_on", baseName);
+  BlockMaterialMgr *const mgr = Ogre::Singleton<BlockMaterialMgr>::ms_Singleton;
+  GameMod *const gameMod = reinterpret_cast<GameMod *>(static_cast<uintptr_t>(
+      *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(def + 0x1c4))));
+  f00a8_u32 = static_cast<uint32_t>(mgr->createRenderMaterial(
+      buf, gameMod, 1, static_cast<BlockDrawType>(0), 0, 0));
+  uintptr_t const p4 = static_cast<uintptr_t>(*thAt<0xa4, uint32_t>(this));
+  *reinterpret_cast<unsigned char *>(p4 + 0x36) = 1;
+  return;
 }
 
 // ---- getClassName @ 0x006ed9a0

@@ -5,6 +5,8 @@
 #include <cstring>
 #include "stubs.h"
 #include "game/ClientActor.h"
+#include "gen/game/ClientMob.h"
+#include "gen/game/NavigationPath.h"
 
 
 
@@ -111,6 +113,45 @@ int AIProjectileAttack::continueRun()
 
 void AIProjectileAttack::start()
 {
+  ClientMob *mob = reinterpret_cast<ClientMob *>((uintptr_t)f0008_ptr);
+  if (mob == 0) {
+    return;
+  }
+
+  uint32_t actorMgr = mob->getActorMgr();
+  if (actorMgr == 0) {
+    return;
+  }
+
+  uintptr_t actor = stub_ClientActorMgr_findActorByWID(actorMgr, f0010_u32, f0014_u32);
+
+  typedef double (*GetSquareDistFn)(uintptr_t, uintptr_t);
+  GetSquareDistFn getSquareDistToActor = reinterpret_cast<GetSquareDistFn>(0x00d514a0);
+  double const dist = getSquareDistToActor((uintptr_t)mob, actor);
+  float threshold;
+  std::memcpy(&threshold, &f0034_u32, sizeof(threshold));
+
+  if (dist <= (double)threshold) {
+    mob->playAnim(2, false, 0x7f);
+    uint32_t const path = *thAt<0xbc, uint32_t>(mob);
+    if (path != 0) {
+      reinterpret_cast<NavigationPath *>((uintptr_t)path)->clearPathEntity();
+    }
+    f0038_u32 = (uint32_t)mob->getAttackAnimTicks((ATTACK_TYPE)1);
+    f004c_u32 = 2;
+    f0018_u32 = 0;
+    return;
+  }
+
+  f0018_u32 = (uint32_t)(GenRandomInt(0, 6) + 4);
+  uint32_t const path = *thAt<0xbc, uint32_t>(mob);
+  if (path != 0) {
+    float moveSpeed;
+    std::memcpy(&moveSpeed, &f0024_u32, sizeof(moveSpeed));
+    reinterpret_cast<NavigationPath *>((uintptr_t)path)->tryMoveTo(
+        reinterpret_cast<ClientActor *>(actor), moveSpeed, -1, -1);
+  }
+  f004c_u32 = 1;
 }
 
 // ---- reset @ 006b8710

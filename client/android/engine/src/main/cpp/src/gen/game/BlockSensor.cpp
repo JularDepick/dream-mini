@@ -6,6 +6,9 @@
 #include "gen/game/RenderBlockMaterial.h"
 #include "gen/game/BlockTickMgr.h"
 #include "gen/th_abi.h"
+#include "gen/game/BlockMaterial.h"
+#include "gen/game/BlockMaterialMgr.h"
+#include "ogre/core/OgreSingleton.h"
 
 // ---- BlockSensor @ 006e0114 ----
 BlockSensor::BlockSensor()
@@ -20,8 +23,24 @@ BlockSensor::~BlockSensor()
 {
 }
 
-void BlockSensor::init(int)
+// ---- init @ 0x006e052c ----
+void BlockSensor::init(int arg1)
 {
+  SolidBlockMaterial::init(arg1);
+  /* 原库入口先读无渲染物化开关 BlockMaterial::m_LoadOnlyLogic(0x01bfc5ec), 置位时不再建材质;
+     否则对 +0xb0 与 +0xb4 两个名称串各建一次渲染材质(第三实参 1, 绘制类型 0, 尾两实参 0),
+     结果分别存入 +0xa8 与 +0xac. */
+  if (BlockMaterial::m_LoadOnlyLogic != 0) {
+    return;
+  }
+  uint32_t const def = f000c_u32;
+  BlockMaterialMgr *const mgr = Ogre::Singleton<BlockMaterialMgr>::ms_Singleton;
+  f00a8_u32 = (uint32_t)mgr->createRenderMaterial(
+      (char const *)(uintptr_t)(*(uint32_t *)(uintptr_t)(def + 0xb0)),
+      (GameMod *)(uintptr_t)(*(uint32_t *)(uintptr_t)(def + 0x1c4)), 1, (BlockDrawType)0, 0, 0);
+  f00ac_u32 = (uint32_t)mgr->createRenderMaterial(
+      (char const *)(uintptr_t)(*(uint32_t *)(uintptr_t)(def + 0xb4)),
+      (GameMod *)(uintptr_t)(*(uint32_t *)(uintptr_t)(def + 0x1c4)), 1, (BlockDrawType)0, 0, 0);
 }
 
 // ---- getClassName @ 0x006dfe08

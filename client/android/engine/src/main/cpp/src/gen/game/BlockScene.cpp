@@ -6,6 +6,8 @@
 #include "gen/render/Ogre_Light.h"
 #include "gen/render/Ogre_Shadowmap.h"
 #include "gen/render/Ogre_Vector3.h"
+#include "gen/render/Ogre_RenderableObject.h"
+#include "gen/gnustl_abi.h"
 #include "ogre/core/OgreSingleton.h"
 
 BlockScene::BlockScene()
@@ -73,12 +75,34 @@ undefined4 BlockScene::getTerrainTile()
   return 0;
 }
 
-void BlockScene::getEffectObjects(_cg_tmpl_std_vector_Ogre_RenderableEffectInfo_std_allocator_Ogre_RenderableEffectInfo)
+void BlockScene::getEffectObjects(_cg_tmpl_std_vector_Ogre_RenderableEffectInfo_std_allocator_Ogre_RenderableEffectInfo a1)
 {
+  // 原库 0xde5ae4: 压入 { *(this+0x54), 1.0f }; 若 *(this+0x50) 非 0 再压入 { *(this+0x58), 1.0f }.
+  gnustl_abi::Vec &out = *reinterpret_cast<gnustl_abi::Vec *>(&a1);
+  uint32_t at = gnustl_abi::vec_push_slot(out, 8);
+  *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(at)) = *thAt<0x54, uint32_t>(this);
+  *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(at) + 4) = 0x3f800000u;
+  if (*thAt<0x50, uint8_t>(this) != 0) {
+    at = gnustl_abi::vec_push_slot(out, 8);
+    *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(at)) = *thAt<0x58, uint32_t>(this);
+    *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(at) + 4) = 0x3f800000u;
+  }
+  return;
 }
 
-void BlockScene::getEffectObjects(_cg_tmpl_std_vector_Ogre_RenderableEffectInfo_std_allocator_Ogre_RenderableEffectInfo, Ogre::RenderableObject*)
+void BlockScene::getEffectObjects(_cg_tmpl_std_vector_Ogre_RenderableEffectInfo_std_allocator_Ogre_RenderableEffectInfo a1, Ogre::RenderableObject*)
 {
+  // 原库 0xde5a74 与单参重载同体, 第二参数不参与.
+  gnustl_abi::Vec &out = *reinterpret_cast<gnustl_abi::Vec *>(&a1);
+  uint32_t at = gnustl_abi::vec_push_slot(out, 8);
+  *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(at)) = *thAt<0x54, uint32_t>(this);
+  *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(at) + 4) = 0x3f800000u;
+  if (*thAt<0x50, uint8_t>(this) != 0) {
+    at = gnustl_abi::vec_push_slot(out, 8);
+    *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(at)) = *thAt<0x58, uint32_t>(this);
+    *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(at) + 4) = 0x3f800000u;
+  }
+  return;
 }
 
 // ---- getRenderObjCount @ 00de4f70
@@ -156,8 +180,17 @@ void BlockScene::setAmbientColor(Ogre::ColourValue const& arg1)
   return;
 }
 
-void BlockScene::setBackground(Ogre::RenderableObject*)
+void BlockScene::setBackground(Ogre::RenderableObject* arg1)
 {
+  // 原库 0xde5550: 旧背景先 release 并清槽, 新对象 addRef 后写入 +0x5c.
+  uint32_t const oldSlot = *thAt<0x5c, uint32_t>(this);
+  if (oldSlot != 0) {
+    reinterpret_cast<Ogre::RenderableObject *>(static_cast<uintptr_t>(oldSlot))->release();
+    *thAt<0x5c, uint32_t>(this) = 0;
+  }
+  arg1->addRef();
+  *thAt<0x5c, uint32_t>(this) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg1));
+  return;
 }
 
 // ---- setFogColor @ 00de558c

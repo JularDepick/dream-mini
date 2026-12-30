@@ -4,6 +4,8 @@
 #include "gen/game/World.h"
 #include "gen/th_abi.h"
 #include "gen/game/BackPackGrid.h"
+#include "gen/game/GameEventQue.h"
+#include "gen/net/netrt_globals.h"
 
 WorldFurnace::WorldFurnace()
 {
@@ -33,8 +35,15 @@ undefined4 WorldFurnace::canPutItem(int arg1)
   return ((((int32_t)(*(unsigned int *)((char *)thAt<0x4>(this)))) + 2) != arg1);
 }
 
+// ---- onAttachUI @ 0071cb88
 void WorldFurnace::onAttachUI()
 {
+  f0008_u8 = 1;
+  netrt::gameEventQue()->postBackpackChange(0x28);
+  netrt::gameEventQue()->postBackpackChange(0x29);
+  netrt::gameEventQue()->postBackpackChange(0x2a);
+  netrt::gameEventQue()->postBackPackAttribChange();
+  return;
 }
 
 // ---- onDetachUI @ 0071c93c
@@ -127,8 +136,29 @@ undefined4 WorldFurnace::addItemByCount(int, int)
   return (undefined4)0;
 }
 
-void WorldFurnace::removeItemByCount(int, int)
+// ---- removeItemByCount @ 0071e108
+void WorldFurnace::removeItemByCount(int itemId, int count)
 {
+  int const gridCount = static_cast<int>(getGridNum());
+  for (int i = 0; i < gridCount; ++i) {
+    BackPackGrid *const grid = reinterpret_cast<BackPackGrid *>(index2Grid(i));
+    if (grid == 0) continue;
+    if (static_cast<int>(grid->getItemID()) != itemId) continue;
+
+    int const num = static_cast<int>(grid->getNum());
+    int const index = static_cast<int>(grid->getIndex());
+    if (count < num) {
+      grid->addNum(-count);
+      afterChangeGrid(index);
+      return;
+    }
+
+    count -= num;
+    grid->addNum(-num);
+    grid->clear();
+    afterChangeGrid(index);
+  }
+  return;
 }
 
 // ---- getGridNum @ 0071c870

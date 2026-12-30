@@ -2,6 +2,9 @@
 // class: BasicBlockMaterial
 #include "gen/game/BasicBlockMaterial.h"
 #include "gen/th_abi.h"
+#include "gen/game/BlockMaterial.h"
+#include "gen/game/BlockMaterialMgr.h"
+#include "ogre/core/OgreSingleton.h"
 
 // ---- BasicBlockMaterial @ 00d93954 ----
 BasicBlockMaterial::BasicBlockMaterial()
@@ -21,8 +24,34 @@ BasicBlockMaterial::~BasicBlockMaterial()
 {
 }
 
-void BasicBlockMaterial::init(int)
+// ---- init @ 0x00d93c48
+// 先调 SolidBlockMaterial::init; 无渲染物化开关置位时跳过; 否则取定义名(+0xb0)与所属 GameMod(+0x1c4),
+// 以 getTextureType() 为第三参、getDrawType() 为绘制类型建一份渲染材质存入 +0xc0, 再依次写入 6 个面槽,
+// 最后按定义名加载一份纹理存入 +0xdc.
+void BasicBlockMaterial::init(int arg1)
 {
+  SolidBlockMaterial::init(arg1);
+  if (BlockMaterial::m_LoadOnlyLogic != 0)
+  {
+    return;
+  }
+  uint32_t const def = f000c_u32;
+  BlockMaterialMgr *const mgr = Ogre::Singleton<BlockMaterialMgr>::ms_Singleton;
+  GameMod *const gameMod = reinterpret_cast<GameMod *>(static_cast<uintptr_t>(
+      *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(def + 0x1c4))));
+  char const *const name = reinterpret_cast<char const *>(static_cast<uintptr_t>(
+      *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(def + 0xb0))));
+  int const texType = getTextureType();
+  undefined4 const drawType = getDrawType();
+  uint32_t const mtl = static_cast<uint32_t>(mgr->createRenderMaterial(
+      name, gameMod, texType, static_cast<BlockDrawType>(drawType), 0, 0));
+  f00c0_u32 = mtl;
+  for (int d = 0; d < 6; d++)
+  {
+    setFaceMtl(static_cast<DirectionType>(d), reinterpret_cast<RenderBlockMaterial *>(mtl));
+  }
+  f00dc_u32 = static_cast<uint32_t>(
+      reinterpret_cast<RenderBlockMaterial *>(const_cast<char *>(name))->loadBlockTexture(name, gameMod, 1, "", 1));
 }
 
 // ---- getClassName @ 0x006cfa50

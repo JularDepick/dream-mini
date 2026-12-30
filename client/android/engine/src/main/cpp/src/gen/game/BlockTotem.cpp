@@ -36,8 +36,23 @@ void BlockTotem::onPlayRandEffect(World*, WCoord const&)
 {
 }
 
-void BlockTotem::onBlockAdded(World*, WCoord const&)
+void BlockTotem::onBlockAdded(World *world, WCoord const &pos)
 {
+  /* 原库先取世界虚表 +8 槽派发, 非零直接返回; 再经全局二级槽取世界管理器单例,
+     空则返回; 图腾点已满则返回; 否则取世界虚表 +0xac 槽的值, 连同坐标交给 addTotemPoint. */
+  uintptr_t w = (uintptr_t)world;
+  using GateFn = uint32_t (*)(uintptr_t);
+  GateFn gate = reinterpret_cast<GateFn>(*reinterpret_cast<uintptr_t *>(*reinterpret_cast<uintptr_t *>(w) + 8));
+  if (gate(w)) return;
+
+  WorldManager *wm = reinterpret_cast<WorldManager *>(**(int32_t **)((uintptr_t)iRam006ef5c4));
+  if (wm == 0) return;
+  if (wm->checkTotemPointFull()) return;
+
+  GateFn slot = reinterpret_cast<GateFn>(*reinterpret_cast<uintptr_t *>(*reinterpret_cast<uintptr_t *>(w) + 0xac));
+  uint32_t slotValue = slot(w);
+  wm->addTotemPoint((uintptr_t)&pos, (int)slotValue);
+  return;
 }
 
 // ---- onBlockRemoved @ 006ef59c ----

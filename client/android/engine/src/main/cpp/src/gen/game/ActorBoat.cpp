@@ -189,8 +189,22 @@ uint64_t ActorBoat::getRiddenByActorID(int idx)
   return (uint64_t)slot[1] << 32 | (uint64_t)slot[0];
 }
 
-void ActorBoat::setRiddenByActor(ClientActor*, int)
+void ActorBoat::setRiddenByActor(ClientActor* a1, int a2)
 {
+  /* 索引 0 交给基类写自身 id; 其它索引落在 +0x1c0 起的 8 字节槽上, 骑乘者为空时写零. */
+  if (a2 == 0) {
+    ClientActor::setRiddenByActor(reinterpret_cast<uintptr_t>(a1), a2);
+    return;
+  }
+  uint32_t *slot = reinterpret_cast<uint32_t *>(thAt<0x1c0>(this)) + (uint32_t)a2 * 2u;
+  if (a1 == 0) {
+    slot[0] = 0;
+    slot[1] = 0;
+    return;
+  }
+  slot[0] = *thAt<0xe0, uint32_t>(a1);
+  slot[1] = *thAt<0xe4, uint32_t>(a1);
+  return;
 }
 
 // ---- getNumRiddenPos @ 00cd25f4

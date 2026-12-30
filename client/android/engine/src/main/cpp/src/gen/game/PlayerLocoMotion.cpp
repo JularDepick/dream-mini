@@ -3,6 +3,56 @@
 #include "gen/game/PlayerLocoMotion.h"
 #include "gen/game/WCoord.h"
 #include "gen/th_abi.h"
+#include "gen/net/netrt_globals.h"
+#include "gen/render/Ogre_PhysXScene.h"
+#include "gen/render/Ogre_RoleController.h"
+#include "gen/render/Ogre_ScriptVM.h"
+#include "gen/render/Ogre_Vector3.h"
+#include "game/World.h"
+#include "game/phys_globals.h"
+
+namespace {
+/* 原库 RTTI typeinfo 取 GOT 槽: ClientActor 0x01bb68b8 / ClientPlayer 0x01bb6900 / PlayerControl 0x01bb694c. */
+static int32_t iTiClientActor = 0;
+static int32_t iTiClientPlayer = 0;
+static int32_t iTiPlayerControl = 0;
+
+/* 取 ActorLocoMotion +0xa0 的 World 内 +0x5c 的 PhysXScene 指针槽. */
+uintptr_t plGetPhysXSceneField(World *world)
+{
+  if (world == 0) {
+    return 0;
+  }
+  return static_cast<uintptr_t>(world->fld_0x5c_u32());
+}
+
+/* 原库对 g_WorldMgr -> +0x48 参数表取 +0x20c 的质量上限并在需要时清零. */
+void plApplyMassLimit(PlayerLocoMotion *self, void *worldObj)
+{
+  if (g_WorldMgr == 0) {
+    return;
+  }
+  uintptr_t const params =
+      *reinterpret_cast<uint32_t *>(static_cast<char *>(g_WorldMgr) + 0x48);
+  if (params == 0) {
+    return;
+  }
+  uint32_t const ctrlVal = *thAt<0x154, uint32_t>(self);
+  if (ctrlVal == 0) {
+    return;
+  }
+  Ogre::RoleController *const ctrl =
+      reinterpret_cast<Ogre::RoleController *>(static_cast<uintptr_t>(ctrlVal));
+  World *const world = reinterpret_cast<World *>(worldObj);
+  if (world != 0 && world->isRemoteMode()) {
+    ctrl->SetMassLimit(0);
+    return;
+  }
+  int32_t const mass = *reinterpret_cast<int32_t *>(params + 0x20c);
+  ctrl->SetMassLimit(static_cast<int>(mass));
+  return;
+}
+}  // namespace
 
 PlayerLocoMotion::PlayerLocoMotion()
 {
@@ -25,12 +75,39 @@ void PlayerLocoMotion::tick()
 {
 }
 
-void PlayerLocoMotion::gotoPosition(WCoord const&, float, float)
+// ---- gotoPosition @ 0x00980488
+void PlayerLocoMotion::gotoPosition(WCoord const& arg1, float arg2, float arg3)
 {
+  LivingLocoMotion::gotoPosition(arg1, arg2, arg3);
+  uint32_t const ctrlVal = *thAt<0x154, uint32_t>(this);
+  if (ctrlVal == 0) {
+    return;
+  }
+  /* 目标点: x/z 取整数坐标, y 取 身高/2 - 2 再加竖直偏移. */
+  float const baseY = (float)(*thAt<0x28, int32_t>(this) / 2) - 2.0f;
+  Ogre::Vector3 const target((float)*thAt<0x3c, int32_t>(this),
+      baseY + (float)*thAt<0x40, int32_t>(this),
+      (float)*thAt<0x44, int32_t>(this));
+  reinterpret_cast<Ogre::RoleController *>(static_cast<uintptr_t>(ctrlVal))->SetPosition(target);
 }
 
-void PlayerLocoMotion::setPosition(int, int, int)
+// ---- setPosition @ 0x0097e7f8
+void PlayerLocoMotion::setPosition(int arg1, int arg2, int arg3)
 {
+  /* 先把旧坐标搬到 +0x48/+0x4c/+0x50 作为上一帧位置, 再写新坐标并同步到物理角色. */
+  *thAt<0x48, int32_t>(this) = *thAt<0x3c, int32_t>(this);
+  *thAt<0x3c, int32_t>(this) = arg1;
+  *thAt<0x4c, int32_t>(this) = *thAt<0x40, int32_t>(this);
+  *thAt<0x40, int32_t>(this) = arg2;
+  *thAt<0x50, int32_t>(this) = *thAt<0x44, int32_t>(this);
+  *thAt<0x44, int32_t>(this) = arg3;
+  uint32_t const ctrlVal = *thAt<0x154, uint32_t>(this);
+  if (ctrlVal == 0) {
+    return;
+  }
+  float const baseY = (float)(*thAt<0x28, int32_t>(this) / 2) - 2.0f;
+  Ogre::Vector3 const target((float)arg1, baseY + (float)arg2, (float)arg3);
+  reinterpret_cast<Ogre::RoleController *>(static_cast<uintptr_t>(ctrlVal))->SetPosition(target);
 }
 
 bool PlayerLocoMotion::isOnLadder()
@@ -108,12 +185,108 @@ void PlayerLocoMotion::setAddMotion(WCoord& arg1)
   return;
 }
 
+/* attachPhysActor @ 0097ef14: 无角色控制器时按 +0x3c/+0x40/+0x44 与 +0x24/+0x28 组成胶囊体参数建控制器, 成功后触发配置脚本并同步质量上限. */
 void PlayerLocoMotion::attachPhysActor()
 {
+  if (*thAt<0x154, uint32_t>(this) != 0) {
+    return;
+  }
+  int32_t const v28 = fld_0x28_i32();
+  int32_t const v24 = fld_0x24_i32();
+  World *const world = fld_0xa0_world();
+  uintptr_t const sceneAddr = plGetPhysXSceneField(world);
+  if (sceneAddr == 0) {
+    return;
+  }
+  ClientActor *const actor = fld_0xa4_actor();
+  uintptr_t castPlayer = 0;
+  if (actor != 0) {
+    castPlayer = __dynamic_cast(
+        actor, *reinterpret_cast<uint32_t *>(&iTiClientActor),
+        *reinterpret_cast<uint32_t *>(&iTiClientPlayer), 0);
+  }
+  float const height = static_cast<float>(v28 - v24);
+  float const radius = static_cast<float>(v24 / 2 - 2);
+  float const vecY = static_cast<float>(v28 / 2) + static_cast<float>(fld_0x40_i32());
+  if (height <= 0.0f) {
+    return;
+  }
+  if (radius <= 0.0f) {
+    return;
+  }
+  Ogre::Vector3 const pos(static_cast<float>(fld_0x3c_i32()), vecY,
+                          static_cast<float>(fld_0x44_i32()));
+  Ogre::PhysXScene *const scene =
+      reinterpret_cast<Ogre::PhysXScene *>(sceneAddr);
+  uint32_t const role = scene->CreateRoleCapsuleController(
+      height, radius, pos, reinterpret_cast<void *>(actor));
+  *thAt<0x154, uint32_t>(this) = role;
+  Ogre::ScriptVM::game()->callFunction("ApplySurviveGameConfig", "");
+  if (*thAt<0x154, uint32_t>(this) == 0) {
+    return;
+  }
+  if (g_WorldMgr == 0) {
+    return;
+  }
+  if (*reinterpret_cast<uint32_t *>(static_cast<char *>(g_WorldMgr) + 0x48) == 0) {
+    return;
+  }
+  plApplyMassLimit(this, world);
+  if (actor == 0) {
+    return;
+  }
+  uintptr_t const castCtrl = __dynamic_cast(
+      actor, *reinterpret_cast<uint32_t *>(&iTiClientActor),
+      *reinterpret_cast<uint32_t *>(&iTiPlayerControl), 0);
+  if (castPlayer == 0) {
+    return;
+  }
+  uintptr_t const curPlayer = reinterpret_cast<uintptr_t>(netrt::gsingleton<void>(netrt::kSlotPlayerCtrl));
+  if (castCtrl != 0 && castCtrl == curPlayer) {
+    return;
+  }
+  uint32_t const ctrlVal = *thAt<0x154, uint32_t>(this);
+  if (ctrlVal != 0) {
+    *thAtU<0x10, uint8_t>(static_cast<uintptr_t>(ctrlVal)) = 1;
+  }
+  return;
 }
 
-void PlayerLocoMotion::attachPhysActorForRect(int, int)
+/* attachPhysActorForRect @ 0097f158: 无角色控制器时按 (v28/2, 入参1, 入参2) 与矩形包围体建控制器, 成功后触发配置脚本并同步质量上限. */
+void PlayerLocoMotion::attachPhysActorForRect(int a1, int a2)
 {
+  if (*thAt<0x154, uint32_t>(this) != 0) {
+    return;
+  }
+  int32_t const v28 = fld_0x28_i32();
+  World *const world = fld_0xa0_world();
+  uintptr_t const sceneAddr = plGetPhysXSceneField(world);
+  if (sceneAddr == 0) {
+    return;
+  }
+  ClientActor *const actor = fld_0xa4_actor();
+  float const halfH = static_cast<float>(v28 / 2);
+  float const fy = static_cast<float>(v28 / 2 - 2) + static_cast<float>(fld_0x40_i32());
+  Ogre::Vector3 const pos(static_cast<float>(fld_0x3c_i32()), fy,
+                          static_cast<float>(fld_0x44_i32()));
+  Ogre::PhysXScene *const scene =
+      reinterpret_cast<Ogre::PhysXScene *>(sceneAddr);
+  uint32_t const role = scene->CreateRoleController(
+      halfH, static_cast<float>(a1), static_cast<float>(a2), pos,
+      reinterpret_cast<void *>(actor));
+  *thAt<0x154, uint32_t>(this) = role;
+  Ogre::ScriptVM::game()->callFunction("ApplySurviveGameConfig", "");
+  if (*thAt<0x154, uint32_t>(this) == 0) {
+    return;
+  }
+  if (g_WorldMgr == 0) {
+    return;
+  }
+  if (*reinterpret_cast<uint32_t *>(static_cast<char *>(g_WorldMgr) + 0x48) == 0) {
+    return;
+  }
+  plApplyMassLimit(this, world);
+  return;
 }
 
 void PlayerLocoMotion::checkPhysWorld()

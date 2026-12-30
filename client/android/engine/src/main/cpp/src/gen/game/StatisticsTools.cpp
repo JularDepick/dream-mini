@@ -3,7 +3,9 @@
 #include "gen/game/StatisticsTools.h"
 #include "gen/game/Ogre.h"
 #include "gen/net/Mini_HttpReportMgr.h"
+#include "gen/net/netrt_globals.h"
 #include "gen/render/Ogre_ScriptVM.h"
+#include "game/ClientManager.h"
 #include "ogre/core/OgreSingleton.h"
 
 StatisticsTools::StatisticsTools()
@@ -78,8 +80,12 @@ void StatisticsTools::gameAction(StatisticsActionId, int, ...)
 {
 }
 
-void StatisticsTools::gameEvent(char const*, char const*, char const*, char const*, char const*, char const*, char const*)
+// ---- gameEvent @ 00ab7f08 ----
+void StatisticsTools::gameEvent(char const* arg1, char const* arg2, char const* arg3, char const* arg4, char const* arg5, char const* arg6, char const* arg7)
 {
+  // 原库先原样转交 7 个实参给 JNI 桥, 再经 ClientManager 单例调虚槽 75 (onPostStatisticsGameEvent).
+  Ogre::OnStatisticsGameEvent(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+  netrt::clientManager()->onPostStatisticsGameEvent(reinterpret_cast<uintptr_t>(arg1));
 }
 
 int StatisticsTools::getInstance()

@@ -1374,8 +1374,20 @@ void MpGameSurvive::handleSpecialItemUse2Client(uintptr_t p1) {
   return;
 }
 
-// ---- handleLeaveRoomInfo2Client @ 00a9c734  (_ZN13MpGameSurvive26handleLeaveRoomInfo2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
+// ---- handleLeaveRoomInfo2Client @ 00a9c734  (_ZN13MpGameSurvive26handleLeaveRoomInfo2ClientERK11tagPackData)
 void MpGameSurvive::handleLeaveRoomInfo2Client(uintptr_t p1) {
+  uintptr_t __b_p1 = (uintptr_t)p1;
+  game::hc::PB_LeaveRoomInfoHC msg;
+  msg.ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4));
+  uintptr_t const vm = (uintptr_t)stub_ScriptVM_game();
+  if (stub_ClientManager_getRoomHostType() == 2) {
+    stub_ScriptVM_callFunction(vm, (uintptr_t)"RSConnectLost", (uintptr_t)"ii",
+                               msg.Cause(), msg.KickerType());
+  } else {
+    stub_ScriptVM_callFunction(vm, (uintptr_t)"RSConnectLost", (uintptr_t)"ii",
+                               msg.Cause(), 0);
+  }
+  return;
 }
 
 // ---- handleReplyApplyPermits2Client @ 00a9c7cc  (_ZN13MpGameSurvive30handleReplyApplyPermits2ClientERK11tagPackData)
@@ -3326,8 +3338,15 @@ int iVar1;
 void MpGameSurvive::handlePackingFCMData2Client(uintptr_t p1) {
 }
 
-// ---- handlePlayerCloudRoomStatusTime2Client @ 00aa2e04  (_ZN13MpGameSurvive38handlePlayerCloudRoomStatusTime2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批
+// ---- handlePlayerCloudRoomStatusTime2Client @ 00aa2e04  (_ZN13MpGameSurvive38handlePlayerCloudRoomStatusTime2ClientERK11tagPackData)
 void MpGameSurvive::handlePlayerCloudRoomStatusTime2Client(uintptr_t p1) {
+  uintptr_t __b_p1 = (uintptr_t)p1;
+  game::hc::PB_CloudRoomStatusTimeHC msg;
+  msg.ParseFromArray(reinterpret_cast<const void*>(__b_p1 + 6), *(uint16_t *)(__b_p1 + 4));
+  uintptr_t const vm = (uintptr_t)stub_ScriptVM_game();
+  stub_ScriptVM_callFunction(vm, (uintptr_t)"NoticePlayerStatusTime", (uintptr_t)"ii",
+                             msg.Status(), msg.Time());
+  return;
 }
 
 // ---- handleSensorContainerData2Client @ 00aa2e8c  (_ZN13MpGameSurvive32handleSensorContainerData2ClientERK11tagPackData) [占位] 真实实现待第 2/3 批

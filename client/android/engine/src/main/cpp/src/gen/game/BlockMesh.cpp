@@ -59,8 +59,9 @@ void BlockMesh::setReplaceTex(Ogre::Texture* arg1)
   return;
 }
 
-void BlockMesh_subvt1::printMemStat(_cg_ph_sFILE*)
+void BlockMesh_subvt1::printMemStat(_cg_ph_sFILE* a1)
 {
+  reinterpret_cast<Ogre::RenderableObject *>(reinterpret_cast<char *>(this) + (-224))->Ogre::RenderableObject::printMemStat(a1);
 }
 
 void BlockMesh_subvt1::_vt1()

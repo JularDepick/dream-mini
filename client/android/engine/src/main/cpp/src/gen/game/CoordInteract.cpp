@@ -109,8 +109,23 @@ void CoordInteract::SetScene(Ogre::SimpleGameScene* arg1)
   return;
 }
 
+/* UnbindFromModel @ 00f7c374 */
 void CoordInteract::UnbindFromModel()
 {
+  if (gameSlotOf(*thAt<0x34, unsigned int>(this)) != 0) {
+    reinterpret_cast<CCoord *>(gameSlotOf(*thAt<0x34, unsigned int>(this)))->CreateVertex();
+    uintptr_t const coord = gameSlotOf(*thAt<0x34, unsigned int>(this));
+    if (coord != 0) {
+      uintptr_t const entity = gameSlotOf(*thAt<0x4c, unsigned int>(this));
+      if (entity != 0) {
+        reinterpret_cast<CCoord *>(coord)->UnbindFromModel(
+            reinterpret_cast<_cg_ns_Ogre_Entity *>(entity));
+        (*(void (**)(uintptr_t))(*(uintptr_t *)entity + thVSlot<0x4>()))(entity);
+        *thAt<0x4c, uint32_t>(this) = 0;
+      }
+    }
+  }
+  return;
 }
 
 // ---- getCurTran @ 00f7c584
@@ -119,12 +134,16 @@ undefined4 CoordInteract::getCurTran()
   return (*(unsigned int *)((char *)thAt<0x30>(this)));
 }
 
+/* getPosition @ 00f7c244 */
 Ogre::Vector3 CoordInteract::getPosition()
 {
+  return *thAt<0x8, Ogre::Vector3>(this);
 }
 
+/* getRotation @ 00f7c254 */
 Ogre::Quaternion CoordInteract::getRotation()
 {
+  return *thAt<0x14, Ogre::Quaternion>(this);
 }
 
 Ogre::Vector3 CoordInteract::getScale()
@@ -175,8 +194,15 @@ void CoordInteract::setPosition(Ogre::Vector3 arg1)
   return;
 }
 
-void CoordInteract::setRotation(Ogre::Quaternion)
+void CoordInteract::setRotation(Ogre::Quaternion arg1)
 {
+  /* 原库把四元数写入 +0x14..+0x20, 再透传给 CCoord::SetRotation 并 UpdateCoord. */
+  *thAt<0x14, Ogre::Quaternion>(this) = arg1;
+  uintptr_t const coord = gameSlotOf(*thAt<0x34, unsigned int>(this));
+  if (coord != 0) {
+    reinterpret_cast<CCoord *>(coord)->SetRotation(arg1);
+    reinterpret_cast<CCoord *>(coord)->UpdateCoord(0.0f);
+  }
 }
 
 // ---- setScale @ 00f7c338

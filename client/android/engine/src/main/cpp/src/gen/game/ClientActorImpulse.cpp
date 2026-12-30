@@ -35,6 +35,20 @@ void ClientActorImpulse::load(uintptr_t p1, int n2)
 
 void ClientActorImpulse::tick()
 {
+  /* 原库 0x00d61e18: 先跑 ClientActorProjectile::tick, 再对 +0x90 对象取虚槽 vt[2] (+0x08);
+     结果非零直接返回, 否则调 getShootingPlayer() 并把 +0x240 计数减一, 减前为 0 时 setNeedClear(0). */
+  ClientActorProjectile::tick();
+  uintptr_t const owner = rbGetPtrSlot(*thAt<0x90, uint32_t>(this));
+  if ((*(uintptr_t (*)(uintptr_t))(*(uintptr_t *)owner + thVSlot<0x8>()))(owner) != 0) {
+    return;
+  }
+  getShootingPlayer();
+  uint32_t const old = *thAt<0x240, uint32_t>(this);
+  *thAt<0x240, uint32_t>(this) = old - 1;
+  if (old != 0) {
+    return;
+  }
+  setNeedClear(0);
 }
 
 void ClientActorImpulse::update(float)

@@ -27,6 +27,23 @@ void WorldList::addOpenWorld(tagOpenOWShow const&)
 
 void WorldList::clear()
 {
+  /* 遍历首向量(+0x0 首/+0x4 尾)逐条析构并释放 WorldDesc, 槽位置零; 非空回收尾指针到首指针. */
+  uint32_t const begin = f0000_u32;
+  uint32_t const end = f0004_ptr;
+  uint32_t const n = (end - begin) / 4;
+  for (uint32_t i = 0; i < n; ++i) {
+    uint32_t const slot = begin + i * 4;
+    WorldDesc *const desc = (WorldDesc *)(uintptr_t)*(uint32_t *)(uintptr_t)slot;
+    if (desc != 0) {
+      desc->~WorldDesc();
+      ::operator delete((void *)desc);
+      *(uint32_t *)(uintptr_t)slot = 0;
+    }
+  }
+  if (n != 0) {
+    f0004_ptr = f0000_u32;
+  }
+  return;
 }
 
 void WorldList::deleteWorldDesc(long long id)

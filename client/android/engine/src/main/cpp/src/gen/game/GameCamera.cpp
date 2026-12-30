@@ -108,8 +108,30 @@ void GameCamera::SetEngineCameraRot(Ogre::Quaternion const& p1)
   return;
 }
 
-void GameCamera::UpdateEngineCamera(float)
+// ---- UpdateEngineCamera @ 0x0072cba4
+void GameCamera::UpdateEngineCamera(float arg1)
 {
+  uintptr_t const cam = f0020_ptr;
+  if (cam == 0) {
+    return;
+  }
+  /* 本地四元数先按内存序填 (0,0,0,1.0f), 再以 +0/+4 两个角度与 0 求欧拉角. */
+  Ogre::Quaternion q;
+  int32_t *const qw = reinterpret_cast<int32_t *>(&q);
+  qw[0] = 0;
+  qw[1] = 0;
+  qw[2] = 0;
+  qw[3] = (int32_t)rb_fb(1.0f);
+  q.setEulerAngle(*(float const *)(uintptr_t)((char const *)this + 0x0), rb_asf(f0004_u32), 0.0f);
+  /* 引擎相机 +0x14..+0x20 是朝向四元数, 写完通知 vt[0x44]. */
+  *(uint32_t *)(cam + 0x14) = (uint32_t)qw[0];
+  *(uint32_t *)(cam + 0x18) = (uint32_t)qw[1];
+  *(uint32_t *)(cam + 0x1c) = (uint32_t)qw[2];
+  *(uint32_t *)(cam + 0x20) = (uint32_t)qw[3];
+  uintptr_t const vt = *(uint32_t *)cam;
+  ((void (*)(uintptr_t))(*(uint32_t *)(vt + 0x44)))(cam);
+  /* vt[0x2b] (+0x2c): 视距按 千分之一 单位换算后下发. */
+  ((void (*)(uintptr_t, uint32_t))(*(uint32_t *)(*(uint32_t *)cam + 0x2c)))(cam, (uint32_t)(arg1 * 1000.0f));
 }
 
 void GameCamera::applyToEngine(World*)
@@ -184,8 +206,38 @@ void GameCamera::loadCaptureAnim()
   return;
 }
 
-void GameCamera::moveForward(float)
+// ---- moveForward @ 0x0072cc04
+void GameCamera::moveForward(float arg1)
 {
+  /* 取 +0x24/+0x2c 两轴的朝向分量, 单位化后按距离放大再交给引擎相机平移. */
+  Ogre::Vector3 v;
+  v.x = rb_asf(f0024_u32);
+  v.y = 0.0f;
+  v.z = rb_asf(f002c_u32);
+  float const len = std::sqrt(v.x * v.x + v.z * v.z);
+  if (len > 1.0e-05f) {
+    float const inv = 1.0f / len;
+    v.x = v.x * inv;
+    v.y = v.y * inv;
+    v.z = v.z * inv;
+  } else {
+    v.x = 0.0f;
+    v.y = 0.0f;
+    v.z = 0.0f;
+  }
+  float dist = arg1;
+  ClientManager *const client = netrt::clientManager();
+  if (client->isMobile() != 0) {
+    dist = dist * 10.0f;
+  }
+  Ogre::Vector3 offset;
+  offset.x = dist * v.x;
+  offset.y = dist * v.y;
+  offset.z = dist * v.z;
+  uintptr_t const cam = f0020_ptr;
+  if (cam != 0) {
+    reinterpret_cast<Ogre::Camera *>(cam)->moveCamera(offset);
+  }
 }
 
 void GameCamera::moveSide(float)
@@ -316,8 +368,28 @@ void GameCamera::setPosition(Ogre::WorldPos const& arg1)
   return;
 }
 
-void GameCamera::setRotate(float, float)
+// ---- setRotate @ 0x0072d08c
+void GameCamera::setRotate(float arg1, float arg2)
 {
+  /* 偏航归一化到 [0,360), 俯仰夹在 [-88,88]. */
+  float *const yaw = reinterpret_cast<float *>((uintptr_t)((char *)this + 0x0));
+  float *const pitch = reinterpret_cast<float *>((uintptr_t)((char *)this + 0x4));
+  if (arg1 > 360.0f) {
+    arg1 = arg1 - 360.0f;
+  }
+  *yaw = arg1;
+  if (arg1 < 0.0f) {
+    *yaw = arg1 + 360.0f;
+  }
+  if (arg2 < -88.0f) {
+    *pitch = -88.0f;
+    return;
+  }
+  if (arg2 > 88.0f) {
+    *pitch = 88.0f;
+    return;
+  }
+  *pitch = arg2;
 }
 
 void GameCamera::setScreenSize(int arg1, int arg2)
@@ -337,8 +409,18 @@ void GameCamera::setScreenSize(int arg1, int arg2)
   c->setRatio((float)arg1 / (float)arg2);
 }
 
-void GameCamera::setZoomInOut(float, int, int)
+// ---- setZoomInOut @ 0x0072b6b8
+void GameCamera::setZoomInOut(float arg1, int arg2, int arg3)
 {
+  /* 记录目标缩放与 0.05 步长的两档, +0x90 存与当前缩放的差值, 之后置位手部动画标志. */
+  f008c_u32 = rb_fb(arg1);
+  f0094_u32 = f0054_u32;
+  f0061_u8 = 1;
+  f0068_u32 = rb_fb((float)arg2 * 0.05f);
+  f006c_u32 = rb_fb((float)arg3 * 0.05f);
+  f0090_u32 = rb_fb(arg1 - rb_asf(f0054_u32));
+  f0085_u8 = 1;
+  f0064_u32 = 0;
 }
 
 // ---- stopAnim @ 0x0072d128 ----

@@ -6,6 +6,11 @@
 #include "game/World.h"
 #include "game/WorldContainer.h"
 #include "game/gp8_rt.h"
+#include "game/cm_rt.h"
+
+/* 原库源 typeinfo 槽 (镜像 0x01b7d200 / 0x01b8d0dc), 运行期填充; 恒等 __dynamic_cast 只取占位. */
+static int32_t g_cieTiWorld = 0;
+static int32_t g_cieTiVehicleWorld = 0;
 
 namespace {
 
@@ -34,12 +39,40 @@ ContainerItemExpo::~ContainerItemExpo()
 {
 }
 
-void ContainerItemExpo::enterWorld(World*)
+// ---- enterWorld @ 0x007027ac ----
+void ContainerItemExpo::enterWorld(World* a1)
 {
+  /* 非载具世界直接把入参记进 f0020; 载具世界动态转到 VehicleWorld 记 f0024,
+     再取它虚槽 +0xe8 的真实世界记 f0020; 两条路最后都走一次 adjustItemMesh. */
+  World *world = a1;
+  if (world->isVehicleWorld() == 0) {
+    gpSetPtrSlot(*thAt<0x20, unsigned int>(this), reinterpret_cast<uintptr_t>(world));
+    adjustItemMesh();
+    return;
+  }
+  uintptr_t const vw = __dynamic_cast(
+      reinterpret_cast<void *>(world),
+      *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g_cieTiWorld)),
+      *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g_cieTiVehicleWorld)), 0);
+  gpSetPtrSlot(*thAt<0x24, unsigned int>(this), vw);
+  typedef uint32_t (*GetRealWorldFn)(uintptr_t);
+  GetRealWorldFn const getRealWorld = reinterpret_cast<GetRealWorldFn>(
+      *reinterpret_cast<uintptr_t *>(*reinterpret_cast<uintptr_t *>(vw) + thVSlot<0xe8>()));
+  world = reinterpret_cast<World *>(static_cast<uintptr_t>(getRealWorld(vw)));
+  gpSetPtrSlot(*thAt<0x20, unsigned int>(this), reinterpret_cast<uintptr_t>(world));
+  adjustItemMesh();
 }
 
+// ---- leaveWorld @ 0x00701158 ----
 void ContainerItemExpo::leaveWorld()
 {
+  /* 原库先对 +0x50 的持有对象走虚槽 +0x38 (释放), 再转交基类离开世界. */
+  uintptr_t const holder = gameSlotOf(*thAt<0x50, unsigned int>(this));
+  if (holder != 0) {
+    (*(void (**)(uintptr_t))(*(uintptr_t *)holder + thVSlot<0x38>()))(holder);
+  }
+  WorldContainer::leaveWorld();
+  return;
 }
 
 // ---- getObjType @ 00701140
@@ -75,8 +108,22 @@ void ContainerItemExpo::updateTick()
     return;
 }
 
-void ContainerItemExpo::updateDisplay(float)
+// ---- updateDisplay @ 0x007028d0 ----
+void ContainerItemExpo::updateDisplay(float a1)
 {
+  /* 原库: f0050 为空即返回; f0024 非空时先 checkItemPos, 再把 (uint32)(a1*1000.0f)
+     交给重新取出的 f0050 对象虚槽 +0x2c. */
+  if (*thAt<0x50, unsigned int>(this) == 0) {
+    return;
+  }
+  if (*thAt<0x24, unsigned int>(this) != 0) {
+    checkItemPos();
+  }
+  uint32_t const p = *thAt<0x50, unsigned int>(this);
+  typedef void (*Fn)(void *, uint32_t);
+  Fn const f = *reinterpret_cast<Fn const *>(
+      *reinterpret_cast<uintptr_t const *>(gameSlotOf(p)) + thVSlot<0x2c>());
+  f(reinterpret_cast<void *>(gameSlotOf(p)), (uint32_t)(a1 * 1000.0f));
 }
 
 // ---- dropItems @ 00701188 ----
@@ -97,12 +144,36 @@ void ContainerItemExpo::clear()
   return;
 }
 
+// ---- resetEntityBySyncData @ 0x0070280c ----
+/* 原库流程: 用 f0054 网格的物品 ID 查 DefManager::getItemDef, 物品类型为 6/7 时释放旧实体,
+   再以空串名调 ClientItem::createItemModel 重建实体, 末尾 adjustItemMesh.
+   跳过原因: createItemModel 在原库是静态调用 (r0 直接传物品 ID 而非对象指针),
+   而 gen/game/ClientItem.h 把它登记为非静态成员, 宿主无法按登记签名忠实复现该调用. */
 void ContainerItemExpo::resetEntityBySyncData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
 {
 }
 
+// ---- adjustItemMesh @ 0x00702768 ----
 void ContainerItemExpo::adjustItemMesh()
 {
+  /* 原库: f0020 (世界) 与 f0050 (持有对象) 都非空时才调整; 先 checkItemPos,
+     再把持有对象 +0x100 的浮点置 1600.0f, 虚槽 +0x2c 传 0, 虚槽 +0x34 传 (场景, 0). */
+  if (*thAt<0x20, unsigned int>(this) == 0) {
+    return;
+  }
+  if (*thAt<0x50, unsigned int>(this) == 0) {
+    return;
+  }
+  checkItemPos();
+  uintptr_t const holder = gameSlotOf(*thAt<0x50, unsigned int>(this));
+  *reinterpret_cast<float *>(holder + 0x100) = 1600.0f;
+  (*(void (**)(uintptr_t, uint32_t))(*(uintptr_t *)holder + thVSlot<0x2c>()))(holder, 0);
+  uintptr_t const target = gameSlotOf(*thAt<0x50, unsigned int>(this));
+  World *const world = reinterpret_cast<World *>(gameSlotOf(*thAt<0x20, unsigned int>(this)));
+  uintptr_t const scene = static_cast<uintptr_t>(world->getScene());
+  (*(void (**)(uintptr_t, uintptr_t, uint32_t))(*(uintptr_t *)target + thVSlot<0x34>()))(
+      target, scene, 0);
+  return;
 }
 
 void ContainerItemExpo::checkItemPos()

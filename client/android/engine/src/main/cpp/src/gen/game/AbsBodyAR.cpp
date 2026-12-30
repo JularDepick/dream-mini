@@ -14,6 +14,8 @@
 #include "gen/game/FrameManager.h"
 #include "gen/game/AbsARSkeletonTree.h"
 #include "gen/render/Ogre_ModelData.h"
+#include "gen/render/Ogre_SkeletonData.h"
+#include "gen/render/Ogre_FixedString.h"
 #include "gen/render/Ogre_AnimationData.h"
 #include "gen/render/Ogre_BGTask.h"
 #include "gen/th_abi.h"
@@ -256,8 +258,31 @@ void AbsBodyAR::bindModelViewRight(char const* arg1)
   return;
 }
 
-void AbsBodyAR::copyRecordingData(ActorBody*, Ogre::AnimationData*)
+// ---- copyRecordingData @ 0x00fa81e8 ----
+void AbsBodyAR::copyRecordingData(ActorBody* param_2, Ogre::AnimationData* param_3)
 {
+  /* 取主身模型上 0x16e3c7 号动画, 清关键帧后把源动画每条骨轨按名称拷贝过来. */
+  if (param_2 == nullptr || param_3 == nullptr) {
+    return;
+  }
+  Ogre::ModelData* const model = reinterpret_cast<Ogre::ModelData*>(param_2->getModelData());
+  if (model == 0) {
+    return;
+  }
+  Ogre::AnimationData* const anim = reinterpret_cast<Ogre::AnimationData*>(
+      model->findAnimationDataBySequenceId(0x16e3c7));
+  if (anim == 0) {
+    return;
+  }
+  anim->clearKeyframes();
+  int const n = param_3->getNumBoneTrack();
+  for (int i = 0; i < n; i++) {
+    uintptr_t const track = param_3->getBoneTrack((unsigned int)i);
+    if (track != 0) {
+      anim->findBoneTrackByName(*reinterpret_cast<Ogre::FixedString const*>((char*)track + 0x14));
+    }
+  }
+  return;
 }
 
 int * AbsBodyAR::create(int)
@@ -544,8 +569,25 @@ void AbsBodyAR::onPostCreateActorBody(ActorBody* arg1, int arg2, int)
   return;
 }
 
-void AbsBodyAR::onPostGetActorBodyCache(ActorBody*)
+// ---- onPostGetActorBodyCache @ 0x00fa735c ----
+void AbsBodyAR::onPostGetActorBodyCache(ActorBody* param_2)
 {
+  /* 缓存到身体后停全部动画, 记录 0x16e3c5 号动画句柄到 +0x194/+0x198/+0x19c, 序列 id 存 +0x1b0, 再挂模型数据. */
+  if (param_2 == nullptr) {
+    return;
+  }
+  Ogre::ModelData* const model = reinterpret_cast<Ogre::ModelData*>(param_2->getModelData());
+  if (model == 0) {
+    return;
+  }
+  param_2->stopAllAnim();
+  uintptr_t const a = model->findAnimationDataBySequenceId(0x16e3c5);
+  f0194_u32 = (uint32_t)a;
+  f0198_u32 = (uint32_t)model->findAnimationDataBySequenceId(0x16e3c5);
+  f019c_u32 = f0194_u32;
+  f01b0_u32 = 0x16e3c5;
+  setModelData(param_2);
+  return;
 }
 
 // ---- playLoadingActorBodies @ 0x00fa882c ----
@@ -588,6 +630,41 @@ void AbsBodyAR::playLoadingActorBodies()
 
 void AbsBodyAR::printBoneNames()
 {
+  /* 取当前 ActorBody 模型骨骼, 以 "Bip01" 查骨 ID 做存在性校验, 再遍历骨骼表打印骨名. */
+  ActorBody *const body = reinterpret_cast<ActorBody *>((uintptr_t)f0178_u32);
+  if (body == 0) {
+    return;
+  }
+  Ogre::ModelData *const model = reinterpret_cast<Ogre::ModelData *>(body->getModelData());
+  if (model == 0) {
+    return;
+  }
+  Ogre::SkeletonData *const skel = reinterpret_cast<Ogre::SkeletonData *>((uintptr_t)model->mSkeletonSlot);
+  if (skel == 0) {
+    return;
+  }
+  char *const bip = Ogre::FixedString::insert("Bip01", -1);
+  int32_t const boneId = (int32_t)skel->findBoneID(Ogre::FixedString(bip));
+  Ogre::FixedString::release(bip);
+  if (boneId < 0) {
+    return;
+  }
+  uint32_t const begin = skel->f0014_ptr;
+  uint32_t const end = skel->f0018_ptr;
+  int32_t const boneCount = (int32_t)(end - begin) / 4;
+  Ogre::LogSetCurParam("F:/trunk/env2/client/miniModule/BodyAR/AbsBodyAR.cpp", 2, 2);
+  Ogre::LogMessage("boneCount(): boneCount = %d", boneCount);
+  if (boneCount <= 0) {
+    return;
+  }
+  for (int32_t off = 0; off < boneCount * 4; off += 4) {
+    uint32_t const entry = *(uint32_t *)(uintptr_t)(begin + off);
+    if (entry == 0) {
+      continue;
+    }
+    Ogre::LogSetCurParam("F:/trunk/env2/client/miniModule/BodyAR/AbsBodyAR.cpp", 2, 2);
+    Ogre::LogMessage("\"%s\",", *(char const **)(uintptr_t)(entry + 0x14));
+  }
 }
 
 undefined4 AbsBodyAR::readDemoData(char const* p1)
@@ -828,8 +905,34 @@ void AbsBodyAR::startPlayingDemo(char const*)
   return;
 }
 
+// ---- startRecording @ 0x00fa823c ----
 void AbsBodyAR::startRecording()
 {
+  /* 清录制计数与时长并置录制标志; 取主身 0x16e3c7 号动画清关键帧, 新建 CustomMotion 挂到 +0x16c, 提示开始录制. */
+  f0074_u32 = 0;
+  f01d5_u8 = 1;
+  f0070_u32 = 0;
+  f01c8_u32 = 0;
+  ActorBody* const body = reinterpret_cast<ActorBody*>((uintptr_t)f0178_u32);
+  Ogre::AnimationData* anim = 0;
+  if (body != 0) {
+    Ogre::ModelData* const model = reinterpret_cast<Ogre::ModelData*>(body->getModelData());
+    if (model != 0) {
+      anim = reinterpret_cast<Ogre::AnimationData*>(model->findAnimationDataBySequenceId(0x16e3c7));
+    }
+  }
+  if (anim != 0) {
+    f0190_u32 = (uint32_t)(uintptr_t)anim;
+  } else {
+    anim = reinterpret_cast<Ogre::AnimationData*>((uintptr_t)f0190_u32);
+  }
+  if (anim != 0) {
+    anim->clearKeyframes();
+  }
+  CustomMotion* const motion = new CustomMotion();
+  f016c_u32 = (uint32_t)(uintptr_t)motion;
+  showGameTips("start recording");
+  return;
 }
 
 // ---- stopPlayingDemo @ 0x00fa7904 ----

@@ -3,7 +3,9 @@
 #include "gen/th_abi.h"
 #include "gen/render/Ogre_CullResult.h"
 #include "gen/game/ActorFallingSand.h"
+#include "gen/game/FallingLocoMotion.h"
 #include "gen/game/_rebuild32.h"
+#include "game/phys_globals.h"
 
 typedef uintptr_t (*ui01_Fn)(...);
 
@@ -73,12 +75,33 @@ void ActorFallingSand::load(uintptr_t p1, int n2)
   return;
 }
 
-void ActorFallingSand::enterWorld(World*)
+// ---- enterWorld @ 0x00cf079c ----
+void ActorFallingSand::enterWorld(World* arg1)
 {
+  ClientActor::enterWorld((uintptr_t)arg1);
+  /* g_WorldMgr +0x48 所指结构在 0x208 处的字节标志为真时, 才挂接物理实体 */
+  uintptr_t const params = g_WorldMgr != 0
+      ? *reinterpret_cast<uint32_t *>(static_cast<char *>(g_WorldMgr) + 0x48) : 0;
+  PhysicsLocoMotion *loco = reinterpret_cast<PhysicsLocoMotion *>(static_cast<uintptr_t>(f00a8_ptr));
+  if (params != 0 && loco != 0 && *(uint8_t *)(params + 0x208) != 0) {
+    loco->checkPhysWorld();               /* vt[27] */
+    loco->attachPhysActor((int)f01bc_u32); /* vt[25] */
+  }
+  return;
 }
 
-void ActorFallingSand::leaveWorld(bool)
+// ---- leaveWorld @ 0x00cf07d8 ----
+void ActorFallingSand::leaveWorld(bool arg1)
 {
+  /* g_WorldMgr +0x48 所指结构在 0x208 处的字节标志为真时, 先脱离物理实体 */
+  uintptr_t const params = g_WorldMgr != 0
+      ? *reinterpret_cast<uint32_t *>(static_cast<char *>(g_WorldMgr) + 0x48) : 0;
+  PhysicsLocoMotion *loco = reinterpret_cast<PhysicsLocoMotion *>(static_cast<uintptr_t>(f00a8_ptr));
+  if (params != 0 && loco != 0 && *(uint8_t *)(params + 0x208) != 0) {
+    loco->detachPhysActor();              /* vt[26] */
+  }
+  ClientActor::leaveWorld(arg1);
+  return;
 }
 
 // ---- tick @ 0x00cefdec ----

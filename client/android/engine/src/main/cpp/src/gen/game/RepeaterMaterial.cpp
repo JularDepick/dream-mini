@@ -168,8 +168,12 @@ undefined4 RepeaterMaterial::getDelayTicks(int arg1)
   return ((((int32_t)(arg1) >> (int32_t)(2)) + 1) * 2);
 }
 
-void RepeaterMaterial::canSideBlockProvidePower(int)
+// ---- canSideBlockProvidePower @ 0x00da63b0
+void RepeaterMaterial::canSideBlockProvidePower(int blockID)
 {
+  /* 原库 0x00da63b0: 池字 0xda63bc 取 0xfffffd41(-703), 相加后 rsbs/adcs 归一; 该虚槽头文件按 void
+     声明, r0 里的 (blockID == 703) 无处落地, 只保留同一比较. */
+  (void)(static_cast<uint32_t>(blockID) + 0xFFFFFD41u == 0u);
 }
 
 // ---- getActiveID @ 00da63c0 ----

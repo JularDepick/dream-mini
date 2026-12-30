@@ -86,12 +86,25 @@ void ClientActorLaser::getViewBox(CollideAABB&)
 {
 }
 
-void ClientActorLaser::onImpactWithActor(ClientActor*)
+// ---- onImpactWithActor @ 0x00d627f4
+void ClientActorLaser::onImpactWithActor(ClientActor *a1)
 {
+  /* 原库 0x00d627f4: 以 +0x240 的计数对 20 取余, 余数为 0 才转 onAttackActor. */
+  int32_t const counter = static_cast<int32_t>(f0240_u32);
+  if (counter % 20 == 0) {
+    onAttackActor(a1);
+  }
 }
 
-void ClientActorLaser::onImpactWithBlock(WCoord const* a1, int a2)
+// ---- onImpactWithBlock @ 0x00d61fc8
+void ClientActorLaser::onImpactWithBlock(WCoord const *a1, int a2)
 {
+  /* 原库 0x00d61fc8: 以空发射者转 useItemSkill(0, 命中坐标, a2), 再把 +0xa8 对象 +0x1a4 的字节清零. */
+  useItemSkill(0, reinterpret_cast<uintptr_t>(a1), a2);
+  uintptr_t const target = static_cast<uintptr_t>(f00a8_u32);
+  if (target != 0) {
+    *reinterpret_cast<uint8_t *>(target + 0x1a4) = 0;
+  }
 }
 
 void ClientActorLaser::doTrigger()

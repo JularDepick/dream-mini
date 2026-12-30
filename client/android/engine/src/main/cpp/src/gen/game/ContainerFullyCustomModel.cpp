@@ -3,6 +3,18 @@
 #include "gen/game/ContainerFullyCustomModel.h"
 #include "gen/th_abi.h"
 #include "game/gp8_rt.h"
+#include "game/World.h"
+#include "game/cm_rt.h"
+#include "gen/game/BlockDef.h"
+#include "gen/game/DefManager.h"
+#include "gen/game/GameEventQue.h"
+#include "gen/net/netrt_globals.h"
+#include "gen/gnustl_abi.h"
+#include "ogre/core/OgreSingleton.h"
+
+/* 原库源 typeinfo 槽 (镜像 0x01b7d200 / 0x01b8d0dc), 运行期填充; 恒等 __dynamic_cast 只取占位. */
+static int32_t g_cfcmTiWorld = 0;
+static int32_t g_cfcmTiVehicleWorld = 0;
 
 namespace {
 
@@ -44,8 +56,11 @@ undefined4 ContainerFullyCustomModel::canPutItem(int arg1)
   return 1;
 }
 
+// ---- onAttachUI @ 0x006fecd0 ----
 void ContainerFullyCustomModel::onAttachUI()
 {
+  f0008_u8 = 1;
+  netrt::gameEventQue()->postBackPackAttribChange();
 }
 
 // ---- onDetachUI @ 006febe4
@@ -55,8 +70,40 @@ void ContainerFullyCustomModel::onDetachUI()
   return;
 }
 
-void ContainerFullyCustomModel::enterWorld(World*)
+// ---- enterWorld @ 0x006fed7c ----
+void ContainerFullyCustomModel::enterWorld(World* a1)
 {
+  /* 非载具世界记 f0020; 载具世界动态转到 VehicleWorld 记 f0024, 再取真实世界记 f0020.
+     f00a4 立起且方块定义为空或名不为 fullycustomblock 时置 f00c2 并返回;
+     否则 f0050 为空时走 updateEntity 虚槽刷新实体. */
+  World *world = a1;
+  if (world->isVehicleWorld() != 0) {
+    uintptr_t const vw = __dynamic_cast(
+        reinterpret_cast<void *>(world),
+        *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g_cfcmTiWorld)),
+        *reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(&g_cfcmTiVehicleWorld)), 0);
+    gpSetPtrSlot(*thAt<0x24, unsigned int>(this), vw);
+    uintptr_t const vt = *reinterpret_cast<uintptr_t *>(vw);
+    typedef uint32_t (*GetRealWorldFn)(uintptr_t);
+    GetRealWorldFn const getRealWorld = reinterpret_cast<GetRealWorldFn>(
+        *reinterpret_cast<uintptr_t *>(vt + thVSlot<0xe8>()));
+    world = reinterpret_cast<World *>(static_cast<uintptr_t>(getRealWorld(vw)));
+  }
+  gpSetPtrSlot(*thAt<0x20, unsigned int>(this), reinterpret_cast<uintptr_t>(world));
+  uint32_t const blockId = world->getBlockID(reinterpret_cast<uintptr_t>(thAt<0x28, void>(this)));
+  DefManager *const dm = Ogre::Singleton<DefManager>::ms_Singleton;
+  BlockDef *const def = reinterpret_cast<BlockDef *>(static_cast<uintptr_t>(
+      static_cast<uint32_t>(dm->getBlockDef(static_cast<int>(blockId), true))));
+  if (f00a4_u8 != 0) {
+    if (def == 0 || gnustl_abi::compare_cstr(def->f00ac_u32, "fullycustomblock") != 0) {
+      f00c2_u8 = 1;
+      return;
+    }
+  }
+  if (*thAt<0x50, unsigned int>(this) == 0) {
+    updateEntity();
+  }
+  return;
 }
 
 // ---- leaveWorld @ 006febf8
@@ -125,8 +172,16 @@ void ContainerFullyCustomModel::updateTick()
 {
 }
 
-void ContainerFullyCustomModel::updateDisplay(float)
+void ContainerFullyCustomModel::updateDisplay(float a1)
 {
+  /* 原库 0x6febbc: +0x50 所指模型对象非空时, 传 (uint32)(a1*1000.0f) 转其虚槽 11 (0x2c). */
+  uint32_t const p = *thAt<0x50, uint32_t>(this);
+  if (p == 0) {
+    return;
+  }
+  typedef void (*Fn)(void *, uint32_t);
+  Fn const f = *reinterpret_cast<Fn const *>(*reinterpret_cast<uintptr_t const *>(p) + thVSlot<0x2c>());
+  f(reinterpret_cast<void *>(static_cast<uintptr_t>(p)), (uint32_t)(a1 * 1000.0f));
 }
 
 // ---- getAttrib @ 006feba4
@@ -150,8 +205,49 @@ void ContainerFullyCustomModel::resetEntityBySyncData(_cg_tmpl_std_basic_string_
 {
 }
 
-void ContainerFullyCustomModel::convertRotateByBluePrint(int)
+void ContainerFullyCustomModel::convertRotateByBluePrint(int n1)
 {
+  /* 0x006fee30: 按蓝图朝向 n1 在 f00a0(0..3 模型朝向状态) 上迁移, 末尾走虚槽 vt[3]
+     afterChangeGrid(-1); 原库在槽位指向本类 afterChangeGrid 时跳过调用. */
+  uint32_t const s = f00a0_u32;
+  switch (n1) {
+    case 1:
+      if (s == 0) f00a0_u32 = 2;
+      else if (s == 1) f00a0_u32 = 3;
+      else if (s == 2) f00a0_u32 = 1;
+      break;
+    case 2:
+      if (s == 0) f00a0_u32 = 1;
+      else if (s == 1) f00a0_u32 = 0;
+      else if (s == 2) f00a0_u32 = 3;
+      break;
+    case 3:
+      if (s == 0) f00a0_u32 = 3;
+      else if (s == 1) f00a0_u32 = 2;
+      else if (s == 2) f00a0_u32 = 0;
+      break;
+    case 4:
+      if (s == 0) f00a0_u32 = 1;
+      else if (s == 1) f00a0_u32 = 0;
+      break;
+    case 5:
+      if (s == 2) f00a0_u32 = 3;
+      break;
+    case 6:
+      if (s == 0) f00a0_u32 = 3;
+      else if (s == 1) f00a0_u32 = 2;
+      else if (s == 2) f00a0_u32 = 1;
+      break;
+    case 7:
+      if (s == 0) f00a0_u32 = 2;
+      else if (s == 1) f00a0_u32 = 3;
+      else if (s == 2) f00a0_u32 = 0;
+      break;
+    default:
+      break;
+  }
+  afterChangeGrid(-1);
+  return;
 }
 
 void ContainerFullyCustomModel::updateEntity()

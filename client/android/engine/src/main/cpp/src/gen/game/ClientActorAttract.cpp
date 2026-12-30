@@ -3,6 +3,8 @@
 #include "gen/game/ClientActorAttract.h"
 #include "game/World.h"
 #include "gen/th_abi.h"
+#include "gen/game/MpActorManager.h"
+#include "pb/generated/game_hc_pb.h"
 
 ClientActorAttract::ClientActorAttract()
 {
@@ -115,6 +117,26 @@ undefined4 ClientActorAttract::passActor()
 
 undefined4 ClientActorAttract::broadAttribChanges()
 {
+  /* 0x00d5cdcc: 构造 PB_AttractAttribChangeHC, 回填 ObjID/State/blockID 后上报追踪者. */
+  game::hc::PB_AttractAttribChangeHC msg;
+  uint64_t const objId = static_cast<uint64_t>(*thAt<0xe0, uint32_t>(this)) |
+      (static_cast<uint64_t>(*thAt<0xe4, uint32_t>(this)) << 32);
+  msg.set_ObjID(objId);
+  msg.set_State(static_cast<int32_t>(f0240_u32));
+  msg.set_blockID(static_cast<int32_t>(f024c_u32));
+
+  uintptr_t const w0 = *thAt<0x90, uintptr_t>(this);
+  if (w0 != 0) {
+    MpActorManager *const mgr =
+        reinterpret_cast<MpActorManager *>(*(uint32_t *)(w0 + 0x5b8));
+    if (mgr != 0) {
+      mgr->sendMsgToTrackingPlayers(
+          static_cast<game::common::ePBMsgCode>(0x13ac),
+          *reinterpret_cast<google::protobuf::Message const *>(&msg), this, false,
+          static_cast<PacketReliability>(3));
+    }
+  }
+  return 0;
 }
 
 undefined4 ClientActorAttract::callBack()

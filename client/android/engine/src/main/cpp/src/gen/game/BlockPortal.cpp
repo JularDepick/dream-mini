@@ -5,6 +5,7 @@
 #include "gen/th_abi.h"
 #include "game/World.h"
 #include "gen/game/WCoord.h"
+#include "gen/game/BaseSection.h"
 
 BlockPortal::BlockPortal()
 {
@@ -34,8 +35,15 @@ int BlockPortal::getClassName() const
   return (int)(uintptr_t)"BlockPortal";
 }
 
-void BlockPortal::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+// ---- createBlockMesh @ 0x006d3f20 ----
+void BlockPortal::createBlockMesh(BaseSection* section, WCoord const& coord, SectionMesh* mesh)
 {
+  /* 先取 section 在 coord 处的块数据, 高 4 位为 1 时才交基类生成网格. */
+  uint16_t const* block = section->getBlock(coord.x, coord.y, coord.z);
+  if (((*block) >> 12) == 1) {
+    BasicBlockMaterial::createBlockMesh(section, coord, mesh);
+  }
+  return;
 }
 
 // ---- isSolid @ 006d2f24

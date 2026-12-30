@@ -2,6 +2,9 @@
 // class: GameSettings
 #include "gen/game/GameSettings.h"
 #include "gen/input/KeyBinding.h"
+#include "gen/net/netrt_globals.h"
+#include "game/ClientManager.h"
+#include <cstring>
 
 GameSettings::GameSettings()
 {
@@ -103,8 +106,19 @@ void GameSettings::saveSettings()
   return;
 }
 
-void GameSettings::setOneKeyBindCode(char const*, int)
+void GameSettings::setOneKeyBindCode(char const* name, int code)
 {
+  /* 遍历绑定数组, 键名与入参相同的项写新键码, 并经 ClientManager 同步热键. */
+  KeyBinding **it = reinterpret_cast<KeyBinding **>(f0090_ptr);
+  KeyBinding **end = reinterpret_cast<KeyBinding **>(f0094_ptr);
+  while (it != end) {
+    if (std::strcmp((*it)->getKeyName(), name) == 0) {
+      (*it)->setKeyCode(code);
+      netrt::clientManager()->setGameHotkey(reinterpret_cast<uintptr_t>(name), code);
+    }
+    ++it;
+  }
+  return;
 }
 
 // ---- setOneKeyBindState @ 0x00a35508 ----

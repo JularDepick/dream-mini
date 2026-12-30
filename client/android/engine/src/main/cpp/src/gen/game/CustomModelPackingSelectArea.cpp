@@ -2,6 +2,8 @@
 // class: CustomModelPackingSelectArea
 #include "gen/game/CustomModelPackingSelectArea.h"
 #include "gen/game/WCoord.h"
+#include "gen/game/_rebuild32.h"
+#include "gen/net/netrt_globals.h"
 #include "gen/th_abi.h"
 
 // ---- CustomModelPackingSelectArea @ 0x0074bef8 ----
@@ -27,12 +29,46 @@ CustomModelPackingSelectArea::~CustomModelPackingSelectArea()
 {
 }
 
+// ---- checkAreaBoxChange @ 0x0074cc14 ----
 void CustomModelPackingSelectArea::checkAreaBoxChange()
 {
+  /* g_pPlayerCtrl 为空或 +0x10 处坐标非法时直接返回; 取当前操作位, 与缓存的区域框
+     (0x1c/0x20/0x24) 逐分量比较, 任一不同则 updateAreaBox 并刷新缓存. */
+  if (netrt::gsingleton<void>(netrt::kSlotPlayerCtrl) == 0) {
+    return;
+  }
+  if (isValidPos(*reinterpret_cast<WCoord*>(thAt<0x10>(this))) != 0) {
+    return;
+  }
+  WCoord const& pos = *reinterpret_cast<WCoord*>(getCurOperatePos());
+  if (pos.x != static_cast<int>(f001c_u32) || pos.y != static_cast<int>(f0020_u32) ||
+      pos.z != static_cast<int>(f0024_u32)) {
+    updateAreaBox(pos);
+    f001c_u32 = static_cast<uint32_t>(pos.x);
+    f0020_u32 = static_cast<uint32_t>(pos.y);
+    f0024_u32 = static_cast<uint32_t>(pos.z);
+  }
+  return;
 }
 
+/* 0x0074bde4: +0x34/+0x38 是元素指针数组首尾; 每个元素先走虚槽 0x38, 再走虚槽 0x18 并清槽位,
+   循环结束把尾指针压回首指针. */
 void CustomModelPackingSelectArea::clearPreBlocksMesh()
 {
+  uint32_t *const begin = rbPtrCast<uint32_t>(*thAt<0x34, uint32_t>(this));
+  uint32_t *const end = rbPtrCast<uint32_t>(*thAt<0x38, uint32_t>(this));
+  for (uint32_t *slot = begin; slot != end; ++slot) {
+    uintptr_t const obj = rbGetPtrSlot(*slot);
+    (reinterpret_cast<void (*)(uintptr_t)>(
+        *reinterpret_cast<uintptr_t *>(*reinterpret_cast<uintptr_t *>(obj) + thVSlot<0x38>())))(obj);
+    if (rbGetPtrSlot(*slot) != 0) {
+      (reinterpret_cast<void (*)(uintptr_t)>(
+          *reinterpret_cast<uintptr_t *>(*reinterpret_cast<uintptr_t *>(obj) + thVSlot<0x18>())))(obj);
+      *slot = 0;
+    }
+  }
+  *thAt<0x38, uint32_t>(this) = *thAt<0x34, uint32_t>(this);
+  return;
 }
 
 int CustomModelPackingSelectArea::confirmArea()

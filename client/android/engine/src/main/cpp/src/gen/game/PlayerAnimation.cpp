@@ -79,8 +79,26 @@ PlayerAnimation::~PlayerAnimation()
   return;
 }
 
+// ---- isPerformingFireGun @ 0x0096d11c
+// 头签名为 void,原库 r0 返回槽未回传; 内部按 CameraModel::hasAnimPlaying 判定.
 void PlayerAnimation::isPerformingFireGun()
 {
+  PlayerControl *const player = reinterpret_cast<PlayerControl *>(
+      static_cast<uintptr_t>(f0000_ptr));
+  if (player == 0) {
+    return;
+  }
+  if (player->fld_0x610_u32() != 0) {
+    return;
+  }
+  DefManager *const defs = reinterpret_cast<DefManager *>(g_DefManager_singleton);
+  uintptr_t const gunDef = static_cast<uintptr_t>(defs->getGunDef((int)player->getCurToolID()));
+  CameraModel *const cam = reinterpret_cast<CameraModel *>(
+      static_cast<uintptr_t>(f0004_u32));
+  if (gunDef == 0 || cam == 0) {
+    return;
+  }
+  (void)cam->hasAnimPlaying(*reinterpret_cast<int32_t *>(gunDef + 0x90));
 }
 
 // ---- performActionIdle @ 0096d118
@@ -310,10 +328,38 @@ void PlayerAnimation::performDig(DIG_METHOD_T)
 
 void PlayerAnimation::performEat()
 {
+  PlayerControl *const player = reinterpret_cast<PlayerControl *>(
+      static_cast<uintptr_t>(f0000_ptr));
+  if (player != 0 && player->fld_0x610_u32() == 0) {
+    CameraModel *const cam = reinterpret_cast<CameraModel *>(
+        static_cast<uintptr_t>(f0004_u32));
+    if (cam != 0) {
+      cam->playHandAnim(0x18af6);
+    }
+  }
+  paDispatchModelAni(player, 0xe);
 }
 
 void PlayerAnimation::performFireGun()
 {
+  PlayerControl *const player = reinterpret_cast<PlayerControl *>(
+      static_cast<uintptr_t>(f0000_ptr));
+  if (player == 0) {
+    return;
+  }
+  if (player->fld_0x610_u32() == 0) {
+    DefManager *const defs = reinterpret_cast<DefManager *>(g_DefManager_singleton);
+    uintptr_t const gunDef = static_cast<uintptr_t>(defs->getGunDef((int)player->getCurToolID()));
+    CameraModel *const cam = reinterpret_cast<CameraModel *>(
+        static_cast<uintptr_t>(f0004_u32));
+    if (gunDef != 0 && cam != 0) {
+      cam->stopHandAnim(0x18aec);
+      cam->stopHandAnim(*reinterpret_cast<int32_t *>(gunDef + 0x94));
+      cam->stopHandAnim(*reinterpret_cast<int32_t *>(gunDef + 0xa4));
+      cam->playHandAnim(*reinterpret_cast<int32_t *>(gunDef + 0x90));
+    }
+  }
+  paDispatchModelAni(player, 0xa);
 }
 
 // ---- performGravityGun @ 0x0096d164 ----
@@ -381,10 +427,48 @@ void PlayerAnimation::performIdle()
 
 void PlayerAnimation::performPullingGun()
 {
+  PlayerControl *const player = reinterpret_cast<PlayerControl *>(
+      static_cast<uintptr_t>(f0000_ptr));
+  if (player == 0) {
+    return;
+  }
+  if (player->fld_0x610_u32() == 0) {
+    DefManager *const defs = reinterpret_cast<DefManager *>(g_DefManager_singleton);
+    uintptr_t const gunDef = static_cast<uintptr_t>(defs->getGunDef((int)player->getCurToolID()));
+    CameraModel *const cam = reinterpret_cast<CameraModel *>(
+        static_cast<uintptr_t>(f0004_u32));
+    if (gunDef != 0 && cam != 0) {
+      cam->stopHandAnim(0x18aec);
+      cam->stopHandAnim(*reinterpret_cast<int32_t *>(gunDef + 0x8c));
+      cam->stopHandAnim(*reinterpret_cast<int32_t *>(gunDef + 0x94));
+      cam->stopHandAnim(*reinterpret_cast<int32_t *>(gunDef + 0x90));
+      cam->playHandAnim(*reinterpret_cast<int32_t *>(gunDef + 0xa4));
+    }
+  }
+  paDispatchModelAni(player, 0xc);
 }
 
 void PlayerAnimation::performReloadGun()
 {
+  PlayerControl *const player = reinterpret_cast<PlayerControl *>(
+      static_cast<uintptr_t>(f0000_ptr));
+  if (player == 0) {
+    return;
+  }
+  if (player->fld_0x610_u32() == 0) {
+    DefManager *const defs = reinterpret_cast<DefManager *>(g_DefManager_singleton);
+    uintptr_t const gunDef = static_cast<uintptr_t>(defs->getGunDef((int)player->getCurToolID()));
+    CameraModel *const cam = reinterpret_cast<CameraModel *>(
+        static_cast<uintptr_t>(f0004_u32));
+    if (gunDef != 0 && cam != 0) {
+      cam->stopHandAnim(0x18aec);
+      cam->stopHandAnim(*reinterpret_cast<int32_t *>(gunDef + 0x90));
+      cam->stopHandAnim(*reinterpret_cast<int32_t *>(gunDef + 0x8c));
+      cam->stopHandAnim(*reinterpret_cast<int32_t *>(gunDef + 0xa4));
+      cam->playHandAnim(*reinterpret_cast<int32_t *>(gunDef + 0x94));
+    }
+  }
+  paDispatchModelAni(player, 0xb);
 }
 
 // ---- refresh @ 0x0096d100 ----

@@ -2,6 +2,10 @@
 // class: BlockMechaRotater
 #include "gen/game/BlockMechaRotater.h"
 #include "gen/game/BaseSection.h"
+#include "game/World.h"
+
+static int32_t iTiWorld = 0; /* 原库 GOT 槽 0x01bb6bc0, typeinfo for World */
+static int32_t iTiVehicleWorld = 0; /* 原库 GOT 槽 0x01bb6bc4, typeinfo for VehicleWorld */
 
 BlockMechaRotater::BlockMechaRotater()
 {
@@ -78,8 +82,22 @@ undefined4 BlockMechaRotater::onTrigger(World*, WCoord const&, DirectionType, Cl
   return (undefined4)0;
 }
 
-void BlockMechaRotater::onNotify(World*, WCoord const&, int)
+// ---- onNotify @ 0x006cbbc8 ----
+void BlockMechaRotater::onNotify(World* w1, WCoord const& p2, int n3)
 {
+  /* 原库与 BlockJointTRevolute::onNotify 同形: 实参世界对象非空时先 __dynamic_cast 到
+     VehicleWorld, 成功转 onNotifyVehicleWorld (vt[84]) 并带转换结果, 失败转
+     onNotifyWorld (vt[85]); 世界对象为空时直接转 onNotifyWorld. */
+  if (w1 != 0) {
+    VehicleWorld *const vw = reinterpret_cast<VehicleWorld *>(__dynamic_cast(
+        reinterpret_cast<void *>(w1), *(uint32_t *)(uintptr_t)&iTiWorld,
+        *(uint32_t *)(uintptr_t)&iTiVehicleWorld, 0));
+    if (vw != 0) {
+      onNotifyVehicleWorld(vw, p2, n3);
+      return;
+    }
+  }
+  onNotifyWorld(w1, p2, n3);
 }
 
 

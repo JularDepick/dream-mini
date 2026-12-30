@@ -112,8 +112,19 @@ void ClientActorBlockLaser::doTrigger()
 {
 }
 
-void ClientActorBlockLaser::setNeedClearEx(int)
+void ClientActorBlockLaser::setNeedClearEx(int a1)
 {
+  /* 原库 0xd5da18: +0x18 非负直接返回; 否则置清除标志, 再把 +0x268 处特殊方块断电并转世界虚槽 21. */
+  if (*(int32_t *)thAt<0x18>(this) >= 0) {
+    return;
+  }
+  ClientActor::setNeedClear(a1);
+  World *const w = reinterpret_cast<World *>(static_cast<uintptr_t>(*thAt<0x90, uint32_t>(this)));
+  uintptr_t const pos = reinterpret_cast<uintptr_t>(thAt<0x268>(this));
+  w->setSpecialBlockPower(pos, 0);
+  typedef void (*Fn)(void *, uintptr_t, int);
+  Fn const f = *reinterpret_cast<Fn const *>(*reinterpret_cast<uintptr_t const *>(w) + thVSlot<0x54>());
+  f(reinterpret_cast<void *>(w), pos, 0);
 }
 
 // ---- passActor @ 00d5d61c

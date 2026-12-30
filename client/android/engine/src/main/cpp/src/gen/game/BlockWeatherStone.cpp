@@ -4,6 +4,8 @@
 #include "gen/th_abi.h"
 #include "gen/physics/CollisionDetect.h"
 #include "gen/game/WCoord.h"
+#include "gen/game/BaseSection.h"
+#include "gen/game/EffectManager.h"
 
 BlockWeatherStone::BlockWeatherStone()
 {
@@ -29,8 +31,52 @@ int BlockWeatherStone::getGeomName()
   return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)thAt<0xc>(this))) + 0xb4));
 }
 
-void BlockWeatherStone::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void BlockWeatherStone::createBlockMesh(BaseSection *p1, WCoord const &p2, SectionMesh *p3)
 {
+  ModelBlockMaterial::createBlockMesh(p1, p2, p3);
+
+  uintptr_t **vptr = reinterpret_cast<uintptr_t **>(*reinterpret_cast<uintptr_t **>(p1));
+  typedef uint16_t const *(*GetBlockCell)(void *, int32_t, int32_t, int32_t);
+  int32_t const *c = (int32_t const *)&p2;
+  uint16_t const *cell = reinterpret_cast<GetBlockCell>(vptr[5])(p1, c[0], c[1], c[2]);
+  uint16_t v = *cell;
+  if ((v >> 12) & 8) {
+    WCoord origin;
+    typedef void (*GetOriginFn)(void *, WCoord *);
+    GetOriginFn getOrigin = reinterpret_cast<GetOriginFn>(vptr[3]);
+    getOrigin(p1, &origin);
+
+    int32_t cx = c[0] + origin.x;
+    int32_t cy = c[1] + origin.y;
+    int32_t cz = c[2] + origin.z;
+
+    typedef uintptr_t (*GetWorldFn)(void *);
+    GetWorldFn getWorld = reinterpret_cast<GetWorldFn>(vptr[2]);
+    uintptr_t world = getWorld(p1);
+
+    typedef uint32_t (*GetEffectMgrFn)(void *);
+    uintptr_t **worldVptr = reinterpret_cast<uintptr_t **>(*reinterpret_cast<uintptr_t **>(world));
+    GetEffectMgrFn getEffectMgr = reinterpret_cast<GetEffectMgrFn>(worldVptr[8]);
+    uint32_t effectMgr = getEffectMgr((void *)world);
+
+    WCoord disp;
+    disp.x = cx * 100 + 0x32;
+    disp.y = cy * 100 + 0x32;
+    disp.z = cz * 100 + 0x32;
+    reinterpret_cast<EffectManager *>(effectMgr)->playParticleEffect(
+        "particles/glow.ent", disp, 0x1e, 0, 0, true, 0x10, 0,
+        *(Ogre::ColorQuad *)(uintptr_t)0xffffffff, 0);
+
+    world = getWorld(p1);
+    worldVptr = reinterpret_cast<uintptr_t **>(*reinterpret_cast<uintptr_t **>(world));
+    typedef void (*SetBlockDataFn)(void *, WCoord const *, int, int);
+    SetBlockDataFn setBlockData = reinterpret_cast<SetBlockDataFn>(worldVptr[20]);
+    WCoord raw;
+    raw.x = cx;
+    raw.y = cy;
+    raw.z = cz;
+    setBlockData((void *)world, &raw, (v >> 12) & 7, 3);
+  }
 }
 
 void BlockWeatherStone::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)

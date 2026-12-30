@@ -3,7 +3,8 @@
 #include "gen/game/WorldVillagerFlag.h"
 #include "gen/game/WCoord.h"
 #include "gen/th_abi.h"
-#include "gen/th_abi.h"
+#include "gen/game/EffectManager.h"
+#include "game/World.h"
 
 WorldVillagerFlag::WorldVillagerFlag()
 {
@@ -27,6 +28,13 @@ void WorldVillagerFlag::enterWorld(World*)
 
 void WorldVillagerFlag::leaveWorld()
 {
+  /* 先经 World::getEffectMgr(vt[8]) 取特效管理器, 停掉出生点粒子, 再交还容器基类离场. */
+  World *world = reinterpret_cast<World *>(static_cast<uintptr_t>(f0020_ptr));
+  EffectManager *em = reinterpret_cast<EffectManager *>(static_cast<uintptr_t>(world->getEffectMgr()));
+  WCoord pos = getEffectPos();
+  em->stopParticleEffect("particles/ball_team_0.ent", pos);
+  WorldContainer::leaveWorld();
+  return;
 }
 
 // ---- getObjType @ 0071c91c

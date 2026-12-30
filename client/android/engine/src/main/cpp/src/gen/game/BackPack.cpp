@@ -12,6 +12,8 @@
 #include "game/World.h"
 #include "game/cm_rt.h"
 #include "game/g16_globals.h"
+#include "gen/game/ObserverEvent.h"
+#include "gen/game/ObserverEventManager.h"
 #include "ogre/core/OgreSingleton.h"
 #include <map>
 
@@ -51,8 +53,19 @@ BackPack::~BackPack()
 {
 }
 
-void BackPack::ItemChangeForTrigger(bool, WCoord&, int, int, int)
+void BackPack::ItemChangeForTrigger(bool a1, WCoord& a2, int a3, int a4, int a5)
 {
+  /* 栈上构造 ObserverEvent: 坐标三轴转 float 置 Position, 方块号置 Block, (itemId, count, -1) 置 Item;
+     a1 为真触发 Backpack.ItemPutIn, 否则 Backpack.ItemTakeOut, 事件随函数结束析构. */
+  ObserverEvent event;
+  event.SetData_Position(static_cast<float>(a2.x), static_cast<float>(a2.y), static_cast<float>(a2.z));
+  event.SetData_Block(a3);
+  event.SetData_Item(a4, a5, -1);
+  if (a1) {
+    Ogre::Singleton<ObserverEventManager>::ms_Singleton->OnTriggerEvent("Backpack.ItemPutIn", &event);
+  } else {
+    Ogre::Singleton<ObserverEventManager>::ms_Singleton->OnTriggerEvent("Backpack.ItemTakeOut", &event);
+  }
 }
 
 // ---- ItemChangeForTrigger @ 0x009c6bb4 ----

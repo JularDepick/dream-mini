@@ -62,6 +62,14 @@ void ContainerRailKnot::enterWorld(World*)
 
 void ContainerRailKnot::leaveWorld()
 {
+  /* 原库 0x707740: +0x20 所指对象虚槽 2 返回 0 时先标脏相对方块 (0x707660), 再走 WorldContainer::leaveWorld. */
+  uint32_t const p = *thAt<0x20, uint32_t>(this);
+  typedef int (*Vt2)(void *);
+  Vt2 const f = *reinterpret_cast<Vt2 const *>(*reinterpret_cast<uintptr_t const *>(p) + thVSlot<0x8>());
+  if (f(reinterpret_cast<void *>(static_cast<uintptr_t>(p))) == 0) {
+    markRelativeBlocksForUpdate();
+  }
+  WorldContainer::leaveWorld();
 }
 
 // ---- getObjType @ 0070720c
@@ -201,10 +209,60 @@ bool ContainerRailKnot::hasOutKnot(WCoord const& a1)
 
 void ContainerRailKnot::markRelativeBlocksForUpdate()
 {
+  /* 0x00707660: 取世界指针(+0x20), 对本格、两个出结(y>=0)、入结向量内每个坐标,
+   * 走世界 0x68 槽 markBlockForUpdate(coord, true) 通知方块刷新. */
+  uint32_t const world = *thAt<0x20, uint32_t>(this);
+  if (world == 0) {
+    return;
+  }
+  typedef void (*MarkFn)(void *, uintptr_t, bool);
+  MarkFn const mark = *reinterpret_cast<MarkFn const *>(
+      *reinterpret_cast<uintptr_t const *>(world) + thVSlot<0x68>());
+  /* 本格坐标 (+0x28) */
+  mark(reinterpret_cast<void *>(world), reinterpret_cast<uintptr_t>(thAt<0x28>(this)), true);
+  /* 两个出结: +0x50 / +0x5c, 中间 y 槽 (+0x54 / +0x60) >= 0 才刷新 */
+  if (*thAtU<0x54, int32_t>((uintptr_t)this) >= 0) {
+    mark(reinterpret_cast<void *>(world), reinterpret_cast<uintptr_t>(thAt<0x50>(this)), true);
+  }
+  if (*thAtU<0x60, int32_t>((uintptr_t)this) >= 0) {
+    mark(reinterpret_cast<void *>(world), reinterpret_cast<uintptr_t>(thAt<0x5c>(this)), true);
+  }
+  /* 入结向量: begin +0x68, end +0x6c, 条目 0xc 字节 WCoord */
+  uintptr_t begin = *thAt<0x68, uint32_t>(this);
+  uintptr_t end = *thAt<0x6c, uint32_t>(this);
+  for (uintptr_t p = begin; p < end; p += 0xc) {
+    mark(reinterpret_cast<void *>(world), p, true);
+  }
 }
 
-void ContainerRailKnot::removeInKnot(WCoord const&)
+void ContainerRailKnot::removeInKnot(WCoord const& a1)
 {
+  /* 0x0070788c: 入结向量(begin +0x68, end +0x6c, 条目 0xc)按三坐标匹配,
+   * 命中后末条目前移覆盖, end 槽减 0xc. */
+  uintptr_t begin = *thAt<0x68, uint32_t>(this);
+  uintptr_t end = *thAt<0x6c, uint32_t>(this);
+  if (begin == 0) {
+    return;
+  }
+  int32_t const n = (int32_t)((end - begin) / 0xc);
+  for (int32_t i = 0; i < n; ++i) {
+    uintptr_t e = begin + (uintptr_t)i * 0xc;
+    if (*reinterpret_cast<int32_t const *>(e) != a1.x) {
+      continue;
+    }
+    if (*reinterpret_cast<int32_t const *>(e + 4) != a1.y) {
+      continue;
+    }
+    if (*reinterpret_cast<int32_t const *>(e + 8) != a1.z) {
+      continue;
+    }
+    uintptr_t last = end - 0xc;
+    *reinterpret_cast<uint32_t *>(e) = *reinterpret_cast<uint32_t const *>(last);
+    *reinterpret_cast<uint32_t *>(e + 4) = *reinterpret_cast<uint32_t const *>(last + 4);
+    *reinterpret_cast<uint32_t *>(e + 8) = *reinterpret_cast<uint32_t const *>(last + 8);
+    *thAt<0x6c, uint32_t>(this) = (uint32_t)(end - 0xc);
+    break;
+  }
 }
 
 void ContainerRailKnot::removedFromNet()

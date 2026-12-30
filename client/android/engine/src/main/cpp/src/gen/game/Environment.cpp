@@ -8,8 +8,16 @@
 #include "game/phys_globals.h"
 #include "game/WorldManager.h"
 #include "game/WCoord.h"
+#include "gen/fullrt.h"
+#include "pb/generated/game_hc_pb.h"
+#include "pb/generated/game_common_pb.h"
+#include "gen/game/MpActorManager.h"
+#include "game/ClientPlayer.h"
 
 namespace {
+
+static int32_t iTiClientActor = 0; /* 原库 GOT 槽 0x01bb68b8, typeinfo for ClientActor */
+static int32_t iTiClientPlayer = 0; /* 原库 GOT 槽 0x01bb6900, typeinfo for ClientPlayer */
 
 // ---- 4 字节句柄槽解码 ----
 // 原库是 32 位 EABI, 这些成员槽内固定 4 字节. 宿主按 uintptr_t / 指针读会在 aarch64 上
@@ -92,8 +100,24 @@ void Environment::tick()
   return;
 }
 
-void Environment::update(unsigned int)
+void Environment::update(unsigned int arg1)
 {
+  /* 原库 0x009d8c94: 按帧累加 f0070 浮点强度并钳到 1.0, 转发闪电管理器, 再按 0x98 标志刷新天气预测方块. */
+  float v = *thAt<0x70, float>(this) + (float)arg1 / 50.0f;
+  if (v > 1.0f) {
+    v = 1.0f;
+  }
+  *thAt<0x70, float>(this) = v;
+
+  uintptr_t mgr = gameSlotOf(*thAt<0x84, unsigned int>(this));
+  if (mgr != 0) {
+    reinterpret_cast<LightningMgr *>(mgr)->update(arg1);
+  }
+
+  if (*thAt<0x98, uint8_t>(this) != 0) {
+    *thAt<0x98, uint8_t>(this) = 0;
+    updateWeaterForecastBlock();
+  }
 }
 
 // ---- genLightBrightTable @ 0x009d810c ----
@@ -213,8 +237,38 @@ void Environment::load(WorldMapData*)
 {
 }
 
-void Environment::notifyLightning2Tracking(WCoord&, ClientActor*)
+void Environment::notifyLightning2Tracking(WCoord& pos, ClientActor* actor)
 {
+  /* 0x009d8f58: 栈上构 PB_LightningHC, targetpos 回填 pos 三轴; actor 非空且 __dynamic_cast
+     到 ClientPlayer 成功时, bool 取 hasUIControl() 取反(原库 r0 ^ 1 截低字节), 否则 bool=0;
+     经 World(this+4)+0x5b8 的 MpActorManager 上报追踪者, code 0x17c4, reliability 3. */
+  game::hc::PB_LightningHC msg;
+  game::common::PB_Vector3* const v = msg.mutable_targetpos();
+  v->set_X(pos.x);
+  v->set_Y(pos.y);
+  v->set_Z(pos.z);
+
+  bool flag = false;
+  if (actor != 0) {
+    uintptr_t const cast = __dynamic_cast(reinterpret_cast<uintptr_t>(actor),
+        *reinterpret_cast<uint32_t*>(&iTiClientActor),
+        *reinterpret_cast<uint32_t*>(&iTiClientPlayer), 0);
+    if (cast != 0) {
+      flag = !reinterpret_cast<ClientPlayer*>(cast)->hasUIControl();
+    }
+  }
+
+  uint32_t const world = *thAt<0x4, uint32_t>(this);
+  if (world != 0) {
+    MpActorManager* const mgr = reinterpret_cast<MpActorManager*>(
+        *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(world) + 0x5b8));
+    if (mgr != 0) {
+      mgr->sendMsgToTrackingPlayers(
+          static_cast<game::common::ePBMsgCode>(0x17c4),
+          *reinterpret_cast<google::protobuf::Message const*>(&msg), actor, flag,
+          static_cast<PacketReliability>(3));
+    }
+  }
 }
 
 // ---- removeWeaterForecastBlock @ 009d8bf8

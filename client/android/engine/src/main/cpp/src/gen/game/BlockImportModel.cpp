@@ -3,6 +3,8 @@
 #include "gen/game/BlockImportModel.h"
 #include "game/World.h"
 #include "gen/game/WorldContainerMgr.h"
+#include "gen/game/ContainerImportModel.h"
+#include "game/ClientPlayer.h"
 #include "game/g15_globals.h"
 
 // ---- BlockImportModel @ 00dc1fe4 ----
@@ -73,8 +75,36 @@ void BlockImportModel::onBlockRemoved(World* a1, WCoord const& a2, int a3, int a
   return;
 }
 
-void BlockImportModel::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+void BlockImportModel::onBlockPlacedBy(World* a1, WCoord const& a2, ClientPlayer* a3)
 {
+  /* 玩家为空直接返回; 否则取坐标上的世界容器并动态转到导入模型容器:
+     命中则按玩家放置朝向调 changeModelDir; 未命中且本材料缓存的旧模型(f000c)非空时,
+     按朝向新建容器, 把旧模型 +0xb4 串槽复制到新模型 +0x54 后挂进管理器. */
+  if (a3 == 0) {
+    return;
+  }
+  int const dir = static_cast<int>(a3->getCurPlaceDir());
+  WorldContainerMgr *mgr =
+      reinterpret_cast<WorldContainerMgr *>(static_cast<uintptr_t>(a1->getContainerMgr()));
+  int const container = mgr->getContainer(a2);
+  uintptr_t model = 0;
+  if (container != 0) {
+    model = __dynamic_cast(reinterpret_cast<void *>(static_cast<uintptr_t>(container)),
+        *(uint32_t *)(uintptr_t)&g15TiImportModelSource,
+        *(uint32_t *)(uintptr_t)&g15TiImportModelTarget, 0);
+  }
+  if (model != 0) {
+    reinterpret_cast<ContainerImportModel *>(model)->changeModelDir(dir);
+    return;
+  }
+  if (this->f000c_u32 == 0) {
+    return;
+  }
+  ContainerImportModel *const obj = new ContainerImportModel(a2, dir);
+  /* 原库在新旧模型间复制旧模型 +0xb4 串槽到新模型 +0x54 串槽(串原语 1871e10/1871e84),
+     随后销毁本地串; 旧模型指针经本材料 f000c 读取, 原库不释放旧模型. */
+  mgr = reinterpret_cast<WorldContainerMgr *>(static_cast<uintptr_t>(a1->getContainerMgr()));
+  mgr->spawnContainer(reinterpret_cast<WorldContainer *>(obj), true);
 }
 
 

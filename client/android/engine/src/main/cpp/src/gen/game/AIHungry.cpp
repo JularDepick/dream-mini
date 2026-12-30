@@ -2,6 +2,7 @@
 // class: AIHungry
 #include "gen/game/AIHungry.h"
 #include "gen/game/ClientActor.h"
+#include "gen/game/NavigationPath.h"
 
 
 static int32_t iRam006b0d24 = 0;
@@ -42,12 +43,27 @@ int AIHungry::continueRun()
   return uVar2;
 }
 
+// ---- start @ 0x006b0d28 ----
 void AIHungry::start()
 {
+  /* 原库 0x006b0d28: 先清角色 +0xbc 导航路径实体的路径, 把角色 +0x98 状态字置 0x200 位,
+     播 "ent.3416.hunger" (1.0f/1.0f/3), 最后调角色虚槽 vt[82] (+0x148) 传 0x25. */
+  uintptr_t const actor = (uintptr_t)f0008_ptr;
+  reinterpret_cast<NavigationPath *>(*(uint32_t *)(actor + 0xbc))->clearPathEntity();
+  *(uint32_t *)(actor + 0x98) |= 0x200U;
+  reinterpret_cast<ClientActor *>(actor)->playSound((uintptr_t)"ent.3416.hunger", 1.0f, 1.0f, 3);
+  uintptr_t const vt = *(uintptr_t *)actor;
+  ((ui01_Fn)(*(void **)(vt + 0x148)))(actor, 0x25);
 }
 
+// ---- reset @ 0x006b0ce8 ----
 void AIHungry::reset()
 {
+  /* 原库 0x006b0ce8: 清角色 +0x98 状态字的 0x200 位, 再调角色虚槽 vt[83] (+0x14c) 传 0x25. */
+  uintptr_t const actor = (uintptr_t)f0008_ptr;
+  *(uint32_t *)(actor + 0x98) &= 0xfffffdffU;
+  uintptr_t const vt = *(uintptr_t *)actor;
+  ((ui01_Fn)(*(void **)(vt + 0x14c)))(actor, 0x25);
 }
 
 // ---- update @ 006b0d90

@@ -2,6 +2,8 @@
 // class: ChunkGenAirIsland
 #include "gen/game/ChunkGenAirIsland.h"
 #include "gen/th_abi.h"
+#include <cstring>
+#include <new>
 
 ChunkGenAirIsland::ChunkGenAirIsland()
 {
@@ -28,10 +30,24 @@ ChunkGenAirIsland::~ChunkGenAirIsland()
 
 void ChunkGenAirIsland::initEcosysData(int, int)
 {
+  /* 原库 0x00dfe86c: 先按 +0x10/+0x14 的 64 位值给 +0xc 的随机数发生器播种, 两次 _dorand48
+     取出的两个乘子分别乘两轴坐标后异或回种子; 再用 +0x8 的世界缓存区块, 最后把
+     +0x18 处对象(类型未建模)的两个虚槽当通道两次调用. 该对象的虚槽语义无从确定,
+     保持空体. */
 }
 
-void ChunkGenAirIsland::createChunkData(unsigned short*&, unsigned char*&, unsigned char*&, int, int)
+// ---- createChunkData @ 0x00dffa40
+void ChunkGenAirIsland::createChunkData(unsigned short*& arg1, unsigned char*& arg2, unsigned char*&, int arg4, int arg5)
 {
+  /* 原库先申请 0x10000 字节的方块表, 生成地形并按生态系替换方块; 再申请 0x100 字节的
+     附加表整体填 0x16, 最后把两张表分别写回前两个输出引用. 第三个引用原库未写. */
+  unsigned short *const blocks = (unsigned short *)::operator new[](0x10000);
+  generateTerrain(blocks, arg4, arg5);
+  replaceEcosysBlocks(arg4, arg5, blocks);
+  unsigned char *const extra = (unsigned char *)::operator new[](0x100);
+  ::memset(extra, 0x16, 0x100);
+  arg1 = blocks;
+  arg2 = extra;
 }
 
 // ---- generateTerrain @ 00dffa08 ----

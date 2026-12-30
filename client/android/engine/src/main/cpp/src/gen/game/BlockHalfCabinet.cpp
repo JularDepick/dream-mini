@@ -2,6 +2,8 @@
 // class: BlockHalfCabinet
 #include "gen/game/BlockHalfCabinet.h"
 #include "gen/th_abi.h"
+#include "gen/game/WCoord.h"
+#include "gen/physics/CollisionDetect.h"
 #include "game/ClientActor.h"
 
 BlockHalfCabinet::BlockHalfCabinet()
@@ -33,8 +35,26 @@ void BlockHalfCabinet::createCollideData(CollisionDetect* a1, World* a2, WCoord 
   return;
 }
 
-void BlockHalfCabinet::createPickData(CollisionDetect*, World*, WCoord const&)
+void BlockHalfCabinet::createPickData(CollisionDetect* a1, World* a2, WCoord const& a3)
 {
+  /* World vt[0x40] 取朝向/类别编码, 取低两位分支. */
+  int32_t const collide = ((int32_t (*)(void *))(*(uintptr_t *)(*(uintptr_t *)a2 + thVSlot<0x40>())))((void *)a2);
+  int32_t const code = ((collide << 0x1c) >> 0x1e);
+  if (code > 2) {
+    return;
+  }
+  int32_t const *const coord = reinterpret_cast<int32_t const *>(&a3);
+  WCoord min, max;
+  int32_t *const mn = reinterpret_cast<int32_t *>(&min);
+  int32_t *const mx = reinterpret_cast<int32_t *>(&max);
+  mn[0] = coord[0] * 100;
+  mn[1] = coord[1] * 100;
+  mn[2] = coord[2] * 100;
+  int32_t const halfY = (code == 2) ? 0x64 : 0x32;
+  mx[0] = coord[0] * 100 + 0x64;
+  mx[1] = coord[1] * 100 + halfY;
+  mx[2] = coord[2] * 100 + 0x64;
+  a1->addObstacle(min, max);
 }
 
 undefined4 BlockHalfCabinet::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)

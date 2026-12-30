@@ -8,6 +8,17 @@
 #include "gen/game/WCoord.h"
 #include "gen/th_abi.h"
 #include "gen/physics/CollisionDetect.h"
+#include "gen/game/BlockMaterialMgr.h"
+#include "gen/game/WorldContainer.h"
+#include "game/cm_rt.h"
+#include "game/ClientPlayer.h"
+#include "game/PlayerControl.h"
+#include "gen/net/netrt_globals.h"
+#include "ogre/core/OgreSingleton.h"
+#include "common/stubs.h"
+#include <cstdio>
+#include <sstream>
+#include <string>
 
 // ---- BlockModelEditor @ 006ce99c
 BlockModelEditor::BlockModelEditor()
@@ -20,8 +31,21 @@ BlockModelEditor::~BlockModelEditor()
 {
 }
 
-void BlockModelEditor::init(int)
+// ---- init @ 0x006ce9bc ----
+void BlockModelEditor::init(int n1)
 {
+  ModelBlockMaterial::init(n1);
+  uint32_t const def = *thAt<0xc, uint32_t>(this);
+  char const *const geomName = reinterpret_cast<char const *>(static_cast<uintptr_t>(
+      *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(static_cast<uintptr_t>(def)) + 0xb4)));
+  char nameBuf[260];
+  std::snprintf(nameBuf, sizeof nameBuf, "%s_on", geomName);
+  uint32_t const renderCls = *reinterpret_cast<uint32_t *>(
+      reinterpret_cast<char *>(static_cast<uintptr_t>(def)) + 0x1c4);
+  BlockMaterialMgr *const mgr = Ogre::Singleton<BlockMaterialMgr>::ms_Singleton;
+  f00a8_u32 = static_cast<uint32_t>(mgr->createRenderMaterial(
+      nameBuf, reinterpret_cast<GameMod *>(static_cast<uintptr_t>(renderCls)), 1,
+      static_cast<BlockDrawType>(0), 0, nullptr));
 }
 
 // ---- getClassName @ 0x006ce4b8
@@ -90,8 +114,45 @@ void BlockModelEditor::onBlockRemoved(World* a1, WCoord const& a2, int a3, int a
   return;
 }
 
-void BlockModelEditor::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+// ---- onBlockPlacedBy @ 0x006ce618 ----
+void BlockModelEditor::onBlockPlacedBy(World* a1, WCoord const& a2, ClientPlayer* a3)
 {
+  /* 玩家非空时取世界容器管理器在该坐标上的容器, 动态转到自定义模型容器复用;
+     没有则按玩家放置朝向新建容器并挂进管理器. 宿主玩家存在时上报一条统计:
+     第 7 段为世界编号 (世界 +0x8 的 64 位整数) 的十进制串. */
+  if (a3 == 0) {
+    return;
+  }
+  WorldContainerMgr *mgr =
+      reinterpret_cast<WorldContainerMgr *>(static_cast<uintptr_t>(a1->getContainerMgr()));
+  int const container = mgr->getContainer(a2);
+  uintptr_t fcm = 0;
+  if (container != 0) {
+    fcm = __dynamic_cast(reinterpret_cast<void *>(static_cast<uintptr_t>(container)),
+        *(uint32_t *)(uintptr_t)&g15TiModelEditorSource,
+        *(uint32_t *)(uintptr_t)&g15TiModelEditorTarget, 0);
+  }
+  if (fcm == 0) {
+    int const dir = static_cast<int>(a3->getCurPlaceDir());
+    ContainerFullyCustomModel *const obj = new ContainerFullyCustomModel(a2, dir, false);
+    mgr = reinterpret_cast<WorldContainerMgr *>(static_cast<uintptr_t>(a1->getContainerMgr()));
+    mgr->spawnContainer(reinterpret_cast<WorldContainer *>(obj), true);
+    fcm = reinterpret_cast<uintptr_t>(obj);
+  }
+  PlayerControl *const pc =
+      reinterpret_cast<PlayerControl *>(netrt::gsingleton<void>(netrt::kSlotPlayerCtrl));
+  if (pc == 0) {
+    return;
+  }
+  int const uin = static_cast<int>(a3->getUin());
+  int const worldType = static_cast<int>(pc->getCurWorldType());
+  uint64_t const worldId =
+      (static_cast<uint64_t>(*thAt<0xc, uint32_t>(a1)) << 32) | *thAt<0x8, uint32_t>(a1);
+  std::ostringstream idStream;
+  idStream << static_cast<long long>(worldId);
+  std::string const idStr = idStream.str();
+  stub_PlayerControl_statisticToWorld(pc, uin, 0x7558, "", worldType, "param_to_str",
+                                      idStr.c_str(), "", "", "", "", "");
 }
 
 void BlockModelEditor::onBlockDestroyedBy(World*, WCoord const&, int, BLOCK_DESTROY_REASON_T, ClientActor*)

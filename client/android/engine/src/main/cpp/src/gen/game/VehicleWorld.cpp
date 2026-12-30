@@ -2,6 +2,9 @@
 // class: VehicleWorld
 #include "gen/game/VehicleWorld.h"
 #include "gen/game/ActorVehicleAssemble.h"
+#include "gen/game/VehicleBlockTickMgr.h"
+#include "gen/game/VehicleContainerMgr.h"
+#include "gen/game/MainWorldProxy.h"
 #include "gen/game/BlockMaterialMgr.h"
 #include "ogre/core/OgreSingleton.h"
 #include "gen/th_abi.h"
@@ -356,8 +359,18 @@ void VehicleWorld::getNeighborBlock(WCoord const& a1, DirectionType a2)
       ->getNeighborBlock((uintptr_t)(const void *)&a1, (uintptr_t)a2);
 }
 
-void VehicleWorld::init(World*, ActorVehicleAssemble*)
+// ---- init @ 0x00d8fb88
+void VehicleWorld::init(World* arg1, ActorVehicleAssemble* arg2)
 {
+  /* 原库先记下真实世界 (+0x610) 与载具装配体 (+0x614), 再依次新建方块 tick 管理器 (+0x634)、
+     容器管理器 (+0x618) 与世界代理 (+0x61c, 回指本世界). */
+  *thAt<0x610, uint32_t>(this) = (uint32_t)(uintptr_t)arg1;
+  *thAt<0x614, uint32_t>(this) = (uint32_t)(uintptr_t)arg2;
+  *thAt<0x634, uint32_t>(this) = (uint32_t)(uintptr_t)new VehicleBlockTickMgr(arg1, this);
+  *thAt<0x618, uint32_t>(this) = (uint32_t)(uintptr_t)new VehicleContainerMgr(this);
+  MainWorldProxy *const pProxy = new MainWorldProxy();
+  pProxy->f0004_ptr = (uint32_t)(uintptr_t)this;
+  *thAt<0x61c, uint32_t>(this) = (uint32_t)(uintptr_t)pProxy;
 }
 
 undefined4 VehicleWorld::notifyBlockLineIncludeBlock(WCoord const&, int)

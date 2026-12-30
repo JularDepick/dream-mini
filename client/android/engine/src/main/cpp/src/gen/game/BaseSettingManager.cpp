@@ -7,7 +7,9 @@
 #include "gen/game/PlayerSetter.h"
 #include "gen/game/GameMakerManager.h"
 #include "gen/th_abi.h"
+#include "gen/gnustl_abi.h"
 #include "ogre/core/OgreLog.h"
+#include <cstring>
 
 BaseSettingManager::BaseSettingManager()
 {
@@ -385,8 +387,22 @@ void BaseSettingManager::setPlayerBaseAttr(PRIME_ATTR_TYPE arg1, float arg2, int
   return;
 }
 
-void BaseSettingManager::setPlayerBaseItem(int, int, int, int)
+// ---- setPlayerBaseItem @ 0x007a5398 ----
+void BaseSettingManager::setPlayerBaseItem(int a1, int a2, int a3, int a4)
 {
+  /* 原库: 队伍号为 -1 时落到 f0004 的默认 PlayerSetter, 0..6 时落到 this+8+team*0x70 的条目;
+     越界只写日志. 三个整型参数原样透传给 setBaseItem. */
+  if (a4 == -1) {
+    reinterpret_cast<PlayerSetter *>((uintptr_t)f0004_u32)->setBaseItem(a1, a2, a3);
+    return;
+  }
+  if ((unsigned int)a4 > 6u) {
+    Ogre::LogSetCurParam("F:/trunk/env2/client/miniGame/iworld/mod/GameMakerManager.cpp", 0xc84, 8);
+    Ogre::LogMessage("BaseSettingManager::setPlayerBaseItem error! teamid=%d, index=%d", a4, a1);
+    return;
+  }
+  reinterpret_cast<PlayerSetter *>((char *)this + a4 * 0x70 + 8)->setBaseItem(a1, a2, a3);
+  return;
 }
 
 void BaseSettingManager::setPlayerBaseModel(char const*, float, int)
@@ -460,8 +476,23 @@ void BaseSettingManager::setTeamEnable(int team, bool enable)
   }
 }
 
-void BaseSettingManager::setTeamName(char const*, int)
+// ---- setTeamName @ 0x0079ebd8 ----
+void BaseSettingManager::setTeamName(char const* a1, int a2)
 {
+  /* 原库: 队伍号 0..6 且名字非空时, 对 this+0x70+team*0x70 的 COW 串做区间赋值;
+     越界只写日志 (名字为空时日替代串是空串). */
+  if ((unsigned int)a2 > 6u) {
+    Ogre::LogSetCurParam("F:/trunk/env2/client/miniGame/iworld/mod/GameMakerManager.cpp", 0xd5b, 8);
+    Ogre::LogMessage("BaseSettingManager::setTeamName error! teamid=%d, pText=%s", a2,
+                     (a1 != 0) ? a1 : "");
+    return;
+  }
+  if (a1 == 0) {
+    return;
+  }
+  gnustl_abi::assign_range(*reinterpret_cast<uint32_t *>((char *)this + a2 * 0x70 + 0x70), a1,
+                           (uint32_t)::strlen(a1));
+  return;
 }
 
 // ---- setTeamPlayerNum @ 0x0079ec74 ----

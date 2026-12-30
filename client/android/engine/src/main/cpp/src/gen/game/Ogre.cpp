@@ -18,6 +18,7 @@
 #include "ogre/core/OgreSingleton.h"
 #include <cstdlib>
 #include <cstring>
+#include <cmath>
 #include <string>
 #include <time.h>
 
@@ -684,8 +685,20 @@ void Ogre::MtaTrackEvent(char const* p0, char const* p1, char const* p2)
   MtaTrackEventJNI(p0, p1, p2);
 }
 
-void Ogre::Normalize(Ogre::Vector3&)
+void Ogre::Normalize(Ogre::Vector3& v)
 {
+  /* 原库: len = sqrt(x^2+y^2+z^2); len 非正则清零, 否则各分量除以 len. */
+  float const len = std::sqrt(v.x * v.x + v.y * v.y + v.z * v.z);
+  if (!(len > 0.0f)) {
+    v.x = 0.0f;
+    v.y = 0.0f;
+    v.z = 0.0f;
+    return;
+  }
+  float const inv = 1.0f / len;
+  v.x *= inv;
+  v.y *= inv;
+  v.z *= inv;
 }
 
 // ---- OGL_SetDefaultState @ 0x00f84a1c ----

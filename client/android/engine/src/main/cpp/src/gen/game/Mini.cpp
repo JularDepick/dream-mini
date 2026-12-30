@@ -19,6 +19,9 @@ public:
   void trim();
   void clearAll();
   void removeValuesForKeys(std::vector<std::string> const&);
+  bool getString(MiniString const&, MiniString&);
+  bool getVector(MiniString const&, std::vector<std::string>&);
+  bool set(long long, MiniString const&);
 };
 
 namespace {
@@ -124,12 +127,22 @@ undefined8 Mini::mmkvGetLong(char const*, char const*, int)
   return (undefined8)0;
 }
 
-void Mini::mmkvGetString(char const*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, char const*, int)
+void Mini::mmkvGetString(char const* p1, MiniString& out, char const* p2, int p3)
 {
+  // 0x00f9b330: getMmkvObj 空返回, 否则以真实 std::string key 调 MMKV::getString 回填 out.
+  MMKV* mmkv = reinterpret_cast<MMKV*>((uintptr_t)mmkv_obj_opaque(p2, p3));
+  if (mmkv == 0) return;
+  std::string key(p1 != 0 ? p1 : "");
+  mmkv->getString(key, *reinterpret_cast<std::string*>(&out));
 }
 
-void Mini::mmkvGetVector(char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char&, char const*, int)
+void Mini::mmkvGetVector(char const* p1, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char& out, char const* p2, int p3)
 {
+  // 0x00f9b2b0: 同上, 调 MMKV::getVector 回填字符串向量.
+  MMKV* mmkv = reinterpret_cast<MMKV*>((uintptr_t)mmkv_obj_opaque(p2, p3));
+  if (mmkv == 0) return;
+  std::string key(p1 != 0 ? p1 : "");
+  mmkv->getVector(key, *reinterpret_cast<std::vector<std::string>*>(&out));
 }
 
 // ---- mmkvIsValid @ 00f9a9ec ----
@@ -181,8 +194,13 @@ void Mini::mmkvSet(char const*, int, char const*, int)
 {
 }
 
-void Mini::mmkvSet(char const*, long long, char const*, int)
+void Mini::mmkvSet(char const* p1, long long value, char const* p2, int p3)
 {
+  // 0x00f9af88: getMmkvObj 空返回, 否则以真实 std::string key 调 MMKV::set(value, key).
+  MMKV* mmkv = reinterpret_cast<MMKV*>((uintptr_t)mmkv_obj_opaque(p2, p3));
+  if (mmkv == 0) return;
+  std::string key(p1 != 0 ? p1 : "");
+  (void)mmkv->set(value, key);
 }
 
 void Mini::mmkvSet(char const*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, char const*, int)

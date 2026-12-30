@@ -48,8 +48,25 @@ void BlockElectricResist::onBlockAdded(World* a1, WCoord const& a2)
   return;
 }
 
-void BlockElectricResist::onBlockRemoved(World*, WCoord const&, int, int)
+void BlockElectricResist::onBlockRemoved(World* a1, WCoord const& a2, int, int)
 {
+  /* 先对六个邻接偏移逐一 notifyBlockSides, 再 updateAndPropagatePower, 最后六向 notifyWireNeighborsOfNeighborChange. */
+  for (int i = 0; i < 6; i++) {
+    WCoord neighbor;
+    neighbor.x = a2.x + g_DirectionCoord[i * 3];
+    neighbor.y = a2.y + g_DirectionCoord[i * 3 + 1];
+    neighbor.z = a2.z + g_DirectionCoord[i * 3 + 2];
+    a1->notifyBlockSides(reinterpret_cast<uintptr_t>(&neighbor), static_cast<int>(f0008_u32));
+  }
+  updateAndPropagatePower(a1, a2);
+  for (int i = 0; i < 6; i++) {
+    WCoord neighbor;
+    neighbor.x = a2.x + g_DirectionCoord[i * 3];
+    neighbor.y = a2.y + g_DirectionCoord[i * 3 + 1];
+    neighbor.z = a2.z + g_DirectionCoord[i * 3 + 2];
+    notifyWireNeighborsOfNeighborChange(a1, neighbor);
+  }
+  return;
 }
 
 void BlockElectricResist::onBlockPlacedBy(World* world, WCoord const& pos, ClientPlayer* player)

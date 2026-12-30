@@ -110,8 +110,18 @@ undefined4 WorldEmitterContainer::getGridByItemID(int arg1)
   return (undefined4)0;
 }
 
+// ---- clear @ 00dd4ea8
 void WorldEmitterContainer::clear()
 {
+  int const gridCount = static_cast<int>(getGridNum());
+  for (int i = 0; i < gridCount; ++i) {
+    BackPackGrid *const grid = reinterpret_cast<BackPackGrid *>(index2Grid(i));
+    if (grid == 0) continue;
+    if (grid->isEmpty()) continue;
+    grid->clear();
+    afterChangeGrid(static_cast<int>(grid->getIndex()));
+  }
+  return;
 }
 
 undefined4 WorldEmitterContainer::addItemByCount(int, int)
@@ -119,8 +129,29 @@ undefined4 WorldEmitterContainer::addItemByCount(int, int)
   return (undefined4)0;
 }
 
-void WorldEmitterContainer::removeItemByCount(int, int)
+// ---- removeItemByCount @ 00dd4f30
+void WorldEmitterContainer::removeItemByCount(int itemId, int count)
 {
+  int const gridCount = static_cast<int>(getGridNum());
+  for (int i = 0; i < gridCount; ++i) {
+    BackPackGrid *const grid = reinterpret_cast<BackPackGrid *>(index2Grid(i));
+    if (grid == 0) continue;
+    if (static_cast<int>(grid->getItemID()) != itemId) continue;
+
+    int const num = static_cast<int>(grid->getNum());
+    int const index = static_cast<int>(grid->getIndex());
+    if (count < num) {
+      grid->addNum(-count);
+      afterChangeGrid(index);
+      return;
+    }
+
+    count -= num;
+    grid->addNum(-num);
+    grid->clear();
+    afterChangeGrid(index);
+  }
+  return;
 }
 
 // ---- getGridNum @ 00dd4ae0

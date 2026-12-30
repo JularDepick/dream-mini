@@ -373,8 +373,24 @@ void WorldRenderer::setCloudDensity(int arg1)
   return;
 }
 
-void WorldRenderer::setGlobalEffectPos(int, int, int, int)
+// ---- setGlobalEffectPos @ 0x009f049c
+// 按实体 id 在全局效果红黑树中取节点, 未找到返回; 命中后把三个坐标按 6/6/14 的步长写进实体
+//  +8 / +0xc / +0x10, 再尾调其 vt[0x44] 刷新.
+void WorldRenderer::setGlobalEffectPos(int arg1, int arg2, int arg3, int arg4)
 {
+  char *const self = reinterpret_cast<char *>(this);
+  uintptr_t const header = (uintptr_t)self + 0x44;
+  uintptr_t const node = wrRbFind(header, (unsigned int)arg1);
+  if (node == header) {
+    return;
+  }
+  uintptr_t const obj = wrRbR(node + 0x14);
+  wrRbW(obj + 8, static_cast<unsigned int>(arg2) * 6);
+  wrRbW(obj + 0xc, static_cast<unsigned int>(arg3) * 6);
+  wrRbW(obj + 0x10, static_cast<unsigned int>(arg4) * 14);
+  uintptr_t const vptr = wrRbR(obj);
+  reinterpret_cast<void (*)(uintptr_t)>(
+      *reinterpret_cast<uintptr_t const *>(vptr + thVSlot<0x44>()))(obj);
 }
 
 // ---- setGlobalEffectScale @ 0x009f04e0

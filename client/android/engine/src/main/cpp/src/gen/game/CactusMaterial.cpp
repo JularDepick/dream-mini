@@ -3,6 +3,11 @@
 #include "gen/game/CactusMaterial.h"
 #include "gen/game/BaseSection.h"
 #include "gen/game/WCoord.h"
+#include "game/World.h"
+#include "game/ClientActor.h"
+
+static int32_t iTiClientActor = 0; /* 原库 GOT 槽 0x01bb68b8, typeinfo for ClientActor */
+static int32_t iTiClientItem = 0; /* 原库 GOT 槽 0x01bb6ad4, typeinfo for ClientItem */
 
 CactusMaterial::CactusMaterial()
 {
@@ -61,12 +66,31 @@ undefined4 CactusMaterial::onActorCollidedWithBlock(World*, WCoord const&, Clien
   return (undefined4)0;
 }
 
-void CactusMaterial::onActorWalking(World*, WCoord const&, ClientActor*)
+/* 0x00d99b54: actor 非空且不是掉落物(ClientItem, GOT 槽 0x01bb6ad4)时才吃伤害,
+   伤害值取 get_lua_const() 返回值 +0x10 的整数转浮点, 攻击类型 9. */
+void CactusMaterial::onActorWalking(World*, WCoord const&, ClientActor* actor)
 {
+  if (actor != 0) {
+    uintptr_t const item = __dynamic_cast(actor,
+        *reinterpret_cast<uint32_t *>(&iTiClientActor),
+        *reinterpret_cast<uint32_t *>(&iTiClientItem), 0);
+    if (item != 0) {
+      return;
+    }
+  }
+  actor->attackedFromType(9,
+                          (float)*(int32_t *)((uintptr_t)actor->get_lua_const() + 0x10), 0);
+  return;
 }
 
-void CactusMaterial::onNotify(World*, WCoord const&, int)
+/* 0x00d99d34: world->getWorldProxy() 交给 canStayOnPos, 站不住就 destroyBlock(&pos, 1, 0). */
+void CactusMaterial::onNotify(World* world, WCoord const& pos, int)
 {
+  if (canStayOnPos((WorldProxy *)(uintptr_t)world->getWorldProxy(), pos) != 0) {
+    return;
+  }
+  world->destroyBlock((uintptr_t)&pos, 1, 0);
+  return;
 }
 
 uint CactusMaterial::canPutOntoPos(WorldProxy*, WCoord const&)

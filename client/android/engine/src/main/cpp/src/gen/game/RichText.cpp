@@ -18,6 +18,11 @@ extern "C" void *g_pFrameMgr = 0;
 #include "gen/game/RRichTextBuilder.h"
 #include "gen/game/RichTextLine.h"
 #include "gen/game/UIObject.h"
+#include "gen/gnustl_abi.h"
+#include "gen/render/Ogre_ResourceManager.h"
+#include "gen/render/Ogre_SkinTextColorLoader.h"
+#include "ogre/core/OgreSingleton.h"
+#include <map>
 // FixedString 驻留池槽操作: 原库把 4 字节指针放在对象槽里, 沿用 Ogre::FixedString.
 #include <cstdarg>
 static inline uint32_t r51_fs_insert(...)
@@ -1325,8 +1330,27 @@ undefined4 RichText::OnInputMessage(Ogre::InputEvent const& p1)
 }
 
 // ---- FindFrameOnPoint @ 00f37064
-void RichText::FindFrameOnPoint(int, int, _cg_tmpl_std_vector_Frame_std_allocator_Frame&)
+void RichText::FindFrameOnPoint(int x, int y, _cg_tmpl_std_vector_Frame_std_allocator_Frame& vec)
 {
+  /* 未激活或滚动中不处理; 无链接模式交基类命中测试; 否则仅当点在链接内时把本框压入结果表. */
+  if (*reinterpret_cast<int8_t *>(thAt<0x29>(this)) == 0) {
+    return;
+  }
+  if (*reinterpret_cast<int8_t *>(thAt<0x1ac>(this)) != 0) {
+    return;
+  }
+  if (*reinterpret_cast<int8_t *>(thAt<0x2a>(this)) == 0) {
+    Frame::FindFrameOnPoint(x, y, vec);
+    return;
+  }
+  if (isMouseInLink(x, y) == 0) {
+    Frame::FindFrameOnPoint(x, y, vec);
+    return;
+  }
+  gnustl_abi::Vec &v = *reinterpret_cast<gnustl_abi::Vec *>(&vec);
+  uint32_t const at = gnustl_abi::vec_push_slot(v, 4);
+  *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(at)) =
+      static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this));
 }
 
 // ---- AddRenderText @ 00f32418
@@ -3188,8 +3212,23 @@ void RichText::initOneFaceUVStartPoint(RFPoint&, RichTextFace*, unsigned int)
 }
 
 // ---- initOnePictureUVStartPoint @ 00f34400
-void RichText::initOnePictureUVStartPoint(RFPoint&, PictureData*, RichTextPicture*, unsigned int)
+void RichText::initOnePictureUVStartPoint(RFPoint& p1, PictureData* p2, RichTextPicture* p3,
+                                          unsigned int p4)
 {
+  /* 图元分格: 行列非 1 时 格号 = ((序号 - 起始序号) / 列数) % 行数; 再按格宽取 UV 起点. */
+  uint32_t cell = 0;
+  uint32_t const rows = *thAt<0x1c, uint32_t>(p3);
+  if (rows != 1) {
+    uint32_t const base = *thAt<0x24, uint32_t>(p3);
+    uint32_t const cols = *thAt<0x20, uint32_t>(p3);
+    uint32_t const q = (p4 - base) / cols;
+    cell = q % rows;
+  }
+  int32_t const x0 = *thAt<0x10, int32_t>(p2);
+  int32_t const y0 = *thAt<0x14, int32_t>(p2);
+  int32_t const cellW = *thAt<0x18, int32_t>(p2);
+  *reinterpret_cast<float *>(&p1) = static_cast<float>(x0 + static_cast<int32_t>(cell) * cellW);
+  *reinterpret_cast<float *>(reinterpret_cast<char *>(&p1) + 4) = static_cast<float>(y0);
 }
 
 // ---- isMouseInLink @ 00f32b94
@@ -3254,8 +3293,29 @@ char RichText::isMouseInLink(int n1, int n2)
 }
 
 // ---- parseUISkinTextColor @ 00f35964
-void RichText::parseUISkinTextColor(Ogre::ColorQuad&)
+void RichText::parseUISkinTextColor(Ogre::ColorQuad& a1)
 {
+  /* 资源管理器 +0x38 的字符串长度 > 2 时才做皮肤换色: 先查 this+0x22c 的红黑树缓存,
+     命中即写回缓存值; 未命中向 SkinTextColorLoader 取替换色, 写回并记入缓存. */
+  Ogre::ResourceManager *const rm = Ogre::Singleton<Ogre::ResourceManager>::ms_Singleton;
+  uint32_t const strSlot = *thAt<0x38, uint32_t>(rm);
+  uint32_t const len = *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(strSlot) - 0xc);
+  if (len <= 2) {
+    return;
+  }
+  uint32_t const key = *reinterpret_cast<uint32_t *>(&a1);
+  std::map<uint32_t, uint32_t> *const cache =
+      reinterpret_cast<std::map<uint32_t, uint32_t> *>((char *)this + 0x22c);
+  std::map<uint32_t, uint32_t>::iterator const it = cache->find(key);
+  if (it != cache->end()) {
+    *reinterpret_cast<uint32_t *>(&a1) = it->second;
+    return;
+  }
+  uint32_t const replaced = static_cast<uint32_t>(
+      Ogre::Singleton<Ogre::SkinTextColorLoader>::ms_Singleton->getReplaceColor(key));
+  *reinterpret_cast<uint32_t *>(&a1) = replaced;
+  (*cache)[key] = replaced;
+  return;
 }
 
 // ---- resizeRichHeight @ 00f3308c

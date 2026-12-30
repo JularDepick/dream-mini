@@ -30,7 +30,7 @@ public:
   uint32_t uniAchievementFinish(int n1);
   void findWorldDesc(int64_t v1);
   uint32_t toggleWorldType(int64_t v1);
-  void getCurWorldDesc();
+  uint32_t getCurWorldDesc();
   void syncWorldDesc(int64_t v1, char c2);
   int requestEnterGame2New();
   void createSelectRoleWorld();

@@ -7,6 +7,9 @@
 #include "gen/physics/physx_BigConvexData.h"
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
 #include "gen/render/Ogre_PhysXScene.h"
+#include "gen/game/BlockMaterialMgr.h"
+#include "game/gt13_globals.h"
+#include "game/gt13_rt.h"
 
 // ---- MeasureDistanceMaterial @ 006ca678 ----
 MeasureDistanceMaterial::MeasureDistanceMaterial()
@@ -20,8 +23,16 @@ MeasureDistanceMaterial::~MeasureDistanceMaterial()
 {
 }
 
-void MeasureDistanceMaterial::init(int)
+/* 原库 0x006cb288: 先 ModelBlockMaterial::init, 再用常量名 "distance_line" 与定义 +0x1c4 的渲染分类
+   向材质管理器单例建渲染材质 (实参 1/BlockDrawType 5/0/0), 返回值存 +0xa8. */
+void MeasureDistanceMaterial::init(int n1)
 {
+  ModelBlockMaterial::init(n1);
+  BlockMaterialMgr *mgr = reinterpret_cast<BlockMaterialMgr *>((uintptr_t)g_gt13BlockMaterialMgrSingleton);
+  *thAt<0xa8, uint32_t>(this) = static_cast<uint32_t>(mgr->createRenderMaterial(
+      "distance_line",
+      reinterpret_cast<GameMod *>((uintptr_t)gt13DefRenderClass(*thAt<0xc, uint32_t>(this))), 1,
+      static_cast<BlockDrawType>(5), 0, 0));
 }
 
 // ---- getClassName @ 0x006ca3d0

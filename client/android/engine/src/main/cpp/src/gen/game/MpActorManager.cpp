@@ -8,6 +8,7 @@
 #include "gen/th_abi.h"
 #include "game/cm_rt.h"
 #include "ogre/core/OgreLog.h"
+#include "pb/generated/game_ch_pb.h"
 #include <cstdint>
 
 static int32_t g_mamTiClientActor = 0;   /* 原库 GOT 槽 0x01bb68b8, typeinfo for ClientActor */
@@ -96,8 +97,26 @@ void MpActorManager::removeTrackingPlayer(ClientPlayer* player)
   return;
 }
 
-void MpActorManager::revivePlayer(ClientPlayer*)
+// ---- revivePlayer @ 0x00a8d120 ----
+// 原库: 玩家非空时组 PB_ActorReviveCH, 取玩家 +0xe0 的 64 位编号写入 ObjID, Type=1,
+// 经 GameNetManager 以可靠级 3 / 优先级 1 发主机, 结束后析构消息.
+void MpActorManager::revivePlayer(ClientPlayer* player)
 {
+  if (player == 0) {
+    return;
+  }
+  game::ch::PB_ActorReviveCH pb;
+  uint32_t const low = *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(player) + 0xe0);
+  uint32_t const high = *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(player) + 0xe4);
+  pb.set_ObjID((static_cast<uint64_t>(high) << 32) | low);
+  pb.set_Type(1);
+  GameNetManager *const net = GameNetManager::getInstance();
+  if (net != 0) {
+    net->sendToHost(game::common::PB_ACTOR_REVIVE_CH,
+        *reinterpret_cast<google::protobuf::Message const *>(&pb), 0,
+        static_cast<PacketReliability>(3), static_cast<PacketPriority>(1));
+  }
+  return;
 }
 
 void MpActorManager::sendMsgToNearPlayers(game::common::ePBMsgCode, google::protobuf::Message const&, WCoord const&, int, bool, PacketReliability)

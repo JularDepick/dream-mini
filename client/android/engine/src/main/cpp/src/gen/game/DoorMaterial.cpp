@@ -2,6 +2,20 @@
 // class: DoorMaterial
 #include "gen/game/DoorMaterial.h"
 #include "gen/th_abi.h"
+#include "gen/game/BlockMaterial.h"
+#include "gen/game/BlockMaterialMgr.h"
+#include "gen/game/WCoord.h"
+#include "gen/game/ActorVehicleAssemble.h"
+#include "gen/physics/CollisionDetect.h"
+#include "game/World.h"
+#include "ogre/core/OgreSingleton.h"
+#include <cstdio>
+
+class VehicleWorld;
+
+/* 原库源 typeinfo 槽 (镜像 0x01bb6bc0 / 0x01bb6bc4), 运行期填充; 恒等 __dynamic_cast 只取占位. */
+static int32_t g_dmTiWorld = 0;
+static int32_t g_dmTiVehicleWorld = 0;
 
 // ---- DoorMaterial @ 00da1cbc ----
 DoorMaterial::DoorMaterial()
@@ -15,8 +29,23 @@ DoorMaterial::~DoorMaterial()
 {
 }
 
-void DoorMaterial::init(int)
+// ---- init @ 0x00da26f0
+void DoorMaterial::init(int arg1)
 {
+  ModelBlockMaterial::init(arg1);
+  /* 与 LeverMaterial::init 同形: 无渲染物化开关置位时不再建材质. */
+  if (BlockMaterial::m_LoadOnlyLogic != 0) {
+    return;
+  }
+  /* 方块定义(+0xc)的 +0xb0 是名称串, +0x1c4 是所属 GameMod; 门用 "_upper" 后缀. */
+  uint32_t const def = f000c_u32;
+  char name[0x100];
+  std::sprintf(name, "%s_upper", (char const *)(uintptr_t)(*(uint32_t *)(uintptr_t)(def + 0xb0)));
+  BlockMaterialMgr *const mgr = Ogre::Singleton<BlockMaterialMgr>::ms_Singleton;
+  /* 第四个实参是 getDrawType(): 原库按虚槽取到本类实现(DoorMaterial::getDrawType 恒 1)时
+     直接内联常量 1, 否则走虚调用, 这里按虚调用写. */
+  f00a8_u32 = (uint32_t)mgr->createRenderMaterial(name,
+      (GameMod *)(uintptr_t)(*(uint32_t *)(uintptr_t)(def + 0x1c4)), 1, (BlockDrawType)getDrawType(), 0, 0);
 }
 
 // ---- getClassName @ 0x00da1944
@@ -40,8 +69,56 @@ undefined4 DoorMaterial::createBlockProtoMesh(int)
   return (undefined4)0;
 }
 
-void DoorMaterial::createCollideData(CollisionDetect*, World*, WCoord const&)
+// ---- createCollideData @ 0x00da2000
+void DoorMaterial::createCollideData(CollisionDetect* arg1, World* arg2, WCoord const& arg3)
 {
+  /* 原库先解析放置数据得到朝向(0..3), 再以 1/100 格为单位给出该朝向的薄板包围盒;
+     零向与二向直接复用格点本身作为下界, 一向与三向另建下界. */
+  bool b9;
+  bool b10;
+  bool b11;
+  uint32_t const dir = ParseDoorData(arg2, arg3, b9, b10, b11);
+  int32_t const x = arg3.x * 100;
+  int32_t const y = arg3.y * 100;
+  int32_t const z = arg3.z * 100;
+  WCoord base;
+  base.x = x;
+  base.y = y;
+  base.z = z;
+  WCoord mn;
+  WCoord mx;
+  switch (dir) {
+  case 0:
+    mx.x = x + 0xc;
+    mx.y = y + 0x64;
+    mx.z = z + 0x64;
+    arg1->addObstacle(base, mx);
+    break;
+  case 1:
+    mn.x = x + 0x58;
+    mn.y = y;
+    mn.z = z;
+    mx.x = x + 0x64;
+    mx.y = y + 0x64;
+    mx.z = z + 0x64;
+    arg1->addObstacle(mn, mx);
+    break;
+  case 2:
+    mx.x = x + 0x64;
+    mx.y = y + 0x64;
+    mx.z = z + 0xc;
+    arg1->addObstacle(base, mx);
+    break;
+  case 3:
+    mn.x = x;
+    mn.y = y;
+    mn.z = z + 0x58;
+    mx.x = x + 0x64;
+    mx.y = y + 0x64;
+    mx.z = z + 0x64;
+    arg1->addObstacle(mn, mx);
+    break;
+  }
 }
 
 uint DoorMaterial::canBlocksMovement(World* world, WCoord const& pos)
@@ -104,8 +181,12 @@ void DoorMaterial::ignoreCheckUpBlockWhenNotify(bool arg1)
   return;
 }
 
-void DoorMaterial::getBaseTexName(char*, BlockDef const*, int&)
+void DoorMaterial::getBaseTexName(char* arg1, BlockDef const* arg2, int& arg3)
 {
+  /* 原库先把引用位输出置 1, 再按 "%s_lower" 拼底纹名; 尾段以 r0 回送缓冲区,
+     头签名登记为 void, 故此处只写缓冲区. */
+  arg3 = 1;
+  std::sprintf(arg1, "%s_lower", (char const *)(uintptr_t)(*(uint32_t *)(uintptr_t)((uint32_t)(uintptr_t)arg2 + 0xb0)));
 }
 
 uint DoorMaterial::ParseDoorData(BaseSection*, WCoord const&, bool&, bool&, bool&)
@@ -135,12 +216,46 @@ undefined4 DoorMaterial::newObject()
   return (undefined4)(uintptr_t)new DoorMaterial();
 }
 
-void DoorMaterial::onPoweredBlockChange(World*, WCoord const&, bool)
+// ---- onPoweredBlockChange @ 0x00da2320
+void DoorMaterial::onPoweredBlockChange(World* arg1, WCoord const& arg2, bool arg3)
 {
+  /* 原库先解析三个状态位; 第二个状态位与开关实参相同则不动. 否则把本格与上下相邻格
+     (按第一个状态位取 -1 或 +1) 的放置数据第 3 位取反写回; 车辆世界里再把这两格的
+     形变网格各同步一次. */
+  bool b9;
+  bool b10;
+  bool b11;
+  ParseDoorData(arg1, arg2, b9, b10, b11);
+  if (b10 == arg3) {
+    return;
+  }
+  uintptr_t const here = reinterpret_cast<uintptr_t>(&arg2);
+  arg1->setBlockData(here, arg1->getBlockData(here) ^ 8, 3);
+  WCoord next;
+  next.x = arg2.x;
+  next.y = arg2.y + (b9 ? -1 : 1);
+  next.z = arg2.z;
+  uintptr_t const there = reinterpret_cast<uintptr_t>(&next);
+  arg1->setBlockData(there, arg1->getBlockData(there) ^ 8, 3);
+  if (arg1->isVehicleWorld() == 0) {
+    return;
+  }
+  VehicleWorld* const vw = reinterpret_cast<VehicleWorld*>(__dynamic_cast(
+      reinterpret_cast<void*>(arg1),
+      *(uint32_t*)(uintptr_t)&g_dmTiWorld,
+      *(uint32_t*)(uintptr_t)&g_dmTiVehicleWorld, 0));
+  ActorVehicleAssemble* const asm_ = reinterpret_cast<ActorVehicleAssemble*>(
+      *thAt<0x614, uint32_t>(vw));
+  /* 原编译器把 WCoord 按值铺在 r1..r3 上传参, 头签名登记为 uintptr_t, 这里送坐标地址. */
+  asm_->changeDistortionmesh(there);
+  asm_->changeDistortionmesh(here);
 }
 
 void DoorMaterial::sendBroadCast(World*, WCoord const&)
 {
+  /* 原库 0x00da2868: 只在非远端世界且账号管理器就绪时, 用 game::hc::PB_DoorDataHC
+     填出坐标后经 GameNetManager 广播. 该 protobuf 消息类在本仓只有前置声明,
+     拿不到构造函数与字段布局, 保持空体. */
 }
 
 static_assert(sizeof(DoorMaterial_layout32) == 240, "sizeof mismatch for DoorMaterial");

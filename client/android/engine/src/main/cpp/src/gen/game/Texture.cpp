@@ -61,8 +61,12 @@ void Texture::ChangeTexUVWidth(int arg1)
   return;
 }
 
-void Texture::ChangeTextureTemplate(char const*)
+// ---- ChangeTextureTemplate @ 0x00f43018 ----
+void Texture::ChangeTextureTemplate(char const* arg1)
 {
+  /* 原库在栈上按 C 串构造临时 std::string, 转交 SetTextureTemplate 后析构回收. */
+  SetTextureTemplate(std::string(arg1 != 0 ? arg1 : ""));
+  return;
 }
 
 // ---- CopyMembers @ 00f3e63c ----

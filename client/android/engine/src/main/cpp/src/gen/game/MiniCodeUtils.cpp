@@ -2,6 +2,7 @@
 // class: MiniCodeUtils
 #include "gen/game/MiniCodeUtils.h"
 #include "gen/data/jsonxx_Array.h"
+#include "gen/gnustl_abi.h"
 
 MiniCodeUtils::MiniCodeUtils()
 {
@@ -18,8 +19,21 @@ void MiniCodeUtils::basic_string(jsonxx::Array, int)
 {
 }
 
-void MiniCodeUtils::changeBackSlash(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
+// ---- changeBackSlash @ 0x00fcde58 ----
+void MiniCodeUtils::changeBackSlash(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char& param_2)
 {
+  /* COW 串先取得独占 rep, 再逐字符把反斜杠 '\\' 替换为斜杠 '/'. */
+  uint32_t &slot = *reinterpret_cast<uint32_t *>(&param_2);
+  uint32_t p = gnustl_abi::detach(slot);
+  slot = p;
+  uint32_t const n = gnustl_abi::length(p);
+  char *d = reinterpret_cast<char *>(static_cast<uintptr_t>(p));
+  for (uint32_t i = 0; i < n; ++i) {
+    if (d[i] == '\\') {
+      d[i] = '/';
+    }
+  }
+  return;
 }
 
 bool MiniCodeUtils::compressFolder(char const*, char const*)

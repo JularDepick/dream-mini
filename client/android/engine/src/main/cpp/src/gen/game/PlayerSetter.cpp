@@ -85,12 +85,21 @@ void PlayerSetter::setBaseItem(int, int, int)
 {
 }
 
-void PlayerSetter::setBaseModel(char const*, float)
+void PlayerSetter::setBaseModel(char const* a1, float a2)
 {
+  // 原库 0x79e27c: 先取参数字符串长度, 再向 +0x04 的 COW 串槽区间赋值, 最后把浮点写入 +0x0c.
+  gnustl_abi::assign_range(*reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(this) + 4), a1,
+                           static_cast<uint32_t>(::strlen(a1)));
+  *reinterpret_cast<float *>(reinterpret_cast<char *>(this) + 0x0c) = a2;
+  return;
 }
 
-void PlayerSetter::setBaseModelData(char const*)
+void PlayerSetter::setBaseModelData(char const* a1)
 {
+  // 原库 0x79e298: 取参数字符串长度后向 +0x10 的 COW 串槽区间赋值.
+  gnustl_abi::assign_range(*reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(this) + 0x10), a1,
+                           static_cast<uint32_t>(::strlen(a1)));
+  return;
 }
 
 uint PlayerSetter::setBaseModelDataById(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)

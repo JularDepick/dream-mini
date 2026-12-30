@@ -2,6 +2,8 @@
 // class: SSEventDefault
 #include "gen/game/SSEventDefault.h"
 #include "gen/game/ObserverEventRegisterIns.h"
+#include "gen/game/ObserverEvent.h"
+#include "gen/lua/ScriptSupportMgr.h"
 #include "gen/th_abi.h"
 #include "gen/game/ClientActor.h"
 #include "gen/game/FloatingTextMgr.h"
@@ -30,16 +32,53 @@ void SSEventDefault::LoadEvents()
   return;
 }
 
-void SSEventDefault::OnPlayerEnter(char const*, ObserverEvent const*)
+// ---- OnPlayerEnter @ 00f8d05c ----
+// 原库: 事件对象事件体须为正 32 位整数, 才以 "i" 格式转给 lua 模块 SSMgrPlayer:OnPlayerEnter.
+void SSEventDefault::OnPlayerEnter(char const*, ObserverEvent const* event)
 {
+  if (event == 0) {
+    return;
+  }
+  long long objId = 0;
+  if (!event->GetData_EventObj(objId)) {
+    return;
+  }
+  if (objId <= 0 || objId > 0x7fffffffLL) {
+    return;
+  }
+  ScriptSupportMgr::CallModuleFunction("SSMgrPlayer", "OnPlayerEnter", "i", (int)objId);
 }
 
-void SSEventDefault::OnPlayerJoinTeam(char const*, ObserverEvent const*)
+// ---- OnPlayerJoinTeam @ 00f8d12c ----
+void SSEventDefault::OnPlayerJoinTeam(char const*, ObserverEvent const* event)
 {
+  if (event == 0) {
+    return;
+  }
+  long long objId = 0;
+  if (!event->GetData_EventObj(objId)) {
+    return;
+  }
+  if (objId <= 0 || objId > 0x7fffffffLL) {
+    return;
+  }
+  ScriptSupportMgr::CallModuleFunction("SSMgrPlayer", "OnPlayerJoinTeam", "i", (int)objId);
 }
 
-void SSEventDefault::OnPlayerLeave(char const*, ObserverEvent const*)
+// ---- OnPlayerLeave @ 00f8d0c4 ----
+void SSEventDefault::OnPlayerLeave(char const*, ObserverEvent const* event)
 {
+  if (event == 0) {
+    return;
+  }
+  long long objId = 0;
+  if (!event->GetData_EventObj(objId)) {
+    return;
+  }
+  if (objId <= 0 || objId > 0x7fffffffLL) {
+    return;
+  }
+  ScriptSupportMgr::CallModuleFunction("SSMgrPlayer", "OnPlayerLeave", "i", (int)objId);
 }
 
 // ---- ReleaseEvents @ 0x00f8d494 ----

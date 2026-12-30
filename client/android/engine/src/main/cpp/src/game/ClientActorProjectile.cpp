@@ -8,6 +8,9 @@
 #include "gp8_rt.h"
 #include "gp8_globals.h"
 #include "ClientActorProjectile.h"
+#include "gen/render/Ogre_Entity.h"
+#include "gen/render/Ogre_FixedString.h"
+#include "gen/render/Ogre_Vector3.h"
 
 ClientActorProjectile::ClientActorProjectile()
 {
@@ -166,7 +169,15 @@ void ClientActorProjectile::setBeShootedActor(uintptr_t p1)
   fld_0x204_u32() = p1 ? *(uint32_t *)(p1 + 0xe4) : 0;
 }
 
-void ClientActorProjectile::setMotionScale(uintptr_t, float) {}
+// ---- setMotionScale @ 00d6e9f8
+void ClientActorProjectile::setMotionScale(uintptr_t p1, float f2)
+{
+  uintptr_t entity = gpGetPtrSlot(fld_0x1f4_u32());
+  if (entity != 0) {
+    Ogre::Vector3 scale(f2, f2, f2);
+    reinterpret_cast<Ogre::Entity *>(entity)->setMotionScale(reinterpret_cast<char const *>(p1), scale);
+  }
+}
 
 // ---- setProperty @ 00d6ea64
 void ClientActorProjectile::setProperty(int n1, int n2, const int *p3)
@@ -203,7 +214,24 @@ void ClientActorProjectile::setShootingActor(uintptr_t p1)
 }
 
 uintptr_t ClientActorProjectile::shootProjectileAuto(int, uintptr_t, uintptr_t, uintptr_t, float, float, int64_t) { return 0; }
-void ClientActorProjectile::stopEntityModelAnim(int) {}
+// ---- stopEntityModelAnim @ 00d6ed48
+void ClientActorProjectile::stopEntityModelAnim(int n1)
+{
+  uintptr_t entity = gpGetPtrSlot(fld_0x1f4_u32());
+  if (entity != 0) {
+    if (n1 == -1) reinterpret_cast<Ogre::Entity *>(entity)->stopAnim();
+    else reinterpret_cast<Ogre::Entity *>(entity)->stopAnim(n1);
+  }
+}
 void ClientActorProjectile::stopMotion() {}
-void ClientActorProjectile::stopMotion(uintptr_t) {}
+// ---- stopMotion @ 00d6e9c0
+void ClientActorProjectile::stopMotion(uintptr_t p1)
+{
+  uintptr_t entity = gpGetPtrSlot(fld_0x1f4_u32());
+  if (entity != 0) {
+    char *const token = Ogre::FixedString::insert(reinterpret_cast<char const *>(p1), -1);
+    reinterpret_cast<Ogre::Entity *>(entity)->stopMotion(Ogre::FixedString(token));
+    Ogre::FixedString::release(token);
+  }
+}
 void ClientActorProjectile::useItemSkill(uintptr_t, uintptr_t, int) {}

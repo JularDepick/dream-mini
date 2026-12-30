@@ -6,6 +6,7 @@
 #include "game/gp8_rt.h"
 #include "gen/render/Ogre_RigidBaseActor.h"
 #include "ogre/core/OgreVector3.h"
+#include "ogre/core/OgreLog.h"
 #include "gen/render/Ogre_Quaternion.h"
 #include "gen/physics/physx_PxVehicleDriveDynData.h"
 #include "gen/th_abi.h"
@@ -400,8 +401,15 @@ void VehicleAssembleLocoMotion::unsetFocus()
   return;
 }
 
-void VehicleAssembleLocoMotion::updateVehiclePhysic(_cg_tmpl_std_vector_Ogre_VehicleCreateMesh_std_allocator_Ogre_VehicleCreateMesh_const const&, _cg_tmpl_std_vector_Ogre_VehicleCreateParam_std_allocator_Ogre_VehicleCreateParam&, _cg_tmpl_std_vector_Ogre_JointCreateParam_std_allocator_Ogre_JointCreateParam&, _cg_tmpl_std_vector_Ogre_DynamicCreateParam_std_allocator_Ogre_DynamicCreateParam&, _cg_tmpl_std_vector_VehicleRopeNode_std_allocator_VehicleRopeNode)
+void VehicleAssembleLocoMotion::updateVehiclePhysic(_cg_tmpl_std_vector_Ogre_VehicleCreateMesh_std_allocator_Ogre_VehicleCreateMesh_const const& a1, _cg_tmpl_std_vector_Ogre_VehicleCreateParam_std_allocator_Ogre_VehicleCreateParam& a2, _cg_tmpl_std_vector_Ogre_JointCreateParam_std_allocator_Ogre_JointCreateParam& a3, _cg_tmpl_std_vector_Ogre_DynamicCreateParam_std_allocator_Ogre_DynamicCreateParam& a4, _cg_tmpl_std_vector_VehicleRopeNode_std_allocator_VehicleRopeNode a5)
 {
+  /* 先虚调 vt[26] detachPhysActor 清旧刚体, 再转发 attachPhysVehicleArticulations(..., 空, 空),
+     末尾两条 Ogre 日志(源文件/行号 0x865/级别 2) */
+  detachPhysActor();
+  attachPhysVehicleArticulations(a1, a2, a3, a4, a5, nullptr, nullptr);
+  Ogre::LogSetCurParam("F:/trunk/env2/client/miniGame/iworld/actors/VehicleAssembleLocoMotion.", 0x865, 2);
+  Ogre::LogMessage("attachPhysVehicleArticulations end");
+  return;
 }
 
 static_assert(sizeof(VehicleAssembleLocoMotion_layout32) == 604, "sizeof mismatch for VehicleAssembleLocoMotion");

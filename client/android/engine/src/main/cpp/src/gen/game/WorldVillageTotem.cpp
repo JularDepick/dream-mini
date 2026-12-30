@@ -4,6 +4,9 @@
 #include "gen/game/WCoord.h"
 #include "gen/th_abi.h"
 #include "gen/th_abi.h"
+#include "gen/game/_rebuild32.h"
+#include "gen/game/World.h"
+#include "gen/game/EffectManager.h"
 
 WorldVillageTotem::WorldVillageTotem()
 {
@@ -27,6 +30,14 @@ void WorldVillageTotem::enterWorld(World*)
 
 void WorldVillageTotem::leaveWorld()
 {
+  /* 原库 0x00728708: 先对 +0x20 的 World 取虚槽 vt[8] (+0x20) 得 EffectManager,
+     再用 getEffectPos() 的结果调 stopParticleEffect("FiterNew", pos), 最后转基类 leaveWorld. */
+  World *const world = reinterpret_cast<World *>(rbGetPtrSlot(*thAt<0x20, uint32_t>(this)));
+  EffectManager *const em =
+      reinterpret_cast<EffectManager *>(static_cast<uintptr_t>(world->getEffectMgr()));
+  WCoord const pos = getEffectPos();
+  em->stopParticleEffect("FiterNew", pos);
+  WorldContainer::leaveWorld();
 }
 
 // ---- getObjType @ 0071c914

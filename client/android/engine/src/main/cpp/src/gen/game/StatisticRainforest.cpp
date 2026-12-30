@@ -3,10 +3,17 @@
 #include "gen/game/StatisticRainforest.h"
 #include "gen/th_abi.h"
 #include "gen/game/StatisticBlockUsedNum.h"
+#include "gen/game/StatisticSpecialScene.h"
 #include "gen/game/StatisticTempleScene.h"
 #include "gen/game/StatisticBaldachineScene.h"
+#include "gen/game/PlayerControl.h"
+#include "gen/game/WCoord.h"
+#include "game/ClientAccountMgr.h"
 #include "gen/net/netrt_globals.h"
+#include "gen/render/Ogre_ScriptVM.h"
+#include "common/stubs.h"
 #include <cstdio>
+#include <map>
 
 static intptr_t iRam00a36d60 = 0;
 
@@ -161,8 +168,40 @@ void StatisticRainforest::onCondition_PlayerKillMonster(int a1)
   statisticToWorldWithCommonParams(0x455, buf, "1");
 }
 
-void StatisticRainforest::onCondition_PlayerMove(World*, int, WCoord const&)
+// ---- onCondition_PlayerMove @ 0xa3853c ----
+// 原库: 玩家是自己 (pc->getUin == arg2) 时按 +0x64/+0x88 两处标记各自累计 +0x68/+0x8c;
+// ENTER_TICK_COUNT > 29 时置回 30, 以 arg2 为键在 +0x18 的 std::map<int, WCoord> 查坐标,
+// 缺失或变化才写入并依次通知三类特殊场景的 onPlayerPosChange; 否则 ENTER_TICK_COUNT + 1.
+void StatisticRainforest::onCondition_PlayerMove(World* world, int arg2, WCoord const& pos)
 {
+  PlayerControl *const pc = netrt::gsingleton<PlayerControl>(netrt::kSlotPlayerCtrl);
+  if (pc != 0 && (int)pc->getUin() == arg2) {
+    if (f0064_u8 != 0) {
+      ++f0068_u32;
+    }
+    if (f0088_u8 != 0) {
+      ++f008c_u32;
+    }
+  }
+  if (ENTER_TICK_COUNT > 29) {
+    ENTER_TICK_COUNT = 30;
+    char *const base = reinterpret_cast<char *>(this);
+    std::map<int, WCoord> *const positions = reinterpret_cast<std::map<int, WCoord> *>(base + 0x18);
+    std::map<int, WCoord>::iterator it = positions->find(arg2);
+    if (it != positions->end() &&
+        it->second.x == pos.x && it->second.y == pos.y && it->second.z == pos.z) {
+      return;
+    }
+    (*positions)[arg2] = pos;
+    reinterpret_cast<StatisticSpecialScene *>(base + 0x48)
+        ->StatisticSpecialScene::onPlayerPosChange(arg2, pos, world);
+    reinterpret_cast<StatisticTempleScene *>(base + 0x6c)
+        ->StatisticTempleScene::onPlayerPosChange(arg2, pos, world);
+    reinterpret_cast<StatisticBaldachineScene *>(base + 0xa0)
+        ->StatisticTempleScene::onPlayerPosChange(arg2, pos, world);
+    return;
+  }
+  ++ENTER_TICK_COUNT;
 }
 
 // ---- onCondition_RemoveBlock @ 00a38bd0 ----
@@ -188,20 +227,86 @@ void StatisticRainforest::onCondition_TerrgenGenerate(Chunk*)
 {
 }
 
-void StatisticRainforest::reportKillBossByOldInterface(int)
+// ---- reportKillBossByOldInterface @ 0xa36d64 ----
+// 原库: 玩家对象或 +0x90 组件为空, 或组件虚槽 vt[2] 非 0 时直接返回; 否则把当前世界
+// 描述对象 +0x80 的编号与形参各 sprintf 成十进制串, 再以
+// (玩家指针, uin, 30000, "", 世界类型, 形参串, 世界描述串, 5 个空串) 上报统计.
+void StatisticRainforest::reportKillBossByOldInterface(int arg1)
 {
+  void *const pcObj = netrt::gsingleton<void>(netrt::kSlotPlayerCtrl);
+  if (pcObj == 0) {
+    return;
+  }
+  uintptr_t const comp = *reinterpret_cast<uint32_t const *>(reinterpret_cast<char *>(pcObj) + 0x90);
+  if (comp == 0) {
+    return;
+  }
+  uintptr_t const vptr = *reinterpret_cast<uintptr_t const *>(comp);
+  int const skip = reinterpret_cast<int (*)(uintptr_t)>(
+      *reinterpret_cast<uintptr_t const *>(vptr + thVSlot<0x8>()))(comp);
+  if (skip != 0) {
+    return;
+  }
+  char descBuf[8] = {0};
+  char idBuf[32] = {0};
+  ClientAccountMgr *const acct = netrt::accountMgr();
+  if (acct != 0) {
+    uintptr_t const desc = static_cast<uintptr_t>(acct->getCurWorldDesc());
+    if (desc != 0) {
+      std::sprintf(descBuf, "%d", (int)*reinterpret_cast<uint32_t *>(desc + 0x80));
+    }
+  }
+  std::sprintf(idBuf, "%d", arg1);
+  PlayerControl *const pc = reinterpret_cast<PlayerControl *>(pcObj);
+  int const uin = (int)pc->getUin();
+  int const worldType = (int)pc->getCurWorldType();
+  stub_PlayerControl_statisticToWorld(pc, uin, 30000, "", worldType, idBuf, descBuf,
+      "", "", "", "", "");
 }
 
 void StatisticRainforest::save(WorldMapData*)
 {
 }
 
-void StatisticRainforest::statisticToWorld(int, char const*, char const*, char const*, char const*, char const*, char const*, char const*)
+// ---- statisticToWorld @ 0xa36eb4 ----
+// 原库: 先用脚本开关 if_open_statistic_by_world("i>b", 编号) 判断是否开启统计, 关闭则返回;
+// 开启则调 statisticsGameEventNew("isssssss", 编号, 7 个串).
+void StatisticRainforest::statisticToWorld(int arg1, char const* s1, char const* s2, char const* s3,
+    char const* s4, char const* s5, char const* s6, char const* s7)
 {
+  uint8_t opened = 1;
+  Ogre::ScriptVM::game()->callFunction("if_open_statistic_by_world", "i>b", arg1, &opened);
+  if (opened == 0) {
+    return;
+  }
+  Ogre::ScriptVM::game()->callFunction("statisticsGameEventNew", "isssssss", arg1,
+      s1, s2, s3, s4, s5, s6, s7);
 }
 
-void StatisticRainforest::statisticToWorldWithCommonParams(int, char const*, char const*)
+// ---- statisticToWorldWithCommonParams @ 0x00a36f2c ----
+// 原库: 取当前世界描述, 把 mapId/描述编号/地图编号/是否自己的图各自 sprintf 成十进制串,
+// 账号 +0xd4 计数大于 0 时组别取 "multi" 否则 "single", 最后连同两个形参串上报统计.
+void StatisticRainforest::statisticToWorldWithCommonParams(int arg1, char const* s1, char const* s2)
 {
+  char uinBuf[0x40] = {0};
+  char descBuf[0x20] = {0};
+  char ownBuf[0x20] = {0};
+  char mapBuf[0x28] = {0};
+
+  ClientAccountMgr *const acct = netrt::accountMgr();
+  uintptr_t const desc = acct != 0 ? static_cast<uintptr_t>(acct->getCurWorldDesc()) : 0;
+  if (desc != 0) {
+    std::sprintf(uinBuf, "%lld", static_cast<long long>(getMapId()));
+    std::sprintf(descBuf, "%d", *reinterpret_cast<int const*>(desc + 0x10));
+    std::sprintf(mapBuf, "%d", *reinterpret_cast<int const*>(desc + 0x80));
+  }
+  std::sprintf(ownBuf, "%d", static_cast<int>(getIsOwnMap()));
+
+  char const *group = "single";
+  if (acct != 0 && acct->fld_0xd4_i32() > 0) {
+    group = "multi";
+  }
+  statisticToWorld(arg1, uinBuf, ownBuf, descBuf, group, mapBuf, s1, s2);
 }
 
 unsigned int StatisticRainforest::ENTER_TICK_COUNT = 0;
