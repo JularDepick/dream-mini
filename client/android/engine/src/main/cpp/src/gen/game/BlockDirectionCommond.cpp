@@ -3,6 +3,9 @@
 #include "gen/game/BlockDirectionCommond.h"
 #include "gen/game/BaseSection.h"
 #include "gen/th_abi.h"
+#include "game/WorldManager.h"
+#include "game/phys_globals.h"
+#include "game/World.h"
 
 BlockDirectionCommond::BlockDirectionCommond()
 {
@@ -28,12 +31,27 @@ int BlockDirectionCommond::getClassName() const
   return (int)(uintptr_t)"BlockDirectionCommond";
 }
 
-void BlockDirectionCommond::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+void BlockDirectionCommond::createBlockMesh(BaseSection* a1, WCoord const& a2, SectionMesh* a3)
 {
+  int const id = *thAt<8, int>(this);
+  bool const special = static_cast<uint32_t>(id - 1026) <= 5
+      || static_cast<uint32_t>(id - 1011) <= 1;
+  if (special && g_WorldMgr != 0
+      && reinterpret_cast<WorldManager*>(g_WorldMgr)->isGameMakerRunMode()) {
+    return;
+  }
+  ModelBlockMaterial::createBlockMesh(a1, a2, a3);
 }
 
-void BlockDirectionCommond::createCollideData(CollisionDetect*, World*, WCoord const&)
+void BlockDirectionCommond::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
 {
+  int const id = *thAt<8, int>(this);
+  bool const special = static_cast<uint32_t>(id - 1026) <= 5
+      || static_cast<uint32_t>(id - 1011) <= 1;
+  if (special && a2->isGameMakerRunMode() != 0) {
+    return;
+  }
+  ModelBlockMaterial::createCollideData(a1, a2, a3);
 }
 
 void BlockDirectionCommond::onBlockAdded(World*, WCoord const&)

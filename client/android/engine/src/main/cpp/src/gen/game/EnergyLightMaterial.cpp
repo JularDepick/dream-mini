@@ -3,6 +3,7 @@
 #include "gen/game/EnergyLightMaterial.h"
 #include "gen/game/World.h"
 #include "gen/game/WCoord.h"
+#include "gen/game/BlockTickMgr.h"
 
 EnergyLightMaterial::EnergyLightMaterial()
 {
@@ -33,16 +34,49 @@ int EnergyLightMaterial::getClassName() const
   return (int)(uintptr_t)"EnergyLightMaterial";
 }
 
-void EnergyLightMaterial::blockTick(World*, WCoord const&)
+void EnergyLightMaterial::blockTick(World* world, WCoord const& pos)
 {
+  if (f00e0_u8 == 0) {
+    return;
+  }
+  if (world->isBlockIndirectlyGettingPowered(reinterpret_cast<uintptr_t>(&pos)) != 0) {
+    return;
+  }
+  setSpecialBlockActive(world, pos, false);
 }
 
-void EnergyLightMaterial::onBlockAdded(World*, WCoord const&)
+void EnergyLightMaterial::onBlockAdded(World* world, WCoord const& pos)
 {
+  if (f00e0_u8 == 0) {
+    if (world->isBlockIndirectlyGettingPowered(reinterpret_cast<uintptr_t>(&pos)) == 0) {
+      return;
+    }
+    setSpecialBlockActive(world, pos, true);
+    return;
+  }
+  if (world->isBlockIndirectlyGettingPowered(reinterpret_cast<uintptr_t>(&pos)) != 0) {
+    return;
+  }
+  BlockTickMgr* const mgr = reinterpret_cast<BlockTickMgr*>(
+      static_cast<uintptr_t>(world->getBlockTickMgr()));
+  mgr->scheduleBlockUpdate(pos, *thAt<8, int>(this), 4, 0);
 }
 
-void EnergyLightMaterial::onNotify(World*, WCoord const&, int)
+void EnergyLightMaterial::onNotify(World* world, WCoord const& pos, int)
 {
+  if (f00e0_u8 == 0) {
+    if (world->isBlockIndirectlyGettingPowered(reinterpret_cast<uintptr_t>(&pos)) == 0) {
+      return;
+    }
+    setSpecialBlockActive(world, pos, true);
+    return;
+  }
+  if (world->isBlockIndirectlyGettingPowered(reinterpret_cast<uintptr_t>(&pos)) != 0) {
+    return;
+  }
+  BlockTickMgr* const mgr = reinterpret_cast<BlockTickMgr*>(
+      static_cast<uintptr_t>(world->getBlockTickMgr()));
+  mgr->scheduleBlockUpdate(pos, *thAt<8, int>(this), 4, 0);
 }
 
 void EnergyLightMaterial::setSpecialBlockActive(World* world, WCoord const& pos, bool active)
