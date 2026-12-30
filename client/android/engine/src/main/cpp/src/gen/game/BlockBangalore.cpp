@@ -3,6 +3,7 @@
 #include "gen/game/BlockBangalore.h"
 #include <new>
 #include "gen/game/BaseSection.h"
+#include "game/World.h"
 
 BlockBangalore::BlockBangalore()
 {
@@ -58,8 +59,14 @@ undefined4 BlockBangalore::onActorCollidedWithBlock(World*, WCoord const&, Clien
   return (undefined4)0;
 }
 
-void BlockBangalore::onNotify(World*, WCoord const&, int)
+void BlockBangalore::onNotify(World* world, WCoord const& pos, int)
 {
+  if (world->isBlockIndirectlyGettingPowered(reinterpret_cast<uintptr_t>(&pos)) == 0) {
+    return;
+  }
+  int const data = world->getBlockData(reinterpret_cast<uintptr_t>(&pos));
+  checkExplode(world, pos, data | 8, nullptr, false);
+  world->setBlockAir(reinterpret_cast<uintptr_t>(&pos), 3);
 }
 
 // ---- getBlockGeomID @ 0x006ec5cc

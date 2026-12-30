@@ -5,6 +5,13 @@
 #include "gen/game/RenderBlockMaterial.h"
 #include "gen/game/BlockMaterialMgr.h"
 #include "ogre/core/OgreSingleton.h"
+#include "game/World.h"
+#include "gen/game/WorldContainerMgr.h"
+#include "gen/game/WorldFurnaceOxy.h"
+#include "gen/game/WCoord.h"
+
+static int32_t iTiWorldContainer = 0;
+static int32_t iTiWorldFurnaceOxy = 0;
 
 // ---- OxygenJarMaterial @ 006d1a40 ----
 OxygenJarMaterial::OxygenJarMaterial()
@@ -79,8 +86,26 @@ undefined4 OxygenJarMaterial::getDestroyTexture(Block*, BlockTexDesc& a2)
   return (undefined4)owner->f0024_u32;
 }
 
-void OxygenJarMaterial::onBlockRemoved(World*, WCoord const&, int, int)
+void OxygenJarMaterial::onBlockRemoved(World* world, WCoord const& pos, int arg3, int arg4)
 {
+  BlockMaterial::onBlockRemoved(world, pos, arg3, arg4);
+  WorldContainerMgr* const mgr = reinterpret_cast<WorldContainerMgr*>(
+      static_cast<uintptr_t>(world->getContainerMgr()));
+  WCoord below;
+  below.x = pos.x;
+  below.y = pos.y - 1;
+  below.z = pos.z;
+  uintptr_t const container = static_cast<uintptr_t>(mgr->getContainer(below));
+  if (container == 0) {
+    return;
+  }
+  WorldFurnaceOxy* const cast = reinterpret_cast<WorldFurnaceOxy*>(__dynamic_cast(
+      reinterpret_cast<void*>(container),
+      *(uint32_t*)(uintptr_t)&iTiWorldContainer,
+      *(uint32_t*)(uintptr_t)&iTiWorldFurnaceOxy, 0));
+  if (cast != 0) {
+    cast->ShowCover();
+  }
 }
 
 // ---- onNotify @ 0x006d1650

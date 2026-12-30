@@ -79,6 +79,12 @@ void PlayerStateManager::tick()
 
 void PlayerStateManager::triggerJumpState()
 {
+  uintptr_t const begin = *thAt<8, uint32_t>(this);
+  uintptr_t const end = *thAt<0xc, uint32_t>(this);
+  if (end <= begin || (end - begin) / 0x30 <= 3) {
+    return;
+  }
+  reinterpret_cast<PlayerStateActive*>(begin + 0x90)->setActive(true);
 }
 
 void PlayerStateManager::unregListen(PLAYERST_TYPE type, int listener)
