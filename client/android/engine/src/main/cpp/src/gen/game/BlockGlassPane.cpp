@@ -5,6 +5,8 @@
 #include "gen/game/BlockGeomTemplate.h"
 #include "gen/game/WCoord.h"
 #include "gen/physics/CollisionDetect.h"
+#include "gen/game/BlockMaterialMgr.h"
+#include "ogre/core/OgreSingleton.h"
 #include <cstdint>
 
 typedef uintptr_t (*r94UiFn)(...);
@@ -18,8 +20,23 @@ BlockGlassPane::~BlockGlassPane()
 {
 }
 
-void BlockGlassPane::init(int)
+void BlockGlassPane::init(int arg1)
 {
+  /* 0x00db4960: ModelBlockMaterial::init 后若 m_LoadOnlyLogic 为 0, 以定义 +0xb4 的名称与
+     +0x1c4 的 GameMod 创建渲染材质 (绘制类型取虚槽 getDrawType) 存入 +0xa8. */
+  ModelBlockMaterial::init(arg1);
+  if (BlockMaterial::m_LoadOnlyLogic != 0) {
+    return;
+  }
+  uint32_t const def = *thAt<0xc, uint32_t>(this);
+  BlockMaterialMgr *const mgr = Ogre::Singleton<BlockMaterialMgr>::ms_Singleton;
+  char const *const name = reinterpret_cast<char const *>(
+      static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(def + 0xb4))));
+  GameMod *const gameMod = reinterpret_cast<GameMod *>(
+      static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(def + 0x1c4))));
+  *thAt<0xa8, uint32_t>(this) = static_cast<uint32_t>(
+      mgr->createRenderMaterial(name, gameMod, 1,
+          static_cast<BlockDrawType>(getDrawType()), 0, 0));
 }
 
 // ---- getClassName @ 0x00db43c4

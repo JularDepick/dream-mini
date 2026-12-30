@@ -6,6 +6,8 @@
 #include "gen/game/BackPackGrid.h"
 #include "game/WorldManager.h"
 #include "game/phys_globals.h"
+#include "gen/net/netrt_globals.h"
+#include "gen/game/GameEventQue.h"
 
 ContainerBuildBluePrint::ContainerBuildBluePrint()
 {
@@ -44,6 +46,12 @@ undefined4 ContainerBuildBluePrint::canPutItem(int arg1)
 
 void ContainerBuildBluePrint::onAttachUI()
 {
+  /* 0x00dd03d4: 置 UI 标志并给 0x6590..0x66bb 每格广播背包变化事件. */
+  f0008_u8 = 1;
+  GameEventQue *const q = netrt::gameEventQue();
+  for (int id = 0x6590; id < 0x66bc; ++id) {
+    q->postBackpackChange(id);
+  }
 }
 
 // ---- onDetachUI @ 00dd038c

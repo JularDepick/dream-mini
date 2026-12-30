@@ -3,6 +3,9 @@
 #include "gen/game/HWBodyAR.h"
 #include "gen/th_abi.h"
 #include "gen/game/HWBodyARDemo.h"
+#include "gen/game/HWARSkeletonTree.h"
+#include "gen/game/HWARUpperSkeletonTree.h"
+#include "gen/game/_rebuild32.h"
 
 HWBodyAR::HWBodyAR()
 {
@@ -31,10 +34,30 @@ void HWBodyAR::onSetReadTPose()
 
 void HWBodyAR::setUpperBodyAR()
 {
+  /* 0x00fac464: +0x1e4 的 Upper 骨架树为空时新建, 写入 +0x80 并把 +0x178 模型数据交 setModelData. */
+  uintptr_t ptr = rbGetPtrSlot(*thAt<0x1e4, uint32_t>(this));
+  if (ptr == 0) {
+    HWARUpperSkeletonTree *const tree = new HWARUpperSkeletonTree();
+    ptr = reinterpret_cast<uintptr_t>(tree);
+    rbSetPtrSlot(*thAt<0x1e4, uint32_t>(this), ptr);
+  }
+  rbSetPtrSlot(*thAt<0x80, uint32_t>(this), ptr);
+  setModelData(reinterpret_cast<ActorBody *>(
+      rbGetPtrSlot(*thAt<0x178, uint32_t>(this))));
 }
 
 void HWBodyAR::setBodyAR()
 {
+  /* 0x00fac4a8: +0x1e0 的骨架树为空时新建, 写入 +0x80 并把 +0x178 模型数据交 setModelData. */
+  uintptr_t ptr = rbGetPtrSlot(*thAt<0x1e0, uint32_t>(this));
+  if (ptr == 0) {
+    HWARSkeletonTree *const tree = new HWARSkeletonTree();
+    ptr = reinterpret_cast<uintptr_t>(tree);
+    rbSetPtrSlot(*thAt<0x1e0, uint32_t>(this), ptr);
+  }
+  rbSetPtrSlot(*thAt<0x80, uint32_t>(this), ptr);
+  setModelData(reinterpret_cast<ActorBody *>(
+      rbGetPtrSlot(*thAt<0x178, uint32_t>(this))));
 }
 
 // ---- switchDataShowingPositionFlag @ 0x00fac3fc ----
