@@ -14,8 +14,9 @@ BookshelfMaterial::~BookshelfMaterial()
   return;
 }
 
-void BookshelfMaterial::init(int)
+void BookshelfMaterial::init(int p1)
 {
+  SolidBlockMaterial::init(p1);
 }
 
 // ---- getClassName @ 0x00d97a0c

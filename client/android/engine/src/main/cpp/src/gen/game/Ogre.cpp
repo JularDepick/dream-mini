@@ -1286,8 +1286,14 @@ void * Ogre::alloc(unsigned int a1)
   return std::malloc((size_t)a1);
 }
 
-void Ogre::blend2(Ogre::Vector3, Ogre::Vector3, float)
+Ogre::Vector3 Ogre::blend2(Ogre::Vector3 a, Ogre::Vector3 b, float t)
 {
+  Ogre::Vector3 out;
+  float const u = 1.0f - t;
+  out.x = u * a.x + t * b.x;
+  out.y = u * a.y + t * b.y;
+  out.z = u * a.z + t * b.z;
+  return out;
 }
 
 Ogre::Vector3 Ogre::blend3(Ogre::Vector3, Ogre::Vector3, Ogre::Vector3, float)

@@ -9,6 +9,7 @@
 #include "gen/game/ActorBody.h"
 #include "gen/th_abi.h"
 #include "gen/game/CustomModelPackingSelectArea.h"
+#include "gen/render/Ogre_ScriptVM.h"
 #include "game/gp8_rt.h"
 
 namespace {
@@ -103,10 +104,58 @@ void CustomModelPacking::createPackingFcmResultHandle(CreatePackingFcmResult)
 
 void CustomModelPacking::endPacking()
 {
+  char *const self = reinterpret_cast<char *>(this);
+  self[4] = 0;
+  ActorBody *const body = *reinterpret_cast<ActorBody **>(self + 0xc);
+  if (body != 0) {
+    body->~ActorBody();
+    ::operator delete(body);
+    *reinterpret_cast<void **>(self + 0xc) = 0;
+  }
+  *reinterpret_cast<int *>(self + 0x14) = -1;
+  *reinterpret_cast<int *>(self + 0x20) = -1;
+  *reinterpret_cast<int *>(self + 0x2c) = -1;
+  *reinterpret_cast<int *>(self + 0x10) = 0;
+  *reinterpret_cast<int *>(self + 0x18) = 0;
+  *reinterpret_cast<int *>(self + 0x1c) = 0;
+  *reinterpret_cast<int *>(self + 0x24) = 0;
+  *reinterpret_cast<int *>(self + 0x28) = 0;
+  *reinterpret_cast<int *>(self + 0x30) = 0;
+  *reinterpret_cast<int *>(self + 0x34) = 0;
+  *reinterpret_cast<int *>(self + 0x38) = 0;
+  *reinterpret_cast<int *>(self + 0x3c) = 0;
+  *reinterpret_cast<int *>(self + 0x40) = 0;
+  *reinterpret_cast<int *>(self + 0x44) = 0;
+  *reinterpret_cast<int *>(self + 0x48) = 0;
+  self[0x4c] = 0;
+  CustomModelPackingSelectArea *const area = *reinterpret_cast<CustomModelPackingSelectArea **>(self + 8);
+  if (area != 0) area->clearPreBlocksMesh();
+  char **const begin = *reinterpret_cast<char ***>(self + 0x58);
+  char **const end = *reinterpret_cast<char ***>(self + 0x5c);
+  for (char **it = begin; it != end; ++it) {
+    char *const ptr = *it;
+    if (ptr != 0) {
+      void *const *const vt = *reinterpret_cast<void *const *const *>(ptr);
+      reinterpret_cast<void (*)(void *)>(vt[1])(ptr);
+      *it = 0;
+    }
+  }
+  *reinterpret_cast<char **>(self + 0x5c) = *reinterpret_cast<char **>(self + 0x58);
 }
 
 void CustomModelPacking::excuteCmdWithRBClicked()
 {
+  if (f0004_u8 == 0) return;
+  uintptr_t const area = *thAt<8, uintptr_t>(this);
+  if (area == 0) return;
+  CustomModelPackingSelectArea *const sa = reinterpret_cast<CustomModelPackingSelectArea *>(area);
+  if (sa->confirmArea() == 0) return;
+  int const mode = static_cast<int>(sa->getOperateMode());
+  int const ret = static_cast<int>(createFcmToPackEdit(static_cast<PACKING_CM_MODE>(mode)));
+  Ogre::ScriptVM *const vm = Ogre::ScriptVM::game();
+  if (vm != 0) {
+    vm->callFunction("OpenPackingCMAJustFrame", "ii", mode, ret);
+  }
 }
 
 void CustomModelPacking::extractCustomModelDatas(_cg_tmpl_std_map_int_CustomModelData_std_less_int_std_allocator_std_pair_int_const_CustomModelData const&, World*, bool, WCoord&, WCoord, WCoord, WCoord)

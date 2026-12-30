@@ -170,9 +170,18 @@ void ContainerOneQuarterBlock::changeDataByRotateBluePrint(int a1)
   }
 }
 
-undefined4 ContainerOneQuarterBlock::canPlacedAgain(Ogre::Vector3 const&, bool, int)
+undefined4 ContainerOneQuarterBlock::canPlacedAgain(Ogre::Vector3 const& pos, bool a2, int a3)
 {
-  return (undefined4)0;
+  if (static_cast<int>(f0050_u32) < 0) return 0;
+  int const idx = static_cast<int>(getPlacePosIndex(pos, a2, a3));
+  if (idx < 0) return 0;
+  char *const self = reinterpret_cast<char *>(this);
+  uint32_t const *const begin = *reinterpret_cast<uint32_t const *const *>(self + 0x54);
+  uint32_t const *const end = *reinterpret_cast<uint32_t const *const *>(self + 0x58);
+  for (uint32_t const *it = begin; it != end; ++it) {
+    if (static_cast<int>(*it) == idx) return 0;
+  }
+  return 1;
 }
 
 undefined4 ContainerOneQuarterBlock::createCollideData(CollisionDetect*, WCoord const&)

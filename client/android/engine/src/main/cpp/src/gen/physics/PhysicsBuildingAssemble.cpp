@@ -97,8 +97,20 @@ PhysicsBuildingAssemble::~PhysicsBuildingAssemble()
     return;
 }
 
-void PhysicsBuildingAssemble::init(World*, WCoord, WCoord, int, ContainerWorksite*)
+void PhysicsBuildingAssemble::init(World* world, WCoord c1, WCoord c2, int a4, ContainerWorksite* work)
 {
+  char *const self = reinterpret_cast<char *>(this);
+  *reinterpret_cast<ContainerWorksite **>(self + 0x7d04) = work;
+  *reinterpret_cast<World **>(self + 0x7d08) = world;
+  *reinterpret_cast<int *>(self + 0x7d0c) = c1.x;
+  *reinterpret_cast<int *>(self + 0x7d10) = c1.y;
+  *reinterpret_cast<int *>(self + 0x7d14) = c1.z;
+  *reinterpret_cast<int *>(self + 0x7d18) = c2.x;
+  *reinterpret_cast<int *>(self + 0x7d1c) = c2.y;
+  *reinterpret_cast<int *>(self + 0x7d20) = c2.z;
+  *reinterpret_cast<int *>(self + 0x7d24) = a4;
+  initBlocks();
+  create();
 }
 
 // ---- create @ 00d7afc8

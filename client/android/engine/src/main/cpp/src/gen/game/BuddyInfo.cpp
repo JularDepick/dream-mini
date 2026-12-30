@@ -41,8 +41,21 @@ void BuddyInfo::addCredit()
   return;
 }
 
-void BuddyInfo::getAchievementInfo()
+BuddyAchievementInfo BuddyInfo::getAchievementInfo()
 {
+  char *const self = reinterpret_cast<char *>(this);
+  BuddyAchievementInfo out;
+  out.first = *reinterpret_cast<uint32_t *>(self + 0x20);
+  out.second = *reinterpret_cast<uint32_t *>(self + 0x24);
+  char *const begin = *reinterpret_cast<char **>(self + 0x28);
+  char *const end = *reinterpret_cast<char **>(self + 0x2c);
+  uint32_t const n = static_cast<uint32_t>((end - begin) / 8);
+  char *const fresh = n == 0 ? 0 : static_cast<char *>(::operator new(n * 8));
+  if (n != 0 && begin != 0) memcpy(fresh, begin, n * 8);
+  out.begin = fresh;
+  out.end = fresh == 0 ? 0 : fresh + n * 8;
+  out.cap = out.end;
+  return out;
 }
 
 // ---- getAchievementScore @ 00a08f58

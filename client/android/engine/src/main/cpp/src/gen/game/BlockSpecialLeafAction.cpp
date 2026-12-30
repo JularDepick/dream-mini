@@ -13,16 +13,19 @@ void BlockSpecialLeafAction::onBlockDestroyedBy(World*, WCoord const&, int, BLOC
   return;
 }
 
-void BlockSpecialLeafAction::blockTick(World*, WCoord const&)
+void BlockSpecialLeafAction::blockTick(World* w, WCoord const& c)
 {
+  BlockArborLeafAction::blockTick(w, c);
 }
 
-void BlockSpecialLeafAction::onBlockAdded(World*, WCoord const&)
+void BlockSpecialLeafAction::onBlockAdded(World* w, WCoord const& c)
 {
+  BlockArborLeafAction::onBlockAdded(w, c);
 }
 
-void BlockSpecialLeafAction::onBlockRemoved(World*, WCoord const&, int, int)
+void BlockSpecialLeafAction::onBlockRemoved(World* w, WCoord const& c, int a, int b)
 {
+  BlockArborLeafAction::onBlockRemoved(w, c, a, b);
 }
 
 unsigned int BlockSpecialLeafAction::ms_szEffectFile = 0;

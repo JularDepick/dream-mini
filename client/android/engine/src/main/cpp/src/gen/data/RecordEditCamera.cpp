@@ -55,6 +55,13 @@ undefined4 RecordEditCamera::onPcInputEvent(Ogre::InputEvent const&)
 
 void RecordEditCamera::onSwitchTo()
 {
+  char *const self = reinterpret_cast<char *>(this);
+  self[0x30] = 0;
+  *reinterpret_cast<int *>(self + 0x24) = 0;
+  *reinterpret_cast<int *>(self + 0x20) = 0;
+  *reinterpret_cast<int *>(self + 0x18) = 0;
+  *reinterpret_cast<int *>(self + 0x1c) = 0;
+  *reinterpret_cast<int *>(self + 0x40) = 0;
 }
 
 undefined4 RecordEditCamera::onTouchInputEvent(Ogre::InputEvent const&)

@@ -520,7 +520,22 @@ void RecordPkgManager::onCull(Ogre::CullResult* result, Ogre::CullFrustum* frust
 void RecordPkgManager::saveRecordInfo() {}
 
 // orig: 0x00788394
-void RecordPkgManager::clearSound() {}
+void RecordPkgManager::clearSound()
+{
+  char *const self = reinterpret_cast<char *>(this);
+  self[0x2ad] = 1;
+  auto eraseNodes = [&](auto &&selfFn, char *node) -> void {
+    if (node == 0) return;
+    selfFn(selfFn, *reinterpret_cast<char **>(node + 8));
+    selfFn(selfFn, *reinterpret_cast<char **>(node + 0xc));
+    ::operator delete(node);
+  };
+  eraseNodes(eraseNodes, *reinterpret_cast<char **>(self + 0x2d0));
+  *reinterpret_cast<char **>(self + 0x2d4) = self + 0x2cc;
+  *reinterpret_cast<char **>(self + 0x2d0) = 0;
+  *reinterpret_cast<char **>(self + 0x2d8) = self + 0x2cc;
+  *reinterpret_cast<uint32_t *>(self + 0x2dc) = 0;
+}
 
 // orig: 0x0078843c
 void RecordPkgManager::delSound(int32_t index) { (void)index; }
@@ -529,7 +544,22 @@ void RecordPkgManager::delSound(int32_t index) { (void)index; }
 void RecordPkgManager::delCharacter(int32_t index) { (void)index; }
 
 // orig: 0x0078889c
-void RecordPkgManager::clearEffect() {}
+void RecordPkgManager::clearEffect()
+{
+  char *const self = reinterpret_cast<char *>(this);
+  self[0x2af] = 1;
+  auto eraseNodes = [&](auto &&selfFn, char *node) -> void {
+    if (node == 0) return;
+    selfFn(selfFn, *reinterpret_cast<char **>(node + 8));
+    selfFn(selfFn, *reinterpret_cast<char **>(node + 0xc));
+    ::operator delete(node);
+  };
+  eraseNodes(eraseNodes, *reinterpret_cast<char **>(self + 0x300));
+  *reinterpret_cast<char **>(self + 0x304) = self + 0x2fc;
+  *reinterpret_cast<char **>(self + 0x300) = 0;
+  *reinterpret_cast<char **>(self + 0x308) = self + 0x2fc;
+  *reinterpret_cast<uint32_t *>(self + 0x30c) = 0;
+}
 
 // orig: 0x007888ec
 void RecordPkgManager::delEffect(int32_t index) { (void)index; }

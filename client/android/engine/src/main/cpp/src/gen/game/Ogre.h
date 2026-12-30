@@ -208,7 +208,7 @@ void WindowBrowserOpenWebpage(char const*, int, int, int, int);  // 0x00ee062c
 void WindowBrowserShowWebpage();  // 0x00ee0644
 void addForceAtPosInternal(physx::PxRigidBody&, physx::PxVec3 const&, physx::PxVec3 const&, physx::PxForceMode::Enum, bool);  // 0x00b1b980
 void * alloc(unsigned int);  // 0x00eb0d18
-void blend2(Ogre::Vector3, Ogre::Vector3, float);  // 0x00ed43b8
+Ogre::Vector3 blend2(Ogre::Vector3, Ogre::Vector3, float);  // 0x00ed43b8
 Ogre::Vector3 blend3(Ogre::Vector3, Ogre::Vector3, Ogre::Vector3, float);  // 0x00ed443c, sret 12B
 void calculatePaintColors58H(unsigned char, unsigned char, void *, void *);  // 0x00ef4d5c
 void calculatePaintColors59T(unsigned char, unsigned char, void *, void *);  // 0x00ef4ae4

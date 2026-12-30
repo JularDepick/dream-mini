@@ -265,6 +265,25 @@ void MainMenuStage::tick()
 // ---- unload @ 00a2b9b0
 void MainMenuStage::unload(GAME_RELOAD_TYPE)
 {
+  char *const self = reinterpret_cast<char *>(ui01_zero);
+  void *const a = *reinterpret_cast<void **>(self + 0x14);
+  if (a != 0) {
+    void *const *const vt = *reinterpret_cast<void *const *const *>(a);
+    reinterpret_cast<void (*)(void *)>(vt[1])(a);
+    *reinterpret_cast<void **>(self + 0x14) = 0;
+  }
+  void *const b = *reinterpret_cast<void **>(self + 0x10);
+  if (b != 0) {
+    void *const *const vt = *reinterpret_cast<void *const *const *>(b);
+    reinterpret_cast<void (*)(void *)>(vt[1])(b);
+    *reinterpret_cast<void **>(self + 0x10) = 0;
+  }
+  void *const c = *reinterpret_cast<void **>(self + 0x24);
+  if (c != 0) {
+    void *const *const vt = *reinterpret_cast<void *const *const *>(c);
+    reinterpret_cast<void (*)(void *)>(vt[1])(c);
+    *reinterpret_cast<void **>(self + 0x24) = 0;
+  }
 }
 
 // ---- unloadBGWorld @ 00a2ca70

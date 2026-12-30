@@ -24,16 +24,19 @@ undefined4 BlockArborSpecialWood::getTickRandomly()
   return 1;
 }
 
-void BlockArborSpecialWood::blockTick(World*, WCoord const&)
+void BlockArborSpecialWood::blockTick(World* w, WCoord const& c)
 {
+  ModelBlockMaterial::blockTick(w, c);
 }
 
-void BlockArborSpecialWood::onBlockAdded(World*, WCoord const&)
+void BlockArborSpecialWood::onBlockAdded(World* w, WCoord const& c)
 {
+  ModelBlockMaterial::onBlockAdded(w, c);
 }
 
-void BlockArborSpecialWood::onBlockRemoved(World*, WCoord const&, int, int)
+void BlockArborSpecialWood::onBlockRemoved(World* w, WCoord const& c, int a, int b)
 {
+  ModelBlockMaterial::onBlockRemoved(w, c, a, b);
 }
 
 // ---- newObject @ 0x006c3d18 ----

@@ -148,6 +148,30 @@ void MapEditPreview::clearCopyPreBlocksMesh()
 
 void MapEditPreview::clearCustomSections()
 {
+  char *const self = reinterpret_cast<char *>(this);
+  auto eraseFirst = [&](auto &&selfFn, char *node) -> void {
+    if (node == 0) return;
+    selfFn(selfFn, *reinterpret_cast<char **>(node + 8));
+    selfFn(selfFn, *reinterpret_cast<char **>(node + 0xc));
+    void *const value = *reinterpret_cast<void **>(node + 0x1c);
+    if (value != 0) {
+      void *const *const vt = *reinterpret_cast<void *const *const *>(value);
+      reinterpret_cast<void (*)(void *)>(vt[1])(value);
+    }
+    ::operator delete(node);
+  };
+  auto eraseSecond = [&](auto &&selfFn, char *node) -> void {
+    if (node == 0) return;
+    selfFn(selfFn, *reinterpret_cast<char **>(node + 8));
+    selfFn(selfFn, *reinterpret_cast<char **>(node + 0xc));
+    ::operator delete(node);
+  };
+  eraseFirst(eraseFirst, *reinterpret_cast<char **>(self + 0xc4));
+  eraseSecond(eraseSecond, *reinterpret_cast<char **>(self + 0xc0));
+  *reinterpret_cast<char **>(self + 0xc4) = self + 0xbc;
+  *reinterpret_cast<char **>(self + 0xc0) = 0;
+  *reinterpret_cast<char **>(self + 0xc8) = self + 0xbc;
+  *reinterpret_cast<uint32_t *>(self + 0xcc) = 0;
 }
 
 // ---- clearPreBlocksMesh @ 0x0079327c ----

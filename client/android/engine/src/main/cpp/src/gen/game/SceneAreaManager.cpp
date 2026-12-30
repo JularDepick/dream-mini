@@ -285,6 +285,35 @@ void SceneAreaManager::RandomAreaPos(unsigned int areaId, int& outX, int& outY, 
 
 void SceneAreaManager::ReleaseSceneAreas()
 {
+  char *const self = reinterpret_cast<char *>(this);
+  auto eraseNodes = [&](auto &&selfFn, char *node, bool destroyValue) -> void {
+    if (node == 0) return;
+    selfFn(selfFn, *reinterpret_cast<char **>(node + 8), destroyValue);
+    selfFn(selfFn, *reinterpret_cast<char **>(node + 0xc), destroyValue);
+    if (destroyValue) {
+      void *const value = *reinterpret_cast<void **>(node + 0x14);
+      if (value != 0) {
+        void *const *const vt = *reinterpret_cast<void *const *const *>(value);
+        reinterpret_cast<void (*)(void *)>(vt[1])(value);
+      }
+    }
+    ::operator delete(node);
+  };
+  eraseNodes(eraseNodes, *reinterpret_cast<char **>(self + 0x14), true);
+  eraseNodes(eraseNodes, *reinterpret_cast<char **>(self + 0x10), false);
+  *reinterpret_cast<char **>(self + 0x14) = self + 0xc;
+  *reinterpret_cast<char **>(self + 0x10) = 0;
+  *reinterpret_cast<char **>(self + 0x18) = self + 0xc;
+  *reinterpret_cast<char **>(self + 0x1c) = 0;
+  char *node = *reinterpret_cast<char **>(self + 0x2c);
+  while (node != 0 && node != self + 0x2c) {
+    char *const next = *reinterpret_cast<char **>(node);
+    ::operator delete(node);
+    node = next;
+  }
+  *reinterpret_cast<char **>(self + 0x2c) = self + 0x2c;
+  *reinterpret_cast<char **>(self + 0x30) = self + 0x2c;
+  *reinterpret_cast<uint32_t *>(self + 0x34) = 0;
 }
 
 void SceneAreaManager::ReloadAreaRect(unsigned int, int, int, int, int, int, int)

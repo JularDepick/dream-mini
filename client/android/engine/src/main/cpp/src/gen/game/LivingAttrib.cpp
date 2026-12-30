@@ -186,8 +186,33 @@ undefined4 LivingAttrib::addBuff(int, int, int, int)
   return (undefined4)0;
 }
 
-void LivingAttrib::addBuffOnLoad(int, int, int)
+void LivingAttrib::addBuffOnLoad(int a1, int a2, int a3)
 {
+  if (isNewStatus() != 0) return;
+  uint32_t buff[6] = { static_cast<uint32_t>(a1), static_cast<uint32_t>(a2),
+                       static_cast<uint32_t>(a3), 0, 0, 0 };
+  DefManager *const defs = reinterpret_cast<DefManager *>(reinterpret_cast<uintptr_t>(g_DefManager_singleton));
+  if (defs == 0) return;
+  buff[4] = defs->getBuffDef(a1, a2);
+  if (buff[4] == 0) return;
+  char *const self = reinterpret_cast<char *>(this);
+  char *&end = *reinterpret_cast<char **>(self + 0x70);
+  char *const cap = *reinterpret_cast<char **>(self + 0x74);
+  if (end == cap) {
+    uint32_t const size = static_cast<uint32_t>((end - *reinterpret_cast<char **>(self + 0x6c)) / 24);
+    char *const fresh = static_cast<char *>(::operator new((size + 1) * 24));
+    char *const oldBegin = *reinterpret_cast<char **>(self + 0x6c);
+    for (uint32_t i = 0; i < size; ++i) {
+      memcpy(fresh + i * 24, oldBegin + i * 24, 24);
+    }
+    if (oldBegin != 0) ::operator delete(oldBegin);
+    *reinterpret_cast<char **>(self + 0x6c) = fresh;
+    end = fresh + size * 24;
+    *reinterpret_cast<char **>(self + 0x74) = fresh + (size + 1) * 24;
+  }
+  memcpy(end, buff, 24);
+  end += 24;
+  execBuff(reinterpret_cast<ActorBuff *>(buff), 3);
 }
 
 static inline int32_t la_f2iz(float f);

@@ -196,6 +196,23 @@ undefined4 ContainerBuildBluePrint::checkMaterialEnough()
 
 void ContainerBuildBluePrint::clearPreBlocksMesh()
 {
+  char *const self = reinterpret_cast<char *>(this);
+  char **const begin = *reinterpret_cast<char ***>(self + 0x46e4);
+  char **const end = *reinterpret_cast<char ***>(self + 0x46e8);
+  for (char **it = begin; it != end; ++it) {
+    char *ptr = *it;
+    if (ptr != 0) {
+      void *const *const vt = *reinterpret_cast<void *const *const *>(ptr);
+      reinterpret_cast<void (*)(void *)>(vt[14])(ptr);
+      ptr = *it;
+      if (ptr != 0) {
+        reinterpret_cast<void (*)(void *)>(vt[6])(ptr);
+        *it = 0;
+      }
+    }
+  }
+  *reinterpret_cast<char **>(self + 0x46e8) = *reinterpret_cast<char **>(self + 0x46e4);
+  *reinterpret_cast<char **>(self + 0x46dc) = *reinterpret_cast<char **>(self + 0x46d8);
 }
 
 WCoord ContainerBuildBluePrint::getDim()

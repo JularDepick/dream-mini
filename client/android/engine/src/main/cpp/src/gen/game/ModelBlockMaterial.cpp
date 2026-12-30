@@ -17,8 +17,9 @@ ModelBlockMaterial::~ModelBlockMaterial()
 {
 }
 
-void ModelBlockMaterial::init(int)
+void ModelBlockMaterial::init(int p1)
 {
+  BlockMaterial::init(p1);
 }
 
 // ---- getClassName @ 0x006c0908

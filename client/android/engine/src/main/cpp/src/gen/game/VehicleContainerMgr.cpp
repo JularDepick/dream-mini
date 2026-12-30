@@ -17,14 +17,84 @@ VehicleContainerMgr::~VehicleContainerMgr()
 
 void VehicleContainerMgr::updateTick()
 {
+  char *const self = reinterpret_cast<char *>(this);
+  char *&vecEnd = *reinterpret_cast<char **>(self + 0x28);
+  char *const vecBegin = *reinterpret_cast<char **>(self + 0x24);
+  if (vecEnd != vecBegin) vecEnd = vecBegin;
+  self[0x30] = 1;
+  char **const table = *reinterpret_cast<char ***>(self + 0x3c);
+  uint32_t const count = *reinterpret_cast<uint32_t *>(self + 0x40);
+  if (table == 0) return;
+  for (uint32_t i = 0; i < count; ++i) {
+    for (char *node = table[i]; node != 0; node = *reinterpret_cast<char **>(node + 0x14)) {
+      char *const container = *reinterpret_cast<char **>(node + 0x10);
+      if (container == 0 || container[0x41] != 0) continue;
+      void *const vehicleWorld = *reinterpret_cast<void **>(self + 0x34);
+      if (vehicleWorld == 0) continue;
+      void *const *const wvt = *reinterpret_cast<void *const *const *>(vehicleWorld);
+      int const ok = reinterpret_cast<int (*)(void *, char *)>(wvt[13])(vehicleWorld, container + 0x28);
+      if (ok != 0) {
+        void *const *const cvt = *reinterpret_cast<void *const *const *>(container);
+        reinterpret_cast<void (*)(void *)>(cvt[26])(container);
+      }
+    }
+  }
 }
 
-void VehicleContainerMgr::updateDisplay(float)
+void VehicleContainerMgr::updateDisplay(float dt)
 {
+  char *const self = reinterpret_cast<char *>(this);
+  char **const table = *reinterpret_cast<char ***>(self + 0x3c);
+  uint32_t const count = *reinterpret_cast<uint32_t *>(self + 0x40);
+  if (table == 0) return;
+  for (uint32_t i = 0; i < count; ++i) {
+    for (char *node = table[i]; node != 0; node = *reinterpret_cast<char **>(node + 0x14)) {
+      void *const container = *reinterpret_cast<void **>(node + 0x10);
+      if (container != 0) {
+        void *const *const vt = *reinterpret_cast<void *const *const *>(container);
+        reinterpret_cast<void (*)(void *, float)>(vt[27])(container, dt);
+      }
+    }
+  }
 }
 
-void VehicleContainerMgr::spawnContainer(WorldContainer*, bool)
+void VehicleContainerMgr::spawnContainer(WorldContainer* container, bool a2)
 {
+  (void)a2;
+  char *const self = reinterpret_cast<char *>(this);
+  if (container == 0) return;
+  char *const coord = reinterpret_cast<char *>(container) + 0x28;
+  uint32_t const x = *reinterpret_cast<uint32_t *>(coord);
+  uint32_t const y = *reinterpret_cast<uint32_t *>(coord + 4);
+  uint32_t const z = *reinterpret_cast<uint32_t *>(coord + 8);
+  uint32_t const h = 31u * (31u * x + z) + y + 0x745fu;
+  uint32_t const count = *reinterpret_cast<uint32_t *>(self + 0x40);
+  if (count == 0) return;
+  uint32_t const bucket = h % count;
+  char **const table = *reinterpret_cast<char ***>(self + 0x3c);
+  if (table == 0) return;
+  char **link = &table[bucket];
+  char *node = *link;
+  while (node != 0) {
+    if (*reinterpret_cast<int *>(node) == static_cast<int>(x) &&
+        *reinterpret_cast<int *>(node + 4) == static_cast<int>(y) &&
+        *reinterpret_cast<int *>(node + 8) == static_cast<int>(z)) break;
+    link = reinterpret_cast<char **>(node + 0x14);
+    node = *link;
+  }
+  if (node == 0) {
+    node = static_cast<char *>(::operator new(0x18));
+    *reinterpret_cast<int *>(node) = static_cast<int>(x);
+    *reinterpret_cast<int *>(node + 4) = static_cast<int>(y);
+    *reinterpret_cast<int *>(node + 8) = static_cast<int>(z);
+    *reinterpret_cast<char **>(node + 0x14) = 0;
+    *link = node;
+  }
+  *reinterpret_cast<uint32_t *>(self + 0x44) += 1;
+  *reinterpret_cast<uint32_t *>(node + 0xc) = h;
+  *reinterpret_cast<WorldContainer **>(node + 0x10) = container;
+  reinterpret_cast<void (*)(void *, void *)>(
+      (*reinterpret_cast<void *const *const *>(container))[12])(container, *reinterpret_cast<void **>(self + 0x34));
 }
 
 void VehicleContainerMgr::destroyContainer(WCoord const& coord)
@@ -80,8 +150,45 @@ void VehicleContainerMgr::addContainer(WorldContainer*)
 {
 }
 
-void VehicleContainerMgr::addContainerByServer(WorldContainer*)
+void VehicleContainerMgr::addContainerByServer(WorldContainer* container)
 {
+  char *const self = reinterpret_cast<char *>(this);
+  if (container == 0) return;
+  char *const coord = reinterpret_cast<char *>(container) + 0x28;
+  void *const existing = reinterpret_cast<void *(*)(void *, char *)>(
+      (*reinterpret_cast<void *const *const *>(self))[5])(self, coord);
+  if (existing != 0) doDeleteContainer(reinterpret_cast<WorldContainer *>(existing));
+  uint32_t const x = *reinterpret_cast<uint32_t *>(coord);
+  uint32_t const y = *reinterpret_cast<uint32_t *>(coord + 4);
+  uint32_t const z = *reinterpret_cast<uint32_t *>(coord + 8);
+  uint32_t const h = 31u * (31u * x + z) + y + 0x745fu;
+  uint32_t const count = *reinterpret_cast<uint32_t *>(self + 0x40);
+  if (count == 0) return;
+  uint32_t const bucket = h % count;
+  char **const table = *reinterpret_cast<char ***>(self + 0x3c);
+  if (table == 0) return;
+  char **link = &table[bucket];
+  char *node = *link;
+  while (node != 0) {
+    if (*reinterpret_cast<int *>(node) == static_cast<int>(x) &&
+        *reinterpret_cast<int *>(node + 4) == static_cast<int>(y) &&
+        *reinterpret_cast<int *>(node + 8) == static_cast<int>(z)) break;
+    link = reinterpret_cast<char **>(node + 0x14);
+    node = *link;
+  }
+  if (node == 0) {
+    node = static_cast<char *>(::operator new(0x18));
+    *reinterpret_cast<int *>(node) = static_cast<int>(x);
+    *reinterpret_cast<int *>(node + 4) = static_cast<int>(y);
+    *reinterpret_cast<int *>(node + 8) = static_cast<int>(z);
+    *reinterpret_cast<char **>(node + 0x14) = 0;
+    *link = node;
+  }
+  *reinterpret_cast<uint32_t *>(self + 0x44) += 1;
+  *reinterpret_cast<uint32_t *>(node + 0xc) = h;
+  *reinterpret_cast<WorldContainer **>(node + 0x10) = container;
+  reinterpret_cast<void (*)(void *, void *)>(
+      (*reinterpret_cast<void *const *const *>(container))[12])(container, *reinterpret_cast<void **>(self + 0x34));
 }
 
 void VehicleContainerMgr::doDeleteContainer(WorldContainer*)

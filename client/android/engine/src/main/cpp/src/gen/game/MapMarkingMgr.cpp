@@ -51,6 +51,27 @@ void MapMarkingMgr::_vt30()
 
 void MapMarkingMgr::clear()
 {
+  char *const self = reinterpret_cast<char *>(this);
+  auto eraseValues = [&](auto &&selfFn, char *node) -> void {
+    if (node == 0) return;
+    selfFn(selfFn, *reinterpret_cast<char **>(node + 8));
+    selfFn(selfFn, *reinterpret_cast<char **>(node + 0xc));
+    void *const v = *reinterpret_cast<void **>(node + 0x14);
+    if (v != 0) ::operator delete(v);
+    *reinterpret_cast<void **>(node + 0x14) = 0;
+  };
+  eraseValues(eraseValues, *reinterpret_cast<char **>(self + 0x120));
+  auto eraseNodes = [&](auto &&selfFn, char *node) -> void {
+    if (node == 0) return;
+    selfFn(selfFn, *reinterpret_cast<char **>(node + 8));
+    selfFn(selfFn, *reinterpret_cast<char **>(node + 0xc));
+    ::operator delete(node);
+  };
+  eraseNodes(eraseNodes, *reinterpret_cast<char **>(self + 0x11c));
+  *reinterpret_cast<char **>(self + 0x120) = self + 0x118;
+  *reinterpret_cast<char **>(self + 0x11c) = 0;
+  *reinterpret_cast<char **>(self + 0x124) = self + 0x118;
+  *reinterpret_cast<uint32_t *>(self + 0x128) = 0;
 }
 
 // ---- deleteShape @ 0x00a6e2b0 ----

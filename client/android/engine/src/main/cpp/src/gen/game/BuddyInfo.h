@@ -7,6 +7,15 @@
 #include "gen/prelude.h"
 #include "gen/types.h"
 
+struct BuddyAchievementInfo
+{
+  uint32_t first;
+  uint32_t second;
+  void *begin;
+  void *end;
+  void *cap;
+};
+
 class BuddyInfo
 {
 public:
@@ -15,7 +24,7 @@ public:
   // ---- non-virtual member functions ----
   void addChatInfo(bool, char const*);  // 0x00a08b04
   void addCredit();  // 0x00a08f50
-  void getAchievementInfo();  // 0x00a08f5c
+  BuddyAchievementInfo getAchievementInfo();  // 0x00a08f5c
   undefined4 getAchievementScore();  // 0x00a08f58
   undefined4 getBuddyOWorld(long long);  // 0x00a08ea0
   undefined4 getChatInfo(int);  // 0x00a08bf0

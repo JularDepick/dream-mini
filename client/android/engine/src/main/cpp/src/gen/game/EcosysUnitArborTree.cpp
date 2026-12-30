@@ -35,8 +35,33 @@ int EcosysUnitArborTree::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)
   return (int)0;
 }
 
-void EcosysUnitArborTree::calcSpecialBlock(_cg_ns_EcosysUnitArborTree_GenerateInfo&)
+void EcosysUnitArborTree::calcSpecialBlock(_cg_ns_EcosysUnitArborTree_GenerateInfo& info)
 {
+  ChunkRandGen *const rng = reinterpret_cast<ChunkRandGen *>(static_cast<uintptr_t>(
+      *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(&info) + 4)));
+  auto rand100 = [&]() -> uint32_t {
+    rng->_dorand48();
+    uint32_t const v = (static_cast<uint32_t>(*reinterpret_cast<uint16_t *>(reinterpret_cast<char *>(rng) + 4)) << 16) |
+                       static_cast<uint32_t>(*reinterpret_cast<uint16_t *>(reinterpret_cast<char *>(rng) + 2));
+    return v % 100u;
+  };
+  auto rand3 = [&]() -> uint32_t {
+    rng->_dorand48();
+    uint32_t const v = (static_cast<uint32_t>(*reinterpret_cast<uint16_t *>(reinterpret_cast<char *>(rng) + 4)) << 16) |
+                       static_cast<uint32_t>(*reinterpret_cast<uint16_t *>(reinterpret_cast<char *>(rng) + 2));
+    return v % 3u;
+  };
+  if (rand100() <= 0x13u) {
+    rng->_dorand48();
+    uint32_t const bit = *reinterpret_cast<uint16_t *>(reinterpret_cast<char *>(rng) + 2) & 1u;
+    *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(&info) + 0x24) = bit + 1u;
+  }
+  if (rand100() <= 2u) {
+    *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(&info) + 0x1c) = rand3() + 2u;
+  }
+  if (rand100() <= 2u) {
+    *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(&info) + 0x20) = rand3() + 2u;
+  }
 }
 
 undefined4 EcosysUnitArborTree::generateBranch(_cg_ns_EcosysUnitArborTree_GenerateInfo&)

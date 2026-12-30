@@ -25,16 +25,87 @@ void WorldContainerMgr::updateTick()
 {
 }
 
-void WorldContainerMgr::updateDisplay(float)
+void WorldContainerMgr::updateDisplay(float dt)
 {
+  char *const self = reinterpret_cast<char *>(this);
+  char **const table = *reinterpret_cast<char ***>(self + 0xc);
+  uint32_t const count = *reinterpret_cast<uint32_t *>(self + 0x10);
+  if (table == 0) return;
+  for (uint32_t i = 0; i < count; ++i) {
+    for (char *node = table[i]; node != 0; node = *reinterpret_cast<char **>(node + 0x14)) {
+      void *const container = *reinterpret_cast<void **>(node + 0x10);
+      if (container != 0) {
+        void *const *const vt = *reinterpret_cast<void *const *const *>(container);
+        reinterpret_cast<void (*)(void *, float)>(vt[27])(container, dt);
+      }
+    }
+  }
 }
 
-void WorldContainerMgr::spawnContainer(WorldContainer*, bool)
+void WorldContainerMgr::spawnContainer(WorldContainer* container, bool a2)
 {
+  (void)a2;
+  char *const self = reinterpret_cast<char *>(this);
+  World *const world = *reinterpret_cast<World **>(self + 4);
+  if (world == 0 || container == 0) return;
+  char *const coord = reinterpret_cast<char *>(container) + 0x28;
+  void *const *const wvt = *reinterpret_cast<void *const *const *>(world);
+  void *const chunk = reinterpret_cast<void *(*)(void *, char *)>(wvt[10])(world, coord);
+  if (chunk == 0) return;
+  void *const existing = reinterpret_cast<void *(*)(void *, char *)>(
+      (*reinterpret_cast<void *const *const *>(self))[6])(self, coord);
+  if (existing != 0 && existing != container) {
+    doDeleteContainer(reinterpret_cast<WorldContainer *>(existing));
+  }
+  *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(container) + 0x38) = 0;
+  *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(container) + 0x3c) = 0;
+  if (self[0x30] != 0) {
+    char **beginPtr = reinterpret_cast<char **>(self + 0x18);
+    char **endPtr = reinterpret_cast<char **>(self + 0x1c);
+    char **capPtr = reinterpret_cast<char **>(self + 0x20);
+    if (*endPtr == *capPtr) {
+      uint32_t const n = static_cast<uint32_t>((*endPtr - *beginPtr) / 4);
+      uint32_t const cap = n == 0 ? 4 : n * 2;
+      char **const fresh = static_cast<char **>(::operator new(cap * 4));
+      char **const oldArr = reinterpret_cast<char **>(*beginPtr);
+      for (uint32_t i = 0; i < n; ++i) fresh[i] = oldArr[i];
+      if (*beginPtr != 0) ::operator delete(*beginPtr);
+      *beginPtr = reinterpret_cast<char *>(fresh);
+      *endPtr = reinterpret_cast<char *>(fresh + n);
+      *capPtr = reinterpret_cast<char *>(fresh + cap);
+    }
+    *reinterpret_cast<char **>(*endPtr) = reinterpret_cast<char *>(container);
+    *endPtr += 4;
+    reinterpret_cast<Chunk *>(chunk)->addContainer(container);
+    reinterpret_cast<void (*)(void *, World *)>(
+        (*reinterpret_cast<void *const *const *>(container))[12])(container, world);
+    return;
+  }
+  addContainerByServer(container);
+  reinterpret_cast<Chunk *>(chunk)->addContainer(container);
 }
 
-void WorldContainerMgr::destroyContainer(WCoord const&)
+void WorldContainerMgr::destroyContainer(WCoord const& coord)
 {
+  char *const self = reinterpret_cast<char *>(this);
+  uint32_t const x = static_cast<uint32_t>(coord.x);
+  uint32_t const y = static_cast<uint32_t>(coord.y);
+  uint32_t const z = static_cast<uint32_t>(coord.z);
+  uint32_t const h = 31u * (31u * x + z) + y + 0x745fu;
+  uint32_t const count = *reinterpret_cast<uint32_t *>(self + 0x10);
+  if (count == 0) return;
+  uint32_t const bucket = h % count;
+  char **const table = *reinterpret_cast<char ***>(self + 0xc);
+  if (table == 0) return;
+  for (char *node = table[bucket]; node != 0; node = *reinterpret_cast<char **>(node + 0x14)) {
+    if (*reinterpret_cast<int *>(node) == coord.x &&
+        *reinterpret_cast<int *>(node + 4) == coord.y &&
+        *reinterpret_cast<int *>(node + 8) == coord.z) {
+      char *const container = *reinterpret_cast<char **>(node + 0x10);
+      if (container != 0 && container[0x41] == 0) container[0x41] = 1;
+      return;
+    }
+  }
 }
 
 void WorldContainerMgr::clearContainers()
@@ -63,12 +134,83 @@ void WorldContainerMgr::addContainer(int, int, int, int, int)
 {
 }
 
-void WorldContainerMgr::addContainerByChunk(WorldContainer*)
+void WorldContainerMgr::addContainerByChunk(WorldContainer* container)
 {
+  char *const self = reinterpret_cast<char *>(this);
+  if (container == 0) return;
+  char *const coord = reinterpret_cast<char *>(container) + 0x28;
+  uint32_t const x = *reinterpret_cast<uint32_t *>(coord);
+  uint32_t const y = *reinterpret_cast<uint32_t *>(coord + 4);
+  uint32_t const z = *reinterpret_cast<uint32_t *>(coord + 8);
+  uint32_t const h = 31u * (31u * x + z) + y + 0x745fu;
+  uint32_t const count = *reinterpret_cast<uint32_t *>(self + 0x10);
+  if (count == 0) return;
+  uint32_t const bucket = h % count;
+  char **const table = *reinterpret_cast<char ***>(self + 0xc);
+  if (table == 0) return;
+  char **link = &table[bucket];
+  for (char *node = *link; node != 0; link = reinterpret_cast<char **>(node + 0x14), node = *link) {
+    if (*reinterpret_cast<int *>(node) == static_cast<int>(x) &&
+        *reinterpret_cast<int *>(node + 4) == static_cast<int>(y) &&
+        *reinterpret_cast<int *>(node + 8) == static_cast<int>(z)) return;
+  }
+  World *const world = *reinterpret_cast<World **>(self + 4);
+  reinterpret_cast<void (*)(void *, World *)>(
+      (*reinterpret_cast<void *const *const *>(container))[12])(container, world);
+  char *const fresh = static_cast<char *>(::operator new(0x18));
+  *reinterpret_cast<int *>(fresh) = static_cast<int>(x);
+  *reinterpret_cast<int *>(fresh + 4) = static_cast<int>(y);
+  *reinterpret_cast<int *>(fresh + 8) = static_cast<int>(z);
+  *reinterpret_cast<uint32_t *>(fresh + 0xc) = h;
+  *reinterpret_cast<WorldContainer **>(fresh + 0x10) = container;
+  *reinterpret_cast<char **>(fresh + 0x14) = 0;
+  *link = fresh;
 }
 
-void WorldContainerMgr::addContainerByServer(WorldContainer*)
+void WorldContainerMgr::addContainerByServer(WorldContainer* container)
 {
+  char *const self = reinterpret_cast<char *>(this);
+  World *const world = *reinterpret_cast<World **>(self + 4);
+  if (world == 0 || container == 0) return;
+  char *const coord = reinterpret_cast<char *>(container) + 0x28;
+  void *const existing = reinterpret_cast<void *(*)(void *, char *)>(
+      (*reinterpret_cast<void *const *const *>(self))[5])(self, coord);
+  if (existing != 0 && existing != container) {
+    doDeleteContainer(reinterpret_cast<WorldContainer *>(existing));
+  }
+  uint32_t const x = *reinterpret_cast<uint32_t *>(coord);
+  uint32_t const y = *reinterpret_cast<uint32_t *>(coord + 4);
+  uint32_t const z = *reinterpret_cast<uint32_t *>(coord + 8);
+  uint32_t const h = 31u * (31u * x + z) + y + 0x745fu;
+  uint32_t const count = *reinterpret_cast<uint32_t *>(self + 0x10);
+  if (count == 0) return;
+  uint32_t const bucket = h % count;
+  char **const table = *reinterpret_cast<char ***>(self + 0xc);
+  if (table == 0) return;
+  char **link = &table[bucket];
+  char *node = *link;
+  while (node != 0) {
+    if (*reinterpret_cast<int *>(node) == static_cast<int>(x) &&
+        *reinterpret_cast<int *>(node + 4) == static_cast<int>(y) &&
+        *reinterpret_cast<int *>(node + 8) == static_cast<int>(z)) {
+      *reinterpret_cast<WorldContainer **>(node + 0x10) = container;
+      reinterpret_cast<void (*)(void *, World *)>(
+          (*reinterpret_cast<void *const *const *>(container))[12])(container, world);
+      return;
+    }
+    link = reinterpret_cast<char **>(node + 0x14);
+    node = *link;
+  }
+  char *const fresh = static_cast<char *>(::operator new(0x18));
+  *reinterpret_cast<int *>(fresh) = static_cast<int>(x);
+  *reinterpret_cast<int *>(fresh + 4) = static_cast<int>(y);
+  *reinterpret_cast<int *>(fresh + 8) = static_cast<int>(z);
+  *reinterpret_cast<uint32_t *>(fresh + 0xc) = h;
+  *reinterpret_cast<WorldContainer **>(fresh + 0x10) = container;
+  *reinterpret_cast<char **>(fresh + 0x14) = 0;
+  *link = fresh;
+  reinterpret_cast<void (*)(void *, World *)>(
+      (*reinterpret_cast<void *const *const *>(container))[12])(container, world);
 }
 
 int WorldContainerMgr::addDungeonChest(WCoord const&, int, ChunkRandGen*)

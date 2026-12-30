@@ -6,6 +6,7 @@
 #include "gen/game/WCoord.h"
 #include "gen/th_abi.h"
 #include "gen/game/GodStatueParams.h"
+#include "gen/game/VoxelModel.h"
 
 static inline void gtPackBlockCoord(BlockCoord& out, uint16_t id, WCoord const& w)
 {
@@ -110,6 +111,37 @@ void GodTempleCreate::changeWeather(World* arg1)
 
 void GodTempleCreate::clear()
 {
+  char *const self = reinterpret_cast<char *>(this);
+  VoxelModel *const vox = *reinterpret_cast<VoxelModel **>(self + 4);
+  if (vox != 0) {
+    vox->~VoxelModel();
+    ::operator delete(vox);
+    *reinterpret_cast<void **>(self + 4) = 0;
+  }
+  void *const arr = *reinterpret_cast<void **>(self + 0x10);
+  if (arr != 0) {
+    ::operator delete[](arr);
+    *reinterpret_cast<void **>(self + 0x10) = 0;
+  }
+  *reinterpret_cast<int *>(self + 8) = -1;
+  *reinterpret_cast<int *>(self + 0xc) = -1;
+  *reinterpret_cast<int *>(self + 0x14) = -1;
+  *reinterpret_cast<int *>(self + 0x18) = 0;
+  *reinterpret_cast<int *>(self + 0x1c) = 0;
+  auto eraseNodes = [&](auto &&selfFn, char *node) -> void {
+    if (node == 0) return;
+    selfFn(selfFn, *reinterpret_cast<char **>(node + 8));
+    selfFn(selfFn, *reinterpret_cast<char **>(node + 0xc));
+    void *const vec = *reinterpret_cast<void **>(node + 0x14);
+    if (vec != 0) ::operator delete(vec);
+    ::operator delete(node);
+  };
+  eraseNodes(eraseNodes, *reinterpret_cast<char **>(self + 0x40));
+  *reinterpret_cast<char **>(self + 0x40) = 0;
+  *reinterpret_cast<char **>(self + 0x4c) = 0;
+  *reinterpret_cast<char **>(self + 0x44) = self + 0x3c;
+  *reinterpret_cast<char **>(self + 0x48) = self + 0x3c;
+  *reinterpret_cast<char **>(self + 0x54) = *reinterpret_cast<char **>(self + 0x50);
 }
 
 void GodTempleCreate::doFinishedBuilerCallback(World*)
