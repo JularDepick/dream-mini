@@ -114,10 +114,12 @@ void BaseItemMesh_subvt1::_vt2()
 
 void BaseItemMesh_subvt1::_vt3()
 {
+  return;
 }
 
 void BaseItemMesh_subvt1::_vt4()
 {
+  return;
 }
 
 static_assert(sizeof(BaseItemMesh_layout32) == 316, "sizeof mismatch for BaseItemMesh");

@@ -31,8 +31,9 @@ undefined4 WorldBlueprint::index2Grid(int arg1)
   return (((uint32_t)reinterpret_cast<uintptr_t>(this) + ((arg1 - ((int32_t)(*(unsigned int *)((char *)thAt<0x4>(this))))) * 0x3c)) + 0x50);
 }
 
-void WorldBlueprint::afterChangeGrid(int)
+void WorldBlueprint::afterChangeGrid(int _a0)
 {
+  WorldContainer::afterChangeGrid(_a0);
 }
 
 // ---- canPutItem @ 0071c970

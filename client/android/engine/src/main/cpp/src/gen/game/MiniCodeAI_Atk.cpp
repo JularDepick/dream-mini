@@ -39,10 +39,12 @@ void MiniCodeAI_Atk::onArrived()
 
 void MiniCodeAI_Atk::_vt13()
 {
+  return;
 }
 
 void MiniCodeAI_Atk::_vt14()
 {
+  return;
 }
 
 void MiniCodeAI_Atk::preTick_vt17()
@@ -65,6 +67,7 @@ void MiniCodeAI_Atk_subvt1::onArrived()
 
 void MiniCodeAI_Atk_subvt1::_vt4()
 {
+  return;
 }
 
 MiniCodeAI_Atk_subvt1::~MiniCodeAI_Atk_subvt1()
@@ -85,8 +88,10 @@ static_assert(offsetof(MiniCodeAI_Atk_layout32, f0044_u8) == 68, "offset mismatc
 
 void MiniCodeAI_Atk::_vt15()
 {
+  return;
 }
 
 void MiniCodeAI_Atk::_vt16()
 {
+  return;
 }

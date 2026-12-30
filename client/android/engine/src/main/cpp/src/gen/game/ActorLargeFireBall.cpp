@@ -20,8 +20,9 @@ ActorLargeFireBall::~ActorLargeFireBall()
   return;
 }
 
-void ActorLargeFireBall::save(flatbuffers::FlatBufferBuilder&)
+void ActorLargeFireBall::save(flatbuffers::FlatBufferBuilder& _a0)
 {
+  ClientActor::save(reinterpret_cast<uintptr_t>(&_a0));
 }
 
 // ---- load @ 0x00cf0880 ----

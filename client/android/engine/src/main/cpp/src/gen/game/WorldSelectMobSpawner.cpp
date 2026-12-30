@@ -118,7 +118,7 @@ void WorldSelectMobSpawner::setBrushMonsterAttr(int, int, int, int, int, int, bo
 
 void WorldSelectMobSpawner::getBrushMonsterAttr()
 {
-
+  WorldContainer::getBrushMonsterAttr();
 }
 
 
@@ -180,10 +180,12 @@ undefined4 WorldSelectMobSpawner::checkDataValid()
 
 void WorldSelectMobSpawner::_vt93()
 {
+  return;
 }
 
 void WorldSelectMobSpawner::_vt94()
 {
+  return;
 }
 
 void WorldSelectMobSpawner::getSpawnWorld_vt95()
@@ -251,22 +253,27 @@ void WorldSelectMobSpawner_subvt1::initSpawnDelay()
 
 void WorldSelectMobSpawner_subvt1::_vt4()
 {
+  return;
 }
 
 void WorldSelectMobSpawner_subvt1::_vt5()
 {
+  return;
 }
 
 void WorldSelectMobSpawner_subvt1::_vt6()
 {
+  return;
 }
 
 void WorldSelectMobSpawner_subvt1::_vt7()
 {
+  return;
 }
 
 void WorldSelectMobSpawner_subvt1::_vt8()
 {
+  return;
 }
 
 static_assert(sizeof(WorldSelectMobSpawner_layout32) == 364, "sizeof mismatch for WorldSelectMobSpawner");

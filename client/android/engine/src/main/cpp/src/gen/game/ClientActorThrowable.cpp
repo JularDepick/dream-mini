@@ -17,8 +17,9 @@ ClientActorThrowable::~ClientActorThrowable()
 {
 }
 
-void ClientActorThrowable::save(flatbuffers::FlatBufferBuilder&)
+void ClientActorThrowable::save(flatbuffers::FlatBufferBuilder& _a0)
 {
+  ClientActor::save(reinterpret_cast<uintptr_t>(&_a0));
 }
 
 // ---- load @ 0x00d74270 ----

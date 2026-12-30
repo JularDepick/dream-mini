@@ -51,6 +51,7 @@ void MechaSectionMesh_subvt1::printMemStat(_cg_ph_sFILE* a1)
 
 void MechaSectionMesh_subvt1::_vt1()
 {
+  return;
 }
 
 static_assert(sizeof(MechaSectionMesh_layout32) == 352, "sizeof mismatch for MechaSectionMesh");

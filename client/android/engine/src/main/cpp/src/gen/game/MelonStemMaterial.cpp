@@ -18,8 +18,9 @@ MelonStemMaterial::~MelonStemMaterial()
 {
 }
 
-void MelonStemMaterial::init(int)
+void MelonStemMaterial::init(int _a0)
 {
+  BlockMaterial::init(_a0);
 }
 
 // ---- getClassName @ 0x006cd9b0

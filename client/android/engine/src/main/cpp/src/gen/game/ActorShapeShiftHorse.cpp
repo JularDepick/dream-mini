@@ -113,10 +113,12 @@ void ActorShapeShiftHorse::doSkillAttack(ClientActor*)
 
 void ActorShapeShiftHorse::_vt205()
 {
+  return;
 }
 
 void ActorShapeShiftHorse::_vt206()
 {
+  return;
 }
 
 undefined4 ActorShapeShiftHorse::delayPlayActorHurt()
@@ -268,6 +270,7 @@ undefined4 ActorShapeShiftHorse_subvt1::addItem(int, int, int, int, int const*, 
 
 void ActorShapeShiftHorse_subvt1::_vt12()
 {
+  return;
 }
 
 ActorShapeShiftHorse_subvt1::~ActorShapeShiftHorse_subvt1()
@@ -336,8 +339,10 @@ static_assert(offsetof(ActorShapeShiftHorse_layout32, _pad_0434) == 1076, "offse
 
 void ActorShapeShiftHorse::_vt207()
 {
+  return;
 }
 
 void ActorShapeShiftHorse::_vt208()
 {
+  return;
 }

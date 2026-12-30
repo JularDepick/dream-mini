@@ -8,6 +8,7 @@ IBodyAR::IBodyAR()
 
 void IBodyAR_subvt1::_vt0()
 {
+  return;
 }
 
 static_assert(sizeof(IBodyAR_layout32) == 4, "sizeof mismatch for IBodyAR");

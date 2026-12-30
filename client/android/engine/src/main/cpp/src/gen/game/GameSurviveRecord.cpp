@@ -120,18 +120,22 @@ void GameSurviveRecord::handleRoleEnterWorld2Client(tagPackData const&)
 
 void GameSurviveRecord::_vt370()
 {
+  return;
 }
 
 void GameSurviveRecord::_vt371()
 {
+  return;
 }
 
 void GameSurviveRecord::_vt379()
 {
+  return;
 }
 
 void GameSurviveRecord::_vt380()
 {
+  return;
 }
 
 void GameSurviveRecord::handleRoleEnterWorld2Client_vt391(tagPackData const&)
@@ -140,10 +144,12 @@ void GameSurviveRecord::handleRoleEnterWorld2Client_vt391(tagPackData const&)
 
 void GameSurviveRecord::_vt569()
 {
+  return;
 }
 
 void GameSurviveRecord::_vt570()
 {
+  return;
 }
 
 undefined4 GameSurviveRecord::clientUpdateLoad()
@@ -1766,6 +1772,7 @@ void GameSurviveRecord_subvt3::handleRequestAvtarModel2Host(int a1, tagPackData 
 
 void GameSurviveRecord_subvt3::_vt132()
 {
+  return;
 }
 
 GameSurviveRecord_subvt3::~GameSurviveRecord_subvt3()
@@ -1798,24 +1805,30 @@ static_assert(offsetof(GameSurviveRecord_layout32, _pad_0111) == 273, "offset mi
 
 void GameSurviveRecord::_vt372()
 {
+  return;
 }
 
 void GameSurviveRecord::_vt373()
 {
+  return;
 }
 
 void GameSurviveRecord::_vt381()
 {
+  return;
 }
 
 void GameSurviveRecord::_vt382()
 {
+  return;
 }
 
 void GameSurviveRecord::_vt571()
 {
+  return;
 }
 
 void GameSurviveRecord::_vt572()
 {
+  return;
 }

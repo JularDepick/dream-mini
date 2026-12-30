@@ -8,8 +8,9 @@ MiniCodeDirVisitorForMTime::MiniCodeDirVisitorForMTime()
   *(uint32_t *)((char *)this + 0x2c) = 0;
 }
 
-void MiniCodeDirVisitorForMTime::handleFile(char const*)
+void MiniCodeDirVisitorForMTime::handleFile(char const* _a0)
 {
+  DirVisitor::handleFile(_a0);
 }
 
 static_assert(sizeof(MiniCodeDirVisitorForMTime_layout32) == 48, "sizeof mismatch for MiniCodeDirVisitorForMTime");

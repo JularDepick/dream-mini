@@ -30,12 +30,14 @@ ActorFlySnakeGod::~ActorFlySnakeGod()
   return;
 }
 
-void ActorFlySnakeGod::save(flatbuffers::FlatBufferBuilder&)
+void ActorFlySnakeGod::save(flatbuffers::FlatBufferBuilder& _a0)
 {
+  ClientActor::save(reinterpret_cast<uintptr_t>(&_a0));
 }
 
 void ActorFlySnakeGod::load(uintptr_t p1, int n2)
 {
+  ClientActor::load(p1, n2);
 }
 
 void ActorFlySnakeGod::tick()

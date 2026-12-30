@@ -96,8 +96,9 @@ void ClientActorImpulse::onImpactWithActor(ClientActor *arg1)
   return;
 }
 
-void ClientActorImpulse::onImpactWithBlock(WCoord const*, int)
+void ClientActorImpulse::onImpactWithBlock(WCoord const* _a0, int _a1)
 {
+  ClientActorProjectile::onImpactWithBlock(reinterpret_cast<uintptr_t>(_a0), _a1);
 }
 
 // ---- passActor @ 00d60b48

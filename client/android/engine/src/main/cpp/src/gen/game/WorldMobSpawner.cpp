@@ -208,10 +208,12 @@ void WorldMobSpawner::checkDataValid()
 
 void WorldMobSpawner::_vt89()
 {
+  return;
 }
 
 void WorldMobSpawner::_vt90()
 {
+  return;
 }
 
 void WorldMobSpawner::getSpawnWorld_vt91()
@@ -254,18 +256,22 @@ void WorldMobSpawner_subvt1::initSpawnDelay()
 
 void WorldMobSpawner_subvt1::_vt4()
 {
+  return;
 }
 
 void WorldMobSpawner_subvt1::_vt5()
 {
+  return;
 }
 
 void WorldMobSpawner_subvt1::_vt6()
 {
+  return;
 }
 
 void WorldMobSpawner_subvt1::_vt7()
 {
+  return;
 }
 
 static_assert(sizeof(WorldMobSpawner_layout32) == 136, "sizeof mismatch for WorldMobSpawner");

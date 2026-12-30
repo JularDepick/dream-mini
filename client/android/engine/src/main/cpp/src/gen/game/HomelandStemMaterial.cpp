@@ -19,8 +19,9 @@ HomelandStemMaterial::~HomelandStemMaterial()
 {
 }
 
-void HomelandStemMaterial::init(int)
+void HomelandStemMaterial::init(int _a0)
 {
+  BlockMaterial::init(_a0);
 }
 
 // ---- getClassName @ 0x00dbfcd8

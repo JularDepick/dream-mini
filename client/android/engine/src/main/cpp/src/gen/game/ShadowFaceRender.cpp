@@ -73,10 +73,12 @@ void ShadowFaceRender_subvt1::printMemStat(_cg_ph_sFILE* a1)
 
 void ShadowFaceRender_subvt1::_vt1()
 {
+  return;
 }
 
 void ShadowFaceRender_subvt1::_vt2()
 {
+  return;
 }
 
 static_assert(sizeof(ShadowFaceRender_layout32) == 320, "sizeof mismatch for ShadowFaceRender");

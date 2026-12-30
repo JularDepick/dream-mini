@@ -15,8 +15,9 @@ TeamSetter::~TeamSetter()
 {
 }
 
-void TeamSetter::load(FBSave::TeamSetterData const*)
+void TeamSetter::load(FBSave::TeamSetterData const* _a0)
 {
+  PlayerSetter::load(reinterpret_cast<FBSave::PlayerSetterData const*>(_a0));
 }
 
 void TeamSetter::save(flatbuffers::FlatBufferBuilder& arg0)

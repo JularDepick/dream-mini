@@ -20,8 +20,9 @@ HomelandPlantMaterial::~HomelandPlantMaterial()
 {
 }
 
-void HomelandPlantMaterial::init(int)
+void HomelandPlantMaterial::init(int _a0)
 {
+  BlockMaterial::init(_a0);
 }
 
 // ---- getClassName @ 0x00dbdb7c

@@ -23,8 +23,9 @@ ActorComponent::~ActorComponent()
   return;
 }
 
-void ActorComponent::save(flatbuffers::FlatBufferBuilder&)
+void ActorComponent::save(flatbuffers::FlatBufferBuilder& _a0)
 {
+  ClientActor::save(reinterpret_cast<uintptr_t>(&_a0));
 }
 
 void ActorComponent::load(uintptr_t p1, int n2)

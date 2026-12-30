@@ -14,8 +14,9 @@ MiniCodeDirVisitorForTextFile::~MiniCodeDirVisitorForTextFile()
 {
 }
 
-void MiniCodeDirVisitorForTextFile::handleFile(char const*)
+void MiniCodeDirVisitorForTextFile::handleFile(char const* _a0)
 {
+  DirVisitor::handleFile(_a0);
 }
 
 static_assert(sizeof(MiniCodeDirVisitorForTextFile_layout32) == 52, "sizeof mismatch for MiniCodeDirVisitorForTextFile");

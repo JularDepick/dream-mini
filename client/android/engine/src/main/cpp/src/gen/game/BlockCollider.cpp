@@ -104,8 +104,9 @@ undefined4 BlockCollider::coverNeighbor(int arg1, SolidBlockMaterial* arg2, int 
   return ((int32_t)f0008_u32) == *(int *)(arg2 + 8);
 }
 
-void BlockCollider::hasActorCollided(World*, WCoord const&, bool)
+void BlockCollider::hasActorCollided(World* _a0, WCoord const& _a1, bool _a2)
 {
+  BlockMaterial::hasActorCollided(_a0, _a1, _a2);
 }
 
 // ---- getDrawType @ 00d9d8ac

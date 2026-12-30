@@ -101,6 +101,7 @@ void TriggerText_subvt1::printMemStat(_cg_ph_sFILE* a1)
 // ---- _vt1 @ -
 void TriggerText_subvt1::_vt1()
 {
+  return;
 }
 
 static_assert(sizeof(TriggerText_layout32) == 476, "sizeof mismatch for TriggerText");

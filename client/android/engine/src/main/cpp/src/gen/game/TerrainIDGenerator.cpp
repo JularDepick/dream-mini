@@ -47,6 +47,7 @@ unsigned long long TerrainIDGenerator::m_BiomeBits = 0;
 
 void TerrainIDGenerator_subvt1::_vt0()
 {
+  return;
 }
 
 static_assert(sizeof(TerrainIDGenerator_layout32) == 4, "sizeof mismatch for TerrainIDGenerator");

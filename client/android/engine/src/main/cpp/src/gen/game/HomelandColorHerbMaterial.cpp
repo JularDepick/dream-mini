@@ -18,8 +18,9 @@ HomelandColorHerbMaterial::~HomelandColorHerbMaterial()
 {
 }
 
-void HomelandColorHerbMaterial::init(int)
+void HomelandColorHerbMaterial::init(int _a0)
 {
+  BlockMaterial::init(_a0);
 }
 
 // ---- getClassName @ 0x00dbcb9c

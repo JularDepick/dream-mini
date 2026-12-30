@@ -127,10 +127,12 @@ void ActorDragonMount::checkBindPlayer(bool b1)
 
 void ActorDragonMount::_vt205()
 {
+  return;
 }
 
 void ActorDragonMount::_vt206()
 {
+  return;
 }
 
 undefined4 ActorDragonMount::OnActorDragonDismounted()
@@ -272,6 +274,7 @@ undefined4 ActorDragonMount_subvt1::addItem(int, int, int, int, int const*, void
 
 void ActorDragonMount_subvt1::_vt12()
 {
+  return;
 }
 
 ActorDragonMount_subvt1::~ActorDragonMount_subvt1()
@@ -345,8 +348,10 @@ static_assert(offsetof(ActorDragonMount_layout32, _pad_0431) == 1073, "offset mi
 
 void ActorDragonMount::_vt207()
 {
+  return;
 }
 
 void ActorDragonMount::_vt208()
 {
+  return;
 }

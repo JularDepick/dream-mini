@@ -56,26 +56,32 @@ void CurveFaceRender_subvt1::printMemStat(_cg_ph_sFILE* a1)
 
 void CurveFaceRender_subvt1::_vt1()
 {
+  return;
 }
 
 void CurveFaceRender_subvt1::_vt2()
 {
+  return;
 }
 
 void CurveFaceRender_subvt1::_vt3()
 {
+  return;
 }
 
 void CurveFaceRender_subvt1::_vt4()
 {
+  return;
 }
 
 void CurveFaceRender_subvt1::_vt5()
 {
+  return;
 }
 
 void CurveFaceRender_subvt1::_vt6()
 {
+  return;
 }
 
 static_assert(sizeof(CurveFaceRender_layout32) == 304, "sizeof mismatch for CurveFaceRender");

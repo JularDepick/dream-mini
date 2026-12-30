@@ -47,6 +47,7 @@ void MapMarkingMgr::setOverlay(int)
 
 void MapMarkingMgr::_vt30()
 {
+  return;
 }
 
 void MapMarkingMgr::clear()

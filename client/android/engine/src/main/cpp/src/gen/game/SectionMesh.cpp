@@ -293,6 +293,7 @@ void SectionMesh_subvt1::printMemStat(_cg_ph_sFILE* a1)
 
 void SectionMesh_subvt1::_vt1()
 {
+  return;
 }
 
 static_assert(sizeof(SectionMesh_layout32) == 332, "sizeof mismatch for SectionMesh");

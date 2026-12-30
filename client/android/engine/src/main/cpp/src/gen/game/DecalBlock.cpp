@@ -52,30 +52,37 @@ void DecalBlock_subvt1::printMemStat(_cg_ph_sFILE* a1)
 
 void DecalBlock_subvt1::_vt1()
 {
+  return;
 }
 
 void DecalBlock_subvt1::_vt2()
 {
+  return;
 }
 
 void DecalBlock_subvt1::_vt3()
 {
+  return;
 }
 
 void DecalBlock_subvt1::_vt4()
 {
+  return;
 }
 
 void DecalBlock_subvt1::_vt5()
 {
+  return;
 }
 
 void DecalBlock_subvt1::_vt6()
 {
+  return;
 }
 
 void DecalBlock_subvt1::_vt7()
 {
+  return;
 }
 
 static_assert(sizeof(DecalBlock_layout32) == 356, "sizeof mismatch for DecalBlock");

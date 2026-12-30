@@ -22,8 +22,9 @@ ActorBoat::~ActorBoat()
   return;
 }
 
-void ActorBoat::save(flatbuffers::FlatBufferBuilder&)
+void ActorBoat::save(flatbuffers::FlatBufferBuilder& _a0)
 {
+  ClientActor::save(reinterpret_cast<uintptr_t>(&_a0));
 }
 
 // ---- load @ 0x00cd2ba8 ----

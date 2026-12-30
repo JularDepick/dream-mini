@@ -130,36 +130,43 @@ void TriggerFloatingText_subvt1::printMemStat(_cg_ph_sFILE* a1)
 // ---- _vt1 @ -
 void TriggerFloatingText_subvt1::_vt1()
 {
+  return;
 }
 
 // ---- _vt2 @ -
 void TriggerFloatingText_subvt1::_vt2()
 {
+  return;
 }
 
 // ---- _vt3 @ -
 void TriggerFloatingText_subvt1::_vt3()
 {
+  return;
 }
 
 // ---- _vt4 @ -
 void TriggerFloatingText_subvt1::_vt4()
 {
+  return;
 }
 
 // ---- _vt5 @ -
 void TriggerFloatingText_subvt1::_vt5()
 {
+  return;
 }
 
 // ---- _vt6 @ -
 void TriggerFloatingText_subvt1::_vt6()
 {
+  return;
 }
 
 // ---- _vt7 @ -
 void TriggerFloatingText_subvt1::_vt7()
 {
+  return;
 }
 
 static_assert(sizeof(TriggerFloatingText_layout32) == 392, "sizeof mismatch for TriggerFloatingText");

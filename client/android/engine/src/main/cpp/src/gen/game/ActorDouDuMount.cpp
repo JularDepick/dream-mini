@@ -84,6 +84,7 @@ void ActorDouDuMount::_vt205()
 
 void ActorDouDuMount::_vt206()
 {
+  return;
 }
 
 // ---- OnActorDouDuDismounted @ 0x00ce7d84 ----
@@ -221,46 +222,57 @@ undefined4 ActorDouDuMount_subvt1::addItem(int, int, int, int, int const*, void*
 
 void ActorDouDuMount_subvt1::_vt12()
 {
+  return;
 }
 
 void ActorDouDuMount_subvt1::_vt13()
 {
+  return;
 }
 
 void ActorDouDuMount_subvt1::_vt14()
 {
+  return;
 }
 
 void ActorDouDuMount_subvt1::_vt15()
 {
+  return;
 }
 
 void ActorDouDuMount_subvt1::_vt16()
 {
+  return;
 }
 
 void ActorDouDuMount_subvt1::_vt17()
 {
+  return;
 }
 
 void ActorDouDuMount_subvt1::_vt18()
 {
+  return;
 }
 
 void ActorDouDuMount_subvt1::_vt19()
 {
+  return;
 }
 
 void ActorDouDuMount_subvt1::_vt20()
 {
+  return;
 }
 
 void ActorDouDuMount_subvt1::_vt21()
 {
+  return;
 }
 
 void ActorDouDuMount_subvt1::_vt22()
 {
+  return;
 }
 
 ActorDouDuMount_subvt1::~ActorDouDuMount_subvt1()
@@ -314,8 +326,10 @@ static_assert(offsetof(ActorDouDuMount_layout32, _pad_0429) == 1065, "offset mis
 
 void ActorDouDuMount::_vt207()
 {
+  return;
 }
 
 void ActorDouDuMount::_vt208()
 {
+  return;
 }

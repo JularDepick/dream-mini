@@ -113,6 +113,7 @@ void ClientActorBlockLaser::onImpactWithBlock(WCoord const* arg1, int arg2)
 
 void ClientActorBlockLaser::doTrigger()
 {
+  ClientActorProjectile::doTrigger();
 }
 
 void ClientActorBlockLaser::setNeedClearEx(int a1)

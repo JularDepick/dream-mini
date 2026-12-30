@@ -158,26 +158,32 @@ undefined4 ModelBlockMaterial::newObject()
 
 void ModelBlockMaterial_subvt1::_vt0()
 {
+  return;
 }
 
 void ModelBlockMaterial_subvt1::_vt1()
 {
+  return;
 }
 
 void ModelBlockMaterial_subvt1::_vt2()
 {
+  return;
 }
 
 void ModelBlockMaterial_subvt1::_vt3()
 {
+  return;
 }
 
 void ModelBlockMaterial_subvt1::_vt4()
 {
+  return;
 }
 
 void ModelBlockMaterial_subvt2::_vt0()
 {
+  return;
 }
 
 static_assert(sizeof(ModelBlockMaterial_layout32) == 332, "sizeof mismatch for ModelBlockMaterial");

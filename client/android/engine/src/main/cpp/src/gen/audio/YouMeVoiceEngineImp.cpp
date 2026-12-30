@@ -1328,9 +1328,15 @@ int YouMeVoiceEngineImp::changeNationalRole(int role)
 }
 
 // ---- 未解析的虚表槽: 原库这几个槽是次虚表的 thunk / 类型信息, 没有独立函数体 ----
-void YouMeVoiceEngineImp::_vt3() {}
+void YouMeVoiceEngineImp::_vt3()
+{
+  return;
+}
 // ---- _vt4 @ ---- (次虚表占位槽: 原库该槽为 typeinfo/thunk, 无独立函数体)
-void YouMeVoiceEngineImp::_vt4() {}
+void YouMeVoiceEngineImp::_vt4()
+{
+  return;
+}
 // ---- onBroadcast_vt5 @ ---- (主虚表槽 5 桥接, 转调 onBroadcast)
 void YouMeVoiceEngineImp::onBroadcast_vt5(YouMeBroadcast type, char const *channel,
                                           char const *p1, char const *p2, char const *content)
@@ -1338,9 +1344,15 @@ void YouMeVoiceEngineImp::onBroadcast_vt5(YouMeBroadcast type, char const *chann
   onBroadcast(type, channel, p1, p2, content);
 }
 // ---- _vt6 @ ---- (次虚表占位槽: 原库该槽为 typeinfo/thunk, 无独立函数体)
-void YouMeVoiceEngineImp::_vt6() {}
+void YouMeVoiceEngineImp::_vt6()
+{
+  return;
+}
 // ---- _vt7 @ ---- (次虚表占位槽: 原库该槽为 typeinfo/thunk, 无独立函数体)
-void YouMeVoiceEngineImp::_vt7() {}
+void YouMeVoiceEngineImp::_vt7()
+{
+  return;
+}
 // ---- onRequestRestAPI_vt8 @ ---- (主虚表槽 8 桥接, 转调 onRequestRestAPI)
 void YouMeVoiceEngineImp::onRequestRestAPI_vt8(int requestID, YouMeErrorCode const &code,
                                                char const *query, char const *result)
@@ -1365,11 +1377,20 @@ void YouMeVoiceEngineImp_subvt2::onRequestRestAPI(int requestID, YouMeErrorCode 
 }
 
 // ---- _vt1 @ ---- (次虚表占位槽: 原库该槽为 typeinfo/thunk, 无独立函数体)
-void YouMeVoiceEngineImp_subvt2::_vt1() {}
+void YouMeVoiceEngineImp_subvt2::_vt1()
+{
+  return;
+}
 // ---- _vt2 @ ---- (次虚表占位槽: 原库该槽为 typeinfo/thunk, 无独立函数体)
-void YouMeVoiceEngineImp_subvt2::_vt2() {}
+void YouMeVoiceEngineImp_subvt2::_vt2()
+{
+  return;
+}
 // ---- _vt3 @ ---- (次虚表占位槽: 原库该槽为 typeinfo/thunk, 无独立函数体)
-void YouMeVoiceEngineImp_subvt2::_vt3() {}
+void YouMeVoiceEngineImp_subvt2::_vt3()
+{
+  return;
+}
 
 static_assert(sizeof(YouMeVoiceEngineImp_layout32) == 8120, "sizeof mismatch for YouMeVoiceEngineImp");
 static_assert(offsetof(YouMeVoiceEngineImp_layout32, f0000_vfptr) == 0, "offset mismatch");

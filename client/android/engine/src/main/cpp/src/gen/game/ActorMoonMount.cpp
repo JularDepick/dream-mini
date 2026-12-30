@@ -128,10 +128,12 @@ void ActorMoonMount::checkBindPlayer(bool a1)
 
 void ActorMoonMount::_vt205()
 {
+  return;
 }
 
 void ActorMoonMount::_vt206()
 {
+  return;
 }
 
 void ActorMoonMount::OnActorMoonDismounted()
@@ -249,30 +251,37 @@ undefined4 ActorMoonMount_subvt1::addItem(int, int, int, int, int const*, void*,
 
 void ActorMoonMount_subvt1::_vt12()
 {
+  return;
 }
 
 void ActorMoonMount_subvt1::_vt13()
 {
+  return;
 }
 
 void ActorMoonMount_subvt1::_vt14()
 {
+  return;
 }
 
 void ActorMoonMount_subvt1::_vt15()
 {
+  return;
 }
 
 void ActorMoonMount_subvt1::_vt16()
 {
+  return;
 }
 
 void ActorMoonMount_subvt1::_vt17()
 {
+  return;
 }
 
 void ActorMoonMount_subvt1::_vt18()
 {
+  return;
 }
 
 ActorMoonMount_subvt1::~ActorMoonMount_subvt1()
@@ -344,8 +353,10 @@ static_assert(offsetof(ActorMoonMount_layout32, _pad_0431) == 1073, "offset mism
 
 void ActorMoonMount::_vt207()
 {
+  return;
 }
 
 void ActorMoonMount::_vt208()
 {
+  return;
 }

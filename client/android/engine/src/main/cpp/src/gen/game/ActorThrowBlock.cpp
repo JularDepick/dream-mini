@@ -24,12 +24,14 @@ ActorThrowBlock::~ActorThrowBlock()
   return;
 }
 
-void ActorThrowBlock::save(flatbuffers::FlatBufferBuilder&)
+void ActorThrowBlock::save(flatbuffers::FlatBufferBuilder& _a0)
 {
+  ClientActor::save(reinterpret_cast<uintptr_t>(&_a0));
 }
 
 void ActorThrowBlock::load(uintptr_t p1, int n2)
 {
+  ClientActor::load(p1, n2);
 }
 
 // ---- enterWorld @ 00d0d984

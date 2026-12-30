@@ -75,66 +75,82 @@ void MobSpawnerBase::updateSpawn()
 
 void MobSpawnerBase_subvt1::_vt0()
 {
+  return;
 }
 
 void MobSpawnerBase_subvt1::_vt1()
 {
+  return;
 }
 
 void MobSpawnerBase_subvt1::_vt2()
 {
+  return;
 }
 
 void MobSpawnerBase_subvt1::_vt3()
 {
+  return;
 }
 
 void MobSpawnerBase_subvt1::_vt4()
 {
+  return;
 }
 
 void MobSpawnerBase_subvt2::_vt0()
 {
+  return;
 }
 
 void MobSpawnerBase_subvt2::_vt1()
 {
+  return;
 }
 
 void MobSpawnerBase_subvt2::_vt2()
 {
+  return;
 }
 
 void MobSpawnerBase_subvt2::_vt3()
 {
+  return;
 }
 
 void MobSpawnerBase_subvt2::_vt4()
 {
+  return;
 }
 
 void MobSpawnerBase_subvt2::_vt5()
 {
+  return;
 }
 
 void MobSpawnerBase_subvt2::_vt6()
 {
+  return;
 }
 
 void MobSpawnerBase_subvt2::_vt7()
 {
+  return;
 }
 
 void MobSpawnerBase_subvt2::_vt8()
 {
+  return;
 }
 
 void MobSpawnerBase_subvt2::_vt9()
 {
+  return;
 }
 
 void MobSpawnerBase_subvt2::_vt10()
 {
+  return;
 }
 
 static_assert(sizeof(MobSpawnerBase_layout32) == 52, "sizeof mismatch for MobSpawnerBase");

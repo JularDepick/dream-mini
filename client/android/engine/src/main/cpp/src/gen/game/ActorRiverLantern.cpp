@@ -21,8 +21,9 @@ ActorRiverLantern::~ActorRiverLantern()
   return;
 }
 
-void ActorRiverLantern::save(flatbuffers::FlatBufferBuilder&)
+void ActorRiverLantern::save(flatbuffers::FlatBufferBuilder& _a0)
 {
+  ClientActor::save(reinterpret_cast<uintptr_t>(&_a0));
 }
 
 // ---- load @ 0x00d114b8 ----

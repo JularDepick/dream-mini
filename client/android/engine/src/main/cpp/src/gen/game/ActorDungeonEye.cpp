@@ -14,8 +14,9 @@ ActorDungeonEye::~ActorDungeonEye()
 {
 }
 
-void ActorDungeonEye::save(flatbuffers::FlatBufferBuilder&)
+void ActorDungeonEye::save(flatbuffers::FlatBufferBuilder& _a0)
 {
+  ClientActor::save(reinterpret_cast<uintptr_t>(&_a0));
 }
 
 // ---- load @ 0x00ceda9c ----

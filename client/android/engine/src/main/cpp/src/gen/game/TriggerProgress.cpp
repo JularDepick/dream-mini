@@ -122,51 +122,61 @@ void TriggerProgress_subvt1::printMemStat(_cg_ph_sFILE* a1)
 // ---- _vt1 @ -
 void TriggerProgress_subvt1::_vt1()
 {
+  return;
 }
 
 // ---- _vt2 @ -
 void TriggerProgress_subvt1::_vt2()
 {
+  return;
 }
 
 // ---- _vt3 @ -
 void TriggerProgress_subvt1::_vt3()
 {
+  return;
 }
 
 // ---- _vt4 @ -
 void TriggerProgress_subvt1::_vt4()
 {
+  return;
 }
 
 // ---- _vt5 @ -
 void TriggerProgress_subvt1::_vt5()
 {
+  return;
 }
 
 // ---- _vt6 @ -
 void TriggerProgress_subvt1::_vt6()
 {
+  return;
 }
 
 // ---- _vt7 @ -
 void TriggerProgress_subvt1::_vt7()
 {
+  return;
 }
 
 // ---- _vt8 @ -
 void TriggerProgress_subvt1::_vt8()
 {
+  return;
 }
 
 // ---- _vt9 @ -
 void TriggerProgress_subvt1::_vt9()
 {
+  return;
 }
 
 // ---- _vt10 @ -
 void TriggerProgress_subvt1::_vt10()
 {
+  return;
 }
 
 static_assert(sizeof(TriggerProgress_layout32) == 404, "sizeof mismatch for TriggerProgress");

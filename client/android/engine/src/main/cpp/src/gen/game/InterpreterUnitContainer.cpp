@@ -57,8 +57,9 @@ undefined4 InterpreterUnitContainer::index2Grid(int arg1)
   return (((int32_t)(*(unsigned int *)((char *)thAt<0x120>(this)))) + ((arg1 - ((int32_t)(*(unsigned int *)((char *)thAt<0x4>(this))))) * 0x3c));
 }
 
-void InterpreterUnitContainer::afterChangeGrid(int)
+void InterpreterUnitContainer::afterChangeGrid(int _a0)
 {
+  WorldContainer::afterChangeGrid(_a0);
 }
 
 // ---- canPutItem @ 00dda04c

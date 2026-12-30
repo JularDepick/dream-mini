@@ -16,8 +16,9 @@ FlowerGrowMaterial::~FlowerGrowMaterial()
 {
 }
 
-void FlowerGrowMaterial::init(int)
+void FlowerGrowMaterial::init(int _a0)
 {
+  BlockMaterial::init(_a0);
 }
 
 // ---- getClassName @ 0x00dabc14

@@ -22,8 +22,9 @@ undefined4 WorldStorageBox::index2Grid(int)
   return (undefined4)0;
 }
 
-void WorldStorageBox::afterChangeGrid(int)
+void WorldStorageBox::afterChangeGrid(int _a0)
 {
+  WorldContainer::afterChangeGrid(_a0);
 }
 
 // ---- canPutItem @ 0071c9d8

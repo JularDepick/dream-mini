@@ -78,6 +78,7 @@ void ClientActorEgg::onImpactWithActor(ClientActor *arg1)
 
 void ClientActorEgg::doTrigger()
 {
+  ClientActorProjectile::doTrigger();
 }
 
 static_assert(sizeof(ClientActorEgg_layout32) == 524, "sizeof mismatch for ClientActorEgg");

@@ -238,34 +238,42 @@ void ModelItemMesh_subvt1::printMemStat(_cg_ph_sFILE* a1)
 
 void ModelItemMesh_subvt1::_vt1()
 {
+  return;
 }
 
 void ModelItemMesh_subvt1::_vt2()
 {
+  return;
 }
 
 void ModelItemMesh_subvt1::_vt3()
 {
+  return;
 }
 
 void ModelItemMesh_subvt1::_vt4()
 {
+  return;
 }
 
 void ModelItemMesh_subvt1::_vt5()
 {
+  return;
 }
 
 void ModelItemMesh_subvt1::_vt6()
 {
+  return;
 }
 
 void ModelItemMesh_subvt1::_vt7()
 {
+  return;
 }
 
 void ModelItemMesh_subvt1::_vt8()
 {
+  return;
 }
 
 static_assert(sizeof(ModelItemMesh_layout32) == 364, "sizeof mismatch for ModelItemMesh");

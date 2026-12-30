@@ -15,16 +15,46 @@ ScriptWrap::~ScriptWrap()
 }
 
 // ---- ~ScriptWrap_2 @ 00f8be90 (删除析构)
-void ScriptWrap_subvt1::_vt0() {}
-void ScriptWrap_subvt1::_vt1() {}
-void ScriptWrap_subvt1::_vt2() {}
-void ScriptWrap_subvt2::_vt0() {}
-void ScriptWrap_subvt2::_vt1() {}
-void ScriptWrap_subvt2::_vt2() {}
-void ScriptWrap_subvt2::_vt3() {}
-void ScriptWrap_subvt2::_vt4() {}
-void ScriptWrap_subvt2::_vt5() {}
-void ScriptWrap_subvt2::_vt6() {}
+void ScriptWrap_subvt1::_vt0()
+{
+  return;
+}
+void ScriptWrap_subvt1::_vt1()
+{
+  return;
+}
+void ScriptWrap_subvt1::_vt2()
+{
+  return;
+}
+void ScriptWrap_subvt2::_vt0()
+{
+  return;
+}
+void ScriptWrap_subvt2::_vt1()
+{
+  return;
+}
+void ScriptWrap_subvt2::_vt2()
+{
+  return;
+}
+void ScriptWrap_subvt2::_vt3()
+{
+  return;
+}
+void ScriptWrap_subvt2::_vt4()
+{
+  return;
+}
+void ScriptWrap_subvt2::_vt5()
+{
+  return;
+}
+void ScriptWrap_subvt2::_vt6()
+{
+  return;
+}
 
 static_assert(sizeof(ScriptWrap_layout32) == 4, "sizeof mismatch for ScriptWrap");
 static_assert(offsetof(ScriptWrap_layout32, f0000_vfptr) == 0, "offset mismatch");

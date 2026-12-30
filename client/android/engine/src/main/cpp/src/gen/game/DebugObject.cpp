@@ -8,18 +8,22 @@ DebugObject::DebugObject()
 
 void DebugObject_subvt1::_vt0()
 {
+  return;
 }
 
 void DebugObject_subvt2::_vt0()
 {
+  return;
 }
 
 void DebugObject_subvt2::_vt1()
 {
+  return;
 }
 
 void DebugObject_subvt2::_vt2()
 {
+  return;
 }
 
 static_assert(sizeof(DebugObject_layout32) == 4, "sizeof mismatch for DebugObject");

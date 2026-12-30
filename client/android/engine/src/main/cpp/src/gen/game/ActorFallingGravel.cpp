@@ -26,8 +26,9 @@ ActorFallingGravel::~ActorFallingGravel()
   return;
 }
 
-void ActorFallingGravel::save(flatbuffers::FlatBufferBuilder&)
+void ActorFallingGravel::save(flatbuffers::FlatBufferBuilder& _a0)
 {
+  ClientActor::save(reinterpret_cast<uintptr_t>(&_a0));
 }
 
 // ---- load @ 0x00db75c8 ----

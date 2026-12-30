@@ -295,18 +295,22 @@ void ParticleNode_subvt1::printMemStat(_cg_ph_sFILE* a1)
 
 void ParticleNode_subvt1::_vt1()
 {
+  return;
 }
 
 void ParticleNode_subvt1::_vt2()
 {
+  return;
 }
 
 void ParticleNode_subvt1::_vt3()
 {
+  return;
 }
 
 void ParticleNode_subvt1::_vt4()
 {
+  return;
 }
 
 static_assert(sizeof(ParticleNode_layout32) == 736, "sizeof mismatch for ParticleNode");

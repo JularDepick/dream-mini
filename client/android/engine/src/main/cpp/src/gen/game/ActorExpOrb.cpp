@@ -32,8 +32,9 @@ ActorExpOrb::~ActorExpOrb()
   return;
 }
 
-void ActorExpOrb::save(flatbuffers::FlatBufferBuilder&)
+void ActorExpOrb::save(flatbuffers::FlatBufferBuilder& _a0)
 {
+  ClientActor::save(reinterpret_cast<uintptr_t>(&_a0));
 }
 
 // ---- load @ 0x00cef81c ----

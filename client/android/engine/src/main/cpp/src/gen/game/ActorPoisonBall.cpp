@@ -19,8 +19,9 @@ ActorPoisonBall::~ActorPoisonBall()
   return;
 }
 
-void ActorPoisonBall::save(flatbuffers::FlatBufferBuilder&)
+void ActorPoisonBall::save(flatbuffers::FlatBufferBuilder& _a0)
 {
+  ClientActor::save(reinterpret_cast<uintptr_t>(&_a0));
 }
 
 // ---- load @ 0x00cf0a30 ----

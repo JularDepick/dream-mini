@@ -14,12 +14,14 @@ ClientActorArrow::~ClientActorArrow()
 {
 }
 
-void ClientActorArrow::save(flatbuffers::FlatBufferBuilder&)
+void ClientActorArrow::save(flatbuffers::FlatBufferBuilder& _a0)
 {
+  ClientActor::save(reinterpret_cast<uintptr_t>(&_a0));
 }
 
 void ClientActorArrow::load(uintptr_t p1, int n2)
 {
+  ClientActor::load(p1, n2);
 }
 
 void ClientActorArrow::update(float)

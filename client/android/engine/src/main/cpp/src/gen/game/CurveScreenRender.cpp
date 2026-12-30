@@ -56,10 +56,12 @@ void CurveScreenRender_subvt1::printMemStat(_cg_ph_sFILE* a1)
 
 void CurveScreenRender_subvt1::_vt1()
 {
+  return;
 }
 
 void CurveScreenRender_subvt1::_vt2()
 {
+  return;
 }
 
 static_assert(sizeof(CurveScreenRender_layout32) == 304, "sizeof mismatch for CurveScreenRender");

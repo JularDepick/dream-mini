@@ -28,8 +28,9 @@ ActorFallingSand::~ActorFallingSand()
   return;
 }
 
-void ActorFallingSand::save(flatbuffers::FlatBufferBuilder&)
+void ActorFallingSand::save(flatbuffers::FlatBufferBuilder& _a0)
 {
+  ClientActor::save(reinterpret_cast<uintptr_t>(&_a0));
 }
 
 // ---- load @ 0x00cefe70 ----

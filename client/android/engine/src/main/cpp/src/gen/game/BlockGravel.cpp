@@ -91,8 +91,9 @@ void BlockGravel::onNotify(World* a1, WCoord const& a2, int a3)
   }
 }
 
-void BlockGravel::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float)
+void BlockGravel::dropBlockAsItem(World* _a0, WCoord const& _a1, int _a2, BLOCK_MINE_TYPE _a3, float _a4)
 {
+  BlockMaterial::dropBlockAsItem(_a0, _a1, _a2, _a3, _a4);
 }
 
 void BlockGravel::tickCS()

@@ -114,6 +114,7 @@ void ClientActorLaser::onImpactWithBlock(WCoord const *a1, int a2)
 
 void ClientActorLaser::doTrigger()
 {
+  ClientActorProjectile::doTrigger();
 }
 
 // ---- setNeedClearEx @ 00d61e58

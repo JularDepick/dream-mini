@@ -332,30 +332,37 @@ void SkyPlane_subvt1::printMemStat(_cg_ph_sFILE* a1)
 
 void SkyPlane_subvt1::_vt1()
 {
+  return;
 }
 
 void SkyPlane_subvt1::_vt2()
 {
+  return;
 }
 
 void SkyPlane_subvt1::_vt3()
 {
+  return;
 }
 
 void SkyPlane_subvt1::_vt4()
 {
+  return;
 }
 
 void SkyPlane_subvt1::_vt5()
 {
+  return;
 }
 
 void SkyPlane_subvt1::_vt6()
 {
+  return;
 }
 
 void SkyPlane_subvt1::_vt7()
 {
+  return;
 }
 
 static_assert(sizeof(SkyPlane_layout32) == 932, "sizeof mismatch for SkyPlane");

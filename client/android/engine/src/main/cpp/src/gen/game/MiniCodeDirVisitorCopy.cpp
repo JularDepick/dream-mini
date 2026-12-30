@@ -8,12 +8,14 @@ MiniCodeDirVisitorCopy::MiniCodeDirVisitorCopy()
   *(uint32_t *)((char *)this + 0x18) = 0;
 }
 
-void MiniCodeDirVisitorCopy::handleDirBegin(char const*)
+void MiniCodeDirVisitorCopy::handleDirBegin(char const* _a0)
 {
+  DirVisitor::handleDirBegin(_a0);
 }
 
-void MiniCodeDirVisitorCopy::handleFile(char const*)
+void MiniCodeDirVisitorCopy::handleFile(char const* _a0)
 {
+  DirVisitor::handleFile(_a0);
 }
 
 static_assert(sizeof(MiniCodeDirVisitorCopy_layout32) == 28, "sizeof mismatch for MiniCodeDirVisitorCopy");

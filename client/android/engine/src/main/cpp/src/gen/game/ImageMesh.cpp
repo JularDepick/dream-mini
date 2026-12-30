@@ -52,18 +52,22 @@ void ImageMesh_subvt1::printMemStat(_cg_ph_sFILE* a1)
 
 void ImageMesh_subvt1::_vt1()
 {
+  return;
 }
 
 void ImageMesh_subvt1::_vt2()
 {
+  return;
 }
 
 void ImageMesh_subvt1::_vt3()
 {
+  return;
 }
 
 void ImageMesh_subvt1::_vt4()
 {
+  return;
 }
 
 static_assert(sizeof(ImageMesh_layout32) == 328, "sizeof mismatch for ImageMesh");

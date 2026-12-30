@@ -23,8 +23,9 @@ GrayHerbMaterial::~GrayHerbMaterial()
 {
 }
 
-void GrayHerbMaterial::init(int)
+void GrayHerbMaterial::init(int _a0)
 {
+  BlockMaterial::init(_a0);
 }
 
 // ---- getClassName @ 0x00db8688
