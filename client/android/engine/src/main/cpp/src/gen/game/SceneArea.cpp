@@ -13,6 +13,21 @@
 #ifndef CONCAT44
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
+static void auto_00e47f70(int param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, int param_4 = 0, uint param_5 = 0);
+static uintptr_t iRam00e48230 = 0;
+static uintptr_t iRam00e48234 = 0;
+static uintptr_t iRam00e48238 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
 static void auto_00e47c80(int param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, int param_4 = 0, uint param_5 = 0);
 extern "C" int func_0x00ab40c4(...);
 extern "C" int func_0x00ab4520(...);
@@ -154,8 +169,9 @@ void SceneArea::triggerActorIn(long long arg0, int arg1)
   auto_00e47c80((int)((uintptr_t)this), (undefined4)((uintptr_t)&arg0), (undefined4)((uintptr_t)(arg1)));
 }
 
-void SceneArea::triggerActorOut(long long, int)
+void SceneArea::triggerActorOut(long long arg0, int arg1)
 {
+  auto_00e47f70((int)((uintptr_t)this), (undefined4)((uintptr_t)&arg0), (undefined4)((uintptr_t)(arg1)));
 }
 
 static_assert(sizeof(SceneArea_layout32) == 112, "sizeof mismatch for SceneArea");
@@ -342,6 +358,35 @@ static void auto_00e47c80(int param_1, undefined4 param_2, undefined4 param_3, i
     func_0x00ab4dd0(aiStack_100,extraout_r1_00,param_3,param_4);
     func_0x00ab4ea4(aiStack_100,uVar1);
     FUN_00ab746c(**(undefined4 **)(param_4 * 0x200 + iRam00e47f44),iRam00e47f48 + 0xe47cdc,
+                 aiStack_100);
+    aiStack_100[0] = iVar2 + 8;
+    func_0x00ab40c4(aiStack_100);
+  }
+  return;
+}
+
+
+
+
+// addr=00e47f71 size=1
+
+static void auto_00e47f70(int param_1, undefined4 param_2, undefined4 param_3, int param_4, uint param_5){
+  undefined4 extraout_r1;
+  undefined4 extraout_r1_00;
+  undefined4 uVar1;
+  int iVar2;
+  int aiStack_100 [41];
+  undefined4 uStack_5c;
+  
+  if (param_5 < 4) {
+    func_0x01884264(param_5);
+    uVar1 = *(undefined4 *)(param_1 + 8);
+    func_0x00ab4520(aiStack_100,extraout_r1,uStack_5c);
+    iVar2 = *(int *)(param_4 * 0x200 + iRam00e48230);
+    aiStack_100[0] = iVar2 + 8;
+    func_0x00ab4dd0(aiStack_100,extraout_r1_00,param_3,param_4);
+    func_0x00ab4ea4(aiStack_100,uVar1);
+    FUN_00ab746c(**(undefined4 **)(param_4 * 0x200 + iRam00e48234),iRam00e48238 + 0xe47fcc,
                  aiStack_100);
     aiStack_100[0] = iVar2 + 8;
     func_0x00ab40c4(aiStack_100);

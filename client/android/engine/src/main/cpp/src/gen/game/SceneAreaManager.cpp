@@ -17,6 +17,33 @@
 #ifndef CONCAT44
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
+static void auto_00e1e938(int param_1 = 0, int param_2 = 0, int param_3 = 0, int param_4 = 0, int param_5 = 0, int param_6 = 0, int param_7 = 0, int param_8 = 0, undefined4 param_9 = 0, undefined4 param_10 = 0);
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00e1e8a8(int param_1 = 0);
+extern "C" int func_0x018414b4(...);
+extern "C" int func_0x01847f24(...);
+static uintptr_t uRam00e1e934 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
 static void auto_00e1e6c4(int param_1 = 0, int param_2 = 0, int param_3 = 0, int param_4 = 0, int param_5 = 0, int param_6 = 0, int param_7 = 0, int param_8 = 0);
 
 // --- 自动反编译辅助 ---
@@ -399,6 +426,7 @@ void SceneAreaManager::blockInAreaRange(int, int, int, int, int, int, int)
 
 void SceneAreaManager::buildBlock()
 {
+  auto_00e1e8a8((int)((uintptr_t)this));
 }
 
 ulonglong SceneAreaManager::getLockedObjInAreaRange(int)
@@ -423,8 +451,9 @@ void SceneAreaManager::replaceAreaBlock(unsigned int areaId, int a, int b, int c
                         *(uint32_t *)(area + 0x80), *(uint32_t *)(area + 0x84), a, b, c);
 }
 
-void SceneAreaManager::replaceAreaRangeBlock(int, int, int, int, int, int, int, int, int)
+void SceneAreaManager::replaceAreaRangeBlock(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8)
 {
+  auto_00e1e938((int)((uintptr_t)this), (int)((uintptr_t)(arg0)), (int)((uintptr_t)(arg1)), (int)((uintptr_t)(arg2)), (int)((uintptr_t)(arg3)), (int)((uintptr_t)(arg4)), (int)((uintptr_t)(arg5)), (int)((uintptr_t)(arg6)), (undefined4)((uintptr_t)(arg7)), (undefined4)((uintptr_t)(arg8)));
 }
 
 // ---- tick @ 00e1ee78
@@ -593,6 +622,87 @@ code_r0x00e1e7ce:
         iVar1 = param_2;
       } while (param_3 <= param_6);
     }
+  }
+  return;
+}
+
+
+
+
+// addr=00e1e8a9 size=1
+
+static void auto_00e1e8a8(int param_1){
+  uint uVar1;
+  uint uVar2;
+  int iVar3;
+  int iVar4;
+  undefined4 uVar5;
+  undefined4 uStack_34;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
+  
+  uVar1 = uRam00e1e934;
+  iVar3 = *(int *)(param_1 + 0x2c);
+  if (iVar3 != param_1 + 0x2c) {
+    iVar4 = 300;
+    do {
+      uStack_34 = *(undefined4 *)(iVar3 + 8);
+      uStack_2c = *(undefined4 *)(iVar3 + 0x10);
+      uStack_30 = *(undefined4 *)(iVar3 + 0xc);
+      uVar2 = *(ushort *)(iVar3 + 0x14) & 0xfff;
+      if (uVar2 == uVar1) {
+        uVar2 = 0;
+      }
+      iVar4 = iVar4 + -1;
+      (**(code **)(**(int **)(param_1 + 4) + 0x44))
+                (*(int **)(param_1 + 4),&uStack_34,uVar2,(intptr_t)(uintptr_t)*(ushort *)(iVar3 + 0x14) >> 0xc
+                 ,3,0);
+      uVar5 = *(undefined4 *)(param_1 + 0x2c);
+      func_0x01847f24(uVar5);
+      func_0x018414b4(uVar5);
+    } while ((iVar4 != 0) && (iVar3 = *(int *)(param_1 + 0x2c), param_1 + 0x2c != iVar3));
+  }
+  return;
+}
+
+
+
+
+// addr=00e1e939 size=1
+
+static void auto_00e1e938(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8, undefined4 param_9, undefined4 param_10){
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  int iVar4;
+  int iStack_34;
+  int iStack_30;
+  int iStack_2c;
+  
+  if ((*(int *)(param_1 + 4) != 0) && (param_3 <= param_6)) {
+    iVar1 = param_2;
+    do {
+      for (; iVar4 = param_4, iVar1 <= param_5; iVar1 = iVar1 + 1) {
+        for (; iVar4 <= param_7; iVar4 = iVar4 + 1) {
+          while (iVar2 = (**(code **)(**(int **)(param_1 + 4) + 0xb4))
+                                   (*(int **)(param_1 + 4),iVar1,param_3,iVar4), iVar2 == param_8) {
+            uVar3 = (**(code **)(**(int **)(param_1 + 4) + 0xe0))
+                              (*(int **)(param_1 + 4),param_9,param_10);
+            iVar2 = iVar4 + 1;
+            iStack_34 = iVar1;
+            iStack_30 = param_3;
+            iStack_2c = iVar4;
+            (**(code **)(**(int **)(param_1 + 4) + 0x44))
+                      (*(int **)(param_1 + 4),&iStack_34,param_9,uVar3,3,0);
+            iVar4 = iVar2;
+            if (param_7 < iVar2) goto code_r0x00e1e9ce;
+          }
+        }
+code_r0x00e1e9ce:
+      }
+      param_3 = param_3 + 1;
+      iVar1 = param_2;
+    } while (param_3 <= param_6);
   }
   return;
 }

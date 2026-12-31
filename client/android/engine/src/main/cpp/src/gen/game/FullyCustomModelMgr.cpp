@@ -32,6 +32,26 @@
 #ifndef CONCAT44
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
+static void auto_00762388(int param_1 = 0);
+extern "C" int func_0x00773d14(...);
+extern "C" int FUN_0075fa50(...);
+extern "C" int FUN_00762018(...);
+static uintptr_t iRam007625a4 = 0;
+static uintptr_t iRam007625a8 = 0;
+static uintptr_t iRam007625ac = 0;
+static uintptr_t iRam007625b0 = 0;
+static uintptr_t iRam007625b4 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
 static void auto_0075f51c(int param_1 = 0, int *param_2 = 0, int param_3 = 0);
 extern "C" int func_0x0074fa40(...);
 extern "C" int func_0x00759770(...);
@@ -1184,6 +1204,7 @@ void FullyCustomModelMgr::syncPreOpenEditUI2Client(int a1, int a2)
 
 void FullyCustomModelMgr::tick()
 {
+  auto_00762388((int)((uintptr_t)this));
 }
 
 // ---- update @ 0075ab80 ----
@@ -3547,6 +3568,91 @@ code_r0x0075f56c:
   if ((iStack_158 + -0xc != iVar7) && (iVar7 = FUN_00a3795c(iStack_158 + -4,0xffffffff), iVar7 < 1))
   {
     FUN_00a3796c(iStack_158 + -0xc,aiStack_128);
+  }
+  return;
+}
+
+
+
+
+// addr=00762388 size=1
+
+static void auto_00762388(int param_1){
+  int iVar1;
+  int iVar2;
+  code *pcVar3;
+  int iVar4;
+  int *piVar5;
+  int *piVar6;
+  undefined1 auStack_38 [4];
+  undefined1 auStack_34 [4];
+  undefined1 auStack_30 [4];
+  int iStack_2c;
+  int iStack_28;
+  int iStack_24;
+  
+  iVar4 = iRam007625a4 + 0x7623a0;
+  if (*(int *)(param_1 + 0xc0) != 0) {
+    func_0x00773d14();
+  }
+  iVar1 = *(int *)(param_1 + 0x10c) + 1;
+  if (iVar1 < 0x14) {
+    *(int *)(param_1 + 0x10c) = iVar1;
+  }
+  else {
+    *(undefined4 *)(param_1 + 0x10c) = 0;
+    FUN_00762018(param_1);
+  }
+  if ((*(int *)(param_1 + 4) != 0) && (*(int *)(**(int **)(iVar4 + iRam007625a8) + 0xd4) == 0)) {
+    piVar5 = *(int **)(iVar4 + iRam007625ac);
+    iVar1 = *piVar5;
+    if (iVar1 != 0) {
+      iVar2 = *(int *)(param_1 + 0x114) + 1;
+      if (iVar2 < 200) {
+        *(int *)(param_1 + 0x114) = iVar2;
+      }
+      else {
+        *(undefined4 *)(param_1 + 0x114) = 0;
+        if (((*(char *)(*(int *)(param_1 + 4) + 0x24) != '\0') &&
+            (piVar6 = *(int **)(iVar1 + 0x90), piVar6 != (int *)0x0)) &&
+           (iVar1 = (**(code **)(*piVar6 + 0xa4))(piVar6), iVar1 != 0)) {
+          piVar6 = (int *)(**(code **)(*piVar6 + 0xa4))(piVar6);
+          piVar6 = (int *)(**(code **)(*piVar6 + 0x18))(piVar6,*piVar5 + 0x228);
+          if (piVar6 != (int *)0x0) {
+            iVar1 = *piVar5;
+            iVar2 = iRam007625b0 + 0x762436;
+            func_0x00a37978(&iStack_2c,iVar2,auStack_38);
+            func_0x00a37978(&iStack_28,iVar2,auStack_34);
+            FUN_0075fa50(&iStack_24,param_1,iVar1,0,&iStack_2c,&iStack_28,0xffffffff);
+            iVar4 = *(int *)(iVar4 + iRam007625b4);
+            iVar1 = iStack_24 + -0xc;
+            if ((iVar1 != iVar4) && (iVar2 = FUN_00a3795c(iStack_24 + -4,0xffffffff), iVar2 < 1)) {
+              FUN_00a3796c(iVar1,auStack_30);
+            }
+            iVar1 = iStack_28 + -0xc;
+            if ((iVar1 != iVar4) && (iVar2 = FUN_00a3795c(iStack_28 + -4,0xffffffff), iVar2 < 1)) {
+              FUN_00a3796c(iVar1,&iStack_24);
+            }
+            if ((iStack_2c + -0xc != iVar4) &&
+               (iVar1 = FUN_00a3795c(iStack_2c + -4,0xffffffff), iVar1 < 1)) {
+              FUN_00a3796c(iStack_2c + -0xc,&iStack_24);
+            }
+            func_0x00a37990(&iStack_28,*(int *)(param_1 + 4) + 0xc);
+            pcVar3 = *(code **)(*piVar6 + 100);
+            func_0x00a37990(&iStack_24,&iStack_28);
+            (*pcVar3)(piVar6,&iStack_24);
+            if ((iStack_24 + -0xc != iVar4) &&
+               (iVar1 = FUN_00a3795c(iStack_24 + -4,0xffffffff), iVar1 < 1)) {
+              FUN_00a3796c(iStack_24 + -0xc,&iStack_2c);
+            }
+            if ((iStack_28 + -0xc != iVar4) &&
+               (iVar4 = FUN_00a3795c(iStack_28 + -4,0xffffffff), iVar4 < 1)) {
+              FUN_00a3796c(iStack_28 + -0xc,&iStack_24);
+            }
+          }
+        }
+      }
+    }
   }
   return;
 }
