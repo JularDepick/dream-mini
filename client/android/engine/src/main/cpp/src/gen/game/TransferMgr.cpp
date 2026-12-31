@@ -29,6 +29,25 @@
 #ifndef CONCAT44
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
+static void auto_00a72120(int param_1 = 0, int param_2 = 0);
+extern "C" int func_0x00b10218(...);
+extern "C" int func_0x00b12a78(...);
+extern "C" int func_0x01871148(...);
+extern "C" int func_0x018858cc(...);
+static uintptr_t iRam00a7224c = 0;
+static uintptr_t iRam00a72250 = 0;
+static uintptr_t iRam00a72254 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
 static void auto_00a72e6c(undefined4 param_1 = 0, int param_2 = 0);
 extern "C" int func_0x009ac804(...);
 extern "C" int func_0x00a72a08(...);
@@ -86,8 +105,9 @@ TransferMgr::~TransferMgr()
 {
 }
 
-void TransferMgr::UpdateDeleteTransferData(int)
+void TransferMgr::UpdateDeleteTransferData(int arg0)
 {
+  auto_00a72120((int)((uintptr_t)this), (int)((uintptr_t)(arg0)));
 }
 
 void TransferMgr::addOrDelTransferDef(int, WCoord const&, bool, int, bool, int, long long, WCoord const&)
@@ -528,6 +548,63 @@ static void auto_00a72e6c(undefined4 param_1, int param_2){
     func_0x00cd82e4(piVar2[0x1c],uRam00a72f00);
     func_0x00cd807c(piVar2[0x1c],iRam00a72f04 + 0xa72ee4,uRam00a72f00,0);
     func_0x00a72e04(param_1,piVar2,*(undefined4 *)(param_2 + 0x18),*(undefined4 *)(param_2 + 0x14));
+  }
+  return;
+}
+
+
+
+
+// addr=00a72121 size=1
+
+static void auto_00a72120(int param_1, int param_2){
+  int *piVar1;
+  int *piVar2;
+  int iVar3;
+  int *piVar4;
+  undefined4 uVar5;
+  int *piVar6;
+  int *piVar7;
+  undefined1 auStack_30 [4];
+  int aiStack_2c [2];
+  
+  piVar1 = *(int **)(param_1 + 0x20);
+  iVar3 = iRam00a7224c + 0xa7213a;
+  piVar4 = *(int **)(param_1 + 0x24);
+  piVar7 = piVar1 + 0xe;
+  piVar6 = piVar1 + 0xf;
+  if (piVar4 != piVar1) {
+    do {
+      piVar2 = (int *)*piVar6;
+      piVar1 = (int *)*piVar7;
+      if ((int *)*piVar7 != piVar2) {
+        do {
+          piVar4 = piVar1 + 6;
+          if (*piVar1 == param_2) {
+            if ((piVar2 != piVar4) && (((intptr_t)piVar2 - (intptr_t)piVar4 >> 3) * -0x55555555 != 0)) {
+              FUN_006424e4(piVar1,piVar4);
+            }
+            piVar2 = (int *)(*piVar6 + -0x18);
+            *piVar6 = (intptr_t)piVar2;
+          }
+          else {
+            piVar2 = (int *)*piVar6;
+          }
+        } while (((piVar2 != piVar1) && (((intptr_t)piVar2 - *piVar7 >> 3) * -0x55555555 != 0)) &&
+                (piVar1 = piVar4, piVar4 != piVar2));
+        piVar4 = *(int **)(param_1 + 0x24);
+      }
+      piVar1 = piVar6 + 3;
+      piVar7 = piVar7 + 0x12;
+      piVar6 = piVar6 + 0x12;
+    } while (piVar4 != piVar1);
+  }
+  uVar5 = **(undefined4 **)(iVar3 + iRam00a72250);
+  func_0x00b10218(aiStack_2c,uVar5,param_2);
+  func_0x00b12a78(uVar5,aiStack_2c,10,0,0,0,0);
+  if ((aiStack_2c[0] + -0xc != *(int *)(iVar3 + iRam00a72254)) &&
+     (iVar3 = func_0x018858cc(aiStack_2c[0] + -4,0xffffffff), iVar3 < 1)) {
+    func_0x01871148(aiStack_2c[0] + -0xc,auStack_30);
   }
   return;
 }

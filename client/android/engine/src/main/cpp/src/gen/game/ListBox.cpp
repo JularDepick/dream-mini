@@ -5,6 +5,49 @@
 #include "gen/th_abi.h"
 #include "gen/th_abi.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00f27a18(int param_1 = 0);
+extern "C" int func_0x00ee677c(...);
+extern "C" int func_0x00f06aa4(...);
+extern "C" int func_0x00f232e8(...);
+extern "C" int func_0x00f23ab0(...);
+static uintptr_t iRam00f27bc8 = 0;
+static uintptr_t iRam00f27bcc = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00f27d68(int *param_1 = 0, int param_2 = 0, int param_3 = 0);
+extern "C" int func_0x00642448(...);
+extern "C" int func_0x00f0fdf8(...);
+extern "C" int func_0x00f106c8(...);
+extern "C" int func_0x00f10760(...);
+extern "C" int func_0x00f10e74(...);
+extern "C" int func_0x00f16f10(...);
+extern "C" int func_0x00f19cc4(...);
+extern "C" int func_0x00f1a108(...);
+extern "C" int func_0x00f27a18(...);
+extern "C" int func_0x018414b4(...);
+static uintptr_t iRam00f27ee4 = 0;
+static uintptr_t iRam00f27ee8 = 0;
+static uintptr_t iRam00f27eec = 0;
+
 ListBox::ListBox()
 {
   *(uint32_t *)((char *)this + 0x164) = 0;
@@ -80,8 +123,9 @@ byte ListBox::IsGroupOpen(int arg1)
   return ((*(uint8_t *)(((char *)(uintptr_t)(*(unsigned int *)((char *)thAt<0x170>(this))) + (arg1 * 0x18)) + 8)) ^ 1);
 }
 
-void ListBox::Resize(int, int)
+void ListBox::Resize(int arg0, int arg1)
 {
+  auto_00f27d68((int *)((uintptr_t)this), (int)((uintptr_t)(arg0)), (int)((uintptr_t)(arg1)));
 }
 
 void ListBox::SetFilterFunc(char const* p1)
@@ -137,6 +181,7 @@ void ListBox::ToggleGroupOpen(int arg1)
 
 void ListBox::updatePos()
 {
+  auto_00f27a18((int)((uintptr_t)this));
 }
 
 static_assert(sizeof(ListBox_layout32) == 388, "sizeof mismatch for ListBox");
@@ -158,3 +203,167 @@ static_assert(offsetof(ListBox_layout32, _pad_0018) == 24, "offset mismatch");
 static_assert(offsetof(ListBox_layout32, _pad_005b) == 91, "offset mismatch");
 static_assert(offsetof(ListBox_layout32, _pad_005c) == 92, "offset mismatch");
 static_assert(offsetof(ListBox_layout32, _pad_0060) == 96, "offset mismatch");
+
+// addr=00f27d69 size=1
+
+static void auto_00f27d68(int *param_1, int param_2, int param_3){
+  int iVar1;
+  int *piVar2;
+  int iVar3;
+  undefined4 *puVar4;
+  int iVar5;
+  int *piVar6;
+  undefined4 *puVar7;
+  uint uVar8;
+  int *piStack_138;
+  int iStack_134;
+  int *piStack_130;
+  int *piStack_12c;
+  undefined1 auStack_128 [260];
+  
+  puVar7 = (undefined4 *)(param_1[0x5c] + param_2 * 0x18);
+  iVar1 = func_0x00f10e74(*puVar7);
+  iStack_134 = 0;
+  piStack_130 = (int *)0x0;
+  piStack_12c = (int *)0x0;
+  iVar3 = (intptr_t)(puVar7[4] - puVar7[3]) >> 2;
+  if (iVar3 < param_3) {
+    iVar1 = iVar3 + 1 + iVar1;
+    puVar4 = *(undefined4 **)(iRam00f27ee4 + 0xf27db8);
+    iVar3 = iRam00f27ee8 + 0xf27dc2;
+    do {
+      func_0x00642448(auStack_128,iVar3,param_1[4],iVar1);
+      piVar2 = (int *)func_0x00f19cc4(*puVar4,0,auStack_128,param_1[0x5b]);
+      piVar6 = (int *)puVar7[4];
+      piStack_138 = piVar2;
+      if (piVar6 == (int *)puVar7[5]) {
+        func_0x00f1a108(puVar7 + 3,&piStack_138);
+      }
+      else {
+        if (piVar6 == (int *)0x0) {
+          iVar5 = 0;
+        }
+        else {
+          *piVar6 = (intptr_t)piVar2;
+          iVar5 = puVar7[4];
+        }
+        puVar7[4] = iVar5 + 4;
+      }
+      func_0x00f10760(param_1,piStack_138);
+      iVar5 = piVar2[6];
+      piVar2[6] = iVar5 + -1;
+      if (iVar5 + -1 == 0) {
+        (**(code **)(*piVar2 + 0x10))(piVar2);
+      }
+      if (piStack_130 == piStack_12c) {
+        func_0x00f1a108(&iStack_134,&piStack_138);
+      }
+      else {
+        if (piStack_130 != (int *)0x0) {
+          *piStack_130 = (intptr_t)piStack_138;
+        }
+        piStack_130 = piStack_130 + 1;
+      }
+      iVar1 = iVar1 + 1;
+    } while ((intptr_t)(puVar7[4] - puVar7[3]) >> 2 < param_3);
+  }
+  puVar7[1] = param_3;
+  (**(code **)(*param_1 + 0x18))(param_1);
+  if ((intptr_t)piStack_130 - iStack_134 >> 2 != 0) {
+    uVar8 = 0;
+    puVar7 = *(undefined4 **)(iRam00f27eec + 0xf27e86);
+    do {
+      iVar1 = uVar8 * 4;
+      func_0x00f106c8(*(undefined4 *)(iStack_134 + iVar1),*puVar7);
+      func_0x00f16f10(*puVar7,*(undefined4 *)(iStack_134 + iVar1));
+      func_0x00f0fdf8(*(undefined4 *)(iStack_134 + iVar1));
+      uVar8 = uVar8 + 1;
+    } while (uVar8 < (uintptr_t)((intptr_t)piStack_130 - iStack_134 >> 2));
+  }
+  func_0x00f27a18(param_1);
+  if (iStack_134 != 0) {
+    func_0x018414b4();
+  }
+  return;
+}
+
+
+
+
+// addr=00f27a19 size=1
+
+static void auto_00f27a18(int param_1){
+  undefined4 uVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  undefined4 *puVar6;
+  int *piVar7;
+  uint uVar8;
+  char cStack_39;
+  undefined1 auStack_38 [4];
+  int iStack_34;
+  int iStack_2c;
+  
+  func_0x00f232e8(param_1,auStack_38);
+  iVar4 = -*(int *)(param_1 + 0x164);
+  iVar2 = *(int *)(param_1 + 0x170);
+  uVar8 = 0;
+  if ((*(int *)(param_1 + 0x174) - iVar2 >> 3) * -0x55555555 != 0) {
+    do {
+      iVar3 = *(int *)(param_1 + 0x17c);
+      puVar6 = (undefined4 *)(iVar2 + uVar8 * 0x18);
+      iVar2 = iVar3 + iVar4;
+      piVar7 = (int *)*puVar6;
+      if ((iVar2 < 1) || (iStack_2c - iStack_34 <= iVar4)) {
+        (**(code **)(*piVar7 + 0x3c))(piVar7);
+      }
+      else {
+        (**(code **)(*piVar7 + 0x38))(piVar7);
+        uVar1 = func_0x00f06aa4(param_1);
+        func_0x00f23ab0(piVar7,0,uVar1,0,0,iVar4);
+      }
+      iVar4 = iVar2;
+      if (0 < (intptr_t)puVar6[1]) {
+        iVar5 = 0;
+        do {
+          while (piVar7 = *(int **)(iVar5 * 4 + puVar6[3]), *(char *)(puVar6 + 2) != '\0') {
+            (**(code **)(*piVar7 + 0x3c))(piVar7);
+code_r0x00f27b34:
+            iVar5 = iVar5 + 1;
+            iVar4 = iVar2;
+            if ((intptr_t)puVar6[1] <= iVar5) goto code_r0x00f27b3c;
+          }
+          if (*(int *)(*(int *)(param_1 + 0x180) + -0xc) != 0) {
+            cStack_39 = '\x01';
+            func_0x00ee677c(**(undefined4 **)(iRam00f27bc8 + 0xf27b9e),*(int *)(param_1 + 0x180),
+                            iRam00f27bcc + 0xf27ba2,uVar8,iVar5,&cStack_39,uVar8,iVar3);
+            if (cStack_39 == '\0') {
+              (**(code **)(*piVar7 + 0x3c))(piVar7);
+              goto code_r0x00f27b34;
+            }
+          }
+          iVar4 = *(int *)(param_1 + 0x168) + iVar2;
+          if ((iVar4 < 1) || (iStack_2c - iStack_34 <= iVar2)) {
+            (**(code **)(*piVar7 + 0x3c))(piVar7);
+          }
+          else {
+            (**(code **)(*piVar7 + 0x38))(piVar7);
+            uVar1 = func_0x00f06aa4(param_1);
+            func_0x00f23ab0(piVar7,0,uVar1,0,0,iVar2);
+          }
+          iVar5 = iVar5 + 1;
+          iVar2 = iVar4;
+        } while (iVar5 < (intptr_t)puVar6[1]);
+      }
+code_r0x00f27b3c:
+      uVar8 = uVar8 + 1;
+      iVar2 = *(int *)(param_1 + 0x170);
+    } while (uVar8 < (uintptr_t)((*(int *)(param_1 + 0x174) - iVar2 >> 3) * -0x55555555));
+  }
+  return;
+}
+
+
+

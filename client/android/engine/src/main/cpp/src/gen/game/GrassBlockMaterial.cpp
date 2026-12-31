@@ -17,6 +17,22 @@
 #ifndef CONCAT44
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
+static void auto_00db6fc0(int param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0, undefined4 param_5 = 0);
+extern "C" int func_0x006f78a4(...);
+static uintptr_t iRam00db70c0 = 0;
+static uintptr_t iRam00db70c4 = 0;
+static uintptr_t iRam00db70c8 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
 static void auto_00db70cc(int param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0);
 extern "C" int func_0x00642448(...);
 extern "C" int func_0x006c6ff4(...);
@@ -130,8 +146,9 @@ uint GrassBlockMaterial::getFaceMtl(BiomeDef const*, DirectionType, int, BlockVe
   return (uint)0;
 }
 
-void GrassBlockMaterial::addGrassSideColor(char const*, unsigned int, Ogre::TextureData*, Ogre::TextureData*)
+void GrassBlockMaterial::addGrassSideColor(char const* arg0, unsigned int arg1, Ogre::TextureData* arg2, Ogre::TextureData* arg3)
 {
+  auto_00db6fc0((int)((uintptr_t)this), (undefined4)((uintptr_t)arg0), (undefined4)((uintptr_t)(arg1)), (undefined4)((uintptr_t)arg2), (undefined4)((uintptr_t)arg3));
 }
 
 void GrassBlockMaterial::addGrassTopColor(char const* arg0, unsigned int arg1, Ogre::TextureData* arg2)
@@ -202,6 +219,46 @@ static void auto_00db70cc(int param_1, undefined4 param_2, undefined4 param_3, u
       *(int *)(iVar1 + 4) = *(int *)(iVar1 + 4) + 1;
     }
     piVar2 = (int *)func_0x00d93b10(param_1 + 200,&uStack_134);
+    *piVar2 = iVar1;
+    FUN_00ea7180(uStack_130);
+  }
+  return;
+}
+
+
+
+
+// addr=00db6fc1 size=1
+
+static void auto_00db6fc0(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5){
+  int iVar1;
+  int *piVar2;
+  undefined4 *puVar3;
+  undefined4 uStack_134;
+  undefined4 uStack_130;
+  undefined4 uStack_12c;
+  undefined1 auStack_128 [260];
+  
+  uStack_134 = param_3;
+  iVar1 = func_0x00db6f14(param_1 + 0xb0,&uStack_134);
+  if (param_1 + 0xb4 == iVar1) {
+    func_0x00642448(auStack_128,iRam00db70c0 + 0xdb7008,param_2,uStack_134);
+    uStack_130 = FUN_00ea7038(auStack_128,0xffffffff);
+    puVar3 = *(undefined4 **)(iRam00db70c4 + 0xdb7020);
+    iVar1 = func_0x006c6ff4(*puVar3,&uStack_130);
+    if (iVar1 == 0) {
+      func_0x00642448(auStack_128,iRam00db70c8 + 0xdb705a,param_2);
+      uStack_12c = FUN_00ea7038(auStack_128,0xffffffff);
+      iVar1 = func_0x01843798(0x44);
+      func_0x006f78a4(iVar1,uStack_134,param_4,param_5,&uStack_12c,0,0,
+                      *(undefined4 *)(*(int *)(param_1 + 0xc) + 0x1c4));
+      FUN_00ea7180(uStack_12c);
+      FUN_006c83ac(*puVar3,&uStack_130,iVar1);
+    }
+    else {
+      *(int *)(iVar1 + 4) = *(int *)(iVar1 + 4) + 1;
+    }
+    piVar2 = (int *)func_0x00d93b10(param_1 + 0xb0,&uStack_134);
     *piVar2 = iVar1;
     FUN_00ea7180(uStack_130);
   }

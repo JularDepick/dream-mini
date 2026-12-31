@@ -2,6 +2,36 @@
 // class: WorldStringManager
 #include "gen/game/WorldStringManager.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00b1051c(undefined4 param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, int param_4 = 0);
+extern "C" int func_0x0067ce50(...);
+extern "C" int func_0x00998850(...);
+extern "C" int func_0x00eb5e68(...);
+extern "C" int func_0x01639e3c(...);
+extern "C" int func_0x0163c89c(...);
+extern "C" int func_0x0163c934(...);
+extern "C" int func_0x0163c9f4(...);
+extern "C" int func_0x0163eb98(...);
+extern "C" int func_0x01843798(...);
+extern "C" int func_0x0185ead8(...);
+extern "C" int func_0x01870a48(...);
+extern "C" int func_0x01871148(...);
+extern "C" int func_0x01871e10(...);
+extern "C" int func_0x01871e84(...);
+extern "C" int func_0x018858cc(...);
+extern "C" int FUN_00b10434(...);
+static uintptr_t iRam00b10728 = 0;
+static uintptr_t iRam00b1072c = 0;
+
 WorldStringManager::WorldStringManager()
 {
   *(uint32_t *)((char *)this + 0x4) = 0;
@@ -52,10 +82,92 @@ void WorldStringManager::remove(_cg_tmpl_std_basic_string_char_std_char_traits_c
 {
 }
 
-void WorldStringManager::saveFile(SAVEFILETYPE, int, _cg_tmpl_std_map_std_basic_string_char_std_char_traits_char_std_allocator_char_std_basic_string_char_std_char_traits_char_std_allocator_char_std_less_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_const_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void WorldStringManager::saveFile(SAVEFILETYPE arg0, int arg1, _cg_tmpl_std_map_std_basic_string_char_std_char_traits_char_std_allocator_char_std_basic_string_char_std_char_traits_char_std_allocator_char_std_less_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_const_std_basic_string_char_std_char_traits_char_std_allocator_char arg2)
 {
+  auto_00b1051c((undefined4)((uintptr_t)this), (undefined4)((uintptr_t)&arg0), (undefined4)((uintptr_t)(arg1)), (int)((uintptr_t)&arg2));
 }
 
 static_assert(sizeof(WorldStringManager_layout32) == 124, "sizeof mismatch for WorldStringManager");
 static_assert(offsetof(WorldStringManager_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(WorldStringManager_layout32, f0008_u32) == 8, "offset mismatch");
+
+// addr=00b1051d size=1
+
+static void auto_00b1051c(undefined4 param_1, undefined4 param_2, undefined4 param_3, int param_4){
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iStack_68;
+  int iStack_64;
+  int iStack_60;
+  int aiStack_5c [3];
+  int *piStack_50;
+  undefined1 auStack_44 [32];
+  
+  iVar3 = iRam00b10728;
+  FUN_00b10434(&iStack_68,param_1,param_2,param_3);
+  iVar3 = iVar3 + 0xb10546;
+  if (*(int *)(param_4 + 0x14) == 0) {
+    func_0x0067ce50(iStack_68);
+    if ((iStack_68 + -0xc != *(int *)(iVar3 + iRam00b1072c)) &&
+       (iVar3 = func_0x018858cc(iStack_68 + -4,0xffffffff), iVar3 < 1)) {
+      func_0x01871148(iStack_68 + -0xc,auStack_44);
+    }
+  }
+  else {
+    func_0x01639e3c(auStack_44);
+    iVar4 = *(int *)(param_4 + 0xc);
+    param_4 = param_4 + 4;
+    if (iVar4 == param_4) {
+      iVar3 = *(int *)(iVar3 + iRam00b1072c);
+    }
+    else {
+      iVar3 = *(int *)(iVar3 + iRam00b1072c);
+      piVar1 = aiStack_5c + 1;
+      do {
+        while( true ) {
+          func_0x01871e10(&iStack_64,iVar4 + 0x14);
+          aiStack_5c[1] = 6;
+          func_0x0163c934(piVar1);
+          aiStack_5c[1] = 1;
+          piStack_50 = (int *)func_0x01843798(4);
+          *piStack_50 = iVar3 + 0xc;
+          func_0x01871e84(piStack_50,&iStack_64);
+          func_0x0163eb98(auStack_44,iVar4 + 0x10,piVar1);
+          func_0x0163c934(piVar1);
+          iVar5 = iStack_64 + -0xc;
+          if ((iVar5 == iVar3) || (iVar2 = func_0x018858cc(iStack_64 + -4,0xffffffff), 0 < iVar2))
+          break;
+          func_0x01871148(iVar5,piVar1);
+          iVar4 = func_0x0185ead8(iVar4);
+          if (iVar4 == param_4) goto code_r0x00b10610;
+        }
+        iVar4 = func_0x0185ead8(iVar4);
+      } while (iVar4 != param_4);
+    }
+code_r0x00b10610:
+    func_0x0163c9f4(&iStack_60,auStack_44);
+    func_0x00eb5e68(aiStack_5c,iStack_60,*(undefined4 *)(iStack_60 + -0xc));
+    func_0x01870a48(&iStack_60,aiStack_5c);
+    if ((aiStack_5c[0] + -0xc != iVar3) &&
+       (iVar4 = func_0x018858cc(aiStack_5c[0] + -4,0xffffffff), iVar4 < 1)) {
+      func_0x01871148(aiStack_5c[0] + -0xc,aiStack_5c + 1);
+    }
+    func_0x00998850(iStack_68,iStack_60,*(undefined4 *)(iStack_60 + -0xc),1);
+    if ((iStack_60 + -0xc != iVar3) &&
+       (iVar4 = func_0x018858cc(iStack_60 + -4,0xffffffff), iVar4 < 1)) {
+      func_0x01871148(iStack_60 + -0xc,aiStack_5c + 1);
+    }
+    func_0x0163c89c(auStack_44);
+    if ((iStack_68 + -0xc != iVar3) &&
+       (iVar3 = func_0x018858cc(iStack_68 + -4,0xffffffff), iVar3 < 1)) {
+      func_0x01871148(iStack_68 + -0xc,aiStack_5c + 1);
+    }
+  }
+  return;
+}
+
+
+

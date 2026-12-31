@@ -3,6 +3,28 @@
 #include "gen/game/LineShape.h"
 #include "gen/th_abi.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00f26f14(int param_1 = 0, int param_2 = 0, int param_3 = 0, int param_4 = 0, int param_5 = 0, undefined4 param_6 = 0);
+extern "C" int func_0x00f26da8(...);
+extern "C" int func_0x01884efc(...);
+extern "C" int func_0x01885094(...);
+extern "C" int func_0x01885140(...);
+extern "C" int func_0x018854e4(...);
+extern "C" int func_0x018854f8(...);
+extern "C" int func_0x01885520(...);
+static uintptr_t iRam00f270b4 = 0;
+static uintptr_t iRam00f270b8 = 0;
+static uintptr_t iRam00f270bc = 0;
+
 LineShape::LineShape()
 {
   *(uint32_t *)((char *)this + 0xa0) = 0;
@@ -103,8 +125,9 @@ void LineShape::SetLine(int arg1, int arg2, int arg3, int arg4)
   return;
 }
 
-void LineShape::drawClipSegment(int, int, int, int, unsigned long)
+void LineShape::drawClipSegment(int arg0, int arg1, int arg2, int arg3, unsigned long arg4)
 {
+  auto_00f26f14((int)((uintptr_t)this), (int)((uintptr_t)(arg0)), (int)((uintptr_t)(arg1)), (int)((uintptr_t)(arg2)), (int)((uintptr_t)(arg3)), (undefined4)((uintptr_t)&arg4));
 }
 
 static_assert(sizeof(LineShape_layout32) == 200, "sizeof mismatch for LineShape");
@@ -131,3 +154,84 @@ static_assert(offsetof(LineShape_layout32, _pad_002b) == 43, "offset mismatch");
 static_assert(offsetof(LineShape_layout32, _pad_0034) == 52, "offset mismatch");
 static_assert(offsetof(LineShape_layout32, _pad_00a9) == 169, "offset mismatch");
 static_assert(offsetof(LineShape_layout32, _pad_00c4) == 196, "offset mismatch");
+
+// addr=00f26f15 size=1
+
+static void auto_00f26f14(int param_1, int param_2, int param_3, int param_4, int param_5, undefined4 param_6){
+  undefined4 uVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  undefined4 uVar6;
+  undefined4 uVar7;
+  undefined4 uVar8;
+  undefined4 *puVar9;
+  int *piVar10;
+  int iVar11;
+  int iVar12;
+  undefined4 uStack_30;
+  undefined4 auStack_2c [2];
+  
+  iVar12 = *(int *)(param_1 + 0xac);
+  iVar11 = iRam00f270b4 + 0xf26f2e;
+  if (iVar12 < 0) {
+    piVar10 = (int *)**(undefined4 **)(iVar11 + iRam00f270bc);
+    uVar5 = func_0x01885094(param_2);
+    uVar6 = func_0x01885094(param_3);
+    uVar7 = func_0x01885094(param_4);
+    uVar8 = func_0x01885094(param_5);
+    (**(code **)(*piVar10 + 0x88))(piVar10,uVar5,uVar6,uVar7,uVar8,param_6);
+  }
+  else {
+    puVar9 = (undefined4 *)**(undefined4 **)(iVar11 + iRam00f270b8);
+    uVar6 = func_0x01885094(param_2);
+    uVar7 = func_0x01885094(param_3);
+    uVar5 = func_0x01885094(param_4);
+    uVar8 = func_0x01885094(param_5);
+    uVar1 = func_0x01885094(*(undefined4 *)(param_1 + 0x2c));
+    uVar2 = func_0x01885094(*(undefined4 *)(param_1 + 0x30));
+    uVar3 = func_0x01885094(iVar12);
+    uVar4 = func_0x01885140(*puVar9,puVar9[4]);
+    uVar3 = func_0x01885140(uVar3,uVar4);
+    uVar5 = func_0x00f26da8(&uStack_30,auStack_2c,uVar6,uVar7,uVar5,uVar8,uVar1,uVar2,uVar3);
+    iVar12 = func_0x018854f8(uVar5,0);
+    uVar5 = uStack_30;
+    if (iVar12 == 0) {
+      iVar12 = func_0x01885520(uStack_30,0x3f800000);
+      uVar8 = auStack_2c[0];
+      if (iVar12 == 0) {
+        iVar12 = func_0x018854e4(auStack_2c[0],0);
+        if (iVar12 == 0) {
+          iVar12 = func_0x018854e4(uVar5,0);
+          if (iVar12 != 0) {
+            uStack_30 = 0;
+            uVar5 = 0;
+          }
+          iVar12 = func_0x01885520(uVar8,0x3f800000);
+          if (iVar12 != 0) {
+            uVar8 = 0x3f800000;
+            auStack_2c[0] = 0x3f800000;
+          }
+          piVar10 = (int *)**(undefined4 **)(iVar11 + iRam00f270bc);
+          uVar1 = func_0x01885094(param_4 - param_2);
+          uVar2 = func_0x01885094(param_5 - param_3);
+          iVar11 = *piVar10;
+          uVar3 = func_0x01885140(uVar1,uVar5);
+          uVar3 = func_0x01884efc(uVar6,uVar3);
+          uVar5 = func_0x01885140(uVar2,uVar5);
+          uVar5 = func_0x01884efc(uVar7,uVar5);
+          uVar1 = func_0x01885140(uVar1,uVar8);
+          uVar6 = func_0x01884efc(uVar6,uVar1);
+          uVar8 = func_0x01885140(uVar2,uVar8);
+          uVar7 = func_0x01884efc(uVar7,uVar8);
+          (**(code **)(iVar11 + 0x88))(piVar10,uVar3,uVar5,uVar6,uVar7,param_6);
+        }
+      }
+    }
+  }
+  return;
+}
+
+
+

@@ -5,6 +5,32 @@
 #include "gen/th_abi.h"
 #include "gen/game/ChunkRandGen.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_0098f4c8(int param_1 = 0, undefined4 param_2 = 0);
+extern "C" int func_0x0064240c(...);
+extern "C" int func_0x0098f438(...);
+extern "C" int func_0x00ad6288(...);
+extern "C" int func_0x00ad6298(...);
+extern "C" int func_0x00e0a724(...);
+extern "C" int func_0x01843798(...);
+static uintptr_t iRam0098f6e8 = 0;
+static uintptr_t iRam0098f6ec = 0;
+static uintptr_t iRam0098f6f0 = 0;
+static uintptr_t iRam0098f6f4 = 0;
+static uintptr_t iRam0098f6f8 = 0;
+static uintptr_t iRam0098f6fc = 0;
+static uintptr_t iRam0098f700 = 0;
+static uintptr_t iRam0098f704 = 0;
+
 // ---- Ecosystem @ 0x0098eb94 ----
 Ecosystem::Ecosystem()
 {
@@ -48,8 +74,9 @@ Ecosystem::~Ecosystem()
 {
 }
 
-void Ecosystem::init(BiomeDef const*)
+void Ecosystem::init(BiomeDef const* arg0)
 {
+  auto_0098f4c8((int)((uintptr_t)this), (undefined4)((uintptr_t)arg0));
 }
 
 // ---- addEcoUnits @ 0x0098e1a8 ----
@@ -134,3 +161,133 @@ static_assert(offsetof(Ecosystem_layout32, f00a0_ptr) == 160, "offset mismatch")
 static_assert(offsetof(Ecosystem_layout32, f00a4_ptr) == 164, "offset mismatch");
 static_assert(offsetof(Ecosystem_layout32, f00a8_u32) == 168, "offset mismatch");
 static_assert(offsetof(Ecosystem_layout32, _pad_0074) == 116, "offset mismatch");
+
+// addr=0098f4c9 size=1
+
+static void auto_0098f4c8(int param_1, undefined4 param_2){
+  undefined4 uVar1;
+  int *piVar2;
+  int *piVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  ushort *puVar9;
+  ushort *puVar10;
+  uint uVar11;
+  ushort *puVar12;
+  int iStack_30;
+  uint uStack_2c;
+  
+  *(undefined4 *)(param_1 + 4) = param_2;
+  iVar4 = iRam0098f6e8 + 0x98f4e4;
+  uVar1 = func_0x01843798(0x178);
+  func_0x00e0a724(uVar1,param_1,*(undefined4 *)(param_1 + 4));
+  *(undefined4 *)(param_1 + 0xa8) = uVar1;
+  piVar2 = (int *)func_0x01843798(0x1c);
+  iVar5 = iRam0098f6ec;
+  *(undefined1 *)(piVar2 + 1) = 0;
+  *piVar2 = *(int *)(iVar4 + iVar5) + 8;
+  piVar2[2] = 4;
+  piVar2[3] = 7;
+  piVar2[5] = 200;
+  piVar2[6] = 0xda;
+  *(undefined1 *)(piVar2 + 4) = 0;
+  *(int **)(param_1 + 0x98) = piVar2;
+  piVar2 = (int *)func_0x01843798(8);
+  iVar5 = iRam0098f6f0;
+  *(undefined1 *)(piVar2 + 1) = 0;
+  *piVar2 = *(int *)(iVar4 + iVar5) + 8;
+  *(int **)(param_1 + 0x9c) = piVar2;
+  piVar2 = (int *)func_0x01843798(8);
+  iVar5 = iRam0098f6f4;
+  *(undefined1 *)(piVar2 + 1) = 0;
+  *piVar2 = *(int *)(iVar4 + iVar5) + 8;
+  *(int **)(param_1 + 0xa0) = piVar2;
+  piVar2 = (int *)func_0x01843798(8);
+  iVar5 = iRam0098f6f8;
+  *(undefined1 *)(piVar2 + 1) = 0;
+  *piVar2 = *(int *)(iVar4 + iVar5) + 8;
+  *(int **)(param_1 + 0xa4) = piVar2;
+  func_0x0064240c(param_1 + 0x74,0,0x24);
+  iVar5 = **(int **)(iVar4 + iRam0098f6fc);
+  if ((iVar5 != 0) && ((*(int *)(iVar5 + 0x50) != iRam0098f700 || (*(int *)(iVar5 + 0x54) != 0)))) {
+    puVar12 = (ushort *)(*(int *)(param_1 + 4) + 0x318);
+    if ((puVar12 != (ushort *)0x0) &&
+       (puVar9 = (ushort *)(*(int *)(param_1 + 4) + 0x1d8), puVar9 != (ushort *)0x0)) {
+      puVar10 = puVar12;
+code_r0x0098f5ba:
+      do {
+        uVar11 = (uintptr_t)*puVar10;
+        if (uVar11 != 0) {
+          iVar6 = *(int *)puVar9;
+          iVar5 = func_0x00ad6298(**(undefined4 **)(iVar4 + iRam0098f704),iVar6,0);
+          if ((iVar5 != 0) && (*(int *)(*(int *)(iVar5 + 0x18) + -0xc) != 0)) {
+            iVar7 = *(int *)(iVar5 + 100) * 4 + param_1;
+            *(uint *)(iVar7 + 0x74) = uVar11 + *(int *)(iVar7 + 0x74);
+            iVar8 = *(int *)(iVar5 + 100);
+            iVar5 = iVar8 * 0xc;
+            iVar7 = param_1 + iVar5;
+            piVar2 = *(int **)(iVar7 + 0xc);
+            iStack_30 = iVar6;
+            uStack_2c = uVar11;
+            if (piVar2 != *(int **)(iVar7 + 0x10)) {
+              if (piVar2 != (int *)0x0) {
+                *piVar2 = iVar6;
+                piVar2[1] = uVar11;
+              }
+              iVar5 = iVar8 * 0xc + param_1;
+              puVar9 = puVar9 + 2;
+              puVar10 = puVar10 + 1;
+              *(int *)(iVar5 + 0xc) = *(int *)(iVar5 + 0xc) + 8;
+              if (puVar12 == puVar9) {
+                return;
+              }
+              goto code_r0x0098f5ba;
+            }
+            func_0x0098f438(iVar5 + 8 + param_1,&iStack_30);
+          }
+        }
+        puVar9 = puVar9 + 2;
+        puVar10 = puVar10 + 1;
+        if (puVar12 == puVar9) {
+          return;
+        }
+      } while( true );
+    }
+  }
+  iVar5 = func_0x00ad6288(**(undefined4 **)(iVar4 + iRam0098f704));
+  piVar2 = *(int **)(iVar5 + 8);
+  if (piVar2 != (int *)0x0) {
+    do {
+      if (((piVar2[0x1b] < 9) && (*(int *)(piVar2[8] + -0xc) != 0)) &&
+         (*(short *)((intptr_t)piVar2 + **(int **)(param_1 + 4) * 2 + 0x1d8) != 0)) {
+        iStack_30 = piVar2[2];
+        iVar5 = piVar2[0x1b] * 4 + param_1;
+        uStack_2c = (uintptr_t)*(ushort *)((intptr_t)piVar2 + **(int **)(param_1 + 4) * 2 + 0x1d8);
+        *(uint *)(iVar5 + 0x74) = uStack_2c + *(int *)(iVar5 + 0x74);
+        iVar6 = piVar2[0x1b];
+        iVar4 = iVar6 * 0xc;
+        iVar5 = param_1 + iVar4;
+        piVar3 = *(int **)(iVar5 + 0xc);
+        if (piVar3 == *(int **)(iVar5 + 0x10)) {
+          func_0x0098f438(iVar4 + 8 + param_1,&iStack_30);
+        }
+        else {
+          if (piVar3 != (int *)0x0) {
+            *piVar3 = iStack_30;
+            piVar3[1] = uStack_2c;
+          }
+          iVar5 = iVar6 * 0xc + param_1;
+          *(int *)(iVar5 + 0xc) = *(int *)(iVar5 + 0xc) + 8;
+        }
+      }
+      piVar2 = (int *)*piVar2;
+    } while (piVar2 != (int *)0x0);
+  }
+  return;
+}
+
+
+

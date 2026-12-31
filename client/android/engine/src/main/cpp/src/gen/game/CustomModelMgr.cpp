@@ -21,6 +21,19 @@
 #ifndef CONCAT44
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
+static void auto_00745940(int param_1 = 0, int *param_2 = 0, undefined4 param_3 = 0);
+extern "C" int func_0x006423b8(...);
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
 static void auto_00731084(int param_1 = 0, undefined4 param_2 = 0, int param_3 = 0, int param_4 = 0, int param_5 = 0);
 extern "C" int func_0x00671678(...);
 extern "C" int func_0x0072e548(...);
@@ -881,8 +894,9 @@ undefined4 CustomModelMgr::moveActorModelRes(int, CustomActorModelData*, Resourc
   return (undefined4)0;
 }
 
-void CustomModelMgr::moveCustomItemClass(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void CustomModelMgr::moveCustomItemClass(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char arg0, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char arg1)
 {
+  auto_00745940((int)((uintptr_t)this), (int *)((uintptr_t)&arg0), (undefined4)((uintptr_t)&arg1));
 }
 
 int CustomModelMgr::moveCustomModelRes(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, ResourceFolderSetInfo*)
@@ -2759,6 +2773,41 @@ code_r0x00731374:
   }
   if ((iStack_d8 + -0xc != iVar9) && (iVar6 = FUN_00a3795c(iStack_d8 + -4,0xffffffff), iVar6 < 1)) {
     FUN_00a3796c(iStack_d8 + -0xc,&iStack_a8);
+  }
+  return;
+}
+
+
+
+
+// addr=00745940 size=1
+
+static void auto_00745940(int param_1, int *param_2, undefined4 param_3){
+  int iVar1;
+  uint uVar2;
+  int iVar3;
+  int iVar4;
+  undefined4 *puVar5;
+  
+  iVar3 = *(int *)(param_1 + 4);
+  iVar4 = *(int *)(param_1 + 8);
+  uVar2 = 0;
+  if ((iVar4 - iVar3 >> 3) * -0x55555555 != 0) {
+    do {
+      puVar5 = (undefined4 *)(iVar3 + uVar2 * 0x18);
+      if ((*(int *)(puVar5[1] + -0xc) == *(int *)(*param_2 + -0xc)) &&
+         (iVar1 = func_0x006423b8(), iVar1 == 0)) {
+        iVar3 = func_0x00745864(param_1,*puVar5);
+        if (iVar3 == 0) {
+          func_0x00a37a18(*(int *)(param_1 + 4) + uVar2 * 0x18 + 0xc,param_3);
+          *(undefined1 *)(param_1 + 0x244) = 1;
+          return;
+        }
+        iVar3 = *(int *)(param_1 + 4);
+        iVar4 = *(int *)(param_1 + 8);
+      }
+      uVar2 = uVar2 + 1;
+    } while (uVar2 < (uintptr_t)((iVar4 - iVar3 >> 3) * -0x55555555));
   }
   return;
 }

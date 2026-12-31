@@ -2,6 +2,25 @@
 // class: MiniCodeWorldUpload
 #include "gen/game/MiniCodeWorldUpload.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00fd19f4(int *param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0);
+extern "C" int func_0x00ea7488(...);
+extern "C" int func_0x00ea7490(...);
+extern "C" int func_0x00fd19c0(...);
+extern "C" int func_0x018414b4(...);
+extern "C" int func_0x01843798(...);
+extern "C" int FUN_006424e4(...);
+static uintptr_t uRam00fd1b00 = 0;
+
 MiniCodeWorldUpload::MiniCodeWorldUpload()
 {
   *(uint32_t *)((char *)this + 0x4) = 0;
@@ -34,8 +53,9 @@ int MiniCodeWorldUpload::getInstance()
   return (int)0;
 }
 
-void MiniCodeWorldUpload::postTaskStatus(int, int)
+void MiniCodeWorldUpload::postTaskStatus(int arg0, int arg1)
 {
+  auto_00fd19f4((int *)((uintptr_t)this), (undefined4)((uintptr_t)(arg0)), (undefined4)((uintptr_t)(arg1)));
 }
 
 undefined4 MiniCodeWorldUpload::reqPreUploadMCode(long long)
@@ -79,3 +99,94 @@ static_assert(offsetof(MiniCodeWorldUpload_layout32, f001c_u32) == 28, "offset m
 static_assert(offsetof(MiniCodeWorldUpload_layout32, f0020_u32) == 32, "offset mismatch");
 static_assert(offsetof(MiniCodeWorldUpload_layout32, f0028_u32) == 40, "offset mismatch");
 static_assert(offsetof(MiniCodeWorldUpload_layout32, f002c_u32) == 44, "offset mismatch");
+
+// addr=00fd19f5 size=1
+
+static void auto_00fd19f4(int *param_1, undefined4 param_2, undefined4 param_3){
+  undefined4 uVar1;
+  int *piVar2;
+  int iVar3;
+  uint uVar4;
+  undefined4 *puVar5;
+  int iVar6;
+  int iVar7;
+  uint uVar8;
+  int *piVar9;
+  int iVar10;
+  undefined4 uStack_24;
+  
+  piVar9 = param_1 + 9;
+  uStack_24 = param_2;
+  if (piVar9 == (int *)0x0) {
+    piVar2 = (int *)func_0x00fd19c0(param_1 + 3,&uStack_24);
+    if (param_1 + 4 == piVar2) {
+      return;
+    }
+  }
+  else {
+    func_0x00ea7488(piVar9);
+    piVar2 = (int *)func_0x00fd19c0(param_1 + 3,&uStack_24);
+    if (param_1 + 4 == piVar2) goto code_r0x00fd1a42;
+  }
+  uVar1 = uStack_24;
+  puVar5 = (undefined4 *)param_1[1];
+  if (puVar5 == (undefined4 *)param_1[2]) {
+    iVar6 = *param_1;
+    iVar7 = (intptr_t)puVar5 - iVar6;
+    uVar8 = iVar7 >> 3;
+    if (uVar8 == 0) {
+      iVar10 = 8;
+code_r0x00fd1a74:
+      iVar3 = func_0x01843798(iVar10);
+      iVar6 = *param_1;
+      iVar7 = param_1[1] - iVar6;
+    }
+    else {
+      uVar4 = uVar8 * 2;
+      if (uVar4 < uVar8) {
+        iVar10 = -8;
+        goto code_r0x00fd1a74;
+      }
+      iVar10 = -8;
+      if (uRam00fd1b00 < uVar4) goto code_r0x00fd1a74;
+      iVar10 = uVar8 << 4;
+      iVar3 = 0;
+      if (uVar4 != 0) goto code_r0x00fd1a74;
+    }
+    puVar5 = (undefined4 *)(iVar3 + iVar7);
+    if (puVar5 != (undefined4 *)0x0) {
+      *puVar5 = uVar1;
+      puVar5[1] = param_3;
+      iVar6 = *param_1;
+      iVar7 = param_1[1] - iVar6;
+    }
+    if (iVar7 >> 3 != 0) {
+      FUN_006424e4(iVar3,iVar6,iVar7);
+      iVar6 = *param_1;
+    }
+    if (iVar6 != 0) {
+      func_0x018414b4(iVar6);
+    }
+    *param_1 = iVar3;
+    param_1[1] = iVar7 + 8 + iVar3;
+    param_1[2] = iVar3 + iVar10;
+  }
+  else {
+    iVar6 = 0;
+    if (puVar5 != (undefined4 *)0x0) {
+      *puVar5 = uStack_24;
+      puVar5[1] = param_3;
+      iVar6 = param_1[1];
+    }
+    param_1[1] = iVar6 + 8;
+  }
+  if (piVar9 == (int *)0x0) {
+    return;
+  }
+code_r0x00fd1a42:
+  func_0x00ea7490(piVar9);
+  return;
+}
+
+
+

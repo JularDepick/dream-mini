@@ -19,6 +19,34 @@
 #ifndef CONCAT44
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
+static void auto_00d07bd8(int *param_1 = 0, int param_2 = 0, int *param_3 = 0, int *param_4 = 0, int *param_5 = 0, int *param_6 = 0, int *param_7 = 0, int param_8 = 0, int param_9 = 0, undefined1 param_10 = 0);
+extern "C" int func_0x0188434c(...);
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00d07f98(int *param_1 = 0, int param_2 = 0, int *param_3 = 0, int *param_4 = 0, int *param_5 = 0, int *param_6 = 0, int param_7 = 0, undefined4 param_8 = 0, undefined1 param_9 = 0);
+extern "C" int func_0x00642520(...);
+extern "C" int func_0x00642544(...);
+extern "C" int func_0x0188556c(...);
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
 static void auto_00d0ca50(int param_1 = 0, undefined4 param_2 = 0);
 extern "C" int func_0x008efca0(...);
 extern "C" int func_0x008efcf8(...);
@@ -167,12 +195,14 @@ undefined4 MechaLocoMotion::setRotateDir(bool positive)
   return 1;
 }
 
-void MechaLocoMotion::startRotate(MECHA_MOVE_T, WCoord const&, WCoord const&, WCoord const&, WCoord const&, float, float, bool)
+void MechaLocoMotion::startRotate(MECHA_MOVE_T arg0, WCoord const& arg1, WCoord const& arg2, WCoord const& arg3, WCoord const& arg4, float arg5, float arg6, bool arg7)
 {
+  auto_00d07f98((int *)((uintptr_t)this), (int)((uintptr_t)&arg0), (int *)((uintptr_t)&arg1), (int *)((uintptr_t)&arg2), (int *)((uintptr_t)&arg3), (int *)((uintptr_t)&arg4), (int)((uintptr_t)(arg5)), (undefined4)((uintptr_t)(arg6)), (undefined1)((uintptr_t)(arg7)));
 }
 
-void MechaLocoMotion::startSlideToBlock(MECHA_MOVE_T, WCoord const&, WCoord const&, WCoord const&, WCoord const&, WCoord const&, int, int, bool)
+void MechaLocoMotion::startSlideToBlock(MECHA_MOVE_T arg0, WCoord const& arg1, WCoord const& arg2, WCoord const& arg3, WCoord const& arg4, WCoord const& arg5, int arg6, int arg7, bool arg8)
 {
+  auto_00d07bd8((int *)((uintptr_t)this), (int)((uintptr_t)&arg0), (int *)((uintptr_t)&arg1), (int *)((uintptr_t)&arg2), (int *)((uintptr_t)&arg3), (int *)((uintptr_t)&arg4), (int *)((uintptr_t)&arg5), (int)((uintptr_t)(arg6)), (int)((uintptr_t)(arg7)), (undefined1)((uintptr_t)(arg8)));
 }
 
 void MechaLocoMotion::tickRotate()
@@ -243,6 +273,201 @@ static void auto_00d0ca50(int param_1, undefined4 param_2){
                   3);
 code_r0x00d0ca8e:
   func_0x008efcf8(auStack_38);
+  return;
+}
+
+
+
+
+// addr=00d07f99 size=1
+
+static void auto_00d07f98(int *param_1, int param_2, int *param_3, int *param_4, int *param_5, int *param_6, int param_7, undefined4 param_8, undefined1 param_9){
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  int iStack_34;
+  int iStack_30;
+  int iStack_2c;
+  
+  param_1[0x3d] = param_2;
+  param_1[0x50] = param_7;
+  *(undefined1 *)(param_1 + 0x4e) = param_9;
+  iStack_34 = *param_3 * 100 + 0x32;
+  iStack_30 = param_3[1] * 100 + 0x32;
+  iStack_2c = param_3[2] * 100 + 0x32;
+  (**(code **)(*param_1 + 0x14))(param_1,&iStack_34,param_8,0);
+  iVar5 = *param_3;
+  iVar4 = param_3[1];
+  iVar6 = *param_5 - iVar5;
+  iVar7 = param_5[1] - iVar4;
+  iVar1 = param_5[2] - param_3[2];
+  iVar2 = *param_6 - iVar5;
+  iVar3 = param_6[1] - iVar4;
+  iVar8 = param_6[2] - param_3[2];
+  if (iVar5 == *param_4) {
+    if (iVar4 == param_4[1]) {
+      iVar6 = iVar6 * iVar6;
+      if (iVar6 <= iVar2 * iVar2) {
+        iVar6 = iVar2 * iVar2;
+      }
+      iVar2 = iVar3 * iVar3;
+      if (iVar3 * iVar3 < iVar7 * iVar7) {
+        iVar2 = iVar7 * iVar7;
+      }
+      func_0x01885094(iVar6 + iVar2);
+      func_0x00642544();
+      func_0x00642520();
+      iVar3 = func_0x0188556c();
+      iVar7 = -iVar3;
+      iVar2 = iVar3;
+      iVar6 = iVar7;
+    }
+    else {
+      iVar6 = iVar6 * iVar6;
+      if (iVar6 <= iVar2 * iVar2) {
+        iVar6 = iVar2 * iVar2;
+      }
+      iVar2 = iVar8 * iVar8;
+      if (iVar8 * iVar8 < iVar1 * iVar1) {
+        iVar2 = iVar1 * iVar1;
+      }
+      func_0x01885094(iVar6 + iVar2);
+      func_0x00642544();
+      func_0x00642520();
+      iVar8 = func_0x0188556c();
+      iVar1 = -iVar8;
+      iVar2 = iVar8;
+      iVar6 = iVar1;
+    }
+  }
+  else {
+    iVar3 = iVar3 * iVar3;
+    iVar8 = iVar8 * iVar8;
+    if (iVar3 < iVar7 * iVar7) {
+      iVar3 = iVar7 * iVar7;
+    }
+    if (iVar8 < iVar1 * iVar1) {
+      iVar8 = iVar1 * iVar1;
+    }
+    func_0x01885094(iVar3 + iVar8);
+    func_0x00642544();
+    func_0x00642520();
+    iVar8 = func_0x0188556c();
+    iVar1 = -iVar8;
+    iVar3 = iVar8;
+    iVar7 = iVar1;
+  }
+  param_1[0x48] = iVar6 * 100 + -0x32;
+  param_1[0x49] = iVar7 * 100 + -0x32;
+  param_1[0x4a] = iVar1 * 100 + -0x32;
+  param_1[0x4b] = iVar2 * 100 + 0x32;
+  param_1[0x4c] = iVar3 * 100 + 0x32;
+  param_1[0x4d] = iVar8 * 100 + 0x32;
+  return;
+}
+
+
+
+
+// addr=00d07bd9 size=1
+
+static void auto_00d07bd8(int *param_1, int param_2, int *param_3, int *param_4, int *param_5, int *param_6, int *param_7, int param_8, int param_9, undefined1 param_10){
+  int iVar1;
+  int iVar2;
+  uint uVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  uint uVar7;
+  int iVar8;
+  int iVar9;
+  int iVar10;
+  int iVar11;
+  int iStack_44;
+  int iStack_34;
+  int iStack_30;
+  int iStack_2c;
+  
+  param_1[0x3d] = param_2;
+  iVar1 = *param_3;
+  if (((iVar1 == *param_5) && (iVar11 = param_3[1], iVar11 == param_5[1])) &&
+     (iVar4 = param_3[2], iVar4 == param_5[2])) {
+    iVar9 = iVar1 * 100;
+    iVar8 = iVar4 * 100;
+    param_1[0x42] = iVar9;
+    iVar10 = iVar11 * 100;
+    param_1[0x43] = iVar10;
+    param_1[0x44] = iVar8;
+    iVar11 = iVar11 * 200 + param_4[1] * -100;
+    iVar4 = iVar4 * 200 + param_4[2] * -100;
+    iStack_44 = iVar1 * 200 + *param_4 * -100;
+    param_1[0x45] = iStack_44;
+    param_1[0x46] = iVar11;
+    param_1[0x47] = iVar4;
+  }
+  else {
+    iVar1 = *param_4;
+    iVar8 = param_4[1];
+    iStack_44 = iVar1 * 100;
+    iVar11 = iVar8 * 100;
+    iVar9 = param_4[2];
+    iVar4 = iVar9 * 100;
+    param_1[0x42] = iStack_44;
+    param_1[0x43] = iVar11;
+    param_1[0x44] = iVar4;
+    iVar10 = iVar8 * 200 + param_3[1] * -100;
+    iVar8 = iVar9 * 200 + param_3[2] * -100;
+    iVar9 = iVar1 * 200 + *param_3 * -100;
+    param_1[0x42] = iVar9;
+    param_1[0x43] = iVar10;
+    param_1[0x44] = iVar8;
+    param_1[0x45] = iStack_44;
+    param_1[0x46] = iVar11;
+    param_1[0x47] = iVar4;
+  }
+  iVar1 = param_5[1];
+  iVar5 = param_6[1];
+  iVar6 = param_6[2];
+  iVar2 = param_5[2];
+  param_1[0x48] = (*param_6 - *param_5) * 100;
+  param_1[0x49] = (iVar5 - iVar1) * 100;
+  param_1[0x4a] = (iVar6 - iVar2) * 100;
+  iVar1 = param_7[1];
+  iVar2 = param_5[1];
+  iVar5 = param_7[2];
+  iVar6 = param_5[2];
+  param_1[0x4b] = ((*param_7 + 1) - *param_5) * 100;
+  param_1[0x4c] = ((iVar1 + 1) - iVar2) * 100;
+  param_1[0x4d] = ((iVar5 + 1) - iVar6) * 100;
+  iStack_44 = iStack_44 - iVar9;
+  iVar11 = iVar11 - iVar10;
+  iVar4 = iVar4 - iVar8;
+  uVar3 = iStack_44 + (iStack_44 >> 0x1f) ^ iStack_44 >> 0x1f;
+  uVar7 = iVar11 + (iVar11 >> 0x1f) ^ iVar11 >> 0x1f;
+  if ((intptr_t)uVar7 < (intptr_t)uVar3) {
+    uVar7 = uVar3;
+  }
+  uVar3 = iVar4 + (iVar4 >> 0x1f) ^ iVar4 >> 0x1f;
+  if ((intptr_t)uVar7 < (intptr_t)uVar3) {
+    uVar7 = uVar3;
+  }
+  param_1[0x3e] = uVar7;
+  param_1[0x3f] = param_9;
+  param_1[0x40] = param_9;
+  param_1[0x41] = param_8;
+  *(undefined1 *)(param_1 + 0x4e) = param_10;
+  iStack_34 = func_0x0188434c(iStack_44 * param_9,uVar7);
+  iStack_34 = iStack_34 + iVar9;
+  iStack_30 = func_0x0188434c(param_9 * iVar11,uVar7);
+  iStack_30 = iStack_30 + iVar10;
+  iStack_2c = func_0x0188434c(param_9 * iVar4,uVar7);
+  iStack_2c = iStack_2c + iVar8;
+  (**(code **)(*param_1 + 0x14))(param_1,&iStack_34,0,0);
   return;
 }
 

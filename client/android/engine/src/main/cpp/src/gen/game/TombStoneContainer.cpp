@@ -22,6 +22,23 @@
 #ifndef CONCAT44
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
+static void auto_0070d538(int param_1 = 0, int *param_2 = 0);
+extern "C" int func_0x00a37978(...);
+extern "C" int func_0x00ead920(...);
+static uintptr_t iRam0070d63c = 0;
+static uintptr_t iRam0070d640 = 0;
+static uintptr_t iRam0070d644 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
 static void auto_0070d080(int param_1 = 0);
 extern "C" int func_0x00ee8f18(...);
 extern "C" int FUN_00a37a0c(...);
@@ -348,8 +365,9 @@ void TombStoneContainer::setGridItemId(int a1)
       *reinterpret_cast<uintptr_t *>(vt + thVSlot<0xc>()))(this, f0004_u32);
 }
 
-void TombStoneContainer::splitItemUserData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
+void TombStoneContainer::splitItemUserData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char& arg0)
 {
+  auto_0070d538((int)((uintptr_t)this), (int *)((uintptr_t)&arg0));
 }
 
 static_assert(sizeof(TombStoneContainer_layout32) == 304, "sizeof mismatch for TombStoneContainer");
@@ -458,6 +476,56 @@ static void auto_0070d080(int param_1){
   ;
   *(int *)(param_1 + 0x50) = iVar1;
   *(undefined4 *)(iVar1 + 0x170) = 1;
+  return;
+}
+
+
+
+
+// addr=0070d539 size=1
+
+static void auto_0070d538(int param_1, int *param_2){
+  int iVar1;
+  int *piVar2;
+  int *piVar3;
+  int iVar4;
+  int iVar5;
+  int *piVar6;
+  undefined1 auStack_38 [4];
+  undefined1 auStack_34 [4];
+  int iStack_30;
+  int aiStack_2c [2];
+  
+  if (*(int *)(*param_2 + -0xc) != 0) {
+    piVar2 = *(int **)(param_1 + 0x68);
+    piVar6 = *(int **)(param_1 + 0x6c);
+    if (piVar2 == piVar6) {
+      iVar5 = *(int *)(iRam0070d640 + 0x70d5ac);
+    }
+    else {
+      iVar5 = *(int *)(iRam0070d63c + 0x70d576);
+      piVar3 = piVar2;
+      do {
+        iVar4 = *piVar3 + -0xc;
+        if ((iVar4 != iVar5) && (iVar1 = FUN_00a3795c(*piVar3 + -4,0xffffffff), iVar1 < 1)) {
+          FUN_00a3796c(iVar4,aiStack_2c);
+        }
+        piVar3 = piVar3 + 1;
+      } while (piVar6 != piVar3);
+    }
+    *(int **)(param_1 + 0x6c) = piVar2;
+    func_0x00a37990(&iStack_30,param_2);
+    func_0x00a37978(aiStack_2c,iRam0070d644 + 0x70d5c6,auStack_38);
+    func_0x00ead920(param_1 + 0x68,&iStack_30,aiStack_2c);
+    if ((aiStack_2c[0] + -0xc != iVar5) &&
+       (iVar4 = FUN_00a3795c(aiStack_2c[0] + -4,0xffffffff), iVar4 < 1)) {
+      FUN_00a3796c(aiStack_2c[0] + -0xc,auStack_34);
+    }
+    if ((iStack_30 + -0xc != iVar5) && (iVar5 = FUN_00a3795c(iStack_30 + -4,0xffffffff), iVar5 < 1))
+    {
+      FUN_00a3796c(iStack_30 + -0xc,aiStack_2c);
+    }
+  }
   return;
 }
 

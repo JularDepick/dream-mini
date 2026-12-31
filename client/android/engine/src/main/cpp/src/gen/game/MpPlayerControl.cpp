@@ -23,6 +23,43 @@
 #ifndef CONCAT44
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
+static void auto_00aaf4dc(int param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0, undefined4 param_5 = 0);
+extern "C" int func_0x0077153c(...);
+extern "C" int func_0x00889d84(...);
+extern "C" int func_0x00889df8(...);
+extern "C" int func_0x009787c0(...);
+extern "C" int func_0x00afdd28(...);
+static uintptr_t iRam00aaf5b4 = 0;
+static uintptr_t iRam00aaf5b8 = 0;
+static uintptr_t uRam00aaf5bc = 0;
+static uintptr_t uRam00aaf5c0 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00aafa3c(int param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0, int param_5 = 0, int *param_6 = 0, undefined4 param_7 = 0, undefined4 param_8 = 0, undefined4 param_9 = 0);
+extern "C" int func_0x008bc4d0(...);
+extern "C" int func_0x008bc560(...);
+extern "C" int func_0x00978cac(...);
+static uintptr_t uRam00aafb54 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
 static undefined4 auto_00aaf108(int param_1 = 0);
 extern "C" int func_0x0087b0fc(...);
 extern "C" int func_0x0087b154(...);
@@ -245,8 +282,9 @@ void MpPlayerControl::beginChargeThrowBall()
   PlayerControl::beginChargeThrowBall();
 }
 
-void MpPlayerControl::doKickBasketBall(int, BasketballFall, float, ClientActor*, WCoord const&, float, float, int)
+void MpPlayerControl::doKickBasketBall(int arg0, BasketballFall arg1, float arg2, ClientActor* arg3, WCoord const& arg4, float arg5, float arg6, int arg7)
 {
+  auto_00aafa3c((int)((uintptr_t)this), (undefined4)((uintptr_t)(arg0)), (undefined4)((uintptr_t)&arg1), (undefined4)((uintptr_t)(arg2)), (int)((uintptr_t)arg3), (int *)((uintptr_t)&arg4), (undefined4)((uintptr_t)(arg5)), (undefined4)((uintptr_t)(arg6)), (undefined4)((uintptr_t)(arg7)));
 }
 
 // ---- doThrowGravityActor @ 00aafb58
@@ -332,8 +370,9 @@ uint MpPlayerControl::useItem(int, int, bool)
   return (uint)0;
 }
 
-void MpPlayerControl::usePackingFCMItem(int, WCoord)
+void MpPlayerControl::usePackingFCMItem(int arg0, WCoord arg1)
 {
+  auto_00aaf4dc((int)((uintptr_t)this), (undefined4)((uintptr_t)(arg0)), (undefined4)((uintptr_t)&arg1));
 }
 
 int MpPlayerControl::gainItems(int, int, int)
@@ -929,6 +968,119 @@ static undefined4 auto_00aaf108(int param_1){
     }
   }
   return uVar2;
+}
+
+
+
+
+// addr=00aafa3d size=1
+
+static void auto_00aafa3c(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, int param_5, int *param_6, undefined4 param_7, undefined4 param_8, undefined4 param_9){
+  int iVar1;
+  uint uVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  undefined1 auStack_68 [8];
+  uint uStack_60;
+  undefined4 uStack_58;
+  undefined4 uStack_54;
+  undefined4 uStack_50;
+  undefined4 uStack_48;
+  undefined4 uStack_44;
+  int iStack_40;
+  undefined4 uStack_38;
+  undefined4 uStack_34;
+  undefined4 uStack_30;
+  
+  func_0x00978cac();
+  if (param_5 == 0) {
+    uVar3 = 0;
+    uVar4 = 0;
+  }
+  else {
+    uVar3 = *(undefined4 *)(param_5 + 0xe0);
+    uVar4 = *(undefined4 *)(param_5 + 0xe4);
+  }
+  iVar1 = (**(code **)(**(int **)(param_1 + 0x90) + 8))();
+  if (iVar1 != 0) {
+    func_0x008bc4d0(auStack_68);
+    uStack_58 = uVar3;
+    uStack_54 = uVar4;
+    uStack_50 = param_2;
+    uStack_48 = param_3;
+    uStack_44 = func_0x0188556c(param_4);
+    uStack_60 = uStack_60 | 0x5b;
+    if (iStack_40 == 0) {
+      iVar1 = func_0x01843798(0x1c);
+      func_0x008b0598();
+      iStack_40 = iVar1;
+    }
+    if (((*param_6 != 0) || (param_6[1] != 0)) || (param_6[2] != 0)) {
+      uVar2 = *(uint *)(iStack_40 + 8);
+      *(int *)(iStack_40 + 0x10) = *param_6;
+      *(uint *)(iStack_40 + 8) = uVar2 | 1;
+      *(int *)(iStack_40 + 0x14) = param_6[1];
+      *(uint *)(iStack_40 + 8) = uVar2 | 3;
+      *(int *)(iStack_40 + 0x18) = param_6[2];
+      *(uint *)(iStack_40 + 8) = uVar2 | 7;
+    }
+    uStack_38 = param_7;
+    uStack_34 = param_9;
+    uStack_60 = uStack_60 | 0x380;
+    uStack_30 = param_8;
+    uVar3 = func_0x00846d38();
+    func_0x00849434(uVar3,uRam00aafb54,auStack_68,0,3,1);
+    func_0x008bc560(auStack_68);
+  }
+  return;
+}
+
+
+
+
+// addr=00aaf4dd size=1
+
+static void auto_00aaf4dc(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5){
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  code *UNRECOVERED_JUMPTABLE;
+  undefined1 auStack_38 [8];
+  uint uStack_30;
+  int iStack_28;
+  undefined4 uStack_24;
+  
+  if ((**(int **)(iRam00aaf5b4 + 0xaaf4ec) == 0) || (iVar1 = func_0x0077153c(), iVar1 == 0)) {
+    iVar1 = func_0x009787c0(param_1,param_2,param_3,param_4,param_5);
+    if ((iVar1 != 0) &&
+       ((*(int **)(param_1 + 0x90) != (int *)0x0 &&
+        (iVar2 = (**(code **)(**(int **)(param_1 + 0x90) + 8))(), iVar2 != 0)))) {
+      func_0x00889d84(auStack_38);
+      uStack_30 = uStack_30 | 3;
+      uStack_24 = param_2;
+      if (iStack_28 == 0) {
+        iVar1 = func_0x01843798(0x1c);
+        func_0x008b0598();
+        iStack_28 = iVar1;
+      }
+      *(undefined4 *)(iStack_28 + 0x10) = param_3;
+      *(undefined4 *)(iStack_28 + 0x14) = param_4;
+      *(uint *)(iStack_28 + 8) = *(uint *)(iStack_28 + 8) | 7;
+      *(undefined4 *)(iStack_28 + 0x18) = param_5;
+      uVar3 = func_0x00846d38();
+      func_0x00849434(uVar3,uRam00aaf5c0,auStack_38,0,3,1);
+      func_0x00889df8(auStack_38);
+      iVar1 = iVar2;
+    }
+  }
+  else {
+    func_0x00afdd28(**(undefined4 **)(iRam00aaf5b8 + 0xaaf508),uRam00aaf5bc,0);
+    iVar1 = 0;
+  }
+                    /* WARNING: Could not recover jumptable at 0x00aaf51a. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*UNRECOVERED_JUMPTABLE)(iVar1);
+  return;
 }
 
 

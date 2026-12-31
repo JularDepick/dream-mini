@@ -19,6 +19,34 @@
 #include "gen/physics/physx_BigConvexData.h"
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00d7ecc4(int param_1 = 0);
+extern "C" int func_0x00d269f0(...);
+extern "C" int func_0x00e5847c(...);
+extern "C" int func_0x00e5969c(...);
+extern "C" int func_0x018414c4(...);
+extern "C" int func_0x01885140(...);
+extern "C" int func_0x018852d8(...);
+extern "C" int func_0x018854d0(...);
+static uintptr_t iRam00d7ee7c = 0;
+static uintptr_t iRam00d7ee80 = 0;
+static uintptr_t iRam00d7ee88 = 0;
+static uintptr_t iRam00d7ee8c = 0;
+static uintptr_t iRam00d7ee90 = 0;
+static uintptr_t iRam00d7ee94 = 0;
+static uintptr_t iRam00d7ee98 = 0;
+static uintptr_t iRam00d7ee9c = 0;
+static uintptr_t uRam00d7ee84 = 0;
+
 namespace {
 
 // ---- 0x1a4 的 4 字节车辆指针槽 ----
@@ -289,6 +317,7 @@ void VehicleAssembleLocoMotion::reset()
 
 void VehicleAssembleLocoMotion::resetRiddenBindPos()
 {
+  auto_00d7ecc4((int)((uintptr_t)this));
 }
 
 // ---- rotate @ 00d7eea0 ----
@@ -462,3 +491,103 @@ static_assert(offsetof(VehicleAssembleLocoMotion_layout32, f024c_u32) == 588, "o
 static_assert(offsetof(VehicleAssembleLocoMotion_layout32, f0251_u8) == 593, "offset mismatch");
 static_assert(offsetof(VehicleAssembleLocoMotion_layout32, f0254_u32) == 596, "offset mismatch");
 static_assert(offsetof(VehicleAssembleLocoMotion_layout32, f0258_u32) == 600, "offset mismatch");
+
+// addr=00d7ecc5 size=1
+
+static void auto_00d7ecc4(int param_1){
+  bool bVar1;
+  int iVar2;
+  int iVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  undefined4 uVar6;
+  int iVar7;
+  undefined4 *puVar8;
+  int iVar9;
+  int iVar10;
+  int iVar11;
+  undefined4 uStack_34;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
+  
+  iVar3 = iRam00d7ee80;
+  iVar2 = iRam00d7ee7c;
+  iVar7 = *(int *)(param_1 + iRam00d7ee7c);
+  iVar10 = 0;
+  iVar11 = 0;
+  if (0x53 < *(int *)(param_1 + iRam00d7ee80) - iVar7) {
+    do {
+      iVar7 = iVar7 + iVar10;
+      uVar4 = func_0x01885140(*(undefined4 *)(iVar7 + 0x10),uRam00d7ee84);
+      uVar5 = func_0x01885140(*(undefined4 *)(iVar7 + 0x14),uRam00d7ee84);
+      uVar6 = func_0x01885140(*(undefined4 *)(iVar7 + 0xc),uRam00d7ee84);
+      *(undefined4 *)(iVar7 + 0x3c) = uVar4;
+      *(undefined4 *)(iVar7 + 0x40) = uVar5;
+      *(undefined4 *)(iVar7 + 0x38) = uVar6;
+      iVar11 = iVar11 + 1;
+      iVar7 = *(int *)(param_1 + iVar2) + iVar10;
+      iVar10 = iVar10 + 0x54;
+      *(undefined4 *)(iVar7 + 0x44) = *(undefined4 *)(iVar7 + 0x28);
+      *(undefined4 *)(iVar7 + 0x48) = *(undefined4 *)(iVar7 + 0x2c);
+      *(undefined4 *)(iVar7 + 0x4c) = *(undefined4 *)(iVar7 + 0x30);
+      *(undefined4 *)(iVar7 + 0x50) = *(undefined4 *)(iVar7 + 0x34);
+      iVar7 = *(int *)(param_1 + iVar2);
+    } while (iVar11 < (*(int *)(param_1 + iVar3) - iVar7 >> 2) * iRam00d7ee88);
+  }
+  iVar3 = iRam00d7ee94;
+  iVar2 = iRam00d7ee8c;
+  iVar7 = *(int *)(param_1 + iRam00d7ee8c);
+  if (0x53 < *(int *)(param_1 + iRam00d7ee90) - iVar7) {
+    iVar11 = 0;
+    iVar10 = 0;
+    bVar1 = false;
+    do {
+      puVar8 = (undefined4 *)(iVar7 + iVar10);
+      iVar7 = func_0x018854d0(*puVar8,puVar8[3]);
+      if ((((iVar7 == 0) || (iVar7 = func_0x018854d0(puVar8[1],puVar8[4]), iVar7 == 0)) ||
+          (iVar7 = func_0x018854d0(puVar8[2],puVar8[5]), iVar7 == 0)) ||
+         (iVar7 = func_0x00e5969c(puVar8 + 6,puVar8 + 10), iVar7 == 0)) {
+        iVar7 = *(int *)(param_1 + iVar2) + iVar10;
+        uVar4 = func_0x01885140(*(undefined4 *)(iVar7 + 0x10),uRam00d7ee84);
+        uVar5 = func_0x01885140(*(undefined4 *)(iVar7 + 0x14),uRam00d7ee84);
+        uVar6 = func_0x01885140(*(undefined4 *)(iVar7 + 0xc),uRam00d7ee84);
+        *(undefined4 *)(iVar7 + 0x3c) = uVar4;
+        *(undefined4 *)(iVar7 + 0x38) = uVar6;
+        *(undefined4 *)(iVar7 + 0x40) = uVar5;
+        uVar4 = uRam00d7ee84;
+        iVar7 = *(int *)(param_1 + iVar2) + iVar10;
+        *(undefined4 *)(iVar7 + 0x44) = *(undefined4 *)(iVar7 + 0x28);
+        *(undefined4 *)(iVar7 + 0x48) = *(undefined4 *)(iVar7 + 0x2c);
+        *(undefined4 *)(iVar7 + 0x4c) = *(undefined4 *)(iVar7 + 0x30);
+        *(undefined4 *)(iVar7 + 0x50) = *(undefined4 *)(iVar7 + 0x34);
+        iVar7 = *(int *)(param_1 + iVar3);
+        uStack_34 = 0x3f800000;
+        iVar9 = *(int *)(param_1 + iVar2) + iVar10;
+        uStack_30 = 0x3f800000;
+        uStack_2c = 0x3f800000;
+        func_0x018852d8(*(undefined4 *)(iVar9 + 0x3c),uVar4);
+        func_0x018852d8(*(undefined4 *)(iVar9 + 0x40),uRam00d7ee84);
+        func_0x018852d8(*(undefined4 *)(iVar9 + 0x38),uRam00d7ee84);
+        func_0x00e5847c(iVar11 * 0x40 + iVar7,&uStack_34,iVar9 + 0x44);
+        bVar1 = true;
+      }
+      iVar7 = *(int *)(param_1 + iVar2);
+      iVar11 = iVar11 + 1;
+      iVar10 = iVar10 + 0x54;
+    } while (iVar11 < iRam00d7ee88 * (*(int *)(param_1 + iRam00d7ee90) - iVar7 >> 2));
+    if (bVar1) {
+      if (*(int *)(param_1 + 0xa4) == 0) {
+        uVar4 = 0;
+      }
+      else {
+        uVar4 = func_0x018414c4(*(int *)(param_1 + 0xa4),*(undefined4 *)(iRam00d7ee98 + 0xd7ee5e),
+                                *(undefined4 *)(iRam00d7ee9c + 0xd7ee60),0);
+      }
+      func_0x00d269f0(uVar4);
+    }
+  }
+  return;
+}
+
+
+

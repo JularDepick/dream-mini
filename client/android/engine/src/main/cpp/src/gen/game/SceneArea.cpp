@@ -13,6 +13,45 @@
 #ifndef CONCAT44
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
+static void auto_00e47c80(int param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, int param_4 = 0, uint param_5 = 0);
+extern "C" int func_0x00ab40c4(...);
+extern "C" int func_0x00ab4520(...);
+extern "C" int func_0x00ab4dd0(...);
+extern "C" int func_0x00ab4ea4(...);
+extern "C" int func_0x01884264(...);
+extern "C" int FUN_00ab746c(...);
+static uintptr_t iRam00e47f40 = 0;
+static uintptr_t iRam00e47f44 = 0;
+static uintptr_t iRam00e47f48 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00e484b8(int param_1 = 0, int *param_2 = 0);
+extern "C" int func_0x00e47c34(...);
+extern "C" int func_0x00e47c80(...);
+extern "C" int func_0x00e4846c(...);
+extern "C" int func_0x01843798(...);
+extern "C" int func_0x0185ebb0(...);
+extern "C" int func_0x0185ec2c(...);
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
 static void auto_00e48260(int param_1 = 0);
 extern "C" int func_0x00e47f70(...);
 extern "C" int func_0x018414b4(...);
@@ -95,8 +134,9 @@ bool SceneArea::CheckIsAreaActor(long long, int)
   return (bool)0;
 }
 
-void SceneArea::actorInInside(ClientActor*)
+void SceneArea::actorInInside(ClientActor* arg0)
 {
+  auto_00e484b8((int)((uintptr_t)this), (int *)((uintptr_t)arg0));
 }
 
 void SceneArea::actorInOutside()
@@ -109,8 +149,9 @@ char SceneArea::objTypeToIndex(tagOBJ_TYPE)
   return (char)0;
 }
 
-void SceneArea::triggerActorIn(long long, int)
+void SceneArea::triggerActorIn(long long arg0, int arg1)
 {
+  auto_00e47c80((int)((uintptr_t)this), (undefined4)((uintptr_t)&arg0), (undefined4)((uintptr_t)(arg1)));
 }
 
 void SceneArea::triggerActorOut(long long, int)
@@ -175,6 +216,137 @@ code_r0x00e482b8:
       return;
     }
   } while( true );
+}
+
+
+
+
+// addr=00e484b9 size=1
+
+static void auto_00e484b8(int param_1, int *param_2){
+  bool bVar1;
+  int iVar2;
+  uint uVar3;
+  uint extraout_r1;
+  int iVar4;
+  undefined4 uVar5;
+  int iVar6;
+  undefined4 uVar7;
+  int iVar8;
+  int iVar9;
+  int iVar10;
+  int iVar11;
+  uint uVar12;
+  undefined8 uVar13;
+  uint uStack_30;
+  int iStack_2c;
+  
+  (**(code **)(*param_2 + 0x140))(param_2);
+  iVar2 = func_0x00e47c34();
+  if (3 < iVar2) {
+    return;
+  }
+  uStack_30 = param_2[0x38];
+  iStack_2c = param_2[0x39];
+  iVar9 = param_1 + iVar2 * 0x18 + 8;
+  uVar13 = func_0x00e4846c(iVar9 + 4,&uStack_30);
+  iVar8 = iStack_2c;
+  uVar12 = uStack_30;
+  uVar3 = (uintptr_t)((ulonglong)uVar13 >> 0x20);
+  iVar10 = iVar9 + 8;
+  uVar5 = *(undefined4 *)(param_1 + 0x6c);
+  if (iVar10 != (intptr_t)uVar13) {
+    *(undefined4 *)((intptr_t)uVar13 + 0x18) = uVar5;
+    return;
+  }
+  iVar11 = *(int *)(iVar9 + 0xc);
+  if (*(int *)(iVar9 + 0xc) == 0) {
+    iVar11 = iVar10;
+code_r0x00e48568:
+    if (*(int *)(iVar9 + 0x10) != iVar11) {
+      iVar9 = func_0x0185ebb0(iVar11);
+      uVar3 = *(uint *)(iVar9 + 0x10);
+      iVar4 = *(int *)(iVar9 + 0x14);
+      goto code_r0x00e48552;
+    }
+  }
+  else {
+    while( true ) {
+      iVar4 = *(int *)(iVar11 + 0x14);
+      uVar3 = *(uint *)(iVar11 + 0x10);
+      if ((iVar4 != iStack_2c && iStack_2c <= iVar4) ||
+         ((iVar4 == iStack_2c && (uStack_30 < uVar3)))) {
+        bVar1 = true;
+        iVar6 = *(int *)(iVar11 + 8);
+      }
+      else {
+        iVar6 = *(int *)(iVar11 + 0xc);
+        bVar1 = false;
+      }
+      if (iVar6 == 0) break;
+      iVar11 = iVar6;
+    }
+    if (bVar1) goto code_r0x00e48568;
+code_r0x00e48552:
+    if (iVar8 == iVar4 || iVar8 < iVar4) {
+      if (iVar8 != iVar4) goto code_r0x00e48558;
+      if (uVar12 <= uVar3) goto code_r0x00e48558;
+    }
+  }
+  if (iVar11 != 0) {
+    if (iVar10 == iVar11) {
+      uVar7 = 1;
+    }
+    else {
+      uVar7 = 1;
+      if ((*(int *)(iVar11 + 0x14) <= iVar8) &&
+         ((*(int *)(iVar11 + 0x14) != iVar8 || (*(uint *)(iVar11 + 0x10) <= uVar12)))) {
+        uVar7 = 0;
+      }
+    }
+    iVar9 = func_0x01843798(0x20);
+    *(uint *)(iVar9 + 0x10) = uVar12;
+    *(int *)(iVar9 + 0x14) = iVar8;
+    *(undefined4 *)(iVar9 + 0x18) = uVar5;
+    func_0x0185ec2c(uVar7,iVar9,iVar11,iVar10);
+    iVar8 = param_1 + iVar2 * 0x18;
+    *(int *)(iVar8 + 0x20) = *(int *)(iVar8 + 0x20) + 1;
+    uVar3 = extraout_r1;
+    iVar8 = iStack_2c;
+    uVar12 = uStack_30;
+  }
+code_r0x00e48558:
+  func_0x00e47c80(param_1,uVar3,uVar12,iVar8,iVar2);
+  return;
+}
+
+
+
+
+// addr=00e47c81 size=1
+
+static void auto_00e47c80(int param_1, undefined4 param_2, undefined4 param_3, int param_4, uint param_5){
+  undefined4 extraout_r1;
+  undefined4 extraout_r1_00;
+  undefined4 uVar1;
+  int iVar2;
+  int aiStack_100 [41];
+  undefined4 uStack_5c;
+  
+  if (param_5 < 4) {
+    func_0x01884264(param_5);
+    uVar1 = *(undefined4 *)(param_1 + 8);
+    func_0x00ab4520(aiStack_100,extraout_r1,uStack_5c);
+    iVar2 = *(int *)(param_4 * 0x200 + iRam00e47f40);
+    aiStack_100[0] = iVar2 + 8;
+    func_0x00ab4dd0(aiStack_100,extraout_r1_00,param_3,param_4);
+    func_0x00ab4ea4(aiStack_100,uVar1);
+    FUN_00ab746c(**(undefined4 **)(param_4 * 0x200 + iRam00e47f44),iRam00e47f48 + 0xe47cdc,
+                 aiStack_100);
+    aiStack_100[0] = iVar2 + 8;
+    func_0x00ab40c4(aiStack_100);
+  }
+  return;
 }
 
 

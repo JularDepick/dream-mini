@@ -13,6 +13,31 @@
 #ifndef CONCAT44
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
+static void auto_007691bc(int *param_1 = 0);
+extern "C" int func_0x0064240c(...);
+extern "C" int func_0x00642448(...);
+extern "C" int func_0x00a37978(...);
+extern "C" int func_0x00a37990(...);
+extern "C" int func_0x00a379e8(...);
+extern "C" int func_0x00ea5968(...);
+extern "C" int func_0x00ea5ac8(...);
+static uintptr_t iRam00769338 = 0;
+static uintptr_t iRam0076933c = 0;
+static uintptr_t iRam00769340 = 0;
+static uintptr_t iRam00769344 = 0;
+static uintptr_t iRam00769348 = 0;
+static uintptr_t iRam0076934c = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
 static void auto_0076a2e4(int param_1 = 0);
 extern "C" int func_0x0076a27c(...);
 extern "C" int func_0x00de490c(...);
@@ -86,6 +111,7 @@ undefined4 ImportCustomModelMgr::checkModelLegitimacy(_cg_tmpl_std_basic_string_
 
 void ImportCustomModelMgr::clearMapImportModels()
 {
+  auto_007691bc((int *)((uintptr_t)this));
 }
 
 void ImportCustomModelMgr::clearPreImportModels()
@@ -349,6 +375,92 @@ code_r0x0076a37a:
   *(int *)(param_1 + 0x38) = iVar2;
   *(undefined4 *)(param_1 + 0x30) = 0;
   *(undefined4 *)(param_1 + 0x3c) = 0;
+  return;
+}
+
+
+
+
+// addr=007691bd size=1
+
+static void auto_007691bc(int *param_1){
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  uint uVar6;
+  int iVar7;
+  int iVar8;
+  undefined4 *puVar9;
+  int iVar10;
+  int iStack_140;
+  undefined1 auStack_134 [4];
+  int iStack_130;
+  int iStack_12c;
+  undefined1 auStack_128 [260];
+  
+  iVar4 = iRam00769338 + 0x7691d2;
+  func_0x00a37978(&iStack_130,iRam0076933c + 0x7691e2,auStack_128);
+  if (param_1[2] == 1) {
+    func_0x00a379e8(&iStack_130,iRam0076934c + 0x7692fa,0x1a);
+  }
+  func_0x0064240c(auStack_128,0,0x100);
+  iVar5 = param_1[4];
+  iVar1 = param_1[5];
+  if (iVar1 - iVar5 >> 2 == 0) {
+    iStack_140 = *(int *)(iVar4 + iRam00769340);
+  }
+  else {
+    uVar6 = 0;
+    iStack_140 = *(int *)(iVar4 + iRam00769340);
+    do {
+      iVar10 = iStack_130;
+      iVar7 = uVar6 * 4;
+      iVar2 = *(int *)(iVar5 + iVar7);
+      if (iVar2 != 0) {
+        if (*(char *)(iVar2 + 0x1c) == '\0') {
+code_r0x007692c2:
+          iVar10 = *(int *)(iVar5 + iVar7);
+          if (iVar10 == 0) goto code_r0x00769294;
+code_r0x0076927e:
+          func_0x00de490c(iVar10);
+          FUN_00a379c4(iVar10);
+          *(undefined4 *)(param_1[4] + iVar7) = 0;
+          iVar5 = param_1[4];
+        }
+        else {
+          iVar3 = *param_1;
+          iVar8 = param_1[1];
+          if ((iVar8 < 1) && ((iVar8 != 0 || (iVar3 == 0)))) goto code_r0x007692c2;
+          func_0x00a37990(&iStack_12c,iVar2 + 0x18);
+          func_0x00642448(auStack_128,iRam00769344 + 0x769252,iVar10,iStack_12c,iVar3,iVar8,
+                          iStack_12c);
+          iVar1 = iStack_12c + -0xc;
+          if ((iVar1 != iStack_140) && (iVar5 = FUN_00a3795c(iStack_12c + -4,0xffffffff), iVar5 < 1)
+             ) {
+            FUN_00a3796c(iVar1,auStack_134);
+          }
+          puVar9 = *(undefined4 **)(iVar4 + iRam00769348);
+          iVar1 = func_0x00ea5ac8(*puVar9,auStack_128);
+          if (iVar1 != 0) {
+            func_0x00ea5968(*puVar9,auStack_128);
+          }
+          iVar5 = param_1[4];
+          iVar10 = *(int *)(iVar5 + iVar7);
+          if (iVar10 != 0) goto code_r0x0076927e;
+        }
+        iVar1 = param_1[5];
+      }
+code_r0x00769294:
+      uVar6 = uVar6 + 1;
+    } while (uVar6 < (uintptr_t)(iVar1 - iVar5 >> 2));
+  }
+  param_1[5] = iVar5;
+  if ((iStack_130 + -0xc != iStack_140) &&
+     (iVar4 = FUN_00a3795c(iStack_130 + -4,0xffffffff), iVar4 < 1)) {
+    FUN_00a3796c(iStack_130 + -0xc,&iStack_12c);
+  }
   return;
 }
 

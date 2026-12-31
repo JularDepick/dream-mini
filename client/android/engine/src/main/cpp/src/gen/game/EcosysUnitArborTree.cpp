@@ -15,6 +15,35 @@
 #ifndef CONCAT44
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
+static void auto_00986830(undefined4 param_1 = 0, undefined4 *param_2 = 0);
+extern "C" int func_0x00985c58(...);
+static uintptr_t iRam009868f8 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00987490(undefined4 param_1 = 0, int param_2 = 0, int param_3 = 0);
+extern "C" int func_0x009d3668(...);
+extern "C" int FUN_00986db4(...);
+static uintptr_t iRam00987650 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
 static undefined1 auto_00986db4(int param_1 = 0, undefined4 *param_2 = 0, undefined4 *param_3 = 0);
 extern "C" int func_0x006e4f48(...);
 
@@ -225,8 +254,9 @@ undefined4 EcosysUnitArborTree::generateLeafTop_Spherical(_cg_ns_EcosysUnitArbor
   return (undefined4)0;
 }
 
-void EcosysUnitArborTree::generateLeafTop_SphericalWood(_cg_ns_EcosysUnitArborTree_GenerateInfo&, int)
+void EcosysUnitArborTree::generateLeafTop_SphericalWood(_cg_ns_EcosysUnitArborTree_GenerateInfo& arg0, int arg1)
 {
+  auto_00987490((undefined4)((uintptr_t)this), (int)((uintptr_t)&arg0), (int)((uintptr_t)(arg1)));
 }
 
 undefined4 EcosysUnitArborTree::generateLeafTop_Taper(_cg_ns_EcosysUnitArborTree_GenerateInfo&)
@@ -234,8 +264,9 @@ undefined4 EcosysUnitArborTree::generateLeafTop_Taper(_cg_ns_EcosysUnitArborTree
   return (undefined4)0;
 }
 
-void EcosysUnitArborTree::generateMoss(_cg_ns_EcosysUnitArborTree_GenerateInfo&)
+void EcosysUnitArborTree::generateMoss(_cg_ns_EcosysUnitArborTree_GenerateInfo& arg0)
 {
+  auto_00986830((undefined4)((uintptr_t)this), (undefined4 *)((uintptr_t)&arg0));
 }
 
 undefined4 EcosysUnitArborTree::generateRoot(_cg_ns_EcosysUnitArborTree_GenerateInfo&)
@@ -441,6 +472,198 @@ static undefined1 auto_00986db4(int param_1, undefined4 *param_2, undefined4 *pa
     }
   }
   return uVar1;
+}
+
+
+
+
+// addr=00987491 size=1
+
+static void auto_00987490(undefined4 param_1, int param_2, int param_3){
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  int *piVar4;
+  int *extraout_r1;
+  int iVar5;
+  int iVar6;
+  int *piVar7;
+  int iVar8;
+  int iVar9;
+  int iVar10;
+  int *piStack_7c;
+  int iStack_60;
+  int iStack_5c;
+  int iStack_58;
+  int iStack_54;
+  int iStack_50;
+  int iStack_4c;
+  int iStack_48;
+  undefined4 uStack_44;
+  undefined4 uStack_40;
+  undefined4 uStack_3c;
+  undefined4 uStack_38;
+  undefined4 uStack_34;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
+  int iStack_28;
+  
+  iVar6 = *(int *)(param_2 + 4);
+  piVar7 = *(int **)(param_2 + 8);
+  piStack_7c = &iStack_48;
+  iVar8 = *(int *)(param_2 + 0xc);
+  iStack_60 = 0;
+  iStack_5c = 0;
+  iStack_58 = 0;
+  iStack_54 = 0;
+  iStack_50 = 0;
+  iStack_4c = 0;
+  iStack_48 = *(int *)(iRam00987650 + 0x98753c);
+  uStack_44 = *(undefined4 *)(iRam00987650 + 0x987540);
+  uStack_40 = *(undefined4 *)(iRam00987650 + 0x987544);
+  uStack_3c = *(undefined4 *)(iRam00987650 + 0x987548);
+  uStack_38 = *(undefined4 *)(iRam00987650 + 0x98754c);
+  uStack_34 = *(undefined4 *)(iRam00987650 + 0x987550);
+  uStack_30 = *(undefined4 *)(iRam00987650 + 0x987554);
+  uStack_2c = *(undefined4 *)(iRam00987650 + 0x987558);
+  piVar4 = &iStack_28;
+  do {
+    func_0x009d3668(iVar6,piVar4);
+    iVar9 = (*(uint *)(iVar6 + 2) & 3) - 2;
+    func_0x009d3668(iVar6);
+    iVar2 = (*(uint *)(iVar6 + 2) & 1) + param_3 + -3;
+    func_0x009d3668(iVar6);
+    uVar1 = *(uint *)(iVar6 + 2);
+    iStack_5c = iVar8 + iVar9 + piVar7[1];
+    iStack_60 = *piVar7;
+    iStack_58 = piVar7[2];
+    func_0x009d3668(iVar6);
+    iVar3 = (*(uint *)(iVar6 + 2) & 1) * 2 + -1;
+    iVar5 = piStack_7c[1];
+    iVar10 = *piStack_7c;
+    iStack_54 = iVar3 * iVar5 + iStack_60;
+    iStack_4c = iVar3 * iVar10 + iStack_58;
+    iStack_50 = iStack_5c;
+    if (0 < iVar2) {
+      iVar3 = 0;
+      do {
+        iStack_60 = iStack_60 + iVar10;
+        iStack_58 = iStack_58 + iVar5;
+        FUN_00986db4(param_1,param_2,&iStack_60,0);
+        iStack_54 = iStack_54 + iVar10;
+        iStack_4c = iVar5 + iStack_4c;
+        FUN_00986db4(param_1,param_2,&iStack_54,0);
+        iVar3 = iVar3 + 1;
+      } while (iVar2 != iVar3);
+    }
+    iVar2 = 0;
+    do {
+      iStack_5c = iStack_5c + 1;
+      FUN_00986db4(param_1,param_2,&iStack_60,0);
+      iStack_50 = iStack_50 + 1;
+      iVar2 = iVar2 + 1;
+      FUN_00986db4(param_1,param_2,&iStack_54,0);
+    } while (iVar2 != ((uVar1 & 1) + 2) - iVar9);
+    piStack_7c = piStack_7c + 2;
+    piVar4 = extraout_r1;
+  } while (piStack_7c != &iStack_28);
+  return;
+}
+
+
+
+
+// addr=00986831 size=1
+
+static void auto_00986830(undefined4 param_1, undefined4 *param_2){
+  int iVar1;
+  int iVar2;
+  undefined4 uStack_a0;
+  int iStack_9c;
+  undefined1 auStack_98 [4];
+  int aiStack_94 [11];
+  undefined4 uStack_68;
+  undefined4 uStack_64;
+  undefined4 uStack_60;
+  undefined4 uStack_5c;
+  undefined4 uStack_58;
+  undefined4 uStack_54;
+  undefined4 uStack_50;
+  int *piStack_4c;
+  int *piStack_48;
+  int *piStack_44;
+  int *piStack_40;
+  undefined1 *puStack_3c;
+  int *piStack_38;
+  undefined4 uStack_34;
+  int *piStack_30;
+  undefined1 *puStack_2c;
+  int *piStack_28;
+  undefined4 uStack_24;
+  undefined4 uStack_20;
+  int *piStack_1c;
+  
+  puStack_2c = (undefined1 *)&uStack_a0;
+  uStack_a0 = *param_2;
+  uStack_34 = param_2[2];
+  uStack_24 = param_2[1];
+  piStack_1c = aiStack_94 + 10;
+  aiStack_94[10] = *(undefined4 *)(iRam009868f8 + 0x986878);
+  uStack_68 = *(undefined4 *)(iRam009868f8 + 0x98687c);
+  uStack_64 = *(undefined4 *)(iRam009868f8 + 0x986880);
+  uStack_60 = *(undefined4 *)(iRam009868f8 + 0x986884);
+  uStack_5c = *(undefined4 *)(iRam009868f8 + 0x986888);
+  uStack_58 = *(undefined4 *)(iRam009868f8 + 0x98688c);
+  uStack_54 = *(undefined4 *)(iRam009868f8 + 0x986890);
+  uStack_50 = *(undefined4 *)(iRam009868f8 + 0x986894);
+  aiStack_94[1] = 0;
+  aiStack_94[2] = 0;
+  aiStack_94[4] = 0;
+  aiStack_94[5] = 0;
+  aiStack_94[6] = 0;
+  aiStack_94[7] = 0;
+  aiStack_94[8] = 0;
+  aiStack_94[9] = 0;
+  aiStack_94[3] = 0;
+  piStack_4c = aiStack_94 + 1;
+  piStack_48 = &iStack_9c;
+  piStack_44 = aiStack_94;
+  piStack_40 = aiStack_94 + 2;
+  puStack_3c = auStack_98;
+  piStack_30 = aiStack_94 + 3;
+  piStack_38 = aiStack_94 + 4;
+  iVar2 = 1;
+  piStack_28 = aiStack_94 + 7;
+  uStack_20 = param_1;
+  do {
+    iVar1 = -iVar2;
+    iStack_9c = iVar1;
+    aiStack_94[0] = iVar2;
+    do {
+      func_0x00985c58(&piStack_4c);
+      iStack_9c = iStack_9c + 1;
+    } while (iStack_9c < iVar2);
+    iStack_9c = iVar2;
+    aiStack_94[0] = iVar2;
+    do {
+      func_0x00985c58(&piStack_4c);
+      aiStack_94[0] = aiStack_94[0] + -1;
+    } while (iVar1 < aiStack_94[0]);
+    iStack_9c = iVar2;
+    aiStack_94[0] = iVar1;
+    do {
+      func_0x00985c58(&piStack_4c);
+      iStack_9c = iStack_9c + -1;
+    } while (iVar1 < iStack_9c);
+    iStack_9c = iVar1;
+    aiStack_94[0] = iVar1;
+    do {
+      func_0x00985c58(&piStack_4c);
+      aiStack_94[0] = aiStack_94[0] + 1;
+    } while (aiStack_94[0] < iVar2);
+    iVar2 = iVar2 + 1;
+  } while (iVar2 != 5);
+  return;
 }
 
 

@@ -6,6 +6,39 @@
 #include "gen/th_abi.h"
 #include "gen/gnustl_abi.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_009f51e8(int param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0);
+extern "C" int func_0x00ef0c38(...);
+extern "C" int func_0x00ef0c8c(...);
+static uintptr_t iRam009f524c = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static undefined4 auto_009f5c54(int param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0);
+extern "C" int func_0x00998850(...);
+extern "C" int func_0x00ed0994(...);
+extern "C" int func_0x00ed09b4(...);
+static uintptr_t iRam009f5cb8 = 0;
+static uintptr_t iRam009f5cbc = 0;
+static uintptr_t iRam009f5cc0 = 0;
+
 SnapshotForGame::SnapshotForGame()
 {
   *(uint8_t *)((char *)this + 0x2) = 0;
@@ -135,8 +168,9 @@ undefined4 SnapshotForGame::saveSnapshot(int)
   return (undefined4)0;
 }
 
-void SnapshotForGame::saveSnapshotByPath(char const*)
+void SnapshotForGame::saveSnapshotByPath(char const* arg0)
 {
+  auto_009f5c54((int)((uintptr_t)this), (undefined4)((uintptr_t)arg0));
 }
 
 void SnapshotForGame::setCurOwid(long long owid, int arg2)
@@ -159,6 +193,7 @@ void SnapshotForGame::setCurOwid(long long owid, int arg2)
 
 void SnapshotForGame::update()
 {
+  auto_009f51e8((int)((uintptr_t)this));
 }
 
 static_assert(sizeof(SnapshotForGame_layout32) == 80, "sizeof mismatch for SnapshotForGame");
@@ -186,3 +221,65 @@ static_assert(offsetof(SnapshotForGame_layout32, f004c_u32) == 76, "offset misma
 void SnapshotForGame::requestSaveSnapshot()
 {
 }
+
+// addr=009f5c55 size=1
+
+static undefined4 auto_009f5c54(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4){
+  int *piVar1;
+  int iVar2;
+  undefined4 uVar3;
+  
+  uVar3 = 0;
+  if ((*(int *)(param_1 + 0x10) != 0 || *(int *)(param_1 + 0x14) != 0) &&
+     (*(int *)(param_1 + 0x28) != 0)) {
+    iVar2 = *(int *)(param_1 + 0x2c);
+    if (iVar2 != *(int *)(param_1 + 0x30)) {
+      iVar2 = func_0x00998850(param_2,iVar2,*(int *)(param_1 + 0x30) - iVar2,0,param_4);
+      if (iVar2 == 0) {
+        func_0x00ed0994(iRam009f5cbc + 0x9f5cac,0x171,2);
+        func_0x00ed09b4(iRam009f5cc0 + 0x9f5cb4);
+      }
+      else {
+        piVar1 = (int *)**(int **)(iRam009f5cb8 + 0x9f5c88);
+        if (piVar1 != (int *)0x0) {
+          (**(code **)(*piVar1 + 0x60))(piVar1,param_2);
+        }
+        uVar3 = 1;
+        *(undefined4 *)(param_1 + 0x30) = *(undefined4 *)(param_1 + 0x2c);
+      }
+    }
+  }
+  return uVar3;
+}
+
+
+
+
+// addr=009f51e9 size=1
+
+static void auto_009f51e8(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4){
+  int *piVar1;
+  int iVar2;
+  code *pcVar3;
+  
+  if (((*(int *)(param_1 + 0x28) != 0) && (*(char *)(param_1 + 10) != '\0')) &&
+     (iVar2 = **(int **)(iRam009f524c + 0x9f51fe), *(char *)(iVar2 + 0x44) != '\0')) {
+    *(undefined1 *)(param_1 + 10) = 0;
+    *(undefined4 *)(iVar2 + 0x3c) = 0;
+    *(undefined4 *)(iVar2 + 0x40) = 0xffffffff;
+    *(undefined1 *)(iVar2 + 0x44) = 0;
+    *(undefined1 *)(iVar2 + 0x45) = 0;
+    pcVar3 = *(code **)(**(int **)(param_1 + 0x28) + 0x3c);
+    piVar1 = (int *)(*pcVar3)(*(int **)(param_1 + 0x28),10,0,pcVar3,param_4);
+    if (*(char *)(param_1 + 8) == '\0') {
+      func_0x00ef0c38(piVar1);
+    }
+    func_0x00ef0c8c(piVar1,param_1 + 0x2c);
+    (**(code **)(*piVar1 + 4))(piVar1);
+    *(undefined1 *)(param_1 + 9) = 1;
+  }
+  return;
+}
+
+
+

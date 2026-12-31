@@ -8,6 +8,31 @@
 #include "gen/render/Ogre_RenderableObject.h"
 #include <map>
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00a6de14(int param_1 = 0, undefined4 param_2 = 0, int param_3 = 0);
+extern "C" int func_0x00642544(...);
+extern "C" int func_0x00e58008(...);
+extern "C" int func_0x00e7d370(...);
+extern "C" int func_0x00e7d3b0(...);
+extern "C" int func_0x00e80410(...);
+extern "C" int func_0x00e82f90(...);
+extern "C" int func_0x0185ead8(...);
+extern "C" int func_0x01884ef8(...);
+extern "C" int func_0x01884efc(...);
+extern "C" int func_0x01885140(...);
+static uintptr_t iRam00a6df9c = 0;
+static uintptr_t uRam00a6df94 = 0;
+static uintptr_t uRam00a6df98 = 0;
+
 MapMarkingMgr::MapMarkingMgr()
 {
   *(uint8_t *)((char *)this + 0x3e) = 0;
@@ -37,8 +62,9 @@ MapMarkingMgr::~MapMarkingMgr()
 {
 }
 
-void MapMarkingMgr::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
+void MapMarkingMgr::render(Ogre::SceneRenderer* arg0, Ogre::ShaderEnvData const& arg1)
 {
+  auto_00a6de14((int)((uintptr_t)this), (undefined4)((uintptr_t)arg0), (int)((uintptr_t)&arg1));
 }
 
 void MapMarkingMgr::setOverlay(int)
@@ -221,3 +247,83 @@ static_assert(offsetof(MapMarkingMgr_layout32, f0130_u32) == 304, "offset mismat
 static_assert(offsetof(MapMarkingMgr_layout32, f0134_u32) == 308, "offset mismatch");
 static_assert(offsetof(MapMarkingMgr_layout32, f0138_u32) == 312, "offset mismatch");
 static_assert(offsetof(MapMarkingMgr_layout32, f0140_u32) == 320, "offset mismatch");
+
+// addr=00a6de15 size=1
+
+static void auto_00a6de14(int param_1, undefined4 param_2, int param_3){
+  undefined4 uVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  int iVar4;
+  int *piVar5;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  int iVar9;
+  int iVar10;
+  int iVar11;
+  undefined4 uStack_40;
+  undefined4 uStack_3c;
+  undefined4 uStack_38;
+  undefined4 uStack_34;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
+  
+  uStack_3c = uRam00a6df94;
+  uStack_34 = uRam00a6df98;
+  uStack_30 = uRam00a6df94;
+  uStack_40 = 0;
+  uStack_38 = 0;
+  uStack_2c = 0;
+  func_0x00e58008(param_3 + 0x3d8,&uStack_40,&uStack_40);
+  func_0x00e58008(param_3 + 0x3d8,&uStack_34,&uStack_34);
+  uVar1 = func_0x01884ef8(uStack_40,uStack_34);
+  uVar2 = func_0x01884ef8(uStack_3c,uStack_30);
+  uVar3 = func_0x01884ef8(uStack_38,uStack_2c);
+  uVar1 = func_0x01885140(uVar1,uVar1);
+  uVar2 = func_0x01885140(uVar2,uVar2);
+  uVar1 = func_0x01884efc(uVar1,uVar2);
+  uVar2 = func_0x01885140(uVar3,uVar3);
+  func_0x01884efc(uVar1,uVar2);
+  uVar1 = func_0x00642544();
+  *(undefined4 *)(iRam00a6df9c + 0xa6deae) = uVar1;
+  iVar8 = *(int *)(param_1 + 0x120);
+  iVar7 = param_1 + 0x118;
+  iVar10 = 0;
+  if (iVar8 != iVar7) {
+    do {
+      while (*(char *)(*(undefined4 **)(iVar8 + 0x14) + 1) != '\0') {
+        iVar4 = (**(code **)**(undefined4 **)(iVar8 + 0x14))();
+        iVar10 = iVar10 + iVar4;
+        iVar8 = func_0x0185ead8(iVar8);
+        if (iVar8 == iVar7) goto code_r0x00a6dee8;
+      }
+      iVar8 = func_0x0185ead8(iVar8);
+    } while (iVar8 != iVar7);
+code_r0x00a6dee8:
+    if ((iVar10 != 0) &&
+       (iVar8 = func_0x00e7d3b0(param_2,param_1 + 0x134,iVar10 << 1,0), iVar8 != 0)) {
+      iVar4 = func_0x00e82f90();
+      if ((iVar4 != 0) && (iVar9 = *(int *)(param_1 + 0x120), iVar9 != iVar7)) {
+        iVar11 = 0;
+        do {
+          while (piVar5 = *(int **)(iVar9 + 0x14), (char)piVar5[1] != '\0') {
+            iVar6 = (**(code **)(*piVar5 + 4))(piVar5,iVar11 * 0x18 + iVar4);
+            iVar11 = iVar11 + iVar6;
+            iVar9 = func_0x0185ead8(iVar9);
+            if (iVar9 == iVar7) goto code_r0x00a6df60;
+          }
+          iVar9 = func_0x0185ead8(iVar9);
+        } while (iVar9 != iVar7);
+      }
+code_r0x00a6df60:
+      uVar1 = func_0x00e7d370(param_2,4,param_3,*(undefined4 *)(param_1 + 0x140),
+                              *(undefined4 *)(param_1 + 0x130),iVar8,0,2,iVar10);
+      func_0x00e80410(uVar1,param_2,0,param_3,0);
+    }
+  }
+  return;
+}
+
+
+

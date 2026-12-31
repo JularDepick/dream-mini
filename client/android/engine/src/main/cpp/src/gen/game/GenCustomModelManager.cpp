@@ -3,6 +3,32 @@
 #include "gen/game/GenCustomModelManager.h"
 #include "gen/render/Ogre_FixedString.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00992290(undefined4 param_1 = 0, int param_2 = 0);
+extern "C" int func_0x00992224(...);
+extern "C" int func_0x00e8d618(...);
+extern "C" int func_0x00ea7150(...);
+extern "C" int func_0x00ec4588(...);
+extern "C" int func_0x00ec641c(...);
+extern "C" int func_0x00ed64fc(...);
+extern "C" int func_0x00ed6528(...);
+extern "C" int func_0x00ed9dec(...);
+extern "C" int func_0x01843798(...);
+extern "C" int FUN_00992138(...);
+extern "C" int FUN_00ea7180(...);
+static uintptr_t iRam009923fc = 0;
+static uintptr_t iRam00992400 = 0;
+static uintptr_t iRam00992404 = 0;
+
 GenCustomModelManager::GenCustomModelManager()
 {
   *(uint32_t *)((char *)this + 0x8) = 0;
@@ -25,8 +51,9 @@ void GenCustomModelManager::addFullyModelData(Ogre::FixedString, _cg_tmpl_std_ve
 {
 }
 
-void GenCustomModelManager::bindCusntomObjs(_cg_ns_Ogre_Entity*)
+void GenCustomModelManager::bindCusntomObjs(_cg_ns_Ogre_Entity* arg0)
 {
+  auto_00992290((undefined4)((uintptr_t)this), (int)((uintptr_t)arg0));
 }
 
 void GenCustomModelManager::gcCustomModel(int)
@@ -73,3 +100,80 @@ static_assert(offsetof(GenCustomModelManager_layout32, f0030_u32) == 48, "offset
 static_assert(offsetof(GenCustomModelManager_layout32, f0034_u32) == 52, "offset mismatch");
 static_assert(offsetof(GenCustomModelManager_layout32, _pad_0000) == 0, "offset mismatch");
 static_assert(offsetof(GenCustomModelManager_layout32, _pad_0010) == 16, "offset mismatch");
+
+// addr=00992291 size=1
+
+static void auto_00992290(undefined4 param_1, int param_2){
+  int iVar1;
+  int iVar2;
+  int *piVar3;
+  int iVar4;
+  undefined4 *puVar5;
+  int iVar6;
+  int iVar7;
+  undefined4 uVar8;
+  undefined4 *puVar9;
+  undefined4 auStack_2c [2];
+  
+  if (((param_2 != 0) && (*(int *)(param_2 + 0x184) != 0)) &&
+     (iVar1 = func_0x00ed64fc(), iVar1 == 0)) {
+    auStack_2c[0] = *(undefined4 *)(*(int *)(param_2 + 0x184) + 0x240);
+    puVar9 = *(undefined4 **)(iRam009923fc + 0x9922d6);
+    uVar8 = *puVar9;
+    func_0x00ea7150();
+    iVar2 = func_0x00992224(uVar8,auStack_2c);
+    FUN_00ea7180(auStack_2c[0]);
+    iVar1 = iRam00992400;
+    if (iVar2 == 0) {
+      iVar6 = *(int *)(param_2 + 0x13c);
+      iVar2 = *(int *)(param_2 + 0x140) - iVar6 >> 2;
+      if (iVar2 != 0) {
+        iVar7 = 0;
+        while( true ) {
+          iVar6 = *(int *)(*(int *)(iVar7 * 4 + iVar6) + 0x10);
+          if (((iVar6 != 0) &&
+              (iVar4 = func_0x00e8d618(iVar6,*(undefined4 *)(iRam00992404 + 0x99237a)), iVar4 != 0))
+             && (*(char *)(iVar6 + iVar1) == '\0')) {
+            func_0x00ec4588(param_2);
+            return;
+          }
+          iVar7 = iVar7 + 1;
+          if (iVar7 == iVar2) break;
+          iVar6 = *(int *)(param_2 + 0x13c);
+        }
+      }
+      func_0x00ec4588(param_2);
+      puVar5 = (undefined4 *)func_0x01843798(0xc);
+      *puVar5 = 0;
+      puVar5[1] = 0;
+      puVar5[2] = 0;
+      func_0x00ed6528(*(undefined4 *)(param_2 + 0x184),puVar5);
+      uVar8 = *puVar9;
+      auStack_2c[0] = *(undefined4 *)(*(int *)(param_2 + 0x184) + 0x240);
+      func_0x00ea7150();
+      FUN_00992138(uVar8,auStack_2c,puVar5);
+      FUN_00ea7180(auStack_2c[0]);
+    }
+    else {
+      auStack_2c[0] = *(undefined4 *)(*(int *)(param_2 + 0x184) + 0x240);
+      uVar8 = *puVar9;
+      func_0x00ea7150();
+      piVar3 = (int *)func_0x00992224(uVar8,auStack_2c);
+      FUN_00ea7180(auStack_2c[0]);
+      iVar1 = *piVar3;
+      iVar2 = 0;
+      if (3 < piVar3[1] - iVar1) {
+        do {
+          func_0x00ed9dec(*(undefined4 *)(param_2 + 0x184),*(undefined4 *)(iVar2 * 4 + iVar1));
+          iVar1 = *piVar3;
+          iVar2 = iVar2 + 1;
+        } while (iVar2 < piVar3[1] - iVar1 >> 2);
+      }
+    }
+    func_0x00ec641c(param_2);
+  }
+  return;
+}
+
+
+

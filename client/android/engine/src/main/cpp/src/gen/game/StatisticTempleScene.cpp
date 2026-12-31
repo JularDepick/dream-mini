@@ -4,6 +4,21 @@
 #include "gen/game/WCoord.h"
 #include "gen/th_abi.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00a36c10(int param_1 = 0, int *param_2 = 0);
+extern "C" int func_0x01843798(...);
+extern "C" int func_0x0185ebb0(...);
+extern "C" int func_0x0185ec2c(...);
+
 StatisticTempleScene::StatisticTempleScene()
 {
   *(uint32_t *)((char *)this + 0x24) = 0;
@@ -156,8 +171,9 @@ int StatisticTempleScene::isPosInSignedTrunks(WCoord const& arg1) const
   return 0;
 }
 
-void StatisticTempleScene::signTrunk(CollideAABB const&)
+void StatisticTempleScene::signTrunk(CollideAABB const& arg0)
 {
+  auto_00a36c10((int)((uintptr_t)this), (int *)((uintptr_t)&arg0));
 }
 
 static_assert(sizeof(StatisticTempleScene_layout32) == 60, "sizeof mismatch for StatisticTempleScene");
@@ -166,3 +182,107 @@ static_assert(offsetof(StatisticTempleScene_layout32, f0024_u32) == 36, "offset 
 static_assert(offsetof(StatisticTempleScene_layout32, f0028_u32) == 40, "offset mismatch");
 static_assert(offsetof(StatisticTempleScene_layout32, f002c_u32) == 44, "offset mismatch");
 static_assert(offsetof(StatisticTempleScene_layout32, f0030_u32) == 48, "offset mismatch");
+
+// addr=00a36c11 size=1
+
+static void auto_00a36c10(int param_1, int *param_2){
+  bool bVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  int iVar9;
+  int iVar10;
+  int iVar11;
+  int iVar12;
+  int iVar13;
+  int iVar14;
+  undefined4 uVar15;
+  
+  iVar3 = *param_2;
+  iVar11 = param_2[2];
+  iVar13 = (intptr_t)(((uintptr_t)(iVar3 >> 0x1f) >> 0x1c) + iVar3) >> 4;
+  iVar13 = iVar13 + (iVar3 + iVar13 * -0x10 >> 0x1f);
+  iVar7 = (intptr_t)(((uintptr_t)(iVar11 >> 0x1f) >> 0x1c) + iVar11) >> 4;
+  iVar4 = iVar3 + param_2[3] + -1;
+  iVar3 = (intptr_t)(((uintptr_t)(iVar4 >> 0x1f) >> 0x1c) + iVar4) >> 4;
+  iVar8 = iVar11 + param_2[5] + -1;
+  iVar5 = (intptr_t)(((uintptr_t)(iVar8 >> 0x1f) >> 0x1c) + iVar8) >> 4;
+  iVar5 = iVar5 + (iVar8 + iVar5 * -0x10 >> 0x1f);
+  do {
+    iVar8 = iVar7 + (iVar11 + iVar7 * -0x10 >> 0x1f);
+    if (iVar3 + (iVar4 + iVar3 * -0x10 >> 0x1f) < iVar13) {
+      return;
+    }
+    for (; iVar8 <= iVar5; iVar8 = iVar8 + 1) {
+code_r0x00a36c88:
+      iVar14 = *(int *)(param_1 + 0x30);
+      iVar9 = iVar14 + 4;
+      iVar12 = *(int *)(iVar14 + 8);
+      if (*(int *)(iVar14 + 8) == 0) {
+        iVar12 = iVar9;
+code_r0x00a36d16:
+        if (iVar12 != *(int *)(iVar14 + 0xc)) {
+          iVar2 = func_0x0185ebb0(iVar12);
+          iVar6 = *(int *)(iVar2 + 0x10);
+          iVar2 = *(int *)(iVar2 + 0x14);
+          goto joined_r0x00a36cc0;
+        }
+code_r0x00a36cc6:
+        if (iVar9 == iVar12) {
+code_r0x00a36d3a:
+          uVar15 = 1;
+code_r0x00a36d3e:
+          iVar6 = func_0x01843798(0x18);
+        }
+        else {
+          if (iVar13 < *(int *)(iVar12 + 0x10)) goto code_r0x00a36d3a;
+          if ((*(int *)(iVar12 + 0x10) < iVar13) || (*(int *)(iVar12 + 0x14) <= iVar8)) {
+            uVar15 = 0;
+            goto code_r0x00a36d3e;
+          }
+          iVar6 = func_0x01843798(0x18);
+          uVar15 = 1;
+        }
+        *(int *)(iVar6 + 0x10) = iVar13;
+        *(int *)(iVar6 + 0x14) = iVar8;
+        func_0x0185ec2c(uVar15,iVar6,iVar12,iVar9);
+        *(int *)(iVar14 + 0x14) = *(int *)(iVar14 + 0x14) + 1;
+code_r0x00a36cf8:
+        iVar8 = iVar8 + 1;
+        if (iVar5 < iVar8) break;
+        goto code_r0x00a36c88;
+      }
+      while( true ) {
+        iVar6 = *(int *)(iVar12 + 0x10);
+        iVar2 = *(int *)(iVar12 + 0x14);
+        if ((iVar13 < iVar6) || ((iVar13 <= iVar6 && (iVar8 < iVar2)))) {
+          iVar10 = *(int *)(iVar12 + 8);
+          bVar1 = true;
+        }
+        else {
+          iVar10 = *(int *)(iVar12 + 0xc);
+          bVar1 = false;
+        }
+        if (iVar10 == 0) break;
+        iVar12 = iVar10;
+      }
+      if (bVar1) goto code_r0x00a36d16;
+joined_r0x00a36cc0:
+      if (iVar6 < iVar13) {
+code_r0x00a36cc2:
+        if (iVar12 != 0) goto code_r0x00a36cc6;
+        goto code_r0x00a36cf8;
+      }
+      if (iVar13 < iVar6) goto code_r0x00a36cf8;
+      if (iVar2 < iVar8) goto code_r0x00a36cc2;
+    }
+    iVar13 = iVar13 + 1;
+  } while( true );
+}
+
+
+

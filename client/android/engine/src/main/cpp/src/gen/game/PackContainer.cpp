@@ -6,6 +6,33 @@
 #include "gen/th_abi.h"
 #include "gen/game/_rebuild32.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_006f9d48(int *param_1 = 0, uint param_2 = 0);
+extern "C" int func_0x006f7f74(...);
+extern "C" int func_0x006f7fa8(...);
+extern "C" int func_0x0093e50c(...);
+extern "C" int func_0x0093e520(...);
+extern "C" int func_0x009412c8(...);
+extern "C" int func_0x00945774(...);
+extern "C" int func_0x009463c0(...);
+extern "C" int func_0x0095b9a4(...);
+extern "C" int func_0x00afd720(...);
+static uintptr_t iRam006f9eb4 = 0;
+static uintptr_t iRam006f9eb8 = 0;
+static uintptr_t iRam006f9ec0 = 0;
+static uintptr_t iRam006f9ec4 = 0;
+static uintptr_t uRam006f9ebc = 0;
+static uintptr_t uRam006f9ec8 = 0;
+
 extern "C" undefined4 *g_DefManager_singleton;
 
 PackContainer::PackContainer()
@@ -30,8 +57,9 @@ undefined4 PackContainer::index2Grid(int arg1)
   return (undefined4)0;
 }
 
-void PackContainer::afterChangeGrid(int)
+void PackContainer::afterChangeGrid(int arg0)
 {
+  auto_006f9d48((int *)((uintptr_t)this), (uint)((uintptr_t)(arg0)));
 }
 
 // ---- canPutItem @ 006f9c8c
@@ -237,3 +265,76 @@ static_assert(offsetof(PackContainer_layout32, f000c_u32) == 12, "offset mismatc
 static_assert(offsetof(PackContainer_layout32, f0010_u32) == 16, "offset mismatch");
 static_assert(offsetof(PackContainer_layout32, f0014_u32) == 20, "offset mismatch");
 static_assert(offsetof(PackContainer_layout32, f0018_u32) == 24, "offset mismatch");
+
+// addr=006f9d49 size=1
+
+static void auto_006f9d48(int *param_1, uint param_2){
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  uint uVar5;
+  int *piVar6;
+  code *pcVar7;
+  uint uVar8;
+  
+  piVar6 = (int *)param_1[6];
+  if (piVar6 != (int *)0x0) {
+    (**(code **)(*piVar6 + iRam006f9eb4))(piVar6,param_2);
+    uVar8 = param_2 + iRam006f9eb8;
+    if (uVar8 <= uRam006f9ebc) {
+      func_0x009412c8(param_1[6],uVar8);
+    }
+    iVar1 = func_0x0093e50c(param_1[6]);
+    iVar2 = func_0x0093e520(param_1[6]);
+    if (param_2 == iVar1 + iVar2) {
+      piVar6 = (int *)param_1[6];
+      pcVar7 = *(code **)(*piVar6 + 0x2e8);
+      iVar1 = func_0x0093e520(piVar6);
+      (*pcVar7)(piVar6,param_2 - iVar1);
+    }
+    iVar1 = (**(code **)(*(int *)param_1[6] + 0x300))();
+    if (iVar1 != 0) {
+      func_0x00afd720(**(undefined4 **)(iRam006f9ec0 + 0x6f9dfe),param_2);
+    }
+    iVar1 = param_1[6];
+    if (*(int **)(iVar1 + 0x90) != (int *)0x0) {
+      iVar1 = (**(code **)(**(int **)(iVar1 + 0x90) + 8))();
+      if (((iVar1 == 0) && (uVar5 = func_0x009463c0(param_1[6]), uVar5 < (param_2 <= uRam006f9ec8)))
+         && (iVar1 = (**(code **)(*param_1 + 8))(param_1,param_2), iVar1 != 0)) {
+        iVar1 = param_1[6];
+        uVar3 = func_0x006f7fa8();
+        func_0x0095b9a4(iVar1,2,uVar3,0);
+      }
+      iVar1 = param_1[6];
+      if (*(int **)(iVar1 + 0x90) != (int *)0x0) {
+        iVar1 = (**(code **)(**(int **)(iVar1 + 0x90) + 8))();
+        if ((iVar1 == 0) && (iVar1 = func_0x009463c0(param_1[6]), iVar1 != 0)) {
+          if (((param_2 + iRam006f9ec4 <= uRam006f9ebc) || (param_2 <= uRam006f9ebc)) &&
+             (iVar1 = (**(code **)(*param_1 + 8))(param_1,param_2), iVar1 != 0)) {
+            iVar1 = param_1[6];
+            uVar3 = func_0x006f7fa8();
+            func_0x0095b9a4(iVar1,2,uVar3,0);
+          }
+        }
+        iVar1 = param_1[6];
+      }
+    }
+    if ((iVar1 != 0) && (4 < uVar8)) {
+      iVar1 = (**(code **)(*param_1 + 8))(param_1,param_2);
+      if (iVar1 == 0) {
+        func_0x00945774(param_1[6],param_2,0,0);
+      }
+      else {
+        iVar2 = param_1[6];
+        uVar3 = func_0x006f7fa8();
+        uVar4 = func_0x006f7f74(iVar1);
+        func_0x00945774(iVar2,param_2,uVar3,uVar4);
+      }
+    }
+  }
+  return;
+}
+
+
+

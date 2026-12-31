@@ -14,6 +14,21 @@
 #ifndef CONCAT44
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
+static void auto_00797850(int param_1 = 0, int *param_2 = 0);
+extern "C" int func_0x00792c8c(...);
+extern "C" int func_0x00797200(...);
+extern "C" int FUN_00a37b20(...);
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
 static void auto_0079385c(int *param_1 = 0, undefined4 param_2 = 0, undefined4 *param_3 = 0);
 
 // --- 自动反编译辅助 ---
@@ -90,8 +105,9 @@ int * MapEditPreview::changeHandlePastePreview(_cg_tmpl_std_vector_MapEdittPreBl
   return 0;
 }
 
-void MapEditPreview::changeHandleStackPreview(MAP_EDIT_POS*)
+void MapEditPreview::changeHandleStackPreview(MAP_EDIT_POS* arg0)
 {
+  auto_00797850((int)((uintptr_t)this), (int *)((uintptr_t)arg0));
 }
 
 void MapEditPreview::changePlaneCirclePreview(int, int)
@@ -492,6 +508,111 @@ static void auto_0079385c(int *param_1, undefined4 param_2, undefined4 *param_3)
   *param_1 = iVar2;
   param_1[1] = iVar3;
   param_1[2] = iVar7;
+  return;
+}
+
+
+
+
+// addr=00797851 size=1
+
+static void auto_00797850(int param_1, int *param_2){
+  int iVar1;
+  undefined4 uVar2;
+  int iVar3;
+  int iVar4;
+  uint uVar5;
+  int iVar6;
+  int iVar7;
+  
+  if (((param_2[6] == 0) && (param_2[7] == 0)) && (param_2[8] == 0)) {
+    return;
+  }
+  if (((param_2[3] == 0) && (param_2[4] == 0)) && (param_2[5] == 0)) {
+    return;
+  }
+  *(undefined1 *)(param_1 + 0x8c) = 1;
+  iVar4 = param_2[6] - param_2[3];
+  iVar6 = param_2[7] - param_2[4];
+  iVar3 = param_2[8] - param_2[5];
+  if (iVar4 < 0) {
+    iVar4 = iVar4 + -1;
+  }
+  else {
+    iVar4 = iVar4 + 1;
+  }
+  iVar7 = iVar6 + 1;
+  if (iVar6 < 0) {
+    iVar7 = iVar6 + -1;
+  }
+  iVar6 = iVar3 + 1;
+  if (iVar3 < 0) {
+    iVar6 = iVar3 + -1;
+  }
+  iVar3 = func_0x00792c8c();
+  if (iVar3 - 1U < 2) {
+    iVar1 = param_2[3];
+    if (param_2[6] < iVar1) {
+      if (iVar3 != 1) {
+code_r0x00797924:
+        iVar1 = param_2[6];
+      }
+    }
+    else if (iVar3 == 1) goto code_r0x00797924;
+    uVar5 = *param_2 - iVar1 >> 0x1f;
+    uVar5 = (*param_2 - iVar1) + uVar5 ^ uVar5;
+    iVar1 = iVar4;
+    if (*(int *)(*(int *)(param_1 + 4) + 0x1c) <= (intptr_t)uVar5) {
+      *(undefined1 *)(param_1 + 0x8c) = 0;
+      uVar5 = *(uint *)(*(int *)(param_1 + 4) + 0x1c);
+    }
+joined_r0x00797944:
+    if (0 < (intptr_t)uVar5) {
+      uVar2 = FUN_00a37b20(uVar5,iVar1 + (iVar1 >> 0x1f) ^ iVar1 >> 0x1f);
+      goto code_r0x007978d0;
+    }
+  }
+  else if (iVar3 - 3U < 2) {
+    iVar1 = param_2[4];
+    if (param_2[7] < iVar1) {
+      if (iVar3 != 3) goto code_r0x0079799c;
+    }
+    else if (iVar3 == 3) {
+code_r0x0079799c:
+      iVar1 = param_2[7];
+    }
+    uVar5 = param_2[1] - iVar1 >> 0x1f;
+    uVar5 = (param_2[1] - iVar1) + uVar5 ^ uVar5;
+    if (*(int *)(*(int *)(param_1 + 4) + 0x1c) <= (intptr_t)uVar5) {
+      *(undefined1 *)(param_1 + 0x8c) = 0;
+      uVar5 = *(uint *)(*(int *)(param_1 + 4) + 0x1c);
+    }
+    if (0 < (intptr_t)uVar5) {
+      uVar2 = FUN_00a37b20(uVar5,iVar7 + (iVar7 >> 0x1f) ^ iVar7 >> 0x1f);
+      goto code_r0x007978d0;
+    }
+  }
+  else if (iVar3 - 5U < 2) {
+    iVar1 = param_2[5];
+    if (param_2[8] < iVar1) {
+      if (iVar3 != 5) goto code_r0x007979a4;
+    }
+    else if (iVar3 == 5) {
+code_r0x007979a4:
+      iVar1 = param_2[8];
+    }
+    uVar5 = param_2[2] - iVar1 >> 0x1f;
+    uVar5 = (param_2[2] - iVar1) + uVar5 ^ uVar5;
+    iVar1 = iVar6;
+    if (*(int *)(*(int *)(param_1 + 4) + 0x1c) <= (intptr_t)uVar5) {
+      *(undefined1 *)(param_1 + 0x8c) = 0;
+      uVar5 = *(uint *)(*(int *)(param_1 + 4) + 0x1c);
+    }
+    goto joined_r0x00797944;
+  }
+  uVar2 = 0;
+code_r0x007978d0:
+  func_0x00797200(param_1,uVar2,iVar3,iVar4,iVar7,iVar6);
   return;
 }
 

@@ -13,6 +13,40 @@
 #ifndef CONCAT44
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
+static void auto_0077afd4(int param_1 = 0, int param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0, int *param_5 = 0);
+extern "C" int func_0x0064240c(...);
+extern "C" int func_0x00642448(...);
+extern "C" int func_0x0064249c(...);
+extern "C" int func_0x0077450c(...);
+extern "C" int func_0x007753d8(...);
+extern "C" int func_0x0077ae24(...);
+extern "C" int func_0x009ff194(...);
+extern "C" int func_0x009ff1b0(...);
+extern "C" int func_0x00a37978(...);
+extern "C" int func_0x00b120cc(...);
+extern "C" int func_0x00ee677c(...);
+extern "C" int func_0x00ee6be8(...);
+static uintptr_t iRam0077b2c4 = 0;
+static uintptr_t iRam0077b2c8 = 0;
+static uintptr_t iRam0077b2cc = 0;
+static uintptr_t iRam0077b2d0 = 0;
+static uintptr_t iRam0077b2d4 = 0;
+static uintptr_t iRam0077b2d8 = 0;
+static uintptr_t iRam0077b2dc = 0;
+static uintptr_t iRam0077b2e0 = 0;
+static uintptr_t iRam0077b2e4 = 0;
+static uintptr_t iRam0077b2e8 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
 static void auto_00777a6c(undefined4 param_1 = 0, undefined4 param_2 = 0, int param_3 = 0, int param_4 = 0);
 extern "C" int func_0x00775c54(...);
 extern "C" int func_0x00e9c9e0(...);
@@ -73,8 +107,9 @@ CustomMotionMgr::~CustomMotionMgr()
 {
 }
 
-void CustomMotionMgr::addAndSaveCustoMotionByAR(CustomMotion*, int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void CustomMotionMgr::addAndSaveCustoMotionByAR(CustomMotion* arg0, int arg1, int arg2, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char arg3)
 {
+  auto_0077afd4((int)((uintptr_t)this), (int)((uintptr_t)arg0), (undefined4)((uintptr_t)(arg1)), (undefined4)((uintptr_t)(arg2)), (int *)((uintptr_t)&arg3));
 }
 
 void CustomMotionMgr::addCusMotionIDFileMap(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char arg0, int arg1)
@@ -345,6 +380,111 @@ static void auto_00777a6c(undefined4 param_1, undefined4 param_2, int param_3, i
   if ((iStack_24 + -0xc != *(int *)(iVar3 + iRam00777b38)) &&
      (iVar1 = FUN_00a3795c(iStack_24 + -4,0xffffffff), iVar1 < 1)) {
     FUN_00a3796c(iStack_24 + -0xc,auStack_28);
+  }
+  return;
+}
+
+
+
+
+// addr=0077afd5 size=1
+
+static void auto_0077afd4(int param_1, int param_2, undefined4 param_3, undefined4 param_4, int *param_5){
+  int *piVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  int iVar4;
+  int iVar5;
+  int *piVar6;
+  int iVar7;
+  int iVar8;
+  int iStack_dc;
+  undefined1 auStack_d8 [4];
+  undefined1 auStack_d4 [4];
+  int iStack_d0;
+  int aiStack_cc [9];
+  char acStack_a8 [64];
+  int aiStack_68 [17];
+  
+  iVar8 = iRam0077b2c4 + 0x77afea;
+  if ((param_2 != 0) && (piVar6 = *(int **)(iVar8 + iRam0077b2c8), *piVar6 != 0)) {
+    iStack_dc = param_2;
+    func_0x0064240c(acStack_a8,0,0x40);
+    uVar2 = func_0x00ee6be8();
+    func_0x00ee677c(uVar2,iRam0077b2cc + 0x77b01c,iRam0077b2d0 + 0x77b01e,1,1,acStack_a8);
+    if (acStack_a8[0] != '\0') {
+      piVar1 = aiStack_cc + 1;
+      aiStack_cc[1] = 0;
+      aiStack_cc[2] = 0;
+      aiStack_cc[3] = 0;
+      aiStack_cc[4] = 0;
+      aiStack_cc[5] = 0;
+      aiStack_cc[6] = 0;
+      aiStack_cc[7] = 0;
+      aiStack_cc[8] = 0;
+      uVar2 = func_0x009ff194(*piVar6);
+      uVar3 = func_0x0064249c(0);
+      func_0x00642448(piVar1,iRam0077b2d4 + 0x77b064,uVar2,uVar3);
+      iVar7 = iStack_dc;
+      func_0x00a37978(aiStack_cc,piVar1,auStack_d8);
+      uVar2 = func_0x009ff194(*piVar6);
+      uVar3 = func_0x009ff1b0(*piVar6);
+      func_0x00a37978(aiStack_68,uVar3,auStack_d4);
+      func_0x0077450c(iVar7,aiStack_cc,uVar2,aiStack_68,param_3,param_4);
+      iVar7 = *(int *)(iVar8 + iRam0077b2d8);
+      if ((aiStack_68[0] + -0xc != iVar7) &&
+         (iVar5 = FUN_00a3795c(aiStack_68[0] + -4,0xffffffff), iVar5 < 1)) {
+        FUN_00a3796c(aiStack_68[0] + -0xc,&iStack_d0);
+      }
+      iVar5 = aiStack_cc[0] + -0xc;
+      if ((iVar5 != iVar7) && (iVar4 = FUN_00a3795c(aiStack_cc[0] + -4,0xffffffff), iVar4 < 1)) {
+        FUN_00a3796c(iVar5,aiStack_68);
+      }
+      func_0x0064240c(aiStack_68,0,0x40);
+      func_0x00642448(aiStack_68,iRam0077b2dc + 0x77b0ee,piVar1);
+      iVar5 = iStack_dc;
+      func_0x00a37978(aiStack_cc,aiStack_68,auStack_d4);
+      func_0x007753d8(iVar5,aiStack_cc);
+      iVar5 = aiStack_cc[0] + -0xc;
+      if ((iVar5 != iVar7) && (iVar4 = FUN_00a3795c(aiStack_cc[0] + -4,0xffffffff), iVar4 < 1)) {
+        FUN_00a3796c(iVar5,&iStack_d0);
+      }
+      piVar6 = *(int **)(param_1 + 0x10);
+      if (*(int **)(param_1 + 0x14) == piVar6) {
+        func_0x0077a0a4(param_1 + 0xc,&iStack_dc);
+      }
+      else {
+        iVar5 = 0;
+        if (piVar6 != (int *)0x0) {
+          *piVar6 = iStack_dc;
+          iVar5 = *(int *)(param_1 + 0x10);
+        }
+        *(int *)(param_1 + 0x10) = iVar5 + 4;
+      }
+      uVar2 = func_0x00ee6be8();
+      func_0x00ee677c(uVar2,iRam0077b2e0 + 0x77b146,iRam0077b2e4 + 0x77b14a,acStack_a8,param_4,
+                      piVar1,1,*param_5);
+      func_0x00a37990(aiStack_cc,iStack_dc + 0x2c);
+      func_0x0077ae24(param_1,aiStack_cc,iStack_dc);
+      iVar5 = aiStack_cc[0] + -0xc;
+      if ((iVar5 != iVar7) && (iVar4 = FUN_00a3795c(aiStack_cc[0] + -4,0xffffffff), iVar4 < 1)) {
+        FUN_00a3796c(iVar5,&iStack_d0);
+      }
+      iVar8 = **(int **)(iVar8 + iRam0077b2e8);
+      if ((iVar8 != 0) && (*(int *)(*param_5 + -0xc) != 0)) {
+        func_0x00a37978(&iStack_d0,acStack_a8,auStack_d8);
+        func_0x00a37990(aiStack_cc,param_5);
+        func_0x00b120cc(iVar8,&iStack_d0,aiStack_cc,0x18,0,0,0);
+        if ((aiStack_cc[0] + -0xc != iVar7) &&
+           (iVar8 = FUN_00a3795c(aiStack_cc[0] + -4,0xffffffff), iVar8 < 1)) {
+          FUN_00a3796c(aiStack_cc[0] + -0xc,auStack_d4);
+        }
+        if ((iStack_d0 + -0xc != iVar7) &&
+           (iVar8 = FUN_00a3795c(iStack_d0 + -4,0xffffffff), iVar8 < 1)) {
+          FUN_00a3796c(iStack_d0 + -0xc,aiStack_cc);
+        }
+      }
+    }
   }
   return;
 }

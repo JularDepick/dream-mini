@@ -14,6 +14,35 @@
 #ifndef CONCAT44
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
+static void auto_0096c928(int *param_1 = 0);
+extern "C" int func_0x0072b6b8(...);
+extern "C" int func_0x00a3aac0(...);
+extern "C" int func_0x01884ef8(...);
+extern "C" int func_0x01885140(...);
+extern "C" int func_0x018852d8(...);
+extern "C" int func_0x01885520(...);
+static uintptr_t iRam0096ca8c = 0;
+static uintptr_t iRam0096ca90 = 0;
+static uintptr_t iRam0096ca94 = 0;
+static uintptr_t iRam0096ca9c = 0;
+static uintptr_t iRam0096caa0 = 0;
+static uintptr_t iRam0096caa8 = 0;
+static uintptr_t iRam0096cab0 = 0;
+static uintptr_t iRam0096cab4 = 0;
+static uintptr_t uRam0096ca98 = 0;
+static uintptr_t uRam0096caa4 = 0;
+static uintptr_t uRam0096caac = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
 static void auto_0096c854(int *param_1 = 0, int param_2 = 0);
 extern "C" int func_0x01885094(...);
 static uintptr_t iRam0096c8b4 = 0;
@@ -145,6 +174,7 @@ bool GunLogical::isFirstShoot()
 
 void GunLogical::openTelescope()
 {
+  auto_0096c928((int *)((uintptr_t)this));
 }
 
 // ---- reset @ 0x0096cbf0 ----
@@ -359,6 +389,84 @@ static void auto_0096c854(int *param_1, int param_2){
     func_0x00ee677c(uVar1,iRam0096c8b4 + 0x96c882,iRam0096c8b8 + 0x96c884,iVar3,uVar2);
     iVar3 = func_0x01885094((intptr_t)*(short *)(param_2 + 0x4c));
     param_1[4] = iVar3;
+  }
+  return;
+}
+
+
+
+
+// addr=0096c929 size=1
+
+static void auto_0096c928(int *param_1){
+  undefined4 uVar1;
+  int iVar2;
+  undefined4 uVar3;
+  int iVar4;
+  int iVar5;
+  undefined4 uVar6;
+  int iVar7;
+  int iVar8;
+  
+  iVar7 = iRam0096ca8c + 0x96c93c;
+  if (param_1[1] == 0) {
+    iVar8 = 0;
+  }
+  else {
+    iVar8 = func_0x018414c4(param_1[1],*(undefined4 *)(iVar7 + iRam0096ca90),
+                            *(undefined4 *)(iVar7 + iRam0096ca94),0,
+                            *(undefined4 *)(iVar7 + iRam0096ca90),
+                            *(undefined4 *)(iVar7 + iRam0096ca94));
+  }
+  if ((0 < *(int *)(*param_1 + 0x68)) && ((char)param_1[10] == '\0')) {
+    uVar1 = func_0x01885094();
+    iVar2 = func_0x01885520(uVar1,uRam0096ca98);
+    if (iVar2 != 0) {
+      uVar1 = uRam0096ca98;
+    }
+    iVar2 = (**(code **)(*(int *)**(undefined4 **)(iVar7 + iRam0096ca9c) + 0xbc))();
+    iVar4 = param_1[0xe];
+    if (iVar2 == 0) {
+      iVar2 = func_0x018854d0(iVar4,0);
+      iVar5 = **(int **)(iVar7 + iRam0096cab4);
+      if (iVar2 != 0) {
+        iVar4 = *(int *)(iVar5 + 0xd0);
+        param_1[0xe] = iVar4;
+      }
+      uVar3 = func_0x018852d8(uVar1,uRam0096caa4);
+      uVar3 = func_0x01884ef8(0x3f800000,uVar3);
+      uVar3 = func_0x01885140(uVar3,iVar4);
+      iVar7 = func_0x00a3aac0(**(undefined4 **)(iVar7 + iRam0096caa8));
+      uVar3 = func_0x01885140(uVar3,*(undefined4 *)(iVar7 + 0x6c));
+      func_0x00a3d7f8(iVar5,uVar3);
+      iVar7 = param_1[0xf];
+    }
+    else {
+      iVar2 = func_0x018854d0(iVar4,0);
+      iVar5 = **(int **)(iVar7 + iRam0096caa0);
+      if (iVar2 != 0) {
+        iVar4 = *(int *)(iVar5 + 0x184);
+        param_1[0xe] = iVar4;
+      }
+      uVar3 = func_0x018852d8(uVar1,uRam0096caa4);
+      uVar3 = func_0x01884ef8(0x3f800000,uVar3);
+      uVar3 = func_0x01885140(uVar3,iVar4);
+      iVar7 = func_0x00a3aac0(**(undefined4 **)(iVar7 + iRam0096caa8));
+      uVar3 = func_0x01885140(uVar3,*(undefined4 *)(iVar7 + 0x6c));
+      uVar3 = func_0x01885140(uVar3,uRam0096caac);
+      func_0x00a4b56c(iVar5,uVar3);
+      iVar7 = param_1[0xf];
+    }
+    if (iVar7 == -1) {
+      param_1[0xf] = *(int *)(iVar8 + 0x610);
+    }
+    func_0x00979534(iVar8,0,0);
+    iVar7 = iRam0096cab0;
+    uVar3 = uRam0096caa4;
+    param_1[0xd] = *(int *)(*(int *)(iVar8 + iRam0096cab0) + 0x50);
+    uVar6 = *(undefined4 *)(iVar8 + iVar7);
+    uVar1 = func_0x01884ef8(uVar3,uVar1);
+    func_0x0072b6b8(uVar6,uVar1,0,6);
   }
   return;
 }

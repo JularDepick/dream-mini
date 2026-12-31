@@ -19,6 +19,21 @@
 #ifndef CONCAT44
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
+static void auto_0078ee60(int param_1 = 0);
+extern "C" int func_0x006a8e18(...);
+extern "C" int func_0x0078d4b4(...);
+extern "C" int func_0x0078ee08(...);
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
 static void auto_0078e9b0(undefined4 param_1 = 0, int param_2 = 0, int param_3 = 0);
 extern "C" int func_0x007302a4(...);
 extern "C" int func_0x0078e2cc(...);
@@ -184,6 +199,7 @@ void MapEditManager::ClearCmdData(MAP_EDIT_CMD_DATA* arg0, bool arg1)
 
 void MapEditManager::ClearCmdDatas()
 {
+  auto_0078ee60((int)((uintptr_t)this));
 }
 
 // ---- ClearCopyBlocks @ 0x0078dddc ----
@@ -628,6 +644,104 @@ static void auto_0078e9b0(undefined4 param_1, int param_2, int param_3){
     } while (iVar4 < (iVar5 - iVar1 >> 3) * -0x55555555);
   }
   *(int *)(param_2 + 0x18) = iVar1;
+  return;
+}
+
+
+
+
+// addr=0078ee61 size=1
+
+static void auto_0078ee60(int param_1){
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  uint uVar4;
+  int iVar5;
+  undefined1 auStack_58 [8];
+  int iStack_50;
+  int iStack_44;
+  int iStack_30;
+  int iStack_24;
+  
+  iVar2 = *(int *)(param_1 + 0x18);
+  iVar3 = *(int *)(param_1 + 0x1c);
+  iVar1 = iVar2;
+  if ((iVar3 - iVar2 >> 3) * 0x49249249 != 0) {
+    iVar5 = 0;
+    uVar4 = 0;
+    do {
+      func_0x0078d4b4(auStack_58,iVar2 + iVar5);
+      if (iStack_30 != 0) {
+        func_0x00a37d84();
+        iStack_30 = 0;
+      }
+      if (iStack_24 != 0) {
+        func_0x00a37d84();
+        iStack_24 = 0;
+      }
+      if (iStack_44 != 0) {
+        FUN_00a379c4();
+      }
+      if (iStack_50 != 0) {
+        FUN_00a379c4();
+      }
+      uVar4 = uVar4 + 1;
+      iVar2 = *(int *)(param_1 + 0x18);
+      iVar3 = *(int *)(param_1 + 0x1c);
+      iVar5 = iVar5 + 0x38;
+      iVar1 = iVar2;
+    } while (uVar4 < (uintptr_t)((iVar3 - iVar2 >> 3) * -0x49249249));
+  }
+  for (; iVar2 != iVar3; iVar2 = iVar2 + 0x38) {
+    if (*(int *)(iVar2 + 0x14) != 0) {
+      FUN_00a379c4();
+    }
+    if (*(int *)(iVar2 + 8) != 0) {
+      FUN_00a379c4();
+    }
+  }
+  *(undefined4 *)(param_1 + 0x24) = 0;
+  *(int *)(param_1 + 0x1c) = iVar1;
+  iVar2 = *(int *)(param_1 + 0x30);
+  while (iVar2 != 0) {
+    func_0x0078ee08(param_1 + 0x28,*(undefined4 *)(iVar2 + 0xc));
+    iVar1 = *(int *)(iVar2 + 8);
+    iVar3 = *(int *)(iVar2 + 0x14);
+    iVar5 = *(int *)(iVar2 + 0x18);
+    if (iVar3 != iVar5) {
+      do {
+        if (*(int *)(iVar3 + 0x14) != 0) {
+          FUN_00a379c4();
+        }
+        if (*(int *)(iVar3 + 8) != 0) {
+          FUN_00a379c4();
+        }
+        iVar3 = iVar3 + 0x38;
+      } while (iVar5 != iVar3);
+      iVar5 = *(int *)(iVar2 + 0x14);
+    }
+    if (iVar5 != 0) {
+      FUN_00a379c4(iVar5);
+    }
+    FUN_00a379c4(iVar2);
+    iVar2 = iVar1;
+  }
+  *(int *)(param_1 + 0x34) = param_1 + 0x2c;
+  *(undefined4 *)(param_1 + 0x30) = 0;
+  *(int *)(param_1 + 0x38) = param_1 + 0x2c;
+  *(undefined4 *)(param_1 + 0x3c) = 0;
+  iVar2 = *(int *)(param_1 + 0x48);
+  while (iVar2 != 0) {
+    func_0x006a8e18(param_1 + 0x40,*(undefined4 *)(iVar2 + 0xc));
+    iVar1 = *(int *)(iVar2 + 8);
+    FUN_00a379c4(iVar2);
+    iVar2 = iVar1;
+  }
+  *(int *)(param_1 + 0x4c) = param_1 + 0x44;
+  *(undefined4 *)(param_1 + 0x48) = 0;
+  *(int *)(param_1 + 0x50) = param_1 + 0x44;
+  *(undefined4 *)(param_1 + 0x54) = 0;
   return;
 }
 

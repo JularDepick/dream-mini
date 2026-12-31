@@ -14,6 +14,30 @@
 #ifndef CONCAT44
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
+static void auto_00e0a558(int param_1 = 0);
+extern "C" int func_0x008104c4(...);
+extern "C" int func_0x00812490(...);
+extern "C" int func_0x00abd76c(...);
+extern "C" int func_0x00ad1af0(...);
+extern "C" int func_0x00e0a484(...);
+extern "C" int func_0x01843798(...);
+static uintptr_t iRam00e0a70c = 0;
+static uintptr_t iRam00e0a710 = 0;
+static uintptr_t iRam00e0a714 = 0;
+static uintptr_t iRam00e0a718 = 0;
+static uintptr_t iRam00e0a71c = 0;
+static uintptr_t iRam00e0a720 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
 static void auto_00e08fd8(int param_1 = 0, undefined4 param_2 = 0, int param_3 = 0, int *param_4 = 0, int param_5 = 0, int param_6 = 0);
 
 // --- 自动反编译辅助 ---
@@ -155,6 +179,7 @@ void EcosysFunctor::generateOres(int type)
 
 void EcosysFunctor::initOreGens()
 {
+  auto_00e0a558((int)((uintptr_t)this));
 }
 
 static_assert(sizeof(EcosysFunctor_layout32) == 376, "sizeof mismatch for EcosysFunctor");
@@ -318,6 +343,150 @@ static void auto_00e08fd8(int param_1, undefined4 param_2, int param_3, int *par
       ;
       iVar4 = iVar4 + 1;
     } while (iVar4 != param_3);
+  }
+  return;
+}
+
+
+
+
+// addr=00e0a559 size=1
+
+static void auto_00e0a558(int param_1){
+  ushort uVar1;
+  int iVar2;
+  int iVar3;
+  uint *puVar4;
+  int iVar5;
+  undefined1 *puVar6;
+  undefined1 *extraout_r1;
+  int iVar7;
+  undefined4 *puVar8;
+  undefined4 *puVar9;
+  uint uVar10;
+  int iVar11;
+  int iVar12;
+  int *piVar13;
+  int *piVar14;
+  int iVar15;
+  undefined1 *puVar16;
+  undefined8 uVar17;
+  int *piStack_40;
+  int iStack_3c;
+  int iStack_38;
+  int iStack_34;
+  int iStack_30;
+  int iStack_2c;
+  undefined1 auStack_28 [4];
+  
+  iVar7 = iRam00e0a70c + 0xe0a560;
+  puVar8 = *(undefined4 **)(iVar7 + iRam00e0a710);
+  iVar2 = func_0x00812490(*puVar8);
+  if ((iVar2 < 1) ||
+     ((*(int *)(**(int **)(iVar7 + iRam00e0a714) + 0x50) == iRam00e0a718 &&
+      (*(int *)(**(int **)(iVar7 + iRam00e0a714) + 0x54) == 0)))) {
+    uVar17 = func_0x00ad1af0(**(undefined4 **)(iVar7 + iRam00e0a71c));
+    puVar6 = (undefined1 *)((ulonglong)uVar17 >> 0x20);
+    piVar14 = *(int **)((intptr_t)uVar17 + 8);
+    if (piVar14 != (int *)0x0) {
+      puVar16 = (undefined1 *)(*(int *)(iVar7 + iRam00e0a720) + 8);
+      do {
+        piStack_40 = (int *)func_0x01843798(0x14,puVar6);
+        uVar1 = *(ushort *)(piVar14 + 2);
+        iVar2 = piVar14[9];
+        piStack_40[4] = piVar14[10];
+        *(undefined1 *)(piStack_40 + 1) = 0;
+        piStack_40[2] = (uintptr_t)uVar1;
+        *piStack_40 = (intptr_t)puVar16;
+        piStack_40[3] = iVar2;
+        iStack_3c = (intptr_t)*(short *)((intptr_t)piVar14 + 10);
+        iStack_38 = piVar14[3];
+        if (iStack_38 < 0) {
+          iStack_38 = 0;
+        }
+        iStack_34 = piVar14[4] + 1;
+        if (0x80 < iStack_34) {
+          iStack_34 = 0x80;
+        }
+        iStack_30 = piVar14[8];
+        iStack_2c = piVar14[7];
+        piVar13 = *(int **)(param_1 + 0xd4);
+        if (piVar13 == *(int **)(param_1 + 0xd8)) {
+          func_0x00e0a484(param_1 + 0xd0,&piStack_40);
+          puVar6 = extraout_r1;
+        }
+        else {
+          iVar2 = 0;
+          puVar6 = puVar16;
+          if (piVar13 != (int *)0x0) {
+            *piVar13 = (intptr_t)piStack_40;
+            piVar13[1] = iStack_3c;
+            piVar13[2] = iStack_38;
+            puVar6 = auStack_28;
+            piVar13[3] = iStack_34;
+            piVar13[4] = iStack_30;
+            piVar13[5] = iStack_2c;
+            iVar2 = *(int *)(param_1 + 0xd4);
+          }
+          *(int *)(param_1 + 0xd4) = iVar2 + 0x18;
+        }
+        piVar14 = (int *)*piVar14;
+      } while (piVar14 != (int *)0x0);
+    }
+  }
+  else {
+    iVar15 = 0;
+    do {
+      iVar3 = func_0x008104c4(*puVar8,iVar15);
+      if (iVar3 != 0) {
+        puVar9 = *(undefined4 **)(iVar7 + iRam00e0a71c);
+        puVar4 = (uint *)func_0x00abd76c(*puVar9,*(undefined4 *)(iVar3 + 0x28),1);
+        if (puVar4 != (uint *)0x0) {
+          piVar14 = (int *)func_0x00abd76c(*puVar9,*(undefined4 *)(iVar3 + 0x20),1);
+          uVar10 = *puVar4;
+          if (piVar14 != (int *)0x0) {
+            piStack_40 = (int *)func_0x01843798(0x14);
+            iVar11 = *piVar14;
+            iVar5 = *(int *)(iVar3 + 0x1c);
+            *(undefined1 *)(piStack_40 + 1) = 0;
+            iVar12 = *(int *)(iVar7 + iRam00e0a720);
+            piStack_40[3] = iVar5;
+            *piStack_40 = iVar12 + 8;
+            piStack_40[2] = uVar10 & 0xffff;
+            piStack_40[4] = iVar11;
+            iStack_3c = (intptr_t)uVar10 >> 0x10;
+            iStack_38 = *(int *)(iVar3 + 4);
+            if (iStack_38 < 0) {
+              iStack_38 = 0;
+            }
+            iStack_34 = *(int *)(iVar3 + 8) + 1;
+            if (0x80 < iStack_34) {
+              iStack_34 = 0x80;
+            }
+            iStack_30 = *(int *)(iVar3 + 0x18);
+            iStack_2c = *(int *)(iVar3 + 0x14);
+            piVar14 = *(int **)(param_1 + 0xd4);
+            if (piVar14 == *(int **)(param_1 + 0xd8)) {
+              func_0x00e0a484(param_1 + 0xd0,&piStack_40);
+            }
+            else {
+              iVar3 = 0;
+              if (piVar14 != (int *)0x0) {
+                *piVar14 = (intptr_t)piStack_40;
+                piVar14[1] = iStack_3c;
+                piVar14[2] = iStack_38;
+                piVar14[3] = iStack_34;
+                piVar14[4] = iStack_30;
+                piVar14[5] = iStack_2c;
+                iVar3 = *(int *)(param_1 + 0xd4);
+              }
+              *(int *)(param_1 + 0xd4) = iVar3 + 0x18;
+            }
+          }
+        }
+      }
+      iVar15 = iVar15 + 1;
+    } while (iVar15 != iVar2);
   }
   return;
 }

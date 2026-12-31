@@ -12,6 +12,25 @@
 #ifndef CONCAT44
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
+static void auto_006f675c(int param_1 = 0, undefined4 param_2 = 0);
+extern "C" int func_0x00a37c50(...);
+extern "C" int func_0x00a37cd0(...);
+extern "C" int func_0x00a37ce8(...);
+extern "C" int func_0x00e74ca8(...);
+extern "C" int FUN_00a379d0(...);
+extern "C" int FUN_00a37cf4(...);
+static uintptr_t iRam006f683c = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
 static void auto_006f66dc(int param_1 = 0, int param_2 = 0, undefined4 param_3 = 0);
 extern "C" int func_0x00a37e58(...);
 extern "C" int FUN_00ea7038(...);
@@ -138,8 +157,9 @@ void RenderBlockMaterial::setTextureStage(int arg0, int arg1)
   auto_006f66dc((int)((uintptr_t)this), (int)((uintptr_t)(arg0)), (undefined4)((uintptr_t)(arg1)));
 }
 
-void RenderBlockMaterial::setTextureUVTrans(int)
+void RenderBlockMaterial::setTextureUVTrans(int arg0)
 {
+  auto_006f675c((int)((uintptr_t)this), (undefined4)((uintptr_t)(arg0)));
 }
 
 static_assert(sizeof(RenderBlockMaterial_layout32) == 56, "sizeof mismatch for RenderBlockMaterial");
@@ -291,6 +311,67 @@ static void auto_006f66dc(int param_1, int param_2, undefined4 param_3){
     func_0x00e74ce4(iVar5,auStack_1c,uVar2,0);
     FUN_00ea7180(auStack_1c[0]);
   }
+  return;
+}
+
+
+
+
+// addr=006f675d size=1
+
+static void auto_006f675c(int param_1, undefined4 param_2){
+  undefined4 uVar1;
+  undefined4 uVar2;
+  undefined4 extraout_r1;
+  undefined4 extraout_r1_00;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  undefined4 uStack_2c;
+  undefined4 uStack_28;
+  undefined4 uStack_24;
+  
+  iVar4 = *(int *)(param_1 + 0x24);
+  if (iVar4 == 0) {
+    return;
+  }
+  iVar6 = *(int *)(param_1 + 0x20);
+  if (iVar6 == 0) {
+    return;
+  }
+  if (*(int *)(iVar4 + 0x18) == 0) {
+    uVar1 = FUN_00a37b20(param_2,100);
+    iVar3 = *(int *)(iVar4 + 0x28);
+  }
+  else {
+    uVar1 = FUN_00a37b20(param_2,*(int *)(iVar4 + 0x18));
+    iVar3 = *(int *)(iVar4 + 0x28);
+  }
+  if (iVar3 == 0) {
+    iVar5 = *(int *)(iVar4 + 0x1c);
+    iVar3 = *(int *)(iVar4 + 0x20);
+    iVar4 = *(int *)(iVar4 + 0x30) - *(int *)(iVar4 + 0x2c) >> 2;
+  }
+  else {
+    iVar3 = *(int *)(iVar4 + 0x20);
+    iVar5 = *(int *)(iVar4 + 0x1c);
+    iVar4 = iVar5 * iVar3;
+  }
+  func_0x00a37c50(uVar1,iVar4);
+  func_0x00a37c50(extraout_r1,iVar5);
+  uVar1 = func_0x00a37ce8(extraout_r1_00);
+  uVar2 = FUN_00a379d0(iVar5);
+  uVar2 = func_0x00a37cd0(0x3f800000,uVar2);
+  uStack_28 = FUN_00a37cf4(uVar1,uVar2);
+  func_0x00a37e58(extraout_r1,iVar5);
+  uVar1 = func_0x00a37ce8();
+  uVar2 = FUN_00a379d0(iVar3);
+  uVar2 = func_0x00a37cd0(0x3f800000,uVar2);
+  uStack_24 = FUN_00a37cf4(uVar1,uVar2);
+  uStack_2c = FUN_00ea7038(iRam006f683c + 0x6f67f4,0xffffffff);
+  func_0x00e74ca8(iVar6,&uStack_2c,&uStack_28);
+  FUN_00ea7180(uStack_2c);
   return;
 }
 

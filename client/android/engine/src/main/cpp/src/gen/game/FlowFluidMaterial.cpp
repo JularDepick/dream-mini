@@ -16,6 +16,21 @@
 #ifndef CONCAT44
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
+static void auto_00dae5ac(int *param_1 = 0, int param_2 = 0, int *param_3 = 0, int *param_4 = 0);
+extern "C" int func_0x00dae484(...);
+extern "C" int func_0x00dae4b0(...);
+static uintptr_t iRam00dae6e4 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
 static void auto_00dae73c(int param_1 = 0, int *param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0);
 extern "C" int func_0x006c615c(...);
 extern "C" int func_0x00d9647c(...);
@@ -83,8 +98,9 @@ void FlowFluidMaterial::flowIntoBlock(World* arg0, WCoord const& arg1, int arg2)
   auto_00dae73c((int)((uintptr_t)this), (int *)((uintptr_t)arg0), (undefined4)((uintptr_t)&arg1), (undefined4)((uintptr_t)(arg2)));
 }
 
-void FlowFluidMaterial::getOptimalFlowDirections(bool*, World*, WCoord const&)
+void FlowFluidMaterial::getOptimalFlowDirections(bool* arg0, World* arg1, WCoord const& arg2)
 {
+  auto_00dae5ac((int *)((uintptr_t)this), (int)((uintptr_t)arg0), (int *)((uintptr_t)arg1), (int *)((uintptr_t)&arg2));
 }
 
 uint FlowFluidMaterial::getSmallestFlowDecay(World*, WCoord const&, int)
@@ -160,6 +176,75 @@ static void auto_00dae73c(int param_1, int *param_2, undefined4 param_3, undefin
     }
     (**(code **)(*param_2 + 0x44))(param_2,param_3,*(undefined4 *)(param_1 + 8),param_4,3,0);
   }
+  return;
+}
+
+
+
+
+// addr=00dae5ad size=1
+
+static void auto_00dae5ac(int *param_1, int param_2, int *param_3, int *param_4){
+  int iVar1;
+  undefined4 uVar2;
+  code *pcVar3;
+  int *piVar4;
+  int iVar5;
+  int *piVar6;
+  int iStack_40;
+  int iStack_3c;
+  int iStack_38;
+  int iStack_34;
+  int iStack_30;
+  int iStack_2c;
+  
+  iVar5 = 0;
+  piVar6 = param_1 + 0x2f;
+  piVar4 = *(int **)(iRam00dae6e4 + 0xdae5d6);
+  do {
+    *piVar6 = 1000;
+    iStack_3c = param_4[1] + piVar4[1];
+    iStack_38 = param_4[2] + piVar4[2];
+    iStack_40 = *param_4 + *piVar4;
+    iVar1 = func_0x00dae484(param_1,param_3,&iStack_40);
+    if (iVar1 == 0) {
+      pcVar3 = *(code **)(*param_1 + 0x6c);
+      uVar2 = (**(code **)(*param_3 + 0x3c))(param_3,&iStack_40);
+      iVar1 = (*pcVar3)(param_1,uVar2);
+      if ((iVar1 == 0) || (iVar1 = (**(code **)(*param_3 + 0x40))(param_3,&iStack_40), iVar1 != 0))
+      {
+        iStack_30 = iStack_3c + -1;
+        iStack_34 = iStack_40;
+        iStack_2c = iStack_38;
+        iVar1 = func_0x00dae484(param_1,param_3,&iStack_34);
+        if (iVar1 == 0) {
+          *piVar6 = 0;
+        }
+        else {
+          iVar1 = func_0x00dae4b0(param_1,param_3,&iStack_40,1,iVar5);
+          *piVar6 = iVar1;
+        }
+      }
+    }
+    iVar5 = iVar5 + 1;
+    piVar6 = piVar6 + 1;
+    piVar4 = piVar4 + 3;
+  } while (iVar5 != 4);
+  iVar1 = param_1[0x2f];
+  iVar5 = param_1[0x30];
+  if (iVar1 < param_1[0x30]) {
+    iVar5 = iVar1;
+  }
+  if (param_1[0x31] < iVar5) {
+    iVar5 = param_1[0x31];
+  }
+  if (param_1[0x32] < iVar5) {
+    iVar5 = param_1[0x32];
+  }
+  *(bool *)param_2 = iVar1 == iVar5;
+  *(bool *)(param_2 + 1) = param_1[0x30] == iVar5;
+  *(bool *)(param_2 + 2) = iVar5 == param_1[0x31];
+  *(bool *)(param_2 + 3) = param_1[0x32] == iVar5;
   return;
 }
 

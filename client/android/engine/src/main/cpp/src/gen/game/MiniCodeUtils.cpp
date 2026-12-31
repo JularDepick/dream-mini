@@ -4,6 +4,41 @@
 #include "gen/data/jsonxx_Array.h"
 #include "gen/gnustl_abi.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00fcd390(int *param_1 = 0, byte *param_2 = 0, int param_3 = 0, int *param_4 = 0);
+extern "C" int func_0x01871370(...);
+static uintptr_t iRam00fcd5a4 = 0;
+static uintptr_t iRam00fcd5a8 = 0;
+static uintptr_t iRam00fcd5ac = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00fcd5b0(undefined4 param_1 = 0, int *param_2 = 0, int *param_3 = 0);
+extern "C" int func_0x01870b58(...);
+extern "C" int func_0x0187157c(...);
+extern "C" int func_0x01871910(...);
+static uintptr_t iRam00fcd77c = 0;
+static uintptr_t iRam00fcd780 = 0;
+static uintptr_t iRam00fcd784 = 0;
+static uintptr_t iRam00fcd788 = 0;
+
 MiniCodeUtils::MiniCodeUtils()
 {
 }
@@ -41,8 +76,9 @@ bool MiniCodeUtils::compressFolder(char const*, char const*)
   return (bool)0;
 }
 
-void MiniCodeUtils::decodeBase64(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
+void MiniCodeUtils::decodeBase64(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const arg0, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char& arg1)
 {
+  auto_00fcd5b0((undefined4)((uintptr_t)this), (int *)((uintptr_t)&arg0), (int *)((uintptr_t)&arg1));
 }
 
 undefined4 MiniCodeUtils::decrypt(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, char const*, int)
@@ -50,8 +86,9 @@ undefined4 MiniCodeUtils::decrypt(_cg_tmpl_std_basic_string_char_std_char_traits
   return (undefined4)0;
 }
 
-void MiniCodeUtils::encodeBase64(unsigned char const*, unsigned int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
+void MiniCodeUtils::encodeBase64(unsigned char const* arg0, unsigned int arg1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char& arg2)
 {
+  auto_00fcd390((int *)((uintptr_t)this), (byte *)((uintptr_t)arg0), (int)((uintptr_t)(arg1)), (int *)((uintptr_t)&arg2));
 }
 
 int * MiniCodeUtils::encrypt(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, char const*, int)
@@ -120,3 +157,225 @@ undefined4 MiniCodeUtils::writeToFile(_cg_tmpl_std_basic_string_char_std_char_tr
 }
 
 unsigned int MiniCodeUtils::instance = 0;
+
+// addr=00fcd5b1 size=1
+
+static void auto_00fcd5b0(undefined4 param_1, int *param_2, int *param_3){
+  char cVar1;
+  byte bVar2;
+  uint uVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  uint *puVar7;
+  int iVar8;
+  int iVar9;
+  int iVar10;
+  char acStack_30 [4];
+  byte abStack_2c [8];
+  
+  iVar5 = iRam00fcd77c + 0xfcd5c8;
+  func_0x0187157c(param_3,iRam00fcd780 + 0xfcd5cc,0);
+  iVar9 = 0;
+  iVar6 = *(int *)(*param_2 + -0xc);
+  iVar10 = 0;
+  if (iVar6 != 0) {
+    do {
+      uVar3 = (uintptr_t)*(byte *)(*param_2 + iVar9);
+      if ((uVar3 == 0x3d) ||
+         (((*(byte *)(**(int **)(iVar5 + iRam00fcd784) + uVar3 + 1) & 7) == 0 &&
+          ((uVar3 & 0xfffffffb) != 0x2b)))) break;
+      iVar4 = iVar10 + 1;
+      abStack_2c[iVar10] = *(byte *)(*param_2 + iVar9);
+      iVar9 = iVar9 + 1;
+      iVar10 = 0;
+      if (iVar4 == 4) {
+        do {
+          bVar2 = func_0x01870b58(param_1,(intptr_t)(char)abStack_2c[iVar10],0);
+          abStack_2c[iVar10] = bVar2;
+          iVar10 = iVar10 + 1;
+        } while (iVar10 != 4);
+        iVar10 = 0;
+        acStack_30[0] = (char)((abStack_2c[1] & 0x3f) >> 4) + abStack_2c[0] * '\x04';
+        acStack_30[1] = (char)((abStack_2c[2] & 0x3f) >> 2) + abStack_2c[1] * '\x10';
+        acStack_30[2] = abStack_2c[2] * '@' + abStack_2c[3];
+        puVar7 = *(uint **)(iVar5 + iRam00fcd788);
+        do {
+          cVar1 = acStack_30[iVar10];
+          iVar8 = *param_3;
+          iVar4 = *(int *)(iVar8 + -0xc);
+          uVar3 = iVar4 + 1;
+          if ((*(uint *)(iVar8 + -8) < uVar3) || (0 < *(int *)(iVar8 + -4))) {
+            func_0x01871910(param_3,uVar3);
+            iVar8 = *param_3;
+            iVar4 = *(int *)(iVar8 + -0xc);
+          }
+          *(char *)(iVar8 + iVar4) = cVar1;
+          iVar4 = *param_3;
+          if ((uint *)(iVar4 + -0xc) != puVar7) {
+            *(undefined4 *)(iVar4 + -4) = 0;
+            *(uint *)(iVar4 + -0xc) = uVar3;
+            *(undefined1 *)(iVar4 + uVar3) = 0;
+          }
+          iVar10 = iVar10 + 1;
+        } while (iVar10 != 3);
+        iVar4 = 0;
+      }
+      iVar10 = iVar4;
+    } while (iVar9 != iVar6);
+  }
+  if (iVar10 != 0) {
+    iVar6 = 0;
+    do {
+      bVar2 = func_0x01870b58(param_1,(intptr_t)(char)abStack_2c[iVar6],0);
+      abStack_2c[iVar6] = bVar2;
+      iVar6 = iVar6 + 1;
+    } while (iVar6 < iVar10);
+    acStack_30[0] = (char)((abStack_2c[1] & 0x3f) >> 4) + abStack_2c[0] * '\x04';
+    acStack_30[1] = (char)((abStack_2c[2] & 0x3f) >> 2) + abStack_2c[1] * '\x10';
+    if (iVar10 != 1) {
+      iVar6 = 0;
+      puVar7 = *(uint **)(iVar5 + iRam00fcd788);
+      do {
+        cVar1 = acStack_30[iVar6];
+        iVar9 = *param_3;
+        iVar5 = *(int *)(iVar9 + -0xc);
+        uVar3 = iVar5 + 1;
+        if ((*(uint *)(iVar9 + -8) < uVar3) || (0 < *(int *)(iVar9 + -4))) {
+          func_0x01871910(param_3,uVar3);
+          iVar9 = *param_3;
+          iVar5 = *(int *)(iVar9 + -0xc);
+        }
+        *(char *)(iVar9 + iVar5) = cVar1;
+        iVar5 = *param_3;
+        if ((uint *)(iVar5 + -0xc) != puVar7) {
+          *(undefined4 *)(iVar5 + -4) = 0;
+          *(uint *)(iVar5 + -0xc) = uVar3;
+          *(undefined1 *)(iVar5 + uVar3) = 0;
+        }
+        iVar6 = iVar6 + 1;
+      } while (iVar6 < iVar10 + -1);
+    }
+  }
+  return;
+}
+
+
+
+
+// addr=00fcd391 size=1
+
+static void auto_00fcd390(int *param_1, byte *param_2, int param_3, int *param_4){
+  byte bVar1;
+  undefined1 uVar2;
+  byte *pbVar3;
+  int iVar4;
+  uint *puVar5;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  uint uVar9;
+  byte abStack_30 [12];
+  
+  func_0x0187157c(param_4,iRam00fcd5a4 + 0xfcd3aa,0);
+  pbVar3 = param_2 + param_3;
+  iVar8 = 0;
+  for (; param_2 != pbVar3; param_2 = param_2 + 1) {
+    iVar4 = iVar8 + 1;
+    abStack_30[iVar8] = *param_2;
+    if (iVar4 == 3) {
+      abStack_30[4] = abStack_30[0] >> 2;
+      abStack_30[5] = (abStack_30[0] & 3) * '\x10' + (abStack_30[1] >> 4);
+      abStack_30[6] = (abStack_30[1] & 0xf) * '\x04' + (abStack_30[2] >> 6);
+      iVar8 = 0;
+      puVar5 = *(uint **)(iRam00fcd5a8 + 0xfcd410);
+      abStack_30[7] = abStack_30[2] & 0x3f;
+      do {
+        bVar1 = abStack_30[iVar8 + 4];
+        iVar4 = *param_1;
+        if (-1 < *(int *)(iVar4 + -4)) {
+          func_0x01871370(param_1);
+          iVar4 = *param_1;
+        }
+        uVar2 = *(undefined1 *)(iVar4 + (uintptr_t)bVar1);
+        iVar6 = *param_4;
+        iVar4 = *(int *)(iVar6 + -0xc);
+        uVar9 = iVar4 + 1;
+        if ((*(uint *)(iVar6 + -8) < uVar9) || (0 < *(int *)(iVar6 + -4))) {
+          func_0x01871910(param_4,uVar9);
+          iVar6 = *param_4;
+          iVar4 = *(int *)(iVar6 + -0xc);
+        }
+        *(undefined1 *)(iVar6 + iVar4) = uVar2;
+        iVar4 = *param_4;
+        if ((uint *)(iVar4 + -0xc) != puVar5) {
+          *(undefined4 *)(iVar4 + -4) = 0;
+          *(uint *)(iVar4 + -0xc) = uVar9;
+          *(undefined1 *)(iVar4 + uVar9) = 0;
+        }
+        iVar8 = iVar8 + 1;
+      } while (iVar8 != 4);
+      iVar4 = 0;
+    }
+    iVar8 = iVar4;
+  }
+  if (iVar8 != 0) {
+    if (iVar8 < 3) {
+      abStack_30[iVar8] = 0;
+      if (iVar8 + 1 < 3) {
+        abStack_30[iVar8 + 1] = 0;
+      }
+    }
+    abStack_30[4] = abStack_30[0] >> 2;
+    abStack_30[5] = (abStack_30[0] & 3) * '\x10' + (abStack_30[1] >> 4);
+    abStack_30[6] = (abStack_30[1] & 0xf) * '\x04' + (abStack_30[2] >> 6);
+    puVar5 = *(uint **)(iRam00fcd5ac + 0xfcd4c8);
+    iVar4 = 0;
+    do {
+      bVar1 = abStack_30[iVar4 + 4];
+      iVar6 = *param_1;
+      if (-1 < *(int *)(iVar6 + -4)) {
+        func_0x01871370(param_1);
+        iVar6 = *param_1;
+      }
+      uVar2 = *(undefined1 *)(iVar6 + (uintptr_t)bVar1);
+      iVar7 = *param_4;
+      iVar6 = *(int *)(iVar7 + -0xc);
+      uVar9 = iVar6 + 1;
+      if ((*(uint *)(iVar7 + -8) < uVar9) || (0 < *(int *)(iVar7 + -4))) {
+        func_0x01871910(param_4,uVar9);
+        iVar7 = *param_4;
+        iVar6 = *(int *)(iVar7 + -0xc);
+      }
+      *(undefined1 *)(iVar7 + iVar6) = uVar2;
+      iVar6 = *param_4;
+      if ((uint *)(iVar6 + -0xc) != puVar5) {
+        *(undefined4 *)(iVar6 + -4) = 0;
+        *(uint *)(iVar6 + -0xc) = uVar9;
+        *(undefined1 *)(iVar6 + uVar9) = 0;
+      }
+      iVar4 = iVar4 + 1;
+    } while (iVar4 <= iVar8);
+    for (; iVar8 != 3; iVar8 = iVar8 + 1) {
+      iVar6 = *param_4;
+      iVar4 = *(int *)(iVar6 + -0xc);
+      uVar9 = iVar4 + 1;
+      if ((*(uint *)(iVar6 + -8) < uVar9) || (0 < *(int *)(iVar6 + -4))) {
+        func_0x01871910(param_4,uVar9);
+        iVar6 = *param_4;
+        iVar4 = *(int *)(iVar6 + -0xc);
+      }
+      *(undefined1 *)(iVar6 + iVar4) = 0x3d;
+      iVar4 = *param_4;
+      if ((uint *)(iVar4 + -0xc) != puVar5) {
+        *(undefined4 *)(iVar4 + -4) = 0;
+        *(uint *)(iVar4 + -0xc) = uVar9;
+        *(undefined1 *)(iVar4 + uVar9) = 0;
+      }
+    }
+  }
+  return;
+}
+
+
+

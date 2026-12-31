@@ -10,6 +10,38 @@
 #include "ogre/core/OgreSingleton.h"
 #include "game/World.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00daaa4c(int param_1 = 0, int *param_2 = 0, undefined4 *param_3 = 0, undefined4 param_4 = 0, int param_5 = 0);
+extern "C" int func_0x006c615c(...);
+extern "C" int func_0x00997a98(...);
+extern "C" int func_0x009e0040(...);
+extern "C" int func_0x00ab40c4(...);
+extern "C" int func_0x00ab4520(...);
+extern "C" int func_0x00ab4e30(...);
+extern "C" int func_0x00ab4eb0(...);
+extern "C" int func_0x00ab746c(...);
+extern "C" int func_0x00abd76c(...);
+extern "C" int func_0x018414c4(...);
+extern "C" int func_0x01885094(...);
+static uintptr_t iRam00daabfc = 0;
+static uintptr_t iRam00daac00 = 0;
+static uintptr_t iRam00daac04 = 0;
+static uintptr_t iRam00daac08 = 0;
+static uintptr_t iRam00daac0c = 0;
+static uintptr_t iRam00daac10 = 0;
+static uintptr_t iRam00daac14 = 0;
+static uintptr_t iRam00daac18 = 0;
+static uintptr_t iRam00daac1c = 0;
+
 // ---- FireBlockMaterial @ 00daaa24 ----
 FireBlockMaterial::FireBlockMaterial()
 {
@@ -156,8 +188,9 @@ undefined4 FireBlockMaterial::newObject()
   return (undefined4)(uintptr_t)new FireBlockMaterial();
 }
 
-void FireBlockMaterial::tryToCatchBlockOnFire(World*, WCoord const&, int, int)
+void FireBlockMaterial::tryToCatchBlockOnFire(World* arg0, WCoord const& arg1, int arg2, int arg3)
 {
+  auto_00daaa4c((int)((uintptr_t)this), (int *)((uintptr_t)arg0), (undefined4 *)((uintptr_t)&arg1), (undefined4)((uintptr_t)(arg2)), (int)((uintptr_t)(arg3)));
 }
 
 static_assert(sizeof(FireBlockMaterial_layout32) == 196, "sizeof mismatch for FireBlockMaterial");
@@ -174,3 +207,79 @@ static_assert(offsetof(FireBlockMaterial_layout32, _pad_0029) == 41, "offset mis
 static_assert(offsetof(FireBlockMaterial_layout32, _pad_002b) == 43, "offset mismatch");
 static_assert(offsetof(FireBlockMaterial_layout32, _pad_008c) == 140, "offset mismatch");
 static_assert(offsetof(FireBlockMaterial_layout32, _pad_00b0) == 176, "offset mismatch");
+
+// addr=00daaa4d size=1
+
+static void auto_00daaa4c(int param_1, int *param_2, undefined4 *param_3, undefined4 param_4, int param_5){
+  undefined4 uVar1;
+  int iVar2;
+  int iVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  int iVar6;
+  code *pcVar7;
+  int *piVar8;
+  int aiStack_100 [55];
+  
+  uVar1 = (**(code **)(*param_2 + 0x3c))(param_2,param_3);
+  iVar6 = iRam00daabfc + 0xdaaa78;
+  iVar2 = func_0x00abd76c(**(undefined4 **)(iVar6 + iRam00daac00),uVar1,1);
+  iVar3 = func_0x00997a98(param_4);
+  if (iVar3 < *(int *)(iVar2 + 0x38)) {
+    iVar2 = func_0x006c615c(**(undefined4 **)(iVar6 + iRam00daac04),uVar1);
+    if (iVar2 == 0) {
+      piVar8 = (int *)0x0;
+      uVar1 = 0;
+    }
+    else {
+      piVar8 = (int *)func_0x018414c4(iVar2,*(undefined4 *)(iVar6 + iRam00daac08),
+                                      *(undefined4 *)(iVar6 + iRam00daac0c),0);
+      if (piVar8 == (int *)0x0) {
+        uVar1 = 0;
+      }
+      else {
+        uVar1 = (**(code **)(*param_2 + 0x40))(param_2,param_3);
+      }
+    }
+    iVar2 = func_0x00997a98(param_5 + 10);
+    if ((iVar2 < 5) && (iVar2 = func_0x009e0040(param_2,param_3), iVar2 == 0)) {
+      iVar2 = func_0x00997a98(5);
+      param_5 = ((intptr_t)(((uintptr_t)(iVar2 >> 0x1f) >> 0x1e) + iVar2) >> 2) + param_5;
+      if (0xf < param_5) {
+        param_5 = 0xf;
+      }
+      (**(code **)(*param_2 + 0x44))(param_2,param_3,*(undefined4 *)(param_1 + 8),param_5,3,0);
+    }
+    else {
+      pcVar7 = *(code **)(*param_2 + 0x48);
+      if (pcVar7 == *(code **)(iVar6 + iRam00daac10)) {
+        (**(code **)(*param_2 + 0x44))(param_2,param_3,0,0,3,0,*(code **)(iVar6 + iRam00daac10));
+      }
+      else {
+        (*pcVar7)(param_2,param_3,3);
+      }
+    }
+    if (piVar8 != (int *)0x0) {
+      (**(code **)(*piVar8 + 0xa4))(piVar8,param_2,param_3,uVar1,2,0);
+      uVar1 = *param_3;
+      uVar4 = param_3[1];
+      uVar5 = param_3[2];
+      iVar3 = piVar8[2];
+      func_0x00ab4520(aiStack_100);
+      iVar2 = *(int *)(iVar6 + iRam00daac14);
+      aiStack_100[0] = iVar2 + 8;
+      uVar1 = func_0x01885094(uVar1);
+      uVar4 = func_0x01885094(uVar4);
+      uVar5 = func_0x01885094(uVar5);
+      func_0x00ab4e30(aiStack_100,uVar1,uVar4,uVar5);
+      func_0x00ab4eb0(aiStack_100,iVar3);
+      func_0x00ab746c(**(undefined4 **)(iVar6 + iRam00daac18),iRam00daac1c + 0xdaab7c,aiStack_100);
+      aiStack_100[0] = iVar2 + 8;
+      func_0x00ab40c4(aiStack_100);
+    }
+  }
+  return;
+}
+
+
+

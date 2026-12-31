@@ -15,6 +15,23 @@
 #include <cstdio>
 #include <map>
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00a3915c(int param_1 = 0, int param_2 = 0);
+extern "C" int func_0x00a37548(...);
+extern "C" int func_0x00a37558(...);
+extern "C" int func_0x00a39110(...);
+extern "C" int FUN_00a36ac0(...);
+static uintptr_t iRam00a392d0 = 0;
+
 static intptr_t iRam00a36d60 = 0;
 
 namespace {
@@ -116,8 +133,9 @@ bool StatisticRainforest::isNeedReportMonsterId(int monsterId)
   return ((uint32_t)(monsterId + 0xfffff0e2u) & 0xfffffffdU) == 0;
 }
 
-void StatisticRainforest::load(WorldMapData*)
+void StatisticRainforest::load(WorldMapData* arg0)
 {
+  auto_00a3915c((int)((uintptr_t)this), (int)((uintptr_t)arg0));
 }
 
 // ---- onCondition_AddBlock @ 00a38a4c ----
@@ -349,3 +367,68 @@ static_assert(offsetof(StatisticRainforest_layout32, f0114_u32) == 276, "offset 
 static_assert(offsetof(StatisticRainforest_layout32, f0118_u32) == 280, "offset mismatch");
 static_assert(offsetof(StatisticRainforest_layout32, f011c_u32) == 284, "offset mismatch");
 static_assert(offsetof(StatisticRainforest_layout32, f0120_u32) == 288, "offset mismatch");
+
+// addr=00a3915d size=1
+
+static void auto_00a3915c(int param_1, int param_2){
+  uint uVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  uint uVar7;
+  uint uVar8;
+  int iVar9;
+  uint uVar10;
+  
+  if ((param_2 != 0) &&
+     (((**(int **)(iRam00a392d0 + 0xa39176) == 0 ||
+       (piVar2 = *(int **)(**(int **)(iRam00a392d0 + 0xa39176) + 0x90), piVar2 == (int *)0x0)) ||
+      (iVar3 = (**(code **)(*piVar2 + 8))(), iVar3 == 0)))) {
+    func_0x00a37548(param_1 + 0x6c);
+    func_0x00a37558(param_1 + 0xa0);
+    *(undefined1 *)(param_1 + 0x108) = 0;
+    iVar3 = *(int *)(param_2 + 0x74);
+    uVar1 = (*(int *)(param_2 + 0x78) - iVar3 >> 2) * -0x55555555;
+    if (((uVar1 != 0) &&
+        (iVar4 = *(int *)(param_2 + 0x68),
+        uVar1 == (*(int *)(param_2 + 0x6c) - iVar4 >> 2) * -0x55555555)) &&
+       (iVar5 = *(int *)(param_2 + 0x80),
+       uVar1 == (*(int *)(param_2 + 0x8c) - *(int *)(param_2 + 0x84)) +
+                (*(int *)(param_2 + 0x88) - iVar5) * 8)) {
+      uVar10 = 0;
+      while( true ) {
+        iVar9 = uVar10 * 0xc;
+        uVar7 = uVar10 >> 5;
+        uVar8 = uVar10 & 0x1f;
+        uVar10 = uVar10 + 1;
+        func_0x00a39110(param_1 + 0xa0,iVar4 + iVar9,iVar3 + iVar9,
+                        (1 << uVar8 & *(uint *)(uVar7 * 4 + iVar5)) != 0);
+        if (uVar10 == uVar1) break;
+        iVar4 = *(int *)(param_2 + 0x68);
+        iVar3 = *(int *)(param_2 + 0x74);
+        iVar5 = *(int *)(param_2 + 0x80);
+      }
+    }
+    iVar4 = *(int *)(param_2 + 0x5c);
+    iVar3 = (*(int *)(param_2 + 0x60) - iVar4 >> 2) * -0x55555555;
+    if ((iVar3 != 0) &&
+       (iVar5 = *(int *)(param_2 + 0x50),
+       iVar3 == (*(int *)(param_2 + 0x54) - iVar5 >> 2) * -0x55555555)) {
+      iVar9 = 0;
+      while( true ) {
+        iVar6 = iVar9 * 0xc;
+        iVar9 = iVar9 + 1;
+        FUN_00a36ac0(param_1 + 0x6c,iVar5 + iVar6,iVar4 + iVar6);
+        if (iVar9 == iVar3) break;
+        iVar5 = *(int *)(param_2 + 0x50);
+        iVar4 = *(int *)(param_2 + 0x5c);
+      }
+    }
+  }
+  return;
+}
+
+
+

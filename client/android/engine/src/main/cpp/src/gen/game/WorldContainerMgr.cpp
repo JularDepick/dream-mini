@@ -10,6 +10,42 @@
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
 #include "gen/render/Ogre_PhysXScene.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_0071e670(int param_1 = 0);
+extern "C" int func_0x00a37978(...);
+static uintptr_t iRam0071e770 = 0;
+static uintptr_t iRam0071e774 = 0;
+static uintptr_t iRam0071e778 = 0;
+static uintptr_t iRam0071e77c = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_0071e560(int param_1 = 0, undefined4 param_2 = 0);
+extern "C" int func_0x00a37990(...);
+extern "C" int func_0x00a37c50(...);
+extern "C" int FUN_00a3795c(...);
+extern "C" int FUN_00a3796c(...);
+static uintptr_t iRam0071e664 = 0;
+static uintptr_t iRam0071e668 = 0;
+static uintptr_t iRam0071e66c = 0;
+
 WorldContainerMgr::WorldContainerMgr()
 {
   *(uint32_t *)((char *)this + 0x10) = 0;
@@ -153,12 +189,14 @@ int WorldContainerMgr::getContainerExt(WCoord const&)
   return (int)0;
 }
 
-void WorldContainerMgr::resetContainerByFullyCustomModel(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void WorldContainerMgr::resetContainerByFullyCustomModel(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char arg0)
 {
+  auto_0071e560((int)((uintptr_t)this), (undefined4)((uintptr_t)&arg0));
 }
 
 void WorldContainerMgr::resetContainerByImportModel()
 {
+  auto_0071e670((int)((uintptr_t)this));
 }
 
 void WorldContainerMgr::addContainer(int, int, int, int, int)
@@ -381,3 +419,148 @@ static_assert(offsetof(WorldContainerMgr_layout32, f0024_ptr) == 36, "offset mis
 static_assert(offsetof(WorldContainerMgr_layout32, f0028_ptr) == 40, "offset mismatch");
 static_assert(offsetof(WorldContainerMgr_layout32, f002c_ptr) == 44, "offset mismatch");
 static_assert(offsetof(WorldContainerMgr_layout32, f0030_u8) == 48, "offset mismatch");
+
+// addr=0071e561 size=1
+
+static void auto_0071e560(int param_1, undefined4 param_2){
+  int extraout_r1;
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int *piVar5;
+  int *piVar6;
+  code *pcVar7;
+  undefined1 auStack_30 [4];
+  int aiStack_2c [2];
+  
+  piVar6 = *(int **)(param_1 + 0xc);
+  iVar4 = *piVar6;
+  iVar3 = iRam0071e664 + 0x71e578;
+  if (iVar4 == 0) {
+    if (*(int *)(param_1 + 0x10) != 1) {
+      iVar2 = 1;
+      piVar5 = piVar6;
+      do {
+        piVar5 = piVar5 + 1;
+        iVar4 = *piVar5;
+        if (iVar4 != 0) goto code_r0x0071e596;
+        iVar2 = iVar2 + 1;
+      } while (iVar2 != *(int *)(param_1 + 0x10));
+    }
+  }
+  else {
+code_r0x0071e596:
+    while( true ) {
+      do {
+        piVar5 = *(int **)(iVar4 + 0x10);
+        if (piVar5 != (int *)0x0) {
+          iVar2 = (**(code **)(*piVar5 + 0x3c))(piVar5);
+          if ((iVar2 == 0x37) || (iVar2 = (**(code **)(*piVar5 + 0x3c))(piVar5), iVar2 == 0x1a)) {
+            pcVar7 = *(code **)(*piVar5 + 0x148);
+            func_0x00a37990(aiStack_2c,param_2);
+            if (pcVar7 != *(code **)(iVar3 + iRam0071e668)) {
+              (*pcVar7)(piVar5,aiStack_2c);
+            }
+            iVar2 = aiStack_2c[0] + -0xc;
+            if ((iVar2 != *(int *)(iVar3 + iRam0071e66c)) &&
+               (iVar1 = FUN_00a3795c(aiStack_2c[0] + -4,0xffffffff), iVar1 < 1)) {
+              FUN_00a3796c(iVar2,auStack_30);
+            }
+          }
+          piVar6 = *(int **)(param_1 + 0xc);
+        }
+        iVar2 = *(int *)(param_1 + 0x10);
+        func_0x00a37c50(*(undefined4 *)(iVar4 + 0xc),iVar2);
+        iVar4 = *(int *)(iVar4 + 0x14);
+      } while (iVar4 != 0);
+      iVar1 = extraout_r1 + 1;
+      if (iVar1 == iVar2) break;
+      piVar5 = piVar6 + iVar1;
+      while (iVar4 = *piVar5, iVar4 == 0) {
+        iVar1 = iVar1 + 1;
+        piVar5 = piVar5 + 1;
+        if (iVar2 == iVar1) {
+          return;
+        }
+      }
+    }
+  }
+  return;
+}
+
+
+
+
+// addr=0071e671 size=1
+
+static void auto_0071e670(int param_1){
+  int extraout_r1;
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int *piVar5;
+  int *piVar6;
+  code *pcVar7;
+  undefined1 auStack_2c [4];
+  undefined1 auStack_28 [4];
+  int iStack_24;
+  
+  piVar6 = *(int **)(param_1 + 0xc);
+  iVar4 = *piVar6;
+  iVar2 = iRam0071e770 + 0x71e686;
+  if (iVar4 == 0) {
+    if (*(int *)(param_1 + 0x10) != 1) {
+      iVar1 = 1;
+      piVar5 = piVar6;
+      do {
+        piVar5 = piVar5 + 1;
+        iVar4 = *piVar5;
+        if (iVar4 != 0) goto code_r0x0071e6a4;
+        iVar1 = iVar1 + 1;
+      } while (iVar1 != *(int *)(param_1 + 0x10));
+    }
+  }
+  else {
+code_r0x0071e6a4:
+    while( true ) {
+      do {
+        piVar5 = *(int **)(iVar4 + 0x10);
+        if (piVar5 != (int *)0x0) {
+          iVar1 = (**(code **)(*piVar5 + 0x3c))(piVar5);
+          if ((iVar1 == 0x40) || (iVar1 = (**(code **)(*piVar5 + 0x3c))(piVar5), iVar1 == 0x1a)) {
+            pcVar7 = *(code **)(*piVar5 + 0x148);
+            func_0x00a37978(&iStack_24,iRam0071e774 + 0x71e712,auStack_2c);
+            if (pcVar7 != *(code **)(iVar2 + iRam0071e778)) {
+              (*pcVar7)(piVar5,&iStack_24);
+            }
+            iVar1 = iStack_24 + -0xc;
+            if ((iVar1 != *(int *)(iVar2 + iRam0071e77c)) &&
+               (iVar3 = FUN_00a3795c(iStack_24 + -4,0xffffffff), iVar3 < 1)) {
+              FUN_00a3796c(iVar1,auStack_28);
+            }
+          }
+          piVar6 = *(int **)(param_1 + 0xc);
+        }
+        iVar1 = *(int *)(param_1 + 0x10);
+        func_0x00a37c50(*(undefined4 *)(iVar4 + 0xc),iVar1);
+        iVar4 = *(int *)(iVar4 + 0x14);
+      } while (iVar4 != 0);
+      iVar3 = extraout_r1 + 1;
+      if (iVar3 == iVar1) break;
+      piVar5 = piVar6 + iVar3;
+      while (iVar4 = *piVar5, iVar4 == 0) {
+        iVar3 = iVar3 + 1;
+        piVar5 = piVar5 + 1;
+        if (iVar1 == iVar3) {
+          return;
+        }
+      }
+    }
+  }
+  return;
+}
+
+
+

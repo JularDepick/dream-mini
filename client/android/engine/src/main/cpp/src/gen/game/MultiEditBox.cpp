@@ -158,6 +158,24 @@ static inline size_t r52_strlen(uintptr_t s) { return ::strlen((char const *)s);
 #ifndef CONCAT44
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
+static void auto_00f2f108(int param_1 = 0);
+extern "C" int func_0x00f2e124(...);
+extern "C" int func_0x00f2e5f8(...);
+extern "C" int func_0x00f2f0ac(...);
+extern "C" int func_0x0188434c(...);
+static uintptr_t iRam00f2f210 = 0;
+static uintptr_t iRam00f2f214 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
 static void auto_00f2fa74(int param_1 = 0, int param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0, undefined4 param_5 = 0, undefined4 param_6 = 0, undefined4 param_7 = 0, undefined4 param_8 = 0, undefined4 param_9 = 0);
 extern "C" int func_0x00642430(...);
 extern "C" int func_0x00f2f6cc(...);
@@ -1024,6 +1042,7 @@ void MultiEditBox::AddText(char const* p1)
 // ---- AjustForReason @ 00f2f108
 void MultiEditBox::AjustForReason()
 {
+  auto_00f2f108((int)((uintptr_t)this));
 }
 
 // ---- CalcCharsLine @ 00f2e5f8
@@ -2182,6 +2201,58 @@ code_r0x00f2faae:
                     /* WARNING: Could not recover jumptable at 0x00f2fab6. Too many branches */
                     /* WARNING: Treating indirect jump as call */
   (*UNRECOVERED_JUMPTABLE)(uVar1);
+  return;
+}
+
+
+
+
+// addr=00f2f109 size=1
+
+static void auto_00f2f108(int param_1){
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  undefined1 auStack_30 [4];
+  int iStack_2c;
+  
+  if ((*(int *)(*(int *)(param_1 + 0x164) + -0xc) != 0) && (*(int *)(param_1 + 0x1a0) == 0)) {
+    func_0x00f2f0ac();
+  }
+  iVar1 = (*(int *)(param_1 + 0x1a8) - *(int *)(param_1 + 0x1a4) >> 2) * -0x49249249;
+  if (iVar1 < *(int *)(param_1 + 0x1bc)) {
+    *(int *)(param_1 + 0x1bc) = iVar1;
+  }
+  else if (*(int *)(param_1 + 0x1bc) < 0) {
+    *(undefined4 *)(param_1 + 0x1bc) = 0;
+  }
+  if (*(int *)(param_1 + 0x1b8) <= iVar1) {
+    if (-1 < *(int *)(param_1 + 0x1b8)) goto code_r0x00f2f170;
+    iVar1 = 0;
+  }
+  *(int *)(param_1 + 0x1b8) = iVar1;
+code_r0x00f2f170:
+  iVar1 = (**(code **)(*(int *)**(undefined4 **)(iRam00f2f210 + 0xf2f178) + 0x24))
+                    ((int *)**(undefined4 **)(iRam00f2f210 + 0xf2f178),
+                     *(undefined4 *)
+                      (*(int *)(**(int **)(iRam00f2f214 + 0xf2f182) + 0xd0) +
+                       *(int *)(param_1 + 0x17c) * 0x24 + 0x14));
+  iVar5 = *(int *)(param_1 + 0x180);
+  iVar2 = *(int *)(param_1 + 0x30);
+  iVar4 = *(int *)(param_1 + 0x38);
+  func_0x00f2e5f8(param_1);
+  func_0x00f2e124(auStack_30,param_1,*(undefined4 *)(param_1 + 0x1bc));
+  iVar3 = *(int *)(param_1 + 0x1b0);
+  if (iVar3 < iStack_2c) {
+    iVar1 = func_0x0188434c(iVar5 + (iVar4 - iVar2),iVar5 + iVar1);
+    if (iStack_2c < iVar1 + iVar3) {
+      return;
+    }
+    iStack_2c = (iStack_2c - iVar1) + 1;
+  }
+  *(int *)(param_1 + 0x1b0) = iStack_2c;
   return;
 }
 

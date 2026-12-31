@@ -15,6 +15,24 @@
 #ifndef CONCAT44
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
+static void auto_00ddcff4(int param_1 = 0);
+extern "C" int func_0x018414c4(...);
+static uintptr_t iRam00ddd180 = 0;
+static uintptr_t iRam00ddd184 = 0;
+static uintptr_t iRam00ddd188 = 0;
+static uintptr_t iRam00ddd18c = 0;
+static uintptr_t iRam00ddd190 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
 static void auto_00dddb3c(int param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0);
 extern "C" int func_0x00ddd678(...);
 static uintptr_t uRam00dddba4 = 0;
@@ -208,6 +226,7 @@ void RadioUnitContainer::disconnectBy(WCoord const &arg1)
 
 void RadioUnitContainer::disconnectAll()
 {
+  auto_00ddcff4((int)((uintptr_t)this));
 }
 
 void RadioUnitContainer::connectAll()
@@ -275,6 +294,91 @@ static void auto_00dddb3c(int param_1, undefined4 param_2, undefined4 param_3, u
   }
   else if (uVar3 == 2) {
     func_0x00ddd678(param_1,uRam00dddba4,0xffffffff);
+  }
+  return;
+}
+
+
+
+
+// addr=00ddcff5 size=1
+
+static void auto_00ddcff4(int param_1){
+  int iVar1;
+  undefined4 uVar2;
+  int iVar3;
+  int *piVar4;
+  int iVar5;
+  code *pcVar6;
+  int *piVar7;
+  int iVar8;
+  uint uVar9;
+  int iVar10;
+  
+  iVar10 = iRam00ddd180 + 0xddd00a;
+  if (*(int *)(param_1 + 0x20) != 0) {
+    iVar1 = *(int *)(param_1 + 0x5c);
+    iVar3 = *(int *)(param_1 + 0x60);
+    if ((iVar3 - iVar1 >> 2) * -0x55555555 != 0) {
+      iVar8 = 0;
+      uVar9 = 0;
+      do {
+        iVar5 = iVar1 + iVar8;
+        if (-1 < *(int *)(iVar5 + 4)) {
+          if (*(int *)(param_1 + 0x50) == 0) {
+            piVar4 = *(int **)(param_1 + 0x24);
+            if (piVar4 == (int *)0x0) {
+              uVar2 = (**(code **)(**(int **)(param_1 + 0x20) + 0x3c))
+                                (*(int **)(param_1 + 0x20),iVar5);
+              piVar4 = (int *)(**(code **)(**(int **)(param_1 + 0x20) + 0x1c))();
+              (**(code **)(*piVar4 + 0xc))(piVar4,*(int *)(param_1 + 0x5c) + iVar8,uVar2,2,0);
+            }
+            else {
+              uVar2 = (**(code **)(*piVar4 + 0x3c))(piVar4,iVar5);
+              pcVar6 = *(code **)(**(int **)(param_1 + 0x24) + 0x1c);
+              if (pcVar6 == *(code **)(iVar10 + iRam00ddd18c)) {
+                piVar4 = *(int **)((intptr_t)*(int **)(param_1 + 0x24) + iRam00ddd190);
+              }
+              else {
+                piVar4 = (int *)(*pcVar6)();
+              }
+              (**(code **)(*piVar4 + 0xc))(piVar4,*(int *)(param_1 + 0x5c) + iVar8,uVar2,2,0);
+            }
+          }
+          piVar4 = (int *)(**(code **)(**(int **)(param_1 + 0x20) + 0xa4))();
+          iVar1 = (**(code **)(*piVar4 + 0x14))(piVar4,*(int *)(param_1 + 0x5c) + iVar8);
+          if (iVar1 == 0) {
+            piVar7 = *(int **)(param_1 + 0x24);
+            if (piVar7 != (int *)0x0) {
+code_r0x00ddd064:
+              piVar4 = (int *)(**(code **)(*piVar7 + 0xa4))(piVar7);
+              iVar1 = (**(code **)(*piVar4 + 0x14))(piVar4,*(int *)(param_1 + 0x5c) + iVar8);
+              if (iVar1 != 0) {
+                piVar4 = (int *)func_0x018414c4(iVar1,*(undefined4 *)(iVar10 + iRam00ddd184),
+                                                *(undefined4 *)(iVar10 + iRam00ddd188),0);
+                goto code_r0x00ddd092;
+              }
+            }
+          }
+          else {
+            piVar4 = (int *)func_0x018414c4(iVar1,*(undefined4 *)(iVar10 + iRam00ddd184),
+                                            *(undefined4 *)(iVar10 + iRam00ddd188),0);
+            piVar7 = *(int **)(param_1 + 0x24);
+            if (piVar7 != (int *)0x0) goto code_r0x00ddd064;
+code_r0x00ddd092:
+            if (piVar4 != (int *)0x0) {
+              (**(code **)(*piVar4 + 0x174))(piVar4,param_1 + 0x28);
+            }
+          }
+          *(undefined4 *)(*(int *)(param_1 + 0x5c) + iVar8 + 4) = 0xffffffff;
+          iVar1 = *(int *)(param_1 + 0x5c);
+          iVar3 = *(int *)(param_1 + 0x60);
+        }
+        uVar9 = uVar9 + 1;
+        iVar8 = iVar8 + 0xc;
+      } while (uVar9 < (uintptr_t)((iVar3 - iVar1 >> 2) * -0x55555555));
+    }
+    *(int *)(param_1 + 0x60) = iVar1;
   }
   return;
 }

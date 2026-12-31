@@ -14,6 +14,27 @@
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
 #include "gen/render/Ogre_PhysXScene.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00d8f7b8(int *param_1 = 0, int *param_2 = 0, undefined4 param_3 = 0, int param_4 = 0);
+extern "C" int func_0x00d8f32c(...);
+static uintptr_t iRam00d8fa38 = 0;
+static uintptr_t iRam00d8fa3c = 0;
+static uintptr_t iRam00d8fa40 = 0;
+static uintptr_t iRam00d8fa44 = 0;
+static uintptr_t iRam00d8fa48 = 0;
+static uintptr_t iRam00d8fa4c = 0;
+static uintptr_t iRam00d8fa50 = 0;
+static uintptr_t iRam00d8fa54 = 0;
+
 VehicleWorld::VehicleWorld()
 {
 }
@@ -156,8 +177,9 @@ void VehicleWorld::notifyBlockSides(WCoord const&, int)
 {
 }
 
-void VehicleWorld::notifyBlockSidesExceptDir(WCoord const&, int, DirectionType)
+void VehicleWorld::notifyBlockSidesExceptDir(WCoord const& arg0, int arg1, DirectionType arg2)
 {
+  auto_00d8f7b8((int *)((uintptr_t)this), (int *)((uintptr_t)&arg0), (undefined4)((uintptr_t)(arg1)), (int)((uintptr_t)&arg2));
 }
 
 void VehicleWorld::notifyBlock(WCoord const& _a0, int _a1, bool _a2)
@@ -389,3 +411,139 @@ static_assert(offsetof(VehicleWorld_layout32, f0610_ptr) == 1552, "offset mismat
 static_assert(offsetof(VehicleWorld_layout32, f0618_ptr) == 1560, "offset mismatch");
 static_assert(offsetof(VehicleWorld_layout32, f0620_u32) == 1568, "offset mismatch");
 static_assert(offsetof(VehicleWorld_layout32, f0638_u32) == 1592, "offset mismatch");
+
+// addr=00d8f7b9 size=1
+
+static void auto_00d8f7b8(int *param_1, int *param_2, undefined4 param_3, int param_4){
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int *piVar4;
+  int iStack_44;
+  int iStack_34;
+  int iStack_30;
+  int iStack_2c;
+  
+  iVar2 = *param_1;
+  if (param_4 == 0) {
+    iVar3 = param_2[1];
+    iVar1 = param_2[2];
+    iStack_44 = *param_2;
+    piVar4 = *(int **)(iRam00d8fa54 + 0xd8fa30);
+code_r0x00d8f82c:
+    iStack_30 = piVar4[4] + iVar3;
+    iStack_2c = piVar4[5] + iVar1;
+    iStack_34 = piVar4[3] + iStack_44;
+    if (*(code **)(iVar2 + 0x5c) == (code *)(iRam00d8fa40 + 0xd8f858)) {
+      if ((char)param_1[0x188] == '\0') {
+        func_0x00d8f32c(param_1,&iStack_34,param_3);
+        goto code_r0x00d8f9ba;
+      }
+    }
+    else {
+      (**(code **)(iVar2 + 0x5c))(param_1,&iStack_34,param_3,0);
+code_r0x00d8f9ba:
+      iStack_44 = *param_2;
+      iVar2 = *param_1;
+      iVar3 = param_2[1];
+      iVar1 = param_2[2];
+    }
+    if (param_4 != 2) goto code_r0x00d8f86e;
+code_r0x00d8f8b0:
+    iStack_30 = piVar4[10] + iVar3;
+    iStack_2c = piVar4[0xb] + iVar1;
+    iStack_34 = piVar4[9] + iStack_44;
+    if (*(code **)(iVar2 + 0x5c) == (code *)(iRam00d8fa48 + 0xd8f8dc)) {
+      if ((char)param_1[0x188] == '\0') {
+        func_0x00d8f32c(param_1,&iStack_34,param_3);
+        goto code_r0x00d8f98e;
+      }
+    }
+    else {
+      (**(code **)(iVar2 + 0x5c))(param_1,&iStack_34,param_3,0);
+code_r0x00d8f98e:
+      iStack_44 = *param_2;
+      iVar2 = *param_1;
+      iVar3 = param_2[1];
+      iVar1 = param_2[2];
+    }
+    if (param_4 == 4) goto code_r0x00d8f932;
+  }
+  else {
+    iVar1 = param_2[2];
+    piVar4 = *(int **)(iRam00d8fa38 + 0xd8f7e0);
+    iVar3 = param_2[1];
+    iStack_30 = piVar4[1] + iVar3;
+    iStack_2c = piVar4[2] + iVar1;
+    iStack_44 = *param_2;
+    iStack_34 = *piVar4 + iStack_44;
+    if (*(code **)(iVar2 + 0x5c) == (code *)(iRam00d8fa3c + 0xd8f816)) {
+      if ((char)param_1[0x188] == '\0') {
+        func_0x00d8f32c(param_1,&iStack_34,param_3);
+        goto code_r0x00d8f9d0;
+      }
+    }
+    else {
+      (**(code **)(iVar2 + 0x5c))(param_1,&iStack_34,param_3,0);
+code_r0x00d8f9d0:
+      iStack_44 = *param_2;
+      iVar2 = *param_1;
+      iVar3 = param_2[1];
+      iVar1 = param_2[2];
+    }
+    if (param_4 != 1) goto code_r0x00d8f82c;
+code_r0x00d8f86e:
+    iStack_30 = piVar4[7] + iVar3;
+    iStack_2c = piVar4[8] + iVar1;
+    iStack_34 = piVar4[6] + iStack_44;
+    if (*(code **)(iVar2 + 0x5c) == (code *)(iRam00d8fa44 + 0xd8f89a)) {
+      if ((char)param_1[0x188] == '\0') {
+        func_0x00d8f32c(param_1,&iStack_34,param_3);
+        goto code_r0x00d8f9a4;
+      }
+    }
+    else {
+      (**(code **)(iVar2 + 0x5c))(param_1,&iStack_34,param_3,0);
+code_r0x00d8f9a4:
+      iStack_44 = *param_2;
+      iVar2 = *param_1;
+      iVar3 = param_2[1];
+      iVar1 = param_2[2];
+    }
+    if (param_4 != 3) goto code_r0x00d8f8b0;
+  }
+  iStack_30 = iVar3 + piVar4[0xd];
+  iStack_2c = iVar1 + piVar4[0xe];
+  iStack_34 = iStack_44 + piVar4[0xc];
+  if (*(code **)(iVar2 + 0x5c) == (code *)(iRam00d8fa4c + 0xd8f90e)) {
+    if ((char)param_1[0x188] == '\0') {
+      func_0x00d8f32c(param_1,&iStack_34,param_3);
+    }
+  }
+  else {
+    (**(code **)(iVar2 + 0x5c))(param_1,&iStack_34,param_3,0);
+  }
+  if (param_4 == 5) {
+    return;
+  }
+  iStack_44 = *param_2;
+  iVar2 = *param_1;
+  iVar3 = param_2[1];
+  iVar1 = param_2[2];
+code_r0x00d8f932:
+  iStack_30 = iVar3 + piVar4[0x10];
+  iStack_2c = iVar1 + piVar4[0x11];
+  iStack_34 = iStack_44 + piVar4[0xf];
+  if (*(code **)(iVar2 + 0x5c) == (code *)(iRam00d8fa50 + 0xd8f94c)) {
+    if ((char)param_1[0x188] == '\0') {
+      func_0x00d8f32c(param_1,&iStack_34,param_3);
+    }
+  }
+  else {
+    (**(code **)(iVar2 + 0x5c))(param_1,&iStack_34,param_3,0);
+  }
+  return;
+}
+
+
+

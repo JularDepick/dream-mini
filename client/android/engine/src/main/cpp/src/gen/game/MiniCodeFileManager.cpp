@@ -7,6 +7,28 @@
 #include <cstdio>
 #include <string>
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_0100d94c(undefined4 param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0);
+extern "C" int func_0x00642430(...);
+extern "C" int func_0x007ad5a0(...);
+extern "C" int func_0x00e956dc(...);
+extern "C" int func_0x018414b4(...);
+extern "C" int func_0x01871148(...);
+extern "C" int func_0x0187157c(...);
+extern "C" int func_0x018858cc(...);
+static uintptr_t iRam0100dbd0 = 0;
+static uintptr_t iRam0100dbd4 = 0;
+static uintptr_t iRam0100dbd8 = 0;
+
 namespace {
 
 class CopyTreeVisitor : public Ogre::DirVisitor
@@ -190,8 +212,9 @@ void MiniCodeFileManager::removeDirectory(char const *path)
   }
 }
 
-void MiniCodeFileManager::removeDirectorySpec(char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char&, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char&)
+void MiniCodeFileManager::removeDirectorySpec(char const* arg0, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char& arg1, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char& arg2)
 {
+  auto_0100d94c((undefined4)((uintptr_t)this), (undefined4)((uintptr_t)arg0), (undefined4)((uintptr_t)&arg1), (undefined4)((uintptr_t)&arg2));
 }
 
 int MiniCodeFileManager::writeToFile(char const *path, char const *data, int size)
@@ -221,3 +244,154 @@ static_assert(offsetof(MiniCodeFileManager_layout32, f0008_u32) == 8, "offset mi
 static_assert(offsetof(MiniCodeFileManager_layout32, f000c_u32) == 12, "offset mismatch");
 static_assert(offsetof(MiniCodeFileManager_layout32, f0010_u32) == 16, "offset mismatch");
 static_assert(offsetof(MiniCodeFileManager_layout32, f0014_u32) == 20, "offset mismatch");
+
+// addr=0100d94d size=1
+
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
+static void auto_0100d94c(undefined4 param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4){
+  undefined4 uVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int *piVar5;
+  int *piVar6;
+  undefined1 auStack_74 [4];
+  int *piStack_70;
+  int *piStack_6c;
+  undefined4 uStack_68;
+  int *piStack_64;
+  int *piStack_60;
+  undefined4 uStack_5c;
+  int iStack_58;
+  int iStack_54;
+  int aiStack_50 [4];
+  int *piStack_40;
+  int *piStack_3c;
+  undefined4 uStack_38;
+  int *piStack_34;
+  int *piStack_30;
+  undefined4 uStack_2c;
+  
+  piStack_70 = (int *)0x0;
+  piStack_6c = (int *)0x0;
+  uStack_68 = 0;
+  func_0x007ad5a0(&piStack_70,param_4);
+  piStack_60 = (int *)0x0;
+  uStack_5c = 0;
+  piStack_64 = (int *)0x0;
+  func_0x007ad5a0(&piStack_64,param_3);
+  iVar3 = *(int *)(iRam0100dbd0 + 0x100d992);
+  iVar4 = *(int *)(iRam0100dbd4 + 0x100d996);
+  iStack_54 = iVar3 + 0xc;
+  iStack_58 = iVar4 + 8;
+  piStack_40 = (int *)0x0;
+  piStack_3c = (int *)0x0;
+  uStack_38 = 0;
+  piStack_34 = (int *)0x0;
+  piStack_30 = (int *)0x0;
+  uStack_2c = 0;
+  aiStack_50[0] = iStack_54;
+  func_0x007ad5a0(&piStack_40,&piStack_70);
+  func_0x007ad5a0(&piStack_34,&piStack_64);
+  uVar1 = func_0x00642430(param_2);
+  func_0x0187157c(aiStack_50,param_2,uVar1);
+  aiStack_50[1] = 0;
+  aiStack_50[2] = 0;
+  aiStack_50[3] = 0;
+  func_0x00e956dc(&iStack_58,param_2);
+  piVar6 = piStack_30;
+  iStack_58 = iVar4 + 8;
+  if (piStack_34 != piStack_30) {
+    piVar5 = piStack_34;
+    do {
+      while( true ) {
+        iVar4 = *piVar5 + -0xc;
+        if ((iVar4 == iVar3) || (iVar2 = func_0x018858cc(*piVar5 + -4,0xffffffff), 0 < iVar2))
+        break;
+        piVar5 = piVar5 + 1;
+        func_0x01871148(iVar4,auStack_74);
+        if (piVar6 == piVar5) goto code_r0x0100da22;
+      }
+      piVar5 = piVar5 + 1;
+    } while (piVar6 != piVar5);
+code_r0x0100da22:
+    piVar6 = piStack_34;
+  }
+  if (piVar6 != (int *)0x0) {
+    func_0x018414b4(piVar6);
+  }
+  piVar6 = piStack_3c;
+  if (piStack_40 != piStack_3c) {
+    piVar5 = piStack_40;
+    do {
+      while( true ) {
+        iVar4 = *piVar5 + -0xc;
+        if ((iVar4 == iVar3) || (iVar2 = func_0x018858cc(*piVar5 + -4,0xffffffff), 0 < iVar2))
+        break;
+        piVar5 = piVar5 + 1;
+        func_0x01871148(iVar4,auStack_74);
+        if (piVar6 == piVar5) goto code_r0x0100da6e;
+      }
+      piVar5 = piVar5 + 1;
+    } while (piVar6 != piVar5);
+code_r0x0100da6e:
+    piVar6 = piStack_40;
+  }
+  if (piVar6 != (int *)0x0) {
+    func_0x018414b4(piVar6);
+  }
+  iStack_58 = *(int *)(iRam0100dbd8 + 0x100da84) + 8;
+  iVar4 = aiStack_50[0] + -0xc;
+  if ((iVar4 != iVar3) && (iVar2 = func_0x018858cc(aiStack_50[0] + -4,0xffffffff), iVar2 < 1)) {
+    func_0x01871148(iVar4,auStack_74);
+  }
+  iVar4 = iStack_54 + -0xc;
+  if ((iVar4 != iVar3) && (iVar2 = func_0x018858cc(iStack_54 + -4,0xffffffff), iVar2 < 1)) {
+    func_0x01871148(iVar4,auStack_74);
+  }
+  piVar6 = piStack_60;
+  piVar5 = piStack_64;
+  if (piStack_60 != piStack_64) {
+    do {
+      while( true ) {
+        iVar4 = *piVar5 + -0xc;
+        if ((iVar4 == iVar3) || (iVar2 = func_0x018858cc(*piVar5 + -4,0xffffffff), 0 < iVar2))
+        break;
+        piVar5 = piVar5 + 1;
+        func_0x01871148(iVar4,&iStack_58);
+        if (piVar6 == piVar5) goto code_r0x0100dad6;
+      }
+      piVar5 = piVar5 + 1;
+    } while (piVar6 != piVar5);
+code_r0x0100dad6:
+    piVar6 = piStack_64;
+  }
+  if (piVar6 != (int *)0x0) {
+    func_0x018414b4(piVar6);
+  }
+  piVar6 = piStack_6c;
+  piVar5 = piStack_70;
+  if (piStack_70 != piStack_6c) {
+    do {
+      while( true ) {
+        iVar4 = *piVar5 + -0xc;
+        if ((iVar4 == iVar3) || (iVar2 = func_0x018858cc(*piVar5 + -4,0xffffffff), 0 < iVar2))
+        break;
+        piVar5 = piVar5 + 1;
+        func_0x01871148(iVar4,&iStack_58);
+        if (piVar6 == piVar5) goto code_r0x0100db20;
+      }
+      piVar5 = piVar5 + 1;
+    } while (piVar6 != piVar5);
+code_r0x0100db20:
+    piVar6 = piStack_70;
+  }
+  if (piVar6 != (int *)0x0) {
+    func_0x018414b4(piVar6);
+  }
+  return;
+}
+
+
+
