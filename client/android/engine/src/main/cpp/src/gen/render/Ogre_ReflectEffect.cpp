@@ -1,4 +1,4 @@
-// class: Ogre::ReflectEffect 行为还原.
+/* class: Ogre::ReflectEffect 行为还原. */
 // 对照 temp/trials/decompile-all/out/Ogre__ReflectEffect.c 逐函数落地.
 // 指针槽口径: 4 字节槽留在对象体, 真实指针登记在 render_ptr_slot 侧表.
 #include "gen/render/Ogre_ReflectEffect.h"
@@ -14,7 +14,6 @@
 #include "gen/render/render_ptr_slot.h"
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 typedef uint64_t uint6;
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
@@ -253,7 +252,6 @@ static_assert(offsetof(Ogre::Ogre_ReflectEffect_layout32, mExtraTextureSlot) == 
 static_assert(sizeof(void*) == 8 ? sizeof(Ogre::ReflectEffect) == 736 : sizeof(Ogre::ReflectEffect) == 732,
               "host sizeof must follow vptr width");
 
-// addr=00e9a4d9 size=1
 
 static void auto_00e9a4d8(int param_1, int param_2, int *param_3){
   undefined4 uVar1;

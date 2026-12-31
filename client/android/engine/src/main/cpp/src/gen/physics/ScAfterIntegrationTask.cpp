@@ -1,7 +1,6 @@
-// class: ScAfterIntegrationTask
+/* class: ScAfterIntegrationTask */
 #include "gen/physics/ScAfterIntegrationTask.h"
 
-// --- 自动反编译辅助 ---
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
 #endif
@@ -57,7 +56,6 @@ static_assert(offsetof(ScAfterIntegrationTask_layout32, f0024_u32) == 36, "offse
 static_assert(offsetof(ScAfterIntegrationTask_layout32, f002c_u32) == 44, "offset mismatch");
 static_assert(offsetof(ScAfterIntegrationTask_layout32, f0030_u32) == 48, "offset mismatch");
 
-// addr=012a6908 size=1
 
 static void auto_012a6908(int param_1){
   uint uVar1;

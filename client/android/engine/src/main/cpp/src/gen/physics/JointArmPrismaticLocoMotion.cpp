@@ -1,7 +1,6 @@
-// class: JointArmPrismaticLocoMotion
+/* class: JointArmPrismaticLocoMotion */
 #include "gen/physics/JointArmPrismaticLocoMotion.h"
 
-// --- 自动反编译辅助 ---
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
 #endif
@@ -17,7 +16,6 @@ extern "C" int func_0x018854d0(...);
 static uintptr_t uRam00e44784 = 0;
 static uintptr_t uRam00e44788 = 0;
 
-// --- 自动反编译辅助 ---
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
 #endif
@@ -34,7 +32,6 @@ extern "C" int func_0x01885140(...);
 static uintptr_t uRam00e449b0 = 0;
 static uintptr_t uRam00e449b4 = 0;
 
-// --- 自动反编译辅助 ---
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
 #endif
@@ -149,7 +146,6 @@ static_assert(offsetof(JointArmPrismaticLocoMotion_layout32, f0034_u32) == 52, "
 static_assert(offsetof(JointArmPrismaticLocoMotion_layout32, f0038_f32) == 56, "offset mismatch");
 static_assert(offsetof(JointArmPrismaticLocoMotion_layout32, _pad_0008) == 8, "offset mismatch");
 
-// addr=00e44a05 size=1
 
 static void auto_00e44a04(int param_1, undefined4 param_2){
   int iVar1;
@@ -190,7 +186,6 @@ static void auto_00e44a04(int param_1, undefined4 param_2){
 
 
 
-// addr=00e44895 size=1
 
 static void auto_00e44894(int param_1, int param_2){
   undefined4 uVar1;
@@ -249,7 +244,6 @@ static void auto_00e44894(int param_1, int param_2){
 
 
 
-// addr=00e4463d size=1
 
 static void auto_00e4463c(int param_1){
   undefined4 uVar1;

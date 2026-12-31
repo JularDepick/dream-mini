@@ -1,7 +1,6 @@
-// class: MainTreeSphereOverlapCompoundPrunerCallback
+/* class: MainTreeSphereOverlapCompoundPrunerCallback */
 #include "gen/physics/MainTreeSphereOverlapCompoundPrunerCallback.h"
 
-// --- 自动反编译辅助 ---
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
 #endif
@@ -35,7 +34,6 @@ void MainTreeSphereOverlapCompoundPrunerCallback::invoke(float& arg0, physx::Sq:
 static_assert(sizeof(MainTreeSphereOverlapCompoundPrunerCallback_layout32) == 4, "sizeof mismatch for MainTreeSphereOverlapCompoundPrunerCallback");
 static_assert(offsetof(MainTreeSphereOverlapCompoundPrunerCallback_layout32, f0000_vfptr) == 0, "offset mismatch");
 
-// addr=0138509c size=1
 
 static undefined4 auto_0138509c(int param_1, undefined4 param_2, int *param_3){
   int iVar1;

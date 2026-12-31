@@ -10,10 +10,8 @@
 #include "ogre/utils/OgreFileManager.h"
 #include "platform/engine_hooks.h"
 
-// --- 自动反编译辅助 ---
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 #include "stubs.h"
 // AUTO_COMPAT_DEFS
 #define CARRY1(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffULL))
@@ -106,7 +104,6 @@ static uintptr_t uRam007855a0 = 0;
 static uintptr_t uRam007855a8 = 0;
 static uintptr_t uRam007855d8 = 0;
 
-// --- 自动反编译辅助 ---
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)((((uint16_t)(uintptr_t)(a))<<8)|(uint16_t)(uintptr_t)(b)))
 #endif
@@ -861,7 +858,6 @@ void RecordPkgManager::deleteMciWrap()
     delete mMciWrap;
     mMciWrap = nullptr;
 }
-// addr=00789274 size=1
 
 static void auto_00789274(int param_1){
   int *piVar1;
@@ -944,7 +940,6 @@ code_r0x00789296:
 
 
 
-// addr=007851b8 size=1
 
 static void auto_007851b8(int param_1){
   undefined4 uVar1;
@@ -1161,7 +1156,6 @@ code_r0x007854be:
 
 
 
-// addr=007876dc size=1
 
 /* WARNING: Possible PIC construction at 0x0078823a: Changing call to branch */
 

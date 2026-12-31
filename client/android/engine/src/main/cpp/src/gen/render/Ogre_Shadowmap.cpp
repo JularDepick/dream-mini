@@ -1,4 +1,4 @@
-// class: Ogre::Shadowmap 行为还原.
+/* class: Ogre::Shadowmap 行为还原. */
 // 对照 temp/trials/decompile-all/out/Ogre__Shadowmap.c 逐函数落地.
 // 指针槽口径: 4 字节槽留在对象体, 真实指针登记在 render_ptr_slot 侧表.
 #include "gen/render/Ogre_Shadowmap.h"
@@ -12,7 +12,6 @@
 #include "gen/render/render_ptr_slot.h"
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 typedef uint64_t uint6;
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
@@ -26,7 +25,6 @@ typedef uint64_t uint6;
 static void auto_00e98c1c(int param_1 = 0, undefined4 param_2 = 0, int param_3 = 0);
 extern "C" int func_0x00e99868(...);
 
-// --- 自动反编译辅助 ---
 typedef uint64_t uint6;
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
@@ -43,7 +41,6 @@ extern "C" int func_0x01843798(...);
 static uintptr_t iRam00e9a254 = 0;
 static uintptr_t iRam00e9a258 = 0;
 
-// --- 自动反编译辅助 ---
 typedef uint64_t uint6;
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
@@ -251,7 +248,6 @@ static_assert(offsetof(Ogre::Ogre_Shadowmap_layout32, mRenderTargetSlot) == 108,
 static_assert(sizeof(void*) == 8 ? sizeof(Ogre::Shadowmap) == 120 : sizeof(Ogre::Shadowmap) == 112,
               "host sizeof must follow vptr width and class alignment");
 
-// addr=00e98c31 size=1
 
 static void auto_00e98c30(int param_1, int param_2, undefined4 param_3, undefined4 param_4, undefined1 param_5, undefined1 param_6, undefined1 param_7, undefined1 param_8, undefined1 param_9, undefined1 param_10, undefined1 param_11, undefined4 param_12, undefined4 param_13, undefined1 param_14, undefined4 param_15, undefined1 param_16, undefined1 param_17, undefined4 param_18, undefined4 param_19, undefined1 param_20, undefined1 param_21, undefined1 param_22, undefined1 param_23, undefined1 param_24, undefined1 param_25, undefined1 param_26, undefined1 param_27, undefined1 param_28, undefined1 param_29, undefined1 param_30, undefined1 param_31, undefined1 param_32, undefined1 param_33, undefined1 param_34, undefined1 param_35, undefined1 param_36, undefined1 param_37, undefined1 param_38, undefined1 param_39, undefined1 param_40){
   undefined1 *puVar1;
@@ -973,7 +969,6 @@ static void auto_00e98c30(int param_1, int param_2, undefined4 param_3, undefine
 
 
 
-// addr=00e9a1d5 size=1
 
 static void auto_00e9a1d4(int param_1){
   int *piVar1;
@@ -1018,7 +1013,6 @@ static void auto_00e9a1d4(int param_1){
 
 
 
-// addr=00e9a161 size=1
 
 static void auto_00e98c1c(int param_1, undefined4 param_2, int param_3){
   if (*(int *)(param_1 + 100) != param_3) {

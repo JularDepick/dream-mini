@@ -1,7 +1,6 @@
-// class: UpdateArticulationTask
+/* class: UpdateArticulationTask */
 #include "gen/physics/UpdateArticulationTask.h"
 
-// --- 自动反编译辅助 ---
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
 #endif
@@ -38,7 +37,6 @@ void UpdateArticulationTask::runInternal()
 static_assert(sizeof(UpdateArticulationTask_layout32) == 4, "sizeof mismatch for UpdateArticulationTask");
 static_assert(offsetof(UpdateArticulationTask_layout32, f0000_vfptr) == 0, "offset mismatch");
 
-// addr=0129c9e0 size=1
 
 static void auto_0129c9e0(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4){
   int iVar1;

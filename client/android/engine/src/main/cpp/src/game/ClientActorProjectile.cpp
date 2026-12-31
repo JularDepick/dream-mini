@@ -12,10 +12,8 @@
 #include "gen/render/Ogre_FixedString.h"
 #include "gen/render/Ogre_Vector3.h"
 
-// --- 自动反编译辅助 ---
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 #include "stubs.h"
 // AUTO_COMPAT_DEFS
 #undef CONCAT11
@@ -84,7 +82,6 @@ static uintptr_t iRam00d6f800 = 0;
 static uintptr_t iRam00d6f804 = 0;
 static uintptr_t uRam00d6fd90 = 0;
 
-// --- 自动反编译辅助 ---
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)((((uint16_t)(uintptr_t)(a))<<8)|(uint16_t)(uintptr_t)(b)))
 #endif
@@ -127,7 +124,6 @@ static uintptr_t uRam00d70d48 = 0;
 static uintptr_t uRam00d710c0 = 0;
 static uintptr_t uRam00d7168c = 0;
 
-// --- 自动反编译辅助 ---
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)((((uint16_t)(uintptr_t)(a))<<8)|(uint16_t)(uintptr_t)(b)))
 #endif
@@ -143,7 +139,6 @@ extern "C" int func_0x018846f0(...);
 static uintptr_t iRam00d6ecf4 = 0;
 static uintptr_t iRam00d6ecf8 = 0;
 
-// --- 自动反编译辅助 ---
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)((((uint16_t)(uintptr_t)(a))<<8)|(uint16_t)(uintptr_t)(b)))
 #endif
@@ -180,7 +175,6 @@ static uintptr_t uRam00d72550 = 0;
 static uintptr_t uRam00d72578 = 0;
 static uintptr_t uRam00d72674 = 0;
 
-// --- 自动反编译辅助 ---
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)((((uint16_t)(uintptr_t)(a))<<8)|(uint16_t)(uintptr_t)(b)))
 #endif
@@ -266,7 +260,6 @@ static uintptr_t iRam00d73ab8 = 0;
 static uintptr_t iRam00d73abc = 0;
 static uintptr_t iRam00d73ac0 = 0;
 
-// --- 自动反编译辅助 ---
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)((((uint16_t)(uintptr_t)(a))<<8)|(uint16_t)(uintptr_t)(b)))
 #endif
@@ -615,7 +608,6 @@ void ClientActorProjectile::useItemSkill(uintptr_t arg0, uintptr_t arg1, int arg
   auto_00d70998((int *)((uintptr_t)this), (int *)((uintptr_t)(arg0)));
 }
 
-// addr=00d71848 size=1
 
 static void auto_00d71848(int *param_1, int *param_2){
   short sVar1;
@@ -997,7 +989,6 @@ code_r0x00d71a84:
 
 
 
-// addr=00d72cfc size=1
 
 static void auto_00d72cfc(int *param_1, int *param_2, uint param_3){
   bool bVar1;
@@ -1473,7 +1464,6 @@ code_r0x00d72e62:
 
 
 
-// addr=00d72208 size=1
 
 static void auto_00d72208(int *param_1){
   char cVar1;
@@ -1638,7 +1628,6 @@ static void auto_00d72208(int *param_1){
 
 
 
-// addr=00d6eab0 size=1
 
 static void auto_00d6eab0(int param_1){
   char cVar1;
@@ -1751,7 +1740,6 @@ code_r0x00d6ec46:
 
 
 
-// addr=00d70998 size=1
 
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
@@ -2199,7 +2187,6 @@ code_r0x00d70e92:
 
 
 
-// addr=00d6f580 size=1
 
 static undefined4 * auto_00d6f580(undefined4 *param_1, int param_2, int *param_3, undefined4 param_4, int *param_5){
   int iVar1;
@@ -2610,7 +2597,6 @@ code_r0x00d6f97a:
 
 
 
-// addr=00d6fe18 size=1
 
 /* WARNING: Type propagation algorithm not settling */
 /* WARNING: Restarted to delay deadcode elimination for space: stack */

@@ -1,8 +1,7 @@
-// class: ConstraintProjectionTask
+/* class: ConstraintProjectionTask */
 #include "gen/physics/ConstraintProjectionTask.h"
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 typedef uint64_t uint6;
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
@@ -85,7 +84,6 @@ static_assert(offsetof(ConstraintProjectionTask_layout32, f0024_ptr) == 36, "off
 static_assert(offsetof(ConstraintProjectionTask_layout32, f0028_u32) == 40, "offset mismatch");
 static_assert(offsetof(ConstraintProjectionTask_layout32, _pad_0004) == 4, "offset mismatch");
 
-// addr=012a672c size=1
 
 /* WARNING: Control flow encountered bad instruction data */
 

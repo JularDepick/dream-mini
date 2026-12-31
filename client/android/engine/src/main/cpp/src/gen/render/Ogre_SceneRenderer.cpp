@@ -1,4 +1,4 @@
-// class: Ogre::SceneRenderer 行为还原.
+/* class: Ogre::SceneRenderer 行为还原. */
 // 对照 temp/trials/decompile-all/out/Ogre__SceneRenderer.c 逐函数落地.
 // 指针槽口径: 4 字节槽留在对象体, 真实指针登记在 render_ptr_slot 侧表.
 //
@@ -12,7 +12,6 @@
 #include "gen/render/render_ptr_slot.h"
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 typedef uint64_t uint6;
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
@@ -86,7 +85,6 @@ static uintptr_t uRam00e7e01c = 0;
 static uintptr_t uRam00e7e028 = 0;
 static uintptr_t uRam00e7e02c = 0;
 
-// --- 自动反编译辅助 ---
 typedef uint64_t uint6;
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
@@ -304,7 +302,6 @@ static_assert(offsetof(Ogre::Ogre_SceneRenderer_layout32, mUnk268) == 616, "offs
 static_assert(offsetof(Ogre::Ogre_SceneRenderer_layout32, mClearParams) == 620, "offset mismatch");
 static_assert(sizeof(Ogre::Ogre_SceneRenderer_layout32) == 636, "sizeof mismatch");
 
-// addr=00e7d3c1 size=1
 
 static void auto_00e7d3c0(undefined4 param_1, int param_2){
   int iVar1;
@@ -332,7 +329,6 @@ static void auto_00e7d3c0(undefined4 param_1, int param_2){
 
 
 
-// addr=00e7d6f1 size=1
 
 /* WARNING: Possible PIC construction at 0x00e7d7d6: Changing call to branch */
 /* WARNING: Possible PIC construction at 0x00e7e77e: Changing call to branch */

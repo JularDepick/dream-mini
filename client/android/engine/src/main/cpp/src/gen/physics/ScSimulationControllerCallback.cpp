@@ -1,9 +1,8 @@
-// class: ScSimulationControllerCallback
+/* class: ScSimulationControllerCallback */
 #include "gen/physics/ScSimulationControllerCallback.h"
 
 #include "gen/physics/physx_ptr_slot.h"
 
-// --- 自动反编译辅助 ---
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
 #endif
@@ -54,7 +53,6 @@ static_assert(sizeof(ScSimulationControllerCallback_layout32) == 8, "sizeof mism
 static_assert(offsetof(ScSimulationControllerCallback_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(ScSimulationControllerCallback_layout32, f0004_u32) == 4, "offset mismatch");
 
-// addr=012a3f74 size=1
 
 static void auto_012a3f74(int param_1, int *param_2){
   int iVar1;

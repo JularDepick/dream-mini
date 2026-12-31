@@ -3,10 +3,8 @@
 #include "game/WorldManager.h"
 #include "gen/game/BaseSettingManager.h"
 
-// --- 自动反编译辅助 ---
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 #include "stubs.h"
 // AUTO_COMPAT_DEFS
 #undef CONCAT11
@@ -944,7 +942,6 @@ int ArchiveManager::syncPlayerArch2Host(undefined4 param_1, undefined4 param_2, 
 //@END
 
 
-// addr=00a616f8 size=1
 
 /* WARNING: Type propagation algorithm not settling */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -1434,7 +1431,6 @@ code_r0x00a61ccc:
 
 
 
-// addr=00a63524 size=1
 
 static void auto_00a63524(int param_1, undefined4 param_2, uint param_3, uint param_4, uint param_5, undefined4 param_6){
   undefined4 uVar1;

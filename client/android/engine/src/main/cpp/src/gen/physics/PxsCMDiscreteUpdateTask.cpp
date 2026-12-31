@@ -1,10 +1,8 @@
-// class: PxsCMDiscreteUpdateTask
+/* class: PxsCMDiscreteUpdateTask */
 #include "gen/physics/PxsCMDiscreteUpdateTask.h"
 
-// --- 自动反编译辅助 ---
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 typedef uint64_t uint6;
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
@@ -102,7 +100,6 @@ static uintptr_t iRam01302424 = 0;
 static uintptr_t iRam01302428 = 0;
 static uintptr_t uRam00001bf0 = 0;
 
-// --- 自动反编译辅助 ---
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)((((uint16_t)(uintptr_t)(a))<<8)|(uint16_t)(uintptr_t)(b)))
 #endif
@@ -167,7 +164,6 @@ static_assert(offsetof(PxsCMDiscreteUpdateTask_layout32, f0028_u32) == 40, "offs
 static_assert(offsetof(PxsCMDiscreteUpdateTask_layout32, f002c_u32) == 44, "offset mismatch");
 static_assert(offsetof(PxsCMDiscreteUpdateTask_layout32, f0030_u32) == 48, "offset mismatch");
 
-// addr=01301160 size=1
 
 static void auto_01301160(int param_1, int *param_2, int param_3, uint param_4, int *param_5, int *param_6, uint *param_7){
   byte bVar1;
@@ -627,7 +623,6 @@ code_r0x013015d8:
 
 
 
-// addr=013022e8 size=1
 
 static void auto_013022e8(int param_1){
   char cVar1;
@@ -702,7 +697,6 @@ static void auto_013022e8(int param_1){
 
 
 
-// addr=01301bb8 size=1
 
 static void auto_01301bb8(int param_1, int param_2){
   undefined1 *puVar1;

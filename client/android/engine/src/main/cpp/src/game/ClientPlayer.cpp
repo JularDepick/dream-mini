@@ -26,79 +26,54 @@
 #include "ogre/core/OgreSingleton.h"
 #include "gen/game/EffectManager.h"
 
-// --- 自动反编译辅助 ---
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 typedef uint64_t uint6;
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
@@ -655,7 +630,6 @@ extern "C" int func_0x018414b4(...);
 extern "C" int func_0x018414bc(...);
 extern "C" int func_0x01843874(...);
 
-// --- 自动反编译辅助 ---
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)((((uint16_t)(uintptr_t)(a))<<8)|(uint16_t)(uintptr_t)(b)))
 #endif
@@ -17606,7 +17580,6 @@ undefined4 ClientPlayer::writeLetters(int n, void *s)
 }
 //@END
 
-// addr=00939e58 size=1
 
 static void auto_00939e58(int param_1, int param_2){
   int iVar1;
@@ -17670,7 +17643,6 @@ code_r0x00939ecc:
 
 
 
-// addr=00939b54 size=1
 
 static void auto_00939b54(int param_1, int *param_2, int param_3){
   int iVar1;
@@ -17882,7 +17854,6 @@ code_r0x00939cc0:
 
 
 
-// addr=0093a474 size=1
 
 static void auto_0093a474(int param_1, int param_2){
   int iVar1;
@@ -17929,7 +17900,6 @@ static void auto_0093a474(int param_1, int param_2){
 
 
 
-// addr=0093d438 size=1
 
 static void auto_0093d438(int param_1, int param_2){
   int iVar1;
@@ -17970,7 +17940,6 @@ static void auto_0093d438(int param_1, int param_2){
 
 
 
-// addr=0093f3f4 size=1
 
 static void auto_0093f3f4(int *param_1, int param_2){
   undefined4 uVar1;
@@ -18144,7 +18113,6 @@ code_r0x0093f45a:
 
 
 
-// addr=00940070 size=1
 
 static void auto_00940070(int *param_1, uint param_2){
   int iVar1;
@@ -18198,7 +18166,6 @@ static void auto_00940070(int *param_1, uint param_2){
 
 
 
-// addr=009407f4 size=1
 
 static void auto_009407f4(int *param_1, undefined4 param_2){
   int iVar1;
@@ -18237,7 +18204,6 @@ static void auto_009407f4(int *param_1, undefined4 param_2){
 
 
 
-// addr=00946428 size=1
 
 static void auto_00946428(int param_1, int param_2, undefined4 *param_3, undefined4 param_4, undefined4 param_5, undefined4 param_6){
   undefined4 uVar1;
@@ -18391,7 +18357,6 @@ code_r0x009464c4:
 
 
 
-// addr=0094c92c size=1
 
 static void auto_0094c92c(int param_1, int param_2){
   int iVar1;
@@ -18526,7 +18491,6 @@ code_r0x0094ca48:
 
 
 
-// addr=00952d78 size=1
 
 static void auto_00952d78(int *param_1){
   int iVar1;
@@ -18571,7 +18535,6 @@ static void auto_00952d78(int *param_1){
 
 
 
-// addr=00952e30 size=1
 
 static void auto_00952e30(int *param_1){
   int iVar1;
@@ -18616,7 +18579,6 @@ static void auto_00952e30(int *param_1){
 
 
 
-// addr=00953a3c size=1
 
 static void auto_00953a3c(int param_1, undefined4 param_2, int param_3){
   undefined4 uVar1;
@@ -18667,7 +18629,6 @@ static void auto_00953a3c(int param_1, undefined4 param_2, int param_3){
 
 
 
-// addr=00955b0c size=1
 
 static void auto_00955b0c(int param_1, int *param_2){
   undefined4 uVar1;
@@ -18726,7 +18687,6 @@ static void auto_00955b0c(int param_1, int *param_2){
 
 
 
-// addr=00956600 size=1
 
 static void auto_00956600(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, int param_5, int *param_6, undefined4 param_7, undefined4 param_8, undefined4 param_9){
   int iVar1;
@@ -18794,7 +18754,6 @@ static void auto_00956600(int param_1, undefined4 param_2, undefined4 param_3, u
 
 
 
-// addr=009568a0 size=1
 
 static void auto_009568a0(int param_1, undefined4 param_2, undefined4 param_3, int param_4){
   int iVar1;
@@ -18838,7 +18797,6 @@ static void auto_009568a0(int param_1, undefined4 param_2, undefined4 param_3, i
 
 
 
-// addr=00956d60 size=1
 
 /* WARNING: Possible PIC construction at 0x00957d38: Changing call to branch */
 /* WARNING: Possible PIC construction at 0x00958028: Changing call to branch */
@@ -19600,7 +19558,6 @@ code_r0x00956f7c:
 
 
 
-// addr=0095abe4 size=1
 
 static void auto_0095abe4(int param_1, uint param_2, undefined4 param_3){
   undefined4 *puVar1;
@@ -19723,7 +19680,6 @@ static void auto_0095abe4(int param_1, uint param_2, undefined4 param_3){
 
 
 
-// addr=0095b260 size=1
 
 static void auto_0095b260(int param_1, undefined4 param_2){
   undefined4 *puVar1;
@@ -19886,7 +19842,6 @@ code_r0x0095b43e:
 
 
 
-// addr=0095b75c size=1
 
 static void auto_0095b75c(int param_1){
   undefined4 uVar1;
@@ -19930,7 +19885,6 @@ static void auto_0095b75c(int param_1){
 
 
 
-// addr=0095d298 size=1
 
 static void auto_0095d298(int *param_1){
   undefined4 uVar1;
@@ -20257,7 +20211,6 @@ joined_r0x0095d6f6:
 
 
 
-// addr=00960688 size=1
 
 static void auto_00960688(int param_1, int *param_2){
   int iVar1;
@@ -20319,7 +20272,6 @@ static void auto_00960688(int param_1, int *param_2){
 
 
 
-// addr=00960a10 size=1
 
 static void auto_00960a10(int param_1, int param_2, int param_3){
   int *piVar1;
@@ -20508,7 +20460,6 @@ static void auto_00960a10(int param_1, int param_2, int param_3){
 
 
 
-// addr=00961840 size=1
 
 static void auto_00961840(int *param_1, int param_2){
   int iVar1;
@@ -20703,7 +20654,6 @@ code_r0x00961bd4:
 
 
 
-// addr=00961e74 size=1
 
 static void auto_00961e74(int param_1, undefined4 param_2, int param_3, undefined4 param_4){
   uint uVar1;
@@ -20842,7 +20792,6 @@ code_r0x00961f98:
 
 
 
-// addr=00963894 size=1
 
 static void auto_00963894(int *param_1, int *param_2, int param_3, uint param_4, byte param_5){
   byte bVar1;
@@ -21171,7 +21120,6 @@ joined_r0x00963d9a:
 
 
 
-// addr=009612e4 size=1
 
 static void auto_009612e4(int *param_1){
   int iVar1;

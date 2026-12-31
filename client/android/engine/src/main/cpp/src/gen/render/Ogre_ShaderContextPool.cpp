@@ -1,4 +1,4 @@
-// class: Ogre::ShaderContextPool 行为还原.
+/* class: Ogre::ShaderContextPool 行为还原. */
 // 对照 temp/trials/decompile-all/out/Ogre__ShaderContextPool.c 逐函数落地.
 // 本批只落地 newContext 两个重载及其前提(0x810 计数 + 0x804 上下文向量 + 扩容辅助),
 // 其余函数体仍是占位(见各函数注释).
@@ -18,7 +18,6 @@
 #include "gen/render/render_ptr_slot.h"
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 typedef uint64_t uint6;
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
@@ -32,7 +31,6 @@ typedef uint64_t uint6;
 static void auto_00e8088c(int param_1 = 0);
 static uintptr_t iRam00e808a0 = 0;
 
-// --- 自动反编译辅助 ---
 typedef uint64_t uint6;
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
@@ -50,7 +48,6 @@ static uintptr_t iRam00e80880 = 0;
 static uintptr_t iRam00e80884 = 0;
 static uintptr_t uRam00e80888 = 0;
 
-// --- 自动反编译辅助 ---
 typedef uint64_t uint6;
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
@@ -66,7 +63,6 @@ static uintptr_t iRam00e805cc = 0;
 static uintptr_t iRam00e805d0 = 0;
 static uintptr_t iRam00e805d4 = 0;
 
-// --- 自动反编译辅助 ---
 typedef uint64_t uint6;
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
@@ -501,7 +497,6 @@ static_assert(offsetof(Ogre::Ogre_ShaderContextPool_layout32, f0850_u32) == 2128
 static_assert(offsetof(Ogre::Ogre_ShaderContextPool_layout32, f0854_u32) == 2132, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_ShaderContextPool_layout32, f0858_u32) == 2136, "offset mismatch");
 
-// addr=00e80365 size=1
 
 static void auto_00e80364(int param_1, int *param_2, uint param_3, uint param_4){
   int iVar1;
@@ -536,7 +531,6 @@ code_r0x00e803b4:
 
 
 
-// addr=00e80545 size=1
 
 static void auto_00e80544(int param_1, undefined4 *param_2){
   int iVar1;
@@ -573,7 +567,6 @@ static void auto_00e80544(int param_1, undefined4 *param_2){
 
 
 
-// addr=00e80731 size=1
 
 static void auto_00e80730(int param_1, undefined4 param_2){
   int iVar1;
@@ -652,7 +645,6 @@ code_r0x00e8075e:
 
 
 
-// addr=00e8088d size=1
 
 static void auto_00e8088c(int param_1){
   *(undefined4 *)(*(int *)(param_1 + iRam00e808a0) + -4) = *(undefined4 *)(param_1 + 0x810);

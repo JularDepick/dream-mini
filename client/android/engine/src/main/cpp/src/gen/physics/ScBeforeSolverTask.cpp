@@ -1,7 +1,6 @@
-// class: ScBeforeSolverTask
+/* class: ScBeforeSolverTask */
 #include "gen/physics/ScBeforeSolverTask.h"
 
-// --- 自动反编译辅助 ---
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
 #endif
@@ -46,7 +45,6 @@ static_assert(offsetof(ScBeforeSolverTask_layout32, f0424_u32) == 1060, "offset 
 static_assert(offsetof(ScBeforeSolverTask_layout32, f0428_ptr) == 1064, "offset mismatch");
 static_assert(offsetof(ScBeforeSolverTask_layout32, f042c_u8) == 1068, "offset mismatch");
 
-// addr=0129caf4 size=1
 
 static void auto_0129caf4(int param_1){
   uint *puVar1;

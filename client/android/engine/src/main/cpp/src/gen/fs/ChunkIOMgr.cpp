@@ -1,4 +1,4 @@
-// class: ChunkIOMgr
+/* class: ChunkIOMgr */
 // ChunkIOMgr: 逐函数对照 temp/trials/decompile-all/out/ChunkIOMgr.c.
 #include "gen/fs/ChunkIOMgr.h"
 #include "gen/render/Ogre_OSEvent.h"
@@ -16,7 +16,6 @@ using Ogre::GetTimeStamp;
 #include "game/ClientManager.h"
 #include "game/MpGameSurvive.h"
 
-// --- 自动反编译辅助 ---
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
 #endif
@@ -33,7 +32,6 @@ static uintptr_t iRam009d031c = 0;
 static uintptr_t iRam009d0320 = 0;
 static uintptr_t uRam009d0324 = 0;
 
-// --- 自动反编译辅助 ---
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
 #endif
@@ -410,7 +408,6 @@ ChunkOnlyReadReginonFile* ChunkIOMgr::requireSingleOnlyReadChunkFile(
   return file;
 }
 
-// addr=009cf4c0 size=1
 
 static void auto_009cf4c0(undefined4 param_1, int param_2){
   int iVar1;
@@ -470,7 +467,6 @@ static void auto_009cf4c0(undefined4 param_1, int param_2){
 
 
 
-// addr=009d0278 size=1
 
 static void auto_009d0278(undefined4 param_1, int param_2){
   int iVar1;

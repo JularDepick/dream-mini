@@ -1,7 +1,6 @@
-// class: OnOverlapCreatedTask
+/* class: OnOverlapCreatedTask */
 #include "gen/physics/OnOverlapCreatedTask.h"
 
-// --- 自动反编译辅助 ---
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
 #endif
@@ -48,7 +47,6 @@ static_assert(offsetof(OnOverlapCreatedTask_layout32, f002c_ptr) == 44, "offset 
 static_assert(offsetof(OnOverlapCreatedTask_layout32, f0030_ptr) == 48, "offset mismatch");
 static_assert(offsetof(OnOverlapCreatedTask_layout32, f0034_u32) == 52, "offset mismatch");
 
-// addr=0129c8ac size=1
 
 static void auto_0129c8ac(int param_1){
   int iVar1;

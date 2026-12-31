@@ -1,8 +1,7 @@
-// class: UpdateCCDBoundsTask
+/* class: UpdateCCDBoundsTask */
 #include "gen/physics/UpdateCCDBoundsTask.h"
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 typedef uint64_t uint6;
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
@@ -81,7 +80,6 @@ void UpdateCCDBoundsTask::runInternal()
 static_assert(sizeof(UpdateCCDBoundsTask_layout32) == 4, "sizeof mismatch for UpdateCCDBoundsTask");
 static_assert(offsetof(UpdateCCDBoundsTask_layout32, f0000_vfptr) == 0, "offset mismatch");
 
-// addr=0129cf58 size=1
 
 static void auto_0129cf58(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4){
   uint uVar1;

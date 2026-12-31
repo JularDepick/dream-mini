@@ -14,7 +14,6 @@
 #include "gen/game/ContainerBuildBluePrint.h"
 #include "game/DefManager.h"
 
-// --- 自动反编译辅助 ---
 #include "stubs.h"
 // AUTO_COMPAT_DEFS
 #undef CONCAT11
@@ -56,7 +55,6 @@ extern "C" int FUN_00a379c4(...);
 
 
 
-// --- 自动反编译辅助 ---
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)((((uint16_t)(uintptr_t)(a))<<8)|(uint16_t)(uintptr_t)(b)))
 #endif
@@ -72,7 +70,6 @@ extern "C" int func_0x006881b4(...);
 extern "C" int func_0x00688924(...);
 extern "C" int func_0x006fbe3c(...);
 
-// --- 自动反编译辅助 ---
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)((((uint16_t)(uintptr_t)(a))<<8)|(uint16_t)(uintptr_t)(b)))
 #endif
@@ -100,7 +97,6 @@ static uintptr_t iRam007292c8 = 0;
 static uintptr_t iRam007292cc = 0;
 static uintptr_t uRam007292c4 = 0;
 
-// --- 自动反编译辅助 ---
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)((((uint16_t)(uintptr_t)(a))<<8)|(uint16_t)(uintptr_t)(b)))
 #endif
@@ -114,7 +110,6 @@ static void auto_006f9f8c(undefined4 param_1 = 0);
 extern "C" int func_0x00a37978(...);
 static uintptr_t iRam006f9fac = 0;
 
-// --- 自动反编译辅助 ---
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)((((uint16_t)(uintptr_t)(a))<<8)|(uint16_t)(uintptr_t)(b)))
 #endif
@@ -126,7 +121,6 @@ static uintptr_t iRam006f9fac = 0;
 #endif
 static void auto_006fdecc(undefined4 *param_1 = 0);
 
-// --- 自动反编译辅助 ---
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)((((uint16_t)(uintptr_t)(a))<<8)|(uint16_t)(uintptr_t)(b)))
 #endif
@@ -577,7 +571,6 @@ undefined4 WorldContainer::save(uintptr_t) { return 0; }
 undefined4 WorldContainer::load(uintptr_t) { return 0; }
 
 
-// addr=00728770 size=1
 
 static void auto_00728770(int *param_1, int param_2){
   int iVar1;
@@ -660,7 +653,6 @@ code_r0x0072880e:
 
 
 
-// addr=006fdecc size=1
 
 static void auto_006fdecc(undefined4 *param_1){
   *param_1 = 0;
@@ -677,7 +669,6 @@ static void auto_006fdecc(undefined4 *param_1){
 
 
 
-// addr=006f9f8c size=1
 
 static void auto_006f9f8c(undefined4 param_1){
   code *UNRECOVERED_JUMPTABLE;
@@ -693,7 +684,6 @@ static void auto_006f9f8c(undefined4 param_1){
 
 
 
-// addr=00729120 size=1
 
 static void auto_00729120(int *param_1, int param_2, int param_3, undefined4 param_4){
   int iVar1;
@@ -776,7 +766,6 @@ static void auto_00729120(int *param_1, int param_2, int param_3, undefined4 par
 
 
 
-// addr=007236e0 size=1
 
 static void auto_007236e0(int param_1, int param_2){
   int iVar1;
@@ -882,7 +871,6 @@ code_r0x007237f2:
 
 
 
-// addr=00728338 size=1
 
 /* WARNING: Removing unreachable block (ram,0x0072848e) */
 

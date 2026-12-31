@@ -1,4 +1,4 @@
-// class: Ogre::SceneManager 行为还原.
+/* class: Ogre::SceneManager 行为还原. */
 // 对照 temp/trials/decompile-all/out/Ogre__SceneManager.c 逐函数落地.
 // 指针槽口径: 4 字节槽留在对象体, 真实指针登记在 render_ptr_slot 侧表.
 //
@@ -32,7 +32,6 @@
 #include <android/log.h>
 #include "stubs.h"
 
-// --- 自动反编译辅助 ---
 typedef uint64_t uint6;
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
@@ -47,7 +46,6 @@ static void auto_00e7ca30(undefined4 param_1 = 0, int param_2 = 0);
 static uintptr_t iRam00e7ca54 = 0;
 static uintptr_t iRam00e7ca58 = 0;
 
-// --- 自动反编译辅助 ---
 typedef uint64_t uint6;
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
@@ -61,7 +59,6 @@ typedef uint64_t uint6;
 static void auto_00e7d12c(undefined4 *param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0);
 static uintptr_t iRam00e7d16c = 0;
 
-// --- 自动反编译辅助 ---
 typedef uint64_t uint6;
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
@@ -78,7 +75,6 @@ static uintptr_t iRam00e7cd48 = 0;
 static uintptr_t iRam00e7cd4c = 0;
 static uintptr_t iRam00e7cd50 = 0;
 
-// --- 自动反编译辅助 ---
 typedef uint64_t uint6;
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
@@ -1161,7 +1157,6 @@ static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, _pad_00fe) == 254, "off
 static_assert(offsetof(Ogre::Ogre_SceneManager_layout32, mUnk100) == 256, "offset mismatch");
 static_assert(sizeof(Ogre::Ogre_SceneManager_layout32) == 260, "sizeof mismatch");
 
-// addr=00e7cd55 size=1
 
 static void auto_00e7cd54(int param_1){
   int iVar1;
@@ -1262,7 +1257,6 @@ static void auto_00e7cd54(int param_1){
 
 
 
-// addr=00e7ca5d size=1
 
 static void auto_00e7ca5c(undefined4 *param_1){
   int *piVar1;
@@ -1420,7 +1414,6 @@ static void auto_00e7ca5c(undefined4 *param_1){
 
 
 
-// addr=00e7d12d size=1
 
 static void auto_00e7d12c(undefined4 *param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4){
   int iVar1;
@@ -1445,7 +1438,6 @@ static void auto_00e7d12c(undefined4 *param_1, undefined4 param_2, undefined4 pa
 
 
 
-// addr=00e7ca31 size=1
 
 static void auto_00e7ca30(undefined4 param_1, int param_2){
   int *piVar1;

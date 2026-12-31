@@ -1,7 +1,6 @@
-// class: MainTreeOBBOverlapCompoundPrunerCallback
+/* class: MainTreeOBBOverlapCompoundPrunerCallback */
 #include "gen/physics/MainTreeOBBOverlapCompoundPrunerCallback.h"
 
-// --- 自动反编译辅助 ---
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
 #endif
@@ -36,7 +35,6 @@ void MainTreeOBBOverlapCompoundPrunerCallback::invoke(float& arg0, physx::Sq::Co
 static_assert(sizeof(MainTreeOBBOverlapCompoundPrunerCallback_layout32) == 4, "sizeof mismatch for MainTreeOBBOverlapCompoundPrunerCallback");
 static_assert(offsetof(MainTreeOBBOverlapCompoundPrunerCallback_layout32, f0000_vfptr) == 0, "offset mismatch");
 
-// addr=01383868 size=1
 
 static undefined4 auto_01383868(int param_1, undefined4 param_2, int *param_3){
   undefined1 *puVar1;
