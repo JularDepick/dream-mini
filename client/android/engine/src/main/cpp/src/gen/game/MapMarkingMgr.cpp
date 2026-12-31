@@ -67,8 +67,10 @@ void MapMarkingMgr::render(Ogre::SceneRenderer* arg0, Ogre::ShaderEnvData const&
   auto_00a6de14((int)((uintptr_t)this), (undefined4)((uintptr_t)arg0), (int)((uintptr_t)&arg1));
 }
 
-void MapMarkingMgr::setOverlay(int)
+void MapMarkingMgr::setOverlay(int arg1)
 {
+  /* 原库 RenderableObject vt[29] 的派生空覆写: 未实现覆盖状态更新, 仅保留虚接口语义. */
+  (void)arg1;
 }
 
 void MapMarkingMgr::_vt30()

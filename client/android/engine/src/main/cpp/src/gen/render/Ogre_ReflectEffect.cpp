@@ -12,6 +12,77 @@
 #include "gen/render/Ogre_RenderTexture.h"
 #include "gen/render/Ogre_ShaderEnvData.h"
 #include "gen/render/render_ptr_slot.h"
+#include "stubs.h"
+
+// --- 自动反编译辅助 ---
+typedef uint64_t uint6;
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00e9a4d8(int param_1 = 0, int param_2 = 0, int *param_3 = 0);
+extern "C" int func_0x00642b80(...);
+extern "C" int func_0x00e56404(...);
+extern "C" int func_0x00e5644c(...);
+extern "C" int func_0x00e56dc0(...);
+extern "C" int func_0x00ebaffc(...);
+extern "C" int func_0x00ebb1cc(...);
+extern "C" int func_0x00ebb70c(...);
+extern "C" int func_0x00ebb714(...);
+extern "C" int func_0x01884efc(...);
+extern "C" int func_0x01885140(...);
+extern "C" int func_0x018852d8(...);
+extern "C" int func_0x0188556c(...);
+static uintptr_t iRam00e9a644 = 0;
+static uintptr_t uRam00e9a648 = 0;
+static uintptr_t uRam00e9a64c = 0;
+static uintptr_t uRam00e9a650 = 0;
+static uintptr_t uRam00e9a654 = 0;
+static uintptr_t uRam00e9a658 = 0;
+// AUTO_COMPAT_ONCE
+#ifndef AUTO_COMPAT_ONCE_DEF
+#define AUTO_COMPAT_ONCE_DEF
+#undef CONCAT11
+#undef CONCAT12
+#undef CONCAT13
+#undef CONCAT21
+#undef CONCAT22
+#undef CONCAT24
+#undef CONCAT31
+#undef CONCAT44
+#define CONCAT11(a,b) ((uint16_t)((((uint16_t)(uintptr_t)(a))<<8)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT12(a,b) ((uint32_t)((((uint32_t)(uint8_t)(uintptr_t)(a))<<16)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT13(a,b) ((uint32_t)((((uint32_t)(uint8_t)(uintptr_t)(a))<<24)|((uint32_t)(uintptr_t)(b)&0xffffffU)))
+#define CONCAT21(a,b) ((uint32_t)((((uint32_t)(uint16_t)(uintptr_t)(a))<<8)|(uint8_t)(uintptr_t)(b)))
+#define CONCAT22(a,b) ((uint32_t)((((uint32_t)(uint16_t)(uintptr_t)(a))<<16)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT24(a,b) ((uint64_t)((((uint64_t)(uint16_t)(uintptr_t)(a))<<32)|(uint32_t)(uintptr_t)(b)))
+#define CONCAT31(a,b) ((uint32_t)((((uint32_t)(uintptr_t)(a))<<8)|(uint8_t)(uintptr_t)(b)))
+#define CONCAT44(a,b) ((uint64_t)((((uint64_t)(uintptr_t)(a))<<32)|(uint32_t)(uintptr_t)(b)))
+#define CARRY1(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffULL))
+#define CARRY2(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffffULL))
+#define CARRY4(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffffffffULL))
+#define LZCOUNT(x) ((uintptr_t)__builtin_clz((unsigned int)(uintptr_t)(x)))
+#define VectorGetElement(...) ((uintptr_t)0)
+#define VectorMultiplyAccumulate(...) ((void)0)
+#define VectorAdd(...) ((uintptr_t)0)
+#define SatQ(...) ((void)0)
+#define HintPreloadData(...) ((void)0)
+typedef uint64_t uint6;
+static inline uintptr_t coprocessor_function2(...) { return 0; }
+static inline void auto_set_sub_bytes(void* base, unsigned off, unsigned width, uintptr_t val) {
+  for (unsigned i = 0; i < width; ++i) ((unsigned char*)base)[off + i] = (unsigned char)(val >> (8 * i));
+}
+static inline uintptr_t auto_get_sub_bytes(const void* base, unsigned off, unsigned width) {
+  uintptr_t v = 0;
+  for (unsigned i = 0; i < width; ++i) v |= ((uintptr_t)((const unsigned char*)base)[off + i]) << (8 * i);
+  return v;
+}
+#endif
 
 namespace Ogre {
 
@@ -163,8 +234,9 @@ void ReflectEffect::onRestoreDevice()
   SceneRenderer::onRestoreDevice();
 }
 
-void ReflectEffect::caculateReflectCamera(Ogre::SceneRenderer*, Ogre::Camera*)
+void ReflectEffect::caculateReflectCamera(Ogre::SceneRenderer* arg0, Ogre::Camera* arg1)
 {
+  auto_00e9a4d8((int)((uintptr_t)this), (int)((uintptr_t)arg0), (int *)((uintptr_t)arg1));
 }
 
 }  // namespace Ogre
@@ -180,3 +252,88 @@ static_assert(offsetof(Ogre::Ogre_ReflectEffect_layout32, mRenderTargetSlot) == 
 static_assert(offsetof(Ogre::Ogre_ReflectEffect_layout32, mExtraTextureSlot) == 728, "offset mismatch");
 static_assert(sizeof(void*) == 8 ? sizeof(Ogre::ReflectEffect) == 736 : sizeof(Ogre::ReflectEffect) == 732,
               "host sizeof must follow vptr width");
+
+// addr=00e9a4d9 size=1
+
+static void auto_00e9a4d8(int param_1, int param_2, int *param_3){
+  undefined4 uVar1;
+  int iVar2;
+  int iVar3;
+  undefined4 uVar4;
+  int iVar5;
+  int iVar6;
+  undefined4 uVar7;
+  undefined4 *puVar8;
+  int *piVar9;
+  int iStack_104;
+  int iStack_100;
+  int iStack_fc;
+  undefined4 uStack_f8;
+  int iStack_f4;
+  undefined4 uStack_f0;
+  undefined4 uStack_ec;
+  undefined4 uStack_e8;
+  undefined4 uStack_e4;
+  undefined1 auStack_e0 [48];
+  undefined4 uStack_b0;
+  undefined4 uStack_ac;
+  undefined4 uStack_a8;
+  undefined1 auStack_a0 [8];
+  undefined4 uStack_98;
+  int iStack_88;
+  undefined4 uStack_78;
+  undefined4 auStack_60 [5];
+  undefined4 uStack_4c;
+  undefined4 uStack_38;
+  int iStack_28;
+  
+  uVar7 = *(undefined4 *)(param_2 + 0x244);
+  func_0x00e56404(auStack_e0);
+  uVar1 = func_0x00ebb70c(uVar7);
+  func_0x00e5644c(auStack_a0,uVar1);
+  uVar1 = func_0x00ebb714(uVar7);
+  func_0x00e5644c(auStack_60,uVar1);
+  func_0x00e56dc0(auStack_a0,auStack_e0);
+  puVar8 = (undefined4 *)(iRam00e9a644 + 0xe9a530);
+  uVar1 = func_0x01884efc(*(undefined4 *)(param_1 + 0x2c8));
+  piVar9 = (int *)*puVar8;
+  uVar1 = func_0x01884ef8(uVar1,uStack_ac);
+  func_0x01885140(uVar1,uRam00e9a648);
+  iVar2 = func_0x0188556c();
+  iVar5 = piVar9[1];
+  func_0x01885140(uStack_a8,uRam00e9a648);
+  iVar3 = func_0x0188556c();
+  iVar6 = piVar9[2];
+  func_0x01885140(uStack_b0,uRam00e9a648);
+  iStack_104 = func_0x0188556c();
+  iStack_104 = *piVar9 + iStack_104;
+  iStack_f4 = iStack_88 + -0x80000000;
+  uStack_f8 = uStack_98;
+  uStack_f0 = uStack_78;
+  iStack_100 = iVar5 + iVar2;
+  iStack_fc = iVar6 + iVar3;
+  iVar2 = func_0x018852d8(iStack_28 + -0x80000000,uStack_38);
+  uVar1 = func_0x01885140(uStack_38,iVar2);
+  uVar7 = func_0x01884ef8(uStack_38,0x3f800000);
+  uVar1 = func_0x018852d8(uVar1,uVar7);
+  uVar7 = func_0x00642b80(uStack_4c);
+  uVar4 = func_0x018852d8(uStack_4c,auStack_60[0]);
+  uStack_ec = 0;
+  uStack_e8 = uRam00e9a64c;
+  uStack_e4 = 0;
+  func_0x00ebb1cc(param_3,&iStack_104,&uStack_f8);
+  param_3[0x42] = iVar2;
+  iVar2 = func_0x01885140(uVar1,0x40800000);
+  param_3[0x43] = iVar2;
+  func_0x00ebaffc(param_3,uVar4);
+  uVar1 = func_0x018852d8(uVar7,uRam00e9a650);
+  uVar1 = func_0x01885140(uVar1,uRam00e9a654);
+  uVar1 = func_0x01884ef8(uRam00e9a658,uVar1);
+  iVar2 = func_0x01884efc(uVar1,uVar1);
+  param_3[0x3f] = iVar2;
+  (**(code **)(*param_3 + 0x2c))(param_3,0);
+  return;
+}
+
+
+

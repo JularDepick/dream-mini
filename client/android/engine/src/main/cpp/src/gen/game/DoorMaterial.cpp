@@ -10,6 +10,67 @@
 #include "game/World.h"
 #include "ogre/core/OgreSingleton.h"
 #include <cstdio>
+#include "stubs.h"
+
+// --- 自动反编译辅助 ---
+typedef uint64_t uint6;
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00da2868(undefined4 param_1 = 0, int *param_2 = 0, undefined4 *param_3 = 0);
+extern "C" int func_0x00846d38(...);
+extern "C" int func_0x008497e8(...);
+extern "C" int func_0x008b0598(...);
+extern "C" int func_0x009092b8(...);
+extern "C" int func_0x0090932c(...);
+extern "C" int func_0x01843798(...);
+static uintptr_t iRam00da2910 = 0;
+static uintptr_t uRam00da2914 = 0;
+// AUTO_COMPAT_ONCE
+#ifndef AUTO_COMPAT_ONCE_DEF
+#define AUTO_COMPAT_ONCE_DEF
+#undef CONCAT11
+#undef CONCAT12
+#undef CONCAT13
+#undef CONCAT21
+#undef CONCAT22
+#undef CONCAT24
+#undef CONCAT31
+#undef CONCAT44
+#define CONCAT11(a,b) ((uint16_t)((((uint16_t)(uintptr_t)(a))<<8)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT12(a,b) ((uint32_t)((((uint32_t)(uint8_t)(uintptr_t)(a))<<16)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT13(a,b) ((uint32_t)((((uint32_t)(uint8_t)(uintptr_t)(a))<<24)|((uint32_t)(uintptr_t)(b)&0xffffffU)))
+#define CONCAT21(a,b) ((uint32_t)((((uint32_t)(uint16_t)(uintptr_t)(a))<<8)|(uint8_t)(uintptr_t)(b)))
+#define CONCAT22(a,b) ((uint32_t)((((uint32_t)(uint16_t)(uintptr_t)(a))<<16)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT24(a,b) ((uint64_t)((((uint64_t)(uint16_t)(uintptr_t)(a))<<32)|(uint32_t)(uintptr_t)(b)))
+#define CONCAT31(a,b) ((uint32_t)((((uint32_t)(uintptr_t)(a))<<8)|(uint8_t)(uintptr_t)(b)))
+#define CONCAT44(a,b) ((uint64_t)((((uint64_t)(uintptr_t)(a))<<32)|(uint32_t)(uintptr_t)(b)))
+#define CARRY1(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffULL))
+#define CARRY2(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffffULL))
+#define CARRY4(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffffffffULL))
+#define LZCOUNT(x) ((uintptr_t)__builtin_clz((unsigned int)(uintptr_t)(x)))
+#define VectorGetElement(...) ((uintptr_t)0)
+#define VectorMultiplyAccumulate(...) ((void)0)
+#define VectorAdd(...) ((uintptr_t)0)
+#define SatQ(...) ((void)0)
+#define HintPreloadData(...) ((void)0)
+typedef uint64_t uint6;
+static inline uintptr_t coprocessor_function2(...) { return 0; }
+static inline void auto_set_sub_bytes(void* base, unsigned off, unsigned width, uintptr_t val) {
+  for (unsigned i = 0; i < width; ++i) ((unsigned char*)base)[off + i] = (unsigned char)(val >> (8 * i));
+}
+static inline uintptr_t auto_get_sub_bytes(const void* base, unsigned off, unsigned width) {
+  uintptr_t v = 0;
+  for (unsigned i = 0; i < width; ++i) v |= ((uintptr_t)((const unsigned char*)base)[off + i]) << (8 * i);
+  return v;
+}
+#endif
 
 class VehicleWorld;
 
@@ -252,11 +313,9 @@ void DoorMaterial::onPoweredBlockChange(World* arg1, WCoord const& arg2, bool ar
   asm_->changeDistortionmesh(here);
 }
 
-void DoorMaterial::sendBroadCast(World*, WCoord const&)
+void DoorMaterial::sendBroadCast(World* arg0, WCoord const& arg1)
 {
-  /* 原库 0x00da2868: 只在非远端世界且账号管理器就绪时, 用 game::hc::PB_DoorDataHC
-     填出坐标后经 GameNetManager 广播. 该 protobuf 消息类在本仓只有前置声明,
-     拿不到构造函数与字段布局, 保持空体. */
+  auto_00da2868((undefined4)((uintptr_t)this), (int *)((uintptr_t)arg0), (undefined4 *)((uintptr_t)&arg1));
 }
 
 static_assert(sizeof(DoorMaterial_layout32) == 240, "sizeof mismatch for DoorMaterial");
@@ -273,3 +332,42 @@ static_assert(offsetof(DoorMaterial_layout32, _pad_0018) == 24, "offset mismatch
 static_assert(offsetof(DoorMaterial_layout32, _pad_002c) == 44, "offset mismatch");
 static_assert(offsetof(DoorMaterial_layout32, _pad_00ad) == 173, "offset mismatch");
 static_assert(offsetof(DoorMaterial_layout32, _pad_00bc) == 188, "offset mismatch");
+
+// addr=00da2869 size=1
+
+static void auto_00da2868(undefined4 param_1, int *param_2, undefined4 *param_3){
+  int iVar1;
+  undefined4 uVar2;
+  uint uVar3;
+  int *piVar4;
+  undefined1 auStack_24 [8];
+  uint uStack_1c;
+  int iStack_14;
+  
+  if (((param_2 != (int *)0x0) && (piVar4 = *(int **)(iRam00da2910 + 0xda2876), *piVar4 != 0)) &&
+     (iVar1 = (**(code **)(*param_2 + 8))(param_2), iVar1 == 0)) {
+    if (*(int *)(*piVar4 + 0xd4) != 0) {
+      func_0x009092b8(auStack_24);
+      uStack_1c = uStack_1c | 1;
+      if (iStack_14 == 0) {
+        iVar1 = func_0x01843798(0x1c);
+        func_0x008b0598();
+        iStack_14 = iVar1;
+      }
+      uVar3 = *(uint *)(iStack_14 + 8);
+      *(undefined4 *)(iStack_14 + 0x10) = *param_3;
+      *(uint *)(iStack_14 + 8) = uVar3 | 1;
+      *(undefined4 *)(iStack_14 + 0x14) = param_3[1];
+      *(uint *)(iStack_14 + 8) = uVar3 | 3;
+      *(undefined4 *)(iStack_14 + 0x18) = param_3[2];
+      *(uint *)(iStack_14 + 8) = uVar3 | 7;
+      uVar2 = func_0x00846d38();
+      func_0x008497e8(uVar2,uRam00da2914,auStack_24,0,1,3);
+      func_0x0090932c(auStack_24);
+    }
+  }
+  return;
+}
+
+
+

@@ -16,16 +16,72 @@
 
 // --- 自动反编译辅助 ---
 #include "stubs.h"
+
+// --- 自动反编译辅助 ---
+typedef uint64_t uint6;
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static int auto_0079f710(undefined4 *param_1 = 0);
+extern "C" int func_0x0079ec38(...);
+extern "C" int func_0x0079ede0(...);
+extern "C" int func_0x00997a98(...);
+extern "C" int func_0x009ac628(...);
+extern "C" int func_0x00a37bd8(...);
+extern "C" int FUN_006424e4(...);
+static uintptr_t iRam0079f894 = 0;
+static uintptr_t uRam0079f890 = 0;
+static uintptr_t unaff_r10 = 0;
+// AUTO_COMPAT_ONCE
+#ifndef AUTO_COMPAT_ONCE_DEF
+#define AUTO_COMPAT_ONCE_DEF
+#undef CONCAT11
+#undef CONCAT12
+#undef CONCAT13
+#undef CONCAT21
+#undef CONCAT22
+#undef CONCAT24
+#undef CONCAT31
+#undef CONCAT44
+#define CONCAT11(a,b) ((uint16_t)((((uint16_t)(uintptr_t)(a))<<8)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT12(a,b) ((uint32_t)((((uint32_t)(uint8_t)(uintptr_t)(a))<<16)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT13(a,b) ((uint32_t)((((uint32_t)(uint8_t)(uintptr_t)(a))<<24)|((uint32_t)(uintptr_t)(b)&0xffffffU)))
+#define CONCAT21(a,b) ((uint32_t)((((uint32_t)(uint16_t)(uintptr_t)(a))<<8)|(uint8_t)(uintptr_t)(b)))
+#define CONCAT22(a,b) ((uint32_t)((((uint32_t)(uint16_t)(uintptr_t)(a))<<16)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT24(a,b) ((uint64_t)((((uint64_t)(uint16_t)(uintptr_t)(a))<<32)|(uint32_t)(uintptr_t)(b)))
+#define CONCAT31(a,b) ((uint32_t)((((uint32_t)(uintptr_t)(a))<<8)|(uint8_t)(uintptr_t)(b)))
+#define CONCAT44(a,b) ((uint64_t)((((uint64_t)(uintptr_t)(a))<<32)|(uint32_t)(uintptr_t)(b)))
+#define CARRY1(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffULL))
+#define CARRY2(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffffULL))
+#define CARRY4(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffffffffULL))
+#define LZCOUNT(x) ((uintptr_t)__builtin_clz((unsigned int)(uintptr_t)(x)))
+#define VectorGetElement(...) ((uintptr_t)0)
+#define VectorMultiplyAccumulate(...) ((void)0)
+#define VectorAdd(...) ((uintptr_t)0)
+#define SatQ(...) ((void)0)
+#define HintPreloadData(...) ((void)0)
+typedef uint64_t uint6;
+static inline uintptr_t coprocessor_function2(...) { return 0; }
+static inline void auto_set_sub_bytes(void* base, unsigned off, unsigned width, uintptr_t val) {
+  for (unsigned i = 0; i < width; ++i) ((unsigned char*)base)[off + i] = (unsigned char)(val >> (8 * i));
+}
+static inline uintptr_t auto_get_sub_bytes(const void* base, unsigned off, unsigned width) {
+  uintptr_t v = 0;
+  for (unsigned i = 0; i < width; ++i) v |= ((uintptr_t)((const unsigned char*)base)[off + i]) << (8 * i);
+  return v;
+}
+#endif
 // AUTO_COMPAT_DEFS
 #define CARRY1(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffULL))
 #define CARRY2(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffffULL))
 #define CARRY4(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffffffffULL))
 #define LZCOUNT(x) ((uintptr_t)__builtin_clz((unsigned int)(uintptr_t)(x)))
-static inline uintptr_t VectorGetElement(uintptr_t a,uintptr_t b,uintptr_t c,uintptr_t d){return 0;}
-static inline void VectorMultiplyAccumulate(uintptr_t a,uintptr_t b,uintptr_t c,uintptr_t d){}
-static inline uintptr_t VectorAdd(uintptr_t a,uintptr_t b,uintptr_t c,uintptr_t d){return 0;}
-static inline void SatQ(uintptr_t a,uintptr_t b,uintptr_t c){}
-static inline void HintPreloadData(uintptr_t x){}
 typedef uint64_t uint6;
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)((((uint16_t)(uintptr_t)(a))<<8)|(uint16_t)(uintptr_t)(b)))
@@ -381,6 +437,7 @@ uint BaseSettingManager::getPlayerPermit(int, int)
 
 void BaseSettingManager::getRandomTeam()
 {
+  auto_0079f710((undefined4 *)((uintptr_t)this));
 }
 
 // ---- getTeamAssignMode @ 0079edd0
@@ -1386,6 +1443,137 @@ static void auto_007a33a0(int *param_1, int param_2, undefined1 param_3, undefin
     }
   }
   return;
+}
+
+
+
+
+// addr=0079f710 size=1
+
+/* WARNING: Control flow encountered bad instruction data */
+
+static int auto_0079f710(undefined4 *param_1){
+  undefined4 *puVar1;
+  int iVar2;
+  int *piVar3;
+  int *piVar4;
+  uint uVar5;
+  int *piVar6;
+  int iVar7;
+  int *piVar8;
+  uint uVar9;
+  int *unaff_r10;
+  int *piStack_50;
+  int *piStack_4c;
+  undefined4 uStack_48;
+  int aiStack_44 [8];
+  
+  puVar1 = (undefined4 *)func_0x0079ede0(param_1,0);
+  piVar8 = (int *)*puVar1;
+  piVar3 = (int *)puVar1[1];
+  uVar5 = (intptr_t)piVar3 - (intptr_t)piVar8 >> 2;
+  if (uVar5 == 0) {
+    unaff_r10 = (int *)0x0;
+    if (piVar8 == piVar3) {
+      return 0;
+    }
+  }
+  else {
+    if (uRam0079f890 < uVar5) goto code_r0x0079f874;
+    unaff_r10 = (int *)func_0x00a37a0c();
+    piVar8 = (int *)*puVar1;
+    piVar3 = (int *)puVar1[1];
+    if (piVar8 == piVar3) {
+      iVar2 = 0;
+      goto code_r0x0079f80a;
+    }
+  }
+  piVar4 = unaff_r10;
+  piVar6 = piVar8;
+  do {
+    if (piVar4 != (int *)0x0) {
+      *piVar4 = *piVar6;
+    }
+    piVar6 = piVar6 + 1;
+    piVar4 = piVar4 + 1;
+  } while (piVar3 != piVar6);
+  piVar3 = unaff_r10 + ((uintptr_t)((intptr_t)piVar3 - (intptr_t)(piVar8 + 1)) >> 2) + 1;
+  iVar7 = (intptr_t)piVar3 - (intptr_t)unaff_r10 >> 2;
+  iVar2 = 0;
+  if (iVar7 != 0) {
+    if (iVar7 == 1) {
+      iVar2 = *unaff_r10;
+      func_0x00a379c4(unaff_r10);
+      return iVar2;
+    }
+    aiStack_44[0] = 0;
+    aiStack_44[1] = 0;
+    aiStack_44[2] = 0;
+    aiStack_44[3] = 0;
+    aiStack_44[4] = 0;
+    aiStack_44[5] = 0;
+    aiStack_44[6] = 0;
+    piStack_50 = (int *)0x0;
+    piStack_4c = (int *)0x0;
+    uStack_48 = 0;
+    func_0x009ac628(*param_1,&piStack_50);
+    piVar8 = piStack_50;
+    if ((intptr_t)piStack_4c - (intptr_t)piStack_50 >> 2 != 0) {
+      do {
+        uVar5 = *(uint *)(*piVar8 + 0x1c4);
+        if (uVar5 < 7) {
+          aiStack_44[uVar5] = aiStack_44[uVar5] + 1;
+        }
+        piVar8 = piVar8 + 1;
+      } while (piStack_4c != piVar8);
+    }
+    piVar8 = unaff_r10;
+    while (piVar8 != piVar3) {
+      while (iVar7 = aiStack_44[*piVar8], iVar2 = func_0x0079ec38(param_1,*piVar8), iVar7 < iVar2) {
+        piVar8 = piVar8 + 1;
+        if (piVar8 == piVar3) goto code_r0x0079f7e0;
+      }
+      if ((piVar8 + 1 == piVar3) || ((intptr_t)piVar3 - (intptr_t)(piVar8 + 1) >> 2 == 0)) {
+        piVar3 = piVar3 + -1;
+      }
+      else {
+        FUN_006424e4(piVar8);
+        piVar3 = piVar3 + -1;
+      }
+    }
+code_r0x0079f7e0:
+    if (piVar8 == unaff_r10) {
+      iVar2 = 0;
+    }
+    else {
+      uVar9 = (intptr_t)piVar8 - (intptr_t)unaff_r10 >> 2;
+      uVar5 = func_0x00997a98(uVar9);
+      if (uVar9 <= uVar5) {
+        func_0x00a37b48(iRam0079f894 + 0x79f872,uVar5,uVar9);
+code_r0x0079f874:
+        func_0x00a37bd8();
+        if (piStack_50 != (int *)0x0) {
+          func_0x00a379c4();
+        }
+        if (unaff_r10 != (int *)0x0) {
+          func_0x00a379c4(unaff_r10);
+        }
+        func_0x00a37984();
+                    /* WARNING: Bad instruction - Truncating control flow here */
+        halt_baddata();
+      }
+      iVar2 = unaff_r10[uVar5];
+    }
+    if (piStack_50 != (int *)0x0) {
+      func_0x00a379c4();
+    }
+  }
+  if (unaff_r10 == (int *)0x0) {
+    return iVar2;
+  }
+code_r0x0079f80a:
+  func_0x00a379c4(unaff_r10);
+  return iVar2;
 }
 
 

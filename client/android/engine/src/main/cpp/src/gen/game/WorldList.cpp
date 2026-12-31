@@ -7,16 +7,68 @@
 
 // --- 自动反编译辅助 ---
 #include "stubs.h"
+
+// --- 自动反编译辅助 ---
+typedef uint64_t uint6;
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00a33bf0();
+static uintptr_t iRam00a33c94 = 0;
+static uintptr_t iRam00a33c98 = 0;
+static uintptr_t in_r3 = 0;
+static uintptr_t in_stack_00000000 = 0;
+static uintptr_t in_stack_00000004 = 0;
+// AUTO_COMPAT_ONCE
+#ifndef AUTO_COMPAT_ONCE_DEF
+#define AUTO_COMPAT_ONCE_DEF
+#undef CONCAT11
+#undef CONCAT12
+#undef CONCAT13
+#undef CONCAT21
+#undef CONCAT22
+#undef CONCAT24
+#undef CONCAT31
+#undef CONCAT44
+#define CONCAT11(a,b) ((uint16_t)((((uint16_t)(uintptr_t)(a))<<8)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT12(a,b) ((uint32_t)((((uint32_t)(uint8_t)(uintptr_t)(a))<<16)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT13(a,b) ((uint32_t)((((uint32_t)(uint8_t)(uintptr_t)(a))<<24)|((uint32_t)(uintptr_t)(b)&0xffffffU)))
+#define CONCAT21(a,b) ((uint32_t)((((uint32_t)(uint16_t)(uintptr_t)(a))<<8)|(uint8_t)(uintptr_t)(b)))
+#define CONCAT22(a,b) ((uint32_t)((((uint32_t)(uint16_t)(uintptr_t)(a))<<16)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT24(a,b) ((uint64_t)((((uint64_t)(uint16_t)(uintptr_t)(a))<<32)|(uint32_t)(uintptr_t)(b)))
+#define CONCAT31(a,b) ((uint32_t)((((uint32_t)(uintptr_t)(a))<<8)|(uint8_t)(uintptr_t)(b)))
+#define CONCAT44(a,b) ((uint64_t)((((uint64_t)(uintptr_t)(a))<<32)|(uint32_t)(uintptr_t)(b)))
+#define CARRY1(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffULL))
+#define CARRY2(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffffULL))
+#define CARRY4(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffffffffULL))
+#define LZCOUNT(x) ((uintptr_t)__builtin_clz((unsigned int)(uintptr_t)(x)))
+#define VectorGetElement(...) ((uintptr_t)0)
+#define VectorMultiplyAccumulate(...) ((void)0)
+#define VectorAdd(...) ((uintptr_t)0)
+#define SatQ(...) ((void)0)
+#define HintPreloadData(...) ((void)0)
+typedef uint64_t uint6;
+static inline uintptr_t coprocessor_function2(...) { return 0; }
+static inline void auto_set_sub_bytes(void* base, unsigned off, unsigned width, uintptr_t val) {
+  for (unsigned i = 0; i < width; ++i) ((unsigned char*)base)[off + i] = (unsigned char)(val >> (8 * i));
+}
+static inline uintptr_t auto_get_sub_bytes(const void* base, unsigned off, unsigned width) {
+  uintptr_t v = 0;
+  for (unsigned i = 0; i < width; ++i) v |= ((uintptr_t)((const unsigned char*)base)[off + i]) << (8 * i);
+  return v;
+}
+#endif
 // AUTO_COMPAT_DEFS
 #define CARRY1(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffULL))
 #define CARRY2(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffffULL))
 #define CARRY4(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffffffffULL))
 #define LZCOUNT(x) ((uintptr_t)__builtin_clz((unsigned int)(uintptr_t)(x)))
-static inline uintptr_t VectorGetElement(uintptr_t a,uintptr_t b,uintptr_t c,uintptr_t d){return 0;}
-static inline void VectorMultiplyAccumulate(uintptr_t a,uintptr_t b,uintptr_t c,uintptr_t d){}
-static inline uintptr_t VectorAdd(uintptr_t a,uintptr_t b,uintptr_t c,uintptr_t d){return 0;}
-static inline void SatQ(uintptr_t a,uintptr_t b,uintptr_t c){}
-static inline void HintPreloadData(uintptr_t x){}
 typedef uint64_t uint6;
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)((((uint16_t)(uintptr_t)(a))<<8)|(uint16_t)(uintptr_t)(b)))
@@ -404,8 +456,9 @@ void WorldList::updateMy(tagCSMyOWList const& arg0)
   auto_00a33a34((int *)((uintptr_t)this), (int *)((uintptr_t)&arg0));
 }
 
-void WorldList::updateWorldShare(long long, int, int)
+void WorldList::updateWorldShare(long long arg0, int arg1, int arg2)
 {
+  auto_00a33bf0();
 }
 
 static_assert(sizeof(WorldList_layout32) == 12, "sizeof mismatch for WorldList");
@@ -693,6 +746,61 @@ static void auto_00a346e4(int param_1, undefined4 *param_2){
     uVar2 = *(ushort *)(param_2 + 0x16);
   }
   func_0x0064237c(puVar1 + 0x2a,(intptr_t)param_2 + 0x5a,uVar2);
+  return;
+}
+
+
+
+
+// addr=00a33bf1 size=1
+
+static void auto_00a33bf0(){
+  int iVar1;
+  undefined4 in_r3;
+  int iVar2;
+  undefined4 *puVar3;
+  int iVar4;
+  int in_stack_00000000;
+  int in_stack_00000004;
+  
+  iVar1 = func_0x00a33b98();
+  iVar4 = iRam00a33c94 + 0xa33c00;
+  if (iVar1 != 0) {
+    if ((-1 < in_stack_00000000) && (iVar2 = *(int *)(iVar1 + 0x30), iVar2 != in_stack_00000000)) {
+      if (in_stack_00000000 == 1) {
+        func_0x00afd918(**(undefined4 **)(iVar4 + iRam00a33c98),1,1,
+                        *(undefined4 **)(iVar4 + iRam00a33c98),in_r3);
+        *(undefined4 *)(iVar1 + 0x30) = 1;
+      }
+      else if (in_stack_00000000 == 0) {
+        func_0x00afd918(**(undefined4 **)(iVar4 + iRam00a33c98),1,2,
+                        *(undefined4 **)(iVar4 + iRam00a33c98),in_r3);
+        *(undefined4 *)(iVar1 + 0x30) = 0;
+      }
+      else if (in_stack_00000000 == 2) {
+        if (iVar2 == 3) {
+          puVar3 = *(undefined4 **)(iVar4 + iRam00a33c98);
+          func_0x00afd918(*puVar3,1,0,iRam00a33c98,in_r3);
+        }
+        else {
+          puVar3 = *(undefined4 **)(iVar4 + iRam00a33c98);
+        }
+        func_0x00afdcb4(*puVar3);
+        *(undefined4 *)(iVar1 + 0x30) = 2;
+      }
+      else {
+        if ((in_stack_00000000 == 3) && (iVar2 == 2)) {
+          func_0x00afd918(**(undefined4 **)(iVar4 + iRam00a33c98),1,0,
+                          *(undefined4 **)(iVar4 + iRam00a33c98),in_r3);
+        }
+        *(int *)(iVar1 + 0x30) = in_stack_00000000;
+      }
+    }
+    if ((-1 < in_stack_00000004) && (*(int *)(iVar1 + 0x50) != in_stack_00000004)) {
+      func_0x00afdcb4(**(undefined4 **)(iVar4 + iRam00a33c98));
+      *(int *)(iVar1 + 0x50) = in_stack_00000004;
+    }
+  }
   return;
 }
 

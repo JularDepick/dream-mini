@@ -11,6 +11,78 @@
 #include <cstring>
 #include <new>
 #include "gen/game/ChunkViewer.h"
+#include "stubs.h"
+
+// --- 自动反编译辅助 ---
+typedef uint64_t uint6;
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00a2bdcc();
+extern "C" int func_0x0067e844(...);
+extern "C" int func_0x0067eb38(...);
+extern "C" int func_0x00eade10(...);
+extern "C" int func_0x00eade50(...);
+extern "C" int func_0x00eade94(...);
+extern "C" int func_0x00eae13c(...);
+extern "C" int func_0x00ee00f4(...);
+extern "C" int func_0x00fc8c0c(...);
+extern "C" int func_0x018852d8(...);
+extern "C" int FUN_00fc56e4(...);
+static uintptr_t iRam00a2be94 = 0;
+static uintptr_t iRam00a2be98 = 0;
+static uintptr_t iRam00a2be9c = 0;
+static uintptr_t iRam00a2bea0 = 0;
+static uintptr_t iRam00a2bea4 = 0;
+static uintptr_t iRam00a2beac = 0;
+static uintptr_t iRam00a2beb0 = 0;
+static uintptr_t iRam00a2beb4 = 0;
+static uintptr_t uRam00a2bea8 = 0;
+// AUTO_COMPAT_ONCE
+#ifndef AUTO_COMPAT_ONCE_DEF
+#define AUTO_COMPAT_ONCE_DEF
+#undef CONCAT11
+#undef CONCAT12
+#undef CONCAT13
+#undef CONCAT21
+#undef CONCAT22
+#undef CONCAT24
+#undef CONCAT31
+#undef CONCAT44
+#define CONCAT11(a,b) ((uint16_t)((((uint16_t)(uintptr_t)(a))<<8)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT12(a,b) ((uint32_t)((((uint32_t)(uint8_t)(uintptr_t)(a))<<16)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT13(a,b) ((uint32_t)((((uint32_t)(uint8_t)(uintptr_t)(a))<<24)|((uint32_t)(uintptr_t)(b)&0xffffffU)))
+#define CONCAT21(a,b) ((uint32_t)((((uint32_t)(uint16_t)(uintptr_t)(a))<<8)|(uint8_t)(uintptr_t)(b)))
+#define CONCAT22(a,b) ((uint32_t)((((uint32_t)(uint16_t)(uintptr_t)(a))<<16)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT24(a,b) ((uint64_t)((((uint64_t)(uint16_t)(uintptr_t)(a))<<32)|(uint32_t)(uintptr_t)(b)))
+#define CONCAT31(a,b) ((uint32_t)((((uint32_t)(uintptr_t)(a))<<8)|(uint8_t)(uintptr_t)(b)))
+#define CONCAT44(a,b) ((uint64_t)((((uint64_t)(uintptr_t)(a))<<32)|(uint32_t)(uintptr_t)(b)))
+#define CARRY1(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffULL))
+#define CARRY2(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffffULL))
+#define CARRY4(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffffffffULL))
+#define LZCOUNT(x) ((uintptr_t)__builtin_clz((unsigned int)(uintptr_t)(x)))
+#define VectorGetElement(...) ((uintptr_t)0)
+#define VectorMultiplyAccumulate(...) ((void)0)
+#define VectorAdd(...) ((uintptr_t)0)
+#define SatQ(...) ((void)0)
+#define HintPreloadData(...) ((void)0)
+typedef uint64_t uint6;
+static inline uintptr_t coprocessor_function2(...) { return 0; }
+static inline void auto_set_sub_bytes(void* base, unsigned off, unsigned width, uintptr_t val) {
+  for (unsigned i = 0; i < width; ++i) ((unsigned char*)base)[off + i] = (unsigned char)(val >> (8 * i));
+}
+static inline uintptr_t auto_get_sub_bytes(const void* base, unsigned off, unsigned width) {
+  uintptr_t v = 0;
+  for (unsigned i = 0; i < width; ++i) v |= ((uintptr_t)((const unsigned char*)base)[off + i]) << (8 * i);
+  return v;
+}
+#endif
 
 // --- 自动反编译辅助 ---
 #ifndef CONCAT11
@@ -26,7 +98,6 @@ static void auto_00a2ba6c(int param_1 = 0, undefined4 param_2 = 0);
 extern "C" int func_0x009ac3e0(...);
 extern "C" int func_0x00e59b28(...);
 extern "C" int func_0x00e5c360(...);
-extern "C" int func_0x01884ef8(...);
 extern "C" int func_0x01884efc(...);
 extern "C" int func_0x01885094(...);
 extern "C" int func_0x01885140(...);
@@ -124,8 +195,9 @@ static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 
 // ---- applayGameSetData @ 00a2bdcc
-void MainMenuStage::applayGameSetData(bool)
+void MainMenuStage::applayGameSetData(bool arg0)
 {
+  auto_00a2bdcc();
 }
 
 // ---- beginGame @ 00a2b844
@@ -568,6 +640,64 @@ code_r0x00a2bad8:
   uVar2 = func_0x018855c8();
   (**(code **)(**(int **)(param_1 + 0x14) + 0x2c))(*(int **)(param_1 + 0x14),uVar2);
   func_0x009ac3e0(*(undefined4 *)(param_1 + 0x24),param_2);
+  return;
+}
+
+
+
+
+// addr=00a2bdcd size=1
+
+static void auto_00a2bdcc(){
+  undefined4 *puVar1;
+  int iVar2;
+  undefined4 uVar3;
+  undefined4 *puVar4;
+  int iVar5;
+  int iVar6;
+  int iStack_20;
+  int aiStack_1c [2];
+  
+  iVar5 = iRam00a2be94 + 0xa2bdda;
+  puVar4 = *(undefined4 **)(iVar5 + iRam00a2be98);
+  func_0x0067eb38(*puVar4,0x3f800000);
+  puVar1 = (undefined4 *)func_0x00fc8c0c();
+  iVar2 = (**(code **)*puVar1)();
+  if (iVar2 != 0) {
+    uVar3 = func_0x00fc8c0c();
+    FUN_00fc56e4(uVar3,0);
+  }
+  aiStack_1c[0] = func_0x00eae13c(*puVar4);
+  iStack_20 = func_0x00eade10(aiStack_1c,iRam00a2be9c + 0xa2be00);
+  if (iStack_20 != 0) {
+    aiStack_1c[0] = func_0x00eade10(&iStack_20,iRam00a2bea0 + 0xa2be12);
+    if (aiStack_1c[0] != 0) {
+      iVar6 = iRam00a2bea4 + 0xa2be22;
+      iVar2 = func_0x00eade94(aiStack_1c,iVar6);
+      if (iVar2 == 10) {
+        (**(code **)(*(int *)**(undefined4 **)(iVar5 + iRam00a2beb4) + 0x48))
+                  ((int *)**(undefined4 **)(iVar5 + iRam00a2beb4),iVar6,0);
+        uVar3 = 0;
+      }
+      else {
+        uVar3 = func_0x01885094();
+        uVar3 = func_0x018852d8(uVar3,uRam00a2bea8);
+      }
+      iVar2 = iRam00a2beac;
+      func_0x00ee00f4(uVar3);
+      iVar6 = func_0x00eade50(aiStack_1c,iVar2 + 0xa2be3e);
+      if (iVar6 != 0) {
+        iVar2 = func_0x00eade94(aiStack_1c,iVar2 + 0xa2be3e);
+        if (iVar2 == 0) {
+          **(undefined1 **)(iVar5 + iRam00a2beb0) = 1;
+        }
+        else {
+          **(undefined1 **)(iVar5 + iRam00a2beb0) = 0;
+        }
+      }
+    }
+  }
+  func_0x0067e844(*puVar4);
   return;
 }
 

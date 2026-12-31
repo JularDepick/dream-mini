@@ -2,6 +2,61 @@
 // class: SpringFestivalActivityMgr
 #include "gen/game/SpringFestivalActivityMgr.h"
 #include "gen/th_abi.h"
+#include "stubs.h"
+
+// --- 自动反编译辅助 ---
+typedef uint64_t uint6;
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00fa5a88(int *param_1 = 0);
+extern "C" int func_0x00fa588c(...);
+extern "C" int func_0x018414b4(...);
+// AUTO_COMPAT_ONCE
+#ifndef AUTO_COMPAT_ONCE_DEF
+#define AUTO_COMPAT_ONCE_DEF
+#undef CONCAT11
+#undef CONCAT12
+#undef CONCAT13
+#undef CONCAT21
+#undef CONCAT22
+#undef CONCAT24
+#undef CONCAT31
+#undef CONCAT44
+#define CONCAT11(a,b) ((uint16_t)((((uint16_t)(uintptr_t)(a))<<8)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT12(a,b) ((uint32_t)((((uint32_t)(uint8_t)(uintptr_t)(a))<<16)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT13(a,b) ((uint32_t)((((uint32_t)(uint8_t)(uintptr_t)(a))<<24)|((uint32_t)(uintptr_t)(b)&0xffffffU)))
+#define CONCAT21(a,b) ((uint32_t)((((uint32_t)(uint16_t)(uintptr_t)(a))<<8)|(uint8_t)(uintptr_t)(b)))
+#define CONCAT22(a,b) ((uint32_t)((((uint32_t)(uint16_t)(uintptr_t)(a))<<16)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT24(a,b) ((uint64_t)((((uint64_t)(uint16_t)(uintptr_t)(a))<<32)|(uint32_t)(uintptr_t)(b)))
+#define CONCAT31(a,b) ((uint32_t)((((uint32_t)(uintptr_t)(a))<<8)|(uint8_t)(uintptr_t)(b)))
+#define CONCAT44(a,b) ((uint64_t)((((uint64_t)(uintptr_t)(a))<<32)|(uint32_t)(uintptr_t)(b)))
+#define CARRY1(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffULL))
+#define CARRY2(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffffULL))
+#define CARRY4(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffffffffULL))
+#define LZCOUNT(x) ((uintptr_t)__builtin_clz((unsigned int)(uintptr_t)(x)))
+#define VectorGetElement(...) ((uintptr_t)0)
+#define VectorMultiplyAccumulate(...) ((void)0)
+#define VectorAdd(...) ((uintptr_t)0)
+#define SatQ(...) ((void)0)
+#define HintPreloadData(...) ((void)0)
+typedef uint64_t uint6;
+static inline uintptr_t coprocessor_function2(...) { return 0; }
+static inline void auto_set_sub_bytes(void* base, unsigned off, unsigned width, uintptr_t val) {
+  for (unsigned i = 0; i < width; ++i) ((unsigned char*)base)[off + i] = (unsigned char)(val >> (8 * i));
+}
+static inline uintptr_t auto_get_sub_bytes(const void* base, unsigned off, unsigned width) {
+  uintptr_t v = 0;
+  for (unsigned i = 0; i < width; ++i) v |= ((uintptr_t)((const unsigned char*)base)[off + i]) << (8 * i);
+  return v;
+}
+#endif
 
 // --- 自动反编译辅助 ---
 #ifndef CONCAT11
@@ -14,10 +69,8 @@
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
 static undefined4 auto_00fa5c00(undefined4 param_1 = 0, int param_2 = 0, int param_3 = 0);
-extern "C" int func_0x00642448(...);
 extern "C" int func_0x00680ab4(...);
 extern "C" int func_0x006881b4(...);
-extern "C" int func_0x0068842c(...);
 extern "C" int func_0x00688924(...);
 extern "C" int func_0x007302a4(...);
 extern "C" int func_0x0073c2ac(...);
@@ -109,6 +162,7 @@ undefined4 SpringFestivalActivityMgr::loadSpringFestivalActivityFBS(int, int)
 
 void SpringFestivalActivityMgr::reset()
 {
+  auto_00fa5a88((int *)((uintptr_t)this));
 }
 
 undefined4 SpringFestivalActivityMgr::saveSpringFestivalActivityFBS()
@@ -345,6 +399,81 @@ code_r0x00fa5d40:
   uVar2 = func_0x00998850(auStack_120,puStack_150,(iStack_154 - (intptr_t)puStack_150) + iStack_158,0);
   func_0x007302a4(auStack_15c);
   return uVar2;
+}
+
+
+
+
+// addr=00fa5a89 size=1
+
+/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Removing unreachable block (ram,0x00fa5b54) */
+/* WARNING: Removing unreachable block (ram,0x00fa5b82) */
+/* WARNING: Removing unreachable block (ram,0x00fa5b8c) */
+/* WARNING: Removing unreachable block (ram,0x00fa5b90) */
+/* WARNING: Removing unreachable block (ram,0x00fa5b58) */
+/* WARNING: Removing unreachable block (ram,0x00fa5b04) */
+/* WARNING: Removing unreachable block (ram,0x00fa5b08) */
+/* WARNING: Removing unreachable block (ram,0x00fa5b0c) */
+/* WARNING: Removing unreachable block (ram,0x00fa5b14) */
+/* WARNING: Removing unreachable block (ram,0x00fa5b1c) */
+
+static void auto_00fa5a88(int *param_1){
+  int *piVar1;
+  int iVar2;
+  int *piVar3;
+  int *piVar4;
+  int iVar5;
+  int iStack_38;
+  int iStack_34;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
+  
+  piVar4 = (int *)param_1[1];
+  piVar1 = (int *)*param_1;
+  for (piVar3 = piVar1; piVar3 != piVar4; piVar3 = piVar3 + 4) {
+    if (piVar3[1] != 0) {
+      func_0x018414b4();
+    }
+  }
+  param_1[1] = (intptr_t)piVar1;
+  iVar5 = 0;
+  while( true ) {
+    iStack_34 = 0;
+    uStack_30 = 0;
+    uStack_2c = 0;
+    iStack_38 = iVar5;
+    if (piVar1 == (int *)param_1[2]) {
+      func_0x00fa588c(param_1,&iStack_38);
+    }
+    else {
+      if (piVar1 == (int *)0x0) {
+        iVar2 = 0;
+      }
+      else {
+        *piVar1 = iVar5;
+        piVar1[2] = 0;
+        piVar1[1] = 0;
+        piVar1[3] = 0;
+        piVar1[1] = 0;
+        piVar1[2] = 0;
+        piVar1[3] = 0;
+        piVar1[2] = 0;
+        iVar2 = param_1[1];
+      }
+      uStack_2c = 0;
+      uStack_30 = 0;
+      iStack_34 = 0;
+      param_1[1] = iVar2 + 0x10;
+    }
+    if (iStack_34 != 0) {
+      func_0x018414b4(iStack_34);
+    }
+    iVar5 = iVar5 + 1;
+    if (iVar5 == 0x14) break;
+    piVar1 = (int *)param_1[1];
+  }
+  return;
 }
 
 

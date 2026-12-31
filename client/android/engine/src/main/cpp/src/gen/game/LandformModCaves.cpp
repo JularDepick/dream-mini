@@ -3,6 +3,62 @@
 #include "gen/game/LandformModCaves.h"
 #include "gen/th_abi.h"
 #include "game/gp8_rt.h"
+#include "stubs.h"
+
+// --- 自动反编译辅助 ---
+typedef uint64_t uint6;
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00e12a50(int param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0, undefined4 param_5 = 0, undefined4 param_6 = 0, undefined4 param_7 = 0);
+static uintptr_t uRam00e12ac0 = 0;
+static uintptr_t in_stack_00000020 = 0;
+static uintptr_t in_stack_00000024 = 0;
+// AUTO_COMPAT_ONCE
+#ifndef AUTO_COMPAT_ONCE_DEF
+#define AUTO_COMPAT_ONCE_DEF
+#undef CONCAT11
+#undef CONCAT12
+#undef CONCAT13
+#undef CONCAT21
+#undef CONCAT22
+#undef CONCAT24
+#undef CONCAT31
+#undef CONCAT44
+#define CONCAT11(a,b) ((uint16_t)((((uint16_t)(uintptr_t)(a))<<8)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT12(a,b) ((uint32_t)((((uint32_t)(uint8_t)(uintptr_t)(a))<<16)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT13(a,b) ((uint32_t)((((uint32_t)(uint8_t)(uintptr_t)(a))<<24)|((uint32_t)(uintptr_t)(b)&0xffffffU)))
+#define CONCAT21(a,b) ((uint32_t)((((uint32_t)(uint16_t)(uintptr_t)(a))<<8)|(uint8_t)(uintptr_t)(b)))
+#define CONCAT22(a,b) ((uint32_t)((((uint32_t)(uint16_t)(uintptr_t)(a))<<16)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT24(a,b) ((uint64_t)((((uint64_t)(uint16_t)(uintptr_t)(a))<<32)|(uint32_t)(uintptr_t)(b)))
+#define CONCAT31(a,b) ((uint32_t)((((uint32_t)(uintptr_t)(a))<<8)|(uint8_t)(uintptr_t)(b)))
+#define CONCAT44(a,b) ((uint64_t)((((uint64_t)(uintptr_t)(a))<<32)|(uint32_t)(uintptr_t)(b)))
+#define CARRY1(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffULL))
+#define CARRY2(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffffULL))
+#define CARRY4(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffffffffULL))
+#define LZCOUNT(x) ((uintptr_t)__builtin_clz((unsigned int)(uintptr_t)(x)))
+#define VectorGetElement(...) ((uintptr_t)0)
+#define VectorMultiplyAccumulate(...) ((void)0)
+#define VectorAdd(...) ((uintptr_t)0)
+#define SatQ(...) ((void)0)
+#define HintPreloadData(...) ((void)0)
+typedef uint64_t uint6;
+static inline uintptr_t coprocessor_function2(...) { return 0; }
+static inline void auto_set_sub_bytes(void* base, unsigned off, unsigned width, uintptr_t val) {
+  for (unsigned i = 0; i < width; ++i) ((unsigned char*)base)[off + i] = (unsigned char)(val >> (8 * i));
+}
+static inline uintptr_t auto_get_sub_bytes(const void* base, unsigned off, unsigned width) {
+  uintptr_t v = 0;
+  for (unsigned i = 0; i < width; ++i) v |= ((uintptr_t)((const unsigned char*)base)[off + i]) << (8 * i);
+  return v;
+}
+#endif
 
 // --- 自动反编译辅助 ---
 #ifndef CONCAT11
@@ -15,8 +71,6 @@
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
 static void auto_00e12010(int *param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0, int param_5 = 0, int param_6 = 0, int *param_7 = 0, undefined4 param_8 = 0, undefined4 param_9 = 0, undefined4 param_10 = 0, undefined4 param_11 = 0, undefined4 param_12 = 0, undefined4 param_13 = 0, undefined4 param_14 = 0, undefined4 param_15 = 0, undefined4 param_16 = 0, undefined4 param_17 = 0, int param_18 = 0, int param_19 = 0, undefined4 param_20 = 0, undefined4 param_21 = 0, undefined4 param_22 = 0);
-extern "C" int func_0x0064255c(...);
-extern "C" int func_0x00642568(...);
 extern "C" int func_0x006429ac(...);
 extern "C" int func_0x009d3774(...);
 extern "C" int func_0x00abd76c(...);
@@ -81,7 +135,6 @@ extern "C" int func_0x009d36ac(...);
 extern "C" int func_0x00e12010(...);
 extern "C" int func_0x01884338(...);
 extern "C" int func_0x018846f0(...);
-extern "C" int func_0x01884ef8(...);
 extern "C" int func_0x01884efc(...);
 extern "C" int func_0x01885140(...);
 extern "C" int FUN_00e12a50(...);
@@ -136,8 +189,9 @@ void LandformModCaves::generateCaveNode(long long arg0, int arg1, int arg2, Chun
   auto_00e12010((int *)((uintptr_t)this), (undefined4)((uintptr_t)&arg0), (undefined4)((uintptr_t)(arg1)), (undefined4)((uintptr_t)(arg2)), (int)((uintptr_t)&arg3), (int)((uintptr_t)(arg4)), (int *)((uintptr_t)(arg5)), (undefined4)((uintptr_t)(arg6)), (undefined4)((uintptr_t)(arg7)), (undefined4)((uintptr_t)(arg8)), (undefined4)((uintptr_t)(arg9)), (undefined4)((uintptr_t)(arg10)), (undefined4)((uintptr_t)(arg11)), (undefined4)((uintptr_t)(arg12)));
 }
 
-void LandformModCaves::generateLargeCaveNode(long long, int, int, ChunkGenData&, double, double, double)
+void LandformModCaves::generateLargeCaveNode(long long arg0, int arg1, int arg2, ChunkGenData& arg3, double arg4, double arg5, double arg6)
 {
+  auto_00e12a50((int)((uintptr_t)this), (undefined4)((uintptr_t)&arg0), (undefined4)((uintptr_t)(arg1)), (undefined4)((uintptr_t)(arg2)), (undefined4)((uintptr_t)&arg3), (undefined4)((uintptr_t)(arg4)), (undefined4)((uintptr_t)(arg5)));
 }
 
 static_assert(sizeof(LandformModCaves_layout32) == 52, "sizeof mismatch for LandformModCaves");
@@ -672,6 +726,25 @@ code_r0x00e12808:
       iStack_a4 = iStack_a4 + -1;
     } while (param_18 != param_19);
   }
+  return;
+}
+
+
+
+
+// addr=00e12a51 size=1
+
+static void auto_00e12a50(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5, undefined4 param_6, undefined4 param_7){
+  undefined4 uVar1;
+  undefined4 extraout_r1;
+  undefined4 in_stack_00000020;
+  undefined4 in_stack_00000024;
+  
+  uVar1 = func_0x009d36ac(param_1 + 8);
+  uVar1 = func_0x01885140(uVar1,uRam00e12ac0,in_stack_00000020,in_stack_00000024,param_5,param_6,
+                          param_7);
+  func_0x01884efc(uVar1,0x3f800000);
+  func_0x00e12010(param_1,extraout_r1,param_3,param_4);
   return;
 }
 

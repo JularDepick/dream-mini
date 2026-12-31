@@ -16,6 +16,74 @@ extern "C" int stub_func_0x018722e4(...);
 #include "gen/game/LayoutFrame.h"
 #include "gen/game/SlidingFrame.h"
 #include "gen/game/UIObject.h"
+#include "stubs.h"
+
+// --- 自动反编译辅助 ---
+typedef uint64_t uint6;
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00f291e8(int param_1 = 0, int param_2 = 0);
+extern "C" int func_0x00642520(...);
+extern "C" int func_0x00f217b4(...);
+extern "C" int func_0x00f217d8(...);
+extern "C" int func_0x00f22dec(...);
+extern "C" int func_0x00f22df4(...);
+extern "C" int func_0x00f2300c(...);
+extern "C" int func_0x00f28a08(...);
+extern "C" int func_0x00f2914c(...);
+extern "C" int func_0x00f3ac90(...);
+extern "C" int func_0x00f3acd0(...);
+extern "C" int func_0x018852d8(...);
+extern "C" int func_0x01885520(...);
+extern "C" int func_0x018855c8(...);
+static uintptr_t unaff_r8 = 0;
+static uintptr_t unaff_r9 = 0;
+// AUTO_COMPAT_ONCE
+#ifndef AUTO_COMPAT_ONCE_DEF
+#define AUTO_COMPAT_ONCE_DEF
+#undef CONCAT11
+#undef CONCAT12
+#undef CONCAT13
+#undef CONCAT21
+#undef CONCAT22
+#undef CONCAT24
+#undef CONCAT31
+#undef CONCAT44
+#define CONCAT11(a,b) ((uint16_t)((((uint16_t)(uintptr_t)(a))<<8)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT12(a,b) ((uint32_t)((((uint32_t)(uint8_t)(uintptr_t)(a))<<16)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT13(a,b) ((uint32_t)((((uint32_t)(uint8_t)(uintptr_t)(a))<<24)|((uint32_t)(uintptr_t)(b)&0xffffffU)))
+#define CONCAT21(a,b) ((uint32_t)((((uint32_t)(uint16_t)(uintptr_t)(a))<<8)|(uint8_t)(uintptr_t)(b)))
+#define CONCAT22(a,b) ((uint32_t)((((uint32_t)(uint16_t)(uintptr_t)(a))<<16)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT24(a,b) ((uint64_t)((((uint64_t)(uint16_t)(uintptr_t)(a))<<32)|(uint32_t)(uintptr_t)(b)))
+#define CONCAT31(a,b) ((uint32_t)((((uint32_t)(uintptr_t)(a))<<8)|(uint8_t)(uintptr_t)(b)))
+#define CONCAT44(a,b) ((uint64_t)((((uint64_t)(uintptr_t)(a))<<32)|(uint32_t)(uintptr_t)(b)))
+#define CARRY1(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffULL))
+#define CARRY2(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffffULL))
+#define CARRY4(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffffffffULL))
+#define LZCOUNT(x) ((uintptr_t)__builtin_clz((unsigned int)(uintptr_t)(x)))
+#define VectorGetElement(...) ((uintptr_t)0)
+#define VectorMultiplyAccumulate(...) ((void)0)
+#define VectorAdd(...) ((uintptr_t)0)
+#define SatQ(...) ((void)0)
+#define HintPreloadData(...) ((void)0)
+typedef uint64_t uint6;
+static inline uintptr_t coprocessor_function2(...) { return 0; }
+static inline void auto_set_sub_bytes(void* base, unsigned off, unsigned width, uintptr_t val) {
+  for (unsigned i = 0; i < width; ++i) ((unsigned char*)base)[off + i] = (unsigned char)(val >> (8 * i));
+}
+static inline uintptr_t auto_get_sub_bytes(const void* base, unsigned off, unsigned width) {
+  uintptr_t v = 0;
+  for (unsigned i = 0; i < width; ++i) v |= ((uintptr_t)((const unsigned char*)base)[off + i]) << (8 * i);
+  return v;
+}
+#endif
 
 // --- 自动反编译辅助 ---
 #ifndef CONCAT11
@@ -46,8 +114,6 @@ static uintptr_t iRam00f2aaa8 = 0;
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
 static void auto_00f2a588(int *param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, int param_4 = 0, int param_5 = 0, undefined1 param_6 = 0);
-extern "C" int func_0x00642430(...);
-extern "C" int func_0x006bb0d0(...);
 extern "C" int func_0x00f06aa4(...);
 extern "C" int func_0x00f1a108(...);
 extern "C" int func_0x00f28950(...);
@@ -57,8 +123,6 @@ extern "C" int func_0x00f291e8(...);
 extern "C" int func_0x00f29530(...);
 extern "C" int func_0x00f2a3dc(...);
 extern "C" int func_0x018414b4(...);
-extern "C" int func_0x0185ead8(...);
-extern "C" int func_0x0187157c(...);
 
 // --- 自动反编译辅助 ---
 #ifndef CONCAT11
@@ -99,14 +163,7 @@ extern "C" int func_0x00f23b6c(...);
 extern "C" int func_0x00f291d0(...);
 extern "C" int func_0x00f29bec(...);
 extern "C" int func_0x01843798(...);
-extern "C" int func_0x0185ebb0(...);
-extern "C" int func_0x0185ec2c(...);
-extern "C" int func_0x01871148(...);
-extern "C" int func_0x01871b44(...);
-extern "C" int func_0x01871e10(...);
-extern "C" int func_0x018722e4(...);
 extern "C" int func_0x0188556c(...);
-extern "C" int func_0x018858cc(...);
 static uintptr_t iRam00f29ff4 = 0;
 static uintptr_t iRam00f29ff8 = 0;
 static uintptr_t iRam00f29ffc = 0;
@@ -734,8 +791,9 @@ void ListViewFrame::_updateCellPositions()
 }
 
 // ---- _updateContentSize @ 00f291e8
-void ListViewFrame::_updateContentSize(bool)
+void ListViewFrame::_updateContentSize(bool arg0)
 {
+  auto_00f291e8((int)((uintptr_t)this), (int)((uintptr_t)(arg0)));
 }
 
 // ---- cellAtIndex @ 00f29d0c
@@ -1726,6 +1784,99 @@ static void auto_00f2a8f4(int param_1, uint param_2){
       } while (*(int *)(param_1 + 0x220) != iVar2);
     }
   }
+  return;
+}
+
+
+
+
+// addr=00f291e9 size=1
+
+static void auto_00f291e8(int param_1, int param_2){
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  undefined4 unaff_r8;
+  undefined4 unaff_r9;
+  undefined4 uStack_5c;
+  undefined4 uStack_58;
+  undefined1 auStack_50 [12];
+  undefined1 auStack_44 [12];
+  undefined1 auStack_38 [12];
+  undefined4 uStack_2c;
+  
+  iVar1 = func_0x00f28a20();
+  if (0 < iVar1) {
+    func_0x00f28b7c(auStack_38,param_1,iVar1 + -1);
+    uVar4 = func_0x01884efc(*(undefined4 *)((iVar1 + -1) * 4 + *(int *)(param_1 + 0x208)),uStack_2c)
+    ;
+    uVar5 = func_0x0188556c();
+    *(undefined4 *)(param_1 + 0x268) = uVar5;
+    iVar2 = func_0x00f28a08(param_1);
+    if (iVar2 == 0) {
+      func_0x00f22dec(*(undefined4 *)(param_1 + 0x1ac));
+      uStack_58 = func_0x01885094();
+      func_0x00f22df4(*(undefined4 *)(param_1 + 0x1ac));
+      uStack_5c = func_0x01885094();
+      func_0x00f22dec(*(undefined4 *)(param_1 + 0x1ac));
+      uVar5 = func_0x01885094();
+      unaff_r8 = func_0x01884efc(uVar5,uVar4);
+      uVar4 = func_0x00f22df4(*(undefined4 *)(param_1 + 0x1ac));
+      uVar5 = func_0x00f2185c(param_1 + 0x244);
+      uVar4 = func_0x01885094(uVar4);
+      unaff_r9 = func_0x01884efc(uVar4,uVar5);
+    }
+    else {
+      func_0x00f22dec(*(undefined4 *)(param_1 + 0x1ac));
+      uStack_58 = func_0x01885094();
+      func_0x00f22df4(*(undefined4 *)(param_1 + 0x1ac));
+      uStack_5c = func_0x01885094();
+      uVar5 = func_0x00f22dec(*(undefined4 *)(param_1 + 0x1ac));
+      uVar3 = func_0x00f21858(param_1 + 0x244);
+      uVar5 = func_0x01885094(uVar5);
+      unaff_r8 = func_0x01884efc(uVar5,uVar3);
+      func_0x00f22df4(*(undefined4 *)(param_1 + 0x1ac));
+      uVar5 = func_0x01885094();
+      unaff_r9 = func_0x01884efc(uVar5,uVar4);
+    }
+    uVar4 = func_0x00f2185c(param_1 + 0x244);
+    iVar2 = func_0x01885520(uVar4,0);
+    if (iVar2 != 0) {
+      func_0x00f2185c(param_1 + 0x244);
+      uVar4 = func_0x018855c8();
+      func_0x00f217b4(auStack_50,0,uVar4);
+      func_0x00f217d8(auStack_44,auStack_50);
+      iVar2 = func_0x00f2914c(param_1,auStack_44);
+      func_0x00f217f0(auStack_44);
+      iVar2 = iVar2 + 1;
+      *(int *)(param_1 + 0x264) = iVar2;
+      if (iVar2 != 0) {
+        uVar4 = func_0x01885094(iVar1);
+        uVar5 = func_0x01885094(iVar2);
+        func_0x018852d8(uVar4,uVar5);
+        func_0x00642520();
+        uVar4 = func_0x0188556c();
+        *(undefined4 *)(param_1 + 0x25c) = uVar4;
+      }
+      func_0x00f217f0(auStack_50);
+    }
+  }
+  if (param_2 == 0) {
+    func_0x00f3ac90(param_1);
+    func_0x00f2300c(*(undefined4 *)(param_1 + 0x1ac),0,0);
+  }
+  uVar4 = func_0x01884ef8(unaff_r9,uStack_5c);
+  uVar5 = func_0x00f2185c(param_1 + 0x244);
+  iVar1 = func_0x01885520(uVar5,uVar4);
+  if (iVar1 != 0) {
+    uVar4 = func_0x00f2185c(param_1 + 0x244);
+  }
+  func_0x01884ef8(unaff_r8,uStack_58);
+  uVar5 = func_0x0188556c();
+  uVar4 = func_0x0188556c(uVar4);
+  func_0x00f3acd0(param_1,uVar5,uVar4);
   return;
 }
 

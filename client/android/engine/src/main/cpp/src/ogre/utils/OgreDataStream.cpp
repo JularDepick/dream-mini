@@ -72,8 +72,9 @@ bool DataStream::eof() const
     return true;
 }
 
-void DataStream::close()
-{
+void DataStream::close() {
+    /* 基类无缓冲可关闭; 原库无独立符号, 按纯虚派生点语义明确拦截非法调用. */
+    __builtin_trap();
 }
 
 void* DataStream::getMemoryImage()

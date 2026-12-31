@@ -4,6 +4,60 @@
 #include "gen/net/netrt_string_cow.h"
 #include "gen/th_abi.h"
 #include "gen/th_abi.h"
+#include "stubs.h"
+
+// --- 自动反编译辅助 ---
+typedef uint64_t uint6;
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00f28414(int param_1 = 0, undefined4 param_2 = 0);
+extern "C" int func_0x00f27ef0(...);
+// AUTO_COMPAT_ONCE
+#ifndef AUTO_COMPAT_ONCE_DEF
+#define AUTO_COMPAT_ONCE_DEF
+#undef CONCAT11
+#undef CONCAT12
+#undef CONCAT13
+#undef CONCAT21
+#undef CONCAT22
+#undef CONCAT24
+#undef CONCAT31
+#undef CONCAT44
+#define CONCAT11(a,b) ((uint16_t)((((uint16_t)(uintptr_t)(a))<<8)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT12(a,b) ((uint32_t)((((uint32_t)(uint8_t)(uintptr_t)(a))<<16)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT13(a,b) ((uint32_t)((((uint32_t)(uint8_t)(uintptr_t)(a))<<24)|((uint32_t)(uintptr_t)(b)&0xffffffU)))
+#define CONCAT21(a,b) ((uint32_t)((((uint32_t)(uint16_t)(uintptr_t)(a))<<8)|(uint8_t)(uintptr_t)(b)))
+#define CONCAT22(a,b) ((uint32_t)((((uint32_t)(uint16_t)(uintptr_t)(a))<<16)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT24(a,b) ((uint64_t)((((uint64_t)(uint16_t)(uintptr_t)(a))<<32)|(uint32_t)(uintptr_t)(b)))
+#define CONCAT31(a,b) ((uint32_t)((((uint32_t)(uintptr_t)(a))<<8)|(uint8_t)(uintptr_t)(b)))
+#define CONCAT44(a,b) ((uint64_t)((((uint64_t)(uintptr_t)(a))<<32)|(uint32_t)(uintptr_t)(b)))
+#define CARRY1(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffULL))
+#define CARRY2(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffffULL))
+#define CARRY4(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffffffffULL))
+#define LZCOUNT(x) ((uintptr_t)__builtin_clz((unsigned int)(uintptr_t)(x)))
+#define VectorGetElement(...) ((uintptr_t)0)
+#define VectorMultiplyAccumulate(...) ((void)0)
+#define VectorAdd(...) ((uintptr_t)0)
+#define SatQ(...) ((void)0)
+#define HintPreloadData(...) ((void)0)
+typedef uint64_t uint6;
+static inline uintptr_t coprocessor_function2(...) { return 0; }
+static inline void auto_set_sub_bytes(void* base, unsigned off, unsigned width, uintptr_t val) {
+  for (unsigned i = 0; i < width; ++i) ((unsigned char*)base)[off + i] = (unsigned char)(val >> (8 * i));
+}
+static inline uintptr_t auto_get_sub_bytes(const void* base, unsigned off, unsigned width) {
+  uintptr_t v = 0;
+  for (unsigned i = 0; i < width; ++i) v |= ((uintptr_t)((const unsigned char*)base)[off + i]) << (8 * i);
+  return v;
+}
+#endif
 
 // --- 自动反编译辅助 ---
 #ifndef CONCAT11
@@ -34,7 +88,6 @@ static uintptr_t iRam00f27bcc = 0;
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
 static void auto_00f27d68(int *param_1 = 0, int param_2 = 0, int param_3 = 0);
-extern "C" int func_0x00642448(...);
 extern "C" int func_0x00f0fdf8(...);
 extern "C" int func_0x00f106c8(...);
 extern "C" int func_0x00f10760(...);
@@ -94,8 +147,9 @@ undefined4 ListBox::OnInputMessage(Ogre::InputEvent const& p1)
   return Frame::OnInputMessage(p1);
 }
 
-void ListBox::AddGroup(Frame*)
+void ListBox::AddGroup(Frame* arg0)
 {
+  auto_00f28414((int)((uintptr_t)this), (undefined4)((uintptr_t)arg0));
 }
 
 // ---- CopyMembers @ 00f279c0
@@ -361,6 +415,72 @@ code_r0x00f27b3c:
       uVar8 = uVar8 + 1;
       iVar2 = *(int *)(param_1 + 0x170);
     } while (uVar8 < (uintptr_t)((*(int *)(param_1 + 0x174) - iVar2 >> 3) * -0x55555555));
+  }
+  return;
+}
+
+
+
+
+// addr=00f28415 size=1
+
+/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Removing unreachable block (ram,0x00f284b6) */
+/* WARNING: Removing unreachable block (ram,0x00f284bc) */
+/* WARNING: Removing unreachable block (ram,0x00f284ce) */
+/* WARNING: Removing unreachable block (ram,0x00f284d8) */
+/* WARNING: Removing unreachable block (ram,0x00f284dc) */
+/* WARNING: Removing unreachable block (ram,0x00f28472) */
+/* WARNING: Removing unreachable block (ram,0x00f28474) */
+/* WARNING: Removing unreachable block (ram,0x00f2847a) */
+/* WARNING: Removing unreachable block (ram,0x00f2847c) */
+/* WARNING: Removing unreachable block (ram,0x00f28484) */
+
+static void auto_00f28414(int param_1, undefined4 param_2){
+  undefined4 *puVar1;
+  int iVar2;
+  undefined4 uStack_38;
+  undefined4 uStack_34;
+  undefined1 uStack_30;
+  int iStack_2c;
+  undefined4 uStack_28;
+  undefined4 uStack_24;
+  
+  puVar1 = *(undefined4 **)(param_1 + 0x174);
+  iStack_2c = 0;
+  uStack_28 = 0;
+  uStack_24 = 0;
+  uStack_34 = 0;
+  uStack_30 = 0;
+  uStack_38 = param_2;
+  if (puVar1 == *(undefined4 **)(param_1 + 0x178)) {
+    func_0x00f27ef0(param_1 + 0x170,&uStack_38);
+  }
+  else {
+    iVar2 = 0;
+    if (puVar1 != (undefined4 *)0x0) {
+      *puVar1 = param_2;
+      puVar1[1] = 0;
+      puVar1[5] = 0;
+      *(undefined1 *)(puVar1 + 2) = 0;
+      puVar1[4] = 0;
+      puVar1[3] = 0;
+      puVar1[3] = 0;
+      puVar1[4] = 0;
+      puVar1[5] = 0;
+      puVar1[4] = 0;
+      iVar2 = *(int *)(param_1 + 0x174);
+    }
+    uStack_24 = 0;
+    uStack_28 = 0;
+    iStack_2c = 0;
+    uStack_30 = 0;
+    uStack_34 = 0;
+    *(int *)(param_1 + 0x174) = iVar2 + 0x18;
+  }
+  func_0x00f10760(param_1,param_2);
+  if (iStack_2c != 0) {
+    func_0x018414b4();
   }
   return;
 }

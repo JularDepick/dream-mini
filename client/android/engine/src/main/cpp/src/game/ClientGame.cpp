@@ -216,9 +216,14 @@ uint32_t ClientGame::load(uintptr_t p1) {
 
 // ---- tick @ -  [反编译缺失: 空体占位]
 void ClientGame::tick() {
+  /* 纯虚槽 vt[21]: 原库指向 __cxa_pure_virtual, 基类显式定义仅作非法调用拦截. */
+  __builtin_trap();
 }
 
 // ---- update @ -  [反编译缺失: 空体占位]
 void ClientGame::update(float f1) {
+  /* 纯虚槽 vt[22]: 原库指向 __cxa_pure_virtual, 基类显式定义仅作非法调用拦截. */
+  (void)f1;
+  __builtin_trap();
 }
 

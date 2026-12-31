@@ -9,6 +9,63 @@
 #include "pb/generated/game_hc_pb.h"
 #include "pb/generated/game_common_pb.h"
 #include "gen/gnustl_abi.h"
+#include "stubs.h"
+
+// --- 自动反编译辅助 ---
+typedef uint64_t uint6;
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_009a1f38();
+extern "C" int func_0x009a1f14(...);
+static uintptr_t iRam009a1fb8 = 0;
+static uintptr_t iRam009a1fbc = 0;
+static uintptr_t iRam009a1fc0 = 0;
+// AUTO_COMPAT_ONCE
+#ifndef AUTO_COMPAT_ONCE_DEF
+#define AUTO_COMPAT_ONCE_DEF
+#undef CONCAT11
+#undef CONCAT12
+#undef CONCAT13
+#undef CONCAT21
+#undef CONCAT22
+#undef CONCAT24
+#undef CONCAT31
+#undef CONCAT44
+#define CONCAT11(a,b) ((uint16_t)((((uint16_t)(uintptr_t)(a))<<8)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT12(a,b) ((uint32_t)((((uint32_t)(uint8_t)(uintptr_t)(a))<<16)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT13(a,b) ((uint32_t)((((uint32_t)(uint8_t)(uintptr_t)(a))<<24)|((uint32_t)(uintptr_t)(b)&0xffffffU)))
+#define CONCAT21(a,b) ((uint32_t)((((uint32_t)(uint16_t)(uintptr_t)(a))<<8)|(uint8_t)(uintptr_t)(b)))
+#define CONCAT22(a,b) ((uint32_t)((((uint32_t)(uint16_t)(uintptr_t)(a))<<16)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT24(a,b) ((uint64_t)((((uint64_t)(uint16_t)(uintptr_t)(a))<<32)|(uint32_t)(uintptr_t)(b)))
+#define CONCAT31(a,b) ((uint32_t)((((uint32_t)(uintptr_t)(a))<<8)|(uint8_t)(uintptr_t)(b)))
+#define CONCAT44(a,b) ((uint64_t)((((uint64_t)(uintptr_t)(a))<<32)|(uint32_t)(uintptr_t)(b)))
+#define CARRY1(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffULL))
+#define CARRY2(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffffULL))
+#define CARRY4(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffffffffULL))
+#define LZCOUNT(x) ((uintptr_t)__builtin_clz((unsigned int)(uintptr_t)(x)))
+#define VectorGetElement(...) ((uintptr_t)0)
+#define VectorMultiplyAccumulate(...) ((void)0)
+#define VectorAdd(...) ((uintptr_t)0)
+#define SatQ(...) ((void)0)
+#define HintPreloadData(...) ((void)0)
+typedef uint64_t uint6;
+static inline uintptr_t coprocessor_function2(...) { return 0; }
+static inline void auto_set_sub_bytes(void* base, unsigned off, unsigned width, uintptr_t val) {
+  for (unsigned i = 0; i < width; ++i) ((unsigned char*)base)[off + i] = (unsigned char)(val >> (8 * i));
+}
+static inline uintptr_t auto_get_sub_bytes(const void* base, unsigned off, unsigned width) {
+  uintptr_t v = 0;
+  for (unsigned i = 0; i < width; ++i) v |= ((uintptr_t)((const unsigned char*)base)[off + i]) << (8 * i);
+  return v;
+}
+#endif
 
 // --- 自动反编译辅助 ---
 #ifndef CONCAT11
@@ -111,9 +168,7 @@ static uintptr_t uRam009a5484 = 0;
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
 static void auto_009a39dc(int param_1 = 0, undefined4 param_2 = 0, int *param_3 = 0);
-extern "C" int func_0x006423b8(...);
 extern "C" int func_0x009a3814(...);
-extern "C" int func_0x018722e4(...);
 static uintptr_t iRam009a3b6c = 0;
 static uintptr_t iRam009a3b70 = 0;
 static uintptr_t iRam009a3b74 = 0;
@@ -249,9 +304,7 @@ static uintptr_t iRam009a165c = 0;
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
 static void auto_009a54b0(int param_1 = 0, undefined4 param_2 = 0);
-extern "C" int func_0x00642430(...);
 extern "C" int func_0x008b8258(...);
-extern "C" int func_0x0187157c(...);
 static uintptr_t iRam009a5824 = 0;
 static uintptr_t iRam009a5830 = 0;
 static uintptr_t uRam009a5828 = 0;
@@ -277,8 +330,6 @@ extern "C" int func_0x008f5324(...);
 extern "C" int func_0x009a6fe0(...);
 extern "C" int func_0x009a702c(...);
 extern "C" int func_0x018414c4(...);
-extern "C" int func_0x01871e10(...);
-extern "C" int func_0x01871e84(...);
 static uintptr_t iRam009a3ef0 = 0;
 static uintptr_t iRam009a3ef4 = 0;
 static uintptr_t iRam009a3ef8 = 0;
@@ -329,10 +380,6 @@ static uintptr_t iRam009a14ec = 0;
 #endif
 static void auto_009a17a8(int param_1 = 0);
 extern "C" int func_0x018414b4(...);
-extern "C" int func_0x0185ead8(...);
-extern "C" int func_0x0185eda4(...);
-extern "C" int func_0x01871148(...);
-extern "C" int func_0x018858cc(...);
 static uintptr_t iRam009a185c = 0;
 
 EffectManager::EffectManager()
@@ -558,6 +605,7 @@ int EffectManager::playTriggerSound(WCoord const&, char const*, float, float, bo
 
 void EffectManager::releaseAllSoundDesc()
 {
+  auto_009a1f38();
 }
 
 void EffectManager::setParticleEffectScale(char const* arg0, WCoord const& arg1, float arg2)
@@ -2513,6 +2561,49 @@ joined_r0x009a34c8:
     func_0x008f5324(auStack_70);
   }
   return uVar7;
+}
+
+
+
+
+// addr=009a1f39 size=1
+
+static void auto_009a1f38(){
+  int iVar1;
+  undefined4 *puVar2;
+  undefined4 *puVar3;
+  int iVar4;
+  int iVar5;
+  
+  iVar1 = iRam009a1fb8 + 0x9a1f4c;
+  for (iVar4 = *(int *)(iRam009a1fb8 + 0x9a1f54); iVar4 != iVar1; iVar4 = func_0x0185ead8(iVar4)) {
+    puVar3 = *(undefined4 **)(iVar4 + 0x14);
+    if (puVar3 != (undefined4 *)0x0) {
+      puVar2 = puVar3 + 8;
+      do {
+        puVar2 = puVar2 + -1;
+        FUN_00ea7180(*puVar2);
+      } while (puVar3 != puVar2);
+      func_0x018414b4(puVar3);
+      *(undefined4 *)(iVar4 + 0x14) = 0;
+    }
+  }
+  iVar5 = iRam009a1fbc + 0x9a1f82;
+  iVar4 = *(int *)(iRam009a1fbc + 0x9a1f8a);
+  iVar1 = iRam009a1fc0;
+  while (iRam009a1fc0 = iVar1, iVar4 != 0) {
+    func_0x009a1f14(iVar5,*(undefined4 *)(iVar4 + 0xc));
+    iVar1 = *(int *)(iVar4 + 8);
+    FUN_00ea7180(*(undefined4 *)(iVar4 + 0x10));
+    func_0x018414b4(iVar4);
+    iVar4 = iVar1;
+    iVar1 = iRam009a1fc0;
+  }
+  *(int *)(iVar1 + 0x9a1fb4) = iVar1 + 0x9a1fac;
+  *(undefined4 *)(iVar1 + 0x9a1fb0) = 0;
+  *(int *)(iVar1 + 0x9a1fb8) = iVar1 + 0x9a1fac;
+  *(undefined4 *)(iVar1 + 0x9a1fbc) = 0;
+  return;
 }
 
 

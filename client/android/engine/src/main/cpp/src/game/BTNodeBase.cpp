@@ -27,7 +27,19 @@ BTNodeBase::BTNodeBase()
 }
 
 BTNodeBase::~BTNodeBase() {}
-void BTNodeBase::ReleaseSelf() {}
+void BTNodeBase::ReleaseSelf()
+{
+  char *const self = reinterpret_cast<char *>(this);
+  if (*reinterpret_cast<unsigned int *>(self + 0x10) == 0) {
+    typedef void (*ReleaseFn)(void *);
+    ReleaseFn const fn = *reinterpret_cast<ReleaseFn *>(*reinterpret_cast<char **>(self) + 4);
+    fn(this);
+  } else {
+    typedef void (*ReleaseFn)(void *);
+    ReleaseFn const fn = *reinterpret_cast<ReleaseFn *>(self + 0x14);
+    fn(self + 8);
+  }
+}
 
 // ---- GetParent @ 00fbaf38 ----
 undefined4 BTNodeBase::GetParent() { return fld_0x18_u32(); }
