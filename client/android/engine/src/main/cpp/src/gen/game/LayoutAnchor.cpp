@@ -59,8 +59,8 @@ static inline int32_t ui01_aeabi_fcmpeq(uint32_t a, uint32_t b) { return (ui01_a
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub_stub_FixedString_release(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); Ogre::FixedString::release((void*)(uintptr_t)p0); return 0; }
-static inline intptr_t stub_stub_operator_FixedString_assign(...) { return 0; }
+static inline intptr_t uiadp_FixedString_release(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); Ogre::FixedString::release((void*)(uintptr_t)p0); return 0; }
+static inline intptr_t uiadp_operator_FixedString_assign(...) { va_list ap; va_start(ap,0); uintptr_t dst=(uintptr_t)va_arg(ap,uintptr_t); char const* src=(char const*)(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); Ogre::FixedString::release((void*)(uintptr_t)*(uint32_t*)(uintptr_t)dst); *(uint32_t*)(uintptr_t)dst=(uint32_t)(uintptr_t)Ogre::FixedString::insert(src,-1); return 0; }
 
 // ---- LayoutAnchor @ 00f21860
 LayoutAnchor::LayoutAnchor()
@@ -71,7 +71,7 @@ LayoutAnchor::LayoutAnchor()
   (::new ((void *)(((uintptr_t)this) + 4)) LayoutDim());
   iVar1 = iRam00f218a4;
   (*(uint16_t *)((char *)this + 0x2)) = 0;
-  stub_stub_operator_FixedString_assign(((uintptr_t)this) + 4,iVar1 + 0xf21880);
+  uiadp_operator_FixedString_assign(((uintptr_t)this) + 4,iVar1 + 0xf21880);
   reinterpret_cast<LayoutDim *>(((uintptr_t)this) + 4)->SetAbsDim(0, 0);
   return;
 }

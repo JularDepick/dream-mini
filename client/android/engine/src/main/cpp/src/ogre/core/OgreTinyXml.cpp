@@ -536,6 +536,39 @@ void XMLAttribute::SetAttribute(int value)
     mValue = text;
 }
 
+void XMLAttribute::SetAttribute(unsigned value)
+{
+    char text[32];
+    snprintf(text, sizeof(text), "%u", value);
+    mValue = text;
+}
+
+void XMLAttribute::SetAttribute(long long value)
+{
+    char text[32];
+    snprintf(text, sizeof(text), "%lld", value);
+    mValue = text;
+}
+
+void XMLAttribute::SetAttribute(bool value)
+{
+    mValue = value ? "true" : "false";
+}
+
+void XMLAttribute::SetAttribute(float value)
+{
+    char text[32];
+    snprintf(text, sizeof(text), "%g", static_cast<double>(value));
+    mValue = text;
+}
+
+void XMLAttribute::SetAttribute(double value)
+{
+    char text[32];
+    snprintf(text, sizeof(text), "%g", value);
+    mValue = text;
+}
+
 void XMLAttribute::SetAttribute(const char* value)
 {
     mValue = value == 0 ? "" : value;

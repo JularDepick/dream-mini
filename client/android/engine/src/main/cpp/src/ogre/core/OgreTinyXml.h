@@ -53,6 +53,11 @@ public:
     int QueryFloatValue(float* value) const;
 
     void SetAttribute(int value);
+    void SetAttribute(unsigned value);
+    void SetAttribute(long long value);
+    void SetAttribute(bool value);
+    void SetAttribute(float value);
+    void SetAttribute(double value);
     void SetAttribute(const char* value);
 
     std::string mName;

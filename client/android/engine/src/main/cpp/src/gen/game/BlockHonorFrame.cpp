@@ -73,7 +73,7 @@ static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub___dynamic_cast(...) { return 0; }
-static inline intptr_t stub_stub_ClientPlayer_getUin(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)((ClientPlayer*)(uintptr_t)p0)->getUin(); }
+static inline intptr_t uiadp_ClientPlayer_getUin(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)((ClientPlayer*)(uintptr_t)p0)->getUin(); }
 
 // ---- BlockHonorFrame @ -
 BlockHonorFrame::BlockHonorFrame()

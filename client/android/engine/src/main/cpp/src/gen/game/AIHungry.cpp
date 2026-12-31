@@ -11,7 +11,7 @@ static int32_t iRam006b0dc8 = 0;
 // ---- 转写支撑层: 32 位虚表槽与本地调用桩 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static inline int32_t GenRandomInt_2(int32_t a, int32_t b) { (void)a; (void)b; return 0; }
-static inline void stub_stub_ClientActor_playSound(uintptr_t a, uintptr_t b, float c, float d, int e) { (void)a; (void)b; (void)c; (void)d; (void)e; }
+static inline void uiadp_ClientActor_playSound(uintptr_t a, uintptr_t b, float c, float d, int e) { (void)a; (void)b; (void)c; (void)d; (void)e; }
 
 
 AIHungry::AIHungry()
@@ -78,7 +78,7 @@ void AIHungry::update()
     uVar2 = (uintptr_t)f0008_ptr;
     uVar3 = *(uintptr_t *)(uVar2 + 0x0);
     ((ui01_Fn)(*(void **)(uVar3 + 0x148)))(uVar2,0x25);
-    stub_stub_ClientActor_playSound(uVar2,(uintptr_t)((uintptr_t)iRam006b0dc8),1.0f,1.0f,3);
+    uiadp_ClientActor_playSound(uVar2,(uintptr_t)((uintptr_t)iRam006b0dc8),1.0f,1.0f,3);
   }
   return;
 }

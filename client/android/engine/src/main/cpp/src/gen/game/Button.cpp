@@ -183,11 +183,11 @@ static inline intptr_t stub___builtin_trap(...) { return 0; }
 static inline intptr_t stub___dynamic_cast(...) { return 0; }
 static inline intptr_t stub_delete__(...) { return 0; }
 static inline intptr_t stub_new__(...) { return 0; }
-static inline intptr_t stub_stub_FixedString_insert(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)Ogre::FixedString::insert((char const*)(uintptr_t)p0,(int32_t)p1); }
-static inline intptr_t stub_stub_FixedString_release(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); Ogre::FixedString::release((void*)(uintptr_t)p0); return 0; }
+static inline intptr_t uiadp_FixedString_insert(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)Ogre::FixedString::insert((char const*)(uintptr_t)p0,(int32_t)p1); }
+static inline intptr_t uiadp_FixedString_release(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); Ogre::FixedString::release((void*)(uintptr_t)p0); return 0; }
 static inline intptr_t stub_stub_FontString_SetText(...) { return 0; }
 static inline intptr_t stub_stub_FontString_SetTextColor(...) { return 0; }
-static inline intptr_t stub_stub_FontString_SetTextColor_2(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); ((FontString*)(uintptr_t)p0)->SetTextColor((unsigned int)p1); return 0; }
+static inline intptr_t uiadp_FontString_SetTextColor_2(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); ((FontString*)(uintptr_t)p0)->SetTextColor((unsigned int)p1); return 0; }
 static inline intptr_t stub_stub___gnu_thumb1_case_shi(...) { return 0; }
 static inline intptr_t stub_stub___gnu_thumb1_case_uhi(...) { return 0; }
 
@@ -547,7 +547,7 @@ void Button::Checked()
 {
   (*(uint32_t *)((char *)thAt<0xe0>(this))) = (*(uint32_t *)((char *)thAt<0xe0>(this))) | 0x10;
   if (((*(int32_t *)((char *)thAt<0x188>(this))) != 0) && ((*(int32_t *)((char *)thAt<0x1d4>(this))) != 0)) {
-    stub_stub_FontString_SetTextColor_2((*(int32_t *)((char *)thAt<0x188>(this))));
+    uiadp_FontString_SetTextColor_2((*(int32_t *)((char *)thAt<0x188>(this))));
   }
   return;
 }
@@ -641,7 +641,7 @@ void Button::DisChecked()
 {
   (*(uint32_t *)((char *)thAt<0xe0>(this))) = (*(uint32_t *)((char *)thAt<0xe0>(this))) & 0xffffffef;
   if (((*(int32_t *)((char *)thAt<0x188>(this))) != 0) && ((*(int32_t *)((char *)thAt<0x1d0>(this))) != 0)) {
-    stub_stub_FontString_SetTextColor_2((*(int32_t *)((char *)thAt<0x188>(this))));
+    uiadp_FontString_SetTextColor_2((*(int32_t *)((char *)thAt<0x188>(this))));
   }
   return;
 }

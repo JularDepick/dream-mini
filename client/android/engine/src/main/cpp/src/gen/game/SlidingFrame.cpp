@@ -212,7 +212,7 @@ static inline intptr_t stub___builtin_trap(...) { return 0; }
 static inline intptr_t stub_stub_Frame_Frame_2(...) { return 0; }
 static inline intptr_t stub_stub_LayoutFrame_LayoutFrame_2(...) { return 0; }
 static inline intptr_t stub_stub___gnu_thumb1_case_shi(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00f08558(...) { return 0; }
+static inline intptr_t uiadp_rb_find_fixedstr(...) { va_list ap; va_start(ap,0); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); uintptr_t keySlot=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); uint32_t key=keySlot?*(uint32_t*)keySlot:0u; uint32_t header=tree+4; uint32_t x=*(uint32_t*)(uintptr_t)(header+4); uint32_t y=header; while(x){ uint32_t nk=*(uint32_t*)(uintptr_t)(x+0x10); const char* a=(const char*)(uintptr_t)nk; const char* b=(const char*)(uintptr_t)key; if(!a)a=""; if(!b)b=""; while(*a&&*a==*b){++a;++b;} int c=(int)(unsigned char)*a-(int)(unsigned char)*b; if(c<0)x=*(uint32_t*)(uintptr_t)(x+0xc); else {y=x;x=*(uint32_t*)(uintptr_t)(x+8);} } if(y==header)return (intptr_t)(uintptr_t)header; uint32_t nk=*(uint32_t*)(uintptr_t)(y+0x10); const char* a=(const char*)(uintptr_t)key; const char* b=(const char*)(uintptr_t)nk; if(!a)a=""; if(!b)b=""; while(*a&&*a==*b){++a;++b;} int c=(int)(unsigned char)*a-(int)(unsigned char)*b; if(c<0)return (intptr_t)(uintptr_t)header; return (intptr_t)(uintptr_t)y; }
 static inline intptr_t stub_stub_func_0x00f3be02(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f3be48(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f3be8e(...) { return 0; }
@@ -686,7 +686,7 @@ LAB_00f3b5dc:
     if ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0') {
       iVar2 = **(int **)(iVar7 + iRam00f3b85c);
       auStack_24[0] = r51_fs_insert(pcVar3, 0xffffffff);
-      iVar2 = stub_stub_func_0x00f08558(iVar2 + 0x38,auStack_24);
+      iVar2 = uiadp_rb_find_fixedstr(iVar2 + 0x38,auStack_24);
       r51_fs_release(auStack_24[0]);
       if (((*(int8_t *)((char *)thAt<0x178>(this))) != *(char *)(*(int *)(iVar2 + 0x14) + 0x178)) &&
          ((*(int8_t *)((char *)thAt<0x178>(this))) != '\0')) {
@@ -705,7 +705,7 @@ LAB_00f3b622:
     else if ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0') {
       iVar2 = **(int **)(iVar7 + iRam00f3c06c);
       auStack_24[0] = r51_fs_insert(pcVar3, 0xffffffff);
-      iVar2 = stub_stub_func_0x00f08558(iVar2 + 0x38,auStack_24);
+      iVar2 = uiadp_rb_find_fixedstr(iVar2 + 0x38,auStack_24);
       r51_fs_release(auStack_24[0]);
       if (((*(int32_t *)((char *)thAt<0x17c>(this))) != *(int *)(*(int *)(iVar2 + 0x14) + 0x17c)) &&
          ((*(int32_t *)((char *)thAt<0x17c>(this))) != 0)) {
@@ -780,7 +780,7 @@ LAB_00f3b718:
     if ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0') {
       iVar2 = **(int **)(iVar7 + iRam00f3c06c);
       auStack_24[0] = r51_fs_insert(pcVar3, 0xffffffff);
-      iVar2 = stub_stub_func_0x00f08558(iVar2 + 0x38,auStack_24);
+      iVar2 = uiadp_rb_find_fixedstr(iVar2 + 0x38,auStack_24);
       r51_fs_release(auStack_24[0]);
       iVar5 = (*(int32_t *)((char *)thAt<0x1e0>(this)));
       iVar8 = *(int *)(iVar5 + -0xc);
@@ -802,7 +802,7 @@ LAB_00f3b740:
     if ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0') {
       iVar2 = **(int **)(iVar7 + iRam00f3c06c);
       auStack_24[0] = r51_fs_insert(pcVar3, 0xffffffff);
-      iVar2 = stub_stub_func_0x00f08558(iVar2 + 0x38,auStack_24);
+      iVar2 = uiadp_rb_find_fixedstr(iVar2 + 0x38,auStack_24);
       r51_fs_release(auStack_24[0]);
       if (((*(int32_t *)((char *)thAt<0xdc>(this))) != *(int *)(*(int *)(iVar2 + 0x14) + 0xdc)) &&
          ((*(int32_t *)((char *)thAt<0xdc>(this))) << 0x1c < 0)) {
@@ -818,7 +818,7 @@ LAB_00f3b740:
     }
     iVar2 = **(int **)(iVar7 + iRam00f3b85c);
     auStack_24[0] = r51_fs_insert(pcVar3, 0xffffffff);
-    iVar2 = stub_stub_func_0x00f08558(iVar2 + 0x38,auStack_24);
+    iVar2 = uiadp_rb_find_fixedstr(iVar2 + 0x38,auStack_24);
     r51_fs_release(auStack_24[0]);
     if ((*(int32_t *)((char *)thAt<0xdc>(this))) == *(int *)(*(int *)(iVar2 + 0x14) + 0xdc)) {
       return (int)(iVar1);

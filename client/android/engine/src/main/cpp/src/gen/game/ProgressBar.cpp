@@ -181,7 +181,7 @@ static inline intptr_t r53_memcpy(D d, S s, size_t n)
 { return (intptr_t)::memcpy((void *)(uintptr_t)d, (void const *)(uintptr_t)s, n); }
 static inline intptr_t memcmp(...) { return 0; }
 static inline intptr_t sprintf(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00f08558(...) { return 0; }
+static inline intptr_t uiadp_rb_find_fixedstr(...) { va_list ap; va_start(ap,0); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); uintptr_t keySlot=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); uint32_t key=keySlot?*(uint32_t*)keySlot:0u; uint32_t header=tree+4; uint32_t x=*(uint32_t*)(uintptr_t)(header+4); uint32_t y=header; while(x){ uint32_t nk=*(uint32_t*)(uintptr_t)(x+0x10); const char* a=(const char*)(uintptr_t)nk; const char* b=(const char*)(uintptr_t)key; if(!a)a=""; if(!b)b=""; while(*a&&*a==*b){++a;++b;} int c=(int)(unsigned char)*a-(int)(unsigned char)*b; if(c<0)x=*(uint32_t*)(uintptr_t)(x+0xc); else {y=x;x=*(uint32_t*)(uintptr_t)(x+8);} } if(y==header)return (intptr_t)(uintptr_t)header; uint32_t nk=*(uint32_t*)(uintptr_t)(y+0x10); const char* a=(const char*)(uintptr_t)key; const char* b=(const char*)(uintptr_t)nk; if(!a)a=""; if(!b)b=""; while(*a&&*a==*b){++a;++b;} int c=(int)(unsigned char)*a-(int)(unsigned char)*b; if(c<0)return (intptr_t)(uintptr_t)header; return (intptr_t)(uintptr_t)y; }
 
 // ---- ProgressBar @ 00f3174c
 ProgressBar::ProgressBar()
@@ -379,7 +379,7 @@ int ProgressBar::Save(tinyxml2::XMLElement* p1, bool b2)
       else if ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0') {
         iVar2 = **(int **)(iVar8 + iRam00f31dcc);
         auStack_a0[0] = r51_fs_insert(pcVar3, 0xffffffff);
-        iVar2 = stub_stub_func_0x00f08558(iVar2 + 0x38,auStack_a0);
+        iVar2 = uiadp_rb_find_fixedstr(iVar2 + 0x38,auStack_a0);
         r51_fs_release(auStack_a0[0]);
         iVar6 = (*(int32_t *)((char *)thAt<0x180>(this)));
         iVar7 = *(int *)(iVar6 + -0xc);
@@ -409,7 +409,7 @@ int ProgressBar::Save(tinyxml2::XMLElement* p1, bool b2)
       else if ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0') {
         iVar2 = **(int **)(iVar8 + iRam00f32018);
         auStack_a0[0] = r51_fs_insert(pcVar3, 0xffffffff);
-        iVar2 = stub_stub_func_0x00f08558(iVar2 + 0x38,auStack_a0);
+        iVar2 = uiadp_rb_find_fixedstr(iVar2 + 0x38,auStack_a0);
         r51_fs_release(auStack_a0[0]);
         if (((*(int32_t *)((char *)thAt<0x16c>(this))) != *(int *)(*(int *)(iVar2 + 0x14) + 0x16c)) &&
            ((*(int32_t *)((char *)thAt<0x16c>(this))) == 2)) {
@@ -456,7 +456,7 @@ int ProgressBar::Save(tinyxml2::XMLElement* p1, bool b2)
     }
     iVar8 = **(int **)(iVar8 + iRam00f32018);
     auStack_a0[0] = r51_fs_insert(pcVar3, 0xffffffff);
-    iVar8 = stub_stub_func_0x00f08558(iVar8 + 0x38,auStack_a0);
+    iVar8 = uiadp_rb_find_fixedstr(iVar8 + 0x38,auStack_a0);
     r51_fs_release(auStack_a0[0]);
     uVar5 = (*(uint32_t *)((char *)thAt<0x168>(this)));
     iVar8 = (ui01_asf(uVar5) == ui01_asf(*(uint32_t *)(*(int *)(iVar8 + 0x14) + 0x168)));
@@ -507,7 +507,7 @@ LAB_00f31aee:
         if ((*(int8_t *)((char *)thAt<0x5>(this))) == '\0') goto LAB_00f31b0e;
         iVar2 = **(int **)(iVar8 + iRam00f32018);
         auStack_a0[0] = r51_fs_insert(pcVar3, 0xffffffff);
-        iVar2 = stub_stub_func_0x00f08558(iVar2 + 0x38,auStack_a0);
+        iVar2 = uiadp_rb_find_fixedstr(iVar2 + 0x38,auStack_a0);
         r51_fs_release(auStack_a0[0]);
         if (((*(int32_t *)((char *)thAt<0x16c>(this))) == *(int *)(*(int *)(iVar2 + 0x14) + 0x16c)) ||
            ((*(int32_t *)((char *)thAt<0x16c>(this))) != 2)) {
@@ -524,7 +524,7 @@ LAB_00f31aee:
     if ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0') {
       iVar2 = **(int **)(iVar8 + iRam00f31dcc);
       auStack_a0[0] = r51_fs_insert(pcVar3, 0xffffffff);
-      iVar2 = stub_stub_func_0x00f08558(iVar2 + 0x38,auStack_a0);
+      iVar2 = uiadp_rb_find_fixedstr(iVar2 + 0x38,auStack_a0);
       r51_fs_release(auStack_a0[0]);
       iVar6 = (*(int32_t *)((char *)thAt<0x180>(this)));
       iVar7 = *(int *)(iVar6 + -0xc);
@@ -550,7 +550,7 @@ LAB_00f31b0e:
     }
     iVar8 = **(int **)(iVar8 + iRam00f31dcc);
     auStack_a0[0] = r51_fs_insert(pcVar3, 0xffffffff);
-    iVar8 = stub_stub_func_0x00f08558(iVar8 + 0x38,auStack_a0);
+    iVar8 = uiadp_rb_find_fixedstr(iVar8 + 0x38,auStack_a0);
     r51_fs_release(auStack_a0[0]);
     uVar5 = (*(uint32_t *)((char *)thAt<0x168>(this)));
     iVar8 = (ui01_asf(uVar5) == ui01_asf(*(uint32_t *)(*(int *)(iVar8 + 0x14) + 0x168)));

@@ -386,7 +386,7 @@ static inline intptr_t stub_GetNodePointerByName(...) { return 0; }
 static inline intptr_t stub_GetTextLangScale(...) { return 0; }
 static inline intptr_t stub___builtin_trap(...) { return 0; }
 static inline intptr_t stub_isPointInFrame_2(...) { return 0; }
-static inline intptr_t stub_stub_XMLAttribute_SetAttribute_4(...) { return 0; }
+static inline intptr_t uiadp_XMLAttribute_SetAttribute_4(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=(int)(intptr_t)va_arg(ap,uintptr_t); va_end(ap); ((tinyxml2::XMLAttribute*)(uintptr_t)p0)->SetAttribute(p1); return 0; }
 static inline intptr_t stub_stub___gnu_thumb1_case_shi(...) { return 0; }
 static inline intptr_t memcmp(...) { return 0; }
 // ---- libc 叶函数: 原库经 PLT 直呼 (memset 0x0064240c) ----
@@ -397,7 +397,7 @@ static inline intptr_t sprintf(...) { return 0; }
 static inline intptr_t strstr(...) { return 0; }
 // ---- ceilf: 实参与返回值都按 32 位浮点位型传递 ----
 static inline uint32_t r53_ceilf(uint32_t fb) { return ui01_fb(::ceilf(ui01_asf(fb))); }
-static inline intptr_t stub_stub_func_0x00f08558(...) { return 0; }
+static inline intptr_t uiadp_rb_find_fixedstr(...) { va_list ap; va_start(ap,0); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); uintptr_t keySlot=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); uint32_t key=keySlot?*(uint32_t*)keySlot:0u; uint32_t header=tree+4; uint32_t x=*(uint32_t*)(uintptr_t)(header+4); uint32_t y=header; while(x){ uint32_t nk=*(uint32_t*)(uintptr_t)(x+0x10); const char* a=(const char*)(uintptr_t)nk; const char* b=(const char*)(uintptr_t)key; if(!a)a=""; if(!b)b=""; while(*a&&*a==*b){++a;++b;} int c=(int)(unsigned char)*a-(int)(unsigned char)*b; if(c<0)x=*(uint32_t*)(uintptr_t)(x+0xc); else {y=x;x=*(uint32_t*)(uintptr_t)(x+8);} } if(y==header)return (intptr_t)(uintptr_t)header; uint32_t nk=*(uint32_t*)(uintptr_t)(y+0x10); const char* a=(const char*)(uintptr_t)key; const char* b=(const char*)(uintptr_t)nk; if(!a)a=""; if(!b)b=""; while(*a&&*a==*b){++a;++b;} int c=(int)(unsigned char)*a-(int)(unsigned char)*b; if(c<0)return (intptr_t)(uintptr_t)header; return (intptr_t)(uintptr_t)y; }
 static inline intptr_t stub_stub_func_0x00f32134(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f34a1c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f34d00(...) { return 0; }
@@ -748,7 +748,7 @@ SUB_00f36d10:
       else if ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0') {
         iVar3 = **(int **)(iVar10 + iRam00f366e0);
         aiStack_a0[0] = r51_fs_insert(pcVar5, 0xffffffff);
-        iVar7 = stub_stub_func_0x00f08558(iVar3 + 0x38,aiStack_a0);
+        iVar7 = uiadp_rb_find_fixedstr(iVar3 + 0x38,aiStack_a0);
         r51_fs_release(aiStack_a0[0]);
         iVar3 = (int)(*(int16_t *)((char *)thAt<0x166>(this)));
         if ((*(short *)(*(int *)(iVar7 + 0x14) + 0x166) != iVar3) && (iVar3 != 0))
@@ -774,7 +774,7 @@ LAB_00f363ce:
       else if ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0') {
         iVar3 = **(int **)(iVar10 + iRam00f36e10);
         aiStack_a0[0] = r51_fs_insert(pcVar5, 0xffffffff);
-        iVar3 = stub_stub_func_0x00f08558(iVar3 + 0x38,aiStack_a0);
+        iVar3 = uiadp_rb_find_fixedstr(iVar3 + 0x38,aiStack_a0);
         r51_fs_release(aiStack_a0[0]);
         if (((*(int8_t *)((char *)thAt<0x1a0>(this))) != *(char *)(*(int *)(iVar3 + 0x14) + 0x1a0)) &&
            ((*(int8_t *)((char *)thAt<0x1a0>(this))) != '\0')) {
@@ -801,13 +801,13 @@ LAB_00f363ce:
         iVar3 = (*(int32_t *)((char *)thAt<0x17c>(this)));
         if (iVar3 != 100) {
           uVar6 = r53xml_findorcreateattr(iVar2, (uintptr_t)iRam00f36a78);
-          stub_stub_XMLAttribute_SetAttribute_4(uVar6, iVar3);
+          uiadp_XMLAttribute_SetAttribute_4(uVar6, iVar3);
         }
       }
       else if ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0') {
         iVar3 = **(int **)(iVar10 + iRam00f36a5c);
         aiStack_a0[0] = r51_fs_insert(pcVar5, 0xffffffff);
-        iVar7 = stub_stub_func_0x00f08558(iVar3 + 0x38,aiStack_a0);
+        iVar7 = uiadp_rb_find_fixedstr(iVar3 + 0x38,aiStack_a0);
         r51_fs_release(aiStack_a0[0]);
         iVar3 = (*(int32_t *)((char *)thAt<0x17c>(this)));
         if ((iVar3 != *(int *)(*(int *)(iVar7 + 0x14) + 0x17c)) && (iVar3 != 100))
@@ -818,7 +818,7 @@ LAB_00f363ce:
       iVar3 = (*(int32_t *)((char *)thAt<0x17c>(this)));
 LAB_00f3642c:
       uVar6 = r53xml_findorcreateattr(iVar2, iVar9);
-      stub_stub_XMLAttribute_SetAttribute_4(uVar6, iVar3);
+      uiadp_XMLAttribute_SetAttribute_4(uVar6, iVar3);
     }
     b2 = (uintptr_t)iRam00f366b8;
     iVar3 = r53xml_attr_value(iVar2, b2);
@@ -849,7 +849,7 @@ LAB_00f3642c:
       else if ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0') {
         iVar3 = **(int **)(iVar10 + iRam00f36e10);
         aiStack_a0[0] = r51_fs_insert(pcVar5, 0xffffffff);
-        iVar3 = stub_stub_func_0x00f08558(iVar3 + 0x38,aiStack_a0);
+        iVar3 = uiadp_rb_find_fixedstr(iVar3 + 0x38,aiStack_a0);
         r51_fs_release(aiStack_a0[0]);
         sVar8 = (*(int16_t *)((char *)thAt<0x164>(this)));
         if ((*(short *)(*(int *)(iVar3 + 0x14) + 0x164) != sVar8) && (sVar8 != 0)) {
@@ -908,7 +908,7 @@ SUB_00f36476:
       if ((*(int8_t *)((char *)thAt<0x5>(this))) == '\0') goto LAB_00f364be;
       iVar3 = **(int **)(iVar10 + iRam00f36a5c);
       aiStack_a0[0] = r51_fs_insert(pcVar5, 0xffffffff);
-      iVar3 = stub_stub_func_0x00f08558(iVar3 + 0x38,aiStack_a0);
+      iVar3 = uiadp_rb_find_fixedstr(iVar3 + 0x38,aiStack_a0);
       r51_fs_release(aiStack_a0[0]);
       uVar6 = (*(uint32_t *)((char *)thAt<0x19c>(this)));
       iVar3 = (ui01_asf(uVar6) == ui01_asf(*(uint32_t *)(*(int *)(iVar3 + 0x14) + 0x19c)));
@@ -940,7 +940,7 @@ LAB_00f364be:
       else if ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0') {
         iVar3 = **(int **)(iVar10 + iRam00f36a5c);
         aiStack_a0[0] = r51_fs_insert(pcVar5, 0xffffffff);
-        iVar3 = stub_stub_func_0x00f08558(iVar3 + 0x38,aiStack_a0);
+        iVar3 = uiadp_rb_find_fixedstr(iVar3 + 0x38,aiStack_a0);
         r51_fs_release(aiStack_a0[0]);
         iVar9 = (*(int32_t *)((char *)thAt<0x188>(this)));
         iVar7 = *(int *)(iVar9 + -0xc);
@@ -971,7 +971,7 @@ LAB_00f364be:
         if (((pcVar5 != 0) && (*pcVar5 != '\0')) && ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0')) {
           iVar3 = **(int **)(iVar10 + iRam00f36a5c);
           aiStack_a0[0] = r51_fs_insert(pcVar5, 0xffffffff);
-          iVar3 = stub_stub_func_0x00f08558(iVar3 + 0x38,aiStack_a0);
+          iVar3 = uiadp_rb_find_fixedstr(iVar3 + 0x38,aiStack_a0);
           r51_fs_release(aiStack_a0[0]);
           if ((*(int *)(*(int *)(iVar3 + 0x14) + 0x170) * 0x100 != (*(int32_t *)((char *)thAt<0x170>(this))) * 0x100
               ) && ((*(int32_t *)((char *)thAt<0x170>(this))) != -0x1000000)) {
@@ -1036,7 +1036,7 @@ LAB_00f364be:
     }
     iVar10 = **(int **)(iVar10 + iRam00f366e0);
     aiStack_a0[0] = r51_fs_insert(pcVar5, 0xffffffff);
-    iVar10 = stub_stub_func_0x00f08558(iVar10 + 0x38,aiStack_a0);
+    iVar10 = uiadp_rb_find_fixedstr(iVar10 + 0x38,aiStack_a0);
     r51_fs_release(aiStack_a0[0]);
     if (*(int *)(*(int *)(iVar10 + 0x14) + 0x178) * 0x100 == (*(int32_t *)((char *)thAt<0x178>(this))) * 0x100) {
       return (int)(iVar2);
@@ -1080,7 +1080,7 @@ LAB_00f35dc0:
     if (iVar3 != 100) {
 LAB_00f35ddc:
       uVar6 = r53xml_findorcreateattr(iVar2, (uintptr_t)iRam00f3607c);
-      stub_stub_XMLAttribute_SetAttribute_4(uVar6, iVar3);
+      uiadp_XMLAttribute_SetAttribute_4(uVar6, iVar3);
       pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       goto LAB_00f35dee;
     }
@@ -1156,7 +1156,7 @@ LAB_00f35d96:
     if ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0') {
       iVar3 = **(int **)(iVar10 + iRam00f36080);
       aiStack_a0[0] = r51_fs_insert(pcVar5, 0xffffffff);
-      iVar3 = stub_stub_func_0x00f08558(iVar3 + 0x38,aiStack_a0);
+      iVar3 = uiadp_rb_find_fixedstr(iVar3 + 0x38,aiStack_a0);
       r51_fs_release(aiStack_a0[0]);
       if ((*(short *)(*(int *)(iVar3 + 0x14) + 0x166) != (*(int16_t *)((char *)thAt<0x166>(this)))) &&
          ((*(int16_t *)((char *)thAt<0x166>(this))) != 0)) {
@@ -1175,12 +1175,12 @@ LAB_00f35dee:
     else if ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0') {
       iVar3 = **(int **)(iVar10 + iRam00f363a0);
       aiStack_a0[0] = r51_fs_insert(pcVar5, 0xffffffff);
-      iVar3 = stub_stub_func_0x00f08558(iVar3 + 0x38,aiStack_a0);
+      iVar3 = uiadp_rb_find_fixedstr(iVar3 + 0x38,aiStack_a0);
       r51_fs_release(aiStack_a0[0]);
       iVar9 = (*(int32_t *)((char *)thAt<0x17c>(this)));
       if ((iVar9 != *(int *)(*(int *)(iVar3 + 0x14) + 0x17c)) && (iVar9 != 100)) {
         uVar6 = r53xml_findorcreateattr(iVar2, (uintptr_t)iRam00f363a4);
-        stub_stub_XMLAttribute_SetAttribute_4(uVar6, iVar9);
+        uiadp_XMLAttribute_SetAttribute_4(uVar6, iVar9);
       }
       pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       goto LAB_00f35dee;
@@ -1194,7 +1194,7 @@ SUB_00f35e24:
     else if ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0') {
       iVar3 = **(int **)(iVar10 + iRam00f363a0);
       aiStack_a0[0] = r51_fs_insert(pcVar5, 0xffffffff);
-      iVar9 = stub_stub_func_0x00f08558(iVar3 + 0x38,aiStack_a0);
+      iVar9 = uiadp_rb_find_fixedstr(iVar3 + 0x38,aiStack_a0);
       r51_fs_release(aiStack_a0[0]);
       iVar3 = (int)(*(int16_t *)((char *)thAt<0x164>(this)));
       if ((*(short *)(*(int *)(iVar9 + 0x14) + 0x164) != iVar3) && (iVar3 != 0)) {
@@ -1224,7 +1224,7 @@ LAB_00f35e4c:
     else if ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0') {
       iVar3 = **(int **)(iVar10 + iRam00f363a0);
       aiStack_a0[0] = r51_fs_insert(pcVar5, 0xffffffff);
-      iVar3 = stub_stub_func_0x00f08558(iVar3 + 0x38,aiStack_a0);
+      iVar3 = uiadp_rb_find_fixedstr(iVar3 + 0x38,aiStack_a0);
       r51_fs_release(aiStack_a0[0]);
       uVar6 = (*(uint32_t *)((char *)thAt<0x19c>(this)));
       iVar3 = (ui01_asf(uVar6) == ui01_asf(*(uint32_t *)(*(int *)(iVar3 + 0x14) + 0x19c)));
@@ -1243,7 +1243,7 @@ SUB_00f35e6e:
     else if ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0') {
       iVar3 = **(int **)(iVar10 + iRam00f363a0);
       aiStack_a0[0] = r51_fs_insert(pcVar5, 0xffffffff);
-      iVar3 = stub_stub_func_0x00f08558(iVar3 + 0x38,aiStack_a0);
+      iVar3 = uiadp_rb_find_fixedstr(iVar3 + 0x38,aiStack_a0);
       r51_fs_release(aiStack_a0[0]);
       iVar9 = (*(int32_t *)((char *)thAt<0x188>(this)));
       iVar7 = *(int *)(iVar9 + -0xc);
@@ -1267,7 +1267,7 @@ SUB_00f35e6e:
     else if ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0') {
       iVar3 = **(int **)(iVar10 + iRam00f36080);
       aiStack_a0[0] = r51_fs_insert(pcVar5, 0xffffffff);
-      iVar9 = stub_stub_func_0x00f08558(iVar3 + 0x38,aiStack_a0);
+      iVar9 = uiadp_rb_find_fixedstr(iVar3 + 0x38,aiStack_a0);
       r51_fs_release(aiStack_a0[0]);
       iVar3 = (*(int32_t *)((char *)thAt<0x170>(this)));
       if (*(int *)(*(int *)(iVar9 + 0x14) + 0x170) * 0x100 == iVar3 * 0x100) {
@@ -1297,7 +1297,7 @@ SUB_00f35e6e:
     }
     iVar10 = **(int **)(iVar10 + iRam00f36080);
     aiStack_a0[0] = r51_fs_insert(pcVar5, 0xffffffff);
-    iVar10 = stub_stub_func_0x00f08558(iVar10 + 0x38,aiStack_a0);
+    iVar10 = uiadp_rb_find_fixedstr(iVar10 + 0x38,aiStack_a0);
     r51_fs_release(aiStack_a0[0]);
     if (*(int *)(*(int *)(iVar10 + 0x14) + 0x178) * 0x100 == (*(int32_t *)((char *)thAt<0x178>(this))) * 0x100) {
       return (int)(iVar2);

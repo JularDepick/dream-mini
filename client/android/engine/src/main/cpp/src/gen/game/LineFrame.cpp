@@ -68,13 +68,13 @@ static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub_stub_FixedString_insert(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)Ogre::FixedString::insert((char const*)(uintptr_t)p0,(int32_t)p1); }
-static inline intptr_t stub_stub_FixedString_release(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); Ogre::FixedString::release((void*)(uintptr_t)p0); return 0; }
+static inline intptr_t uiadp_FixedString_insert(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)Ogre::FixedString::insert((char const*)(uintptr_t)p0,(int32_t)p1); }
+static inline intptr_t uiadp_FixedString_release(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); Ogre::FixedString::release((void*)(uintptr_t)p0); return 0; }
 static inline intptr_t stub_stub_Frame_Frame_2(...) { return 0; }
-static inline intptr_t stub_stub_XMLAttribute_SetAttribute(...) { return 0; }
-static inline intptr_t stub_stub_XMLElement_Attribute(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)((tinyxml2::XMLElement*)(uintptr_t)p0)->Attribute((char const*)(uintptr_t)p1); }
-static inline intptr_t stub_stub_XMLElement_FindOrCreateAttribute(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)((tinyxml2::XMLElement*)(uintptr_t)p0)->FindOrCreateAttribute((char const*)(uintptr_t)p1); }
-static inline intptr_t stub_stub_func_0x00f08558(...) { return 0; }
+static inline intptr_t uiadp_XMLAttribute_SetAttribute(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=(int)(intptr_t)va_arg(ap,uintptr_t); va_end(ap); ((tinyxml2::XMLAttribute*)(uintptr_t)p0)->SetAttribute(p1); return 0; }
+static inline intptr_t uiadp_XMLElement_Attribute(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)((tinyxml2::XMLElement*)(uintptr_t)p0)->Attribute((char const*)(uintptr_t)p1); }
+static inline intptr_t uiadp_XMLElement_FindOrCreateAttribute(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)((tinyxml2::XMLElement*)(uintptr_t)p0)->FindOrCreateAttribute((char const*)(uintptr_t)p1); }
+static inline intptr_t uiadp_rb_find_fixedstr(...) { va_list ap; va_start(ap,0); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); uintptr_t keySlot=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); uint32_t key=keySlot?*(uint32_t*)keySlot:0u; uint32_t header=tree+4; uint32_t x=*(uint32_t*)(uintptr_t)(header+4); uint32_t y=header; while(x){ uint32_t nk=*(uint32_t*)(uintptr_t)(x+0x10); const char* a=(const char*)(uintptr_t)nk; const char* b=(const char*)(uintptr_t)key; if(!a)a=""; if(!b)b=""; while(*a&&*a==*b){++a;++b;} int c=(int)(unsigned char)*a-(int)(unsigned char)*b; if(c<0)x=*(uint32_t*)(uintptr_t)(x+0xc); else {y=x;x=*(uint32_t*)(uintptr_t)(x+8);} } if(y==header)return (intptr_t)(uintptr_t)header; uint32_t nk=*(uint32_t*)(uintptr_t)(y+0x10); const char* a=(const char*)(uintptr_t)key; const char* b=(const char*)(uintptr_t)nk; if(!a)a=""; if(!b)b=""; while(*a&&*a==*b){++a;++b;} int c=(int)(unsigned char)*a-(int)(unsigned char)*b; if(c<0)return (intptr_t)(uintptr_t)header; return (intptr_t)(uintptr_t)y; }
 
 // ---- LineFrame @ 00f2655c
 LineFrame::LineFrame()
@@ -164,17 +164,17 @@ int LineFrame::Save(tinyxml2::XMLElement* p1, bool b2)
       if (iVar4 == 0) {
         return (int)(iVar1);
       }
-      uVar3 = stub_stub_XMLElement_FindOrCreateAttribute(iVar1, (uintptr_t)iRam00f26b98);
-      stub_stub_XMLAttribute_SetAttribute(uVar3, iVar4);
+      uVar3 = uiadp_XMLElement_FindOrCreateAttribute(iVar1, (uintptr_t)iRam00f26b98);
+      uiadp_XMLAttribute_SetAttribute(uVar3, iVar4);
       return (int)(iVar1);
     }
     if ((*thAt<0x5, int8_t>(this)) == '\0') {
       return (int)(iVar1);
     }
     iVar4 = **(int **)((uintptr_t)iRam00f26b9c);
-    auStack_1c[0] = stub_stub_FixedString_insert(pcVar2, 0xffffffff);
-    iVar4 = stub_stub_func_0x00f08558(iVar4 + 0x38,auStack_1c);
-    stub_stub_FixedString_release(auStack_1c[0]);
+    auStack_1c[0] = uiadp_FixedString_insert(pcVar2, 0xffffffff);
+    iVar4 = uiadp_rb_find_fixedstr(iVar4 + 0x38,auStack_1c);
+    uiadp_FixedString_release(auStack_1c[0]);
     iVar5 = (*thAt<0x164, int32_t>(this));
     if (iVar5 == *(int *)(*(int *)(iVar4 + 0x14) + 0x164)) {
       return (int)(iVar1);
@@ -182,12 +182,12 @@ int LineFrame::Save(tinyxml2::XMLElement* p1, bool b2)
     if (iVar5 == 0) {
       return (int)(iVar1);
     }
-    uVar3 = stub_stub_XMLElement_FindOrCreateAttribute(iVar1, (uintptr_t)iRam00f26ba0);
-    stub_stub_XMLAttribute_SetAttribute(uVar3, iVar5);
+    uVar3 = uiadp_XMLElement_FindOrCreateAttribute(iVar1, (uintptr_t)iRam00f26ba0);
+    uiadp_XMLAttribute_SetAttribute(uVar3, iVar5);
     return (int)(iVar1);
   }
   iVar5 = (uintptr_t)iRam00f26ba4;
-  iVar4 = stub_stub_XMLElement_Attribute(iVar1, iVar5, 0);
+  iVar4 = uiadp_XMLElement_Attribute(iVar1, iVar5, 0);
   if (iVar4 == 0) {
     pcVar2 = ui01_ptr<char *>((*thAt<0x14, uint32_t>(this)));
     if ((pcVar2 == 0) || (*pcVar2 == '\0')) {
@@ -195,17 +195,17 @@ int LineFrame::Save(tinyxml2::XMLElement* p1, bool b2)
       if (iVar4 == 0) {
         return (int)(iVar1);
       }
-      uVar3 = stub_stub_XMLElement_FindOrCreateAttribute(iVar1, (uintptr_t)iRam00f26bac);
-      stub_stub_XMLAttribute_SetAttribute(uVar3, iVar4);
+      uVar3 = uiadp_XMLElement_FindOrCreateAttribute(iVar1, (uintptr_t)iRam00f26bac);
+      uiadp_XMLAttribute_SetAttribute(uVar3, iVar4);
       return (int)(iVar1);
     }
     if ((*thAt<0x5, int8_t>(this)) == '\0') {
       return (int)(iVar1);
     }
     iVar4 = **(int **)((uintptr_t)iRam00f26ba8);
-    auStack_1c[0] = stub_stub_FixedString_insert(pcVar2, 0xffffffff);
-    iVar4 = stub_stub_func_0x00f08558(iVar4 + 0x38,auStack_1c);
-    stub_stub_FixedString_release(auStack_1c[0]);
+    auStack_1c[0] = uiadp_FixedString_insert(pcVar2, 0xffffffff);
+    iVar4 = uiadp_rb_find_fixedstr(iVar4 + 0x38,auStack_1c);
+    uiadp_FixedString_release(auStack_1c[0]);
     iVar6 = (*thAt<0x164, int32_t>(this));
     if (iVar6 == *(int *)(*(int *)(iVar4 + 0x14) + 0x164)) {
       return (int)(iVar1);
@@ -217,8 +217,8 @@ int LineFrame::Save(tinyxml2::XMLElement* p1, bool b2)
   else {
     iVar6 = (*thAt<0x164, int32_t>(this));
   }
-  uVar3 = stub_stub_XMLElement_FindOrCreateAttribute(iVar1, iVar5);
-  stub_stub_XMLAttribute_SetAttribute(uVar3, iVar6);
+  uVar3 = uiadp_XMLElement_FindOrCreateAttribute(iVar1, iVar5);
+  uiadp_XMLAttribute_SetAttribute(uVar3, iVar6);
   return (int)(iVar1);
 }
 
