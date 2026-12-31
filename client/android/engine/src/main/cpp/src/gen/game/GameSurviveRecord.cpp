@@ -138,8 +138,9 @@ void GameSurviveRecord::_vt380()
   return;
 }
 
-void GameSurviveRecord::handleRoleEnterWorld2Client_vt391(tagPackData const&)
+void GameSurviveRecord::handleRoleEnterWorld2Client_vt391(tagPackData const& a1)
 {
+  GameSurviveRecord::handleRoleEnterWorld2Client(a1);
 }
 
 void GameSurviveRecord::_vt569()

@@ -12,6 +12,12 @@
 #include "game/DefManager.h"
 #include "ogre/core/OgreSingleton.h"
 #include "gen/physics/BlockMaterialMgrBGLoadTask.h"
+// --- 反编译落地辅助桩 ---
+extern "C" intptr_t stub_func_0x006c80e8(...);
+extern "C" intptr_t stub_func_0x006c6d74(...);
+extern "C" intptr_t stub_func_0x00a37b08(...);
+extern "C" intptr_t stub_func_0x00ea7180(...);
+extern "C" intptr_t stub_func_0x00a379c4(...);
 
 extern "C" undefined4 *g_DefManager_singleton;
 
@@ -54,8 +60,30 @@ BlockMaterialMgr::~BlockMaterialMgr()
   }
 }
 
-void BlockMaterialMgr::addRenderMaterial(Ogre::FixedString const&, RenderBlockMaterial*)
+void BlockMaterialMgr::addRenderMaterial(Ogre::FixedString const &key, RenderBlockMaterial *mat)
 {
+  if (mat != 0) {
+    *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(mat) + 4) += 1;
+  }
+  uint32_t keyValue = *reinterpret_cast<uint32_t const *>(&key);
+  char *self = reinterpret_cast<char *>(this);
+  uintptr_t parent = reinterpret_cast<uintptr_t>(self + 0x108);
+  uint32_t nodeValue = *(uint32_t *)(self + 0x10c);
+  while (nodeValue != 0) {
+    uintptr_t node = static_cast<uintptr_t>(nodeValue);
+    parent = node;
+    if (keyValue <= *(uint32_t *)(node + 0x10)) {
+      nodeValue = *(uint32_t *)(node + 8);
+    } else {
+      nodeValue = *(uint32_t *)(node + 0xc);
+    }
+  }
+  uint8_t stackBuf[8] = {0};
+  uintptr_t inserted = static_cast<uintptr_t>(
+      stub_func_0x006c80e8(self + 0x104, parent, 0, &keyValue, stackBuf));
+  if (inserted != 0) {
+    *reinterpret_cast<uintptr_t *>(inserted + 0x14) = reinterpret_cast<uintptr_t>(mat);
+  }
 }
 
 void BlockMaterialMgr::clearOnEndGame()
@@ -283,8 +311,18 @@ undefined4 BlockMaterialMgr::refreshCustomBlock()
   return (undefined4)0;
 }
 
-undefined4 BlockMaterialMgr::removeGenGeomTemplate(Ogre::FixedString const&)
+undefined4 BlockMaterialMgr::removeGenGeomTemplate(Ogre::FixedString const &key)
 {
+  char *self = reinterpret_cast<char *>(this);
+  uintptr_t it = static_cast<uintptr_t>(stub_func_0x006c6d74(self + 0x11c, &key));
+  if (it != reinterpret_cast<uintptr_t>(self + 0x120)) {
+    uint32_t value = *reinterpret_cast<uint32_t *>(it + 0x10);
+    stub_func_0x00a37b08(it, self + 0x120);
+    stub_func_0x00ea7180(value);
+    stub_func_0x00a379c4(it);
+    *reinterpret_cast<int32_t *>(self + 0x130) += -1;
+  }
+  return 0;
 }
 
 void // ---- resetBlockSettingAtt @ 0x006c5b70 ----

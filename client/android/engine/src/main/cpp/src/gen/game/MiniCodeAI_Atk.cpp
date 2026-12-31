@@ -49,10 +49,12 @@ void MiniCodeAI_Atk::_vt14()
 
 void MiniCodeAI_Atk::preTick_vt17()
 {
+  MiniCodeAI_Atk::preTick();
 }
 
 void MiniCodeAI_Atk::onArrived_vt18()
 {
+  MiniCodeAI_Atk::onArrived();
 }
 
 void MiniCodeAI_Atk_subvt1::preTick()

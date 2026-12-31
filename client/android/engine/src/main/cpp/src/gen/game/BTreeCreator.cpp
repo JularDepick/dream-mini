@@ -3,6 +3,13 @@
 #include "gen/game/BTreeCreator.h"
 #include "gen/game/BTreeIns.h"
 #include "gen/th_abi.h"
+// --- 反编译落地辅助桩 ---
+extern "C" intptr_t stub_func_0x00fbbfd4(...);
+extern "C" intptr_t stub_func_0x00fbac50(...);
+extern "C" intptr_t stub_func_0x00fbbd64(...);
+extern "C" intptr_t stub_func_0x018414b4(...);
+extern "C" intptr_t stub_func_0x0185eda4(...);
+extern "C" intptr_t stub_func_0x00fbcc08(...);
 
 BTreeCreator::BTreeCreator()
 {
@@ -43,8 +50,21 @@ void BTreeCreator::DestroyAllNode()
 {
 }
 
-void BTreeCreator::DestroyNode(BTNodeBase*)
+void BTreeCreator::DestroyNode(BTNodeBase *node)
 {
+  if (node == 0) {
+    return;
+  }
+  uint32_t key = *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(node) + 4);
+  char *self = reinterpret_cast<char *>(this);
+  uintptr_t it = static_cast<uintptr_t>(
+      stub_func_0x00fbbfd4(self + 0x64, &key));
+  if (it != reinterpret_cast<uintptr_t>(self + 0x68)) {
+    stub_func_0x0185eda4();
+    stub_func_0x018414b4();
+    *reinterpret_cast<int32_t *>(self + 0x78) += -1;
+  }
+  stub_func_0x00fbcc08(self + 4, node);
 }
 
 // ---- Init @ 00fbb6b0
@@ -94,8 +114,21 @@ undefined4 BTreeCreator::ReleaseBTree(BTreeIns*)
   return (undefined4)1;
 }
 
-undefined4 BTreeCreator::ReleaseBlackboard(BTBlackboard*)
+undefined4 BTreeCreator::ReleaseBlackboard(BTBlackboard *board)
 {
+  if (board != 0) {
+    stub_func_0x00fbac50(board);
+    uint32_t key = *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(board) + 4);
+    char *self = reinterpret_cast<char *>(this);
+    uintptr_t it = static_cast<uintptr_t>(stub_func_0x00fbbd64(self + 0x44, &key));
+    if (it != reinterpret_cast<uintptr_t>(self + 0x48)) {
+      stub_func_0x0185eda4();
+      stub_func_0x018414b4();
+      *reinterpret_cast<int32_t *>(self + 0x58) += -1;
+    }
+    stub_func_0x018414b4(board);
+  }
+  return 0;
 }
 
 // ---- RmoveBTreeNode @ 0x00fbb72c ----

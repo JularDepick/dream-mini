@@ -2,6 +2,8 @@
 // class: AltarContainer
 #include "gen/game/AltarContainer.h"
 #include "gen/th_abi.h"
+// --- 反编译落地辅助桩 ---
+extern "C" intptr_t stub_func_0x00dcdfec(...);
 
 AltarContainer::AltarContainer()
 {
@@ -105,6 +107,9 @@ void AltarContainer::canPlayerOpen()
 
 void AltarContainer::generateRandomOblation()
 {
+  if (*(uint32_t *)((char *)this + 0xa4) == 0) {
+    stub_func_0x00dcdfec();
+  }
 }
 
 void AltarContainer::generateRandomRewards()

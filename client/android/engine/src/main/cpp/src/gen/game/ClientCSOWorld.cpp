@@ -9,6 +9,13 @@
 #include "gen/render/Ogre_ScriptVM.h"
 #include <cstdio>
 #include <cstring>
+// --- 反编译落地辅助桩 ---
+extern "C" intptr_t stub_func_0x00a201cc(...);
+extern "C" intptr_t stub_func_0x0084d01c(...);
+extern "C" intptr_t stub_func_0x0185eda4(...);
+extern "C" intptr_t stub_func_0x0185ead8(...);
+extern "C" intptr_t stub_func_0x00a20008(...);
+extern "C" intptr_t stub_func_0x018414b4(...);
 
 namespace {
 
@@ -312,8 +319,32 @@ undefined4 ClientCSOWorld::reqStopDownload(long long)
   return (undefined4)0;
 }
 
-undefined4 ClientCSOWorld::reqStopUpload(long long, bool)
+undefined4 ClientCSOWorld::reqStopUpload(long long key, bool quiet)
 {
+  uintptr_t sentinel = reinterpret_cast<uintptr_t>(reinterpret_cast<char *>(this) + 4);
+  uintptr_t node = static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(this) + 0xc));
+  if (node == sentinel) {
+    return 0;
+  }
+  uint32_t low = static_cast<uint32_t>(key);
+  uint32_t high = static_cast<uint32_t>(static_cast<uint64_t>(key) >> 32);
+  while (node != sentinel) {
+    if (*(uint32_t *)(node + 0x20) == low && *(uint32_t *)(node + 0x24) == high) {
+      stub_func_0x0084d01c(0);
+      if (!quiet) {
+        stub_func_0x00a201cc(this, 0, low, high, *(uint32_t *)(node + 0x28));
+      }
+      uintptr_t next = static_cast<uintptr_t>(stub_func_0x0185eda4(node, sentinel));
+      stub_func_0x00a20008(node + 0x18);
+      stub_func_0x018414b4(node);
+      *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(this) + 0x14) -= 1;
+      (void)next;
+      return 1;
+    }
+    uint32_t nextHint = *(uint32_t *)(node + 0x10);
+    node = static_cast<uintptr_t>(stub_func_0x0185ead8(node, nextHint));
+  }
+  return 0;
 }
 
 int ClientCSOWorld::reqUpload(long long)

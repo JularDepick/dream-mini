@@ -9,6 +9,11 @@
 #include "gen/th_abi.h"
 #include "gen/gnustl_abi.h"
 #include "ogre/utils/OgreLockSection.h"
+// --- 反编译落地辅助桩 ---
+extern "C" intptr_t stub_func_0x00a37a0c(...);
+extern "C" intptr_t stub_func_0x0077cf30(...);
+extern "C" intptr_t stub_func_0x006424d8(...);
+extern "C" intptr_t stub_func_0x0077d43c(...);
 
 #include <cstdint>
 #include <cstring>
@@ -357,8 +362,24 @@ void BlockGeomTemplate::loadMeshSyncModelFile(char const*, _cg_tmpl_std_vector_B
 {
 }
 
-void BlockGeomTemplate::loadMeshSyncNotModelFile(BlockGeomTemplate::MeshConfig&)
+void BlockGeomTemplate::loadMeshSyncNotModelFile(BlockGeomTemplate::MeshConfig& cfg)
 {
+  uintptr_t mesh = static_cast<uintptr_t>(stub_func_0x00a37a0c(0x70));
+  char *meshBytes = reinterpret_cast<char *>(mesh);
+  if (meshBytes != 0) {
+    for (int off = 0x40; off <= 0x60; off += 4) {
+      *reinterpret_cast<uint32_t *>(meshBytes + off) = 0;
+    }
+    *reinterpret_cast<uint32_t *>(meshBytes + 0x64) = 100;
+    *reinterpret_cast<uint32_t *>(meshBytes + 0x68) = 100;
+    *reinterpret_cast<uint32_t *>(meshBytes + 0x6c) = 100;
+  }
+  uint32_t *raw = reinterpret_cast<uint32_t *>(&cfg);
+  stub_func_0x0077cf30(this, raw[0], mesh);
+  stub_func_0x006424d8(mesh, raw[1]);
+  for (uint32_t cur = raw[2]; cur != raw[3]; cur += 0x90) {
+    stub_func_0x0077d43c(this, mesh, cur, cur + 0x24, cur + 0x48, cur + 0x6c);
+  }
 }
 
 void BlockGeomTemplate::loadQuad(BlockGeomMesh*, GeomRawVertex&, GeomRawVertex&, GeomRawVertex&, GeomRawVertex&)

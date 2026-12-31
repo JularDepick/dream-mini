@@ -190,14 +190,17 @@ void WorldSelectMobSpawner::_vt94()
 
 void WorldSelectMobSpawner::getSpawnWorld_vt95()
 {
+  (void)WorldSelectMobSpawner::getSpawnWorld();
 }
 
 void WorldSelectMobSpawner::getSpawnCenter_vt96()
 {
+  (void)WorldSelectMobSpawner::getSpawnCenter();
 }
 
 void WorldSelectMobSpawner::checkDataValid_vt97()
 {
+  (void)WorldSelectMobSpawner::checkDataValid();
 }
 
 // ---- init @ 0x00722380 ----

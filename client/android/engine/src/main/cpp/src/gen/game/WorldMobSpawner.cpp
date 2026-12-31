@@ -218,14 +218,17 @@ void WorldMobSpawner::_vt90()
 
 void WorldMobSpawner::getSpawnWorld_vt91()
 {
+  (void)WorldMobSpawner::getSpawnWorld();
 }
 
 void WorldMobSpawner::getSpawnCenter_vt92()
 {
+  (void)WorldMobSpawner::getSpawnCenter();
 }
 
 void WorldMobSpawner::checkDataValid_vt93()
 {
+  WorldMobSpawner::checkDataValid();
 }
 
 undefined4 WorldMobSpawner::getStage()
