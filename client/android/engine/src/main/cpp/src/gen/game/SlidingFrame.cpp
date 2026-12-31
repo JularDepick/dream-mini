@@ -208,8 +208,8 @@ static uint32_t uRam00f3ae9c = 0;
 static uint32_t uRam00f3b3d0 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub___builtin_trap(...) { return 0; }
-static inline intptr_t stub_stub_Frame_Frame_2(...) { return 0; }
-static inline intptr_t stub_stub_LayoutFrame_LayoutFrame_2(...) { return 0; }
+static inline intptr_t uiadp_Frame_copy_ctor(...) { va_list ap; va_start(ap,0); uintptr_t dst=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t src=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); ::new ((void*)(uintptr_t)dst) Frame(*(Frame const*)(uintptr_t)src); return 0; }
+static inline intptr_t uiadp_LayoutFrame_copy_ctor(...) { va_list ap; va_start(ap,0); uintptr_t dst=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t src=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); ::new ((void*)(uintptr_t)dst) LayoutFrame(*(LayoutFrame const*)(uintptr_t)src); return 0; }
 static inline intptr_t stub_stub___gnu_thumb1_case_shi(...) { return 0; }
 static inline intptr_t uiadp_rb_find_fixedstr(...) { va_list ap; va_start(ap,0); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); uintptr_t keySlot=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); uint32_t key=keySlot?*(uint32_t*)keySlot:0u; uint32_t header=tree+4; uint32_t x=*(uint32_t*)(uintptr_t)(header+4); uint32_t y=header; while(x){ uint32_t nk=*(uint32_t*)(uintptr_t)(x+0x10); const char* a=(const char*)(uintptr_t)nk; const char* b=(const char*)(uintptr_t)key; if(!a)a=""; if(!b)b=""; while(*a&&*a==*b){++a;++b;} int c=(int)(unsigned char)*a-(int)(unsigned char)*b; if(c<0)x=*(uint32_t*)(uintptr_t)(x+0xc); else {y=x;x=*(uint32_t*)(uintptr_t)(x+8);} } if(y==header)return (intptr_t)(uintptr_t)header; uint32_t nk=*(uint32_t*)(uintptr_t)(y+0x10); const char* a=(const char*)(uintptr_t)key; const char* b=(const char*)(uintptr_t)nk; if(!a)a=""; if(!b)b=""; while(*a&&*a==*b){++a;++b;} int c=(int)(unsigned char)*a-(int)(unsigned char)*b; if(c<0)return (intptr_t)(uintptr_t)header; return (intptr_t)(uintptr_t)y; }
 static inline intptr_t stub_stub_func_0x00f3be02(...) { return 0; }
@@ -300,7 +300,7 @@ SlidingFrame::SlidingFrame(SlidingFrame const& p1)
   uintptr_t __b_p1 = (uintptr_t)&p1;
   int iVar1;
 
-  stub_stub_Frame_Frame_2();
+  uiadp_Frame_copy_ctor((uintptr_t)this, __b_p1);
   iVar1 = *(int *)((uintptr_t)iRam00f3ac8c);
   iVar1 = iVar1 + 0xc;
   (*(uint32_t *)((char *)thAt<0x1dc>(this))) = iVar1;
@@ -332,7 +332,7 @@ SlidingFrame::SlidingFrame(SlidingFrame const& p1)
   }
   else {
     iVar1 = (uintptr_t)::operator new(0xa0);
-    stub_stub_LayoutFrame_LayoutFrame_2(iVar1, *(uint32_t *)(__b_p1 + 0x1ac));
+    uiadp_LayoutFrame_copy_ctor(iVar1, *(uint32_t *)(__b_p1 + 0x1ac));
     (*(uint32_t *)((char *)thAt<0x1ac>(this))) = iVar1;
     iVar1 = *(int *)(__b_p1 + 0x1b0);
   }
@@ -341,7 +341,7 @@ SlidingFrame::SlidingFrame(SlidingFrame const& p1)
   }
   else {
     iVar1 = (uintptr_t)::operator new(0xa0);
-    stub_stub_LayoutFrame_LayoutFrame_2(iVar1, *(uint32_t *)(__b_p1 + 0x1b0));
+    uiadp_LayoutFrame_copy_ctor(iVar1, *(uint32_t *)(__b_p1 + 0x1b0));
     (*(uint32_t *)((char *)thAt<0x1b0>(this))) = iVar1;
   }
   (*(uint32_t *)((char *)thAt<0x1b8>(this))) = *(int *)(__b_p1 + 0x1b8);

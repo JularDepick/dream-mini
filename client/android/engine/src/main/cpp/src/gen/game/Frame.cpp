@@ -344,7 +344,7 @@ static inline intptr_t stub_stub_EditBox_EditBox_2(...) { return 0; }
 static inline intptr_t uiadp_FixedString_insert(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)Ogre::FixedString::insert((char const*)(uintptr_t)p0,(int32_t)p1); }
 static inline intptr_t uiadp_FixedString_operator_assign(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); uint32_t src=(p1!=0)?*(uint32_t*)(uintptr_t)p1:0u; Ogre::FixedString::addRef((void*)(uintptr_t)src); uint32_t old=*(uint32_t*)(uintptr_t)p0; Ogre::FixedString::release((void*)(uintptr_t)old); *(uint32_t*)(uintptr_t)p0=src; return 0; }
 static inline intptr_t uiadp_FixedString_release(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); Ogre::FixedString::release((void*)(uintptr_t)p0); return 0; }
-static inline intptr_t stub_stub_LayoutFrame_LayoutFrame_2(...) { return 0; }
+static inline intptr_t uiadp_LayoutFrame_copy_ctor(...) { va_list ap; va_start(ap,0); uintptr_t dst=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t src=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); ::new ((void*)(uintptr_t)dst) LayoutFrame(*(LayoutFrame const*)(uintptr_t)src); return 0; }
 static inline intptr_t stub_stub_MultiEditBox_MultiEditBox_2(...) { return 0; }
 static inline intptr_t uiadp_ScriptVM_callStringNoBack(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); char const* p1=(char const*)(uintptr_t)va_arg(ap,uintptr_t); int p2=(int)(intptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)((Ogre::ScriptVM*)(uintptr_t)p0)->callStringNoBack(p1,p2); }
 static inline intptr_t uiadp_ScriptVM_callStringWithLuaThreadPool(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); char const* p1=(char const*)(uintptr_t)va_arg(ap,uintptr_t); int p2=(int)(intptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)((Ogre::ScriptVM*)(uintptr_t)p0)->callStringWithLuaThreadPool(p1,p2); }
@@ -393,7 +393,7 @@ static inline intptr_t stub_stub_func_0x00f13efc(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f13f34(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f13f52(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f13f92(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00f14140(...) { return 0; }
+static inline intptr_t uiadp_f_00f14140(...) { va_list ap; va_start(ap,0); uint32_t vec=(uint32_t)va_arg(ap,uintptr_t); uintptr_t elem=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)(uintptr_t)gnustl_abi::vec_emplace_back_raw(vec,elem,4); }
 static inline intptr_t stub_stub_func_0x018700cc(...) { return 0; }
 static inline intptr_t stub_stub_func_0x0187020c(...) { return 0; }
 
@@ -487,7 +487,7 @@ Frame::Frame(Frame const& p1)
   int *piStack_30;
   int iStack_2c;
 
-  stub_stub_LayoutFrame_LayoutFrame_2();
+  uiadp_LayoutFrame_copy_ctor((uintptr_t)this, __b_p1);
   (*(uint32_t *)((char *)thAt<0xa0>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0xa4>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0xa8>(this))) = 0;
@@ -581,7 +581,7 @@ LAB_00f1442c:
                 }
                 else {
                   piVar2 = (int *)(uintptr_t)::operator new(0xa0);
-                  stub_stub_LayoutFrame_LayoutFrame_2(piVar2, piVar10);
+                  uiadp_LayoutFrame_copy_ctor(piVar2, piVar10);
                 }
               }
             }
@@ -845,7 +845,7 @@ LAB_00f14570:
         piStack_30 = piVar2;
         if (piVar10 != (int *)(*(uint32_t *)((char *)thAt<0xf4>(this)))) goto LAB_00f14570;
 LAB_00f145da:
-        stub_stub_func_0x00f14140(reinterpret_cast<uintptr_t>(thAt<0xec>(this)),&piStack_30);
+        uiadp_f_00f14140(reinterpret_cast<uintptr_t>(thAt<0xec>(this)),&piStack_30);
       }
       iVar5 = *(int *)(__b_p1 + 0xec);
       uVar12 = uVar12 + 1;
@@ -2321,7 +2321,7 @@ void Frame::FindFrameOnPoint(int n1, int n2, _cg_tmpl_std_vector_Frame_std_alloc
       piVar3 = *(int **)(__b_p3 + 4);
       aiStack_24[0] = (int)(uintptr_t)this;
       if (piVar3 == *(int **)(__b_p3 + 8)) {
-        stub_stub_func_0x00f14140(__b_p3,aiStack_24);
+        uiadp_f_00f14140(__b_p3,aiStack_24);
       }
       else {
         iVar2 = 0;

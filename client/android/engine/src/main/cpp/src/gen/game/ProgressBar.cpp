@@ -173,7 +173,7 @@ static uint32_t uRam00f31dc4 = 0;
 static uint32_t uRam00f32010 = 0;
 static uint32_t uRam00f32014 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub_stub_Frame_Frame_2(...) { return 0; }
+static inline intptr_t uiadp_Frame_copy_ctor(...) { va_list ap; va_start(ap,0); uintptr_t dst=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t src=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); ::new ((void*)(uintptr_t)dst) Frame(*(Frame const*)(uintptr_t)src); return 0; }
 // ---- libc 叶函数: 原库经 PLT 直呼 (memcpy 0x0064237c) ----
 template <typename D, typename S>
 static inline intptr_t r53_memcpy(D d, S s, size_t n)
@@ -203,7 +203,7 @@ ProgressBar::ProgressBar(ProgressBar const& p1)
   uintptr_t __b_p1 = (uintptr_t)&p1;
   int iVar1;
 
-  stub_stub_Frame_Frame_2();
+  uiadp_Frame_copy_ctor((uintptr_t)this, __b_p1);
   iVar1 = *(int *)((uintptr_t)iRam00f31858);
   (*(uint32_t *)((char *)thAt<0x180>(this))) = iVar1 + 0xc;
   if (*(int *)(__b_p1 + 0x164) == 0) {

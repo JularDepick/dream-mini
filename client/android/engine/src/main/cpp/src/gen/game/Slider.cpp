@@ -1,5 +1,6 @@
 /* class: Slider */
 #include "gen/game/Slider.h"
+#include "gen/gnustl_abi.h"
 extern "C" int stub_func_0x01871148(...);
 extern "C" int stub_func_0x01871b44(...);
 extern "C" int stub_func_0x01871e10(...);
@@ -222,14 +223,14 @@ static uint32_t uRam00f3a10c = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_FloatToIntEx(...) { return 0; }
 static inline intptr_t stub___dynamic_cast(...) { return 0; }
-static inline intptr_t stub_stub_Frame_Frame_2(...) { return 0; }
+static inline intptr_t uiadp_Frame_copy_ctor(...) { va_list ap; va_start(ap,0); uintptr_t dst=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t src=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); ::new ((void*)(uintptr_t)dst) Frame(*(Frame const*)(uintptr_t)src); return 0; }
 static inline intptr_t stub_stub_Texture_Texture_2(...) { return 0; }
 static inline intptr_t uiadp_XMLAttribute_SetAttribute_5(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uint32_t bits=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); float f; __builtin_memcpy(&f,&bits,4); ((tinyxml2::XMLAttribute*)(uintptr_t)p0)->SetAttribute(f); return 0; }
 static inline intptr_t strcmp(...) { return 0; }
 static inline intptr_t uiadp_rb_find_fixedstr(...) { va_list ap; va_start(ap,0); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); uintptr_t keySlot=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); uint32_t key=keySlot?*(uint32_t*)keySlot:0u; uint32_t header=tree+4; uint32_t x=*(uint32_t*)(uintptr_t)(header+4); uint32_t y=header; while(x){ uint32_t nk=*(uint32_t*)(uintptr_t)(x+0x10); const char* a=(const char*)(uintptr_t)nk; const char* b=(const char*)(uintptr_t)key; if(!a)a=""; if(!b)b=""; while(*a&&*a==*b){++a;++b;} int c=(int)(unsigned char)*a-(int)(unsigned char)*b; if(c<0)x=*(uint32_t*)(uintptr_t)(x+0xc); else {y=x;x=*(uint32_t*)(uintptr_t)(x+8);} } if(y==header)return (intptr_t)(uintptr_t)header; uint32_t nk=*(uint32_t*)(uintptr_t)(y+0x10); const char* a=(const char*)(uintptr_t)key; const char* b=(const char*)(uintptr_t)nk; if(!a)a=""; if(!b)b=""; while(*a&&*a==*b){++a;++b;} int c=(int)(unsigned char)*a-(int)(unsigned char)*b; if(c<0)return (intptr_t)(uintptr_t)header; return (intptr_t)(uintptr_t)y; }
 static inline intptr_t stub_stub_func_0x00f3a0b0(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f3a102(...) { return 0; }
-static inline intptr_t stub_stub_func_0x01870a48(...) { return 0; }
+static inline intptr_t uiadp_str_assign(...) { va_list ap; va_start(ap,0); uintptr_t d=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t s=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); if(d!=0&&s!=0) gnustl_abi::assign_share(*(uint32_t*)(uintptr_t)d,*(uint32_t*)(uintptr_t)s); return 0; }
 
 // ---- Slider @ 00f38dbc
 Slider::Slider()
@@ -256,7 +257,7 @@ Slider::Slider(Slider const& p1)
   uintptr_t __b_p1 = (uintptr_t)&p1;
   int iVar1;
 
-  stub_stub_Frame_Frame_2();
+  uiadp_Frame_copy_ctor((uintptr_t)this, __b_p1);
   if (*(int *)(__b_p1 + 0x164) == 0) {
     (*(uint32_t *)((char *)thAt<0x164>(this))) = 0;
   }
@@ -946,7 +947,7 @@ void Slider::ExchangeBkgWithPro()
   iVar4 = (uintptr_t)iRam00f3a7f4;
   stub_func_0x01871e10(&iStack_19c,&iStack_1a4);
   stub_func_0x01871b44(&iStack_19c,(uintptr_t)iRam00f3a7fc,3);
-  stub_stub_func_0x01870a48(&iStack_1a4,&iStack_19c);
+  uiadp_str_assign(&iStack_1a4,&iStack_19c);
   iVar3 = *(int *)(iVar4 + iRam00f3a7f8);
   iVar5 = iStack_19c + -0xc;
   if ((iVar5 != iVar3) && (iVar2 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_19c + -4)),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
@@ -956,7 +957,7 @@ void Slider::ExchangeBkgWithPro()
   stub_func_0x018722e4(&iStack_1a0,uVar1,aiStack_198);
   stub_func_0x01871e10(aiStack_198,&iStack_1a0);
   stub_func_0x01871b44(aiStack_198,(uintptr_t)iRam00f3a800,3);
-  stub_stub_func_0x01870a48(&iStack_1a0,aiStack_198);
+  uiadp_str_assign(&iStack_1a0,aiStack_198);
   if ((aiStack_198[0] + -0xc != iVar3) &&
      (iVar5 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_198[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar5 < 1)) {
     stub_func_0x01871148(aiStack_198[0] + -0xc,&iStack_19c);

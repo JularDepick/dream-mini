@@ -1,4 +1,5 @@
 #include "ogre/core/OgreTinyXml.h"
+#include "gen/gnustl_abi.h"
 // class: XMLRichTextParser
 #include "gen/data/XMLRichTextParser.h"
 #include <cstdarg>
@@ -109,7 +110,7 @@ static inline intptr_t uiadp_XMLNode_attribToString(...) { va_list ap; va_start(
 static inline intptr_t uiadp_XMLNode_getName(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(Ogre::XMLNode*)(uintptr_t)p0; return (intptr_t)o->getName(); }
 static inline intptr_t uiadp_XMLNode_iterateChild(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(Ogre::XMLNode*)(uintptr_t)p0; Ogre::XMLNode r=o->iterateChild(); intptr_t ret=0; __builtin_memcpy(&ret,&r,sizeof(ret)); return ret; }
 static inline intptr_t uiadp_XMLNode_iterateChild_2(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(Ogre::XMLNode*)(uintptr_t)p0; Ogre::XMLNode cur; __builtin_memcpy(&cur,&p1,sizeof(p1)); Ogre::XMLNode r=o->iterateChild(cur); intptr_t ret=0; __builtin_memcpy(&ret,&r,sizeof(ret)); return ret; }
-static inline intptr_t stub_stub_func_0x01870a48(...) { return 0; }
+static inline intptr_t uiadp_str_assign(...) { va_list ap; va_start(ap,0); uintptr_t d=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t s=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); if(d!=0&&s!=0) gnustl_abi::assign_share(*(uint32_t*)(uintptr_t)d,*(uint32_t*)(uintptr_t)s); return 0; }
 
 // ---- XMLRichTextParser @ 00f814b8
 XMLRichTextParser::XMLRichTextParser()
@@ -277,7 +278,7 @@ undefined4 XMLRichTextParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, 
       uStack_50 = *(uint32_t *)(iVar3 + 0x20);
       stub_func_0x01871e10(&iStack_74,&iStack_70,iVar7,*(uint32_t *)(iVar7 + iRam00f81844));
       stub_func_0x01871b44(&iStack_74,(uintptr_t)iRam00f81848,5);
-      stub_stub_func_0x01870a48(&iStack_70,&iStack_74);
+      uiadp_str_assign(&iStack_70,&iStack_74);
       iVar4 = *(int *)(iVar7 + iRam00f81844);
       if ((iStack_74 + -0xc != iVar4) &&
          (iVar3 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_74 + -4)),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {

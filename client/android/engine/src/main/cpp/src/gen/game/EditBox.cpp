@@ -214,7 +214,7 @@ static inline intptr_t stub_VectorAdd(...) { return 0; }
 static inline intptr_t stub___builtin_trap(...) { return 0; }
 static inline intptr_t uiadp_FixedString_insert(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)Ogre::FixedString::insert((char const*)(uintptr_t)p0,(int32_t)p1); }
 static inline intptr_t uiadp_FixedString_release(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); Ogre::FixedString::release((void*)(uintptr_t)p0); return 0; }
-static inline intptr_t stub_stub_Frame_Frame_2(...) { return 0; }
+static inline intptr_t uiadp_Frame_copy_ctor(...) { va_list ap; va_start(ap,0); uintptr_t dst=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t src=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); ::new ((void*)(uintptr_t)dst) Frame(*(Frame const*)(uintptr_t)src); return 0; }
 static inline intptr_t stub_stub_InputManager_enableIME(...) { return 0; }
 static inline intptr_t uiadp_InputManager_setInitialInput(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); char const* p1=(char const*)(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); ((Ogre::InputManager*)(uintptr_t)p0)->setInitialInput(p1); return 0; }
 static inline intptr_t uiadp_XMLAttribute_SetAttribute(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=(int)(intptr_t)va_arg(ap,uintptr_t); va_end(ap); ((tinyxml2::XMLAttribute*)(uintptr_t)p0)->SetAttribute(p1); return 0; }
@@ -269,15 +269,15 @@ static inline intptr_t stub_stub_func_0x00f0c37c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f0c390(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f0c3bc(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f0c3d0(...) { return 0; }
-static inline intptr_t stub_stub_func_0x018702cc(...) { return 0; }
-static inline intptr_t stub_stub_func_0x01870a48(...) { return 0; }
+static inline intptr_t uiadp_f_018702cc(...) { ::abort(); return 0; }
+static inline intptr_t uiadp_str_assign(...) { va_list ap; va_start(ap,0); uintptr_t d=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t s=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); if(d!=0&&s!=0) gnustl_abi::assign_share(*(uint32_t*)(uintptr_t)d,*(uint32_t*)(uintptr_t)s); return 0; }
 
 static inline intptr_t stub_stub_func_0x018711d4(...) { return 0; }
 
-static inline intptr_t stub_stub_func_0x018716c0(...) { return 0; }
+static inline intptr_t uiadp_f_018716c0(...) { va_list ap; va_start(ap,0); uint32_t slot=(uint32_t)va_arg(ap,uintptr_t); uint32_t pos=(uint32_t)va_arg(ap,uintptr_t); uintptr_t chars=(uintptr_t)va_arg(ap,uintptr_t); uint32_t n=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)(uintptr_t)gnustl_abi::str_insert_raw(slot,pos,chars,n); }
 static inline intptr_t stub_stub_func_0x01871910(...) { return 0; }
 
-static inline intptr_t stub_stub_func_0x01871f40(...) { return 0; }
+static inline intptr_t uiadp_str_substr(...) { va_list ap; va_start(ap,0); uintptr_t d=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t s=(uintptr_t)va_arg(ap,uintptr_t); uint32_t pos=(uint32_t)va_arg(ap,uintptr_t); uint32_t n=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); uint32_t sp=s?*(uint32_t*)(uintptr_t)s:0u; uint32_t len=gnustl_abi::length(sp); if(pos>len)pos=len; if(n==0xffffffffu||n>len-pos)n=len-pos; uint32_t q=gnustl_abi::create_rep(n); if(n)__builtin_memcpy((void*)(uintptr_t)q,gnustl_abi::data(sp)+pos,n); if(d!=0)*(uint32_t*)(uintptr_t)d=q; return 0; }
 
 // ---- EditBox @ 00f06f18
 EditBox::EditBox()
@@ -333,7 +333,7 @@ EditBox::EditBox(EditBox const& p1)
   int iVar3;
   uint uVar4;
 
-  stub_stub_Frame_Frame_2();
+  uiadp_Frame_copy_ctor((uintptr_t)this, __b_p1);
   (*(uint32_t *)((char *)thAt<0x17c>(this))) = *(int *)((uintptr_t)iRam00f08554) + 0xc;
   (*(uint32_t *)((char *)thAt<0x1c4>(this))) = 0;
   (*(uint32_t *)((char *)thAt<0x1c8>(this))) = 0;
@@ -975,7 +975,7 @@ void EditBox::AddStringToHistory(char const* p1)
     iVar3 = iVar1 + 4;
     if ((iVar4 != iVar3) && (3 < iVar4 - iVar3)) {
       iVar2 = iVar1;
-      for (iVar5 = iVar3; stub_stub_func_0x01870a48(iVar2,iVar5), (iVar4 - iVar3) + iVar1 != iVar5;
+      for (iVar5 = iVar3; uiadp_str_assign(iVar2,iVar5), (iVar4 - iVar3) + iVar1 != iVar5;
           iVar5 = iVar5 + 4) {
         iVar2 = iVar5;
       }
@@ -1053,7 +1053,7 @@ void EditBox::AddText(char const* p1)
       r52_memcpy(auStack_38,__b_p1,iVar1);
       auStack_38[iVar1] = 0;
       uVar3 = r52_strlen(auStack_38);
-      stub_stub_func_0x018716c0((*(int32_t *)((char *)thAt<0x164>(this))) + 0xb4,(*(uint32_t *)((char *)thAt<0x188>(this))),auStack_38,
+      uiadp_f_018716c0((*(int32_t *)((char *)thAt<0x164>(this))) + 0xb4,(*(uint32_t *)((char *)thAt<0x188>(this))),auStack_38,
                       uVar3);
       __b_p1 = (uintptr_t) __b_p1 + iVar1;
       (*(int32_t *)((char *)thAt<0x188>(this))) = iVar1 + (*(int32_t *)((char *)thAt<0x188>(this)));
@@ -1196,7 +1196,7 @@ joined_r0x00f07110:
     uStack_24 = 0;
     uVar7 = *(uint *)(*(int *)(iVar3 + 0xb4) + -0xc);
     if (uVar7 < uVar4) {
-      stub_stub_func_0x018702cc((uintptr_t)iRam00f072d8,(uintptr_t)iRam00f072dc,uVar4,uVar7);
+      uiadp_f_018702cc((uintptr_t)iRam00f072d8,(uintptr_t)iRam00f072dc,uVar4,uVar7);
       if (aiStack_20[0] + -0xc != *(int *)(iVar6 + iRam00f072d4)) {
         stub_stub_func_0x00f06dd4(aiStack_20[0] + -0xc,aiStack_20 + 1);
       }
@@ -1208,7 +1208,7 @@ joined_r0x00f07110:
   uStack_24 = 0;
   uStack_28 = 0;
   uStack_2c = 0;
-  stub_stub_func_0x01871f40(aiStack_20,iVar3 + 0xb4,uVar4,uVar5);
+  uiadp_str_substr(aiStack_20,iVar3 + 0xb4,uVar4,uVar5);
   piVar8 = *(int **)(iVar6 + iRam00f072cc);
   iVar3 = *(int *)(*(int *)(*piVar8 + 0xd0) + *(int *)((*(int32_t *)((char *)thAt<0x164>(this))) + 0xa4) * 0x24 +
                   0x14);
@@ -1336,7 +1336,7 @@ int EditBox::ClearSel()
   uVar4 = uVar4 - uVar1;
   uVar2 = *(uint32_t *)(*(uint32_t *)((*(uint32_t *)((char *)thAt<0x164>(this))) + 0xb4) - 0xc);
   if (uVar2 < uVar1) {
-    stub_stub_func_0x018702cc((uintptr_t)iRam00f079bc, (uintptr_t)iRam00f079c0, uVar1);
+    uiadp_f_018702cc((uintptr_t)iRam00f079bc, (uintptr_t)iRam00f079c0, uVar1);
     return iVar3;
   }
   uVar2 = uVar2 - uVar1;
@@ -1708,13 +1708,13 @@ void EditBox::ReplaceSelectText(char const* p1)
     if (iVar3 < iVar5) {
       iVar5 = iVar3;
     }
-    stub_stub_func_0x01871f40(&iStack_2c,(*(int32_t *)((char *)thAt<0x164>(this))) + 0xb4,0,iVar5);
+    uiadp_str_substr(&iStack_2c,(*(int32_t *)((char *)thAt<0x164>(this))) + 0xb4,0,iVar5);
     uVar4 = (*(uint32_t *)((char *)thAt<0x188>(this)));
     if ((int)(*(uint32_t *)((char *)thAt<0x188>(this))) < (int)(*(uint32_t *)((char *)thAt<0x190>(this)))) {
       uVar4 = (*(uint32_t *)((char *)thAt<0x190>(this)));
     }
     if (*(uint *)(*(int *)((*(int32_t *)((char *)thAt<0x164>(this))) + 0xb4) + -0xc) < uVar4) {
-      stub_stub_func_0x018702cc((uintptr_t)iRam00f07770,(uintptr_t)iRam00f07774);
+      uiadp_f_018702cc((uintptr_t)iRam00f07770,(uintptr_t)iRam00f07774);
       iVar5 = *(int *)(iVar7 + iRam00f0776c);
       do {
         do {
@@ -1727,7 +1727,7 @@ void EditBox::ReplaceSelectText(char const* p1)
         stub_stub_func_0x00f06dd4(iStack_28 + -0xc,auStack_30);
       } while( true );
     }
-    stub_stub_func_0x01871f40(&iStack_28,(*(int32_t *)((char *)thAt<0x164>(this))) + 0xb4,uVar4,0xffffffff);
+    uiadp_str_substr(&iStack_28,(*(int32_t *)((char *)thAt<0x164>(this))) + 0xb4,uVar4,0xffffffff);
     stub_func_0x01871e10(&iStack_24,&iStack_2c);
     uVar1 = r52_strlen(__b_p1);
     stub_func_0x01871b44(&iStack_24,__b_p1,uVar1);

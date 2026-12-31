@@ -1,3 +1,4 @@
+#include "gen/gnustl_abi.h"
 /* class: ScrollFrame */
 #include "gen/game/ScrollFrame.h"
 #include "gen/types.h"
@@ -83,11 +84,11 @@ static int32_t iRam00f38994 = 0;
 static int32_t iRam00f38b94 = 0;
 static int32_t iRam00f38c34 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub_stub_Frame_Frame_2(...) { return 0; }
+static inline intptr_t uiadp_Frame_copy_ctor(...) { va_list ap; va_start(ap,0); uintptr_t dst=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t src=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); ::new ((void*)(uintptr_t)dst) Frame(*(Frame const*)(uintptr_t)src); return 0; }
 // ---- ceilf: 实参与返回值都按 32 位浮点位型传递 ----
 static inline uint32_t r53_ceilf(uint32_t fb = 0) { return ui01_fb(::ceilf(ui01_asf(fb))); }
-static inline intptr_t stub_stub_func_0x00f38720(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00f387cc(...) { return 0; }
+static inline intptr_t uiadp_f_00f38720(...) { va_list ap; va_start(ap,0); uint32_t begin=(uint32_t)va_arg(ap,uintptr_t); uint32_t end=(uint32_t)va_arg(ap,uintptr_t); uintptr_t val=(uintptr_t)va_arg(ap,uintptr_t); va_arg(ap,uintptr_t); va_end(ap); uint32_t target=val?*(uint32_t*)val:0u; for(uint32_t it=begin;it!=end;it+=4){ if(*(uint32_t*)(uintptr_t)it==target) return (intptr_t)(uintptr_t)it; } return (intptr_t)(uintptr_t)end; }
+static inline intptr_t uiadp_f_00f387cc(...) { va_list ap; va_start(ap,0); uint32_t vec=(uint32_t)va_arg(ap,uintptr_t); uintptr_t elem=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)(uintptr_t)gnustl_abi::vec_emplace_back_raw(vec,elem,4); }
 
 static int32_t iRam00f38d54 = 0;
 static int32_t iRam00f38d50 = 0;
@@ -123,7 +124,7 @@ ScrollFrame::ScrollFrame(ScrollFrame const& p1)
   uintptr_t __b_p1 = (uintptr_t)&p1;
   int iVar1;
 
-  stub_stub_Frame_Frame_2();
+  uiadp_Frame_copy_ctor((uintptr_t)this, __b_p1);
   (*(uint32_t *)((char *)thAt<0x164>(this))) = *(int *)(__b_p1 + 0x164);
   if (*(int *)(__b_p1 + 0x168) != 0) {
     iVar1 = (uintptr_t)::operator new(sizeof(FontString));
@@ -388,13 +389,13 @@ void ScrollFrame::AdjustChildren()
       uVar4 = ui01_fb((float)(int32_t)ui01_w32(iVar10 - iVar11));
       uVar2 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(uVar4) / ui01_asf(uVar2)));
       reinterpret_cast<LayoutFrame *>(iVar14)->SetPoint((*(FRAMEPOINT_T *)(uintptr_t)(iVar8)), (char const *)(uintptr_t)(uVar1), (*(FRAMEPOINT_T *)(uintptr_t)(iVar8)), uVar3, uVar2);
-      piVar5 = (int *)stub_stub_func_0x00f38720((*(uint32_t *)((char *)thAt<0x94>(this))),
+      piVar5 = (int *)uiadp_f_00f38720((*(uint32_t *)((char *)thAt<0x94>(this))),
                                       (*(uint32_t *)((char *)thAt<0x98>(this))),&iStack_30,0);
       piVar13 = ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x98>(this))));
       if (piVar13 == piVar5) {
         aiStack_2c[0] = iStack_30;
         if (piVar13 == ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x9c>(this))))) {
-          stub_stub_func_0x00f387cc(((uintptr_t)this) + 0x94,aiStack_2c);
+          uiadp_f_00f387cc(((uintptr_t)this) + 0x94,aiStack_2c);
         }
         else {
           iVar11 = 0;
@@ -779,13 +780,13 @@ void ScrollFrame::reCalChildrenAbs()
     while( true ) {
       uStack_28 = *(uint32_t *)(iVar2 + iVar4);
       puVar1 = (uint32_t *)
-               stub_stub_func_0x00f38720((*(uint32_t *)((char *)thAt<0x94>(this))),(*(uint32_t *)((char *)thAt<0x98>(this))),
+               uiadp_f_00f38720((*(uint32_t *)((char *)thAt<0x94>(this))),(*(uint32_t *)((char *)thAt<0x98>(this))),
                                &uStack_28,0);
       puVar3 = ui01_ptr<uint32_t *>((*(uint32_t *)((char *)thAt<0x98>(this))));
       if (puVar3 == puVar1) {
         uStack_24 = uStack_28;
         if (puVar3 == ui01_ptr<uint32_t *>((*(uint32_t *)((char *)thAt<0x9c>(this))))) {
-          stub_stub_func_0x00f387cc(((uintptr_t)this) + 0x94,&uStack_24);
+          uiadp_f_00f387cc(((uintptr_t)this) + 0x94,&uStack_24);
         }
         else {
           iVar2 = 0;

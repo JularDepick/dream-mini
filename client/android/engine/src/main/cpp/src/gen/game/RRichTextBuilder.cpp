@@ -1,5 +1,6 @@
 /* class: RRichTextBuilder */
 #include "gen/game/RRichTextBuilder.h"
+#include "gen/gnustl_abi.h"
 #include "gen/render/Ogre_Timer.h"
 extern "C" int stub_func_0x01871148(...);
 extern "C" int stub_func_0x0187157c(...);
@@ -99,13 +100,13 @@ static inline intptr_t uiadp_Timer_getSystemTick(...) { return (intptr_t)Ogre::T
 static inline intptr_t stub_stub___gnu_thumb1_case_sqi(...) { return 0; }
 static inline intptr_t strlen(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01847f24(...) { return 0; }
-static inline intptr_t stub_stub_func_0x01870a48(...) { return 0; }
-static inline intptr_t stub_stub_func_0x01870a7c(...) { return 0; }
+static inline intptr_t uiadp_str_assign(...) { va_list ap; va_start(ap,0); uintptr_t d=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t s=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); if(d!=0&&s!=0) gnustl_abi::assign_share(*(uint32_t*)(uintptr_t)d,*(uint32_t*)(uintptr_t)s); return 0; }
+static inline intptr_t uiadp_str_find_sub(...) { va_list ap; va_start(ap,0); uintptr_t sp=(uintptr_t)va_arg(ap,uintptr_t); const char* needle=(const char*)(uintptr_t)va_arg(ap,uintptr_t); uint32_t pos=(uint32_t)va_arg(ap,uintptr_t); uint32_t n=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); uint32_t p=sp?*(uint32_t*)(uintptr_t)sp:0u; uint32_t len=gnustl_abi::length(p); if(needle==0)needle=""; if(pos>len)return -1; if(n==0)return (intptr_t)pos; if(n>len-pos)return -1; const char* d=gnustl_abi::data(p); for(uint32_t i=pos;i+n<=len;++i){ if(__builtin_memcmp(d+i,needle,n)==0)return (intptr_t)i; } return -1; }
 
 static inline intptr_t stub_stub_func_0x01871c94(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871d50(...) { return 0; }
 
-static inline intptr_t stub_stub_func_0x01871f40(...) { return 0; }
+static inline intptr_t uiadp_str_substr(...) { va_list ap; va_start(ap,0); uintptr_t d=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t s=(uintptr_t)va_arg(ap,uintptr_t); uint32_t pos=(uint32_t)va_arg(ap,uintptr_t); uint32_t n=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); uint32_t sp=s?*(uint32_t*)(uintptr_t)s:0u; uint32_t len=gnustl_abi::length(sp); if(pos>len)pos=len; if(n==0xffffffffu||n>len-pos)n=len-pos; uint32_t q=gnustl_abi::create_rep(n); if(n)__builtin_memcpy((void*)(uintptr_t)q,gnustl_abi::data(sp)+pos,n); if(d!=0)*(uint32_t*)(uintptr_t)d=q; return 0; }
 
 // ---- RRichTextBuilder @ -
 RRichTextBuilder::RRichTextBuilder()
@@ -432,11 +433,11 @@ undefined4 RRichTextBuilder::OnParseLinkChar()
   uVar1 = strlen(iVar3);
   iVar6 = ((uintptr_t)this) + 0x24;
   stub_func_0x0187157c(iVar6,iVar3,uVar1);
-  iVar3 = stub_stub_func_0x01870a7c(iVar6,(uintptr_t)iRam00f5803c,0,2);
+  iVar3 = uiadp_str_find_sub(iVar6,(uintptr_t)iRam00f5803c,0,2);
   (*(int32_t *)((char *)this + 0x14)) = (*(int32_t *)((char *)this + 0x14)) + iVar3;
   if (iVar3 != 0) {
-    stub_stub_func_0x01871f40(aiStack_1c,iVar6,0,iVar3);
-    stub_stub_func_0x01870a48(iVar6,aiStack_1c);
+    uiadp_str_substr(aiStack_1c,iVar6,0,iVar3);
+    uiadp_str_assign(iVar6,aiStack_1c);
     if ((aiStack_1c[0] + -0xc != *(int *)((uintptr_t)iRam00f58040)) &&
        (iVar3 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_1c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
       stub_func_0x01871148(aiStack_1c[0] + -0xc,auStack_20);

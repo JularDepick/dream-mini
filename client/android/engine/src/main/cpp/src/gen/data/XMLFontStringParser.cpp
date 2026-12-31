@@ -1,4 +1,5 @@
 #include "ogre/core/OgreTinyXml.h"
+#include "gen/gnustl_abi.h"
 // class: XMLFontStringParser
 #include "gen/data/XMLFontStringParser.h"
 #include <cstdarg>
@@ -130,11 +131,11 @@ static inline intptr_t uiadp_XMLNode_iterateChild(...) { va_list ap; va_start(ap
 static inline intptr_t uiadp_XMLNode_iterateChild_2(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(Ogre::XMLNode*)(uintptr_t)p0; Ogre::XMLNode cur; __builtin_memcpy(&cur,&p1,sizeof(p1)); Ogre::XMLNode r=o->iterateChild(cur); intptr_t ret=0; __builtin_memcpy(&ret,&r,sizeof(ret)); return ret; }
 static inline intptr_t stub_stub_cxa(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f7fb70(...) { return 0; }
-static inline intptr_t stub_stub_func_0x018702cc(...) { return 0; }
-static inline intptr_t stub_stub_func_0x01870a48(...) { return 0; }
-static inline intptr_t stub_stub_func_0x01870a7c(...) { return 0; }
+static inline intptr_t uiadp_f_018702cc(...) { ::abort(); return 0; }
+static inline intptr_t uiadp_str_assign(...) { va_list ap; va_start(ap,0); uintptr_t d=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t s=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); if(d!=0&&s!=0) gnustl_abi::assign_share(*(uint32_t*)(uintptr_t)d,*(uint32_t*)(uintptr_t)s); return 0; }
+static inline intptr_t uiadp_str_find_sub(...) { va_list ap; va_start(ap,0); uintptr_t sp=(uintptr_t)va_arg(ap,uintptr_t); const char* needle=(const char*)(uintptr_t)va_arg(ap,uintptr_t); uint32_t pos=(uint32_t)va_arg(ap,uintptr_t); uint32_t n=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); uint32_t p=sp?*(uint32_t*)(uintptr_t)sp:0u; uint32_t len=gnustl_abi::length(p); if(needle==0)needle=""; if(pos>len)return -1; if(n==0)return (intptr_t)pos; if(n>len-pos)return -1; const char* d=gnustl_abi::data(p); for(uint32_t i=pos;i+n<=len;++i){ if(__builtin_memcmp(d+i,needle,n)==0)return (intptr_t)i; } return -1; }
 
-static inline intptr_t stub_stub_func_0x01871f40(...) { return 0; }
+static inline intptr_t uiadp_str_substr(...) { va_list ap; va_start(ap,0); uintptr_t d=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t s=(uintptr_t)va_arg(ap,uintptr_t); uint32_t pos=(uint32_t)va_arg(ap,uintptr_t); uint32_t n=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); uint32_t sp=s?*(uint32_t*)(uintptr_t)s:0u; uint32_t len=gnustl_abi::length(sp); if(pos>len)pos=len; if(n==0xffffffffu||n>len-pos)n=len-pos; uint32_t q=gnustl_abi::create_rep(n); if(n)__builtin_memcpy((void*)(uintptr_t)q,gnustl_abi::data(sp)+pos,n); if(d!=0)*(uint32_t*)(uintptr_t)d=q; return 0; }
 
 // ---- XMLFontStringParser @ 00f7fb90
 XMLFontStringParser::XMLFontStringParser()
@@ -247,17 +248,17 @@ undefined4 XMLFontStringParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2
     uVar2 = uiadp_XMLNode_attribToString(auStack_3c, iVar8);
     stub_func_0x018722e4(&iStack_30,uVar2,aiStack_2c);
     stub_func_0x01871e84((*(int32_t *)((char *)this + 0x8)) + 0xb8,&iStack_30);
-    iVar4 = stub_stub_func_0x01870a7c(&iStack_30,(uintptr_t)iRam00f7ff74,0,1);
+    iVar4 = uiadp_str_find_sub(&iStack_30,(uintptr_t)iRam00f7ff74,0,1);
     if (iVar4 == -1) {
       reinterpret_cast<FontString *>((*(uint32_t *)((char *)this + 0x8)))->SetText((char const *)(uintptr_t)(iStack_30));
       iVar4 = *(int *)(iVar6 + iRam00f8020c);
     }
     else {
       if (*(uint *)(iStack_30 + -0xc) < iVar4 + 1U) {
-        stub_stub_func_0x018702cc((uintptr_t)iRam00f80210,(uintptr_t)iRam00f80214);
+        uiadp_f_018702cc((uintptr_t)iRam00f80210,(uintptr_t)iRam00f80214);
         goto LAB_00f801ca;
       }
-      stub_stub_func_0x01871f40(aiStack_2c,&iStack_30);
+      uiadp_str_substr(aiStack_2c,&iStack_30,0,0xffffffffu);
       r53_atoi(aiStack_2c[0]);
       uVar3 = (*(uint32_t *)((char *)this + 0x8));
       uVar2 = (*(ui01_Fn)**(uint32_t **)(iVar6 + iRam00f7ff78))();
@@ -278,14 +279,14 @@ undefined4 XMLFontStringParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2
   if (iVar4 != 0) {
     uVar2 = uiadp_XMLNode_attribToString(auStack_3c, iVar8);
     stub_func_0x018722e4(&iStack_30,uVar2,aiStack_2c);
-    iVar4 = stub_stub_func_0x01870a7c(&iStack_30,(uintptr_t)iRam00f7ff84,0,1);
+    iVar4 = uiadp_str_find_sub(&iStack_30,(uintptr_t)iRam00f7ff84,0,1);
     if (iVar4 == -1) {
       iVar4 = *(int *)(iVar6 + iRam00f8020c);
     }
     else {
       if (*(uint *)(iStack_30 + -0xc) < iVar4 + 1U) {
 LAB_00f801ca:
-        stub_stub_func_0x018702cc((uintptr_t)iRam00f80218,(uintptr_t)iRam00f8021c);
+        uiadp_f_018702cc((uintptr_t)iRam00f80218,(uintptr_t)iRam00f8021c);
         iVar4 = *(int *)(iVar6 + iRam00f8020c);
         if (aiStack_2c[0] + -0xc != iVar4) {
           stub_stub_func_0x00f7fb70(aiStack_2c[0] + -0xc,auStack_34);
@@ -304,8 +305,8 @@ LAB_00f801ca:
           stub_stub_func_0x00f7fb70(iStack_30 + -0xc,aiStack_2c);
         } while( true );
       }
-      stub_stub_func_0x01871f40(aiStack_2c,&iStack_30);
-      stub_stub_func_0x01870a48(&iStack_30,aiStack_2c);
+      uiadp_str_substr(aiStack_2c,&iStack_30,0,0xffffffffu);
+      uiadp_str_assign(&iStack_30,aiStack_2c);
       iVar4 = *(int *)(iVar6 + iRam00f7ff7c);
       if ((aiStack_2c[0] + -0xc != iVar4) &&
          (iVar6 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_2c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar6 < 1)) {

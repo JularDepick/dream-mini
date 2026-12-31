@@ -62,7 +62,7 @@ static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub_stub_Frame_Frame_2(...) { return 0; }
+static inline intptr_t uiadp_Frame_copy_ctor(...) { va_list ap; va_start(ap,0); uintptr_t dst=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t src=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); ::new ((void*)(uintptr_t)dst) Frame(*(Frame const*)(uintptr_t)src); return 0; }
 
 // ---- LayoutBox @ 00f21964
 LayoutBox::LayoutBox()
@@ -89,7 +89,7 @@ LayoutBox::LayoutBox()
 LayoutBox::LayoutBox(LayoutBox const& p1)
 {
   uintptr_t __b_p1 = (uintptr_t)&p1;
-  stub_stub_Frame_Frame_2();
+  uiadp_Frame_copy_ctor((uintptr_t)this, __b_p1);
   (*(uint32_t *)((char *)thAt<0x164>(this))) = *(int *)(__b_p1 + 0x164);
   (*(uint8_t *)((char *)thAt<0x168>(this))) = *(uint8_t *)(__b_p1 + 0x168);
   *(uint8_t *)(reinterpret_cast<uintptr_t>(thAt<0x169>(this))) = *(uint8_t *)(__b_p1 + 0x169);

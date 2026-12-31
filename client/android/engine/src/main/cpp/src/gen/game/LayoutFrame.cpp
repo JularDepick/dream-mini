@@ -1,5 +1,6 @@
 /* class: LayoutFrame */
 #include "gen/game/LayoutFrame.h"
+#include "gen/gnustl_abi.h"
 #include "gen/render/Ogre_SkinTextColorLoader.h"
 #include <cstdarg>
 #include "ogre/core/OgreTinyXml.h"
@@ -214,7 +215,7 @@ static inline uint32_t ui01_aeabi_f2uiz(uint32_t fb) {
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 static int32_t iRam0000001f = 0;
-static inline intptr_t stub_stub_func_0x00ea7180(...) { return 0; }
+static inline intptr_t uiadp_fixedstr_release_addr(...) { va_list ap; va_start(ap,0); void* p=(void*)(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); Ogre::FixedString::release(p); return 0; }
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_FloatToInt(...) { return 0; }
 static inline intptr_t stub_GetNodePointerByName(...) { return 0; }
@@ -241,9 +242,9 @@ static inline intptr_t uiadp_XMLElement_FindOrCreateAttribute(...) { va_list ap;
 static inline intptr_t uiadp_XMLNode_InsertEndChild(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)((tinyxml2::XMLNode*)(uintptr_t)p0)->InsertEndChild((tinyxml2::XMLNode*)(uintptr_t)p1); }
 static inline intptr_t stub_stub___gnu_thumb1_case_uqi(...) { return 0; }
 static inline intptr_t uiadp_rb_find_fixedstr(...) { va_list ap; va_start(ap,0); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); uintptr_t keySlot=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); uint32_t key=keySlot?*(uint32_t*)keySlot:0u; uint32_t header=tree+4; uint32_t x=*(uint32_t*)(uintptr_t)(header+4); uint32_t y=header; while(x){ uint32_t nk=*(uint32_t*)(uintptr_t)(x+0x10); const char* a=(const char*)(uintptr_t)nk; const char* b=(const char*)(uintptr_t)key; if(!a)a=""; if(!b)b=""; while(*a&&*a==*b){++a;++b;} int c=(int)(unsigned char)*a-(int)(unsigned char)*b; if(c<0)x=*(uint32_t*)(uintptr_t)(x+0xc); else {y=x;x=*(uint32_t*)(uintptr_t)(x+8);} } if(y==header)return (intptr_t)(uintptr_t)header; uint32_t nk=*(uint32_t*)(uintptr_t)(y+0x10); const char* a=(const char*)(uintptr_t)key; const char* b=(const char*)(uintptr_t)nk; if(!a)a=""; if(!b)b=""; while(*a&&*a==*b){++a;++b;} int c=(int)(unsigned char)*a-(int)(unsigned char)*b; if(c<0)return (intptr_t)(uintptr_t)header; return (intptr_t)(uintptr_t)y; }
-static inline intptr_t stub_stub_func_0x00f220c8(...) { return 0; }
+static inline intptr_t uiadp_f_00f220c8(...) { va_list ap; va_start(ap,0); uint32_t dst=(uint32_t)va_arg(ap,uintptr_t); uint32_t src=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); void* s=*(void**)(uintptr_t)src; Ogre::FixedString::addRef(s); *(void**)(uintptr_t)dst=s; return (intptr_t)(uintptr_t)dst; }
 static inline intptr_t stub_stub_func_0x00f221fc(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00f23840(...) { return 0; }
+static inline intptr_t uiadp_f_00f23840(...) { va_list ap; va_start(ap,0); uint32_t begin=(uint32_t)va_arg(ap,uintptr_t); uint32_t end=(uint32_t)va_arg(ap,uintptr_t); uintptr_t val=(uintptr_t)va_arg(ap,uintptr_t); va_arg(ap,uintptr_t); va_end(ap); uint32_t target=val?*(uint32_t*)val:0u; for(uint32_t it=begin;it!=end;it+=4){ if(*(uint32_t*)(uintptr_t)it==target) return (intptr_t)(uintptr_t)it; } return (intptr_t)(uintptr_t)end; }
 static inline intptr_t stub_stub_func_0x00f2439c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f24932(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f2493c(...) { return 0; }
@@ -283,12 +284,12 @@ static inline intptr_t stub_stub_func_0x00f261a8(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f261ce(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f2620e(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f26228(...) { return 0; }
-static inline intptr_t stub_stub_func_0x01870a48(...) { return 0; }
-static inline intptr_t stub_stub_func_0x01870a7c(...) { return 0; }
+static inline intptr_t uiadp_str_assign(...) { va_list ap; va_start(ap,0); uintptr_t d=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t s=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); if(d!=0&&s!=0) gnustl_abi::assign_share(*(uint32_t*)(uintptr_t)d,*(uint32_t*)(uintptr_t)s); return 0; }
+static inline intptr_t uiadp_str_find_sub(...) { va_list ap; va_start(ap,0); uintptr_t sp=(uintptr_t)va_arg(ap,uintptr_t); const char* needle=(const char*)(uintptr_t)va_arg(ap,uintptr_t); uint32_t pos=(uint32_t)va_arg(ap,uintptr_t); uint32_t n=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); uint32_t p=sp?*(uint32_t*)(uintptr_t)sp:0u; uint32_t len=gnustl_abi::length(p); if(needle==0)needle=""; if(pos>len)return -1; if(n==0)return (intptr_t)pos; if(n>len-pos)return -1; const char* d=gnustl_abi::data(p); for(uint32_t i=pos;i+n<=len;++i){ if(__builtin_memcmp(d+i,needle,n)==0)return (intptr_t)i; } return -1; }
 
-static inline intptr_t stub_stub_func_0x018716c0(...) { return 0; }
+static inline intptr_t uiadp_f_018716c0(...) { va_list ap; va_start(ap,0); uint32_t slot=(uint32_t)va_arg(ap,uintptr_t); uint32_t pos=(uint32_t)va_arg(ap,uintptr_t); uintptr_t chars=(uintptr_t)va_arg(ap,uintptr_t); uint32_t n=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)(uintptr_t)gnustl_abi::str_insert_raw(slot,pos,chars,n); }
 
-static inline intptr_t stub_stub_func_0x01871f40(...) { return 0; }
+static inline intptr_t uiadp_str_substr(...) { va_list ap; va_start(ap,0); uintptr_t d=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t s=(uintptr_t)va_arg(ap,uintptr_t); uint32_t pos=(uint32_t)va_arg(ap,uintptr_t); uint32_t n=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); uint32_t sp=s?*(uint32_t*)(uintptr_t)s:0u; uint32_t len=gnustl_abi::length(sp); if(pos>len)pos=len; if(n==0xffffffffu||n>len-pos)n=len-pos; uint32_t q=gnustl_abi::create_rep(n); if(n)__builtin_memcpy((void*)(uintptr_t)q,gnustl_abi::data(sp)+pos,n); if(d!=0)*(uint32_t*)(uintptr_t)d=q; return 0; }
 
 static inline intptr_t uiadp_operator_FixedString_assign(...) { va_list ap; va_start(ap,0); uintptr_t dst=(uintptr_t)va_arg(ap,uintptr_t); char const* src=(char const*)(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); Ogre::FixedString::release((void*)(uintptr_t)*(uint32_t*)(uintptr_t)dst); *(uint32_t*)(uintptr_t)dst=(uint32_t)(uintptr_t)Ogre::FixedString::insert(src,-1); return 0; }
 static inline intptr_t stub_stub_operator_Ogre_eq(...) { return 0; }
@@ -515,8 +516,8 @@ LayoutFrame::~LayoutFrame()
     reinterpret_cast<LayoutAnchor *>(puVar2)->~LayoutAnchor();
   }
   reinterpret_cast<LayoutDim *>((char *)thAt<0x58>(this))->~LayoutDim();
-  stub_stub_func_0x00ea7180((void *)(uintptr_t)(*(uint32_t *)((char *)thAt<0x14>(this))));
-  stub_stub_func_0x00ea7180((void *)(uintptr_t)(*(uint32_t *)((char *)thAt<0x10>(this))));
+  uiadp_fixedstr_release_addr((void *)(uintptr_t)(*(uint32_t *)((char *)thAt<0x14>(this))));
+  uiadp_fixedstr_release_addr((void *)(uintptr_t)(*(uint32_t *)((char *)thAt<0x10>(this))));
   return;
 }
 
@@ -564,9 +565,9 @@ void LayoutFrame::ReplaceSpecialName()
 {
   int iVar1;
 
-  stub_stub_func_0x00f220c8(((uintptr_t)this) + 0x10,(*(uint32_t *)((char *)thAt<0x50>(this))));
-  stub_stub_func_0x00f220c8(((uintptr_t)this) + 0x68,(*(uint32_t *)((char *)thAt<0x50>(this))));
-  stub_stub_func_0x00f220c8(((uintptr_t)this) + 0x7c,(*(uint32_t *)((char *)thAt<0x50>(this))));
+  uiadp_f_00f220c8(((uintptr_t)this) + 0x10,(*(uint32_t *)((char *)thAt<0x50>(this))));
+  uiadp_f_00f220c8(((uintptr_t)this) + 0x68,(*(uint32_t *)((char *)thAt<0x50>(this))));
+  uiadp_f_00f220c8(((uintptr_t)this) + 0x7c,(*(uint32_t *)((char *)thAt<0x50>(this))));
   iVar1 = stub___dynamic_cast(this,*(uint32_t *)((uintptr_t)iRam00f2217c),
                          *(uint32_t *)((uintptr_t)iRam00f22180),0);
   if ((iVar1 != 0) && (2 < *(uint *)(*(int *)(**(int **)((uintptr_t)iRam00f22184) + 0x38) + -0xc)))
@@ -716,7 +717,7 @@ int LayoutFrame::Save(tinyxml2::XMLElement* p1, bool b2)
   }
   uVar1 = this->GetParent();
   uVar3 = r53_strlen(uVar1);
-  iVar2 = stub_stub_func_0x01870a7c(&iStack_204,uVar1,0,uVar3);
+  iVar2 = uiadp_str_find_sub(&iStack_204,uVar1,0,uVar3);
   if (iVar2 != 0) {
     stub_stub_func_0x00f25444();
   }
@@ -726,12 +727,12 @@ int LayoutFrame::Save(tinyxml2::XMLElement* p1, bool b2)
     stub_stub_func_0x00f26228(uVar9,(int)((uint64_t)uVar15 >> 0x20),uVar9);
     uVar9 = extraout_r2;
   }
-  stub_stub_func_0x01871f40(&iStack_200,&iStack_204,uVar9,0xffffffff);
-  piVar4 = (int *)stub_stub_func_0x018716c0(&iStack_200,0,(uintptr_t)iRam00f23f74,7);
+  uiadp_str_substr(&iStack_200,&iStack_204,uVar9,0xffffffff);
+  piVar4 = (int *)uiadp_f_018716c0(&iStack_200,0,(uintptr_t)iRam00f23f74,7);
   aiStack_1bc[0] = *piVar4;
   iVar2 = *(int *)(iVar12 + iRam00f23f70);
   *piVar4 = iVar2 + 0xc;
-  stub_stub_func_0x01870a48(&iStack_204,aiStack_1bc);
+  uiadp_str_assign(&iStack_204,aiStack_1bc);
   if (aiStack_1bc[0] + -0xc != iVar2) {
     stub_stub_func_0x00f25a46();
   }
@@ -1131,7 +1132,7 @@ void LayoutFrame::AddRelFrame(LayoutFrame* p1)
   int aiStack_24 [2];
 
   aiStack_24[0] = __b_p1;
-  iVar1 = stub_stub_func_0x00f23840((*(uint32_t *)((char *)thAt<0x94>(this))),(*(uint32_t *)((char *)thAt<0x98>(this))),aiStack_24
+  iVar1 = uiadp_f_00f23840((*(uint32_t *)((char *)thAt<0x94>(this))),(*(uint32_t *)((char *)thAt<0x98>(this))),aiStack_24
                           ,0);
   if ((*(int32_t *)((char *)thAt<0x98>(this))) != iVar1) {
     return;
@@ -1960,7 +1961,7 @@ void LayoutFrame::removeRelFrames(LayoutFrame* p1)
   uint32_t auStack_14 [2];
 
   auStack_14[0] = __b_p1;
-  iVar1 = stub_stub_func_0x00f23840((*(uint32_t *)((char *)thAt<0x94>(this))),(*(uint32_t *)((char *)thAt<0x98>(this))),auStack_14
+  iVar1 = uiadp_f_00f23840((*(uint32_t *)((char *)thAt<0x94>(this))),(*(uint32_t *)((char *)thAt<0x98>(this))),auStack_14
                           ,0);
   iVar2 = (*(int32_t *)((char *)thAt<0x98>(this)));
   if (iVar2 != iVar1) {

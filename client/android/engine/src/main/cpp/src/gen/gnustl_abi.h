@@ -352,6 +352,246 @@ inline void rb_erase_str_key(uint32_t tree, uint32_t x)
   }
 }
 
+// 重新计算哨兵记录的左右极值指针; header +8 为 begin, +0xc 为 end.
+inline void rb_recompute_extremes(uint32_t header)
+{
+  uint32_t root = *(uint32_t *)(uintptr_t)(header + 4);
+  uint32_t lo = root;
+  while (lo && *(uint32_t *)(uintptr_t)(lo + 8)) {
+    lo = *(uint32_t *)(uintptr_t)(lo + 8);
+  }
+  uint32_t hi = root;
+  while (hi && *(uint32_t *)(uintptr_t)(hi + 0xc)) {
+    hi = *(uint32_t *)(uintptr_t)(hi + 0xc);
+  }
+  *(uint32_t *)(uintptr_t)(header + 8) = lo ? lo : header;
+  *(uint32_t *)(uintptr_t)(header + 0xc) = hi ? hi : header;
+}
+
+// 从红黑树摘除节点 z 并返回已摘除的 z; 键值冲突时用右子树最小节点 y 顶替 z 的链接位置.
+inline uint32_t rb_detach_node(uint32_t header, uint32_t z)
+{
+  if (z == 0) {
+    return 0;
+  }
+  uint32_t parent = *(uint32_t *)(uintptr_t)(z + 4);
+  uint32_t left = *(uint32_t *)(uintptr_t)(z + 8);
+  uint32_t right = *(uint32_t *)(uintptr_t)(z + 0xc);
+  uint32_t *rootp = (uint32_t *)(uintptr_t)(header + 4);
+  if (left && right) {
+    uint32_t y = right;
+    while (*(uint32_t *)(uintptr_t)(y + 8)) {
+      y = *(uint32_t *)(uintptr_t)(y + 8);
+    }
+    uint32_t yp = *(uint32_t *)(uintptr_t)(y + 4);
+    uint32_t yr = *(uint32_t *)(uintptr_t)(y + 0xc);
+    if (parent == header) {
+      *rootp = y;
+    }
+    else if (*(uint32_t *)(uintptr_t)(parent + 8) == z) {
+      *(uint32_t *)(uintptr_t)(parent + 8) = y;
+    }
+    else {
+      *(uint32_t *)(uintptr_t)(parent + 0xc) = y;
+    }
+    *(uint32_t *)(uintptr_t)(y + 4) = parent;
+    *(uint32_t *)(uintptr_t)(y + 8) = left;
+    *(uint32_t *)(uintptr_t)(left + 4) = y;
+    if (y != right) {
+      if (yr) {
+        *(uint32_t *)(uintptr_t)(yr + 4) = yp;
+      }
+      *(uint32_t *)(uintptr_t)(yp + 8) = yr;
+      *(uint32_t *)(uintptr_t)(y + 0xc) = right;
+      *(uint32_t *)(uintptr_t)(right + 4) = y;
+    }
+  }
+  else {
+    uint32_t child = left ? left : right;
+    if (parent == header) {
+      *rootp = child;
+    }
+    else if (*(uint32_t *)(uintptr_t)(parent + 8) == z) {
+      *(uint32_t *)(uintptr_t)(parent + 8) = child;
+    }
+    else {
+      *(uint32_t *)(uintptr_t)(parent + 0xc) = child;
+    }
+    if (child) {
+      *(uint32_t *)(uintptr_t)(child + 4) = parent;
+    }
+  }
+  *(uint32_t *)(uintptr_t)(z + 4) = 0;
+  *(uint32_t *)(uintptr_t)(z + 8) = 0;
+  *(uint32_t *)(uintptr_t)(z + 0xc) = 0;
+  rb_recompute_extremes(header);
+  return z;
+}
+
+// 把新节点 x 挂到父节点 p 的指定侧并维护哨兵极值; header 为哨兵地址.
+inline void rb_insert_node(uint32_t insert_left, uint32_t x, uint32_t p, uint32_t header)
+{
+  *(uint32_t *)(uintptr_t)(x + 4) = p;
+  *(uint32_t *)(uintptr_t)(x + 8) = 0;
+  *(uint32_t *)(uintptr_t)(x + 0xc) = 0;
+  if (p == header) {
+    *(uint32_t *)(uintptr_t)(header + 4) = x;
+  }
+  else if (insert_left) {
+    *(uint32_t *)(uintptr_t)(p + 8) = x;
+  }
+  else {
+    *(uint32_t *)(uintptr_t)(p + 0xc) = x;
+  }
+  rb_recompute_extremes(header);
+}
+
+// 外层 map<int, 内层 map<int, T>> 的 emplace_hint_unique 落点: 按 key 查找或新建外层节点.
+// 新节点的内层 map 位于 +0x14, 内层哨兵 +0x18, 根 +0x1c, 极值 +0x20/+0x24, 计数 +0x28.
+inline uint32_t rb_get_or_create_int_node(uint32_t tree, int32_t key)
+{
+  uint32_t header = tree + 4;
+  uint32_t *rootp = (uint32_t *)(uintptr_t)(header + 4);
+  uint32_t x = *rootp;
+  uint32_t p = header;
+  int insert_left = 1;
+  while (x) {
+    int32_t nk = *(int32_t *)(uintptr_t)(x + 0x10);
+    if (key == nk) {
+      return x;
+    }
+    p = x;
+    if (key < nk) {
+      insert_left = 1;
+      x = *(uint32_t *)(uintptr_t)(x + 8);
+    }
+    else {
+      insert_left = 0;
+      x = *(uint32_t *)(uintptr_t)(x + 0xc);
+    }
+  }
+  uint32_t n = (uint32_t)(uintptr_t)::operator new(0x2c);
+  ::memset((void *)(uintptr_t)n, 0, 0x2c);
+  *(int32_t *)(uintptr_t)(n + 0x10) = key;
+  uint32_t innerHeader = n + 0x18;
+  *(uint32_t *)(uintptr_t)(innerHeader + 8) = innerHeader;
+  *(uint32_t *)(uintptr_t)(innerHeader + 0xc) = innerHeader;
+  rb_insert_node((uint32_t)insert_left, n, p, header);
+  *(uint32_t *)(uintptr_t)(tree + 0x14) = *(uint32_t *)(uintptr_t)(tree + 0x14) + 1;
+  return n;
+}
+
+// vector 槽尾部追加一个元素并按 elemSize 复制; vecPtr 指向三指针布局.
+inline uint32_t vec_emplace_back_raw(uint32_t vecPtr, uintptr_t elemPtr, uint32_t elemSize)
+{
+  Vec &v = *(Vec *)(uintptr_t)vecPtr;
+  uint32_t at = vec_push_slot(v, elemSize);
+  if (elemPtr && elemSize) {
+    ::memcpy((void *)(uintptr_t)at, (void const *)elemPtr, elemSize);
+  }
+  return at;
+}
+
+// 在 COW string 槽的 pos 处插入 n 个字节并返回该槽地址 (insert 返回 *this 引用).
+inline uint32_t str_insert_raw(uint32_t slotAddr, uint32_t pos, uintptr_t chars, uint32_t n)
+{
+  uint32_t old = *(uint32_t *)(uintptr_t)slotAddr;
+  uint32_t oldLen = old ? length(old) : 0;
+  if (pos > oldLen) {
+    pos = oldLen;
+  }
+  uint32_t rep = create_rep(oldLen + n);
+  char *dst = (char *)(uintptr_t)rep;
+  if (pos && old) {
+    ::memcpy(dst, data(old), pos);
+  }
+  if (chars && n) {
+    ::memcpy(dst + pos, (void const *)chars, n);
+  }
+  if (oldLen > pos && old) {
+    ::memcpy(dst + pos + n, data(old) + pos, oldLen - pos);
+  }
+  dst[oldLen + n] = 0;
+  *(uint32_t *)(uintptr_t)slotAddr = rep;
+  if (old) {
+    dispose(old);
+  }
+  return slotAddr;
+}
+
+// 两段 COW string 拼接写入未构造的结果槽 (std::operator+ sret 落点).
+inline uint32_t str_concat_raw(uint32_t outSlot, uint32_t aSlot, uint32_t bSlot)
+{
+  uint32_t a = *(uint32_t *)(uintptr_t)aSlot;
+  uint32_t b = *(uint32_t *)(uintptr_t)bSlot;
+  uint32_t la = a ? length(a) : 0;
+  uint32_t lb = b ? length(b) : 0;
+  uint32_t rep = create_rep(la + lb);
+  char *dst = (char *)(uintptr_t)rep;
+  if (la && a) {
+    ::memcpy(dst, data(a), la);
+  }
+  if (lb && b) {
+    ::memcpy(dst + la, data(b), lb);
+  }
+  dst[la + lb] = 0;
+  *(uint32_t *)(uintptr_t)outSlot = rep;
+  return outSlot;
+}
+
+// 整数键红黑树的 get_insert_hint_unique_pos: 命中写 (existing, 0), 未命中写 (0, parent).
+inline void rb_get_insert_hint_int_pos(uint32_t tree, uint32_t hint, uint32_t keySlot, uintptr_t outPair)
+{
+  (void)hint;
+  uint32_t header = tree + 4;
+  uint32_t x = *(uint32_t *)(uintptr_t)(header + 4);
+  uint32_t parent = header;
+  int32_t key = *(int32_t *)(uintptr_t)keySlot;
+  while (x) {
+    int32_t nk = *(int32_t *)(uintptr_t)(x + 0x10);
+    if (key == nk) {
+      *(uint32_t *)(uintptr_t)outPair = x;
+      *(uint32_t *)(uintptr_t)(outPair + 4) = 0;
+      return;
+    }
+    parent = x;
+    x = key < nk ? *(uint32_t *)(uintptr_t)(x + 8) : *(uint32_t *)(uintptr_t)(x + 0xc);
+  }
+  *(uint32_t *)(uintptr_t)outPair = 0;
+  *(uint32_t *)(uintptr_t)(outPair + 4) = parent;
+}
+
+// 单值整数键 map 的 emplace_hint_unique: 查找或新建节点, 负载从 +0x14 开始.
+inline uint32_t rb_get_or_create_int_node_plain(uint32_t tree, int32_t key)
+{
+  uint32_t header = tree + 4;
+  uint32_t *rootp = (uint32_t *)(uintptr_t)(header + 4);
+  uint32_t x = *rootp;
+  uint32_t p = header;
+  int insert_left = 1;
+  while (x) {
+    int32_t nk = *(int32_t *)(uintptr_t)(x + 0x10);
+    if (key == nk) {
+      return x;
+    }
+    p = x;
+    if (key < nk) {
+      insert_left = 1;
+      x = *(uint32_t *)(uintptr_t)(x + 8);
+    }
+    else {
+      insert_left = 0;
+      x = *(uint32_t *)(uintptr_t)(x + 0xc);
+    }
+  }
+  uint32_t n = (uint32_t)(uintptr_t)::operator new(0x2c);
+  ::memset((void *)(uintptr_t)n, 0, 0x2c);
+  *(int32_t *)(uintptr_t)(n + 0x10) = key;
+  rb_insert_node((uint32_t)insert_left, n, p, header);
+  *(uint32_t *)(uintptr_t)(tree + 0x14) = *(uint32_t *)(uintptr_t)(tree + 0x14) + 1;
+  return n;
+}
+
 // std::_Rb_tree<int, int, _Identity<int>>::find 的实例 (原库 0x00851f30, 144 字节).
 // 布局与 rb_find_str 相同 (哨兵 tree + 4, 根 tree + 8, 键槽节点 + 0x10, 左 +8, 右 +0xc),
 // 区别只在键是 4 字节 int, 比较直接用有符号整数序.

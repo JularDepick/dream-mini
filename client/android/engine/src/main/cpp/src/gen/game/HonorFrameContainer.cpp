@@ -1,5 +1,6 @@
 /* class: HonorFrameContainer */
 #include "gen/game/HonorFrameContainer.h"
+#include "gen/gnustl_abi.h"
 extern "C" int stub_func_0x01871148(...);
 extern "C" int stub_func_0x0187157c(...);
 extern "C" int stub_func_0x018722e4(...);
@@ -112,7 +113,7 @@ static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 
-static inline intptr_t stub_stub_func_0x01871670(...) { return 0; }
+static inline intptr_t uiadp_str_assign_cstr(...) { va_list ap; va_start(ap,0); uintptr_t d=(uintptr_t)va_arg(ap,uintptr_t); const char* s=(const char*)(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); if(d!=0) gnustl_abi::assign_cstr(*(uint32_t*)(uintptr_t)d,s); return 0; }
 
 // ---- HonorFrameContainer @ 00dd8740
 HonorFrameContainer::HonorFrameContainer()
@@ -370,34 +371,34 @@ void HonorFrameContainer::refresh()
       stub_func_0x0187157c(&iStack_1c,(uintptr_t)iRam00dd8b68,0xb);
     }
     else if (uVar3 == uRam00dd8b0c) {
-      stub_stub_func_0x01871670(&iStack_1c,(uintptr_t)iRam00dd8b6c);
+      uiadp_str_assign_cstr(&iStack_1c,(uintptr_t)iRam00dd8b6c);
     }
     else if (uVar3 == uRam00dd8b10) {
-      stub_stub_func_0x01871670(&iStack_1c,(uintptr_t)iRam00dd8b70);
+      uiadp_str_assign_cstr(&iStack_1c,(uintptr_t)iRam00dd8b70);
     }
     else if (uVar3 == uRam00dd8b14) {
-      stub_stub_func_0x01871670(&iStack_1c,(uintptr_t)iRam00dd8b74);
+      uiadp_str_assign_cstr(&iStack_1c,(uintptr_t)iRam00dd8b74);
     }
     else if (uVar3 == 0x3f8) {
-      stub_stub_func_0x01871670(&iStack_1c,(uintptr_t)iRam00dd8b78);
+      uiadp_str_assign_cstr(&iStack_1c,(uintptr_t)iRam00dd8b78);
     }
     else if (uVar3 == uRam00dd8b18) {
-      stub_stub_func_0x01871670(&iStack_1c,(uintptr_t)iRam00dd8b7c);
+      uiadp_str_assign_cstr(&iStack_1c,(uintptr_t)iRam00dd8b7c);
     }
     else if (uVar3 == uRam00dd8b1c) {
-      stub_stub_func_0x01871670(&iStack_1c,(uintptr_t)iRam00dd8b80);
+      uiadp_str_assign_cstr(&iStack_1c,(uintptr_t)iRam00dd8b80);
     }
     else if (uVar3 == uRam00dd8b20) {
-      stub_stub_func_0x01871670(&iStack_1c,(uintptr_t)iRam00dd8b84);
+      uiadp_str_assign_cstr(&iStack_1c,(uintptr_t)iRam00dd8b84);
     }
     else if (uVar3 == 0x3fc) {
-      stub_stub_func_0x01871670(&iStack_1c,(uintptr_t)iRam00dd8b88);
+      uiadp_str_assign_cstr(&iStack_1c,(uintptr_t)iRam00dd8b88);
     }
     else if (uVar3 == uRam00dd8b24) {
-      stub_stub_func_0x01871670(&iStack_1c,(uintptr_t)iRam00dd8b8c);
+      uiadp_str_assign_cstr(&iStack_1c,(uintptr_t)iRam00dd8b8c);
     }
     else if (uVar3 == uRam00dd8b28) {
-      stub_stub_func_0x01871670(&iStack_1c,(uintptr_t)iRam00dd8b90);
+      uiadp_str_assign_cstr(&iStack_1c,(uintptr_t)iRam00dd8b90);
     }
     iVar1 = iStack_1c;
     iVar6 = (*(int32_t *)((char *)thAt<0x54>(this)));

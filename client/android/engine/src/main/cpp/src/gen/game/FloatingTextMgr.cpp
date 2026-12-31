@@ -1,3 +1,4 @@
+#include "gen/gnustl_abi.h"
 /* class: FloatingTextMgr */
 #include "gen/game/FloatingTextMgr.h"
 extern "C" int stub_func_0x01871148(...);
@@ -60,9 +61,9 @@ static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_stub_OnlyText3D_setString(...) { return 0; }
 static inline intptr_t stub_stub_cxa(...) { return 0; }
-static inline intptr_t stub_stub_func_0x006a76cc(...) { return 0; }
+static inline intptr_t uiadp_f_006a76cc(...) { va_list ap; va_start(ap,0); uint32_t vec=(uint32_t)va_arg(ap,uintptr_t); uintptr_t elem=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)(uintptr_t)gnustl_abi::vec_emplace_back_raw(vec,elem,4); }
 static inline intptr_t stub_stub_func_0x00e47148(...) { return 0; }
-static inline intptr_t stub_stub_func_0x018702cc(...) { return 0; }
+static inline intptr_t uiadp_f_018702cc(...) { ::abort(); return 0; }
 
 // ---- FloatingTextMgr @ 00e46e68
 FloatingTextMgr::FloatingTextMgr()
@@ -167,7 +168,7 @@ void FloatingTextMgr::removeByObj(long long, int n2, _cg_tmpl_std_vector_int_std
       puStack_38 = (uint32_t *)piVar7[0x59];
       piVar5 = *(int **)(v5 + 4);
       if (piVar5 == *(int **)(v5 + 8)) {
-        stub_stub_func_0x006a76cc(v5,&puStack_38);
+        uiadp_f_006a76cc(v5,&puStack_38);
       }
       else {
         iVar3 = 0;
@@ -232,7 +233,7 @@ void FloatingTextMgr::removeByPos(WCoord const& p1, int n2, _cg_tmpl_std_vector_
       puStack_38 = (uint32_t *)piVar6[0x59];
       piVar5 = *(int **)(__b_p3 + 4);
       if (piVar5 == *(int **)(__b_p3 + 8)) {
-        stub_stub_func_0x006a76cc(__b_p3,&puStack_38);
+        uiadp_f_006a76cc(__b_p3,&puStack_38);
       }
       else {
         iVar3 = 0;
@@ -285,7 +286,7 @@ void FloatingTextMgr::updateById(int n1, char const* p2)
   if (iVar9 != 0) {
     do {
       if (iVar6 == iVar9) {
-        stub_stub_func_0x018702cc((uintptr_t)iRam00e46f90,iVar6,iVar6);
+        uiadp_f_018702cc((uintptr_t)iRam00e46f90,iVar6,iVar6);
         iVar4 = iStack_24 + -0xc;
         if (iVar4 != *(int *)((uintptr_t)iRam00e46f94)) goto LAB_00e46f74;
         do {

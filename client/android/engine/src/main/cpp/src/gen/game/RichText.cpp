@@ -409,7 +409,7 @@ static inline intptr_t stub_stub_func_0x00f36ac0(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f36ad8(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f36cf6(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f36d72(...) { return 0; }
-static inline intptr_t stub_stub_func_0x01870a7c(...) { return 0; }
+static inline intptr_t uiadp_str_find_sub(...) { va_list ap; va_start(ap,0); uintptr_t sp=(uintptr_t)va_arg(ap,uintptr_t); const char* needle=(const char*)(uintptr_t)va_arg(ap,uintptr_t); uint32_t pos=(uint32_t)va_arg(ap,uintptr_t); uint32_t n=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); uint32_t p=sp?*(uint32_t*)(uintptr_t)sp:0u; uint32_t len=gnustl_abi::length(p); if(needle==0)needle=""; if(pos>len)return -1; if(n==0)return (intptr_t)pos; if(n>len-pos)return -1; const char* d=gnustl_abi::data(p); for(uint32_t i=pos;i+n<=len;++i){ if(__builtin_memcmp(d+i,needle,n)==0)return (intptr_t)i; } return -1; }
 
 static inline intptr_t stub_stub_func_0x018720e4(...) { return 0; }
 
@@ -2413,7 +2413,7 @@ void RichText::ReplacePartialText(char const* p1, char const* p2)
       iVar6 = 0;
       while( true ) {
         uVar3 = strlen(__b_p1);
-        iVar6 = stub_stub_func_0x01870a7c(iVar7,__b_p1,iVar6,uVar3);
+        iVar6 = uiadp_str_find_sub(iVar7,__b_p1,iVar6,uVar3);
         if (iVar6 == -1) break;
         uVar3 = strlen(__b_p2);
         stub_stub_func_0x018720e4(iVar7,iVar6,uVar1,__b_p2,uVar3);

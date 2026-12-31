@@ -1,3 +1,4 @@
+#include "gen/gnustl_abi.h"
 #include "ogre/core/OgreTinyXml.h"
 // class: XMLLayoutFrameParser
 #include "gen/data/XMLLayoutFrameParser.h"
@@ -147,7 +148,7 @@ static inline intptr_t uiadp_XMLNode_getName(...) { va_list ap; va_start(ap,0); 
 static inline intptr_t uiadp_XMLNode_hasAttrib(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(Ogre::XMLNode*)(uintptr_t)p0; return (intptr_t)o->hasAttrib((char const*)(uintptr_t)p1); }
 static inline intptr_t uiadp_XMLNode_iterateChild(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(Ogre::XMLNode*)(uintptr_t)p0; Ogre::XMLNode r=o->iterateChild(); intptr_t ret=0; __builtin_memcpy(&ret,&r,sizeof(ret)); return ret; }
 static inline intptr_t uiadp_XMLNode_iterateChild_2(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(Ogre::XMLNode*)(uintptr_t)p0; Ogre::XMLNode cur; __builtin_memcpy(&cur,&p1,sizeof(p1)); Ogre::XMLNode r=o->iterateChild(cur); intptr_t ret=0; __builtin_memcpy(&ret,&r,sizeof(ret)); return ret; }
-static inline intptr_t stub_stub_func_0x00f4ba5c(...) { return 0; }
+static inline intptr_t uiadp_f_00f4ba5c(...) { va_list ap; va_start(ap,0); uint32_t vec=(uint32_t)va_arg(ap,uintptr_t); uintptr_t elem=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)(uintptr_t)gnustl_abi::vec_emplace_back_raw(vec,elem,4); }
 
 // LayoutFrame::GetSize 的返回槽在调用方 (r0 传 LayoutDim*), 这里按同一写法留一个取址调用口.
 static inline intptr_t stub_LayoutFrame_GetSize(...) { return 0; }
@@ -378,7 +379,7 @@ LAB_00f4bb96:
                , iVar4 != 0)) {
               piVar8 = *(int **)(iVar4 + 0x98);
               if (piVar8 == *(int **)(iVar4 + 0x9c)) {
-                stub_stub_func_0x00f4ba5c(iVar4 + 0x94,&iStack_58);
+                uiadp_f_00f4ba5c(iVar4 + 0x94,&iStack_58);
               }
               else {
                 iVar5 = 0;
