@@ -9,6 +9,29 @@
 #include "ogre/core/OgreSingleton.h"
 #include "gen/th_abi.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00ddffbc(int param_1 = 0, undefined4 param_2 = 0);
+extern "C" int func_0x00642448(...);
+extern "C" int func_0x00ae01c4(...);
+extern "C" int func_0x00e54170(...);
+extern "C" int func_0x00ed2ae8(...);
+extern "C" int func_0x00ee39cc(...);
+extern "C" int func_0x00ee42d0(...);
+extern "C" int FUN_00ea7038(...);
+extern "C" int FUN_00ea7180(...);
+static uintptr_t iRam00de0094 = 0;
+static uintptr_t iRam00de0098 = 0;
+static uintptr_t iRam00de009c = 0;
+static uintptr_t iRam00de00a0 = 0;
+static uintptr_t iRam00de00a4 = 0;
+static uintptr_t iRam00de00a8 = 0;
+
 CameraModel::CameraModel()
 {
   *(uint8_t *)((char *)this + 0x1) = 0;
@@ -39,8 +62,9 @@ CameraModel::~CameraModel()
 {
 }
 
-void CameraModel::applyBodyColor(unsigned int)
+void CameraModel::applyBodyColor(unsigned int arg0)
 {
+  auto_00ddffbc((int)((uintptr_t)this), (undefined4)((uintptr_t)(arg0)));
 }
 
 // ---- getCurrentShakeCycle @ 00ddffb8
@@ -363,3 +387,59 @@ static_assert(offsetof(CameraModel_layout32, _pad_005c) == 92, "offset mismatch"
 static_assert(offsetof(CameraModel_layout32, _pad_0074) == 116, "offset mismatch");
 static_assert(offsetof(CameraModel_layout32, _pad_0080) == 128, "offset mismatch");
 static_assert(offsetof(CameraModel_layout32, _pad_0088) == 136, "offset mismatch");
+
+// addr=00ddffbc size=1
+
+static void auto_00ddffbc(int param_1, undefined4 param_2){
+  int iVar1;
+  undefined1 *puVar2;
+  int iVar3;
+  int iVar4;
+  undefined4 uVar5;
+  int *piVar6;
+  uint uVar7;
+  undefined4 *puVar8;
+  undefined4 uVar9;
+  undefined4 uVar10;
+  undefined1 uStack000000fc;
+  undefined4 auStack_21c [128];
+  
+  iVar3 = iRam00de0094;
+  uVar7 = (*(uint *)(param_1 + 0x7c) & 0xffff) >> 8;
+  if ((uVar7 != 0) &&
+     (iVar4 = func_0x00ae01c4(**(undefined4 **)(iRam00de0098 + 0xddffd8),uVar7), iVar4 != 0)) {
+    iVar1 = (intptr_t)auStack_21c + iVar3 + 0x218;
+    puVar8 = (undefined4 *)(iRam00de00a0 + 0xddfff6);
+    func_0x00642448(iVar1,iRam00de009c + 0xddfff2,*(undefined4 *)(iVar4 + 0x44));
+    puVar8 = (undefined4 *)*puVar8;
+    iVar4 = func_0x00ee39cc(*puVar8);
+    if (iVar4 == 0) {
+      uVar10 = 0x200;
+    }
+    else {
+      uVar10 = 0xa00;
+    }
+    iVar4 = (intptr_t)auStack_21c + iVar3 + 0x208;
+    *(undefined4 *)((intptr_t)auStack_21c + iVar3 + 0x208) = 0x3f800000;
+    *(undefined4 *)((intptr_t)auStack_21c + iVar3 + 0x20c) = 0x3f800000;
+    *(undefined4 *)((intptr_t)auStack_21c + iVar3 + 0x210) = 0x3f800000;
+    *(undefined4 *)((intptr_t)auStack_21c + iVar3 + 0x214) = 0x3f800000;
+    func_0x00e54170(iVar4,param_2);
+    puVar2 = &uStack000000fc + iVar3;
+    func_0x00642448(puVar2,iRam00de00a4 + 0xde002c,iVar1);
+    uVar9 = *puVar8;
+    uVar5 = FUN_00ea7038(puVar2,0xffffffff);
+    *(undefined4 *)((intptr_t)auStack_21c + iVar3 + 0x204) = uVar5;
+    piVar6 = (int *)func_0x00ee42d0(uVar9,(intptr_t)auStack_21c + iVar3 + 0x204,uVar10);
+    FUN_00ea7180(*(undefined4 *)((intptr_t)auStack_21c + iVar3 + 0x204));
+    func_0x00ed2ae8(*(undefined4 *)(param_1 + 4),piVar6,iVar4);
+    if (piVar6 != (int *)0x0) {
+      (**(code **)(*piVar6 + 4))(piVar6);
+    }
+    func_0x00642448(puVar2,iRam00de00a8 + 0xde006e,iVar1);
+  }
+  return;
+}
+
+
+

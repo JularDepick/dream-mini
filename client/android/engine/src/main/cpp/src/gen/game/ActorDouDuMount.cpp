@@ -5,6 +5,27 @@
 #include "gen/th_abi.h"
 #include "gen/render/Ogre_ScriptVM.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00ce7c88(int *param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0);
+extern "C" int func_0x0072b6b8(...);
+extern "C" int func_0x009ac924(...);
+extern "C" int func_0x00ce7c18(...);
+extern "C" int func_0x018414c4(...);
+extern "C" int func_0x01884efc(...);
+extern "C" int func_0x01885520(...);
+static uintptr_t iRam00ce7d0c = 0;
+static uintptr_t iRam00ce7d10 = 0;
+static uintptr_t iRam00ce7d14 = 0;
+static uintptr_t iRam00ce7d18 = 0;
+static uintptr_t iRam00ce7d1c = 0;
+static uintptr_t uRam00ce7d20 = 0;
+
 static intptr_t iRam00ce7c00 = 0;
 
 ActorDouDuMount::ActorDouDuMount()
@@ -168,6 +189,7 @@ void ActorDouDuMount::setSkillCD(int n1, float f)
 
 void ActorDouDuMount::setZoomByUseSkill()
 {
+  auto_00ce7c88((int *)((uintptr_t)this));
 }
 
 void ActorDouDuMount_subvt1::index2Grid(int a1)
@@ -333,3 +355,40 @@ void ActorDouDuMount::_vt208()
 {
   return;
 }
+
+// addr=00ce7c88 size=1
+
+static void auto_00ce7c88(int *param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4){
+  int iVar1;
+  int iVar2;
+  code *pcVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  undefined8 uVar6;
+  
+  iVar1 = func_0x00ce7c18();
+  iVar2 = func_0x01885520(iVar1,0);
+  if (iVar2 != 0) {
+    param_1[0x108] = iVar1;
+    uVar5 = **(undefined4 **)(iRam00ce7d0c + 0xce7cac);
+    pcVar3 = *(code **)(*param_1 + 0x1fc);
+    uVar6 = (*pcVar3)(param_1,0,*param_1,pcVar3,param_4);
+    uVar4 = (uintptr_t)((ulonglong)uVar6 >> 0x20);
+    iVar1 = func_0x009ac924(uVar5,uVar4,(intptr_t)uVar6,uVar4);
+    if (iVar1 != 0) {
+      uVar4 = *(undefined4 *)(iRam00ce7d10 + 0xce7cd0);
+      iVar1 = func_0x018414c4(iVar1,*(undefined4 *)(iRam00ce7d14 + 0xce7cd4),uVar4,0);
+      if ((iVar1 != 0) &&
+         (iVar1 = func_0x018414c4(iVar1,uVar4,*(undefined4 *)(iRam00ce7d18 + 0xce7ce6),0),
+         iVar1 != 0)) {
+        iVar1 = *(int *)(iVar1 + iRam00ce7d1c);
+        uVar4 = func_0x01884efc(*(undefined4 *)(iVar1 + 0x50),uRam00ce7d20);
+        func_0x0072b6b8(iVar1,uVar4,5,5);
+      }
+    }
+  }
+  return;
+}
+
+
+

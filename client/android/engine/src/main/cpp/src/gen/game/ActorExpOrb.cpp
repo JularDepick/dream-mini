@@ -7,6 +7,35 @@
 #include "gen/game/OrbLocoMotion.h"
 #include "gen/game/PlayerAttrib.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00cef878(undefined4 param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0);
+extern "C" int func_0x00cef720(...);
+extern "C" int func_0x0188434c(...);
+extern "C" int func_0x018843e8(...);
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00cef690(int param_1 = 0, uint param_2 = 0);
+extern "C" int func_0x00642448(...);
+extern "C" int func_0x00ec1a70(...);
+extern "C" int func_0x00ec41d0(...);
+extern "C" int func_0x01843798(...);
+extern "C" int FUN_00ea7038(...);
+extern "C" int FUN_00ea7180(...);
+static uintptr_t iRam00cef718 = 0;
+static uintptr_t iRam00cef71c = 0;
+
 typedef uintptr_t (*ui01_Fn)(...);
 
 // ---- ActorExpOrb @ 0x00cef640 ----
@@ -141,12 +170,14 @@ int ActorExpOrb::getObjType()
   return 8;
 }
 
-undefined4 ActorExpOrb::SpawnExpOrb(World*, int, WCoord const&, WCoord const&)
+undefined4 ActorExpOrb::SpawnExpOrb(World* arg0, int arg1, WCoord const& arg2, WCoord const& arg3)
 {
+  auto_00cef878((undefined4)((uintptr_t)this), (undefined4)((uintptr_t)arg0), (undefined4)((uintptr_t)(arg1)), (undefined4)((uintptr_t)&arg2));
 }
 
-undefined4 ActorExpOrb::init(int)
+undefined4 ActorExpOrb::init(int arg0)
 {
+  auto_00cef690((int)((uintptr_t)this), (uint)((uintptr_t)(arg0)));
 }
 
 static_assert(sizeof(ActorExpOrb_layout32) == 452, "sizeof mismatch for ActorExpOrb");
@@ -157,3 +188,85 @@ static_assert(offsetof(ActorExpOrb_layout32, f01bc_u32) == 444, "offset mismatch
 static_assert(offsetof(ActorExpOrb_layout32, f01c0_u32) == 448, "offset mismatch");
 static_assert(offsetof(ActorExpOrb_layout32, _pad_0004) == 4, "offset mismatch");
 static_assert(offsetof(ActorExpOrb_layout32, _pad_00ac) == 172, "offset mismatch");
+
+// addr=00cef690 size=1
+
+static void auto_00cef690(int param_1, uint param_2){
+  undefined4 uVar1;
+  int iVar2;
+  undefined4 uStack_114;
+  undefined1 auStack_110 [256];
+  
+  *(uint *)(param_1 + 0x1bc) = param_2;
+  uVar1 = func_0x01843798(0x260);
+  func_0x00ec1a70();
+  *(undefined4 *)(param_1 + 0x1b8) = uVar1;
+  iVar2 = 4;
+  if (((intptr_t)param_2 <= iRam00cef718) && (iVar2 = 3, (intptr_t)param_2 < 100)) {
+    iVar2 = 2 - ((uintptr_t)(param_2 < 10) - ((intptr_t)param_2 >> 0x1f));
+  }
+  func_0x00642448(auStack_110,iRam00cef71c + 0xcef6ca,iVar2);
+  uVar1 = *(undefined4 *)(param_1 + 0x1b8);
+  uStack_114 = FUN_00ea7038(auStack_110,0xffffffff);
+  func_0x00ec41d0(uVar1,&uStack_114,1);
+  FUN_00ea7180(uStack_114);
+  return;
+}
+
+
+
+
+// addr=00cef878 size=1
+
+static void auto_00cef878(undefined4 param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4){
+  int iVar1;
+  undefined4 extraout_r1;
+  undefined4 extraout_r1_00;
+  int extraout_r1_01;
+  int iVar2;
+  int iVar3;
+  
+  iVar1 = func_0x0188434c(param_2,1000);
+  if (iVar1 < 1) goto code_r0x00cef8e0;
+  if (iVar1 < 10) {
+    iVar3 = iVar1;
+    if (iVar1 != 1) goto code_r0x00cef8a6;
+  }
+  else {
+    iVar3 = 9;
+code_r0x00cef8a6:
+    iVar2 = 0;
+    do {
+      iVar2 = iVar2 + 1;
+      func_0x00cef720(param_1,1000,param_3,param_4);
+    } while (iVar2 != iVar3 + -1);
+  }
+  func_0x00cef720(param_1,((iVar1 - iVar3) + 1) * 1000,param_3,param_4);
+code_r0x00cef8e0:
+  func_0x018843e8(param_2,1000);
+  iVar1 = func_0x0188434c(extraout_r1,100);
+  iVar3 = 0;
+  if (0 < iVar1) {
+    do {
+      iVar3 = iVar3 + 1;
+      func_0x00cef720(param_1,100,param_3,param_4);
+    } while (iVar3 != iVar1);
+  }
+  func_0x018843e8(extraout_r1,100);
+  iVar1 = func_0x0188434c(extraout_r1_00,10);
+  iVar3 = 0;
+  if (0 < iVar1) {
+    do {
+      iVar3 = iVar3 + 1;
+      func_0x00cef720(param_1,10,param_3,param_4);
+    } while (iVar3 != iVar1);
+  }
+  func_0x018843e8(extraout_r1_00,10);
+  if (0 < extraout_r1_01) {
+    func_0x00cef720(param_1,extraout_r1_01,param_3,param_4);
+  }
+  return;
+}
+
+
+

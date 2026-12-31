@@ -14,6 +14,34 @@
 #include <cstdint>
 #include <cstring>
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00b14bac(int param_1 = 0, int param_2 = 0);
+extern "C" int func_0x00b13af8(...);
+extern "C" int func_0x00b14440(...);
+extern "C" int func_0x00b148f4(...);
+extern "C" int func_0x018414b4(...);
+extern "C" int func_0x0185eb44(...);
+extern "C" int func_0x0185eda4(...);
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00b15370(int param_1 = 0);
+extern "C" int func_0x00b15100(...);
+extern "C" int func_0x01871148(...);
+extern "C" int func_0x018858cc(...);
+static uintptr_t iRam00b15408 = 0;
+
 static int32_t iTiClientGame = 0; /* 原库 GOT 槽 0x01bb67f4, typeinfo for ClientGame */
 static int32_t iTiSurviveGame = 0; /* 原库 GOT 槽 0x01bb67f8, typeinfo for SurviveGame */
 
@@ -92,6 +120,7 @@ void CTriggerLivingToolMgr::clearAllLivesTool()
 
 void CTriggerLivingToolMgr::createLivesInWorld()
 {
+  auto_00b15370((int)((uintptr_t)this));
 }
 
 void CTriggerLivingToolMgr::createLivesInWorldRefresh(bool)
@@ -113,8 +142,9 @@ int CTriggerLivingToolMgr::createUUID()
   return (int)0;
 }
 
-void CTriggerLivingToolMgr::deleteLivingTool(int)
+void CTriggerLivingToolMgr::deleteLivingTool(int arg0)
 {
+  auto_00b14bac((int)((uintptr_t)this), (int)((uintptr_t)(arg0)));
 }
 
 int CTriggerLivingToolMgr::getAllLivingToolNumber()
@@ -397,3 +427,181 @@ static_assert(offsetof(CTriggerLivingToolMgr_layout32, f0070_u32) == 112, "offse
 static_assert(offsetof(CTriggerLivingToolMgr_layout32, f0074_u32) == 116, "offset mismatch");
 static_assert(offsetof(CTriggerLivingToolMgr_layout32, _pad_001c) == 28, "offset mismatch");
 static_assert(offsetof(CTriggerLivingToolMgr_layout32, _pad_004c) == 76, "offset mismatch");
+
+// addr=00b15370 size=1
+
+static void auto_00b15370(int param_1){
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  undefined1 auStack_24 [4];
+  
+  iVar2 = *(int *)(param_1 + 0x10);
+  iVar6 = *(int *)(param_1 + 0x14);
+  if (iVar2 != iVar6) {
+    iVar4 = *(int *)(iRam00b15408 + 0xb15392);
+    iVar3 = iVar2;
+    do {
+      while( true ) {
+        iVar5 = *(int *)(iVar3 + 0x24) + -0xc;
+        if ((iVar5 == iVar4) ||
+           (iVar1 = func_0x018858cc(*(int *)(iVar3 + 0x24) + -4,0xffffffff), 0 < iVar1)) {
+          iVar5 = *(int *)(iVar3 + 0x10);
+        }
+        else {
+          func_0x01871148(iVar5,auStack_24);
+          iVar5 = *(int *)(iVar3 + 0x10);
+        }
+        if ((iVar5 + -0xc != iVar4) && (iVar1 = func_0x018858cc(iVar5 + -4,0xffffffff), iVar1 < 1))
+        break;
+        iVar3 = iVar3 + 0x28;
+        if (iVar6 == iVar3) goto code_r0x00b153ec;
+      }
+      iVar3 = iVar3 + 0x28;
+      func_0x01871148(iVar5 + -0xc,auStack_24);
+    } while (iVar6 != iVar3);
+  }
+code_r0x00b153ec:
+  *(int *)(param_1 + 0x14) = iVar2;
+  func_0x00b15100(param_1,1);
+  return;
+}
+
+
+
+
+// addr=00b14bac size=1
+
+static void auto_00b14bac(int param_1, int param_2){
+  int iVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  
+  piVar2 = *(int **)(param_1 + 4);
+  if (piVar2 != *(int **)(param_1 + 8)) {
+    iVar5 = *piVar2;
+    while (iVar5 != param_2) {
+      piVar2 = piVar2 + 10;
+      if (piVar2 == *(int **)(param_1 + 8)) goto code_r0x00b14bde;
+      iVar5 = *piVar2;
+    }
+    func_0x00b13af8(param_1 + 4);
+  }
+code_r0x00b14bde:
+  for (piVar2 = *(int **)(param_1 + 0x10); piVar2 != *(int **)(param_1 + 0x14); piVar2 = piVar2 + 10
+      ) {
+    if (*piVar2 == param_2) {
+      func_0x00b13af8(param_1 + 0x10);
+      break;
+    }
+  }
+  iVar5 = *(int *)(param_1 + 0x54);
+  iVar8 = param_1 + 0x50;
+  if (iVar5 == 0) goto code_r0x00b14c6a;
+  iVar6 = iVar8;
+  iVar4 = iVar5;
+  do {
+    while (iVar3 = iVar4, param_2 <= *(int *)(iVar3 + 0x10)) {
+      iVar6 = iVar3;
+      iVar4 = *(int *)(iVar3 + 8);
+      if (*(int *)(iVar3 + 8) == 0) goto code_r0x00b14c20;
+    }
+    piVar2 = (int *)(iVar3 + 0xc);
+    iVar3 = iVar6;
+    iVar4 = *piVar2;
+  } while (*piVar2 != 0);
+code_r0x00b14c20:
+  if ((iVar8 == iVar3) || (param_2 < *(int *)(iVar3 + 0x10))) goto code_r0x00b14c6a;
+  if (*(int *)(iVar3 + 0x18) == 0) {
+    iVar6 = *(int *)(iVar3 + 0x14);
+    if (iVar6 == 0) goto code_r0x00b14c44;
+code_r0x00b14c3a:
+    *(undefined1 *)(iVar6 + 4) = 1;
+  }
+  else {
+    *(undefined1 *)(*(int *)(iVar3 + 0x18) + 4) = 1;
+    iVar6 = *(int *)(iVar3 + 0x14);
+    if (iVar6 != 0) goto code_r0x00b14c3a;
+  }
+  iVar5 = *(int *)(param_1 + 0x54);
+  if (iVar5 != 0) {
+code_r0x00b14c44:
+    iVar4 = iVar5;
+    iVar6 = iVar8;
+code_r0x00b14c50:
+    do {
+      iVar3 = iVar4;
+      if (param_2 <= *(int *)(iVar3 + 0x10)) {
+        if (param_2 < *(int *)(iVar3 + 0x10)) goto code_r0x00b14c58;
+        piVar2 = (int *)(iVar3 + 0xc);
+        iVar4 = *(int *)(iVar3 + 8);
+        while (iVar1 = *piVar2, iVar7 = iVar3, iVar4 != 0) {
+          while (iVar7 = iVar4, param_2 <= *(int *)(iVar7 + 0x10)) {
+            iVar4 = *(int *)(iVar7 + 8);
+            iVar3 = iVar7;
+            if (*(int *)(iVar7 + 8) == 0) goto joined_r0x00b14c98;
+          }
+          iVar4 = *(int *)(iVar7 + 0xc);
+        }
+joined_r0x00b14c98:
+        while (iVar4 = iVar1, iVar4 != 0) {
+          if (param_2 < *(int *)(iVar4 + 0x10)) {
+            iVar1 = *(int *)(iVar4 + 8);
+            iVar6 = iVar4;
+          }
+          else {
+            iVar1 = *(int *)(iVar4 + 0xc);
+          }
+        }
+        if ((iVar8 != iVar6) || (iVar7 != *(int *)(param_1 + 0x58))) {
+          while (iVar6 != iVar7) {
+            iVar5 = func_0x0185eb44(iVar7);
+            func_0x0185eda4(iVar7,iVar8);
+            func_0x018414b4();
+            *(int *)(param_1 + 0x60) = *(int *)(param_1 + 0x60) + -1;
+            iVar7 = iVar5;
+          }
+          goto code_r0x00b14c6a;
+        }
+        goto code_r0x00b14cb2;
+      }
+      iVar4 = *(int *)(iVar3 + 0xc);
+    } while (*(int *)(iVar3 + 0xc) != 0);
+    goto code_r0x00b14c60;
+  }
+  if (iVar8 != *(int *)(param_1 + 0x58)) goto code_r0x00b14c6a;
+code_r0x00b14cca:
+  *(int *)(param_1 + 0x58) = iVar8;
+  *(int *)(param_1 + 0x5c) = iVar8;
+  *(undefined4 *)(param_1 + 0x54) = 0;
+  *(undefined4 *)(param_1 + 0x60) = 0;
+code_r0x00b14c6a:
+  func_0x00b14440(param_1);
+  return;
+code_r0x00b14c58:
+  iVar4 = *(int *)(iVar3 + 8);
+  iVar6 = iVar3;
+  if (*(int *)(iVar3 + 8) == 0) goto code_r0x00b14c60;
+  goto code_r0x00b14c50;
+code_r0x00b14c60:
+  if ((iVar8 != iVar6) || (*(int *)(param_1 + 0x58) != iVar6)) goto code_r0x00b14c6a;
+code_r0x00b14cb2:
+  do {
+    func_0x00b148f4(param_1 + 0x4c,*(undefined4 *)(iVar5 + 0xc));
+    iVar6 = *(int *)(iVar5 + 8);
+    func_0x018414b4(iVar5);
+    iVar5 = iVar6;
+  } while (iVar6 != 0);
+  goto code_r0x00b14cca;
+}
+
+
+

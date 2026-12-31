@@ -9,6 +9,26 @@
 #include "game/ActorVehicleAssemble.h"
 #include "gen/game/VehicleWorld.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_006bffa8(int *param_1 = 0, int *param_2 = 0, int *param_3 = 0, undefined4 *param_4 = 0);
+extern "C" int func_0x00642544(...);
+extern "C" int func_0x00a379d0(...);
+extern "C" int func_0x00a37b20(...);
+extern "C" int func_0x00a37b78(...);
+extern "C" int func_0x00a37cd0(...);
+extern "C" int func_0x00a37cf4(...);
+extern "C" int func_0x00a37d54(...);
+static uintptr_t iRam006c0104 = 0;
+static uintptr_t uRam006c0108 = 0;
+static uintptr_t uRam006c010c = 0;
+static uintptr_t uRam006c0110 = 0;
+
 static int32_t iTiWorld = 0;
 static int32_t iTiVehicleWorld = 0;
 
@@ -143,8 +163,9 @@ undefined8 BlockBed::getBindActor(World*, WCoord const&)
   return (undefined8)0;
 }
 
-void BlockBed::getEyePosInBed(World*, WCoord const&, WCoord&, Ogre::Vector3&)
+void BlockBed::getEyePosInBed(World* arg0, WCoord const& arg1, WCoord& arg2, Ogre::Vector3& arg3)
 {
+  auto_006bffa8((int *)((uintptr_t)this), (int *)((uintptr_t)arg0), (int *)((uintptr_t)&arg1), (undefined4 *)((uintptr_t)&arg2));
 }
 
 int BlockBed::getNearestEmptyChunkCoordinates(WCoord&, World*, WCoord const&, int)
@@ -177,3 +198,65 @@ static_assert(offsetof(BlockBed_layout32, _pad_0010) == 16, "offset mismatch");
 static_assert(offsetof(BlockBed_layout32, _pad_002b) == 43, "offset mismatch");
 static_assert(offsetof(BlockBed_layout32, _pad_00a4) == 164, "offset mismatch");
 static_assert(offsetof(BlockBed_layout32, _pad_00a9) == 169, "offset mismatch");
+
+// addr=006bffa8 size=1
+
+static void auto_006bffa8(int *param_1, int *param_2, int *param_3, undefined4 *param_4){
+  int iVar1;
+  int iVar2;
+  uint uVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  int iStack_2c;
+  int iStack_28;
+  int iStack_24;
+  
+  iVar6 = *param_2;
+  iVar1 = func_0x00a37b20(iVar6,100);
+  iVar7 = param_2[1];
+  iVar2 = func_0x00a37b20(iVar7,100);
+  iVar8 = param_2[2];
+  iStack_24 = func_0x00a37b20(iVar8,100);
+  iStack_24 = iStack_24 + (iVar8 + iStack_24 * -100 >> 0x1f);
+  iStack_2c = iVar1 + (iVar6 + iVar1 * -100 >> 0x1f);
+  iStack_28 = iVar2 + (iVar7 + iVar2 * -100 >> 0x1f);
+  uVar3 = (**(code **)(*param_1 + 0x40))(param_1,&iStack_2c);
+  iVar1 = (uVar3 & 3) * 8;
+  iVar2 = *(int *)(iVar1 + iRam006c0104 + 0x6c003e);
+  iVar1 = *(int *)(iRam006c0104 + 0x6c003e + iVar1 + 4);
+  param_3[2] = iStack_24 * 100 + 0x32 + iVar1 * 0x96;
+  *param_3 = iVar2 * 0x96 + iStack_2c * 100 + 0x32;
+  param_3[1] = iStack_28 * 100 + 100;
+  uVar4 = func_0x00a379d0(iVar2 * -0x96);
+  uVar5 = func_0x00a379d0(iVar1 * -0x96);
+  param_4[1] = uRam006c0108;
+  *param_4 = uVar4;
+  param_4[2] = uVar5;
+  uVar4 = func_0x00a37cf4(uVar4,uVar4);
+  uVar4 = func_0x00a37b78(uVar4,uRam006c010c);
+  uVar5 = func_0x00a37cf4(uVar5,uVar5);
+  func_0x00a37b78(uVar4,uVar5);
+  uVar4 = func_0x00642544();
+  iVar1 = func_0x00a37d54(uVar4,uRam006c0110);
+  if (iVar1 == 0) {
+    *param_4 = 0;
+    param_4[1] = 0;
+    param_4[2] = 0;
+  }
+  else {
+    uVar4 = func_0x00a37cd0(0x3f800000,uVar4);
+    uVar5 = func_0x00a37cf4(*param_4,uVar4);
+    *param_4 = uVar5;
+    uVar5 = func_0x00a37cf4(param_4[1],uVar4);
+    param_4[1] = uVar5;
+    uVar4 = func_0x00a37cf4(param_4[2],uVar4);
+    param_4[2] = uVar4;
+  }
+  return;
+}
+
+
+

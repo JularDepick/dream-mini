@@ -2,6 +2,21 @@
 // class: AltarContainer
 #include "gen/game/AltarContainer.h"
 #include "gen/th_abi.h"
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00dce9bc(int param_1 = 0);
+extern "C" int func_0x0072777c(...);
+extern "C" int func_0x009979ac(...);
+extern "C" int func_0x00997a60(...);
+extern "C" int func_0x009d3668(...);
+extern "C" int func_0x01884338(...);
+static uintptr_t uRam00dceac4 = 0;
 // --- 反编译落地辅助桩 ---
 extern "C" intptr_t stub_func_0x00dcdfec(...);
 
@@ -114,6 +129,7 @@ void AltarContainer::generateRandomOblation()
 
 void AltarContainer::generateRandomRewards()
 {
+  auto_00dce9bc((int)((uintptr_t)this));
 }
 
 void AltarContainer::spawnRewardItem(GenerateItemDesc const&, WCoord const&, int)
@@ -168,3 +184,87 @@ static_assert(offsetof(AltarContainer_layout32, _pad_0042) == 66, "offset mismat
 static_assert(offsetof(AltarContainer_layout32, _pad_0060) == 96, "offset mismatch");
 static_assert(offsetof(AltarContainer_layout32, _pad_00bd) == 189, "offset mismatch");
 static_assert(offsetof(AltarContainer_layout32, _pad_00c4) == 196, "offset mismatch");
+
+// addr=00dce9bc size=1
+
+static void auto_00dce9bc(int param_1){
+  int iVar1;
+  int extraout_r1;
+  int *piVar2;
+  int iVar3;
+  int *piVar4;
+  int iVar5;
+  int iStack_2c;
+  int iStack_28;
+  int iStack_24;
+  
+  iVar5 = *(int *)(param_1 + 0xa4);
+  if (iVar5 != 0) {
+    *(undefined4 *)(param_1 + 0x90) = *(undefined4 *)(param_1 + 0x8c);
+    iStack_2c = 0;
+    iStack_28 = 0;
+    iStack_24 = 0;
+    iVar1 = func_0x00997a60();
+    if (*(int *)(iVar5 + 0xc) == 0) {
+      piVar4 = (int *)(iVar5 + 0x14);
+      do {
+        while( true ) {
+          if (*piVar4 == 0) {
+            return;
+          }
+          func_0x009d3668(iVar1);
+          func_0x01884338(*(undefined4 *)(iVar1 + 2),uRam00dceac4);
+          if (piVar4[0x14] <= extraout_r1) break;
+          iStack_28 = piVar4[10];
+          iStack_2c = *piVar4;
+          iStack_24 = piVar4[0x1e];
+          piVar2 = *(int **)(param_1 + 0x90);
+          if (piVar2 == *(int **)(param_1 + 0x94)) {
+            func_0x0072777c(param_1 + 0x8c,&iStack_2c);
+            break;
+          }
+          iVar3 = 0;
+          if (piVar2 != (int *)0x0) {
+            *piVar2 = iStack_2c;
+            piVar2[1] = iStack_28;
+            piVar2[2] = iStack_24;
+            iVar3 = *(int *)(param_1 + 0x90);
+          }
+          piVar4 = piVar4 + 1;
+          *(int *)(param_1 + 0x90) = iVar3 + 0xc;
+          if (piVar4 == (int *)(iVar5 + 0x38)) {
+            return;
+          }
+        }
+        piVar4 = piVar4 + 1;
+      } while (piVar4 != (int *)(iVar5 + 0x38));
+    }
+    else {
+      iVar1 = func_0x009979ac(iVar5 + 100,9,iVar1,0xffffffff);
+      if (-1 < iVar1) {
+        iVar5 = iVar5 + iVar1 * 4;
+        iStack_28 = *(int *)(iVar5 + 0x3c);
+        iStack_24 = *(int *)(iVar5 + 0x8c);
+        iStack_2c = *(int *)(iVar5 + 0x14);
+        piVar4 = *(int **)(param_1 + 0x90);
+        if (piVar4 == *(int **)(param_1 + 0x94)) {
+          func_0x0072777c(param_1 + 0x8c,&iStack_2c);
+        }
+        else {
+          iVar5 = 0;
+          if (piVar4 != (int *)0x0) {
+            *piVar4 = iStack_2c;
+            piVar4[1] = iStack_28;
+            piVar4[2] = iStack_24;
+            iVar5 = *(int *)(param_1 + 0x90);
+          }
+          *(int *)(param_1 + 0x90) = iVar5 + 0xc;
+        }
+      }
+    }
+  }
+  return;
+}
+
+
+

@@ -4,6 +4,20 @@
 #include "ogre/utils/OgreLockSection.h"
 #include <list>
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_009a7e1c(int param_1 = 0);
+extern "C" int func_0x00ea7488(...);
+extern "C" int func_0x00ea7490(...);
+extern "C" int func_0x018414b4(...);
+extern "C" int func_0x01843798(...);
+extern "C" int func_0x01847f08(...);
+
 CalcSectionMeshThread::CalcSectionMeshThread()
 {
   *(uint32_t *)((char *)this + 0x14) = 0;
@@ -29,6 +43,7 @@ int CalcSectionMeshThread::getClassName()
 
 void CalcSectionMeshThread::checkMustRlease()
 {
+  auto_009a7e1c((int)((uintptr_t)this));
 }
 
 void CalcSectionMeshThread::pushGeomToRelease(_cg_ns_BlockGeomTemplate* arg1)
@@ -93,3 +108,145 @@ static_assert(offsetof(CalcSectionMeshThread_layout32, _pad_0018) == 24, "offset
 static_assert(offsetof(CalcSectionMeshThread_layout32, _pad_002c) == 44, "offset mismatch");
 static_assert(offsetof(CalcSectionMeshThread_layout32, _pad_0030) == 48, "offset mismatch");
 static_assert(offsetof(CalcSectionMeshThread_layout32, _pad_0034) == 52, "offset mismatch");
+
+// addr=009a7e1c size=1
+
+static void auto_009a7e1c(int param_1){
+  int **ppiVar1;
+  int **ppiVar2;
+  undefined4 *puVar3;
+  int iVar4;
+  int *piVar5;
+  int *****pppppiVar6;
+  int *****pppppiVar7;
+  int *****pppppiVar8;
+  int *piVar9;
+  int *piStack_40;
+  undefined1 *puStack_3c;
+  int *****pppppiStack_38;
+  int *****pppppiStack_34;
+  int *****pppppiStack_30;
+  int *****pppppiStack_2c;
+  
+  puStack_3c = (undefined1 *)&piStack_40;
+  piStack_40 = (int *)&piStack_40;
+  iVar4 = param_1 + 0x2c;
+  ppiVar1 = &piStack_40;
+  ppiVar2 = &piStack_40;
+  if (iVar4 != 0) {
+    func_0x00ea7488(iVar4);
+    ppiVar1 = (int **)piStack_40;
+    ppiVar2 = (int **)puStack_3c;
+  }
+  puStack_3c = (undefined1 *)ppiVar2;
+  piStack_40 = (int *)ppiVar1;
+  piVar5 = *(int **)(param_1 + 0x38);
+  piVar9 = (int *)(param_1 + 0x38);
+  if (piVar5 != piVar9) {
+    do {
+      puVar3 = (undefined4 *)func_0x01843798(0xc);
+      *puVar3 = 0;
+      puVar3[1] = 0;
+      puVar3[2] = piVar5[2];
+      func_0x01847f08(puVar3,&piStack_40);
+      piVar5 = (int *)*piVar5;
+    } while (piVar5 != piVar9);
+    piVar5 = *(int **)(param_1 + 0x38);
+    while (piVar5 != piVar9) {
+      piVar5 = (int *)*piVar5;
+      func_0x018414b4();
+    }
+  }
+  *(int **)(param_1 + 0x38) = piVar9;
+  *(int **)(param_1 + 0x3c) = piVar9;
+  if (iVar4 != 0) {
+    func_0x00ea7490(iVar4);
+  }
+  piVar5 = piStack_40;
+  if ((int **)piStack_40 != &piStack_40) {
+    do {
+      (**(code **)(*(int *)piVar5[2] + 4))();
+      piVar5 = (int *)*piVar5;
+    } while ((int **)piVar5 != &piStack_40);
+  }
+  pppppiStack_38 = (int *****)&pppppiStack_38;
+  pppppiStack_34 = (int *****)&pppppiStack_38;
+  func_0x00ea7488(param_1 + 0x30);
+  piVar9 = *(int **)(param_1 + 0x40);
+  piVar5 = (int *)(param_1 + 0x40);
+  if (piVar9 != piVar5) {
+    do {
+      puVar3 = (undefined4 *)func_0x01843798(0xc);
+      *puVar3 = 0;
+      puVar3[1] = 0;
+      puVar3[2] = piVar9[2];
+      func_0x01847f08(puVar3,&pppppiStack_38);
+      piVar9 = (int *)*piVar9;
+    } while (piVar9 != piVar5);
+    piVar9 = *(int **)(param_1 + 0x40);
+    while (piVar9 != piVar5) {
+      piVar9 = (int *)*piVar9;
+      func_0x018414b4();
+    }
+  }
+  *(int **)(param_1 + 0x40) = piVar5;
+  *(int **)(param_1 + 0x44) = piVar5;
+  func_0x00ea7490(param_1 + 0x30);
+  for (pppppiVar6 = pppppiStack_38; (int ******)pppppiVar6 != &pppppiStack_38;
+      pppppiVar6 = (int *****)*pppppiVar6) {
+    (*(code *)(*pppppiVar6[2])[1])();
+  }
+  pppppiStack_30 = (int *****)&pppppiStack_30;
+  pppppiStack_2c = (int *****)&pppppiStack_30;
+  func_0x00ea7488(param_1 + 0x34);
+  piVar9 = *(int **)(param_1 + 0x48);
+  piVar5 = (int *)(param_1 + 0x48);
+  if (piVar9 != piVar5) {
+    do {
+      puVar3 = (undefined4 *)func_0x01843798(0xc);
+      *puVar3 = 0;
+      puVar3[1] = 0;
+      puVar3[2] = piVar9[2];
+      func_0x01847f08(puVar3,&pppppiStack_30);
+      piVar9 = (int *)*piVar9;
+    } while (piVar9 != piVar5);
+    piVar9 = *(int **)(param_1 + 0x48);
+    while (piVar9 != piVar5) {
+      piVar9 = (int *)*piVar9;
+      func_0x018414b4();
+    }
+  }
+  *(int **)(param_1 + 0x48) = piVar5;
+  *(int **)(param_1 + 0x4c) = piVar5;
+  func_0x00ea7490(param_1 + 0x34);
+  pppppiVar7 = pppppiStack_30;
+  piVar5 = piStack_40;
+  pppppiVar6 = pppppiStack_38;
+  if ((int ******)pppppiStack_30 != &pppppiStack_30) {
+    do {
+      (*(code *)(*pppppiVar7[2])[1])();
+      pppppiVar7 = (int *****)*pppppiVar7;
+      pppppiVar8 = pppppiStack_30;
+    } while ((int ******)pppppiVar7 != &pppppiStack_30);
+    while (piVar5 = piStack_40, pppppiVar6 = pppppiStack_38,
+          (int ******)pppppiVar8 != &pppppiStack_30) {
+      pppppiVar8 = (int *****)*pppppiVar8;
+      func_0x018414b4();
+    }
+  }
+  while (piStack_40 = piVar5, (int ******)pppppiVar6 != &pppppiStack_38) {
+    pppppiVar6 = (int *****)*pppppiVar6;
+    func_0x018414b4();
+    piVar5 = piStack_40;
+  }
+  if ((int **)piVar5 != &piStack_40) {
+    do {
+      piVar5 = (int *)*piVar5;
+      func_0x018414b4();
+    } while ((int **)piVar5 != &piStack_40);
+  }
+  return;
+}
+
+
+

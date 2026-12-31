@@ -10,6 +10,25 @@
 #include "gen/gnustl_abi.h"
 #include "ogre/core/OgreSingleton.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00de57b0(int param_1 = 0, int param_2 = 0, int *param_3 = 0, int param_4 = 0);
+extern "C" int func_0x009cb06c(...);
+extern "C" int func_0x009d9b0c(...);
+extern "C" int func_0x009db538(...);
+extern "C" int func_0x009ebe50(...);
+extern "C" int func_0x00ecec84(...);
+static uintptr_t iRam00de5988 = 0;
+static uintptr_t iRam00de598c = 0;
+static uintptr_t iRam00de5990 = 0;
+static uintptr_t iRam00de5994 = 0;
+static uintptr_t iRam00de5998 = 0;
+
 BlockScene::BlockScene()
 {
   *(uint8_t *)((char *)this + 0x14) = 0;
@@ -160,8 +179,9 @@ void BlockScene::beginOneFrame()
   return;
 }
 
-undefined4 BlockScene::onCullForMinimap(Ogre::Camera*, WCoord const&, int)
+undefined4 BlockScene::onCullForMinimap(Ogre::Camera* arg0, WCoord const& arg1, int arg2)
 {
+  auto_00de57b0((int)((uintptr_t)this), (int)((uintptr_t)arg0), (int *)((uintptr_t)&arg1), (int)((uintptr_t)(arg2)));
 }
 
 // ---- setAmbientColor @ 00de5794
@@ -299,3 +319,97 @@ undefined4 BlockScene::pickGround(int, int, int*, Ogre::Vector3*, float*)
 {
   return (undefined4)0;
 }
+
+// addr=00de57b0 size=1
+
+static void auto_00de57b0(int param_1, int param_2, int *param_3, int param_4){
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  int *piVar9;
+  int *piVar10;
+  int iVar11;
+  uint uVar12;
+  int iStack_3c;
+  
+  piVar9 = *(int **)(param_1 + 0x4c);
+  if (piVar9 != (int *)0x0) {
+    iVar2 = *param_3 - param_4;
+    iVar11 = (intptr_t)(((uintptr_t)(iVar2 >> 0x1f) >> 0x1c) + iVar2) >> 4;
+    iVar7 = param_3[2] - param_4;
+    iVar11 = iVar11 + (iVar2 + iVar11 * -0x10 >> 0x1f);
+    iVar2 = (intptr_t)(((uintptr_t)(iVar7 >> 0x1f) >> 0x1c) + iVar7) >> 4;
+    iVar6 = param_4 + *param_3;
+    iVar2 = iVar2 + (iVar7 + iVar2 * -0x10 >> 0x1f);
+    iVar7 = (intptr_t)(((uintptr_t)(iVar6 >> 0x1f) >> 0x1c) + iVar6) >> 4;
+    param_4 = param_4 + param_3[2];
+    iVar8 = (intptr_t)(((uintptr_t)(param_4 >> 0x1f) >> 0x1c) + param_4) >> 4;
+    iVar8 = iVar8 + (param_4 + iVar8 * -0x10 >> 0x1f);
+    piVar9 = (int *)(**(code **)(*piVar9 + 0x18))(piVar9);
+    iStack_3c = 0xf;
+    if (*(code **)(*piVar9 + 0x1c) != *(code **)(iRam00de5988 + 0xde583c)) {
+      iVar5 = (**(code **)(*piVar9 + 0x1c))();
+      iStack_3c = (intptr_t)(((uintptr_t)(iVar5 >> 0x1f) >> 0x1c) + iVar5) >> 4;
+    }
+    iVar5 = *(int *)(param_2 + 0xe0);
+    uVar12 = 0;
+    if (iVar2 <= iVar8) {
+      iVar1 = iVar11;
+      do {
+        for (; iVar1 <= iVar7 + (iVar6 + iVar7 * -0x10 >> 0x1f); iVar1 = iVar1 + 1) {
+          iVar3 = *(int *)(param_1 + 0x4c);
+          if ((((iVar1 < *(int *)(iVar3 + iRam00de598c)) || (*(int *)(iVar3 + 0x568) < iVar1)) ||
+              (iVar2 < *(int *)(iVar3 + iRam00de5990))) || (*(int *)(iVar3 + 0x570) < iVar2)) {
+            piVar9 = (int *)func_0x009ebe50(iVar3,iVar1,iVar2);
+          }
+          else {
+            piVar9 = *(int **)(((iVar2 - *(int *)(iVar3 + iRam00de5990)) * 0x11 +
+                                (iVar1 - *(int *)(iVar3 + iRam00de598c)) + 0x38) * 4 + iVar3);
+          }
+          if ((piVar9 != (int *)0x0) && (iVar3 = *piVar9, iVar3 != 0)) {
+            iVar4 = func_0x009cb06c(iVar3);
+            iVar4 = (intptr_t)(((uintptr_t)(iVar4 >> 0x1f) >> 0x1c) + iVar4) >> 4;
+            if (iStack_3c < iVar4) {
+              iVar4 = iStack_3c;
+            }
+            if (-1 < iVar4) {
+              piVar9 = (int *)(iVar3 + (iVar4 + 0x170) * 4);
+              piVar10 = (int *)(iVar3 + iRam00de5994);
+              do {
+                iVar3 = *piVar9;
+                if ((iVar3 != 0) && (*(short *)(iVar3 + 0x2a) != 0)) {
+                  if (*(char *)(iVar3 + 0x31) != '\0') {
+                    func_0x009d9b0c(iVar3);
+                  }
+                  if (((uintptr_t)(uVar12 < 2) != (intptr_t)uVar12 >> 0x1f) &&
+                     (*(char *)(iVar3 + 0x30) != '\0')) {
+                    func_0x009db538(iVar3);
+                    uVar12 = uVar12 + 1;
+                  }
+                  if ((*(int *)(iVar3 + 0x74) != 0) && (iVar5 != 0)) {
+                    func_0x00ecec84(iVar5,param_1,*(int *)(iVar3 + 0x74),0,0);
+                  }
+                  if (-1 < ((intptr_t)(uintptr_t)*(ushort *)(iVar3 + 0x28) >>
+                           (*(uint *)(*(int *)(iRam00de5998 + 0xde5908) + 0x74) & 0xff)) << 0x1f)
+                  break;
+                }
+                piVar9 = piVar9 + -1;
+              } while (piVar9 != piVar10);
+            }
+          }
+        }
+        iVar2 = iVar2 + 1;
+        iVar1 = iVar11;
+      } while (iVar2 <= iVar8);
+    }
+  }
+  return;
+}
+
+
+

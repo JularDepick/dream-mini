@@ -81,6 +81,31 @@ static inline int r52_strcmp(uintptr_t a, uintptr_t b) { return ::strcmp((char c
 #include <cstdlib>
 #include <cmath>
 #include <new>
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00f77c78(int param_1 = 0);
+extern "C" int func_0x00f06aa4(...);
+extern "C" int func_0x00f0cbb8(...);
+extern "C" int func_0x00f0cc04(...);
+extern "C" int func_0x00f10ff8(...);
+extern "C" int func_0x00f22b28(...);
+extern "C" int func_0x00f23ab0(...);
+extern "C" int func_0x018414c4(...);
+extern "C" int func_0x01871148(...);
+extern "C" int func_0x01871b44(...);
+extern "C" int func_0x018722e4(...);
+extern "C" int func_0x018858cc(...);
+static uintptr_t iRam00f77d78 = 0;
+static uintptr_t iRam00f77d7c = 0;
+static uintptr_t iRam00f77d80 = 0;
+static uintptr_t iRam00f77d84 = 0;
+static uintptr_t iRam00f77d88 = 0;
 // 原库 0x00642520 为 PLT ceilf; 解析自 temp/r34plt/PLT.tsv.
 template <typename A> static inline uint32_t r53_ceilf(A b) { uint32_t u = (uint32_t)b; float x; __builtin_memcpy(&x, &u, 4); float r = ::ceilf(x); uint32_t o; __builtin_memcpy(&o, &r, 4); return o; }
 // 原库 0x00642430 为 PLT strlen; 解析自 temp/r34plt/PLT.tsv.
@@ -1501,6 +1526,7 @@ void Button::SwapCooldownMembers(Button* p1)
 // ---- setTipFrame @ 00f77c78
 void Button::setTipFrame()
 {
+  auto_00f77c78((int)((uintptr_t)this));
 }
 
 static_assert(sizeof(Button_layout32) == 472, "sizeof mismatch for Button");
@@ -1557,3 +1583,46 @@ static_assert(offsetof(Button_layout32, _pad_00ec) == 236, "offset mismatch");
 static_assert(offsetof(Button_layout32, _pad_0168) == 360, "offset mismatch");
 static_assert(offsetof(Button_layout32, _pad_016a) == 362, "offset mismatch");
 static_assert(offsetof(Button_layout32, _pad_017c) == 380, "offset mismatch");
+
+// addr=00f77c78 size=1
+
+static void auto_00f77c78(int param_1){
+  undefined4 uVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  undefined4 uVar6;
+  undefined1 auStack_28 [4];
+  int aiStack_24 [2];
+  
+  uVar6 = *(undefined4 *)(param_1 + 0x1c8);
+  uVar1 = func_0x00f06aa4();
+  iVar5 = iRam00f77d78;
+  func_0x00f23ab0(uVar6,6,uVar1,7,0x14,0);
+  iVar5 = iVar5 + 0xf77caa;
+  if (*(int *)(param_1 + 0x1c8) != 0) {
+    uVar1 = func_0x00f06aa4();
+    func_0x018722e4(aiStack_24,uVar1,auStack_28);
+    func_0x01871b44(aiStack_24,iRam00f77d7c + 0xf77cc8,4);
+    iVar2 = func_0x00f10ff8(*(undefined4 *)(param_1 + 0x1c8),aiStack_24[0]);
+    if (iVar2 != 0) {
+      iVar2 = func_0x018414c4(iVar2,*(undefined4 *)(iVar5 + iRam00f77d80),
+                              *(undefined4 *)(iVar5 + iRam00f77d84),0);
+      if (iVar2 != 0) {
+        iVar3 = func_0x00f0cbb8(iVar2,*(undefined4 *)(param_1 + 0x1cc));
+        iVar4 = func_0x00f0cc04(iVar2,*(undefined4 *)(param_1 + 0x1cc));
+        func_0x00f22b28(iVar2,iVar3 + 4,iVar4 + 2);
+        func_0x00f22b28(*(undefined4 *)(param_1 + 0x1c8),iVar3 + 10,iVar4 + 10);
+      }
+    }
+    if ((aiStack_24[0] + -0xc != *(int *)(iVar5 + iRam00f77d88)) &&
+       (iVar5 = func_0x018858cc(aiStack_24[0] + -4,0xffffffff), iVar5 < 1)) {
+      func_0x01871148(aiStack_24[0] + -0xc,auStack_28);
+    }
+  }
+  return;
+}
+
+
+

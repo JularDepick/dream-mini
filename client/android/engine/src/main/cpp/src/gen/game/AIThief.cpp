@@ -4,6 +4,29 @@
 #include "gen/game/NavigationPath.h"
 #include "gen/th_abi.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_006bde78(int param_1 = 0);
+extern "C" int func_0x00994cf0(...);
+extern "C" int func_0x00a37cf4(...);
+extern "C" int func_0x00a37d0c(...);
+extern "C" int func_0x00a37db0(...);
+extern "C" int func_0x00a37dfc(...);
+extern "C" int func_0x00a573b0(...);
+extern "C" int func_0x00d4d508(...);
+extern "C" int func_0x00d4d834(...);
+extern "C" int func_0x00d4fd1c(...);
+extern "C" int func_0x00d50414(...);
+extern "C" int func_0x00d514a0(...);
+extern "C" int func_0x00d679ec(...);
+static uintptr_t iRam006bdf54 = 0;
+static uintptr_t uRam006bdf50 = 0;
+
 AIThief::AIThief()
 {
 }
@@ -75,6 +98,7 @@ undefined4 AIThief::getMotionType()
 
 undefined4 AIThief::FollowTarget()
 {
+  auto_006bde78((int)((uintptr_t)this));
 }
 
 AIThief::AIThief(ClientMob* a1, float a2, int a3)
@@ -109,3 +133,57 @@ static_assert(offsetof(AIThief_layout32, f002c_u32) == 44, "offset mismatch");
 static_assert(offsetof(AIThief_layout32, f0030_u32) == 48, "offset mismatch");
 static_assert(offsetof(AIThief_layout32, f0034_u32) == 52, "offset mismatch");
 static_assert(offsetof(AIThief_layout32, _pad_001c) == 28, "offset mismatch");
+
+// addr=006bde78 size=1
+
+static void auto_006bde78(int param_1){
+  int iVar1;
+  int iVar2;
+  int *piVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  
+  uVar6 = func_0x00d4fd1c(*(undefined4 *)(param_1 + 8));
+  iVar1 = func_0x00d679ec((intptr_t)uVar6,(intptr_t)((ulonglong)uVar6 >> 0x20),*(undefined4 *)(param_1 + 0x20)
+                          ,*(undefined4 *)(param_1 + 0x24));
+  if (iVar1 != 0) {
+    func_0x00d50414(*(undefined4 *)(param_1 + 8),iVar1,uRam006bdf50,uRam006bdf50);
+    iVar2 = func_0x00d4d834(*(undefined4 *)(*(int *)(param_1 + 8) + 0xac),iVar1);
+    if (iVar2 != 0) {
+      piVar3 = *(int **)(*(int *)(param_1 + 8) + 0xb0);
+      uVar4 = (**(code **)(*piVar3 + 0x1c))(piVar3,0);
+      uVar5 = *(undefined4 *)(param_1 + 0x10);
+      uVar4 = func_0x00a37cf4(uVar4,uVar5);
+      iVar2 = func_0x00a37db0(uVar4,0);
+      if (iVar2 == 0) {
+        func_0x00994cf0(*(undefined4 *)(*(int *)(param_1 + 8) + 0xbc),iVar1,uVar5,0xffffffff,
+                        0xffffffff);
+      }
+    }
+    iVar2 = *(int *)(param_1 + 0x14) + -1;
+    if (iVar2 < 1) {
+      *(undefined4 *)(param_1 + 0x14) = 0x1e;
+      uVar6 = func_0x00a573b0(**(undefined4 **)(iRam006bdf54 + 0x6bdefc),
+                              *(undefined4 *)(param_1 + 8),iVar1);
+      uVar4 = (uintptr_t)((ulonglong)uVar6 >> 0x20);
+      uVar7 = func_0x00d514a0(*(undefined4 *)(param_1 + 8),iVar1);
+      uVar6 = func_0x00a37d0c((intptr_t)uVar6,uVar4,(intptr_t)uVar6,uVar4);
+      iVar2 = func_0x00a37dfc((intptr_t)uVar7,(intptr_t)((ulonglong)uVar7 >> 0x20),(intptr_t)uVar6,
+                              (intptr_t)((ulonglong)uVar6 >> 0x20));
+      if ((iVar2 != 0) &&
+         (iVar2 = func_0x00d4d508(*(undefined4 *)(*(int *)(param_1 + 8) + 0xac),iVar1), iVar2 != 0))
+      {
+        (**(code **)(**(int **)(param_1 + 8) + 0x2a8))(*(int **)(param_1 + 8),iVar1);
+      }
+    }
+    else {
+      *(int *)(param_1 + 0x14) = iVar2;
+    }
+  }
+  return;
+}
+
+
+

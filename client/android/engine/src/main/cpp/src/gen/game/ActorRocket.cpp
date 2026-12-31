@@ -7,6 +7,44 @@
 #include "gen/game/EffectManager.h"
 #include "game/World.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00d1332c(int *param_1 = 0, uint param_2 = 0, int param_3 = 0, uint param_4 = 0);
+extern "C" int func_0x00cc7a7c(...);
+extern "C" int func_0x00cc811c(...);
+extern "C" int func_0x00d12564(...);
+extern "C" int func_0x00d13060(...);
+extern "C" int func_0x00d505e4(...);
+extern "C" int func_0x00d51bb0(...);
+extern "C" int func_0x00ec2200(...);
+extern "C" int func_0x00ed0994(...);
+extern "C" int func_0x00ed09b4(...);
+extern "C" int func_0x018414c4(...);
+static uintptr_t iRam00d13504 = 0;
+static uintptr_t iRam00d13508 = 0;
+static uintptr_t iRam00d1350c = 0;
+static uintptr_t iRam00d13514 = 0;
+static uintptr_t iRam00d1351c = 0;
+static uintptr_t iRam00d13520 = 0;
+static uintptr_t iRam00d13524 = 0;
+static uintptr_t iRam00d13528 = 0;
+static uintptr_t iRam00d13530 = 0;
+static uintptr_t iRam00d13534 = 0;
+static uintptr_t iRam00d13538 = 0;
+static uintptr_t iRam00d1353c = 0;
+static uintptr_t iRam00d13540 = 0;
+static uintptr_t iRam00d13544 = 0;
+static uintptr_t iRam00d13548 = 0;
+static uintptr_t iRam00d1354c = 0;
+static uintptr_t uRam00d13510 = 0;
+static uintptr_t uRam00d13518 = 0;
+static uintptr_t uRam00d1352c = 0;
+
 static int32_t iTiClientActor = 0; /* 原库 GOT 槽 0x01bb68b8, typeinfo for ClientActor */
 static int32_t iTiClientPlayer = 0; /* 原库 GOT 槽 0x01bb6900, typeinfo for ClientPlayer */
 
@@ -220,8 +258,9 @@ undefined4 ActorRocket::changeFuel(int, bool, bool)
   return (undefined4)1;
 }
 
-undefined4 ActorRocket::changeState(ROCKET_STATE, bool, bool)
+undefined4 ActorRocket::changeState(ROCKET_STATE arg0, bool arg1, bool arg2)
 {
+  auto_00d1332c((int *)((uintptr_t)this), (uint)((uintptr_t)&arg0), (int)((uintptr_t)(arg1)), (uint)((uintptr_t)(arg2)));
 }
 
 int ActorRocket::checkRided(ClientActor*, bool)
@@ -327,3 +366,77 @@ static_assert(offsetof(ActorRocket_layout32, _pad_00e8) == 232, "offset mismatch
 static_assert(offsetof(ActorRocket_layout32, _pad_0124) == 292, "offset mismatch");
 static_assert(offsetof(ActorRocket_layout32, _pad_0128) == 296, "offset mismatch");
 static_assert(offsetof(ActorRocket_layout32, _pad_01d4) == 468, "offset mismatch");
+
+// addr=00d1332c size=1
+
+static void auto_00d1332c(int *param_1, uint param_2, int param_3, uint param_4){
+  int iVar1;
+  uint uVar2;
+  
+  iVar1 = (**(code **)(*(int *)param_1[0x24] + 8))();
+  if ((((iVar1 == 0) && (param_1[0x71] != param_2)) &&
+      (iVar1 = func_0x00d51bb0(param_1,0), iVar1 != 0)) &&
+     (iVar1 = func_0x018414c4(iVar1,*(undefined4 *)(iRam00d13504 + 0xd1336a),
+                              *(undefined4 *)(iRam00d13508 + 0xd1336c),0), iVar1 != 0)) {
+    if ((param_2 & 0xfffffffb) == 0) {
+      func_0x00cc811c(*(undefined4 *)(iVar1 + 0xb0),0x41,1,0);
+    }
+    else {
+      func_0x00cc7a7c(*(undefined4 *)(iVar1 + 0xb0),0x41,2,0xffffffff,0);
+    }
+  }
+  if (param_3 == 0) {
+    uVar2 = (**(code **)(*(int *)param_1[0x24] + 8))();
+    if (param_4 < uVar2) goto code_r0x00d1343c;
+    func_0x00ed0994(iRam00d13524 + 0xd1341a,uRam00d13510,2);
+    func_0x00ed09b4(iRam00d13528 + 0xd13426,param_2);
+    if (param_1[0x71] == param_2) {
+      return;
+    }
+    param_1[0x71] = param_2;
+    param_1[0x73] = 0;
+  }
+  else {
+    func_0x00ed0994(iRam00d1350c + 0xd1339c,uRam00d13510,2);
+    func_0x00ed09b4(iRam00d13514 + 0xd133a6,param_2);
+    param_2 = param_1[0x71];
+  }
+  if (param_2 == 1) {
+    func_0x00d12564(param_1,0,iRam00d13540 + 0xd134cc);
+    func_0x00d505e4(param_1,iRam00d13544 + 0xd134de,0x3f800000,0x3f800000,4);
+  }
+  else if (param_2 == 2) {
+    if (param_1[0x6f] != 0) {
+      func_0x00ec2200(param_1[0x6f],uRam00d1352c,0xffffffff);
+    }
+    (**(code **)(*param_1 + 0x124))(param_1,iRam00d13530 + 0xd1348e,0);
+    func_0x00d12564(param_1,0,iRam00d13534 + 0xd1349a);
+  }
+  else if (param_2 == 3) {
+    (**(code **)(*param_1 + 0x124))(param_1,iRam00d13548 + 0xd134f4,0);
+    func_0x00d12564(param_1,0,iRam00d1354c + 0xd13500);
+  }
+  else if (param_2 == 0) {
+    if (param_1[0x6f] != 0) {
+      func_0x00ec2200(param_1[0x6f],uRam00d13518,0xffffffff);
+    }
+    func_0x00d12564(param_1,0xffffffff,iRam00d1351c + 0xd133e4);
+    (**(code **)(*param_1 + 0x128))(param_1,iRam00d13520 + 0xd133f6,0);
+  }
+  else if (param_2 == 4) {
+    (**(code **)(*param_1 + 0x124))(param_1,iRam00d13538 + 0xd134b2,0);
+    func_0x00d12564(param_1,0,iRam00d1353c + 0xd134be);
+  }
+  if (param_3 != 0) {
+    return;
+  }
+code_r0x00d1343c:
+  iVar1 = (**(code **)(*(int *)param_1[0x24] + 8))();
+  if (iVar1 == 0) {
+    func_0x00d13060(param_1,0,0);
+  }
+  return;
+}
+
+
+

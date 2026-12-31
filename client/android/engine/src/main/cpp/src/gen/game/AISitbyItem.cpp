@@ -9,6 +9,25 @@
 #include "gen/game/ClientActorMgr.h"
 #include "gen/th_abi.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_006ba7a4(int param_1 = 0);
+extern "C" int func_0x00642538(...);
+extern "C" int func_0x00995414(...);
+extern "C" int func_0x00a37b54(...);
+extern "C" int func_0x00a37d0c(...);
+extern "C" int func_0x00a37d18(...);
+extern "C" int func_0x00a37d54(...);
+extern "C" int func_0x00a37dc8(...);
+extern "C" int FUN_00996324(...);
+static uintptr_t uRam006ba88c = 0;
+static uintptr_t uRam006ba890 = 0;
+
 
 
 static int32_t iRam006ba61c = 0;
@@ -61,6 +80,7 @@ void AISitbyItem::update()
 
 void AISitbyItem::Goback()
 {
+  auto_006ba7a4((int)((uintptr_t)this));
 }
 
 AISitbyItem::AISitbyItem(ClientMob* a1, float a2)
@@ -85,3 +105,46 @@ static_assert(offsetof(AISitbyItem_layout32, f0014_u32) == 20, "offset mismatch"
 static_assert(offsetof(AISitbyItem_layout32, f0018_u32) == 24, "offset mismatch");
 static_assert(offsetof(AISitbyItem_layout32, f001c_u8) == 28, "offset mismatch");
 static_assert(offsetof(AISitbyItem_layout32, _pad_001d) == 29, "offset mismatch");
+
+// addr=006ba7a4 size=1
+
+static void auto_006ba7a4(int param_1){
+  int iVar1;
+  undefined4 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  
+  iVar1 = func_0x00995414(*(undefined4 *)(*(int *)(param_1 + 8) + 0xbc));
+  if (iVar1 != 0) {
+    iVar1 = *(int *)(*(int *)(param_1 + 8) + 0xa8);
+    uVar3 = func_0x00a37b54(*(int *)(param_1 + 0x10) - *(int *)(iVar1 + 0x3c));
+    uVar2 = (uintptr_t)((ulonglong)uVar3 >> 0x20);
+    uVar4 = func_0x00a37b54(*(int *)(param_1 + 0x14) - *(int *)(iVar1 + 0x40));
+    uVar5 = func_0x00a37b54(*(int *)(param_1 + 0x18) - *(int *)(iVar1 + 0x44));
+    uVar3 = func_0x00a37d0c((intptr_t)uVar3,uVar2,(intptr_t)uVar3,uVar2);
+    uVar4 = func_0x00a37d0c((intptr_t)uVar4,(intptr_t)((ulonglong)uVar4 >> 0x20));
+    uVar3 = func_0x00a37d18((intptr_t)uVar3,(intptr_t)((ulonglong)uVar3 >> 0x20),(intptr_t)uVar4,
+                            (intptr_t)((ulonglong)uVar4 >> 0x20));
+    uVar4 = func_0x00a37d0c((intptr_t)uVar5,(intptr_t)((ulonglong)uVar5 >> 0x20));
+    func_0x00a37d18((intptr_t)uVar3,(intptr_t)((ulonglong)uVar3 >> 0x20),(intptr_t)uVar4,
+                    (intptr_t)((ulonglong)uVar4 >> 0x20));
+    func_0x00642538();
+    uVar2 = func_0x00a37dc8();
+    iVar1 = func_0x00a37d54(uVar2,uRam006ba88c);
+    if (iVar1 == 0) {
+      *(uint *)(*(int *)(param_1 + 8) + 0x98) = *(uint *)(*(int *)(param_1 + 8) + 0x98) | 0x200;
+    }
+    else {
+      FUN_00996324(*(undefined4 *)(*(int *)(param_1 + 8) + 0xbc),*(undefined4 *)(param_1 + 0x10),
+                   *(undefined4 *)(param_1 + 0x14),*(undefined4 *)(param_1 + 0x18),
+                   *(undefined4 *)(param_1 + 0xc),0xffffffff,0xffffffff,0);
+      *(uint *)(*(int *)(param_1 + 8) + 0x98) =
+           uRam006ba890 & *(uint *)(*(int *)(param_1 + 8) + 0x98);
+    }
+  }
+  return;
+}
+
+
+

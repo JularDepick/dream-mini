@@ -12,6 +12,25 @@
 #include "game/gt13_globals.h"
 #include <cstdio>
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_006e1b58(int param_1 = 0, int *param_2 = 0, int *param_3 = 0);
+extern "C" int func_0x006c615c(...);
+extern "C" int func_0x00a379c4(...);
+extern "C" int func_0x00a37b90(...);
+extern "C" int func_0x00d2de08(...);
+static uintptr_t iRam006e1c70 = 0;
+static uintptr_t iRam006e1c74 = 0;
+static uintptr_t iRam006e1c78 = 0;
+static uintptr_t iRam006e1c7c = 0;
+static uintptr_t iRam006e1c80 = 0;
+static uintptr_t iRam006e1c84 = 0;
+
 // ---- BlockSensorValue @ 006e1a34 ----
 BlockSensorValue::BlockSensorValue()
 {
@@ -210,8 +229,9 @@ undefined4 BlockSensorValue::getGeomMtl(BaseSection*, WCoord const&)
   return (undefined4)0;
 }
 
-void BlockSensorValue::NotifyBlocks(World*, WCoord const&)
+void BlockSensorValue::NotifyBlocks(World* arg0, WCoord const& arg1)
 {
+  auto_006e1b58((int)((uintptr_t)this), (int *)((uintptr_t)arg0), (int *)((uintptr_t)&arg1));
 }
 
 undefined4 BlockSensorValue::newObject()
@@ -243,3 +263,68 @@ static_assert(offsetof(BlockSensorValue_layout32, f00a4_u32) == 164, "offset mis
 static_assert(offsetof(BlockSensorValue_layout32, f00a8_u32) == 168, "offset mismatch");
 static_assert(offsetof(BlockSensorValue_layout32, _pad_0004) == 4, "offset mismatch");
 static_assert(offsetof(BlockSensorValue_layout32, _pad_000c) == 12, "offset mismatch");
+
+// addr=006e1b58 size=1
+
+static void auto_006e1b58(int param_1, int *param_2, int *param_3){
+  int *piVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  undefined4 uVar5;
+  int iVar6;
+  int *piVar7;
+  int iVar8;
+  int *piVar9;
+  int iStack_2c;
+  int iStack_28;
+  int iStack_24;
+  
+  (**(code **)(*param_2 + 0x54))(param_2,param_3,*(undefined4 *)(param_1 + 8));
+  piVar7 = *(int **)(iRam006e1c70 + 0x6e1b84);
+  piVar9 = piVar7 + 0x12;
+  do {
+    piVar1 = piVar7 + 1;
+    iStack_2c = *piVar7;
+    piVar2 = piVar7 + 2;
+    piVar7 = piVar7 + 3;
+    iStack_28 = param_3[1] + *piVar1;
+    iStack_24 = param_3[2] + *piVar2;
+    iStack_2c = *param_3 + iStack_2c;
+    (**(code **)(*param_2 + 0x54))(param_2,&iStack_2c,*(undefined4 *)(param_1 + 8));
+  } while (piVar7 != piVar9);
+  iVar4 = (**(code **)(*param_2 + 0xc))(param_2);
+  if (iVar4 != 0) {
+    iVar4 = func_0x00a37b90(param_2,*(undefined4 *)(iRam006e1c74 + 0x6e1bd2),
+                            *(undefined4 *)(iRam006e1c78 + 0x6e1bd4),0);
+    iVar4 = *(int *)(iVar4 + iRam006e1c7c);
+    iStack_2c = 0;
+    iStack_28 = 0;
+    iStack_24 = 0;
+    if ((iVar4 != 0) && (*(int *)(iVar4 + iRam006e1c80) != 0)) {
+      func_0x00d2de08(iVar4,*param_3,param_3[1],param_3[2],&iStack_2c);
+      iVar3 = iRam006e1c80;
+      iVar6 = iStack_28;
+      iVar8 = iStack_2c;
+      if (iStack_2c != iStack_28) {
+        do {
+          piVar7 = *(int **)(iVar4 + iVar3);
+          uVar5 = (**(code **)(*piVar7 + 0x3c))(piVar7,iVar8);
+          piVar7 = (int *)func_0x006c615c(**(undefined4 **)(iRam006e1c84 + 0x6e1c28),uVar5);
+          if (piVar7 != (int *)0x0) {
+            (**(code **)(*piVar7 + 0xbc))(piVar7,*(undefined4 *)(iVar4 + iVar3),iVar8,uVar5);
+          }
+          iVar8 = iVar8 + 0xc;
+        } while (iStack_28 != iVar8);
+        iVar6 = iStack_2c;
+      }
+      if (iVar6 != 0) {
+        func_0x00a379c4();
+      }
+    }
+  }
+  return;
+}
+
+
+

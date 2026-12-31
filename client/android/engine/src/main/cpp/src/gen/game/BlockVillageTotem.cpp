@@ -5,6 +5,43 @@
 #include "gen/game/BaseSection.h"
 #include "gen/physics/CollisionDetect.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_006f1f00(int param_1 = 0, int *param_2 = 0, undefined4 *param_3 = 0);
+extern "C" int func_0x00723084(...);
+extern "C" int func_0x008b0598(...);
+extern "C" int func_0x0090ab50(...);
+extern "C" int func_0x0090abc4(...);
+extern "C" int func_0x0093eff8(...);
+extern "C" int func_0x009b5b04(...);
+extern "C" int func_0x009b6208(...);
+extern "C" int func_0x009b6a7c(...);
+extern "C" int func_0x009b7004(...);
+extern "C" int func_0x009b7180(...);
+extern "C" int func_0x00a8c77c(...);
+extern "C" int func_0x00ab40c4(...);
+extern "C" int func_0x00ab4520(...);
+extern "C" int func_0x00ab4dd0(...);
+extern "C" int func_0x00ab4dec(...);
+extern "C" int func_0x00ab509c(...);
+extern "C" int func_0x00ab746c(...);
+extern "C" int FUN_00a379c4(...);
+extern "C" int FUN_00a37a0c(...);
+extern "C" int FUN_00a37b90(...);
+static uintptr_t iRam006f2184 = 0;
+static uintptr_t iRam006f2188 = 0;
+static uintptr_t iRam006f218c = 0;
+static uintptr_t iRam006f2190 = 0;
+static uintptr_t iRam006f2194 = 0;
+static uintptr_t iRam006f2198 = 0;
+static uintptr_t iRam006f219c = 0;
+static uintptr_t uRam006f21a0 = 0;
+
 // ---- BlockVillageTotem @ 006f1864 ----
 BlockVillageTotem::BlockVillageTotem()
 {
@@ -120,8 +157,9 @@ int BlockVillageTotem::getBlockGeomID(int* arg0, int* arg1, BaseSection* arg2, W
   return ModelBlockMaterial::getBlockGeomID(arg0, arg1, arg2, arg3);
 }
 
-void BlockVillageTotem::OnRecordBlockOwner(ClientPlayer*, World*, WCoord const&)
+void BlockVillageTotem::OnRecordBlockOwner(ClientPlayer* arg0, World* arg1, WCoord const& arg2)
 {
+  auto_006f1f00((int)((uintptr_t)this), (int *)((uintptr_t)arg0), (undefined4 *)((uintptr_t)arg1));
 }
 
 // ---- getPartIndex @ 006f1880
@@ -143,3 +181,118 @@ undefined4 BlockVillageTotem::newObject()
 
 static_assert(sizeof(BlockVillageTotem_layout32) == 4, "sizeof mismatch for BlockVillageTotem");
 static_assert(offsetof(BlockVillageTotem_layout32, f0000_vfptr) == 0, "offset mismatch");
+
+// addr=006f1f00 size=1
+
+static void auto_006f1f00(int param_1, int *param_2, undefined4 *param_3){
+  int *piVar1;
+  int iVar2;
+  undefined4 uVar3;
+  int *piVar4;
+  undefined4 extraout_r1;
+  undefined4 extraout_r1_00;
+  int iVar5;
+  undefined4 *puVar6;
+  int iVar7;
+  uint uVar8;
+  undefined4 uVar9;
+  int iStack_10c;
+  int iStack_108;
+  int iStack_100;
+  int iStack_fc;
+  uint uStack_f8;
+  int iStack_f0;
+  undefined4 uStack_ec;
+  
+  iVar5 = iRam006f2184 + 0x6f1f14;
+  if ((param_2 != (int *)0x0) && (param_1 != 0)) {
+    piVar1 = (int *)(**(code **)(*param_2 + 0xa4))(param_2);
+    iVar2 = (**(code **)(*piVar1 + 0x14))(piVar1,param_3);
+    if ((iVar2 == 0) ||
+       (piVar1 = (int *)FUN_00a37b90(iVar2,*(undefined4 *)(iVar5 + iRam006f2188),
+                                     *(undefined4 *)(iVar5 + iRam006f218c),0), piVar1 == (int *)0x0)
+       ) {
+      piVar1 = (int *)FUN_00a37a0c(0x50);
+      func_0x00723084(piVar1,param_3);
+      piVar4 = (int *)(**(code **)(*param_2 + 0xa4))(param_2);
+      (**(code **)(*piVar4 + 8))(piVar4,piVar1,1);
+      iVar2 = func_0x0093eff8(param_1);
+      piVar1[0xd] = iVar2;
+    }
+    else {
+      iVar2 = func_0x0093eff8(param_1);
+      piVar1[0xd] = iVar2;
+    }
+    piVar4 = *(int **)(iVar5 + iRam006f2190);
+    iVar2 = *piVar4;
+    if (iVar2 != 0) {
+      uVar3 = func_0x0093eff8(param_1);
+      func_0x009b5b04(&iStack_100,iVar2,uVar3);
+      iVar2 = iStack_100;
+      if (iStack_100 != 0) {
+        FUN_00a379c4(iStack_100);
+      }
+      if ((iStack_fc - iVar2 >> 2) * -0x55555555 == 0) {
+        iVar2 = *piVar4;
+        uVar3 = func_0x0093eff8(param_1);
+        func_0x009b7180(iVar2,uVar3,param_3);
+        iVar2 = *piVar4;
+        uVar3 = func_0x0093eff8(param_1);
+        func_0x009b7004(iVar2,uVar3,param_3);
+        iVar2 = *piVar4;
+        uVar3 = func_0x0093eff8(param_1);
+        func_0x009b6a7c(iVar2,uVar3);
+        iVar2 = *piVar4;
+        uVar3 = func_0x0093eff8(param_1);
+        func_0x009b6208(&iStack_10c,iVar2,uVar3);
+        uVar8 = 0;
+        if (iStack_108 - iStack_10c >> 3 != 0) {
+          iVar2 = iRam006f2194 + 0x6f2014;
+          do {
+            puVar6 = (undefined4 *)(iStack_10c + uVar8 * 8);
+            uVar3 = *puVar6;
+            uVar9 = puVar6[1];
+            func_0x00ab4520(&iStack_100);
+            iVar7 = *(int *)(iVar5 + iRam006f2198);
+            iStack_100 = iVar7 + 8;
+            func_0x00ab4dd0(&iStack_100,extraout_r1,uVar3,uVar9);
+            func_0x00ab4dec(&iStack_100,extraout_r1_00,0xffffffff,0xffffffff);
+            func_0x00ab509c(&iStack_100,0);
+            func_0x00ab746c(**(undefined4 **)(iVar5 + iRam006f219c),iVar2,&iStack_100);
+            iStack_100 = iVar7 + 8;
+            func_0x00ab40c4(&iStack_100);
+            uVar8 = uVar8 + 1;
+          } while (uVar8 < (uintptr_t)(iStack_108 - iStack_10c >> 3));
+        }
+        iVar5 = (**(code **)(*param_2 + 8))(param_2);
+        if (iVar5 == 0) {
+          func_0x0090ab50(&iStack_100);
+          uStack_ec = func_0x0093eff8(param_1);
+          uStack_f8 = uStack_f8 | 3;
+          if (iStack_f0 == 0) {
+            iVar5 = FUN_00a37a0c(0x1c);
+            func_0x008b0598();
+            iStack_f0 = iVar5;
+          }
+          uVar8 = *(uint *)(iStack_f0 + 8);
+          *(undefined4 *)(iStack_f0 + 0x10) = *param_3;
+          *(uint *)(iStack_f0 + 8) = uVar8 | 1;
+          *(undefined4 *)(iStack_f0 + 0x14) = param_3[1];
+          *(uint *)(iStack_f0 + 8) = uVar8 | 3;
+          *(undefined4 *)(iStack_f0 + 0x18) = param_3[2];
+          *(uint *)(iStack_f0 + 8) = uVar8 | 7;
+          func_0x00a8c77c(param_2[0x16e],uRam006f21a0,&iStack_100,param_1,1,3);
+          func_0x0090abc4(&iStack_100);
+        }
+        if (iStack_10c != 0) {
+          FUN_00a379c4();
+        }
+      }
+    }
+    (**(code **)(*piVar1 + 0x30))(piVar1,param_2);
+  }
+  return;
+}
+
+
+

@@ -5,6 +5,23 @@
 #include "gen/game/_rebuild32.h"
 #include "gen/render/Ogre_CullResult.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00ce46a4(int param_1 = 0);
+extern "C" int func_0x00997bf4(...);
+extern "C" int func_0x00d4fbec(...);
+extern "C" int func_0x00d4fd6c(...);
+extern "C" int func_0x018854e4(...);
+static uintptr_t uRam00ce47a0 = 0;
+static uintptr_t uRam00ce47a4 = 0;
+static uintptr_t uRam00ce47a8 = 0;
+static uintptr_t uRam00ce47ac = 0;
+
 ActorBomb::ActorBomb()
 {
 }
@@ -89,6 +106,7 @@ int ActorBomb::getObjType()
 
 undefined4 ActorBomb::doExplode()
 {
+  auto_00ce46a4((int)((uintptr_t)this));
 }
 
 undefined4 ActorBomb::getPlaceByActor()
@@ -117,3 +135,64 @@ static_assert(offsetof(ActorBomb_layout32, _pad_0094) == 148, "offset mismatch")
 static_assert(offsetof(ActorBomb_layout32, _pad_00ac) == 172, "offset mismatch");
 static_assert(offsetof(ActorBomb_layout32, _pad_01b9) == 441, "offset mismatch");
 static_assert(offsetof(ActorBomb_layout32, _pad_01cd) == 461, "offset mismatch");
+
+// addr=00ce46a4 size=1
+
+static void auto_00ce46a4(int param_1){
+  int iVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  int *piVar6;
+  code *pcVar7;
+  
+  iVar1 = (**(code **)(**(int **)(param_1 + 0x90) + 8))();
+  if (iVar1 == 0) {
+    func_0x00d4fbec(param_1,0);
+    iVar1 = *(int *)(param_1 + 0x1b8);
+    if (iVar1 == 0) {
+      piVar6 = *(int **)(param_1 + 0x90);
+      pcVar7 = *(code **)(*piVar6 + 100);
+      uVar2 = func_0x00d4fd6c(param_1);
+      (*pcVar7)(piVar6,param_1,uVar2,*(undefined4 *)(param_1 + 0x1c4),0,1,0);
+    }
+    else if (iVar1 == 1) {
+      piVar6 = *(int **)(param_1 + 0x90);
+      pcVar7 = *(code **)(*piVar6 + 100);
+      uVar2 = func_0x00d4fd6c(param_1);
+      uVar5 = *(undefined4 *)(param_1 + 0x1c4);
+      uVar3 = func_0x00997bf4(*(undefined4 *)(*(int *)(param_1 + 0xa8) + 0xc));
+      iVar1 = func_0x018854e4(uVar3,uRam00ce47a0);
+      uVar4 = 4;
+      if (iVar1 == 0) {
+        iVar1 = func_0x018854e4(uVar3,uRam00ce47a4);
+        uVar4 = 1;
+        if (iVar1 == 0) {
+          iVar1 = func_0x018854e4(uVar3,uRam00ce47a8);
+          uVar4 = 8;
+          if (iVar1 == 0) {
+            iVar1 = func_0x018854e4(uVar3,uRam00ce47ac);
+            if (iVar1 == 0) {
+              uVar4 = 4;
+            }
+            else {
+              uVar4 = 2;
+            }
+          }
+        }
+      }
+      (*pcVar7)(piVar6,param_1,uVar2,uVar5,0,1,uVar4);
+    }
+    else if (iVar1 == 2) {
+      piVar6 = *(int **)(param_1 + 0x90);
+      pcVar7 = *(code **)(*piVar6 + 100);
+      uVar2 = func_0x00d4fd6c(param_1);
+      (*pcVar7)(piVar6,param_1,uVar2,*(undefined4 *)(param_1 + 0x1c4),0,1,0xf);
+    }
+  }
+  return;
+}
+
+
+

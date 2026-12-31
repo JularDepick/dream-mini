@@ -8,6 +8,30 @@
 #include "ogre/core/OgreVector3.h"
 #include "gen/render/Ogre_Quaternion.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00ccd5f8(int *param_1 = 0);
+extern "C" int func_0x0064255c(...);
+extern "C" int func_0x00642568(...);
+extern "C" int func_0x00d4fd6c(...);
+extern "C" int func_0x00d5194c(...);
+extern "C" int func_0x018414c4(...);
+extern "C" int func_0x01884718(...);
+extern "C" int func_0x01884e50(...);
+extern "C" int func_0x01884efc(...);
+extern "C" int func_0x01885094(...);
+extern "C" int func_0x01885140(...);
+extern "C" int func_0x0188556c(...);
+static uintptr_t iRam00ccd6f8 = 0;
+static uintptr_t iRam00ccd6fc = 0;
+static uintptr_t uRam00ccd700 = 0;
+static uintptr_t uRam00ccd704 = 0;
+
 extern "C" void rigidActorSetPos(void *, Ogre::Vector3 const &, Ogre::Quaternion const &)
     __asm__("_ZN4Ogre14RigidBaseActor6SetPosERKNS_7Vector3ERKNS_10QuaternionE");
 
@@ -160,6 +184,7 @@ void BasketBallLocoMotion::detachPhysJoint()
 
 void BasketBallLocoMotion::setUnbindPos()
 {
+  auto_00ccd5f8((int *)((uintptr_t)this));
 }
 
 void BasketBallLocoMotion::updateBindActorInfo(bool)
@@ -208,3 +233,56 @@ static_assert(offsetof(BasketBallLocoMotion_layout32, _pad_00ec) == 236, "offset
 static_assert(offsetof(BasketBallLocoMotion_layout32, _pad_00fc) == 252, "offset mismatch");
 static_assert(offsetof(BasketBallLocoMotion_layout32, _pad_0138) == 312, "offset mismatch");
 static_assert(offsetof(BasketBallLocoMotion_layout32, _pad_0159) == 345, "offset mismatch");
+
+// addr=00ccd5f8 size=1
+
+static void auto_00ccd5f8(int *param_1){
+  int iVar1;
+  int *piVar2;
+  undefined4 uVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  int iVar9;
+  int iVar10;
+  undefined8 uVar11;
+  undefined8 uVar12;
+  
+  iVar1 = func_0x00d5194c(param_1[0x29]);
+  if ((iVar1 != 0) &&
+     (iVar1 = func_0x018414c4(iVar1,*(undefined4 *)(iRam00ccd6f8 + 0xccd61e),
+                              *(undefined4 *)(iRam00ccd6fc + 0xccd620),0), iVar1 != 0)) {
+    piVar2 = (int *)func_0x00d4fd6c();
+    iVar1 = *(int *)(iVar1 + 0xa8);
+    func_0x01885140(*(undefined4 *)(iVar1 + 0xc),uRam00ccd700);
+    uVar11 = func_0x01884718();
+    uVar12 = func_0x0064255c();
+    uVar11 = func_0x00642568((intptr_t)uVar11,(intptr_t)((ulonglong)uVar11 >> 0x20));
+    uVar3 = func_0x01885094(*(undefined4 *)(iVar1 + 0x24));
+    uVar3 = func_0x01884efc(uVar3,uRam00ccd704);
+    iVar7 = *param_1;
+    iVar1 = func_0x01884e50((intptr_t)uVar12,(intptr_t)((ulonglong)uVar12 >> 0x20));
+    func_0x01885140(uVar3,iVar1 + -0x80000000);
+    iVar1 = func_0x0188556c();
+    iVar6 = param_1[10];
+    iVar8 = *piVar2;
+    iVar9 = param_1[0xb];
+    func_0x01885140(uVar3,0);
+    iVar4 = func_0x0188556c();
+    iVar10 = piVar2[1];
+    iVar5 = func_0x01884e50((intptr_t)uVar11,(intptr_t)((ulonglong)uVar11 >> 0x20));
+    func_0x01885140(uVar3,iVar5 + -0x80000000);
+    iVar5 = func_0x0188556c();
+    (**(code **)(iVar7 + 0x20))
+              (param_1,iVar8 + iVar1,iVar9 + iVar6 + iVar4 + iVar10,iVar5 + piVar2[2]);
+    param_1[0x52] = param_1[0xf];
+    param_1[0x53] = param_1[0x10];
+    param_1[0x54] = param_1[0x11];
+  }
+  return;
+}
+
+
+

@@ -8,6 +8,30 @@
 #include "gen/game/WorldContainerMgr.h"
 #include "gen/game/VehicleWorld.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00dca934(undefined4 param_1 = 0, undefined4 param_2 = 0, int *param_3 = 0, undefined4 *param_4 = 0);
+extern "C" int func_0x0064243c(...);
+extern "C" int func_0x00645770(...);
+extern "C" int func_0x006a76cc(...);
+extern "C" int func_0x01841a40(...);
+extern "C" int func_0x018702cc(...);
+extern "C" int func_0x01870a48(...);
+extern "C" int func_0x01870a7c(...);
+extern "C" int func_0x01870c4c(...);
+extern "C" int func_0x01871148(...);
+extern "C" int func_0x01871e10(...);
+extern "C" int func_0x01871f40(...);
+extern "C" int func_0x018858cc(...);
+static uintptr_t iRam00dcaaac = 0;
+static uintptr_t iRam00dcaab0 = 0;
+static uintptr_t iRam00dcaab4 = 0;
+
 static int32_t iTiWorldContainer = 0; /* 原库 GOT 槽 0x01bb6920, typeinfo for WorldContainer */
 static int32_t iTiContainerMecha = 0; /* 原库 GOT 槽 0x01bb7328, typeinfo for ContainerMecha */
 static int32_t iTiWorld = 0; /* 原库 GOT 槽 0x01bb6bc0, typeinfo for World */
@@ -161,8 +185,9 @@ undefined4 ContainerActioner::getBanList(_cg_tmpl_std_vector_int_std_allocator_i
   return (undefined4)0;
 }
 
-void ContainerActioner::parseStrData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_vector_int_std_allocator_int&)
+void ContainerActioner::parseStrData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const arg0, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const arg1, _cg_tmpl_std_vector_int_std_allocator_int& arg2)
 {
+  auto_00dca934((undefined4)((uintptr_t)this), (undefined4)((uintptr_t)&arg0), (int *)((uintptr_t)&arg1), (undefined4 *)((uintptr_t)&arg2));
 }
 
 static_assert(sizeof(ContainerActioner_layout32) == 112, "sizeof mismatch for ContainerActioner");
@@ -197,3 +222,81 @@ static_assert(offsetof(ContainerActioner_layout32, _pad_001d) == 29, "offset mis
 static_assert(offsetof(ContainerActioner_layout32, _pad_0034) == 52, "offset mismatch");
 static_assert(offsetof(ContainerActioner_layout32, _pad_0042) == 66, "offset mismatch");
 static_assert(offsetof(ContainerActioner_layout32, _pad_0069) == 105, "offset mismatch");
+
+// addr=00dca934 size=1
+
+static void auto_00dca934(undefined4 param_1, undefined4 param_2, int *param_3, undefined4 *param_4){
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int *piVar5;
+  uint uVar6;
+  undefined1 auStack_38 [4];
+  int iStack_34;
+  int iStack_30;
+  int aiStack_2c [2];
+  
+  func_0x01871e10(&iStack_34);
+  iVar4 = *(int *)(iRam00dcaaac + 0xdca958);
+  iStack_30 = iVar4 + 0xc;
+  param_4[1] = *param_4;
+  iVar1 = func_0x01870c4c(&iStack_34,*param_3,0,*(undefined4 *)(*param_3 + -0xc));
+  if (iVar1 != -1) {
+    uVar6 = 0;
+    iVar2 = iVar1;
+    while( true ) {
+      func_0x01871f40(aiStack_2c,&iStack_34,uVar6,iVar1);
+      func_0x01870a48(&iStack_30,aiStack_2c);
+      iVar1 = aiStack_2c[0] + -0xc;
+      if ((iVar1 != iVar4) && (iVar3 = func_0x018858cc(aiStack_2c[0] + -4,0xffffffff), iVar3 < 1)) {
+        func_0x01871148(iVar1,auStack_38);
+      }
+      aiStack_2c[0] = func_0x0064243c(iStack_30);
+      piVar5 = (int *)param_4[1];
+      if (piVar5 == (int *)param_4[2]) {
+        func_0x006a76cc(param_4,aiStack_2c);
+      }
+      else {
+        iVar1 = 0;
+        if (piVar5 != (int *)0x0) {
+          *piVar5 = aiStack_2c[0];
+          iVar1 = param_4[1];
+        }
+        param_4[1] = iVar1 + 4;
+      }
+      uVar6 = iVar2 + *(int *)(*param_3 + -0xc);
+      iVar2 = func_0x01870a7c(&iStack_34,*param_3,uVar6);
+      if ((iVar2 == -1) || (uVar6 == 0xffffffff)) break;
+      iVar1 = iVar2 - uVar6;
+      if (*(uint *)(iStack_34 + -0xc) < uVar6) {
+        func_0x018702cc(iRam00dcaab0 + 0xdcaa76,iRam00dcaab4 + 0xdcaa78,uVar6,
+                        *(uint *)(iStack_34 + -0xc));
+        do {
+          if (iStack_30 + -0xc != iVar4) {
+            func_0x00645770(iStack_30 + -0xc,auStack_38);
+          }
+          if (iStack_34 + -0xc != iVar4) {
+            func_0x00645770(iStack_34 + -0xc,&iStack_30);
+          }
+          func_0x01841a40();
+          if (aiStack_2c[0] + -0xc != iVar4) {
+            func_0x00645770(aiStack_2c[0] + -0xc,auStack_38);
+          }
+        } while( true );
+      }
+    }
+  }
+  iVar1 = iStack_30 + -0xc;
+  if ((iVar1 != iVar4) && (iVar2 = func_0x018858cc(iStack_30 + -4,0xffffffff), iVar2 < 1)) {
+    func_0x01871148(iVar1,aiStack_2c);
+  }
+  if ((iStack_34 + -0xc != iVar4) && (iVar1 = func_0x018858cc(iStack_34 + -4,0xffffffff), iVar1 < 1)
+     ) {
+    func_0x01871148(iStack_34 + -0xc,aiStack_2c);
+  }
+  return;
+}
+
+
+

@@ -14,6 +14,49 @@
 #include "game/phys_globals.h"
 #include <cmath>
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00ccabc8(int param_1 = 0);
+extern "C" int func_0x006c58d8(...);
+extern "C" int func_0x00ad6298(...);
+extern "C" int func_0x00ec1a70(...);
+extern "C" int func_0x00ec2200(...);
+extern "C" int func_0x00ec39d0(...);
+extern "C" int func_0x01843798(...);
+extern "C" int func_0x0188556c(...);
+static uintptr_t iRam00ccad3c = 0;
+static uintptr_t iRam00ccad40 = 0;
+static uintptr_t iRam00ccad4c = 0;
+static uintptr_t iRam00ccad54 = 0;
+static uintptr_t uRam00ccad44 = 0;
+static uintptr_t uRam00ccad48 = 0;
+static uintptr_t uRam00ccad50 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00ccb798(int param_1 = 0, undefined4 param_2 = 0);
+extern "C" int func_0x00642544(...);
+extern "C" int func_0x00b1b5c0(...);
+extern "C" int func_0x00d4fd6c(...);
+extern "C" int func_0x01884efc(...);
+extern "C" int func_0x01885094(...);
+extern "C" int func_0x01885140(...);
+extern "C" int func_0x018852d8(...);
+extern "C" int func_0x01885520(...);
+static uintptr_t iRam00ccb894 = 0;
+static uintptr_t uRam00ccb890 = 0;
+static uintptr_t uRam00ccb898 = 0;
+
 ActorBall::ActorBall()
 {
 }
@@ -206,8 +249,9 @@ void ActorBall::resetRound()
   loco->attachPhysActor();
 }
 
-undefined4 ActorBall::bePushWithPlayer(ClientPlayer*)
+undefined4 ActorBall::bePushWithPlayer(ClientPlayer* arg0)
 {
+  auto_00ccb798((int)((uintptr_t)this), (undefined4)((uintptr_t)arg0));
 }
 
 int ActorBall::create(World*, int, int, int, float, float, float)
@@ -235,6 +279,7 @@ undefined4 ActorBall::dribblingRotate(Ogre::Vector3 a1, float a2)
 
 undefined4 ActorBall::init()
 {
+  auto_00ccabc8((int)((uintptr_t)this));
 }
 
 bool ActorBall::isPhysics()
@@ -314,3 +359,130 @@ static_assert(offsetof(ActorBall_layout32, _pad_00ac) == 172, "offset mismatch")
 static_assert(offsetof(ActorBall_layout32, _pad_0124) == 292, "offset mismatch");
 static_assert(offsetof(ActorBall_layout32, _pad_01d5) == 469, "offset mismatch");
 static_assert(offsetof(ActorBall_layout32, _pad_01ec) == 492, "offset mismatch");
+
+// addr=00ccb798 size=1
+
+static void auto_00ccb798(int param_1, undefined4 param_2){
+  int *piVar1;
+  int *piVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  undefined4 uVar6;
+  int iVar7;
+  int iVar8;
+  undefined4 uVar9;
+  undefined4 uStack_2c;
+  undefined4 uStack_28;
+  undefined4 uStack_24;
+  
+  iVar8 = *(int *)(param_1 + 0xa8);
+  if (*(int *)(iVar8 + 0xf4) != 0) {
+    piVar1 = (int *)func_0x00d4fd6c();
+    piVar2 = (int *)func_0x00d4fd6c(param_2);
+    uVar3 = func_0x01885094(*piVar1 - *piVar2);
+    uVar4 = func_0x01885094(piVar1[2] - piVar2[2]);
+    uVar5 = func_0x01885140(uVar3,uVar3);
+    uVar6 = func_0x01885140(uVar4,uVar4);
+    uVar5 = func_0x01884efc(uVar5,0);
+    func_0x01884efc(uVar5,uVar6);
+    uVar5 = func_0x00642544();
+    iVar7 = func_0x01885520(uVar5,uRam00ccb890);
+    if (iVar7 == 0) {
+      uVar6 = 0;
+      uVar4 = 0;
+      uVar3 = 0;
+    }
+    else {
+      uVar5 = func_0x018852d8(0x3f800000,uVar5);
+      uVar3 = func_0x01885140(uVar3,uVar5);
+      uVar6 = func_0x01885140(uVar5,0);
+      uVar4 = func_0x01885140(uVar4,uVar5);
+    }
+    iVar7 = *(int *)(**(int **)(iRam00ccb894 + 0xccb816) + 0x48);
+    uVar5 = func_0x01885140(*(undefined4 *)(iVar7 + 0x198),uRam00ccb898);
+    uVar5 = func_0x01885140(uVar5,*(undefined4 *)(iVar7 + 0x218));
+    uVar9 = *(undefined4 *)(iVar8 + 0xf4);
+    uStack_2c = func_0x01885140(uVar5,uVar3);
+    uStack_28 = func_0x01885140(uVar5,uVar6);
+    uStack_24 = func_0x01885140(uVar5,uVar4);
+    func_0x00b1b5c0(uVar9,&uStack_2c);
+  }
+  return;
+}
+
+
+
+
+// addr=00ccabc8 size=1
+
+static void auto_00ccabc8(int param_1){
+  int iVar1;
+  undefined4 uVar2;
+  int iVar3;
+  undefined4 uVar4;
+  int *piVar5;
+  undefined4 *puVar6;
+  undefined4 uVar7;
+  undefined4 uVar8;
+  int iVar9;
+  
+  iVar1 = func_0x006c58d8(**(undefined4 **)(iRam00ccad3c + 0xccabd8),iRam00ccad40 + 0xccabe8,0,0x200
+                         );
+  *(int *)(param_1 + 0x1bc) = iVar1;
+  uVar2 = uRam00ccad44;
+  if (iVar1 != 0) {
+    *(undefined4 *)(iVar1 + 0x218) = uRam00ccad44;
+    *(undefined4 *)(iVar1 + 0x21c) = uVar2;
+    *(undefined4 *)(iVar1 + 0x220) = uVar2;
+    *(undefined4 *)(iVar1 + 0x224) = 0x3f800000;
+    uVar2 = func_0x01843798(0x260);
+    func_0x00ec1a70();
+    *(undefined4 *)(param_1 + 0x1b8) = uVar2;
+    func_0x00ec39d0(uVar2,*(undefined4 *)(param_1 + 0x1bc));
+    func_0x00ec2200(*(undefined4 *)(param_1 + 0x1b8),uRam00ccad48,0xffffffff);
+    iVar3 = func_0x00ad6298(**(undefined4 **)(iRam00ccad4c + 0xccac4a),uRam00ccad50,1);
+    iVar1 = iRam00ccad54;
+    iVar9 = *(int *)(param_1 + 0xa8);
+    if ((iVar3 != 0) && (iVar9 != 0)) {
+      uVar7 = *(undefined4 *)(iVar3 + iRam00ccad54);
+      uVar2 = func_0x01885094(*(undefined4 *)(iVar3 + 300));
+      func_0x01885140(uVar7,uVar2);
+      uVar2 = func_0x0188556c();
+      uVar4 = func_0x01885094(*(undefined4 *)(iVar3 + 0x128));
+      func_0x01885140(uVar4,uVar7);
+      uVar4 = func_0x0188556c();
+      *(undefined4 *)(iVar9 + 0x24) = uVar2;
+      *(undefined4 *)(iVar9 + 0x28) = uVar4;
+      uVar8 = *(undefined4 *)(iVar3 + iVar1);
+      iVar1 = *(int *)(param_1 + 0xa8);
+      uVar2 = func_0x01885094(*(undefined4 *)(iVar3 + 0x138));
+      func_0x01885140(uVar8,uVar2);
+      uVar2 = func_0x0188556c();
+      uVar4 = func_0x01885094(*(undefined4 *)(iVar3 + 0x13c));
+      func_0x01885140(uVar8,uVar4);
+      uVar4 = func_0x0188556c();
+      uVar7 = func_0x01885094(*(undefined4 *)(iVar3 + 0x134));
+      func_0x01885140(uVar7,uVar8);
+      uVar7 = func_0x0188556c();
+      *(undefined4 *)(iVar1 + 0x30) = uVar2;
+      *(undefined4 *)(iVar1 + 0x34) = uVar7;
+      *(undefined4 *)(iVar1 + 0x38) = uVar4;
+      *(int *)(*(int *)(param_1 + 0xa8) + 0x2c) = *(int *)(*(int *)(param_1 + 0xa8) + 0x28) / 2;
+    }
+    piVar5 = *(int **)(param_1 + 0x1b8);
+    iVar1 = *(int *)(iVar3 + iRam00ccad54);
+    piVar5[9] = iVar1;
+    piVar5[10] = iVar1;
+    piVar5[0xb] = iVar1;
+    (**(code **)(*piVar5 + 0x44))();
+    puVar6 = (undefined4 *)func_0x00d4fd6c(param_1);
+    *(undefined4 *)(param_1 + 0x1c0) = *puVar6;
+    *(undefined4 *)(param_1 + 0x1c4) = puVar6[1];
+    *(undefined4 *)(param_1 + 0x1c8) = puVar6[2];
+  }
+  return;
+}
+
+
+

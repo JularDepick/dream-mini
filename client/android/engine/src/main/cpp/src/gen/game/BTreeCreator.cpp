@@ -3,6 +3,34 @@
 #include "gen/game/BTreeCreator.h"
 #include "gen/game/BTreeIns.h"
 #include "gen/th_abi.h"
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00fbb79c(int param_1 = 0);
+extern "C" int func_0x018414b4(...);
+extern "C" int func_0x0185eda4(...);
+static uintptr_t iRam00fbb814 = 0;
+static uintptr_t iRam00fbb818 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00fbb860(int param_1 = 0);
+extern "C" int func_0x01841a40(...);
+extern "C" int func_0x01843798(...);
+extern "C" int func_0x0185ead8(...);
+extern "C" int func_0x0187050c(...);
+static uintptr_t iRam00fbb8e4 = 0;
+static uintptr_t iRam00fbb8e8 = 0;
 // --- 反编译落地辅助桩 ---
 extern "C" intptr_t stub_func_0x00fbbfd4(...);
 extern "C" intptr_t stub_func_0x00fbac50(...);
@@ -48,6 +76,7 @@ int * BTreeCreator::CreateNode(char const*, BTNodeBase*)
 
 void BTreeCreator::DestroyAllNode()
 {
+  auto_00fbb79c((int)((uintptr_t)this));
 }
 
 void BTreeCreator::DestroyNode(BTNodeBase *node)
@@ -150,6 +179,7 @@ void BTreeCreator::SetBTreeNode(BTreeIns* arg1, BTNodeBase* arg2)
 
 void BTreeCreator::Tick()
 {
+  auto_00fbb860((int)((uintptr_t)this));
 }
 
 // ---- UnlockNodeData @ 0x00fbb84c ----
@@ -199,3 +229,92 @@ static_assert(offsetof(BTreeCreator_layout32, _pad_0044) == 68, "offset mismatch
 static_assert(offsetof(BTreeCreator_layout32, _pad_0064) == 100, "offset mismatch");
 static_assert(offsetof(BTreeCreator_layout32, _pad_0080) == 128, "offset mismatch");
 static_assert(offsetof(BTreeCreator_layout32, _pad_01f9) == 505, "offset mismatch");
+
+// addr=00fbb860 size=1
+
+static void auto_00fbb860(int param_1){
+  undefined4 uVar1;
+  int iVar2;
+  undefined4 auStack_20 [2];
+  code *pcStack_18;
+  code *pcStack_14;
+  
+  pcStack_18 = (code *)0x0;
+  auStack_20[0] = func_0x01843798(1);
+  iVar2 = *(int *)(param_1 + 0x30);
+  pcStack_14 = (code *)(iRam00fbb8e4 + 0xfbb87c);
+  pcStack_18 = (code *)(iRam00fbb8e8 + 0xfbb87e);
+  if (iVar2 != param_1 + 0x28) {
+    uVar1 = *(undefined4 *)(iVar2 + 0x14);
+    while( true ) {
+      (*pcStack_14)(auStack_20,uVar1);
+      iVar2 = func_0x0185ead8(iVar2);
+      if (iVar2 == param_1 + 0x28) break;
+      uVar1 = *(undefined4 *)(iVar2 + 0x14);
+      if (pcStack_18 == (code *)0x0) {
+        func_0x0187050c();
+        if (pcStack_18 != (code *)0x0) {
+          (*pcStack_18)(auStack_20,auStack_20,3);
+        }
+        do {
+          do {
+            func_0x01841a40();
+          } while (pcStack_18 == (code *)0x0);
+          (*pcStack_18)(auStack_20,auStack_20,3);
+        } while( true );
+      }
+    }
+    if (pcStack_18 == (code *)0x0) {
+      return;
+    }
+  }
+  (*pcStack_18)(auStack_20,auStack_20,3);
+  return;
+}
+
+
+
+
+// addr=00fbb79c size=1
+
+static void auto_00fbb79c(int param_1){
+  int iVar1;
+  code *pcVar2;
+  int *piVar3;
+  
+code_r0x00fbb7ac:
+  do {
+    iVar1 = *(int *)(param_1 + 0x70);
+    while( true ) {
+      if (iVar1 == param_1 + 0x68) {
+        return;
+      }
+      piVar3 = *(int **)(iVar1 + 0x14);
+      func_0x0185eda4(iVar1,param_1 + 0x68);
+      func_0x018414b4();
+      *(int *)(param_1 + 0x78) = *(int *)(param_1 + 0x78) + -1;
+      if (piVar3 == (int *)0x0) {
+        return;
+      }
+      if (*(code **)(*piVar3 + 0x2c) == *(code **)(iRam00fbb814 + 0xfbb7d2)) {
+        iVar1 = piVar3[6];
+      }
+      else {
+        iVar1 = (**(code **)(*piVar3 + 0x2c))(piVar3);
+      }
+      if (iVar1 != 0) goto code_r0x00fbb7ac;
+      pcVar2 = *(code **)(*piVar3 + 8);
+      if (pcVar2 != *(code **)(iRam00fbb818 + 0xfbb7e6)) {
+        (*pcVar2)(piVar3);
+        goto code_r0x00fbb7ac;
+      }
+      if (piVar3[4] == 0) break;
+      (*(code *)piVar3[5])(piVar3 + 2,piVar3);
+      iVar1 = *(int *)(param_1 + 0x70);
+    }
+    (**(code **)(*piVar3 + 4))(piVar3);
+  } while( true );
+}
+
+
+

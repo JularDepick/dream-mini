@@ -4,6 +4,35 @@
 #include "gen/th_abi.h"
 #include "gen/game/WCoord.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00e00920(int param_1 = 0, int param_2 = 0, int param_3 = 0, int param_4 = 0);
+extern "C" int func_0x009d3668(...);
+extern "C" int func_0x009d36f0(...);
+extern "C" int func_0x00e130c8(...);
+extern "C" int func_0x01884338(...);
+extern "C" int func_0x01884420(...);
+extern "C" int func_0x018847cc(...);
+extern "C" int func_0x01884a38(...);
+extern "C" int func_0x01884da0(...);
+static uintptr_t iRam00e00b90 = 0;
+static uintptr_t uRam00e00b68 = 0;
+static uintptr_t uRam00e00b6c = 0;
+static uintptr_t uRam00e00b70 = 0;
+static uintptr_t uRam00e00b74 = 0;
+static uintptr_t uRam00e00b78 = 0;
+static uintptr_t uRam00e00b7c = 0;
+static uintptr_t uRam00e00b80 = 0;
+static uintptr_t uRam00e00b84 = 0;
+static uintptr_t uRam00e00b88 = 0;
+static uintptr_t uRam00e00b8c = 0;
+static uintptr_t uRam00e00b94 = 0;
+
 ChunkGenEarthCore::ChunkGenEarthCore()
 {
   *(uint32_t *)((char *)this + 0x38) = 0;
@@ -122,8 +151,9 @@ void ChunkGenEarthCore::noise2ChunkData(unsigned short*, int, int, int, _cg_tmpl
 {
 }
 
-void ChunkGenEarthCore::replaceEcosysBlocks(int, int, unsigned short*)
+void ChunkGenEarthCore::replaceEcosysBlocks(int arg0, int arg1, unsigned short* arg2)
 {
+  auto_00e00920((int)((uintptr_t)this), (int)((uintptr_t)(arg0)), (int)((uintptr_t)(arg1)), (int)((uintptr_t)arg2));
 }
 
 static_assert(sizeof(ChunkGenEarthCore_layout32) == 208, "sizeof mismatch for ChunkGenEarthCore");
@@ -165,3 +195,137 @@ static_assert(offsetof(ChunkGenEarthCore_layout32, _pad_0098) == 152, "offset mi
 static_assert(offsetof(ChunkGenEarthCore_layout32, _pad_00a4) == 164, "offset mismatch");
 static_assert(offsetof(ChunkGenEarthCore_layout32, _pad_00b0) == 176, "offset mismatch");
 static_assert(offsetof(ChunkGenEarthCore_layout32, _pad_00bc) == 188, "offset mismatch");
+
+// addr=00e00920 size=1
+
+static void auto_00e00920(int param_1, int param_2, int param_3, int param_4){
+  short sVar1;
+  short sVar2;
+  int iVar3;
+  int iVar4;
+  int extraout_r1;
+  int extraout_r1_00;
+  int iVar5;
+  uint uVar6;
+  short sVar7;
+  undefined4 *puVar8;
+  uint uVar9;
+  short *psVar10;
+  uint uVar11;
+  int iVar12;
+  bool bVar13;
+  undefined8 uVar14;
+  undefined8 uVar15;
+  int iStack_54;
+  int iStack_4c;
+  uint uStack_48;
+  int iStack_44;
+  int iStack_34;
+  int iStack_30;
+  
+  param_3 = param_3 * 0x10;
+  param_2 = param_2 * 0x10;
+  func_0x00e130c8(*(undefined4 *)(param_1 + 0x54),param_1 + 0xa0,param_2,0x6d,param_3,0x10,1,0x10,
+                  uRam00e00b70,uRam00e00b74,uRam00e00b68,uRam00e00b6c,uRam00e00b70,uRam00e00b74);
+  func_0x00e130c8(*(undefined4 *)(param_1 + 0x60),param_1 + 0xac,param_2,param_3,0,0x10,0x10,1,
+                  uRam00e00b78,uRam00e00b7c,uRam00e00b78,uRam00e00b7c,uRam00e00b78,uRam00e00b7c);
+  iVar5 = *(int *)(param_1 + 0x38);
+  iStack_30 = param_3 - *(int *)(param_1 + 0x40);
+  iStack_34 = 0;
+  do {
+    iStack_44 = iStack_34 << 3;
+    uStack_48 = 0;
+    iStack_4c = param_2 - iVar5;
+    do {
+      puVar8 = (undefined4 *)(*(int *)(param_1 + 0xac) + iStack_44);
+      uVar14 = func_0x01884a38(*puVar8,puVar8[1],uRam00e00b80,uRam00e00b84);
+      uVar14 = func_0x01884420((intptr_t)uVar14,(intptr_t)((ulonglong)uVar14 >> 0x20),uRam00e00b80,
+                               uRam00e00b84);
+      uVar15 = func_0x009d36f0(*(undefined4 *)(param_1 + 0xc));
+      uVar15 = func_0x018847cc((intptr_t)uVar15,(intptr_t)((ulonglong)uVar15 >> 0x20),uRam00e00b88,
+                               uRam00e00b8c);
+      func_0x01884420((intptr_t)uVar14,(intptr_t)((ulonglong)uVar14 >> 0x20),(intptr_t)uVar15,
+                      (intptr_t)((ulonglong)uVar15 >> 0x20));
+      iVar4 = func_0x01884da0();
+      iVar3 = iRam00e00b90;
+      uVar11 = 0x7f;
+      sVar1 = 0x7c;
+      sVar2 = 0x7c;
+      iStack_54 = -1;
+      do {
+        iVar12 = *(int *)(param_1 + 0xc);
+        uVar9 = uVar11 << 8 | uStack_48 | iStack_34 << 4;
+        func_0x009d3668(iVar12);
+        func_0x01884338(*(undefined4 *)(iVar12 + 2),5);
+        if ((intptr_t)uVar11 < 0x7f - extraout_r1) {
+          iVar12 = *(int *)(param_1 + 0xc);
+          func_0x009d3668(iVar12);
+          func_0x01884338(*(undefined4 *)(iVar12 + 2),5);
+          if ((intptr_t)uVar11 <= extraout_r1_00) goto code_r0x00e00a5a;
+          uVar6 = uVar11 - *(int *)(param_1 + 0x44);
+          psVar10 = (short *)(uVar9 * 2 + param_4);
+          if ((intptr_t)(uVar6 * uVar6 + iStack_4c * iStack_4c + iStack_30 * iStack_30) <= iVar3) {
+            sVar7 = *psVar10;
+            if ((sVar7 != 0x7c) || ((uintptr_t)(uVar6 < 2) == (intptr_t)uVar6 >> 0x1f)) goto code_r0x00e00ad2;
+            sVar7 = (short)uRam00e00b94;
+            goto code_r0x00e00a60;
+          }
+          sVar7 = *psVar10;
+code_r0x00e00ad2:
+          if (sVar7 == 0) {
+            iStack_54 = -1;
+          }
+          else if (sVar7 == 0x7c) {
+            if (iStack_54 == -1) {
+              if (iVar4 < 1) {
+                sVar1 = 0x68;
+                sVar2 = 0;
+code_r0x00e00b24:
+                if ((uintptr_t)(uVar11 < 0x40) != (intptr_t)uVar11 >> 0x1f) {
+                  sVar2 = 5;
+                }
+              }
+              else if (uVar11 - 0x3c < 6) {
+                sVar1 = 0x7c;
+                sVar2 = 0x7c;
+              }
+              else if (sVar2 == 0) goto code_r0x00e00b24;
+              iStack_54 = iVar4;
+              if ((intptr_t)uVar11 < 0x3f) {
+                *psVar10 = sVar1;
+              }
+              else {
+                *psVar10 = sVar2;
+              }
+            }
+            else if (0 < iStack_54) {
+              iStack_54 = iStack_54 + -1;
+              sVar7 = sVar1;
+              goto code_r0x00e00a60;
+            }
+          }
+        }
+        else {
+code_r0x00e00a5a:
+          psVar10 = (short *)(uVar9 * 2 + param_4);
+          sVar7 = 1;
+code_r0x00e00a60:
+          *psVar10 = sVar7;
+        }
+        bVar13 = uVar11 != 0;
+        uVar11 = uVar11 - 1;
+      } while (bVar13);
+      iStack_44 = iStack_44 + 0x80;
+      uStack_48 = uStack_48 + 1;
+      iStack_4c = iStack_4c + 1;
+    } while (uStack_48 != 0x10);
+    iStack_34 = iStack_34 + 1;
+    iStack_30 = iStack_30 + 1;
+    if (iStack_34 == 0x10) {
+      return;
+    }
+  } while( true );
+}
+
+
+

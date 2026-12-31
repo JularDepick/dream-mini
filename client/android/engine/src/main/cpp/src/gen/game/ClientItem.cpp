@@ -6,6 +6,24 @@
 #include "gen/gnustl_abi.h"
 #include "game/World.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00d777bc(int param_1 = 0, int param_2 = 0, undefined4 param_3 = 0);
+extern "C" int func_0x006f7f74(...);
+extern "C" int func_0x006f804c(...);
+extern "C" int func_0x006f8ac4(...);
+extern "C" int func_0x00d4fbec(...);
+extern "C" int func_0x00d681c4(...);
+extern "C" int func_0x00d777a8(...);
+extern "C" int func_0x01871148(...);
+extern "C" int func_0x018858cc(...);
+static uintptr_t iRam00d7788c = 0;
+
 ClientItem::ClientItem()
 {
 }
@@ -170,8 +188,9 @@ undefined4 ClientItem::mergeItem(ClientItem*)
   return (undefined4)0;
 }
 
-void ClientItem::onSubtractItem(int, int)
+void ClientItem::onSubtractItem(int arg0, int arg1)
 {
+  auto_00d777bc((int)((uintptr_t)this), (int)((uintptr_t)(arg0)), (undefined4)((uintptr_t)(arg1)));
 }
 
 void ClientItem::searchForOtherItemsNearby()
@@ -257,3 +276,38 @@ static_assert(offsetof(ClientItem_layout32, _pad_00e8) == 232, "offset mismatch"
 static_assert(offsetof(ClientItem_layout32, _pad_01b0) == 432, "offset mismatch");
 static_assert(offsetof(ClientItem_layout32, _pad_01c8) == 456, "offset mismatch");
 static_assert(offsetof(ClientItem_layout32, _pad_0211) == 529, "offset mismatch");
+
+// addr=00d777bc size=1
+
+static void auto_00d777bc(int param_1, int param_2, undefined4 param_3){
+  int iVar1;
+  undefined4 uVar2;
+  int iVar3;
+  undefined1 auStack_58 [4];
+  undefined1 auStack_54 [52];
+  int iStack_20;
+  int iStack_1c;
+  
+  iVar1 = func_0x00d777a8();
+  if (param_2 < iVar1) {
+    func_0x006f8ac4(auStack_54,param_1 + 0x1b8);
+    iVar1 = func_0x006f7f74(param_1 + 0x1b8);
+    func_0x006f804c(auStack_54,iVar1 - param_2);
+    uVar2 = (**(code **)(**(int **)(param_1 + 0x90) + 0xa8))();
+    func_0x00d681c4(uVar2,*(int *)(param_1 + 0xa8) + 0x3c,auStack_54,0);
+    iVar1 = *(int *)(iRam00d7788c + 0xd77816);
+    if ((iStack_1c + -0xc != iVar1) &&
+       (iVar3 = func_0x018858cc(iStack_1c + -4,0xffffffff), iVar3 < 1)) {
+      func_0x01871148(iStack_1c + -0xc,auStack_58);
+    }
+    if ((iStack_20 + -0xc != iVar1) &&
+       (iVar1 = func_0x018858cc(iStack_20 + -4,0xffffffff), iVar1 < 1)) {
+      func_0x01871148(iStack_20 + -0xc,auStack_58);
+    }
+  }
+  func_0x00d4fbec(param_1,param_3);
+  return;
+}
+
+
+

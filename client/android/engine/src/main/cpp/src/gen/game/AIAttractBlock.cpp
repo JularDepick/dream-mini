@@ -4,6 +4,21 @@
 #include "gen/game/NavigationPath.h"
 #include <cmath>
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_006a371c(int param_1 = 0);
+extern "C" int func_0x0069dff8(...);
+extern "C" int func_0x00728218(...);
+extern "C" int func_0x00a37b20(...);
+extern "C" int func_0x00a37b90(...);
+static uintptr_t iRam006a3808 = 0;
+static uintptr_t iRam006a380c = 0;
+
 AIAttractBlock::AIAttractBlock()
 {
 }
@@ -56,6 +71,7 @@ bool AIAttractBlock::atkDist(ClientActor*)
 
 void AIAttractBlock::bindBonfire()
 {
+  auto_006a371c((int)((uintptr_t)this));
 }
 
 void AIAttractBlock::resetState()
@@ -85,3 +101,40 @@ static_assert(offsetof(AIAttractBlock_layout32, f0039_u8) == 57, "offset mismatc
 static_assert(offsetof(AIAttractBlock_layout32, _pad_0004) == 4, "offset mismatch");
 static_assert(offsetof(AIAttractBlock_layout32, _pad_0009) == 9, "offset mismatch");
 static_assert(offsetof(AIAttractBlock_layout32, _pad_003a) == 58, "offset mismatch");
+
+// addr=006a371c size=1
+
+static void auto_006a371c(int param_1){
+  int iVar1;
+  int *piVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+  
+  if (((*(int *)(param_1 + 0xc) != 0) &&
+      (piVar2 = *(int **)(*(int *)(param_1 + 0xc) + 0x90), piVar2 != (int *)0x0)) &&
+     (iVar1 = (**(code **)(*piVar2 + 0xa4))(piVar2), iVar1 != 0)) {
+    piVar2 = (int *)(**(code **)(**(int **)(*(int *)(param_1 + 0xc) + 0x90) + 0xa4))();
+    pcVar3 = *(code **)(*piVar2 + 0x14);
+    func_0x00a37b20(*(undefined4 *)(param_1 + 0x2c),100);
+    func_0x00a37b20(*(undefined4 *)(param_1 + 0x30),100);
+    func_0x00a37b20(*(undefined4 *)(param_1 + 0x34),100);
+    iVar1 = (*pcVar3)(piVar2);
+    if (iVar1 != 0) {
+      uVar4 = func_0x00a37b90(iVar1,*(undefined4 *)(iRam006a3808 + 0x6a37d0),
+                              *(undefined4 *)(iRam006a380c + 0x6a37d2),0);
+      if ((intptr_t)uVar4 != 0) {
+        func_0x00728218((intptr_t)uVar4,(intptr_t)((ulonglong)uVar4 >> 0x20),
+                        *(undefined4 *)(*(int *)(param_1 + 0xc) + 0xe0),
+                        *(undefined4 *)(*(int *)(param_1 + 0xc) + 0xe4));
+        iVar1 = *(int *)(param_1 + 0xc);
+        if (*(int *)(iVar1 + 0x38) != 0 || *(int *)(iVar1 + 0x3c) != 0) {
+          func_0x0069dff8(iVar1,0);
+        }
+      }
+    }
+  }
+  return;
+}
+
+
+

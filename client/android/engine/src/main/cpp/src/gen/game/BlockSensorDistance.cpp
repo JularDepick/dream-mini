@@ -12,6 +12,30 @@
 #include "gen/game/WCoord.h"
 #include "game/gt13_globals.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_006e0a5c(undefined4 param_1 = 0, int *param_2 = 0, int *param_3 = 0);
+extern "C" int func_0x009a37dc(...);
+extern "C" int func_0x00a3795c(...);
+extern "C" int func_0x00a3796c(...);
+extern "C" int func_0x00a37978(...);
+extern "C" int func_0x00a379d0(...);
+extern "C" int func_0x00a37b90(...);
+extern "C" int func_0x00a37bb4(...);
+extern "C" int func_0x00d23358(...);
+static uintptr_t iRam006e0c00 = 0;
+static uintptr_t iRam006e0c04 = 0;
+static uintptr_t iRam006e0c08 = 0;
+static uintptr_t iRam006e0c0c = 0;
+static uintptr_t iRam006e0c10 = 0;
+static uintptr_t iRam006e0c14 = 0;
+static uintptr_t iRam006e0c18 = 0;
+
 // ---- BlockSensorDistance @ 006e0a30 ----
 BlockSensorDistance::BlockSensorDistance()
 {
@@ -175,8 +199,9 @@ undefined4 BlockSensorDistance::newObject()
   return (undefined4)0;
 }
 
-void BlockSensorDistance::playSensorEffect(World*, WCoord const&)
+void BlockSensorDistance::playSensorEffect(World* arg0, WCoord const& arg1)
 {
+  auto_006e0a5c((undefined4)((uintptr_t)this), (int *)((uintptr_t)arg0), (int *)((uintptr_t)&arg1));
 }
 
 static_assert(sizeof(BlockSensorDistance_layout32) == 184, "sizeof mismatch for BlockSensorDistance");
@@ -188,3 +213,71 @@ static_assert(offsetof(BlockSensorDistance_layout32, f00b0_u32) == 176, "offset 
 static_assert(offsetof(BlockSensorDistance_layout32, f00b4_u32) == 180, "offset mismatch");
 static_assert(offsetof(BlockSensorDistance_layout32, _pad_0004) == 4, "offset mismatch");
 static_assert(offsetof(BlockSensorDistance_layout32, _pad_000c) == 12, "offset mismatch");
+
+// addr=006e0a5c size=1
+
+static void auto_006e0a5c(undefined4 param_1, int *param_2, int *param_3){
+  int iVar1;
+  uint uVar2;
+  int iVar3;
+  undefined4 uVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  int iVar9;
+  int iVar10;
+  int iStack_50;
+  int iStack_4c;
+  int iStack_48;
+  undefined1 auStack_3c [4];
+  int iStack_38;
+  int iStack_34;
+  int iStack_30;
+  int iStack_2c;
+  
+  func_0x00a37978(&iStack_38,iRam006e0c00 + 0x6e0a78,&iStack_34);
+  iStack_34 = 0;
+  iStack_30 = 0;
+  iStack_2c = 0;
+  iVar9 = iRam006e0c04 + 0x6e0a90;
+  iVar1 = (**(code **)(*param_2 + 0xc))(param_2);
+  if (iVar1 == 0) {
+    uVar2 = (**(code **)(*param_2 + 0x40))(param_2,param_3);
+    iVar5 = param_3[1];
+    iVar6 = *(int *)(iVar9 + iRam006e0c18);
+    iVar7 = (uVar2 & 7) * 0xc;
+    iVar10 = iVar6 + iVar7;
+    func_0x00a379d0(*(undefined4 *)(iVar10 + 4));
+    iVar1 = func_0x00a37bb4();
+    iVar8 = param_3[2];
+    func_0x00a379d0(*(undefined4 *)(iVar10 + 8));
+    iVar10 = func_0x00a37bb4();
+    iVar3 = *param_3;
+    func_0x00a379d0(*(undefined4 *)(iVar6 + iVar7));
+    iVar6 = func_0x00a37bb4();
+    iStack_34 = iVar6 * 0x32 + iVar3 * 100 + 0x32;
+    iStack_30 = iVar1 * 0x32 + iVar5 * 100 + 0x32;
+    iStack_2c = iVar8 * 100 + 0x32 + iVar10 * 0x32;
+    uVar4 = (**(code **)(*param_2 + 0x20))(param_2);
+    func_0x009a37dc(uVar4,iStack_38,&iStack_34,0x14,0,0,1,0x10,0,0xffffffff,0);
+  }
+  else {
+    iVar1 = func_0x00a37b90(param_2,*(undefined4 *)(iVar9 + iRam006e0c08),
+                            *(undefined4 *)(iVar9 + iRam006e0c0c),0);
+    if (*(int *)(iVar1 + iRam006e0c10) != 0) {
+      func_0x00d23358(&iStack_50,*(int *)(iVar1 + iRam006e0c10),*param_3,param_3[1],param_3[2],0);
+      iStack_34 = iStack_50;
+      iStack_30 = iStack_4c;
+      iStack_2c = iStack_48;
+    }
+  }
+  if ((iStack_38 + -0xc != *(int *)(iVar9 + iRam006e0c14)) &&
+     (iVar1 = func_0x00a3795c(iStack_38 + -4,0xffffffff), iVar1 < 1)) {
+    func_0x00a3796c(iStack_38 + -0xc,auStack_3c);
+  }
+  return;
+}
+
+
+

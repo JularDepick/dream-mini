@@ -5,6 +5,34 @@
 #include <cstdint>
 #include <cstring>
 #include "gen/game/EffectParticle.h"
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00e2ff84(undefined4 *param_1 = 0, undefined4 param_2 = 0);
+extern "C" int func_0x00e2efdc(...);
+extern "C" int func_0x00e2f598(...);
+static uintptr_t uRam00e30050 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00e307bc(int param_1 = 0, undefined2 *param_2 = 0);
+extern "C" int func_0x00e2f22c(...);
+extern "C" int func_0x00e30054(...);
+extern "C" int func_0x01871148(...);
+extern "C" int func_0x01871e10(...);
+extern "C" int func_0x01871e84(...);
+extern "C" int func_0x018858cc(...);
+static uintptr_t iRam00e308c8 = 0;
 // --- 反编译落地辅助桩 ---
 extern "C" intptr_t stub_func_0x00e2f038(...);
 extern "C" intptr_t stub_func_0x018414b4(...);
@@ -41,8 +69,9 @@ CTriggerAreaToolManager::~CTriggerAreaToolManager()
 {
 }
 
-void CTriggerAreaToolManager::AddPoint(TriggerAreaToolData&)
+void CTriggerAreaToolManager::AddPoint(TriggerAreaToolData& arg0)
 {
+  auto_00e307bc((int)((uintptr_t)this), (undefined2 *)((uintptr_t)&arg0));
 }
 
 // ---- ClearEffect @ 00e2ef28 ----
@@ -246,8 +275,9 @@ void CTriggerAreaToolManager::UpdatePreviewPos(WCoord &pos)
   }
 }
 
-void CTriggerAreaToolManager::UpdateRect(World*, unsigned int)
+void CTriggerAreaToolManager::UpdateRect(World* arg0, unsigned int arg1)
 {
+  auto_00e2ff84((undefined4 *)((uintptr_t)this), (undefined4)((uintptr_t)arg0));
 }
 
 // ---- gotoToolMode @ 00e2efc4
@@ -290,3 +320,138 @@ static_assert(offsetof(CTriggerAreaToolManager_layout32, f005c_u32) == 92, "offs
 static_assert(offsetof(CTriggerAreaToolManager_layout32, f0060_u8) == 96, "offset mismatch");
 static_assert(offsetof(CTriggerAreaToolManager_layout32, _pad_0019) == 25, "offset mismatch");
 static_assert(offsetof(CTriggerAreaToolManager_layout32, _pad_0061) == 97, "offset mismatch");
+
+// addr=00e307bc size=1
+
+static void auto_00e307bc(int param_1, undefined2 *param_2){
+  undefined2 *puVar1;
+  int iVar2;
+  int iVar3;
+  undefined4 uStack_54;
+  undefined2 auStack_50 [2];
+  undefined4 uStack_4c;
+  undefined4 uStack_48;
+  undefined4 uStack_44;
+  undefined4 uStack_40;
+  undefined4 uStack_3c;
+  undefined4 uStack_38;
+  undefined4 uStack_34;
+  undefined4 uStack_30;
+  int iStack_2c;
+  undefined4 uStack_28;
+  undefined4 uStack_24;
+  undefined4 uStack_20;
+  undefined4 uStack_1c;
+  
+  iVar3 = *(int *)(iRam00e308c8 + 0xe307c6);
+  iStack_2c = iVar3 + 0xc;
+  uStack_28 = 0;
+  uStack_20 = 0;
+  uStack_1c = 0;
+  auStack_50[0] = *param_2;
+  uStack_4c = *(undefined4 *)(param_2 + 2);
+  uStack_48 = *(undefined4 *)(param_2 + 4);
+  uStack_24 = 0x11;
+  uStack_44 = *(undefined4 *)(param_2 + 6);
+  uStack_40 = *(undefined4 *)(param_2 + 8);
+  uStack_3c = *(undefined4 *)(param_2 + 10);
+  uStack_38 = *(undefined4 *)(param_2 + 0xc);
+  uStack_34 = *(undefined4 *)(param_2 + 0xe);
+  uStack_30 = *(undefined4 *)(param_2 + 0x10);
+  func_0x01871e84(&iStack_2c,param_2 + 0x12);
+  uStack_28 = *(undefined4 *)(param_2 + 0x14);
+  uStack_24 = *(undefined4 *)(param_2 + 0x16);
+  uStack_20 = *(undefined4 *)(param_2 + 0x18);
+  uStack_1c = *(undefined4 *)(param_2 + 0x1a);
+  puVar1 = *(undefined2 **)(param_1 + 4);
+  if (puVar1 == *(undefined2 **)(param_1 + 8)) {
+    func_0x00e30054(param_1,auStack_50);
+  }
+  else {
+    iVar2 = 0;
+    if (puVar1 != (undefined2 *)0x0) {
+      *puVar1 = auStack_50[0];
+      *(undefined4 *)(puVar1 + 2) = uStack_4c;
+      *(undefined4 *)(puVar1 + 4) = uStack_48;
+      *(undefined4 *)(puVar1 + 6) = uStack_44;
+      *(undefined4 *)(puVar1 + 8) = uStack_40;
+      *(undefined4 *)(puVar1 + 10) = uStack_3c;
+      *(undefined4 *)(puVar1 + 0xc) = uStack_38;
+      *(undefined4 *)(puVar1 + 0xe) = uStack_34;
+      *(undefined4 *)(puVar1 + 0x10) = uStack_30;
+      func_0x01871e10(puVar1 + 0x12,&iStack_2c);
+      *(undefined4 *)(puVar1 + 0x14) = uStack_28;
+      *(undefined4 *)(puVar1 + 0x16) = uStack_24;
+      *(undefined4 *)(puVar1 + 0x18) = uStack_20;
+      *(undefined4 *)(puVar1 + 0x1a) = uStack_1c;
+      iVar2 = *(int *)(param_1 + 4);
+    }
+    *(int *)(param_1 + 4) = iVar2 + 0x38;
+  }
+  uStack_54 = 1;
+  func_0x00e2f22c(param_1,auStack_50,&uStack_54);
+  iVar2 = iStack_2c + -0xc;
+  if ((iVar2 != iVar3) && (iVar3 = func_0x018858cc(iStack_2c + -4,0xffffffff), iVar3 < 1)) {
+    func_0x01871148(iVar2,&uStack_54);
+  }
+  return;
+}
+
+
+
+
+// addr=00e2ff84 size=1
+
+static void auto_00e2ff84(undefined4 *param_1, undefined4 param_2){
+  int iVar1;
+  undefined4 uVar2;
+  short *psVar3;
+  short *psVar4;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
+  undefined4 uStack_28;
+  undefined4 uStack_24;
+  undefined4 uStack_20;
+  undefined4 uStack_1c;
+  
+  psVar3 = (short *)*param_1;
+  if (((intptr_t)param_1[1] - (intptr_t)psVar3 >> 3) * 0x49249249 != 0) {
+    psVar4 = psVar3;
+    if (psVar3 != (short *)param_1[1]) {
+      do {
+        while (*psVar4 != 2) {
+          psVar3 = (short *)param_1[1];
+          psVar4 = psVar4 + 0x1c;
+          if (psVar3 == psVar4) goto code_r0x00e2ffdc;
+        }
+        func_0x00e2f598(param_2,psVar4 + 8,psVar4 + 2,uRam00e30050,*(undefined4 *)(psVar4 + 0x16));
+        psVar3 = (short *)param_1[1];
+        psVar4 = psVar4 + 0x1c;
+      } while (psVar3 != psVar4);
+    }
+code_r0x00e2ffdc:
+    uStack_30 = *(undefined4 *)(psVar3 + -0x14);
+    uStack_2c = *(undefined4 *)(psVar3 + -0x12);
+    uStack_28 = *(undefined4 *)(psVar3 + -0x10);
+    uStack_24 = param_1[10];
+    uStack_20 = param_1[0xb];
+    uStack_1c = param_1[0xc];
+    if (((param_1[0x16] == 1) && (param_1[0x15] != 0)) && (iVar1 = param_1[0x17], iVar1 != 0)) {
+      uStack_30 = *(undefined4 *)(iVar1 + 0x10);
+      uStack_2c = *(undefined4 *)(iVar1 + 0x14);
+      uStack_28 = *(undefined4 *)(iVar1 + 0x18);
+    }
+    iVar1 = func_0x00e2efdc(param_1);
+    uVar2 = 0x11;
+    if (iVar1 != 0) {
+      uVar2 = 0xf;
+    }
+    if ((param_1[3] == 1) || (param_1[0x16] == 1)) {
+      func_0x00e2f598(param_2,&uStack_30,&uStack_24,uRam00e30050,uVar2);
+    }
+  }
+  return;
+}
+
+
+

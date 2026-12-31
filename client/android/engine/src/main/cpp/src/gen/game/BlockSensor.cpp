@@ -10,6 +10,27 @@
 #include "gen/game/BlockMaterialMgr.h"
 #include "ogre/core/OgreSingleton.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_006e0138(undefined4 param_1 = 0, int *param_2 = 0, int *param_3 = 0);
+extern "C" int func_0x009a37dc(...);
+extern "C" int func_0x00a3795c(...);
+extern "C" int func_0x00a3796c(...);
+extern "C" int func_0x00a37978(...);
+extern "C" int func_0x00a37b90(...);
+extern "C" int func_0x00d23358(...);
+static uintptr_t iRam006e0278 = 0;
+static uintptr_t iRam006e027c = 0;
+static uintptr_t iRam006e0280 = 0;
+static uintptr_t iRam006e0284 = 0;
+static uintptr_t iRam006e0288 = 0;
+static uintptr_t iRam006e028c = 0;
+
 // ---- BlockSensor @ 006e0114 ----
 BlockSensor::BlockSensor()
 {
@@ -157,8 +178,9 @@ undefined4 BlockSensor::newObject()
   return (undefined4)(uintptr_t)new BlockSensor();
 }
 
-void BlockSensor::playSensorEffect(World*, WCoord const&)
+void BlockSensor::playSensorEffect(World* arg0, WCoord const& arg1)
 {
+  auto_006e0138((undefined4)((uintptr_t)this), (int *)((uintptr_t)arg0), (int *)((uintptr_t)&arg1));
 }
 
 static_assert(sizeof(BlockSensor_layout32) == 176, "sizeof mismatch for BlockSensor");
@@ -168,3 +190,53 @@ static_assert(offsetof(BlockSensor_layout32, f00a8_u32) == 168, "offset mismatch
 static_assert(offsetof(BlockSensor_layout32, f00ac_u32) == 172, "offset mismatch");
 static_assert(offsetof(BlockSensor_layout32, _pad_0004) == 4, "offset mismatch");
 static_assert(offsetof(BlockSensor_layout32, _pad_000c) == 12, "offset mismatch");
+
+// addr=006e0138 size=1
+
+static void auto_006e0138(undefined4 param_1, int *param_2, int *param_3){
+  int iVar1;
+  undefined4 uVar2;
+  int iVar3;
+  int iStack_40;
+  int iStack_3c;
+  int iStack_38;
+  undefined1 auStack_2c [4];
+  int iStack_28;
+  int iStack_24;
+  int iStack_20;
+  int iStack_1c;
+  
+  func_0x00a37978(&iStack_28,iRam006e0278 + 0x6e014e,&iStack_24);
+  iStack_24 = 0;
+  iStack_20 = 0;
+  iStack_1c = 0;
+  iVar3 = iRam006e027c + 0x6e0166;
+  iVar1 = (**(code **)(*param_2 + 0xc))(param_2);
+  if (iVar1 == 0) {
+    (**(code **)(*param_2 + 0x40))(param_2,param_3);
+    iStack_20 = param_3[1] * 100 + 0x32;
+    iStack_24 = *param_3 * 100 + 0x32;
+    iStack_1c = param_3[2] * 100 + 0x32;
+    uVar2 = (**(code **)(*param_2 + 0x20))(param_2);
+  }
+  else {
+    iVar1 = func_0x00a37b90(param_2,*(undefined4 *)(iVar3 + iRam006e0280),
+                            *(undefined4 *)(iVar3 + iRam006e0284),0);
+    if (*(int *)(iVar1 + iRam006e0288) == 0) goto code_r0x006e01dc;
+    func_0x00d23358(&iStack_40,*(int *)(iVar1 + iRam006e0288),*param_3,param_3[1],param_3[2],0);
+    iStack_24 = iStack_40;
+    iStack_20 = iStack_3c;
+    iStack_1c = iStack_38;
+    uVar2 = (**(code **)(*param_2 + 0x20))(param_2);
+  }
+  func_0x009a37dc(uVar2,iStack_28,&iStack_24,0x14,0,0,1,0x10,0,0xffffffff,0);
+code_r0x006e01dc:
+  if ((iStack_28 + -0xc != *(int *)(iVar3 + iRam006e028c)) &&
+     (iVar1 = func_0x00a3795c(iStack_28 + -4,0xffffffff), iVar1 < 1)) {
+    func_0x00a3796c(iStack_28 + -0xc,auStack_2c);
+  }
+  return;
+}
+
+
+

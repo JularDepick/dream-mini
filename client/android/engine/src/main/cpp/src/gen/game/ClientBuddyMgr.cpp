@@ -9,6 +9,42 @@
 #include "game/gp8_rt.h"
 #include <cstring>
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00a0b424(int *param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0);
+extern "C" int func_0x00a0a4e4(...);
+extern "C" int func_0x00a0a71c(...);
+extern "C" int func_0x00a0b210(...);
+extern "C" int func_0x0188561c(...);
+static uintptr_t iRam00a0b498 = 0;
+static uintptr_t iRam00a0b49c = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00a0a1d0(int param_1 = 0, int param_2 = 0);
+extern "C" int func_0x00642430(...);
+extern "C" int func_0x00a0a004(...);
+extern "C" int func_0x018414b4(...);
+extern "C" int func_0x01843798(...);
+extern "C" int func_0x01871148(...);
+extern "C" int func_0x0187157c(...);
+extern "C" int func_0x01871e10(...);
+extern "C" int func_0x018858cc(...);
+extern "C" int FUN_006424e4(...);
+static uintptr_t iRam00a0a3cc = 0;
+static uintptr_t iRam00a0a3d0 = 0;
+static uintptr_t uRam00a0a3d4 = 0;
+
 namespace {
 
 // 原库 GOT 槽 0x01bb7728 指向的全局指针槽 (g_CSMgr2, 0x020c20b8) 存 ClientCSMgr 单例.
@@ -280,8 +316,9 @@ void ClientBuddyMgr::sendPrivateChat(int a1, char const* a2)
   netrt::gameEventQue()->postBuddyChat(a1);
 }
 
-void ClientBuddyMgr::setBuddyChatMsg(tagOfflineChatDetail*)
+void ClientBuddyMgr::setBuddyChatMsg(tagOfflineChatDetail* arg0)
 {
+  auto_00a0a1d0((int)((uintptr_t)this), (int)((uintptr_t)arg0));
 }
 
 void ClientBuddyMgr::setBuddyDetail(tagBuddy)
@@ -294,6 +331,7 @@ void ClientBuddyMgr::setOneBuddyDetail(tagBuddyInfoEx)
 
 void ClientBuddyMgr::sortBuddyList()
 {
+  auto_00a0b424((int *)((uintptr_t)this));
 }
 
 static_assert(sizeof(ClientBuddyMgr_layout32) == 68, "sizeof mismatch for ClientBuddyMgr");
@@ -315,3 +353,166 @@ static_assert(offsetof(ClientBuddyMgr_layout32, f003c_u32) == 60, "offset mismat
 static_assert(offsetof(ClientBuddyMgr_layout32, f0040_u32) == 64, "offset mismatch");
 static_assert(offsetof(ClientBuddyMgr_layout32, _pad_0000) == 0, "offset mismatch");
 static_assert(offsetof(ClientBuddyMgr_layout32, _pad_0002) == 2, "offset mismatch");
+
+// addr=00a0a1d0 size=1
+
+static void auto_00a0a1d0(int param_1, int param_2){
+  undefined4 uVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  uint uVar5;
+  int iVar6;
+  int *piVar7;
+  uint uVar8;
+  int *piVar9;
+  int iVar10;
+  bool bVar11;
+  int iStack_4c;
+  int iStack_44;
+  int iStack_40;
+  undefined1 auStack_38 [4];
+  int iStack_34;
+  int iStack_30;
+  int aiStack_2c [2];
+  
+  if (*(short *)(param_2 + 4) != 0) {
+    iVar6 = *(int *)(iRam00a0a3cc + 0xa0a1ee);
+    iVar10 = 0;
+    piVar9 = (int *)(param_2 + 0x10);
+    do {
+      iStack_34 = *piVar9;
+      iStack_30 = piVar9[-1];
+      aiStack_2c[0] = iVar6 + 0xc;
+      uVar1 = func_0x00642430(piVar9 + 0x9f);
+      func_0x0187157c(aiStack_2c,piVar9 + 0x9f,uVar1);
+      piVar2 = *(int **)(param_1 + 0x14);
+      if (piVar2 == *(int **)(param_1 + 0x18)) {
+        func_0x00a0a004(param_1 + 0x10,&iStack_34);
+      }
+      else {
+        iVar4 = 0;
+        if (piVar2 != (int *)0x0) {
+          *piVar2 = iStack_34;
+          piVar2[1] = iStack_30;
+          func_0x01871e10(piVar2 + 2,aiStack_2c);
+          iVar4 = *(int *)(param_1 + 0x14);
+        }
+        *(int *)(param_1 + 0x14) = iVar4 + 0xc;
+      }
+      iVar4 = *(int *)(param_1 + 0x1c);
+      piVar2 = *(int **)(param_1 + 0x20);
+      bVar11 = true;
+      if ((intptr_t)piVar2 - iVar4 >> 3 == 0) {
+        iVar3 = *piVar9;
+        if (piVar2 != *(int **)(param_1 + 0x24)) goto code_r0x00a0a2e0;
+code_r0x00a0a322:
+        uVar5 = 1;
+code_r0x00a0a324:
+        iStack_40 = uVar5 << 3;
+code_r0x00a0a344:
+        iStack_4c = func_0x01843798(iStack_40);
+        iVar4 = *(int *)(param_1 + 0x1c);
+        piVar2 = *(int **)(param_1 + 0x20);
+code_r0x00a0a350:
+        iStack_44 = (intptr_t)piVar2 - iVar4;
+        piVar2 = (int *)(iStack_4c + iStack_44);
+        if (piVar2 != (int *)0x0) {
+          *piVar2 = iVar3;
+          piVar2[1] = 1;
+          iVar4 = *(int *)(param_1 + 0x1c);
+          iStack_44 = *(int *)(param_1 + 0x20) - iVar4;
+        }
+        if (iStack_44 >> 3 != 0) {
+          FUN_006424e4(iStack_4c,iVar4,iStack_44);
+          iVar4 = *(int *)(param_1 + 0x1c);
+        }
+        if (iVar4 != 0) {
+          func_0x018414b4(iVar4);
+        }
+        *(int *)(param_1 + 0x20) = iStack_4c + iStack_44 + 8;
+        *(int *)(param_1 + 0x1c) = iStack_4c;
+        *(int *)(param_1 + 0x24) = iStack_40 + iStack_4c;
+      }
+      else {
+        uVar5 = 0;
+        do {
+          while (piVar7 = (int *)(iVar4 + uVar5 * 8), *piVar7 == *piVar9) {
+            uVar5 = uVar5 + 1;
+            piVar7[1] = piVar7[1] + 1;
+            iVar4 = *(int *)(param_1 + 0x1c);
+            piVar2 = *(int **)(param_1 + 0x20);
+            bVar11 = false;
+            uVar8 = (intptr_t)piVar2 - iVar4 >> 3;
+            if (uVar8 <= uVar5) goto code_r0x00a0a2a2;
+          }
+          uVar5 = uVar5 + 1;
+          uVar8 = (intptr_t)piVar2 - iVar4 >> 3;
+        } while (uVar5 < uVar8);
+code_r0x00a0a2a2:
+        if (bVar11) {
+          iVar3 = *piVar9;
+          if (*(int **)(param_1 + 0x24) == piVar2) {
+            if (uVar8 == 0) goto code_r0x00a0a322;
+            uVar5 = uVar8 * 2;
+            if ((uVar5 < uVar8) || (uRam00a0a3d4 < uVar5)) {
+              iStack_40 = -8;
+              goto code_r0x00a0a344;
+            }
+            iStack_40 = 0;
+            iStack_4c = 0;
+            if (uVar5 != 0) goto code_r0x00a0a324;
+            goto code_r0x00a0a350;
+          }
+code_r0x00a0a2e0:
+          if (piVar2 != (int *)0x0) {
+            *piVar2 = iVar3;
+            piVar2[1] = 1;
+          }
+          *(int *)(param_1 + 0x20) = *(int *)(param_1 + 0x20) + 8;
+        }
+      }
+      iVar4 = aiStack_2c[0] + -0xc;
+      if ((iVar4 != iVar6) && (iVar3 = func_0x018858cc(aiStack_2c[0] + -4,0xffffffff), iVar3 < 1)) {
+        func_0x01871148(iVar4,auStack_38);
+      }
+      iVar10 = iVar10 + 1;
+      piVar9 = (int *)((intptr_t)piVar9 + iRam00a0a3d0);
+    } while (iVar10 < (intptr_t)(uintptr_t)*(ushort *)(param_2 + 4));
+  }
+  return;
+}
+
+
+
+
+// addr=00a0b424 size=1
+
+static void auto_00a0b424(int *param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4){
+  int iVar1;
+  undefined4 uVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar4 = *param_1;
+  iVar3 = param_1[1];
+  if (iVar3 != iVar4) {
+    iVar1 = func_0x0188561c((iVar3 - iVar4 >> 3) * -0x33333333);
+    uVar2 = *(undefined4 *)(iRam00a0b498 + 0xa0b456);
+    func_0x00a0b210(iVar4,iVar3,(0x1f - iVar1) * 2,uVar2,param_4);
+    if (iRam00a0b49c < iVar3 - iVar4) {
+      iVar1 = iVar4 + 0x280;
+      func_0x00a0a71c(iVar4,iVar1,uVar2);
+      for (; iVar3 != iVar1; iVar1 = iVar1 + 0x28) {
+        func_0x00a0a4e4(iVar1,uVar2);
+      }
+    }
+    else {
+      func_0x00a0a71c(iVar4,iVar3,uVar2);
+    }
+  }
+  return;
+}
+
+
+

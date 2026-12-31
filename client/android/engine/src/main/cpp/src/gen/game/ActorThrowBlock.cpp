@@ -3,6 +3,21 @@
 #include "gen/game/ActorThrowBlock.h"
 #include "gen/th_abi.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00d09b40(int *param_1 = 0);
+extern "C" int func_0x00d77aa4(...);
+extern "C" int func_0x01871148(...);
+extern "C" int func_0x018722e4(...);
+extern "C" int func_0x018858cc(...);
+static uintptr_t iRam00d09bd8 = 0;
+static uintptr_t iRam00d09bdc = 0;
+
 ActorThrowBlock::ActorThrowBlock()
 {
 }
@@ -82,6 +97,7 @@ void ActorThrowBlock::setMotionChange(Ogre::Vector3 const&, bool, bool)
 
 undefined4 ActorThrowBlock::createMesh()
 {
+  auto_00d09b40((int *)((uintptr_t)this));
 }
 
 undefined4 ActorThrowBlock::initThrowBlock(World*, WCoord const&)
@@ -113,3 +129,27 @@ static_assert(offsetof(ActorThrowBlock_layout32, _pad_0075) == 117, "offset mism
 static_assert(offsetof(ActorThrowBlock_layout32, _pad_0094) == 148, "offset mismatch");
 static_assert(offsetof(ActorThrowBlock_layout32, _pad_00ac) == 172, "offset mismatch");
 static_assert(offsetof(ActorThrowBlock_layout32, _pad_01cf) == 463, "offset mismatch");
+
+// addr=00d09b40 size=1
+
+static void auto_00d09b40(int *param_1){
+  ushort uVar1;
+  int iVar2;
+  undefined1 auStack_1c [4];
+  undefined1 auStack_18 [4];
+  int iStack_14;
+  
+  uVar1 = *(ushort *)(param_1 + 0x73);
+  func_0x018722e4(&iStack_14,iRam00d09bd8 + 0xd09b52,auStack_1c);
+  iVar2 = func_0x00d77aa4(uVar1 & 0xfff,3,0x3f800000,0,0,&iStack_14);
+  param_1[0x6e] = iVar2;
+  if ((iStack_14 + -0xc != *(int *)(iRam00d09bdc + 0xd09b82)) &&
+     (iVar2 = func_0x018858cc(iStack_14 + -4,0xffffffff), iVar2 < 1)) {
+    func_0x01871148(iStack_14 + -0xc,auStack_18);
+  }
+  (**(code **)(*param_1 + 0x2c))(param_1,0);
+  return;
+}
+
+
+

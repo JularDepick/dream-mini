@@ -15,6 +15,42 @@
 #include <cmath>
 #include <new>
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_006cd334(undefined4 param_1 = 0, int *param_2 = 0, int *param_3 = 0);
+extern "C" int func_0x006cb50c(...);
+extern "C" int func_0x006cb8f4(...);
+extern "C" int func_0x00a379d0(...);
+extern "C" int func_0x00a37b90(...);
+extern "C" int func_0x00a37cd0(...);
+extern "C" int func_0x00d8c5e0(...);
+extern "C" int func_0x00d8c680(...);
+extern "C" int func_0x00d8c86c(...);
+extern "C" int func_0x00d8c870(...);
+extern "C" int func_0x00d8c934(...);
+extern "C" int func_0x00d8dff0(...);
+extern "C" int func_0x00d8e264(...);
+extern "C" int func_0x00d8e26c(...);
+extern "C" int func_0x00d8e27c(...);
+extern "C" int func_0x00d8e294(...);
+extern "C" int func_0x00d8e2a4(...);
+extern "C" int func_0x00d8e2c4(...);
+extern "C" int func_0x00d8e2d8(...);
+static uintptr_t iRam006cd520 = 0;
+static uintptr_t iRam006cd524 = 0;
+static uintptr_t iRam006cd528 = 0;
+static uintptr_t iRam006cd52c = 0;
+static uintptr_t iRam006cd530 = 0;
+static uintptr_t iRam006cd534 = 0;
+static uintptr_t iRam006cd538 = 0;
+static uintptr_t iRam006cd53c = 0;
+static uintptr_t uRam006cd540 = 0;
+
 static int32_t iRam006cb4c0 = 0;
 static int32_t iRam006cb8ec = 0;
 static int32_t iRam006cb8f0 = 0;
@@ -372,8 +408,9 @@ undefined4 BlockMechaSlider::newObject()
 }
 
 // ---- onNotifyVehicleWorld @ 006cd334
-void BlockMechaSlider::onNotifyVehicleWorld(VehicleWorld*, WCoord const&, int)
+void BlockMechaSlider::onNotifyVehicleWorld(VehicleWorld* arg0, WCoord const& arg1, int arg2)
 {
+  auto_006cd334((undefined4)((uintptr_t)this), (int *)((uintptr_t)arg0), (int *)((uintptr_t)&arg1));
 }
 
 // ---- onNotifyWorld @ 006cd544
@@ -387,3 +424,120 @@ static_assert(offsetof(BlockMechaSlider_layout32, f00a8_u32) == 168, "offset mis
 static_assert(offsetof(BlockMechaSlider_layout32, f00ac_u32) == 172, "offset mismatch");
 static_assert(offsetof(BlockMechaSlider_layout32, f00b0_u32) == 176, "offset mismatch");
 static_assert(offsetof(BlockMechaSlider_layout32, _pad_0004) == 4, "offset mismatch");
+
+// addr=006cd334 size=1
+
+static void auto_006cd334(undefined4 param_1, int *param_2, int *param_3){
+  char cVar1;
+  uint uVar2;
+  int *piVar3;
+  int iVar4;
+  uint uVar5;
+  int iVar6;
+  undefined4 uVar7;
+  undefined4 uVar8;
+  int iVar9;
+  int iVar10;
+  
+  uVar2 = (**(code **)(*param_2 + 0x40))(param_2,param_3);
+  uVar2 = uVar2 & 7;
+  iVar10 = iRam006cd524 + 0x6cd35c;
+  iVar9 = *(int *)(iVar10 + iRam006cd528) + uVar2 * 0xc;
+  iVar9 = *(int *)(((param_3[1] + *(int *)(iVar9 + 4)) * 0x14 +
+                    (*(int *)(*(int *)(iVar10 + iRam006cd528) + uVar2 * 0xc) + *param_3) * 400 +
+                    *(int *)(iVar9 + 8) + param_3[2] + 0xb2) * 4 +
+                   *(int *)((intptr_t)param_2 + iRam006cd520) + 4);
+  if (((iVar9 != -4) && (*(short *)(iVar9 + 4) != 0)) && (*(int *)(iVar9 + 0x14) == 0)) {
+    return;
+  }
+  piVar3 = (int *)(**(code **)(*param_2 + 0xa4))(param_2);
+  iVar9 = (**(code **)(*piVar3 + 0x14))(piVar3,param_3);
+  if (iVar9 == 0) {
+    return;
+  }
+  iVar9 = func_0x00a37b90(iVar9,*(undefined4 *)(iVar10 + iRam006cd52c),
+                          *(undefined4 *)(iVar10 + iRam006cd530),0,
+                          *(undefined4 *)(iVar10 + iRam006cd52c),
+                          *(undefined4 *)(iVar10 + iRam006cd530));
+  if (iVar9 == 0) {
+    return;
+  }
+  iVar4 = func_0x00d8c5e0();
+  if (iVar4 == 0) {
+    return;
+  }
+  iVar10 = func_0x00a37b90(iVar4,*(undefined4 *)(iVar10 + iRam006cd534),
+                           *(undefined4 *)(iVar10 + iRam006cd538),0,
+                           *(undefined4 *)(iVar10 + iRam006cd534),
+                           *(undefined4 *)(iVar10 + iRam006cd538));
+  if (iVar10 == 0) {
+    return;
+  }
+  iVar4 = 1;
+  if (*(int *)(iVar9 + 0x68) == 1) {
+code_r0x006cd416:
+    cVar1 = *(char *)((intptr_t)param_2 + iRam006cd53c);
+  }
+  else {
+    iVar4 = func_0x00d8c870(iVar9);
+    if (0 < iVar4) {
+      iVar4 = *(int *)(iVar9 + 0x68);
+      goto code_r0x006cd416;
+    }
+    func_0x00d8c680(iVar9,1);
+    func_0x00d8c934(iVar9,0xffffffff,0xffffffff);
+    iVar4 = *(int *)(iVar9 + 0x68);
+    cVar1 = *(char *)((intptr_t)param_2 + iRam006cd53c);
+  }
+  if (cVar1 == '\0') {
+    uVar7 = func_0x00d8c86c(iVar9);
+    func_0x00d8e2d8(iVar10,uVar7);
+  }
+  if (iVar4 == 1) {
+    uVar5 = func_0x006cb50c(param_2,param_3,uVar2);
+    func_0x00d8e2a4(iVar10,uRam006cd540);
+code_r0x006cd48e:
+    if (uVar5 == 0) goto code_r0x006cd432;
+    iVar9 = func_0x00d8e264(iVar10);
+    if (iVar9 == 0) goto code_r0x006cd49c;
+  }
+  else {
+    if (iVar4 == 3) {
+      iVar4 = *(int *)(iVar9 + 0x70);
+code_r0x006cd4e0:
+      iVar6 = func_0x00d8e2c4(iVar10);
+      uVar5 = (uintptr_t)(iVar4 != 0);
+      uVar7 = func_0x00a379d0(iVar6 + (iVar6 >> 0x1f) ^ iVar6 >> 0x1f);
+      uVar8 = func_0x00a379d0(*(undefined4 *)(iVar9 + 0x6c));
+      uVar7 = func_0x00a37cd0(uVar7,uVar8);
+      func_0x00d8e2a4(iVar10,uVar7);
+      goto code_r0x006cd48e;
+    }
+    if (iVar4 == 2) {
+      iVar4 = *(int *)(iVar9 + 0x84);
+      goto code_r0x006cd4e0;
+    }
+    if (iVar4 == 4) {
+      func_0x00d8e294(iVar10);
+      return;
+    }
+code_r0x006cd432:
+    iVar9 = func_0x00d8e264(iVar10);
+    if (iVar9 != 0) {
+code_r0x006cd49c:
+      func_0x00d8e26c(iVar10);
+      goto code_r0x006cd442;
+    }
+  }
+  func_0x00d8e27c(iVar10);
+code_r0x006cd442:
+  iVar9 = func_0x00d8dff0(iVar10);
+  if (iVar9 == 0) {
+    (**(code **)(*param_2 + 0x50))(param_2,param_3,uVar2 | 8,3);
+    func_0x006cb8f4(param_2,param_3,uVar2);
+  }
+  return;
+}
+
+
+

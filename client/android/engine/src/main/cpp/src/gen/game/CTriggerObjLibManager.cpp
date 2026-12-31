@@ -9,6 +9,37 @@
 #include "gen/net/netrt_globals.h"
 #include "game/World.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00b170d4(int param_1 = 0, int param_2 = 0);
+extern "C" int func_0x00afe69c(...);
+extern "C" int func_0x00b16754(...);
+extern "C" int FUN_00b13474(...);
+extern "C" int FUN_00b17040(...);
+static uintptr_t iRam00b17168 = 0;
+static uintptr_t iRam00b1716c = 0;
+static uintptr_t iRam00b17170 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00b16754(int param_1 = 0, int param_2 = 0);
+extern "C" int func_0x009a703c(...);
+extern "C" int func_0x00b165e8(...);
+extern "C" int func_0x00b18d30(...);
+extern "C" int func_0x00e2ef6c(...);
+static uintptr_t iRam00b167f0 = 0;
+static uintptr_t iRam00b167f4 = 0;
+
 CTriggerObjLibManager::CTriggerObjLibManager()
 {
   *(uint32_t *)((char *)this + 0x0) = 0;
@@ -360,8 +391,9 @@ void CTriggerObjLibManager::onEnterWorld(World*)
 {
 }
 
-void CTriggerObjLibManager::onGotoToolMode(bool, int)
+void CTriggerObjLibManager::onGotoToolMode(bool arg0, int arg1)
 {
+  auto_00b170d4((int)((uintptr_t)this), (int)((uintptr_t)(arg0)));
 }
 
 void CTriggerObjLibManager::onLeaveWorld()
@@ -390,8 +422,9 @@ void CTriggerObjLibManager::onLeaveWorld()
   return;
 }
 
-void CTriggerObjLibManager::onShowOrHideEffect(bool)
+void CTriggerObjLibManager::onShowOrHideEffect(bool arg0)
 {
+  auto_00b16754((int)((uintptr_t)this), (int)((uintptr_t)(arg0)));
 }
 
 // ---- setShowEffectState @ 00b172e0 ----
@@ -425,3 +458,89 @@ static_assert(offsetof(CTriggerObjLibManager_layout32, f003c_u32) == 60, "offset
 static_assert(offsetof(CTriggerObjLibManager_layout32, f0040_u32) == 64, "offset mismatch");
 static_assert(offsetof(CTriggerObjLibManager_layout32, f0044_u8) == 68, "offset mismatch");
 static_assert(offsetof(CTriggerObjLibManager_layout32, _pad_0045) == 69, "offset mismatch");
+
+// addr=00b16754 size=1
+
+static void auto_00b16754(int param_1, int param_2){
+  int iVar1;
+  uint uVar2;
+  code *pcVar3;
+  int *piVar4;
+  
+  if (param_2 == 0) {
+    piVar4 = (int *)(param_1 + 0x38);
+    do {
+      if (*piVar4 != 0) {
+        func_0x009a703c(*piVar4,0);
+      }
+      piVar4 = piVar4 + 1;
+    } while (piVar4 != (int *)(param_1 + 0x44));
+    if (*(int *)(param_1 + 0xc) != 0) {
+      func_0x00b18d30(*(int *)(param_1 + 0xc),0);
+    }
+    pcVar3 = *(code **)(**(int **)(param_1 + 8) + 0xac);
+    if (pcVar3 == *(code **)(iRam00b167f0 + 0xb16790)) {
+      uVar2 = (uintptr_t)*(ushort *)(*(int **)(param_1 + 8) + 0x25);
+    }
+    else {
+      uVar2 = (*pcVar3)();
+    }
+    iVar1 = func_0x00b165e8(param_1,uVar2,0);
+    if (iVar1 != 0) {
+      func_0x00e2ef6c(iVar1,0);
+    }
+  }
+  else {
+    if (*(int *)(param_1 + 0xc) != 0) {
+      func_0x00b18d30(*(int *)(param_1 + 0xc),1);
+    }
+    pcVar3 = *(code **)(**(int **)(param_1 + 8) + 0xac);
+    if (pcVar3 == *(code **)(iRam00b167f4 + 0xb167c6)) {
+      uVar2 = (uintptr_t)*(ushort *)(*(int **)(param_1 + 8) + 0x25);
+    }
+    else {
+      uVar2 = (*pcVar3)();
+    }
+    iVar1 = func_0x00b165e8(param_1,uVar2,0);
+    if (iVar1 != 0) {
+      func_0x00e2ef6c(iVar1,1);
+    }
+  }
+  return;
+}
+
+
+
+
+// addr=00b170d4 size=1
+
+static void auto_00b170d4(int param_1, int param_2){
+  int iVar1;
+  
+  if (param_2 == 0) {
+    *(undefined1 *)(param_1 + 0x44) = *(undefined1 *)(param_1 + 0x45);
+    if (**(int **)(iRam00b17168 + 0xb170ec) != 0) {
+      FUN_00b13474();
+    }
+    FUN_00b17040(param_1,param_1 + 0x28,0);
+  }
+  else {
+    *(undefined1 *)(param_1 + 0x45) = *(undefined1 *)(param_1 + 0x44);
+    *(undefined1 *)(param_1 + 0x44) = 1;
+    FUN_00b17040(param_1,param_1 + 0x28);
+  }
+  func_0x00afe69c(**(undefined4 **)(iRam00b1716c + 0xb1710a),1,3,1,1,1,iRam00b17170 + 0xb1711a);
+  if (*(int **)(param_1 + 8) != (int *)0x0) {
+    iVar1 = (**(code **)(**(int **)(param_1 + 8) + 0x70))();
+    if ((iVar1 == 0) || (*(char *)(param_1 + 0x44) == '\0')) {
+      func_0x00b16754(param_1,0);
+    }
+    else {
+      func_0x00b16754(param_1,1);
+    }
+  }
+  return;
+}
+
+
+

@@ -12,6 +12,37 @@
 #include "game/DefManager.h"
 #include "ogre/core/OgreSingleton.h"
 #include "gen/physics/BlockMaterialMgrBGLoadTask.h"
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_006c6ac8(int param_1 = 0);
+extern "C" int func_0x006c6aa4(...);
+extern "C" int func_0x00a37a00(...);
+extern "C" int func_0x00efa0f0(...);
+extern "C" int FUN_00ea7180(...);
+static uintptr_t iRam006c6bac = 0;
+static uintptr_t iRam006c6bb0 = 0;
+static uintptr_t uRam006c6bb4 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static undefined4 auto_006ca134(int param_1 = 0, int param_2 = 0, undefined4 param_3 = 0, uint param_4 = 0, int param_5 = 0);
+extern "C" int func_0x006c6608(...);
+extern "C" int func_0x006c8414(...);
+extern "C" int func_0x00a379c4(...);
+extern "C" int func_0x00a37a0c(...);
+extern "C" int func_0x00a37c94(...);
+static uintptr_t iRam006ca268 = 0;
 // --- 反编译落地辅助桩 ---
 extern "C" intptr_t stub_func_0x006c80e8(...);
 extern "C" intptr_t stub_func_0x006c6d74(...);
@@ -88,6 +119,7 @@ void BlockMaterialMgr::addRenderMaterial(Ogre::FixedString const &key, RenderBlo
 
 void BlockMaterialMgr::clearOnEndGame()
 {
+  auto_006c6ac8((int)((uintptr_t)this));
 }
 
 int * BlockMaterialMgr::colorTexture(Ogre::TextureData*, Ogre::ColorQuad const&)
@@ -111,8 +143,9 @@ int * BlockMaterialMgr::createRandomRenderMaterial(char const *name, char const 
   return (int *)material;
 }
 
-void BlockMaterialMgr::createRandomRenderTexture(Ogre::TextureData*, int, unsigned int, int)
+void BlockMaterialMgr::createRandomRenderTexture(Ogre::TextureData* arg0, int arg1, unsigned int arg2, int arg3)
 {
+  auto_006ca134((int)((uintptr_t)this), (int)((uintptr_t)arg0), (undefined4)((uintptr_t)(arg1)), (uint)((uintptr_t)(arg2)), (int)((uintptr_t)(arg3)));
 }
 
 int BlockMaterialMgr::createRenderMaterial(char const*, GameMod*, int, BlockDrawType, int, char const*)
@@ -424,3 +457,140 @@ static_assert(offsetof(BlockMaterialMgr_layout32, _pad_0104) == 260, "offset mis
 static_assert(offsetof(BlockMaterialMgr_layout32, _pad_011c) == 284, "offset mismatch");
 static_assert(offsetof(BlockMaterialMgr_layout32, _pad_015c) == 348, "offset mismatch");
 static_assert(offsetof(BlockMaterialMgr_layout32, _pad_0174) == 372, "offset mismatch");
+
+// addr=006ca134 size=1
+
+static undefined4 auto_006ca134(int param_1, int param_2, undefined4 param_3, uint param_4, int param_5){
+  int *piVar1;
+  undefined4 uVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  undefined4 *puVar6;
+  int iVar7;
+  int iVar8;
+  int iVar9;
+  bool bVar10;
+  int iStack_30;
+  int iStack_2c;
+  
+  if (param_2 == 0) {
+    return 0;
+  }
+  iVar7 = param_1 + param_5 * 0x18 + 0x158;
+  iVar5 = *(int *)(iVar7 + 0xc);
+  iVar8 = iVar7 + 8;
+  if (iVar5 != 0) {
+    iVar3 = iVar8;
+    iVar9 = iVar5;
+    do {
+      while (iVar4 = iVar9, param_4 <= *(uint *)(iVar4 + 0x10)) {
+        iVar3 = iVar4;
+        iVar9 = *(int *)(iVar4 + 8);
+        if (*(int *)(iVar4 + 8) == 0) goto code_r0x006ca188;
+      }
+      piVar1 = (int *)(iVar4 + 0xc);
+      iVar4 = iVar3;
+      iVar9 = *piVar1;
+    } while (*piVar1 != 0);
+code_r0x006ca188:
+    if ((iVar8 != iVar4) && (*(uint *)(iVar4 + 0x10) <= param_4)) {
+      iVar3 = iVar8;
+      do {
+        while (iVar9 = iVar5, param_4 <= *(uint *)(iVar9 + 0x10)) {
+          iVar5 = *(int *)(iVar9 + 8);
+          iVar3 = iVar9;
+          if (*(int *)(iVar9 + 8) == 0) goto code_r0x006ca1aa;
+        }
+        piVar1 = (int *)(iVar9 + 0xc);
+        iVar5 = *piVar1;
+        iVar9 = iVar3;
+      } while (*piVar1 != 0);
+code_r0x006ca1aa:
+      if ((iVar8 == iVar9) || (param_4 < *(uint *)(iVar9 + 0x10))) {
+        iVar5 = func_0x00a37a0c(0x18);
+        *(undefined4 *)(iVar5 + 0x14) = 0;
+        *(uint *)(iVar5 + 0x10) = param_4;
+        func_0x006c8414(&iStack_30,iVar7 + 4,iVar9,iVar5 + 0x10);
+        if (iStack_2c == 0) {
+          func_0x00a379c4(iVar5);
+          iVar9 = iStack_30;
+        }
+        else {
+          if ((iStack_30 == 0) && (iVar8 != iStack_2c)) {
+            bVar10 = param_4 < *(uint *)(iStack_2c + 0x10);
+          }
+          else {
+            bVar10 = true;
+          }
+          func_0x00a37c94(bVar10,iVar5,iStack_2c,iVar8);
+          iVar7 = param_1 + param_5 * 0x18;
+          *(int *)(iVar7 + 0x170) = *(int *)(iVar7 + 0x170) + 1;
+          iVar9 = iVar5;
+        }
+      }
+      iVar5 = *(int *)(iVar9 + 0x14);
+      goto code_r0x006ca1b6;
+    }
+  }
+  iVar5 = (param_5 + 1) * 5 + -1;
+code_r0x006ca1b6:
+  puVar6 = (undefined4 *)(iVar5 * 0x18 + *(int *)(iRam006ca268 + 0x6ca1c4));
+  uVar2 = func_0x006c6608(param_1,param_2,param_3,*puVar6,puVar6[1],puVar6[2],puVar6[3],puVar6[4],
+                          puVar6[5]);
+  return uVar2;
+}
+
+
+
+
+// addr=006c6ac8 size=1
+
+static void auto_006c6ac8(int param_1){
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  uint uVar4;
+  int iVar5;
+  
+  iVar5 = param_1 + 0x108;
+  for (iVar3 = *(int *)(param_1 + 0x110); iVar3 != iVar5; iVar3 = func_0x00a37a00(iVar3)) {
+    piVar1 = *(int **)(iVar3 + 0x14);
+    if ((piVar1 != (int *)0x0) && (iVar2 = piVar1[1], piVar1[1] = iVar2 + -1, iVar2 + -1 == 0)) {
+      (**(code **)(*piVar1 + 4))();
+    }
+  }
+  iVar3 = *(int *)(param_1 + 0x10c);
+  while (iVar3 != 0) {
+    func_0x006c6aa4(param_1 + 0x104,*(undefined4 *)(iVar3 + 0xc));
+    iVar2 = *(int *)(iVar3 + 8);
+    FUN_00ea7180(*(undefined4 *)(iVar3 + 0x10));
+    func_0x00a379c4(iVar3);
+    iVar3 = iVar2;
+  }
+  *(int *)(param_1 + 0x110) = iVar5;
+  *(undefined4 *)(param_1 + 0x10c) = 0;
+  *(int *)(param_1 + 0x114) = iVar5;
+  *(undefined4 *)(param_1 + 0x118) = 0;
+  iVar3 = *(int *)(param_1 + 0x134);
+  uVar4 = 0;
+  if (*(int *)(param_1 + 0x138) - iVar3 >> 2 != 0) {
+    do {
+      piVar1 = *(int **)(iVar3 + uVar4 * 4);
+      if (piVar1 != (int *)0x0) {
+        (**(code **)(*piVar1 + 4))();
+        *(undefined4 *)(*(int *)(param_1 + 0x134) + uVar4 * 4) = 0;
+      }
+      iVar3 = *(int *)(param_1 + 0x134);
+      uVar4 = uVar4 + 1;
+    } while (uVar4 < (uintptr_t)(*(int *)(param_1 + 0x138) - iVar3 >> 2));
+  }
+  if (**(int **)(iRam006c6bac + 0x6c6b8a) != 0) {
+    func_0x00efa0f0(**(int **)(iRam006c6bac + 0x6c6b8a),1);
+  }
+  *(undefined4 *)(**(int **)(iRam006c6bb0 + 0x6c6b9e) + 0x54) = uRam006c6bb4;
+  return;
+}
+
+
+

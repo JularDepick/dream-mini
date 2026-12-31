@@ -7,6 +7,21 @@
 #include "gen/game/WCoord.h"
 #include "gen/game/BaseSection.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00dc10e0(int param_1 = 0, int *param_2 = 0, int *param_3 = 0);
+extern "C" int func_0x009c8b1c(...);
+extern "C" int func_0x00abd76c(...);
+extern "C" int func_0x00dc0c8c(...);
+extern "C" int func_0x00dc105c(...);
+static uintptr_t iRam00dc1234 = 0;
+static uintptr_t iRam00dc1238 = 0;
+
 /* 原库常量池 0x00dc16a8 处的字面量 0xfffffd32: init 先给实参加上该值再判零. */
 static int32_t iRam00dc16a8 = (int32_t)0xfffffd32u;
 
@@ -172,8 +187,9 @@ undefined4 BlockHydarmBase::tryExtend(World*, WCoord const&, int)
   return (undefined4)0;
 }
 
-void BlockHydarmBase::updateState(World*, WCoord const&)
+void BlockHydarmBase::updateState(World* arg0, WCoord const& arg1)
 {
+  auto_00dc10e0((int)((uintptr_t)this), (int *)((uintptr_t)arg0), (int *)((uintptr_t)&arg1));
 }
 
 static_assert(sizeof(BlockHydarmBase_layout32) == 172, "sizeof mismatch for BlockHydarmBase");
@@ -183,3 +199,70 @@ static_assert(offsetof(BlockHydarmBase_layout32, f00a8_u8) == 168, "offset misma
 static_assert(offsetof(BlockHydarmBase_layout32, _pad_0004) == 4, "offset mismatch");
 static_assert(offsetof(BlockHydarmBase_layout32, _pad_000c) == 12, "offset mismatch");
 static_assert(offsetof(BlockHydarmBase_layout32, _pad_00a9) == 169, "offset mismatch");
+
+// addr=00dc10e0 size=1
+
+static void auto_00dc10e0(int param_1, int *param_2, int *param_3){
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  undefined4 uVar5;
+  int iVar6;
+  int iVar7;
+  uint uVar8;
+  int iVar9;
+  int iStack_34;
+  int iStack_30;
+  int iStack_2c;
+  
+  uVar1 = (**(code **)(*param_2 + 0x40))(param_2,param_3);
+  uVar8 = uVar1 & 7;
+  if (uVar8 != 7) {
+    iVar2 = func_0x00dc105c(param_1,param_2,param_3,uVar8);
+    if (iVar2 == 0) {
+      if ((intptr_t)(uVar1 << 0x1c) < 0) {
+        (**(code **)(*param_2 + 0x50))(param_2,param_3,uVar8,2);
+        uVar5 = (**(code **)(*param_2 + 0x1c))(param_2);
+        func_0x009c8b1c(uVar5,param_3,*(undefined4 *)(param_1 + 8),1,uVar8);
+      }
+    }
+    else if (-1 < (intptr_t)(uVar1 << 0x1c)) {
+      iVar6 = *(int *)(iRam00dc1234 + 0xdc1126);
+      iVar7 = uVar8 * 0xc;
+      iVar2 = iVar6 + iVar7;
+      iStack_30 = param_3[1] + *(int *)(iVar2 + 4);
+      iStack_2c = param_3[2] + *(int *)(iVar2 + 8);
+      iStack_34 = *param_3 + *(int *)(iVar6 + iVar7);
+      if (iStack_30 - 1U < 0xfe) {
+        iVar9 = 0xd;
+        do {
+          iVar3 = (**(code **)(*param_2 + 0x3c))(param_2,&iStack_34);
+          if (iVar3 == 0) {
+code_r0x00dc1216:
+            uVar5 = (**(code **)(*param_2 + 0x1c))(param_2);
+            func_0x009c8b1c(uVar5,param_3,*(undefined4 *)(param_1 + 8),0,uVar8);
+            return;
+          }
+          iVar4 = func_0x00dc0c8c(iVar3,param_2,&iStack_34,1);
+          if (iVar4 == 0) {
+            return;
+          }
+          iVar3 = func_0x00abd76c(**(undefined4 **)(iRam00dc1238 + 0xdc11ca),iVar3,1);
+          if (*(int *)(iVar3 + 0x1c) == 1) goto code_r0x00dc1216;
+          iVar9 = iVar9 + -1;
+          if (iVar9 == 0) {
+            return;
+          }
+          iStack_30 = iStack_30 + *(int *)(iVar2 + 4);
+          iStack_2c = iStack_2c + *(int *)(iVar2 + 8);
+          iStack_34 = *(int *)(iVar6 + iVar7) + iStack_34;
+        } while (iStack_30 - 1U < 0xfe);
+      }
+    }
+  }
+  return;
+}
+
+
+

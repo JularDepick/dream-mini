@@ -10,6 +10,21 @@
 #include "gen/game/BaseSection.h"
 #include "game/World.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_006d7810(int param_1 = 0, int *param_2 = 0, int *param_3 = 0);
+extern "C" int func_0x006d76d8(...);
+extern "C" int func_0x009c8b1c(...);
+extern "C" int func_0x00abd76c(...);
+extern "C" int func_0x00dc0c8c(...);
+static uintptr_t iRam006d795c = 0;
+static uintptr_t iRam006d7960 = 0;
+
 BlockRangeHydarm::BlockRangeHydarm()
 {
   *(uint8_t *)((char *)this + 0xa8) = 0;
@@ -179,8 +194,9 @@ undefined4 BlockRangeHydarm::tryExtend(World*, WCoord const&, int, int)
   return (undefined4)0;
 }
 
-void BlockRangeHydarm::updateState(World*, WCoord const&)
+void BlockRangeHydarm::updateState(World* arg0, WCoord const& arg1)
 {
+  auto_006d7810((int)((uintptr_t)this), (int *)((uintptr_t)arg0), (int *)((uintptr_t)&arg1));
 }
 
 static_assert(sizeof(BlockRangeHydarm_layout32) == 172, "sizeof mismatch for BlockRangeHydarm");
@@ -190,3 +206,68 @@ static_assert(offsetof(BlockRangeHydarm_layout32, f00a8_u8) == 168, "offset mism
 static_assert(offsetof(BlockRangeHydarm_layout32, _pad_0004) == 4, "offset mismatch");
 static_assert(offsetof(BlockRangeHydarm_layout32, _pad_000c) == 12, "offset mismatch");
 static_assert(offsetof(BlockRangeHydarm_layout32, _pad_00a9) == 169, "offset mismatch");
+
+// addr=006d7810 size=1
+
+static void auto_006d7810(int param_1, int *param_2, int *param_3){
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  undefined4 uVar5;
+  int iVar6;
+  int iVar7;
+  uint uVar8;
+  int iVar9;
+  int iStack_34;
+  int iStack_30;
+  int iStack_2c;
+  
+  uVar1 = (**(code **)(*param_2 + 0x40))(param_2,param_3);
+  uVar8 = uVar1 & 7;
+  if (uVar8 != 7) {
+    iVar2 = func_0x006d76d8(param_1,param_2,param_3,uVar8);
+    if (iVar2 < 1) {
+      if ((iVar2 == 0) && ((intptr_t)(uVar1 << 0x1c) < 0)) {
+        (**(code **)(*param_2 + 0x50))(param_2,param_3,uVar8,2);
+        uVar5 = (**(code **)(*param_2 + 0x1c))(param_2);
+        func_0x009c8b1c(uVar5,param_3,*(undefined4 *)(param_1 + 8),1,uVar8);
+      }
+    }
+    else if (-1 < (intptr_t)(uVar1 << 0x1c)) {
+      iVar6 = *(int *)(iRam006d795c + 0x6d7858);
+      iVar7 = uVar8 * 0xc;
+      iVar2 = iVar6 + iVar7;
+      iStack_30 = param_3[1] + *(int *)(iVar2 + 4);
+      iStack_2c = param_3[2] + *(int *)(iVar2 + 8);
+      iStack_34 = *param_3 + *(int *)(iVar6 + iVar7);
+      if (iStack_30 - 1U < 0xfe) {
+        iVar9 = 0xd;
+        while (iVar3 = (**(code **)(*param_2 + 0x3c))(param_2,&iStack_34), iVar3 != 0) {
+          iVar4 = func_0x00dc0c8c(iVar3,param_2,&iStack_34,1);
+          if (iVar4 == 0) {
+            return;
+          }
+          iVar3 = func_0x00abd76c(**(undefined4 **)(iRam006d7960 + 0x6d78cc),iVar3,1);
+          if (*(int *)(iVar3 + 0x1c) == 1) break;
+          iStack_30 = iStack_30 + *(int *)(iVar2 + 4);
+          iStack_2c = iStack_2c + *(int *)(iVar2 + 8);
+          iVar9 = iVar9 + -1;
+          iStack_34 = iStack_34 + *(int *)(iVar6 + iVar7);
+          if (iVar9 == 0) {
+            return;
+          }
+          if (0xfd < iStack_30 - 1U) {
+            return;
+          }
+        }
+        uVar5 = (**(code **)(*param_2 + 0x1c))(param_2);
+        func_0x009c8b1c(uVar5,param_3,*(undefined4 *)(param_1 + 8),0,uVar8);
+      }
+    }
+  }
+  return;
+}
+
+
+

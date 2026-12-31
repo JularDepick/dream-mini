@@ -5,6 +5,22 @@
 #include "gen/game/BaseSection.h"
 #include "game/World.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_006ec85c(undefined4 param_1 = 0, int *param_2 = 0, int *param_3 = 0, int param_4 = 0, undefined4 param_5 = 0, char param_6 = 0);
+extern "C" int func_0x00997a98(...);
+extern "C" int func_0x00a37a0c(...);
+extern "C" int func_0x00ce4458(...);
+extern "C" int func_0x00d505e4(...);
+extern "C" int func_0x00d680d8(...);
+static uintptr_t iRam006ec92c = 0;
+static uintptr_t iRam006ec930 = 0;
+
 BlockBangalore::BlockBangalore()
 {
 }
@@ -79,8 +95,9 @@ int BlockBangalore::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoo
   return 1;
 }
 
-undefined4 BlockBangalore::checkExplode(World*, WCoord const&, int, ClientActor*, bool)
+undefined4 BlockBangalore::checkExplode(World* arg0, WCoord const& arg1, int arg2, ClientActor* arg3, bool arg4)
 {
+  auto_006ec85c((undefined4)((uintptr_t)this), (int *)((uintptr_t)arg0), (int *)((uintptr_t)&arg1), (int)((uintptr_t)(arg2)), (undefined4)((uintptr_t)arg3), (char)((uintptr_t)(arg4)));
 }
 
 // ---- newObject @ 006c2fd8 ----
@@ -95,3 +112,40 @@ static_assert(sizeof(BlockBangalore_layout32) == 12, "sizeof mismatch for BlockB
 static_assert(offsetof(BlockBangalore_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(BlockBangalore_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(BlockBangalore_layout32, _pad_0004) == 4, "offset mismatch");
+
+// addr=006ec85c size=1
+
+static void auto_006ec85c(undefined4 param_1, int *param_2, int *param_3, int param_4, undefined4 param_5, char param_6){
+  int iVar1;
+  int iVar2;
+  int iStack_24;
+  int iStack_20;
+  int iStack_1c;
+  
+  if (param_4 << 0x1c < 0) {
+    iStack_20 = param_3[1] * 100 + 0x32;
+    iStack_24 = *param_3 * 100 + 0x32;
+    iStack_1c = param_3[2] * 100 + 0x32;
+    iVar1 = func_0x00a37a0c(0x1d8);
+    func_0x00ce4458(iVar1,&iStack_24,param_5,0,0,0x50,4);
+    if (param_6 != '\0') {
+      iVar2 = func_0x00997a98((intptr_t)(((uintptr_t)(*(int *)(iVar1 + 0x1c0) >> 0x1f) >> 0x1e) +
+                                   *(int *)(iVar1 + 0x1c0)) >> 2);
+      *(int *)(iVar1 + 0x1c0) =
+           iVar2 + ((intptr_t)(((uintptr_t)(*(int *)(iVar1 + 0x1c0) >> 0x1f) >> 0x1d) +
+                         *(int *)(iVar1 + 0x1c0)) >> 3);
+    }
+    if (*(code **)(*param_2 + 0xa8) == *(code **)(iRam006ec92c + 0x6ec8d2)) {
+      iVar2 = param_2[0x168];
+    }
+    else {
+      iVar2 = (**(code **)(*param_2 + 0xa8))(param_2);
+    }
+    func_0x00d680d8(iVar2,iVar1);
+    func_0x00d505e4(iVar1,iRam006ec930 + 0x6ec8f2,0x3f800000,0x3f800000,3);
+  }
+  return;
+}
+
+
+

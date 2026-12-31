@@ -21,6 +21,23 @@
 #include "game/gp8_rt.h"
 #include "gen/gnustl_abi.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00f2d1e8(int param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0, undefined4 param_5 = 0);
+extern "C" int func_0x00642454(...);
+extern "C" int func_0x00ea7150(...);
+extern "C" int func_0x00ea7200(...);
+extern "C" int func_0x00f2d070(...);
+extern "C" int func_0x01885140(...);
+extern "C" int func_0x0188556c(...);
+extern "C" int FUN_00ea7180(...);
+static uintptr_t uRam00f2d31c = 0;
+
 extern uint32_t iRam020e2900; /* 原库 0x020e2900 全局单例指针槽 (g_pDisplay) */
 extern "C" int32_t DEFAULT_UI_WIDTH = 0; /* 原库 0x020e2884 全局 UI 宽 */
 extern "C" int32_t DEFAULT_UI_HEIGHT = 0; /* 原库 0x020e2894 全局 UI 高 */
@@ -266,8 +283,9 @@ void ModelView::NormalDraw()
   display->renderSceneToUI(reinterpret_cast<Ogre::GameScene *>(sceneSlot), camera, true);
 }
 
-void ModelView::addBackgroundEffect(char const*, float, float, float)
+void ModelView::addBackgroundEffect(char const* arg0, float arg1, float arg2, float arg3)
 {
+  auto_00f2d1e8((int)((uintptr_t)this), (undefined4)((uintptr_t)arg0), (undefined4)((uintptr_t)(arg1)), (undefined4)((uintptr_t)(arg2)), (undefined4)((uintptr_t)(arg3)));
 }
 
 // ---- bindActorToAnchor @ 00f2b6b4
@@ -1099,3 +1117,76 @@ static_assert(offsetof(ModelView_layout32, f02e8_ptr) == 744, "offset mismatch")
 static_assert(offsetof(ModelView_layout32, f02ec_u32) == 748, "offset mismatch");
 static_assert(offsetof(ModelView_layout32, f02f0_u32) == 752, "offset mismatch");
 static_assert(offsetof(ModelView_layout32, f02f4_u8) == 756, "offset mismatch");
+
+// addr=00f2d1e8 size=1
+
+static void auto_00f2d1e8(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5){
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  undefined4 *puVar5;
+  int iVar6;
+  undefined4 *puVar7;
+  int iVar8;
+  undefined4 uStack_40;
+  int iStack_3c;
+  int iStack_38;
+  int iStack_34;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
+  
+  uStack_40 = 0;
+  func_0x00ea7200(&uStack_40);
+  func_0x01885140(param_3,uRam00f2d31c);
+  iVar1 = func_0x0188556c();
+  func_0x01885140(param_4,uRam00f2d31c);
+  iVar2 = func_0x0188556c();
+  func_0x01885140(param_5,uRam00f2d31c);
+  iVar3 = func_0x0188556c();
+  uStack_30 = 0;
+  uStack_2c = 0;
+  puVar7 = *(undefined4 **)(param_1 + 0x2cc);
+  puVar5 = *(undefined4 **)(param_1 + 0x2d0);
+  iVar6 = ((intptr_t)puVar5 - (intptr_t)puVar7 >> 3) * -0x55555555;
+  iStack_3c = iVar1;
+  iStack_38 = iVar2;
+  iStack_34 = iVar3;
+  if (iVar6 != 0) {
+    iVar8 = 0;
+    do {
+      iVar4 = func_0x00642454(*puVar7,param_2);
+      if ((((iVar4 == 0) && (iVar1 == puVar7[1])) && (iVar2 == puVar7[2])) && (iVar3 == puVar7[3]))
+      {
+        FUN_00ea7180(uStack_40);
+        return;
+      }
+      iVar8 = iVar8 + 1;
+      puVar7 = puVar7 + 6;
+    } while (iVar8 != iVar6);
+  }
+  if (*(undefined4 **)(param_1 + 0x2d4) == puVar5) {
+    func_0x00f2d070(param_1 + 0x2cc,&uStack_40);
+  }
+  else {
+    if (puVar5 == (undefined4 *)0x0) {
+      iVar6 = 0;
+    }
+    else {
+      *puVar5 = uStack_40;
+      func_0x00ea7150();
+      puVar5[1] = iStack_3c;
+      puVar5[2] = iStack_38;
+      puVar5[3] = iStack_34;
+      puVar5[4] = uStack_30;
+      puVar5[5] = uStack_2c;
+      iVar6 = *(int *)(param_1 + 0x2d0);
+    }
+    *(int *)(param_1 + 0x2d0) = iVar6 + 0x18;
+  }
+  FUN_00ea7180(uStack_40);
+  return;
+}
+
+
+
