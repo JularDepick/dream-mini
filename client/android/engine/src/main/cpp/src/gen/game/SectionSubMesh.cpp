@@ -21,6 +21,19 @@
 #ifndef CONCAT44
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
+static void auto_009a9424(int param_1 = 0, undefined4 param_2 = 0, uint param_3 = 0, short *param_4 = 0, int param_5 = 0, int *param_6 = 0, short param_7 = 0);
+static uintptr_t uRam009a9640 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
 static void auto_009a78b4(int param_1 = 0);
 extern "C" int func_0x00e829d8(...);
 extern "C" int func_0x00e82ba0(...);
@@ -212,8 +225,9 @@ void SectionSubMesh::addTriangleList(BlockGeomVert const* arg0, unsigned int arg
   auto_009a91d4((int)((uintptr_t)this), (undefined4)((uintptr_t)arg0), (uint)((uintptr_t)(arg1)), (short *)((uintptr_t)arg2), (int)((uintptr_t)(arg3)), (undefined4 *)((uintptr_t)arg4));
 }
 
-void SectionSubMesh::addTriangleListThread(BlockGeomVert const*, unsigned int, unsigned short const*, unsigned int, WCoord const*, int)
+void SectionSubMesh::addTriangleListThread(BlockGeomVert const* arg0, unsigned int arg1, unsigned short const* arg2, unsigned int arg3, WCoord const* arg4, int arg5)
 {
+  auto_009a9424((int)((uintptr_t)this), (undefined4)((uintptr_t)arg0), (uint)((uintptr_t)(arg1)), (short *)((uintptr_t)arg2), (int)((uintptr_t)(arg3)), (int *)((uintptr_t)arg4), (short)((uintptr_t)(arg5)));
 }
 
 // ---- gcMeshList @ 009a7cb0
@@ -992,6 +1006,119 @@ static void auto_009a78b4(int param_1){
       func_0x0064237c(uVar1,*(undefined4 *)(param_1 + 0xc),
                       *(int *)(param_1 + 0x10) - *(int *)(param_1 + 0xc));
       func_0x00e82c38(*(undefined4 *)(param_1 + 0x24));
+    }
+  }
+  return;
+}
+
+
+
+
+// addr=009a9425 size=1
+
+static void auto_009a9424(int param_1, undefined4 param_2, uint param_3, short *param_4, int param_5, int *param_6, short param_7){
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  uint uVar4;
+  int iVar5;
+  uint uVar6;
+  int iVar7;
+  int iVar8;
+  short *psVar9;
+  uint uVar10;
+  int *piVar11;
+  int aiStack_40 [7];
+  
+  if (param_3 - 1 <= uRam009a9640) {
+    iVar2 = *(int *)(param_1 + 0xc);
+    iVar5 = *(int *)(param_1 + 0x10) - iVar2;
+    uVar4 = (iVar5 >> 2) * -0x33333333;
+    uVar6 = uVar4 + param_3;
+    if (uRam009a9640 < uVar6) {
+      piVar11 = *(int **)(param_1 + 0x30);
+      piVar1 = (int *)(param_1 + 0x30);
+      if (piVar11 == piVar1) {
+code_r0x009a95a6:
+        aiStack_40[1] = 0;
+        aiStack_40[2] = 0;
+        aiStack_40[3] = 0;
+        aiStack_40[4] = 0;
+        aiStack_40[5] = 0;
+        aiStack_40[0] = 0;
+        piVar11 = (int *)func_0x009a9084(piVar1,aiStack_40);
+        func_0x01847f08(piVar11,piVar1);
+        if (aiStack_40[3] != 0) {
+          func_0x018414b4();
+        }
+        if (aiStack_40[0] != 0) {
+          func_0x018414b4();
+        }
+        iVar2 = piVar11[2];
+        uVar10 = 0;
+        uVar4 = (piVar11[3] - iVar2 >> 2) * -0x33333333;
+        iVar5 = 0;
+        uVar6 = param_3;
+      }
+      else {
+        iVar2 = piVar11[2];
+        iVar5 = piVar11[3] - iVar2;
+        while( true ) {
+          uVar4 = (iVar5 >> 2) * -0x33333333;
+          if (uVar4 + param_3 <= uRam009a9640) break;
+          piVar11 = (int *)*piVar11;
+          if (piVar11 == piVar1) goto code_r0x009a95a6;
+          iVar2 = piVar11[2];
+          iVar5 = piVar11[3] - iVar2;
+        }
+        iVar5 = (iVar5 >> 2) * 4;
+        uVar6 = uVar4 + param_3;
+        uVar10 = uVar4;
+      }
+      piVar1 = piVar11 + 5;
+      piVar11 = piVar11 + 2;
+    }
+    else {
+      piVar1 = (int *)(param_1 + 0x18);
+      piVar11 = (int *)(param_1 + 0xc);
+      uVar10 = uVar4;
+    }
+    if (uVar4 < uVar6) {
+      func_0x0077cb1c(piVar11,uVar6 - uVar4);
+    }
+    else if (uVar6 < uVar4) {
+      piVar11[1] = iVar2 + uVar6 * 0x14;
+    }
+    iVar2 = piVar1[1] - *piVar1;
+    uVar4 = iVar2 >> 1;
+    uVar6 = uVar4 + param_5;
+    if (uVar4 < uVar6) {
+      func_0x0077c818(piVar1,param_5);
+    }
+    else if (uVar6 < uVar4) {
+      piVar1[1] = *piVar1 + uVar6 * 2;
+    }
+    func_0x0064237c(*piVar11 + iVar5,param_2,param_3 * 0x14);
+    if (param_6 != (int *)0x0) {
+      iVar7 = *param_6;
+      iVar8 = param_6[1];
+      iVar5 = param_6[2];
+      iVar3 = uVar10 * 0x14;
+      do {
+        psVar9 = (short *)(*piVar11 + iVar3);
+        iVar3 = iVar3 + 0x14;
+        *psVar9 = *psVar9 + (short)((uintptr_t)(iVar7 * 0x640000) >> 0x10);
+        psVar9[1] = (short)iVar8 * 100 + param_7 + psVar9[1];
+        psVar9[2] = psVar9[2] + (short)((uintptr_t)(iVar5 * 0x640000) >> 0x10);
+      } while (iVar3 != (uVar10 + param_3) * 0x14);
+    }
+    if (param_5 != 0) {
+      psVar9 = param_4 + param_5;
+      iVar2 = iVar2 - (intptr_t)param_4;
+      do {
+        *(short *)(*piVar1 + iVar2 + (intptr_t)param_4) = (short)uVar10 + *param_4;
+        param_4 = param_4 + 1;
+      } while (param_4 != psVar9);
     }
   }
   return;

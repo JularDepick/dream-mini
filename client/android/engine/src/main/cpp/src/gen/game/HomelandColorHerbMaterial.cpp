@@ -4,6 +4,26 @@
 #include "gen/th_abi.h"
 #include "gen/game/RenderBlockMaterial.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static undefined4 auto_00dbcdfc(undefined4 param_1 = 0, undefined4 *param_2 = 0, undefined4 *param_3 = 0, int *param_4 = 0, int *param_5 = 0);
+extern "C" int func_0x009d3668(...);
+extern "C" int func_0x009d3774(...);
+extern "C" int func_0x01884efc(...);
+extern "C" int func_0x01885094(...);
+extern "C" int func_0x01885140(...);
+extern "C" int func_0x0188556c(...);
+static uintptr_t uRam00dbce70 = 0;
+static uintptr_t uRam00dbce74 = 0;
+
 // ---- HomelandColorHerbMaterial @ 00dbcdcc ----
 HomelandColorHerbMaterial::HomelandColorHerbMaterial()
 {
@@ -87,8 +107,9 @@ void HomelandColorHerbMaterial::dropBlockAsItem(World* param_2, WCoord const& pa
   return;
 }
 
-int HomelandColorHerbMaterial::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int HomelandColorHerbMaterial::getBlockGeomID(int* arg0, int* arg1, BaseSection* arg2, WCoord const& arg3)
 {
+  return (int)(auto_00dbcdfc((undefined4)((uintptr_t)this), (undefined4 *)((uintptr_t)arg0), (undefined4 *)((uintptr_t)arg1), (int *)((uintptr_t)arg2), (int *)((uintptr_t)&arg3)));
 }
 
 // ---- getProtoBlockGeomID ----
@@ -114,3 +135,28 @@ static_assert(offsetof(HomelandColorHerbMaterial_layout32, f00a8_u32) == 168, "o
 static_assert(offsetof(HomelandColorHerbMaterial_layout32, f00ac_u32) == 172, "offset mismatch");
 static_assert(offsetof(HomelandColorHerbMaterial_layout32, f00b0_u32) == 176, "offset mismatch");
 static_assert(offsetof(HomelandColorHerbMaterial_layout32, _pad_0004) == 4, "offset mismatch");
+
+// addr=00dbcdfd size=1
+
+static undefined4 auto_00dbcdfc(undefined4 param_1, undefined4 *param_2, undefined4 *param_3, int *param_4, int *param_5){
+  undefined4 uVar1;
+  undefined4 extraout_r1;
+  int iVar2;
+  undefined4 uStack_24;
+  int iStack_1c;
+  
+  (**(code **)(*param_4 + 0xc))(&uStack_24,param_4);
+  iVar2 = (uStack_24 + *param_5 + 0x1f) * 0x1f + param_5[2] + iStack_1c;
+  func_0x009d3774(&uStack_24,extraout_r1,iVar2,iVar2 >> 0x1f);
+  *param_2 = 0;
+  func_0x009d3668(&uStack_24);
+  uVar1 = func_0x01885094(((uint16_t)((uint32_t)(uStack_24) >> (8*2))) & 0xf);
+  uVar1 = func_0x01885140(uVar1,uRam00dbce70);
+  func_0x01884efc(uVar1,uRam00dbce74);
+  uVar1 = func_0x0188556c();
+  *param_3 = uVar1;
+  return 1;
+}
+
+
+

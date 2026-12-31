@@ -9,6 +9,38 @@ extern "C" int stub_func_0x01871148(...);
 #include "gen/data/XMLManager.h"
 #include "gen/render/Ogre_Timer.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static undefined4 auto_00f1d930(undefined4 param_1 = 0, int param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0, undefined4 param_5 = 0, undefined4 param_6 = 0, undefined4 param_7 = 0, undefined4 param_8 = 0, undefined4 param_9 = 0, undefined4 param_10 = 0);
+extern "C" int func_0x00ee6ac0(...);
+extern "C" int func_0x00ee6b54(...);
+extern "C" int func_0x00f1d1c0(...);
+extern "C" int func_0x00f1d7a8(...);
+extern "C" int func_0x00f573c8(...);
+extern "C" int func_0x00f6f770(...);
+extern "C" int func_0x01843798(...);
+static uintptr_t iRam00f1d9dc = 0;
+static uintptr_t iRam00f1d9e0 = 0;
+static uintptr_t iRam00f1d9e4 = 0;
+static uintptr_t iRam00f1d9e8 = 0;
+static uintptr_t iRam00f1d9ec = 0;
+static uintptr_t iRam00f1d9f0 = 0;
+static uintptr_t iRam00f1d9f4 = 0;
+static uintptr_t iRam00f1d9f8 = 0;
+static uintptr_t iRam00f1d9fc = 0;
+static uintptr_t iRam00f1da00 = 0;
+static uintptr_t iRam00f1da04 = 0;
+static uintptr_t iRam00f1da08 = 0;
+static uintptr_t iRam00f1da0c = 0;
+
 static int32_t iRam00f1d198 = 0;
 static int32_t iRam00f1d542 = 0;
 static int32_t iRam00f1d570 = 0;
@@ -266,8 +298,9 @@ int GameUI::AppendTOCFile(char const* p1)
 }
 
 // ---- Create @ 00f1d930
-void GameUI::Create(char const*, int, int, int, int, Ogre::UIRenderer*, Ogre::ScriptVM*, UI_PLATFORM, UI_LANG_VER)
+void GameUI::Create(char const* arg0, int arg1, int arg2, int arg3, int arg4, Ogre::UIRenderer* arg5, Ogre::ScriptVM* arg6, UI_PLATFORM arg7, UI_LANG_VER arg8)
 {
+  auto_00f1d930((undefined4)((uintptr_t)this), (int)((uintptr_t)arg0), (undefined4)((uintptr_t)(arg1)), (undefined4)((uintptr_t)(arg2)), (undefined4)((uintptr_t)(arg3)), (undefined4)((uintptr_t)(arg4)), (undefined4)((uintptr_t)arg5), (undefined4)((uintptr_t)arg6), (undefined4)((uintptr_t)&arg7), (undefined4)((uintptr_t)&arg8));
 }
 
 // ---- ForceUpdateUIEditFramePos @ 00f1d338
@@ -582,3 +615,41 @@ static_assert(offsetof(GameUI_layout32, f0018_u32) == 24, "offset mismatch");
 static_assert(offsetof(GameUI_layout32, f001c_u32) == 28, "offset mismatch");
 static_assert(offsetof(GameUI_layout32, f0020_u8) == 32, "offset mismatch");
 static_assert(offsetof(GameUI_layout32, _pad_0021) == 33, "offset mismatch");
+
+// addr=00f1d931 size=1
+
+static undefined4 auto_00f1d930(undefined4 param_1, int param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5, undefined4 param_6, undefined4 param_7, undefined4 param_8, undefined4 param_9, undefined4 param_10){
+  undefined4 uVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  
+  iVar2 = iRam00f1d9dc + 0xf1d93c;
+  **(undefined4 **)(iVar2 + iRam00f1d9e0) = param_9;
+  **(undefined4 **)(iVar2 + iRam00f1d9e4) = param_10;
+  **(undefined4 **)(iVar2 + iRam00f1d9e8) = param_3;
+  **(undefined4 **)(iVar2 + iRam00f1d9ec) = param_4;
+  if (param_2 == 0) {
+    uVar1 = 0;
+  }
+  else {
+    **(undefined4 **)(iVar2 + iRam00f1d9f0) = param_7;
+    puVar3 = *(undefined4 **)(iVar2 + iRam00f1d9f4);
+    *puVar3 = param_8;
+    func_0x00f1d1c0(param_1,param_5,param_6,param_8,param_4);
+    func_0x00ee6b54(*puVar3);
+    func_0x00f6f770();
+    func_0x00ee6ac0(param_8,iRam00f1d9fc + 0xf1d98a,iRam00f1da00 + 0xf1d98e,
+                    **(undefined4 **)(iVar2 + iRam00f1d9f8));
+    func_0x01843798(8);
+    func_0x00f573c8();
+    uVar1 = func_0x01843798(1);
+    **(undefined4 **)(iVar2 + iRam00f1da04) = uVar1;
+    func_0x00ee6ac0(param_8,iRam00f1da08 + 0xf1d9b2,iRam00f1da08 + 0xf1d9b2,uVar1);
+    func_0x00ee6ac0(param_8,iRam00f1da0c + 0xf1d9c0,iRam00f1da0c + 0xf1d9c0,0);
+    uVar1 = func_0x00f1d7a8(param_1,param_2);
+  }
+  return uVar1;
+}
+
+
+

@@ -9,6 +9,22 @@
 #include "gen/game/ContainerOneQuarterBlock.h"
 #include "gen/physics/CollisionDetect.h"
 #include "gen/game/StatisticRainforest.h"
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static undefined4 auto_006d1224(undefined4 param_1 = 0, undefined4 *param_2 = 0, undefined4 *param_3 = 0, int *param_4 = 0, int *param_5 = 0, int param_6 = 0);
+extern "C" int func_0x00706828(...);
+extern "C" int func_0x00a37b90(...);
+static uintptr_t iRam006d12ec = 0;
+static uintptr_t iRam006d12f0 = 0;
 static int32_t iTiWorldContainer = 0; /* 原库 GOT 槽 0x01bb6920, typeinfo for WorldContainer */
 static int32_t iTiContainerOneQuarterBlock = 0; /* 原库 GOT 槽 0x01bb73a8, typeinfo for ContainerOneQuarterBlock */
 
@@ -117,8 +133,9 @@ int BlockOneQuarter::getBlockGeomID(int* a1, int* a2, BaseSection* a3, WCoord co
   return 0;
 }
 
-undefined4 BlockOneQuarter::getBlockGeomIDWithContainer(int*, int*, BaseSection*, WCoord const&, WorldContainer*)
+undefined4 BlockOneQuarter::getBlockGeomIDWithContainer(int* arg0, int* arg1, BaseSection* arg2, WCoord const& arg3, WorldContainer* arg4)
 {
+  auto_006d1224((undefined4)((uintptr_t)this), (undefined4 *)((uintptr_t)arg0), (undefined4 *)((uintptr_t)arg1), (int *)((uintptr_t)arg2), (int *)((uintptr_t)&arg3), (int)((uintptr_t)arg4));
 }
 
 undefined4 BlockOneQuarter::newObject()
@@ -128,3 +145,52 @@ undefined4 BlockOneQuarter::newObject()
 
 static_assert(sizeof(BlockOneQuarter_layout32) == 4, "sizeof mismatch for BlockOneQuarter");
 static_assert(offsetof(BlockOneQuarter_layout32, f0000_vfptr) == 0, "offset mismatch");
+
+// addr=006d1224 size=1
+
+static undefined4 auto_006d1224(undefined4 param_1, undefined4 *param_2, undefined4 *param_3, int *param_4, int *param_5, int param_6){
+  int iVar1;
+  undefined4 uVar2;
+  int *piVar3;
+  code *pcVar4;
+  int iStack_38;
+  int iStack_34;
+  int iStack_30;
+  int iStack_2c;
+  int iStack_28;
+  int iStack_24;
+  
+  (**(code **)(*param_4 + 0x14))(param_4,*param_5,param_5[1],param_5[2]);
+  *param_2 = 0;
+  *param_3 = 0;
+  if (param_6 == 0) {
+    piVar3 = (int *)(**(code **)(*param_4 + 8))(param_4);
+    if (piVar3 == (int *)0x0) {
+      return 1;
+    }
+    iVar1 = (**(code **)(*piVar3 + 0xa4))();
+    if (iVar1 == 0) {
+      return 1;
+    }
+    piVar3 = (int *)(**(code **)(*piVar3 + 0xa4))(piVar3);
+    pcVar4 = *(code **)(*piVar3 + 0x14);
+    (**(code **)(*param_4 + 0xc))(&iStack_38,param_4);
+    iStack_28 = iStack_34 + param_5[1];
+    iStack_24 = iStack_30 + param_5[2];
+    iStack_2c = *param_5 + iStack_38;
+    param_6 = (*pcVar4)(piVar3);
+    if (param_6 == 0) {
+      return 1;
+    }
+  }
+  iVar1 = func_0x00a37b90(param_6,*(undefined4 *)(iRam006d12ec + 0x6d125e),
+                          *(undefined4 *)(iRam006d12f0 + 0x6d1260),0);
+  if (iVar1 == 0) {
+    return 1;
+  }
+  uVar2 = func_0x00706828(iVar1,param_2,param_3);
+  return uVar2;
+}
+
+
+

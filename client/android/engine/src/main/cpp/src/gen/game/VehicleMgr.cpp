@@ -34,6 +34,40 @@
 #ifndef CONCAT44
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
+static void auto_00a8b7c8(undefined4 param_1 = 0, undefined4 param_2 = 0);
+extern "C" int func_0x00a89f34(...);
+static uintptr_t iRam00a8b8e0 = 0;
+static uintptr_t iRam00a8b8e4 = 0;
+static uintptr_t iRam00a8b8e8 = 0;
+static uintptr_t iRam00a8b8ec = 0;
+static uintptr_t iRam00a8b8f0 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00a83220(int param_1 = 0, undefined4 *param_2 = 0);
+static uintptr_t iRam00a833b8 = 0;
+static uintptr_t iRam00a833bc = 0;
+static uintptr_t iRam00a833c0 = 0;
+static uintptr_t iRam00a833c4 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
 static void auto_00a81ba8(int param_1 = 0);
 extern "C" int func_0x00710cd4(...);
 extern "C" int func_0x00a81a6c(...);
@@ -940,8 +974,9 @@ void VehicleMgr::syncPlayerAllVehicleItemid(int uin)
   return;
 }
 
-void VehicleMgr::syncPlayerAllVehicleItemidByHost(_cg_tmpl_std_vector_int_std_allocator_int)
+void VehicleMgr::syncPlayerAllVehicleItemidByHost(_cg_tmpl_std_vector_int_std_allocator_int arg0)
 {
+  auto_00a83220((int)((uintptr_t)this), (undefined4 *)((uintptr_t)&arg0));
 }
 
 // ---- syncPlayerOneVehicleItemid @ 0x00a89ed8 ----
@@ -956,8 +991,9 @@ void VehicleMgr::syncPlayerOneVehicleItemid(int item)
   return;
 }
 
-void VehicleMgr::syncPlayerOneVehicleItemidByHost(int)
+void VehicleMgr::syncPlayerOneVehicleItemidByHost(int arg0)
 {
+  auto_00a8b7c8((undefined4)((uintptr_t)this), (undefined4)((uintptr_t)(arg0)));
 }
 
 static_assert(sizeof(VehicleMgr_layout32) == 236, "sizeof mismatch for VehicleMgr");
@@ -1753,6 +1789,119 @@ static void auto_00a81ba8(int param_1){
   uStack_7c = 0;
   FUN_00eb555c(uVar3,4 - (uintptr_t)((bVar1 & 0xfd) != 0x31),&uStack_70,&iStack_88,&uStack_7c,
                uRam00a8213c,uRam00a82140);
+  return;
+}
+
+
+
+
+// addr=00a83221 size=1
+
+static void auto_00a83220(int param_1, undefined4 *param_2){
+  int iVar1;
+  undefined4 uVar2;
+  undefined4 *puVar3;
+  int iVar4;
+  int iVar5;
+  undefined4 *puVar6;
+  int iVar7;
+  undefined4 uVar8;
+  undefined4 *puVar9;
+  undefined1 auStack_44 [4];
+  undefined1 auStack_40 [4];
+  undefined1 auStack_3c [4];
+  undefined1 auStack_38 [4];
+  int iStack_34;
+  int iStack_30;
+  int aiStack_2c [2];
+  
+  puVar9 = (undefined4 *)*param_2;
+  if (puVar9 != (undefined4 *)param_2[1]) {
+    puVar3 = *(undefined4 **)(iRam00a833b8 + 0xa8324c);
+    iVar4 = *(int *)(iRam00a833bc + 0xa83266);
+    iVar5 = iRam00a833c0 + 0xa83270;
+    do {
+      while( true ) {
+        puVar6 = *(undefined4 **)(param_1 + 0x38);
+        if (puVar6 == *(undefined4 **)(param_1 + 0x3c)) {
+          FUN_006a8958(param_1 + 0x34,puVar9);
+        }
+        else {
+          iVar7 = 0;
+          if (puVar6 != (undefined4 *)0x0) {
+            *puVar6 = *puVar9;
+            iVar7 = *(int *)(param_1 + 0x38);
+          }
+          *(int *)(param_1 + 0x38) = iVar7 + 4;
+        }
+        uVar2 = *puVar9;
+        uVar8 = *puVar3;
+        func_0x018722e4(&iStack_34,iVar5,auStack_44);
+        func_0x018722e4(&iStack_30,iVar5,auStack_40);
+        func_0x018722e4(aiStack_2c,iRam00a833c4 + 0xa832dc,auStack_3c);
+        func_0x00add928(uVar8,uVar2,5,&iStack_34,&iStack_30,aiStack_2c,0);
+        iVar7 = aiStack_2c[0] + -0xc;
+        if ((iVar7 != iVar4) && (iVar1 = func_0x018858cc(aiStack_2c[0] + -4,0xffffffff), iVar1 < 1))
+        {
+          func_0x01871148(iVar7,auStack_38);
+        }
+        iVar7 = iStack_30 + -0xc;
+        if ((iVar7 != iVar4) && (iVar1 = func_0x018858cc(iStack_30 + -4,0xffffffff), iVar1 < 1)) {
+          func_0x01871148(iVar7,aiStack_2c);
+        }
+        iVar7 = iStack_34 + -0xc;
+        if ((iVar7 != iVar4) && (iVar1 = func_0x018858cc(iStack_34 + -4,0xffffffff), iVar1 < 1))
+        break;
+        puVar9 = puVar9 + 1;
+        if (puVar9 == (undefined4 *)param_2[1]) {
+          return;
+        }
+      }
+      func_0x01871148(iVar7,aiStack_2c);
+      puVar9 = puVar9 + 1;
+    } while (puVar9 != (undefined4 *)param_2[1]);
+  }
+  return;
+}
+
+
+
+
+// addr=00a8b7c9 size=1
+
+static void auto_00a8b7c8(undefined4 param_1, undefined4 param_2){
+  undefined4 uVar1;
+  int iVar2;
+  int iVar3;
+  undefined1 auStack_3c [4];
+  undefined1 auStack_38 [4];
+  undefined1 auStack_34 [4];
+  undefined1 auStack_30 [4];
+  int iStack_2c;
+  int iStack_28;
+  int iStack_24;
+  
+  iVar3 = iRam00a8b8e0;
+  func_0x00a89f34(param_1,param_2,0);
+  iVar2 = iRam00a8b8e8 + 0xa8b7ec;
+  uVar1 = **(undefined4 **)(iVar3 + 0xa8b7e4 + iRam00a8b8e4);
+  func_0x018722e4(&iStack_2c,iVar2,auStack_3c);
+  func_0x018722e4(&iStack_28,iVar2,auStack_38);
+  func_0x018722e4(&iStack_24,iRam00a8b8ec + 0xa8b810,auStack_34);
+  func_0x00add928(uVar1,param_2,5,&iStack_2c,&iStack_28,&iStack_24,0);
+  iVar3 = *(int *)(iVar3 + 0xa8b7e4 + iRam00a8b8f0);
+  if ((iStack_24 + -0xc != iVar3) && (iVar2 = func_0x018858cc(iStack_24 + -4,0xffffffff), iVar2 < 1)
+     ) {
+    func_0x01871148(iStack_24 + -0xc,auStack_30);
+  }
+  if ((iStack_28 + -0xc != iVar3) && (iVar2 = func_0x018858cc(iStack_28 + -4,0xffffffff), iVar2 < 1)
+     ) {
+    func_0x01871148(iStack_28 + -0xc,&iStack_24);
+  }
+  if ((iStack_2c + -0xc != iVar3) && (iVar3 = func_0x018858cc(iStack_2c + -4,0xffffffff), iVar3 < 1)
+     ) {
+    func_0x01871148(iStack_2c + -0xc,&iStack_24);
+  }
   return;
 }
 
