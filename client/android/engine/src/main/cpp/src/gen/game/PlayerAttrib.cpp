@@ -16,6 +16,21 @@
 #include "stubs.h"
 
 // --- 自动反编译辅助 ---
+#include "stubs.h"
+typedef uint64_t uint6;
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00cc3804(int param_1 = 0, int *param_2 = 0);
+static uintptr_t uRam00cc38fc = 0;
+
+// --- 自动反编译辅助 ---
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
 #endif
@@ -602,8 +617,9 @@ int32_t PlayerAttrib::getFoodSatLevel()
 }
 
 
-void PlayerAttrib::getItemAttAction(_cg_tmpl_std_vector_int_std_allocator_int&)
+void PlayerAttrib::getItemAttAction(_cg_tmpl_std_vector_int_std_allocator_int& arg0)
 {
+  auto_00cc3804((int)((uintptr_t)this), (int *)((uintptr_t)&arg0));
 }
 
 undefined4 PlayerAttrib::getLevelExp(int)
@@ -1399,6 +1415,94 @@ static void auto_00cc3234(int *param_1, uint param_2, int param_3){
     (**(code **)(*param_1 + 0x30))(param_1,uVar5);
   }
   return;
+}
+
+
+
+
+// addr=00cc3805 size=1
+
+static void auto_00cc3804(int param_1, int *param_2){
+  uint uVar1;
+  uint uVar2;
+  int *piVar3;
+  int *piVar4;
+  uint uVar5;
+  int *piVar6;
+  int iVar7;
+  int *piVar8;
+  int iVar9;
+  int iVar10;
+  int iVar11;
+  int *piStack_2c;
+  
+  uVar1 = uRam00cc38fc;
+  iVar9 = *(int *)(param_1 + 0xdc);
+  do {
+    if (iVar9 == param_1 + 0xd4) {
+      return;
+    }
+    piVar6 = (int *)param_2[1];
+    iVar10 = *(int *)(iVar9 + 0x10) * 0x200 + *(int *)(iVar9 + 0x14);
+    if (piVar6 == (int *)param_2[2]) {
+      piStack_2c = (int *)*param_2;
+      iVar7 = (intptr_t)piVar6 - (intptr_t)piStack_2c;
+      uVar2 = iVar7 >> 2;
+      if (uVar2 == 0) {
+        iVar11 = 4;
+code_r0x00cc386a:
+        piVar3 = (int *)func_0x01843798(iVar11);
+        piStack_2c = (int *)*param_2;
+        piVar6 = (int *)param_2[1];
+        iVar7 = (intptr_t)piVar6 - (intptr_t)piStack_2c;
+        piVar8 = piVar3 + 1;
+      }
+      else {
+        uVar5 = uVar2 * 2;
+        if ((uVar5 < uVar2) || (uVar1 < uVar5)) {
+          iVar11 = -4;
+          goto code_r0x00cc386a;
+        }
+        iVar11 = uVar2 << 3;
+        if (uVar5 != 0) goto code_r0x00cc386a;
+        piVar8 = (int *)&UndefinedInstruction;
+        piVar3 = (int *)0x0;
+      }
+      if ((int *)(iVar7 + (intptr_t)piVar3) != (int *)0x0) {
+        *(int *)(iVar7 + (intptr_t)piVar3) = iVar10;
+        piStack_2c = (int *)*param_2;
+        piVar6 = (int *)param_2[1];
+      }
+      if (piStack_2c != piVar6) {
+        piVar8 = piVar3;
+        piVar4 = piStack_2c;
+        do {
+          if (piVar8 != (int *)0x0) {
+            *piVar8 = *piVar4;
+          }
+          piVar4 = piVar4 + 1;
+          piVar8 = piVar8 + 1;
+        } while (piVar6 != piVar4);
+        piVar8 = (int *)(((intptr_t)piVar6 - (intptr_t)(piStack_2c + 1) & 0xfffffffcU) + 8 + (intptr_t)piVar3);
+        piVar6 = (int *)*param_2;
+      }
+      if (piVar6 != (int *)0x0) {
+        func_0x018414b4();
+      }
+      *param_2 = (intptr_t)piVar3;
+      param_2[1] = (intptr_t)piVar8;
+      param_2[2] = (intptr_t)piVar3 + iVar11;
+    }
+    else {
+      iVar7 = 0;
+      if (piVar6 != (int *)0x0) {
+        *piVar6 = iVar10;
+        iVar7 = param_2[1];
+      }
+      param_2[1] = iVar7 + 4;
+    }
+    iVar9 = func_0x0185ead8(iVar9);
+  } while( true );
 }
 
 

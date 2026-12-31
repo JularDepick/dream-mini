@@ -18,6 +18,21 @@
 #include <map>
 
 // --- 自动反编译辅助 ---
+#include "stubs.h"
+typedef uint64_t uint6;
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_009c2ea8(undefined4 param_1 = 0, int param_2 = 0, int param_3 = 0, int param_4 = 0, char param_5 = 0);
+static uintptr_t iRam009c2f3c = 0;
+
+// --- 自动反编译辅助 ---
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
 #endif
@@ -560,8 +575,9 @@ void BackPack::clearPackByType(int)
   }
 }
 
-void BackPack::consumeOneMaterial(int, int, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int const&, bool)
+void BackPack::consumeOneMaterial(int arg0, int arg1, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int const& arg2, bool arg3)
 {
+  auto_009c2ea8((undefined4)((uintptr_t)this), (int)((uintptr_t)(arg0)), (int)((uintptr_t)(arg1)), (int)((uintptr_t)&arg2), (char)((uintptr_t)(arg3)));
 }
 
 void BackPack::detachContainer(BaseContainer* a1)
@@ -2693,6 +2709,47 @@ static undefined4 auto_009c500c(int param_1, int param_2, undefined4 param_3, un
     }
   }
   return 0;
+}
+
+
+
+
+// addr=009c2ea8 size=1
+
+static void auto_009c2ea8(undefined4 param_1, int param_2, int param_3, int param_4, char param_5){
+  int iVar1;
+  int iVar2;
+  
+  iVar2 = *(int *)(param_4 + 0xc);
+joined_r0x009c2ec2:
+  do {
+    if (iVar2 == param_4 + 4) {
+      return;
+    }
+    if (*(int *)(iVar2 + 0x10) == param_2) {
+      iVar1 = *(int *)(iVar2 + 0x14);
+      if (param_3 <= iVar1) {
+        *(int *)(iVar2 + 0x14) = iVar1 - param_3;
+        iVar2 = func_0x0185ead8(iVar2);
+        goto joined_r0x009c2ec2;
+      }
+code_r0x009c2f2c:
+      param_3 = param_3 - iVar1;
+      *(undefined4 *)(iVar2 + 0x14) = 0;
+    }
+    else if ((((param_5 != '\0') &&
+              (iVar1 = func_0x00add6c8(**(undefined4 **)(iRam009c2f3c + 0x9c2f10),
+                                       *(int *)(iVar2 + 0x10),0), iVar1 != 0)) &&
+             (param_2 == *(int *)(iVar1 + 0x150))) && (0 < *(int *)(iVar1 + 0x150))) {
+      iVar1 = *(int *)(iVar2 + 0x14);
+      if (param_3 <= iVar1) {
+        *(int *)(iVar2 + 0x14) = iVar1 - param_3;
+        return;
+      }
+      goto code_r0x009c2f2c;
+    }
+    iVar2 = func_0x0185ead8(iVar2);
+  } while( true );
 }
 
 

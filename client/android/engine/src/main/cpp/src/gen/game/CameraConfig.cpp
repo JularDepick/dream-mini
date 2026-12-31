@@ -5,6 +5,21 @@
 #include "gen/game/_rebuild32.h"
 #include <cstring>
 
+// --- 自动反编译辅助 ---
+#include "stubs.h"
+typedef uint64_t uint6;
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_0079e000(int param_1 = 0, int *param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0);
+extern "C" int func_0x00a37db0(...);
+
 CameraConfig::CameraConfig()
 {
   *(uint32_t *)((char *)this + 0x0) = 0;
@@ -94,8 +109,9 @@ bool CameraConfig::isEqual(CameraConfig const*)
   return (bool)0;
 }
 
-void CameraConfig::load(FBSave::CustomCameraData const*)
+void CameraConfig::load(FBSave::CustomCameraData const* arg0)
 {
+  auto_0079e000((int)((uintptr_t)this), (int *)((uintptr_t)arg0));
 }
 
 undefined4 CameraConfig::save(flatbuffers::FlatBufferBuilder&)
@@ -154,3 +170,93 @@ static_assert(offsetof(CameraConfig_layout32, f0030_u32) == 48, "offset mismatch
 static_assert(offsetof(CameraConfig_layout32, f0034_u32) == 52, "offset mismatch");
 static_assert(offsetof(CameraConfig_layout32, _pad_0012) == 18, "offset mismatch");
 static_assert(offsetof(CameraConfig_layout32, _pad_001a) == 26, "offset mismatch");
+
+// addr=0079e000 size=1
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+static void auto_0079e000(int param_1, int *param_2, undefined4 param_3, undefined4 param_4){
+  code *pcVar1;
+  uint uVar2;
+  undefined4 uVar3;
+  uint *puVar4;
+  int iVar5;
+  undefined4 *puVar6;
+  undefined4 uVar7;
+  uint uVar8;
+  ushort *puVar9;
+  int iVar10;
+  int *piVar11;
+  ushort uVar12;
+  
+  iVar10 = *param_2;
+  puVar9 = (ushort *)((intptr_t)param_2 - iVar10);
+  uVar12 = *puVar9;
+  if (4 < uVar12) {
+    piVar11 = (int *)((intptr_t)param_2 + (uintptr_t)puVar9[2]);
+    if ((puVar9[2] != 0) && (uVar2 = 0, (intptr_t)piVar11 + *piVar11 != 0)) {
+      while( true ) {
+        piVar11 = (int *)((intptr_t)param_2 + (uintptr_t)puVar9[2]);
+        if (puVar9[2] == 0) {
+                    /* WARNING: Does not return */
+          pcVar1 = (code *)software_udf(0xff,0x79e052);
+          (*pcVar1)();
+        }
+        puVar4 = (uint *)((intptr_t)piVar11 + *piVar11);
+        if (*puVar4 <= uVar2) break;
+        iVar10 = uVar2 + 4;
+        iVar5 = param_1 + uVar2;
+        uVar2 = uVar2 + 1;
+        *(undefined1 *)(iVar5 + 10) = *(undefined1 *)((intptr_t)puVar4 + iVar10);
+        iVar10 = *param_2;
+        puVar9 = (ushort *)((intptr_t)param_2 - iVar10);
+        uVar12 = *puVar9;
+        if (uVar12 < 5) {
+                    /* WARNING: Does not return */
+          pcVar1 = (code *)software_udf(0xff,0x79e04e);
+          (*pcVar1)();
+        }
+      }
+    }
+    if (6 < uVar12) {
+      if (puVar9[3] != 0) {
+        puVar6 = (undefined4 *)((intptr_t)param_2 + (uintptr_t)puVar9[3]);
+        uVar3 = puVar6[1];
+        uVar7 = puVar6[2];
+        *(undefined4 *)(param_1 + 0x1c) = *puVar6;
+        *(undefined4 *)(param_1 + 0x20) = uVar3;
+        *(undefined4 *)(param_1 + 0x24) = uVar7;
+        iVar10 = *param_2;
+      }
+      uVar2 = (uintptr_t)*(ushort *)((intptr_t)param_2 - iVar10);
+      if (8 < uVar2) {
+        uVar8 = (uintptr_t)((ushort *)((intptr_t)param_2 - iVar10))[4];
+        if (uVar8 == 0) {
+          puVar9 = (ushort *)((intptr_t)param_2 - iVar10);
+          uVar12 = *puVar9;
+        }
+        else {
+          puVar6 = (undefined4 *)((intptr_t)param_2 + uVar8);
+          uVar2 = puVar6[1];
+          uVar3 = puVar6[2];
+          *(undefined4 *)(param_1 + 0x28) = *puVar6;
+          *(uint *)(param_1 + 0x2c) = uVar2;
+          *(undefined4 *)(param_1 + 0x30) = uVar3;
+          puVar9 = (ushort *)((intptr_t)param_2 - *param_2);
+          uVar12 = *puVar9;
+        }
+        if ((10 < uVar12) && (uVar8 = (uintptr_t)puVar9[5], uVar8 != 0)) {
+          uVar3 = *(undefined4 *)((intptr_t)param_2 + uVar8);
+          iVar10 = func_0x00a37db0(uVar3,0,uVar2,uVar8,param_4);
+          if (iVar10 == 0) {
+            *(undefined4 *)(param_1 + 0x34) = uVar3;
+          }
+        }
+      }
+    }
+  }
+  return;
+}
+
+
+

@@ -11,14 +11,48 @@
 #include "gen/render/Ogre_PhysXScene.h"
 
 // --- 自动反编译辅助 ---
+#include "stubs.h"
+// AUTO_COMPAT_DEFS
+#undef CONCAT11
+#undef CONCAT12
+#undef CONCAT13
+#undef CONCAT21
+#undef CONCAT22
+#undef CONCAT24
+#undef CONCAT31
+#undef CONCAT44
+#define CONCAT11(a,b) ((uint16_t)((((uint16_t)(uintptr_t)(a))<<8)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT12(a,b) ((uint32_t)((((uint32_t)(uint8_t)(uintptr_t)(a))<<16)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT13(a,b) ((uint32_t)((((uint32_t)(uint8_t)(uintptr_t)(a))<<24)|((uint32_t)(uintptr_t)(b)&0xffffffU)))
+#define CONCAT21(a,b) ((uint32_t)((((uint32_t)(uint16_t)(uintptr_t)(a))<<8)|(uint8_t)(uintptr_t)(b)))
+#define CONCAT22(a,b) ((uint32_t)((((uint32_t)(uint16_t)(uintptr_t)(a))<<16)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT24(a,b) ((uint64_t)((((uint64_t)(uint16_t)(uintptr_t)(a))<<32)|(uint32_t)(uintptr_t)(b)))
+#define CONCAT31(a,b) ((uint32_t)((((uint32_t)(uintptr_t)(a))<<8)|(uint8_t)(uintptr_t)(b)))
+#define CONCAT44(a,b) ((uint64_t)((((uint64_t)(uintptr_t)(a))<<32)|(uint32_t)(uintptr_t)(b)))
+#define CARRY1(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffULL))
+#define CARRY2(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffffULL))
+#define CARRY4(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffffffffULL))
+#define LZCOUNT(x) ((uintptr_t)__builtin_clz((unsigned int)(uintptr_t)(x)))
+#define VectorGetElement(...) ((uintptr_t)0)
+#define VectorMultiplyAccumulate(...) ((void)0)
+#define VectorAdd(...) ((uintptr_t)0)
+#define SatQ(...) ((void)0)
+#define HintPreloadData(...) ((void)0)
+typedef uint64_t uint6;
+
+static void auto_007220c4(int param_1 = 0, int *param_2 = 0);
+extern "C" int FUN_009cac44(...);
+static uintptr_t iRam00722228 = 0;
+
+// --- 自动反编译辅助 ---
 #ifndef CONCAT11
-#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#define CONCAT11(a,b) ((uint16_t)((((uint16_t)(uintptr_t)(a))<<8)|(uint16_t)(uintptr_t)(b)))
 #endif
 #ifndef CONCAT22
-#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#define CONCAT22(a,b) ((uint32_t)((((uint32_t)(uint16_t)(uintptr_t)(a))<<16)|(uint16_t)(uintptr_t)(b)))
 #endif
 #ifndef CONCAT44
-#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#define CONCAT44(a,b) ((uint64_t)(((uint64_t)(uintptr_t)(a))<<32 | (uint32_t)(uintptr_t)(b)))
 #endif
 static void auto_00721c18(int param_1 = 0, int *param_2 = 0);
 extern "C" int FUN_00a379c4(...);
@@ -26,13 +60,13 @@ static uintptr_t iRam00721d38 = 0;
 
 // --- 自动反编译辅助 ---
 #ifndef CONCAT11
-#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#define CONCAT11(a,b) ((uint16_t)((((uint16_t)(uintptr_t)(a))<<8)|(uint16_t)(uintptr_t)(b)))
 #endif
 #ifndef CONCAT22
-#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#define CONCAT22(a,b) ((uint32_t)((((uint32_t)(uint16_t)(uintptr_t)(a))<<16)|(uint16_t)(uintptr_t)(b)))
 #endif
 #ifndef CONCAT44
-#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#define CONCAT44(a,b) ((uint64_t)(((uint64_t)(uintptr_t)(a))<<32 | (uint32_t)(uintptr_t)(b)))
 #endif
 static void auto_00727860(int *param_1 = 0, int param_2 = 0, int param_3 = 0, int param_4 = 0);
 extern "C" int func_0x0072777c(...);
@@ -47,13 +81,13 @@ static uintptr_t uRam00727b3c = 0;
 
 // --- 自动反编译辅助 ---
 #ifndef CONCAT11
-#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#define CONCAT11(a,b) ((uint16_t)((((uint16_t)(uintptr_t)(a))<<8)|(uint16_t)(uintptr_t)(b)))
 #endif
 #ifndef CONCAT22
-#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#define CONCAT22(a,b) ((uint32_t)((((uint32_t)(uint16_t)(uintptr_t)(a))<<16)|(uint16_t)(uintptr_t)(b)))
 #endif
 #ifndef CONCAT44
-#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#define CONCAT44(a,b) ((uint64_t)(((uint64_t)(uintptr_t)(a))<<32 | (uint32_t)(uintptr_t)(b)))
 #endif
 static void auto_0071e670(int param_1 = 0);
 extern "C" int func_0x00a37978(...);
@@ -64,13 +98,13 @@ static uintptr_t iRam0071e77c = 0;
 
 // --- 自动反编译辅助 ---
 #ifndef CONCAT11
-#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#define CONCAT11(a,b) ((uint16_t)((((uint16_t)(uintptr_t)(a))<<8)|(uint16_t)(uintptr_t)(b)))
 #endif
 #ifndef CONCAT22
-#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#define CONCAT22(a,b) ((uint32_t)((((uint32_t)(uint16_t)(uintptr_t)(a))<<16)|(uint16_t)(uintptr_t)(b)))
 #endif
 #ifndef CONCAT44
-#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#define CONCAT44(a,b) ((uint64_t)(((uint64_t)(uintptr_t)(a))<<32 | (uint32_t)(uintptr_t)(b)))
 #endif
 static void auto_0071e560(int param_1 = 0, undefined4 param_2 = 0);
 extern "C" int func_0x00a37990(...);
@@ -344,8 +378,9 @@ int WorldContainerMgr::addDungeonChest(WCoord const&, int, ChunkRandGen*)
   return;
 }
 
-void WorldContainerMgr::doDeleteContainer(WorldContainer*)
+void WorldContainerMgr::doDeleteContainer(WorldContainer* arg0)
 {
+  auto_007220c4((int)((uintptr_t)this), (int *)((uintptr_t)arg0));
 }
 
 void WorldContainerMgr::generateChestItems(_cg_tmpl_std_vector_GenerateItemDesc_std_allocator_GenerateItemDesc& arg0, int arg1, ChunkRandGen* arg2, int arg3)
@@ -902,6 +937,116 @@ code_r0x00721d32:
     piVar1 = (int *)piVar1[5];
   }
   goto code_r0x00721ca0;
+}
+
+
+
+
+// addr=007220c5 size=1
+
+static void auto_007220c4(int param_1, int *param_2){
+  int iVar1;
+  int extraout_r1;
+  int extraout_r1_00;
+  int extraout_r1_01;
+  int extraout_r1_02;
+  int *piVar2;
+  int *piVar3;
+  int iVar4;
+  undefined4 *puVar5;
+  undefined4 *puVar6;
+  int *piVar7;
+  int iVar8;
+  int iVar9;
+  
+  if (param_2 == (int *)0x0) {
+    return;
+  }
+  piVar3 = *(int **)(param_1 + 4);
+  if (piVar3 == (int *)0x0) {
+    return;
+  }
+  iVar1 = (**(code **)(*piVar3 + 8))(piVar3);
+  if (iVar1 == 0) {
+    (**(code **)(*param_2 + 0x70))(param_2);
+  }
+  (**(code **)(*param_2 + 0x38))(param_2);
+  iVar1 = param_2[0xb];
+  iVar9 = param_2[10];
+  iVar4 = param_2[0xc];
+  iVar8 = *(int *)(param_1 + 0x10);
+  puVar5 = *(undefined4 **)(param_1 + 0xc);
+  func_0x00a37c50(iRam00722228 + iVar1 + (iVar9 * 0x1f + iVar4) * 0x1f,iVar8);
+  piVar3 = (int *)puVar5[extraout_r1];
+  while( true ) {
+    if (piVar3 == (int *)0x0) goto code_r0x00722154;
+    if (((iVar9 == *piVar3) && (iVar1 == piVar3[1])) && (iVar4 == piVar3[2])) break;
+    piVar3 = (int *)piVar3[5];
+  }
+  if ((int *)piVar3[4] != param_2) goto code_r0x00722154;
+  func_0x00a37c50(piVar3[3],iVar8);
+  piVar7 = (int *)(uintptr_t)(puVar5 + extraout_r1_02);
+  iVar1 = piVar3[5];
+  piVar2 = (int *)*piVar7;
+  if ((int *)*piVar7 == piVar3) goto code_r0x00722204;
+  while ((int *)piVar2[5] != piVar3) {
+    piVar2 = (int *)piVar2[5];
+  }
+code_r0x007221e6:
+  piVar2[5] = iVar1;
+code_r0x007221e8:
+  FUN_00a379c4(piVar3);
+  *(int *)(param_1 + 0x14) = *(int *)(param_1 + 0x14) + -1;
+code_r0x007221a0:
+  iVar1 = (**(code **)(**(int **)(param_1 + 4) + 0x28))(*(int **)(param_1 + 4),param_2 + 10);
+  if (iVar1 != 0) {
+    FUN_009cac44(iVar1,param_2,1);
+  }
+  return;
+code_r0x00722154:
+  piVar3 = (int *)*puVar5;
+  if (piVar3 == (int *)0x0) {
+    if (iVar8 != 1) {
+      iVar1 = 1;
+      puVar6 = puVar5;
+      do {
+        puVar6 = puVar6 + 1;
+        piVar3 = (int *)*puVar6;
+        if (piVar3 != (int *)0x0) goto code_r0x00722174;
+        iVar1 = iVar1 + 1;
+      } while (iVar1 != iVar8);
+    }
+    goto code_r0x007221a0;
+  }
+code_r0x00722174:
+  if ((int *)piVar3[4] != param_2) {
+    func_0x00a37c50(piVar3[3],iVar8);
+    piVar3 = (int *)piVar3[5];
+    if (piVar3 == (int *)0x0) {
+      iVar1 = extraout_r1_00 + 1;
+      if (iVar1 == iVar8) goto code_r0x007221a0;
+      puVar6 = puVar5 + iVar1;
+      while (piVar3 = (int *)*puVar6, piVar3 == (int *)0x0) {
+        iVar1 = iVar1 + 1;
+        puVar6 = puVar6 + 1;
+        if (iVar1 == iVar8) goto code_r0x007221a0;
+      }
+    }
+    goto code_r0x00722174;
+  }
+  func_0x00a37c50(piVar3[3],iVar8);
+  piVar7 = (int *)(uintptr_t)(puVar5 + extraout_r1_01);
+  iVar1 = piVar3[5];
+  piVar2 = (int *)*piVar7;
+  if (piVar3 != (int *)*piVar7) {
+    while (piVar3 != (int *)piVar2[5]) {
+      piVar2 = (int *)piVar2[5];
+    }
+    goto code_r0x007221e6;
+  }
+code_r0x00722204:
+  *piVar7 = iVar1;
+  goto code_r0x007221e8;
 }
 
 

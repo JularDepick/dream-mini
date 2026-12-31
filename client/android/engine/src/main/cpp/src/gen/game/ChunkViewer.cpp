@@ -8,6 +8,34 @@
 #include <algorithm>
 #include <cstdint>
 
+// --- 自动反编译辅助 ---
+#include "stubs.h"
+// AUTO_COMPAT_DEFS
+#define CARRY1(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffULL))
+#define CARRY2(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffffULL))
+#define CARRY4(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffffffffULL))
+#define LZCOUNT(x) ((uintptr_t)__builtin_clz((unsigned int)(uintptr_t)(x)))
+static inline uintptr_t VectorGetElement(uintptr_t a,uintptr_t b,uintptr_t c,uintptr_t d){return 0;}
+static inline void VectorMultiplyAccumulate(uintptr_t a,uintptr_t b,uintptr_t c,uintptr_t d){}
+static inline uintptr_t VectorAdd(uintptr_t a,uintptr_t b,uintptr_t c,uintptr_t d){return 0;}
+static inline void SatQ(uintptr_t a,uintptr_t b,uintptr_t c){}
+static inline void HintPreloadData(uintptr_t x){}
+typedef uint64_t uint6;
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)((((uint16_t)(uintptr_t)(a))<<8)|(uint16_t)(uintptr_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint32_t)((((uint32_t)(uint16_t)(uintptr_t)(a))<<16)|(uint16_t)(uintptr_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)(((uint64_t)(uintptr_t)(a))<<32 | (uint32_t)(uintptr_t)(b)))
+#endif
+static void auto_0099fab4(undefined4 *param_1 = 0, int param_2 = 0, int param_3 = 0, int param_4 = 0);
+extern "C" int func_0x0099fa00(...);
+static uintptr_t iRam0099fc40 = 0;
+static uintptr_t iRam0099fc44 = 0;
+static uintptr_t iRam0099fc48 = 0;
+
 ChunkViewer::ChunkViewer()
 {
   *(uint32_t *)((char *)this + 0x4) = 0;
@@ -57,8 +85,9 @@ void ChunkViewer::leaveWorld(World* a1)
   return;
 }
 
-void ChunkViewer::makeViewChunks(_cg_tmpl_std_vector_ChunkIndex_std_allocator_ChunkIndex&, int, int, int)
+void ChunkViewer::makeViewChunks(_cg_tmpl_std_vector_ChunkIndex_std_allocator_ChunkIndex& arg0, int arg1, int arg2, int arg3)
 {
+  auto_0099fab4((undefined4 *)((uintptr_t)this), (int)((uintptr_t)&arg0), (int)((uintptr_t)(arg1)), (int)((uintptr_t)(arg2)));
 }
 
 void ChunkViewer::onMoveViewFrustum(World* a1, WCoord const& a2)
@@ -229,3 +258,117 @@ static_assert(offsetof(ChunkViewer_layout32, f0014_u32) == 20, "offset mismatch"
 static_assert(offsetof(ChunkViewer_layout32, f0018_u32) == 24, "offset mismatch");
 static_assert(offsetof(ChunkViewer_layout32, _pad_0000) == 0, "offset mismatch");
 static_assert(offsetof(ChunkViewer_layout32, _pad_0003) == 3, "offset mismatch");
+
+// addr=0099fab4 size=1
+
+static void auto_0099fab4(undefined4 *param_1, int param_2, int param_3, int param_4){
+  uint uVar1;
+  int iVar2;
+  uint uVar3;
+  int *piVar4;
+  int *piVar5;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  int iVar9;
+  uint uVar10;
+  int iVar11;
+  int *piStack_40;
+  int iStack_30;
+  int iStack_2c;
+  
+  piVar4 = (int *)*param_1;
+  piVar5 = (int *)param_1[1];
+  if (param_1[1] - (intptr_t)piVar4 >> 3 != 0) {
+    param_1[1] = (undefined4)(uintptr_t)(piVar4);
+    piVar5 = piVar4;
+  }
+  if ((int *)param_1[2] == piVar5) {
+    iStack_30 = param_2;
+    iStack_2c = param_3;
+    func_0x0099fa00(param_1,&iStack_30);
+  }
+  else {
+    iVar2 = 0;
+    if (piVar5 != (int *)0x0) {
+      *piVar5 = param_2;
+      piVar5[1] = param_3;
+      iVar2 = param_1[1];
+    }
+    param_1[1] = iVar2 + 8;
+  }
+  param_4 = param_4 * 2;
+  if (0 < param_4) {
+    piStack_40 = (int *)param_1[2];
+    iVar9 = 0;
+    iVar8 = 0;
+    iVar11 = 1;
+    piVar5 = (int *)param_1[1];
+    iVar2 = iRam0099fc40 + 0x99fb24;
+    do {
+      uVar10 = (iRam0099fc44 + iVar11) * 2;
+      uVar3 = uVar10;
+      while( true ) {
+        uVar1 = uVar3 + 1;
+        piVar4 = (int *)(iVar2 + (uVar3 & 3) * 8);
+        iVar6 = 0;
+        do {
+          iVar7 = iVar6;
+          iVar8 = iVar8 + *piVar4;
+          iVar9 = iVar9 + piVar4[1];
+          iStack_30 = param_2 + iVar8;
+          iStack_2c = param_3 + iVar9;
+          if (piVar5 == piStack_40) {
+            func_0x0099fa00(param_1,&iStack_30);
+            piVar5 = (int *)param_1[1];
+            piStack_40 = (int *)param_1[2];
+          }
+          else {
+            iVar6 = 0;
+            if (piVar5 != (int *)0x0) {
+              *piVar5 = iStack_30;
+              piVar5[1] = iStack_2c;
+              iVar6 = param_1[1];
+              piStack_40 = (int *)param_1[2];
+            }
+            piVar5 = (int *)(iVar6 + 8);
+            param_1[1] = (undefined4)(uintptr_t)(piVar5);
+          }
+          iVar6 = iVar7 + 1;
+        } while (iVar6 != iVar11);
+        if (uVar1 == uVar10 + 2) break;
+        uVar3 = uVar1;
+      }
+      iVar11 = iVar7 + 2;
+    } while (iVar11 <= param_4);
+    iVar6 = 0;
+    iVar11 = (uVar1 & 3) * 8;
+    iVar2 = iRam0099fc48 + 0x99fba8;
+    while( true ) {
+      iVar8 = iVar8 + *(int *)(iVar2 + iVar11);
+      iVar9 = iVar9 + *(int *)(iVar11 + iVar2 + 4);
+      iStack_30 = param_2 + iVar8;
+      iStack_2c = param_3 + iVar9;
+      if (piVar5 == piStack_40) {
+        func_0x0099fa00(param_1,&iStack_30);
+      }
+      else {
+        iVar7 = 0;
+        if (piVar5 != (int *)0x0) {
+          *piVar5 = iStack_30;
+          piVar5[1] = iStack_2c;
+          iVar7 = param_1[1];
+        }
+        param_1[1] = iVar7 + 8;
+      }
+      iVar6 = iVar6 + 1;
+      if (iVar6 == param_4) break;
+      piStack_40 = (int *)param_1[2];
+      piVar5 = (int *)param_1[1];
+    }
+  }
+  return;
+}
+
+
+

@@ -6,14 +6,46 @@
 #include "gen/game/PlayerStateActive.h"
 
 // --- 自动反编译辅助 ---
+#include "stubs.h"
+// AUTO_COMPAT_DEFS
+#undef CONCAT11
+#undef CONCAT12
+#undef CONCAT13
+#undef CONCAT21
+#undef CONCAT22
+#undef CONCAT24
+#undef CONCAT31
+#undef CONCAT44
+#define CONCAT11(a,b) ((uint16_t)((((uint16_t)(uintptr_t)(a))<<8)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT12(a,b) ((uint32_t)((((uint32_t)(uint8_t)(uintptr_t)(a))<<16)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT13(a,b) ((uint32_t)((((uint32_t)(uint8_t)(uintptr_t)(a))<<24)|((uint32_t)(uintptr_t)(b)&0xffffffU)))
+#define CONCAT21(a,b) ((uint32_t)((((uint32_t)(uint16_t)(uintptr_t)(a))<<8)|(uint8_t)(uintptr_t)(b)))
+#define CONCAT22(a,b) ((uint32_t)((((uint32_t)(uint16_t)(uintptr_t)(a))<<16)|(uint16_t)(uintptr_t)(b)))
+#define CONCAT24(a,b) ((uint64_t)((((uint64_t)(uint16_t)(uintptr_t)(a))<<32)|(uint32_t)(uintptr_t)(b)))
+#define CONCAT31(a,b) ((uint32_t)((((uint32_t)(uintptr_t)(a))<<8)|(uint8_t)(uintptr_t)(b)))
+#define CONCAT44(a,b) ((uint64_t)((((uint64_t)(uintptr_t)(a))<<32)|(uint32_t)(uintptr_t)(b)))
+#define CARRY1(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffULL))
+#define CARRY2(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffffULL))
+#define CARRY4(a,b) ((uint8_t)(((uint64_t)(uintptr_t)(a)+(uint64_t)(uintptr_t)(b))>0xffffffffULL))
+#define LZCOUNT(x) ((uintptr_t)__builtin_clz((unsigned int)(uintptr_t)(x)))
+#define VectorGetElement(...) ((uintptr_t)0)
+#define VectorMultiplyAccumulate(...) ((void)0)
+#define VectorAdd(...) ((uintptr_t)0)
+#define SatQ(...) ((void)0)
+#define HintPreloadData(...) ((void)0)
+typedef uint64_t uint6;
+
+static void auto_00981804(int param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0);
+
+// --- 自动反编译辅助 ---
 #ifndef CONCAT11
-#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#define CONCAT11(a,b) ((uint16_t)((((uint16_t)(uintptr_t)(a))<<8)|(uint16_t)(uintptr_t)(b)))
 #endif
 #ifndef CONCAT22
-#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#define CONCAT22(a,b) ((uint32_t)((((uint32_t)(uint16_t)(uintptr_t)(a))<<16)|(uint16_t)(uintptr_t)(b)))
 #endif
 #ifndef CONCAT44
-#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#define CONCAT44(a,b) ((uint64_t)(((uint64_t)(uintptr_t)(a))<<32 | (uint32_t)(uintptr_t)(b)))
 #endif
 static void auto_00981734(int param_1 = 0, uint param_2 = 0, int param_3 = 0, undefined4 param_4 = 0);
 extern "C" int func_0x00943028(...);
@@ -24,7 +56,6 @@ extern "C" int func_0x009815e8(...);
 extern "C" int func_0x009816dc(...);
 extern "C" int func_0x00ed0994(...);
 extern "C" int func_0x00ed09b4(...);
-extern "C" int func_0x018702cc(...);
 extern "C" int FUN_009817c8(...);
 extern "C" int FUN_00981804(...);
 static uintptr_t iRam009817c4 = 0;
@@ -134,6 +165,7 @@ void PlayerStateManager::unregListen(PLAYERST_TYPE type, int listener)
 
 void PlayerStateManager::updateState()
 {
+  auto_00981804((int)((uintptr_t)this));
 }
 
 static_assert(sizeof(PlayerStateManager_layout32) == 24, "sizeof mismatch for PlayerStateManager");
@@ -234,6 +266,66 @@ code_r0x00981820:
     }
   }
   return;
+}
+
+
+
+
+// addr=00981805 size=1
+
+static void auto_00981804(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4){
+  int iVar1;
+  int iVar2;
+  undefined4 extraout_r1;
+  uint uVar3;
+  int extraout_r2;
+  char *pcVar4;
+  uint uVar5;
+  int iVar6;
+  
+  iVar2 = *(int *)(param_1 + 0x14);
+  iVar1 = *(int *)(param_1 + 0x18);
+  uVar5 = 0;
+  if (iVar1 - iVar2 < 2) {
+    return;
+  }
+  iVar6 = iRam0098187c + 0x98181c;
+  do {
+    pcVar4 = (char *)(iVar2 + uVar5 * 2);
+    if (*pcVar4 == '\0') {
+code_r0x00981824:
+      uVar3 = iVar1 - iVar2 >> 1;
+      if ((intptr_t)uVar3 <= (intptr_t)(uVar5 + 1)) {
+        return;
+      }
+    }
+    else {
+      *pcVar4 = '\0';
+      if (uVar5 != 3) {
+        func_0x00ed0994(iVar6,0x116,2,pcVar4[1],param_4);
+        func_0x00ed09b4(iRam00981880 + 0x981858,uVar5);
+code_r0x00981820:
+        iVar2 = *(int *)(param_1 + 0x14);
+        iVar1 = *(int *)(param_1 + 0x18);
+        goto code_r0x00981824;
+      }
+      if (pcVar4[1] == '\0') goto code_r0x00981820;
+      FUN_009817c8(param_1);
+      iVar2 = *(int *)(param_1 + 0x14);
+      iVar1 = *(int *)(param_1 + 0x18);
+      uVar3 = iVar1 - iVar2 >> 1;
+      if ((intptr_t)uVar3 < 5) {
+        return;
+      }
+    }
+    uVar5 = uVar5 + 1;
+    if (uVar3 <= uVar5) {
+      func_0x018702cc(iRam00981884 + 0x98187a,uVar5);
+      iVar1 = *(int *)(*(int *)(extraout_r2 + 0x7c) * 0x10 + 0x7c);
+      auto_00981804((int)(uintptr_t)(iVar1), (undefined4)(uintptr_t)(extraout_r1), (undefined4)(uintptr_t)(iVar1 << 4,iVar1 << 4,iVar1 << 4,0x98187d));
+      return;
+    }
+  } while( true );
 }
 
 

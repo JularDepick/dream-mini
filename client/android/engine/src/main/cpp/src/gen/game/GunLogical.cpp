@@ -5,6 +5,31 @@
 #include "gen/fullrt.h"
 
 // --- 自动反编译辅助 ---
+#include "stubs.h"
+typedef uint64_t uint6;
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_0096cc30(int *param_1 = 0, undefined4 param_2 = 0);
+extern "C" int func_0x0072ce40(...);
+extern "C" int func_0x01884718(...);
+extern "C" int func_0x01884d40(...);
+extern "C" int func_0x01884d54(...);
+extern "C" int func_0x018854e4(...);
+static uintptr_t iRam0096cd2c = 0;
+static uintptr_t iRam0096cd30 = 0;
+static uintptr_t iRam0096cd34 = 0;
+static uintptr_t uRam0096cd20 = 0;
+static uintptr_t uRam0096cd24 = 0;
+static uintptr_t uRam0096cd28 = 0;
+
+// --- 自动反编译辅助 ---
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
 #endif
@@ -260,8 +285,9 @@ void GunLogical::setZoom(bool arg1)
   return;
 }
 
-void GunLogical::update(float)
+void GunLogical::update(float arg0)
 {
+  auto_0096cc30((int *)((uintptr_t)this), (undefined4)((uintptr_t)(arg0)));
 }
 
 static_assert(sizeof(GunLogical_layout32) == 136, "sizeof mismatch for GunLogical");
@@ -467,6 +493,63 @@ static void auto_0096c928(int *param_1){
     uVar6 = *(undefined4 *)(iVar8 + iVar7);
     uVar1 = func_0x01884ef8(uVar3,uVar1);
     func_0x0072b6b8(uVar6,uVar1,0,6);
+  }
+  return;
+}
+
+
+
+
+// addr=0096cc31 size=1
+
+static void auto_0096cc30(int *param_1, undefined4 param_2){
+  code *pcVar1;
+  undefined4 uVar2;
+  int iVar3;
+  uint uVar4;
+  uint uVar5;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  undefined8 uVar9;
+  
+  iVar7 = *param_1;
+  if (iVar7 != 0) {
+    iVar8 = param_1[4];
+    uVar2 = func_0x01885094((intptr_t)*(short *)(iVar7 + 0x4c));
+    uVar2 = func_0x01884ef8(iVar8,uVar2);
+    iVar3 = func_0x01885520(uVar2,uRam0096cd28);
+    if (iVar3 != 0) {
+      uVar2 = func_0x01885140(param_2,*(undefined4 *)(iVar7 + 0x58));
+      iVar3 = func_0x01884ef8(iVar8,uVar2);
+      param_1[4] = iVar3;
+    }
+    uVar2 = *(undefined4 *)(iVar7 + 0x5c);
+    uVar9 = func_0x01884718(uVar2);
+    iVar7 = func_0x01884d54((intptr_t)uVar9,(intptr_t)((ulonglong)uVar9 >> 0x20),uRam0096cd20,uRam0096cd24);
+    if ((iVar7 != 0) && ((char)param_1[0xc] != '\0')) {
+      if (param_1[1] == 0) {
+                    /* WARNING: Does not return */
+        pcVar1 = (code *)software_udf(0xff,0x96cce6);
+        (*pcVar1)();
+      }
+      iVar3 = func_0x018414c4(param_1[1],*(undefined4 *)(iRam0096cd2c + 0x96cc90),
+                              *(undefined4 *)(iRam0096cd30 + 0x96cc92),0);
+      iVar7 = iRam0096cd34;
+      iVar6 = *(int *)(iVar3 + iRam0096cd34);
+      uVar4 = func_0x01884ef8(*(undefined4 *)(iVar6 + 4),param_1[0xb]);
+      uVar9 = func_0x01884718(uVar4 & 0x7fffffff);
+      iVar8 = func_0x01884d40((intptr_t)uVar9,(intptr_t)((ulonglong)uVar9 >> 0x20),uRam0096cd20,uRam0096cd24);
+      if (iVar8 != 0) {
+        uVar2 = func_0x01885140(param_2,uVar2);
+        func_0x0072ce40(iVar6,0,uVar2);
+        uVar5 = func_0x01884ef8(*(undefined4 *)(*(int *)(iVar3 + iVar7) + 4),param_1[0xb]);
+        iVar7 = func_0x018854e4(uVar4 & 0x7fffffff,uVar5 & 0x7fffffff);
+        if (iVar7 != 0) {
+          *(undefined1 *)(param_1 + 0xc) = 0;
+        }
+      }
+    }
   }
   return;
 }
