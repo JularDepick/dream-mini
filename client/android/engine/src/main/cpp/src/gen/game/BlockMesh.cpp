@@ -2,6 +2,30 @@
 // class: BlockMesh
 #include "gen/game/BlockMesh.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_007849c4(int param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0);
+extern "C" int func_0x00a37e58(...);
+extern "C" int func_0x00e74488(...);
+extern "C" int func_0x00e74ca8(...);
+extern "C" int func_0x00e74ce4(...);
+extern "C" int func_0x00e7d370(...);
+extern "C" int func_0x00e7e8f4(...);
+extern "C" int func_0x00e80410(...);
+extern "C" int func_0x00e82c00(...);
+extern "C" int FUN_00ea7038(...);
+extern "C" int FUN_00ea7180(...);
+static uintptr_t iRam00784b40 = 0;
+static uintptr_t iRam00784b44 = 0;
+
 BlockMesh::BlockMesh()
 {
   *(uint32_t *)((char *)this + 0x13c) = 0;
@@ -24,8 +48,9 @@ void BlockMesh::updateWorldCache()
   MovableObject::updateWorldCache();
 }
 
-void BlockMesh::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
+void BlockMesh::render(Ogre::SceneRenderer* arg0, Ogre::ShaderEnvData const& arg1)
 {
+  auto_007849c4((int)((uintptr_t)this), (undefined4)((uintptr_t)arg0), (undefined4)((uintptr_t)&arg1));
 }
 
 // ---- getModelType @ 0078443c
@@ -148,3 +173,71 @@ static_assert(offsetof(BlockMesh_layout32, _pad_0110) == 272, "offset mismatch")
 static_assert(offsetof(BlockMesh_layout32, _pad_0112) == 274, "offset mismatch");
 static_assert(offsetof(BlockMesh_layout32, _pad_0138) == 312, "offset mismatch");
 static_assert(offsetof(BlockMesh_layout32, _pad_0159) == 345, "offset mismatch");
+
+// addr=007849c4 size=1
+
+static void auto_007849c4(int param_1, undefined4 param_2, undefined4 param_3){
+  undefined4 uVar1;
+  int iVar2;
+  int iVar3;
+  undefined4 uVar4;
+  int iVar5;
+  int iVar6;
+  uint uVar7;
+  undefined4 uStack_3c;
+  undefined4 uStack_38;
+  undefined4 uStack_34;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
+  
+  iVar3 = *(int *)(param_1 + 0x13c);
+  if ((iVar3 != 0) && (iVar6 = *(int *)(iVar3 + 0x114), *(int *)(iVar3 + 0x118) - iVar6 >> 2 != 0))
+  {
+    uVar7 = 0;
+    do {
+      iVar3 = *(int *)(uVar7 * 4 + iVar6);
+      iVar6 = *(int *)(iVar3 + 0x2c);
+      if (((iVar6 != 0) && (*(int *)(iVar3 + 0x24) != 0)) && (*(int *)(iVar3 + 0x28) != 0)) {
+        uStack_38 = *(undefined4 *)(param_1 + 0x128);
+        uStack_34 = *(undefined4 *)(param_1 + 300);
+        uStack_30 = *(undefined4 *)(param_1 + 0x130);
+        uStack_2c = *(undefined4 *)(param_1 + 0x134);
+        uStack_3c = FUN_00ea7038(iRam00784b44 + 0x784af0,0xffffffff);
+        func_0x00e74ca8(iVar6,&uStack_3c,&uStack_38);
+        FUN_00ea7180(uStack_3c);
+        if (*(int *)(param_1 + 0x15c) == 0) {
+          iVar2 = 0;
+        }
+        else {
+          uVar1 = func_0x00e7e8f4(1);
+          iVar2 = func_0x00e74488(iVar6,uVar1);
+          func_0x00e74ce4(iVar6,uVar1,*(undefined4 *)(param_1 + 0x15c),0);
+        }
+        uVar4 = *(undefined4 *)(param_1 + 0x104);
+        uVar1 = func_0x00e82c00(*(undefined4 *)(iVar3 + 0x24));
+        iVar5 = *(int *)(iVar3 + 0x28);
+        func_0x00a37e58(*(undefined4 *)(iVar5 + 0x20),3,4,iVar5,uVar1,*(undefined4 *)(iVar3 + 0x24),
+                        iVar5,4);
+        iVar5 = func_0x00e7d370(param_2,uVar4,param_3,iVar6);
+        if (iVar5 == 0) {
+          return;
+        }
+        if (*(int *)(iVar3 + 0x24) != 0) {
+          *(undefined4 *)(iVar5 + 0x14) = 0;
+          func_0x00e80410(iVar5,param_2,param_1,param_3,0);
+          if (iVar2 != 0) {
+            uStack_3c = FUN_00ea7038(iRam00784b40 + 0x784a8c,0xffffffff);
+            func_0x00e74ce4(iVar6,&uStack_3c,iVar2,0);
+            FUN_00ea7180(uStack_3c);
+          }
+        }
+      }
+      uVar7 = uVar7 + 1;
+      iVar6 = *(int *)(*(int *)(param_1 + 0x13c) + 0x114);
+    } while (uVar7 < (uintptr_t)(*(int *)(*(int *)(param_1 + 0x13c) + 0x118) - iVar6 >> 2));
+  }
+  return;
+}
+
+
+

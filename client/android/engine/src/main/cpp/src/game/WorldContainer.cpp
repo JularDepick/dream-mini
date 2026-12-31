@@ -14,6 +14,47 @@
 #include "gen/game/ContainerBuildBluePrint.h"
 #include "game/DefManager.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00728770(int *param_1 = 0, int param_2 = 0);
+extern "C" int func_0x006f7f74(...);
+extern "C" int func_0x006f7fa8(...);
+extern "C" int func_0x0071f780(...);
+extern "C" int func_0x009df148(...);
+extern "C" int func_0x00ab40c4(...);
+extern "C" int func_0x00ab4520(...);
+extern "C" int func_0x00ab4e30(...);
+extern "C" int func_0x00ab4e4c(...);
+extern "C" int func_0x00ab4eb0(...);
+extern "C" int func_0x00ab746c(...);
+extern "C" int func_0x00afd720(...);
+extern "C" int func_0x00d668b0(...);
+extern "C" int FUN_006424e4(...);
+extern "C" int FUN_00a379d0(...);
+static uintptr_t iRam00728974 = 0;
+static uintptr_t iRam00728978 = 0;
+static uintptr_t iRam00728980 = 0;
+static uintptr_t iRam00728984 = 0;
+static uintptr_t iRam0072898c = 0;
+static uintptr_t iRam00728990 = 0;
+static uintptr_t iRam00728994 = 0;
+static uintptr_t iRam00728998 = 0;
+static uintptr_t iRam0072899c = 0;
+static uintptr_t iRam007289a0 = 0;
+static uintptr_t iRam007289a4 = 0;
+static uintptr_t iRam007289a8 = 0;
+static uintptr_t uRam0072897c = 0;
+static uintptr_t uRam00728988 = 0;
+static uintptr_t uRam007289ac = 0;
+
 extern "C" undefined4 *g_DefManager_singleton;
 
 WorldContainer::WorldContainer()
@@ -38,7 +79,10 @@ WorldContainer::~WorldContainer()
 }
 
 undefined4 WorldContainer::index2Grid(int) { return 0; }
-void WorldContainer::afterChangeGrid(int) {}
+void WorldContainer::afterChangeGrid(int arg0)
+{
+  auto_00728770((int *)((uintptr_t)this), (int)((uintptr_t)(arg0)));
+}
 undefined4 WorldContainer::canPutItem(int) { return 0; }
 void WorldContainer::onAttachUI()
 {
@@ -404,4 +448,87 @@ undefined4 WorldContainer::getObjType() { return 0; }
 undefined4 WorldContainer::getUnionType() { return 0; }
 undefined4 WorldContainer::save(uintptr_t) { return 0; }
 undefined4 WorldContainer::load(uintptr_t) { return 0; }
+
+
+// addr=00728770 size=1
+
+static void auto_00728770(int *param_1, int param_2){
+  int iVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  int *piVar6;
+  undefined4 *puVar7;
+  undefined4 *puVar8;
+  int *piVar9;
+  undefined1 auStack_100 [220];
+  
+  piVar6 = (int *)param_1[8];
+  if (piVar6 != (int *)0x0) {
+    piVar9 = param_1 + 10;
+    iVar1 = (**(code **)(*piVar6 + 0x28))(piVar6,piVar9);
+    if (iVar1 != 0) {
+      *(undefined1 *)(iVar1 + iRam00728974) = 1;
+      iVar1 = (**(code **)(*(int *)param_1[8] + 8))();
+      if ((iVar1 == 0) && (iVar1 = func_0x0071f780(param_1), iVar1 != 0)) {
+        func_0x009df148(param_1[8],piVar9,*(undefined4 *)(iVar1 + 8));
+      }
+    }
+    if (-1 < param_2) {
+      puVar7 = (undefined4 *)param_1[4];
+      for (puVar8 = (undefined4 *)param_1[3]; piVar6 = (int *)param_1[8], puVar8 != puVar7;
+          puVar8 = puVar8 + 1) {
+        while( true ) {
+          uVar2 = (**(code **)(*piVar6 + 0xa8))();
+          piVar6 = (int *)func_0x00d668b0(uVar2,*puVar8);
+          if ((((piVar6 != (int *)0x0) && (piVar6[0x8a] == param_1[10])) &&
+              (piVar6[0x8b] == param_1[0xb])) && (piVar6[0x8c] == param_1[0xc])) break;
+          puVar7 = (undefined4 *)param_1[4];
+          if ((puVar8 + 1 != puVar7) && ((intptr_t)puVar7 - (intptr_t)(puVar8 + 1) >> 2 != 0)) {
+            FUN_006424e4(puVar8);
+            puVar7 = (undefined4 *)param_1[4];
+          }
+          param_1[4] = (intptr_t)(puVar7 + -1);
+          piVar6 = (int *)param_1[8];
+          if (puVar8 == puVar7 + -1) goto code_r0x0072880e;
+        }
+        iVar1 = (**(code **)(*piVar6 + 0x300))();
+        if (iVar1 == 0) {
+          (**(code **)(*piVar6 + iRam00728998))(piVar6,param_2);
+        }
+        else {
+          func_0x00afd720(**(undefined4 **)(iRam00728994 + 0x728900),param_2);
+        }
+        puVar7 = (undefined4 *)param_1[4];
+      }
+code_r0x0072880e:
+      if ((((piVar6 != (int *)0x0) && (iVar1 = (**(code **)(*piVar6 + 8))(), iVar1 == 0)) &&
+          ((((uintptr_t)(iRam00728978 + param_2) <= uRam0072897c ||
+            (((((uintptr_t)(iRam00728980 + param_2) <= uRam0072897c ||
+               ((uintptr_t)(iRam00728984 + param_2) <= uRam00728988)) ||
+              ((uintptr_t)(iRam0072899c + param_2) <= uRam00728988)) ||
+             (((uintptr_t)(iRam007289a0 + param_2) <= uRam0072897c || (iRam007289a4 < param_2)))))) ||
+           ((uintptr_t)(iRam007289a8 + param_2) <= uRam007289ac)))) &&
+         (iVar1 = (**(code **)(*param_1 + 8))(param_1,param_2), iVar1 != 0)) {
+        uVar2 = (**(code **)(*(int *)param_1[8] + 0x3c))((int *)param_1[8],piVar9);
+        func_0x00ab4520(auStack_100);
+        uVar3 = FUN_00a379d0(param_1[10]);
+        uVar4 = FUN_00a379d0(param_1[0xb]);
+        uVar5 = FUN_00a379d0(param_1[0xc]);
+        func_0x00ab4e30(auStack_100,uVar3,uVar4,uVar5);
+        func_0x00ab4eb0(auStack_100,uVar2);
+        uVar2 = func_0x006f7fa8(iVar1);
+        uVar3 = func_0x006f7f74(iVar1);
+        func_0x00ab4e4c(auStack_100,uVar2,uVar3,0xffffffff);
+        func_0x00ab746c(**(undefined4 **)(iRam0072898c + 0x7288b6),iRam00728990 + 0x7288ba,
+                        auStack_100);
+        func_0x00ab40c4(auStack_100);
+      }
+    }
+  }
+  return;
+}
+
+
 

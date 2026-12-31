@@ -16,6 +16,50 @@ using Ogre::GetTimeStamp;
 #include "game/ClientManager.h"
 #include "game/MpGameSurvive.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_009d0278(undefined4 param_1 = 0, int param_2 = 0);
+extern "C" int func_0x00fce154(...);
+extern "C" int func_0x00fce184(...);
+static uintptr_t iRam009d031c = 0;
+static uintptr_t iRam009d0320 = 0;
+static uintptr_t uRam009d0324 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_009cf4c0(undefined4 param_1 = 0, int param_2 = 0);
+extern "C" int func_0x009b4088(...);
+extern "C" int func_0x009cc274(...);
+extern "C" int func_0x009d5bb0(...);
+extern "C" int func_0x009ec23c(...);
+extern "C" int func_0x009eca3c(...);
+extern "C" int func_0x00e02bc8(...);
+extern "C" int func_0x01843798(...);
+extern "C" int FUN_00b0ef90(...);
+static uintptr_t iRam009cf5c4 = 0;
+static uintptr_t iRam009cf5c8 = 0;
+static uintptr_t iRam009cf5d0 = 0;
+static uintptr_t iRam009cf5d4 = 0;
+static uintptr_t iRam009cf5d8 = 0;
+static uintptr_t iRam009cf5dc = 0;
+static uintptr_t uRam009cf5cc = 0;
+
 namespace {
 ChunkIOMgr* gInstance = 0;
 }
@@ -66,7 +110,10 @@ void ChunkIOMgr::onSaveChunk(ChunkIOCmd const& cmd)
 // ---- onSaveCacheChunk @ 009cf628 / onLoadUndoRedoChunk @ 009d0278
 // 这些函数依赖 Chunk/WorldManager/MpGameSurvive/SetBlockChunkCache, 当前骨架保留行为空实现.
 // orig: 0x009cf4c0, 0x009cf5e0, 0x009cf628, 0x009d0278
-void ChunkIOMgr::onLoadChunk(ChunkIOCmd const&) {}
+void ChunkIOMgr::onLoadChunk(ChunkIOCmd const& arg0)
+{
+  auto_009cf4c0((undefined4)((uintptr_t)this), (int)((uintptr_t)&arg0));
+}
 // ---- onLoadCacheChunk @ 009cf5e0
 void ChunkIOMgr::onLoadCacheChunk(ChunkIOCmd const& cmd)
 {
@@ -96,7 +143,10 @@ void ChunkIOMgr::onSaveCacheChunk(ChunkIOCmd const& cmd)
   }
 }
 // ---- onLoadUndoRedoChunk @ 009d0278 (未还原: 38 行)
-void ChunkIOMgr::onLoadUndoRedoChunk(ChunkIOCmd const&) {}
+void ChunkIOMgr::onLoadUndoRedoChunk(ChunkIOCmd const& arg0)
+{
+  auto_009d0278((undefined4)((uintptr_t)this), (int)((uintptr_t)&arg0));
+}
 
 // ---- popCmd @ 009cf6b0
 // orig: 0x009cf6b0
@@ -359,3 +409,107 @@ ChunkOnlyReadReginonFile* ChunkIOMgr::requireSingleOnlyReadChunkFile(
   mOnlyReadRegions.push_back(file);
   return file;
 }
+
+// addr=009cf4c0 size=1
+
+static void auto_009cf4c0(undefined4 param_1, int param_2){
+  int iVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  int *piVar5;
+  
+  iVar4 = iRam009cf5c4 + 0x9cf4d4;
+  piVar5 = *(int **)(iVar4 + iRam009cf5c8);
+  if (*(int *)(param_2 + 4) == 0) {
+    if (*piVar5 == 0) {
+      return;
+    }
+    iVar1 = func_0x009b4088(*piVar5,*(undefined4 *)(param_2 + 8));
+    if (iVar1 == 0) {
+      return;
+    }
+    iVar3 = *(int *)(param_2 + 0x14);
+    if (iVar3 != 0) {
+      piVar2 = (int *)func_0x01843798(0x648);
+      func_0x009cc274(piVar2,iVar1,*(undefined4 *)(param_2 + 0xc),*(undefined4 *)(param_2 + 0x10),0)
+      ;
+      iVar3 = func_0x009d5bb0(piVar2,iVar3 + 0x28,*(undefined4 *)(iVar3 + 0x20),
+                              *(undefined4 *)(iVar3 + 0x24),iVar1,1,uRam009cf5cc);
+      if (iVar3 != 0) {
+        iVar3 = func_0x009eca3c(iVar1,piVar2);
+        if (iVar3 != 0) {
+          func_0x009ec23c(iVar1,piVar2);
+        }
+        if (*(int *)(param_2 + 0x128) == iRam009cf5d4) {
+          *(undefined1 *)((intptr_t)piVar2 + iRam009cf5dc) = 1;
+        }
+        FUN_00b0ef90(**(undefined4 **)(iVar4 + iRam009cf5d8),iVar1,*(undefined4 *)(param_2 + 0xc),
+                     *(undefined4 *)(param_2 + 0x10));
+        return;
+      }
+      (**(code **)(*piVar2 + 8))(piVar2);
+    }
+  }
+  if (*piVar5 != 0) {
+    piVar2 = (int *)func_0x009b4088(*piVar5,*(undefined4 *)(param_2 + 8));
+    if (piVar2 != (int *)0x0) {
+      if (*(code **)(*piVar2 + 0x18) == *(code **)(iVar4 + iRam009cf5d0)) {
+        iVar4 = piVar2[0x166];
+      }
+      else {
+        iVar4 = (**(code **)(*piVar2 + 0x18))();
+      }
+      func_0x00e02bc8(iVar4,*(undefined4 *)(param_2 + 0xc),*(undefined4 *)(param_2 + 0x10));
+    }
+    *(undefined1 *)(*piVar5 + 0x2b4) = 1;
+  }
+  return;
+}
+
+
+
+
+// addr=009d0278 size=1
+
+static void auto_009d0278(undefined4 param_1, int param_2){
+  int iVar1;
+  int *piVar2;
+  undefined4 uVar3;
+  int *piVar4;
+  int iVar5;
+  
+  if (*(int *)(param_2 + 4) == 0) {
+    piVar4 = *(int **)(iRam009d0320 + 0x9d02ae);
+    iVar1 = func_0x009b4088(*piVar4,*(undefined4 *)(param_2 + 8));
+    if (iVar1 == 0) {
+      return;
+    }
+    iVar5 = *(int *)(param_2 + 0x14);
+    if (iVar5 != 0) {
+      piVar2 = (int *)func_0x01843798(0x648);
+      func_0x009cc274(piVar2,iVar1,*(undefined4 *)(param_2 + 0xc),*(undefined4 *)(param_2 + 0x10),0)
+      ;
+      iVar1 = func_0x009d5bb0(piVar2,iVar5 + 0x28,*(undefined4 *)(iVar5 + 0x20),
+                              *(undefined4 *)(iVar5 + 0x24),iVar1,1,uRam009d0324);
+      if (iVar1 == 0) {
+        (**(code **)(*piVar2 + 8))(piVar2);
+      }
+      else {
+        uVar3 = func_0x00fce154();
+        func_0x00fce184(uVar3,*(undefined4 *)(param_2 + 0xc),*(undefined4 *)(param_2 + 0x10),piVar2)
+        ;
+      }
+    }
+  }
+  else {
+    piVar4 = *(int **)(iRam009d031c + 0x9d028e);
+  }
+  if (*piVar4 != 0) {
+    *(undefined1 *)(*piVar4 + 0x2b4) = 1;
+  }
+  return;
+}
+
+
+

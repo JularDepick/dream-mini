@@ -2,6 +2,20 @@
 // class: ActorLavaBall
 #include "gen/game/ActorLavaBall.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00cf0e84(int param_1 = 0, int param_2 = 0);
+extern "C" int func_0x00d4fbec(...);
+extern "C" int func_0x0188434c(...);
+
 ActorLavaBall::ActorLavaBall()
 {
   *(uint32_t *)((char *)this + 0x1dc) = 0;
@@ -76,8 +90,9 @@ void ActorLavaBall::load(uintptr_t p1, int n2)
   return;
 }
 
-void ActorLavaBall::onImpact(IntersectResult*)
+void ActorLavaBall::onImpact(IntersectResult* arg0)
 {
+  auto_00cf0e84((int)((uintptr_t)this), (int)((uintptr_t)arg0));
 }
 
 static_assert(sizeof(ActorLavaBall_layout32) == 480, "sizeof mismatch for ActorLavaBall");
@@ -97,3 +112,39 @@ static_assert(offsetof(ActorLavaBall_layout32, _pad_0094) == 148, "offset mismat
 static_assert(offsetof(ActorLavaBall_layout32, _pad_00ac) == 172, "offset mismatch");
 static_assert(offsetof(ActorLavaBall_layout32, _pad_01c4) == 452, "offset mismatch");
 static_assert(offsetof(ActorLavaBall_layout32, _pad_01d8) == 472, "offset mismatch");
+
+// addr=00cf0e84 size=1
+
+static void auto_00cf0e84(int param_1, int param_2){
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iStack_2c;
+  int iStack_28;
+  int iStack_24;
+  
+  if (*(char *)(param_2 + 1) != '\0') {
+    (**(code **)(**(int **)(param_2 + 0x14) + 0x160))(*(int **)(param_2 + 0x14),200,3,0xffffffff);
+  }
+  (**(code **)(**(int **)(param_1 + 0x90) + 100))
+            (*(int **)(param_1 + 0x90),0,*(int *)(param_1 + 0xa8) + 0x3c,
+             *(undefined4 *)(param_1 + 0x1dc),1,1,0);
+  iVar3 = *(int *)(param_1 + 0xa8);
+  iVar5 = *(int *)(iVar3 + 0x3c);
+  iVar1 = func_0x0188434c(iVar5,100);
+  iVar4 = *(int *)(iVar3 + 0x40);
+  iVar2 = func_0x0188434c(iVar4,100);
+  iVar3 = *(int *)(iVar3 + 0x44);
+  iStack_24 = func_0x0188434c(iVar3,100);
+  iStack_24 = iStack_24 + (iStack_24 * -100 + iVar3 >> 0x1f);
+  iStack_2c = iVar1 + (iVar5 + iVar1 * -100 >> 0x1f);
+  iStack_28 = iVar2 + (iVar2 * -100 + iVar4 >> 0x1f);
+  (**(code **)(**(int **)(param_1 + 0x90) + 0x44))(*(int **)(param_1 + 0x90),&iStack_2c,6,0,3,0);
+  func_0x00d4fbec(param_1,0);
+  return;
+}
+
+
+

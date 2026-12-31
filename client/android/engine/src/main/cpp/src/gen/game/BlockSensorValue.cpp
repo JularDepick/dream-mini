@@ -19,6 +19,22 @@
 #ifndef CONCAT44
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
+static void auto_006e1a54(undefined4 param_1 = 0, int *param_2 = 0, int *param_3 = 0);
+extern "C" int func_0x009a37dc(...);
+extern "C" int func_0x00d23358(...);
+static uintptr_t iRam006e1b44 = 0;
+static uintptr_t iRam006e1b48 = 0;
+static uintptr_t iRam006e1b4c = 0;
+static uintptr_t iRam006e1b50 = 0;
+static uintptr_t iRam006e1b54 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
 static void auto_006e1b58(int param_1 = 0, int *param_2 = 0, int *param_3 = 0);
 extern "C" int func_0x006c615c(...);
 extern "C" int func_0x00a379c4(...);
@@ -239,8 +255,9 @@ undefined4 BlockSensorValue::newObject()
   return (undefined4)0;
 }
 
-void BlockSensorValue::playSensorEffect(World*, WCoord const&)
+void BlockSensorValue::playSensorEffect(World* arg0, WCoord const& arg1)
 {
+  auto_006e1a54((undefined4)((uintptr_t)this), (int *)((uintptr_t)arg0), (int *)((uintptr_t)&arg1));
 }
 
 void BlockSensorValue::sensorBlockType(World* a1, WCoord const& a2)
@@ -321,6 +338,47 @@ static void auto_006e1b58(int param_1, int *param_2, int *param_3){
       if (iVar6 != 0) {
         func_0x00a379c4();
       }
+    }
+  }
+  return;
+}
+
+
+
+
+// addr=006e1a54 size=1
+
+static void auto_006e1a54(undefined4 param_1, int *param_2, int *param_3){
+  int iVar1;
+  undefined4 uVar2;
+  int iStack_38;
+  undefined4 uStack_34;
+  undefined4 uStack_30;
+  int iStack_24;
+  int iStack_20;
+  int iStack_1c;
+  
+  iStack_24 = 0;
+  iStack_20 = 0;
+  iStack_1c = 0;
+  iVar1 = (**(code **)(*param_2 + 0xc))(param_2);
+  if (iVar1 == 0) {
+    iStack_24 = *param_3 * 100 + 0x32;
+    iStack_20 = param_3[1] * 100 + 0x32;
+    iStack_1c = param_3[2] * 100 + 0x32;
+    uVar2 = (**(code **)(*param_2 + 0x20))(param_2);
+    func_0x009a37dc(uVar2,iRam006e1b54 + 0x6e1b3c,&iStack_24,0x14,0,0,1,0x10,0,0xffffffff,0);
+  }
+  else {
+    iVar1 = func_0x00a37b90(param_2,*(undefined4 *)(iRam006e1b44 + 0x6e1a82),
+                            *(undefined4 *)(iRam006e1b48 + 0x6e1a84),0);
+    if (*(int *)(iVar1 + iRam006e1b4c) != 0) {
+      func_0x00d23358(&iStack_38,*(int *)(iVar1 + iRam006e1b4c),*param_3,param_3[1],param_3[2],0);
+      iStack_24 = iStack_38;
+      iStack_20 = uStack_34;
+      iStack_1c = uStack_30;
+      uVar2 = (**(code **)(*param_2 + 0x20))(param_2);
+      func_0x009a37dc(uVar2,iRam006e1b50 + 0x6e1ade,&iStack_24,0x14,0,0,1,0x10,0,0xffffffff,0);
     }
   }
   return;

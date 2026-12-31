@@ -14,6 +14,32 @@
 #ifndef CONCAT44
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
+static void auto_00d12278(int param_1 = 0);
+extern "C" int func_0x00642448(...);
+extern "C" int func_0x006c58d8(...);
+extern "C" int func_0x00ad6298(...);
+extern "C" int func_0x00ec1a70(...);
+extern "C" int func_0x00ec39d0(...);
+extern "C" int func_0x00ed67f0(...);
+extern "C" int func_0x01843798(...);
+extern "C" int func_0x01885094(...);
+extern "C" int func_0x01885140(...);
+extern "C" int func_0x0188556c(...);
+static uintptr_t iRam00d123cc = 0;
+static uintptr_t iRam00d123d4 = 0;
+static uintptr_t iRam00d123d8 = 0;
+static uintptr_t iRam00d123dc = 0;
+static uintptr_t uRam00d123d0 = 0;
+static uintptr_t uRam00d123e0 = 0;
+static uintptr_t uRam00d123e4 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
 static void auto_00d1332c(int *param_1 = 0, uint param_2 = 0, int param_3 = 0, uint param_4 = 0);
 extern "C" int func_0x00cc7a7c(...);
 extern "C" int func_0x00cc811c(...);
@@ -308,6 +334,7 @@ int ActorRocket::create(World*, int, int, int, float, float, float)
 
 undefined4 ActorRocket::init()
 {
+  auto_00d12278((int)((uintptr_t)this));
 }
 
 void ActorRocket::playLoopSound(int a1, char const* a2)
@@ -434,6 +461,79 @@ code_r0x00d1343c:
   iVar1 = (**(code **)(*(int *)param_1[0x24] + 8))();
   if (iVar1 == 0) {
     func_0x00d13060(param_1,0,0);
+  }
+  return;
+}
+
+
+
+
+// addr=00d12278 size=1
+
+static void auto_00d12278(int param_1){
+  int iVar1;
+  undefined4 uVar2;
+  int *piVar3;
+  int iVar4;
+  int iVar5;
+  undefined1 auStack_118 [256];
+  
+  iVar1 = func_0x00ad6298(**(undefined4 **)(iRam00d123cc + 0xd12284),uRam00d123d0,1);
+  if (iVar1 != 0) {
+    iVar5 = *(int *)(param_1 + 0xb0);
+    uVar2 = func_0x01885094((intptr_t)*(short *)(iVar1 + 0xf8));
+    *(undefined4 *)(iVar5 + 0xc) = uVar2;
+    *(undefined4 *)(iVar5 + 8) = uVar2;
+    iVar5 = iRam00d123d4;
+    iVar4 = *(int *)(param_1 + 0xa8);
+    uVar2 = func_0x01885094(*(undefined4 *)(iVar1 + 0x134));
+    func_0x01885140(uVar2,*(undefined4 *)(iVar1 + iVar5));
+    uVar2 = func_0x0188556c();
+    *(undefined4 *)(iVar4 + 0x34) = uVar2;
+    iVar4 = *(int *)(param_1 + 0xa8);
+    uVar2 = func_0x01885094(*(undefined4 *)(iVar1 + 0x138));
+    func_0x01885140(uVar2,*(undefined4 *)(iVar1 + iVar5));
+    uVar2 = func_0x0188556c();
+    *(undefined4 *)(iVar4 + 0x30) = uVar2;
+    iVar4 = *(int *)(param_1 + 0xa8);
+    uVar2 = func_0x01885094(*(undefined4 *)(iVar1 + 300));
+    func_0x01885140(uVar2,*(undefined4 *)(iVar1 + iVar5));
+    uVar2 = func_0x0188556c();
+    *(undefined4 *)(iVar4 + 0x24) = uVar2;
+    uVar2 = func_0x01885094(*(undefined4 *)(iVar1 + 0x128));
+    func_0x01885140(uVar2,*(undefined4 *)(iVar1 + iVar5));
+    uVar2 = func_0x0188556c();
+    iVar5 = iRam00d123d8;
+    *(undefined4 *)(*(int *)(param_1 + 0xa8) + 0x28) = uVar2;
+    func_0x00642448(auStack_118,iVar5 + 0xd1231e,*(undefined4 *)(iVar1 + 0x18));
+    iVar5 = func_0x006c58d8(**(undefined4 **)(iRam00d123dc + 0xd1232c),auStack_118,0,0);
+    *(int *)(param_1 + 0x1b8) = iVar5;
+    uVar2 = uRam00d123e0;
+    if (iVar5 != 0) {
+      iVar4 = 2;
+      *(undefined4 *)(iVar5 + 0x218) = uRam00d123e0;
+      *(undefined4 *)(iVar5 + 0x21c) = uVar2;
+      *(undefined4 *)(iVar5 + 0x220) = uVar2;
+      *(undefined4 *)(iVar5 + 0x224) = 0x3f800000;
+      do {
+        iVar5 = func_0x00ed67f0(*(undefined4 *)(param_1 + 0x1b8),iVar4);
+        if (iVar5 != 0) {
+          *(undefined1 *)(iVar5 + 4) = 0;
+        }
+        iVar4 = iVar4 + 1;
+      } while (iVar4 != 7);
+      uVar2 = func_0x01843798(0x260);
+      func_0x00ec1a70();
+      *(undefined4 *)(param_1 + 0x1bc) = uVar2;
+      func_0x00ec39d0(uVar2,*(undefined4 *)(param_1 + 0x1b8));
+      func_0x00ec2200(*(undefined4 *)(param_1 + 0x1bc),uRam00d123e4,0xffffffff);
+      piVar3 = *(int **)(param_1 + 0x1bc);
+      iVar1 = *(int *)(iVar1 + iRam00d123d4);
+      piVar3[9] = iVar1;
+      piVar3[10] = iVar1;
+      piVar3[0xb] = iVar1;
+      (**(code **)(*piVar3 + 0x44))();
+    }
   }
   return;
 }

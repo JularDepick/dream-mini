@@ -7,6 +7,24 @@
 #include <algorithm>
 #include <vector>
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_006bd5cc(undefined4 *param_1 = 0);
+extern "C" int func_0x00681754(...);
+extern "C" int func_0x0069ba9c(...);
+extern "C" int func_0x006bd108(...);
+extern "C" int func_0x006bd148(...);
+extern "C" int func_0x006bd1cc(...);
+extern "C" int func_0x006bd2b0(...);
+extern "C" int func_0x006bd318(...);
+extern "C" int func_0x00a37d90(...);
+extern "C" int FUN_006bd468(...);
+
 namespace {
 /* AITask 的任务条目: 任务对象指针 + 标志字, 共 8 字节.
    原库存量比较只比指针与标志的低字节. */
@@ -114,6 +132,7 @@ bool AITask::isEntryRunning(AITaskEntry const&)
 
 void AITask::onUpdateTasks()
 {
+  auto_006bd5cc((undefined4 *)((uintptr_t)this));
 }
 
 void AITask::removeTask(AIBase* a1)
@@ -162,3 +181,132 @@ static_assert(offsetof(AITask_layout32, f0028_u32) == 40, "offset mismatch");
 static_assert(offsetof(AITask_layout32, f002c_u32) == 44, "offset mismatch");
 static_assert(offsetof(AITask_layout32, _pad_0000) == 0, "offset mismatch");
 static_assert(offsetof(AITask_layout32, _pad_0003) == 3, "offset mismatch");
+
+// addr=006bd5cc size=1
+
+static void auto_006bd5cc(undefined4 *param_1){
+  int extraout_r1;
+  int iVar1;
+  int *piVar2;
+  int *piVar3;
+  undefined4 *puVar4;
+  
+  if (param_1[0xb] != 0) {
+    iVar1 = param_1[9];
+    param_1[9] = iVar1 + 1;
+    param_1[7] = param_1[6];
+    func_0x00a37d90(iVar1 + 1,param_1[10]);
+    if (extraout_r1 == 0) {
+      piVar2 = (int *)*param_1;
+      if ((int *)param_1[1] != piVar2) {
+        do {
+          piVar3 = (int *)func_0x006bd318(param_1[3],param_1[4],piVar2,0);
+          if ((int *)param_1[4] == piVar3) {
+code_r0x006bd63a:
+            iVar1 = func_0x006bd148(param_1,piVar2);
+            if ((iVar1 != 0) &&
+               ((((int *)*piVar2 != (int *)0x0 &&
+                 (iVar1 = (**(code **)(*(int *)*piVar2 + 0x20))(), iVar1 != 0)) ||
+                (iVar1 = func_0x00681754(param_1[0xb]), iVar1 == 0)))) {
+              iVar1 = (**(code **)(*(int *)*piVar2 + 8))();
+              FUN_006bd468(param_1,param_1[0xb],*piVar2,iVar1);
+              if (iVar1 != 0) {
+                piVar3 = (int *)param_1[4];
+                if (piVar3 == (int *)param_1[5]) {
+                  func_0x006bd1cc(param_1 + 3,piVar2);
+                  piVar3 = (int *)param_1[7];
+                  if (piVar3 == (int *)param_1[8]) goto code_r0x006bd796;
+code_r0x006bd6a0:
+                  iVar1 = 0;
+                  if (piVar3 != (int *)0x0) {
+                    *piVar3 = *piVar2;
+                    piVar3[1] = piVar2[1];
+                    iVar1 = param_1[7];
+                  }
+                  param_1[7] = iVar1 + 8;
+                }
+                else {
+                  iVar1 = 0;
+                  if (piVar3 != (int *)0x0) {
+                    *piVar3 = *piVar2;
+                    piVar3[1] = piVar2[1];
+                    iVar1 = param_1[4];
+                  }
+                  param_1[4] = iVar1 + 8;
+                  piVar3 = (int *)param_1[7];
+                  if (piVar3 != (int *)param_1[8]) goto code_r0x006bd6a0;
+code_r0x006bd796:
+                  func_0x006bd1cc(param_1 + 6,piVar2);
+                }
+                iVar1 = (**(code **)(*(int *)*piVar2 + 0x20))();
+                if ((iVar1 != 0) && (iVar1 = func_0x00681754(param_1[0xb]), iVar1 != 0)) {
+                  func_0x0069ba9c(param_1[0xb]);
+                }
+              }
+            }
+          }
+          else {
+            iVar1 = func_0x006bd148(param_1,piVar3);
+            if ((iVar1 == 0) || (iVar1 = func_0x006bd108(param_1,piVar3), iVar1 == 0)) {
+              if ((int *)*piVar3 != (int *)0x0) {
+                (**(code **)(*(int *)*piVar3 + 0x18))();
+              }
+              func_0x006bd2b0(param_1 + 3,piVar3);
+              goto code_r0x006bd63a;
+            }
+          }
+          piVar2 = piVar2 + 2;
+        } while ((int *)param_1[1] != piVar2);
+      }
+    }
+    else {
+      for (puVar4 = (undefined4 *)param_1[3]; (undefined4 *)param_1[4] != puVar4;
+          puVar4 = (undefined4 *)func_0x006bd2b0(param_1 + 3,puVar4)) {
+        iVar1 = (**(code **)(*(int *)*puVar4 + 0xc))();
+        while (iVar1 != 0) {
+          puVar4 = puVar4 + 2;
+          if ((undefined4 *)param_1[4] == puVar4) goto code_r0x006bd6c6;
+          iVar1 = (**(code **)(*(int *)*puVar4 + 0xc))();
+        }
+        (**(code **)(*(int *)*puVar4 + 0x18))();
+      }
+    }
+code_r0x006bd6c6:
+    piVar3 = (int *)param_1[6];
+    piVar2 = (int *)param_1[7];
+    if (piVar3 != piVar2) {
+      do {
+        if ((int *)*piVar3 != (int *)0x0) {
+          (**(code **)(*(int *)*piVar3 + 0x14))();
+          piVar2 = (int *)param_1[7];
+        }
+        piVar3 = piVar3 + 2;
+      } while (piVar2 != piVar3);
+    }
+    piVar3 = (int *)param_1[3];
+    piVar2 = (int *)param_1[4];
+    if (piVar3 != piVar2) {
+      do {
+        while (*piVar3 != 0) {
+          iVar1 = (**(code **)(*(int *)param_1[0xb] + 0xb4))();
+          if (iVar1 != 0) {
+            piVar2 = (int *)param_1[4];
+            break;
+          }
+          piVar2 = (int *)*piVar3;
+          piVar3 = piVar3 + 2;
+          (**(code **)(*piVar2 + 0x1c))();
+          piVar2 = (int *)param_1[4];
+          if (piVar2 == piVar3) {
+            return;
+          }
+        }
+        piVar3 = piVar3 + 2;
+      } while (piVar2 != piVar3);
+    }
+  }
+  return;
+}
+
+
+

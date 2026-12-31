@@ -10,6 +10,21 @@
 #include "game/gt13_globals.h"
 #include "game/World.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00da3aac(int *param_1 = 0, int *param_2 = 0, undefined4 param_3 = 0);
+extern "C" int func_0x00da3a2c(...);
+static uintptr_t iRam00da3ba4 = 0;
+static uintptr_t iRam00da3ba8 = 0;
+
 BlockElectricUnit::BlockElectricUnit()
 {
   *(uint32_t *)((char *)this + 0xa8) = 0;
@@ -131,8 +146,9 @@ undefined4 BlockElectricUnit::getOutputPowerStrength(World* arg1, WCoord const& 
   return 0xf;
 }
 
-void BlockElectricUnit::updateOnNeighborChange(World*, WCoord const&, int)
+void BlockElectricUnit::updateOnNeighborChange(World* arg0, WCoord const& arg1, int arg2)
 {
+  auto_00da3aac((int *)((uintptr_t)this), (int *)((uintptr_t)arg0), (undefined4)((uintptr_t)&arg1));
 }
 
 // ---- notifyOutputBlocks @ 0x00da3558
@@ -210,3 +226,59 @@ static_assert(offsetof(BlockElectricUnit_layout32, _pad_015c) == 348, "offset mi
 static_assert(offsetof(BlockElectricUnit_layout32, _pad_0168) == 360, "offset mismatch");
 static_assert(offsetof(BlockElectricUnit_layout32, _pad_0178) == 376, "offset mismatch");
 static_assert(offsetof(BlockElectricUnit_layout32, _pad_017c) == 380, "offset mismatch");
+
+// addr=00da3aac size=1
+
+static void auto_00da3aac(int *param_1, int *param_2, undefined4 param_3){
+  uint uVar1;
+  int iVar2;
+  int *piVar3;
+  undefined4 uVar4;
+  code *pcVar5;
+  int iVar6;
+  
+  uVar1 = (**(code **)(*param_2 + 0x40))(param_2,param_3);
+  iVar2 = (**(code **)(*param_1 + 0x15c))(param_1,param_2,param_3,uVar1);
+  if (iVar2 == 0) {
+    iVar2 = (**(code **)(*param_1 + 0x154))(param_1,param_2,param_3,uVar1 & 3);
+    if ((char)param_1[0x2a] == '\0') {
+      if (iVar2 == 0) {
+        return;
+      }
+    }
+    else if (iVar2 != 0) {
+      return;
+    }
+    pcVar5 = *(code **)(iRam00da3ba4 + 0xda3b1a);
+    if (*(code **)(*param_2 + 0x1c) == pcVar5) {
+      piVar3 = *(int **)((intptr_t)param_2 + iRam00da3ba8);
+    }
+    else {
+      piVar3 = (int *)(**(code **)(*param_2 + 0x1c))(param_2);
+    }
+    iVar2 = (**(code **)(*piVar3 + 0x14))(piVar3,param_3,param_1[2]);
+    if (iVar2 == 0) {
+      iVar2 = func_0x00da3a2c(param_1,param_2,param_3,uVar1);
+      if (iVar2 == 0) {
+        iVar2 = ((char)param_1[0x2a] == '\0') - 2;
+      }
+      else {
+        iVar2 = -3;
+      }
+      if (*(code **)(*param_2 + 0x1c) == pcVar5) {
+        piVar3 = *(int **)((intptr_t)param_2 + iRam00da3ba8);
+      }
+      else {
+        piVar3 = (int *)(**(code **)(*param_2 + 0x1c))(param_2);
+      }
+      pcVar5 = *(code **)(*piVar3 + 0xc);
+      iVar6 = param_1[2];
+      uVar4 = (**(code **)(*param_1 + 0x16c))(param_1,uVar1);
+      (*pcVar5)(piVar3,param_3,iVar6,uVar4,iVar2);
+    }
+  }
+  return;
+}
+
+
+

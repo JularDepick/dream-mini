@@ -26,6 +26,21 @@
 #include "ogre/core/OgreSingleton.h"
 #include "gen/game/EffectManager.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00939e58(int param_1 = 0, int param_2 = 0);
+extern "C" int func_0x01843798(...);
+extern "C" int func_0x0185ebb0(...);
+extern "C" int func_0x0185ec2c(...);
+
 #define BASE ((ClientPlayer_base_fields *)(void *)this)
 #define SELF ((ClientPlayer_own_fields *)(void *)(&_own))
 
@@ -1073,8 +1088,9 @@ void ClientPlayer::randomSelect(int *param_2, int param_3)
 //@END
 
 //@FUNC 0x939e58 addDirtyIndex
-void ClientPlayer::addDirtyIndex(int param_2)
+void ClientPlayer::addDirtyIndex(int arg0)
 {
+  auto_00939e58((int)((uintptr_t)this), (int)((uintptr_t)(arg0)));
 }
 //@END
 
@@ -16937,3 +16953,67 @@ undefined4 ClientPlayer::writeLetters(int n, void *s)
   return 0;
 }
 //@END
+
+// addr=00939e58 size=1
+
+static void auto_00939e58(int param_1, int param_2){
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int *piVar4;
+  bool bVar5;
+  int iVar6;
+  
+  piVar4 = *(int **)(param_1 + 0x90);
+  if (piVar4 == (int *)0x0) {
+    return;
+  }
+  iVar1 = (**(code **)(*piVar4 + 8))(piVar4);
+  if (iVar1 != 0) {
+    return;
+  }
+  iVar6 = param_1 + 0x214;
+  iVar1 = *(int *)(param_1 + 0x218);
+  if (*(int *)(param_1 + 0x218) == 0) {
+    iVar1 = iVar6;
+code_r0x00939eb2:
+    if (*(int *)(param_1 + 0x21c) == iVar1) goto code_r0x00939ecc;
+    iVar2 = func_0x0185ebb0(iVar1);
+    iVar2 = *(int *)(iVar2 + 0x10);
+  }
+  else {
+    while( true ) {
+      iVar2 = *(int *)(iVar1 + 0x10);
+      if (param_2 < iVar2) {
+        iVar3 = *(int *)(iVar1 + 8);
+      }
+      else {
+        iVar3 = *(int *)(iVar1 + 0xc);
+      }
+      if (iVar3 == 0) break;
+      iVar1 = iVar3;
+    }
+    if (param_2 < iVar2) goto code_r0x00939eb2;
+  }
+  if (param_2 <= iVar2) {
+    return;
+  }
+  if (iVar1 == 0) {
+    return;
+  }
+code_r0x00939ecc:
+  if (iVar6 == iVar1) {
+    bVar5 = true;
+  }
+  else {
+    bVar5 = param_2 < *(int *)(iVar1 + 0x10);
+  }
+  iVar2 = func_0x01843798(0x14);
+  *(int *)(iVar2 + 0x10) = param_2;
+  func_0x0185ec2c(bVar5,iVar2,iVar1,iVar6);
+  *(int *)(param_1 + 0x224) = *(int *)(param_1 + 0x224) + 1;
+  return;
+}
+
+
+

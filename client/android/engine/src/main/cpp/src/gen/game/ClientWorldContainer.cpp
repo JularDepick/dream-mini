@@ -8,6 +8,43 @@
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
 #endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_006fb668(int param_1 = 0, undefined4 param_2 = 0);
+extern "C" int func_0x0088ad64(...);
+extern "C" int func_0x0088add8(...);
+extern "C" int FUN_00a37b90(...);
+static uintptr_t iRam006fb75c = 0;
+static uintptr_t iRam006fb760 = 0;
+static uintptr_t iRam006fb764 = 0;
+static uintptr_t uRam006fb768 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_006fb564(int param_1 = 0, undefined4 param_2 = 0);
+extern "C" int func_0x00887d34(...);
+extern "C" int func_0x00887df8(...);
+extern "C" int func_0x00d679ec(...);
+static uintptr_t iRam006fb65c = 0;
+static uintptr_t iRam006fb664 = 0;
+static uintptr_t uRam006fb660 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
 #ifndef CONCAT44
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
@@ -157,8 +194,9 @@ undefined4 ClientWorldContainer::getVehicleBuildInfo()
   return (undefined4)0;
 }
 
-void ClientWorldContainer::updateActionerData(char const*, WCoord, int)
+void ClientWorldContainer::updateActionerData(char const* arg0, WCoord arg1, int arg2)
 {
+  auto_006fb564((int)((uintptr_t)this), (undefined4)((uintptr_t)arg0));
 }
 
 void ClientWorldContainer::getActionerDataStr(bool, WCoord)
@@ -170,8 +208,9 @@ undefined4 ClientWorldContainer::getSensorValue()
   return (undefined4)0;
 }
 
-void ClientWorldContainer::setSensorValue(int)
+void ClientWorldContainer::setSensorValue(int arg0)
 {
+  auto_006fb668((int)((uintptr_t)this), (undefined4)((uintptr_t)(arg0)));
 }
 
 // ---- setIsSensorRever @ 006f9c4c
@@ -583,6 +622,126 @@ static void auto_006fa808(int *param_1, int *param_2, int param_3, int *param_4,
     func_0x00a37b14(param_1 + 0x11,param_6,uVar1);
   }
   func_0x00afd8dc(*puVar4);
+  return;
+}
+
+
+
+
+// addr=006fb564 size=1
+
+static void auto_006fb564(int param_1, undefined4 param_2){
+  undefined4 uVar1;
+  int iVar2;
+  uint uVar3;
+  int *piVar4;
+  code *UNRECOVERED_JUMPTABLE;
+  undefined8 uVar5;
+  undefined1 auStack_40 [8];
+  uint uStack_38;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
+  int iStack_28;
+  int *piStack_24;
+  
+  if ((*(int *)(param_1 + 0x18) == 0) ||
+     (piVar4 = *(int **)(*(int *)(param_1 + 0x18) + 0x90), piVar4 == (int *)0x0)) {
+    uVar1 = 0;
+  }
+  else {
+    uVar5 = (**(code **)(*piVar4 + 0xa8))(piVar4);
+    func_0x00d679ec((intptr_t)uVar5,(intptr_t)((ulonglong)uVar5 >> 0x20),*(undefined4 *)(param_1 + 0x30),
+                    *(undefined4 *)(param_1 + 0x34));
+    func_0x00887d34(auStack_40);
+    uStack_38 = uStack_38 | 4;
+    if (piStack_24 == (int *)**(int **)(iRam006fb65c + 0x6fb5aa)) {
+      piStack_24 = (int *)FUN_00a37a0c(4);
+      *piStack_24 = *(int *)(iRam006fb664 + 0x6fb630) + 0xc;
+    }
+    piVar4 = piStack_24;
+    uVar1 = func_0x00642430(param_2);
+    func_0x00a37b14(piVar4,param_2,uVar1);
+    uStack_30 = *(undefined4 *)(param_1 + 0x30);
+    uStack_2c = *(undefined4 *)(param_1 + 0x34);
+    uStack_38 = uStack_38 | 3;
+    if (iStack_28 == 0) {
+      iVar2 = FUN_00a37a0c(0x1c);
+      func_0x008b0598();
+      iStack_28 = iVar2;
+    }
+    uVar3 = *(uint *)(iStack_28 + 8);
+    *(undefined4 *)(iStack_28 + 0x10) = *(undefined4 *)(param_1 + 0x1c);
+    *(uint *)(iStack_28 + 8) = uVar3 | 1;
+    *(undefined4 *)(iStack_28 + 0x14) = *(undefined4 *)(param_1 + 0x20);
+    *(uint *)(iStack_28 + 8) = uVar3 | 3;
+    *(undefined4 *)(iStack_28 + 0x18) = *(undefined4 *)(param_1 + 0x24);
+    *(uint *)(iStack_28 + 8) = uVar3 | 7;
+    uVar1 = func_0x00846d38();
+    func_0x00849434(uVar1,uRam006fb660,auStack_40,0,3,1);
+    func_0x00887df8(auStack_40);
+    uVar1 = 1;
+  }
+                    /* WARNING: Could not recover jumptable at 0x006fb61c. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*UNRECOVERED_JUMPTABLE)(uVar1);
+  return;
+}
+
+
+
+
+// addr=006fb668 size=1
+
+static void auto_006fb668(int param_1, undefined4 param_2){
+  int iVar1;
+  undefined4 uVar2;
+  uint uVar3;
+  int *piVar4;
+  undefined8 uVar5;
+  undefined1 auStack_40 [8];
+  uint uStack_38;
+  int iStack_30;
+  undefined4 uStack_2c;
+  undefined4 uStack_20;
+  undefined4 uStack_1c;
+  
+  if ((*(int *)(param_1 + 0x18) != 0) &&
+     (piVar4 = *(int **)(*(int *)(param_1 + 0x18) + 0x90), piVar4 != (int *)0x0)) {
+    uVar5 = (**(code **)(*piVar4 + 0xa8))(piVar4);
+    iVar1 = func_0x00d679ec((intptr_t)uVar5,(intptr_t)((ulonglong)uVar5 >> 0x20),
+                            *(undefined4 *)(param_1 + 0x30),*(undefined4 *)(param_1 + 0x34));
+    if ((iVar1 == 0) ||
+       ((iVar1 = FUN_00a37b90(iVar1,*(undefined4 *)(iRam006fb75c + 0x6fb69e),
+                              *(undefined4 *)(iRam006fb760 + 0x6fb6a0),0), iVar1 == 0 ||
+        (piVar4 = *(int **)(iVar1 + iRam006fb764), piVar4 == (int *)0x0)))) {
+      piVar4 = *(int **)(*(int *)(param_1 + 0x18) + 0x90);
+    }
+    piVar4 = (int *)(**(code **)(*piVar4 + 0xa4))();
+    iVar1 = (**(code **)(*piVar4 + 0x14))(piVar4,param_1 + 0x1c);
+    if (iVar1 != 0) {
+      func_0x0088ad64(auStack_40);
+      uStack_38 = uStack_38 | 1;
+      if (iStack_30 == 0) {
+        iVar1 = FUN_00a37a0c(0x1c);
+        func_0x008b0598();
+        iStack_30 = iVar1;
+      }
+      uVar3 = *(uint *)(iStack_30 + 8);
+      *(undefined4 *)(iStack_30 + 0x10) = *(undefined4 *)(param_1 + 0x1c);
+      *(uint *)(iStack_30 + 8) = uVar3 | 1;
+      *(undefined4 *)(iStack_30 + 0x14) = *(undefined4 *)(param_1 + 0x20);
+      *(uint *)(iStack_30 + 8) = uVar3 | 3;
+      *(undefined4 *)(iStack_30 + 0x18) = *(undefined4 *)(param_1 + 0x24);
+      *(uint *)(iStack_30 + 8) = uVar3 | 7;
+      uStack_20 = *(undefined4 *)(param_1 + 0x30);
+      uStack_1c = *(undefined4 *)(param_1 + 0x34);
+      uStack_38 = uStack_38 | 10;
+      uStack_2c = param_2;
+      uVar2 = func_0x00846d38();
+      func_0x00849434(uVar2,uRam006fb768,auStack_40,0,3,1);
+      func_0x0088add8(auStack_40);
+    }
+  }
   return;
 }
 

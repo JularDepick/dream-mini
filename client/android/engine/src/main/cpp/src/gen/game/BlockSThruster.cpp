@@ -11,6 +11,23 @@
 #include <cstdio>
 #include <new>
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_006dcff0(undefined4 param_1 = 0, int *param_2 = 0, undefined4 param_3 = 0, int param_4 = 0);
+extern "C" int func_0x006dce54(...);
+extern "C" int func_0x00a37d6c(...);
+extern "C" int func_0x00d2527c(...);
+static uintptr_t iRam006dd170 = 0;
+static uintptr_t iRam006dd174 = 0;
+
 static int32_t iTiWorld = 0; /* 原库 GOT 槽 0x01bb6bc0, typeinfo for World */
 static int32_t iTiVehicleWorld = 0; /* 原库 GOT 槽 0x01bb6bc4, typeinfo for VehicleWorld */
 
@@ -82,9 +99,90 @@ int * BlockSThruster::newObject()
   return (int *)new BlockSThruster();
 }
 
-void BlockSThruster::onNotifyVehicleWorld(VehicleWorld*, WCoord const&, int)
+void BlockSThruster::onNotifyVehicleWorld(VehicleWorld* arg0, WCoord const& arg1, int arg2)
 {
+  auto_006dcff0((undefined4)((uintptr_t)this), (int *)((uintptr_t)arg0), (undefined4)((uintptr_t)&arg1), (int)((uintptr_t)(arg2)));
 }
 
 static_assert(sizeof(BlockSThruster_layout32) == 4, "sizeof mismatch for BlockSThruster");
 static_assert(offsetof(BlockSThruster_layout32, f0000_vfptr) == 0, "offset mismatch");
+
+// addr=006dcff0 size=1
+
+/* WARNING: Removing unreachable block (ram,0x006dd066) */
+/* WARNING: Removing unreachable block (ram,0x006dd070) */
+/* WARNING: Removing unreachable block (ram,0x006dd07a) */
+/* WARNING: Removing unreachable block (ram,0x006dd07c) */
+/* WARNING: Removing unreachable block (ram,0x006dd080) */
+/* WARNING: Removing unreachable block (ram,0x006dd08a) */
+/* WARNING: Removing unreachable block (ram,0x006dd094) */
+/* WARNING: Removing unreachable block (ram,0x006dd0de) */
+/* WARNING: Removing unreachable block (ram,0x006dd0a6) */
+/* WARNING: Removing unreachable block (ram,0x006dd0ac) */
+
+static void auto_006dcff0(undefined4 param_1, int *param_2, undefined4 param_3, int param_4){
+  int iVar1;
+  uint uVar2;
+  int iVar3;
+  code *pcVar4;
+  int iVar5;
+  int iVar6;
+  
+  iVar5 = *(int *)((intptr_t)param_2 + iRam006dd170);
+  iVar1 = func_0x00d2527c(iVar5,param_3);
+  if (iVar1 != 0) {
+    if (*(char *)(iVar5 + iRam006dd174) == '\0') {
+      *(undefined4 *)(iVar1 + 0x50) = 0;
+      *(undefined4 *)(iVar1 + 0x44) = 0;
+      *(undefined4 *)(iVar1 + 0x48) = 0;
+      pcVar4 = *(code **)(*param_2 + 0x50);
+      uVar2 = (**(code **)(*param_2 + 0x40))(param_2,param_3);
+      (*pcVar4)(param_2,param_3,uVar2 & 7,6);
+    }
+    else {
+      uVar2 = (**(code **)(*param_2 + 0x40))(param_2,param_3);
+      (**(code **)(*param_2 + 0x50))(param_2,param_3,uVar2 & 7 | 8,6);
+      iVar6 = param_4 >> 0x10;
+      iVar3 = param_4 + iVar6 * -0x10000 >> 0xc;
+      iVar5 = func_0x006dce54(param_1,param_2,param_3);
+      if (iVar5 < 1) {
+        if (*(char *)(iVar1 + 0x4c) == '\0') {
+          iVar5 = func_0x00a37d6c(*(undefined4 *)(iVar1 + 0x44),0);
+          if (iVar5 == 0) {
+            *(undefined4 *)(iVar1 + 0x50) = 2;
+            return;
+          }
+          *(undefined4 *)(iVar1 + 0x50) = 0;
+        }
+        else {
+          if (iVar3 != 0) {
+            return;
+          }
+          *(undefined4 *)(iVar1 + 0x50) = 0;
+          iVar1 = func_0x00a37d6c(*(undefined4 *)(iVar1 + 0x44),0);
+          if (iVar1 == 0) {
+            return;
+          }
+        }
+        pcVar4 = *(code **)(*param_2 + 0x50);
+        uVar2 = (**(code **)(*param_2 + 0x40))(param_2,param_3);
+        (*pcVar4)(param_2,param_3,uVar2 & 7,6);
+      }
+      else {
+        *(undefined1 *)(iVar1 + 0x4c) = 1;
+        if ((iVar3 != 0) && (iVar6 != 0)) {
+          if (iVar6 == 0x13) {
+            *(undefined4 *)(iVar1 + 0x50) = 2;
+          }
+          else if (iVar6 == 0x14) {
+            *(undefined4 *)(iVar1 + 0x50) = 1;
+          }
+        }
+      }
+    }
+  }
+  return;
+}
+
+
+

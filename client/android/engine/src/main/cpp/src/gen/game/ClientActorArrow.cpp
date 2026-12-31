@@ -6,6 +6,39 @@
 #include "gen/game/BlockMaterialMgr.h"
 #include "ogre/core/OgreSingleton.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00d5984c(int *param_1 = 0, int *param_2 = 0);
+extern "C" int func_0x0093dbb4(...);
+extern "C" int func_0x009535c8(...);
+extern "C" int func_0x009c2028(...);
+extern "C" int func_0x00ab40c4(...);
+extern "C" int func_0x00ab4520(...);
+extern "C" int func_0x00ab4dd0(...);
+extern "C" int func_0x00ab4dec(...);
+extern "C" int func_0x00ab4e30(...);
+extern "C" int func_0x00ab4e4c(...);
+extern "C" int func_0x00ab746c(...);
+extern "C" int func_0x00d4fbec(...);
+extern "C" int func_0x00d4fd6c(...);
+extern "C" int func_0x0188434c(...);
+extern "C" int func_0x01885094(...);
+static uintptr_t iRam00d59a20 = 0;
+static uintptr_t iRam00d59a24 = 0;
+static uintptr_t iRam00d59a28 = 0;
+static uintptr_t iRam00d59a2c = 0;
+static uintptr_t iRam00d59a30 = 0;
+static uintptr_t uRam00d59a1c = 0;
+static uintptr_t uRam00d59a34 = 0;
+
 ClientActorArrow::ClientActorArrow()
 {
 }
@@ -29,8 +62,9 @@ void ClientActorArrow::update(float)
   ClientActor::update(0.0f);
 }
 
-void ClientActorArrow::onCollideWithPlayer(ClientPlayer*)
+void ClientActorArrow::onCollideWithPlayer(ClientPlayer* arg0)
 {
+  auto_00d5984c((int *)((uintptr_t)this), (int *)((uintptr_t)arg0));
 }
 
 // ---- needWalkEffects @ 00d59654
@@ -152,3 +186,77 @@ static_assert(offsetof(ClientActorArrow_layout32, _pad_00b4) == 180, "offset mis
 static_assert(offsetof(ClientActorArrow_layout32, _pad_00e8) == 232, "offset mismatch");
 static_assert(offsetof(ClientActorArrow_layout32, _pad_0120) == 288, "offset mismatch");
 static_assert(offsetof(ClientActorArrow_layout32, _pad_01e1) == 481, "offset mismatch");
+
+// addr=00d5984c size=1
+
+static void auto_00d5984c(int *param_1, int *param_2){
+  int iVar1;
+  undefined4 uVar2;
+  int *piVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  undefined4 extraout_r1;
+  undefined4 extraout_r1_00;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  int iVar9;
+  int iVar10;
+  int iVar11;
+  int aiStack_f8 [55];
+  
+  if (((param_2 != (int *)0x0) && (*(char *)(param_1[0x2a] + 0xf4) != '\0')) &&
+     (*(int *)(param_1[0x2a] + 0x114) == 0)) {
+    iVar1 = (**(code **)(*param_2 + 0x1a4))(param_2,0x100);
+    if (iVar1 == 0) {
+      func_0x009535c8(param_2,1,uRam00d59a34,0,0);
+    }
+    else if (param_1[0x71] == 1) {
+      uVar2 = func_0x0093dbb4(param_2);
+      iVar1 = func_0x009c2028(uVar2,uRam00d59a1c,1,1);
+      if (iVar1 != 0) {
+        (**(code **)(*param_2 + 0x3ac))(param_2,param_1);
+        func_0x00d4fbec(param_1,10);
+        iVar6 = param_2[0x38];
+        iVar9 = param_2[0x39];
+        iVar1 = *param_1;
+        uVar2 = 0;
+        if (*(code **)(iVar1 + 0x1b0) != *(code **)(iRam00d59a20 + 0xd598e4)) {
+          uVar2 = (**(code **)(iVar1 + 0x1b0))(param_1);
+          iVar1 = *param_1;
+        }
+        uVar5 = 0;
+        if (*(code **)(iVar1 + 0x1c0) != *(code **)(iRam00d59a24 + 0xd598f6)) {
+          uVar5 = (**(code **)(iVar1 + 0x1c0))(param_1);
+        }
+        iVar1 = param_1[0x38];
+        iVar7 = param_1[0x39];
+        func_0x00ab4520(aiStack_f8);
+        iVar8 = *(int *)(iRam00d59a28 + 0xd5991a);
+        aiStack_f8[0] = iVar8 + 8;
+        func_0x00ab4dd0(aiStack_f8,extraout_r1,iVar6,iVar9);
+        func_0x00ab4dec(aiStack_f8,extraout_r1_00,iVar1,iVar7);
+        func_0x00ab4e4c(aiStack_f8,uVar2,uVar5,0xffffffff);
+        piVar3 = (int *)func_0x00d4fd6c(param_1);
+        iVar10 = *piVar3;
+        iVar7 = piVar3[1];
+        iVar11 = piVar3[2];
+        iVar1 = func_0x0188434c(iVar10,100);
+        iVar6 = func_0x0188434c(iVar7,100);
+        iVar9 = func_0x0188434c(iVar11,100);
+        uVar2 = func_0x01885094(iVar1 + (iVar10 + iVar1 * -100 >> 0x1f));
+        uVar5 = func_0x01885094(iVar6 + (iVar6 * -100 + iVar7 >> 0x1f));
+        uVar4 = func_0x01885094(iVar9 + (iVar11 + iVar9 * -100 >> 0x1f));
+        func_0x00ab4e30(aiStack_f8,uVar2,uVar5,uVar4);
+        func_0x00ab746c(**(undefined4 **)(iRam00d59a2c + 0xd599d0),iRam00d59a30 + 0xd599d4,
+                        aiStack_f8);
+        aiStack_f8[0] = iVar8 + 8;
+        func_0x00ab40c4(aiStack_f8);
+      }
+    }
+  }
+  return;
+}
+
+
+
