@@ -6,6 +6,24 @@
 #include "game/gp8_rt.h"
 #include "game/ClientActor.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static undefined4 auto_00e19c84(undefined4 param_1 = 0, undefined4 param_2 = 0, undefined4 *param_3 = 0);
+extern "C" int func_0x00e1a798(...);
+extern "C" int func_0x018414b4(...);
+extern "C" int func_0x01841a40(...);
+extern "C" int func_0x01843798(...);
+extern "C" int func_0x018700cc(...);
+static uintptr_t iRam00e19d84 = 0;
+
 namespace {
 
 // ---- 4 字节句柄槽解码 ----
@@ -69,8 +87,9 @@ undefined4 LandBasedPathFinder::checkPosToJump(WCoord& p1, ClientActor* p2, WCoo
   return 1;
 }
 
-void LandBasedPathFinder::createEntityPath(PathFinderNode*, PathFinderNode*)
+void LandBasedPathFinder::createEntityPath(PathFinderNode* arg0, PathFinderNode* arg1)
 {
+  auto_00e19c84((undefined4)((uintptr_t)this), (undefined4)((uintptr_t)arg0), (undefined4 *)((uintptr_t)arg1));
 }
 
 int LandBasedPathFinder::findPathOptions(ClientActor*, PathFinderNode*, WCoord const&, PathFinderNode*, int)
@@ -174,3 +193,86 @@ static_assert(offsetof(LandBasedPathFinder_layout32, f00a0_u32) == 160, "offset 
 static_assert(offsetof(LandBasedPathFinder_layout32, f00a4_u32) == 164, "offset mismatch");
 static_assert(offsetof(LandBasedPathFinder_layout32, f00a8_u32) == 168, "offset mismatch");
 static_assert(offsetof(LandBasedPathFinder_layout32, _pad_0008) == 8, "offset mismatch");
+
+// addr=00e19c85 size=1
+
+static undefined4 auto_00e19c84(undefined4 param_1, undefined4 param_2, undefined4 *param_3){
+  undefined4 uVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  undefined4 *puStack_2c;
+  undefined4 *puStack_28;
+  undefined4 *puStack_24;
+  
+  puStack_2c = (undefined4 *)param_3[8];
+  if (puStack_2c == (undefined4 *)0x0) {
+    iVar6 = 0;
+    iVar5 = 0;
+    iVar2 = 0x10;
+    iVar4 = 1;
+  }
+  else {
+    iVar4 = 1;
+    do {
+      iVar6 = iVar4;
+      puStack_2c = (undefined4 *)puStack_2c[8];
+      iVar4 = iVar6 + 1;
+    } while (puStack_2c != (undefined4 *)0x0);
+    if (iRam00e19d84 < iVar4) {
+      puStack_28 = puStack_2c;
+      puStack_24 = puStack_2c;
+      func_0x018700cc();
+      func_0x018414b4(iVar4);
+      do {
+        if (puStack_2c != (undefined4 *)0x0) {
+          func_0x018414b4();
+        }
+        func_0x01841a40();
+      } while( true );
+    }
+    iVar2 = iVar4 * 0x10;
+    iVar5 = iVar2 + -0x10;
+  }
+  puStack_24 = (undefined4 *)0x0;
+  puStack_2c = puStack_24;
+  puStack_28 = puStack_24;
+  puStack_2c = (undefined4 *)func_0x01843798(iVar2);
+  puStack_28 = (undefined4 *)((intptr_t)puStack_2c + iVar2);
+  puVar3 = puStack_2c;
+  do {
+    if (puVar3 != (undefined4 *)0x0) {
+      *puVar3 = 0;
+      puVar3[1] = 0xffffffff;
+      puVar3[2] = 0;
+      *(undefined1 *)(puVar3 + 3) = 0;
+    }
+    iVar4 = iVar4 + -1;
+    puVar3 = puVar3 + 4;
+  } while (iVar4 != 0);
+  *(undefined4 *)((intptr_t)puStack_2c + iVar5) = *param_3;
+  *(undefined4 *)((intptr_t)puStack_2c + iVar5 + 4) = param_3[1];
+  *(undefined4 *)((intptr_t)puStack_2c + iVar5 + 8) = param_3[2];
+  *(undefined1 *)((intptr_t)puStack_2c + iVar5 + 0xc) = *(undefined1 *)((intptr_t)param_3 + 0x25);
+  iVar4 = (iVar6 + -1) * 0x10;
+  for (puVar3 = (undefined4 *)param_3[8]; puVar3 != (undefined4 *)0x0;
+      puVar3 = (undefined4 *)puVar3[8]) {
+    *(undefined4 *)((intptr_t)puStack_2c + iVar4) = *puVar3;
+    *(undefined4 *)((intptr_t)puStack_2c + iVar4 + 4) = puVar3[1];
+    *(undefined4 *)((intptr_t)puStack_2c + iVar4 + 8) = puVar3[2];
+    *(undefined1 *)((intptr_t)puStack_2c + iVar4 + 0xc) = *(undefined1 *)((intptr_t)puVar3 + 0x25);
+    iVar4 = iVar4 + -0x10;
+  }
+  puStack_24 = puStack_28;
+  uVar1 = func_0x01843798(0x18);
+  func_0x00e1a798(uVar1,&puStack_2c);
+  if (puStack_2c != (undefined4 *)0x0) {
+    func_0x018414b4();
+  }
+  return uVar1;
+}
+
+
+

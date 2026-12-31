@@ -7,6 +7,30 @@
 #include "gen/th_abi.h"
 #include "common/stubs.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00e1e610(int param_1 = 0, int param_2 = 0, int param_3 = 0, int param_4 = 0, int param_5 = 0, int param_6 = 0, int param_7 = 0, undefined4 param_8 = 0, undefined4 param_9 = 0);
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00e1e7e0(int param_1 = 0, int param_2 = 0, int param_3 = 0, int param_4 = 0, int param_5 = 0, int param_6 = 0, int param_7 = 0, int param_8 = 0, int param_9 = 0, int param_10 = 0);
+
 namespace {
 
 // std::_Rb_tree_increment (原库 0x00a37a00): 中序后继; 末尾回到头结点.
@@ -104,8 +128,9 @@ void SceneAreaManager::ClearAllBlockAreaRange(int, int, int, int, int, int, int)
 {
 }
 
-void SceneAreaManager::CopyAllBlockAreaRangeToArea(int, int, int, int, int, int, int, int, int)
+void SceneAreaManager::CopyAllBlockAreaRangeToArea(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8)
 {
+  auto_00e1e7e0((int)((uintptr_t)this), (int)((uintptr_t)(arg0)), (int)((uintptr_t)(arg1)), (int)((uintptr_t)(arg2)), (int)((uintptr_t)(arg3)), (int)((uintptr_t)(arg4)), (int)((uintptr_t)(arg5)), (int)((uintptr_t)(arg6)), (int)((uintptr_t)(arg7)), (int)((uintptr_t)(arg8)));
 }
 
 void SceneAreaManager::CopyAllBlockToArea(unsigned int areaId, int a, int b, int c)
@@ -147,8 +172,9 @@ void SceneAreaManager::FillAreaByBlock(unsigned int areaId, int a, int b)
                        *(uint32_t *)(area + 0x80), *(uint32_t *)(area + 0x84), a, b);
 }
 
-void SceneAreaManager::FillAreaRangeByBlock(int, int, int, int, int, int, int, int)
+void SceneAreaManager::FillAreaRangeByBlock(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7)
 {
+  auto_00e1e610((int)((uintptr_t)this), (int)((uintptr_t)(arg0)), (int)((uintptr_t)(arg1)), (int)((uintptr_t)(arg2)), (int)((uintptr_t)(arg3)), (int)((uintptr_t)(arg4)), (int)((uintptr_t)(arg5)), (undefined4)((uintptr_t)(arg6)), (undefined4)((uintptr_t)(arg7)));
 }
 
 undefined4 SceneAreaManager::FindBlock(unsigned int, int)
@@ -421,3 +447,83 @@ static_assert(offsetof(SceneAreaManager_layout32, f0024_u32) == 36, "offset mism
 static_assert(offsetof(SceneAreaManager_layout32, f0028_u32) == 40, "offset mismatch");
 static_assert(offsetof(SceneAreaManager_layout32, f002c_ptr) == 44, "offset mismatch");
 static_assert(offsetof(SceneAreaManager_layout32, f0030_u32) == 48, "offset mismatch");
+
+// addr=00e1e7e1 size=1
+
+static void auto_00e1e7e0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8, int param_9, int param_10){
+  ushort *puVar1;
+  int iVar2;
+  int iVar3;
+  int iStack_34;
+  int iStack_30;
+  int iStack_2c;
+  
+  if ((*(int *)(param_1 + 4) != 0) && (param_3 <= param_6)) {
+    do {
+      for (iVar3 = param_5; param_2 <= iVar3; iVar3 = iVar3 + -1) {
+        for (iVar2 = param_7; param_4 <= iVar2; iVar2 = iVar2 + -1) {
+          iStack_34 = iVar3;
+          iStack_30 = param_6;
+          iStack_2c = iVar2;
+          puVar1 = (ushort *)
+                   (**(code **)(**(int **)(param_1 + 4) + 0x34))(*(int **)(param_1 + 4),&iStack_34);
+          if (puVar1 != (ushort *)0x0) {
+            iStack_2c = (param_10 - param_4) + iVar2;
+            iStack_34 = (param_8 - param_2) + iVar3;
+            iStack_30 = (param_9 - param_3) + param_6;
+            (**(code **)(**(int **)(param_1 + 4) + 0x44))
+                      (*(int **)(param_1 + 4),&iStack_34,*puVar1 & 0xfff,(intptr_t)(uintptr_t)*puVar1 >> 0xc,3
+                       ,0);
+          }
+        }
+      }
+      param_6 = param_6 + -1;
+    } while (param_3 <= param_6);
+  }
+  return;
+}
+
+
+
+
+// addr=00e1e611 size=1
+
+static void auto_00e1e610(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, undefined4 param_8, undefined4 param_9){
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  int iVar4;
+  int iStack_34;
+  int iStack_30;
+  int iStack_2c;
+  
+  if ((*(int *)(param_1 + 4) != 0) && (param_3 <= param_6)) {
+    iVar1 = param_2;
+    do {
+      for (; iVar4 = param_4, iVar1 <= param_5; iVar1 = iVar1 + 1) {
+        for (; iVar4 <= param_7; iVar4 = iVar4 + 1) {
+          while (iVar2 = (**(code **)(**(int **)(param_1 + 4) + 0xb4))
+                                   (*(int **)(param_1 + 4),iVar1,param_3,iVar4), iVar2 == 0) {
+            uVar3 = (**(code **)(**(int **)(param_1 + 4) + 0xe0))
+                              (*(int **)(param_1 + 4),param_8,param_9);
+            iVar2 = iVar4 + 1;
+            iStack_34 = iVar1;
+            iStack_30 = param_3;
+            iStack_2c = iVar4;
+            (**(code **)(**(int **)(param_1 + 4) + 0x44))
+                      (*(int **)(param_1 + 4),&iStack_34,param_8,uVar3,3,0);
+            iVar4 = iVar2;
+            if (param_7 < iVar2) goto code_r0x00e1e6a0;
+          }
+        }
+code_r0x00e1e6a0:
+      }
+      param_3 = param_3 + 1;
+      iVar1 = param_2;
+    } while (param_3 <= param_6);
+  }
+  return;
+}
+
+
+

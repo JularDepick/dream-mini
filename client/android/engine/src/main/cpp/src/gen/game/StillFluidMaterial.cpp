@@ -4,6 +4,20 @@
 #include "gen/th_abi.h"
 #include "game/World.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00daed50(int *param_1 = 0, int *param_2 = 0, undefined4 param_3 = 0);
+static uintptr_t iRam00daedc4 = 0;
+static uintptr_t iRam00daedc8 = 0;
+
 StillFluidMaterial::StillFluidMaterial()
 {
 }
@@ -71,10 +85,37 @@ int * StillFluidMaterial::newObject()
   return (int *)new StillFluidMaterial();
 }
 
-void StillFluidMaterial::setNotStationary(World*, WCoord const&)
+void StillFluidMaterial::setNotStationary(World* arg0, WCoord const& arg1)
 {
+  auto_00daed50((int *)((uintptr_t)this), (int *)((uintptr_t)arg0), (undefined4)((uintptr_t)&arg1));
 }
 
 static_assert(sizeof(StillFluidMaterial_layout32) == 140, "sizeof mismatch for StillFluidMaterial");
 static_assert(offsetof(StillFluidMaterial_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(StillFluidMaterial_layout32, f0008_u32) == 8, "offset mismatch");
+
+// addr=00daed51 size=1
+
+static void auto_00daed50(int *param_1, int *param_2, undefined4 param_3){
+  undefined4 uVar1;
+  code *pcVar2;
+  int iVar3;
+  int *piVar4;
+  
+  uVar1 = (**(code **)(*param_2 + 0x40))(param_2,param_3);
+  (**(code **)(*param_2 + 0x44))(param_2,param_3,param_1[2] + 1,uVar1,2,0);
+  if (*(code **)(*param_2 + 0x1c) == *(code **)(iRam00daedc4 + 0xdaed8a)) {
+    piVar4 = *(int **)((intptr_t)param_2 + iRam00daedc8);
+  }
+  else {
+    piVar4 = (int *)(**(code **)(*param_2 + 0x1c))(param_2);
+  }
+  pcVar2 = *(code **)(*piVar4 + 0xc);
+  iVar3 = param_1[2];
+  uVar1 = (**(code **)(*param_1 + 0x8c))(param_1);
+  (*pcVar2)(piVar4,param_3,iVar3 + 1,uVar1,0);
+  return;
+}
+
+
+

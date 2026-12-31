@@ -4,6 +4,53 @@
 #include "gen/game/WorldStringLoader.h"
 #include <new>
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00e2a108(int param_1 = 0, int param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0);
+extern "C" int func_0x00d691b8(...);
+static uintptr_t iRam00e2a164 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00e2a64c(int param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0);
+static uintptr_t iRam00e2a6b8 = 0;
+static uintptr_t iRam00e2a6bc = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00e2ab1c(int param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0);
+extern "C" int func_0x00e28bc8(...);
+extern "C" int func_0x00e2973c(...);
+extern "C" int func_0x00e2a168(...);
+extern "C" int func_0x00e2a860(...);
+extern "C" int FUN_006424e4(...);
+static uintptr_t iRam00e2ab8c = 0;
+static uintptr_t iRam00e2ab90 = 0;
+
 StringLoaderManager::StringLoaderManager()
 {
   *(uint32_t *)((char *)this + 0x0) = 0;
@@ -81,6 +128,7 @@ void StringLoaderManager::Release()
 
 void StringLoaderManager::StartLoading()
 {
+  auto_00e2ab1c((int)((uintptr_t)this));
 }
 
 void StringLoaderManager::UncompressZip(long long, int)
@@ -106,8 +154,9 @@ void StringLoaderManager::getDownloadServer(char const*, int)
 {
 }
 
-void StringLoaderManager::nextDownloadMap(long long)
+void StringLoaderManager::nextDownloadMap(long long arg0)
 {
+  auto_00e2a64c((int)((uintptr_t)this), (undefined4)((uintptr_t)&arg0));
 }
 
 void StringLoaderManager::onGameEvent(GameEvent*)
@@ -144,8 +193,9 @@ void StringLoaderManager::updateFailedList(long long a1, bool a2)
   UpdateLoadFailFile(a1, val, a2);
 }
 
-void StringLoaderManager::updateLoadedList(int, long long)
+void StringLoaderManager::updateLoadedList(int arg0, long long arg1)
 {
+  auto_00e2a108((int)((uintptr_t)this), (int)((uintptr_t)(arg0)), (undefined4)((uintptr_t)&arg1));
 }
 
 static_assert(sizeof(StringLoaderManager_layout32) == 172, "sizeof mismatch for StringLoaderManager");
@@ -186,3 +236,127 @@ static_assert(offsetof(StringLoaderManager_layout32, f009c_u32) == 156, "offset 
 static_assert(offsetof(StringLoaderManager_layout32, f00a0_u32) == 160, "offset mismatch");
 static_assert(offsetof(StringLoaderManager_layout32, f00a4_u32) == 164, "offset mismatch");
 static_assert(offsetof(StringLoaderManager_layout32, f00a8_u32) == 168, "offset mismatch");
+
+// addr=00e2ab1d size=1
+
+static void auto_00e2ab1c(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4){
+  undefined4 *puVar1;
+  undefined4 *extraout_r1;
+  undefined4 *puVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  
+  func_0x00e28bc8();
+  if ((*(int *)(param_1 + 4) != *(int *)(param_1 + 8)) ||
+     (func_0x00e2a860(param_1,iRam00e2ab90 + 0xe2ab80,*(int *)(param_1 + 8),*(int *)(param_1 + 4),
+                      param_4), *(int *)(param_1 + 4) != *(int *)(param_1 + 8))) {
+    func_0x00e2973c(param_1,*(undefined4 *)(param_1 + 0x70),param_1 + 0x58);
+    func_0x00e2973c(param_1,*(undefined4 *)(param_1 + 0xa8),param_1 + 0x90);
+    puVar1 = *(undefined4 **)(param_1 + 4);
+    *(undefined4 *)(iRam00e2ab8c + 0xe2ab52) = 0;
+    puVar2 = *(undefined4 **)(param_1 + 8);
+    uVar3 = *puVar1;
+    uVar4 = puVar1[1];
+    puVar1 = puVar1 + 2;
+    if ((puVar1 != puVar2) && ((intptr_t)puVar2 - (intptr_t)puVar1 >> 3 != 0)) {
+      FUN_006424e4();
+      puVar2 = *(undefined4 **)(param_1 + 8);
+      puVar1 = extraout_r1;
+    }
+    *(undefined4 **)(param_1 + 8) = puVar2 + -2;
+    func_0x00e2a168(param_1,puVar1,uVar3,uVar4);
+  }
+  return;
+}
+
+
+
+
+// addr=00e2a64d size=1
+
+static void auto_00e2a64c(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4){
+  uint uVar1;
+  undefined4 *puVar2;
+  int iVar3;
+  uint uVar4;
+  undefined4 *puVar5;
+  undefined4 *puVar6;
+  undefined4 uVar7;
+  undefined4 uVar8;
+  
+  if (*(uint *)(param_1 + 0x54) < 10) {
+    uVar4 = *(uint *)(iRam00e2a6b8 + 0xe2a65a) + 1;
+    *(uint *)(iRam00e2a6b8 + 0xe2a65a) = uVar4;
+    uVar1 = *(uint *)(iRam00e2a6bc + 0xe2a666);
+    if ((((((intptr_t)uVar4 >> 0x1f) - ((intptr_t)uVar1 >> 0x1f)) + (uintptr_t)(uVar1 <= uVar4) & 0xff) == 0) ||
+       ((intptr_t)uVar1 < 1)) {
+      puVar6 = *(undefined4 **)(param_1 + 4);
+      puVar5 = *(undefined4 **)(param_1 + 8);
+      if (puVar6 != puVar5) {
+        uVar7 = *puVar6;
+        uVar8 = puVar6[1];
+        puVar2 = puVar6 + 2;
+        if (puVar5 != puVar2) {
+          if ((intptr_t)puVar5 - (intptr_t)puVar2 >> 3 != 0) {
+            FUN_006424e4(puVar6);
+            iVar3 = *(int *)(param_1 + 8) + -8;
+            *(int *)(param_1 + 8) = iVar3;
+            func_0x00e2a168(param_1,iVar3,uVar7,uVar8,param_4);
+            return;
+          }
+          puVar2 = puVar5;
+        }
+        *(undefined4 **)(param_1 + 8) = puVar2 + -2;
+        func_0x00e2a168(param_1,puVar2 + -2,uVar7,uVar8,param_4);
+      }
+    }
+  }
+  return;
+}
+
+
+
+
+// addr=00e2a109 size=1
+
+static void auto_00e2a108(int param_1, int param_2, undefined4 param_3, undefined4 param_4){
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  bool bVar6;
+  int iStack_24;
+  undefined1 auStack_20 [4];
+  int *apiStack_1c [2];
+  
+  iVar5 = param_1 + 0x44;
+  if (*(int *)(param_1 + 0x48) != 0) {
+    iVar4 = iVar5;
+    iVar2 = *(int *)(param_1 + 0x48);
+    do {
+      while (iVar3 = iVar2, param_2 <= *(int *)(iVar3 + 0x10)) {
+        iVar4 = iVar3;
+        iVar2 = *(int *)(iVar3 + 8);
+        if (*(int *)(iVar3 + 8) == 0) goto code_r0x00e2a136;
+      }
+      piVar1 = (int *)(iVar3 + 0xc);
+      iVar3 = iVar4;
+      iVar2 = *piVar1;
+    } while (*piVar1 != 0);
+code_r0x00e2a136:
+    bVar6 = iVar5 != iVar3;
+    iVar5 = iVar3;
+    if ((bVar6) && (*(int *)(iVar3 + 0x10) <= param_2)) goto code_r0x00e2a156;
+  }
+  apiStack_1c[0] = &iStack_24;
+  iStack_24 = param_2;
+  iVar3 = func_0x00d691b8(param_1 + 0x40,iVar5,iRam00e2a164 + 0xe2a150,apiStack_1c,auStack_20);
+code_r0x00e2a156:
+  *(undefined4 *)(iVar3 + 0x18) = param_3;
+  *(undefined4 *)(iVar3 + 0x1c) = param_4;
+  return;
+}
+
+
+

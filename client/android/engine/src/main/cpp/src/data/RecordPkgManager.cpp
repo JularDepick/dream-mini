@@ -10,6 +10,25 @@
 #include "ogre/utils/OgreFileManager.h"
 #include "platform/engine_hooks.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00789274(int param_1 = 0);
+extern "C" int func_0x00785be8(...);
+extern "C" int func_0x007891f4(...);
+extern "C" int func_0x00a37d90(...);
+static uintptr_t iRam007893c0 = 0;
+static uintptr_t iRam007893c4 = 0;
+static uintptr_t iRam007893c8 = 0;
+static uintptr_t iRam007893cc = 0;
+
 namespace {
 
 
@@ -578,7 +597,10 @@ void RecordPkgManager::delCameraPos(int32_t index) { (void)index; }
 void RecordPkgManager::setPosToThisCamera(int32_t index) { (void)index; }
 
 // orig: 0x00789274
-void RecordPkgManager::testCamera() {}
+void RecordPkgManager::testCamera()
+{
+  auto_00789274((int)((uintptr_t)this));
+}
 
 // orig: 0x007893d0
 void RecordPkgManager::setCameraPos(int32_t index, int32_t timeMs, int32_t a, int32_t b, float x,
@@ -737,3 +759,85 @@ void RecordPkgManager::deleteMciWrap()
     delete mMciWrap;
     mMciWrap = nullptr;
 }
+// addr=00789274 size=1
+
+static void auto_00789274(int param_1){
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  int extraout_r1;
+  int iVar4;
+  int iVar5;
+  bool bVar6;
+  undefined1 auStack_54 [4];
+  int iStack_50;
+  int *piStack_4c;
+  int aiStack_48 [9];
+  
+  iVar5 = *(int *)(iRam007893c0 + 0x78928a);
+  func_0x00a37d90(iVar5,0x3c);
+  if (extraout_r1 != 0) goto code_r0x00789296;
+  func_0x00785be8(aiStack_48,param_1);
+  iStack_50 = aiStack_48[0];
+  iVar4 = param_1 + 0x2b4;
+  iVar5 = iVar4;
+  iVar2 = *(int *)(param_1 + 0x2b8);
+  if (*(int *)(param_1 + 0x2b8) == 0) {
+code_r0x00789300:
+    piStack_4c = &iStack_50;
+    iVar3 = func_0x007891f4(param_1 + 0x2b0,iVar4,iRam007893c8 + 0x789314,&piStack_4c,auStack_54);
+  }
+  else {
+    do {
+      while (iVar3 = iVar2, aiStack_48[0] <= *(int *)(iVar3 + 0x10)) {
+        iVar5 = iVar3;
+        iVar2 = *(int *)(iVar3 + 8);
+        if (*(int *)(iVar3 + 8) == 0) goto code_r0x007892f6;
+      }
+      piVar1 = (int *)(iVar3 + 0xc);
+      iVar3 = iVar5;
+      iVar2 = *piVar1;
+    } while (*piVar1 != 0);
+code_r0x007892f6:
+    bVar6 = iVar4 == iVar3;
+    iVar4 = iVar3;
+    if ((bVar6) || (aiStack_48[0] < *(int *)(iVar3 + 0x10))) goto code_r0x00789300;
+  }
+  *(char *)(iVar3 + 0x15) = (char)((uintptr_t)aiStack_48[0] >> 8);
+  *(char *)(iVar3 + 0x16) = (char)((uintptr_t)aiStack_48[0] >> 0x10);
+  *(char *)(iVar3 + 0x1d) = (char)((uintptr_t)aiStack_48[1] >> 8);
+  *(char *)(iVar3 + 0x1e) = (char)((uintptr_t)aiStack_48[1] >> 0x10);
+  *(char *)(iVar3 + 0x1f) = (char)((uintptr_t)aiStack_48[1] >> 0x18);
+  *(char *)(iVar3 + 0x14) = (char)aiStack_48[0];
+  *(char *)(iVar3 + 0x17) = (char)((uintptr_t)aiStack_48[0] >> 0x18);
+  *(char *)(iVar3 + 0x1c) = (char)aiStack_48[1];
+  *(char *)(iVar3 + 0x20) = (char)aiStack_48[2];
+  *(char *)(iVar3 + 0x21) = (char)((uintptr_t)aiStack_48[2] >> 8);
+  *(char *)(iVar3 + 0x22) = (char)((uintptr_t)aiStack_48[2] >> 0x10);
+  *(char *)(iVar3 + 0x23) = (char)((uintptr_t)aiStack_48[2] >> 0x18);
+  *(char *)(iVar3 + 0x24) = (char)aiStack_48[3];
+  *(char *)(iVar3 + 0x25) = (char)((uintptr_t)aiStack_48[3] >> 8);
+  *(char *)(iVar3 + 0x26) = (char)((uintptr_t)aiStack_48[3] >> 0x10);
+  *(char *)(iVar3 + 0x27) = (char)((uintptr_t)aiStack_48[3] >> 0x18);
+  *(char *)(iVar3 + 0x28) = (char)aiStack_48[4];
+  *(char *)(iVar3 + 0x29) = (char)((uintptr_t)aiStack_48[4] >> 8);
+  *(char *)(iVar3 + 0x2a) = (char)((uintptr_t)aiStack_48[4] >> 0x10);
+  *(char *)(iVar3 + 0x2b) = (char)((uintptr_t)aiStack_48[4] >> 0x18);
+  *(char *)(iVar3 + 0x2c) = (char)aiStack_48[5];
+  *(char *)(iVar3 + 0x2d) = (char)((uintptr_t)aiStack_48[5] >> 8);
+  *(char *)(iVar3 + 0x2e) = (char)((uintptr_t)aiStack_48[5] >> 0x10);
+  *(char *)(iVar3 + 0x2f) = (char)((uintptr_t)aiStack_48[5] >> 0x18);
+  *(char *)(iVar3 + 0x30) = (char)aiStack_48[6];
+  *(char *)(iVar3 + 0x31) = (char)((uintptr_t)aiStack_48[6] >> 8);
+  *(char *)(iVar3 + 0x32) = (char)((uintptr_t)aiStack_48[6] >> 0x10);
+  *(char *)(iVar3 + 0x33) = (char)((uintptr_t)aiStack_48[6] >> 0x18);
+  *(undefined1 *)(iVar3 + 0x34) = 1;
+  *(undefined1 *)(param_1 + 0x2ac) = 1;
+  iVar5 = *(int *)(iRam007893cc + 0x7893be);
+code_r0x00789296:
+  *(int *)(iRam007893c4 + 0x78929e) = iVar5 + 1;
+  return;
+}
+
+
+

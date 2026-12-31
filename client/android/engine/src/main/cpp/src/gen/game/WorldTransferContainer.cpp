@@ -5,6 +5,22 @@
 #include "gen/game/_rebuild32.h"
 #include "gen/th_abi.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_0070e364(int param_1 = 0, int *param_2 = 0);
+extern "C" int func_0x009a703c(...);
+static uintptr_t iRam0070e410 = 0;
+static uintptr_t iRam0070e414 = 0;
+static uintptr_t iRam0070e418 = 0;
+
 WorldTransferContainer::WorldTransferContainer()
 {
 }
@@ -70,8 +86,9 @@ void WorldTransferContainer::updateDisplay(float)
   WorldContainer::updateDisplay(0.0f);
 }
 
-void WorldTransferContainer::canShowEffect(World*)
+void WorldTransferContainer::canShowEffect(World* arg0)
 {
+  auto_0070e364((int)((uintptr_t)this), (int *)((uintptr_t)arg0));
 }
 
 // ---- startActive @ 0070e564 ----
@@ -108,3 +125,45 @@ static_assert(offsetof(WorldTransferContainer_layout32, f0058_u32) == 88, "offse
 static_assert(offsetof(WorldTransferContainer_layout32, f005c_u32) == 92, "offset mismatch");
 static_assert(offsetof(WorldTransferContainer_layout32, f0060_u32) == 96, "offset mismatch");
 static_assert(offsetof(WorldTransferContainer_layout32, f0064_u32) == 100, "offset mismatch");
+
+// addr=0070e365 size=1
+
+static void auto_0070e364(int param_1, int *param_2){
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int *piVar4;
+  int iVar5;
+  int iStack_34;
+  int iStack_30;
+  int iStack_2c;
+  
+  if (param_2 != (int *)0x0) {
+    iVar1 = (**(code **)(*param_2 + 0x3c))(param_2,param_1 + 0x28);
+    iVar3 = iRam0070e418;
+    if (iVar1 == iRam0070e410) {
+      iVar5 = 0;
+      iVar1 = *(int *)(iRam0070e414 + 0x70e3b0);
+      do {
+        piVar4 = (int *)(iVar1 + iVar5);
+        iStack_30 = *(int *)(param_1 + 0x2c) + piVar4[1];
+        iStack_2c = *(int *)(param_1 + 0x30) + piVar4[2];
+        iStack_34 = *piVar4 + *(int *)(param_1 + 0x28);
+        iVar2 = (**(code **)(*param_2 + 0x3c))(param_2,&iStack_34);
+        if (iVar2 == iVar3) goto code_r0x0070e390;
+        iVar5 = iVar5 + 0xc;
+      } while (iVar5 != 0x48);
+      iVar3 = (**(code **)(*param_2 + 0x9c))(param_2,param_1 + 0x28);
+      if (0 < iVar3) {
+        func_0x009a703c(*(undefined4 *)(param_1 + 100),1);
+        return;
+      }
+    }
+code_r0x0070e390:
+    func_0x009a703c(*(undefined4 *)(param_1 + 100),0);
+  }
+  return;
+}
+
+
+

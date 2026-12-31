@@ -6,6 +6,22 @@
 #include "game/WorldContainer.h"
 #include "gen/game/WCoord.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00707a0c(int param_1 = 0);
+extern "C" int func_0x007078ec(...);
+extern "C" int FUN_00a37b90(...);
+static uintptr_t iRam00707ab0 = 0;
+static uintptr_t iRam00707ab4 = 0;
+
 ContainerRailKnot::ContainerRailKnot()
 {
 }
@@ -268,6 +284,7 @@ void ContainerRailKnot::removeInKnot(WCoord const& a1)
 
 void ContainerRailKnot::removedFromNet()
 {
+  auto_00707a0c((int)((uintptr_t)this));
 }
 
 // ---- resetVal @ 007074b8
@@ -319,3 +336,43 @@ static_assert(offsetof(ContainerRailKnot_layout32, _pad_0011) == 17, "offset mis
 static_assert(offsetof(ContainerRailKnot_layout32, _pad_0034) == 52, "offset mismatch");
 static_assert(offsetof(ContainerRailKnot_layout32, _pad_0042) == 66, "offset mismatch");
 static_assert(offsetof(ContainerRailKnot_layout32, _pad_0074) == 116, "offset mismatch");
+
+// addr=00707a0d size=1
+
+static void auto_00707a0c(int param_1){
+  uint uVar1;
+  int *piVar2;
+  int iVar3;
+  uint uVar4;
+  int iVar5;
+  
+  func_0x007078ec(param_1,0);
+  piVar2 = *(int **)(param_1 + 0x20);
+  if (piVar2 != (int *)0x0) {
+    if ((*(int *)(param_1 + 0x6c) - *(int *)(param_1 + 0x68) >> 2) * -0x55555555 != 0) {
+      iVar5 = 0;
+      uVar4 = 0;
+      while( true ) {
+        piVar2 = (int *)(**(code **)(*piVar2 + 0xa4))();
+        iVar3 = (**(code **)(*piVar2 + 0x14))(piVar2,*(int *)(param_1 + 0x68) + iVar5);
+        if ((iVar3 != 0) &&
+           (iVar3 = FUN_00a37b90(iVar3,*(undefined4 *)(iRam00707ab0 + 0x707a6e),
+                                 *(undefined4 *)(iRam00707ab4 + 0x707a70),0), iVar3 != 0)) {
+          func_0x007078ec(iVar3,param_1 + 0x28);
+        }
+        uVar4 = uVar4 + 1;
+        iVar5 = iVar5 + 0xc;
+        uVar1 = (*(int *)(param_1 + 0x6c) - *(int *)(param_1 + 0x68) >> 2) * -0x55555555;
+        if (uVar1 <= uVar4) break;
+        piVar2 = *(int **)(param_1 + 0x20);
+      }
+      if (uVar1 != 0) {
+        *(int *)(param_1 + 0x6c) = *(int *)(param_1 + 0x68);
+      }
+    }
+  }
+  return;
+}
+
+
+

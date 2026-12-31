@@ -3,6 +3,57 @@
 #include "gen/game/CustomMotionMgr.h"
 #include "gen/game/CustomMotion.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00777a6c(undefined4 param_1 = 0, undefined4 param_2 = 0, int param_3 = 0, int param_4 = 0);
+extern "C" int func_0x00775c54(...);
+extern "C" int func_0x00e9c9e0(...);
+extern "C" int FUN_00a37a0c(...);
+static uintptr_t iRam00777b30 = 0;
+static uintptr_t iRam00777b34 = 0;
+static uintptr_t iRam00777b38 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_0077a148(int param_1 = 0, int param_2 = 0, int param_3 = 0);
+extern "C" int func_0x00777b84(...);
+extern "C" int func_0x0077a0a4(...);
+extern "C" int func_0x00a37990(...);
+extern "C" int FUN_00a3795c(...);
+extern "C" int FUN_00a3796c(...);
+static uintptr_t iRam0077a200 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_0077ad6c(int param_1 = 0, int *param_2 = 0, undefined4 param_3 = 0);
+extern "C" int func_0x006423b8(...);
+extern "C" int func_0x0073621c(...);
+static uintptr_t iRam0077ae20 = 0;
+
 CustomMotionMgr::CustomMotionMgr()
 {
   *(uint32_t *)((char *)this + 0xc) = 0;
@@ -26,8 +77,9 @@ void CustomMotionMgr::addAndSaveCustoMotionByAR(CustomMotion*, int, int, _cg_tmp
 {
 }
 
-void CustomMotionMgr::addCusMotionIDFileMap(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int)
+void CustomMotionMgr::addCusMotionIDFileMap(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char arg0, int arg1)
 {
+  auto_0077ad6c((int)((uintptr_t)this), (int *)((uintptr_t)&arg0), (undefined4)((uintptr_t)(arg1)));
 }
 
 undefined4 CustomMotionMgr::addCusMotionToAct(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, CustomMotion*)
@@ -35,8 +87,9 @@ undefined4 CustomMotionMgr::addCusMotionToAct(_cg_tmpl_std_basic_string_char_std
   return (undefined4)0;
 }
 
-void CustomMotionMgr::addCustomMotion(CustomMotion*, RES_LIB_TYPE)
+void CustomMotionMgr::addCustomMotion(CustomMotion* arg0, RES_LIB_TYPE arg1)
 {
+  auto_0077a148((int)((uintptr_t)this), (int)((uintptr_t)arg0), (int)((uintptr_t)&arg1));
 }
 
 undefined4 CustomMotionMgr::findCusMotionID(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
@@ -80,8 +133,9 @@ void CustomMotionMgr::loadMapCustomMotion(long long, int, int)
 {
 }
 
-void CustomMotionMgr::loadOneResCustomMotion(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, RES_LIB_TYPE)
+void CustomMotionMgr::loadOneResCustomMotion(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char arg0, int arg1, RES_LIB_TYPE arg2)
 {
+  auto_00777a6c((undefined4)((uintptr_t)this), (undefined4)((uintptr_t)&arg0), (int)((uintptr_t)(arg1)), (int)((uintptr_t)&arg2));
 }
 
 void CustomMotionMgr::loadResCustomMotion()
@@ -142,3 +196,158 @@ static_assert(offsetof(CustomMotionMgr_layout32, f0040_u32) == 64, "offset misma
 static_assert(offsetof(CustomMotionMgr_layout32, f0044_u32) == 68, "offset mismatch");
 static_assert(offsetof(CustomMotionMgr_layout32, _pad_0019) == 25, "offset mismatch");
 static_assert(offsetof(CustomMotionMgr_layout32, _pad_0030) == 48, "offset mismatch");
+
+// addr=0077ad6d size=1
+
+static void auto_0077ad6c(int param_1, int *param_2, undefined4 param_3){
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  uint uVar4;
+  int iVar5;
+  uint uVar6;
+  uint uVar7;
+  int iVar8;
+  int iVar9;
+  bool bVar10;
+  undefined1 auStack_30 [4];
+  int *apiStack_2c [2];
+  
+  iVar5 = param_1 + 0x34;
+  if (*(int *)(param_1 + 0x38) != 0) {
+    iVar8 = *param_2;
+    uVar7 = *(uint *)(iVar8 + -0xc);
+    iVar2 = *(int *)(param_1 + 0x38);
+    iVar9 = iVar5;
+    do {
+      while( true ) {
+        iVar3 = iVar2;
+        uVar6 = *(uint *)(*(int *)(iVar3 + 0x10) + -0xc);
+        uVar4 = uVar6;
+        if (uVar7 < uVar6) {
+          uVar4 = uVar7;
+        }
+        iVar2 = func_0x006423b8(*(int *)(iVar3 + 0x10),iVar8,uVar4);
+        if (iVar2 == 0) {
+          iVar2 = uVar6 - uVar7;
+        }
+        if (-1 < iVar2) break;
+        piVar1 = (int *)(iVar3 + 0xc);
+        iVar2 = *piVar1;
+        iVar3 = iVar9;
+        if (*piVar1 == 0) goto code_r0x0077adc6;
+      }
+      iVar2 = *(int *)(iVar3 + 8);
+      iVar9 = iVar3;
+    } while (*(int *)(iVar3 + 8) != 0);
+code_r0x0077adc6:
+    bVar10 = iVar5 != iVar3;
+    iVar5 = iVar3;
+    if (bVar10) {
+      uVar6 = *(uint *)(*(int *)(iVar3 + 0x10) + -0xc);
+      uVar4 = uVar6;
+      if (uVar7 < uVar6) {
+        uVar4 = uVar7;
+      }
+      iVar2 = func_0x006423b8(iVar8,*(int *)(iVar3 + 0x10),uVar4);
+      if (iVar2 == 0) {
+        iVar2 = uVar7 - uVar6;
+      }
+      if (-1 < iVar2) goto code_r0x0077adea;
+    }
+  }
+  apiStack_2c[0] = param_2;
+  iVar3 = func_0x0073621c(param_1 + 0x30,iVar5,iRam0077ae20 + 0x77ae18,apiStack_2c,auStack_30);
+code_r0x0077adea:
+  *(undefined4 *)(iVar3 + 0x14) = param_3;
+  return;
+}
+
+
+
+
+// addr=0077a149 size=1
+
+static void auto_0077a148(int param_1, int param_2, int param_3){
+  int iVar1;
+  int iVar2;
+  int *piVar3;
+  int iStack_24;
+  undefined1 auStack_20 [4];
+  int aiStack_1c [2];
+  
+  if (param_2 != 0) {
+    iStack_24 = param_2;
+    func_0x00a37990(aiStack_1c,param_2 + 0x2c);
+    iVar1 = func_0x00777b84(param_1,aiStack_1c);
+    if ((aiStack_1c[0] + -0xc != *(int *)(iRam0077a200 + 0x77a174)) &&
+       (iVar2 = FUN_00a3795c(aiStack_1c[0] + -4,0xffffffff), iVar2 < 1)) {
+      FUN_00a3796c(aiStack_1c[0] + -0xc,auStack_20);
+    }
+    if (iVar1 == 0) {
+      if (param_3 == 0) {
+        piVar3 = *(int **)(param_1 + 4);
+        if (piVar3 == *(int **)(param_1 + 8)) {
+          func_0x0077a0a4(param_1,&iStack_24);
+        }
+        else {
+          iVar1 = 0;
+          if (piVar3 != (int *)0x0) {
+            *piVar3 = iStack_24;
+            iVar1 = *(int *)(param_1 + 4);
+          }
+          *(int *)(param_1 + 4) = iVar1 + 4;
+        }
+      }
+      else if (param_3 == 1) {
+        piVar3 = *(int **)(param_1 + 0x10);
+        if (piVar3 == *(int **)(param_1 + 0x14)) {
+          func_0x0077a0a4(param_1 + 0xc,&iStack_24);
+        }
+        else {
+          iVar1 = 0;
+          if (piVar3 != (int *)0x0) {
+            *piVar3 = iStack_24;
+            iVar1 = *(int *)(param_1 + 0x10);
+          }
+          *(int *)(param_1 + 0x10) = iVar1 + 4;
+        }
+      }
+    }
+  }
+  return;
+}
+
+
+
+
+// addr=00777a6d size=1
+
+static void auto_00777a6c(undefined4 param_1, undefined4 param_2, int param_3, int param_4){
+  int iVar1;
+  int *piVar2;
+  int iVar3;
+  undefined1 auStack_28 [4];
+  int iStack_24;
+  
+  iVar1 = FUN_00a37a0c(0x34);
+  iVar3 = iRam00777b30 + 0x777a90;
+  func_0x00775c54();
+  func_0x00a37990(&iStack_24,param_2);
+  piVar2 = (int *)FUN_00a37a0c(0x18);
+  *piVar2 = *(int *)(iVar3 + iRam00777b34) + 8;
+  func_0x00a37990(piVar2 + 1,&iStack_24);
+  piVar2[2] = iVar1;
+  *(undefined1 *)(piVar2 + 3) = 0;
+  piVar2[4] = param_3;
+  piVar2[5] = param_4;
+  func_0x00e9c9e0(piVar2);
+  if ((iStack_24 + -0xc != *(int *)(iVar3 + iRam00777b38)) &&
+     (iVar1 = FUN_00a3795c(iStack_24 + -4,0xffffffff), iVar1 < 1)) {
+    FUN_00a3796c(iStack_24 + -0xc,auStack_28);
+  }
+  return;
+}
+
+
+

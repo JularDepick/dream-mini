@@ -13,6 +13,40 @@
 #include "gen/render/Ogre_PhysXScene.h"
 #include <new>
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_009efcec(undefined4 *param_1 = 0);
+extern "C" int func_0x009de2ac(...);
+extern "C" int func_0x009ef760(...);
+extern "C" int func_0x0188434c(...);
+extern "C" int FUN_009efc3c(...);
+static uintptr_t iRam009efda0 = 0;
+static uintptr_t iRam009efda8 = 0;
+static uintptr_t uRam009efda4 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_009efc3c(undefined4 *param_1 = 0, int *param_2 = 0);
+extern "C" int func_0x006c615c(...);
+extern "C" int func_0x00997a98(...);
+static uintptr_t iRam009efce8 = 0;
+
 namespace {
 
 // 原库全局槽 0x020c1db8 g_TorchLightColor (16 字节当前火把光色).
@@ -281,8 +315,9 @@ void WorldRenderer::clearWireBlock()
   return;
 }
 
-void WorldRenderer::doBlockRandomEffects(WCoord const&)
+void WorldRenderer::doBlockRandomEffects(WCoord const& arg0)
 {
+  auto_009efc3c((undefined4 *)((uintptr_t)this), (int *)((uintptr_t)&arg0));
 }
 
 WorldRenderer_RgbaV16 WorldRenderer::getCurAmbient()
@@ -425,6 +460,7 @@ void WorldRenderer::setWireBlockPos(WCoord const& arg1)
 
 void WorldRenderer::tick()
 {
+  auto_009efcec((undefined4 *)((uintptr_t)this));
 }
 
 void WorldRenderer::tickEnv()
@@ -463,3 +499,78 @@ static_assert(offsetof(WorldRenderer_layout32, f004c_u32) == 76, "offset mismatc
 static_assert(offsetof(WorldRenderer_layout32, f0050_u32) == 80, "offset mismatch");
 static_assert(offsetof(WorldRenderer_layout32, f0054_u32) == 84, "offset mismatch");
 static_assert(offsetof(WorldRenderer_layout32, f0058_u32) == 88, "offset mismatch");
+
+// addr=009efc3d size=1
+
+static void auto_009efc3c(undefined4 *param_1, int *param_2){
+  int iVar1;
+  int *piVar2;
+  int iVar3;
+  undefined4 *puVar4;
+  int iVar5;
+  int iStack_2c;
+  int iStack_28;
+  int iStack_24;
+  
+  iStack_2c = 0;
+  iStack_28 = 0;
+  iStack_24 = 0;
+  iVar5 = 1000;
+  do {
+    iVar3 = *param_2;
+    iVar1 = func_0x00997a98(0x10);
+    iStack_2c = func_0x00997a98(0x10);
+    iStack_2c = (iVar3 + iVar1) - iStack_2c;
+    iVar3 = param_2[1];
+    iVar1 = func_0x00997a98(0x10);
+    iStack_28 = func_0x00997a98(0x10);
+    iStack_28 = (iVar3 + iVar1) - iStack_28;
+    iVar3 = param_2[2];
+    iVar1 = func_0x00997a98(0x10);
+    iStack_24 = func_0x00997a98(0x10);
+    iStack_24 = (iVar3 + iVar1) - iStack_24;
+    iVar1 = (**(code **)(*(int *)*param_1 + 0x3c))((int *)*param_1,&iStack_2c);
+    if (0 < iVar1) {
+      puVar4 = *(undefined4 **)(iRam009efce8 + 0x9efcb4);
+      iVar3 = func_0x006c615c(*puVar4,iVar1);
+      if (iVar3 != 0) {
+        piVar2 = (int *)func_0x006c615c(*puVar4,iVar1);
+        (**(code **)(*piVar2 + 0x88))(piVar2,*param_1,&iStack_2c);
+      }
+    }
+    iVar5 = iVar5 + -1;
+  } while (iVar5 != 0);
+  return;
+}
+
+
+
+
+// addr=009efced size=1
+
+static void auto_009efcec(undefined4 *param_1){
+  uint uVar1;
+  undefined4 *puVar2;
+  int *piVar3;
+  undefined4 uVar4;
+  int iVar5;
+  
+  puVar2 = (undefined4 *)(iRam009efda0 + 0x9efd02);
+  uVar1 = (**(code **)(*(int *)*param_1 + 0xac))();
+  piVar3 = (int *)*puVar2;
+  if (*(ushort *)(*piVar3 + 0x24) == uVar1) {
+    uVar1 = func_0x009de2ac(*param_1);
+    iVar5 = *piVar3;
+    uVar4 = *(undefined4 *)(iVar5 + 0x28);
+    *(bool *)*(undefined4 *)(iRam009efda8 + 0x9efd32) = uVar1 <= uRam009efda4;
+    func_0x0188434c(uVar4,100);
+    func_0x0188434c(*(undefined4 *)(iVar5 + 0x2c),100);
+    func_0x0188434c(*(undefined4 *)(iVar5 + 0x30),100);
+    FUN_009efc3c(param_1);
+  }
+  func_0x009ef760(param_1);
+  return;
+}
+
+
+

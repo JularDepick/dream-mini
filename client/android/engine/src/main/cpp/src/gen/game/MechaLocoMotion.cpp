@@ -9,6 +9,23 @@
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
 #include "gen/render/Ogre_PhysXScene.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00d0ca50(int param_1 = 0, undefined4 param_2 = 0);
+extern "C" int func_0x008efca0(...);
+extern "C" int func_0x008efcf8(...);
+extern "C" int func_0x00a8c77c(...);
+extern "C" int func_0x01885094(...);
+static uintptr_t uRam00d0cae0 = 0;
+
 MechaLocoMotion::MechaLocoMotion()
 {
 }
@@ -106,8 +123,9 @@ void MechaLocoMotion::reverseMoveDir()
   return;
 }
 
-void MechaLocoMotion::sendMechaMotionToClient(int)
+void MechaLocoMotion::sendMechaMotionToClient(int arg0)
 {
+  auto_00d0ca50((int)((uintptr_t)this), (undefined4)((uintptr_t)(arg0)));
 }
 
 // ---- setEnd @ 00d07bd0
@@ -193,3 +211,40 @@ static_assert(offsetof(MechaLocoMotion_layout32, f0134_u32) == 308, "offset mism
 static_assert(offsetof(MechaLocoMotion_layout32, f0138_u8) == 312, "offset mismatch");
 static_assert(offsetof(MechaLocoMotion_layout32, f0140_f32) == 320, "offset mismatch");
 static_assert(offsetof(MechaLocoMotion_layout32, f0144_u8) == 324, "offset mismatch");
+
+// addr=00d0ca51 size=1
+
+static void auto_00d0ca50(int param_1, undefined4 param_2){
+  uint uVar1;
+  int iVar2;
+  undefined1 auStack_38 [8];
+  uint uStack_30;
+  undefined4 uStack_28;
+  undefined4 uStack_24;
+  undefined4 uStack_20;
+  undefined4 uStack_1c;
+  
+  func_0x008efca0(auStack_38);
+  uVar1 = uStack_30;
+  iVar2 = *(int *)(param_1 + 0xa4);
+  uStack_28 = *(undefined4 *)(iVar2 + 0xe0);
+  uStack_24 = *(undefined4 *)(iVar2 + 0xe4);
+  uStack_30 = uStack_30 | 3;
+  uStack_20 = param_2;
+  if (*(int *)(param_1 + 0xf4) - 1U < 2) {
+    uStack_1c = func_0x01885094(*(undefined4 *)(param_1 + 0xfc));
+  }
+  else {
+    if (*(int *)(param_1 + 0xf4) != 3) goto code_r0x00d0ca8e;
+    uStack_1c = *(undefined4 *)(param_1 + 0xc);
+  }
+  uStack_30 = uVar1 | 7;
+  func_0x00a8c77c(*(undefined4 *)(*(int *)(param_1 + 0xa0) + 0x5b8),uRam00d0cae0,auStack_38,iVar2,0,
+                  3);
+code_r0x00d0ca8e:
+  func_0x008efcf8(auStack_38);
+  return;
+}
+
+
+

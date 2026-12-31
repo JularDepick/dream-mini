@@ -4,6 +4,28 @@
 #include "gen/game/PlayerAnimation.h"
 #include "gen/th_abi.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00dfc854(int param_1 = 0);
+extern "C" int func_0x0093e50c(...);
+extern "C" int func_0x009430e8(...);
+extern "C" int func_0x0096db3c(...);
+extern "C" int func_0x00ad7d4c(...);
+extern "C" int func_0x00d505e4(...);
+extern "C" int FUN_00eadb0c(...);
+static uintptr_t iRam00dfc908 = 0;
+static uintptr_t iRam00dfc90c = 0;
+static uintptr_t iRam00dfc910 = 0;
+static uintptr_t iRam00dfc914 = 0;
+
 EatState::EatState()
 {
   *(uint32_t *)((char *)this + 0x2c) = 0;
@@ -41,6 +63,7 @@ EatState::~EatState()
 
 void EatState::doBeforeEntering()
 {
+  auto_00dfc854((int)((uintptr_t)this));
 }
 
 undefined4 EatState::update(float)
@@ -76,3 +99,47 @@ static_assert(offsetof(EatState_layout32, f0038_u32) == 56, "offset mismatch");
 static_assert(offsetof(EatState_layout32, f003c_u8) == 60, "offset mismatch");
 static_assert(offsetof(EatState_layout32, _pad_0014) == 20, "offset mismatch");
 static_assert(offsetof(EatState_layout32, _pad_003d) == 61, "offset mismatch");
+
+// addr=00dfc855 size=1
+
+static void auto_00dfc854(int param_1){
+  undefined4 uVar1;
+  int iVar2;
+  int *piVar3;
+  code *pcVar4;
+  
+  uVar1 = FUN_00eadb0c();
+  *(undefined4 *)(param_1 + 0x2c) = uVar1;
+  uVar1 = func_0x009430e8(*(undefined4 *)(param_1 + 8));
+  *(undefined4 *)(param_1 + 0xc) = uVar1;
+  uVar1 = func_0x0093e50c(*(undefined4 *)(param_1 + 8));
+  iVar2 = iRam00dfc908;
+  *(undefined4 *)(param_1 + 0x10) = uVar1;
+  iVar2 = func_0x00ad7d4c(**(undefined4 **)(iVar2 + 0xdfc878),*(undefined4 *)(param_1 + 0xc));
+  if (iVar2 != 0) {
+    *(int *)(param_1 + 0x30) = *(int *)(iVar2 + 4) * 0x32;
+    func_0x0096db3c(*(undefined4 *)(*(int *)(param_1 + 8) + 0x6f8));
+    iVar2 = (**(code **)(**(int **)(*(int *)(param_1 + 8) + 0x90) + 8))();
+    if (iVar2 == 0) {
+      if (*(int *)(param_1 + 0xc) == iRam00dfc90c) {
+        func_0x00d505e4(*(undefined4 *)(param_1 + 8),iRam00dfc914 + 0xdfc902,0x3f800000,0x3f800000,3
+                       );
+      }
+      else {
+        func_0x00d505e4(*(undefined4 *)(param_1 + 8),iRam00dfc910 + 0xdfc8c0,0x3f800000,0x3f800000,3
+                       );
+      }
+    }
+    *(int *)(param_1 + 0x38) = *(int *)(param_1 + 0x30) + -300;
+    *(undefined4 *)(param_1 + 0x34) = 0;
+    *(undefined1 *)(param_1 + 0x3c) = 0;
+    piVar3 = *(int **)(param_1 + 8);
+    pcVar4 = *(code **)(*piVar3 + 0x3c0);
+    uVar1 = func_0x009430e8(piVar3);
+    (*pcVar4)(piVar3,uVar1,0,0);
+  }
+  return;
+}
+
+
+

@@ -14,6 +14,21 @@
 #ifndef CONCAT44
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
+static void auto_006fb93c(int param_1 = 0);
+extern "C" int func_0x0088c270(...);
+extern "C" int func_0x0088c2e4(...);
+static uintptr_t uRam006fb9bc = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
 static void auto_006fb668(int param_1 = 0, undefined4 param_2 = 0);
 extern "C" int func_0x0088ad64(...);
 extern "C" int func_0x0088add8(...);
@@ -237,6 +252,7 @@ bool ClientWorldContainer::getMobGiftNum()
 
 void ClientWorldContainer::doLuckyDraw()
 {
+  auto_006fb93c((int)((uintptr_t)this));
 }
 
 void ClientWorldContainer::MakeCustoModel(int arg0, char const* arg1, char const* arg2, int arg3)
@@ -742,6 +758,39 @@ static void auto_006fb668(int param_1, undefined4 param_2){
       func_0x0088add8(auStack_40);
     }
   }
+  return;
+}
+
+
+
+
+// addr=006fb93c size=1
+
+static void auto_006fb93c(int param_1){
+  undefined4 uVar1;
+  int iVar2;
+  uint uVar3;
+  undefined1 auStack_24 [8];
+  uint uStack_1c;
+  int iStack_14;
+  
+  func_0x0088c270(auStack_24);
+  uStack_1c = uStack_1c | 1;
+  if (iStack_14 == 0) {
+    iVar2 = FUN_00a37a0c(0x1c);
+    func_0x008b0598();
+    iStack_14 = iVar2;
+  }
+  uVar3 = *(uint *)(iStack_14 + 8);
+  *(undefined4 *)(iStack_14 + 0x10) = *(undefined4 *)(param_1 + 0x1c);
+  *(uint *)(iStack_14 + 8) = uVar3 | 1;
+  *(undefined4 *)(iStack_14 + 0x14) = *(undefined4 *)(param_1 + 0x20);
+  *(uint *)(iStack_14 + 8) = uVar3 | 3;
+  *(undefined4 *)(iStack_14 + 0x18) = *(undefined4 *)(param_1 + 0x24);
+  *(uint *)(iStack_14 + 8) = uVar3 | 7;
+  uVar1 = func_0x00846d38();
+  func_0x00849434(uVar1,uRam006fb9bc,auStack_24,0,3,1);
+  func_0x0088c2e4(auStack_24);
   return;
 }
 

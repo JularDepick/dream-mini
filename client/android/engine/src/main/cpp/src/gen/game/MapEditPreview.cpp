@@ -4,6 +4,31 @@
 #include "gen/game/WCoord.h"
 #include "gen/th_abi.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_0079385c(int *param_1 = 0, undefined4 param_2 = 0, undefined4 *param_3 = 0);
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00793188(int param_1 = 0);
+extern "C" int FUN_00a379c4(...);
+
 MapEditPreview::MapEditPreview()
 {
   *(uint32_t *)((char *)this + 0x4) = 0;
@@ -144,6 +169,7 @@ void MapEditPreview::clearAllPreBlocksMesh()
 
 void MapEditPreview::clearCopyPreBlocksMesh()
 {
+  auto_00793188((int)((uintptr_t)this));
 }
 
 void MapEditPreview::clearCustomSections()
@@ -215,8 +241,9 @@ void MapEditPreview::filterNoNeedShowPreBlock(_cg_tmpl_std_vector_MapEdittPreBlo
 {
 }
 
-void MapEditPreview::getCenterPosWihtBlocks(_cg_tmpl_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData)
+void MapEditPreview::getCenterPosWihtBlocks(_cg_tmpl_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData arg0)
 {
+  auto_0079385c((int *)((uintptr_t)this), (undefined4)((uintptr_t)&arg0));
 }
 
 int * MapEditPreview::getPreBlocks()
@@ -343,3 +370,130 @@ static_assert(offsetof(MapEditPreview_layout32, _pad_002f) == 47, "offset mismat
 static_assert(offsetof(MapEditPreview_layout32, _pad_0066) == 102, "offset mismatch");
 static_assert(offsetof(MapEditPreview_layout32, _pad_008d) == 141, "offset mismatch");
 static_assert(offsetof(MapEditPreview_layout32, _pad_00b8) == 184, "offset mismatch");
+
+// addr=00793189 size=1
+
+static void auto_00793188(int param_1){
+  uint uVar1;
+  int iVar2;
+  int *piVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  uint uVar7;
+  
+  iVar2 = *(int *)(param_1 + 0x78);
+  iVar6 = iVar2 - *(int *)(param_1 + 0x74);
+  uVar1 = (iVar6 >> 2) * -0x55555555;
+  if (uVar1 != 0) {
+    uVar7 = 1;
+    while( true ) {
+      iVar6 = iVar6 + -0xc;
+      *(int **)(param_1 + 0x78) = (int *)(iVar2 + -0xc);
+      if (*(int *)(iVar2 + -0xc) != 0) {
+        FUN_00a379c4();
+      }
+      iVar4 = 0;
+      piVar3 = (int *)(*(int *)(param_1 + 0x80) + iVar6);
+      iVar2 = *piVar3;
+      if (3 < piVar3[1] - iVar2) {
+        do {
+          iVar5 = iVar4 * 4;
+          (**(code **)(**(int **)(iVar2 + iVar5) + 0x38))();
+          piVar3 = (int *)(*(int *)(param_1 + 0x80) + iVar6);
+          iVar2 = *piVar3;
+          if (*(int **)(iVar2 + iVar5) != (int *)0x0) {
+            (**(code **)(**(int **)(iVar2 + iVar5) + 0x18))();
+            *(undefined4 *)(*(int *)(*(int *)(param_1 + 0x80) + iVar6) + iVar5) = 0;
+            piVar3 = (int *)(*(int *)(param_1 + 0x80) + iVar6);
+            iVar2 = *piVar3;
+          }
+          iVar4 = iVar4 + 1;
+        } while (iVar4 < piVar3[1] - iVar2 >> 2);
+      }
+      piVar3 = (int *)(*(int *)(param_1 + 0x84) + -0xc);
+      *(int **)(param_1 + 0x84) = piVar3;
+      if (*piVar3 != 0) {
+        FUN_00a379c4();
+      }
+      uVar7 = uVar7 + 1;
+      if (uVar1 < uVar7) break;
+      iVar2 = *(int *)(param_1 + 0x78);
+    }
+  }
+  if (*(int **)(param_1 + 0xb4) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0xb4) + 0x38))();
+    if (*(int **)(param_1 + 0xb4) != (int *)0x0) {
+      (**(code **)(**(int **)(param_1 + 0xb4) + 0x18))();
+    }
+    *(undefined4 *)(param_1 + 0xb4) = 0;
+  }
+  return;
+}
+
+
+
+
+// addr=0079385d size=1
+
+static void auto_0079385c(int *param_1, undefined4 param_2, undefined4 *param_3){
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int *piVar5;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  int iVar9;
+  int iVar10;
+  
+  piVar5 = (int *)*param_3;
+  if (((intptr_t)param_3[1] - (intptr_t)piVar5 >> 2) * 0x38e38e39 == 0) {
+    iVar7 = 0;
+    iVar3 = 0;
+    iVar2 = 0;
+  }
+  else {
+    iVar2 = *piVar5;
+    iVar7 = piVar5[2];
+    iVar3 = piVar5[1];
+    iVar8 = iVar7;
+    iVar9 = iVar2;
+    iVar10 = iVar3;
+    do {
+      iVar6 = *piVar5;
+      if (iVar9 < iVar6) {
+        iVar9 = iVar6;
+      }
+      iVar1 = piVar5[1];
+      if (iVar3 < iVar1) {
+        iVar3 = iVar1;
+      }
+      iVar4 = piVar5[2];
+      if (iVar7 < iVar4) {
+        iVar7 = iVar4;
+      }
+      if (iVar6 < iVar2) {
+        iVar2 = iVar6;
+      }
+      if (iVar1 < iVar10) {
+        iVar10 = iVar1;
+      }
+      if (iVar4 < iVar8) {
+        iVar8 = iVar4;
+      }
+      piVar5 = piVar5 + 9;
+    } while ((int *)param_3[1] != piVar5);
+    iVar2 = (iVar2 + iVar9) / 2;
+    iVar3 = (iVar10 + iVar3) / 2;
+    iVar7 = (iVar7 + iVar8) / 2;
+  }
+  *param_1 = iVar2;
+  param_1[1] = iVar3;
+  param_1[2] = iVar7;
+  return;
+}
+
+
+

@@ -11,6 +11,22 @@
 #include <cstring>
 #include <set>
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00a3756c(int *param_1 = 0, int param_2 = 0);
+extern "C" int func_0x006bb0d0(...);
+extern "C" int func_0x018414b4(...);
+extern "C" int func_0x0185eb44(...);
+extern "C" int func_0x0185eda4(...);
+
 // ---- StatisticSpecialScene @ 0x00a37400 ----
 StatisticSpecialScene::StatisticSpecialScene()
 {
@@ -88,8 +104,9 @@ void StatisticSpecialScene::change2Enter(int a1)
   reinterpret_cast<void (*)(void*)>(vt[9])(this);
 }
 
-void StatisticSpecialScene::change2Exit(int)
+void StatisticSpecialScene::change2Exit(int arg0)
 {
+  auto_00a3756c((int *)((uintptr_t)this), (int)((uintptr_t)(arg0)));
 }
 
 // ---- isPlayerIn @ 00a36968 ----
@@ -146,3 +163,94 @@ static_assert(offsetof(StatisticSpecialScene_layout32, f0014_u32) == 20, "offset
 static_assert(offsetof(StatisticSpecialScene_layout32, f0018_u32) == 24, "offset mismatch");
 static_assert(offsetof(StatisticSpecialScene_layout32, f001c_u8) == 28, "offset mismatch");
 static_assert(offsetof(StatisticSpecialScene_layout32, f0020_u32) == 32, "offset mismatch");
+
+// addr=00a3756d size=1
+
+static void auto_00a3756c(int *param_1, int param_2){
+  int *piVar1;
+  int *piVar2;
+  int iVar3;
+  int *piVar4;
+  int *piVar5;
+  int *piVar6;
+  int *piVar7;
+  int *piVar8;
+  int *piVar9;
+  
+  piVar9 = (int *)param_1[3];
+  piVar5 = param_1 + 2;
+  if (piVar9 != (int *)0x0) {
+    piVar1 = piVar9;
+    piVar6 = piVar5;
+code_r0x00a37592:
+    do {
+      piVar7 = piVar1;
+      if (param_2 <= piVar7[4]) {
+        if (param_2 < piVar7[4]) goto code_r0x00a3759a;
+        piVar1 = piVar7 + 3;
+        piVar4 = (int *)piVar7[2];
+        while (piVar2 = (int *)*piVar1, piVar8 = piVar7, piVar4 != (int *)0x0) {
+          iVar3 = piVar4[4];
+          while (piVar8 = piVar4, param_2 <= iVar3) {
+            piVar4 = (int *)piVar8[2];
+            if (piVar4 == (int *)0x0) goto joined_r0x00a375c4;
+            iVar3 = piVar4[4];
+            piVar7 = piVar8;
+          }
+          piVar4 = (int *)piVar8[3];
+        }
+joined_r0x00a375c4:
+        while (piVar1 = piVar2, piVar1 != (int *)0x0) {
+          if (param_2 < piVar1[4]) {
+            piVar2 = (int *)piVar1[2];
+            piVar6 = piVar1;
+          }
+          else {
+            piVar2 = (int *)piVar1[3];
+          }
+        }
+        if ((piVar6 != piVar5) || (piVar8 != (int *)param_1[4])) {
+          while (piVar6 != piVar8) {
+            piVar9 = (int *)func_0x0185eb44(piVar8);
+            func_0x0185eda4(piVar8,piVar5);
+            func_0x018414b4();
+            param_1[6] = param_1[6] + -1;
+            piVar8 = piVar9;
+          }
+          goto code_r0x00a375ac;
+        }
+        goto code_r0x00a375de;
+      }
+      piVar1 = (int *)piVar7[3];
+    } while ((int *)piVar7[3] != (int *)0x0);
+    goto code_r0x00a375a2;
+  }
+  if (piVar5 != (int *)param_1[4]) goto code_r0x00a375ac;
+code_r0x00a375f2:
+  param_1[4] = (intptr_t)piVar5;
+  param_1[5] = (intptr_t)piVar5;
+  param_1[3] = 0;
+  param_1[6] = 0;
+code_r0x00a375ac:
+  *(undefined1 *)(param_1 + 7) = 0;
+  (**(code **)(*param_1 + 0x28))(param_1);
+  return;
+code_r0x00a3759a:
+  piVar1 = (int *)piVar7[2];
+  piVar6 = piVar7;
+  if ((int *)piVar7[2] == (int *)0x0) goto code_r0x00a375a2;
+  goto code_r0x00a37592;
+code_r0x00a375a2:
+  if ((piVar6 != (int *)param_1[4]) || (piVar5 != piVar6)) goto code_r0x00a375ac;
+code_r0x00a375de:
+  do {
+    func_0x006bb0d0(param_1 + 1,piVar9[3]);
+    piVar6 = (int *)piVar9[2];
+    func_0x018414b4(piVar9);
+    piVar9 = piVar6;
+  } while (piVar6 != (int *)0x0);
+  goto code_r0x00a375f2;
+}
+
+
+

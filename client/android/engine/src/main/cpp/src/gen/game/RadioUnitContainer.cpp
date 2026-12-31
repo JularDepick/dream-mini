@@ -5,6 +5,22 @@
 #include "gen/th_abi.h"
 #include "game/gp8_rt.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00dddb3c(int param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0);
+extern "C" int func_0x00ddd678(...);
+static uintptr_t uRam00dddba4 = 0;
+static uintptr_t uRam00dddba8 = 0;
+static uintptr_t uRam00dddbac = 0;
+
 namespace {
 
 // ---- 4 字节句柄槽解码 ----
@@ -196,6 +212,7 @@ void RadioUnitContainer::disconnectAll()
 
 void RadioUnitContainer::connectAll()
 {
+  auto_00dddb3c((int)((uintptr_t)this));
 }
 
 undefined4 RadioUnitContainer::connectVehicleWithContainer(RadioUnitContainer*)
@@ -226,3 +243,41 @@ static_assert(offsetof(RadioUnitContainer_layout32, f0058_u32) == 88, "offset mi
 static_assert(offsetof(RadioUnitContainer_layout32, f005c_ptr) == 92, "offset mismatch");
 static_assert(offsetof(RadioUnitContainer_layout32, f0060_u32) == 96, "offset mismatch");
 static_assert(offsetof(RadioUnitContainer_layout32, f0064_u32) == 100, "offset mismatch");
+
+// addr=00dddb3d size=1
+
+static void auto_00dddb3c(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4){
+  int *piVar1;
+  uint uVar2;
+  uint uVar3;
+  
+  uVar3 = *(uint *)(param_1 + 0x50);
+  if (uVar3 < 2) {
+    piVar1 = *(int **)(param_1 + 0x24);
+    if (piVar1 == (int *)0x0) {
+      piVar1 = *(int **)(param_1 + 0x20);
+    }
+    uVar2 = (**(code **)(*piVar1 + 0x40))
+                      (piVar1,param_1 + 0x28,param_3,*(code **)(*piVar1 + 0x40),param_4);
+    uVar3 = *(uint *)(param_1 + 0x50);
+    uVar2 = uVar2 & 7;
+    if (uVar3 == 0) {
+      func_0x00ddd678(param_1,uRam00dddba4,uVar2);
+      return;
+    }
+  }
+  else {
+    uVar2 = 0xffffffff;
+  }
+  if (uVar3 == 1) {
+    func_0x00ddd678(param_1,uRam00dddba8,uVar2);
+    func_0x00ddd678(param_1,uRam00dddbac,uVar2);
+  }
+  else if (uVar3 == 2) {
+    func_0x00ddd678(param_1,uRam00dddba4,0xffffffff);
+  }
+  return;
+}
+
+
+

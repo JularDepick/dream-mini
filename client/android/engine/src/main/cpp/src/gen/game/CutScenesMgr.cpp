@@ -8,6 +8,21 @@
 #include "gen/render/Ogre_ScriptVM.h"
 #include "game/PlayerControl.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00a6b574(undefined4 param_1 = 0, int *param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0, undefined4 param_5 = 0, undefined4 param_6 = 0);
+extern "C" int func_0x00994ae4(...);
+extern "C" int func_0x00d5295c(...);
+extern "C" int FUN_009946f0(...);
+
 CutScenesMgr::CutScenesMgr()
 {
   *(uint32_t *)((char *)this + 0x0) = 0;
@@ -59,8 +74,9 @@ void CutScenesMgr::load(char const*)
 {
 }
 
-void CutScenesMgr::moveActor(ClientActor*, int, int, int, float)
+void CutScenesMgr::moveActor(ClientActor* arg0, int arg1, int arg2, int arg3, float arg4)
 {
+  auto_00a6b574((undefined4)((uintptr_t)this), (int *)((uintptr_t)arg0), (undefined4)((uintptr_t)(arg1)), (undefined4)((uintptr_t)(arg2)), (undefined4)((uintptr_t)(arg3)), (undefined4)((uintptr_t)(arg4)));
 }
 
 // ---- playCutScene @ 0x00a6b3f8 ----
@@ -150,3 +166,36 @@ static_assert(offsetof(CutScenesMgr_layout32, f0004_u32) == 4, "offset mismatch"
 static_assert(offsetof(CutScenesMgr_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(CutScenesMgr_layout32, f000c_u32) == 12, "offset mismatch");
 static_assert(offsetof(CutScenesMgr_layout32, f0010_u32) == 16, "offset mismatch");
+
+// addr=00a6b575 size=1
+
+static void auto_00a6b574(undefined4 param_1, int *param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5, undefined4 param_6){
+  undefined4 uVar1;
+  int iVar2;
+  undefined4 uStack_24;
+  undefined4 uStack_20;
+  undefined4 uStack_1c;
+  
+  if (param_2 != (int *)0x0) {
+    iVar2 = param_2[0x2f];
+    if (iVar2 == 0) {
+      func_0x00d5295c(param_2);
+      iVar2 = param_2[0x2f];
+      if (iVar2 == 0) {
+        return;
+      }
+    }
+    uStack_1c = param_5;
+    uStack_24 = param_3;
+    uStack_20 = param_4;
+    uVar1 = (**(code **)(*param_2 + 0xdc))(param_2);
+    uVar1 = FUN_009946f0(iVar2,param_2,&uStack_24,uVar1,*(undefined1 *)((intptr_t)param_2 + 0xa3),
+                         (char)param_2[0x29],*(undefined1 *)((intptr_t)param_2 + 0xa1),
+                         (char)param_2[0x28],*(undefined1 *)((intptr_t)param_2 + 0xa2),0xffffffff);
+    func_0x00994ae4(param_2[0x2f],uVar1,param_6);
+  }
+  return;
+}
+
+
+

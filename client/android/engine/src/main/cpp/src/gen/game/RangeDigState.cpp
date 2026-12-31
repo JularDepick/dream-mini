@@ -3,6 +3,25 @@
 #include "gen/game/RangeDigState.h"
 #include "gen/th_abi.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00dfaa00(int param_1 = 0);
+extern "C" int func_0x0093e50c(...);
+extern "C" int func_0x009430e8(...);
+extern "C" int func_0x0096da78(...);
+extern "C" int func_0x0096f424(...);
+extern "C" int func_0x00dfe734(...);
+static uintptr_t iRam00dfaa84 = 0;
+static uintptr_t iRam00dfaa88 = 0;
+
 RangeDigState::RangeDigState()
 {
   *(uint8_t *)((char *)this + 0x2c) = 0;
@@ -42,6 +61,7 @@ RangeDigState::~RangeDigState()
 
 void RangeDigState::doBeforeEntering()
 {
+  auto_00dfaa00((int)((uintptr_t)this));
 }
 
 undefined4 RangeDigState::update(float)
@@ -83,3 +103,36 @@ static_assert(offsetof(RangeDigState_layout32, f0034_u32) == 52, "offset mismatc
 static_assert(offsetof(RangeDigState_layout32, f0038_u32) == 56, "offset mismatch");
 static_assert(offsetof(RangeDigState_layout32, f003c_u32) == 60, "offset mismatch");
 static_assert(offsetof(RangeDigState_layout32, f0040_u32) == 64, "offset mismatch");
+
+// addr=00dfaa01 size=1
+
+static void auto_00dfaa00(int param_1){
+  undefined1 uVar1;
+  undefined4 uVar2;
+  int *piVar3;
+  
+  *(undefined4 *)(param_1 + 0x3c) = 0;
+  uVar2 = func_0x009430e8(*(undefined4 *)(param_1 + 8));
+  *(undefined4 *)(param_1 + 0xc) = uVar2;
+  uVar2 = func_0x0093e50c(*(undefined4 *)(param_1 + 8));
+  *(undefined4 *)(param_1 + 0x10) = uVar2;
+  uVar2 = func_0x00dfe734(param_1);
+  *(undefined4 *)(param_1 + 0x40) = 0xffffffff;
+  *(undefined4 *)(param_1 + 0x30) = uVar2;
+  *(undefined4 *)(*(int *)(param_1 + 8) + 0x668) = 0x3f000000;
+  *(undefined4 *)(*(int *)(param_1 + 8) + iRam00dfaa84) = 0x3f000000;
+  func_0x0096f424(*(undefined4 *)(param_1 + 8),0,0);
+  piVar3 = *(int **)(param_1 + 8);
+  if (piVar3[0x19c] == 1) {
+    uVar1 = (**(code **)(*piVar3 + 0x30c))(piVar3,(intptr_t)piVar3 + iRam00dfaa88,piVar3[0x1a2],0,1);
+    *(undefined1 *)(param_1 + 0x2c) = uVar1;
+    func_0x0096da78(*(undefined4 *)(*(int *)(param_1 + 8) + 0x6f8),1);
+  }
+  else {
+    *(undefined1 *)(param_1 + 0x2c) = 0;
+  }
+  return;
+}
+
+
+

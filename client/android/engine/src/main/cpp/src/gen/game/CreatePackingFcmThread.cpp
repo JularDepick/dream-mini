@@ -2,6 +2,22 @@
 // class: CreatePackingFcmThread
 #include "gen/game/CreatePackingFcmThread.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00749e4c(int param_1 = 0, int param_2 = 0);
+extern "C" int func_0x00749cd0(...);
+extern "C" int func_0x00a37990(...);
+extern "C" int func_0x00ea7488(...);
+extern "C" int func_0x00ea7490(...);
+
 CreatePackingFcmThread::CreatePackingFcmThread()
 {
   *(uint32_t *)((char *)this + 0x4) = 0;
@@ -51,8 +67,9 @@ int CreatePackingFcmThread::getClassName()
   return (int)(uintptr_t)"CreatePackingFcmThread";
 }
 
-void CreatePackingFcmThread::addCreatePackingFcm(CreatePackingFcmInfo)
+void CreatePackingFcmThread::addCreatePackingFcm(CreatePackingFcmInfo arg0)
 {
+  auto_00749e4c((int)((uintptr_t)this), (int)((uintptr_t)&arg0));
 }
 
 void CreatePackingFcmThread::createPackingFcm(CreatePackingFcmInfo, CreatePackingFcmResult&)
@@ -94,3 +111,45 @@ static_assert(offsetof(CreatePackingFcmThread_layout32, f006c_u32) == 108, "offs
 static_assert(offsetof(CreatePackingFcmThread_layout32, _pad_0010) == 16, "offset mismatch");
 static_assert(offsetof(CreatePackingFcmThread_layout32, _pad_0012) == 18, "offset mismatch");
 static_assert(offsetof(CreatePackingFcmThread_layout32, _pad_0018) == 24, "offset mismatch");
+
+// addr=00749e4d size=1
+
+static void auto_00749e4c(int param_1, int param_2){
+  int iVar1;
+  int iVar2;
+  
+  if (*(int *)(param_1 + 0x1c) != 0) {
+    func_0x00ea7488(param_1 + 0x70);
+    iVar1 = *(int *)(param_1 + 0x38);
+    if (iVar1 == *(int *)(param_1 + 0x40) + -0x3c) {
+      func_0x00749cd0(param_1 + 0x20,param_2);
+    }
+    else {
+      iVar2 = 0;
+      if (iVar1 != 0) {
+        func_0x00a37990(iVar1,param_2);
+        func_0x00a37990(iVar1 + 4,param_2 + 4);
+        *(undefined4 *)(iVar1 + 8) = *(undefined4 *)(param_2 + 8);
+        *(undefined4 *)(iVar1 + 0xc) = *(undefined4 *)(param_2 + 0xc);
+        *(undefined4 *)(iVar1 + 0x10) = *(undefined4 *)(param_2 + 0x10);
+        *(undefined4 *)(iVar1 + 0x14) = *(undefined4 *)(param_2 + 0x14);
+        *(undefined4 *)(iVar1 + 0x18) = *(undefined4 *)(param_2 + 0x18);
+        *(undefined4 *)(iVar1 + 0x1c) = *(undefined4 *)(param_2 + 0x1c);
+        *(undefined4 *)(iVar1 + 0x20) = *(undefined4 *)(param_2 + 0x20);
+        *(undefined4 *)(iVar1 + 0x24) = *(undefined4 *)(param_2 + 0x24);
+        *(undefined4 *)(iVar1 + 0x28) = *(undefined4 *)(param_2 + 0x28);
+        *(undefined4 *)(iVar1 + 0x2c) = *(undefined4 *)(param_2 + 0x2c);
+        *(undefined4 *)(iVar1 + 0x30) = *(undefined4 *)(param_2 + 0x30);
+        *(undefined4 *)(iVar1 + 0x34) = *(undefined4 *)(param_2 + 0x34);
+        *(undefined4 *)(iVar1 + 0x38) = *(undefined4 *)(param_2 + 0x38);
+        iVar2 = *(int *)(param_1 + 0x38);
+      }
+      *(int *)(param_1 + 0x38) = iVar2 + 0x3c;
+    }
+    func_0x00ea7490(param_1 + 0x70);
+  }
+  return;
+}
+
+
+

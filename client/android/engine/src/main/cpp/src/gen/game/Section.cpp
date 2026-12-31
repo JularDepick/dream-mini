@@ -15,6 +15,42 @@
 #include <cstring>
 #include <new>
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_009dcba4(int param_1 = 0, undefined4 param_2 = 0, int param_3 = 0);
+extern "C" int func_0x009a814c(...);
+extern "C" int func_0x009dc090(...);
+extern "C" int func_0x009dee54(...);
+extern "C" int func_0x009dee84(...);
+extern "C" int func_0x01843798(...);
+extern "C" int func_0x0188434c(...);
+static uintptr_t iRam009dcc98 = 0;
+static uintptr_t iRam009dcc9c = 0;
+static uintptr_t iRam009dcca0 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_009db31c(int *param_1 = 0, uint param_2 = 0, int param_3 = 0, int param_4 = 0);
+extern "C" int func_0x006c615c(...);
+static uintptr_t iRam009db38c = 0;
+static uintptr_t iRam009db390 = 0;
+
 static int32_t g_ExistSectionMesh = 0; /* 原库 GOT 槽 0x01bb8c70 -> g_ExistSectionMesh */
 
 Section::Section()
@@ -321,8 +357,9 @@ void Section::createOneBlockBluePrintPreMesh(unsigned int*, int, int, int, Secti
 {
 }
 
-void Section::createOneBlockMesh(int, int, int)
+void Section::createOneBlockMesh(int arg0, int arg1, int arg2)
 {
+  auto_009db31c((int *)((uintptr_t)this), (uint)((uintptr_t)(arg0)), (int)((uintptr_t)(arg1)), (int)((uintptr_t)(arg2)));
 }
 
 void Section::createOneBlockMinimapMesh(unsigned int*, int, int, int, SectionSubMesh*, _cg_ns_BlockGeomTemplate*)
@@ -341,8 +378,9 @@ void Section::createPhysPaneMesh(_cg_tmpl_std_vector_Ogre_Vector3_std_allocator_
 {
 }
 
-void Section::createRawMesh(WCoord const&, SectionMesh*)
+void Section::createRawMesh(WCoord const& arg0, SectionMesh* arg1)
 {
+  auto_009dcba4((int)((uintptr_t)this), (undefined4)((uintptr_t)&arg0), (int)((uintptr_t)arg1));
 }
 
 void Section::genConnectGraph()
@@ -483,3 +521,80 @@ static_assert(offsetof(Section_layout32, f0094_u16) == 148, "offset mismatch");
 static_assert(offsetof(Section_layout32, f0098_u32) == 152, "offset mismatch");
 static_assert(offsetof(Section_layout32, f009c_u32) == 156, "offset mismatch");
 static_assert(offsetof(Section_layout32, f00a0_u32) == 160, "offset mismatch");
+
+// addr=009db31d size=1
+
+static void auto_009db31c(int *param_1, uint param_2, int param_3, int param_4){
+  ushort *puVar1;
+  int *piVar2;
+  uint uStack_24;
+  int iStack_20;
+  int iStack_1c;
+  
+  if (*(code **)(*param_1 + 0x14) == *(code **)(iRam009db38c + 0x9db32c)) {
+    if (param_1[6] == 0) {
+      puVar1 = (ushort *)(param_1 + 0x25);
+    }
+    else {
+      puVar1 = (ushort *)(param_1[6] + (param_3 << 8 | param_2 | param_4 << 4) * 2);
+    }
+  }
+  else {
+    puVar1 = (ushort *)(**(code **)(*param_1 + 0x14))();
+  }
+  if (*puVar1 != 0) {
+    piVar2 = (int *)func_0x006c615c(**(undefined4 **)(iRam009db390 + 0x9db35e),*puVar1 & 0xfff);
+    uStack_24 = param_2;
+    iStack_20 = param_3;
+    iStack_1c = param_4;
+    (**(code **)(*piVar2 + 0x24))(piVar2,param_1,&uStack_24,0);
+  }
+  return;
+}
+
+
+
+
+// addr=009dcba5 size=1
+
+static void auto_009dcba4(int param_1, undefined4 param_2, int param_3){
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  
+  *(undefined1 *)(param_1 + 0x2e) = 0;
+  iVar3 = iRam009dcc98 + 0x9dcbc0;
+  *(undefined1 *)(param_1 + 0x2f) = 0;
+  if (param_3 == 0) {
+    piVar1 = *(int **)(param_1 + 0x70);
+    if (piVar1 != (int *)0x0) {
+      **(int **)(iVar3 + iRam009dcc9c) = **(int **)(iVar3 + iRam009dcc9c) + -1;
+      (**(code **)(*piVar1 + 4))();
+      *(undefined4 *)(param_1 + 0x70) = 0;
+    }
+    param_3 = func_0x01843798(0x14c);
+    func_0x009a814c(param_3,1);
+    iVar4 = iRam009dcca0;
+    *(int *)(param_1 + 0x70) = param_3;
+    if (**(char **)(iVar3 + iVar4) != '\0') {
+      *(undefined1 *)(param_3 + 0x138) = 1;
+      param_3 = *(int *)(param_1 + 0x70);
+    }
+    **(int **)(iVar3 + iRam009dcc9c) = **(int **)(iVar3 + iRam009dcc9c) + 1;
+  }
+  iVar4 = *(int *)(param_1 + 0xc);
+  iVar3 = func_0x0188434c(iVar4,0x640);
+  iVar2 = *(int *)(param_1 + 0x14);
+  iVar3 = iVar3 + (iVar4 + iVar3 * -0x640 >> 0x1f);
+  iVar4 = func_0x0188434c(iVar2,0x640);
+  iVar4 = iVar4 + (iVar4 * -0x640 + iVar2 >> 0x1f);
+  func_0x009dee84(*(undefined4 *)(*(int *)(param_1 + 8) + 0x600),iVar3 + -1,iVar4 + -1,iVar3 + 1,
+                  iVar4 + 1);
+  func_0x009dc090(param_1,param_2,param_3);
+  func_0x009dee54(*(undefined4 *)(*(int *)(param_1 + 8) + 0x600));
+  return;
+}
+
+
+

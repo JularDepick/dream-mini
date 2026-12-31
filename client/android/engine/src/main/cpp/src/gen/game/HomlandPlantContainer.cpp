@@ -5,6 +5,24 @@
 #include "gen/th_abi.h"
 #include "game/gp8_rt.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00dd7f00(int param_1 = 0, undefined4 *param_2 = 0);
+extern "C" int func_0x0066e9a0(...);
+extern "C" int func_0x00afc368(...);
+extern "C" int func_0x00ee92b0(...);
+extern "C" int func_0x01871e84(...);
+static uintptr_t iRam00dd7f94 = 0;
+static uintptr_t iRam00dd7f98 = 0;
+
 namespace {
 
 // ---- 4 字节句柄槽解码 ----
@@ -81,8 +99,9 @@ void HomlandPlantContainer::init()
 {
 }
 
-void HomlandPlantContainer::initData(FarmLandData)
+void HomlandPlantContainer::initData(FarmLandData arg0)
 {
+  auto_00dd7f00((int)((uintptr_t)this), (undefined4 *)((uintptr_t)&arg0));
 }
 
 // ---- setDisplay @ 00dd7f9c
@@ -173,3 +192,40 @@ static_assert(offsetof(HomlandPlantContainer_layout32, _pad_0042) == 66, "offset
 static_assert(offsetof(HomlandPlantContainer_layout32, _pad_0059) == 89, "offset mismatch");
 static_assert(offsetof(HomlandPlantContainer_layout32, _pad_0085) == 133, "offset mismatch");
 static_assert(offsetof(HomlandPlantContainer_layout32, _pad_00a1) == 161, "offset mismatch");
+
+// addr=00dd7f01 size=1
+
+static void auto_00dd7f00(int param_1, undefined4 *param_2){
+  int iVar1;
+  undefined4 uVar2;
+  undefined1 auStack_2c [4];
+  undefined1 auStack_28 [4];
+  undefined4 uStack_24;
+  undefined4 uStack_20;
+  undefined1 auStack_1c [4];
+  undefined1 auStack_18 [4];
+  undefined1 auStack_14 [8];
+  
+  *(undefined4 *)(param_1 + 0x5c) = *param_2;
+  func_0x01871e84(param_1 + 0x60,param_2 + 1);
+  *(undefined4 *)(param_1 + 100) = param_2[2];
+  *(undefined4 *)(param_1 + 0x68) = param_2[3];
+  *(undefined4 *)(param_1 + 0x6c) = param_2[4];
+  *(undefined4 *)(param_1 + 0x70) = param_2[5];
+  *(undefined4 *)(param_1 + 0x74) = param_2[6];
+  *(undefined4 *)(param_1 + 0x78) = param_2[7];
+  *(undefined4 *)(param_1 + 0x7c) = param_2[8];
+  *(undefined4 *)(param_1 + 0x80) = param_2[9];
+  *(undefined1 *)(param_1 + 0x58) = 0;
+  iVar1 = func_0x00afc368(**(undefined4 **)(iRam00dd7f94 + 0xdd7f42),param_2[2]);
+  if (((iVar1 != 0) && (*(char *)(param_1 + 0x84) != '\0')) && (*(int *)(param_1 + 0x50) != 0)) {
+    uVar2 = func_0x0066e9a0(**(undefined4 **)(iRam00dd7f98 + 0xdd7f64),*(undefined4 *)(iVar1 + 0xc),
+                            auStack_2c,auStack_28,&uStack_24,&uStack_20,auStack_1c,auStack_18,
+                            auStack_14);
+    func_0x00ee92b0(*(undefined4 *)(param_1 + 0x50),uVar2,uStack_24,uStack_20);
+  }
+  return;
+}
+
+
+

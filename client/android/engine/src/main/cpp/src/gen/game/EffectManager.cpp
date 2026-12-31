@@ -10,6 +10,54 @@
 #include "pb/generated/game_common_pb.h"
 #include "gen/gnustl_abi.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_009a1934(int param_1 = 0);
+static uintptr_t iRam009a19d4 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_009a1470(int *param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0, undefined4 param_5 = 0);
+extern "C" int func_0x009a1198(...);
+extern "C" int func_0x009a5fb4(...);
+extern "C" int func_0x01843798(...);
+static uintptr_t iRam009a14e8 = 0;
+static uintptr_t iRam009a14ec = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_009a17a8(int param_1 = 0);
+extern "C" int func_0x018414b4(...);
+extern "C" int func_0x0185ead8(...);
+extern "C" int func_0x0185eda4(...);
+extern "C" int func_0x01871148(...);
+extern "C" int func_0x018858cc(...);
+static uintptr_t iRam009a185c = 0;
+
 EffectManager::EffectManager()
 {
   *(uint32_t *)((char *)this + 0x4) = 0;
@@ -66,6 +114,7 @@ void EffectManager::checkMusicGridDistance()
 
 void EffectManager::checkPlayingFinish()
 {
+  auto_009a17a8((int)((uintptr_t)this));
 }
 
 undefined4 * EffectManager::checkSoundPath(char const*)
@@ -212,8 +261,9 @@ void EffectManager::playSoundAtActor(ClientActor* actor, char const* sound, floa
   playSound(pos, sound, vol, rate, param, -1);
 }
 
-void EffectManager::playText3DEffect(char const*, WCoord const&, int, Ogre::ColourValue const*)
+void EffectManager::playText3DEffect(char const* arg0, WCoord const& arg1, int arg2, Ogre::ColourValue const* arg3)
 {
+  auto_009a1470((int *)((uintptr_t)this), (undefined4)((uintptr_t)arg0), (undefined4)((uintptr_t)&arg1), (undefined4)((uintptr_t)(arg2)), (undefined4)((uintptr_t)arg3));
 }
 
 int EffectManager::playTriggerSound(WCoord const&, char const*, float, float, bool)
@@ -238,6 +288,7 @@ void EffectManager::stopActorSound(ClientActor* arg1, char const* arg2, bool arg
 
 void EffectManager::stopAllSoundEffects()
 {
+  auto_009a1934((int)((uintptr_t)this));
 }
 
 void EffectManager::stopMusicGrid(WCoord const&, char const*)
@@ -314,3 +365,118 @@ static_assert(offsetof(EffectManager_layout32, _pad_0024) == 36, "offset mismatc
 static_assert(offsetof(EffectManager_layout32, _pad_003c) == 60, "offset mismatch");
 static_assert(offsetof(EffectManager_layout32, _pad_0058) == 88, "offset mismatch");
 static_assert(offsetof(EffectManager_layout32, _pad_0070) == 112, "offset mismatch");
+
+// addr=009a17a9 size=1
+
+static void auto_009a17a8(int param_1){
+  uint uVar1;
+  uint uVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  undefined1 auStack_24 [4];
+  
+  iVar5 = *(int *)(param_1 + 100);
+  iVar6 = param_1 + 0x5c;
+  do {
+    if (iVar5 == iVar6) {
+      return;
+    }
+    while( true ) {
+      uVar1 = (**(code **)(**(int **)(iVar5 + 0x20) + 8))();
+      uVar2 = (**(code **)(**(int **)(iVar5 + 0x20) + 0x20))();
+      if (((uVar2 ^ 1) & 0xff) <= uVar1) break;
+      if (*(int **)(iVar5 + 0x20) != (int *)0x0) {
+        (**(code **)(**(int **)(iVar5 + 0x20) + 4))();
+      }
+      *(undefined4 *)(iVar5 + 0x20) = 0;
+      iVar3 = func_0x0185ead8(iVar5);
+      iVar5 = func_0x0185eda4(iVar5,iVar6);
+      iVar7 = *(int *)(iVar5 + 0x1c) + -0xc;
+      if ((iVar7 != *(int *)(iRam009a185c + 0x9a1814)) &&
+         (iVar4 = func_0x018858cc(*(int *)(iVar5 + 0x1c) + -4,0xffffffff), iVar4 < 1)) {
+        func_0x01871148(iVar7,auStack_24);
+      }
+      func_0x018414b4(iVar5);
+      *(int *)(param_1 + 0x6c) = *(int *)(param_1 + 0x6c) + -1;
+      iVar5 = iVar3;
+      if (iVar3 == iVar6) {
+        return;
+      }
+    }
+    iVar5 = func_0x0185ead8(iVar5);
+  } while( true );
+}
+
+
+
+
+// addr=009a1471 size=1
+
+static void auto_009a1470(int *param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5){
+  uint uVar1;
+  undefined4 uVar2;
+  code *pcVar3;
+  
+  pcVar3 = *(code **)(*(int *)*param_1 + 0xac);
+  if (pcVar3 == *(code **)(iRam009a14e8 + 0x9a148c)) {
+    uVar1 = (uintptr_t)*(ushort *)((int *)*param_1 + 0x25);
+  }
+  else {
+    uVar1 = (*pcVar3)();
+  }
+  if (*(ushort *)(**(int **)(iRam009a14ec + 0x9a14a0) + 0x24) == uVar1) {
+    uVar2 = func_0x01843798(0x14);
+    func_0x009a5fb4(uVar2,*param_1,param_2,param_3,param_4,param_5);
+    func_0x009a1198(param_1,uVar2);
+  }
+  return;
+}
+
+
+
+
+// addr=009a1935 size=1
+
+static void auto_009a1934(int param_1){
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  undefined1 auStack_2c [8];
+  
+  iVar4 = param_1 + 0x5c;
+  if (*(int *)(param_1 + 100) != iVar4) {
+    iVar5 = *(int *)(iRam009a19d4 + 0x9a1956);
+    iVar2 = *(int *)(param_1 + 100);
+    while( true ) {
+      if (*(int **)(iVar2 + 0x20) != (int *)0x0) {
+        (**(code **)(**(int **)(iVar2 + 0x20) + 4))();
+      }
+      *(undefined4 *)(iVar2 + 0x20) = 0;
+      iVar1 = func_0x0185ead8(iVar2);
+      iVar2 = func_0x0185eda4(iVar2,iVar4);
+      iVar6 = *(int *)(iVar2 + 0x1c) + -0xc;
+      if ((iVar6 == iVar5) ||
+         (iVar3 = func_0x018858cc(*(int *)(iVar2 + 0x1c) + -4,0xffffffff), 0 < iVar3)) {
+        func_0x018414b4(iVar2);
+        *(int *)(param_1 + 0x6c) = *(int *)(param_1 + 0x6c) + -1;
+      }
+      else {
+        func_0x01871148(iVar6,auStack_2c);
+        func_0x018414b4(iVar2);
+        *(int *)(param_1 + 0x6c) = *(int *)(param_1 + 0x6c) + -1;
+      }
+      if (iVar1 == iVar4) break;
+      iVar2 = iVar1;
+    }
+  }
+  return;
+}
+
+
+

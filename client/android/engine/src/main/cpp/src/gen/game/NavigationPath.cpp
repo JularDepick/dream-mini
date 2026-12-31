@@ -6,6 +6,21 @@
 #include "gen/th_abi.h"
 #include "gen/game/WCoord.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00995364(int *param_1 = 0);
+extern "C" int func_0x009a1284(...);
+static uintptr_t iRam0099540c = 0;
+static uintptr_t iRam00995410 = 0;
+
 NavigationPath::NavigationPath()
 {
   *(uint32_t *)((char *)this + 0x4) = 0;
@@ -97,6 +112,7 @@ void NavigationPath::clearMoveForward()
 
 void NavigationPath::clearParticleEffect()
 {
+  auto_00995364((int *)((uintptr_t)this));
 }
 
 // ---- clearPathEntity @ 0099543c ----
@@ -272,3 +288,43 @@ static_assert(offsetof(NavigationPath_layout32, f0030_u32) == 48, "offset mismat
 static_assert(offsetof(NavigationPath_layout32, f0034_u32) == 52, "offset mismatch");
 static_assert(offsetof(NavigationPath_layout32, f0038_u32) == 56, "offset mismatch");
 static_assert(offsetof(NavigationPath_layout32, f003c_u32) == 60, "offset mismatch");
+
+// addr=00995365 size=1
+
+static void auto_00995364(int *param_1){
+  int iVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  
+  if (((param_1[0xc] - param_1[0xb] >> 2) * -0x55555555 != 0) &&
+     (piVar2 = *(int **)(*param_1 + 0x90), piVar2 != (int *)0x0)) {
+    if (*(code **)(*piVar2 + 0x20) == *(code **)(iRam0099540c + 0x9953a0)) {
+      iVar4 = piVar2[0x16a];
+    }
+    else {
+      iVar4 = (**(code **)(*piVar2 + 0x20))(piVar2);
+    }
+    if (iVar4 != 0) {
+      iVar1 = param_1[0xb];
+      if (0xb < param_1[0xc] - iVar1) {
+        iVar3 = 0;
+        iVar5 = iRam00995410 + 0x9953c4;
+        do {
+          iVar1 = func_0x009a1284(iVar4,iVar1 + iVar3 * 0xc,iVar5);
+          if (iVar1 != 0) {
+            *(undefined1 *)(iVar1 + 4) = 1;
+          }
+          iVar1 = param_1[0xb];
+          iVar3 = iVar3 + 1;
+        } while (iVar3 < (param_1[0xc] - iVar1 >> 2) * -0x55555555);
+      }
+      param_1[0xc] = iVar1;
+    }
+  }
+  return;
+}
+
+
+

@@ -5,6 +5,26 @@
 #include "gen/render/Ogre_RenderSystem.h"
 #include "gen/th_abi.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_009f84b4(char *param_1 = 0);
+extern "C" int func_0x009f8148(...);
+extern "C" int func_0x009f82b0(...);
+extern "C" int func_0x00ef0c38(...);
+extern "C" int func_0x00ef0c8c(...);
+extern "C" int func_0x00fc8c0c(...);
+extern "C" int FUN_00fc85e4(...);
+static uintptr_t iRam009f8570 = 0;
+static uintptr_t iRam009f8574 = 0;
+
 SnapshotMgr::SnapshotMgr()
 {
   *(uint32_t *)((char *)this + 0x0) = 0;
@@ -135,6 +155,7 @@ void SnapshotMgr::setSnapshotData(long long, void const*, unsigned int)
 
 void SnapshotMgr::update()
 {
+  auto_009f84b4((char *)((uintptr_t)this));
 }
 
 void SnapshotMgr::updateSnapshotInfo(long long)
@@ -159,3 +180,51 @@ static_assert(offsetof(SnapshotMgr_layout32, f0038_ptr) == 56, "offset mismatch"
 static_assert(offsetof(SnapshotMgr_layout32, f003c_ptr) == 60, "offset mismatch");
 static_assert(offsetof(SnapshotMgr_layout32, f0040_u32) == 64, "offset mismatch");
 static_assert(offsetof(SnapshotMgr_layout32, f0044_u32) == 68, "offset mismatch");
+
+// addr=009f84b5 size=1
+
+static void auto_009f84b4(char *param_1){
+  undefined4 *puVar1;
+  undefined4 uVar2;
+  undefined4 extraout_r1;
+  undefined4 extraout_r1_00;
+  int *piVar3;
+  int iVar4;
+  
+  if (((*(int *)(param_1 + 0x3c) != 0) && (*param_1 != '\0')) &&
+     (piVar3 = *(int **)(iRam009f8570 + 0x9f84cc), *(char *)(*piVar3 + 0x44) != '\0')) {
+    *param_1 = '\0';
+    iVar4 = *piVar3;
+    *(undefined4 *)(iVar4 + 0x3c) = 0;
+    *(undefined4 *)(iVar4 + 0x40) = 0xffffffff;
+    *(undefined1 *)(iVar4 + 0x44) = 0;
+    *(undefined1 *)(iVar4 + 0x45) = 0;
+    piVar3 = (int *)(**(code **)(**(int **)(param_1 + 0x3c) + 0x3c))(*(int **)(param_1 + 0x3c),10);
+    if (param_1[0xc] == '\0') {
+      func_0x00ef0c38(piVar3);
+    }
+    func_0x00ef0c8c(piVar3,param_1 + 0x28);
+    (**(code **)(*piVar3 + 4))(piVar3);
+    func_0x009f8148(param_1,extraout_r1,99,0,*(int *)(param_1 + 0x28),
+                    *(int *)(param_1 + 0x2c) - *(int *)(param_1 + 0x28));
+    func_0x009f82b0(param_1,extraout_r1_00,99,0,0);
+    if ((param_1[0xc] != '\0') && (*(int **)(param_1 + 0x3c) != (int *)0x0)) {
+      (**(code **)(**(int **)(param_1 + 0x3c) + 4))();
+      param_1[0x3c] = '\0';
+      param_1[0x3d] = '\0';
+      param_1[0x3e] = '\0';
+      param_1[0x3f] = '\0';
+    }
+    param_1[0xc] = '\0';
+    puVar1 = (undefined4 *)func_0x00fc8c0c();
+    iVar4 = (**(code **)*puVar1)();
+    if (iVar4 != 0) {
+      uVar2 = func_0x00fc8c0c();
+      FUN_00fc85e4(uVar2,iRam009f8574 + 0x9f8564);
+    }
+  }
+  return;
+}
+
+
+

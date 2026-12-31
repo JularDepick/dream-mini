@@ -7,6 +7,26 @@
 #include "gen/th_abi.h"
 #include "game/gp8_rt.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_009f46a8(int param_1 = 0);
+extern "C" int func_0x0099f0a0(...);
+extern "C" int func_0x00ee6ac0(...);
+extern "C" int func_0x00ee6be8(...);
+extern "C" int func_0x018414b4(...);
+extern "C" int FUN_0099f0b4(...);
+static uintptr_t iRam009f4728 = 0;
+static uintptr_t iRam009f472c = 0;
+static uintptr_t iRam009f4730 = 0;
+
 namespace {
 
 // ---- 4 字节句柄槽解码 ----
@@ -115,6 +135,7 @@ void TerrainPrewView::NormalDraw()
 
 void TerrainPrewView::clearTempWorld()
 {
+  auto_009f46a8((int)((uintptr_t)this));
 }
 
 void TerrainPrewView::createRandomSeed(char* buf, int)
@@ -173,3 +194,47 @@ static_assert(offsetof(TerrainPrewView_layout32, f00d4_u32) == 212, "offset mism
 static_assert(offsetof(TerrainPrewView_layout32, f00d8_f32) == 216, "offset mismatch");
 static_assert(offsetof(TerrainPrewView_layout32, f00dc_f32) == 220, "offset mismatch");
 static_assert(offsetof(TerrainPrewView_layout32, f00e0_f32) == 224, "offset mismatch");
+
+// addr=009f46a9 size=1
+
+static void auto_009f46a8(int param_1){
+  int *piVar1;
+  undefined4 uVar2;
+  int iVar3;
+  int *piVar4;
+  
+  iVar3 = *(int *)(param_1 + 0xb4);
+  if (iVar3 != 0) {
+    if (*(int *)(param_1 + 0xac) != 0) {
+      FUN_0099f0b4(iVar3);
+      iVar3 = *(int *)(param_1 + 0xb4);
+      if (iVar3 == 0) goto code_r0x009f46da;
+    }
+    func_0x0099f0a0(iVar3);
+    func_0x018414b4(iVar3);
+    *(undefined4 *)(param_1 + 0xb4) = 0;
+  }
+code_r0x009f46da:
+  piVar1 = *(int **)(param_1 + 0xb0);
+  piVar4 = *(int **)(iRam009f4728 + 0x9f46e4);
+  if (piVar1 == (int *)*piVar4) {
+    *piVar4 = 0;
+  }
+  if (piVar1 == (int *)0x0) {
+    iVar3 = *(int *)(param_1 + 0xa8);
+  }
+  else {
+    (**(code **)(*piVar1 + 4))();
+    *(undefined4 *)(param_1 + 0xb0) = 0;
+    iVar3 = *(int *)(param_1 + 0xa8);
+  }
+  if (iVar3 != 0) {
+    *piVar4 = iVar3;
+    uVar2 = func_0x00ee6be8();
+    func_0x00ee6ac0(uVar2,iRam009f472c + 0x9f4712,iRam009f4730 + 0x9f4714,*piVar4);
+  }
+  return;
+}
+
+
+

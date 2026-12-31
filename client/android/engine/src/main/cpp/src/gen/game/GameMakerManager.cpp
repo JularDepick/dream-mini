@@ -32,6 +32,64 @@
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
 #endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_007a7fc4(int param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0);
+extern "C" int func_0x0066da60(...);
+extern "C" int func_0x0079bdf4(...);
+extern "C" int func_0x007a6860(...);
+extern "C" int func_0x007a7c30(...);
+extern "C" int func_0x009ac2c8(...);
+extern "C" int func_0x009ad7a0(...);
+extern "C" int func_0x00a37d54(...);
+extern "C" int func_0x00a37db0(...);
+extern "C" int FUN_00a379d0(...);
+static uintptr_t iRam007a808c = 0;
+static uintptr_t iRam007a8090 = 0;
+static uintptr_t iRam007a8094 = 0;
+static uintptr_t iRam007a8098 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_0079bef4(int param_1 = 0, uint param_2 = 0, undefined4 *param_3 = 0, undefined4 param_4 = 0);
+extern "C" int func_0x00ed0994(...);
+extern "C" int func_0x00ed09b4(...);
+static uintptr_t iRam0079bfbc = 0;
+static uintptr_t iRam0079bfc4 = 0;
+static uintptr_t uRam0079bfc0 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_0079c41c(int param_1 = 0, uint param_2 = 0, undefined4 *param_3 = 0);
+static uintptr_t iRam0079c4d8 = 0;
+static uintptr_t iRam0079c4dc = 0;
+static uintptr_t iRam0079c4e0 = 0;
+static uintptr_t iRam0079c4e4 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
 #ifndef CONCAT44
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
@@ -581,8 +639,9 @@ void GameMakerManager::appendInitialPoint(int team, WCoord const& w)
   *reinterpret_cast<int32_t *>(slot + 8) = w.z;
 }
 
-void GameMakerManager::appendPrePoint(int, WCoord const&)
+void GameMakerManager::appendPrePoint(int arg0, WCoord const& arg1)
 {
+  auto_0079c41c((int)((uintptr_t)this), (uint)((uintptr_t)(arg0)), (undefined4 *)((uintptr_t)&arg1));
 }
 
 void GameMakerManager::appendReadyInitialPoint(int team, WCoord const& w)
@@ -602,8 +661,9 @@ void GameMakerManager::appendReadyInitialPoint(int team, WCoord const& w)
   list.push_back(w);
 }
 
-void GameMakerManager::appendSpawnPoint(int, WCoord const&)
+void GameMakerManager::appendSpawnPoint(int arg0, WCoord const& arg1)
 {
+  auto_0079bef4((int)((uintptr_t)this), (uint)((uintptr_t)(arg0)), (undefined4 *)((uintptr_t)&arg1));
 }
 
 // ---- applyEventScripts @ 0079bb24 ----
@@ -739,6 +799,7 @@ void GameMakerManager::doGameEndWithWinner(int winnerUin)
 
 void GameMakerManager::doGamePreStart()
 {
+  auto_007a7fc4((int)((uintptr_t)this));
 }
 
 void GameMakerManager::eraseFixedPoint(int team, WCoord const& w)
@@ -1868,6 +1929,154 @@ code_r0x007a7ac0:
     if (iStack_60 != 0) {
       func_0x00a379c4();
     }
+  }
+  return;
+}
+
+
+
+
+// addr=0079c41d size=1
+
+static void auto_0079c41c(int param_1, uint param_2, undefined4 *param_3){
+  int iVar1;
+  
+  if (param_2 < 7) {
+    iVar1 = param_1 + param_2 * 0x78;
+    if (*(int *)(iVar1 + 0x464) < 0) {
+      iVar1 = 0;
+    }
+    else if (*(int *)(iVar1 + iRam0079c4d8 + 4) < 0) {
+      iVar1 = 1;
+    }
+    else if (*(int *)(iVar1 + 0x47c) < 0) {
+      iVar1 = 2;
+    }
+    else if (*(int *)(iVar1 + iRam0079c4dc + 4) < 0) {
+      iVar1 = 3;
+    }
+    else if (*(int *)(iVar1 + 0x494) < 0) {
+      iVar1 = 4;
+    }
+    else if (*(int *)(iVar1 + iRam0079c4e0 + 4) < 0) {
+      iVar1 = 5;
+    }
+    else if (*(int *)(iVar1 + 0x4ac) < 0) {
+      iVar1 = 6;
+    }
+    else if (*(int *)(iVar1 + iRam0079c4e4 + 4) < 0) {
+      iVar1 = 7;
+    }
+    else {
+      iVar1 = 8 - ((intptr_t)~*(uint *)(iVar1 + 0x4c4) >> 0x1f);
+    }
+    param_1 = param_1 + iVar1 * 0xc + param_2 * 0x78;
+    *(undefined4 *)(param_1 + 0x460) = *param_3;
+    *(undefined4 *)(param_1 + 0x464) = param_3[1];
+    *(undefined4 *)(param_1 + 0x468) = param_3[2];
+  }
+  return;
+}
+
+
+
+
+// addr=0079bef5 size=1
+
+static void auto_0079bef4(int param_1, uint param_2, undefined4 *param_3, undefined4 param_4){
+  int iVar1;
+  
+  if (param_2 < 7) {
+    iVar1 = param_1 + param_2 * 0x78;
+    if (*(int *)(iVar1 + 200) < 0) {
+      iVar1 = 0;
+    }
+    else if (*(int *)(iVar1 + 0xd4) < 0) {
+      iVar1 = 1;
+    }
+    else if (*(int *)(iVar1 + 0xe0) < 0) {
+      iVar1 = 2;
+    }
+    else if (*(int *)(iVar1 + 0xec) < 0) {
+      iVar1 = 3;
+    }
+    else if (*(int *)(iVar1 + 0xf8) < 0) {
+      iVar1 = 4;
+    }
+    else if (*(int *)(iVar1 + 0x104) < 0) {
+      iVar1 = 5;
+    }
+    else if (*(int *)(iVar1 + 0x110) < 0) {
+      iVar1 = 6;
+    }
+    else if (*(int *)(iVar1 + 0x11c) < 0) {
+      iVar1 = 7;
+    }
+    else {
+      iVar1 = 8 - ((intptr_t)~*(uint *)(iVar1 + 0x128) >> 0x1f);
+    }
+    param_1 = param_1 + iVar1 * 0xc + param_2 * 0x78;
+    *(undefined4 *)(param_1 + 0xc4) = *param_3;
+    *(undefined4 *)(param_1 + 200) = param_3[1];
+    *(undefined4 *)(param_1 + 0xcc) = param_3[2];
+  }
+  else {
+    func_0x00ed0994(iRam0079bfbc + 0x79bf8c,uRam0079bfc0,8,param_4,param_4);
+    func_0x00ed09b4(iRam0079bfc4 + 0x79bf96,param_2);
+  }
+  return;
+}
+
+
+
+
+// addr=007a7fc5 size=1
+
+static void auto_007a7fc4(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4){
+  undefined4 uVar1;
+  int iVar2;
+  int *piVar3;
+  int iVar4;
+  undefined4 uVar5;
+  int iVar6;
+  undefined4 *puVar7;
+  
+  uVar1 = func_0x0079bdf4(param_1,10,param_3,param_4,param_4);
+  iVar6 = iRam007a808c + 0x7a7fd8;
+  iVar2 = func_0x00a37db0(uVar1,0x40000000);
+  if (iVar2 == 0) {
+    puVar7 = *(undefined4 **)(iVar6 + iRam007a8090);
+    iVar2 = func_0x0066da60(*puVar7);
+    if (iVar2 == 0) {
+      iVar2 = 0;
+    }
+    else {
+      piVar3 = (int *)func_0x0066da60(*puVar7);
+      iVar2 = (**(code **)(*piVar3 + 0x7c))();
+    }
+    if (**(int **)(iVar6 + iRam007a8094) != 0) {
+      iVar4 = func_0x009ad7a0();
+      iVar2 = iVar2 - (uintptr_t)(iVar4 != 0);
+    }
+    if (((*(int *)(param_1 + 0x20) != 0) && (iVar4 = func_0x009ac2c8(), iVar4 != 0)) &&
+       (*(char *)(**(int **)(iVar6 + iRam007a8098) + 0x38) != '\0')) {
+      uVar1 = func_0x0079bdf4(param_1,0xb);
+      uVar5 = FUN_00a379d0(iVar2);
+      iVar2 = func_0x00a37d54(uVar1,uVar5);
+      if (iVar2 != 0) {
+        return;
+      }
+    }
+    uVar1 = func_0x0079bdf4(param_1,10);
+    iVar2 = func_0x00a37db0(uVar1,0x3f800000);
+    if ((iVar2 != 0) ||
+       ((**(int **)(iVar6 + iRam007a8098) != 0 &&
+        (*(int *)(**(int **)(iVar6 + iRam007a8098) + 0xd4) == 0)))) {
+      func_0x007a6860(param_1,2,0);
+    }
+  }
+  else {
+    func_0x007a7c30(param_1,1,0);
   }
   return;
 }

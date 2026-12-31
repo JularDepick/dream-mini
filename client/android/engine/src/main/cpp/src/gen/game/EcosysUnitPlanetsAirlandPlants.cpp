@@ -2,6 +2,19 @@
 // class: EcosysUnitPlanetsAirlandPlants
 #include "gen/game/EcosysUnitPlanetsAirlandPlants.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_0098b068(int param_1 = 0, int *param_2 = 0, int *param_3 = 0);
+static uintptr_t iRam0098b100 = 0;
+
 EcosysUnitPlanetsAirlandPlants::EcosysUnitPlanetsAirlandPlants()
 {
   *(uint8_t *)((char *)this + 0x4) = 0;
@@ -28,8 +41,9 @@ void EcosysUnitPlanetsAirlandPlants::createTopXZ(WorldProxy*, ChunkRandGen&, WCo
 {
 }
 
-void EcosysUnitPlanetsAirlandPlants::setLeaves(WorldProxy*, WCoord const&)
+void EcosysUnitPlanetsAirlandPlants::setLeaves(WorldProxy* arg0, WCoord const& arg1)
 {
+  auto_0098b068((int)((uintptr_t)this), (int *)((uintptr_t)arg0), (int *)((uintptr_t)&arg1));
 }
 
 static_assert(sizeof(EcosysUnitPlanetsAirlandPlants_layout32) == 24, "sizeof mismatch for EcosysUnitPlanetsAirlandPlants");
@@ -40,3 +54,43 @@ static_assert(offsetof(EcosysUnitPlanetsAirlandPlants_layout32, f0014_u8) == 20,
 static_assert(offsetof(EcosysUnitPlanetsAirlandPlants_layout32, _pad_0005) == 5, "offset mismatch");
 static_assert(offsetof(EcosysUnitPlanetsAirlandPlants_layout32, _pad_0010) == 16, "offset mismatch");
 static_assert(offsetof(EcosysUnitPlanetsAirlandPlants_layout32, _pad_0015) == 21, "offset mismatch");
+
+// addr=0098b069 size=1
+
+static void auto_0098b068(int param_1, int *param_2, int *param_3){
+  ushort *puVar1;
+  undefined4 uVar2;
+  int iVar3;
+  int *piVar4;
+  int *piVar5;
+  int iStack_34;
+  int iStack_30;
+  int iStack_2c;
+  
+  if (*(char *)(param_1 + 0x14) != '\0') {
+    piVar4 = *(int **)(iRam0098b100 + 0x98b092);
+    piVar5 = piVar4 + 0x12;
+    do {
+      iStack_30 = param_3[1] + piVar4[1];
+      iStack_2c = param_3[2] + piVar4[2];
+      iStack_34 = *param_3 + *piVar4;
+      puVar1 = (ushort *)(**(code **)(*param_2 + 0x14))(param_2,&iStack_34);
+      if ((*puVar1 & 0xfff) == 0) {
+        if (*(char *)(param_1 + 4) == '\0') {
+          iVar3 = *param_2;
+          uVar2 = 2;
+        }
+        else {
+          uVar2 = 3;
+          iVar3 = *param_2;
+        }
+        (**(code **)(iVar3 + 0x18))(param_2,&iStack_34,*(undefined4 *)(param_1 + 0xc),0,uVar2);
+      }
+      piVar4 = piVar4 + 3;
+    } while (piVar4 != piVar5);
+  }
+  return;
+}
+
+
+

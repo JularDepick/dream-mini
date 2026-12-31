@@ -3,6 +3,19 @@
 #include "gen/game/MiniCodeAlgorithm.h"
 #include "game/WCoord.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_0100bd60(undefined4 param_1 = 0, undefined4 param_2 = 0, int *param_3 = 0, int *param_4 = 0);
+extern "C" int func_0x006a6b34(...);
+
 // ---- MiniCodeAlgorithm @ 0x0100b27c ----
 MiniCodeAlgorithm::MiniCodeAlgorithm()
 {
@@ -35,8 +48,9 @@ void MiniCodeAlgorithm::generateBlocksPosAtCircleOuter(_cg_tmpl_std_vector_WCoor
 {
 }
 
-void MiniCodeAlgorithm::generateBlocksPosAtCube(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, WCoord const&, WCoord const&)
+void MiniCodeAlgorithm::generateBlocksPosAtCube(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord& arg0, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord& arg1, WCoord const& arg2, WCoord const& arg3)
 {
+  auto_0100bd60((undefined4)((uintptr_t)this), (undefined4)((uintptr_t)&arg0), (int *)((uintptr_t)&arg1), (int *)((uintptr_t)&arg2));
 }
 
 void MiniCodeAlgorithm::generateBlocksPosAtLine(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, WCoord const&, WCoord const&)
@@ -80,3 +94,74 @@ undefined4 MiniCodeAlgorithm::squaredDistance(double, double, double, double, do
 void MiniCodeAlgorithm::stretchToAxis(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int, int, int, int, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord&)
 {
 }
+
+// addr=0100bd61 size=1
+
+static void auto_0100bd60(undefined4 param_1, undefined4 param_2, int *param_3, int *param_4){
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  int iStack_3c;
+  int iStack_34;
+  int iStack_30;
+  int iStack_2c;
+  
+  iVar4 = *param_4;
+  iVar6 = *param_3;
+  iStack_3c = 1;
+  if (iVar4 < iVar6) {
+    iStack_3c = -1;
+  }
+  iVar1 = param_4[1];
+  iVar5 = param_3[1];
+  iVar2 = 1;
+  if (iVar1 < iVar5) {
+    iVar2 = -1;
+  }
+  iVar7 = 1;
+  iVar3 = param_4[2];
+  if (iVar3 < param_3[2]) {
+    iVar7 = -1;
+  }
+  if (iVar6 == iStack_3c + iVar4) {
+    return;
+  }
+  do {
+    if (iVar2 + iVar1 != iVar5) {
+      do {
+        iVar4 = param_3[2];
+        if (iVar4 != iVar7 + iVar3) {
+          do {
+            while ((((iStack_34 = iVar6, iStack_30 = iVar5, iStack_2c = iVar4, *param_3 == iVar6 ||
+                     (*param_4 == iVar6)) || (param_3[1] == iVar5)) ||
+                   (((param_4[1] == iVar5 || (iVar4 == param_3[2])) || (iVar4 == iVar3))))) {
+              func_0x006a6b34(param_1,&iStack_34);
+              iVar3 = param_4[2];
+              iVar4 = iVar4 + iVar7;
+              if (iVar7 + iVar3 == iVar4) goto code_r0x0100be34;
+            }
+            func_0x006a6b34(param_2,&iStack_34);
+            iVar3 = param_4[2];
+            iVar4 = iVar4 + iVar7;
+          } while (iVar7 + iVar3 != iVar4);
+code_r0x0100be34:
+          iVar1 = param_4[1];
+        }
+        iVar5 = iVar5 + iVar2;
+      } while (iVar2 + iVar1 != iVar5);
+      iVar4 = *param_4;
+    }
+    iVar6 = iVar6 + iStack_3c;
+    if (iStack_3c + iVar4 == iVar6) {
+      return;
+    }
+    iVar5 = param_3[1];
+  } while( true );
+}
+
+
+

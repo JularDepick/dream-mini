@@ -18,6 +18,42 @@
 #include "gen/gnustl_abi.h"
 #include <cstring>
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00d8b310(int param_1 = 0);
+extern "C" int func_0x00a66768(...);
+extern "C" int func_0x00a668ac(...);
+extern "C" int func_0x018414b4(...);
+extern "C" int func_0x01843798(...);
+extern "C" int func_0x0185ec2c(...);
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00d88454(int param_1 = 0, int param_2 = 0, int param_3 = 0, int param_4 = 0, int param_5 = 0, char param_6 = 0);
+extern "C" int func_0x00dcf178(...);
+extern "C" int func_0x01885140(...);
+extern "C" int func_0x018852d8(...);
+extern "C" int func_0x0188556c(...);
+extern "C" int FUN_00dcf24c(...);
+static uintptr_t uRam00d88520 = 0;
+static uintptr_t uRam00d88524 = 0;
+
 static int32_t iTiWorldContainer = 0; /* 原库 GOT 槽 0x01bb6920, typeinfo for WorldContainer */
 static int32_t iTiContainerMecha = 0; /* 原库 GOT 槽 0x01bb7328, typeinfo for ContainerMecha */
 static int32_t iTiContainerWorkshop = 0; /* 原库 GOT 槽 0x01bb732c, typeinfo for ContainerWorkshop */
@@ -289,8 +325,9 @@ undefined4 VehicleContainerActioner::ExecuteLineByIndex(int, int)
   return (undefined4)0;
 }
 
-void VehicleContainerActioner::ExecuteLine_ArmPrismatic(ContainerArmPrismatic*, VehiclePartAction*, int, int, bool)
+void VehicleContainerActioner::ExecuteLine_ArmPrismatic(ContainerArmPrismatic* arg0, VehiclePartAction* arg1, int arg2, int arg3, bool arg4)
 {
+  auto_00d88454((int)((uintptr_t)this), (int)((uintptr_t)arg0), (int)((uintptr_t)arg1), (int)((uintptr_t)(arg2)), (int)((uintptr_t)(arg3)), (char)((uintptr_t)(arg4)));
 }
 
 void VehicleContainerActioner::ExecuteLine_TResolute(VehicleContainerMecha*, VehicleJointTRevolute*, VehiclePartAction*, int, int, bool)
@@ -435,6 +472,7 @@ void VehicleContainerActioner::ResetWorkingAction(int, int)
 
 void VehicleContainerActioner::TransferBanListToMap()
 {
+  auto_00d8b310((int)((uintptr_t)this));
 }
 
 // ---- UpdatePartNotExist @ 0x00d8b14c
@@ -656,3 +694,122 @@ static_assert(offsetof(VehicleContainerActioner_layout32, f0078_u32) == 120, "of
 static_assert(offsetof(VehicleContainerActioner_layout32, f007c_u32) == 124, "offset mismatch");
 static_assert(offsetof(VehicleContainerActioner_layout32, f0080_u8) == 128, "offset mismatch");
 static_assert(offsetof(VehicleContainerActioner_layout32, f0084_f32) == 132, "offset mismatch");
+
+// addr=00d88455 size=1
+
+static void auto_00d88454(int param_1, int param_2, int param_3, int param_4, int param_5, char param_6){
+  undefined4 uVar1;
+  int iVar2;
+  int iVar3;
+  uint uVar4;
+  
+  if (param_4 < (*(int *)(param_1 + 0x54) - *(int *)(param_1 + 0x50) >> 3) * -0x6eb3e453) {
+    uVar1 = func_0x01885140(*(undefined4 *)(param_1 + 0x84),uRam00d88520);
+    func_0x018852d8(uVar1,uRam00d88524);
+    iVar2 = func_0x0188556c();
+    if ((param_5 < 0x40) && (param_6 == '\0')) {
+      if (param_5 < 0) {
+        uVar1 = 0;
+      }
+      else {
+        uVar1 = *(undefined4 *)((param_5 + 4) * 4 + param_3);
+      }
+      iVar3 = *(int *)(param_3 + 0x124);
+      if ((iVar2 < iVar3) || (iVar3 < 1)) {
+        iVar3 = iVar2;
+      }
+      *(undefined1 *)(param_2 + 0xa0) = 0;
+      FUN_00dcf24c(param_2,uVar1,iVar3);
+    }
+    else {
+      func_0x00dcf178(param_2,4);
+      uVar4 = iVar2 - *(int *)(param_3 + 0x118);
+      *(uint *)(param_3 + 0x124) = uVar4 & (intptr_t)~uVar4 >> 0x1f;
+      *(undefined4 *)(param_3 + 0x118) = 1;
+    }
+    (**(code **)(**(int **)(param_1 + 0x24) + 0x68))(*(int **)(param_1 + 0x24),param_3,1);
+  }
+  return;
+}
+
+
+
+
+// addr=00d8b311 size=1
+
+static void auto_00d8b310(int param_1){
+  int *piVar1;
+  bool bVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int *piVar6;
+  int iVar7;
+  int iStack_30;
+  int iStack_2c;
+  
+  iVar7 = *(int *)(param_1 + 0x70);
+  while (iVar7 != 0) {
+    func_0x00a66768(param_1 + 0x68,*(undefined4 *)(iVar7 + 0xc));
+    iVar5 = *(int *)(iVar7 + 8);
+    func_0x018414b4(iVar7);
+    iVar7 = iVar5;
+  }
+  *(undefined4 *)(param_1 + 0x70) = 0;
+  *(undefined4 *)(param_1 + 0x7c) = 0;
+  piVar6 = *(int **)(param_1 + 0x5c);
+  iVar7 = param_1 + 0x6c;
+  *(int *)(param_1 + 0x74) = iVar7;
+  *(int *)(param_1 + 0x78) = iVar7;
+  if (piVar6 == *(int **)(param_1 + 0x60)) {
+    return;
+  }
+code_r0x00d8b3ec:
+  iVar5 = iVar7;
+  do {
+    iVar3 = func_0x01843798(0x18);
+    iVar4 = *piVar6;
+    *(int *)(iVar3 + 0x10) = iVar4;
+    *(undefined1 *)(iVar3 + 0x14) = 0;
+    func_0x00a668ac(&iStack_30,param_1 + 0x68,iVar5,iVar3 + 0x10);
+    iVar5 = iStack_30;
+    if (iStack_2c == 0) {
+      func_0x018414b4(iVar3);
+    }
+    else {
+      if ((iStack_30 == 0) && (iVar7 != iStack_2c)) {
+        bVar2 = iVar4 < *(int *)(iStack_2c + 0x10);
+      }
+      else {
+        bVar2 = true;
+      }
+      func_0x0185ec2c(bVar2,iVar3,iStack_2c,iVar7);
+      *(int *)(param_1 + 0x7c) = *(int *)(param_1 + 0x7c) + 1;
+      iVar5 = iVar3;
+    }
+    do {
+      *(undefined1 *)(iVar5 + 0x14) = 1;
+      piVar6 = piVar6 + 1;
+      if (*(int **)(param_1 + 0x60) == piVar6) {
+        return;
+      }
+      if (*(int *)(param_1 + 0x70) == 0) goto code_r0x00d8b3ec;
+      iVar3 = iVar7;
+      iVar4 = *(int *)(param_1 + 0x70);
+      do {
+        while (iVar5 = iVar4, *piVar6 <= *(int *)(iVar5 + 0x10)) {
+          iVar3 = iVar5;
+          iVar4 = *(int *)(iVar5 + 8);
+          if (*(int *)(iVar5 + 8) == 0) goto code_r0x00d8b37e;
+        }
+        piVar1 = (int *)(iVar5 + 0xc);
+        iVar5 = iVar3;
+        iVar4 = *piVar1;
+      } while (*piVar1 != 0);
+code_r0x00d8b37e:
+    } while ((iVar7 != iVar5) && (*(int *)(iVar5 + 0x10) <= *piVar6));
+  } while( true );
+}
+
+
+

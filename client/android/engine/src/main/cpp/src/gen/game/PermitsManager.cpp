@@ -15,6 +15,48 @@
 #include "pb/generated/game_hc_pb.h"
 #include <vector>
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00a7019c(int param_1 = 0, int param_2 = 0, undefined4 param_3 = 0);
+extern "C" int func_0x00a6fd8c(...);
+extern "C" int func_0x018414b4(...);
+extern "C" int func_0x0185ec2c(...);
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00a71768(undefined4 param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0);
+extern "C" int func_0x00846d38(...);
+extern "C" int func_0x008497e8(...);
+extern "C" int func_0x008bc8dc(...);
+extern "C" int func_0x00907328(...);
+extern "C" int func_0x00907394(...);
+extern "C" int func_0x00a70ad4(...);
+extern "C" int func_0x00ed0994(...);
+extern "C" int func_0x00ed09b4(...);
+extern "C" int func_0x01665760(...);
+extern "C" int func_0x01843798(...);
+static uintptr_t iRam00a71858 = 0;
+static uintptr_t iRam00a7185c = 0;
+static uintptr_t iRam00a71868 = 0;
+static uintptr_t uRam00a71860 = 0;
+static uintptr_t uRam00a71864 = 0;
+
 namespace {
 
 /* 原库红黑树节点: +0 颜色(0 红 1 黑), +4 父, +8 左, +0xc 右, +0x10 键, +0x14 值. */
@@ -854,8 +896,9 @@ void PermitsManager::sendCSHostPermitMsg(int, int, bool, int, bool)
 {
 }
 
-void PermitsManager::sendCSOneAuthorityToClient(int, int, int)
+void PermitsManager::sendCSOneAuthorityToClient(int arg0, int arg1, int arg2)
 {
+  auto_00a71768((undefined4)((uintptr_t)this), (undefined4)((uintptr_t)(arg0)), (undefined4)((uintptr_t)(arg1)), (undefined4)((uintptr_t)(arg2)));
 }
 
 /* ---- sendCSOneAuthorityToHost @ 00a716b8 ---- */
@@ -978,8 +1021,9 @@ void PermitsManager::setBanDangerMode(bool arg1)
   return;
 }
 
-void PermitsManager::setCSPlayerPermit(int, unsigned int)
+void PermitsManager::setCSPlayerPermit(int arg0, unsigned int arg1)
 {
+  auto_00a7019c((int)((uintptr_t)this), (int)((uintptr_t)(arg0)), (undefined4)((uintptr_t)(arg1)));
 }
 
 uint PermitsManager::setCSPlayerPermits(int, int, bool)
@@ -1137,3 +1181,115 @@ static_assert(offsetof(PermitsManager_layout32, f009c_u32) == 156, "offset misma
 static_assert(offsetof(PermitsManager_layout32, f00a0_u32) == 160, "offset mismatch");
 static_assert(offsetof(PermitsManager_layout32, f00a4_u32) == 164, "offset mismatch");
 static_assert(offsetof(PermitsManager_layout32, f00a8_u32) == 168, "offset mismatch");
+
+// addr=00a71769 size=1
+
+static void auto_00a71768(undefined4 param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4){
+  int iVar1;
+  undefined4 uVar2;
+  int iVar3;
+  undefined1 auStack_3c [8];
+  uint uStack_34;
+  int iStack_2c;
+  int iStack_28;
+  int iStack_24;
+  int iStack_20;
+  undefined4 uStack_1c;
+  
+  iVar3 = iRam00a71858 + 0xa71782;
+  func_0x00ed0994(iVar3,0x390,2);
+  func_0x00ed09b4(iRam00a7185c + 0xa71790,param_2,param_3,param_4);
+  iVar1 = func_0x00a70ad4(param_1,param_2,param_3,param_4);
+  if (iVar1 == 0) {
+    func_0x00ed0994(iVar3,uRam00a71864,4);
+    func_0x00ed09b4(iRam00a71868 + 0xa71836);
+  }
+  else {
+    func_0x00907328(auStack_3c);
+    uStack_1c = 1;
+    uStack_34 = uStack_34 | 1;
+    if (iStack_28 < iStack_24) {
+      iVar1 = *(int *)(iStack_28 * 4 + iStack_2c);
+    }
+    else {
+      if (iStack_24 == iStack_20) {
+        func_0x01665760(&iStack_2c,iStack_24 + 1);
+      }
+      iVar1 = func_0x01843798(0x1c);
+      func_0x008bc8dc();
+      iStack_24 = iStack_24 + 1;
+      *(int *)(iStack_28 * 4 + iStack_2c) = iVar1;
+    }
+    iStack_28 = iStack_28 + 1;
+    *(undefined4 *)(iVar1 + 0x10) = param_2;
+    *(undefined4 *)(iVar1 + 0x14) = param_3;
+    *(undefined4 *)(iVar1 + 0x18) = param_4;
+    *(uint *)(iVar1 + 8) = *(uint *)(iVar1 + 8) | 7;
+    uVar2 = func_0x00846d38();
+    func_0x008497e8(uVar2,uRam00a71860,auStack_3c,0,1,3);
+    func_0x00907394(auStack_3c);
+  }
+  return;
+}
+
+
+
+
+// addr=00a7019d size=1
+
+static void auto_00a7019c(int param_1, int param_2, undefined4 param_3){
+  int *piVar1;
+  bool bVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  int iStack_28;
+  int iStack_24;
+  
+  iVar6 = param_1 + 0x74;
+  if (*(int *)(param_1 + 0x78) == 0) {
+    iVar4 = iVar6;
+  }
+  else {
+    iVar3 = *(int *)(param_1 + 0x78);
+    iVar5 = iVar6;
+    do {
+      while (iVar4 = iVar3, *(int *)(iVar4 + 0x10) < param_2) {
+        piVar1 = (int *)(iVar4 + 0xc);
+        iVar3 = *piVar1;
+        iVar4 = iVar5;
+        if (*piVar1 == 0) goto code_r0x00a701d0;
+      }
+      iVar3 = *(int *)(iVar4 + 8);
+      iVar5 = iVar4;
+    } while (*(int *)(iVar4 + 8) != 0);
+code_r0x00a701d0:
+    if ((iVar6 != iVar4) && (*(int *)(iVar4 + 0x10) <= param_2)) goto code_r0x00a70228;
+  }
+  iVar3 = func_0x01843798(0x18);
+  *(undefined4 *)(iVar3 + 0x14) = 0;
+  *(int *)(iVar3 + 0x10) = param_2;
+  func_0x00a6fd8c(&iStack_28,param_1 + 0x70,iVar4,iVar3 + 0x10);
+  if (iStack_24 == 0) {
+    func_0x018414b4(iVar3);
+    iVar4 = iStack_28;
+  }
+  else {
+    if ((iStack_28 == 0) && (iVar6 != iStack_24)) {
+      bVar2 = param_2 < *(int *)(iStack_24 + 0x10);
+    }
+    else {
+      bVar2 = true;
+    }
+    func_0x0185ec2c(bVar2,iVar3,iStack_24,iVar6);
+    *(int *)(param_1 + 0x84) = *(int *)(param_1 + 0x84) + 1;
+    iVar4 = iVar3;
+  }
+code_r0x00a70228:
+  *(undefined4 *)(iVar4 + 0x14) = param_3;
+  return;
+}
+
+
+

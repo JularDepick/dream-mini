@@ -4,6 +4,39 @@
 #include "gen/th_abi.h"
 #include "gen/render/Ogre_Quaternion.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00d1d4b8(int *param_1 = 0, int param_2 = 0);
+extern "C" int func_0x01885140(...);
+extern "C" int func_0x01885520(...);
+static uintptr_t iRam00d1d588 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00d1ec08(int param_1 = 0);
+extern "C" int func_0x00d1e224(...);
+extern "C" int func_0x00d1eb78(...);
+extern "C" int func_0x00d679ec(...);
+extern "C" int func_0x018414c4(...);
+static uintptr_t iRam00d1ec90 = 0;
+static uintptr_t iRam00d1ec94 = 0;
+
 TrainCarLocoMotion::TrainCarLocoMotion()
 {
 }
@@ -89,10 +122,12 @@ void TrainCarLocoMotion::tick_Host_HeadCar()
 
 void TrainCarLocoMotion::tick_Host_TailCar()
 {
+  auto_00d1ec08((int)((uintptr_t)this));
 }
 
-void TrainCarLocoMotion::updateNotOnTrack(float)
+void TrainCarLocoMotion::updateNotOnTrack(float arg0)
 {
+  auto_00d1d4b8((int *)((uintptr_t)this), (int)((uintptr_t)(arg0)));
 }
 
 void TrainCarLocoMotion::updateOnCurve(float)
@@ -142,3 +177,89 @@ static_assert(offsetof(TrainCarLocoMotion_layout32, f0174_u32) == 372, "offset m
 static_assert(offsetof(TrainCarLocoMotion_layout32, f0178_u32) == 376, "offset mismatch");
 static_assert(offsetof(TrainCarLocoMotion_layout32, f017c_u32) == 380, "offset mismatch");
 static_assert(offsetof(TrainCarLocoMotion_layout32, f0180_u32) == 384, "offset mismatch");
+
+// addr=00d1ec09 size=1
+
+static void auto_00d1ec08(int param_1){
+  int iVar1;
+  int iVar2;
+  undefined8 uVar3;
+  undefined4 uStack_14;
+  
+  iVar2 = *(int *)(param_1 + 0xa4);
+  uVar3 = (**(code **)(**(int **)(param_1 + 0xa0) + 0xa8))();
+  iVar1 = func_0x00d679ec((intptr_t)uVar3,(intptr_t)((ulonglong)uVar3 >> 0x20),*(undefined4 *)(iVar2 + 0x1d0),
+                          *(undefined4 *)(iVar2 + 0x1d4));
+  if (((iVar1 == 0) ||
+      (iVar1 = func_0x018414c4(iVar1,*(undefined4 *)(iRam00d1ec90 + 0xd1ec3a),
+                               *(undefined4 *)(iRam00d1ec94 + 0xd1ec3c),0), iVar1 == 0)) ||
+     (iVar1 = func_0x00d1e224(*(undefined4 *)(iVar1 + 0xa8),param_1 + 0x124,param_1 + 0x3c,
+                              param_1 + 0x174,&uStack_14), iVar1 == 0)) {
+    func_0x00d1eb78(iVar2);
+    return;
+  }
+  *(undefined4 *)(param_1 + 0x114) = *(undefined4 *)(iVar1 + 0x28);
+  *(undefined4 *)(param_1 + 0x118) = *(undefined4 *)(iVar1 + 0x2c);
+  *(undefined4 *)(param_1 + 0x11c) = *(undefined4 *)(iVar1 + 0x30);
+  *(undefined4 *)(param_1 + 0x120) = uStack_14;
+  return;
+}
+
+
+
+
+// addr=00d1d4b9 size=1
+
+static void auto_00d1d4b8(int *param_1, int param_2){
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  undefined4 uVar4;
+  int iVar5;
+  
+  iVar5 = param_1[0x1f];
+  iVar2 = param_2 + -0x80000000;
+  iVar1 = func_0x01885520(iVar2,iVar5);
+  if (iVar1 == 0) {
+    iVar1 = func_0x01885520(iVar5,param_2);
+    if (iVar1 != 0) {
+      iVar5 = param_2;
+    }
+  }
+  else {
+    iVar5 = iVar2;
+  }
+  param_1[0x1f] = iVar5;
+  iVar3 = param_1[0x21];
+  iVar1 = func_0x01885520(iVar2,iVar3);
+  if (iVar1 == 0) {
+    iVar1 = func_0x01885520(iVar3,param_2);
+    iVar2 = iVar3;
+    if (iVar1 != 0) {
+      iVar2 = param_2;
+    }
+  }
+  param_1[0x21] = iVar2;
+  if ((char)param_1[0x2a] != '\0') {
+    iVar5 = func_0x01885140(iVar5,0x3f000000);
+    param_1[0x1f] = iVar5;
+    iVar5 = func_0x01885140(param_1[0x20],0x3f000000);
+    param_1[0x20] = iVar5;
+    iVar2 = func_0x01885140(iVar2,0x3f000000);
+    param_1[0x21] = iVar2;
+  }
+  (**(code **)(*param_1 + 0x4c))(param_1,param_1 + 0x1f);
+  if ((char)param_1[0x2a] == '\0') {
+    uVar4 = **(undefined4 **)(iRam00d1d588 + 0xd1d552);
+    iVar2 = func_0x01885140(param_1[0x1f],uVar4);
+    param_1[0x1f] = iVar2;
+    iVar2 = func_0x01885140(uVar4,param_1[0x20]);
+    param_1[0x20] = iVar2;
+    iVar2 = func_0x01885140(uVar4,param_1[0x21]);
+    param_1[0x21] = iVar2;
+  }
+  return;
+}
+
+
+

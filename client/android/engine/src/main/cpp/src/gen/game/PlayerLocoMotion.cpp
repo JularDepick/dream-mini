@@ -11,6 +11,20 @@
 #include "game/World.h"
 #include "game/phys_globals.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_0097f0cc(int param_1 = 0);
+extern "C" int func_0x009ebf14(...);
+extern "C" int func_0x00b1c160(...);
+
 namespace {
 /* 原库 RTTI typeinfo 取 GOT 槽: ClientActor 0x01bb68b8 / ClientPlayer 0x01bb6900 / PlayerControl 0x01bb694c. */
 static int32_t iTiClientActor = 0;
@@ -302,7 +316,7 @@ void PlayerLocoMotion::checkPhysWorld()
 
 void PlayerLocoMotion::detachPhysActor()
 {
-
+  auto_0097f0cc((int)((uintptr_t)this));
 }
 
 
@@ -343,3 +357,36 @@ static_assert(offsetof(PlayerLocoMotion_layout32, f0128_u32) == 296, "offset mis
 static_assert(offsetof(PlayerLocoMotion_layout32, f012c_u32) == 300, "offset mismatch");
 static_assert(offsetof(PlayerLocoMotion_layout32, f014c_ptr) == 332, "offset mismatch");
 static_assert(offsetof(PlayerLocoMotion_layout32, f0154_u32) == 340, "offset mismatch");
+
+// addr=0097f0cd size=1
+
+static void auto_0097f0cc(int param_1){
+  int iVar1;
+  undefined4 *puVar2;
+  int iVar3;
+  int iVar4;
+  
+  if (*(int *)(param_1 + 0x154) != 0) {
+    func_0x00b1c160(*(undefined4 *)(*(int *)(param_1 + 0xa0) + 0x5c));
+    *(undefined4 *)(param_1 + 0x154) = 0;
+    iVar1 = *(int *)(param_1 + 0xe4);
+    if (0xb < *(int *)(param_1 + 0xe8) - iVar1) {
+      iVar4 = 0;
+      iVar3 = 0;
+      do {
+        if (*(int *)(param_1 + 0xa0) != 0) {
+          puVar2 = (undefined4 *)(iVar1 + iVar4);
+          func_0x009ebf14(*(int *)(param_1 + 0xa0),*puVar2,puVar2[1],puVar2[2]);
+        }
+        iVar1 = *(int *)(param_1 + 0xe4);
+        iVar3 = iVar3 + 1;
+        iVar4 = iVar4 + 0xc;
+      } while (iVar3 < (*(int *)(param_1 + 0xe8) - iVar1 >> 2) * -0x55555555);
+    }
+    *(int *)(param_1 + 0xe8) = iVar1;
+  }
+  return;
+}
+
+
+

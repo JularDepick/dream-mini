@@ -25,6 +25,25 @@ extern "C" void *g_pFrameMgr = 0;
 #include <map>
 // FixedString 驻留池槽操作: 原库把 4 字节指针放在对象槽里, 沿用 Ogre::FixedString.
 #include <cstdarg>
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00f34034(undefined4 param_1 = 0, undefined4 *param_2 = 0, int param_3 = 0, int param_4 = 0);
+extern "C" int func_0x018842b8(...);
+extern "C" int func_0x01884338(...);
+extern "C" int func_0x0188434c(...);
+extern "C" int func_0x018843e8(...);
+extern "C" int func_0x01885094(...);
+extern "C" int func_0x01885140(...);
+static uintptr_t iRam00f340a8 = 0;
 static inline uint32_t r51_fs_insert(...)
 {
   va_list ap;
@@ -3207,8 +3226,9 @@ LAB_00f32846:
 }
 
 // ---- initOneFaceUVStartPoint @ 00f34034
-void RichText::initOneFaceUVStartPoint(RFPoint&, RichTextFace*, unsigned int)
+void RichText::initOneFaceUVStartPoint(RFPoint& arg0, RichTextFace* arg1, unsigned int arg2)
 {
+  auto_00f34034((undefined4)((uintptr_t)this), (undefined4 *)((uintptr_t)&arg0), (int)((uintptr_t)arg1), (int)((uintptr_t)(arg2)));
 }
 
 // ---- initOnePictureUVStartPoint @ 00f34400
@@ -3491,3 +3511,38 @@ static_assert(offsetof(RichText_layout32, f0234_u32) == 564, "offset mismatch");
 static_assert(offsetof(RichText_layout32, f0238_u32) == 568, "offset mismatch");
 static_assert(offsetof(RichText_layout32, f023c_u32) == 572, "offset mismatch");
 static_assert(offsetof(RichText_layout32, f0240_u32) == 576, "offset mismatch");
+
+// addr=00f34035 size=1
+
+static void auto_00f34034(undefined4 param_1, undefined4 *param_2, int param_3, int param_4){
+  undefined4 uVar1;
+  int extraout_r1;
+  undefined4 extraout_r1_00;
+  int iVar2;
+  int iVar3;
+  undefined4 uVar4;
+  
+  iVar2 = *(int *)(param_3 + 0x1c);
+  if (iVar2 == 1) {
+    iVar2 = *(int *)(param_3 + 0x18);
+  }
+  else {
+    uVar1 = func_0x018842b8(param_4 - *(int *)(param_3 + 0x24),*(undefined4 *)(param_3 + 0x20));
+    func_0x01884338(uVar1,iVar2);
+    iVar2 = extraout_r1 + *(int *)(param_3 + 0x18);
+  }
+  iVar3 = **(int **)(iRam00f340a8 + 0xf34060);
+  uVar4 = *(undefined4 *)(iVar3 + 0x15c);
+  func_0x0188434c(iVar2,uVar4);
+  uVar1 = func_0x01885094();
+  uVar1 = func_0x01885140(uVar1,*(undefined4 *)(iVar3 + 0x158));
+  func_0x018843e8(iVar2,uVar4);
+  uVar4 = func_0x01885094(extraout_r1_00);
+  uVar4 = func_0x01885140(uVar4,*(undefined4 *)(iVar3 + 0x154));
+  *param_2 = uVar4;
+  param_2[1] = uVar1;
+  return;
+}
+
+
+

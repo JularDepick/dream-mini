@@ -3,6 +3,22 @@
 #include "gen/game/SceneArea.h"
 #include "gen/th_abi.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00e48260(int param_1 = 0);
+extern "C" int func_0x00e47f70(...);
+extern "C" int func_0x018414b4(...);
+extern "C" int func_0x0185ead8(...);
+extern "C" int func_0x0185eda4(...);
+
 SceneArea::SceneArea()
 {
   *(uint32_t *)((char *)this + 0x4) = 0;
@@ -85,6 +101,7 @@ void SceneArea::actorInInside(ClientActor*)
 
 void SceneArea::actorInOutside()
 {
+  auto_00e48260((int)((uintptr_t)this));
 }
 
 char SceneArea::objTypeToIndex(tagOBJ_TYPE)
@@ -125,3 +142,40 @@ static_assert(offsetof(SceneArea_layout32, f0060_u32) == 96, "offset mismatch");
 static_assert(offsetof(SceneArea_layout32, f0064_u32) == 100, "offset mismatch");
 static_assert(offsetof(SceneArea_layout32, f0068_u32) == 104, "offset mismatch");
 static_assert(offsetof(SceneArea_layout32, f006c_u32) == 108, "offset mismatch");
+
+// addr=00e48261 size=1
+
+static void auto_00e48260(int param_1){
+  int *piVar1;
+  int *piVar2;
+  int *piVar3;
+  int *piVar4;
+  int iVar5;
+  
+  iVar5 = 0;
+  piVar4 = (int *)(param_1 + 0x20);
+  do {
+    piVar3 = piVar4 + -4;
+    for (piVar2 = (int *)piVar4[-2]; piVar2 != piVar3; piVar2 = (int *)func_0x0185ead8(piVar2)) {
+      while( true ) {
+        if (piVar2[6] == *(int *)(param_1 + 0x6c)) break;
+        func_0x00e47f70(param_1,iVar5,piVar2[4],piVar2[5],iVar5);
+        piVar1 = (int *)func_0x0185ead8(piVar2);
+        func_0x0185eda4(piVar2,piVar3);
+        func_0x018414b4();
+        *piVar4 = *piVar4 + -1;
+        piVar2 = piVar1;
+        if (piVar1 == piVar3) goto code_r0x00e482b8;
+      }
+    }
+code_r0x00e482b8:
+    iVar5 = iVar5 + 1;
+    piVar4 = piVar4 + 6;
+    if (iVar5 == 4) {
+      return;
+    }
+  } while( true );
+}
+
+
+

@@ -4,6 +4,25 @@
 #include "gen/th_abi.h"
 #include "stubs.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00729f24(int param_1 = 0, int param_2 = 0);
+extern "C" int func_0x00a37c50(...);
+extern "C" int func_0x00adee34(...);
+extern "C" int func_0x00ed0994(...);
+extern "C" int func_0x00ed09b4(...);
+static uintptr_t iRam00729fe0 = 0;
+static uintptr_t iRam00729fe4 = 0;
+static uintptr_t iRam00729fe8 = 0;
+
 // ---- MobSpawnerBase @ 0x00729ef0 ----
 MobSpawnerBase::MobSpawnerBase()
 {
@@ -45,8 +64,9 @@ uint MobSpawnerBase::canRun()
   return (uint)0;
 }
 
-void MobSpawnerBase::init(int)
+void MobSpawnerBase::init(int arg0)
 {
+  auto_00729f24((int)((uintptr_t)this), (int)((uintptr_t)(arg0)));
 }
 
 void MobSpawnerBase::onEnterWorld(World*)
@@ -167,3 +187,59 @@ static_assert(offsetof(MobSpawnerBase_layout32, f0024_u32) == 36, "offset mismat
 static_assert(offsetof(MobSpawnerBase_layout32, f0028_u32) == 40, "offset mismatch");
 static_assert(offsetof(MobSpawnerBase_layout32, f002c_u32) == 44, "offset mismatch");
 static_assert(offsetof(MobSpawnerBase_layout32, f0030_u32) == 48, "offset mismatch");
+
+// addr=00729f25 size=1
+
+static void auto_00729f24(int param_1, int param_2){
+  int *piVar1;
+  int *piVar2;
+  int extraout_r1;
+  int extraout_r1_00;
+  int iVar3;
+  undefined4 uVar4;
+  int iVar5;
+  int *piVar6;
+  
+  piVar2 = (int *)func_0x00adee34(**(undefined4 **)(iRam00729fe0 + 0x729f34));
+  if (piVar2[3] != 0) {
+    iVar3 = piVar2[1];
+    func_0x00a37c50(param_2,iVar3);
+    piVar2 = *(int **)(extraout_r1 * 4 + *piVar2);
+    if (piVar2 != (int *)0x0) {
+      iVar5 = ((int *)*piVar2)[1];
+      piVar1 = (int *)*piVar2;
+      do {
+        if (param_2 == iVar5) {
+          iVar3 = *piVar2;
+          if (iVar3 != 0) {
+            *(undefined4 *)(param_1 + 4) = 0xffffffff;
+            *(undefined4 *)(param_1 + 8) = 1;
+            *(undefined4 *)(param_1 + 0xc) = *(undefined4 *)(iVar3 + 0x14);
+            *(undefined4 *)(param_1 + 0x10) = *(undefined4 *)(iVar3 + 0x18);
+            *(undefined4 *)(param_1 + 0x14) = *(undefined4 *)(iVar3 + 0x1c);
+            *(undefined4 *)(param_1 + 0x18) = *(undefined4 *)(iVar3 + 0xc);
+            *(bool *)(param_1 + 0x1c) = *(int *)(iVar3 + 0x24) == 1;
+            *(undefined4 *)(param_1 + 0x20) = *(undefined4 *)(iVar3 + 0x20);
+            uVar4 = *(undefined4 *)(iVar3 + 0x10);
+            *(undefined4 *)(param_1 + 0x24) = uVar4;
+            *(undefined4 *)(param_1 + 0x28) = uVar4;
+            return;
+          }
+          break;
+        }
+        piVar6 = (int *)*piVar1;
+        if (piVar6 == (int *)0x0) break;
+        iVar5 = piVar6[1];
+        func_0x00a37c50(iVar5,iVar3);
+        piVar2 = piVar1;
+        piVar1 = piVar6;
+      } while (extraout_r1 == extraout_r1_00);
+    }
+  }
+  func_0x00ed0994(iRam00729fe4 + 0x729fce,0x2d,8);
+  func_0x00ed09b4(iRam00729fe8 + 0x729fda,param_2);
+  return;
+}
+
+
+

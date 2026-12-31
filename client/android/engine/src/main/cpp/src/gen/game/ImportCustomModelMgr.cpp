@@ -3,6 +3,25 @@
 #include "gen/game/ImportCustomModelMgr.h"
 #include "gen/game/ImportCustomModel.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_0076a2e4(int param_1 = 0);
+extern "C" int func_0x0076a27c(...);
+extern "C" int func_0x00de490c(...);
+extern "C" int FUN_00a3795c(...);
+extern "C" int FUN_00a3796c(...);
+extern "C" int FUN_00a379c4(...);
+extern "C" int FUN_00a37a00(...);
+static uintptr_t iRam0076a39c = 0;
+
 ImportCustomModelMgr::ImportCustomModelMgr()
 {
   *(uint32_t *)((char *)this + 0x0) = 0;
@@ -71,6 +90,7 @@ void ImportCustomModelMgr::clearMapImportModels()
 
 void ImportCustomModelMgr::clearPreImportModels()
 {
+  auto_0076a2e4((int)((uintptr_t)this));
 }
 
 void ImportCustomModelMgr::clearResImportModels()
@@ -284,3 +304,53 @@ static_assert(offsetof(ImportCustomModelMgr_layout32, _pad_0090) == 144, "offset
 static_assert(offsetof(ImportCustomModelMgr_layout32, _pad_00a8) == 168, "offset mismatch");
 static_assert(offsetof(ImportCustomModelMgr_layout32, _pad_00ac) == 172, "offset mismatch");
 static_assert(offsetof(ImportCustomModelMgr_layout32, _pad_00c0) == 192, "offset mismatch");
+
+// addr=0076a2e5 size=1
+
+static void auto_0076a2e4(int param_1){
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  undefined1 auStack_2c [8];
+  
+  iVar2 = param_1 + 0x2c;
+  for (iVar3 = *(int *)(param_1 + 0x34); iVar3 != iVar2; iVar3 = FUN_00a37a00(iVar3)) {
+    iVar4 = *(int *)(iVar3 + 0x14);
+    if (iVar4 != 0) {
+      func_0x00de490c(iVar4);
+      FUN_00a379c4(iVar4);
+      *(undefined4 *)(iVar3 + 0x14) = 0;
+    }
+  }
+  if (*(int *)(param_1 + 0x30) != 0) {
+    iVar4 = *(int *)(iRam0076a39c + 0x76a33a);
+    iVar3 = *(int *)(param_1 + 0x30);
+    do {
+      while( true ) {
+        func_0x0076a27c(param_1 + 0x28,*(undefined4 *)(iVar3 + 0xc));
+        iVar6 = *(int *)(iVar3 + 8);
+        iVar5 = *(int *)(iVar3 + 0x10) + -0xc;
+        if ((iVar5 == iVar4) ||
+           (iVar1 = FUN_00a3795c(*(int *)(iVar3 + 0x10) + -4,0xffffffff), 0 < iVar1)) break;
+        FUN_00a3796c(iVar5,auStack_2c);
+        FUN_00a379c4(iVar3);
+        iVar3 = iVar6;
+        if (iVar6 == 0) goto code_r0x0076a37a;
+      }
+      FUN_00a379c4(iVar3);
+      iVar3 = iVar6;
+    } while (iVar6 != 0);
+  }
+code_r0x0076a37a:
+  *(int *)(param_1 + 0x34) = iVar2;
+  *(int *)(param_1 + 0x38) = iVar2;
+  *(undefined4 *)(param_1 + 0x30) = 0;
+  *(undefined4 *)(param_1 + 0x3c) = 0;
+  return;
+}
+
+
+

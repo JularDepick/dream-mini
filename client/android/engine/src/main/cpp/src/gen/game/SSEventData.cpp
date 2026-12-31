@@ -9,6 +9,27 @@
 #include <cstdio>
 #include <cstring>
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00f8d914(int param_1 = 0, char *param_2 = 0, undefined4 param_3 = 0);
+extern "C" int func_0x0067266c(...);
+extern "C" int func_0x00ab6204(...);
+extern "C" int func_0x00f8d598(...);
+extern "C" int func_0x01871148(...);
+extern "C" int func_0x018722e4(...);
+extern "C" int func_0x018858cc(...);
+static uintptr_t iRam00f8d998 = 0;
+static uintptr_t iRam00f8d99c = 0;
+static uintptr_t iRam00f8d9a0 = 0;
+
 SSEventData::SSEventData()
 {
 }
@@ -17,8 +38,9 @@ SSEventData::~SSEventData()
 {
 }
 
-void SSEventData::EventTrigger(char const*, ObserverEvent const*)
+void SSEventData::EventTrigger(char const* arg0, ObserverEvent const* arg1)
 {
+  auto_00f8d914((int)((uintptr_t)this), (char *)((uintptr_t)arg0), (undefined4)((uintptr_t)arg1));
 }
 
 // ---- IsActive @ 00f8d598 ----
@@ -224,3 +246,32 @@ static_assert(offsetof(SSEventData_layout32, f0044_u32) == 68, "offset mismatch"
 static_assert(offsetof(SSEventData_layout32, f0048_u32) == 72, "offset mismatch");
 static_assert(offsetof(SSEventData_layout32, f004c_u32) == 76, "offset mismatch");
 static_assert(offsetof(SSEventData_layout32, f0050_u32) == 80, "offset mismatch");
+
+// addr=00f8d915 size=1
+
+static void auto_00f8d914(int param_1, char *param_2, undefined4 param_3){
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  undefined1 auStack_24 [4];
+  undefined1 auStack_20 [4];
+  int iStack_1c;
+  
+  uVar1 = func_0x00f8d598();
+  if (((param_2 == (char *)0x0) < uVar1) && (*param_2 != '\0')) {
+    func_0x018722e4(&iStack_1c,param_2,auStack_24);
+    iVar2 = func_0x00ab6204(param_1 + 0x24,&iStack_1c);
+    if ((iStack_1c + -0xc != *(int *)(iRam00f8d998 + 0xf8d958)) &&
+       (iVar3 = func_0x018858cc(iStack_1c + -4,0xffffffff), iVar3 < 1)) {
+      func_0x01871148(iStack_1c + -0xc,auStack_20);
+    }
+    if (iVar2 != param_1 + 0x28) {
+      func_0x0067266c(**(undefined4 **)(iRam00f8d99c + 0xf8d96c),iRam00f8d9a0 + 0xf8d976,param_2,
+                      param_3);
+    }
+  }
+  return;
+}
+
+
+

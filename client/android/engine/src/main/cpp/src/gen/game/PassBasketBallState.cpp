@@ -3,6 +3,25 @@
 #include "gen/game/PassBasketBallState.h"
 #include "gen/th_abi.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00dfe278(int param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0);
+extern "C" int func_0x00d4fd1c(...);
+extern "C" int func_0x00d668b0(...);
+extern "C" int func_0x018414c4(...);
+extern "C" int FUN_00ccf460(...);
+static uintptr_t iRam00dfe2f0 = 0;
+static uintptr_t iRam00dfe2f4 = 0;
+static uintptr_t iRam00dfe2f8 = 0;
+
 PassBasketBallState::PassBasketBallState()
 {
   *(uint32_t *)((char *)this + 0x2c) = 0;
@@ -22,6 +41,7 @@ PassBasketBallState::~PassBasketBallState()
 
 void PassBasketBallState::doBeforeEntering()
 {
+  auto_00dfe278((int)((uintptr_t)this));
 }
 
 undefined4 PassBasketBallState::update(float)
@@ -49,3 +69,36 @@ static_assert(offsetof(PassBasketBallState_layout32, f0030_u32) == 48, "offset m
 static_assert(offsetof(PassBasketBallState_layout32, f0034_u32) == 52, "offset mismatch");
 static_assert(offsetof(PassBasketBallState_layout32, f0038_u32) == 56, "offset mismatch");
 static_assert(offsetof(PassBasketBallState_layout32, f003c_u32) == 60, "offset mismatch");
+
+// addr=00dfe279 size=1
+
+static void auto_00dfe278(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4){
+  int iVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  
+  iVar1 = (**(code **)(**(int **)(param_1 + 8) + 0x330))();
+  if (iVar1 == 0) {
+    uVar2 = 0;
+  }
+  else {
+    uVar2 = func_0x018414c4(iVar1,*(undefined4 *)(iRam00dfe2f0 + 0xdfe296),
+                            *(undefined4 *)(iRam00dfe2f4 + 0xdfe298),0,param_4);
+  }
+  *(undefined4 *)(param_1 + 0x30) = uVar2;
+  FUN_00ccf460(uVar2,*(undefined4 *)(param_1 + 8));
+  uVar3 = *(undefined4 *)(*(int *)(param_1 + 0x30) + 0x220);
+  uVar2 = func_0x00d4fd1c(*(undefined4 *)(param_1 + 8));
+  iVar1 = func_0x00d668b0(uVar2,uVar3);
+  *(int *)(param_1 + 0x2c) = iVar1;
+  if (iVar1 != 0) {
+    *(undefined4 *)(param_1 + 0x34) = *(undefined4 *)(*(int *)(param_1 + 0x30) + 0x224);
+  }
+  *(undefined4 *)(param_1 + 0x3c) =
+       *(undefined4 *)(*(int *)(**(int **)(iRam00dfe2f8 + 0xdfe2d2) + 0x48) + 0xe0);
+  (**(code **)(**(int **)(param_1 + 8) + 0x344))(*(int **)(param_1 + 8),0x16);
+  return;
+}
+
+
+

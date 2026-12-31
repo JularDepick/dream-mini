@@ -8,6 +8,29 @@
 #include "game/gp8_rt.h"
 #include "game/cm_rt.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_0070280c(int param_1 = 0);
+extern "C" int func_0x006f7fa8(...);
+extern "C" int func_0x00702768(...);
+extern "C" int func_0x00a37978(...);
+extern "C" int func_0x00d77aa4(...);
+extern "C" int FUN_00a3795c(...);
+extern "C" int FUN_00a3796c(...);
+extern "C" int FUN_00add6c8(...);
+static uintptr_t iRam007028c0 = 0;
+static uintptr_t iRam007028c4 = 0;
+static uintptr_t iRam007028c8 = 0;
+static uintptr_t iRam007028cc = 0;
+
 /* 原库源 typeinfo 槽 (镜像 0x01b7d200 / 0x01b8d0dc), 运行期填充; 恒等 __dynamic_cast 只取占位. */
 static int32_t g_cieTiWorld = 0;
 static int32_t g_cieTiVehicleWorld = 0;
@@ -149,8 +172,9 @@ void ContainerItemExpo::clear()
    再以空串名调 ClientItem::createItemModel 重建实体, 末尾 adjustItemMesh.
    跳过原因: createItemModel 在原库是静态调用 (r0 直接传物品 ID 而非对象指针),
    而 gen/game/ClientItem.h 把它登记为非静态成员, 宿主无法按登记签名忠实复现该调用. */
-void ContainerItemExpo::resetEntityBySyncData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void ContainerItemExpo::resetEntityBySyncData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char arg0)
 {
+  auto_0070280c((int)((uintptr_t)this));
 }
 
 // ---- adjustItemMesh @ 0x00702768 ----
@@ -218,3 +242,38 @@ static_assert(offsetof(ContainerItemExpo_layout32, _pad_0011) == 17, "offset mis
 static_assert(offsetof(ContainerItemExpo_layout32, _pad_0034) == 52, "offset mismatch");
 static_assert(offsetof(ContainerItemExpo_layout32, _pad_0042) == 66, "offset mismatch");
 static_assert(offsetof(ContainerItemExpo_layout32, _pad_0064) == 100, "offset mismatch");
+
+// addr=0070280d size=1
+
+static void auto_0070280c(int param_1){
+  undefined4 uVar1;
+  int iVar2;
+  int iVar3;
+  undefined1 auStack_24 [4];
+  undefined1 auStack_20 [4];
+  int aiStack_1c [2];
+  
+  uVar1 = func_0x006f7fa8(param_1 + 0x54);
+  iVar3 = iRam007028c0 + 0x702824;
+  iVar2 = FUN_00add6c8(**(undefined4 **)(iVar3 + iRam007028c4),uVar1,0);
+  if ((iVar2 != 0) && (*(int *)(iVar2 + 0x18) - 6U < 2)) {
+    if (*(int **)(param_1 + 0x50) != (int *)0x0) {
+      (**(code **)(**(int **)(param_1 + 0x50) + 0x38))();
+      (**(code **)(**(int **)(param_1 + 0x50) + 4))();
+      *(undefined4 *)(param_1 + 0x50) = 0;
+    }
+    func_0x00a37978(aiStack_1c,iRam007028c8 + 0x70285e,auStack_24);
+    uVar1 = func_0x00d77aa4(uVar1,0,0x3f800000,2,4,aiStack_1c);
+    iVar2 = iRam007028cc;
+    *(undefined4 *)(param_1 + 0x50) = uVar1;
+    if ((aiStack_1c[0] + -0xc != *(int *)(iVar3 + iVar2)) &&
+       (iVar2 = FUN_00a3795c(aiStack_1c[0] + -4,0xffffffff), iVar2 < 1)) {
+      FUN_00a3796c(aiStack_1c[0] + -0xc,auStack_20);
+    }
+    func_0x00702768(param_1);
+  }
+  return;
+}
+
+
+

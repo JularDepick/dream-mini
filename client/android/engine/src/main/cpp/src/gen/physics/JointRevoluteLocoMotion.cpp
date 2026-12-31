@@ -2,6 +2,47 @@
 // class: JointRevoluteLocoMotion
 #include "gen/physics/JointRevoluteLocoMotion.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00e45aec(int param_1 = 0, undefined4 param_2 = 0);
+extern "C" int func_0x00e32a60(...);
+extern "C" int func_0x018414b4(...);
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static undefined4 auto_00e45a10(int param_1 = 0, uint param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0);
+extern "C" int func_0x00642b14(...);
+extern "C" int func_0x01884718(...);
+extern "C" int func_0x01884e50(...);
+extern "C" int func_0x01884ef8(...);
+extern "C" int func_0x01884efc(...);
+extern "C" int func_0x01885140(...);
+extern "C" int func_0x018852d8(...);
+extern "C" int func_0x018854e4(...);
+extern "C" int func_0x0188550c(...);
+extern "C" int func_0x0188556c(...);
+static uintptr_t uRam00e45a88 = 0;
+static uintptr_t uRam00e45a8c = 0;
+static uintptr_t uRam00e45a90 = 0;
+static uintptr_t uRam00e45a94 = 0;
+static uintptr_t uRam00e45a98 = 0;
+
 JointRevoluteLocoMotion::JointRevoluteLocoMotion()
 {
   *(uint8_t *)((char *)this + 0x2c) = 0;
@@ -45,8 +86,9 @@ undefined4 JointRevoluteLocoMotion::fixRadian(float)
   return (undefined4)0;
 }
 
-void JointRevoluteLocoMotion::getRealAngle(bool)
+void JointRevoluteLocoMotion::getRealAngle(bool arg0)
 {
+  auto_00e45a10((int)((uintptr_t)this), (uint)((uintptr_t)(arg0)));
 }
 
 bool JointRevoluteLocoMotion::getRotateDir()
@@ -54,8 +96,9 @@ bool JointRevoluteLocoMotion::getRotateDir()
   return (bool)0;
 }
 
-void JointRevoluteLocoMotion::setDriveTarget(float)
+void JointRevoluteLocoMotion::setDriveTarget(float arg0)
 {
+  auto_00e45aec((int)((uintptr_t)this), (undefined4)((uintptr_t)(arg0)));
 }
 
 // ---- setEnd @ 0x00e45aa0
@@ -111,3 +154,84 @@ static_assert(offsetof(JointRevoluteLocoMotion_layout32, f002c_u8) == 44, "offse
 static_assert(offsetof(JointRevoluteLocoMotion_layout32, f0030_u32) == 48, "offset mismatch");
 static_assert(offsetof(JointRevoluteLocoMotion_layout32, _pad_0008) == 8, "offset mismatch");
 static_assert(offsetof(JointRevoluteLocoMotion_layout32, _pad_002d) == 45, "offset mismatch");
+
+// addr=00e45a11 size=1
+
+static undefined4 auto_00e45a10(int param_1, uint param_2, undefined4 param_3, undefined4 param_4){
+  undefined4 uVar1;
+  int iVar2;
+  int *piVar3;
+  undefined8 uVar4;
+  
+  piVar3 = *(int **)(*(int *)(param_1 + 4) + 8);
+  if (piVar3 == (int *)0x0) {
+    uVar1 = 0;
+  }
+  else {
+    uVar1 = (**(code **)(*piVar3 + 0x60))
+                      (piVar3,*(undefined4 *)(param_1 + 0x30),piVar3,*(code **)(*piVar3 + 0x60),
+                       param_4);
+    uVar1 = func_0x01885140(uVar1,uRam00e45a90);
+    uVar1 = func_0x018852d8(uVar1,uRam00e45a94);
+    func_0x01884efc(uVar1,0);
+    uVar4 = func_0x01884718();
+    func_0x00642b14((intptr_t)uVar4,(intptr_t)((ulonglong)uVar4 >> 0x20),uRam00e45a88,uRam00e45a8c);
+    uVar1 = func_0x01884e50();
+    iVar2 = func_0x018854e4(uVar1,0);
+    if (param_2 < (iVar2 != 0)) {
+      uVar1 = func_0x01884efc(uVar1,uRam00e45a98);
+    }
+    else {
+      iVar2 = func_0x0188550c(uVar1,uRam00e45a98);
+      if (iVar2 != 0) {
+        uVar1 = func_0x01884ef8(uVar1,uRam00e45a98);
+      }
+    }
+    uVar1 = func_0x0188556c(uVar1);
+  }
+  return uVar1;
+}
+
+
+
+
+// addr=00e45aed size=1
+
+static void auto_00e45aec(int param_1, undefined4 param_2){
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int *piVar5;
+  int iVar6;
+  undefined1 auStack_30 [4];
+  int iStack_2c;
+  undefined4 uStack_28;
+  undefined4 uStack_24;
+  
+  iVar3 = *(int *)(param_1 + 4);
+  if ((iVar3 != 0) && (piVar5 = *(int **)(iVar3 + 8), piVar5 != (int *)0x0)) {
+    iVar6 = *(int *)(iVar3 + 0xc);
+    uStack_28 = 0;
+    uStack_24 = 0;
+    iStack_2c = 0;
+    func_0x00e32a60(iVar6);
+    iVar3 = (**(code **)(**(int **)(iVar6 + 8) + 0x84))();
+    auStack_30[0] = 4;
+    (**(code **)(**(int **)(iVar6 + 8) + 0x94))(*(int **)(iVar6 + 8),iVar3,auStack_30);
+    iVar4 = *(int *)(iVar3 + 0x14);
+    piVar1 = (int *)(**(code **)(*piVar5 + 0x24))(piVar5);
+    iVar2 = (**(code **)(*piVar1 + 0x108))();
+    *(undefined4 *)(*(int *)(iVar2 * 4 + iStack_2c) * 4 + iVar4) = param_2;
+    auStack_30[0] = 4;
+    (**(code **)(**(int **)(iVar6 + 8) + 0x90))(*(int **)(iVar6 + 8),iVar3,auStack_30,1);
+    (**(code **)(*piVar5 + 0x58))(piVar5,*(undefined4 *)(param_1 + 0x30),param_2);
+    if (iStack_2c != 0) {
+      func_0x018414b4();
+    }
+  }
+  return;
+}
+
+
+

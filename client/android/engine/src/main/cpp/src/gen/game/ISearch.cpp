@@ -4,6 +4,19 @@
 #include "gen/th_abi.h"
 #include "gen/game/Node.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_0098f890(undefined4 param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0);
+extern "C" int func_0x0064237c(...);
+
 ISearch::ISearch()
 {
   *(uint32_t *)((char *)this + 0x4) = 0;
@@ -49,8 +62,9 @@ void ISearch::makeSecondaryPath(Map const&, Node)
 {
 }
 
-void ISearch::resetParent(Node, Node, Map const&, ASEnvironmentOptions const&)
+void ISearch::resetParent(Node arg0, Node arg1, Map const& arg2, ASEnvironmentOptions const& arg3)
 {
+  auto_0098f890((undefined4)((uintptr_t)this), (undefined4)((uintptr_t)&arg0), (undefined4)((uintptr_t)&arg1), (undefined4)((uintptr_t)&arg2));
 }
 
 // ---- stopCriterion @ 0098f8ac
@@ -105,3 +119,22 @@ static_assert(offsetof(ISearch_layout32, f006c_u32) == 108, "offset mismatch");
 static_assert(offsetof(ISearch_layout32, _pad_0008) == 8, "offset mismatch");
 static_assert(offsetof(ISearch_layout32, _pad_000a) == 10, "offset mismatch");
 static_assert(offsetof(ISearch_layout32, _pad_002c) == 44, "offset mismatch");
+
+// addr=0098f891 size=1
+
+static void auto_0098f890(undefined4 param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4){
+  code *UNRECOVERED_JUMPTABLE;
+  undefined4 uStack_8;
+  undefined4 uStack_4;
+  
+  uStack_8 = param_3;
+  uStack_4 = param_4;
+  func_0x0064237c(param_1,&uStack_8,0x30);
+                    /* WARNING: Could not recover jumptable at 0x0098f8aa. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*UNRECOVERED_JUMPTABLE)(param_1);
+  return;
+}
+
+
+

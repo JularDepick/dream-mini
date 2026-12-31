@@ -2,6 +2,22 @@
 // class: WorldListPlayedRecently
 #include "gen/game/WorldListPlayedRecently.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00a53f00(int param_1 = 0);
+extern "C" int func_0x018414b4(...);
+extern "C" int func_0x01871148(...);
+extern "C" int func_0x018858cc(...);
+static uintptr_t iRam00a53ff8 = 0;
+
 WorldListPlayedRecently::WorldListPlayedRecently()
 {
   *(uint32_t *)((char *)this + 0x4) = 0;
@@ -46,6 +62,7 @@ void WorldListPlayedRecently::checkRecentlyPlayedWorldList(profile_struct*)
 
 void WorldListPlayedRecently::clearWorldListRecently()
 {
+  auto_00a53f00((int)((uintptr_t)this));
 }
 
 int WorldListPlayedRecently::loadLastJoinRoomInfo()
@@ -73,3 +90,52 @@ static_assert(offsetof(WorldListPlayedRecently_layout32, f000d_u8) == 13, "offse
 static_assert(offsetof(WorldListPlayedRecently_layout32, f0010_ptr) == 16, "offset mismatch");
 static_assert(offsetof(WorldListPlayedRecently_layout32, f0014_ptr) == 20, "offset mismatch");
 static_assert(offsetof(WorldListPlayedRecently_layout32, f0018_ptr) == 24, "offset mismatch");
+
+// addr=00a53f01 size=1
+
+static void auto_00a53f00(int param_1){
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int *piVar4;
+  uint uVar5;
+  undefined1 auStack_2c [8];
+  
+  iVar3 = *(int *)(param_1 + 0x10);
+  iVar2 = *(int *)(param_1 + 0x14);
+  if (iVar2 - iVar3 >> 2 != 0) {
+    uVar5 = 0;
+    do {
+      piVar4 = *(int **)(iVar3 + uVar5 * 4);
+      if (piVar4 != (int *)0x0) {
+        iVar2 = *(int *)(iRam00a53ff8 + 0xa53f3c);
+        iVar3 = piVar4[6] + -0xc;
+        if ((iVar3 != iVar2) && (iVar1 = func_0x018858cc(piVar4[6] + -4,0xffffffff), iVar1 < 1)) {
+          func_0x01871148(iVar3,auStack_2c);
+        }
+        iVar3 = piVar4[5] + -0xc;
+        if ((iVar3 != iVar2) && (iVar1 = func_0x018858cc(piVar4[5] + -4,0xffffffff), iVar1 < 1)) {
+          func_0x01871148(iVar3,auStack_2c);
+        }
+        iVar3 = piVar4[4] + -0xc;
+        if ((iVar3 != iVar2) && (iVar1 = func_0x018858cc(piVar4[4] + -4,0xffffffff), iVar1 < 1)) {
+          func_0x01871148(iVar3,auStack_2c);
+        }
+        iVar3 = *piVar4 + -0xc;
+        if ((iVar3 != iVar2) && (iVar2 = func_0x018858cc(*piVar4 + -4,0xffffffff), iVar2 < 1)) {
+          func_0x01871148(iVar3,auStack_2c);
+        }
+        func_0x018414b4(piVar4);
+        *(undefined4 *)(*(int *)(param_1 + 0x10) + uVar5 * 4) = 0;
+        iVar3 = *(int *)(param_1 + 0x10);
+        iVar2 = *(int *)(param_1 + 0x14);
+      }
+      uVar5 = uVar5 + 1;
+    } while (uVar5 < (uintptr_t)(iVar2 - iVar3 >> 2));
+  }
+  *(int *)(param_1 + 0x14) = iVar3;
+  return;
+}
+
+
+

@@ -9,6 +9,29 @@
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
 #include "gen/render/Ogre_PhysXScene.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_0070ba5c(int param_1 = 0);
+extern "C" int func_0x00ee8f18(...);
+extern "C" int FUN_00a379d0(...);
+extern "C" int FUN_00a37a0c(...);
+static uintptr_t iRam0070bb28 = 0;
+static uintptr_t iRam0070bb3c = 0;
+static uintptr_t iRam0070bb40 = 0;
+static uintptr_t uRam0070bb2c = 0;
+static uintptr_t uRam0070bb30 = 0;
+static uintptr_t uRam0070bb34 = 0;
+static uintptr_t uRam0070bb38 = 0;
+static uintptr_t uRam0070bb44 = 0;
+
 WorldSignsContainer::WorldSignsContainer()
 {
 }
@@ -132,6 +155,7 @@ unsigned char _lcl[0x440];
 
 void WorldSignsContainer::init()
 {
+  auto_0070ba5c((int)((uintptr_t)this));
 }
 
 // ---- setFontColor @ 0070be78
@@ -170,3 +194,46 @@ static_assert(offsetof(WorldSignsContainer_layout32, f005d_u8) == 93, "offset mi
 static_assert(offsetof(WorldSignsContainer_layout32, f005e_u8) == 94, "offset mismatch");
 static_assert(offsetof(WorldSignsContainer_layout32, f005f_u8) == 95, "offset mismatch");
 static_assert(offsetof(WorldSignsContainer_layout32, f0060_u32) == 96, "offset mismatch");
+
+// addr=0070ba5d size=1
+
+static void auto_0070ba5c(int param_1){
+  int iVar1;
+  undefined4 uVar2;
+  undefined4 *puVar3;
+  undefined4 uStack_24;
+  undefined4 uStack_20;
+  undefined4 uStack_1c;
+  
+  if (*(int *)(param_1 + 0x58) == 0) {
+    puVar3 = *(undefined4 **)(iRam0070bb28 + 0x70ba74);
+    uStack_24 = *puVar3;
+    uStack_20 = puVar3[1];
+    uStack_1c = puVar3[2];
+    iVar1 = FUN_00a37a0c(0x1bc);
+    func_0x00ee8f18(iVar1,0xe,uRam0070bb34,uRam0070bb38,uRam0070bb2c,uRam0070bb30,0,1,0,0,&uStack_24
+                   );
+  }
+  else {
+    uVar2 = FUN_00a379d0(*(undefined4 *)
+                          ((*(int *)(param_1 + 0x58) + -1) * 4 + iRam0070bb3c + 0x70bad6));
+    puVar3 = *(undefined4 **)(iRam0070bb40 + 0x70bae8);
+    uStack_24 = *puVar3;
+    uStack_20 = puVar3[1];
+    uStack_1c = puVar3[2];
+    iVar1 = FUN_00a37a0c(0x1bc);
+    func_0x00ee8f18(iVar1,0x40,uRam0070bb44,uRam0070bb44,uVar2,uVar2,0,1,0,0,&uStack_24);
+  }
+  *(int *)(param_1 + 0x50) = iVar1;
+  if (*(int *)(param_1 + 0x58) == 6) {
+    *(undefined1 *)(param_1 + 0x5e) = 0;
+    *(undefined1 *)(param_1 + 0x5d) = 0;
+    *(undefined1 *)(param_1 + 0x5c) = 0;
+    *(undefined1 *)(param_1 + 0x5f) = 0xff;
+  }
+  *(undefined4 *)(iVar1 + 0x170) = 1;
+  return;
+}
+
+
+

@@ -5,6 +5,27 @@
 #include "gen/game/_rebuild32.h"
 #include "ogre/core/OgreLog.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00dfe634(int *param_1 = 0, int param_2 = 0);
+extern "C" int func_0x00ed0994(...);
+extern "C" int func_0x00ed09b4(...);
+extern "C" int func_0x00fc8c0c(...);
+static uintptr_t iRam00dfe6f4 = 0;
+static uintptr_t iRam00dfe6f8 = 0;
+static uintptr_t iRam00dfe6fc = 0;
+static uintptr_t iRam00dfe700 = 0;
+static uintptr_t iRam00dfe704 = 0;
+static uintptr_t iRam00dfe708 = 0;
+
 namespace {
 
 /* 状态链表结点: 原库 operator new(0xc), 三个 4 字节槽 (next/prev/state), 指针走 rb 侧表. */
@@ -157,8 +178,9 @@ undefined4 PlayerFSM::getLastState()
   return (*(unsigned int *)((char *)(const void *)this + 0xc));
 }
 
-void PlayerFSM::performTransition(PlayerStateTransition)
+void PlayerFSM::performTransition(PlayerStateTransition arg0)
 {
+  auto_00dfe634((int *)((uintptr_t)this), (int)((uintptr_t)&arg0));
 }
 
 // ---- resetToDefaultState @ 00dfe528
@@ -211,3 +233,66 @@ static_assert(offsetof(PlayerFSM_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(PlayerFSM_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(PlayerFSM_layout32, f000c_u32) == 12, "offset mismatch");
 static_assert(offsetof(PlayerFSM_layout32, f0010_u32) == 16, "offset mismatch");
+
+// addr=00dfe635 size=1
+
+static void auto_00dfe634(int *param_1, int param_2){
+  int *piVar1;
+  int *piVar2;
+  int *piVar3;
+  undefined4 *puVar4;
+  int *piVar5;
+  int *piVar6;
+  int iVar7;
+  
+  if (param_2 == 0) {
+    func_0x00ed0994(iRam00dfe6f4 + 0xdfe6a2,0x62,2);
+    func_0x00ed09b4(iRam00dfe6f8 + 0xdfe6ac);
+  }
+  else {
+    piVar3 = (int *)param_1[2];
+    if ((int *)piVar3[7] != (int *)0x0) {
+      piVar6 = piVar3 + 6;
+      piVar2 = (int *)piVar3[7];
+      do {
+        while (piVar5 = piVar2, param_2 <= piVar5[4]) {
+          piVar6 = piVar5;
+          piVar2 = (int *)piVar5[2];
+          if ((int *)piVar5[2] == (int *)0x0) goto code_r0x00dfe660;
+        }
+        piVar1 = piVar5 + 3;
+        piVar5 = piVar6;
+        piVar2 = (int *)*piVar1;
+      } while ((int *)*piVar1 != (int *)0x0);
+code_r0x00dfe660:
+      if (((piVar3 + 6 != piVar5) && (piVar5[4] <= param_2)) && (iVar7 = piVar5[5], iVar7 != 0)) {
+        piVar6 = (int *)*param_1;
+        param_1[3] = (intptr_t)piVar3;
+        while( true ) {
+          if (piVar6 == param_1) {
+            func_0x00ed0994(iRam00dfe6fc + 0xdfe6b8,0x7d,2);
+            func_0x00ed09b4(iRam00dfe700 + 0xdfe6c4,iVar7);
+            return;
+          }
+          if (iVar7 == *(int *)(piVar6[2] + 4)) break;
+          piVar6 = (int *)*piVar6;
+        }
+        (**(code **)(*piVar3 + 0x10))();
+        piVar3 = (int *)piVar6[2];
+        param_1[2] = (intptr_t)piVar3;
+        (**(code **)(*piVar3 + 8))();
+        return;
+      }
+    }
+    puVar4 = (undefined4 *)func_0x00fc8c0c();
+    iVar7 = (**(code **)*puVar4)();
+    if (iVar7 == 0) {
+      func_0x00ed0994(iRam00dfe704 + 0xdfe6de,0x6b,2);
+      func_0x00ed09b4(iRam00dfe708 + 0xdfe6ee,*(undefined4 *)(param_1[2] + 4),param_2);
+    }
+  }
+  return;
+}
+
+
+

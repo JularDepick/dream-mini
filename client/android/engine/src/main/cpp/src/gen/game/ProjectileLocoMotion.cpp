@@ -7,6 +7,23 @@
 #include "ogre/core/OgreVector3.h"
 #include "gen/th_abi.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00d7e2d8(int param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0);
+extern "C" int func_0x00997ac0(...);
+extern "C" int func_0x00d4fbec(...);
+extern "C" int func_0x01885140(...);
+static uintptr_t iRam00d7e39c = 0;
+static uintptr_t uRam00d7e398 = 0;
+
 namespace {
 
 // ---- 0x0f4 的 4 字节刚体指针槽 (PhysicsLocoMotion::mPhysActor) ----
@@ -79,6 +96,7 @@ void ProjectileLocoMotion::tickInAir()
 
 void ProjectileLocoMotion::tickInGround()
 {
+  auto_00d7e2d8((int)((uintptr_t)this));
 }
 
 static_assert(sizeof(ProjectileLocoMotion_layout32) == 492, "sizeof mismatch for ProjectileLocoMotion");
@@ -112,3 +130,49 @@ static_assert(offsetof(ProjectileLocoMotion_layout32, f01dc_u32) == 476, "offset
 static_assert(offsetof(ProjectileLocoMotion_layout32, f01e0_u32) == 480, "offset mismatch");
 static_assert(offsetof(ProjectileLocoMotion_layout32, f01e4_u32) == 484, "offset mismatch");
 static_assert(offsetof(ProjectileLocoMotion_layout32, f01e8_u32) == 488, "offset mismatch");
+
+// addr=00d7e2d9 size=1
+
+static void auto_00d7e2d8(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4){
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  code *pcVar4;
+  
+  pcVar4 = *(code **)(**(int **)(param_1 + 0xa0) + 0x3c);
+  iVar1 = (*pcVar4)(*(int **)(param_1 + 0xa0),param_1 + 0x1b8,param_3,pcVar4,param_4);
+  iVar2 = (**(code **)(**(int **)(param_1 + 0xa0) + 0x40))
+                    (*(int **)(param_1 + 0xa0),param_1 + 0x1b8);
+  if ((iVar1 == *(int *)(param_1 + 0x1b0)) && (iVar2 == *(int *)(param_1 + 0x1b4))) {
+    iVar1 = *(int *)(param_1 + 0x1ac) + 1;
+    *(int *)(param_1 + 0x1ac) = iVar1;
+    if ((iRam00d7e39c < iVar1) &&
+       (iVar1 = (**(code **)(**(int **)(param_1 + 0xa4) + 0xcc))(), iVar1 != 0)) {
+      func_0x00d4fbec(*(undefined4 *)(param_1 + 0xa4),0);
+    }
+  }
+  else {
+    *(undefined4 *)(param_1 + 0x7c) = 0;
+    *(undefined4 *)(param_1 + 0x80) = 0;
+    *(undefined4 *)(param_1 + 0x84) = 0;
+    *(undefined1 *)(param_1 + 0x1a4) = 0;
+    uVar3 = func_0x00997ac0();
+    uVar3 = func_0x01885140(uVar3,uRam00d7e398);
+    uVar3 = func_0x01885140(*(undefined4 *)(param_1 + 0x7c),uVar3);
+    *(undefined4 *)(param_1 + 0x7c) = uVar3;
+    uVar3 = func_0x00997ac0();
+    uVar3 = func_0x01885140(uVar3,uRam00d7e398);
+    uVar3 = func_0x01885140(*(undefined4 *)(param_1 + 0x80),uVar3);
+    *(undefined4 *)(param_1 + 0x80) = uVar3;
+    uVar3 = func_0x00997ac0();
+    uVar3 = func_0x01885140(uVar3,uRam00d7e398);
+    uVar3 = func_0x01885140(*(undefined4 *)(param_1 + 0x84),uVar3);
+    *(undefined4 *)(param_1 + 0x84) = uVar3;
+    *(undefined4 *)(param_1 + 0x1ac) = 0;
+    *(undefined4 *)(param_1 + 0x1a8) = 0;
+  }
+  return;
+}
+
+
+

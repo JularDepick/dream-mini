@@ -5,6 +5,21 @@
 #include "gen/th_abi.h"
 #include "gen/game/WorldContainer.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00d8d768(int param_1 = 0, int param_2 = 0);
+extern "C" int func_0x01843798(...);
+extern "C" int func_0x01884338(...);
+static uintptr_t iRam00d8d818 = 0;
+
 VehicleContainerMgr::VehicleContainerMgr()
 {
   *(uint32_t *)((char *)this + 0x40) = 0;
@@ -146,8 +161,9 @@ int VehicleContainerMgr::getContainerExt(WCoord const& p1)
   return ((int (*)(uintptr_t, WCoord const &))(*(uintptr_t *)(vt + thVSlot<0x14>())))((uintptr_t)this, p1);
 }
 
-void VehicleContainerMgr::addContainer(WorldContainer*)
+void VehicleContainerMgr::addContainer(WorldContainer* arg0)
 {
+  auto_00d8d768((int)((uintptr_t)this), (int)((uintptr_t)arg0));
 }
 
 void VehicleContainerMgr::addContainerByServer(WorldContainer* container)
@@ -210,3 +226,58 @@ static_assert(offsetof(VehicleContainerMgr_layout32, f0034_ptr) == 52, "offset m
 static_assert(offsetof(VehicleContainerMgr_layout32, f003c_ptr) == 60, "offset mismatch");
 static_assert(offsetof(VehicleContainerMgr_layout32, f0040_u32) == 64, "offset mismatch");
 static_assert(offsetof(VehicleContainerMgr_layout32, f0044_u32) == 68, "offset mismatch");
+
+// addr=00d8d769 size=1
+
+static void auto_00d8d768(int param_1, int param_2){
+  int *piVar1;
+  int extraout_r1;
+  int iVar2;
+  int iVar3;
+  int *piVar4;
+  int *piVar5;
+  int iVar6;
+  int iVar7;
+  
+  if (param_2 != 0) {
+    iVar2 = *(int *)(param_2 + 0x2c);
+    iVar6 = *(int *)(param_2 + 0x28);
+    iVar3 = *(int *)(param_2 + 0x30);
+    iVar7 = iRam00d8d818 + iVar2 + (iVar6 * 0x1f + iVar3) * 0x1f;
+    func_0x01884338(iVar7,*(undefined4 *)(param_1 + 0x40));
+    piVar5 = (int *)(*(int *)(param_1 + 0x3c) + extraout_r1 * 4);
+    piVar4 = (int *)*piVar5;
+    if (piVar4 == (int *)0x0) {
+      piVar1 = (int *)func_0x01843798(0x18);
+      piVar1[1] = iVar2;
+      *piVar1 = iVar6;
+      piVar1[2] = iVar3;
+      piVar1[5] = 0;
+      *piVar5 = (intptr_t)piVar1;
+    }
+    else {
+      while( true ) {
+        if (((iVar6 == *piVar4) && (iVar2 == piVar4[1])) && (iVar3 == piVar4[2])) {
+          piVar1 = piVar4;
+          goto code_r0x00d8d7e4;
+        }
+        if ((int *)piVar4[5] == (int *)0x0) break;
+        piVar4 = (int *)piVar4[5];
+      }
+      piVar1 = (int *)func_0x01843798(0x18);
+      piVar1[1] = iVar2;
+      *piVar1 = iVar6;
+      piVar1[2] = iVar3;
+      piVar1[5] = 0;
+      piVar4[5] = (intptr_t)piVar1;
+    }
+code_r0x00d8d7e4:
+    *(int *)(param_1 + 0x44) = *(int *)(param_1 + 0x44) + 1;
+    piVar1[4] = param_2;
+    piVar1[3] = iVar7;
+  }
+  return;
+}
+
+
+

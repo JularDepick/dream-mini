@@ -3,6 +3,18 @@
 #include "gen/game/EcosysMgrNormal.h"
 #include "game/ModManager.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00e0b43c(int param_1 = 0, int *param_2 = 0);
+
 extern "C" undefined4 *g_DefManager_singleton;
 
 EcosysMgrNormal::EcosysMgrNormal()
@@ -31,8 +43,9 @@ void EcosysMgrNormal::getGenEcosystems(_cg_tmpl_std_vector_Ecosystem_std_allocat
   return;
 }
 
-void EcosysMgrNormal::getIndexEcosystems(_cg_tmpl_std_vector_Ecosystem_std_allocator_Ecosystem&, int, int, int, int)
+void EcosysMgrNormal::getIndexEcosystems(_cg_tmpl_std_vector_Ecosystem_std_allocator_Ecosystem& arg0, int arg1, int arg2, int arg3, int arg4)
 {
+  auto_00e0b43c((int)((uintptr_t)this), (int *)((uintptr_t)&arg0));
 }
 
 void EcosysMgrNormal::getEcosystem(int a1)
@@ -69,3 +82,26 @@ static_assert(offsetof(EcosysMgrNormal_layout32, _pad_0018) == 24, "offset misma
 void EcosysMgrNormal::findEcosystemOn(WCoord&, int, int, int, int, int)
 {
 }
+
+// addr=00e0b43d size=1
+
+/* WARNING: Removing unreachable block (ram,0x00e0b478) */
+/* WARNING: Removing unreachable block (ram,0x00e0b498) */
+/* WARNING: Removing unreachable block (ram,0x00e0b47e) */
+/* WARNING: Removing unreachable block (ram,0x00e0b49e) */
+/* WARNING: Removing unreachable block (ram,0x00e0b4a4) */
+/* WARNING: Removing unreachable block (ram,0x00e0b4b0) */
+/* WARNING: Removing unreachable block (ram,0x00e0b48a) */
+/* WARNING: Removing unreachable block (ram,0x00e0b4da) */
+/* WARNING: Removing unreachable block (ram,0x00e0b4cc) */
+
+static void auto_00e0b43c(int param_1, int *param_2){
+  (**(code **)(**(int **)(param_1 + 0x20) + 4))();
+  if (param_2[1] - *param_2 >> 2 != 0) {
+    param_2[1] = *param_2;
+  }
+  return;
+}
+
+
+

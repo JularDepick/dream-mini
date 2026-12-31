@@ -13,6 +13,39 @@
 #ifndef CONCAT11
 #define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
 #endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_0074fc00(int param_1 = 0, int *param_2 = 0, int param_3 = 0);
+extern "C" int func_0x0072fb78(...);
+static uintptr_t iRam0074fcf4 = 0;
+static uintptr_t iRam0074fcf8 = 0;
+static uintptr_t iRam0074fcfc = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_0074f8bc(int param_1 = 0, int param_2 = 0);
+extern "C" int FUN_00a3795c(...);
+extern "C" int FUN_00a3796c(...);
+static uintptr_t iRam0074f9a8 = 0;
+static uintptr_t iRam0074f9ac = 0;
+static uintptr_t iRam0074f9b0 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
 #ifndef CONCAT44
 #define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
 #endif
@@ -181,8 +214,9 @@ void FullyCustomModel::changeCustomBoneStandard(_cg_tmpl_std_basic_string_char_s
   }
 }
 
-void FullyCustomModel::checkEditUseCMIsDownloaded(FullyCustomBoneData*)
+void FullyCustomModel::checkEditUseCMIsDownloaded(FullyCustomBoneData* arg0)
 {
+  auto_0074f8bc((int)((uintptr_t)this), (int)((uintptr_t)arg0));
 }
 
 void FullyCustomModel::convert2SmallRoutine(int)
@@ -229,8 +263,9 @@ int FullyCustomModel::getBoneDataNum()
   return ((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x18))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x14))))) >> (int32_t)(2));
 }
 
-void FullyCustomModel::getClientMissSubCMNum(int&, FullyCustomBoneData*)
+void FullyCustomModel::getClientMissSubCMNum(int& arg0, FullyCustomBoneData* arg1)
 {
+  auto_0074fc00((int)((uintptr_t)this), (int *)((uintptr_t)&arg0), (int)((uintptr_t)arg1));
 }
 
 undefined4 * FullyCustomModel::getFcmBoundBox()
@@ -1029,6 +1064,105 @@ code_r0x007578f6:
   piVar2 = (int *)func_0x00757710(param_1 + 0x34,param_3);
   *piVar2 = (intptr_t)piVar6;
   return 1;
+}
+
+
+
+
+// addr=0074f8bd size=1
+
+static void auto_0074f8bc(int param_1, int param_2){
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  undefined4 uVar4;
+  int iVar5;
+  int iVar6;
+  int *piVar7;
+  int iVar8;
+  undefined1 auStack_30 [4];
+  int aiStack_2c [2];
+  
+  iVar3 = iRam0074f9a8 + 0x74f8d4;
+  piVar7 = (int *)(param_2 + 0x58);
+  if (param_2 == 0) {
+    piVar7 = (int *)(param_1 + 0x14);
+  }
+  iVar2 = *piVar7;
+  iVar5 = 0;
+  if (3 < piVar7[1] - iVar2) {
+    do {
+      iVar6 = iVar5 * 4;
+      if (*(int *)(*(int *)(*(int *)(iVar2 + iVar6) + 8) + -0xc) != 0) {
+        uVar4 = **(undefined4 **)(iVar3 + iRam0074f9ac);
+        func_0x00a37990(aiStack_2c,*(int *)(iVar2 + iVar6) + 8);
+        iVar2 = func_0x00736dd8(uVar4,aiStack_2c);
+        iVar8 = aiStack_2c[0] + -0xc;
+        if ((iVar8 != *(int *)(iVar3 + iRam0074f9b0)) &&
+           (iVar1 = FUN_00a3795c(aiStack_2c[0] + -4,0xffffffff), iVar1 < 1)) {
+          FUN_00a3796c(iVar8,auStack_30);
+        }
+        if (iVar2 != 0) {
+          *(undefined1 *)(*(int *)(*piVar7 + iVar6) + 0x65) = 1;
+          *(short *)(param_1 + 0x54) = *(short *)(param_1 + 0x54) + 1;
+        }
+        iVar2 = *piVar7;
+      }
+      auto_0074f8bc(param_1,*(undefined4 *)(iVar2 + iVar6));
+      iVar2 = *piVar7;
+      iVar5 = iVar5 + 1;
+    } while (iVar5 < piVar7[1] - iVar2 >> 2);
+  }
+  return;
+}
+
+
+
+
+// addr=0074fc01 size=1
+
+static void auto_0074fc00(int param_1, int *param_2, int param_3){
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  undefined4 uVar5;
+  int iVar6;
+  int *piVar7;
+  undefined1 auStack_30 [4];
+  int aiStack_2c [2];
+  
+  iVar4 = iRam0074fcf4 + 0x74fc12;
+  *param_2 = 0;
+  piVar7 = (int *)(param_3 + 0x58);
+  if (param_3 == 0) {
+    piVar7 = (int *)(param_1 + 0x14);
+  }
+  iVar3 = *piVar7;
+  iVar6 = 0;
+  if (3 < piVar7[1] - iVar3) {
+    do {
+      iVar2 = *(int *)(iVar3 + iVar6 * 4);
+      if (*(int *)(*(int *)(iVar2 + 8) + -0xc) != 0) {
+        uVar5 = **(undefined4 **)(iVar4 + iRam0074fcf8);
+        func_0x00a37990(aiStack_2c,iVar2 + 8);
+        iVar3 = func_0x0072fb78(uVar5,aiStack_2c);
+        iVar2 = aiStack_2c[0] + -0xc;
+        if ((iVar2 != *(int *)(iVar4 + iRam0074fcfc)) &&
+           (iVar1 = FUN_00a3795c(aiStack_2c[0] + -4,0xffffffff), iVar1 < 1)) {
+          FUN_00a3796c(iVar2,auStack_30);
+        }
+        if (iVar3 == 0) {
+          *param_2 = *param_2 + 1;
+        }
+        iVar3 = *piVar7;
+      }
+      auto_0074fc00(param_1,param_2,*(undefined4 *)(iVar3 + iVar6 * 4));
+      iVar3 = *piVar7;
+      iVar6 = iVar6 + 1;
+    } while (iVar6 < piVar7[1] - iVar3 >> 2);
+  }
+  return;
 }
 
 

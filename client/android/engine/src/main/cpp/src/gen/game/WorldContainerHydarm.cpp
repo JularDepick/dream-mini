@@ -3,6 +3,21 @@
 #include "gen/game/WorldContainerHydarm.h"
 #include "gen/net/netrt.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00700918(int param_1 = 0);
+extern "C" int func_0x00a37d60(...);
+static uintptr_t iRam00700990 = 0;
+static uintptr_t iRam00700994 = 0;
+
 WorldContainerHydarm::WorldContainerHydarm()
 {
 }
@@ -52,6 +67,7 @@ void WorldContainerHydarm::updateTick()
 
 void WorldContainerHydarm::clearPistonTileEntity()
 {
+  auto_00700918((int)((uintptr_t)this));
 }
 
 int * WorldContainerHydarm::getOffset(float)
@@ -91,3 +107,32 @@ static_assert(offsetof(WorldContainerHydarm_layout32, f0064_u32) == 100, "offset
 static_assert(offsetof(WorldContainerHydarm_layout32, f0068_u32) == 104, "offset mismatch");
 static_assert(offsetof(WorldContainerHydarm_layout32, f006c_u32) == 108, "offset mismatch");
 static_assert(offsetof(WorldContainerHydarm_layout32, f0070_u32) == 112, "offset mismatch");
+
+// addr=00700919 size=1
+
+static void auto_00700918(int param_1){
+  int iVar1;
+  int *piVar2;
+  int iVar3;
+  
+  iVar1 = func_0x00a37d60(*(undefined4 *)(param_1 + 0x60),0x3f800000);
+  if (iVar1 != 0) {
+    *(undefined4 *)(param_1 + 100) = 0x3f800000;
+    *(undefined4 *)(param_1 + 0x60) = 0x3f800000;
+    piVar2 = (int *)(**(code **)(**(int **)(param_1 + 0x20) + 0xa4))();
+    iVar3 = param_1 + 0x28;
+    (**(code **)(*piVar2 + 0xc))(piVar2,iVar3);
+    iVar1 = (**(code **)(**(int **)(param_1 + 0x20) + 0x3c))(*(int **)(param_1 + 0x20),iVar3);
+    if ((iVar1 + iRam00700990 == 0) || (iVar1 + iRam00700994 == 0)) {
+      (**(code **)(**(int **)(param_1 + 0x20) + 0x44))
+                (*(int **)(param_1 + 0x20),iVar3,*(undefined4 *)(param_1 + 0x50),
+                 *(undefined4 *)(param_1 + 0x54),3,0);
+      (**(code **)(**(int **)(param_1 + 0x20) + 0x5c))
+                (*(int **)(param_1 + 0x20),iVar3,*(undefined4 *)(param_1 + 0x50),0);
+    }
+  }
+  return;
+}
+
+
+

@@ -5,6 +5,37 @@
 #include <cstring>
 #include "gen/game/WorldDesc.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00a344e8(int param_1 = 0, int *param_2 = 0);
+extern "C" int func_0x00a3374c(...);
+static uintptr_t iRam00a34578 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00a34680(int param_1 = 0, undefined4 *param_2 = 0);
+extern "C" int func_0x009f3fb0(...);
+extern "C" int func_0x00a337b0(...);
+extern "C" int func_0x00a33b98(...);
+extern "C" int func_0x00a34444(...);
+extern "C" int func_0x01843798(...);
+
 // ---- WorldList @ 0x00a33740 ----
 WorldList::WorldList()
 {
@@ -17,8 +48,9 @@ WorldList::~WorldList()
 {
 }
 
-void WorldList::addMyWorld(tagOWorld const&)
+void WorldList::addMyWorld(tagOWorld const& arg0)
 {
+  auto_00a34680((int)((uintptr_t)this), (undefined4 *)((uintptr_t)&arg0));
 }
 
 void WorldList::addOpenWorld(tagOpenOWShow const&)
@@ -27,20 +59,21 @@ void WorldList::addOpenWorld(tagOpenOWShow const&)
 
 void WorldList::clear()
 {
-  /* 遍历首向量(+0x0 首/+0x4 尾)逐条析构并释放 WorldDesc, 槽位置零; 非空回收尾指针到首指针. */
-  uint32_t const begin = f0000_u32;
-  uint32_t const end = f0004_ptr;
-  uint32_t const n = (end - begin) / 4;
-  for (uint32_t i = 0; i < n; ++i) {
-    uint32_t const slot = begin + i * 4;
-    WorldDesc *const desc = (WorldDesc *)(uintptr_t)*(uint32_t *)(uintptr_t)slot;
+  uint32_t *const begin = reinterpret_cast<uint32_t *>(rbGetPtrSlot(f0000_u32));
+  uint32_t *const end = reinterpret_cast<uint32_t *>(rbGetPtrSlot(f0004_ptr));
+  if (begin == 0 || end == 0) {
+    f0004_ptr = f0000_u32;
+    return;
+  }
+  for (uint32_t *p = begin; p != end; ++p) {
+    WorldDesc *const desc = rbPtrCast<WorldDesc>(*p);
     if (desc != 0) {
       desc->~WorldDesc();
       ::operator delete((void *)desc);
-      *(uint32_t *)(uintptr_t)slot = 0;
+      *p = 0;
     }
   }
-  if (n != 0) {
+  if (begin != end) {
     f0004_ptr = f0000_u32;
   }
   return;
@@ -48,34 +81,50 @@ void WorldList::clear()
 
 void WorldList::deleteWorldDesc(long long id)
 {
-  /* +0x00/+0x04 是 std::vector<WorldDesc*> 的 begin/end; 世界 id 落在 WorldDesc 头 8 字节. */
   uint32_t const lo = (uint32_t)(uint64_t)id;
   uint32_t const hi = (uint32_t)((uint64_t)id >> 32);
-  uint32_t *p = (uint32_t *)(uintptr_t)this->f0000_u32;
-  uint32_t *end = (uint32_t *)(uintptr_t)this->f0004_ptr;
-  for (;;) {
-    if (p == end) {
-      return;
-    }
-    WorldDesc *const cand = (WorldDesc *)(uintptr_t)*p;
-    if ((cand->f0000_u32 == lo) && (cand->f0004_u32 == hi)) {
+  uint32_t *p = reinterpret_cast<uint32_t *>(rbGetPtrSlot(f0000_u32));
+  uint32_t *end = reinterpret_cast<uint32_t *>(rbGetPtrSlot(f0004_ptr));
+  if (p == 0 || end == 0) {
+    return;
+  }
+  while (p != end) {
+    WorldDesc *const cand = rbPtrCast<WorldDesc>(*p);
+    if (cand != 0 && cand->f0000_u32 == lo && cand->f0004_u32 == hi) {
       break;
     }
-    p = p + 1;
+    ++p;
   }
-  WorldDesc *const desc = (WorldDesc *)(uintptr_t)*p;
+  if (p == end) {
+    return;
+  }
+  WorldDesc *const desc = rbPtrCast<WorldDesc>(*p);
   delete desc;
   *p = 0;
-  end = (uint32_t *)(uintptr_t)this->f0004_ptr;
-  if ((p + 1 != end) && ((((char *)end - (char *)(p + 1)) >> 2) != 0)) {
+  end = reinterpret_cast<uint32_t *>(rbGetPtrSlot(f0004_ptr));
+  if (p + 1 != end) {
     memmove(p, p + 1, (size_t)((char *)end - (char *)(p + 1)));
-    end = (uint32_t *)(uintptr_t)this->f0004_ptr;
   }
-  this->f0004_ptr = (unsigned int)(uintptr_t)(end - 1);
+  uintptr_t const newEnd = reinterpret_cast<uintptr_t>(end - 1);
+  f0004_ptr = rbSetPtrSlot(f0004_ptr, newEnd);
 }
 
-int * WorldList::findWorldDesc(long long)
+WorldDesc * WorldList::findWorldDesc(long long id)
 {
+  uint32_t const lo = (uint32_t)(uint64_t)id;
+  uint32_t const hi = (uint32_t)((uint64_t)id >> 32);
+  uint32_t const *p = reinterpret_cast<uint32_t const *>(rbGetPtrSlot(f0000_u32));
+  uint32_t const *end = reinterpret_cast<uint32_t const *>(rbGetPtrSlot(f0004_ptr));
+  while (p != end) {
+    WorldDesc *const desc = rbPtrCast<WorldDesc>(*p);
+    if (desc != 0) {
+      if ((desc->f0000_u32 == lo && desc->f0004_u32 == hi) ||
+          (desc->f0008_u32 == lo && desc->f000c_u32 == hi)) {
+        return desc;
+      }
+    }
+    ++p;
+  }
   return 0;
 }
 
@@ -284,8 +333,9 @@ undefined4 WorldList::getWorldGameLabel(int arg1)
   return 0;
 }
 
-void WorldList::initMy(tagCSMyOWList const&)
+void WorldList::initMy(tagCSMyOWList const& arg0)
 {
+  auto_00a344e8((int)((uintptr_t)this), (int *)((uintptr_t)&arg0));
 }
 
 void WorldList::initOpen(tagCSOpenOWList const&)
@@ -304,3 +354,82 @@ static_assert(sizeof(WorldList_layout32) == 12, "sizeof mismatch for WorldList")
 static_assert(offsetof(WorldList_layout32, f0000_u32) == 0, "offset mismatch");
 static_assert(offsetof(WorldList_layout32, f0004_ptr) == 4, "offset mismatch");
 static_assert(offsetof(WorldList_layout32, f0008_ptr) == 8, "offset mismatch");
+
+// addr=00a34681 size=1
+
+static void auto_00a34680(int param_1, undefined4 *param_2){
+  int iVar1;
+  int *piVar2;
+  int iStack_14;
+  
+  iStack_14 = func_0x00a33b98(param_1,param_2,*param_2,param_2[1]);
+  if (iStack_14 == 0) {
+    iVar1 = func_0x01843798(0x170);
+    func_0x009f3fb0();
+    piVar2 = *(int **)(param_1 + 4);
+    iStack_14 = iVar1;
+    if (piVar2 == *(int **)(param_1 + 8)) {
+      func_0x00a34444(param_1,&iStack_14);
+    }
+    else {
+      if (piVar2 == (int *)0x0) {
+        iVar1 = 0;
+      }
+      else {
+        *piVar2 = iVar1;
+        iVar1 = *(int *)(param_1 + 4);
+      }
+      *(int *)(param_1 + 4) = iVar1 + 4;
+    }
+  }
+  func_0x00a337b0(iStack_14,param_2);
+  return;
+}
+
+
+
+
+// addr=00a344e9 size=1
+
+static void auto_00a344e8(int param_1, int *param_2){
+  undefined4 uVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  int iVar4;
+  int *piVar5;
+  undefined4 auStack_24 [2];
+  
+  func_0x00a3374c();
+  piVar5 = param_2 + 2;
+  iVar4 = 0;
+  if (0 < *param_2) {
+    do {
+      while( true ) {
+        uVar1 = func_0x01843798(0x170);
+        func_0x009f3fb0();
+        auStack_24[0] = uVar1;
+        func_0x00a337b0(uVar1,piVar5);
+        puVar3 = *(undefined4 **)(param_1 + 4);
+        if (puVar3 != *(undefined4 **)(param_1 + 8)) break;
+        func_0x00a34444(param_1,auStack_24);
+        iVar4 = iVar4 + 1;
+        piVar5 = (int *)((intptr_t)piVar5 + iRam00a34578);
+        if (*param_2 <= iVar4) {
+          return;
+        }
+      }
+      iVar2 = 0;
+      if (puVar3 != (undefined4 *)0x0) {
+        *puVar3 = auStack_24[0];
+        iVar2 = *(int *)(param_1 + 4);
+      }
+      *(int *)(param_1 + 4) = iVar2 + 4;
+      iVar4 = iVar4 + 1;
+      piVar5 = (int *)((intptr_t)piVar5 + iRam00a34578);
+    } while (iVar4 < *param_2);
+  }
+  return;
+}
+
+
+

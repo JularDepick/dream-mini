@@ -6,6 +6,20 @@
 #include "gen/game/ISearch.h"
 #include "gen/game/Astar.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00991158(int param_1 = 0);
+extern "C" int func_0x0064237c(...);
+extern "C" int func_0x00990c08(...);
+
 Mission::Mission()
 {
   *(uint32_t *)((char *)this + 0x0) = 0;
@@ -68,6 +82,7 @@ int * Mission::getPath()
 
 void Mission::startSearch()
 {
+  auto_00991158((int)((uintptr_t)this));
 }
 
 
@@ -92,3 +107,16 @@ static_assert(offsetof(Mission_layout32, f0068_u32) == 104, "offset mismatch");
 static_assert(offsetof(Mission_layout32, f006c_u32) == 108, "offset mismatch");
 static_assert(offsetof(Mission_layout32, f0070_u32) == 112, "offset mismatch");
 static_assert(offsetof(Mission_layout32, f0074_u32) == 116, "offset mismatch");
+
+// addr=00991159 size=1
+
+static void auto_00991158(int param_1){
+  undefined1 auStack_30 [36];
+  
+  func_0x00990c08(auStack_30,*(undefined4 *)(param_1 + 0x50),param_1,param_1 + 0x30);
+  func_0x0064237c(param_1 + 0x58,auStack_30,0x20);
+  return;
+}
+
+
+

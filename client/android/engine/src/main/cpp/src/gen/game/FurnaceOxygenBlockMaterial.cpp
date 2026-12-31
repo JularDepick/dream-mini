@@ -7,6 +7,24 @@
 #include "game/World.h"
 #include "gen/game/WCoord.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00db0770(int *param_1 = 0, int *param_2 = 0, undefined4 *param_3 = 0);
+extern "C" int func_0x0072024c(...);
+extern "C" int func_0x018414c4(...);
+static uintptr_t iRam00db0828 = 0;
+static uintptr_t iRam00db082c = 0;
+static uintptr_t iRam00db0830 = 0;
+static uintptr_t iRam00db0834 = 0;
+
 FurnaceOxygenBlockMaterial::FurnaceOxygenBlockMaterial()
 {
 }
@@ -91,8 +109,9 @@ undefined4 FurnaceOxygenBlockMaterial::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-void FurnaceOxygenBlockMaterial::TriggerOxygenJar(World*, WCoord const&)
+void FurnaceOxygenBlockMaterial::TriggerOxygenJar(World* arg0, WCoord const& arg1)
 {
+  auto_00db0770((int *)((uintptr_t)this), (int *)((uintptr_t)arg0), (undefined4 *)((uintptr_t)&arg1));
 }
 
 // ---- newObject @ 006c3910 ----
@@ -108,3 +127,45 @@ static_assert(offsetof(FurnaceOxygenBlockMaterial_layout32, f0000_vfptr) == 0, "
 static_assert(offsetof(FurnaceOxygenBlockMaterial_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(FurnaceOxygenBlockMaterial_layout32, _pad_0004) == 4, "offset mismatch");
 static_assert(offsetof(FurnaceOxygenBlockMaterial_layout32, _pad_000c) == 12, "offset mismatch");
+
+// addr=00db0771 size=1
+
+static void auto_00db0770(int *param_1, int *param_2, undefined4 *param_3){
+  int iVar1;
+  int *piVar2;
+  code *pcVar3;
+  int iVar4;
+  undefined4 uVar5;
+  undefined4 uStack_2c;
+  int iStack_28;
+  undefined4 uStack_24;
+  
+  uStack_2c = *param_3;
+  iStack_28 = param_3[1] + 1;
+  uStack_24 = param_3[2];
+  iVar1 = (**(code **)(*param_2 + 0x3c))(param_2,&uStack_2c);
+  if ((iVar1 == iRam00db0828) &&
+     (iVar1 = (**(code **)(*param_2 + 0x40))(param_2,&uStack_2c), iVar1 < 4)) {
+    piVar2 = (int *)(**(code **)(*param_2 + 0xa4))(param_2);
+    iVar1 = (**(code **)(*piVar2 + 0x14))(piVar2,param_3);
+    if ((iVar1 != 0) &&
+       (iVar1 = func_0x018414c4(iVar1,*(undefined4 *)(iRam00db082c + 0xdb07d8),
+                                *(undefined4 *)(iRam00db0830 + 0xdb07da),0), iVar1 != 0)) {
+      piVar2 = (int *)(**(code **)(*param_2 + 0x1c))(param_2);
+      pcVar3 = *(code **)(*piVar2 + 0xc);
+      iVar4 = param_1[2];
+      if (*(code **)(*param_1 + 0x8c) == *(code **)(iRam00db0834 + 0xdb0804)) {
+        uVar5 = 300;
+      }
+      else {
+        uVar5 = (**(code **)(*param_1 + 0x8c))(param_1);
+      }
+      (*pcVar3)(piVar2,param_3,iVar4,uVar5,0);
+      func_0x0072024c(iVar1);
+    }
+  }
+  return;
+}
+
+
+

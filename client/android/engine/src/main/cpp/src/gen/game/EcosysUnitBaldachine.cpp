@@ -4,6 +4,31 @@
 #include "gen/game/VoxelModel.h"
 #include "gen/game/WCoord.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00e0c63c(int param_1 = 0, int *param_2 = 0, int *param_3 = 0);
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00e0c6dc(int param_1 = 0, int *param_2 = 0, int *param_3 = 0);
+extern "C" int func_0x009c1670(...);
+
 EcosysUnitBaldachine::EcosysUnitBaldachine()
 {
   *(uint32_t *)((char *)this + 0x4) = 0;
@@ -42,8 +67,9 @@ uint EcosysUnitBaldachine::canAddGodStaue(ChunkRandGen&, int, int)
   return (uint)0;
 }
 
-void EcosysUnitBaldachine::fillBaldachineUpAir(WorldProxy*, WCoord const&)
+void EcosysUnitBaldachine::fillBaldachineUpAir(WorldProxy* arg0, WCoord const& arg1)
 {
+  auto_00e0c6dc((int)((uintptr_t)this), (int *)((uintptr_t)arg0), (int *)((uintptr_t)&arg1));
 }
 
 undefined4 EcosysUnitBaldachine::findAddPos(WorldProxy*, int, int, WCoord&)
@@ -75,11 +101,107 @@ void EcosysUnitBaldachine::setBaldachine(WorldProxy*, ChunkRandGen&, WCoord cons
 {
 }
 
-void EcosysUnitBaldachine::setBaldachineFoundation(WorldProxy*, WCoord const&)
+void EcosysUnitBaldachine::setBaldachineFoundation(WorldProxy* arg0, WCoord const& arg1)
 {
+  auto_00e0c63c((int)((uintptr_t)this), (int *)((uintptr_t)arg0), (int *)((uintptr_t)&arg1));
 }
 
 static_assert(sizeof(EcosysUnitBaldachine_layout32) == 12, "sizeof mismatch for EcosysUnitBaldachine");
 static_assert(offsetof(EcosysUnitBaldachine_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(EcosysUnitBaldachine_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(EcosysUnitBaldachine_layout32, f0008_u32) == 8, "offset mismatch");
+
+// addr=00e0c6dd size=1
+
+static void auto_00e0c6dc(int param_1, int *param_2, int *param_3){
+  int iVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  int iStack_34;
+  int iStack_30;
+  int iStack_2c;
+  
+  iVar6 = *(int *)(param_1 + 8);
+  iVar4 = *(int *)(iVar6 + 8);
+  iVar5 = *(int *)(iVar6 + 0xc);
+  iVar6 = *(int *)(iVar6 + 0x10);
+  iVar8 = 0;
+  if (0 < iVar6) {
+    do {
+      iVar7 = 0;
+      if (0 < iVar4) {
+        do {
+          iStack_34 = iVar7 + *param_3;
+          iStack_30 = iVar5 + param_3[1];
+          iStack_2c = param_3[2] + iVar8;
+          iVar1 = (**(code **)(*param_2 + 0x28))(param_2);
+          for (; iStack_30 < iVar1; iStack_30 = iStack_30 + 1) {
+            while( true ) {
+              piVar2 = (int *)func_0x009c1670(param_2,&iStack_34);
+              iVar3 = (**(code **)(*piVar2 + 0x4c))();
+              if (iVar3 != 0) break;
+              (**(code **)(*param_2 + 0x18))(param_2,&iStack_34,0,0,2);
+              iStack_30 = iStack_30 + 1;
+              if (iVar1 <= iStack_30) goto code_r0x00e0c77a;
+            }
+          }
+code_r0x00e0c77a:
+          iVar7 = iVar7 + 1;
+        } while (iVar7 != iVar4);
+      }
+      iVar8 = iVar8 + 1;
+    } while (iVar8 != iVar6);
+  }
+  return;
+}
+
+
+
+
+// addr=00e0c63d size=1
+
+static void auto_00e0c63c(int param_1, int *param_2, int *param_3){
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  int iStack_34;
+  int iStack_30;
+  int iStack_2c;
+  
+  iVar3 = *(int *)(*(int *)(param_1 + 8) + 8);
+  iVar4 = *(int *)(*(int *)(param_1 + 8) + 0x10);
+  iVar6 = 0;
+  if (0 < iVar4) {
+    do {
+      iVar5 = 0;
+      if (0 < iVar3) {
+        do {
+          iStack_30 = param_3[1];
+          iStack_34 = *param_3 + iVar5;
+          iStack_2c = param_3[2] + iVar6;
+          while( true ) {
+            iStack_30 = iStack_30 + -1;
+            piVar1 = (int *)func_0x009c1670(param_2,param_3);
+            iVar2 = (**(code **)(*piVar1 + 0x5c))();
+            if ((iVar2 != 0) || (iStack_30 < 2)) break;
+            (**(code **)(*param_2 + 0x18))(param_2,&iStack_34,0x1a6,0,2);
+          }
+          iVar5 = iVar5 + 1;
+        } while (iVar5 != iVar3);
+      }
+      iVar6 = iVar6 + 1;
+    } while (iVar6 != iVar4);
+  }
+  return;
+}
+
+
+

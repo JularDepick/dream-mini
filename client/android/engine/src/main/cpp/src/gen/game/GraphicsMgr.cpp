@@ -13,6 +13,39 @@
 #include "pb/generated/game_common_pb.h"
 #include "pb/generated/game_hc_pb.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00e1c290(int param_1 = 0, undefined4 param_2 = 0);
+extern "C" int func_0x00e1c15c(...);
+extern "C" int func_0x00e1c25c(...);
+extern "C" int func_0x00e47494(...);
+extern "C" int func_0x0185eda4(...);
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00e1bfe8(int param_1 = 0);
+extern "C" int func_0x00e1bef0(...);
+extern "C" int func_0x00e1bf10(...);
+extern "C" int func_0x00e46f98(...);
+extern "C" int func_0x018414b4(...);
+extern "C" int func_0x0185ead8(...);
+
 namespace {
 
 /* 原库 g_pPlayerCtrl (0x01c00c40) 的 +0x90 对象虚槽 vt[2] 返回非 0 时跳过本次同步. */
@@ -102,6 +135,7 @@ void GraphicsMgr::SnycGraphicsData()
 
 void GraphicsMgr::clear()
 {
+  auto_00e1bfe8((int)((uintptr_t)this));
 }
 
 void GraphicsMgr::createFloatingTextByObj(long long, char const*, int, int, Ogre::Vector3, int, bool, int, int, int)
@@ -131,8 +165,9 @@ int GraphicsMgr::createGraphicsTextByPos(WCoord const&, char const*, int, int, i
   return (int)0;
 }
 
-void GraphicsMgr::removeGraphicsByID(int)
+void GraphicsMgr::removeGraphicsByID(int arg0)
 {
+  auto_00e1c290((int)((uintptr_t)this), (undefined4)((uintptr_t)(arg0)));
 }
 
 void GraphicsMgr::removeGraphicsByObj(long long, int, int, bool)
@@ -275,3 +310,96 @@ static_assert(offsetof(GraphicsMgr_layout32, f0040_u32) == 64, "offset mismatch"
 static_assert(offsetof(GraphicsMgr_layout32, f0044_u32) == 68, "offset mismatch");
 static_assert(offsetof(GraphicsMgr_layout32, _pad_0014) == 20, "offset mismatch");
 static_assert(offsetof(GraphicsMgr_layout32, _pad_002c) == 44, "offset mismatch");
+
+// addr=00e1bfe9 size=1
+
+static void auto_00e1bfe8(int param_1){
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar3 = param_1 + 0x18;
+  for (iVar1 = *(int *)(param_1 + 0x20); iVar1 != iVar3; iVar1 = func_0x0185ead8(iVar1)) {
+    if (*(int **)(iVar1 + 0x14) != (int *)0x0) {
+      (**(code **)(**(int **)(iVar1 + 0x14) + 4))();
+      *(undefined4 *)(iVar1 + 0x14) = 0;
+    }
+  }
+  iVar1 = *(int *)(param_1 + 0x1c);
+  while (iVar1 != 0) {
+    func_0x00e1bef0(param_1 + 0x14,*(undefined4 *)(iVar1 + 0xc));
+    iVar2 = *(int *)(iVar1 + 8);
+    func_0x018414b4(iVar1);
+    iVar1 = iVar2;
+  }
+  *(int *)(param_1 + 0x20) = iVar3;
+  *(int *)(param_1 + 0x24) = iVar3;
+  iVar1 = *(int *)(param_1 + 0x38);
+  iVar3 = param_1 + 0x30;
+  *(undefined4 *)(param_1 + 0x1c) = 0;
+  *(undefined4 *)(param_1 + 0x28) = 0;
+  *(undefined4 *)(param_1 + 0xc) = 0;
+  for (; iVar1 != iVar3; iVar1 = func_0x0185ead8(iVar1)) {
+    if (*(int **)(iVar1 + 0x14) != (int *)0x0) {
+      (**(code **)(**(int **)(iVar1 + 0x14) + 4))();
+      *(undefined4 *)(iVar1 + 0x14) = 0;
+    }
+  }
+  iVar1 = *(int *)(param_1 + 0x34);
+  while (iVar1 != 0) {
+    func_0x00e1bf10(param_1 + 0x2c,*(undefined4 *)(iVar1 + 0xc));
+    iVar2 = *(int *)(iVar1 + 8);
+    func_0x018414b4(iVar1);
+    iVar1 = iVar2;
+  }
+  *(int *)(param_1 + 0x38) = iVar3;
+  *(int *)(param_1 + 0x3c) = iVar3;
+  *(undefined4 *)(param_1 + 0x34) = 0;
+  *(undefined4 *)(param_1 + 0x40) = 0;
+  *(undefined4 *)(param_1 + 0x10) = 0;
+  func_0x00e46f98(*(undefined4 *)(param_1 + 8));
+  return;
+}
+
+
+
+
+// addr=00e1c291 size=1
+
+static void auto_00e1c290(int param_1, undefined4 param_2){
+  int iVar1;
+  undefined4 auStack_1c [2];
+  
+  auStack_1c[0] = param_2;
+  iVar1 = func_0x00e1c15c(param_1 + 0x2c,auStack_1c);
+  if (param_1 + 0x30 == iVar1) {
+    iVar1 = func_0x00e1c25c(param_1 + 0x14,auStack_1c);
+    if (param_1 + 0x18 == iVar1) {
+      func_0x00e47494(*(undefined4 *)(param_1 + 8),auStack_1c[0]);
+    }
+    else {
+      *(int *)(param_1 + 0xc) = *(int *)(param_1 + 0xc) + -1;
+      if (*(int **)(iVar1 + 0x14) != (int *)0x0) {
+        (**(code **)(**(int **)(iVar1 + 0x14) + 4))();
+        *(undefined4 *)(iVar1 + 0x14) = 0;
+      }
+      func_0x0185eda4(iVar1,param_1 + 0x18);
+      func_0x018414b4();
+      *(int *)(param_1 + 0x28) = *(int *)(param_1 + 0x28) + -1;
+    }
+  }
+  else {
+    *(int *)(param_1 + 0x10) = *(int *)(param_1 + 0x10) + -1;
+    if (*(int **)(iVar1 + 0x14) != (int *)0x0) {
+      (**(code **)(**(int **)(iVar1 + 0x14) + 4))();
+      *(undefined4 *)(iVar1 + 0x14) = 0;
+    }
+    func_0x0185eda4(iVar1,param_1 + 0x30);
+    func_0x018414b4();
+    *(int *)(param_1 + 0x40) = *(int *)(param_1 + 0x40) + -1;
+  }
+  return;
+}
+
+
+

@@ -2,6 +2,18 @@
 // class: CurveFaceRender
 #include "gen/game/CurveFaceRender.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00eb4ecc(int param_1 = 0);
+
 CurveFaceRender::CurveFaceRender()
 {
   *(uint32_t *)((char *)this + 0x98) = 0;
@@ -47,6 +59,7 @@ void CurveFaceRender::addRect(int, WCoord const&, _cg_tmpl_std_vector_BlockGeomV
 
 void CurveFaceRender::resetFaces()
 {
+  auto_00eb4ecc((int)((uintptr_t)this));
 }
 
 void CurveFaceRender_subvt1::printMemStat(_cg_ph_sFILE* a1)
@@ -107,3 +120,45 @@ static_assert(offsetof(CurveFaceRender_layout32, _pad_00b4) == 180, "offset mism
 static_assert(offsetof(CurveFaceRender_layout32, _pad_00e4) == 228, "offset mismatch");
 static_assert(offsetof(CurveFaceRender_layout32, _pad_0108) == 264, "offset mismatch");
 static_assert(offsetof(CurveFaceRender_layout32, _pad_0120) == 288, "offset mismatch");
+
+// addr=00eb4ecd size=1
+
+static void auto_00eb4ecc(int param_1){
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  uint uVar5;
+  
+  iVar2 = *(int *)(param_1 + 0x114);
+  uVar5 = 0;
+  if (*(int *)(param_1 + 0x118) - iVar2 >> 2 != 0) {
+    do {
+      iVar4 = *(int *)(uVar5 * 4 + iVar2);
+      uVar1 = 0;
+      iVar2 = *(int *)(iVar4 + 8);
+      if (*(int *)(iVar4 + 0xc) - iVar2 >> 2 != 0) {
+        do {
+          iVar3 = *(int *)(iVar2 + uVar1 * 4);
+          if ((*(int *)(iVar3 + 0x1c) - *(int *)(iVar3 + 0x18) >> 2) * -0x33333333 != 0) {
+            *(int *)(iVar3 + 0x1c) = *(int *)(iVar3 + 0x18);
+            iVar2 = *(int *)(iVar4 + 8);
+          }
+          iVar3 = *(int *)(iVar2 + uVar1 * 4);
+          if (*(int *)(iVar3 + 0x28) - *(int *)(iVar3 + 0x24) >> 1 != 0) {
+            *(int *)(iVar3 + 0x28) = *(int *)(iVar3 + 0x24);
+            iVar2 = *(int *)(iVar4 + 8);
+          }
+          uVar1 = uVar1 + 1;
+        } while (uVar1 < (uintptr_t)(*(int *)(iVar4 + 0xc) - iVar2 >> 2));
+      }
+      *(undefined4 *)(iVar4 + 0x14) = 0;
+      uVar5 = uVar5 + 1;
+      iVar2 = *(int *)(param_1 + 0x114);
+    } while (uVar5 < (uintptr_t)(*(int *)(param_1 + 0x118) - iVar2 >> 2));
+  }
+  return;
+}
+
+
+

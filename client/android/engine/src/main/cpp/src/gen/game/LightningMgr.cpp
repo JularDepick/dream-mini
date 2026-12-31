@@ -7,6 +7,20 @@
 #include "gen/th_abi.h"
 #include <cmath>
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00deb120(int param_1 = 0, int *param_2 = 0, int *param_3 = 0);
+extern "C" int func_0x018414b4(...);
+static uintptr_t uRam00deb1f4 = 0;
+
 LightningMgr::LightningMgr()
 {
 }
@@ -40,8 +54,9 @@ void LightningMgr::addRect(int, WCoord, WCoord const&)
 {
 }
 
-void LightningMgr::effectToActor(WCoord*, WCoord*)
+void LightningMgr::effectToActor(WCoord* arg0, WCoord* arg1)
 {
+  auto_00deb120((int)((uintptr_t)this), (int *)((uintptr_t)arg0), (int *)((uintptr_t)arg1));
 }
 
 float LightningMgr::getLightningImpactFactor(WCoord coord)
@@ -75,3 +90,62 @@ static_assert(offsetof(LightningMgr_layout32, f0004_ptr) == 4, "offset mismatch"
 static_assert(offsetof(LightningMgr_layout32, f0008_ptr) == 8, "offset mismatch");
 static_assert(offsetof(LightningMgr_layout32, f000c_ptr) == 12, "offset mismatch");
 static_assert(offsetof(LightningMgr_layout32, f0010_ptr) == 16, "offset mismatch");
+
+// addr=00deb121 size=1
+
+static void auto_00deb120(int param_1, int *param_2, int *param_3){
+  int iVar1;
+  int iVar2;
+  uint uVar3;
+  int *piVar4;
+  int iVar5;
+  int iStack_3c;
+  int iStack_38;
+  undefined4 uStack_34;
+  int iStack_30;
+  int iStack_2c;
+  int iStack_28;
+  undefined4 uStack_24;
+  int iStack_20;
+  undefined4 uStack_1c;
+  
+  piVar4 = *(int **)(param_1 + 0x10);
+  if (piVar4 != (int *)0x0) {
+    iStack_2c = param_3[1];
+    iStack_28 = (param_2[2] + param_3[2]) / 2 + -0x65;
+    iStack_20 = param_2[1] - iStack_2c;
+    uStack_24 = 0xca;
+    uStack_1c = 0xca;
+    iStack_30 = (*param_2 + *param_3) / 2 + -0x65;
+    iStack_38 = 0;
+    uStack_34 = 0;
+    iStack_3c = 0;
+    (**(code **)(*piVar4 + 0x7c))(piVar4,&iStack_3c,&iStack_30,0xffffffff,0);
+    iVar1 = iStack_3c;
+    if (iStack_38 - iStack_3c >> 2 != 0) {
+      uVar3 = 0;
+      iVar2 = iStack_38;
+      do {
+        iVar5 = uVar3 * 4;
+        if (*(int *)(*(int *)(iVar1 + iVar5) + 0xb0) != 0) {
+          iVar1 = (**(code **)(**(int **)(param_1 + 0x10) + 0x6c))();
+          if ((iVar1 == 0) ||
+             (iVar1 = (**(code **)(**(int **)(iStack_3c + iVar5) + 0x140))(), iVar1 != 5)) {
+            piVar4 = *(int **)(*(int *)(iStack_3c + iVar5) + 0xb0);
+            (**(code **)(*piVar4 + 0x28))(piVar4,uRam00deb1f4);
+          }
+          iVar1 = iStack_3c;
+          iVar2 = iStack_38;
+        }
+        uVar3 = uVar3 + 1;
+      } while (uVar3 < (uintptr_t)(iVar2 - iVar1 >> 2));
+    }
+    if (iVar1 != 0) {
+      func_0x018414b4();
+    }
+  }
+  return;
+}
+
+
+

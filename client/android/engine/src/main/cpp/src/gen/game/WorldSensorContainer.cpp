@@ -9,6 +9,27 @@
 #include "gen/game/GameEventQue.h"
 #include "gen/th_abi.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_0070b288(int param_1 = 0);
+extern "C" int func_0x00846d38(...);
+extern "C" int func_0x008497e8(...);
+extern "C" int func_0x008b0598(...);
+extern "C" int func_0x00908f70(...);
+extern "C" int func_0x00908fe4(...);
+extern "C" int FUN_00a37a0c(...);
+static uintptr_t iRam0070b368 = 0;
+static uintptr_t iRam0070b36c = 0;
+static uintptr_t uRam0070b370 = 0;
+
 WorldSensorContainer::WorldSensorContainer()
 {
 }
@@ -223,6 +244,7 @@ undefined4 WorldSensorContainer::isTriggerItem(int arg1)
 
 void WorldSensorContainer::sendBroadCastForSensor()
 {
+  auto_0070b288((int)((uintptr_t)this));
 }
 
 static_assert(sizeof(WorldSensorContainer_layout32) == 316, "sizeof mismatch for WorldSensorContainer");
@@ -256,3 +278,72 @@ static_assert(offsetof(WorldSensorContainer_layout32, f005f_u8) == 95, "offset m
 static_assert(offsetof(WorldSensorContainer_layout32, f0060_u32) == 96, "offset mismatch");
 static_assert(offsetof(WorldSensorContainer_layout32, f0064_u32) == 100, "offset mismatch");
 static_assert(offsetof(WorldSensorContainer_layout32, f0068_u32) == 104, "offset mismatch");
+
+// addr=0070b289 size=1
+
+static void auto_0070b288(int param_1){
+  int iVar1;
+  uint uVar2;
+  int *piVar3;
+  int *piVar4;
+  undefined4 uVar5;
+  undefined4 uVar6;
+  undefined1 auStack_40 [8];
+  uint uStack_38;
+  int iStack_30;
+  undefined4 uStack_2c;
+  undefined1 uStack_28;
+  undefined4 uStack_20;
+  undefined4 uStack_1c;
+  
+  piVar3 = *(int **)(param_1 + 0x20);
+  if (piVar3 == (int *)0x0) {
+    return;
+  }
+  piVar4 = *(int **)(iRam0070b368 + 0x70b29c);
+  if (*piVar4 == 0) {
+    return;
+  }
+  iVar1 = (**(code **)(*piVar3 + 8))(piVar3);
+  if (iVar1 != 0) {
+    return;
+  }
+  if (*(int *)(*piVar4 + 0xd4) == 0) {
+    return;
+  }
+  if ((*(int *)(param_1 + 0x24) == 0) ||
+     (iVar1 = *(int *)(*(int *)(param_1 + 0x24) + iRam0070b36c), iVar1 == 0)) {
+    uVar5 = 0;
+    uVar6 = 0;
+  }
+  else {
+    uVar5 = *(undefined4 *)(iVar1 + 0xe0);
+    uVar6 = *(undefined4 *)(iVar1 + 0xe4);
+  }
+  func_0x00908f70(auStack_40);
+  uStack_38 = uStack_38 | 1;
+  if (iStack_30 == 0) {
+    iVar1 = FUN_00a37a0c(0x1c);
+    func_0x008b0598();
+    iStack_30 = iVar1;
+  }
+  uVar2 = *(uint *)(iStack_30 + 8);
+  *(undefined4 *)(iStack_30 + 0x10) = *(undefined4 *)(param_1 + 0x28);
+  *(uint *)(iStack_30 + 8) = uVar2 | 1;
+  *(undefined4 *)(iStack_30 + 0x14) = *(undefined4 *)(param_1 + 0x2c);
+  *(uint *)(iStack_30 + 8) = uVar2 | 3;
+  *(undefined4 *)(iStack_30 + 0x18) = *(undefined4 *)(param_1 + 0x30);
+  *(uint *)(iStack_30 + 8) = uVar2 | 7;
+  uStack_2c = *(undefined4 *)(param_1 + 0x50);
+  uStack_28 = 0;
+  uStack_38 = uStack_38 | 0xe;
+  uStack_20 = uVar5;
+  uStack_1c = uVar6;
+  uVar5 = func_0x00846d38();
+  func_0x008497e8(uVar5,uRam0070b370,auStack_40,0,1,3);
+  func_0x00908fe4(auStack_40);
+  return;
+}
+
+
+

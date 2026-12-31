@@ -3,6 +3,18 @@
 #include "gen/game/EcosysMgrPlanet.h"
 #include "game/ModManager.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00e0b594(int param_1 = 0, int *param_2 = 0);
+
 extern "C" undefined4 *g_DefManager_singleton;
 
 EcosysMgrPlanet::EcosysMgrPlanet()
@@ -31,8 +43,9 @@ void EcosysMgrPlanet::getGenEcosystems(_cg_tmpl_std_vector_Ecosystem_std_allocat
   return;
 }
 
-void EcosysMgrPlanet::getIndexEcosystems(_cg_tmpl_std_vector_Ecosystem_std_allocator_Ecosystem&, int, int, int, int)
+void EcosysMgrPlanet::getIndexEcosystems(_cg_tmpl_std_vector_Ecosystem_std_allocator_Ecosystem& arg0, int arg1, int arg2, int arg3, int arg4)
 {
+  auto_00e0b594((int)((uintptr_t)this), (int *)((uintptr_t)&arg0));
 }
 
 // ---- getEcosystem @ 0x00e050b0
@@ -76,3 +89,23 @@ static_assert(offsetof(EcosysMgrPlanet_layout32, f001c_u32) == 28, "offset misma
 static_assert(offsetof(EcosysMgrPlanet_layout32, f0020_u32) == 32, "offset mismatch");
 static_assert(offsetof(EcosysMgrPlanet_layout32, _pad_0008) == 8, "offset mismatch");
 static_assert(offsetof(EcosysMgrPlanet_layout32, _pad_0018) == 24, "offset mismatch");
+
+// addr=00e0b595 size=1
+
+/* WARNING: Removing unreachable block (ram,0x00e0b5d0) */
+/* WARNING: Removing unreachable block (ram,0x00e0b5f0) */
+/* WARNING: Removing unreachable block (ram,0x00e0b5f6) */
+/* WARNING: Removing unreachable block (ram,0x00e0b5d6) */
+/* WARNING: Removing unreachable block (ram,0x00e0b60c) */
+/* WARNING: Removing unreachable block (ram,0x00e0b5fe) */
+
+static void auto_00e0b594(int param_1, int *param_2){
+  (**(code **)(**(int **)(param_1 + 0x20) + 4))();
+  if (param_2[1] - *param_2 >> 2 != 0) {
+    param_2[1] = *param_2;
+  }
+  return;
+}
+
+
+

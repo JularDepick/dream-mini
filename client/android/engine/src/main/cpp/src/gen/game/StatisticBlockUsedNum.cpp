@@ -2,6 +2,41 @@
 // class: StatisticBlockUsedNum
 #include "gen/game/StatisticBlockUsedNum.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00a37490(undefined4 param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0);
+extern "C" int func_0x00642448(...);
+extern "C" int func_0x00a36f2c(...);
+static uintptr_t iRam00a374ec = 0;
+static uintptr_t uRam00a374f0 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00a38674(int param_1 = 0);
+extern "C" int func_0x006a8e18(...);
+extern "C" int func_0x00977b90(...);
+extern "C" int func_0x018414b4(...);
+extern "C" int func_0x01843798(...);
+extern "C" int func_0x0185ec2c(...);
+extern "C" int FUN_00a37490(...);
+static uintptr_t iRam00a38774 = 0;
+
 StatisticBlockUsedNum::StatisticBlockUsedNum()
 {
   *(uint32_t *)((char *)this + 0xc) = 0;
@@ -12,6 +47,7 @@ StatisticBlockUsedNum::StatisticBlockUsedNum()
 
 void StatisticBlockUsedNum::onGameExit()
 {
+  auto_00a38674((int)((uintptr_t)this));
 }
 
 void StatisticBlockUsedNum::onAddBlock(int, int)
@@ -22,8 +58,9 @@ void StatisticBlockUsedNum::onRemoveBlock(int, int)
 {
 }
 
-void StatisticBlockUsedNum::report(int, int)
+void StatisticBlockUsedNum::report(int arg0, int arg1)
 {
+  auto_00a37490((undefined4)((uintptr_t)this), (undefined4)((uintptr_t)(arg0)), (undefined4)((uintptr_t)(arg1)));
 }
 
 static_assert(sizeof(StatisticBlockUsedNum_layout32) == 28, "sizeof mismatch for StatisticBlockUsedNum");
@@ -32,3 +69,123 @@ static_assert(offsetof(StatisticBlockUsedNum_layout32, f000c_u32) == 12, "offset
 static_assert(offsetof(StatisticBlockUsedNum_layout32, f0010_u32) == 16, "offset mismatch");
 static_assert(offsetof(StatisticBlockUsedNum_layout32, f0014_u32) == 20, "offset mismatch");
 static_assert(offsetof(StatisticBlockUsedNum_layout32, f0018_u32) == 24, "offset mismatch");
+
+// addr=00a38675 size=1
+
+static void auto_00a38674(int param_1){
+  bool bVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  int iStack_28;
+  int iStack_24;
+  
+  if (((**(int **)(iRam00a38774 + 0xa38682) != 0) &&
+      (piVar2 = *(int **)(**(int **)(iRam00a38774 + 0xa38682) + 0x90), piVar2 != (int *)0x0)) &&
+     (iVar3 = (**(code **)(*piVar2 + 8))(), iVar3 != 0)) {
+    return;
+  }
+  iVar4 = param_1 + 8;
+  iVar3 = *(int *)(param_1 + 0xc);
+  iVar5 = iVar4;
+  iVar6 = iVar4;
+  if (*(int *)(param_1 + 0xc) != 0) {
+    do {
+      while (iVar6 = iVar3, *(int *)(iVar6 + 0x10) < 0x186) {
+        piVar2 = (int *)(iVar6 + 0xc);
+        iVar3 = *piVar2;
+        iVar6 = iVar5;
+        if (*piVar2 == 0) goto code_r0x00a386c6;
+      }
+      iVar3 = *(int *)(iVar6 + 8);
+      iVar5 = iVar6;
+    } while (*(int *)(iVar6 + 8) != 0);
+code_r0x00a386c6:
+    if ((iVar4 != iVar6) && (*(int *)(iVar6 + 0x10) < 0x187)) goto code_r0x00a38726;
+  }
+  iVar3 = func_0x01843798(0x18);
+  *(undefined4 *)(iVar3 + 0x14) = 0;
+  *(undefined4 *)(iVar3 + 0x10) = 0x186;
+  func_0x00977b90(&iStack_28,param_1 + 4,iVar6,iVar3 + 0x10);
+  if (iStack_24 == 0) {
+    func_0x018414b4(iVar3);
+    iVar6 = iStack_28;
+  }
+  else {
+    if ((iStack_28 == 0) && (iVar4 != iStack_24)) {
+      bVar1 = 0x186 < *(int *)(iStack_24 + 0x10);
+    }
+    else {
+      bVar1 = true;
+    }
+    func_0x0185ec2c(bVar1,iVar3,iStack_24,iVar4);
+    *(int *)(param_1 + 0x18) = *(int *)(param_1 + 0x18) + 1;
+    iVar6 = iVar3;
+  }
+code_r0x00a38726:
+  FUN_00a37490(param_1,0x186,*(undefined4 *)(iVar6 + 0x14));
+  iVar3 = *(int *)(param_1 + 0xc);
+  while (iVar3 != 0) {
+    func_0x006a8e18(param_1 + 4,*(undefined4 *)(iVar3 + 0xc));
+    iVar6 = *(int *)(iVar3 + 8);
+    func_0x018414b4(iVar3);
+    iVar3 = iVar6;
+  }
+  *(int *)(param_1 + 0x10) = iVar4;
+  *(int *)(param_1 + 0x14) = iVar4;
+  *(undefined4 *)(param_1 + 0xc) = 0;
+  *(undefined4 *)(param_1 + 0x18) = 0;
+  return;
+}
+
+
+
+
+// addr=00a37491 size=1
+
+static void auto_00a37490(undefined4 param_1, undefined4 param_2, undefined4 param_3){
+  int iVar1;
+  undefined4 uStack_58;
+  undefined4 uStack_54;
+  undefined4 uStack_50;
+  undefined4 uStack_4c;
+  undefined4 uStack_48;
+  undefined4 uStack_44;
+  undefined4 uStack_40;
+  undefined4 uStack_3c;
+  undefined4 uStack_38;
+  undefined4 uStack_34;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
+  undefined4 uStack_28;
+  undefined4 uStack_24;
+  undefined4 uStack_20;
+  undefined4 uStack_1c;
+  
+  iVar1 = iRam00a374ec + 0xa374a6;
+  uStack_58 = 0;
+  uStack_54 = 0;
+  uStack_50 = 0;
+  uStack_4c = 0;
+  uStack_48 = 0;
+  uStack_44 = 0;
+  uStack_40 = 0;
+  uStack_3c = 0;
+  func_0x00642448(&uStack_58,iVar1,param_2);
+  uStack_38 = 0;
+  uStack_34 = 0;
+  uStack_30 = 0;
+  uStack_2c = 0;
+  uStack_28 = 0;
+  uStack_24 = 0;
+  uStack_20 = 0;
+  uStack_1c = 0;
+  func_0x00642448(&uStack_38,iVar1,param_3);
+  func_0x00a36f2c(uRam00a374f0,&uStack_58,&uStack_38);
+  return;
+}
+
+
+

@@ -3,6 +3,20 @@
 #include "gen/game/ItemIconMgr.h"
 #include "gen/game/_rebuild32.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00a6c760(int param_1 = 0);
+extern "C" int func_0x018414b4(...);
+extern "C" int func_0x01884338(...);
+
 ItemIconMgr::ItemIconMgr()
 {
   *(uint32_t *)((char *)this + 0x8) = 0;
@@ -32,6 +46,7 @@ undefined4 ItemIconMgr::buildImageMeshData(IconDesc&)
 
 void ItemIconMgr::clear()
 {
+  auto_00a6c760((int)((uintptr_t)this));
 }
 
 // ---- findItemIconDesc @ 00a6c898
@@ -110,3 +125,82 @@ static_assert(offsetof(ItemIconMgr_layout32, f000c_u32) == 12, "offset mismatch"
 static_assert(offsetof(ItemIconMgr_layout32, f0010_u32) == 16, "offset mismatch");
 static_assert(offsetof(ItemIconMgr_layout32, f0014_u32) == 20, "offset mismatch");
 static_assert(offsetof(ItemIconMgr_layout32, _pad_0000) == 0, "offset mismatch");
+
+// addr=00a6c761 size=1
+
+static void auto_00a6c760(int param_1){
+  int extraout_r1;
+  int iVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  
+  *(undefined4 *)(param_1 + 0x10) = 2000;
+  *(undefined4 *)(param_1 + 0x14) = 0;
+  piVar2 = *(int **)(param_1 + 4);
+  iVar4 = *piVar2;
+  if (*piVar2 == 0) {
+    if (*(int *)(param_1 + 8) != 1) {
+      iVar1 = 1;
+      do {
+        piVar2 = piVar2 + 1;
+        iVar4 = *piVar2;
+        if (*piVar2 != 0) goto code_r0x00a6c794;
+        iVar1 = iVar1 + 1;
+      } while (iVar1 != *(int *)(param_1 + 8));
+    }
+  }
+  else {
+code_r0x00a6c794:
+    while( true ) {
+      while( true ) {
+        iVar1 = *(int *)(iVar4 + 8);
+        if (*(int **)(iVar1 + 0x1c) != (int *)0x0) {
+          (**(code **)(**(int **)(iVar1 + 0x1c) + 4))();
+        }
+        if (*(int **)(iVar1 + 0x20) != (int *)0x0) {
+          (**(code **)(**(int **)(iVar1 + 0x20) + 4))();
+        }
+        if (*(int **)(iVar1 + 8) != (int *)0x0) {
+          (**(code **)(**(int **)(iVar1 + 8) + 4))();
+        }
+        iVar3 = *(int *)(iVar1 + 0x2c) + -1;
+        *(int *)(iVar1 + 0x2c) = iVar3;
+        if (iVar3 == 0) {
+          func_0x018414b4(iVar1);
+        }
+        func_0x01884338(*(undefined4 *)(iVar4 + 4),*(undefined4 *)(param_1 + 8));
+        piVar2 = (int *)(*(int *)(param_1 + 4) + extraout_r1 * 4);
+        iVar3 = *(int *)(iVar4 + 0xc);
+        iVar1 = *piVar2;
+        if (iVar4 == iVar1) {
+          *piVar2 = iVar3;
+        }
+        else {
+          while (iVar4 != *(int *)(iVar1 + 0xc)) {
+            iVar1 = *(int *)(iVar1 + 0xc);
+          }
+          *(int *)(iVar1 + 0xc) = iVar3;
+        }
+        func_0x018414b4(iVar4);
+        *(int *)(param_1 + 0xc) = *(int *)(param_1 + 0xc) + -1;
+        if (iVar3 == 0) break;
+        iVar4 = iVar3;
+      }
+      iVar1 = extraout_r1 + 1;
+      if (iVar1 == *(int *)(param_1 + 8)) break;
+      piVar2 = (int *)(*(int *)(param_1 + 4) + extraout_r1 * 4 + 4);
+      while (iVar4 = *piVar2, iVar4 == 0) {
+        iVar1 = iVar1 + 1;
+        piVar2 = piVar2 + 1;
+        if (iVar1 == *(int *)(param_1 + 8)) {
+          return;
+        }
+      }
+    }
+  }
+  return;
+}
+
+
+

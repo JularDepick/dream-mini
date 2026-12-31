@@ -4,6 +4,27 @@
 #include "game/ClientPlayer.h"
 #include "gen/th_abi.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00dfd390(int param_1 = 0);
+extern "C" int func_0x0093c6c4(...);
+extern "C" int func_0x0093e50c(...);
+extern "C" int func_0x009430e8(...);
+extern "C" int func_0x0096cea0(...);
+extern "C" int func_0x0096cea8(...);
+extern "C" int func_0x00ad3288(...);
+extern "C" int func_0x00dfd2bc(...);
+extern "C" int FUN_00eadb0c(...);
+static uintptr_t iRam00dfd424 = 0;
+
 GunUseState::GunUseState()
 {
   *(uint32_t *)((char *)this + 0x2c) = 0;
@@ -46,6 +67,7 @@ GunUseState::~GunUseState()
 
 void GunUseState::doBeforeEntering()
 {
+  auto_00dfd390((int)((uintptr_t)this));
 }
 
 undefined4 GunUseState::update(float)
@@ -95,3 +117,50 @@ static_assert(offsetof(GunUseState_layout32, f0044_u32) == 68, "offset mismatch"
 static_assert(offsetof(GunUseState_layout32, _pad_0014) == 20, "offset mismatch");
 static_assert(offsetof(GunUseState_layout32, _pad_0041) == 65, "offset mismatch");
 static_assert(offsetof(GunUseState_layout32, _pad_0048) == 72, "offset mismatch");
+
+// addr=00dfd391 size=1
+
+static void auto_00dfd390(int param_1){
+  undefined4 uVar1;
+  int iVar2;
+  undefined4 uVar3;
+  
+  uVar3 = **(undefined4 **)(iRam00dfd424 + 0xdfd39a);
+  uVar1 = func_0x009430e8(*(undefined4 *)(param_1 + 8));
+  iVar2 = func_0x00ad3288(uVar3,uVar1);
+  *(int *)(param_1 + 0x30) = iVar2;
+  if (iVar2 == 0) {
+    return;
+  }
+  uVar1 = func_0x009430e8(*(undefined4 *)(param_1 + 8));
+  *(undefined4 *)(param_1 + 0xc) = uVar1;
+  uVar1 = func_0x0093e50c(*(undefined4 *)(param_1 + 8));
+  iVar2 = *(int *)(param_1 + 0x30);
+  *(undefined4 *)(param_1 + 0x10) = uVar1;
+  if (*(int *)(iVar2 + 0x80) != 2) {
+    if (*(char *)(*(int *)(*(int *)(param_1 + 8) + 0x728) + 0x3a) == '\0') {
+      func_0x0093c6c4();
+      iVar2 = func_0x0096cea0();
+      if (iVar2 != 0) {
+        iVar2 = *(int *)(param_1 + 0x30);
+        goto code_r0x00dfd3e2;
+      }
+    }
+    func_0x00dfd2bc(param_1);
+    iVar2 = *(int *)(param_1 + 0x30);
+  }
+code_r0x00dfd3e2:
+  if ((*(int *)(iVar2 + 0x84) == 2) &&
+     (iVar2 = func_0x0093c6c4(*(undefined4 *)(param_1 + 8)),
+     *(int *)(iVar2 + 0x40) != *(int *)(param_1 + 0xc))) {
+    uVar1 = FUN_00eadb0c();
+    *(undefined4 *)(param_1 + 0x3c) = uVar1;
+    *(undefined1 *)(param_1 + 0x40) = 0;
+    uVar1 = func_0x0093c6c4(*(undefined4 *)(param_1 + 8));
+    func_0x0096cea8(uVar1,1);
+  }
+  return;
+}
+
+
+

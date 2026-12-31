@@ -15,6 +15,25 @@ extern "C" int stub_func_0x01871e84(...);
 #include <cstdlib>
 #include <cmath>
 #include <new>
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00f590c8(undefined1 *param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0);
+extern "C" int func_0x00f58d84(...);
+extern "C" int func_0x00f58f10(...);
+extern "C" int func_0x00f58f60(...);
+extern "C" int func_0x00f58ff0(...);
+extern "C" int func_0x00f590ac(...);
+extern "C" int func_0x01843798(...);
+extern "C" int func_0x01847f08(...);
 // 原库 0x01884ef8 为 __aeabi_fsub; 解析自 temp/r38veneer/VENEER_ALL.tsv.
 template <typename A, typename B> static inline uint32_t r53_fsub(A a, B b) { uint32_t ua = (uint32_t)a, ub = (uint32_t)b; float x, y; __builtin_memcpy(&x, &ua, 4); __builtin_memcpy(&y, &ub, 4); float r = x - y; uint32_t o; __builtin_memcpy(&o, &r, 4); return o; }
 
@@ -158,8 +177,9 @@ int * RRichTextBuilder::BuildNewOneTextObject(char const* p1, _cg_tmpl_Ogre_TRec
 }
 
 // ---- BuildText @ 00f590c8
-void RRichTextBuilder::BuildText(char const*, RichText*, Ogre::ColorQuad const&)
+void RRichTextBuilder::BuildText(char const* arg0, RichText* arg1, Ogre::ColorQuad const& arg2)
 {
+  auto_00f590c8((undefined1 *)((uintptr_t)this), (undefined4)((uintptr_t)arg0), (undefined4)((uintptr_t)arg1), (undefined4)((uintptr_t)&arg2));
 }
 
 // ---- CanBuildNewOneLine @ 00f57f4c
@@ -855,3 +875,34 @@ static_assert(offsetof(RRichTextBuilder_layout32, f0028_u8) == 40, "offset misma
 static_assert(offsetof(RRichTextBuilder_layout32, f002c_ptr) == 44, "offset mismatch");
 static_assert(offsetof(RRichTextBuilder_layout32, f0030_ptr) == 48, "offset mismatch");
 static_assert(offsetof(RRichTextBuilder_layout32, f0034_ptr) == 52, "offset mismatch");
+
+// addr=00f590c9 size=1
+
+static void auto_00f590c8(undefined1 *param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4){
+  int iVar1;
+  undefined4 *puVar2;
+  undefined4 auStack_1c [2];
+  
+  iVar1 = func_0x00f58f10();
+  if (iVar1 != 0) {
+    func_0x00f58ff0(param_1,param_2,param_3,param_4);
+    func_0x00f58f60(param_1);
+    *param_1 = 0;
+    while( true ) {
+      auStack_1c[0] = 0;
+      iVar1 = func_0x00f58d84(param_1,auStack_1c);
+      if (iVar1 == 0) break;
+      iVar1 = *(int *)(param_1 + 0xc);
+      puVar2 = (undefined4 *)func_0x01843798(0xc);
+      *puVar2 = 0;
+      puVar2[1] = 0;
+      puVar2[2] = auStack_1c[0];
+      func_0x01847f08(puVar2,iVar1 + 0x180);
+      func_0x00f590ac(param_1,auStack_1c[0]);
+    }
+  }
+  return;
+}
+
+
+

@@ -6,6 +6,19 @@
 #include <cstdio>
 #include <cstring>
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00eae38c(undefined4 param_1 = 0, int param_2 = 0);
+extern "C" int func_0x00eae284(...);
+
 PerfSampler::PerfSampler()
 {
   *(uint32_t *)((char *)this + 0x4) = 0;
@@ -37,8 +50,9 @@ void PerfSampler::_initStampBuf(PerfContext_t* a1)
   *reinterpret_cast<uint32_t *>(ctx + 4) = maxCount;
 }
 
-void PerfSampler::_initStreamFile(PerfContext_t*)
+void PerfSampler::_initStreamFile(PerfContext_t* arg0)
 {
+  auto_00eae38c((undefined4)((uintptr_t)this), (int)((uintptr_t)arg0));
 }
 
 // ---- _popLabel @ 0x00eaea3c ----
@@ -317,3 +331,15 @@ static_assert(offsetof(PerfSampler_layout32, f0008_u32) == 8, "offset mismatch")
 static_assert(offsetof(PerfSampler_layout32, f000c_u32) == 12, "offset mismatch");
 static_assert(offsetof(PerfSampler_layout32, f0010_u32) == 16, "offset mismatch");
 static_assert(offsetof(PerfSampler_layout32, f0014_u32) == 20, "offset mismatch");
+
+// addr=00eae38d size=1
+
+static void auto_00eae38c(undefined4 param_1, int param_2){
+  if ((param_2 != 0) && (*(int *)(param_2 + 0x14) == 0)) {
+    func_0x00eae284();
+  }
+  return;
+}
+
+
+

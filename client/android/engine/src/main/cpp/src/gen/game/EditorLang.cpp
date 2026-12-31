@@ -4,6 +4,20 @@
 #include "gen/net/netrt_string_cow.h"
 #include "gen/game/LangDesc.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static undefined4 auto_009f2090(int param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0);
+extern "C" int func_0x009f1264(...);
+extern "C" int func_0x009f1c74(...);
+
 EditorLang::EditorLang()
 {
   *(uint32_t *)((char *)this + 0x4) = 0;
@@ -49,8 +63,9 @@ void EditorLang::releaseWorld(_cg_tmpl_std_map_std_basic_string_char_std_char_tr
 {
 }
 
-void EditorLang::saveLangFile(long long)
+void EditorLang::saveLangFile(long long arg0)
 {
+  auto_009f2090((int)((uintptr_t)this), (undefined4)((uintptr_t)&arg0));
 }
 
 void EditorLang::saveTriggerLangFile(long long, _cg_tmpl_std_map_std_basic_string_char_std_char_traits_char_std_allocator_char_LangDesc_std_less_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_const_LangDesc const&)
@@ -68,3 +83,27 @@ static_assert(offsetof(EditorLang_layout32, f000c_u32) == 12, "offset mismatch")
 static_assert(offsetof(EditorLang_layout32, f0010_u32) == 16, "offset mismatch");
 static_assert(offsetof(EditorLang_layout32, f0014_u32) == 20, "offset mismatch");
 static_assert(offsetof(EditorLang_layout32, _pad_0000) == 0, "offset mismatch");
+
+// addr=009f2091 size=1
+
+static undefined4 auto_009f2090(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4){
+  int iVar1;
+  undefined4 uVar2;
+  undefined8 uVar3;
+  undefined4 uStack_10;
+  undefined4 uStack_c;
+  
+  uStack_10 = param_3;
+  uStack_c = param_4;
+  uVar3 = func_0x009f1264(param_1,&uStack_10);
+  iVar1 = (intptr_t)uVar3;
+  uVar2 = 0;
+  if ((iVar1 != param_1 + 4) && (*(int *)(iVar1 + 0x2c) != 0)) {
+    uVar2 = func_0x009f1c74(param_1,(intptr_t)((ulonglong)uVar3 >> 0x20),uStack_10,uStack_c,iVar1 + 0x18)
+    ;
+  }
+  return uVar2;
+}
+
+
+

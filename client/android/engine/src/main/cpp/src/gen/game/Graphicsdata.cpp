@@ -3,6 +3,21 @@
 #include "gen/game/Graphicsdata.h"
 #include "gen/th_abi.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00e1b7a0(int param_1 = 0);
+extern "C" int func_0x01871148(...);
+extern "C" int func_0x018858cc(...);
+static uintptr_t iRam00e1b808 = 0;
+
 // ---- Graphicsdata @ 0x00e1b80c ----
 Graphicsdata::Graphicsdata()
 {
@@ -30,6 +45,7 @@ void Graphicsdata::addTxtTitle(int, char const*, int, int)
 
 void Graphicsdata::clear()
 {
+  auto_00e1b7a0((int)((uintptr_t)this));
 }
 
 void Graphicsdata::senddata()
@@ -44,3 +60,40 @@ static_assert(offsetof(Graphicsdata_layout32, f0010_u32) == 16, "offset mismatch
 static_assert(offsetof(Graphicsdata_layout32, f0014_u32) == 20, "offset mismatch");
 static_assert(offsetof(Graphicsdata_layout32, _pad_000c) == 12, "offset mismatch");
 static_assert(offsetof(Graphicsdata_layout32, _pad_0018) == 24, "offset mismatch");
+
+// addr=00e1b7a1 size=1
+
+static void auto_00e1b7a0(int param_1){
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  undefined1 auStack_24 [4];
+  
+  iVar2 = *(int *)(param_1 + 4);
+  iVar6 = *(int *)(param_1 + 8);
+  if (iVar2 != iVar6) {
+    iVar5 = *(int *)(iRam00e1b808 + 0xe1b7c2);
+    iVar3 = iVar2;
+    do {
+      while( true ) {
+        iVar4 = *(int *)(iVar3 + 4) + -0xc;
+        if ((iVar4 == iVar5) ||
+           (iVar1 = func_0x018858cc(*(int *)(iVar3 + 4) + -4,0xffffffff), 0 < iVar1)) break;
+        iVar3 = iVar3 + 0x10;
+        func_0x01871148(iVar4,auStack_24);
+        if (iVar6 == iVar3) goto code_r0x00e1b7f2;
+      }
+      iVar3 = iVar3 + 0x10;
+    } while (iVar6 != iVar3);
+  }
+code_r0x00e1b7f2:
+  *(int *)(param_1 + 8) = iVar2;
+  *(undefined4 *)(param_1 + 0x14) = *(undefined4 *)(param_1 + 0x10);
+  return;
+}
+
+
+

@@ -3,6 +3,20 @@
 #include "gen/game/SpringFestivalActivityMgr.h"
 #include "gen/th_abi.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00fa6204(int *param_1 = 0, int param_2 = 0, int param_3 = 0, int param_4 = 0);
+extern "C" int func_0x00fa4aec(...);
+extern "C" int func_0x00fa5e94(...);
+
 SpringFestivalActivityMgr::SpringFestivalActivityMgr()
 {
   *(uint32_t *)((char *)this + 0x0) = 0;
@@ -86,8 +100,9 @@ void SpringFestivalActivityMgr::setActivityState(bool arg1)
   return;
 }
 
-void SpringFestivalActivityMgr::setConditionProgress(int, int, int)
+void SpringFestivalActivityMgr::setConditionProgress(int arg0, int arg1, int arg2)
 {
+  auto_00fa6204((int *)((uintptr_t)this), (int)((uintptr_t)(arg0)), (int)((uintptr_t)(arg1)), (int)((uintptr_t)(arg2)));
 }
 
 // ---- tick @ 0x00fa5854 ----
@@ -111,3 +126,61 @@ static_assert(offsetof(SpringFestivalActivityMgr_layout32, f0010_u32) == 16, "of
 static_assert(offsetof(SpringFestivalActivityMgr_layout32, f0014_u32) == 20, "offset mismatch");
 static_assert(offsetof(SpringFestivalActivityMgr_layout32, f0018_u32) == 24, "offset mismatch");
 static_assert(offsetof(SpringFestivalActivityMgr_layout32, f001c_u8) == 28, "offset mismatch");
+
+// addr=00fa6205 size=1
+
+static void auto_00fa6204(int *param_1, int param_2, int param_3, int param_4){
+  uint uVar1;
+  int iVar2;
+  int *piVar3;
+  int *piVar4;
+  int iVar5;
+  int iVar6;
+  int iStack_20;
+  int iStack_1c;
+  
+  uVar1 = func_0x00fa4aec();
+  if (((((param_4 == 0) < uVar1) && (-1 < param_2)) && (param_1[5] != 0)) &&
+     (param_2 < param_1[1] - *param_1 >> 4)) {
+    iVar2 = *param_1 + param_2 * 0x10;
+    piVar4 = *(int **)(iVar2 + 8);
+    piVar3 = *(int **)(iVar2 + 4);
+    iVar5 = (intptr_t)piVar4 - (intptr_t)piVar3 >> 3;
+    if (iVar5 == 0) {
+code_r0x00fa6268:
+      if (*(int **)(iVar2 + 0xc) == piVar4) {
+        iStack_20 = param_3;
+        iStack_1c = param_4;
+        func_0x00fa5e94(iVar2 + 4,&iStack_20);
+      }
+      else {
+        if (piVar4 == (int *)0x0) {
+          iVar5 = 0;
+        }
+        else {
+          *piVar4 = param_3;
+          piVar4[1] = param_4;
+          iVar5 = *(int *)(iVar2 + 8);
+        }
+        *(int *)(iVar2 + 8) = iVar5 + 8;
+      }
+      *(undefined1 *)(param_1 + 3) = 1;
+    }
+    else {
+      if (*piVar3 != param_3) {
+        iVar6 = 0;
+        do {
+          piVar3 = piVar3 + 2;
+          iVar6 = iVar6 + 1;
+          if (iVar6 == iVar5) goto code_r0x00fa6268;
+        } while (*piVar3 != param_3);
+      }
+      piVar3[1] = piVar3[1] + param_4;
+      *(undefined1 *)(param_1 + 3) = 1;
+    }
+  }
+  return;
+}
+
+
+

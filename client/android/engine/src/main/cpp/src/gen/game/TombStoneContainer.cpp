@@ -12,6 +12,59 @@
 #include "game/World.h"
 #include "game/cm_rt.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_0070d080(int param_1 = 0);
+extern "C" int func_0x00ee8f18(...);
+extern "C" int FUN_00a37a0c(...);
+static uintptr_t iRam0070d0dc = 0;
+static uintptr_t uRam0070d0e0 = 0;
+static uintptr_t uRam0070d0e4 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_0070d648(undefined4 param_1 = 0, int param_2 = 0, undefined4 param_3 = 0);
+extern "C" int func_0x0070d538(...);
+extern "C" int func_0x0093dbb4(...);
+extern "C" int func_0x0093e50c(...);
+extern "C" int func_0x009c1f38(...);
+extern "C" int func_0x00a37990(...);
+extern "C" int func_0x00a37a18(...);
+extern "C" int FUN_009c1bb8(...);
+extern "C" int FUN_00a3795c(...);
+extern "C" int FUN_00a3796c(...);
+static uintptr_t iRam0070d6dc = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_0070d4a0(int *param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, undefined4 *param_4 = 0);
+extern "C" int func_0x006f8d54(...);
+static uintptr_t iRam0070d4f0 = 0;
+
 /* 原库源 typeinfo 槽 (镜像 0x01b7d200 / 0x01b8d0dc), 运行期填充; 恒等 __dynamic_cast 只取占位. */
 static int32_t g_tombTiWorld = 0;
 static int32_t g_tombTiVehicleWorld = 0;
@@ -206,8 +259,9 @@ undefined4 TombStoneContainer::getMobGiftNum()
   return (((int32_t)(*(unsigned int *)((char *)thAt<0x98>(this)))) != 0);
 }
 
-void TombStoneContainer::addItemByCount(int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void TombStoneContainer::addItemByCount(int arg0, int arg1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char arg2)
 {
+  auto_0070d4a0((int *)((uintptr_t)this), (undefined4)((uintptr_t)(arg0)), (undefined4)((uintptr_t)(arg1)), (undefined4 *)((uintptr_t)&arg2));
 }
 
 // ---- applyBlockDir @ 0070d37c
@@ -263,12 +317,14 @@ undefined4 TombStoneContainer::getGridItemId()
   return *rbPtrCast<uint32_t>(slot);
 }
 
-void TombStoneContainer::getMobLootItem(ClientPlayer*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
+void TombStoneContainer::getMobLootItem(ClientPlayer* arg0, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char& arg1)
 {
+  auto_0070d648((undefined4)((uintptr_t)this), (int)((uintptr_t)arg0), (undefined4)((uintptr_t)&arg1));
 }
 
 void TombStoneContainer::init()
 {
+  auto_0070d080((int)((uintptr_t)this));
 }
 
 // ---- setFontColor @ 0070d430
@@ -336,3 +392,74 @@ static_assert(offsetof(TombStoneContainer_layout32, f00a0_u32) == 160, "offset m
 static_assert(offsetof(TombStoneContainer_layout32, f00a4_u32) == 164, "offset mismatch");
 static_assert(offsetof(TombStoneContainer_layout32, f00a8_u32) == 168, "offset mismatch");
 static_assert(offsetof(TombStoneContainer_layout32, f00ac_u32) == 172, "offset mismatch");
+
+// addr=0070d4a1 size=1
+
+static void auto_0070d4a0(int *param_1, undefined4 param_2, undefined4 param_3, undefined4 *param_4){
+  undefined4 uVar1;
+  
+  uVar1 = 1;
+  if (*(code **)(*param_1 + 0x28) != (code *)(iRam0070d4f0 + 0x70d4b6)) {
+    uVar1 = (**(code **)(*param_1 + 0x28))();
+  }
+  func_0x006f8d54(param_1,0,param_1 + 0x1d,uVar1,param_2,1,0xffffffff,0,0,0,*param_4);
+  return;
+}
+
+
+
+
+// addr=0070d649 size=1
+
+static void auto_0070d648(undefined4 param_1, int param_2, undefined4 param_3){
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  undefined1 auStack_20 [4];
+  int aiStack_1c [2];
+  
+  if (param_2 != 0) {
+    iVar1 = func_0x0093e50c(param_2);
+    func_0x0093dbb4(param_2);
+    iVar2 = func_0x009c1f38();
+    uVar3 = func_0x0093dbb4(param_2);
+    iVar1 = FUN_009c1bb8(uVar3,iVar1 + iVar2);
+    if (iVar1 != 0) {
+      func_0x00a37990(aiStack_1c,iVar1 + 0x34);
+      func_0x00a37a18(param_3,aiStack_1c);
+      func_0x0070d538(param_1,aiStack_1c);
+      if ((aiStack_1c[0] + -0xc != *(int *)(iRam0070d6dc + 0x70d6a0)) &&
+         (iVar1 = FUN_00a3795c(aiStack_1c[0] + -4,0xffffffff), iVar1 < 1)) {
+        FUN_00a3796c(aiStack_1c[0] + -0xc,auStack_20);
+      }
+    }
+  }
+  return;
+}
+
+
+
+
+// addr=0070d081 size=1
+
+static void auto_0070d080(int param_1){
+  int iVar1;
+  undefined4 *puVar2;
+  undefined4 uStack_1c;
+  undefined4 uStack_18;
+  undefined4 uStack_14;
+  
+  puVar2 = *(undefined4 **)(iRam0070d0dc + 0x70d090);
+  uStack_1c = *puVar2;
+  uStack_18 = puVar2[1];
+  uStack_14 = puVar2[2];
+  iVar1 = FUN_00a37a0c(0x1bc);
+  func_0x00ee8f18(iVar1,0x40,uRam0070d0e4,uRam0070d0e4,uRam0070d0e0,uRam0070d0e0,0,1,0,0,&uStack_1c)
+  ;
+  *(int *)(param_1 + 0x50) = iVar1;
+  *(undefined4 *)(iVar1 + 0x170) = 1;
+  return;
+}
+
+
+

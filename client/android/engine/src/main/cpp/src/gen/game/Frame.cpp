@@ -216,6 +216,25 @@ static inline char * r53_strcpy(uintptr_t d, uintptr_t s) { return ::strcpy((cha
 #include <cstdlib>
 #include <cmath>
 #include <new>
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00f14094(int param_1 = 0, int param_2 = 0);
+extern "C" int func_0x00f14010(...);
+extern "C" int func_0x01871148(...);
+extern "C" int func_0x018722e4(...);
+extern "C" int func_0x018858cc(...);
+extern "C" int FUN_006424e4(...);
+static uintptr_t iRam00f14138 = 0;
+static uintptr_t iRam00f1413c = 0;
 // 原库 0x00642520 为 PLT ceilf; 解析自 temp/r34plt/PLT.tsv.
 template <typename A> static inline uint32_t r53_ceilf(A b) { uint32_t u = (uint32_t)b; float x; __builtin_memcpy(&x, &u, 4); float r = ::ceilf(x); uint32_t o; __builtin_memcpy(&o, &r, 4); return o; }
 // 原库 0x006424e4 为 PLT memmove; 解析自 temp/r34plt/PLT.tsv.
@@ -3718,8 +3737,9 @@ void Frame::ShowUIPanel()
 }
 
 // ---- UnRegisterEvent @ 00f14094
-void Frame::UnRegisterEvent(char const*)
+void Frame::UnRegisterEvent(char const* arg0)
 {
+  auto_00f14094((int)((uintptr_t)this), (int)((uintptr_t)arg0));
 }
 
 // ---- UpdateHiddenFrameRecursive @ 00f10b00
@@ -4021,3 +4041,58 @@ static_assert(offsetof(Frame_layout32, _pad_00b8) == 184, "offset mismatch");
 static_assert(offsetof(Frame_layout32, _pad_00c8) == 200, "offset mismatch");
 static_assert(offsetof(Frame_layout32, _pad_00cb) == 203, "offset mismatch");
 static_assert(offsetof(Frame_layout32, _pad_0148) == 328, "offset mismatch");
+
+// addr=00f14095 size=1
+
+static void auto_00f14094(int param_1, int param_2){
+  int iVar1;
+  int iVar2;
+  int *piVar3;
+  int iVar4;
+  int *piVar5;
+  undefined1 auStack_24 [4];
+  undefined1 auStack_20 [4];
+  int aiStack_1c [2];
+  
+  if (param_2 != 0) {
+    piVar3 = (int *)(iRam00f14138 + 0xf140a8);
+    func_0x018722e4(aiStack_1c,param_2,auStack_24);
+    iVar4 = *piVar3;
+    iVar1 = func_0x00f14010(iVar4,aiStack_1c);
+    if ((aiStack_1c[0] + -0xc != *(int *)(iRam00f1413c + 0xf140c2)) &&
+       (iVar2 = func_0x018858cc(aiStack_1c[0] + -4,0xffffffff), iVar2 < 1)) {
+      func_0x01871148(aiStack_1c[0] + -0xc,auStack_20);
+    }
+    if (iVar1 != iVar4 + 4) {
+      piVar3 = *(int **)(iVar1 + 0x14);
+      piVar5 = *(int **)(iVar1 + 0x18);
+      iVar4 = (intptr_t)piVar5 - (intptr_t)piVar3 >> 2;
+      if (0 < iVar4) {
+        if (*piVar3 != param_1) {
+          iVar2 = 0;
+          do {
+            piVar3 = piVar3 + 1;
+            iVar2 = iVar2 + 1;
+            if (iVar2 == iVar4) {
+              return;
+            }
+          } while (*piVar3 != param_1);
+        }
+        piVar3 = piVar3 + 1;
+        if (piVar5 != piVar3) {
+          if ((intptr_t)piVar5 - (intptr_t)piVar3 >> 2 != 0) {
+            FUN_006424e4();
+            *(int *)(iVar1 + 0x18) = *(int *)(iVar1 + 0x18) + -4;
+            return;
+          }
+          piVar3 = piVar5;
+        }
+        *(int **)(iVar1 + 0x18) = piVar3 + -1;
+      }
+    }
+  }
+  return;
+}
+
+
+

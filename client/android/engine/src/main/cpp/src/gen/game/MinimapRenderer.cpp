@@ -2,6 +2,22 @@
 // class: MinimapRenderer
 #include "gen/game/MinimapRenderer.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00eb6868(int param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0);
+extern "C" int func_0x009db2f0(...);
+extern "C" int func_0x018414c4(...);
+static uintptr_t iRam00eb68d8 = 0;
+static uintptr_t iRam00eb68dc = 0;
+
 MinimapRenderer::MinimapRenderer()
 {
   *(uint32_t *)((char *)this + 0x260) = 0;
@@ -25,6 +41,7 @@ void MinimapRenderer::doRender()
 
 void MinimapRenderer::clearResources()
 {
+  auto_00eb6868((int)((uintptr_t)this));
 }
 
 // ---- clearSceneWorld @ 00eb68e0
@@ -57,3 +74,39 @@ static_assert(offsetof(MinimapRenderer_layout32, f029c_f32) == 668, "offset mism
 static_assert(offsetof(MinimapRenderer_layout32, f02a0_ptr) == 672, "offset mismatch");
 static_assert(offsetof(MinimapRenderer_layout32, f02a4_ptr) == 676, "offset mismatch");
 static_assert(offsetof(MinimapRenderer_layout32, f02a8_u32) == 680, "offset mismatch");
+
+// addr=00eb6869 size=1
+
+static void auto_00eb6868(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4){
+  int iVar1;
+  int *piVar2;
+  int iVar3;
+  uint uVar4;
+  
+  if ((((*(int *)(param_1 + 0x264) != 0) &&
+       (iVar1 = func_0x018414c4(*(int *)(param_1 + 0x264),*(undefined4 *)(iRam00eb68d8 + 0xeb687e),
+                                *(undefined4 *)(iRam00eb68dc + 0xeb6880),0,param_4), iVar1 != 0)) &&
+      (iVar1 = *(int *)(iVar1 + 0x4c), iVar1 != 0)) &&
+     (*(int *)(iVar1 + 0x18) - (intptr_t)*(int **)(iVar1 + 0x14) >> 2 != 0)) {
+    uVar4 = 0;
+    iVar3 = **(int **)(iVar1 + 0x14);
+    while (iVar3 != 0) {
+      piVar2 = (int *)(iVar3 + 0x5c0);
+      do {
+        if (*piVar2 != 0) {
+          func_0x009db2f0();
+        }
+        piVar2 = piVar2 + 1;
+      } while (piVar2 != (int *)(iVar3 + 0x600));
+      uVar4 = uVar4 + 1;
+      if ((uintptr_t)(*(int *)(iVar1 + 0x18) - *(int *)(iVar1 + 0x14) >> 2) <= uVar4) {
+        return;
+      }
+      iVar3 = *(int *)(uVar4 * 4 + *(int *)(iVar1 + 0x14));
+    }
+  }
+  return;
+}
+
+
+

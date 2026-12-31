@@ -7,6 +7,22 @@
 #include "gen/game/HWARUpperSkeletonTree.h"
 #include "gen/game/_rebuild32.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00fac67c(int param_1 = 0, undefined4 *param_2 = 0, uint param_3 = 0);
+extern "C" int func_0x00642448(...);
+extern "C" int func_0x01884718(...);
+static uintptr_t iRam00fac730 = 0;
+static uintptr_t iRam00fac734 = 0;
+
 HWBodyAR::HWBodyAR()
 {
   *(uint32_t *)((char *)this + 0x1e0) = 0;
@@ -133,8 +149,9 @@ void HWBodyAR::luaShowExistences(IBodyARSDKData* data)
   luaShowExistences(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(p[9])), static_cast<int32_t>(p[10]));
 }
 
-void HWBodyAR::luaShowSkeletonPoint(Ogre::Vector3*, int)
+void HWBodyAR::luaShowSkeletonPoint(Ogre::Vector3* arg0, int arg1)
 {
+  auto_00fac67c((int)((uintptr_t)this), (undefined4 *)((uintptr_t)arg0), (uint)((uintptr_t)(arg1)));
 }
 
 unsigned int HWBodyAR::FLAG_SHOW_DATA_AFTER_FITTING = 0;
@@ -204,3 +221,38 @@ static_assert(offsetof(HWBodyAR_layout32, _pad_01c4) == 452, "offset mismatch");
 static_assert(offsetof(HWBodyAR_layout32, _pad_01d1) == 465, "offset mismatch");
 static_assert(offsetof(HWBodyAR_layout32, _pad_01dc) == 476, "offset mismatch");
 static_assert(offsetof(HWBodyAR_layout32, _pad_0209) == 521, "offset mismatch");
+
+// addr=00fac67d size=1
+
+static void auto_00fac67c(int param_1, undefined4 *param_2, uint param_3){
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  undefined4 *puVar4;
+  undefined1 auStack_54 [52];
+  
+  if ((*(char *)(param_1 + 0x1db) == '\x01' && -1 < (intptr_t)(param_3 - 1 | param_3)) &&
+     (param_2 != (undefined4 *)0x0)) {
+    iVar1 = iRam00fac730 + 0xfac6aa;
+    puVar4 = *(undefined4 **)(iRam00fac734 + 0xfac6b6);
+    iVar2 = 0;
+    do {
+      func_0x01884718(*param_2);
+      iVar3 = iVar2 + 1;
+      func_0x00642448(auStack_54,iVar1,iVar3);
+      (**(code **)(*(int *)*puVar4 + 100))((int *)*puVar4,auStack_54);
+      func_0x01884718(param_2[1]);
+      func_0x00642448(auStack_54,iVar1,iVar2 + 0x18);
+      (**(code **)(*(int *)*puVar4 + 100))((int *)*puVar4,auStack_54);
+      func_0x01884718(param_2[2]);
+      func_0x00642448(auStack_54,iVar1,iVar2 + 0x2f);
+      param_2 = param_2 + 3;
+      (**(code **)(*(int *)*puVar4 + 100))((int *)*puVar4,auStack_54);
+      iVar2 = iVar3;
+    } while (iVar3 < (intptr_t)param_3);
+  }
+  return;
+}
+
+
+

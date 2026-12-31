@@ -3,6 +3,19 @@
 #include "gen/game/HWARSkeletonTree.h"
 #include "gen/th_abi.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00fb5568(int param_1 = 0);
+extern "C" int func_0x009c48a0(...);
+
 HWARSkeletonTree::HWARSkeletonTree()
 {
   *(uint32_t *)((char *)this + 0x4) = 0;
@@ -66,6 +79,7 @@ undefined4 HWARSkeletonTree::getBoneNameCount()
 
 void HWARSkeletonTree::createVRBoneSortMapping()
 {
+  auto_00fb5568((int)((uintptr_t)this));
 }
 
 bool HWARSkeletonTree::checkUseful(HWBodyARSDKData* p, int n)
@@ -126,3 +140,61 @@ static_assert(offsetof(HWARSkeletonTree_layout32, _pad_0047) == 71, "offset mism
 static_assert(offsetof(HWARSkeletonTree_layout32, _pad_0058) == 88, "offset mismatch");
 static_assert(offsetof(HWARSkeletonTree_layout32, _pad_0074) == 116, "offset mismatch");
 static_assert(offsetof(HWARSkeletonTree_layout32, _pad_0108) == 264, "offset mismatch");
+
+// addr=00fb5569 size=1
+
+static void auto_00fb5568(int param_1){
+  undefined4 *puVar1;
+  undefined4 auStack_1c [2];
+  
+  param_1 = param_1 + 0x58;
+  auStack_1c[0] = 0;
+  puVar1 = (undefined4 *)func_0x009c48a0(param_1,auStack_1c);
+  *puVar1 = 1;
+  auStack_1c[0] = 1;
+  puVar1 = (undefined4 *)func_0x009c48a0(param_1,auStack_1c);
+  *puVar1 = 0xe;
+  auStack_1c[0] = 0xe;
+  puVar1 = (undefined4 *)func_0x009c48a0(param_1,auStack_1c);
+  *puVar1 = 0xffffffff;
+  auStack_1c[0] = 7;
+  puVar1 = (undefined4 *)func_0x009c48a0(param_1,auStack_1c);
+  *puVar1 = 6;
+  auStack_1c[0] = 6;
+  puVar1 = (undefined4 *)func_0x009c48a0(param_1,auStack_1c);
+  *puVar1 = 5;
+  auStack_1c[0] = 5;
+  puVar1 = (undefined4 *)func_0x009c48a0(param_1,auStack_1c);
+  *puVar1 = 1;
+  auStack_1c[0] = 4;
+  puVar1 = (undefined4 *)func_0x009c48a0(param_1,auStack_1c);
+  *puVar1 = 3;
+  auStack_1c[0] = 3;
+  puVar1 = (undefined4 *)func_0x009c48a0(param_1,auStack_1c);
+  *puVar1 = 2;
+  auStack_1c[0] = 2;
+  puVar1 = (undefined4 *)func_0x009c48a0(param_1,auStack_1c);
+  *puVar1 = 1;
+  auStack_1c[0] = 0xd;
+  puVar1 = (undefined4 *)func_0x009c48a0(param_1,auStack_1c);
+  *puVar1 = 0xc;
+  auStack_1c[0] = 0xc;
+  puVar1 = (undefined4 *)func_0x009c48a0(param_1,auStack_1c);
+  *puVar1 = 0xb;
+  auStack_1c[0] = 0xb;
+  puVar1 = (undefined4 *)func_0x009c48a0(param_1,auStack_1c);
+  *puVar1 = 0xe;
+  auStack_1c[0] = 10;
+  puVar1 = (undefined4 *)func_0x009c48a0(param_1,auStack_1c);
+  *puVar1 = 9;
+  auStack_1c[0] = 9;
+  puVar1 = (undefined4 *)func_0x009c48a0(param_1,auStack_1c);
+  *puVar1 = 8;
+  auStack_1c[0] = 8;
+  puVar1 = (undefined4 *)func_0x009c48a0(param_1,auStack_1c);
+  *puVar1 = 0xe;
+  return;
+}
+
+
+

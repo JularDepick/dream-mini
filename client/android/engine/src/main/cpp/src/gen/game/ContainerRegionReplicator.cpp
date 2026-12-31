@@ -4,6 +4,23 @@
 #include "gen/game/WCoord.h"
 #include "gen/th_abi.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_0070908c(int param_1 = 0);
+extern "C" int func_0x00709074(...);
+extern "C" int func_0x00709078(...);
+extern "C" int FUN_00a37b90(...);
+static uintptr_t iRam007090e0 = 0;
+static uintptr_t iRam007090e4 = 0;
+
 ContainerRegionReplicator::ContainerRegionReplicator()
 {
 }
@@ -68,6 +85,7 @@ void ContainerRegionReplicator::updateDisplay(float)
 
 void ContainerRegionReplicator::destoryKnot()
 {
+  auto_0070908c((int)((uintptr_t)this));
 }
 
 WCoord ContainerRegionReplicator::getKnot()
@@ -130,3 +148,26 @@ static_assert(offsetof(ContainerRegionReplicator_layout32, f005c_u32) == 92, "of
 static_assert(offsetof(ContainerRegionReplicator_layout32, _pad_0011) == 17, "offset mismatch");
 static_assert(offsetof(ContainerRegionReplicator_layout32, _pad_0034) == 52, "offset mismatch");
 static_assert(offsetof(ContainerRegionReplicator_layout32, _pad_0042) == 66, "offset mismatch");
+
+// addr=0070908d size=1
+
+static void auto_0070908c(int param_1){
+  int iVar1;
+  int *piVar2;
+  
+  piVar2 = *(int **)(param_1 + 0x20);
+  if (piVar2 != (int *)0x0) {
+    piVar2 = (int *)(**(code **)(*piVar2 + 0xa4))(piVar2);
+    iVar1 = (**(code **)(*piVar2 + 0x14))(piVar2,param_1 + 0x50);
+    if ((iVar1 != 0) &&
+       (iVar1 = FUN_00a37b90(iVar1,*(undefined4 *)(iRam007090e0 + 0x7090ba),
+                             *(undefined4 *)(iRam007090e4 + 0x7090bc),0), iVar1 != 0)) {
+      func_0x00709074(iVar1,0);
+      func_0x00709078(iVar1,0,0xffffffff,0);
+    }
+  }
+  return;
+}
+
+
+

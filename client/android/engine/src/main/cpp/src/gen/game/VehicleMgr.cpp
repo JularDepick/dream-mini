@@ -24,6 +24,43 @@
 #include "gen/render/Ogre_PhysXScene.h"
 #include <cstring>
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00a816ec(undefined4 param_1 = 0, int param_2 = 0);
+extern "C" int func_0x00ee677c(...);
+extern "C" int func_0x00ee6be8(...);
+extern "C" int func_0x01871148(...);
+extern "C" int func_0x01871e10(...);
+extern "C" int func_0x018858cc(...);
+static uintptr_t iRam00a81798 = 0;
+static uintptr_t iRam00a8179c = 0;
+static uintptr_t iRam00a817a0 = 0;
+static uintptr_t iRam00a817a4 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00a8123c(undefined4 param_1 = 0, int *param_2 = 0, undefined4 param_3 = 0, int param_4 = 0, int param_5 = 0, int param_6 = 0);
+extern "C" int func_0x009a45a8(...);
+extern "C" int func_0x00abd76c(...);
+static uintptr_t iRam00a812c8 = 0;
+static uintptr_t iRam00a812cc = 0;
+
 static int32_t g_vmTiClientMob = 0;               /* 原库 GOT 槽 0x01bb68b0, typeinfo for ClientMob */
 static int32_t g_vmTiActorVehicleAssemble = 0;    /* 原库 GOT 槽 0x01bb6970, typeinfo for ActorVehicleAssemble */
 
@@ -573,8 +610,9 @@ bool VehicleMgr::parseUserdatastrForNameDesc(_cg_tmpl_std_basic_string_char_std_
   return (bool)0;
 }
 
-void VehicleMgr::playBuildSound(World*, int, WCoord)
+void VehicleMgr::playBuildSound(World* arg0, int arg1, WCoord arg2)
 {
+  auto_00a8123c((undefined4)((uintptr_t)this), (int *)((uintptr_t)arg0), (undefined4)((uintptr_t)(arg1)), (int)((uintptr_t)&arg2));
 }
 
 void VehicleMgr::preVehicleBlock(World*, WCoord, WCoord, _cg_tmpl_std_vector_PreBlocksData_std_allocator_PreBlocksData&, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, MachineInfo&)
@@ -748,8 +786,9 @@ void VehicleMgr::sendBuildInfoToClient(bool a1, int a2, WCoord& a3)
       static_cast<PacketReliability>(3));
 }
 
-void VehicleMgr::setWorkShopItemInfoByHost(game::hc::PB_WorkshopItemInfoHC&)
+void VehicleMgr::setWorkShopItemInfoByHost(game::hc::PB_WorkshopItemInfoHC& arg0)
 {
+  auto_00a816ec((undefined4)((uintptr_t)this), (int)((uintptr_t)&arg0));
 }
 
 void VehicleMgr::syncPlayerAllVehicleItemid(int uin)
@@ -841,3 +880,74 @@ static_assert(offsetof(VehicleMgr_layout32, f00dc_u32) == 220, "offset mismatch"
 static_assert(offsetof(VehicleMgr_layout32, f00e0_ptr) == 224, "offset mismatch");
 static_assert(offsetof(VehicleMgr_layout32, f00e4_ptr) == 228, "offset mismatch");
 static_assert(offsetof(VehicleMgr_layout32, f00e8_ptr) == 232, "offset mismatch");
+
+// addr=00a8123d size=1
+
+static void auto_00a8123c(undefined4 param_1, int *param_2, undefined4 param_3, int param_4, int param_5, int param_6){
+  int iVar1;
+  undefined4 uVar2;
+  code *UNRECOVERED_JUMPTABLE;
+  int iStack_24;
+  int iStack_20;
+  int iStack_1c;
+  
+  iVar1 = func_0x00abd76c(**(undefined4 **)(iRam00a812c8 + 0xa8124c),param_3,1);
+  if (iVar1 != 0) {
+    iStack_20 = param_5 * 100 + 0x32;
+    iStack_1c = param_6 * 100 + 0x32;
+    iStack_24 = param_4 * 100 + 0x32;
+    if (*(char *)(iVar1 + 0x138) == '\0') {
+      if (*(char *)(iVar1 + 0xf8) == '\0') {
+        iVar1 = iRam00a812cc + 0xa8129a;
+      }
+      else {
+        iVar1 = iVar1 + 0xf8;
+      }
+    }
+    else {
+      iVar1 = iVar1 + 0x138;
+    }
+    uVar2 = (**(code **)(*param_2 + 0x20))(param_2);
+    func_0x009a45a8(uVar2,&iStack_24,iVar1,2,3);
+  }
+                    /* WARNING: Could not recover jumptable at 0x00a812be. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*UNRECOVERED_JUMPTABLE)();
+  return;
+}
+
+
+
+
+// addr=00a816ed size=1
+
+static void auto_00a816ec(undefined4 param_1, int param_2){
+  undefined1 uVar1;
+  undefined4 uVar2;
+  int iVar3;
+  int iVar4;
+  undefined1 auStack_24 [4];
+  int iStack_20;
+  int aiStack_1c [2];
+  
+  iVar4 = iRam00a81798;
+  func_0x01871e10(&iStack_20,*(undefined4 *)(param_2 + 0x10));
+  func_0x01871e10(aiStack_1c,*(undefined4 *)(param_2 + 0x1c));
+  uVar1 = *(undefined1 *)(param_2 + 0x18);
+  uVar2 = func_0x00ee6be8();
+  func_0x00ee677c(uVar2,iRam00a8179c + 0xa8171c,iRam00a817a0 + 0xa8171e,iStack_20,aiStack_1c[0],
+                  uVar1);
+  iVar4 = *(int *)(iVar4 + 0xa81706 + iRam00a817a4);
+  if ((aiStack_1c[0] + -0xc != iVar4) &&
+     (iVar3 = func_0x018858cc(aiStack_1c[0] + -4,0xffffffff), iVar3 < 1)) {
+    func_0x01871148(aiStack_1c[0] + -0xc,auStack_24);
+  }
+  if ((iStack_20 + -0xc != iVar4) && (iVar4 = func_0x018858cc(iStack_20 + -4,0xffffffff), iVar4 < 1)
+     ) {
+    func_0x01871148(iStack_20 + -0xc,aiStack_1c);
+  }
+  return;
+}
+
+
+

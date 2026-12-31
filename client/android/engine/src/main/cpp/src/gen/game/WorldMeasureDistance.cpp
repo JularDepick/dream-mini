@@ -13,6 +13,23 @@
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
 #include "gen/render/Ogre_PhysXScene.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_007216b8(int param_1 = 0);
+extern "C" int FUN_0072167c(...);
+extern "C" int FUN_00a37b90(...);
+static uintptr_t iRam00721734 = 0;
+static uintptr_t iRam00721738 = 0;
+static uintptr_t iRam0072173c = 0;
+
 /* 原库自由函数, 仓库未生成声明, 本地补原型. */
 void findBlockIn6Direction(World *world, int a2,
     _cg_tmpl_std_vector_WCoord_std_allocator_WCoord &out, WCoord const &pos, int a5);
@@ -116,6 +133,7 @@ void WorldMeasureDistance::OnBlockChanged()
 
 void WorldMeasureDistance::UpdateFindPos()
 {
+  auto_007216b8((int)((uintptr_t)this));
 }
 
 static_assert(sizeof(WorldMeasureDistance_layout32) == 96, "sizeof mismatch for WorldMeasureDistance");
@@ -139,3 +157,47 @@ static_assert(offsetof(WorldMeasureDistance_layout32, f0050_u32) == 80, "offset 
 static_assert(offsetof(WorldMeasureDistance_layout32, f0054_ptr) == 84, "offset mismatch");
 static_assert(offsetof(WorldMeasureDistance_layout32, f0058_ptr) == 88, "offset mismatch");
 static_assert(offsetof(WorldMeasureDistance_layout32, f005c_u32) == 92, "offset mismatch");
+
+// addr=007216b9 size=1
+
+static void auto_007216b8(int param_1){
+  int *piVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  undefined4 *puVar6;
+  int iVar7;
+  undefined4 uStack_24;
+  undefined4 uStack_20;
+  undefined4 uStack_1c;
+  
+  FUN_0072167c();
+  puVar6 = *(undefined4 **)(param_1 + 0x54);
+  puVar3 = *(undefined4 **)(param_1 + 0x58);
+  iVar7 = iRam00721734 + 0x7216d2;
+  if (puVar6 != puVar3) {
+    do {
+      uStack_24 = *puVar6;
+      piVar1 = *(int **)(param_1 + 0x24);
+      uStack_20 = puVar6[1];
+      uStack_1c = puVar6[2];
+      if ((piVar1 != (int *)0x0) || (piVar1 = *(int **)(param_1 + 0x20), piVar1 != (int *)0x0)) {
+        piVar1 = (int *)(**(code **)(*piVar1 + 0xa4))();
+        iVar2 = (**(code **)(*piVar1 + 0x14))(piVar1,&uStack_24);
+        if ((iVar2 != 0) &&
+           (uVar4 = *(undefined4 *)(iVar7 + iRam00721738),
+           uVar5 = *(undefined4 *)(iVar7 + iRam0072173c),
+           iVar2 = FUN_00a37b90(iVar2,uVar4,uVar5,0,uVar4,uVar5), iVar2 != 0)) {
+          FUN_0072167c();
+        }
+        puVar3 = *(undefined4 **)(param_1 + 0x58);
+      }
+      puVar6 = puVar6 + 3;
+    } while (puVar3 != puVar6);
+  }
+  return;
+}
+
+
+

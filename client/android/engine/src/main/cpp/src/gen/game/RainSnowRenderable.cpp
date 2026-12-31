@@ -2,6 +2,41 @@
 // class: RainSnowRenderable
 #include "gen/game/RainSnowRenderable.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00dec0e0(int param_1 = 0, int param_2 = 0, int param_3 = 0, undefined4 param_4 = 0, int param_5 = 0, undefined4 param_6 = 0);
+extern "C" int func_0x0064237c(...);
+extern "C" int func_0x00e7d370(...);
+extern "C" int func_0x00e7d3b0(...);
+extern "C" int func_0x00e7f3ac(...);
+extern "C" int func_0x00e82f90(...);
+extern "C" int func_0x018842b8(...);
+static uintptr_t iRam00dec178 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00ded2a0(int param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0);
+extern "C" int func_0x00dec0e0(...);
+extern "C" int func_0x00dec650(...);
+static uintptr_t iRam00ded324 = 0;
+static uintptr_t iRam00ded328 = 0;
+
 RainSnowRenderable::RainSnowRenderable()
 {
   *(uint32_t *)((char *)this + 0x98) = 0;
@@ -28,8 +63,9 @@ void RainSnowRenderable::update(unsigned int a1)
   updateWorldCache();
 }
 
-void RainSnowRenderable::render(Ogre::SceneRenderer* a1, Ogre::ShaderEnvData const& a2)
+void RainSnowRenderable::render(Ogre::SceneRenderer* arg0, Ogre::ShaderEnvData const& arg1)
 {
+  auto_00ded2a0((int)((uintptr_t)this), (undefined4)((uintptr_t)arg0), (undefined4)((uintptr_t)&arg1));
 }
 
 void RainSnowRenderable::addRainParticle()
@@ -40,8 +76,9 @@ void RainSnowRenderable::collectMesh(int)
 {
 }
 
-void RainSnowRenderable::createContext(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&, ParticleVertex*, unsigned int, Ogre::Material*)
+void RainSnowRenderable::createContext(Ogre::SceneRenderer* arg0, Ogre::ShaderEnvData const& arg1, ParticleVertex* arg2, unsigned int arg3, Ogre::Material* arg4)
 {
+  auto_00dec0e0((int)((uintptr_t)this), (int)((uintptr_t)arg0), (int)((uintptr_t)&arg1), (undefined4)((uintptr_t)arg2), (int)((uintptr_t)(arg3)), (undefined4)((uintptr_t)arg4));
 }
 
 void RainSnowRenderable::initRainCoords()
@@ -91,3 +128,62 @@ static_assert(offsetof(RainSnowRenderable_layout32, f0118_u32) == 280, "offset m
 static_assert(offsetof(RainSnowRenderable_layout32, f011c_u32) == 284, "offset mismatch");
 static_assert(offsetof(RainSnowRenderable_layout32, f0144_u32) == 324, "offset mismatch");
 static_assert(offsetof(RainSnowRenderable_layout32, f0148_u32) == 328, "offset mismatch");
+
+// addr=00ded2a1 size=1
+
+static void auto_00ded2a0(int param_1, undefined4 param_2, undefined4 param_3){
+  int iVar1;
+  
+  func_0x00dec650(param_1,5);
+  iVar1 = *(int *)(iRam00ded324 + 0xded2b6);
+  if (iVar1 != *(int *)(iRam00ded324 + 0xded2ba)) {
+    func_0x00dec0e0(param_1,param_2,param_3,iVar1,
+                    (*(int *)(iRam00ded324 + 0xded2ba) - iVar1 >> 3) * -0x55555555,
+                    *(undefined4 *)(param_1 + 0x118));
+  }
+  iVar1 = *(int *)(iRam00ded328 + 0xded2ee);
+  if (iVar1 != *(int *)(iRam00ded328 + 0xded2f2)) {
+    func_0x00dec0e0(param_1,param_2,param_3,iVar1,
+                    (*(int *)(iRam00ded328 + 0xded2f2) - iVar1 >> 3) * -0x55555555,
+                    *(undefined4 *)(param_1 + 0x11c));
+  }
+  return;
+}
+
+
+
+
+// addr=00dec0e1 size=1
+
+static void auto_00dec0e0(int param_1, int param_2, int param_3, undefined4 param_4, int param_5, undefined4 param_6){
+  int iVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  int *piVar4;
+  undefined4 uVar5;
+  undefined4 uVar6;
+  undefined4 uVar7;
+  
+  if (param_2 != 0) {
+    piVar4 = *(int **)(iRam00dec178 + 0xdec0f8);
+    iVar1 = func_0x00e7d3b0(param_2,*(undefined4 *)(*piVar4 + 4),param_5,0);
+    if (iVar1 != 0) {
+      uVar2 = func_0x00e82f90();
+      func_0x0064237c(uVar2,param_4,param_5 * 0x18);
+      uVar5 = *(undefined4 *)(param_1 + 0x104);
+      uVar3 = *(undefined4 *)*piVar4;
+      uVar6 = 0;
+      uVar7 = 4;
+      uVar2 = func_0x018842b8(param_5,3);
+      iVar1 = func_0x00e7d370(param_2,uVar5,param_3,param_6,uVar3,iVar1,uVar6,uVar7,uVar2);
+      if (iVar1 != 0) {
+        *(undefined4 *)(iVar1 + 0x14) = 0;
+        func_0x00e7f3ac(iVar1,2,param_3 + 0x3d8,7,1);
+      }
+    }
+  }
+  return;
+}
+
+
+

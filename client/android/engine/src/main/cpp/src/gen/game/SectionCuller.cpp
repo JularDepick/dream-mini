@@ -2,6 +2,21 @@
 // class: SectionCuller
 #include "gen/game/SectionCuller.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00de65a0(int *param_1 = 0);
+extern "C" int func_0x009de8d0(...);
+extern "C" int func_0x00de5b54(...);
+extern "C" int func_0x01843798(...);
+
 SectionCuller::SectionCuller()
 {
   *(uint32_t *)((char *)this + 0x0) = 0;
@@ -48,8 +63,9 @@ void SectionCuller::prepareOrtho(Ogre::Camera*)
 {
 }
 
-void SectionCuller::preparePerspective(Ogre::Camera*)
+void SectionCuller::preparePerspective(Ogre::Camera* arg0)
 {
+  auto_00de65a0((int *)((uintptr_t)this));
 }
 
 static_assert(sizeof(SectionCuller_layout32) == 636, "sizeof mismatch for SectionCuller");
@@ -76,3 +92,73 @@ static_assert(offsetof(SectionCuller_layout32, f004c_u32) == 76, "offset mismatc
 static_assert(offsetof(SectionCuller_layout32, f0270_u32) == 624, "offset mismatch");
 static_assert(offsetof(SectionCuller_layout32, f0274_u32) == 628, "offset mismatch");
 static_assert(offsetof(SectionCuller_layout32, f0278_u32) == 632, "offset mismatch");
+
+// addr=00de65a1 size=1
+
+static void auto_00de65a0(int *param_1){
+  short sVar1;
+  short sVar2;
+  int iVar3;
+  undefined4 uVar4;
+  uint uVar5;
+  short *psVar6;
+  int iVar7;
+  
+  uVar5 = param_1[0x11];
+  sVar1 = (short)param_1[0x10];
+  if ((intptr_t)uVar5 < 0x10) {
+    uVar5 = uVar5 & (intptr_t)~uVar5 >> 0x1f;
+  }
+  else {
+    uVar5 = 0xf;
+  }
+  sVar2 = (short)param_1[0x12];
+  iVar3 = func_0x009de8d0(param_1[0x9c],(intptr_t)sVar1,uVar5,(intptr_t)sVar2);
+  if (iVar3 != 0) {
+    *(int *)(iVar3 + 0x24) = param_1[0x9e];
+  }
+  psVar6 = (short *)param_1[6];
+  if (psVar6 == (short *)(param_1[8] + -0x10)) {
+    iVar7 = param_1[9];
+    if ((uintptr_t)(param_1[1] - (iVar7 - *param_1 >> 2)) < 2) {
+      func_0x00de5b54(param_1,1,0);
+      iVar7 = param_1[9];
+    }
+    uVar4 = func_0x01843798(0x200);
+    *(undefined4 *)(iVar7 + 4) = uVar4;
+    psVar6 = (short *)param_1[6];
+    if (psVar6 != (short *)0x0) {
+      psVar6[3] = 0;
+      psVar6[4] = -1;
+      psVar6[5] = -1;
+      *psVar6 = sVar1;
+      psVar6[1] = (short)uVar5;
+      psVar6[2] = sVar2;
+      *(int *)(psVar6 + 6) = iVar3;
+    }
+    iVar3 = param_1[9];
+    param_1[9] = iVar3 + 4;
+    iVar3 = *(int *)(iVar3 + 4);
+    param_1[7] = iVar3;
+    param_1[8] = iVar3 + 0x200;
+    param_1[6] = iVar3;
+  }
+  else {
+    iVar7 = 0;
+    if (psVar6 != (short *)0x0) {
+      psVar6[3] = 0;
+      psVar6[4] = -1;
+      psVar6[5] = -1;
+      *psVar6 = sVar1;
+      psVar6[1] = (short)uVar5;
+      psVar6[2] = sVar2;
+      *(int *)(psVar6 + 6) = iVar3;
+      iVar7 = param_1[6];
+    }
+    param_1[6] = iVar7 + 0x10;
+  }
+  return;
+}
+
+
+

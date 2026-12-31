@@ -5,6 +5,44 @@
 #include "gen/th_abi.h"
 #include "gen/game/ChunkRandGen.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static undefined1 auto_00986db4(int param_1 = 0, undefined4 *param_2 = 0, undefined4 *param_3 = 0);
+extern "C" int func_0x006e4f48(...);
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static undefined4 auto_00987ab0(undefined4 param_1 = 0, undefined4 param_2 = 0, int *param_3 = 0);
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static undefined4 auto_00987b58(undefined4 param_1 = 0, undefined4 param_2 = 0, int *param_3 = 0);
+extern "C" int func_0x00987654(...);
+
 EcosysUnitArborTree::EcosysUnitArborTree()
 {
   *(uint8_t *)((char *)this + 0x4) = 0;
@@ -93,8 +131,9 @@ undefined4 EcosysUnitArborTree::generateBranchInfo(_cg_ns_EcosysUnitArborTree_Ge
   return (undefined4)0;
 }
 
-void EcosysUnitArborTree::generateBranchLeafBucket(_cg_ns_EcosysUnitArborTree_GenerateInfo&, WCoord const&)
+void EcosysUnitArborTree::generateBranchLeafBucket(_cg_ns_EcosysUnitArborTree_GenerateInfo& arg0, WCoord const& arg1)
 {
+  auto_00987b58((undefined4)((uintptr_t)this), (undefined4)((uintptr_t)&arg0), (int *)((uintptr_t)&arg1));
 }
 
 bool EcosysUnitArborTree::generateBranchLeafData(_cg_ns_EcosysUnitArborTree_GenerateInfo&, WCoord const&, _cg_ns_EcosysUnitArborTree_ARBORBLOCKTYPE)
@@ -138,8 +177,9 @@ undefined4 EcosysUnitArborTree::generateBranchLeafSmall(_cg_ns_EcosysUnitArborTr
   return (undefined4)1;
 }
 
-void EcosysUnitArborTree::generateBranchLeafUmbrella(_cg_ns_EcosysUnitArborTree_GenerateInfo&, WCoord const&)
+void EcosysUnitArborTree::generateBranchLeafUmbrella(_cg_ns_EcosysUnitArborTree_GenerateInfo& arg0, WCoord const& arg1)
 {
+  auto_00987ab0((undefined4)((uintptr_t)this), (undefined4)((uintptr_t)&arg0), (int *)((uintptr_t)&arg1));
 }
 
 undefined4 EcosysUnitArborTree::generateBranchSmall(_cg_ns_EcosysUnitArborTree_GenerateInfo& info, int size)
@@ -155,8 +195,9 @@ undefined4 EcosysUnitArborTree::generateBranchSmall(_cg_ns_EcosysUnitArborTree_G
   return 1;
 }
 
-void EcosysUnitArborTree::generateBranchWoodData(_cg_ns_EcosysUnitArborTree_GenerateInfo&, WCoord const&, _cg_ns_EcosysUnitArborTree_ARBORBLOCKTYPE)
+void EcosysUnitArborTree::generateBranchWoodData(_cg_ns_EcosysUnitArborTree_GenerateInfo& arg0, WCoord const& arg1, _cg_ns_EcosysUnitArborTree_ARBORBLOCKTYPE arg2)
 {
+  auto_00986db4((int)((uintptr_t)this), (undefined4 *)((uintptr_t)&arg0), (undefined4 *)((uintptr_t)&arg1));
 }
 
 undefined4 EcosysUnitArborTree::generateCrown(_cg_ns_EcosysUnitArborTree_GenerateInfo&)
@@ -248,3 +289,159 @@ static_assert(offsetof(EcosysUnitArborTree_layout32, f0038_u32) == 56, "offset m
 static_assert(offsetof(EcosysUnitArborTree_layout32, f003c_u32) == 60, "offset mismatch");
 static_assert(offsetof(EcosysUnitArborTree_layout32, _pad_0005) == 5, "offset mismatch");
 static_assert(offsetof(EcosysUnitArborTree_layout32, _pad_0040) == 64, "offset mismatch");
+
+// addr=00987b59 size=1
+
+static undefined4 auto_00987b58(undefined4 param_1, undefined4 param_2, int *param_3){
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  bool bVar7;
+  int iStack_44;
+  int iStack_40;
+  int iStack_34;
+  int iStack_30;
+  int iStack_2c;
+  
+  iStack_40 = 2;
+  iVar6 = 0;
+  do {
+    iVar5 = -iStack_40;
+    iVar1 = iStack_40 + 1;
+    iStack_44 = iStack_40;
+    if (-iVar1 == iStack_40 || iVar5 < iVar1) {
+      do {
+        if (iVar5 < 1) {
+          iVar3 = iStack_44;
+        }
+        else {
+          iVar3 = iVar5 + -1;
+        }
+        iVar3 = iStack_40 - iVar3;
+        iVar2 = -iVar3;
+        iVar4 = iVar3 + 1;
+        if (-iVar4 == iVar3 || iVar2 < iVar4) {
+          do {
+            iStack_30 = param_3[1] + iVar6;
+            iStack_34 = iVar5 + *param_3;
+            iStack_2c = iVar2 + param_3[2];
+            iVar2 = iVar2 + 1;
+            func_0x00987654(param_1,param_2,&iStack_34,5);
+          } while (iVar2 <= iVar4);
+        }
+        iVar5 = iVar5 + 1;
+        iStack_44 = iStack_44 + -1;
+      } while (iVar5 <= iVar1);
+    }
+    iVar6 = iVar6 + 1;
+    bVar7 = iStack_40 != 0;
+    iStack_40 = iStack_40 + -2;
+  } while (bVar7);
+  return 1;
+}
+
+
+
+
+// addr=00987ab1 size=1
+
+static undefined4 auto_00987ab0(undefined4 param_1, undefined4 param_2, int *param_3){
+  int iVar1;
+  int iVar2;
+  uint uVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  int iStack_34;
+  int iStack_30;
+  int iStack_2c;
+  
+  iVar6 = 0;
+  do {
+    iVar1 = 3 - iVar6;
+    iVar5 = iVar6 + -3;
+    do {
+      while (uVar3 = iVar5 + (iVar5 >> 0x1f) ^ iVar5 >> 0x1f, 1 < (intptr_t)uVar3) {
+code_r0x00987ad6:
+        iVar5 = iVar5 + 1;
+        if (iVar1 < iVar5) goto code_r0x00987b3a;
+      }
+      iVar4 = iVar1 - uVar3;
+      iVar2 = -iVar4;
+      if (iVar4 < iVar2) goto code_r0x00987ad6;
+      do {
+        while (1 < (iVar2 + (iVar2 >> 0x1f) ^ iVar2 >> 0x1f)) {
+          iVar2 = iVar2 + 1;
+          if (iVar4 < iVar2) goto code_r0x00987b2e;
+        }
+        iStack_30 = param_3[1] + iVar6;
+        iStack_34 = *param_3 + iVar5;
+        iStack_2c = iVar2 + param_3[2];
+        iVar2 = iVar2 + 1;
+        func_0x00987654(param_1,param_2,&iStack_34,5);
+      } while (iVar2 <= iVar4);
+code_r0x00987b2e:
+      iVar5 = iVar5 + 1;
+    } while (iVar5 <= iVar1);
+code_r0x00987b3a:
+    iVar6 = iVar6 + 1;
+    if (iVar6 == 4) {
+      return 1;
+    }
+  } while( true );
+}
+
+
+
+
+// addr=00986db5 size=1
+
+static undefined1 auto_00986db4(int param_1, undefined4 *param_2, undefined4 *param_3){
+  undefined1 uVar1;
+  ushort *puVar2;
+  undefined4 uVar3;
+  ushort uVar4;
+  int iVar5;
+  undefined4 *puVar6;
+  int *piVar7;
+  
+  piVar7 = (int *)*param_2;
+  puVar2 = (ushort *)(**(code **)(*piVar7 + 0x14))(piVar7,param_3);
+  uVar4 = *puVar2 & 0xfff;
+  if (((((*puVar2 & 0xfff) == 0) || (uVar4 == 0x14)) || ((ushort)(uVar4 - 0xda) < 7)) ||
+     (((uVar4 == 0xfc || (uVar4 == 0xff)) ||
+      ((uVar4 == 0x102 || (uVar1 = 0, (ushort)(uVar4 - 0x18a) < 2 || uVar4 == 0x180)))))) {
+    if (*(char *)(param_1 + 4) == '\0') {
+      uVar3 = 2;
+      iVar5 = *piVar7;
+    }
+    else {
+      iVar5 = *piVar7;
+      uVar3 = 3;
+    }
+    (**(code **)(iVar5 + 0x18))(piVar7,param_3,*(undefined4 *)(param_1 + 8),0,uVar3);
+    puVar6 = (undefined4 *)param_2[0xb];
+    if (puVar6 == (undefined4 *)param_2[0xc]) {
+      func_0x006e4f48(param_2 + 10,param_3);
+      uVar1 = 1;
+    }
+    else {
+      iVar5 = 0;
+      if (puVar6 != (undefined4 *)0x0) {
+        *puVar6 = *param_3;
+        puVar6[1] = param_3[1];
+        puVar6[2] = param_3[2];
+        iVar5 = param_2[0xb];
+      }
+      uVar1 = 1;
+      param_2[0xb] = iVar5 + 0xc;
+    }
+  }
+  return uVar1;
+}
+
+
+

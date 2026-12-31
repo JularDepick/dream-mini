@@ -4,6 +4,32 @@
 #include "gen/game/_rebuild32.h"
 #include "gen/th_abi.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00e08fd8(int param_1 = 0, undefined4 param_2 = 0, int param_3 = 0, int *param_4 = 0, int param_5 = 0, int param_6 = 0);
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00e08f1c(int param_1 = 0, undefined4 param_2 = 0, int param_3 = 0, int *param_4 = 0, int param_5 = 0, int param_6 = 0);
+extern "C" int func_0x009d3668(...);
+extern "C" int func_0x01884338(...);
+
 EcosysFunctor::EcosysFunctor()
 {
   *(uint8_t *)((char *)this + 0x4) = 0;
@@ -78,12 +104,14 @@ void EcosysFunctor::doFunction(WorldProxy *arg1, ChunkRandGen *arg2, int arg3, i
   return;
 }
 
-void EcosysFunctor::genStandardOre1(_cg_ns_EcosysFunctor_MinableGen&, int, EcosysUnit*, int, int)
+void EcosysFunctor::genStandardOre1(_cg_ns_EcosysFunctor_MinableGen& arg0, int arg1, EcosysUnit* arg2, int arg3, int arg4)
 {
+  auto_00e08f1c((int)((uintptr_t)this), (undefined4)((uintptr_t)&arg0), (int)((uintptr_t)(arg1)), (int *)((uintptr_t)arg2), (int)((uintptr_t)(arg3)), (int)((uintptr_t)(arg4)));
 }
 
-void EcosysFunctor::genStandardOre2(_cg_ns_EcosysFunctor_MinableGen&, int, EcosysUnit*, int, int)
+void EcosysFunctor::genStandardOre2(_cg_ns_EcosysFunctor_MinableGen& arg0, int arg1, EcosysUnit* arg2, int arg3, int arg4)
 {
+  auto_00e08fd8((int)((uintptr_t)this), (undefined4)((uintptr_t)&arg0), (int)((uintptr_t)(arg1)), (int *)((uintptr_t)arg2), (int)((uintptr_t)(arg3)), (int)((uintptr_t)(arg4)));
 }
 
 // ---- generateOres @ 00e090d0
@@ -208,3 +236,91 @@ static_assert(offsetof(EcosysFunctor_layout32, _pad_011c) == 284, "offset mismat
 static_assert(offsetof(EcosysFunctor_layout32, _pad_0148) == 328, "offset mismatch");
 static_assert(offsetof(EcosysFunctor_layout32, _pad_014c) == 332, "offset mismatch");
 static_assert(offsetof(EcosysFunctor_layout32, _pad_0150) == 336, "offset mismatch");
+
+// addr=00e08f1d size=1
+
+static void auto_00e08f1c(int param_1, undefined4 param_2, int param_3, int *param_4, int param_5, int param_6){
+  int extraout_r1;
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iStack_34;
+  int iStack_30;
+  int iStack_2c;
+  
+  iStack_34 = 0;
+  iStack_30 = 0;
+  iStack_2c = 0;
+  iVar4 = 0;
+  if (0 < param_3) {
+    do {
+      iVar2 = *(int *)(param_1 + 0xac);
+      iVar1 = *(int *)(param_1 + 0xb0);
+      func_0x009d3668(iVar2);
+      iVar3 = *(int *)(param_1 + 0xac);
+      iStack_34 = (*(uint *)(iVar2 + 2) & 0xf) + iVar1;
+      func_0x009d3668(iVar3);
+      func_0x01884338(*(undefined4 *)(iVar3 + 2),param_6 - param_5);
+      iVar2 = *(int *)(param_1 + 0xac);
+      iVar1 = *(int *)(param_1 + 0xb4);
+      iStack_30 = extraout_r1 + param_5;
+      func_0x009d3668(iVar2);
+      iStack_2c = (*(uint *)(iVar2 + 2) & 0xf) + iVar1;
+      (**(code **)(*param_4 + 8))
+                (param_4,*(undefined4 *)(param_1 + 0xa8),*(undefined4 *)(param_1 + 0xac),&iStack_34)
+      ;
+      iVar4 = iVar4 + 1;
+    } while (iVar4 != param_3);
+  }
+  return;
+}
+
+
+
+
+// addr=00e08fd9 size=1
+
+static void auto_00e08fd8(int param_1, undefined4 param_2, int param_3, int *param_4, int param_5, int param_6){
+  int extraout_r1;
+  int extraout_r1_00;
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iStack_34;
+  int iStack_30;
+  int iStack_2c;
+  
+  iStack_34 = 0;
+  iStack_30 = 0;
+  iStack_2c = 0;
+  iVar4 = 0;
+  if (0 < param_3) {
+    do {
+      iVar2 = *(int *)(param_1 + 0xac);
+      iVar1 = *(int *)(param_1 + 0xb0);
+      func_0x009d3668(iVar2);
+      iVar3 = *(int *)(param_1 + 0xac);
+      iStack_34 = (*(uint *)(iVar2 + 2) & 0xf) + iVar1;
+      func_0x009d3668(iVar3);
+      func_0x01884338(*(undefined4 *)(iVar3 + 2),param_6);
+      iVar1 = *(int *)(param_1 + 0xac);
+      func_0x009d3668(iVar1);
+      func_0x01884338(*(undefined4 *)(iVar1 + 2),param_6);
+      iVar2 = *(int *)(param_1 + 0xac);
+      iVar1 = *(int *)(param_1 + 0xb4);
+      iStack_30 = extraout_r1_00 + extraout_r1 + (param_5 - param_6);
+      func_0x009d3668(iVar2);
+      iStack_2c = (*(uint *)(iVar2 + 2) & 0xf) + iVar1;
+      (**(code **)(*param_4 + 8))
+                (param_4,*(undefined4 *)(param_1 + 0xa8),*(undefined4 *)(param_1 + 0xac),&iStack_34)
+      ;
+      iVar4 = iVar4 + 1;
+    } while (iVar4 != param_3);
+  }
+  return;
+}
+
+
+

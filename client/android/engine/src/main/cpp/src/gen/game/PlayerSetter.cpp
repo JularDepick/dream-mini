@@ -5,6 +5,23 @@
 #include "gen/gnustl_abi.h"
 #include "gen/th_abi.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_007a530c(int param_1 = 0, undefined4 param_2 = 0, undefined2 param_3 = 0, int param_4 = 0);
+extern "C" int func_0x007a2d38(...);
+extern "C" int func_0x007a51cc(...);
+extern "C" int func_0x00a37b08(...);
+extern "C" int FUN_00a379c4(...);
+extern "C" int FUN_00a37a0c(...);
+
 PlayerSetter::PlayerSetter()
 {
   *(uint32_t *)((char *)this + 0x4) = 0;
@@ -81,8 +98,9 @@ void PlayerSetter::setBaseAttr(PRIME_ATTR_TYPE arg1, float arg2)
   return;
 }
 
-void PlayerSetter::setBaseItem(int, int, int)
+void PlayerSetter::setBaseItem(int arg0, int arg1, int arg2)
 {
+  auto_007a530c((int)((uintptr_t)this), (undefined4)((uintptr_t)(arg0)), (undefined2)((uintptr_t)(arg1)), (int)((uintptr_t)(arg2)));
 }
 
 void PlayerSetter::setBaseModel(char const* a1, float a2)
@@ -150,3 +168,42 @@ static_assert(offsetof(PlayerSetter_layout32, f004c_u32) == 76, "offset mismatch
 static_assert(offsetof(PlayerSetter_layout32, f0050_u32) == 80, "offset mismatch");
 static_assert(offsetof(PlayerSetter_layout32, f0054_u32) == 84, "offset mismatch");
 static_assert(offsetof(PlayerSetter_layout32, f0058_u32) == 88, "offset mismatch");
+
+// addr=007a530d size=1
+
+static void auto_007a530c(int param_1, undefined4 param_2, undefined2 param_3, int param_4){
+  int iVar1;
+  undefined2 *puVar2;
+  int *piVar3;
+  undefined4 uStack_24;
+  
+  uStack_24 = param_2;
+  iVar1 = func_0x007a2d38(param_1 + 0x3c,&uStack_24);
+  if (param_1 + 0x40 == iVar1) {
+    if (param_4 != 0) {
+      puVar2 = (undefined2 *)FUN_00a37a0c(6);
+      *puVar2 = param_3;
+      *(char *)(puVar2 + 2) = (char)param_4;
+      puVar2[1] = (short)uStack_24;
+      piVar3 = (int *)func_0x007a51cc(param_1 + 0x3c,&uStack_24);
+      *piVar3 = (intptr_t)puVar2;
+    }
+  }
+  else if (param_4 == 0) {
+    if (*(int *)(iVar1 + 0x14) != 0) {
+      FUN_00a379c4();
+      *(undefined4 *)(iVar1 + 0x14) = 0;
+    }
+    func_0x00a37b08(iVar1,param_1 + 0x40);
+    FUN_00a379c4();
+    *(int *)(param_1 + 0x50) = *(int *)(param_1 + 0x50) + -1;
+  }
+  else {
+    *(char *)(*(int *)(iVar1 + 0x14) + 4) = (char)param_4;
+    **(undefined2 **)(iVar1 + 0x14) = param_3;
+  }
+  return;
+}
+
+
+

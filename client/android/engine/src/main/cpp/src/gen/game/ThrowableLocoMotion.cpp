@@ -3,6 +3,23 @@
 #include "gen/game/ThrowableLocoMotion.h"
 #include "gen/th_abi.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00d740a4(int param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0);
+extern "C" int func_0x00997ac0(...);
+extern "C" int func_0x00d4fbec(...);
+extern "C" int func_0x01885140(...);
+static uintptr_t iRam00d74148 = 0;
+static uintptr_t uRam00d74144 = 0;
+
 ThrowableLocoMotion::ThrowableLocoMotion()
 {
 }
@@ -38,6 +55,7 @@ void ThrowableLocoMotion::tickInAir()
 
 void ThrowableLocoMotion::tickInGround()
 {
+  auto_00d740a4((int)((uintptr_t)this));
 }
 
 static_assert(sizeof(ThrowableLocoMotion_layout32) == 280, "sizeof mismatch for ThrowableLocoMotion");
@@ -59,3 +77,45 @@ static_assert(offsetof(ThrowableLocoMotion_layout32, f0108_u32) == 264, "offset 
 static_assert(offsetof(ThrowableLocoMotion_layout32, f010c_u32) == 268, "offset mismatch");
 static_assert(offsetof(ThrowableLocoMotion_layout32, f0110_u32) == 272, "offset mismatch");
 static_assert(offsetof(ThrowableLocoMotion_layout32, f0114_u32) == 276, "offset mismatch");
+
+// addr=00d740a5 size=1
+
+static void auto_00d740a4(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4){
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  code *pcVar4;
+  
+  pcVar4 = *(code **)(**(int **)(param_1 + 0xa0) + 0x3c);
+  iVar1 = (*pcVar4)(*(int **)(param_1 + 0xa0),param_1 + 0x108,param_3,pcVar4,param_4);
+  iVar2 = (**(code **)(**(int **)(param_1 + 0xa0) + 0x40))
+                    (*(int **)(param_1 + 0xa0),param_1 + 0x108);
+  if ((iVar1 == *(int *)(param_1 + 0x100)) && (iVar2 == *(int *)(param_1 + 0x104))) {
+    iVar1 = *(int *)(param_1 + 0xfc) + 1;
+    *(int *)(param_1 + 0xfc) = iVar1;
+    if (iRam00d74148 < iVar1) {
+      func_0x00d4fbec(*(undefined4 *)(param_1 + 0xa4),0);
+    }
+  }
+  else {
+    *(undefined1 *)(param_1 + 0xf4) = 0;
+    uVar3 = func_0x00997ac0();
+    uVar3 = func_0x01885140(uVar3,uRam00d74144);
+    uVar3 = func_0x01885140(*(undefined4 *)(param_1 + 0x7c),uVar3);
+    *(undefined4 *)(param_1 + 0x7c) = uVar3;
+    uVar3 = func_0x00997ac0();
+    uVar3 = func_0x01885140(uVar3,uRam00d74144);
+    uVar3 = func_0x01885140(*(undefined4 *)(param_1 + 0x80),uVar3);
+    *(undefined4 *)(param_1 + 0x80) = uVar3;
+    uVar3 = func_0x00997ac0();
+    uVar3 = func_0x01885140(uVar3,uRam00d74144);
+    uVar3 = func_0x01885140(*(undefined4 *)(param_1 + 0x84),uVar3);
+    *(undefined4 *)(param_1 + 0x84) = uVar3;
+    *(undefined4 *)(param_1 + 0xfc) = 0;
+    *(undefined4 *)(param_1 + 0xf8) = 0;
+  }
+  return;
+}
+
+
+

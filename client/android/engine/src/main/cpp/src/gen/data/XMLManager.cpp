@@ -7,6 +7,32 @@
 #include "gen/game/Ogre.h"
 #include "gen/game/FrameManager.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00f4d72c(undefined4 param_1 = 0, undefined4 param_2 = 0);
+extern "C" int func_0x00eadc08(...);
+extern "C" int func_0x00eade2c(...);
+extern "C" int func_0x00eade44(...);
+extern "C" int func_0x00eade50(...);
+extern "C" int func_0x00eade60(...);
+extern "C" int func_0x00eade94(...);
+extern "C" int func_0x00f7c658(...);
+static uintptr_t iRam00f4d814 = 0;
+static uintptr_t iRam00f4d818 = 0;
+static uintptr_t iRam00f4d81c = 0;
+static uintptr_t iRam00f4d820 = 0;
+static uintptr_t iRam00f4d824 = 0;
+static uintptr_t iRam00f4d828 = 0;
+static uintptr_t iRam00f4d82c = 0;
+
 // 原镜像 0x01bb6818 处的全局槽: FrameManager 单例指针. 转写侧按本项目惯例持有零初值副本.
 static FrameManager *g_frameManager = 0;
 
@@ -95,8 +121,9 @@ void XMLManager::LoadUIAccels(Ogre::XMLNode)
 {
 }
 
-void XMLManager::LoadUICursor(Ogre::XMLNode)
+void XMLManager::LoadUICursor(Ogre::XMLNode arg0)
 {
+  auto_00f4d72c((undefined4)((uintptr_t)this), (undefined4)((uintptr_t)&arg0));
 }
 
 void XMLManager::LoadUIFont(Ogre::XMLNode)
@@ -208,3 +235,59 @@ static_assert(offsetof(XMLManager_layout32, f0024_u32) == 36, "offset mismatch")
 static_assert(offsetof(XMLManager_layout32, f0028_u32) == 40, "offset mismatch");
 static_assert(offsetof(XMLManager_layout32, f002c_u32) == 44, "offset mismatch");
 static_assert(offsetof(XMLManager_layout32, f0030_u32) == 48, "offset mismatch");
+
+// addr=00f4d72d size=1
+
+static void auto_00f4d72c(undefined4 param_1, undefined4 param_2){
+  undefined4 uVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  int iVar9;
+  undefined4 uVar10;
+  undefined4 uVar11;
+  undefined4 uVar12;
+  int *piVar13;
+  int iVar14;
+  undefined4 auStack_34 [2];
+  int aiStack_2c [2];
+  
+  auStack_34[0] = param_2;
+  aiStack_2c[0] = func_0x00eade44(auStack_34);
+  if (aiStack_2c[0] != 0) {
+    iVar7 = iRam00f4d814 + 0xf4d756;
+    piVar13 = *(int **)(iRam00f4d818 + 0xf4d75c);
+    iVar8 = iRam00f4d81c + 0xf4d760;
+    iVar9 = iRam00f4d820 + 0xf4d768;
+    do {
+      uVar3 = func_0x00eade94(aiStack_2c,iVar7);
+      uVar4 = func_0x00eade94(aiStack_2c,iVar8);
+      uVar5 = func_0x00eade94(aiStack_2c,iVar9);
+      iVar14 = iRam00f4d82c + 0xf4d7e2;
+      iVar6 = func_0x00eade50(aiStack_2c,iVar14);
+      uVar11 = 0;
+      if (iVar6 != 0) {
+        uVar11 = func_0x00eade94(aiStack_2c,iVar14);
+      }
+      iVar14 = iRam00f4d824 + 0xf4d772;
+      iVar6 = func_0x00eade50(aiStack_2c,iVar14);
+      uVar12 = 0;
+      if (iVar6 != 0) {
+        uVar12 = func_0x00eade94(aiStack_2c,iVar14);
+      }
+      uVar10 = *(undefined4 *)(*piVar13 + 0xcc);
+      uVar1 = func_0x00eade60(aiStack_2c,iRam00f4d828 + 0xf4d78c);
+      uVar2 = func_0x00eadc08(aiStack_2c);
+      func_0x00f7c658(uVar10,uVar1,uVar2,uVar3,uVar4,uVar5,uVar11,uVar12);
+      aiStack_2c[0] = func_0x00eade2c(auStack_34,aiStack_2c[0]);
+    } while (aiStack_2c[0] != 0);
+  }
+  return;
+}
+
+
+

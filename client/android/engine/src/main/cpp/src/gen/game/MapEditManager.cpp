@@ -9,6 +9,22 @@
 #include "game/gp8_rt.h"
 #include <cstdio>
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_0078e9b0(undefined4 param_1 = 0, int param_2 = 0, int param_3 = 0);
+extern "C" int func_0x007302a4(...);
+extern "C" int func_0x0078e2cc(...);
+extern "C" int func_0x00a37d84(...);
+extern "C" int FUN_00a379c4(...);
+
 namespace {
 
 // ---- 4 字节句柄槽解码 ----
@@ -161,8 +177,9 @@ void MapEditManager::ClearBlocks()
   return;
 }
 
-void MapEditManager::ClearCmdData(MAP_EDIT_CMD_DATA*, bool)
+void MapEditManager::ClearCmdData(MAP_EDIT_CMD_DATA* arg0, bool arg1)
 {
+  auto_0078e9b0((undefined4)((uintptr_t)this), (int)((uintptr_t)arg0), (int)((uintptr_t)(arg1)));
 }
 
 void MapEditManager::ClearCmdDatas()
@@ -537,3 +554,82 @@ static_assert(offsetof(MapEditManager_layout32, _pad_0028) == 40, "offset mismat
 static_assert(offsetof(MapEditManager_layout32, _pad_0040) == 64, "offset mismatch");
 static_assert(offsetof(MapEditManager_layout32, _pad_008c) == 140, "offset mismatch");
 static_assert(offsetof(MapEditManager_layout32, f00bc_i32) == 188, "offset mismatch");
+
+// addr=0078e9b1 size=1
+
+static void auto_0078e9b0(undefined4 param_1, int param_2, int param_3){
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  
+  if (param_3 != 0) {
+    if (*(int *)(param_2 + 0x28) != 0) {
+      func_0x00a37d84();
+      *(undefined4 *)(param_2 + 0x28) = 0;
+    }
+    if (*(int *)(param_2 + 0x34) != 0) {
+      func_0x00a37d84();
+      *(undefined4 *)(param_2 + 0x34) = 0;
+    }
+  }
+  iVar1 = *(int *)(param_2 + 8);
+  iVar5 = *(int *)(param_2 + 0xc);
+  if (0x17 < iVar5 - iVar1) {
+    iVar3 = 0;
+    iVar4 = 0;
+    do {
+      iVar2 = *(int *)(iVar1 + iVar3 + 0x14);
+      if (iVar2 != 0) {
+        func_0x0078e2cc(iVar2);
+        iVar1 = *(int *)(param_2 + 8);
+        iVar5 = *(int *)(iVar1 + iVar3 + 0x14);
+        if (iVar5 == 0) {
+          iVar5 = *(int *)(param_2 + 0xc);
+        }
+        else {
+          func_0x007302a4(iVar5);
+          FUN_00a379c4(iVar5);
+          *(undefined4 *)(*(int *)(param_2 + 8) + iVar3 + 0x14) = 0;
+          iVar1 = *(int *)(param_2 + 8);
+          iVar5 = *(int *)(param_2 + 0xc);
+        }
+      }
+      iVar4 = iVar4 + 1;
+      iVar3 = iVar3 + 0x18;
+    } while (iVar4 < (iVar5 - iVar1 >> 3) * -0x55555555);
+  }
+  *(int *)(param_2 + 0xc) = iVar1;
+  iVar5 = *(int *)(param_2 + 0x18);
+  iVar1 = *(int *)(param_2 + 0x14);
+  if (0x17 < iVar5 - iVar1) {
+    iVar3 = 0;
+    iVar4 = 0;
+    do {
+      iVar2 = *(int *)(iVar1 + iVar3 + 0x14);
+      if (iVar2 != 0) {
+        func_0x0078e2cc(iVar2);
+        iVar1 = *(int *)(param_2 + 0x14);
+        iVar5 = *(int *)(iVar1 + iVar3 + 0x14);
+        if (iVar5 == 0) {
+          iVar5 = *(int *)(param_2 + 0x18);
+        }
+        else {
+          func_0x007302a4(iVar5);
+          FUN_00a379c4(iVar5);
+          *(undefined4 *)(*(int *)(param_2 + 0x14) + iVar3 + 0x14) = 0;
+          iVar1 = *(int *)(param_2 + 0x14);
+          iVar5 = *(int *)(param_2 + 0x18);
+        }
+      }
+      iVar4 = iVar4 + 1;
+      iVar3 = iVar3 + 0x18;
+    } while (iVar4 < (iVar5 - iVar1 >> 3) * -0x55555555);
+  }
+  *(int *)(param_2 + 0x18) = iVar1;
+  return;
+}
+
+
+

@@ -17,7 +17,7 @@ public:
   void addOpenWorld(tagOpenOWShow const&);  // 0x00a346e4
   void clear();  // 0x00a3374c
   void deleteWorldDesc(long long);  // 0x00a33dc4
-  int * findWorldDesc(long long);  // 0x00a33b98
+  WorldDesc * findWorldDesc(long long);  // 0x00a33b98
   int getDownRecordNum();  // 0x00a33d68
   int getDownWorldNum();  // 0x00a33d00
   int getMyCreateRecordNum();  // 0x00a33d30

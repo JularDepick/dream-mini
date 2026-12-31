@@ -2,10 +2,102 @@
 // namespace: ContactModifyCallback
 #include "gen/physics/ContactModifyCallback.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_009ea584(int param_1 = 0);
+extern "C" int func_0x009ac8e8(...);
+extern "C" int func_0x018414c4(...);
+extern "C" int FUN_00ccb89c(...);
+extern "C" int FUN_00ccfcd4(...);
+extern "C" int FUN_00d6eab0(...);
+static uintptr_t iRam009ea654 = 0;
+static uintptr_t iRam009ea658 = 0;
+static uintptr_t iRam009ea65c = 0;
+static uintptr_t iRam009ea660 = 0;
+static uintptr_t iRam009ea664 = 0;
+static uintptr_t iRam009ea668 = 0;
+
 void ContactModifyCallback::onContactModify(physx::PxContactModifyPair*, unsigned int)
 {
 }
 
 void ContactModifyCallback::run()
 {
+  auto_009ea584((int)((uintptr_t)this));
 }
+
+// addr=009ea585 size=1
+
+static void auto_009ea584(int param_1){
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int *piVar4;
+  undefined4 uVar5;
+  int iVar6;
+  int iVar7;
+  
+  iVar7 = iRam009ea654 + 0x9ea598;
+  piVar4 = *(int **)(iVar7 + iRam009ea658);
+  iVar1 = *piVar4;
+  if ((iVar1 == 0) || (iVar3 = *(int *)(param_1 + 4), *(int *)(param_1 + 8) - iVar3 < 4)) {
+    return;
+  }
+  iVar6 = 0;
+  do {
+    iVar1 = func_0x009ac8e8(iVar1,*(undefined4 *)(iVar3 + iVar6 * 4));
+    if (iVar1 == 0) {
+      iVar3 = *(int *)(param_1 + 4);
+code_r0x009ea5fc:
+      if (*(int *)(param_1 + 8) - iVar3 >> 2 <= iVar6 + 1) {
+        return;
+      }
+    }
+    else {
+      iVar3 = *(int *)(param_1 + 4);
+      iVar1 = *(int *)(iVar3 + iVar6 * 4);
+      if (iVar1 != 0) {
+        uVar5 = *(undefined4 *)(iVar7 + iRam009ea65c);
+        iVar2 = func_0x018414c4(iVar1,uVar5,*(undefined4 *)(iVar7 + iRam009ea660),0,uVar5,
+                                *(undefined4 *)(iVar7 + iRam009ea660));
+        if (iVar2 == 0) {
+          iVar2 = func_0x018414c4(iVar1,uVar5,*(undefined4 *)(iVar7 + iRam009ea664),0,uVar5,
+                                  *(undefined4 *)(iVar7 + iRam009ea664));
+          if (iVar2 == 0) {
+            iVar1 = func_0x018414c4(iVar1,uVar5,*(undefined4 *)(iVar7 + iRam009ea668),0,uVar5,
+                                    *(undefined4 *)(iVar7 + iRam009ea668));
+            if (iVar1 != 0) {
+              FUN_00ccfcd4();
+              iVar3 = *(int *)(param_1 + 4);
+              goto code_r0x009ea5fc;
+            }
+          }
+          else {
+            FUN_00ccb89c();
+            iVar3 = *(int *)(param_1 + 4);
+          }
+        }
+        else {
+          FUN_00d6eab0();
+          iVar3 = *(int *)(param_1 + 4);
+        }
+      }
+      if (*(int *)(param_1 + 8) - iVar3 >> 2 <= iVar6 + 1) {
+        return;
+      }
+    }
+    iVar6 = iVar6 + 1;
+    iVar1 = *piVar4;
+  } while( true );
+}
+
+
+

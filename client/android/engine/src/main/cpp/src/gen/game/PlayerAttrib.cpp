@@ -15,6 +15,41 @@
 #include "game/DefManager.h"
 #include "stubs.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00cc6d18(int param_1 = 0, uint param_2 = 0);
+extern "C" int func_0x00977b90(...);
+extern "C" int func_0x018414b4(...);
+extern "C" int func_0x01843798(...);
+extern "C" int func_0x0185ec2c(...);
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00cc0c1c(int *param_1 = 0, undefined4 param_2 = 0, int param_3 = 0, int param_4 = 0);
+extern "C" int func_0x006f8450(...);
+extern "C" int func_0x009412c8(...);
+extern "C" int func_0x01884338(...);
+extern "C" int FUN_00ad3f90(...);
+static uintptr_t iRam00cc0cf0 = 0;
+static uintptr_t iRam00cc0cf4 = 0;
+static uintptr_t iRam00cc0cf8 = 0;
+
 extern "C" undefined4 *g_DefManager_singleton;
 PlayerAttrib::PlayerAttrib()
 {
@@ -88,8 +123,9 @@ void PlayerAttrib::staminaUsed(float arg0)
   LivingAttrib::staminaUsed(arg0);
 }
 
-void PlayerAttrib::equip(EQUIP_SLOT_TYPE, int, int)
+void PlayerAttrib::equip(EQUIP_SLOT_TYPE arg0, int arg1, int arg2)
 {
+  auto_00cc0c1c((int *)((uintptr_t)this), (undefined4)((uintptr_t)(arg0)), (int)((uintptr_t)(arg1)), (int)((uintptr_t)(arg2)));
 }
 
 // ---- getEquipItem @ 0x00cc0608
@@ -203,8 +239,9 @@ void PlayerAttrib::addExp(int delta)
   setExp(static_cast<int>(getExp() + static_cast<uint32_t>(delta)));
 }
 
-void PlayerAttrib::addItemAttAction(int)
+void PlayerAttrib::addItemAttAction(int arg0)
 {
+  auto_00cc6d18((int)((uintptr_t)this), (uint)((uintptr_t)(arg0)));
 }
 
 void PlayerAttrib::addLevelModelExp(int exp)
@@ -503,3 +540,116 @@ static_assert(offsetof(PlayerAttrib_layout32, f00d8_u32) == 216, "offset mismatc
 static_assert(offsetof(PlayerAttrib_layout32, f00dc_u32) == 220, "offset mismatch");
 static_assert(offsetof(PlayerAttrib_layout32, f00e0_u32) == 224, "offset mismatch");
 static_assert(offsetof(PlayerAttrib_layout32, f00e4_u32) == 228, "offset mismatch");
+
+// addr=00cc0c1d size=1
+
+static void auto_00cc0c1c(int *param_1, undefined4 param_2, int param_3, int param_4){
+  int *piVar1;
+  undefined4 uVar2;
+  int *piVar3;
+  int extraout_r1;
+  int extraout_r1_00;
+  int iVar4;
+  int iVar5;
+  int *piVar6;
+  
+  uVar2 = (**(code **)(*param_1 + 0x48))();
+  piVar3 = (int *)FUN_00ad3f90(**(undefined4 **)(iRam00cc0cf0 + 0xcc0c40));
+  if (piVar3[3] != 0) {
+    iVar4 = piVar3[1];
+    func_0x01884338(param_3,iVar4);
+    piVar3 = *(int **)(extraout_r1 * 4 + *piVar3);
+    if (piVar3 != (int *)0x0) {
+      iVar5 = ((int *)*piVar3)[1];
+      piVar1 = (int *)*piVar3;
+      do {
+        if (param_3 == iVar5) {
+          if (*piVar3 != 0) {
+            if (param_4 < 0) {
+              param_4 = *(int *)(*piVar3 + 0x6c);
+            }
+            func_0x006f8450(uVar2,param_3,1,param_4,0,1,0,iRam00cc0cf4 + 0xcc0cac,
+                            iRam00cc0cf4 + 0xcc0cac);
+            goto code_r0x00cc0cb6;
+          }
+          break;
+        }
+        piVar6 = (int *)*piVar1;
+        if (piVar6 == (int *)0x0) break;
+        iVar5 = piVar6[1];
+        func_0x01884338(iVar5,iVar4);
+        piVar3 = piVar1;
+        piVar1 = piVar6;
+      } while (extraout_r1 == extraout_r1_00);
+    }
+  }
+  func_0x006f8450(uVar2,0,0,0xffffffff,0,1,0,iRam00cc0cf8 + 0xcc0cdc,iRam00cc0cf8 + 0xcc0cdc);
+code_r0x00cc0cb6:
+  func_0x009412c8(param_1[1],param_2);
+  return;
+}
+
+
+
+
+// addr=00cc6d19 size=1
+
+static void auto_00cc6d18(int param_1, uint param_2){
+  int *piVar1;
+  bool bVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  int iStack_28;
+  int iStack_24;
+  
+  iVar7 = param_1 + 0xd4;
+  iVar6 = (intptr_t)param_2 >> 9;
+  iVar3 = *(int *)(param_1 + 0xd8);
+  iVar5 = iVar7;
+  iVar4 = iVar7;
+  if (*(int *)(param_1 + 0xd8) != 0) {
+    do {
+      while (iVar5 = iVar3, *(int *)(iVar5 + 0x10) < iVar6) {
+        piVar1 = (int *)(iVar5 + 0xc);
+        iVar3 = *piVar1;
+        iVar5 = iVar4;
+        if (*piVar1 == 0) goto code_r0x00cc6d4e;
+      }
+      iVar3 = *(int *)(iVar5 + 8);
+      iVar4 = iVar5;
+    } while (*(int *)(iVar5 + 8) != 0);
+code_r0x00cc6d4e:
+    if (iVar5 == iVar7) {
+      iVar5 = iVar7;
+    }
+    else if (*(int *)(iVar5 + 0x10) <= iVar6) goto code_r0x00cc6da6;
+  }
+  iVar3 = func_0x01843798(0x18);
+  *(undefined4 *)(iVar3 + 0x14) = 0;
+  *(int *)(iVar3 + 0x10) = iVar6;
+  func_0x00977b90(&iStack_28,param_1 + 0xd0,iVar5,iVar3 + 0x10);
+  if (iStack_24 == 0) {
+    func_0x018414b4(iVar3);
+    iVar5 = iStack_28;
+  }
+  else {
+    if ((iStack_28 == 0) && (iVar7 != iStack_24)) {
+      bVar2 = iVar6 < *(int *)(iStack_24 + 0x10);
+    }
+    else {
+      bVar2 = true;
+    }
+    func_0x0185ec2c(bVar2,iVar3,iStack_24,iVar7);
+    *(int *)(param_1 + 0xe4) = *(int *)(param_1 + 0xe4) + 1;
+    iVar5 = iVar3;
+  }
+code_r0x00cc6da6:
+  *(uint *)(iVar5 + 0x14) = param_2 & 0x1ff;
+  return;
+}
+
+
+

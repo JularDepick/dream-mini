@@ -5,6 +5,27 @@
 #include "gen/th_abi.h"
 #include "gen/game/RenderBlockMaterial.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00dad1e8(undefined4 param_1 = 0, int *param_2 = 0, int *param_3 = 0);
+extern "C" int func_0x00997ac0(...);
+extern "C" int func_0x009a3f54(...);
+extern "C" int func_0x01884ef8(...);
+extern "C" int func_0x01884efc(...);
+extern "C" int func_0x01885140(...);
+static uintptr_t iRam00dad26c = 0;
+static uintptr_t iRam00dad278 = 0;
+static uintptr_t uRam00dad270 = 0;
+static uintptr_t uRam00dad274 = 0;
+
 // ---- FluidBlockMaterial @ 00dacb4c ----
 FluidBlockMaterial::FluidBlockMaterial()
 {
@@ -222,8 +243,9 @@ bool FluidBlockMaterial::isWater(int arg1)
   return (uint32_t)(arg1 - 3) < 2U;
 }
 
-void FluidBlockMaterial::triggerLavaMixEffects(World*, WCoord const&)
+void FluidBlockMaterial::triggerLavaMixEffects(World* arg0, WCoord const& arg1)
 {
+  auto_00dad1e8((undefined4)((uintptr_t)this), (int *)((uintptr_t)arg0), (int *)((uintptr_t)&arg1));
 }
 
 void FluidBlockMaterial::velocityToAddToEntity(World* world, WCoord const& pos, Ogre::Vector3& out)
@@ -249,3 +271,34 @@ static_assert(offsetof(FluidBlockMaterial_layout32, _pad_0010) == 16, "offset mi
 static_assert(offsetof(FluidBlockMaterial_layout32, _pad_0018) == 24, "offset mismatch");
 static_assert(offsetof(FluidBlockMaterial_layout32, _pad_006c) == 108, "offset mismatch");
 static_assert(offsetof(FluidBlockMaterial_layout32, _pad_00b8) == 184, "offset mismatch");
+
+// addr=00dad1e9 size=1
+
+static void auto_00dad1e8(undefined4 param_1, int *param_2, int *param_3){
+  undefined4 uVar1;
+  undefined4 uVar2;
+  int iVar3;
+  int iStack_1c;
+  int iStack_18;
+  int iStack_14;
+  
+  iStack_1c = *param_3 * 100 + 0x32;
+  iStack_18 = param_3[1] * 100 + 0x32;
+  iStack_14 = param_3[2] * 100 + 0x32;
+  if (*(code **)(*param_2 + 0x20) == *(code **)(iRam00dad26c + 0xdad21a)) {
+    iVar3 = param_2[0x16a];
+  }
+  else {
+    iVar3 = (**(code **)(*param_2 + 0x20))(param_2);
+  }
+  uVar1 = func_0x00997ac0();
+  uVar2 = func_0x00997ac0();
+  uVar1 = func_0x01884ef8(uVar1,uVar2);
+  uVar1 = func_0x01885140(uVar1,uRam00dad270);
+  uVar1 = func_0x01884efc(uVar1,uRam00dad274);
+  func_0x009a3f54(iVar3,&iStack_1c,iRam00dad278 + 0xdad25c,0x3f800000,uVar1,3,0xffffffff);
+  return;
+}
+
+
+

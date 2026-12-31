@@ -16,6 +16,62 @@
 #include "game/World.h"
 #include "gen/game/WCoord.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_009d8b34(int param_1 = 0, int param_2 = 0);
+extern "C" int func_0x006e4f48(...);
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_009d899c(int param_1 = 0, undefined4 *param_2 = 0, uint *param_3 = 0);
+extern "C" int func_0x0079bdf4(...);
+extern "C" int func_0x009ac2bc(...);
+extern "C" int func_0x009ac2c8(...);
+extern "C" int func_0x0188556c(...);
+static uintptr_t iRam009d8a28 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_009d81d0(undefined4 param_1 = 0, undefined4 param_2 = 0);
+extern "C" int func_0x00642568(...);
+extern "C" int func_0x01884718(...);
+extern "C" int func_0x01884e50(...);
+extern "C" int func_0x01884ef8(...);
+extern "C" int func_0x01884efc(...);
+extern "C" int func_0x01885094(...);
+extern "C" int func_0x01885140(...);
+extern "C" int func_0x018852d8(...);
+extern "C" int func_0x018854e4(...);
+extern "C" int func_0x01885520(...);
+static uintptr_t uRam009d8264 = 0;
+static uintptr_t uRam009d8268 = 0;
+static uintptr_t uRam009d826c = 0;
+static uintptr_t uRam009d8270 = 0;
+
 namespace {
 
 static int32_t iTiClientActor = 0; /* 原库 GOT 槽 0x01bb68b8, typeinfo for ClientActor */
@@ -144,8 +200,9 @@ void Environment::genLightBrightTable()
   return;
 }
 
-void Environment::calculateCelestialAngle(int)
+void Environment::calculateCelestialAngle(int arg0)
 {
+  auto_009d81d0((undefined4)((uintptr_t)this), (undefined4)((uintptr_t)(arg0)));
 }
 
 // ---- addLightning @ 009d84c8 ----
@@ -215,8 +272,9 @@ float Environment::getThunderStrength()
   return 0.0f;
 }
 
-void Environment::getWeatherForecastType(int&, int&)
+void Environment::getWeatherForecastType(int& arg0, int& arg1)
 {
+  auto_009d899c((int)((uintptr_t)this), (undefined4 *)((uintptr_t)&arg0), (uint *)((uintptr_t)&arg1));
 }
 
 undefined4 Environment::getWeatherRandomTime(int)
@@ -235,8 +293,9 @@ uint Environment::isLightning()
   return result;
 }
 
-void Environment::load(WorldMapData*)
+void Environment::load(WorldMapData* arg0)
 {
+  auto_009d8b34((int)((uintptr_t)this), (int)((uintptr_t)arg0));
 }
 
 void Environment::notifyLightning2Tracking(WCoord& pos, ClientActor* actor)
@@ -401,3 +460,144 @@ static_assert(offsetof(Environment_layout32, f0098_u8) == 152, "offset mismatch"
 static_assert(offsetof(Environment_layout32, _pad_004f) == 79, "offset mismatch");
 static_assert(offsetof(Environment_layout32, _pad_008a) == 138, "offset mismatch");
 static_assert(offsetof(Environment_layout32, _pad_0099) == 153, "offset mismatch");
+
+// addr=009d81d1 size=1
+
+static void auto_009d81d0(undefined4 param_1, undefined4 param_2){
+  undefined4 uVar1;
+  int iVar2;
+  undefined4 uVar3;
+  
+  uVar1 = func_0x01885094(param_2);
+  uVar1 = func_0x018852d8(uVar1,uRam009d8264);
+  uVar1 = func_0x01884ef8(uVar1,0x3e800000);
+  iVar2 = func_0x018854e4(uVar1,0);
+  if (iVar2 == 0) {
+    iVar2 = func_0x01885520(uVar1,0x3f800000);
+    if (iVar2 != 0) {
+      uVar1 = func_0x01884ef8(uVar1,0x3f800000);
+    }
+  }
+  else {
+    uVar1 = func_0x01884efc(uVar1,0x3f800000);
+  }
+  uVar3 = func_0x01885140(uVar1,uRam009d8268);
+  func_0x01885140(uVar3,uRam009d826c);
+  func_0x01884718();
+  func_0x00642568();
+  uVar3 = func_0x01884e50();
+  uVar3 = func_0x01884efc(uVar3,0x3f800000);
+  uVar3 = func_0x01885140(uVar3,0x3f000000);
+  uVar3 = func_0x01884ef8(0x3f800000,uVar3);
+  uVar3 = func_0x01884ef8(uVar3,uVar1);
+  uVar3 = func_0x018852d8(uVar3,uRam009d8270);
+  func_0x01884efc(uVar3,uVar1);
+  return;
+}
+
+
+
+
+// addr=009d899d size=1
+
+static void auto_009d899c(int param_1, undefined4 *param_2, uint *param_3){
+  int iVar1;
+  int *piVar2;
+  
+  *param_2 = *(undefined4 *)(param_1 + 0x78);
+  iVar1 = iRam009d8a28;
+  *param_3 = *(uint *)(param_1 + 0x80) & (intptr_t)~*(uint *)(param_1 + 0x80) >> 0x1f;
+  piVar2 = *(int **)(iVar1 + 0x9d89b4);
+  if (*piVar2 != 0) {
+    iVar1 = func_0x009ac2c8(*piVar2);
+    if (iVar1 == 0) {
+      iVar1 = func_0x009ac2bc(*piVar2);
+      if (iVar1 == 0) {
+        return;
+      }
+      iVar1 = *(int *)(*piVar2 + 0x18);
+    }
+    else {
+      iVar1 = *(int *)(*piVar2 + 0x18);
+    }
+    if ((iVar1 != 0) && (iVar1 = (**(code **)(**(int **)(param_1 + 4) + 8))(), iVar1 == 0)) {
+      func_0x0079bdf4(*(undefined4 *)(*piVar2 + 0x18),3);
+      iVar1 = func_0x0188556c();
+      if (0 < iVar1) {
+        if (iVar1 == 1) {
+          *param_2 = 0;
+          *param_3 = 0;
+        }
+        else if (iVar1 == 2) {
+          *param_2 = 1;
+          *param_3 = 1;
+        }
+        else if (iVar1 == 3) {
+          *param_2 = 2;
+          *param_3 = 2;
+        }
+      }
+    }
+  }
+  return;
+}
+
+
+
+
+// addr=009d8b35 size=1
+
+static void auto_009d8b34(int param_1, int param_2){
+  int iVar1;
+  undefined4 *puVar2;
+  undefined4 *puVar3;
+  undefined4 uVar4;
+  uint uVar5;
+  
+  *(undefined1 *)(param_1 + 0x4c) = *(undefined1 *)(param_2 + 0x10);
+  *(undefined1 *)(param_1 + 0x4d) = *(undefined1 *)(param_2 + 0x11);
+  *(undefined1 *)(param_1 + 0x4e) = *(undefined1 *)(param_2 + 0x12);
+  uVar5 = 0;
+  *(undefined4 *)(param_1 + 0x50) = *(undefined4 *)(param_2 + 0x14);
+  *(undefined4 *)(param_1 + 0x54) = *(undefined4 *)(param_2 + 0x18);
+  uVar4 = *(undefined4 *)(param_2 + 0x1c);
+  *(undefined4 *)(param_1 + 0x5c) = uVar4;
+  *(undefined4 *)(param_1 + 0x58) = uVar4;
+  uVar4 = *(undefined4 *)(param_2 + 0x20);
+  *(undefined4 *)(param_1 + 100) = uVar4;
+  *(undefined4 *)(param_1 + 0x60) = uVar4;
+  uVar4 = *(undefined4 *)(param_2 + 0x24);
+  *(undefined4 *)(param_1 + 0x6c) = uVar4;
+  *(undefined4 *)(param_1 + 0x68) = uVar4;
+  *(undefined4 *)(param_1 + 0x74) = *(undefined4 *)(param_2 + 0x28);
+  *(undefined4 *)(param_1 + 0x78) = *(undefined4 *)(param_2 + 0x2c);
+  *(undefined4 *)(param_1 + 0x7c) = *(undefined4 *)(param_2 + 0x30);
+  *(undefined4 *)(param_1 + 0x80) = *(undefined4 *)(param_2 + 0x34);
+  iVar1 = *(int *)(param_2 + 0x44);
+  if ((*(int *)(param_2 + 0x48) - iVar1 >> 2) * -0x55555555 != 0) {
+    do {
+      puVar2 = (undefined4 *)(iVar1 + uVar5 * 0xc);
+      puVar3 = *(undefined4 **)(param_1 + 0x90);
+      if (puVar3 == *(undefined4 **)(param_1 + 0x94)) {
+        func_0x006e4f48(param_1 + 0x8c);
+      }
+      else {
+        iVar1 = 0;
+        if (puVar3 != (undefined4 *)0x0) {
+          *puVar3 = *puVar2;
+          puVar3[1] = puVar2[1];
+          puVar3[2] = puVar2[2];
+          iVar1 = *(int *)(param_1 + 0x90);
+        }
+        *(int *)(param_1 + 0x90) = iVar1 + 0xc;
+      }
+      iVar1 = *(int *)(param_2 + 0x44);
+      uVar5 = uVar5 + 1;
+    } while (uVar5 < (uintptr_t)((*(int *)(param_2 + 0x48) - iVar1 >> 2) * -0x55555555));
+  }
+  *(undefined1 *)(param_1 + 0x98) = 1;
+  return;
+}
+
+
+

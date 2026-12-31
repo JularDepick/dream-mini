@@ -4,6 +4,21 @@
 #include "gen/game/_rebuild32.h"
 #include "gen/th_abi.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00d799c8(int param_1 = 0);
+extern "C" int func_0x009e6b78(...);
+extern "C" int func_0x018414b4(...);
+static uintptr_t iRam00d79aa8 = 0;
+
 FlyLocomotion::FlyLocomotion()
 {
 }
@@ -19,6 +34,7 @@ void FlyLocomotion::tick()
 
 void FlyLocomotion::collideWithNearbyActors()
 {
+  auto_00d799c8((int)((uintptr_t)this));
 }
 
 undefined4 FlyLocomotion::AccumulateForce(Ogre::Vector3&, Ogre::Vector3 const&)
@@ -160,3 +176,67 @@ static_assert(offsetof(FlyLocomotion_layout32, _pad_00a8) == 168, "offset mismat
 static_assert(offsetof(FlyLocomotion_layout32, _pad_0118) == 280, "offset mismatch");
 static_assert(offsetof(FlyLocomotion_layout32, _pad_0130) == 304, "offset mismatch");
 static_assert(offsetof(FlyLocomotion_layout32, _pad_0165) == 357, "offset mismatch");
+
+// addr=00d799c9 size=1
+
+static void auto_00d799c8(int param_1){
+  int *piVar1;
+  int iVar2;
+  uint uVar3;
+  undefined4 *puVar4;
+  undefined4 uVar5;
+  uint uVar6;
+  int iStack_3c;
+  int iStack_38;
+  undefined4 uStack_34;
+  int aiStack_30 [6];
+  
+  piVar1 = *(int **)(*(int *)(param_1 + 0xa4) + 0xa8);
+  aiStack_30[0] = 0;
+  aiStack_30[1] = 0;
+  aiStack_30[2] = 0;
+  aiStack_30[3] = 0;
+  aiStack_30[4] = 0;
+  aiStack_30[5] = 0;
+  (**(code **)(*piVar1 + 0x18))(piVar1,aiStack_30);
+  iStack_38 = 0;
+  aiStack_30[0] = aiStack_30[0] + -0x14;
+  uStack_34 = 0;
+  aiStack_30[2] = aiStack_30[2] + -0x14;
+  iStack_3c = 0;
+  aiStack_30[3] = aiStack_30[3] + 0x28;
+  aiStack_30[5] = aiStack_30[5] + 0x28;
+  func_0x009e6b78(*(undefined4 *)(param_1 + 0xa0),&iStack_3c,aiStack_30,
+                  *(undefined4 *)(param_1 + 0xa4));
+  if (iStack_38 - iStack_3c >> 2 != 0) {
+    uVar6 = 0;
+    do {
+      while( true ) {
+        iVar2 = (**(code **)(**(int **)(iStack_3c + uVar6 * 4) + 0x8c))();
+        if (iVar2 == 0) break;
+        (**(code **)(**(int **)(param_1 + 0xa4) + 0x34))
+                  (*(int **)(param_1 + 0xa4),*(undefined4 *)(iStack_3c + uVar6 * 4));
+        uVar6 = uVar6 + 1;
+        uVar3 = iStack_38 - iStack_3c >> 2;
+        if (uVar3 <= uVar6) goto code_r0x00d79a6a;
+      }
+      uVar6 = uVar6 + 1;
+      uVar3 = iStack_38 - iStack_3c >> 2;
+    } while (uVar6 < uVar3);
+code_r0x00d79a6a:
+    if (uVar3 != 0) goto code_r0x00d79a6e;
+  }
+  puVar4 = *(undefined4 **)(iRam00d79aa8 + 0xd79a88);
+  *(undefined4 *)(param_1 + 0x100) = *puVar4;
+  uVar5 = puVar4[2];
+  *(undefined4 *)(param_1 + 0x104) = puVar4[1];
+  *(undefined4 *)(param_1 + 0x108) = uVar5;
+code_r0x00d79a6e:
+  if (iStack_3c != 0) {
+    func_0x018414b4();
+  }
+  return;
+}
+
+
+

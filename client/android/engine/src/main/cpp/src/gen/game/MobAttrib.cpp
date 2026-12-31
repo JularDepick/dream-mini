@@ -12,6 +12,25 @@
 #include "game/mps_stubs.h"
 #include "game/phys_globals.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00cc07d8(int param_1 = 0, int param_2 = 0);
+extern "C" int func_0x006fb140(...);
+extern "C" int func_0x009de36c(...);
+extern "C" int func_0x01843798(...);
+extern "C" int func_0x01885094(...);
+extern "C" int func_0x01885140(...);
+extern "C" int func_0x01885520(...);
+static uintptr_t iRam00cc087c = 0;
+
 extern "C" ObserverEventManager *ScriptSupportMgr_EventManagerSlot();
 
 static void emitItemDamageEvent(uint32_t actor, int itemId)
@@ -187,8 +206,9 @@ undefined4 MobAttrib::getBasicArmorPoint(ATTACK_TYPE)
   return (undefined4)0;
 }
 
-void MobAttrib::init(MonsterDef const*)
+void MobAttrib::init(MonsterDef const* arg0)
 {
+  auto_00cc07d8((int)((uintptr_t)this), (int)((uintptr_t)arg0));
 }
 
 undefined4 MobAttrib::getMoveBaseSpeed(int)
@@ -396,3 +416,44 @@ static_assert(offsetof(MobAttrib_layout32, f00a4_u32) == 164, "offset mismatch")
 static_assert(offsetof(MobAttrib_layout32, f00a8_u32) == 168, "offset mismatch");
 static_assert(offsetof(MobAttrib_layout32, f00ac_ptr) == 172, "offset mismatch");
 static_assert(offsetof(MobAttrib_layout32, f00b0_ptr) == 176, "offset mismatch");
+
+// addr=00cc07d9 size=1
+
+static void auto_00cc07d8(int param_1, int param_2){
+  undefined4 uVar1;
+  int iVar2;
+  undefined4 uVar3;
+  
+  *(int *)(param_1 + 0xa8) = param_2;
+  uVar1 = func_0x01885094((intptr_t)*(short *)(param_2 + 0xf8));
+  *(undefined4 *)(param_1 + 8) = uVar1;
+  iVar2 = func_0x009de36c(*(undefined4 *)(*(int *)(param_1 + 4) + 0x90));
+  if (iVar2 != 0) {
+    uVar1 = *(undefined4 *)(param_2 + 0xfc);
+    iVar2 = func_0x01885520(uVar1,0);
+    if (iVar2 != 0) {
+      uVar3 = func_0x01885094((intptr_t)*(short *)(param_2 + 0xf8));
+      uVar1 = func_0x01885140(uVar1,uVar3);
+      *(undefined4 *)(param_1 + 8) = uVar1;
+      goto code_r0x00cc081a;
+    }
+  }
+  uVar1 = *(undefined4 *)(param_1 + 8);
+code_r0x00cc081a:
+  *(undefined4 *)(param_1 + 0xc) = uVar1;
+  uVar1 = func_0x01843798(0x1c);
+  func_0x006fb140(uVar1,6,0,0);
+  *(undefined4 *)(param_1 + 0xac) = uVar1;
+  iVar2 = iRam00cc087c;
+  if (0 < *(int *)(param_2 + iRam00cc087c)) {
+    uVar1 = func_0x01843798(0x1c);
+    func_0x006fb140(uVar1,*(undefined4 *)(param_2 + iVar2),0,0);
+    *(undefined4 *)(param_1 + 0xb0) = uVar1;
+  }
+  uVar1 = func_0x01885094(*(undefined4 *)(*(int *)(param_1 + 0xa8) + 0x440));
+  *(undefined4 *)(param_1 + 0xa4) = uVar1;
+  return;
+}
+
+
+

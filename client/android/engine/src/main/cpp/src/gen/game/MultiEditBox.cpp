@@ -147,6 +147,21 @@ static inline size_t r52_strlen(uintptr_t s) { return ::strlen((char const *)s);
 #include <cstdlib>
 #include <cmath>
 #include <new>
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00f2fa74(int param_1 = 0, int param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0, undefined4 param_5 = 0, undefined4 param_6 = 0, undefined4 param_7 = 0, undefined4 param_8 = 0, undefined4 param_9 = 0);
+extern "C" int func_0x00642430(...);
+extern "C" int func_0x00f2f6cc(...);
+extern "C" int func_0x00f2f8a0(...);
 // 原库 0x006423b8 为 PLT memcmp; 解析自 temp/r34plt/PLT.tsv.
 template <typename A, typename B, typename C> static inline int r53_memcmp(A a, B b, C n) { return ::memcmp((void const *)(uintptr_t)a, (void const *)(uintptr_t)b, (size_t)n); }
 // 原库 0x0064237c 为 PLT memcpy; 解析自 temp/r34plt/PLT.tsv.
@@ -1521,8 +1536,9 @@ undefined4 MultiEditBox::InputRawChar(char const*, int)
 }
 
 // ---- InsertRichChar @ 00f2fa74
-void MultiEditBox::InsertRichChar(int, stRichChar)
+void MultiEditBox::InsertRichChar(int arg0, stRichChar arg1)
 {
+  auto_00f2fa74((int)((uintptr_t)this), (int)((uintptr_t)(arg0)), (undefined4)((uintptr_t)&arg1));
 }
 
 // ---- IsCursorVisible @ 00f2dfec
@@ -2103,3 +2119,71 @@ static_assert(offsetof(MultiEditBox_layout32, f01d8_u32) == 472, "offset mismatc
 static_assert(offsetof(MultiEditBox_layout32, f01dc_u32) == 476, "offset mismatch");
 static_assert(offsetof(MultiEditBox_layout32, f01e0_u8) == 480, "offset mismatch");
 static_assert(offsetof(MultiEditBox_layout32, f01e4_u32) == 484, "offset mismatch");
+
+// addr=00f2fa75 size=1
+
+static void auto_00f2fa74(int param_1, int param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5, undefined4 param_6, undefined4 param_7, undefined4 param_8, undefined4 param_9){
+  undefined4 uVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  undefined4 *puVar4;
+  int iVar5;
+  code *UNRECOVERED_JUMPTABLE;
+  bool bVar6;
+  undefined4 uStack_8;
+  undefined4 uStack_4;
+  
+  uStack_8 = param_3;
+  uStack_4 = param_4;
+  if (-1 < param_2) {
+    iVar5 = *(int *)(param_1 + 0x1a4);
+    puVar4 = *(undefined4 **)(param_1 + 0x1a8);
+    if (param_2 <= ((intptr_t)puVar4 - iVar5 >> 2) * -0x49249249) {
+      if (param_2 <= *(int *)(param_1 + 0x1b8)) {
+        *(int *)(param_1 + 0x1b8) = *(int *)(param_1 + 0x1b8) + 1;
+      }
+      if (param_2 <= *(int *)(param_1 + 0x1bc)) {
+        *(int *)(param_1 + 0x1bc) = *(int *)(param_1 + 0x1bc) + 1;
+      }
+      iVar2 = func_0x00642430((intptr_t)&param_7 + 1);
+      *(int *)(param_1 + 0x16c) = iVar2 + *(int *)(param_1 + 0x16c);
+      puVar3 = (undefined4 *)(iVar5 + param_2 * 0x1c);
+      bVar6 = puVar4 != *(undefined4 **)(param_1 + 0x1ac);
+      if (puVar4 == puVar3) {
+        if (bVar6) {
+          iVar5 = 0;
+          if (puVar4 != (undefined4 *)0x0) {
+            *puVar4 = uStack_8;
+            puVar4[1] = uStack_4;
+            puVar4[2] = param_5;
+            puVar4[3] = param_6;
+            puVar4[4] = param_7;
+            puVar4[5] = param_8;
+            puVar4[6] = param_9;
+            iVar5 = *(int *)(param_1 + 0x1a8);
+          }
+          *(int *)(param_1 + 0x1a8) = iVar5 + 0x1c;
+          uVar1 = 1;
+          goto code_r0x00f2faae;
+        }
+      }
+      else if (bVar6) {
+        func_0x00f2f6cc();
+        uVar1 = 1;
+        goto code_r0x00f2faae;
+      }
+      func_0x00f2f8a0(param_1 + 0x1a4,puVar3,&uStack_8);
+      uVar1 = 1;
+      goto code_r0x00f2faae;
+    }
+  }
+  uVar1 = 0;
+code_r0x00f2faae:
+                    /* WARNING: Could not recover jumptable at 0x00f2fab6. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*UNRECOVERED_JUMPTABLE)(uVar1);
+  return;
+}
+
+
+

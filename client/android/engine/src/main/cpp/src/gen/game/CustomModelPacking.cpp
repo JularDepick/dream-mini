@@ -12,6 +12,51 @@
 #include "gen/render/Ogre_ScriptVM.h"
 #include "game/gp8_rt.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_0074bcfc(int param_1 = 0);
+extern "C" int func_0x007483d4(...);
+extern "C" int func_0x0074b970(...);
+extern "C" int func_0x0074cc78(...);
+extern "C" int func_0x00a37990(...);
+extern "C" int FUN_00a3795c(...);
+extern "C" int FUN_00a3796c(...);
+static uintptr_t iRam0074bdd4 = 0;
+static uintptr_t iRam0074bdd8 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_0074b280(undefined4 param_1 = 0, undefined4 param_2 = 0, int param_3 = 0);
+extern "C" int func_0x00846d38(...);
+extern "C" int func_0x00849634(...);
+extern "C" int func_0x00907fe0(...);
+extern "C" int func_0x00908038(...);
+extern "C" int func_0x009ac804(...);
+extern "C" int func_0x00ee677c(...);
+extern "C" int func_0x00ee6be8(...);
+static uintptr_t iRam0074b32c = 0;
+static uintptr_t iRam0074b330 = 0;
+static uintptr_t iRam0074b334 = 0;
+static uintptr_t iRam0074b33c = 0;
+static uintptr_t iRam0074b340 = 0;
+static uintptr_t uRam0074b338 = 0;
+
 namespace {
 
 // ---- 4 字节句柄槽解码 ----
@@ -202,8 +247,9 @@ CustomModelPacking::lineFrameModelShow(bool a1)
   }
 }
 
-void CustomModelPacking::notifyCreateResult(int, int)
+void CustomModelPacking::notifyCreateResult(int arg0, int arg1)
 {
+  auto_0074b280((undefined4)((uintptr_t)this), (undefined4)((uintptr_t)(arg0)), (int)((uintptr_t)(arg1)));
 }
 
 undefined4 CustomModelPacking::onInputEvent(Ogre::InputEvent const&)
@@ -330,6 +376,7 @@ void CustomModelPacking::startPacking()
 
 void CustomModelPacking::tick()
 {
+  auto_0074bcfc((int)((uintptr_t)this));
 }
 
 // ---- update @ 00747380 ----
@@ -371,3 +418,99 @@ static_assert(offsetof(CustomModelPacking_layout32, f005c_u32) == 92, "offset mi
 static_assert(offsetof(CustomModelPacking_layout32, f0060_u32) == 96, "offset mismatch");
 static_assert(offsetof(CustomModelPacking_layout32, _pad_0005) == 5, "offset mismatch");
 static_assert(offsetof(CustomModelPacking_layout32, _pad_004d) == 77, "offset mismatch");
+
+// addr=0074b281 size=1
+
+static void auto_0074b280(undefined4 param_1, undefined4 param_2, int param_3){
+  int *piVar1;
+  int iVar2;
+  undefined4 uVar3;
+  undefined1 auStack_24 [8];
+  uint uStack_1c;
+  undefined4 uStack_14;
+  
+  if (param_3 == 0) {
+    iVar2 = func_0x00ee6be8();
+    if (iVar2 != 0) {
+      uVar3 = func_0x00ee6be8();
+      func_0x00ee677c(uVar3,iRam0074b33c + 0x74b31a,iRam0074b340 + 0x74b31c,param_2);
+    }
+  }
+  else if (((**(int **)(iRam0074b32c + 0x74b290) == 0) ||
+           (piVar1 = (int *)func_0x009ac804(**(int **)(iRam0074b32c + 0x74b290),param_3),
+           piVar1 == (int *)0x0)) || (iVar2 = (**(code **)(*piVar1 + 0x300))(), iVar2 == 0)) {
+    func_0x00907fe0(auStack_24);
+    uStack_1c = uStack_1c | 1;
+    uStack_14 = param_2;
+    uVar3 = func_0x00846d38();
+    func_0x00849634(uVar3,param_3,uRam0074b338,auStack_24,0,1,3,1,0);
+    func_0x00908038(auStack_24);
+  }
+  else {
+    iVar2 = func_0x00ee6be8();
+    if (iVar2 != 0) {
+      uVar3 = func_0x00ee6be8();
+      func_0x00ee677c(uVar3,iRam0074b330 + 0x74b2c4,iRam0074b334 + 0x74b2c6,param_2);
+    }
+  }
+  return;
+}
+
+
+
+
+// addr=0074bcfd size=1
+
+static void auto_0074bcfc(int param_1){
+  int iVar1;
+  int iVar2;
+  undefined1 auStack_3c [4];
+  int iStack_38;
+  undefined4 uStack_34;
+  undefined4 uStack_30;
+  int iStack_2c;
+  int iStack_28;
+  undefined4 uStack_24;
+  undefined4 uStack_20;
+  int aiStack_1c [2];
+  
+  iVar2 = iRam0074bdd4 + 0x74bd08;
+  if ((*(char *)(param_1 + 4) != '\0') && (*(int *)(param_1 + 8) != 0)) {
+    func_0x0074cc78();
+  }
+  if (*(int *)(param_1 + 0x50) != 0) {
+    iVar1 = *(int *)(param_1 + 0x54);
+    if (iVar1 < 0) {
+      *(undefined4 *)(param_1 + 0x54) = 10;
+      func_0x007483d4(&iStack_38);
+      if (iStack_38 < 1) {
+        iVar2 = *(int *)(iVar2 + iRam0074bdd8);
+      }
+      else {
+        iStack_28 = iStack_38;
+        uStack_24 = uStack_34;
+        uStack_20 = uStack_30;
+        func_0x00a37990(aiStack_1c,&iStack_2c);
+        func_0x0074b970(param_1,&iStack_28);
+        iVar2 = *(int *)(iVar2 + iRam0074bdd8);
+        if ((aiStack_1c[0] + -0xc != iVar2) &&
+           (iVar1 = FUN_00a3795c(aiStack_1c[0] + -4,0xffffffff), iVar1 < 1)) {
+          FUN_00a3796c(aiStack_1c[0] + -0xc,auStack_3c);
+        }
+      }
+      if ((iStack_2c + -0xc == iVar2) ||
+         (iVar2 = FUN_00a3795c(iStack_2c + -4,0xffffffff), 0 < iVar2)) {
+        iVar1 = *(int *)(param_1 + 0x54);
+      }
+      else {
+        FUN_00a3796c(iStack_2c + -0xc,&iStack_28);
+        iVar1 = *(int *)(param_1 + 0x54);
+      }
+    }
+    *(int *)(param_1 + 0x54) = iVar1 + -1;
+  }
+  return;
+}
+
+
+

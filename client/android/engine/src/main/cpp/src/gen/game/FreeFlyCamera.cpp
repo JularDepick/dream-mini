@@ -5,6 +5,26 @@
 #include "gen/render/Ogre_Vector3.h"
 #include "gen/render/Ogre_Quaternion.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_0072b428(int param_1 = 0);
+extern "C" int func_0x0072b868(...);
+extern "C" int func_0x0072b8bc(...);
+extern "C" int func_0x00a37b54(...);
+extern "C" int func_0x00a37dc8(...);
+extern "C" int func_0x00a37e74(...);
+static uintptr_t iRam0072b4c8 = 0;
+static uintptr_t uRam0072b4c0 = 0;
+static uintptr_t uRam0072b4c4 = 0;
+
 FreeFlyCamera::FreeFlyCamera()
 {
   *(uint32_t *)((char *)this + 0x8) = 0;
@@ -58,6 +78,7 @@ void FreeFlyCamera::lerpCamera(Ogre::Vector3 a1, Ogre::Quaternion a2, float a3, 
 
 void FreeFlyCamera::onSwitchTo()
 {
+  auto_0072b428((int)((uintptr_t)this));
 }
 
 // ---- translateCamera @ 0072b4d0
@@ -94,3 +115,47 @@ static_assert(offsetof(FreeFlyCamera_layout32, f005c_u32) == 92, "offset mismatc
 static_assert(offsetof(FreeFlyCamera_layout32, f0060_u32) == 96, "offset mismatch");
 static_assert(offsetof(FreeFlyCamera_layout32, f0064_u32) == 100, "offset mismatch");
 static_assert(offsetof(FreeFlyCamera_layout32, _pad_003d) == 61, "offset mismatch");
+
+// addr=0072b429 size=1
+
+static void auto_0072b428(int param_1){
+  undefined4 uVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  undefined4 *puVar4;
+  int *piVar5;
+  int iVar6;
+  undefined4 *puVar7;
+  undefined8 uVar8;
+  int iStack_30;
+  int iStack_2c;
+  int iStack_28;
+  undefined4 uStack_24;
+  
+  puVar7 = *(undefined4 **)(param_1 + 4);
+  puVar4 = (undefined4 *)(iRam0072b4c8 + 0x72b442);
+  func_0x0072b8bc(&iStack_30,*(undefined4 *)(*(int *)(param_1 + 0xc) + 0x14));
+  piVar5 = (int *)*puVar4;
+  uVar8 = func_0x00a37b54(iStack_2c - piVar5[1]);
+  func_0x00a37e74((intptr_t)uVar8,(intptr_t)((ulonglong)uVar8 >> 0x20),uRam0072b4c0,uRam0072b4c4);
+  uVar1 = func_0x00a37dc8();
+  uVar8 = func_0x00a37b54(iStack_28 - piVar5[2]);
+  func_0x00a37e74((intptr_t)uVar8,(intptr_t)((ulonglong)uVar8 >> 0x20),uRam0072b4c0,uRam0072b4c4);
+  uVar2 = func_0x00a37dc8();
+  uVar8 = func_0x00a37b54(iStack_30 - *piVar5);
+  func_0x00a37e74((intptr_t)uVar8,(intptr_t)((ulonglong)uVar8 >> 0x20),uRam0072b4c0,uRam0072b4c4);
+  uVar3 = func_0x00a37dc8();
+  puVar7[1] = uVar1;
+  *puVar7 = uVar3;
+  puVar7[2] = uVar2;
+  iVar6 = *(int *)(param_1 + 4);
+  func_0x0072b868(&iStack_30,*(undefined4 *)(*(int *)(param_1 + 0xc) + 0x14));
+  *(int *)(iVar6 + 0xc) = iStack_30;
+  *(int *)(iVar6 + 0x10) = iStack_2c;
+  *(int *)(iVar6 + 0x14) = iStack_28;
+  *(undefined4 *)(iVar6 + 0x18) = uStack_24;
+  return;
+}
+
+
+

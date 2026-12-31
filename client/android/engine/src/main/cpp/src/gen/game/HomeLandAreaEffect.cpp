@@ -6,6 +6,38 @@
 #include "gen/game/SceneEffectManager.h"
 #include "gen/gnustl_abi.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00e27aa4(int param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0, undefined4 param_5 = 0, undefined4 param_6 = 0);
+extern "C" int func_0x00e1f740(...);
+extern "C" int func_0x018414b4(...);
+extern "C" int func_0x01843798(...);
+extern "C" char UndefinedInstruction[];
+static uintptr_t uRam00e27b74 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00e2828c(int param_1 = 0, undefined4 param_2 = 0);
+extern "C" int func_0x00e27ff4(...);
+extern "C" int func_0x0185ead8(...);
+extern "C" int FUN_00e27b9c(...);
+
 // ---- HomeLandAreaEffect @ 0x00e27a64 ----
 HomeLandAreaEffect::HomeLandAreaEffect()
 {
@@ -74,12 +106,14 @@ void HomeLandAreaEffect::ClearAreaFrame()
   }
 }
 
-void HomeLandAreaEffect::CreateAreaFrame(SceneEffectManager*)
+void HomeLandAreaEffect::CreateAreaFrame(SceneEffectManager* arg0)
 {
+  auto_00e2828c((int)((uintptr_t)this), (undefined4)((uintptr_t)arg0));
 }
 
-void HomeLandAreaEffect::CreateSceneEffect(SceneEffectManager*, int, int, int, int)
+void HomeLandAreaEffect::CreateSceneEffect(SceneEffectManager* arg0, int arg1, int arg2, int arg3, int arg4)
 {
+  auto_00e27aa4((int)((uintptr_t)this), (undefined4)((uintptr_t)arg0), (undefined4)((uintptr_t)(arg1)), (undefined4)((uintptr_t)(arg2)), (undefined4)((uintptr_t)(arg3)), (undefined4)((uintptr_t)(arg4)));
 }
 
 void HomeLandAreaEffect::InsertSceneEffectBuffer(int, int, int, int)
@@ -147,3 +181,157 @@ static_assert(offsetof(HomeLandAreaEffect_layout32, f0044_ptr) == 68, "offset mi
 static_assert(offsetof(HomeLandAreaEffect_layout32, f0048_ptr) == 72, "offset mismatch");
 static_assert(offsetof(HomeLandAreaEffect_layout32, f004c_u32) == 76, "offset mismatch");
 static_assert(offsetof(HomeLandAreaEffect_layout32, _pad_0020) == 32, "offset mismatch");
+
+// addr=00e2828d size=1
+
+static void auto_00e2828c(int param_1, undefined4 param_2){
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  
+  iVar2 = *(int *)(param_1 + 0x2c);
+  *(undefined4 *)(param_1 + 0x3c) = *(undefined4 *)(param_1 + 0x38);
+  do {
+    if (iVar2 == param_1 + 0x24) {
+      FUN_00e27b9c(param_1,param_2);
+      return;
+    }
+    iVar3 = *(int *)(iVar2 + 0x10) * 0x10;
+    iVar4 = *(int *)(iVar2 + 0x14) * 0x10;
+    iVar5 = iVar3 + 0xf;
+    iVar6 = iVar4 + 0xf;
+    if (*(char *)(iVar2 + 0x18) != '\0') {
+      iVar1 = iVar6;
+      if (*(char *)(iVar2 + 0x1a) == '\0') {
+        iVar1 = iVar4 + 0x10;
+      }
+      func_0x00e27ff4(param_1,iVar3,iVar3,iVar4 - (uintptr_t)(*(char *)(iVar2 + 0x1b) == '\0'),iVar1);
+    }
+    if (*(char *)(iVar2 + 0x19) == '\0') {
+      if (*(char *)(iVar2 + 0x1a) != '\0') {
+code_r0x00e282de:
+        iVar1 = iVar3 + 0x10;
+code_r0x00e282e2:
+        func_0x00e27ff4(param_1,iVar3 - (uintptr_t)(*(char *)(iVar2 + 0x18) == '\0'),iVar1,iVar6,iVar6);
+      }
+    }
+    else {
+      iVar1 = iVar6;
+      if (*(char *)(iVar2 + 0x1a) == '\0') {
+        iVar1 = iVar4 + 0x10;
+      }
+      func_0x00e27ff4(param_1,iVar5,iVar5,iVar4 - (uintptr_t)(*(char *)(iVar2 + 0x1b) == '\0'),iVar1);
+      if (*(char *)(iVar2 + 0x1a) != '\0') {
+        iVar1 = iVar5;
+        if (*(char *)(iVar2 + 0x19) == '\0') goto code_r0x00e282de;
+        goto code_r0x00e282e2;
+      }
+    }
+    if (*(char *)(iVar2 + 0x1b) != '\0') {
+      if (*(char *)(iVar2 + 0x19) == '\0') {
+        iVar5 = iVar3 + 0x10;
+      }
+      func_0x00e27ff4(param_1,iVar3 - (uintptr_t)(*(char *)(iVar2 + 0x18) == '\0'),iVar5,iVar4,iVar4);
+    }
+    iVar2 = func_0x0185ead8(iVar2);
+  } while( true );
+}
+
+
+
+
+// addr=00e27aa5 size=1
+
+static void auto_00e27aa4(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5, undefined4 param_6){
+  int iVar1;
+  int *piVar2;
+  int *piVar3;
+  int *piVar4;
+  int iVar5;
+  uint uVar6;
+  int *piVar7;
+  uint uVar8;
+  int *piVar9;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
+  undefined4 uStack_28;
+  undefined4 uStack_24;
+  undefined4 uStack_20;
+  undefined4 uStack_1c;
+  
+  uStack_28 = param_5;
+  uStack_2c = *(undefined4 *)(param_1 + 0x1c);
+  uStack_1c = param_6;
+  uStack_30 = param_3;
+  uStack_24 = param_4;
+  uStack_20 = uStack_2c;
+  iVar1 = func_0x00e1f740(param_2,&uStack_30,&uStack_24,*(undefined4 *)(param_1 + 0x18),
+                          *(undefined4 *)(param_1 + 0x14));
+  if (iVar1 == 0) {
+    return;
+  }
+  piVar4 = *(int **)(param_1 + 0x48);
+  piVar3 = *(int **)(param_1 + 0x4c);
+  if (piVar3 != piVar4) {
+    iVar5 = 0;
+    if (piVar4 != (int *)0x0) {
+      *piVar4 = iVar1;
+      iVar5 = *(int *)(param_1 + 0x48);
+    }
+    *(int *)(param_1 + 0x48) = iVar5 + 4;
+    return;
+  }
+  piVar4 = *(int **)(param_1 + 0x44);
+  uVar6 = (intptr_t)piVar3 - (intptr_t)piVar4 >> 2;
+  if (uVar6 == 0) {
+    iVar5 = 4;
+  }
+  else {
+    uVar8 = uVar6 * 2;
+    iVar5 = -4;
+    if ((uVar6 <= uVar8) && (uVar8 <= uRam00e27b74)) {
+      iVar5 = uVar6 << 3;
+      piVar9 = (int *)&UndefinedInstruction;
+      piVar2 = (int *)0x0;
+      if (uVar8 == 0) goto code_r0x00e27b12;
+    }
+  }
+  piVar2 = (int *)func_0x01843798(iVar5);
+  piVar9 = piVar2 + 1;
+  piVar4 = *(int **)(param_1 + 0x44);
+  piVar3 = *(int **)(param_1 + 0x48);
+code_r0x00e27b12:
+  piVar7 = (int *)((intptr_t)piVar2 + ((intptr_t)piVar3 - (intptr_t)piVar4));
+  if (piVar7 != (int *)0x0) {
+    *piVar7 = iVar1;
+    piVar4 = *(int **)(param_1 + 0x44);
+    piVar3 = *(int **)(param_1 + 0x48);
+  }
+  if (piVar3 != piVar4) {
+    piVar9 = piVar4;
+    piVar7 = piVar2;
+    do {
+      if (piVar7 != (int *)0x0) {
+        *piVar7 = *piVar9;
+      }
+      piVar9 = piVar9 + 1;
+      piVar7 = piVar7 + 1;
+    } while (piVar3 != piVar9);
+    piVar9 = piVar4 + 1;
+    piVar4 = *(int **)(param_1 + 0x44);
+    piVar9 = (int *)(((intptr_t)piVar3 - (intptr_t)piVar9 & 0xfffffffcU) + 8 + (intptr_t)piVar2);
+  }
+  if (piVar4 != (int *)0x0) {
+    func_0x018414b4();
+  }
+  *(int **)(param_1 + 0x44) = piVar2;
+  *(int **)(param_1 + 0x48) = piVar9;
+  *(int *)(param_1 + 0x4c) = (intptr_t)piVar2 + iVar5;
+  return;
+}
+
+
+

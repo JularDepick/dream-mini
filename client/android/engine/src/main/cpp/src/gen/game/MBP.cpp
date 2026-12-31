@@ -8,6 +8,30 @@
 #include "gen/physics/physx_shdfnd_Array.h"
 #include "gen/th_abi.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_01317fa4(int param_1 = 0, uint param_2 = 0, uint param_3 = 0, uint param_4 = 0);
+extern "C" int func_0x0064237c(...);
+extern "C" int func_0x0064240c(...);
+extern "C" int func_0x013152ac(...);
+extern "C" int func_0x01317c28(...);
+extern "C" int func_0x01317dec(...);
+extern "C" int func_0x0162f2a8(...);
+static uintptr_t iRam01320758 = 0;
+static uintptr_t iRam0132075c = 0;
+static uintptr_t iRam01320760 = 0;
+static uintptr_t iRam01320764 = 0;
+static uintptr_t iRam01320768 = 0;
+static uintptr_t iRam0132076c = 0;
+
 namespace {
 /* MBP 区域记录 0x28 字节: +0x1c 区域对象指针槽 (与 BroadPhaseMBP::getRegions 视图一致). */
 struct MBPRegionRecordView
@@ -138,8 +162,9 @@ void MBP::populateNewRegion(physx::Bp::IAABB const&, Region*, unsigned int, phys
 {
 }
 
-void MBP::preallocate(unsigned int, unsigned int, unsigned int)
+void MBP::preallocate(unsigned int arg0, unsigned int arg1, unsigned int arg2)
 {
+  auto_01317fa4((int)((uintptr_t)this), (uint)((uintptr_t)(arg0)), (uint)((uintptr_t)(arg1)), (uint)((uintptr_t)(arg2)));
 }
 
 // ---- prepareOverlaps @ 0x0131a7bc ----
@@ -252,3 +277,127 @@ static_assert(offsetof(MBP_layout32, _pad_031d) == 797, "offset mismatch");
 static_assert(offsetof(MBP_layout32, _pad_041a) == 1050, "offset mismatch");
 static_assert(offsetof(MBP_layout32, _pad_041e) == 1054, "offset mismatch");
 static_assert(offsetof(MBP_layout32, _pad_0c6c) == 3180, "offset mismatch");
+
+// addr=01317fa4 size=1
+
+static void auto_01317fa4(int param_1, uint param_2, uint param_3, uint param_4){
+  uint *puVar1;
+  int *piVar2;
+  undefined4 *puVar3;
+  undefined4 uVar4;
+  uint uVar5;
+  uint uVar6;
+  int iVar7;
+  int iVar8;
+  int iVar9;
+  int iVar10;
+  
+  if ((param_2 != 0) &&
+     (*(undefined4 *)(param_1 + 0x10) = 0, (*(uint *)(param_1 + 0x14) & 0x7fffffff) < param_2)) {
+    func_0x01317c28(param_1 + 0xc);
+  }
+  if (param_3 != 0) {
+    *(undefined4 *)(param_1 + 0x1c) = 0;
+    if ((*(uint *)(param_1 + 0x20) & 0x7fffffff) < param_3) {
+      func_0x01317dec(param_1 + 0x18,param_3);
+    }
+    func_0x013152ac(param_1 + 0x1078,param_3);
+    func_0x0064240c(*(undefined4 *)(param_1 + 0x1078),0,*(int *)(param_1 + 0x107c) << 2);
+  }
+  puVar1 = (uint *)(param_1 + 0x24);
+  if (param_4 == 0) {
+    return;
+  }
+  if ((param_4 - 1 & param_4) == 0) {
+    *puVar1 = param_4;
+    *(uint *)(param_1 + 0x28) = param_4 - 1;
+    *(uint *)(param_1 + 0x3c) = param_4;
+  }
+  else {
+    param_4 = param_4 | param_4 >> 1;
+    param_4 = param_4 | param_4 >> 2;
+    param_4 = param_4 | param_4 >> 4;
+    param_4 = param_4 | param_4 >> 8;
+    param_4 = param_4 | param_4 >> 0x10;
+    uVar5 = param_4 + 1;
+    *puVar1 = uVar5;
+    *(uint *)(param_1 + 0x28) = param_4;
+    *(uint *)(param_1 + 0x3c) = uVar5;
+  }
+  iVar7 = *(int *)(param_1 + 0x30);
+  if (iVar7 != 0) {
+    piVar2 = (int *)func_0x0162f2a8();
+    (**(code **)(*piVar2 + 0xc))(piVar2,iVar7);
+    *(undefined4 *)(param_1 + 0x30) = 0;
+  }
+  uVar5 = *puVar1;
+  if (uVar5 << 2 == 0) {
+    uVar4 = 0;
+  }
+  else {
+    piVar2 = (int *)func_0x0162f2a8();
+    uVar4 = (**(code **)(*piVar2 + 8))
+                      (piVar2,uVar5 << 2,iRam01320758 + 0x1320644,iRam0132075c + 0x132064c,0x53);
+    uVar5 = *puVar1;
+  }
+  *(undefined4 *)(param_1 + 0x30) = uVar4;
+  if (uVar5 == 0) {
+    uVar4 = 0;
+    iVar7 = 0;
+  }
+  else {
+    func_0x0064240c(uVar4,0xff,uVar5 << 2);
+    uVar5 = *puVar1;
+    uVar4 = 0;
+    if (uVar5 << 3 != 0) {
+      piVar2 = (int *)func_0x0162f2a8();
+      uVar4 = (**(code **)(*piVar2 + 8))
+                        (piVar2,uVar5 << 3,iRam01320768 + 0x132073c,iRam0132076c + 0x1320740,0x57);
+      uVar5 = *puVar1;
+    }
+    iVar7 = 0;
+    if (uVar5 << 2 != 0) {
+      piVar2 = (int *)func_0x0162f2a8();
+      iVar7 = (**(code **)(*piVar2 + 8))
+                        (piVar2,uVar5 << 2,iRam01320760 + 0x1320708,iRam01320764 + 0x132070c,0x58);
+    }
+  }
+  if ((*(int *)(param_1 + 0x2c) != 0) &&
+     (func_0x0064237c(uVar4,*(undefined4 *)(param_1 + 0x38),*(int *)(param_1 + 0x2c) << 3),
+     *(int *)(param_1 + 0x2c) != 0)) {
+    iVar9 = *(int *)(param_1 + 0x38);
+    uVar5 = 0;
+    iVar10 = *(int *)(param_1 + 0x30);
+    puVar3 = (undefined4 *)(iVar7 + -4);
+    iVar8 = iVar9;
+    do {
+      piVar2 = (int *)(iVar8 + 4);
+      iVar8 = iVar8 + 8;
+      uVar6 = ((uintptr_t)*(ushort *)(uVar5 * 8 + iVar9) | *piVar2 << 0x10) * -0x7fff - 1;
+      uVar6 = (uVar6 ^ uVar6 >> 10) * 9;
+      uVar6 = (uVar6 ^ uVar6 >> 6) * -0x7ff - 1;
+      uVar6 = (uVar6 ^ uVar6 >> 0x10) & *(uint *)(param_1 + 0x28);
+      puVar3 = puVar3 + 1;
+      *puVar3 = *(undefined4 *)(iVar10 + uVar6 * 4);
+      *(uint *)(iVar10 + uVar6 * 4) = uVar5;
+      uVar5 = uVar5 + 1;
+    } while (uVar5 < *(uint *)(param_1 + 0x2c));
+  }
+  iVar8 = *(int *)(param_1 + 0x34);
+  if (iVar8 != 0) {
+    piVar2 = (int *)func_0x0162f2a8();
+    (**(code **)(*piVar2 + 0xc))(piVar2,iVar8);
+    *(undefined4 *)(param_1 + 0x34) = 0;
+  }
+  iVar8 = *(int *)(param_1 + 0x38);
+  if (iVar8 != 0) {
+    piVar2 = (int *)func_0x0162f2a8();
+    (**(code **)(*piVar2 + 0xc))(piVar2,iVar8);
+  }
+  *(undefined4 *)(param_1 + 0x38) = uVar4;
+  *(int *)(param_1 + 0x34) = iVar7;
+  return;
+}
+
+
+

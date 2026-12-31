@@ -6,6 +6,24 @@
 #include "gen/game/BlockTickMgr.h"
 #include "gen/game/WCoord.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00dae73c(int param_1 = 0, int *param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0);
+extern "C" int func_0x006c615c(...);
+extern "C" int func_0x00d9647c(...);
+extern "C" int func_0x00dacc08(...);
+extern "C" int func_0x00dae6e8(...);
+extern "C" int FUN_00dad1e8(...);
+static uintptr_t iRam00dae7ec = 0;
+
 FlowFluidMaterial::FlowFluidMaterial()
 {
   *(uint32_t *)((char *)this + 0xbc) = 0;
@@ -60,8 +78,9 @@ int FlowFluidMaterial::calculateFlowCost(World*, WCoord const&, int, int)
   return (int)0;
 }
 
-void FlowFluidMaterial::flowIntoBlock(World*, WCoord const&, int)
+void FlowFluidMaterial::flowIntoBlock(World* arg0, WCoord const& arg1, int arg2)
 {
+  auto_00dae73c((int)((uintptr_t)this), (int *)((uintptr_t)arg0), (undefined4)((uintptr_t)&arg1), (undefined4)((uintptr_t)(arg2)));
 }
 
 void FlowFluidMaterial::getOptimalFlowDirections(bool*, World*, WCoord const&)
@@ -109,3 +128,40 @@ static_assert(offsetof(FlowFluidMaterial_layout32, _pad_000c) == 12, "offset mis
 static_assert(offsetof(FlowFluidMaterial_layout32, _pad_002f) == 47, "offset mismatch");
 static_assert(offsetof(FlowFluidMaterial_layout32, _pad_006c) == 108, "offset mismatch");
 static_assert(offsetof(FlowFluidMaterial_layout32, _pad_008c) == 140, "offset mismatch");
+
+// addr=00dae73d size=1
+
+static void auto_00dae73c(int param_1, int *param_2, undefined4 param_3, undefined4 param_4){
+  int iVar1;
+  int iVar2;
+  int *piVar3;
+  undefined4 uVar4;
+  code *pcVar5;
+  
+  iVar1 = (**(code **)(*param_2 + 0x3c))(param_2,param_3);
+  iVar2 = func_0x00dae6e8(param_1,param_2,param_3);
+  if (iVar2 == 0) {
+    if (iVar1 == 0x4b0) {
+      func_0x00d9647c(param_2,param_3);
+    }
+  }
+  else {
+    if (0 < iVar1) {
+      iVar2 = func_0x00dacc08(param_1,*(undefined4 *)(param_1 + 8));
+      if (iVar2 == 0) {
+        piVar3 = (int *)func_0x006c615c(**(undefined4 **)(iRam00dae7ec + 0xdae7bc),iVar1);
+        pcVar5 = *(code **)(*piVar3 + 0xf0);
+        uVar4 = (**(code **)(*param_2 + 0x40))(param_2,param_3);
+        (*pcVar5)(piVar3,param_2,param_3,uVar4,1,0x3f800000);
+      }
+      else {
+        FUN_00dad1e8(param_1,param_2,param_3);
+      }
+    }
+    (**(code **)(*param_2 + 0x44))(param_2,param_3,*(undefined4 *)(param_1 + 8),param_4,3,0);
+  }
+  return;
+}
+
+
+

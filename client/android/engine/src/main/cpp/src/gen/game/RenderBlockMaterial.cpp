@@ -2,6 +2,57 @@
 // class: RenderBlockMaterial
 #include "gen/game/RenderBlockMaterial.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_006f66dc(int param_1 = 0, int param_2 = 0, undefined4 param_3 = 0);
+extern "C" int func_0x00a37e58(...);
+extern "C" int FUN_00ea7038(...);
+extern "C" int FUN_00ea7180(...);
+static uintptr_t iRam006f6758 = 0;
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_006f6678(int param_1 = 0, undefined4 param_2 = 0, undefined4 param_3 = 0, undefined4 param_4 = 0);
+extern "C" int func_0x006f5e44(...);
+extern "C" int func_0x00a37d90(...);
+extern "C" int func_0x00e74ce4(...);
+extern "C" int func_0x00e7e8f4(...);
+extern "C" int FUN_00a37b20(...);
+
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_006f7784(int param_1 = 0, uint param_2 = 0);
+extern "C" int func_0x006c64f0(...);
+extern "C" int func_0x006f5df8(...);
+extern "C" int FUN_006f76b0(...);
+extern "C" int FUN_00a379c4(...);
+static uintptr_t iRam006f7858 = 0;
+static uintptr_t iRam006f785c = 0;
+
 RenderBlockMaterial::RenderBlockMaterial()
 {
   *(uint32_t *)((char *)this + 0x8) = 0;
@@ -42,8 +93,9 @@ void RenderBlockMaterial::gainResource(unsigned int)
 {
 }
 
-void RenderBlockMaterial::gcResource(bool)
+void RenderBlockMaterial::gcResource(bool arg0)
 {
+  auto_006f7784((int)((uintptr_t)this), (uint)((uintptr_t)(arg0)));
 }
 
 undefined4 RenderBlockMaterial::loadBlockTex(char const*, int)
@@ -76,12 +128,14 @@ int RenderBlockMaterial::loadBlockTexture(char const*, GameMod*, int, char const
   return (int)0;
 }
 
-void RenderBlockMaterial::setTextureFrame(int)
+void RenderBlockMaterial::setTextureFrame(int arg0)
 {
+  auto_006f6678((int)((uintptr_t)this), (undefined4)((uintptr_t)(arg0)));
 }
 
-void RenderBlockMaterial::setTextureStage(int, int)
+void RenderBlockMaterial::setTextureStage(int arg0, int arg1)
 {
+  auto_006f66dc((int)((uintptr_t)this), (int)((uintptr_t)(arg0)), (undefined4)((uintptr_t)(arg1)));
 }
 
 void RenderBlockMaterial::setTextureUVTrans(int)
@@ -102,3 +156,143 @@ static_assert(offsetof(RenderBlockMaterial_layout32, f0028_ptr) == 40, "offset m
 static_assert(offsetof(RenderBlockMaterial_layout32, f002c_u32) == 44, "offset mismatch");
 static_assert(offsetof(RenderBlockMaterial_layout32, f0030_ptr) == 48, "offset mismatch");
 static_assert(offsetof(RenderBlockMaterial_layout32, f0034_u32) == 52, "offset mismatch");
+
+// addr=006f7785 size=1
+
+static void auto_006f7784(int param_1, uint param_2){
+  int *piVar1;
+  undefined4 uVar2;
+  int iVar3;
+  
+  if (param_2 < *(byte *)(param_1 + 0x35)) {
+    return;
+  }
+  if (*(int **)(param_1 + 0x20) == (int *)0x0) {
+code_r0x006f77ee:
+    piVar1 = *(int **)(param_1 + 0x28);
+    if (piVar1 == (int *)0x0) goto code_r0x006f7802;
+    if (param_2 == 0) goto code_r0x006f77a8;
+  }
+  else {
+    if ((param_2 != 0) || (*(int *)(param_1 + 8) == 0)) {
+      (**(code **)(**(int **)(param_1 + 0x20) + 4))();
+      iVar3 = *(int *)(param_1 + 0x24);
+      *(undefined4 *)(param_1 + 0x20) = 0;
+      if ((iVar3 != 0) && (iVar3 != *(int *)(param_1 + 0x2c))) {
+        if (-1 < *(int *)(iVar3 + 0x24)) {
+          uVar2 = func_0x006c64f0(**(undefined4 **)(iRam006f785c + 0x6f7838),
+                                  *(int *)(param_1 + 0x14) != 0);
+          FUN_006f76b0(uVar2,*(undefined4 *)(param_1 + 0x24));
+          *(undefined4 *)(param_1 + 0x24) = 0;
+          goto code_r0x006f77ee;
+        }
+        func_0x006f5df8(iVar3);
+        FUN_00a379c4(iVar3);
+      }
+      *(undefined4 *)(param_1 + 0x24) = 0;
+      goto code_r0x006f77ee;
+    }
+    piVar1 = *(int **)(param_1 + 0x28);
+    if (piVar1 == (int *)0x0) goto code_r0x006f7802;
+code_r0x006f77a8:
+    if (*(code **)(*piVar1 + 0xc) == *(code **)(iRam006f7858 + 0x6f77b2)) {
+      iVar3 = piVar1[1];
+    }
+    else {
+      iVar3 = (**(code **)(*piVar1 + 0xc))();
+      piVar1 = *(int **)(param_1 + 0x28);
+    }
+    if (iVar3 != 1) {
+      if (piVar1 != (int *)0x0) {
+        return;
+      }
+      goto code_r0x006f7802;
+    }
+  }
+  (**(code **)(*piVar1 + 4))();
+  *(undefined4 *)(param_1 + 0x28) = 0;
+code_r0x006f7802:
+  if (*(int **)(param_1 + 0x30) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x30) + 4))();
+    *(undefined4 *)(param_1 + 0x30) = 0;
+  }
+  iVar3 = *(int *)(param_1 + 0x2c);
+  if ((iVar3 != 0) && (iVar3 != *(int *)(param_1 + 0x24))) {
+    func_0x006f5df8(iVar3);
+    FUN_00a379c4(iVar3);
+    *(undefined4 *)(param_1 + 0x2c) = 0;
+  }
+  return;
+}
+
+
+
+
+// addr=006f6679 size=1
+
+static void auto_006f6678(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4){
+  undefined4 uVar1;
+  undefined4 uVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  
+  if ((*(int *)(param_1 + 0x24) != 0) && (iVar5 = *(int *)(param_1 + 0x20), iVar5 != 0)) {
+    iVar4 = *(int *)(*(int *)(param_1 + 0x24) + 0x18);
+    if (iVar4 == 0) {
+      iVar4 = 100;
+    }
+    uVar1 = FUN_00a37b20(param_2,iVar4,iVar4,param_1,param_4);
+    uVar2 = func_0x00e7e8f4(1);
+    iVar4 = *(int *)(param_1 + 0x24);
+    if (*(int *)(iVar4 + 0x28) == 0) {
+      iVar3 = *(int *)(iVar4 + 0x30) - *(int *)(iVar4 + 0x2c) >> 2;
+    }
+    else {
+      iVar3 = *(int *)(iVar4 + 0x1c) * *(int *)(iVar4 + 0x20);
+    }
+    func_0x00a37d90(uVar1,iVar3);
+    uVar1 = func_0x006f5e44(iVar4);
+    func_0x00e74ce4(iVar5,uVar2,uVar1,0);
+  }
+  return;
+}
+
+
+
+
+// addr=006f66dd size=1
+
+static void auto_006f66dc(int param_1, int param_2, undefined4 param_3){
+  uint uVar1;
+  undefined4 uVar2;
+  uint uVar3;
+  int iVar4;
+  int iVar5;
+  undefined4 auStack_1c [2];
+  
+  iVar4 = *(int *)(param_1 + 0x24);
+  if ((iVar4 != 0) && (iVar5 = *(int *)(param_1 + 0x20), iVar5 != 0)) {
+    if (*(int *)(iVar4 + 0x28) == 0) {
+      uVar3 = *(int *)(iVar4 + 0x30) - *(int *)(iVar4 + 0x2c) >> 2;
+    }
+    else {
+      uVar3 = *(int *)(iVar4 + 0x20) * *(int *)(iVar4 + 0x1c);
+    }
+    if (uVar3 == 0) {
+      uVar3 = 1;
+    }
+    uVar1 = func_0x00a37e58(uVar3 * param_2,param_3);
+    if (uVar3 <= uVar1) {
+      uVar1 = uVar3 - 1;
+    }
+    auStack_1c[0] = FUN_00ea7038(iRam006f6758 + 0x6f671e,0xffffffff);
+    uVar2 = func_0x006f5e44(*(undefined4 *)(param_1 + 0x24),uVar1);
+    func_0x00e74ce4(iVar5,auStack_1c,uVar2,0);
+    FUN_00ea7180(auStack_1c[0]);
+  }
+  return;
+}
+
+
+

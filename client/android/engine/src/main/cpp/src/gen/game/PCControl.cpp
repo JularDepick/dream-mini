@@ -11,6 +11,22 @@
 #include "ogre/core/OgreSingleton.h"
 #include <map>
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_00a3fdc4(int param_1 = 0, char param_2 = 0);
+extern "C" int func_0x00a3f60c(...);
+extern "C" int func_0x018414b4(...);
+extern "C" int func_0x01843798(...);
+extern "C" int func_0x0185ec2c(...);
+
 PCControl::PCControl()
 {
   *(uint32_t *)((char *)this + 0x8) = 0;
@@ -180,8 +196,9 @@ undefined1 PCControl::GetKeyUp(int)
   return (undefined1)0;
 }
 
-void PCControl::ResetKey(int)
+void PCControl::ResetKey(int arg0)
 {
+  auto_00a3fdc4((int)((uintptr_t)this), (char)((uintptr_t)(arg0)));
 }
 
 void PCControl::ResetAllInput()
@@ -529,3 +546,64 @@ static_assert(offsetof(PCControl_layout32, f021c_u32) == 540, "offset mismatch")
 static_assert(offsetof(PCControl_layout32, f0220_u32) == 544, "offset mismatch");
 static_assert(offsetof(PCControl_layout32, f0224_u32) == 548, "offset mismatch");
 static_assert(offsetof(PCControl_layout32, f022c_u32) == 556, "offset mismatch");
+
+// addr=00a3fdc5 size=1
+
+static void auto_00a3fdc4(int param_1, char param_2){
+  int *piVar1;
+  bool bVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  int iStack_20;
+  int iStack_1c;
+  
+  iVar6 = param_1 + 0x20;
+  if (*(int *)(param_1 + 0x24) == 0) {
+code_r0x00a3fe66:
+    iVar4 = iVar6;
+  }
+  else {
+    iVar3 = *(int *)(param_1 + 0x24);
+    iVar5 = iVar6;
+    do {
+      while (iVar4 = iVar3, *(char *)(iVar4 + 0x10) < param_2) {
+        piVar1 = (int *)(iVar4 + 0xc);
+        iVar3 = *piVar1;
+        iVar4 = iVar5;
+        if (*piVar1 == 0) goto code_r0x00a3fdfa;
+      }
+      iVar3 = *(int *)(iVar4 + 8);
+      iVar5 = iVar4;
+    } while (*(int *)(iVar4 + 8) != 0);
+code_r0x00a3fdfa:
+    if (iVar4 == iVar6) goto code_r0x00a3fe66;
+    if (*(char *)(iVar4 + 0x10) <= param_2) goto code_r0x00a3fe5a;
+  }
+  iVar3 = func_0x01843798(0x14);
+  *(undefined1 *)(iVar3 + 0x11) = 0;
+  *(char *)(iVar3 + 0x10) = param_2;
+  func_0x00a3f60c(&iStack_20,param_1 + 0x1c,iVar4,iVar3 + 0x10);
+  if (iStack_1c == 0) {
+    func_0x018414b4(iVar3);
+    iVar4 = iStack_20;
+  }
+  else {
+    if ((iStack_20 == 0) && (iVar6 != iStack_1c)) {
+      bVar2 = param_2 < *(char *)(iStack_1c + 0x10);
+    }
+    else {
+      bVar2 = true;
+    }
+    func_0x0185ec2c(bVar2,iVar3,iStack_1c,iVar6);
+    *(int *)(param_1 + 0x30) = *(int *)(param_1 + 0x30) + 1;
+    iVar4 = iVar3;
+  }
+code_r0x00a3fe5a:
+  *(undefined1 *)(iVar4 + 0x11) = 0;
+  return;
+}
+
+
+

@@ -6,6 +6,21 @@
 #include "gen/game/GameEventQue.h"
 #include "gen/net/netrt_globals.h"
 
+// --- 自动反编译辅助 ---
+#ifndef CONCAT11
+#define CONCAT11(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT22
+#define CONCAT22(a,b) ((uint16_t)(((uint16_t)(uint8_t)(a)<<8)|(uint8_t)(b)))
+#endif
+#ifndef CONCAT44
+#define CONCAT44(a,b) ((uint64_t)((uint64_t)(uint32_t)(a)<<32 | (uint32_t)(b)))
+#endif
+static void auto_007203b8(int *param_1 = 0);
+extern "C" int func_0x007201f8(...);
+extern "C" int func_0x0072024c(...);
+static uintptr_t iRam00720450 = 0;
+
 WorldFurnaceOxy::WorldFurnaceOxy()
 {
   *(uint32_t *)((char *)this + 0x118) = 0;
@@ -153,6 +168,7 @@ void WorldFurnaceOxy::addHeatOnce()
 
 void WorldFurnaceOxy::deleteOxy()
 {
+  auto_007203b8((int *)((uintptr_t)this));
 }
 
 void WorldFurnaceOxy::meltOnce()
@@ -200,3 +216,45 @@ static_assert(offsetof(WorldFurnaceOxy_layout32, f0124_u32) == 292, "offset mism
 static_assert(offsetof(WorldFurnaceOxy_layout32, f0128_u8) == 296, "offset mismatch");
 static_assert(offsetof(WorldFurnaceOxy_layout32, f012c_u32) == 300, "offset mismatch");
 static_assert(offsetof(WorldFurnaceOxy_layout32, f0130_u32) == 304, "offset mismatch");
+
+// addr=007203b9 size=1
+
+static void auto_007203b8(int *param_1){
+  int iVar1;
+  int *piVar2;
+  int iStack_1c;
+  int iStack_18;
+  int iStack_14;
+  
+  param_1[0x48] = 0;
+  iStack_1c = param_1[10];
+  iStack_18 = param_1[0xb] + 1;
+  iStack_14 = param_1[0xc];
+  piVar2 = (int *)param_1[8];
+  iVar1 = (**(code **)(*piVar2 + 0x3c))(piVar2,&iStack_1c);
+  if ((iVar1 == iRam00720450) &&
+     (iVar1 = (**(code **)(*piVar2 + 0x40))(piVar2,&iStack_1c), 3 < iVar1)) {
+    iVar1 = param_1[0x46];
+    if (iVar1 < 1) goto code_r0x00720434;
+  }
+  else {
+    iVar1 = param_1[0x46];
+    if (iVar1 < 1) {
+code_r0x00720434:
+      if (param_1[0x47] == 1) {
+        param_1[0x47] = 0;
+        func_0x0072024c(param_1);
+      }
+      goto code_r0x007203fc;
+    }
+    if (param_1[0x47] == 0) goto code_r0x007203fc;
+  }
+  param_1[0x46] = iVar1 + -1;
+code_r0x007203fc:
+  (**(code **)(*param_1 + 0xc))(param_1,param_1[1] + 2);
+  func_0x007201f8(param_1);
+  return;
+}
+
+
+
