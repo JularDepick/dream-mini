@@ -103,7 +103,7 @@ static inline intptr_t stub_stub_func_0x01847f24(...) { return 0; }
 static inline intptr_t uiadp_str_assign(...) { va_list ap; va_start(ap,0); uintptr_t d=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t s=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); if(d!=0&&s!=0) gnustl_abi::assign_share(*(uint32_t*)(uintptr_t)d,*(uint32_t*)(uintptr_t)s); return 0; }
 static inline intptr_t uiadp_str_find_sub(...) { va_list ap; va_start(ap,0); uintptr_t sp=(uintptr_t)va_arg(ap,uintptr_t); const char* needle=(const char*)(uintptr_t)va_arg(ap,uintptr_t); uint32_t pos=(uint32_t)va_arg(ap,uintptr_t); uint32_t n=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); uint32_t p=sp?*(uint32_t*)(uintptr_t)sp:0u; uint32_t len=gnustl_abi::length(p); if(needle==0)needle=""; if(pos>len)return -1; if(n==0)return (intptr_t)pos; if(n>len-pos)return -1; const char* d=gnustl_abi::data(p); for(uint32_t i=pos;i+n<=len;++i){ if(__builtin_memcmp(d+i,needle,n)==0)return (intptr_t)i; } return -1; }
 
-static inline intptr_t stub_stub_func_0x01871c94(...) { return 0; }
+static inline intptr_t uiadp_f_01871c94(...) { va_list ap; va_start(ap,0); uint32_t slot=(uint32_t)va_arg(ap,uintptr_t); uint32_t count=(uint32_t)va_arg(ap,uintptr_t); uint32_t ch=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)(uintptr_t)gnustl_abi::str_append_count_raw(slot,count,(char)ch); }
 static inline intptr_t stub_stub_func_0x01871d50(...) { return 0; }
 
 static inline intptr_t uiadp_str_substr(...) { va_list ap; va_start(ap,0); uintptr_t d=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t s=(uintptr_t)va_arg(ap,uintptr_t); uint32_t pos=(uint32_t)va_arg(ap,uintptr_t); uint32_t n=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); uint32_t sp=s?*(uint32_t*)(uintptr_t)s:0u; uint32_t len=gnustl_abi::length(sp); if(pos>len)pos=len; if(n==0xffffffffu||n>len-pos)n=len-pos; uint32_t q=gnustl_abi::create_rep(n); if(n)__builtin_memcpy((void*)(uintptr_t)q,gnustl_abi::data(sp)+pos,n); if(d!=0)*(uint32_t*)(uintptr_t)d=q; return 0; }
@@ -815,8 +815,8 @@ LAB_00f581a6:
 LAB_00f581aa:
           iVar2 = *(int *)(ui01_fldd((uintptr_t)__b_p1, 0) + -0xc);
           if (iVar2 != 0) goto LAB_00f58166;
-          stub_stub_func_0x01871c94(__b_p2,1,iVar3);
-          stub_stub_func_0x01871c94(__b_p1,1,iVar3);
+          uiadp_f_01871c94(__b_p2,1,iVar3);
+          uiadp_f_01871c94(__b_p1,1,iVar3);
           (*(int32_t *)((char *)this + 0x14)) = (*(int32_t *)((char *)this + 0x14)) + 1;
           goto LAB_00f5815e;
         }
@@ -838,8 +838,8 @@ LAB_00f580dc:
         if ((uVar5 & 0xfffffffd) != 0x2c) goto LAB_00f580dc;
       }
       if (uVar5 == 0x23) {
-        stub_stub_func_0x01871c94(__b_p2,1,iVar3);
-        stub_stub_func_0x01871c94(__b_p1,1,iVar3);
+        uiadp_f_01871c94(__b_p2,1,iVar3);
+        uiadp_f_01871c94(__b_p1,1,iVar3);
         pbVar1 = (uint8_t *)((*(int32_t *)((char *)this + 0x14)) + 2);
         ui01_pfldw<uint8_t *>((*(uint32_t *)((char *)this + 0x14))) = pbVar1;
         goto LAB_00f58140;

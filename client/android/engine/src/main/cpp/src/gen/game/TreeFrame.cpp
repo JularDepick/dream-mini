@@ -1,3 +1,4 @@
+#include <cxxabi.h>
 /* class: TreeFrame */
 #include "gen/game/TreeFrame.h"
 #include "gen/gnustl_abi.h"
@@ -82,13 +83,13 @@ static int32_t iRam00f4a888 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_coprocessor_loadlong(...) { return 0; }
 static inline intptr_t stub_stub___gnu_thumb1_case_sqi(...) { return 0; }
-static inline intptr_t stub_stub_cxa(...) { return 0; }
+static inline intptr_t uiadp_cxa_end_catch(...) { __cxxabiv1::__cxa_end_catch(); return 0; }
 static inline intptr_t atoi(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00646234(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00f4a080(...) { return 0; }
+static inline intptr_t uiadp_f_00646234(...) { va_list ap; va_start(ap,0); uint32_t rep=(uint32_t)va_arg(ap,uintptr_t); va_arg(ap,uintptr_t); va_end(ap); gnustl_abi::release_rep_base(rep); return 0; }
+static inline intptr_t uiadp_f_00f4a080(...) { va_list ap; va_start(ap,0); uint32_t vec=(uint32_t)va_arg(ap,uintptr_t); uintptr_t elem=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)(uintptr_t)gnustl_abi::vec_emplace_back_raw(vec,elem,4); }
 static inline intptr_t uiadp_f_018702cc(...) { ::abort(); return 0; }
 static inline intptr_t uiadp_str_assign(...) { va_list ap; va_start(ap,0); uintptr_t d=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t s=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); if(d!=0&&s!=0) gnustl_abi::assign_share(*(uint32_t*)(uintptr_t)d,*(uint32_t*)(uintptr_t)s); return 0; }
-static inline intptr_t stub_stub_func_0x01870b58(...) { return 0; }
+static inline intptr_t uiadp_str_find_char(...) { va_list ap; va_start(ap,0); uintptr_t d=(uintptr_t)va_arg(ap,uintptr_t); uint32_t ch=(uint32_t)va_arg(ap,uintptr_t); uint32_t pos=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)gnustl_abi::str_find_char_raw((uint32_t)d,(char)ch,pos); }
 
 static inline intptr_t uiadp_str_substr(...) { va_list ap; va_start(ap,0); uintptr_t d=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t s=(uintptr_t)va_arg(ap,uintptr_t); uint32_t pos=(uint32_t)va_arg(ap,uintptr_t); uint32_t n=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); uint32_t sp=s?*(uint32_t*)(uintptr_t)s:0u; uint32_t len=gnustl_abi::length(sp); if(pos>len)pos=len; if(n==0xffffffffu||n>len-pos)n=len-pos; uint32_t q=gnustl_abi::create_rep(n); if(n)__builtin_memcpy((void*)(uintptr_t)q,gnustl_abi::data(sp)+pos,n); if(d!=0)*(uint32_t*)(uintptr_t)d=q; return 0; }
 
@@ -133,11 +134,11 @@ TreeFrame::TreeFrame()
   (*thAt<0x1b4, uint32_t>(this)) = 0;
   (*thAt<0x1b8, uint32_t>(this)) = 0;
   auStack_1c[0] = 0xffc83c64;
-  stub_stub_func_0x00f4a080((uintptr_t)thAt<0x190>(this),auStack_1c);
+  uiadp_f_00f4a080((uintptr_t)thAt<0x190>(this),auStack_1c);
   auStack_1c[0] = 0xff3cc864;
   puVar1 = (uint32_t *)(*thAt<0x194, uint32_t>(this));
   if ((uint32_t *)(*thAt<0x198, uint32_t>(this)) == puVar1) {
-    stub_stub_func_0x00f4a080((uintptr_t)thAt<0x190>(this),auStack_1c);
+    uiadp_f_00f4a080((uintptr_t)thAt<0x190>(this),auStack_1c);
   }
   else {
     iVar2 = 0;
@@ -302,7 +303,7 @@ int TreeFrame::DelNode(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_a
   iVar5 = *(int *)((uintptr_t)iRam00f49d88);
   piVar7 = 0;
   uVar8 = 0;
-  while (iStack_34 = iVar5 + 0xc, uVar2 = stub_stub_func_0x01870b58(__b_p1,0x2e,uVar8), uVar2 != 0xffffffff)
+  while (iStack_34 = iVar5 + 0xc, uVar2 = uiadp_str_find_char(__b_p1,0x2e,uVar8), uVar2 != 0xffffffff)
   {
     if (*(uint *)(ui01_fldd((uintptr_t)__b_p1, 0) + -0xc) < uVar8) {
       uiadp_f_018702cc((uintptr_t)iRam00f49d8c,(uintptr_t)iRam00f49d90,uVar8,
@@ -352,13 +353,13 @@ joined_r0x00f49b06:
       *(short *)((int)(uintptr_t)piVar6 + 0x32) = (short)(iVar3 * 8);
       uVar8 = (int)(uintptr_t)piVar7 * 4;
       if (aiStack_2c[0] + -0xc != iVar5) {
-        stub_stub_func_0x00646234(aiStack_2c[0] + -0xc,&iStack_30);
+        uiadp_f_00646234(aiStack_2c[0] + -0xc,&iStack_30);
       }
 LAB_00f49d5e:
       if (iStack_34 + -0xc != iVar5) {
-        stub_stub_func_0x00646234(iStack_34 + -0xc,auStack_38);
+        uiadp_f_00646234(iStack_34 + -0xc,auStack_38);
       }
-      stub_stub_cxa();
+      uiadp_cxa_end_catch();
 LAB_00f49d70:
       uiadp_f_018702cc((uintptr_t)iRam00f49d94,uVar2);
       piVar6 = piVar7;
@@ -533,7 +534,7 @@ int * TreeFrame::GetInfoByKey(_cg_tmpl_std_basic_string_char_std_char_traits_cha
     while( true ) {
       iVar6 = *(int *)((uintptr_t)iRam00f49a0c);
       iStack_34 = iVar6 + 0xc;
-      iVar2 = stub_stub_func_0x01870b58(__b_p1,0x2e,uVar7);
+      iVar2 = uiadp_str_find_char(__b_p1,0x2e,uVar7);
       if (iVar2 == -1) {
         if (*(uint *)(ui01_fldd((uintptr_t)__b_p1, 0) + -0xc) < uVar7) goto LAB_00f499d4;
         uiadp_str_substr(aiStack_2c,__b_p1,uVar7,0xffffffff);
@@ -583,13 +584,13 @@ int * TreeFrame::GetInfoByKey(_cg_tmpl_std_basic_string_char_std_char_traits_cha
               do {
                 uiadp_f_018702cc((uintptr_t)iRam00f49a20);
                 if (iStack_30 + -0xc != iVar6) {
-                  stub_stub_func_0x00646234(iStack_30 + -0xc,aiStack_2c);
+                  uiadp_f_00646234(iStack_30 + -0xc,aiStack_2c);
                 }
 LAB_00f499c2:
                 if (iStack_34 + -0xc != iVar6) {
-                  stub_stub_func_0x00646234(iStack_34 + -0xc,auStack_38);
+                  uiadp_f_00646234(iStack_34 + -0xc,auStack_38);
                 }
-                stub_stub_cxa();
+                uiadp_cxa_end_catch();
 LAB_00f499d4:
                 uiadp_f_018702cc((uintptr_t)iRam00f49a18,(uintptr_t)iRam00f49a1c,uVar7);
               } while( true );

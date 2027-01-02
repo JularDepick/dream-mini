@@ -10,7 +10,7 @@
 namespace {
 
 // 原型外调用占位: sorted_vector<std::string, cv::Param>::add (0x0181e3f0, 972 字节)
-// 还没有归属方落地, 按 net 侧 __unres 口径只保留实参与控制流骨架, 不新增未定义符号。
+// 还没有归属方落地, 按 net 侧 未解析占位 口径只保留实参与控制流骨架, 不新增未定义符号。
 template <class... A>
 inline uintptr_t unresolved_call(A const &...)
 {

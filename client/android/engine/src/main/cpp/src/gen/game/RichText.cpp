@@ -393,7 +393,7 @@ static inline intptr_t strstr(...) { return 0; }
 // ---- ceilf: 实参与返回值都按 32 位浮点位型传递 ----
 static inline uint32_t r53_ceilf(uint32_t fb) { return ui01_fb(::ceilf(ui01_asf(fb))); }
 static inline intptr_t uiadp_rb_find_fixedstr(...) { va_list ap; va_start(ap,0); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); uintptr_t keySlot=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); uint32_t key=keySlot?*(uint32_t*)keySlot:0u; uint32_t header=tree+4; uint32_t x=*(uint32_t*)(uintptr_t)(header+4); uint32_t y=header; while(x){ uint32_t nk=*(uint32_t*)(uintptr_t)(x+0x10); const char* a=(const char*)(uintptr_t)nk; const char* b=(const char*)(uintptr_t)key; if(!a)a=""; if(!b)b=""; while(*a&&*a==*b){++a;++b;} int c=(int)(unsigned char)*a-(int)(unsigned char)*b; if(c<0)x=*(uint32_t*)(uintptr_t)(x+0xc); else {y=x;x=*(uint32_t*)(uintptr_t)(x+8);} } if(y==header)return (intptr_t)(uintptr_t)header; uint32_t nk=*(uint32_t*)(uintptr_t)(y+0x10); const char* a=(const char*)(uintptr_t)key; const char* b=(const char*)(uintptr_t)nk; if(!a)a=""; if(!b)b=""; while(*a&&*a==*b){++a;++b;} int c=(int)(unsigned char)*a-(int)(unsigned char)*b; if(c<0)return (intptr_t)(uintptr_t)header; return (intptr_t)(uintptr_t)y; }
-static inline intptr_t stub_stub_func_0x00f32134(...) { return 0; }
+static inline intptr_t uiadp_f_00f32134(...) { va_list ap; va_start(ap,0); uint32_t rep=(uint32_t)va_arg(ap,uintptr_t); va_arg(ap,uintptr_t); va_end(ap); gnustl_abi::release_rep_base(rep); return 0; }
 static inline intptr_t stub_stub_func_0x00f34a1c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f34d00(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f34f80(...) { return 0; }
@@ -1483,7 +1483,7 @@ void RichText::AddText(char const* p1, int n2, int n3, int n4)
     else if (piVar1 == (int *)((*(uint32_t *)((char *)thAt<0x1c4>(this))) + -8)) {
       iVar3 = *(int *)(iVar3 + iRam00f34cfc);
       if (*piVar1 + -0xc != iVar3) {
-        stub_stub_func_0x00f32134(*piVar1 + -0xc,&iStack_30);
+        uiadp_f_00f32134(*piVar1 + -0xc,&iStack_30);
       }
       ::operator delete((void *)(*(uint32_t *)((char *)thAt<0x1c0>(this))));
       iVar4 = (*(uint32_t *)((char *)thAt<0x1c8>(this)));
@@ -2747,7 +2747,7 @@ void RichText::SetRenderText(char const* p1, Ogre::ColorQuad const& p2)
     else if (piVar1 == (int *)((*(uint32_t *)((char *)thAt<0x1c4>(this))) + -8)) {
       iVar3 = *(int *)(iVar3 + iRam00f35314);
       if (*piVar1 + -0xc != iVar3) {
-        stub_stub_func_0x00f32134(*piVar1 + -0xc,&iStack_28);
+        uiadp_f_00f32134(*piVar1 + -0xc,&iStack_28);
       }
       ::operator delete((void *)(*(uint32_t *)((char *)thAt<0x1c0>(this))));
       iVar4 = (*(uint32_t *)((char *)thAt<0x1c8>(this)));

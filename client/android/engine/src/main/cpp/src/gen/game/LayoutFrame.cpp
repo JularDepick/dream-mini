@@ -236,7 +236,7 @@ static inline intptr_t uiadp_SkinTextColorLoader_processFontString(...) { va_lis
 static inline intptr_t uiadp_XMLAttribute_SetAttribute(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=(int)(intptr_t)va_arg(ap,uintptr_t); va_end(ap); ((tinyxml2::XMLAttribute*)(uintptr_t)p0)->SetAttribute(p1); return 0; }
 static inline intptr_t uiadp_XMLAttribute_SetAttribute_2(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); char const* p1=(char const*)(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); ((tinyxml2::XMLAttribute*)(uintptr_t)p0)->SetAttribute(p1); return 0; }
 static inline intptr_t uiadp_XMLDocument_NewElement(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)((tinyxml2::XMLDocument*)(uintptr_t)p0)->NewElement((char const*)(uintptr_t)p1); }
-static inline intptr_t stub_stub_XMLDocument_XMLDocument(...) { return 0; }
+static inline intptr_t uiadp_XMLDocument_ctor(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=(int)va_arg(ap,uintptr_t); int p2=(int)va_arg(ap,uintptr_t); va_end(ap); ::new((void*)(uintptr_t)p0) tinyxml2::XMLDocument((bool)p1,p2); return 0; }
 static inline intptr_t uiadp_XMLElement_Attribute(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)((tinyxml2::XMLElement*)(uintptr_t)p0)->Attribute((char const*)(uintptr_t)p1); }
 static inline intptr_t uiadp_XMLElement_FindOrCreateAttribute(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)((tinyxml2::XMLElement*)(uintptr_t)p0)->FindOrCreateAttribute((char const*)(uintptr_t)p1); }
 static inline intptr_t uiadp_XMLNode_InsertEndChild(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)((tinyxml2::XMLNode*)(uintptr_t)p0)->InsertEndChild((tinyxml2::XMLNode*)(uintptr_t)p1); }
@@ -292,7 +292,7 @@ static inline intptr_t uiadp_f_018716c0(...) { va_list ap; va_start(ap,0); uint3
 static inline intptr_t uiadp_str_substr(...) { va_list ap; va_start(ap,0); uintptr_t d=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t s=(uintptr_t)va_arg(ap,uintptr_t); uint32_t pos=(uint32_t)va_arg(ap,uintptr_t); uint32_t n=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); uint32_t sp=s?*(uint32_t*)(uintptr_t)s:0u; uint32_t len=gnustl_abi::length(sp); if(pos>len)pos=len; if(n==0xffffffffu||n>len-pos)n=len-pos; uint32_t q=gnustl_abi::create_rep(n); if(n)__builtin_memcpy((void*)(uintptr_t)q,gnustl_abi::data(sp)+pos,n); if(d!=0)*(uint32_t*)(uintptr_t)d=q; return 0; }
 
 static inline intptr_t uiadp_operator_FixedString_assign(...) { va_list ap; va_start(ap,0); uintptr_t dst=(uintptr_t)va_arg(ap,uintptr_t); char const* src=(char const*)(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); Ogre::FixedString::release((void*)(uintptr_t)*(uint32_t*)(uintptr_t)dst); *(uint32_t*)(uintptr_t)dst=(uint32_t)(uintptr_t)Ogre::FixedString::insert(src,-1); return 0; }
-static inline intptr_t stub_stub_operator_Ogre_eq(...) { return 0; }
+static inline intptr_t uiadp_operator_Ogre_eq(...) { va_list ap; va_start(ap,0); uintptr_t a=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t b=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); char const* sa=a?*(char const**)(uintptr_t)a:0; char const* sb=(char const*)(uintptr_t)b; if(!sa||!sb) return 0; return ::strcmp(sa,sb)==0?1:0; }
 
 static inline intptr_t stub_Ogre_FixedString_operator_assign(...) { return 0; }
 // ---- LayoutFrame @ 00f22368
@@ -632,7 +632,7 @@ void LayoutFrame::DrawDebugBarEdge()
   uint32_t *puVar8;
   int *piVar9;
 
-  iVar1 = stub_stub_operator_Ogre_eq(((uintptr_t)this) + 0x10,**(uint32_t **)((uintptr_t)iRam00f22330));
+  iVar1 = uiadp_operator_Ogre_eq(((uintptr_t)this) + 0x10,**(uint32_t **)((uintptr_t)iRam00f22330));
   if (iVar1 == 0) {
     iVar1 = (*(int32_t *)((char *)thAt<0x2c>(this)));
     iVar6 = (*(int32_t *)((char *)thAt<0x30>(this)));
@@ -898,7 +898,7 @@ int LayoutFrame::Save(tinyxml2::XMLElement* p1, bool b2)
   if (*(short *)(iVar6 + 0x66) == (*(int16_t *)((char *)thAt<0x66>(this)))) {
     stub_stub_func_0x00f2552a();
   }
-  stub_stub_XMLDocument_XMLDocument(aiStack_1bc, 1, 0);
+  uiadp_XMLDocument_ctor(aiStack_1bc, 1, 0);
   iStack_1dc = uiadp_XMLDocument_NewElement(aiStack_1bc, (uintptr_t)iRam00f24350);
   iVar11 = uiadp_XMLDocument_NewElement(*(uint32_t *)(iStack_1dc + 4), (uintptr_t)iRam00f24354);
   uiadp_XMLNode_InsertEndChild(iStack_1dc, iVar11);
@@ -987,7 +987,7 @@ int LayoutFrame::Save(tinyxml2::XMLElement* p1, bool b2)
   uVar3 = ui01_aeabi_f2iz(reinterpret_cast<LayoutDim *>(iVar14)->GetY());
   uVar1 = uiadp_XMLElement_FindOrCreateAttribute(uVar1, iVar6);
   uiadp_XMLAttribute_SetAttribute(uVar1, uVar3);
-  stub_stub_XMLDocument_XMLDocument(aiStack_1bc);
+  uiadp_XMLDocument_ctor(aiStack_1bc,1,0);
   if (iStack_204 + -0xc != iVar2) {
     stub_stub_func_0x00f254e6();
   }

@@ -1,3 +1,4 @@
+#include "pb/generated/game_ch_pb.h"
 /* class: WorldBookEditorTableContainer */
 #include "gen/game/WorldBookEditorTableContainer.h"
 #include <cstdarg>
@@ -69,10 +70,9 @@ static uint32_t uRam00dd036c = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_InsertItemToGridsByIndex(...) { return 0; }
 static inline intptr_t stub_InsertItemIntoArray(...) { return 0; }
-static inline intptr_t stub_stub_BackPackGrid_load_2(...) { return 0; }
-static inline intptr_t stub_stub_ClientPlayer_getUin(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)((ClientPlayer*)(uintptr_t)p0)->getUin(); }
-static inline intptr_t stub_stub_GameNetManager_getInstance(...) { return 0; }
-static inline intptr_t stub_stub_PB_ItemGridUserData_PB_ItemGridUserData(...) { return 0; }
+static inline intptr_t uiadp_ClientPlayer_getUin(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)((ClientPlayer*)(uintptr_t)p0)->getUin(); }
+static inline intptr_t uiadp_GameNetManager_getInstance(...) { return (intptr_t)(uintptr_t)GameNetManager::getInstance(); }
+static inline intptr_t uiadp_PB_ItemGridUserData_ctor(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); ::new((void*)(uintptr_t)p0) game::ch::PB_ItemGridUserData(); return 0; }
 static inline intptr_t stub_stub_func_0x006fac94(...) { return 0; }
 
 
@@ -371,7 +371,7 @@ undefined4 WorldBookEditorTableContainer::load(void const* p1)
       puVar6 = puVar6 + 1;
       pbVar1 = (uint8_t *)(iVar2 + 4 + uVar3);
       uVar3 = uVar3 + 1;
-      stub_stub_BackPackGrid_load_2((*(int32_t *)((char *)thAt<0x50>(this))) + (uint)*pbVar1 * 0x3c, (int)(uintptr_t)puVar6 + *puVar6);
+      reinterpret_cast<BackPackGrid *>((*(int32_t *)((char *)thAt<0x50>(this))) + (uint)*pbVar1 * 0x3c)->load((FBSave::ItemIndexGrid const *)(uintptr_t)((int)(uintptr_t)puVar6 + *puVar6));
     } while (uVar3 < *puVar7);
   }
   return (undefined4)(1);
@@ -420,8 +420,8 @@ void WorldBookEditorTableContainer::syncItemUserdata(ClientPlayer* p1)
       (::new ((void *)(auStack_64)) BackPackGrid());
       iVar3 = reinterpret_cast<BackPackGrid *>(auStack_64)->isEmpty();
       if ((iVar3 == 0) && (*(int *)(iStack_30 + -0xc) != 0)) {
-        stub_stub_PB_ItemGridUserData_PB_ItemGridUserData(auStack_84);
-        uStack_74 = stub_stub_ClientPlayer_getUin(__b_p1);
+        uiadp_PB_ItemGridUserData_ctor(auStack_84);
+        uStack_74 = uiadp_ClientPlayer_getUin(__b_p1);
         iVar3 = iStack_30;
         iStack_70 = uVar5 + 32000;
         uVar4 = *(uint32_t *)(iStack_30 + -0xc);
@@ -431,10 +431,10 @@ void WorldBookEditorTableContainer::syncItemUserdata(ClientPlayer* p1)
           *piStack_6c = iVar6 + 0xc;
         }
         stub_func_0x0187157c(piStack_6c,iVar3,uVar4);
-        uVar4 = stub_stub_GameNetManager_getInstance();
-        uVar1 = stub_stub_ClientPlayer_getUin(__b_p1);
+        uVar4 = uiadp_GameNetManager_getInstance();
+        uVar1 = uiadp_ClientPlayer_getUin(__b_p1);
         reinterpret_cast<GameNetManager *>(uVar4)->sendToClient(uVar1, (*(game::common::ePBMsgCode *)(uintptr_t)(uRam00dd036c)), (*(google::protobuf::Message *)(uintptr_t)(auStack_84)), 0, 1, (*(PacketReliability *)(uintptr_t)(3)), (*(PacketPriority *)(uintptr_t)(1)), 0);
-        stub_stub_PB_ItemGridUserData_PB_ItemGridUserData(auStack_84);
+        uiadp_PB_ItemGridUserData_ctor(auStack_84);
       }
       iVar3 = iStack_2c + -0xc;
       if ((iVar3 != iVar6) && (iVar2 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_2c + -4)),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {

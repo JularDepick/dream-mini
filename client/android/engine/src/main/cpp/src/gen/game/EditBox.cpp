@@ -1,3 +1,4 @@
+#include <cxxabi.h>
 /* class: EditBox */
 #include "gen/game/EditBox.h"
 #include "gen/render/Ogre_InputManager.h"
@@ -215,7 +216,7 @@ static inline intptr_t stub___builtin_trap(...) { return 0; }
 static inline intptr_t uiadp_FixedString_insert(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)Ogre::FixedString::insert((char const*)(uintptr_t)p0,(int32_t)p1); }
 static inline intptr_t uiadp_FixedString_release(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); Ogre::FixedString::release((void*)(uintptr_t)p0); return 0; }
 static inline intptr_t uiadp_Frame_copy_ctor(...) { va_list ap; va_start(ap,0); uintptr_t dst=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t src=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); ::new ((void*)(uintptr_t)dst) Frame(*(Frame const*)(uintptr_t)src); return 0; }
-static inline intptr_t stub_stub_InputManager_enableIME(...) { return 0; }
+static inline intptr_t uiadp_InputManager_enableIME(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int b1=(int)va_arg(ap,uintptr_t); int n2=(int)va_arg(ap,uintptr_t); int n3=(int)va_arg(ap,uintptr_t); va_end(ap); ((Ogre::InputManager*)(uintptr_t)p0)->enableIME((bool)b1,n2,n3); return 0; }
 static inline intptr_t uiadp_InputManager_setInitialInput(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); char const* p1=(char const*)(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); ((Ogre::InputManager*)(uintptr_t)p0)->setInitialInput(p1); return 0; }
 static inline intptr_t uiadp_XMLAttribute_SetAttribute(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=(int)(intptr_t)va_arg(ap,uintptr_t); va_end(ap); ((tinyxml2::XMLAttribute*)(uintptr_t)p0)->SetAttribute(p1); return 0; }
 static inline intptr_t uiadp_XMLAttribute_SetAttribute_2(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); char const* p1=(char const*)(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); ((tinyxml2::XMLAttribute*)(uintptr_t)p0)->SetAttribute(p1); return 0; }
@@ -223,11 +224,11 @@ static inline intptr_t uiadp_XMLDocument_NewElement(...) { va_list ap; va_start(
 static inline intptr_t uiadp_XMLElement_FindOrCreateAttribute(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)((tinyxml2::XMLElement*)(uintptr_t)p0)->FindOrCreateAttribute((char const*)(uintptr_t)p1); }
 static inline intptr_t uiadp_XMLNode_InsertEndChild(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)((tinyxml2::XMLNode*)(uintptr_t)p0)->InsertEndChild((tinyxml2::XMLNode*)(uintptr_t)p1); }
 static inline intptr_t stub_stub___gnu_thumb1_case_shi(...) { return 0; }
-static inline intptr_t stub_stub_cxa(...) { return 0; }
+static inline intptr_t uiadp_cxa_end_catch(...) { __cxxabiv1::__cxa_end_catch(); return 0; }
 static inline intptr_t stub_stub_func_0x007ad5a0(...) { return 0; }
 static inline intptr_t stub_stub_func_0x007aefbc(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00b032e4(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00f06dd4(...) { return 0; }
+static inline intptr_t uiadp_f_00b032e4(...) { va_list ap; va_start(ap,0); uint32_t begin=(uint32_t)va_arg(ap,uintptr_t); uint32_t end=(uint32_t)va_arg(ap,uintptr_t); uint32_t valSlot=(uint32_t)va_arg(ap,uintptr_t); va_arg(ap,uintptr_t); va_end(ap); uint32_t val=valSlot?*(uint32_t*)(uintptr_t)valSlot:0u; for(uint32_t it=begin;it!=end;it+=4){ if(gnustl_abi::rb_str_compare(*(uint32_t*)(uintptr_t)it,val)==0) return (intptr_t)(uintptr_t)it; } return (intptr_t)(uintptr_t)end; }
+static inline intptr_t uiadp_f_00f06dd4(...) { va_list ap; va_start(ap,0); uint32_t rep=(uint32_t)va_arg(ap,uintptr_t); va_arg(ap,uintptr_t); va_end(ap); gnustl_abi::release_rep_base(rep); return 0; }
 static inline intptr_t uiadp_rb_find_fixedstr(...) { va_list ap; va_start(ap,0); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); uintptr_t keySlot=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); uint32_t key=keySlot?*(uint32_t*)keySlot:0u; uint32_t header=tree+4; uint32_t x=*(uint32_t*)(uintptr_t)(header+4); uint32_t y=header; while(x){ uint32_t nk=*(uint32_t*)(uintptr_t)(x+0x10); const char* a=(const char*)(uintptr_t)nk; const char* b=(const char*)(uintptr_t)key; if(!a)a=""; if(!b)b=""; while(*a&&*a==*b){++a;++b;} int c=(int)(unsigned char)*a-(int)(unsigned char)*b; if(c<0)x=*(uint32_t*)(uintptr_t)(x+0xc); else {y=x;x=*(uint32_t*)(uintptr_t)(x+8);} } if(y==header)return (intptr_t)(uintptr_t)header; uint32_t nk=*(uint32_t*)(uintptr_t)(y+0x10); const char* a=(const char*)(uintptr_t)key; const char* b=(const char*)(uintptr_t)nk; if(!a)a=""; if(!b)b=""; while(*a&&*a==*b){++a;++b;} int c=(int)(unsigned char)*a-(int)(unsigned char)*b; if(c<0)return (intptr_t)(uintptr_t)header; return (intptr_t)(uintptr_t)y; }
 static inline intptr_t stub_stub_func_0x00f0858c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f08784(...) { return 0; }
@@ -272,7 +273,7 @@ static inline intptr_t stub_stub_func_0x00f0c3d0(...) { return 0; }
 static inline intptr_t uiadp_f_018702cc(...) { ::abort(); return 0; }
 static inline intptr_t uiadp_str_assign(...) { va_list ap; va_start(ap,0); uintptr_t d=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t s=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); if(d!=0&&s!=0) gnustl_abi::assign_share(*(uint32_t*)(uintptr_t)d,*(uint32_t*)(uintptr_t)s); return 0; }
 
-static inline intptr_t stub_stub_func_0x018711d4(...) { return 0; }
+static inline intptr_t uiadp_f_018711d4(...) { va_list ap; va_start(ap,0); uint32_t slot=(uint32_t)va_arg(ap,uintptr_t); uint32_t pos=(uint32_t)va_arg(ap,uintptr_t); uint32_t count=(uint32_t)va_arg(ap,uintptr_t); va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)(uintptr_t)gnustl_abi::str_erase_raw(slot,pos,count); }
 
 static inline intptr_t uiadp_f_018716c0(...) { va_list ap; va_start(ap,0); uint32_t slot=(uint32_t)va_arg(ap,uintptr_t); uint32_t pos=(uint32_t)va_arg(ap,uintptr_t); uintptr_t chars=(uintptr_t)va_arg(ap,uintptr_t); uint32_t n=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)(uintptr_t)gnustl_abi::str_insert_raw(slot,pos,chars,n); }
 static inline intptr_t stub_stub_func_0x01871910(...) { return 0; }
@@ -962,7 +963,7 @@ void EditBox::AddStringToHistory(char const* p1)
     return;
   }
   stub_func_0x018722e4(&iStack_30,__b_p1,aiStack_2c);
-  iVar1 = stub_stub_func_0x00b032e4((*(uint32_t *)((char *)thAt<0x1c4>(this))),(*(uint32_t *)((char *)thAt<0x1c8>(this))),
+  iVar1 = uiadp_f_00b032e4((*(uint32_t *)((char *)thAt<0x1c4>(this))),(*(uint32_t *)((char *)thAt<0x1c8>(this))),
                           &iStack_30,0);
   iVar4 = (*(int32_t *)((char *)thAt<0x1c8>(this)));
   if (iVar4 == iVar1) {
@@ -1198,9 +1199,9 @@ joined_r0x00f07110:
     if (uVar7 < uVar4) {
       uiadp_f_018702cc((uintptr_t)iRam00f072d8,(uintptr_t)iRam00f072dc,uVar4,uVar7);
       if (aiStack_20[0] + -0xc != *(int *)(iVar6 + iRam00f072d4)) {
-        stub_stub_func_0x00f06dd4(aiStack_20[0] + -0xc,aiStack_20 + 1);
+        uiadp_f_00f06dd4(aiStack_20[0] + -0xc,aiStack_20 + 1);
       }
-      stub_stub_cxa();
+      uiadp_cxa_end_catch();
                     /* WARNING: Bad instruction - Truncating control flow here */
       stub___builtin_trap();
     }
@@ -1302,9 +1303,9 @@ void EditBox::Clear()
   uint32_t uVar1;
   uint32_t uVar2;
 
-  stub_stub_func_0x018711d4((*(int32_t *)((char *)thAt<0x164>(this))) + 0xb4,0,
+  uiadp_f_018711d4((*(int32_t *)((char *)thAt<0x164>(this))) + 0xb4,0,
                   *(uint32_t *)(*(int *)((*(int32_t *)((char *)thAt<0x164>(this))) + 0xb4) + -0xc),0);
-  stub_stub_func_0x018711d4(((uintptr_t)this) + 0x17c,0,*(uint32_t *)((*(int32_t *)((char *)thAt<0x17c>(this))) + -0xc),0);
+  uiadp_f_018711d4(((uintptr_t)this) + 0x17c,0,*(uint32_t *)((*(int32_t *)((char *)thAt<0x17c>(this))) + -0xc),0);
   uVar2 = uRam00f077e4;
   uVar1 = uRam00f077e0;
   (*(uint32_t *)((char *)thAt<0x1d4>(this))) = 0;
@@ -1341,7 +1342,7 @@ int EditBox::ClearSel()
   }
   uVar2 = uVar2 - uVar1;
   if (uVar4 < uVar2) uVar2 = uVar4;
-  stub_stub_func_0x018711d4((*(uint32_t *)((char *)thAt<0x164>(this))) + 0xb4, uVar1, uVar2, 0);
+  uiadp_f_018711d4((*(uint32_t *)((char *)thAt<0x164>(this))) + 0xb4, uVar1, uVar2, 0);
   iVar3 = *(int32_t *)((char *)thAt<0x178>(this));
   if ((iVar3 & 0x20) != 0) {
     this->Encrypt();
@@ -1440,7 +1441,7 @@ void EditBox::Encrypt()
   stub_func_0x01871e84(((uintptr_t)this) + 0x17c,(*(int32_t *)((char *)thAt<0x164>(this))) + 0xb4);
   (*(int32_t *)((char *)thAt<0x1d4>(this))) = iVar2;
   if ((iVar2 != 0) &&
-     (stub_stub_func_0x018711d4((*(int32_t *)((char *)thAt<0x164>(this))) + 0xb4,0,
+     (uiadp_f_018711d4((*(int32_t *)((char *)thAt<0x164>(this))) + 0xb4,0,
                       *(uint32_t *)(*(int *)((*(int32_t *)((char *)thAt<0x164>(this))) + 0xb4) + -0xc),0),
      0 < iVar2)) {
     iVar6 = 0;
@@ -1719,12 +1720,12 @@ void EditBox::ReplaceSelectText(char const* p1)
       do {
         do {
           if (iStack_2c + -0xc != iVar5) {
-            stub_stub_func_0x00f06dd4(iStack_2c + -0xc,auStack_30);
+            uiadp_f_00f06dd4(iStack_2c + -0xc,auStack_30);
           }
-          stub_stub_cxa();
+          uiadp_cxa_end_catch();
           iVar5 = *(int *)(iVar5 + iRam00f0776c);
         } while (iStack_28 + -0xc == iVar5);
-        stub_stub_func_0x00f06dd4(iStack_28 + -0xc,auStack_30);
+        uiadp_f_00f06dd4(iStack_28 + -0xc,auStack_30);
       } while( true );
     }
     uiadp_str_substr(&iStack_28,(*(int32_t *)((char *)thAt<0x164>(this))) + 0xb4,uVar4,0xffffffff);
@@ -1969,7 +1970,7 @@ void EditBox::enableIME(bool b1, int n2)
       uiadp_InputManager_setInitialInput(uVar3, uVar2);
     }
   }
-  stub_stub_InputManager_enableIME(*puVar5, b1, n2, 0);
+  uiadp_InputManager_enableIME(*puVar5, b1, n2, 0);
   return;
 }
 

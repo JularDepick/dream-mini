@@ -286,7 +286,7 @@ static inline intptr_t uiadp_rb_next_node(...) { va_list ap; va_start(ap,0); uin
 static inline intptr_t uiadp_f_0185ec2c(...) { va_list ap; va_start(ap,0); uint32_t left=(uint32_t)va_arg(ap,uintptr_t); uint32_t x=(uint32_t)va_arg(ap,uintptr_t); uint32_t p=(uint32_t)va_arg(ap,uintptr_t); uint32_t h=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); gnustl_abi::rb_insert_node(left,x,p,h); return 0; }
 static inline intptr_t uiadp_f_0185eda4(...) { va_list ap; va_start(ap,0); uint32_t node=(uint32_t)va_arg(ap,uintptr_t); uint32_t header=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)(uintptr_t)gnustl_abi::rb_detach_node(header,node); }
 
-static inline intptr_t stub_stub_func_0x006424e4(...) { return 0; }
+static inline intptr_t uiadp_f_006424e4(void *d, void const *s, uintptr_t n) { return (intptr_t)(uintptr_t)::memmove(d, s, n); }
 // ---- ListViewFrame @ 00f297d0
 ListViewFrame::ListViewFrame()
 {
@@ -891,7 +891,7 @@ LAB_00f2899a:
           piVar2 = piVar1;
           if ((piVar6 != piVar1) &&
              (piVar2 = piVar6, (int32_t)((uintptr_t)piVar6 - (uintptr_t)piVar1) >> 2 != 0)) {
-            stub_stub_func_0x006424e4(piVar4);
+            uiadp_f_006424e4(piVar4, piVar1, (uintptr_t)piVar6 - (uintptr_t)piVar1);
             piVar2 = *(int32_t **)((char *)thAt<0x230>(this));
           }
           (*(uint32_t *)((char *)thAt<0x230>(this))) = (uint32_t)(uintptr_t)(piVar2 + -1);

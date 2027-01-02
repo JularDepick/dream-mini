@@ -1,3 +1,4 @@
+#include <cxxabi.h>
 /* class: Frame */
 #include "gen/game/Frame.h"
 #include "gen/render/Ogre_ScriptVM.h"
@@ -340,12 +341,10 @@ static inline intptr_t stub_lua_setfield(...) { return 0; }
 static inline intptr_t stub_lua_settop(...) { return 0; }
 static inline intptr_t stub_lua_toboolean(...) { return 0; }
 static inline intptr_t stub_lua_tolstring(...) { return 0; }
-static inline intptr_t stub_stub_EditBox_EditBox_2(...) { return 0; }
 static inline intptr_t uiadp_FixedString_insert(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)Ogre::FixedString::insert((char const*)(uintptr_t)p0,(int32_t)p1); }
 static inline intptr_t uiadp_FixedString_operator_assign(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); uint32_t src=(p1!=0)?*(uint32_t*)(uintptr_t)p1:0u; Ogre::FixedString::addRef((void*)(uintptr_t)src); uint32_t old=*(uint32_t*)(uintptr_t)p0; Ogre::FixedString::release((void*)(uintptr_t)old); *(uint32_t*)(uintptr_t)p0=src; return 0; }
 static inline intptr_t uiadp_FixedString_release(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); Ogre::FixedString::release((void*)(uintptr_t)p0); return 0; }
 static inline intptr_t uiadp_LayoutFrame_copy_ctor(...) { va_list ap; va_start(ap,0); uintptr_t dst=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t src=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); ::new ((void*)(uintptr_t)dst) LayoutFrame(*(LayoutFrame const*)(uintptr_t)src); return 0; }
-static inline intptr_t stub_stub_MultiEditBox_MultiEditBox_2(...) { return 0; }
 static inline intptr_t uiadp_ScriptVM_callStringNoBack(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); char const* p1=(char const*)(uintptr_t)va_arg(ap,uintptr_t); int p2=(int)(intptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)((Ogre::ScriptVM*)(uintptr_t)p0)->callStringNoBack(p1,p2); }
 static inline intptr_t uiadp_ScriptVM_callStringWithLuaThreadPool(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); char const* p1=(char const*)(uintptr_t)va_arg(ap,uintptr_t); int p2=(int)(intptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)((Ogre::ScriptVM*)(uintptr_t)p0)->callStringWithLuaThreadPool(p1,p2); }
 static inline intptr_t uiadp_ScriptVM_getLuaState(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)((Ogre::ScriptVM*)(uintptr_t)p0)->getLuaState(); }
@@ -361,7 +360,7 @@ static inline intptr_t uiadp_XMLNode_SetValue(...) { va_list ap; va_start(ap,0);
 static inline intptr_t stub_stub___gnu_thumb1_case_shi(...) { return 0; }
 static inline intptr_t stub_stub___gnu_thumb1_case_uhi(...) { return 0; }
 static inline intptr_t stub_stub___gnu_thumb1_case_uqi(...) { return 0; }
-static inline intptr_t stub_stub_cxa(...) { return 0; }
+static inline intptr_t uiadp_cxa_end_catch(...) { __cxxabiv1::__cxa_end_catch(); return 0; }
 static inline intptr_t uiadp_rb_find_fixedstr(...) { va_list ap; va_start(ap,0); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); uintptr_t keySlot=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); uint32_t key=keySlot?*(uint32_t*)keySlot:0u; uint32_t header=tree+4; uint32_t x=*(uint32_t*)(uintptr_t)(header+4); uint32_t y=header; while(x){ uint32_t nk=*(uint32_t*)(uintptr_t)(x+0x10); const char* a=(const char*)(uintptr_t)nk; const char* b=(const char*)(uintptr_t)key; if(!a)a=""; if(!b)b=""; while(*a&&*a==*b){++a;++b;} int c=(int)(unsigned char)*a-(int)(unsigned char)*b; if(c<0)x=*(uint32_t*)(uintptr_t)(x+0xc); else {y=x;x=*(uint32_t*)(uintptr_t)(x+8);} } if(y==header)return (intptr_t)(uintptr_t)header; uint32_t nk=*(uint32_t*)(uintptr_t)(y+0x10); const char* a=(const char*)(uintptr_t)key; const char* b=(const char*)(uintptr_t)nk; if(!a)a=""; if(!b)b=""; while(*a&&*a==*b){++a;++b;} int c=(int)(unsigned char)*a-(int)(unsigned char)*b; if(c<0)return (intptr_t)(uintptr_t)header; return (intptr_t)(uintptr_t)y; }
 static inline intptr_t stub_stub_func_0x00f12538(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f12620(...) { return 0; }
@@ -656,7 +655,7 @@ LAB_00f14570:
           iVar5 = r52_strcasecmp(uVar1,("MultiEditBox"));
           if (iVar5 == 0) {
             piVar2 = (int *)(uintptr_t)::operator new(0x1e8);
-            stub_stub_MultiEditBox_MultiEditBox_2(piVar2, piVar10);
+            (::new ((void *)(piVar2)) MultiEditBox());
           }
           else {
             uVar1 = ((ui01_Fn)(*(void **)(*piVar10 + 4)))(piVar10);
@@ -712,7 +711,7 @@ LAB_00f14570:
                           iVar5 = r52_strcasecmp(uVar1,("EditBox"));
                           if (iVar5 == 0) {
                             piVar2 = (int *)(uintptr_t)::operator new(0x1e0);
-                            stub_stub_EditBox_EditBox_2(piVar2, piVar10);
+                            (::new ((void *)(piVar2)) EditBox());
                           }
                           else {
                             uVar1 = ((ui01_Fn)(*(void **)(*piVar10 + 4)))(piVar10);
@@ -787,7 +786,7 @@ LAB_00f14570:
                                             ::operator delete((void *)0);
                                           }
                                           ((void)0);
-                                          stub_stub_cxa();
+                                          uiadp_cxa_end_catch();
                                           ::operator delete((void *)this);
                                         } while( true );
                                       }

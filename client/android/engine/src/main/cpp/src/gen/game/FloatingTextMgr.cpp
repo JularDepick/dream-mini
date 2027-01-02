@@ -1,3 +1,5 @@
+#include <cxxabi.h>
+#include "gen/render/Ogre_OnlyText3D.h"
 #include "gen/gnustl_abi.h"
 /* class: FloatingTextMgr */
 #include "gen/game/FloatingTextMgr.h"
@@ -59,8 +61,8 @@ static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub_stub_OnlyText3D_setString(...) { return 0; }
-static inline intptr_t stub_stub_cxa(...) { return 0; }
+static inline intptr_t uiadp_OnlyText3D_setString(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); ((Ogre::OnlyText3D*)(uintptr_t)p0)->setString(*(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char const*)(uintptr_t)p1); return 0; }
+static inline intptr_t uiadp_cxa_end_catch(...) { __cxxabiv1::__cxa_end_catch(); return 0; }
 static inline intptr_t uiadp_f_006a76cc(...) { va_list ap; va_start(ap,0); uint32_t vec=(uint32_t)va_arg(ap,uintptr_t); uintptr_t elem=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)(uintptr_t)gnustl_abi::vec_emplace_back_raw(vec,elem,4); }
 static inline intptr_t stub_stub_func_0x00e47148(...) { return 0; }
 static inline intptr_t uiadp_f_018702cc(...) { ::abort(); return 0; }
@@ -290,7 +292,7 @@ void FloatingTextMgr::updateById(int n1, char const* p2)
         iVar4 = iStack_24 + -0xc;
         if (iVar4 != *(int *)((uintptr_t)iRam00e46f94)) goto LAB_00e46f74;
         do {
-          stub_stub_cxa();
+          uiadp_cxa_end_catch();
           iStack_24 = extraout_r2;
 LAB_00e46f74:
           iVar6 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_24 + -4)),-1,__ATOMIC_SEQ_CST);
@@ -312,7 +314,7 @@ LAB_00e46f74:
       iVar8 = *piVar1;
       if ((iVar8 != 0) && (*(int *)(iVar8 + 0x164) == n1)) {
         stub_func_0x018722e4(&iStack_24,__b_p2,auStack_2c);
-        stub_stub_OnlyText3D_setString(iVar8, &iStack_24);
+        uiadp_OnlyText3D_setString(iVar8, &iStack_24);
         if (iStack_24 + -0xc == *(int *)((uintptr_t)iRam00e46f8c)) {
           return;
         }

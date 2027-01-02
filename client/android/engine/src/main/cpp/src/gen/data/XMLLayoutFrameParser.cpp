@@ -139,7 +139,7 @@ static int32_t iRam00f4be74 = 0;
 static int32_t iRam00f4be78 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_IsUsedForCurPlatform(...) { return 0; }
-static inline intptr_t stub_stub_FrameManager_FindLayoutFrame_2(...) { return 0; }
+static inline intptr_t uiadp_FrameManager_FindLayoutFrame_2(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)((FrameManager*)(uintptr_t)p0)->FindLayoutFrame((char const*)(uintptr_t)*(uint32_t*)(uintptr_t)p1); }
 static inline intptr_t uiadp_XMLNode_attribToBool(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(Ogre::XMLNode*)(uintptr_t)p0; return (intptr_t)o->attribToBool((char const*)(uintptr_t)p1); }
 static inline intptr_t uiadp_XMLNode_attribToFloat(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(Ogre::XMLNode*)(uintptr_t)p0; float f=o->attribToFloat((char const*)(uintptr_t)p1); int32_t bits; __builtin_memcpy(&bits,&f,4); return (intptr_t)bits; }
 static inline intptr_t uiadp_XMLNode_attribToInt(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); auto o=(Ogre::XMLNode*)(uintptr_t)p0; return (intptr_t)o->attribToInt((char const*)(uintptr_t)p1); }
@@ -375,7 +375,7 @@ LAB_00f4bb96:
               if (iVar4 == 0) goto LAB_00f4bc60;
             }
             if ((**(int **)(iVar6 + iRam00f4be64) != 0) &&
-               (iVar4 = stub_stub_FrameManager_FindLayoutFrame_2(**(int **)(iVar6 + iRam00f4be64), aiStack_48)
+               (iVar4 = uiadp_FrameManager_FindLayoutFrame_2(**(int **)(iVar6 + iRam00f4be64), aiStack_48)
                , iVar4 != 0)) {
               piVar8 = *(int **)(iVar4 + 0x98);
               if (piVar8 == *(int **)(iVar4 + 0x9c)) {

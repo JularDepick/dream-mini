@@ -1,3 +1,4 @@
+#include "gen/gnustl_abi.h"
 /* class: DialogueDef */
 #include "gen/game/DialogueDef.h"
 extern "C" int stub_func_0x00a3796c(...);
@@ -70,8 +71,8 @@ static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub_stub_func_0x007a809c(...) { return 0; }
-static inline intptr_t stub_stub_func_0x007e6164(...) { return 0; }
+static inline intptr_t uiadp_f_007a809c(...) { va_list ap; va_start(ap,0); uint32_t rep=(uint32_t)va_arg(ap,uintptr_t); va_arg(ap,uintptr_t); va_end(ap); gnustl_abi::release_rep_base(rep); return 0; }
+static inline intptr_t uiadp_f_007e6164(...) { va_list ap; va_start(ap,0); uint32_t s=(uint32_t)va_arg(ap,uintptr_t); uint32_t e=(uint32_t)va_arg(ap,uintptr_t); uint32_t d=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); uint32_t total=e-s; uint32_t out=d; for(;s!=e;s+=16,d+=16){ gnustl_abi::share(*(uint32_t*)(uintptr_t)d,*(uint32_t*)(uintptr_t)s); gnustl_abi::share(*(uint32_t*)(uintptr_t)(d+4),*(uint32_t*)(uintptr_t)(s+4)); *(uint32_t*)(uintptr_t)(d+8)=*(uint32_t*)(uintptr_t)(s+8); *(uint32_t*)(uintptr_t)(d+0xc)=*(uint32_t*)(uintptr_t)(s+0xc); } return (intptr_t)(uintptr_t)(out+total); }
 
 static inline intptr_t stub_stub_func_0x00a37984(...) { return 0; }
 
@@ -103,14 +104,14 @@ DialogueDef::DialogueDef()
       stub_stub_func_0x00a37bd8();
       iVar3 = *(int *)(iVar1 + 0x7e644a + iRam007e6500);
       if ((*(uint32_t *)((char *)this + 0x10)) + -0xc != iVar3) {
-        stub_stub_func_0x007a809c((*(uint32_t *)((char *)this + 0x10)) + -0xc,auStack_1c);
+        uiadp_f_007a809c((*(uint32_t *)((char *)this + 0x10)) + -0xc,auStack_1c);
       }
       do {
         if ((*(uint32_t *)((char *)this + 0xc)) + -0xc != iVar3) {
-          stub_stub_func_0x007a809c((*(uint32_t *)((char *)this + 0xc)) + -0xc,auStack_1c);
+          uiadp_f_007a809c((*(uint32_t *)((char *)this + 0xc)) + -0xc,auStack_1c);
         }
         if ((*(uint32_t *)((char *)this + 0x4)) + -0xc != iVar3) {
-          stub_stub_func_0x007a809c((*(uint32_t *)((char *)this + 0x4)) + -0xc,auStack_1c);
+          uiadp_f_007a809c((*(uint32_t *)((char *)this + 0x4)) + -0xc,auStack_1c);
         }
         stub_stub_func_0x00a37984();
         iVar3 = *(int *)(iVar1 + 0x7e644a + iRam007e6500);
@@ -121,7 +122,7 @@ DialogueDef::DialogueDef()
   (*(uint32_t *)((char *)this + 0x14)) = iVar3;
   (*(uint32_t *)((char *)this + 0x18)) = iVar3;
   (*(uint32_t *)((char *)this + 0x1c)) = iVar3 + iVar4;
-  uVar2 = stub_stub_func_0x007e6164(ui01_fldd((uintptr_t)__b_p1, (5) * 4),ui01_fldd((uintptr_t)__b_p1, (6) * 4));
+  uVar2 = uiadp_f_007e6164(ui01_fldd((uintptr_t)__b_p1, (5) * 4),ui01_fldd((uintptr_t)__b_p1, (6) * 4));
   (*(uint32_t *)((char *)this + 0x18)) = uVar2;
   stub_func_0x00a37990(((uintptr_t)this) + 0x20,__b_p1 + 0x20);
   return;
@@ -152,14 +153,14 @@ DialogueDef::DialogueDef(DialogueDef const& p1)
       stub_stub_func_0x00a37bd8();
       iVar3 = *(int *)(iVar1 + 0x7e644a + iRam007e6500);
       if ((*(uint32_t *)((char *)this + 0x10)) + -0xc != iVar3) {
-        stub_stub_func_0x007a809c((*(uint32_t *)((char *)this + 0x10)) + -0xc,auStack_1c);
+        uiadp_f_007a809c((*(uint32_t *)((char *)this + 0x10)) + -0xc,auStack_1c);
       }
       do {
         if ((*(uint32_t *)((char *)this + 0xc)) + -0xc != iVar3) {
-          stub_stub_func_0x007a809c((*(uint32_t *)((char *)this + 0xc)) + -0xc,auStack_1c);
+          uiadp_f_007a809c((*(uint32_t *)((char *)this + 0xc)) + -0xc,auStack_1c);
         }
         if ((*(uint32_t *)((char *)this + 0x4)) + -0xc != iVar3) {
-          stub_stub_func_0x007a809c((*(uint32_t *)((char *)this + 0x4)) + -0xc,auStack_1c);
+          uiadp_f_007a809c((*(uint32_t *)((char *)this + 0x4)) + -0xc,auStack_1c);
         }
         stub_stub_func_0x00a37984();
         iVar3 = *(int *)(iVar1 + 0x7e644a + iRam007e6500);
@@ -170,7 +171,7 @@ DialogueDef::DialogueDef(DialogueDef const& p1)
   (*(uint32_t *)((char *)this + 0x14)) = iVar3;
   (*(uint32_t *)((char *)this + 0x18)) = iVar3;
   (*(uint32_t *)((char *)this + 0x1c)) = iVar3 + iVar4;
-  uVar2 = stub_stub_func_0x007e6164(ui01_fldd((uintptr_t)__b_p1, (5) * 4),ui01_fldd((uintptr_t)__b_p1, (6) * 4));
+  uVar2 = uiadp_f_007e6164(ui01_fldd((uintptr_t)__b_p1, (5) * 4),ui01_fldd((uintptr_t)__b_p1, (6) * 4));
   (*(uint32_t *)((char *)this + 0x18)) = uVar2;
   stub_func_0x00a37990(((uintptr_t)this) + 0x20,__b_p1 + 0x20);
   return;

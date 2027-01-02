@@ -120,7 +120,7 @@ static int32_t iRam00f7cb14 = 0;
 static int32_t iRam00f7cb18 = 0;
 static uint32_t uRam00f7c77c = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub_stub_LayoutFrame_SetPoint_2(...) { return 0; }
+static inline intptr_t uiadp_LayoutFrame_SetPoint_2(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uint32_t v1=(uint32_t)va_arg(ap,uintptr_t); uintptr_t p2=(uintptr_t)va_arg(ap,uintptr_t); uint32_t v3=(uint32_t)va_arg(ap,uintptr_t); int n4=(int)va_arg(ap,uintptr_t); int n5=(int)va_arg(ap,uintptr_t); va_end(ap); ((LayoutFrame*)(uintptr_t)p0)->SetPoint((FRAMEPOINT_T)v1,(char const*)(uintptr_t)p2,(FRAMEPOINT_T)v3,n4,n5); return 0; }
 static inline intptr_t memcpy(...) { return 0; }
 static inline intptr_t strncpy(...) { return 0; }
 static inline intptr_t strcmp(...) { return 0; }
@@ -224,7 +224,7 @@ void UICursor::BeginDrag(char const* p1, int n2, int n3, int n4)
       (*(uint32_t *)((char *)this + 0x1a)) = *(uint8_t *)(iVar2 + 0x6e);
       (*(uint32_t *)((char *)this + 0x1c)) = *(uint32_t *)(iVar2 + 0x70);
       (*(uint32_t *)((char *)this + 0x20)) = *(uint32_t *)(iVar2 + 0x74);
-      stub_stub_LayoutFrame_SetPoint_2((*(uint32_t *)((char *)this + 0xc)), 0, 0, 0, **(int **)((uintptr_t)iRam00f7cb18) + (*(int32_t *)((char *)this + 0x28)), (*(int **)((uintptr_t)iRam00f7cb18))[1] + (*(int32_t *)((char *)this + 0x2c)));
+      uiadp_LayoutFrame_SetPoint_2((*(uint32_t *)((char *)this + 0xc)), 0, 0, 0, **(int **)((uintptr_t)iRam00f7cb18) + (*(int32_t *)((char *)this + 0x28)), (*(int **)((uintptr_t)iRam00f7cb18))[1] + (*(int32_t *)((char *)this + 0x2c)));
       ((ui01_Fn)(*(void **)(*ui01_ptr<int *>((*(uint32_t *)((char *)this + 0xc))) + 0x38)))();
     }
   }
@@ -261,7 +261,7 @@ void UICursor::EndDrag(char const* p1)
     uVar5 = reinterpret_cast<LayoutDim *>(((uintptr_t)this) + 0x18)->GetY();
     uVar3 = ((int32_t)ui01_asf(uVar3));
     uVar5 = ((int32_t)ui01_asf(uVar5));
-    stub_stub_LayoutFrame_SetPoint_2(uVar6, (int)sVar1, uVar7, (int)sVar2, uVar3, uVar5);
+    uiadp_LayoutFrame_SetPoint_2(uVar6, (int)sVar1, uVar7, (int)sVar2, uVar3, uVar5);
     (*(uint32_t *)((char *)this + 0xc)) = 0;
     (*(uint32_t *)((char *)this + 0x30)) = 0;
   }

@@ -1,5 +1,6 @@
 /* class: TriggerProgress */
 #include "gen/game/TriggerProgress.h"
+#include "gen/render/Ogre_ProgressBarIn3D.h"
 #include "gen/types.h"
 #include <cstring>
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
@@ -54,8 +55,6 @@ static int32_t iRam00e46d9c = 0;
 static int32_t iRam00e46da0 = 0;
 static int32_t iRam00e46da4 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub_stub_ProgressBarIn3D_ProgressBarIn3D_2(...) { return 0; }
-static inline intptr_t stub_stub_ProgressBarIn3D_setTextrueName(...) { return 0; }
 
 
 // ---- TriggerProgress @ 00e46d28
@@ -63,7 +62,7 @@ TriggerProgress::TriggerProgress()
 {
   int iVar1;
 
-  stub_stub_ProgressBarIn3D_ProgressBarIn3D_2();
+  (::new ((void *)(this)) Ogre::ProgressBarIn3D());
   iVar1 = *(int *)((uintptr_t)iRam00e46d9c);
   (*(uint32_t *)((char *)this + 0xe0)) = iVar1 + 0x8c;
   (*(uint32_t *)((char *)this + 0x184)) = 0;
@@ -74,7 +73,7 @@ TriggerProgress::TriggerProgress()
   (*(uint32_t *)((char *)this + 0x16c)) = 0;
   (*(uint32_t *)((char *)this + 0x170)) = 0;
   (*(uint32_t *)((char *)this + 0x190)) = 3;
-  stub_stub_ProgressBarIn3D_setTextrueName(this, (uintptr_t)iRam00e46da0, (uintptr_t)iRam00e46da4);
+  reinterpret_cast<Ogre::ProgressBarIn3D *>(this)->setTextrueName((char const *)(uintptr_t)iRam00e46da0, (char const *)(uintptr_t)iRam00e46da4);
   (*(uint32_t *)((char *)this + 0x65)) = 0;
   return;
 }

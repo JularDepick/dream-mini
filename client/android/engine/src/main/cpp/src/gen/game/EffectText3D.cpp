@@ -5,6 +5,7 @@
 #include "game/World.h"
 extern "C" int stub_func_0x0187157c(...);
 #include <cstring>
+#include <new>
 #include "gen/types.h"
 #include "gen/th_abi.h"
 #include "gen/game/World.h"
@@ -86,7 +87,22 @@ static inline int32_t ui01_aeabi_f2iz(uint32_t fb) {
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub_stub_Text3D_Text3D(...) { return 0; }
+static inline intptr_t uiadp_Text3D_Text3D(...) { va_list ap; va_start(ap, 0);
+  uintptr_t dst = (uintptr_t)va_arg(ap, uintptr_t);
+  int n1 = (int)va_arg(ap, uintptr_t);
+  uint32_t b1 = (uint32_t)va_arg(ap, uintptr_t);
+  uint32_t b2 = (uint32_t)va_arg(ap, uintptr_t);
+  uint32_t b3 = (uint32_t)va_arg(ap, uintptr_t);
+  uint32_t b4 = (uint32_t)va_arg(ap, uintptr_t);
+  bool f1 = va_arg(ap, int) != 0;
+  bool f2 = va_arg(ap, int) != 0;
+  char const *s = (char const *)(uintptr_t)va_arg(ap, uintptr_t);
+  int n2 = (int)va_arg(ap, uintptr_t);
+  uintptr_t vp = (uintptr_t)va_arg(ap, uintptr_t);
+  va_end(ap);
+  new ((void *)dst) Ogre::Text3D(n1, ui01_asf(b1), ui01_asf(b2), ui01_asf(b3), ui01_asf(b4), f1, f2, s, n2, *(Ogre::Vector3 const *)(uintptr_t)vp);
+  return (intptr_t)dst;
+}
 static inline intptr_t uiadp_Text3D_setTextColor(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=(int)(intptr_t)va_arg(ap,uintptr_t); int p2=(int)(intptr_t)va_arg(ap,uintptr_t); int p3=(int)(intptr_t)va_arg(ap,uintptr_t); va_end(ap); ((Ogre::Text3D*)(uintptr_t)p0)->setTextColor(p1,p2,p3); return 0; }
 static inline intptr_t uiadp_World_getScene(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)((World*)(uintptr_t)p0)->getScene(); }
 
@@ -121,7 +137,7 @@ EffectText3D::EffectText3D()
   uStack_30 = puVar6[1];
   uStack_2c = puVar6[2];
   piVar1 = (int *)(uintptr_t)::operator new(0x1bc);
-  stub_stub_Text3D_Text3D(piVar1, 0x10, uRam009a6114, uRam009a6118, uRam009a610c, uRam009a6110, 1, 0, 0, 0, &uStack_34);
+  uiadp_Text3D_Text3D(piVar1, 0x10, uRam009a6114, uRam009a6118, uRam009a610c, uRam009a6110, 1, 0, 0, 0, &uStack_34);
   (*(uint32_t *)((char *)thAt<0x8>(this))) = (int)(uintptr_t)piVar1;
   iVar7 = ui01_fldd((uintptr_t)__b_p3, (1) * 4);
   iVar5 = ui01_fldd((uintptr_t)__b_p3, 0);
@@ -181,7 +197,7 @@ EffectText3D::EffectText3D(World* p1, char const* p2, WCoord const& p3, int n4, 
   uStack_30 = puVar6[1];
   uStack_2c = puVar6[2];
   piVar1 = (int *)(uintptr_t)::operator new(0x1bc);
-  stub_stub_Text3D_Text3D(piVar1, 0x10, uRam009a6114, uRam009a6118, uRam009a610c, uRam009a6110, 1, 0, 0, 0, &uStack_34);
+  uiadp_Text3D_Text3D(piVar1, 0x10, uRam009a6114, uRam009a6118, uRam009a610c, uRam009a6110, 1, 0, 0, 0, &uStack_34);
   (*(uint32_t *)((char *)thAt<0x8>(this))) = (int)(uintptr_t)piVar1;
   iVar7 = ui01_fldd((uintptr_t)__b_p3, (1) * 4);
   iVar5 = ui01_fldd((uintptr_t)__b_p3, 0);

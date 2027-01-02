@@ -1,3 +1,4 @@
+#include "gen/game/SectionMesh.h"
 /* class: BlockSimpleTable */
 #include "gen/game/BlockSimpleTable.h"
 #include "gen/game/WCoord.h"
@@ -69,7 +70,7 @@ static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_stub_BlockGeomTemplate_getFaceVerts(...) { return 0; }
-static inline intptr_t stub_stub_SectionMesh_SectionMesh(...) { return 0; }
+static inline intptr_t uiadp_SectionMesh_ctor(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int p1=(int)va_arg(ap,uintptr_t); va_end(ap); ::new((void*)(uintptr_t)p0) SectionMesh((bool)p1); return 0; }
 
 // ---- BlockSimpleTable @ -
 BlockSimpleTable::BlockSimpleTable()
@@ -101,7 +102,7 @@ undefined4 BlockSimpleTable::createBlockProtoMesh(int n1)
   int *piVar1;
 
   piVar1 = (int *)r53_opnew(0x14c);
-  stub_stub_SectionMesh_SectionMesh((uintptr_t)piVar1,1);
+  uiadp_SectionMesh_ctor((uintptr_t)piVar1,1);
   ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)piVar1, 0) + 0x78)))(piVar1,(*(uint32_t *)((char *)thAt<0xa4>(this))),1);
   stub_stub_BlockGeomTemplate_getFaceVerts((*(uint32_t *)((char *)thAt<0x14>(this))),0,3,1);
   return (undefined4)(uintptr_t)piVar1;

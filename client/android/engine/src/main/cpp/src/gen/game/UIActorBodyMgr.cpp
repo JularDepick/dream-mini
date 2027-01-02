@@ -1,3 +1,10 @@
+#include "gen/render/Ogre_Quaternion.h"
+#include "gen/render/Ogre_SurfaceData.h"
+#include "gen/render/Ogre_SceneManager.h"
+#include "gen/render/Ogre_TextureRenderGen.h"
+#include "gen/render/Ogre_ResourceManager.h"
+#include "gen/render/Ogre_BaseObject.h"
+#include "gen/data/jsonxx_Object.h"
 /* class: UIActorBodyMgr */
 #include "gen/game/UIActorBodyMgr.h"
 #include "gen/data/jsonxx_Value.h"
@@ -356,25 +363,25 @@ static uint32_t uRam00a78d44 = 0;
 static inline intptr_t stub_CONCAT44(...) { return 0; }
 static inline intptr_t stub_func_0x00642448(...) { return 0; }
 static inline intptr_t stub_gFunc_getImageFileFormat(...) { return 0; }
-static inline intptr_t stub_stub_BaseObject_isKindOf(...) { return 0; }
-static inline intptr_t stub_stub_CWebp_ARPictureHasAlpha(...) { return 0; }
+static inline intptr_t uiadp_BaseObject_isKindOf(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)((Ogre::BaseObject*)(uintptr_t)p0)->isKindOf((Ogre::RuntimeClass const*)(uintptr_t)p1); }
+static inline intptr_t uiadp_CWebp_ARPictureHasAlpha(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)Ogre::CWebp::ARPictureHasAlpha((char const*)(uintptr_t)p0,(char const*)(uintptr_t)p1); }
 static inline intptr_t stub_stub_CompressTool_uncompressZipInPkg(...) { return 0; }
 static inline intptr_t stub_stub_Model_GetColorFromPSHSV(...) { return 0; }
-static inline intptr_t stub_stub_Object_Object(...) { return 0; }
-static inline intptr_t stub_stub_Object_import(...) { return 0; }
+static inline intptr_t uiadp_Object_ctor(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); ::new((void*)(uintptr_t)p0) jsonxx::Object(); return 0; }
+static inline intptr_t uiadp_Object_import(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p2=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); ((jsonxx::Object*)(uintptr_t)p0)->import(*(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char const*)(uintptr_t)p1,*(jsonxx::Value const*)(uintptr_t)p2); return 0; }
 static inline intptr_t stub_stub_Object_json(...) { return 0; }
-static inline intptr_t stub_stub_Quaternion_setEulerAngle(...) { return 0; }
-static inline intptr_t stub_stub_ResourceManager_saveMemory(...) { return 0; }
-static inline intptr_t stub_stub_SceneManager_freeTextureGen(...) { return 0; }
-static inline intptr_t stub_stub_SurfaceData_saveToPngFile(...) { return 0; }
-static inline intptr_t stub_stub_TextureRenderGen_genOne(...) { return 0; }
+static inline intptr_t uiadp_Quaternion_setEulerAngle(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uint32_t bx=(uint32_t)va_arg(ap,uintptr_t); uint32_t by=(uint32_t)va_arg(ap,uintptr_t); uint32_t bz=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); float fx,fy,fz; __builtin_memcpy(&fx,&bx,4); __builtin_memcpy(&fy,&by,4); __builtin_memcpy(&fz,&bz,4); ((Ogre::Quaternion*)(uintptr_t)p0)->setEulerAngle(fx,fy,fz); return 0; }
+static inline intptr_t uiadp_ResourceManager_saveMemory(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)((Ogre::ResourceManager*)(uintptr_t)p0)->saveMemory(); }
+static inline intptr_t uiadp_SceneManager_freeTextureGen(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); ((Ogre::SceneManager*)(uintptr_t)p0)->freeTextureGen((Ogre::TextureRenderGen*)(uintptr_t)p1); return 0; }
+static inline intptr_t uiadp_SurfaceData_saveToPngFile(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); ((Ogre::SurfaceData*)(uintptr_t)p0)->saveToPngFile((char const*)(uintptr_t)p1); return 0; }
+static inline intptr_t uiadp_TextureRenderGen_genOne(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); int n1=(int)va_arg(ap,uintptr_t); int n2=(int)va_arg(ap,uintptr_t); uintptr_t p3=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)((Ogre::TextureRenderGen*)(uintptr_t)p0)->genOne(n1,n2,(Ogre::RenderableObject*)(uintptr_t)p3); }
 static inline intptr_t uiadp_Value_reset(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); ((jsonxx::Value*)(uintptr_t)p0)->reset(); return 0; }
-static inline intptr_t stub_stub_func_0x006424e4(...) { return 0; }
+static inline intptr_t uiadp_f_006424e4(void *d, void const *s, uintptr_t n) { return (intptr_t)(uintptr_t)::memmove(d, s, n); }
 static inline intptr_t uiadp_f_006a8e18(...) { va_list ap; va_start(ap,0); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); uint32_t x=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); gnustl_abi::rb_erase_trivial(tree,x); return 0; }
 static inline intptr_t uiadp_rb_get_or_create_int2(...) { va_list ap; va_start(ap,0); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); uintptr_t keySlot=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); int32_t key=keySlot?*(int32_t*)keySlot:0; uint32_t header=tree+4; uint32_t* rootp=(uint32_t*)(uintptr_t)(header+4); uint32_t x=*rootp; if(x==0){ uint32_t n=(uint32_t)(uintptr_t)::operator new(0x18); memset((void*)(uintptr_t)n,0,0x18); *(int32_t*)(uintptr_t)(n+0x10)=key; *(uint32_t*)(uintptr_t)(n+4)=header; *rootp=n; return (intptr_t)(uintptr_t)(n+0x14); } while(1){ int32_t nk=*(int32_t*)(uintptr_t)(x+0x10); if(key==nk)return (intptr_t)(uintptr_t)(x+0x14); if(key<nk){ uint32_t l=*(uint32_t*)(uintptr_t)(x+8); if(l==0){ uint32_t n=(uint32_t)(uintptr_t)::operator new(0x18); memset((void*)(uintptr_t)n,0,0x18); *(int32_t*)(uintptr_t)(n+0x10)=key; *(uint32_t*)(uintptr_t)(n+4)=x; *(uint32_t*)(uintptr_t)(x+8)=n; return (intptr_t)(uintptr_t)(n+0x14); } x=l; } else { uint32_t r=*(uint32_t*)(uintptr_t)(x+0xc); if(r==0){ uint32_t n=(uint32_t)(uintptr_t)::operator new(0x18); memset((void*)(uintptr_t)n,0,0x18); *(int32_t*)(uintptr_t)(n+0x10)=key; *(uint32_t*)(uintptr_t)(n+4)=x; *(uint32_t*)(uintptr_t)(x+0xc)=n; return (intptr_t)(uintptr_t)(n+0x14); } x=r; } } }
 static inline intptr_t uiadp_f_00731638(...) { va_list ap; va_start(ap,0); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); uint32_t x=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); gnustl_abi::rb_erase_str_key(tree,x); return 0; }
 static inline intptr_t uiadp_f_007343c8(...) { va_list ap; va_start(ap,0); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); uint32_t x=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)(uintptr_t)gnustl_abi::rb_find_str(tree,x); }
-static inline intptr_t stub_stub_func_0x00a78378(...) { return 0; }
+static inline intptr_t uiadp_f_00a78378(...) { va_list ap; va_start(ap,0); uint32_t rep=(uint32_t)va_arg(ap,uintptr_t); va_arg(ap,uintptr_t); va_end(ap); gnustl_abi::release_rep_base(rep); return 0; }
 static inline intptr_t uiadp_rb_erase_trivial1(...) { va_list ap; va_start(ap,0); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); uint32_t x=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); (void)tree; while(x!=0){ uiadp_rb_erase_trivial1(tree,*(uint32_t*)(uintptr_t)(x+0xc)); uint32_t left=*(uint32_t*)(uintptr_t)(x+8); ::operator delete((void*)(uintptr_t)x); x=left; } return 0; }
 static inline intptr_t uiadp_rb_erase_trivial2(...) { va_list ap; va_start(ap,0); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); uint32_t x=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); (void)tree; while(x!=0){ uiadp_rb_erase_trivial2(tree,*(uint32_t*)(uintptr_t)(x+0xc)); uint32_t left=*(uint32_t*)(uintptr_t)(x+8); ::operator delete((void*)(uintptr_t)x); x=left; } return 0; }
 static inline intptr_t uiadp_rb_erase_strkey(...) { va_list ap; va_start(ap,0); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); uint32_t x=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); (void)tree; while(x!=0){ uiadp_rb_erase_strkey(tree,*(uint32_t*)(uintptr_t)(x+0xc)); uint32_t left=*(uint32_t*)(uintptr_t)(x+8); gnustl_abi::dispose(*(uint32_t*)(uintptr_t)(x+0x10)); ::operator delete((void*)(uintptr_t)x); x=left; } return 0; }
@@ -387,8 +394,8 @@ static inline intptr_t uiadp_f_00a7a818(...) { va_list ap; va_start(ap,0); uintp
 static inline intptr_t uiadp_rb_get_or_create_int1(...) { va_list ap; va_start(ap,0); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); uintptr_t keySlot=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); int32_t key=keySlot?*(int32_t*)keySlot:0; uint32_t header=tree+4; uint32_t* rootp=(uint32_t*)(uintptr_t)(header+4); uint32_t x=*rootp; if(x==0){ uint32_t n=(uint32_t)(uintptr_t)::operator new(0x18); memset((void*)(uintptr_t)n,0,0x18); *(int32_t*)(uintptr_t)(n+0x10)=key; *(uint32_t*)(uintptr_t)(n+4)=header; *rootp=n; return (intptr_t)(uintptr_t)(n+0x14); } while(1){ int32_t nk=*(int32_t*)(uintptr_t)(x+0x10); if(key==nk)return (intptr_t)(uintptr_t)(x+0x14); if(key<nk){ uint32_t l=*(uint32_t*)(uintptr_t)(x+8); if(l==0){ uint32_t n=(uint32_t)(uintptr_t)::operator new(0x18); memset((void*)(uintptr_t)n,0,0x18); *(int32_t*)(uintptr_t)(n+0x10)=key; *(uint32_t*)(uintptr_t)(n+4)=x; *(uint32_t*)(uintptr_t)(x+8)=n; return (intptr_t)(uintptr_t)(n+0x14); } x=l; } else { uint32_t r=*(uint32_t*)(uintptr_t)(x+0xc); if(r==0){ uint32_t n=(uint32_t)(uintptr_t)::operator new(0x18); memset((void*)(uintptr_t)n,0,0x18); *(int32_t*)(uintptr_t)(n+0x10)=key; *(uint32_t*)(uintptr_t)(n+4)=x; *(uint32_t*)(uintptr_t)(x+0xc)=n; return (intptr_t)(uintptr_t)(n+0x14); } x=r; } } }
 static inline intptr_t uiadp_f_00a7aee8(...) { va_list ap; va_start(ap,0); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); va_arg(ap,uintptr_t); va_arg(ap,uintptr_t); uintptr_t keyTuple=(uintptr_t)va_arg(ap,uintptr_t); va_arg(ap,uintptr_t); va_end(ap); int32_t key=*(int32_t*)(*(uintptr_t*)keyTuple); return (intptr_t)(uintptr_t)gnustl_abi::rb_get_or_create_int_node_plain(tree,key); }
 static inline intptr_t uiadp_f_00a7b918(...) { va_list ap; va_start(ap,0); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); va_arg(ap,uintptr_t); va_arg(ap,uintptr_t); uintptr_t keyTuple=(uintptr_t)va_arg(ap,uintptr_t); va_arg(ap,uintptr_t); va_end(ap); int32_t key=*(int32_t*)(*(uintptr_t*)keyTuple); return (intptr_t)(uintptr_t)gnustl_abi::rb_get_or_create_int_node(tree,key); }
-static inline intptr_t stub_stub_func_0x00a7c5c8(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00a7f15c(...) { return 0; }
+static inline intptr_t uiadp_f_00a7c5c8(...) { va_list ap; va_start(ap,0); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); uint32_t keySlot=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)(uintptr_t)gnustl_abi::rb_get_or_create_str_node_value(tree,keySlot); }
+static inline intptr_t uiadp_f_00a7f15c(...) { va_list ap; va_start(ap,0); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); uint32_t x=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); if(x!=0){ uiadp_f_00a7f15c((uintptr_t)tree,(uintptr_t)*(uint32_t*)(uintptr_t)(x+8)); uiadp_f_00a7f15c((uintptr_t)tree,(uintptr_t)*(uint32_t*)(uintptr_t)(x+0xc)); gnustl_abi::rb_erase_trivial(x+0x14,*(uint32_t*)(uintptr_t)(x+0x1c)); ::operator delete((void*)(uintptr_t)x); } return 0; }
 static inline intptr_t uiadp_f_00a7f1a8(...) { va_list ap; va_start(ap,0); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); va_arg(ap,uintptr_t); va_arg(ap,uintptr_t); uintptr_t keyTuple=(uintptr_t)va_arg(ap,uintptr_t); va_arg(ap,uintptr_t); va_end(ap); int32_t key=*(int32_t*)(*(uintptr_t*)keyTuple); return (intptr_t)(uintptr_t)gnustl_abi::rb_get_or_create_int_node(tree,key); }
 static inline intptr_t uiadp_f_0185ec2c(...) { va_list ap; va_start(ap,0); uint32_t left=(uint32_t)va_arg(ap,uintptr_t); uint32_t x=(uint32_t)va_arg(ap,uintptr_t); uint32_t p=(uint32_t)va_arg(ap,uintptr_t); uint32_t h=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); gnustl_abi::rb_insert_node(left,x,p,h); return 0; }
 static inline intptr_t uiadp_f_0185eda4(...) { va_list ap; va_start(ap,0); uint32_t node=(uint32_t)va_arg(ap,uintptr_t); uint32_t header=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)(uintptr_t)gnustl_abi::rb_detach_node(header,node); }
@@ -517,7 +524,7 @@ UIActorBodyMgr::~UIActorBodyMgr()
     (*(uint32_t *)((char *)this + 0x4)) = 0;
   }
   if ((*(uint32_t *)((char *)this + 0x0)) != 0) {
-    stub_stub_SceneManager_freeTextureGen(**(uint32_t **)(iVar2 + iRam00a80570));
+    uiadp_SceneManager_freeTextureGen(**(uint32_t **)(iVar2 + iRam00a80570));
   }
   this->releaseAvatarIcon();
   this->releaseAvatarHead();
@@ -572,7 +579,7 @@ LAB_00a8035a:
 LAB_00a803ba:
   iVar3 = (*(uint32_t *)((char *)this + 0x190));
   while (iVar3 != 0) {
-    stub_stub_func_0x00a7f15c(((uintptr_t)this) + 0x188,*(uint32_t *)(iVar3 + 0xc));
+    uiadp_f_00a7f15c(((uintptr_t)this) + 0x188,*(uint32_t *)(iVar3 + 0xc));
     iVar5 = *(int *)(iVar3 + 8);
     iVar4 = *(int *)(iVar3 + 0x1c);
     while (iVar4 != 0) {
@@ -586,7 +593,7 @@ LAB_00a803ba:
   }
   iVar3 = (*(uint32_t *)((char *)this + 0x178));
   while (iVar3 != 0) {
-    stub_stub_func_0x00a7f15c(((uintptr_t)this) + 0x170,*(uint32_t *)(iVar3 + 0xc));
+    uiadp_f_00a7f15c(((uintptr_t)this) + 0x170,*(uint32_t *)(iVar3 + 0xc));
     iVar5 = *(int *)(iVar3 + 8);
     iVar4 = *(int *)(iVar3 + 0x1c);
     while (iVar4 != 0) {
@@ -851,7 +858,7 @@ void UIActorBodyMgr::SaveAvatarIcon(int n1, int n2, int n3)
     if (piVar2 != 0) {
       r53_sprintf(auStack_118,(uintptr_t)iRam00a7b720,n3,n2);
       uVar3 = ((ui01_Fn)(*(void **)(*piVar2 + 0x4c)))(piVar2,0,0,1);
-      stub_stub_SurfaceData_saveToPngFile(uVar3, auStack_118);
+      uiadp_SurfaceData_saveToPngFile(uVar3, auStack_118);
       ((ui01_Fn)(*(void **)(*piVar2 + 0x50)))(piVar2,0,0);
       ((ui01_Fn)(*(void **)(*piVar2 + 4)))(piVar2);
     }
@@ -1038,42 +1045,42 @@ void UIActorBodyMgr::changeHSBToRGB(float f1, float f2, float f3)
     uStack_5c = __v_f2;
     uStack_58 = __v_f3;
     stub_stub_Model_GetColorFromPSHSV(&uStack_4c, __v_f2, __v_f3, v4, 0x3f800000);
-    stub_stub_Object_Object(auStack_3c);
+    uiadp_Object_ctor(auStack_3c);
     stub_func_0x018722e4(&iStack_9c,(uintptr_t)iRam00a789e4,auStack_80);
     piVar1 = aiStack_94 + 1;
     aiStack_94[1] = 6;
     uiadp_Value_reset(piVar1);
     aiStack_94[1] = 0;
     uStack_88 = ui01_db((double)ui01_asf(uStack_4c));
-    stub_stub_Object_import(auStack_3c, &iStack_9c, piVar1);
+    uiadp_Object_import(auStack_3c, &iStack_9c, piVar1);
     iVar2 = iRam00a789e8;
     uiadp_Value_reset(piVar1);
     iVar2 = *(int *)(iVar2 + 0xa788d8);
     if (iStack_9c + -0xc != iVar2) {
-      stub_stub_func_0x00a78378(iStack_9c + -0xc,auStack_70);
+      uiadp_f_00a78378(iStack_9c + -0xc,auStack_70);
     }
     stub_func_0x018722e4(&iStack_98,(uintptr_t)iRam00a789ec,piVar1);
     auStack_80[0] = 6;
     uiadp_Value_reset(auStack_80);
     auStack_80[0] = 0;
     uStack_78 = ui01_db((double)ui01_asf(uStack_48));
-    stub_stub_Object_import(auStack_3c, &iStack_98, auStack_80);
+    uiadp_Object_import(auStack_3c, &iStack_98, auStack_80);
     uiadp_Value_reset(auStack_80);
     if (iStack_98 + -0xc != iVar2) {
-      stub_stub_func_0x00a78378(iStack_98 + -0xc,auStack_70);
+      uiadp_f_00a78378(iStack_98 + -0xc,auStack_70);
     }
     stub_func_0x018722e4(aiStack_94,(uintptr_t)iRam00a789f0,piVar1);
     auStack_70[0] = 6;
     uiadp_Value_reset(auStack_70);
     auStack_70[0] = 0;
     uStack_68 = ui01_db((double)ui01_asf(uStack_44));
-    stub_stub_Object_import(auStack_3c, aiStack_94, auStack_70);
+    uiadp_Object_import(auStack_3c, aiStack_94, auStack_70);
     uiadp_Value_reset(auStack_70);
     if (aiStack_94[0] + -0xc != iVar2) {
-      stub_stub_func_0x00a78378(aiStack_94[0] + -0xc,auStack_70);
+      uiadp_f_00a78378(aiStack_94[0] + -0xc,auStack_70);
     }
     stub_stub_Object_json(this, auStack_3c);
-    stub_stub_Object_Object(auStack_3c);
+    uiadp_Object_ctor(auStack_3c);
   }
   else {
     stub_func_0x018722e4(this,(uintptr_t)iRam00a789e0,auStack_3c);
@@ -1230,14 +1237,14 @@ int UIActorBodyMgr::genBodyHeadTexture(ActorBody* p1, int n2, int n3, float f4)
     piVar2[4] = 0;
     ((ui01_Fn)(*(void **)(*piVar2 + 0x44)))(piVar2);
     piVar2 = (int *)reinterpret_cast<ActorBody *>(__b_p1)->getEntity();
-    stub_stub_Quaternion_setEulerAngle(piVar2 + 5, uRam00a786a0, 0, 0);
+    uiadp_Quaternion_setEulerAngle(piVar2 + 5, uRam00a786a0, 0, 0);
     ((ui01_Fn)(*(void **)(*piVar2 + 0x44)))(piVar2);
     uVar6 = (*(uint32_t *)((char *)this + 0x0));
     uVar3 = reinterpret_cast<ActorBody *>(__b_p1)->getEntity();
-    iVar1 = stub_stub_TextureRenderGen_genOne(uVar6, n2, n3, uVar3);
-    iVar4 = stub_stub_ResourceManager_saveMemory(**(uint32_t **)((uintptr_t)iRam00a786a4));
+    iVar1 = uiadp_TextureRenderGen_genOne(uVar6, n2, n3, uVar3);
+    iVar4 = uiadp_ResourceManager_saveMemory(**(uint32_t **)((uintptr_t)iRam00a786a4));
     if ((iVar4 != 0) &&
-       (iVar4 = stub_stub_BaseObject_isKindOf(iVar1, *(uint32_t *)((uintptr_t)iRam00a786a8)),
+       (iVar4 = uiadp_BaseObject_isKindOf(iVar1, *(uint32_t *)((uintptr_t)iRam00a786a8)),
        iVar4 != 0)) {
       reinterpret_cast<Ogre::TextureData *>((uintptr_t)iVar1)->convertToBit16Depend(true);
       *(uint8_t *)(iVar1 + 0xc) = 0;
@@ -1277,10 +1284,10 @@ int UIActorBodyMgr::genBodyTexture(ActorBody* p1)
     ((ui01_Fn)(*(void **)(*piVar2 + 0x44)))();
     uVar6 = (*(uint32_t *)((char *)this + 0x0));
     uVar3 = reinterpret_cast<ActorBody *>(__b_p1)->getEntity();
-    iVar1 = stub_stub_TextureRenderGen_genOne(uVar6, 0xa0, 200, uVar3);
-    iVar4 = stub_stub_ResourceManager_saveMemory(**(uint32_t **)((uintptr_t)iRam00a785a8));
+    iVar1 = uiadp_TextureRenderGen_genOne(uVar6, 0xa0, 200, uVar3);
+    iVar4 = uiadp_ResourceManager_saveMemory(**(uint32_t **)((uintptr_t)iRam00a785a8));
     if ((iVar4 != 0) &&
-       (iVar4 = stub_stub_BaseObject_isKindOf(iVar1, *(uint32_t *)((uintptr_t)iRam00a785ac)),
+       (iVar4 = uiadp_BaseObject_isKindOf(iVar1, *(uint32_t *)((uintptr_t)iRam00a785ac)),
        iVar4 != 0)) {
       reinterpret_cast<Ogre::TextureData *>((uintptr_t)iVar1)->convertToBit16Depend(true);
       *(uint8_t *)(iVar1 + 0xc) = 0;
@@ -1645,7 +1652,7 @@ LAB_00a7c76c:
         stub_func_0x01871e10(&iStack_24,__b_o1);
         reinterpret_cast<ActorBody *>(uVar2)->initCustomActor((*(ACTOR_MODEL_TYPE *)(uintptr_t)(0xffffffff)), (*(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char *)(uintptr_t)(&iStack_24)), 0x3f800000, 0xffffffff);
         if (iStack_24 + -0xc != *(int *)(iVar4 + iRam00a7c8b4)) {
-          stub_stub_func_0x00a78378(iStack_24 + -0xc,auStack_2c);
+          uiadp_f_00a78378(iStack_24 + -0xc,auStack_2c);
         }
       }
       else {
@@ -1662,7 +1669,7 @@ LAB_00a7c76c:
           stub_func_0x01871148(iStack_24 + -0xc,auStack_2c);
         }
       }
-      puVar3 = (uint32_t *)stub_stub_func_0x00a7c5c8(((uintptr_t)this) + 0xd4,__b_o1);
+      puVar3 = (uint32_t *)uiadp_f_00a7c5c8(((uintptr_t)this) + 0xd4,__b_o1);
       *puVar3 = uStack_28;
       reinterpret_cast<ActorBody *>(uStack_28)->setIsInUI(1);
       if ((b3 == 0) && (iVar4 = this->findCurrentShow((ActorBody *)(uintptr_t)(uStack_28)), iVar4 != 0)) {
@@ -1751,7 +1758,7 @@ LAB_00a7c934:
          (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_24[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
         stub_func_0x01871148(aiStack_24[0] + -0xc,auStack_2c);
       }
-      puVar3 = (uint32_t *)stub_stub_func_0x00a7c5c8(reinterpret_cast<uintptr_t>(this) + 0xec,__b_o1);
+      puVar3 = (uint32_t *)uiadp_f_00a7c5c8(reinterpret_cast<uintptr_t>(this) + 0xec,__b_o1);
       *puVar3 = uStack_28;
       reinterpret_cast<ActorBody *>(uStack_28)->setIsInUI(1);
       if ((b2 == 0) && (iVar1 = this->findCurrentShow((ActorBody *)(uintptr_t)(uStack_28)), iVar1 != 0)) {
@@ -3943,7 +3950,7 @@ LAB_00a7a15c:
             piVar2 = piVar3;
             goto LAB_00a7a15c;
           }
-          stub_stub_func_0x006424e4(piVar4);
+          uiadp_f_006424e4(piVar4, piVar2, (uintptr_t)piVar3 - (uintptr_t)piVar2);
           piVar3 = (int *)((*(int32_t *)((char *)this + 0x150)) + -4);
           ui01_pfldw<int *>((*(uint32_t *)((char *)this + 0x150))) = piVar3;
           iVar5 = *(int *)(iVar1 + 0x14);
@@ -4204,7 +4211,7 @@ LAB_00a7a200:
             piVar2 = piVar3;
             goto LAB_00a7a200;
           }
-          stub_stub_func_0x006424e4(piVar4);
+          uiadp_f_006424e4(piVar4, piVar2, (uintptr_t)piVar3 - (uintptr_t)piVar2);
           piVar3 = (int *)((*(int32_t *)((char *)this + 0x150)) + -4);
           ui01_pfldw<int *>((*(uint32_t *)((char *)this + 0x150))) = piVar3;
           iVar5 = *(int *)(iVar1 + 0x14);
@@ -4296,7 +4303,7 @@ undefined4 UIActorBodyMgr::resetAvatarTexture(int n1, char const* p2)
        (iVar2 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_1c + -4)),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
       stub_func_0x01871148(iStack_1c + -0xc,auStack_24);
     }
-    iVar2 = stub_stub_CWebp_ARPictureHasAlpha(__b_p2, iStack_20);
+    iVar2 = uiadp_CWebp_ARPictureHasAlpha(__b_p2, iStack_20);
     if (iVar2 != 0) {
       Ogre::CWebp::cropArPng2Wepb((char const *)(uintptr_t)((uintptr_t)iRam00a7a340), (char const *)(uintptr_t)__b_p2, 100);
     }

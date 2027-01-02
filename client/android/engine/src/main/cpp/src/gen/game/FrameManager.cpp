@@ -44,6 +44,7 @@ extern "C" int stub_func_0x018722e4(...);
 #include "gen/game/UIObject.h"
 #include "gen/net/WebFrame.h"
 #include "gen/render/Ogre_UIObjectFactory.h"
+#include "gen/render/Ogre_InputManager.h"
 #include "stubs.h"
 // AUTO_COMPAT_ONCE
 #ifndef AUTO_COMPAT_ONCE_DEF
@@ -361,56 +362,40 @@ static inline intptr_t stub___dynamic_cast(...) { return 0; }
 static inline intptr_t stub_delete_2(...) { return 0; }
 static inline intptr_t stub_mod_equal(...) { return 0; }
 static inline intptr_t stub_new_2(...) { return 0; }
-static inline intptr_t stub_stub_Button_Button_2(...) { return 0; }
-static inline intptr_t stub_stub_DoubleSlider_DoubleSlider_2(...) { return 0; }
 static inline intptr_t uiadp_FixedString_addRef(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); Ogre::FixedString::addRef((void*)(uintptr_t)p0); return 0; }
 static inline intptr_t uiadp_FixedString_insert(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)Ogre::FixedString::insert((char const*)(uintptr_t)p0,(int32_t)p1); }
 static inline intptr_t uiadp_FixedString_release(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); Ogre::FixedString::release((void*)(uintptr_t)p0); return 0; }
-static inline intptr_t stub_stub_FontString_FontString_2(...) { return 0; }
-static inline intptr_t stub_stub_Frame_CallScript_2(...) { return 0; }
-static inline intptr_t stub_stub_HollowShade_HollowShade_2(...) { return 0; }
-static inline intptr_t stub_stub_IconBar_IconBar_2(...) { return 0; }
-static inline intptr_t stub_stub_InputManager_findTouchObjById(...) { return 0; }
-static inline intptr_t stub_stub_LineFrame_LineFrame_2(...) { return 0; }
-static inline intptr_t stub_stub_LineShape_LineShape_2(...) { return 0; }
-static inline intptr_t stub_stub_ListBox_ListBox_2(...) { return 0; }
-static inline intptr_t stub_stub_ListViewFrame_ListViewFrame_2(...) { return 0; }
-static inline intptr_t stub_stub_ModelView_ModelView_2(...) { return 0; }
-static inline intptr_t stub_stub_ProgressBar_ProgressBar_2(...) { return 0; }
-static inline intptr_t stub_stub_RichText_RichText_2(...) { return 0; }
 static inline intptr_t uiadp_ScriptVM_callFunction(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); char const* p1=(char const*)(uintptr_t)va_arg(ap,uintptr_t); char const* p2=(char const*)(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); ((Ogre::ScriptVM*)(uintptr_t)p0)->callFunction(p1,p2); return 0; }
-static inline intptr_t stub_stub_Slider_Slider_2(...) { return 0; }
-static inline intptr_t stub_stub_Texture_Texture_2(...) { return 0; }
 static inline intptr_t uiadp_Timer_getSystemTick(...) { return (intptr_t)Ogre::Timer::getSystemTick(); }
 static inline intptr_t stub_stub___gnu_thumb1_case_shi(...) { return 0; }
 
-static inline intptr_t stub_stub_func_0x006424e4(...) { return 0; }
+static inline intptr_t uiadp_f_006424e4(void *d, void const *s, uintptr_t n) { return (intptr_t)(uintptr_t)::memmove(d, s, n); }
 static inline intptr_t uiadp_f_0077c0c0(...) { va_list ap; va_start(ap,0); uint32_t out=(uint32_t)va_arg(ap,uintptr_t); uint32_t a=(uint32_t)va_arg(ap,uintptr_t); uint32_t b=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)(uintptr_t)gnustl_abi::str_concat_raw(out,a,b); }
 static inline intptr_t uiadp_f_00849030(...) { va_list ap; va_start(ap,0); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); uint32_t x=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); gnustl_abi::rb_erase_trivial(tree,x); return 0; }
 static inline intptr_t uiadp_rb_find_int_node3(...) { va_list ap; va_start(ap,0); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); uintptr_t keySlot=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); int32_t key=keySlot?*(int32_t*)keySlot:0; uint32_t header=tree+4; uint32_t x=*(uint32_t*)(uintptr_t)(header+4); uint32_t y=header; while(x!=0){ int32_t nk=*(int32_t*)(uintptr_t)(x+0x10); if(nk<key)x=*(uint32_t*)(uintptr_t)(x+0xc); else {y=x;x=*(uint32_t*)(uintptr_t)(x+8);} } if(y==header)return (intptr_t)(uintptr_t)header; if(key<*(int32_t*)(uintptr_t)(y+0x10))return (intptr_t)(uintptr_t)header; return (intptr_t)(uintptr_t)y; }
 static inline intptr_t uiadp_f_00a6fd8c(...) { va_list ap; va_start(ap,0); uintptr_t out=(uintptr_t)va_arg(ap,uintptr_t); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); uint32_t hint=(uint32_t)va_arg(ap,uintptr_t); uint32_t keySlot=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); gnustl_abi::rb_get_insert_hint_int_pos(tree,hint,keySlot,out); return 0; }
 static inline intptr_t uiadp_rb_find_fixedstr(...) { va_list ap; va_start(ap,0); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); uintptr_t keySlot=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); uint32_t key=keySlot?*(uint32_t*)keySlot:0u; uint32_t header=tree+4; uint32_t x=*(uint32_t*)(uintptr_t)(header+4); uint32_t y=header; while(x){ uint32_t nk=*(uint32_t*)(uintptr_t)(x+0x10); const char* a=(const char*)(uintptr_t)nk; const char* b=(const char*)(uintptr_t)key; if(!a)a=""; if(!b)b=""; while(*a&&*a==*b){++a;++b;} int c=(int)(unsigned char)*a-(int)(unsigned char)*b; if(c<0)x=*(uint32_t*)(uintptr_t)(x+0xc); else {y=x;x=*(uint32_t*)(uintptr_t)(x+8);} } if(y==header)return (intptr_t)(uintptr_t)header; uint32_t nk=*(uint32_t*)(uintptr_t)(y+0x10); const char* a=(const char*)(uintptr_t)key; const char* b=(const char*)(uintptr_t)nk; if(!a)a=""; if(!b)b=""; while(*a&&*a==*b){++a;++b;} int c=(int)(unsigned char)*a-(int)(unsigned char)*b; if(c<0)return (intptr_t)(uintptr_t)header; return (intptr_t)(uintptr_t)y; }
-static inline intptr_t stub_stub_func_0x00f15d30(...) { return 0; }
+static inline intptr_t uiadp_f_00f15d30(...) { va_list ap; va_start(ap,0); uint32_t begin=(uint32_t)va_arg(ap,uintptr_t); uint32_t end=(uint32_t)va_arg(ap,uintptr_t); uintptr_t comp=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); uint32_t n=(end-begin)/4; for(uint32_t i=1;i<n;i++){ uint32_t key=*(uint32_t*)(uintptr_t)(begin+i*4); uint32_t j=i; while(j>0 && ((bool(*)(uintptr_t,uintptr_t))comp)(key,*(uint32_t*)(uintptr_t)(begin+(j-1)*4))){ *(uint32_t*)(uintptr_t)(begin+j*4)=*(uint32_t*)(uintptr_t)(begin+(j-1)*4); --j; } *(uint32_t*)(uintptr_t)(begin+j*4)=key; } return 0; }
 static inline intptr_t stub_stub_func_0x00f1641c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f1697c(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00f181b0(...) { return 0; }
+static inline intptr_t uiadp_f_00f181b0(...) { va_list ap; va_start(ap,0); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); uint32_t x=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); gnustl_abi::rb_erase_trivial(tree,x); return 0; }
 static inline intptr_t uiadp_f_00f181d0(...) { va_list ap; va_start(ap,0); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); uint32_t x=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); if(x!=0){ uiadp_f_00f181d0((uintptr_t)tree,(uintptr_t)*(uint32_t*)(uintptr_t)(x+0xc)); uint32_t left=*(uint32_t*)(uintptr_t)(x+8); uiadp_FixedString_release(*(uint32_t*)(uintptr_t)(x+0x10)); ::operator delete((void*)(uintptr_t)x); uiadp_f_00f181d0((uintptr_t)tree,(uintptr_t)left);} return 0; }
 static inline intptr_t uiadp_f_00f181f4(...) { va_list ap; va_start(ap,0); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); uint32_t x=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); if(x!=0){ uiadp_f_00f181f4((uintptr_t)tree,(uintptr_t)*(uint32_t*)(uintptr_t)(x+0xc)); uint32_t left=*(uint32_t*)(uintptr_t)(x+8); uiadp_FixedString_release(*(uint32_t*)(uintptr_t)(x+0x10)); uiadp_FixedString_release(*(uint32_t*)(uintptr_t)(x+0x14)); ::operator delete((void*)(uintptr_t)x); uiadp_f_00f181f4((uintptr_t)tree,(uintptr_t)left);} return 0; }
 static inline intptr_t uiadp_f_00f18220(...) { va_list ap; va_start(ap,0); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); uint32_t x=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); gnustl_abi::rb_erase_trivial(tree,x); return 0; }
 static inline intptr_t uiadp_f_00f18334(...) { va_list ap; va_start(ap,0); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); uint32_t x=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); gnustl_abi::rb_erase_str_key(tree,x); return 0; }
-static inline intptr_t stub_stub_func_0x00f183d4(...) { return 0; }
+static inline intptr_t uiadp_f_00f183d4(...) { va_list ap; va_start(ap,0); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); uint32_t x=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); if(x!=0){ uiadp_f_00f183d4((uintptr_t)tree,(uintptr_t)*(uint32_t*)(uintptr_t)(x+0xc)); uint32_t left=*(uint32_t*)(uintptr_t)(x+8); uint32_t buf=*(uint32_t*)(uintptr_t)(x+0x14); if(buf) ::operator delete((void*)(uintptr_t)buf); ::operator delete((void*)(uintptr_t)x); uiadp_f_00f183d4((uintptr_t)tree,(uintptr_t)left); } return 0; }
 static inline intptr_t uiadp_f_00f1896c(...) { va_list ap; va_start(ap,0); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); uint32_t x=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)(uintptr_t)gnustl_abi::rb_find_str(tree,x); }
 static inline intptr_t stub_stub_func_0x00f1af38(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00f1beec(...) { return 0; }
+static inline intptr_t uiadp_f_00f1beec(...) { va_list ap; va_start(ap,0); uintptr_t out=(uintptr_t)va_arg(ap,uintptr_t); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); uint32_t hint=(uint32_t)va_arg(ap,uintptr_t); uint32_t keySlot=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); gnustl_abi::rb_get_insert_hint_u32_pos(tree,hint,keySlot,out); return 0; }
 static inline intptr_t stub_stub_func_0x00f1c0cc(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00f1c3b0(...) { return 0; }
+static inline intptr_t uiadp_f_00f1c3b0(...) { va_list ap; va_start(ap,0); uint32_t tree=(uint32_t)va_arg(ap,uintptr_t); va_arg(ap,uintptr_t); va_arg(ap,uintptr_t); uintptr_t keyTuple=(uintptr_t)va_arg(ap,uintptr_t); va_arg(ap,uintptr_t); va_end(ap); uint32_t key=*(uint32_t*)(*(uintptr_t*)(uintptr_t)keyTuple); return (intptr_t)(uintptr_t)gnustl_abi::rb_get_or_create_ptr_node(tree,key); }
 static inline intptr_t uiadp_rb_next_node(...) { va_list ap; va_start(ap,0); uint32_t node=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)(uintptr_t)gnustl_abi::rb_next(node); }
 static inline intptr_t uiadp_f_0185ec2c(...) { va_list ap; va_start(ap,0); uint32_t left=(uint32_t)va_arg(ap,uintptr_t); uint32_t x=(uint32_t)va_arg(ap,uintptr_t); uint32_t p=(uint32_t)va_arg(ap,uintptr_t); uint32_t h=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); gnustl_abi::rb_insert_node(left,x,p,h); return 0; }
 static inline intptr_t uiadp_f_0185eda4(...) { va_list ap; va_start(ap,0); uint32_t node=(uint32_t)va_arg(ap,uintptr_t); uint32_t header=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)(uintptr_t)gnustl_abi::rb_detach_node(header,node); }
 
 static inline intptr_t uiadp_f_018716c0(...) { va_list ap; va_start(ap,0); uint32_t slot=(uint32_t)va_arg(ap,uintptr_t); uint32_t pos=(uint32_t)va_arg(ap,uintptr_t); uintptr_t chars=(uintptr_t)va_arg(ap,uintptr_t); uint32_t n=(uint32_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)(uintptr_t)gnustl_abi::str_insert_raw(slot,pos,chars,n); }
 
-static inline intptr_t stub_stub_operator_Ogre_eq(...) { return 0; }
+static inline intptr_t uiadp_operator_Ogre_eq(...) { va_list ap; va_start(ap,0); uintptr_t a=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t b=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); char const* sa=a?*(char const**)(uintptr_t)a:0; char const* sb=(char const*)(uintptr_t)b; if(!sa||!sb) return 0; return ::strcmp(sa,sb)==0?1:0; }
 
 // ---- FrameManager @ 00f1a95c
 __attribute__((noinline)) FrameManager::FrameManager()
@@ -591,7 +576,7 @@ FrameManager::~FrameManager()
   else {
     iVar6 = piVar1[9];
     while (iVar6 != 0) {
-      stub_stub_func_0x00f181b0(piVar1 + 7,*(uint32_t *)(iVar6 + 0xc));
+      uiadp_f_00f181b0(piVar1 + 7,*(uint32_t *)(iVar6 + 0xc));
       iVar4 = *(int *)(iVar6 + 8);
       ::operator delete((void *)iVar6);
       iVar6 = iVar4;
@@ -625,7 +610,7 @@ FrameManager::~FrameManager()
   }
   iVar3 = (*(int32_t *)((char *)this + 0x1b8));
   while (iVar3 != 0) {
-    stub_stub_func_0x00f183d4(((uintptr_t)this) + 0x1b0,*(uint32_t *)(iVar3 + 0xc));
+    uiadp_f_00f183d4(((uintptr_t)this) + 0x1b0,*(uint32_t *)(iVar3 + 0xc));
     iVar4 = *(int *)(iVar3 + 8);
     if (*(int *)(iVar3 + 0x14) != 0) {
       ::operator delete((void *)0);
@@ -1177,7 +1162,7 @@ undefined4 FrameManager::FindTexture(_cg_tmpl_std_basic_string_char_std_char_tra
     if (*(int *)(iVar4 + 0xa4) - iVar1 >> 3 != 0) {
       uVar2 = 0;
       do {
-        iVar1 = stub_stub_operator_Ogre_eq(*(int *)(iVar1 + uVar2 * 8) + 0x10,ui01_fldd((uintptr_t)__b_p2, 0));
+        iVar1 = uiadp_operator_Ogre_eq(*(int *)(iVar1 + uVar2 * 8) + 0x10,ui01_fldd((uintptr_t)__b_p2, 0));
         if (iVar1 != 0) {
           uVar3 = *(uint32_t *)(*(int *)(iVar4 + 0xa0) + uVar2 * 8);
           goto LAB_00f19ca6;
@@ -1241,7 +1226,7 @@ LAB_00f160de:
     } while (uVar8 < (uint)((*(int32_t *)((char *)this + 0x6c)) - iVar5 >> 2));
 LAB_00f160be:
     if (iStack_3c - (int)(uintptr_t)puStack_40 >> 2 == 0) goto LAB_00f161d4;
-    stub_stub_func_0x00f15d30(puStack_40,iStack_3c,(uintptr_t)iRam00f16254);
+    uiadp_f_00f15d30(puStack_40,iStack_3c,(uintptr_t)iRam00f16254);
     if (b3 == 0) {
 LAB_00f160da:
       uVar7 = *puStack_40;
@@ -1381,7 +1366,7 @@ LAB_00f15ea8:
   uVar5 = ui01_fldd((uintptr_t)__b_p1, (1) * 4) - ui01_fldd((uintptr_t)__b_p1, 0) >> 2;
   if (uVar5 != 1) {
     if (1 < uVar5) {
-      stub_stub_func_0x00f15d30(ui01_fldd((uintptr_t)__b_p1, 0),ui01_fldd((uintptr_t)__b_p1, (1) * 4),(uintptr_t)iRam00f15f00);
+      uiadp_f_00f15d30(ui01_fldd((uintptr_t)__b_p1, 0),ui01_fldd((uintptr_t)__b_p1, (1) * 4),(uintptr_t)iRam00f15f00);
     }
     if (b4 != '\0') {
       piVar2 = (int *)ui01_fldd((uintptr_t)__b_p1, 0);
@@ -1443,7 +1428,7 @@ LAB_00f15e14:
     uVar3 = (*(uint32_t *)((char *)this + 0x4));
     uVar2 = (*(uint32_t *)((char *)this + 0x0));
   }
-  stub_stub_func_0x00f15d30(uVar2,uVar3,(uintptr_t)iRam00f15e44);
+  uiadp_f_00f15d30(uVar2,uVar3,(uintptr_t)iRam00f15e44);
   return (undefined4 *)this;
 }
 
@@ -1787,13 +1772,13 @@ int * FrameManager::InternalCreateUIObj(char const* p1, char const* p2)
       iVar1 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17f50));
       if (iVar1 == 0) {
         piVar2 = (int *)(uintptr_t)::operator new(200);
-        stub_stub_LineShape_LineShape_2();
+        (::new ((void *)(piVar2)) LineShape());
       }
       else {
         iVar1 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17f54));
         if (iVar1 == 0) {
           piVar2 = (int *)(uintptr_t)::operator new(0x138);
-          stub_stub_FontString_FontString_2();
+          (::new ((void *)(piVar2)) FontString());
         }
         else {
           iVar5 = (uintptr_t)iRam00f17f58;
@@ -1822,19 +1807,19 @@ int * FrameManager::InternalCreateUIObj(char const* p1, char const* p2)
                   iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17f68));
                   if (iVar3 == 0) {
                     piVar2 = (int *)(uintptr_t)::operator new(0x2f8);
-                    stub_stub_ModelView_ModelView_2();
+                    (::new ((void *)(piVar2)) ModelView());
                   }
                   else {
                     iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17f6c));
                     if (iVar3 == 0) {
                       piVar2 = (int *)(uintptr_t)::operator new(0x178);
-                      stub_stub_Texture_Texture_2();
+                      (::new ((void *)(piVar2)) Texture());
                     }
                     else {
                       iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17f70));
                       if (iVar3 == 0) {
                         piVar2 = (int *)(uintptr_t)::operator new(0x1d8);
-                        stub_stub_Button_Button_2();
+                        (::new ((void *)(piVar2)) Button());
                         reinterpret_cast<UIObject *>(piVar2)->SetName((char const *)(uintptr_t)(__b_p2));
                         ((ui01_Fn)(*(void **)(*piVar2 + 0x74)))(piVar2);
                         return (int *)(uintptr_t)(piVar2);
@@ -1848,19 +1833,19 @@ int * FrameManager::InternalCreateUIObj(char const* p1, char const* p2)
                         iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17f78));
                         if (iVar3 == 0) {
                           piVar2 = (int *)(uintptr_t)::operator new(400);
-                          stub_stub_Slider_Slider_2();
+                          (::new ((void *)(piVar2)) Slider());
                         }
                         else {
                           iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17f7c));
                           if (iVar3 == 0) {
                             piVar2 = (int *)(uintptr_t)::operator new(400);
-                            stub_stub_DoubleSlider_DoubleSlider_2();
+                            (::new ((void *)(piVar2)) DoubleSlider());
                           }
                           else {
                             iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17f80));
                             if (iVar3 == 0) {
                               piVar2 = (int *)(uintptr_t)::operator new(0x188);
-                              stub_stub_ListBox_ListBox_2();
+                              (::new ((void *)(piVar2)) ListBox());
                             }
                             else {
                               iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17f84));
@@ -1878,19 +1863,19 @@ int * FrameManager::InternalCreateUIObj(char const* p1, char const* p2)
                                   iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17f8c));
                                   if (iVar3 == 0) {
                                     piVar2 = (int *)(uintptr_t)::operator new(400);
-                                    stub_stub_HollowShade_HollowShade_2();
+                                    (::new ((void *)(piVar2)) HollowShade());
                                   }
                                   else {
                                     iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17f90));
                                     if (iVar3 == 0) {
                                       piVar2 = (int *)(uintptr_t)::operator new(0x178);
-                                      stub_stub_LineFrame_LineFrame_2();
+                                      (::new ((void *)(piVar2)) LineFrame());
                                     }
                                     else {
                                       iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17f94));
                                       if (iVar3 == 0) {
                                         piVar2 = (int *)(uintptr_t)::operator new(0x248);
-                                        stub_stub_RichText_RichText_2();
+                                        (::new ((void *)(piVar2)) RichText());
                                       }
                                       else {
                                         iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17f98));
@@ -1906,20 +1891,20 @@ int * FrameManager::InternalCreateUIObj(char const* p1, char const* p2)
                                           iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17fa0));
                                           if (iVar3 == 0) {
                                             piVar2 = (int *)(uintptr_t)::operator new(0x1d8);
-                                            stub_stub_IconBar_IconBar_2();
+                                            (::new ((void *)(piVar2)) IconBar());
                                           }
                                           else {
                                             iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17fa4))
                                             ;
                                             if (iVar3 == 0) {
                                               piVar2 = (int *)(uintptr_t)::operator new(0x188);
-                                              stub_stub_ProgressBar_ProgressBar_2();
+                                              (::new ((void *)(piVar2)) ProgressBar());
                                             }
                                             else {
                                               iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17fa8));
                                               if (iVar3 == 0) {
                                                 piVar2 = (int *)(uintptr_t)::operator new(0x278);
-                                                stub_stub_ListViewFrame_ListViewFrame_2();
+                                                (::new ((void *)(piVar2)) ListViewFrame());
                                               }
                                               else {
                                                 iVar3 = r52_strcasecmp((uintptr_t)__b_p1,(char const *)(uintptr_t)((uintptr_t)iRam00f17fac));
@@ -2022,7 +2007,7 @@ undefined4 FrameManager::ProcessAccelerator(AccelItem const& p1, bool b2)
         if (cVar1 == '\0') {
           return 0;
         }
-        stub_stub_Frame_CallScript_2((*(uint32_t *)((char *)this + 0x8c)), iVar2, (uintptr_t)iRam00f1721c, 0x8c, v3);
+        reinterpret_cast<Frame *>(*(uint32_t *)((char *)this + 0x8c))->CallScript((char const *)(uintptr_t)iVar2, (char const *)(uintptr_t)iRam00f1721c, 0x8c, v3);
         return 0;
       }
       iVar4 = iVar4 + 1;
@@ -2592,7 +2577,7 @@ LAB_00f1c022:
   *(uint *)(iVar4 + 0x10) = uVar3;
   uiadp_FixedString_addRef(uVar3);
   *(uint32_t *)(iVar4 + 0x14) = 0;
-  stub_stub_func_0x00f1beec(&iStack_30,((uintptr_t)this) + 0x20,iVar2,iVar4 + 0x10);
+  uiadp_f_00f1beec(&iStack_30,((uintptr_t)this) + 0x20,iVar2,iVar4 + 0x10);
   iVar2 = iStack_30;
   if (iStack_2c == 0) {
     uiadp_FixedString_release(*(uint32_t *)(iVar4 + 0x10));
@@ -2656,7 +2641,7 @@ LAB_00f1c4c6:
   }
   puStack_14 = &uStack_1c;
   uStack_1c = __b_p1;
-  iVar3 = stub_stub_func_0x00f1c3b0(((uintptr_t)this) + 0x9c,iVar5,(uintptr_t)iRam00f1c4f4,&puStack_14,auStack_18);
+  iVar3 = uiadp_f_00f1c3b0(((uintptr_t)this) + 0x9c,iVar5,(uintptr_t)iRam00f1c4f4,&puStack_14,auStack_18);
 LAB_00f1c4e6:
   *(uint32_t *)(iVar3 + 0x14) = n2;
   *(uint8_t *)(iVar3 + 0x18) = 0;
@@ -3005,7 +2990,7 @@ void FrameManager::frameShow(Frame* p1)
   p1->Show();
   iVar2 = (*(int32_t *)((char *)this + 0xa8));
   while (iVar2 != ((uintptr_t)this) + 0xa0) {
-    iVar1 = stub_stub_InputManager_findTouchObjById(**(uint32_t **)((uintptr_t)iRam00f17178), *(uint32_t *)(iVar2 + 0x14));
+    iVar1 = reinterpret_cast<Ogre::InputManager *>(**(uint32_t **)((uintptr_t)iRam00f17178))->findTouchObjById(*(uint32_t *)(iVar2 + 0x14));
     if ((iVar1 == 0) ||
        (iVar1 = stub_FindUIObjectOnPoint_2(this,*(uint32_t *)(iVar1 + 0x18),*(uint32_t *)(iVar1 + 0x1c),0),
        iVar1 != *(int *)(iVar2 + 0x10))) {
@@ -3347,7 +3332,7 @@ undefined4 FrameManager::lockTouchMsg(int n1, Frame* p2)
           piVar1 = piVar3;
         }
         else {
-          stub_stub_func_0x006424e4(piVar2);
+          uiadp_f_006424e4(piVar2, piVar1, (uintptr_t)piVar3 - (uintptr_t)piVar1);
           piVar1 = ui01_ptr<int *>((*(uint32_t *)((char *)this + 0x1a8)));
         }
       }

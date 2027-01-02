@@ -30,6 +30,18 @@ inline void dispose_rep(uint32_t repBase)
   }
 }
 
+// COW 字符串 rep 引用计数减一, 旧值 <=0 时释放 rep 块 (原库 _M_dispose 形态).
+inline void release_rep_base(uint32_t repBase)
+{
+  if (repBase == 0) {
+    return;
+  }
+  int32_t old = __atomic_fetch_add((int32_t *)(uintptr_t)(repBase + 8), -1, __ATOMIC_ACQ_REL);
+  if (old < 1) {
+    dispose_rep(repBase);
+  }
+}
+
 // 新建独占 rep: 头 12 字节 + n 字节内容 + 结尾 0, 引用计数 1.
 inline uint32_t create_rep(uint32_t n)
 {
@@ -519,6 +531,72 @@ inline uint32_t str_insert_raw(uint32_t slotAddr, uint32_t pos, uintptr_t chars,
   return slotAddr;
 }
 
+// 从 COW string 槽删除 pos 起 count 个字节并返回该槽地址.
+inline uint32_t str_erase_raw(uint32_t slotAddr, uint32_t pos, uint32_t count)
+{
+  uint32_t old = *(uint32_t *)(uintptr_t)slotAddr;
+  uint32_t oldLen = old ? length(old) : 0;
+  if (pos > oldLen) {
+    pos = oldLen;
+  }
+  if (count > oldLen - pos) {
+    count = oldLen - pos;
+  }
+  uint32_t newLen = oldLen - count;
+  uint32_t rep = create_rep(newLen);
+  char *dst = (char *)(uintptr_t)rep;
+  if (pos && old) {
+    ::memcpy(dst, data(old), pos);
+  }
+  if (oldLen > pos + count && old) {
+    ::memcpy(dst + pos, data(old) + pos + count, oldLen - pos - count);
+  }
+  dst[newLen] = 0;
+  *(uint32_t *)(uintptr_t)slotAddr = rep;
+  if (old) {
+    dispose(old);
+  }
+  return slotAddr;
+}
+
+// 在 COW string 槽尾部追加 count 个字符 ch 并返回该槽地址.
+inline uint32_t str_append_count_raw(uint32_t slotAddr, uint32_t count, char ch)
+{
+  if (count == 0) {
+    return slotAddr;
+  }
+  uint32_t old = *(uint32_t *)(uintptr_t)slotAddr;
+  uint32_t oldLen = old ? length(old) : 0;
+  uint32_t rep = create_rep(oldLen + count);
+  char *dst = (char *)(uintptr_t)rep;
+  if (oldLen && old) {
+    ::memcpy(dst, data(old), oldLen);
+  }
+  ::memset(dst + oldLen, (unsigned char)ch, count);
+  dst[oldLen + count] = 0;
+  *(uint32_t *)(uintptr_t)slotAddr = rep;
+  if (old) {
+    dispose(old);
+  }
+  return slotAddr;
+}
+
+// 在 COW string 槽中从 pos 起查找字符 ch, 返回下标或 npos.
+inline uint32_t str_find_char_raw(uint32_t slotAddr, char ch, uint32_t pos)
+{
+  uint32_t sp = *(uint32_t *)(uintptr_t)slotAddr;
+  uint32_t len = sp ? length(sp) : 0;
+  if (pos < len && sp) {
+    char const *src = data(sp);
+    for (uint32_t i = pos; i < len; ++i) {
+      if (src[i] == ch) {
+        return i;
+      }
+    }
+  }
+  return 0xffffffffu;
+}
+
 // 两段 COW string 拼接写入未构造的结果槽 (std::operator+ sret 落点).
 inline uint32_t str_concat_raw(uint32_t outSlot, uint32_t aSlot, uint32_t bSlot)
 {
@@ -590,6 +668,112 @@ inline uint32_t rb_get_or_create_int_node_plain(uint32_t tree, int32_t key)
   rb_insert_node((uint32_t)insert_left, n, p, header);
   *(uint32_t *)(uintptr_t)(tree + 0x14) = *(uint32_t *)(uintptr_t)(tree + 0x14) + 1;
   return n;
+}
+
+// 无符号整数键红黑树的 get_insert_hint_unique_pos.
+inline void rb_get_insert_hint_u32_pos(uint32_t tree, uint32_t hint, uint32_t keySlot, uintptr_t outPair)
+{
+  (void)hint;
+  uint32_t header = tree + 4;
+  uint32_t x = *(uint32_t *)(uintptr_t)(header + 4);
+  uint32_t parent = header;
+  uint32_t key = *(uint32_t *)(uintptr_t)keySlot;
+  while (x) {
+    uint32_t nk = *(uint32_t *)(uintptr_t)(x + 0x10);
+    if (key == nk) {
+      *(uint32_t *)(uintptr_t)outPair = x;
+      *(uint32_t *)(uintptr_t)(outPair + 4) = 0;
+      return;
+    }
+    parent = x;
+    x = key < nk ? *(uint32_t *)(uintptr_t)(x + 8) : *(uint32_t *)(uintptr_t)(x + 0xc);
+  }
+  *(uint32_t *)(uintptr_t)outPair = 0;
+  *(uint32_t *)(uintptr_t)(outPair + 4) = parent;
+}
+
+// 无符号整数键红黑树的 get_insert_unique_pos (无 hint 参数).
+inline void rb_get_insert_unique_u32_pos(uint32_t tree, uint32_t keySlot, uintptr_t outPair)
+{
+  uint32_t header = tree + 4;
+  uint32_t x = *(uint32_t *)(uintptr_t)(header + 4);
+  uint32_t parent = header;
+  uint32_t key = *(uint32_t *)(uintptr_t)keySlot;
+  while (x) {
+    uint32_t nk = *(uint32_t *)(uintptr_t)(x + 0x10);
+    if (key == nk) {
+      *(uint32_t *)(uintptr_t)outPair = x;
+      *(uint32_t *)(uintptr_t)(outPair + 4) = 0;
+      return;
+    }
+    parent = x;
+    x = key < nk ? *(uint32_t *)(uintptr_t)(x + 8) : *(uint32_t *)(uintptr_t)(x + 0xc);
+  }
+  *(uint32_t *)(uintptr_t)outPair = 0;
+  *(uint32_t *)(uintptr_t)(outPair + 4) = parent;
+}
+
+// 指针键 map 的 emplace_hint_unique: 查找或新建节点, 键位于 +0x10.
+inline uint32_t rb_get_or_create_ptr_node(uint32_t tree, uint32_t key)
+{
+  uint32_t header = tree + 4;
+  uint32_t *rootp = (uint32_t *)(uintptr_t)(header + 4);
+  uint32_t x = *rootp;
+  uint32_t p = header;
+  int insert_left = 1;
+  while (x) {
+    uint32_t nk = *(uint32_t *)(uintptr_t)(x + 0x10);
+    if (key == nk) {
+      return x;
+    }
+    p = x;
+    if (key < nk) {
+      insert_left = 1;
+      x = *(uint32_t *)(uintptr_t)(x + 8);
+    }
+    else {
+      insert_left = 0;
+      x = *(uint32_t *)(uintptr_t)(x + 0xc);
+    }
+  }
+  uint32_t n = (uint32_t)(uintptr_t)::operator new(0x2c);
+  ::memset((void *)(uintptr_t)n, 0, 0x2c);
+  *(uint32_t *)(uintptr_t)(n + 0x10) = key;
+  rb_insert_node((uint32_t)insert_left, n, p, header);
+  *(uint32_t *)(uintptr_t)(tree + 0x14) = *(uint32_t *)(uintptr_t)(tree + 0x14) + 1;
+  return n;
+}
+
+// string 键 map 的 operator[]: 查找或新建节点, 返回 +0x14 的值槽.
+inline uint32_t rb_get_or_create_str_node_value(uint32_t tree, uint32_t keySlot)
+{
+  uint32_t header = tree + 4;
+  uint32_t *rootp = (uint32_t *)(uintptr_t)(header + 4);
+  uint32_t key = *(uint32_t *)(uintptr_t)keySlot;
+  uint32_t x = *rootp;
+  uint32_t p = header;
+  int insert_left = 1;
+  while (x) {
+    uint32_t nk = *(uint32_t *)(uintptr_t)(x + 0x10);
+    if (rb_str_compare(key, nk) == 0) {
+      return x + 0x14;
+    }
+    p = x;
+    if (rb_str_compare(key, nk) < 0) {
+      insert_left = 1;
+      x = *(uint32_t *)(uintptr_t)(x + 8);
+    }
+    else {
+      insert_left = 0;
+      x = *(uint32_t *)(uintptr_t)(x + 0xc);
+    }
+  }
+  uint32_t n = (uint32_t)(uintptr_t)::operator new(0x18);
+  ::memset((void *)(uintptr_t)n, 0, 0x18);
+  share(*(uint32_t *)(uintptr_t)(n + 0x10), key);
+  rb_insert_node((uint32_t)insert_left, n, p, header);
+  *(uint32_t *)(uintptr_t)(tree + 0x14) = *(uint32_t *)(uintptr_t)(tree + 0x14) + 1;
+  return n + 0x14;
 }
 
 // std::_Rb_tree<int, int, _Identity<int>>::find 的实例 (原库 0x00851f30, 144 字节).

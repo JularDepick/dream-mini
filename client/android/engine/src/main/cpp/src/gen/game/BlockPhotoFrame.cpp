@@ -77,7 +77,6 @@ static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub_stub_BackPack_getShortcutStartIndex(...) { return 0; }
 static inline intptr_t uiadp_ClientPlayer_getBackPack(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)((ClientPlayer*)(uintptr_t)p0)->getBackPack(); }
 static inline intptr_t uiadp_ClientPlayer_getCurShortcut(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); return (intptr_t)((ClientPlayer*)(uintptr_t)p0)->getCurShortcut(); }
 static inline intptr_t uiadp_ClientPlayer_setSelectedColor(...) { va_list ap; va_start(ap,0); uintptr_t p0=(uintptr_t)va_arg(ap,uintptr_t); uintptr_t p1=(uintptr_t)va_arg(ap,uintptr_t); va_end(ap); ((ClientPlayer*)(uintptr_t)p0)->setSelectedColor((int)p1); return 0; }
@@ -157,7 +156,7 @@ undefined4 BlockPhotoFrame::onTrigger(World* p1, WCoord const& p2, DirectionType
       uVar4 = uiadp_ClientPlayer_getBackPack(__b_p4);
       iVar5 = uiadp_ClientPlayer_getCurShortcut(__b_p4);
       uiadp_ClientPlayer_getBackPack(__b_p4);
-      iVar6 = stub_stub_BackPack_getShortcutStartIndex();
+      iVar6 = reinterpret_cast<BackPack *>(uVar4)->getShortcutStartIndex();
       uVar4 = reinterpret_cast<BackPack *>(uVar4)->index2Grid(iVar5 + iVar6);
       iVar5 = reinterpret_cast<BackPackGrid *>((uintptr_t)uVar4)->isEmpty();
       if (iVar5 == 0) {
