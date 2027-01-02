@@ -59,12 +59,5 @@ extern void *(*rakMalloc_Ex)(size_t size, char const *file, unsigned int line);
 extern void *(*rakRealloc_Ex)(void *p, size_t size, char const *file, unsigned int line);
 extern void (*rakFree_Ex)(void *p, char const *file, unsigned int line);
 
-// 原型外调用的占位: 原镜像里这些调用落在别的模块/虚表槽, 重建侧没有对应符号,
-// 统一返回 0 保留控制流骨架, 保证链接 0 undefined.
-template <class... A>
-static inline uintptr_t __unres(A const &...)
-{
-  return 0;
-}
 
 #endif

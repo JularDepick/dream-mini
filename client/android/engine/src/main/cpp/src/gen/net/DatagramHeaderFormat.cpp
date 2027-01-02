@@ -1,100 +1,132 @@
 /* class: DatagramHeaderFormat */
 #include "gen/net/DatagramHeaderFormat.h"
+#include "gen/net/RakNet_BitStream.h"
 #include "gen/net/netrt.h"
+
+namespace {
+inline bool dhReadBit(RakNet::BitStream *bs)
+{
+  uint32_t ro = bs->f0008_u32;
+  if (ro >= bs->f0000_u32) {
+    return false;
+  }
+  bool bit = (bs->f000c_ptr[ro >> 3] & (0x80u >> (ro & 7u))) != 0;
+  bs->f0008_u32 = ro + 1u;
+  return bit;
+}
+
+inline void dhWriteBit(RakNet::BitStream *bs, bool bit)
+{
+  bs->AddBitsAndReallocate(1);
+  uint32_t wo = bs->f0000_u32;
+  if ((wo & 7u) == 0) {
+    bs->f000c_ptr[wo >> 3] = 0;
+  }
+  if (bit) {
+    bs->f000c_ptr[wo >> 3] |= (unsigned char)(0x80u >> (wo & 7u));
+  }
+  bs->f0000_u32 = wo + 1u;
+}
+
+inline void dhAlignRead(RakNet::BitStream *bs)
+{
+  uint32_t ro = bs->f0008_u32;
+  bs->f0008_u32 = (ro + 7u) & ~7u;
+}
+
+inline void dhAlignWrite(RakNet::BitStream *bs)
+{
+  uint32_t wo = bs->f0000_u32;
+  bs->AddBitsAndReallocate((8u - (wo & 7u)) & 7u);
+  bs->f0000_u32 = (wo + 7u) & ~7u;
+}
+
+inline void dhWriteU32(RakNet::BitStream *bs, uint32_t v)
+{
+  for (int i = 31; i >= 0; --i) {
+    dhWriteBit(bs, ((v >> i) & 1u) != 0);
+  }
+}
+
+inline bool dhReadU32(RakNet::BitStream *bs, uint32_t &v)
+{
+  if (bs->f0000_u32 - bs->f0008_u32 < 32u) {
+    return false;
+  }
+  v = 0;
+  for (int i = 0; i < 32; ++i) {
+    v = (v << 1) | (dhReadBit(bs) ? 1u : 0u);
+  }
+  return true;
+}
+}
 
 DatagramHeaderFormat::DatagramHeaderFormat()
 {
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
+  __nf<uint32_t>(this, 0x4) = 0;
+  for (uint32_t off = 0x8; off <= 0xe; ++off) {
+    __nf<uint8_t>(this, off) = 0;
+  }
 }
 
 // ---- Deserialize @ 01024dc8
 void DatagramHeaderFormat::Deserialize(RakNet::BitStream* p1)
 {
-  int8_t cVar1 = 0;
-  int32_t iVar2 = 0;
-  uint32_t uVar3 = 0;
-  uint32_t uVar4 = 0;
-  uint32_t uVar5 = 0;
-  uint8_t auStack_1c[8];
-  uVar4 = __nf<uint32_t>(p1, 0x8);
-  if (uVar4 + 1 <= ((uint32_t)__unres())) {
-  __nf<int8_t>(this, 0xe) = '\x01' - ((0x80 >> (uVar4 & 7) & (uint)((uint32_t)__unres())) == 0);
-  uVar5 = __nf<uint32_t>(p1, 0x8);
-  uVar4 = uVar5 + 1;
-  __nf<uint32_t>(p1, 0x8) = uVar4;
-  if (uVar5 + 2 <= ((uint32_t)__unres())) {
-  __nf<int8_t>(this, 0x8) = '\x01' - ((0x80 >> (uVar4 & 7) & (uint)((uint32_t)__unres())) == 0);
-  uVar5 = __nf<uint32_t>(p1, 0x8);
-  uVar4 = uVar5 + 1;
-  __nf<uint32_t>(p1, 0x8) = uVar4;
-  if (__nf<int8_t>(this, 0x8) == '\0') {
-  if (uVar5 + 2 <= ((uint32_t)__unres())) {
-  __nf<int8_t>(this, 0x9) = '\x01' - ((0x80 >> (uVar4 & 7) & (uint)((uint32_t)__unres())) == 0);
-  uVar4 = __nf<uint32_t>(p1, 0x8) + 1;
-  __nf<uint32_t>(p1, 0x8) = uVar4;
+  if (p1 == 0) {
+    return;
   }
-  cVar1 = __nf<int8_t>(this, 0x9);
-  goto joined_r0x01024e98;
+  __nf<uint32_t>(this, 0x4) = 0;
+  for (uint32_t off = 0x8; off <= 0xe; ++off) {
+    __nf<uint8_t>(this, off) = 0;
   }
-  goto LAB_01024e22;
+  if (p1->f0008_u32 + 1u > p1->f0000_u32) {
+    return;
   }
+  __nf<uint8_t>(this, 0xe) = dhReadBit(p1) ? 1 : 0;
+  if (p1->f0008_u32 + 1u > p1->f0000_u32) {
+    return;
   }
-  if (__nf<int8_t>(this, 0x8) == '\0') {
-  cVar1 = __nf<int8_t>(this, 0x9);
-  joined_r0x01024e98:
-  if (cVar1 != '\0') {
-  __nf<uint8_t>(this, 0xa) = 0;
-  return;
+  __nf<uint8_t>(this, 0x8) = dhReadBit(p1) ? 1 : 0;
+  if (__nf<uint8_t>(this, 0x8) == 0) {
+    if (p1->f0008_u32 + 1u > p1->f0000_u32) {
+      return;
+    }
+    __nf<uint8_t>(this, 0x9) = dhReadBit(p1) ? 1 : 0;
+    if (__nf<uint8_t>(this, 0x9) != 0) {
+      __nf<uint8_t>(this, 0xa) = 0;
+      return;
+    }
+    if (p1->f0008_u32 + 1u > p1->f0000_u32) {
+      return;
+    }
+    __nf<uint8_t>(this, 0xa) = dhReadBit(p1) ? 1 : 0;
+    if (p1->f0008_u32 + 1u > p1->f0000_u32) {
+      return;
+    }
+    __nf<uint8_t>(this, 0xc) = dhReadBit(p1) ? 1 : 0;
+    if (p1->f0008_u32 + 1u > p1->f0000_u32) {
+      return;
+    }
+    __nf<uint8_t>(this, 0xd) = dhReadBit(p1) ? 1 : 0;
+    dhAlignRead(p1);
+    uint32_t num = 0;
+    if (dhReadU32(p1, num)) {
+      __nf<uint32_t>(this, 0x4) = num;
+    }
+    return;
   }
-  uVar5 = ((uint32_t)__unres());
-  if (uVar4 + 1 <= uVar5) {
-  __nf<int8_t>(this, 0xa) = '\x01' - ((0x80 >> (uVar4 & 7) & (uint)((uint32_t)__unres())) == 0);
-  uVar3 = __nf<uint32_t>(p1, 0x8);
-  uVar5 = ((uint32_t)__unres());
-  uVar4 = uVar3 + 1;
-  __nf<uint32_t>(p1, 0x8) = uVar4;
-  if (uVar3 + 2 <= uVar5) {
-  __nf<int8_t>(this, 0xc) = '\x01' - ((0x80 >> (uVar4 & 7) & (uint)((uint32_t)__unres())) == 0);
-  uVar3 = __nf<uint32_t>(p1, 0x8);
-  uVar5 = ((uint32_t)__unres());
-  uVar4 = uVar3 + 1;
-  __nf<uint32_t>(p1, 0x8) = uVar4;
-  if (uVar3 + 2 <= uVar5) {
-  __nf<int8_t>(this, 0xd) = '\x01' - ((0x80 >> (uVar4 & 7) & (uint)((uint32_t)__unres())) == 0);
-  uVar5 = ((uint32_t)__unres());
-  uVar4 = __nf<uint32_t>(p1, 0x8) + 1;
-  }
-  }
-  }
-  iVar2 = (-uVar4 & 7) + uVar4;
-  uVar4 = (-iVar2 & 7U) + iVar2;
-  __nf<uint32_t>(p1, 0x8) = uVar4;
-  if (uVar5 < uVar4 + 0x18) {
-  return;
-  }
-  __unres(p1,((uintptr_t)this));
-  return;
-  }
-  LAB_01024e22:
   __nf<uint8_t>(this, 0x9) = 0;
   __nf<uint8_t>(this, 0xa) = 0;
-  uVar4 = __nf<uint32_t>(p1, 0x8);
-  if (uVar4 + 1 <= ((uint32_t)__unres())) {
-  __nf<int8_t>(this, 0xb) = '\x01' - ((0x80 >> (uVar4 & 7) & (uint)((uint32_t)__unres())) == 0);
-  uVar4 = __nf<uint32_t>(p1, 0x8) + 1;
+  if (p1->f0008_u32 + 1u > p1->f0000_u32) {
+    return;
   }
-  __nf<uint32_t>(p1, 0x8) = (-uVar4 & 7) + uVar4;
-  if (__nf<int8_t>(this, 0xb) != '\0') {
-  iVar2 = __unres();
-  if (iVar2 == 0) {
-  iVar2 = __unres(p1,((uintptr_t)auStack_1c),0x20,1);
-  if (iVar2 != 0) {
-  __unres(((uintptr_t)auStack_1c),((uintptr_t)((uintptr_t)this) + 4),4);
-  }
-  }
-  else {
-  __unres(p1,((uintptr_t)((uintptr_t)this) + 4),0x20,1);
-  }
+  __nf<uint8_t>(this, 0xb) = dhReadBit(p1) ? 1 : 0;
+  dhAlignRead(p1);
+  if (__nf<uint8_t>(this, 0xb) != 0) {
+    uint32_t num = 0;
+    if (dhReadU32(p1, num)) {
+      __nf<uint32_t>(this, 0x4) = num;
+    }
   }
   return;
 }
@@ -102,58 +134,30 @@ void DatagramHeaderFormat::Deserialize(RakNet::BitStream* p1)
 // ---- Serialize @ 01024cf8
 void DatagramHeaderFormat::Serialize(RakNet::BitStream* p1)
 {
-  int32_t iVar1 = 0;
-  uintptr_t puVar2 = 0;
-  uint8_t auStack_14[8];
-  __unres(p1);
-  if (__nf<int8_t>(this, 0x8) == '\0') {
-  if (__nf<int8_t>(this, 0x9) == '\0') {
-  __unres(p1);
-  __unres(p1);
-  if (__nf<int8_t>(this, 0xa) == '\0') {
-  __unres(p1);
+  if (p1 == 0) {
+    return;
   }
-  else {
-  __unres();
+  dhWriteBit(p1, __nf<uint8_t>(this, 0xe) != 0);
+  if (__nf<uint8_t>(this, 0x8) == 0) {
+    dhWriteBit(p1, false);
+    if (__nf<uint8_t>(this, 0x9) == 0) {
+      dhWriteBit(p1, false);
+      dhWriteBit(p1, __nf<uint8_t>(this, 0xa) != 0);
+      dhWriteBit(p1, __nf<uint8_t>(this, 0xc) != 0);
+      dhWriteBit(p1, __nf<uint8_t>(this, 0xd) != 0);
+      dhAlignWrite(p1);
+      dhWriteU32(p1, __nf<uint32_t>(this, 0x4));
+    }
+    else {
+      dhWriteBit(p1, true);
+    }
+    return;
   }
-  if (__nf<int8_t>(this, 0xc) == '\0') {
-  __unres(p1);
-  }
-  else {
-  __unres();
-  }
-  if (__nf<int8_t>(this, 0xd) == '\0') {
-  __unres(p1);
-  }
-  else {
-  __unres();
-  }
-  // 未还原: *param_2 = (-*param_2 & 7U) + *param_2;
-// 编译降级: __unres()<__unres()>(p1,((uintptr_t)this));
-  }
-  else {
-  __unres(p1);
-  __unres(p1);
-  }
-  }
-  else {
-  __unres(p1);
-  if (__nf<int8_t>(this, 0xb) == '\0') {
-  __unres();
-  }
-  else {
-  __unres(p1);
-  }
-  // 未还原: *param_2 = (-*param_2 & 7U) + *param_2;
-  if (__nf<int8_t>(this, 0xb) != '\0') {
-  iVar1 = __unres();
-  puVar2 = (uintptr_t)(((uintptr_t)((uintptr_t)this) + 4));
-  if (iVar1 == 0) {
-  puVar2 = ((uintptr_t)auStack_14);
-  __unres((uintptr_t)(((uintptr_t)((uintptr_t)this) + 4)),puVar2,4);
-  }
-  __unres(p1,puVar2,0x20,1);
-  }
+  dhWriteBit(p1, true);
+  dhWriteBit(p1, __nf<uint8_t>(this, 0xb) != 0);
+  dhAlignWrite(p1);
+  if (__nf<uint8_t>(this, 0xb) != 0) {
+    dhWriteU32(p1, __nf<uint32_t>(this, 0x4));
   }
   return;
 }

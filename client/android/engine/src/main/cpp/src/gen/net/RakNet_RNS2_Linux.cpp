@@ -7,6 +7,11 @@
 #include "gen/net/RakNet_RNS2_Berkley.h"
 #include "gen/net/RakNet_RNS2_Windows_Linux_360.h"
 #include "gen/net/netrt.h"
+#include <netdb.h>
+#include <netinet/in.h>
+#include <unistd.h>
+#include <cstring>
+#include "gen/net/RakNet_SystemAddress.h"
 
 RakNet::RNS2_Linux::RNS2_Linux()
 {
@@ -36,13 +41,53 @@ void RakNet::RNS2_Linux::Bind(RakNet::RNS2_BerkleyBindParameters* p1, char const
 // 原库: getifaddrs 遍历最多 10 个地址, 非 0 地址复制到 SystemAddress (每槽 0x14 字节).
 extern "C" void GetMyIP_Windows_Linux_IPV4(RakNet::SystemAddress* p1)
 {
-  for (uint32_t i = 0; i < 10; ++i) {
-    uint32_t slot = __nf<uint32_t>((void *)p1, i * 0x14u);
-    if (slot == 0) {
-      break;
-    }
-    __nf<uint32_t>((void *)p1, i * 0x14u + 0x4u) = slot;
+  if (p1 == 0) {
+    return;
   }
+  for (int i = 0; i < 10; ++i) {
+    ::memset(&p1[i], 0, sizeof(RakNet::SystemAddress));
+    __nf<uint16_t>(&p1[i], 0x0) = 2;
+    __nf<uint16_t>(&p1[i], 0x12) = 0xffff;
+  }
+  char host[256];
+  ::memset(host, 0, sizeof(host));
+  if (::gethostname(host, sizeof(host) - 1) != 0) {
+    return;
+  }
+  struct addrinfo hints;
+  ::memset(&hints, 0, sizeof(hints));
+  hints.ai_family = AF_INET;
+  hints.ai_socktype = SOCK_DGRAM;
+  struct addrinfo *res = 0;
+  if (::getaddrinfo(host, 0, &hints, &res) != 0 || res == 0) {
+    return;
+  }
+  uint32_t seen[10];
+  int count = 0;
+  for (struct addrinfo *ai = res; ai != 0 && count < 10; ai = ai->ai_next) {
+    if (ai->ai_family != AF_INET || ai->ai_addr == 0) {
+      continue;
+    }
+    uint32_t ip = ((const struct sockaddr_in *)ai->ai_addr)->sin_addr.s_addr;
+    bool dup = false;
+    for (int j = 0; j < count; ++j) {
+      if (seen[j] == ip) {
+        dup = true;
+        break;
+      }
+    }
+    if (dup) {
+      continue;
+    }
+    seen[count++] = ip;
+    __nf<uint16_t>(&p1[count - 1], 0x0) = 2;
+    __nf<uint16_t>(&p1[count - 1], 0x2) = 0;
+    __nf<uint32_t>(&p1[count - 1], 0x4) = ip;
+    ::memset((char *)&p1[count - 1] + 8, 0, 8);
+    __nf<uint16_t>(&p1[count - 1], 0x10) = 0;
+    __nf<uint16_t>(&p1[count - 1], 0x12) = 0xffff;
+  }
+  ::freeaddrinfo(res);
 }
 
 // ---- GetMyIP_Windows_Linux @ 0x01015be0 (纯转发)

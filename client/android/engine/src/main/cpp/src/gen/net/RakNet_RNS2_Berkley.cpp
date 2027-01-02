@@ -3,6 +3,7 @@
 #include "gen/net/RakNet_RakThread.h"
 #include "gen/net/RakNet_LocklessUint32_t.h"
 #include "gen/net/RakNet_SystemAddress.h"
+#include "gen/net/RakNet_RNS2EventHandler.h"
 #include "gen/net/netrt.h"
 #include <new>
 #include <stdio.h>
@@ -12,6 +13,7 @@
 #include <arpa/inet.h>
 #include <unistd.h>
 #include <fcntl.h>
+#include <time.h>
 
 static intptr_t iRam010162cc = 0;
 
@@ -47,36 +49,15 @@ RakNet::RNS2_Berkley::~RNS2_Berkley()
 // ---- BindShared @ 01015f54
 int RakNet::RNS2_Berkley::BindShared(RakNet::RNS2_BerkleyBindParameters* p1, char const* p2, unsigned int n3)
 {
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  int32_t iStack_3c = 0;
-  uintptr_t piStack_38 = 0;
-  uint32_t uStack_34 = 0;
-  uint8_t auStack_30[20];
-  int32_t iStack_1c = 0;
-  iVar1 = __unres();
-  if (iVar1 == 0) {
-  iStack_3c = iVar1;
-  __unres(auStack_30);
-// 编译降级: piStack_38 = &iStack_3c;
-  uStack_34 = 4;
-  iStack_1c = iVar1;
-  __unres(((uintptr_t)auStack_30),((uintptr_t)((uintptr_t)this) + 12));
-  if (((uint32_t)__unres()) == (uintptr_t)(__unres() + 0x1015f9e)) {
-  iStack_1c = iVar1;
-  iVar2 = __unres(__nf<uint32_t>(this, 0x24),&piStack_38,__unres() + 0x1015fae,0x140);
+  if (p1 == 0) {
+    return 3;
   }
-  else {
-  iStack_1c = iVar1;
-  iVar2 = __unres();
+  BindSharedIPV4(p1, p2, n3);
+  if (__nf<int32_t>(this, 0x24) < 0) {
+    return 3;
   }
-  iVar1 = 3;
-  if (-1 < iVar2) {
-  memcpy((void *)((uintptr_t)this + 40),p1,0x30);
-  iVar1 = 0;
-  }
-  }
-  return iVar1;
+  ::memcpy(raw_at(this, 40), p1, 0x30);
+  return 0;
 }
 
 // ---- BindSharedIPV4 @ 01015dd0
@@ -122,6 +103,7 @@ void RakNet::RNS2_Berkley::BindSharedIPV4(RakNet::RNS2_BerkleyBindParameters* p1
                           (socklen_t)0x10);
   if (iVar1 < 0) {
   ::close(__nf<int32_t>(this, 0x24));
+  __nf<int32_t>(this, 0x24) = -1;
   ::printf("Unknown bind__() error %i.\n", (int)iVar1);
   }
   else {
@@ -140,46 +122,14 @@ undefined4 RakNet::RNS2_Berkley::BindSharedIPV4And6(RakNet::RNS2_BerkleyBindPara
 // ---- BlockOnStopRecvPollingThread @ 01016188
 void RakNet::RNS2_Berkley::BlockOnStopRecvPollingThread()
 {
-  int32_t iVar1 = 0;
-  uint32_t uVar2 = 0;
-  int32_t iVar3 = 0;
-  uintptr_t pcVar4 = 0;
-  uint32_t uStack_44 = 0;
-  uintptr_t puStack_40 = 0;
-  uint32_t uStack_3c = 0;
-  uint8_t auStack_38[20];
-  uint32_t uStack_24 = 0;
   __nf<uint8_t>(this, 0x64) = 1;
-  __unres(auStack_38);
-// 编译降级: puStack_40 = &uStack_44;
-  uStack_24 = 0;
-  uStack_44 = 0;
-  uStack_3c = 4;
-  __unres(((uintptr_t)auStack_38),((uintptr_t)((uintptr_t)this) + 12));
-  uStack_24 = 0;
-  if (((uint32_t)__unres()) == (uintptr_t)(__unres() + 0x10161c8)) {
-  __unres(__nf<uint32_t>(this, 0x24),&puStack_40,__unres() + 0x10161d6,0x1b6);
-  }
-  else {
-  __unres();
-  }
-  iVar1 = __unres();
-  if (__nf<uint32_t>(this, 0x60) != 0) {
-  iVar3 = __unres() + 0x10161fe;
-  pcVar4 = (uintptr_t)(__unres() + 0x1016200);
-  do {
-  uVar2 = __unres();
-  if (iVar1 + 1000U <= uVar2) {
-  return;
-  }
-  if (((uint32_t)__unres()) == pcVar4) {
-  __unres(__nf<uint32_t>(this, 0x24),&puStack_40,__unres() + 0x101620e,0x1bc);
-  }
-  else {
-  __unres();
-  }
-  __unres(0x1e);
-  } while (__nf<uint32_t>(this, 0x60) != 0);
+  time_t start = ::time(0);
+  while (__nf<uint32_t>(this, 0x60) != 0) {
+    time_t now = ::time(0);
+    if ((uint32_t)start + 1000u <= (uint32_t)now) {
+      return;
+    }
+    ::usleep(30000);
   }
   return;
 }
@@ -211,23 +161,23 @@ undefined4 RakNet::RNS2_Berkley::GetSocket()
 // ---- GetSystemAddressIPV4 @ 01015d8c
 void RakNet::RNS2_Berkley::GetSystemAddressIPV4(int n1, RakNet::SystemAddress* p2)
 {
-  uint32_t uVar1 = 0;
-  uint32_t uStack_24 = 0;
-  uint32_t uStack_20 = 0;
-  int32_t iStack_1c = 0;
-  uint32_t uStack_18 = 0;
-  uint32_t uStack_14 = 0;
-  uStack_20 = 0;
-  iStack_1c = 0;
-  uStack_18 = 0;
-  uStack_14 = 0;
-  uStack_24 = 0x10;
-  __unres(((uintptr_t)this),&uStack_20,&uStack_24);
-  __unres(n1,((uint16_t)((uint64_t)uStack_20 >> 16)));
-  // 未还原: *(int *)(param_2 + 4) = iStack_1c;
-  if (iStack_1c == 0) {
-  uVar1 = __unres(__unres() + 0x1015dc0);
-  // 未还原: *(undefined4 *)(param_2 + 4) = uVar1;
+  struct sockaddr_in sa;
+  socklen_t len = (socklen_t)sizeof(sa);
+  ::memset(&sa, 0, sizeof(sa));
+  if (::getsockname(n1, (struct sockaddr *)&sa, &len) == 0) {
+    p2->SetPortNetworkOrder(sa.sin_port);
+    __nf<uint32_t>(p2, 0x4) = sa.sin_addr.s_addr;
+  }
+  else {
+    __nf<uint16_t>(p2, 0x0) = 2;
+    __nf<uint16_t>(p2, 0x2) = 0;
+    __nf<uint32_t>(p2, 0x4) = 0;
+    ::memset(raw_at(p2, 0x8), 0, 8);
+    __nf<uint16_t>(p2, 0x10) = 0;
+    __nf<uint16_t>(p2, 0x12) = 0xffff;
+  }
+  if (__nf<uint32_t>(p2, 0x4) == 0) {
+    __nf<uint32_t>(p2, 0x4) = htonl(INADDR_LOOPBACK);
   }
   return;
 }
@@ -248,29 +198,24 @@ void RakNet::RNS2_Berkley::RecvFromBlocking(RakNet::RNS2RecvStruct* p1)
 // ---- RecvFromBlockingIPV4 @ 0101626c
 void RakNet::RNS2_Berkley::RecvFromBlockingIPV4(RakNet::RNS2RecvStruct* p1)
 {
-  int32_t iVar1 = 0;
-  uint32_t uVar2 = 0;
-  int32_t iVar3 = 0;
-  uint64_t uVar4 = 0;
-  uint32_t uStack_24 = 0;
-  uint32_t uStack_20 = 0;
-  uint32_t uStack_1c = 0;
-  uint32_t uStack_18 = 0;
-  uint32_t uStack_14 = 0;
-  iVar1 = __unres();
-  uStack_1c = 0;
-  uStack_18 = 0;
-  uStack_14 = 0;
-  uStack_24 = 0x10;
-  uStack_20 = 2;
-  uVar2 = __unres();
-  iVar3 = ::recvfrom(uVar2,p1,iVar1,0,reinterpret_cast<struct sockaddr *>(&uStack_20),reinterpret_cast<socklen_t *>(&uStack_24));
-  // 未还原: *(int *)(param_2 + iVar1) = iVar3;
-  if (0 < iVar3) {
-  uVar4 = __unres();
-  __nf<uint64_t>(p1, 0x5f0) = uVar4;
-  __unres(((uintptr_t)p1 + 1496),((uint16_t)((uint64_t)uStack_20 >> 16)));
-  // 未还原: *(undefined4 *)(param_2 + iRam010162cc) = uStack_1c;
+  if (p1 == 0) {
+    return;
+  }
+  struct sockaddr_in sa;
+  socklen_t len = (socklen_t)sizeof(sa);
+  ::memset(&sa, 0, sizeof(sa));
+  ssize_t n = ::recvfrom((int)__nf<uint32_t>(this, 0x24), (void *)p1, 1492u, 0,
+                         (struct sockaddr *)&sa, &len);
+  if (n > 0) {
+    *(int32_t *)raw_at(p1, 0x5d4) = (int32_t)n;
+    *(uint64_t *)raw_at(p1, 0x5f0) = (uint64_t)::time(0);
+    RakNet::SystemAddress *addr =
+        reinterpret_cast<RakNet::SystemAddress *>(raw_at(p1, 0x5d8));
+    __nf<uint16_t>(addr, 0x0) = 2;
+    addr->SetPortNetworkOrder(sa.sin_port);
+    __nf<uint32_t>(addr, 0x4) = sa.sin_addr.s_addr;
+    __nf<uint16_t>(addr, 0x10) = (uint16_t)(sa.sin_port >> 8 | sa.sin_port << 8);
+    __nf<uint16_t>(addr, 0x12) = 0xffff;
   }
   return;
 }
@@ -293,30 +238,33 @@ undefined4 RakNet::RNS2_Berkley::RecvFromLoop(void* p1)
 // ---- RecvFromLoopInt @ 010162d8
 undefined4 RakNet::RNS2_Berkley::RecvFromLoopInt()
 {
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  uintptr_t piVar3 = 0;
-  __unres(((uintptr_t)((uintptr_t)this) + 88));
-  iVar2 = __unres() + 0x10162f4;
-  while (__nf<int8_t>(this, 0x64) == '\0') {
-  piVar3 = (uintptr_t)__nf<uint32_t>(this, 0x50);
-  if ((piVar3 != 0) && (iVar1 = __unres(), iVar1 != 0)) {
-  // 未还原: *(int *)(iVar1 + 0x5f8) = param_1;
-  __unres(((uintptr_t)this),iVar1);
-  if (((uint32_t)__unres()) < 1) {
-  __unres(0);
-  if (__nf<int8_t>(this, 0x64) != '\0') break;
-  piVar3 = (uintptr_t)__nf<uint32_t>(this, 0x50);
-  if (piVar3 != 0) {
-  __unres();
+  RakNet::LocklessUint32_t *counter =
+      reinterpret_cast<RakNet::LocklessUint32_t *>(raw_at(this, 0x58));
+  counter->Increment();
+  while (__nf<uint8_t>(this, 0x64) == 0) {
+    RakNet::RNS2EventHandler *handler = reinterpret_cast<RakNet::RNS2EventHandler *>(
+        (uintptr_t)(uint32_t)__nf<uint32_t>(this, 0x50));
+    if (handler != 0) {
+      int ptrVal = handler->AllocRNS2RecvStruct(__FILE__, __LINE__);
+      if (ptrVal != 0) {
+        RakNet::RNS2RecvStruct *rs = reinterpret_cast<RakNet::RNS2RecvStruct *>(
+            (uintptr_t)(uint32_t)ptrVal);
+        *(uintptr_t *)raw_at(rs, 0x5f8) = (uintptr_t)this;
+        this->RecvFromBlocking(rs);
+        int32_t nread = *(int32_t *)raw_at(rs, 0x5d4);
+        if (nread < 1) {
+          handler->DeallocRNS2RecvStruct(rs, __FILE__, __LINE__);
+        }
+        else {
+          handler->OnRNS2Recv(rs);
+        }
+      }
+    }
+    if (__nf<uint8_t>(this, 0x64) == 0) {
+      ::usleep(1000);
+    }
   }
-  }
-  else {
-  __unres();
-  }
-  }
-  }
-  __unres(((uintptr_t)((uintptr_t)this) + 88));
+  counter->Decrement();
   return 0;
 }
 
@@ -357,16 +305,15 @@ void RakNet::RNS2_Berkley::SetNonBlockingSocket(unsigned long n1)
 // ---- SetSocketOptions @ 01015ce0
 void RakNet::RNS2_Berkley::SetSocketOptions()
 {
-  uint32_t uStack_18 = 0;
-  uint32_t uStack_14 = 0;
-  uStack_18 = 0x40000;
-  ::setsockopt((int)__nf<uint32_t>(this, 0x24),1,8,(char const *)&uStack_18,4);
-  uStack_18 = 0;
-  __unres(__nf<uint32_t>(this, 0x24),1,0xd,&uStack_18,4);
-  uStack_14 = 1;
-  __unres(__nf<uint32_t>(this, 0x24),1,2,&uStack_14,4);
-  uStack_18 = 0x4000;
-  __unres(__nf<uint32_t>(this, 0x24),1,7,&uStack_18,4);
+  int fd = (int)__nf<uint32_t>(this, 0x24);
+  int value = 0x40000;
+  ::setsockopt(fd, 1, 8, &value, 4);
+  value = 0;
+  ::setsockopt(fd, 1, 0xd, &value, 4);
+  value = 1;
+  ::setsockopt(fd, 1, 2, &value, 4);
+  value = 0x4000;
+  ::setsockopt(fd, 1, 7, &value, 4);
   return;
 }
 

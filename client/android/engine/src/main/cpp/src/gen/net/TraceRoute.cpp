@@ -4,6 +4,7 @@
 #include "gen/net/netrt_globals.h"
 #include "gen/game/GameEventQue.h"
 #include "gen/net/netrt_string_cow.h"
+#include <new>
 
 // ---- TraceRoute @ 00b03268
 TraceRoute::TraceRoute()
@@ -21,34 +22,20 @@ TraceRoute::TraceRoute()
 // ---- ~TraceRoute @ 00b031d4
 TraceRoute::~TraceRoute()
 {
-  int32_t iVar1 = 0;
-  uintptr_t piVar2 = 0;
-  int32_t iVar3 = 0;
-  uintptr_t piVar4 = 0;
-  int32_t iVar5 = 0;
-  uint8_t auStack_24[8];
-  piVar2 = (uintptr_t)__nf<uint32_t>(this, 0x1c);
-  piVar4 = (uintptr_t)__nf<uint32_t>(this, 0x20);
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(((uint32_t)__unres()) + 8);
-  if (piVar2 != piVar4) {
-  iVar5 = ((uint32_t)__unres());
-  do {
-  while( true ) {
-  iVar3 = ((uint32_t)__unres()) + -0xc;
-  if ((iVar3 == iVar5) || (iVar1 = __unres(((uint32_t)__unres()) + -4,0xffffffff), 0 < iVar1)) break;
-  piVar2 = piVar2 + 1;
-  __unres(iVar3,auStack_24);
-  if (piVar4 == piVar2) goto LAB_00b0322a;
+  uintptr_t begin = (uintptr_t)(uint32_t)__nf<uint32_t>(this, 0x1c);
+  uintptr_t end = (uintptr_t)(uint32_t)__nf<uint32_t>(this, 0x20);
+  for (uintptr_t p = begin; p != end; p += 4) {
+    netrt::cow::Slot *slot = reinterpret_cast<netrt::cow::Slot *>(p);
+    if (*slot != 0) {
+      netrt::cow::dispose_slot(slot);
+    }
   }
-  piVar2 = piVar2 + 1;
-  } while (piVar4 != piVar2);
-  LAB_00b0322a:
-  piVar4 = (uintptr_t)__nf<uint32_t>(this, 0x1c);
+  if (begin != 0) {
+    ::operator delete((void *)begin);
   }
-  if (piVar4 != 0) {
-  __unres(piVar4);
-  }
-  __unres(((uintptr_t)this));
+  __nf<uint32_t>(this, 0x1c) = 0;
+  __nf<uint32_t>(this, 0x20) = 0;
+  __nf<uint32_t>(this, 0x24) = 0;
   return;
 }
 
@@ -71,28 +58,47 @@ int TraceRoute::getClassName()
 // ---- addTraceRouteIpToList @ 00b03420
 void TraceRoute::addTraceRouteIpToList(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p1)
 {
-  uintptr_t x2 = 0;
-  uintptr_t x3 = 0;
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  iVar1 = __unres(__nf<uint32_t>(this, 0x1c),__nf<uint32_t>(this, 0x20),p1,0, x3);
-  iVar2 = __nf<int32_t>(this, 0x20);
-  if (iVar2 == iVar1) {
-  if (iVar2 == __nf<int32_t>(this, 0x24)) {
-  __unres(((uintptr_t)((uintptr_t)this) + 28),p1);
+  uintptr_t begin = (uintptr_t)(uint32_t)__nf<uint32_t>(this, 0x1c);
+  uintptr_t end = (uintptr_t)(uint32_t)__nf<uint32_t>(this, 0x20);
+  uintptr_t cap = (uintptr_t)(uint32_t)__nf<uint32_t>(this, 0x24);
+  netrt::cow::Slot incoming = *reinterpret_cast<netrt::cow::Slot *>(&p1);
+  char const *inData = (char const *)(uintptr_t)incoming;
+  int32_t inLen = inData ? *(int32_t *)(inData - 12) : 0;
+  for (uintptr_t p = begin; p != end; p += 4) {
+    netrt::cow::Slot slot = *reinterpret_cast<netrt::cow::Slot *>(p);
+    char const *cur = (char const *)(uintptr_t)slot;
+    int32_t curLen = cur ? *(int32_t *)(cur - 12) : 0;
+    if (curLen == inLen && (curLen == 0 || __builtin_memcmp(cur, inData, (size_t)curLen) == 0)) {
+      return;
+    }
   }
-  else {
-  iVar1 = 0;
-  if (iVar2 != 0) {
-  __unres(iVar2,p1);
-  iVar1 = __nf<int32_t>(this, 0x20);
+  if (end == cap) {
+    size_t count = (cap - begin) / 4;
+    size_t newCount = (count == 0) ? 4 : count * 2;
+    uintptr_t buf = (uintptr_t)::operator new(newCount * 4);
+    for (size_t i = 0; i < count; ++i) {
+      netrt::cow::copy_slot(reinterpret_cast<netrt::cow::Slot *>(buf + i * 4),
+                            reinterpret_cast<netrt::cow::Slot *>(begin + i * 4));
+    }
+    for (size_t i = 0; i < count; ++i) {
+      netrt::cow::Slot *slot = reinterpret_cast<netrt::cow::Slot *>(begin + i * 4);
+      if (*slot != 0) {
+        netrt::cow::dispose_slot(slot);
+      }
+    }
+    if (begin != 0) {
+      ::operator delete((void *)begin);
+    }
+    begin = buf;
+    end = buf + count * 4;
+    cap = buf + newCount * 4;
+    __nf<uint32_t>(this, 0x1c) = (uint32_t)begin;
+    __nf<uint32_t>(this, 0x24) = (uint32_t)cap;
   }
-  __nf<int32_t>(this, 0x20) = iVar1 + 4;
-  }
-  }
-  else {
-  __unres(iVar1,p1);
-  }
+  netrt::cow::Slot *slot = reinterpret_cast<netrt::cow::Slot *>(end);
+  *slot = 0;
+  netrt::cow::copy_slot(slot, &incoming);
+  __nf<uint32_t>(this, 0x20) = (uint32_t)(end + 4);
   return;
 }
 

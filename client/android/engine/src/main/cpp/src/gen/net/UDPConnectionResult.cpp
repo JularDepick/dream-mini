@@ -2,6 +2,14 @@
 #include "gen/net/UDPConnectionResult.h"
 #include "gen/th_abi.h"
 #include "gen/net/netrt.h"
+#include "gen/net/RakNet_Packet.h"
+#include "gen/net/RakNet_BitStream.h"
+#include "gen/net/RakNet_RakNetGUID.h"
+#include "gen/net/UDPConnection.h"
+#include "gen/game/Ogre.h"
+#include <ctime>
+#include <cstdio>
+#include <cstring>
 
 // ---- UDPConnectionResult @ 00862cd0
 UDPConnectionResult::UDPConnectionResult()
@@ -31,87 +39,77 @@ UDPConnectionResult::~UDPConnectionResult()
 // ---- OnLoginProxySuccess @ 00862d14
 void UDPConnectionResult::OnLoginProxySuccess(RakNet::Packet* p1)
 {
-  uint32_t uVar1 = 0;
-  uint32_t uVar2 = 0;
-  int32_t iVar3 = 0;
-  uVar1 = __unres(0);
-  uVar2 = __unres(p1,1,0x7c);
-  __unres(__unres() + 0x862d38,uVar1,uVar2);
-  uVar1 = __unres(p1,1,0x7c);
-  iVar3 = __unres() + 0x862d50;
-  __unres(__unres() + 0x862d5a,__unres() + 0x862d58,uVar1,iVar3,iVar3,iVar3,iVar3);
-  __unres(__nf<uint32_t>(this, 0x4));
-  __unres(__nf<uint32_t>(this, 0x4));
+  uint32_t const now = static_cast<uint32_t>(::time(0));
+  char *const addr = p1->systemAddress.ToString(true, '|');
+  LogLocal("time %d OnLoginProxySuccess  proxyAddress %s", now, addr);
+  Ogre::OnStatisticsGameEvent("OnLoginProxySuccess", "proxy_ip", addr, "", "", "", "");
+  UDPConnection *const conn = reinterpret_cast<UDPConnection *>(
+      static_cast<uintptr_t>(__nf<uint32_t>(this, 0x4)));
+  if (conn != 0) {
+    conn->onClearTimeout();
+    conn->onHostReady();
+  }
   return;
 }
 
 // ---- OnProxyProxySuccess @ 008634cc
 void UDPConnectionResult::OnProxyProxySuccess(RakNet::Packet* p1)
 {
-  uint32_t uVar1 = 0;
-  uint32_t uVar2 = 0;
-  int32_t iVar3 = 0;
-  uVar1 = __unres(0);
-  uVar2 = __unres(p1,1,0x7c);
-  __unres(__unres() + 0x8634f0,uVar1,uVar2);
-  uVar1 = __unres(p1,1,0x7c);
-  iVar3 = __unres() + 0x863508;
-  __unres(__unres() + 0x863512,__unres() + 0x863510,uVar1,iVar3,iVar3,iVar3,iVar3);
-  __unres(__nf<uint32_t>(this, 0x4));
-  __unres(__nf<uint32_t>(this, 0x4));
+  uint32_t const now = static_cast<uint32_t>(::time(0));
+  char *const addr = p1->systemAddress.ToString(true, '|');
+  LogLocal("time %d OnProxyProxySuccess proxyAddress %s", now, addr);
+  Ogre::OnStatisticsGameEvent("OnProxyProxySuccess", "proxy_ip", addr, "", "", "", "");
+  UDPConnection *const conn = reinterpret_cast<UDPConnection *>(
+      static_cast<uintptr_t>(__nf<uint32_t>(this, 0x4)));
+  if (conn != 0) {
+    conn->onClearTimeout();
+    conn->onHostAuthed();
+  }
   return;
 }
 
 // ---- OnProxyProxyFailed @ 00862c5c
 void UDPConnectionResult::OnProxyProxyFailed(RakNet::Packet* p1)
 {
-  uint8_t uVar1 = 0;
-  uint32_t uVar2 = 0;
-  uint32_t uVar3 = 0;
-  uVar2 = __unres(0);
-  uVar1 = ((uint32_t)__unres());
-  uVar3 = __unres(p1,1,0x7c);
-  __unres(__unres() + 0x862c84,uVar2,uVar1,uVar3);
-  uVar2 = __unres(p1,1,0x7c);
-  uVar3 = __unres(((uint32_t)__unres()),0);
-  __unres(__unres() + 0x862cb2,__unres() + 0x862cb0,uVar2,__unres() + 0x862cb6,uVar3, __unres() + 0x862ca6,__unres() + 0x862ca6);
+  uint32_t const now = static_cast<uint32_t>(::time(0));
+  uint8_t const reason = p1->data != 0 ? p1->data[1] : 0;
+  char *const addr = p1->systemAddress.ToString(true, '|');
+  LogLocal("time %d OnProxyProxyFailed[%d] proxyAddress %s", now, reason, addr);
+  char reasonBuf[32];
+  std::snprintf(reasonBuf, sizeof(reasonBuf), "%lld", static_cast<long long>(reason));
+  Ogre::OnStatisticsGameEvent("OnProxyProxyFailed", "proxy_ip", addr, "reason", reasonBuf, "", "");
   return;
 }
 
 // ---- OnNewClientIncoming @ 00864cc4
 void UDPConnectionResult::OnNewClientIncoming(RakNet::Packet* p1)
 {
-  uint8_t uVar1 = 0;
-  uint32_t uVar2 = 0;
-  uint32_t uVar3 = 0;
-  int32_t iVar4 = 0;
-  uint8_t auStack_148[8];
-  uint8_t auStack_140[20];
-  uint8_t auStack_12c[32];
-  uVar2 = __unres(0);
-  uVar1 = ((uint32_t)__unres());
-  uVar3 = __unres(p1,1,0x7c);
-  __unres(__unres() + 0x864cf0,uVar2,uVar1,uVar3);
-  uVar2 = __unres(p1,1,0x7c);
-  iVar4 = __unres() + 0x864d0a;
-  __unres(__unres() + 0x864d12,__unres() + 0x864d14,uVar2,iVar4,iVar4,iVar4,iVar4);
-  __unres(((uintptr_t)auStack_12c),__nf<uint32_t>(p1, 0x30),__nf<uint32_t>(p1, 0x28),0);
-  __unres(((uintptr_t)auStack_12c),2);
-  __unres(auStack_140);
-  iVar4 = __unres();
-  if (iVar4 == 0) {
-  iVar4 = __unres(((uintptr_t)auStack_12c),((uintptr_t)auStack_148),0x40,1);
-  if (iVar4 != 0) {
-  __unres(((uintptr_t)auStack_148),((uintptr_t)auStack_140),8);
+  uint32_t const now = static_cast<uint32_t>(::time(0));
+  uint8_t const proto = p1->data != 0 ? p1->data[1] : 0;
+  char *const addr = p1->systemAddress.ToString(true, '|');
+  LogLocal("time %d OnNewClientIncoming[%d] proxyAddress %s", now, proto, addr);
+  Ogre::OnStatisticsGameEvent("OnNewClientIncoming", "proxy_ip", addr, "", "", "", "");
+  if (p1->data == 0 || p1->length < 10) {
+    return;
   }
+  RakNet::BitStream bs(p1->data, p1->length, false);
+  bs.IgnoreBytes(2);
+  RakNet::RakNetGUID guid;
+  if (bs.IsNetworkOrderInternal()) {
+    bs.ReadBits(reinterpret_cast<unsigned char *>(&guid), 0x40, true);
+  } else {
+    unsigned char raw[8];
+    std::memset(raw, 0, sizeof(raw));
+    if (bs.ReadBits(raw, 0x40, true) != 0) {
+      RakNet::BitStream::ReverseBytes(raw, reinterpret_cast<unsigned char *>(&guid), 8);
+    }
   }
-  else {
-  __unres(((uintptr_t)auStack_12c),((uintptr_t)auStack_140),0x40,1);
+  uint32_t const uin = RakNet::RakNetGUID::ToUint32(guid);
+  UDPConnection *const conn = reinterpret_cast<UDPConnection *>(
+      static_cast<uintptr_t>(__nf<uint32_t>(this, 0x4)));
+  if (conn != 0) {
+    conn->addNewPartner(static_cast<int>(uin), p1->systemAddress);
   }
-  uVar3 = __nf<uint32_t>(this, 0x4);
-  uVar2 = __unres(auStack_140);
-  __unres(uVar3,uVar2,((uint32_t)__unres()),__nf<uint32_t>(p1, 0x4),__nf<uint32_t>(p1, 0x8),__nf<uint32_t>(p1, 0xc),__nf<uint32_t>(p1, 0x10));
-  __unres(auStack_12c);
   return;
 }
 

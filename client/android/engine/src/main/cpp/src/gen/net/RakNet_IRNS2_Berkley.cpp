@@ -1,6 +1,12 @@
 /* class: RakNet::IRNS2_Berkley */
 #include "gen/net/RakNet_IRNS2_Berkley.h"
 #include "gen/net/netrt.h"
+#include <sys/socket.h>
+#include <netinet/in.h>
+#include <arpa/inet.h>
+#include <unistd.h>
+#include <cerrno>
+#include <cstring>
 
 RakNet::IRNS2_Berkley::IRNS2_Berkley()
 {
@@ -15,37 +21,51 @@ RakNet::IRNS2_Berkley::~IRNS2_Berkley()
 // ---- IsPortInUse @ 01016064
 bool RakNet::IRNS2_Berkley::IsPortInUse(unsigned short n1, char const* p2, unsigned short n3, int n4)
 {
-  uintptr_t piVar1 = 0;
-  int32_t iVar2 = 0;
-  uint8_t auStack_54[20];
-  uint16_t auStack_40[4];
-  uint32_t uStack_3c = 0;
-  uint16_t uStack_38 = 0;
-  uint32_t uStack_34 = 0;
-  uint32_t uStack_30 = 0;
-  uint8_t uStack_2c = 0;
-  uint32_t uStack_28 = 0;
-  uint32_t uStack_24 = 0;
-  uint32_t uStack_20 = 0;
-  uint16_t uStack_14 = 0;
-  uStack_2c = 0;
-  uStack_14 = 0;
-  uStack_30 = 0;
-  uStack_28 = 0;
-  uStack_20 = 0;
-  uStack_24 = 0;
-  auStack_40[0] = ((uintptr_t)this);
-  uStack_3c = n1;
-// 编译降级: uStack_38 = p2;
-  uStack_34 = n3;
-  __unres(auStack_54);
-  piVar1 = (uintptr_t)__unres();
-  if (((uint32_t)__unres()) == (uintptr_t)(__unres() + 0x101609a)) {
-  iVar2 = __unres(piVar1,((uintptr_t)auStack_40),__unres() + 0x10160a6,0x123);
+  (void)n4;
+  int family = (n3 == 10) ? AF_INET6 : AF_INET;
+  int fd = ::socket(family, SOCK_DGRAM, 0);
+  if (fd < 0) {
+    return false;
+  }
+  int reuse = 0;
+  ::setsockopt(fd, SOL_SOCKET, SO_REUSEADDR, &reuse, sizeof(reuse));
+  int bound = -1;
+  if (family == AF_INET) {
+    struct sockaddr_in addr;
+    ::memset(&addr, 0, sizeof(addr));
+    addr.sin_family = AF_INET;
+    addr.sin_port = htons(n1);
+    if (p2 != 0 && p2[0] != '\0' && ::strcmp(p2, "0.0.0.0") != 0) {
+      if (::inet_pton(AF_INET, p2, &addr.sin_addr) != 1) {
+        ::close(fd);
+        return false;
+      }
+    }
+    else {
+      addr.sin_addr.s_addr = htonl(INADDR_ANY);
+    }
+    bound = ::bind(fd, (struct sockaddr *)&addr, sizeof(addr));
   }
   else {
-  iVar2 = __unres();
+    struct sockaddr_in6 addr;
+    ::memset(&addr, 0, sizeof(addr));
+    addr.sin6_family = AF_INET6;
+    addr.sin6_port = htons(n1);
+    if (p2 != 0 && p2[0] != '\0' && ::strcmp(p2, "::") != 0) {
+      if (::inet_pton(AF_INET6, p2, &addr.sin6_addr) != 1) {
+        ::close(fd);
+        return false;
+      }
+    }
+    else {
+      addr.sin6_addr = in6addr_any;
+    }
+    bound = ::bind(fd, (struct sockaddr *)&addr, sizeof(addr));
   }
-  __unres(piVar1);
-  return iVar2 == 2;
+  int inUse = 0;
+  if (bound != 0) {
+    inUse = (errno == EADDRINUSE) ? 1 : 0;
+  }
+  ::close(fd);
+  return inUse != 0;
 }

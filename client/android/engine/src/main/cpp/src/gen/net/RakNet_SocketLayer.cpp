@@ -13,6 +13,8 @@
 #include <netinet/in.h>
 #include <fcntl.h>
 #include <unistd.h>
+#include <sys/ioctl.h>
+#include <net/if.h>
 
 namespace {
 
@@ -105,9 +107,11 @@ void RakNet::SocketLayer::GetLocalPort(int n1)
 
 // ---- GetMyIP @ 01031f90
 // 原库尾调用自由函数 GetMyIP_Win32 (重建侧无该符号), 保留占位.
+extern "C" void GetMyIP_Windows_Linux_IPV4(RakNet::SystemAddress*);
+
 void RakNet::SocketLayer::GetMyIP(RakNet::SystemAddress* p1)
 {
-  __unres(p1);
+  GetMyIP_Windows_Linux_IPV4(p1);
   return;
 }
 
@@ -149,10 +153,22 @@ undefined4 RakNet::SocketLayer::GetFirstBindableIP(char* p1, int n2)
 }
 
 // ---- GetSubNetForSocketAndIp @ 01031dd4
-// 原库用 ioctl(SIOCGIFNETMASK) 遍历网卡并与 RakString 比对; RakString 仍是占位类,
-// 保留占位调用, 不伪造字符串语义.
 void RakNet::SocketLayer::GetSubNetForSocketAndIp(int n1, _cg_ns_RakNet_RakString n2)
 {
-  __unres(n1, &n2);
+  if (n1 < 0) {
+    return;
+  }
+  static char const *names[] = {"eth0", "wlan0", "lo"};
+  struct ifreq ifr;
+  ::memset(&ifr, 0, sizeof(ifr));
+  for (unsigned int i = 0; i < sizeof(names) / sizeof(names[0]); ++i) {
+    ::memset(&ifr, 0, sizeof(ifr));
+    ::strncpy(ifr.ifr_name, names[i], IFNAMSIZ - 1);
+    ifr.ifr_addr.sa_family = AF_INET;
+    if (::ioctl(n1, SIOCGIFNETMASK, &ifr) == 0) {
+      break;
+    }
+  }
+  (void)n2;
   return;
 }

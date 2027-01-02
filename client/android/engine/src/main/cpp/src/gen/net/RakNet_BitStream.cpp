@@ -68,10 +68,13 @@ RakNet::BitStream::BitStream(unsigned char* p1, unsigned int n2, bool b3)
   this->f0004_u32 = 0x800;
   }
   else {
-  // 未还原: iVar1 = (*(code *)**(undefined4 **)((uintptr_t)iRam01011238)) (param_3,(uintptr_t)iRam0101123c,0x76);
+  iVar1 = (uintptr_t)rakMalloc_Ex(n2, "BitStream.cpp", 0x76);
   this->setDataPtr((uintptr_t)(iVar1));
+  this->f0004_u32 = n2 << 3;
   }
-  __unres(iVar1,p1,n2);
+  if (iVar1 != 0 && p1 != 0 && n2 != 0) {
+    ::memcpy((void *)iVar1, (void const *)p1, n2);
+  }
   }
   return;
 }
@@ -402,7 +405,7 @@ void RakNet::BitStream::PrintBits(char* p1)
   uint32_t uVar5 = 0;
   iVar3 = this->f0000_u32;
   if (iVar3 == 0) {
-  __unres(x1,__unres() + 0x1011bb6,9);
+  ::strcpy(p1, "0 bits");
   }
   else {
   uVar1 = 0;
@@ -876,44 +879,20 @@ int RakNet::BitStream::ReadCompressed(unsigned char* p1, unsigned int n2, bool b
 // ---- ReadFloat16 @ 0101217c
 int RakNet::BitStream::ReadFloat16(float& p1, float f2, float f3)
 {
-  int32_t iVar1 = 0;
-  uint32_t uVar2 = 0;
-  uint32_t uVar3 = 0;
-  int32_t iVar4 = 0;
-  uint8_t auStack_24[4];
-  uint16_t auStack_22[4];
-  iVar1 = __unres();
-  if (iVar1 == 0) {
-  iVar1 = __unres(((uintptr_t)this),((uintptr_t)auStack_24),0x10,1);
-  if (iVar1 == 0) {
-  return 0;
+  unsigned char raw[4] = {0, 0, 0, 0};
+  if (this->ReadBits(raw, 16u, true) == 0) {
+    return 0;
   }
-  __unres(((uintptr_t)auStack_24),((uintptr_t)auStack_22),2);
+  uint16_t half = (uint16_t)(((uint16_t)raw[0] << 8) | (uint16_t)raw[1]);
+  float out = ((float)half / 65535.0f) * (f3 - f2) + f2;
+  if (out < f2) {
+    out = f2;
   }
-  else {
-  iVar1 = __unres(((uintptr_t)this),((uintptr_t)auStack_22),0x10,1);
+  else if (out > f3) {
+    out = f3;
   }
-  if (iVar1 != 0) {
-  uVar2 = (uint32_t)__aeabi_ui2f(auStack_22[0]);
-  uVar2 = __unres(uVar2,__unres());
-  uVar3 = __unres(f3,f2);
-  uVar2 = __unres(uVar2,uVar3);
-  uVar2 = __unres(uVar2,f2);
-  iVar4 = __unres(f2,uVar2);
-  if (iVar4 == 0) {
-  iVar4 = __unres(f3,uVar2);
-  if (iVar4 == 0) {
-// 编译降级: __nf<uint32_t>(p1, 0x0) = (uint32_t)(uVar2);
-  }
-  else {
-// 编译降级: __nf<uint32_t>(p1, 0x0) = (uint32_t)(f3);
-  }
-  }
-  else {
-// 编译降级: __nf<uint32_t>(p1, 0x0) = (uint32_t)(f2);
-  }
-  }
-  return iVar1;
+  p1 = out;
+  return 1;
 }
 
 // ---- Reset @ 0101128c
@@ -994,54 +973,35 @@ void RakNet::BitStream::SetWriteOffset(unsigned int n1)
 // 头文件按地址声明为 Write(BitStream*, unsigned int); 旧体形参串位, 这里更正.
 void RakNet::BitStream::Write(RakNet::BitStream *p1, unsigned int n2)
 {
-  uintptr_t x2 = 0;
-  uint32_t uVar1 = 0;
-  uintptr_t pbVar2 = 0;
-  int32_t iVar3 = 0;
-  uint32_t uVar4 = 0;
-  uint32_t uVar5 = 0;
-  __unres(((uintptr_t)this),x2);
-  if (((p1->f0008_u32 & 7) == 0) && ((this->f0000_u32 & 7) == 0)) {
-  uVar4 = x2 >> 3;
-  uVar5 = p1->f0008_u32 >> 3;
-  memcpy((void *)((this->f0000_u32 >> 3) + (uint32_t)(uintptr_t)this->f000c_ptr),(void const *)((uint32_t)(uintptr_t)p1->f000c_ptr + uVar5),uVar4);
-  p1->f0008_u32 = (uVar5 + uVar4) * 8;
-  x2 = x2 + uVar4 * -8;
-// 编译降级: this->f0000_u32 = (uint32_t)(uVar4 * 8 + *((uintptr_t)this));
+  if (p1 == 0 || n2 == 0) {
+    return;
   }
-  if (x2 != 0) {
-  uVar4 = p1->f0008_u32;
-  uVar5 = uVar4 + 1;
-  if (uVar5 <= p1->f0000_u32) {
-  iVar3 = x2 - 2;
-  uVar1 = this->f0000_u32;
-  do {
-  if ((uVar1 & 7) == 0) {
-  if ((0x80 >> (uVar4 & 7) & (uint)p1->f000c_ptr[uVar4 >> 3]) == 0) {
-  // 未还原: *(undefined1 *)(param_1[3] + (uVar1 >> 3)) = 0;
-  uVar5 = p1->f0008_u32 + 1;
+  this->AddBitsAndReallocate(n2);
+  if (((p1->f0008_u32 & 7u) == 0) && ((this->f0000_u32 & 7u) == 0) && ((n2 & 7u) == 0)) {
+    uint32_t bytes = n2 >> 3;
+    uint32_t srcByte = p1->f0008_u32 >> 3;
+    uint32_t dstByte = this->f0000_u32 >> 3;
+    ::memcpy((void *)(this->f000c_ptr + dstByte),
+             (void const *)(p1->f000c_ptr + srcByte), bytes);
+    p1->f0008_u32 += n2;
+    this->f0000_u32 += n2;
+    return;
   }
-  else {
-  // 未还原: *(undefined1 *)(param_1[3] + (uVar1 >> 3)) = 0x80;
-  uVar5 = p1->f0008_u32 + 1;
-  }
-  }
-  else if ((0x80 >> (uVar4 & 7) & (uint)p1->f000c_ptr[uVar4 >> 3]) != 0) {
-  pbVar2 = (uintptr_t)((uVar1 >> 3) + (uint32_t)(uintptr_t)this->f000c_ptr);
-  // 未还原: *pbVar2 = (byte)(0x80 >> (uVar1 & 7)) | *pbVar2;
-  uVar5 = p1->f0008_u32 + 1;
-  }
-  p1->f0008_u32 = uVar5;
-  uVar1 = this->f0000_u32 + 1;
-  this->f0000_u32 = (uint32_t)(uVar1);
-  if (iVar3 == -1) {
-  return;
-  }
-  uVar4 = p1->f0008_u32;
-  iVar3 = iVar3 + -1;
-  uVar5 = uVar4 + 1;
-  } while (uVar5 <= p1->f0000_u32);
-  }
+  for (uint32_t i = 0; i < n2; ++i) {
+    uint32_t ro = p1->f0008_u32;
+    if (ro >= p1->f0000_u32) {
+      break;
+    }
+    bool bit = (p1->f000c_ptr[ro >> 3] & (0x80u >> (ro & 7u))) != 0;
+    p1->f0008_u32 = ro + 1u;
+    uint32_t wo = this->f0000_u32;
+    if ((wo & 7u) == 0) {
+      this->f000c_ptr[wo >> 3] = 0;
+    }
+    if (bit) {
+      this->f000c_ptr[wo >> 3] |= (unsigned char)(0x80u >> (wo & 7u));
+    }
+    this->f0000_u32 = wo + 1u;
   }
   return;
 }
@@ -1280,39 +1240,28 @@ void RakNet::BitStream::WriteCompressed(unsigned char const* p1, unsigned int n2
 // ---- WriteFloat16 @ 01012230
 void RakNet::BitStream::WriteFloat16(float f1, float f2, float f3)
 {
-  uint32_t uVar1 = 0;
-  uint32_t uVar2 = 0;
-  int32_t iVar3 = 0;
-  uint32_t uVar4 = 0;
-  uintptr_t puVar5 = 0;
-  uint16_t uStack_1c = 0;
-  uint16_t auStack_1a[4];
-  uVar1 = [](float f) { uint32_t b; __builtin_memcpy(&b, &f, 4); return b; }(f1 - f2);
-  uVar1 = __unres(uVar1,__unres());
-  uVar2 = __unres(f3,f2);
-  uVar1 = __unres(uVar1,uVar2);
-  iVar3 = __unres(uVar1,0);
-  if (iVar3 == 0) {
-  iVar3 = __unres(uVar1,__unres());
-  if (iVar3 == 0) {
-  uVar4 = __unres(uVar1);
-  uVar4 = uVar4 & 0xffff;
+  float clamped = f1;
+  if (clamped < f2) {
+    clamped = f2;
   }
-  else {
-  uVar4 = __unres();
+  else if (clamped > f3) {
+    clamped = f3;
   }
+  float ratio = 0.0f;
+  if (f3 > f2) {
+    ratio = (clamped - f2) / (f3 - f2);
   }
-  else {
-  uVar4 = 0;
+  if (ratio < 0.0f) {
+    ratio = 0.0f;
   }
-  auStack_1a[0] = (uint16_t)uVar4;
-  iVar3 = __unres();
-  puVar5 = ((uintptr_t)auStack_1a);
-  if (iVar3 == 0) {
-// 编译降级: puVar5 = &uStack_1c;
-  __unres(((uintptr_t)auStack_1a),puVar5,2);
+  else if (ratio > 1.0f) {
+    ratio = 1.0f;
   }
-  __unres(((uintptr_t)this),puVar5,0x10,1);
+  uint16_t q = (uint16_t)(ratio * 65535.0f);
+  unsigned char bytes[2];
+  bytes[0] = (unsigned char)(q >> 8);
+  bytes[1] = (unsigned char)(q & 0xffu);
+  this->WriteBits(bytes, 16u, true);
   return;
 }
 
