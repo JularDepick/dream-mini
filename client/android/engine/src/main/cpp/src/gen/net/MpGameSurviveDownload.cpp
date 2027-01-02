@@ -2,21 +2,25 @@
 #include "gen/net/MpGameSurviveDownload.h"
 #include "gen/th_abi.h"
 #include "gen/net/netrt.h"
+#include "gen/net/netrt_string_cow.h"
+#include "gen/render/Ogre_CompressTool.h"
+#include "ogre/utils/OgreFileManager.h"
+#include "ogre/core/OgreLog.h"
+#include <string>
 
 // ---- MpGameSurviveDownload @ 00aa4aec
 MpGameSurviveDownload::MpGameSurviveDownload()
 {
-  /* 原库 00aa4aec: vptr 指向原库 RTTI, 三个串槽指向同一空池节点, 状态位与下载计数清 0. */
-  uint32_t emptyNode = 0;
   __nf<uint32_t>(this, 0x4) = 0;
-  __nf<uint8_t>(this, 0x18) = 0;
-  __nf<uint32_t>(this, 0x0) = emptyNode + 8;
   __nf<uint32_t>(this, 0x8) = static_cast<uint32_t>(-1);
-  __nf<uint32_t>(this, 0x24) = 0;
-  uint32_t node = emptyNode + 0xc;
-  __nf<uint32_t>(this, 0xc) = node;
-  __nf<uint32_t>(this, 0x10) = node;
-  __nf<uint32_t>(this, 0x14) = node;
+  netrt::cow::init_empty_slot(
+      reinterpret_cast<netrt::cow::Slot *>(reinterpret_cast<char *>(this) + 0xc));
+  netrt::cow::init_empty_slot(
+      reinterpret_cast<netrt::cow::Slot *>(reinterpret_cast<char *>(this) + 0x10));
+  netrt::cow::init_empty_slot(
+      reinterpret_cast<netrt::cow::Slot *>(reinterpret_cast<char *>(this) + 0x14));
+  __nf<uint8_t>(this, 0x18) = 0;
+  ::memset(raw_at(this, 0x1c), 0, 0x10);
   __nf<uint8_t>(this, 0x2c) = 0;
   return;
 }
@@ -24,46 +28,45 @@ MpGameSurviveDownload::MpGameSurviveDownload()
 // ---- MpGameSurviveDownload @ 00aa4e68
 MpGameSurviveDownload::MpGameSurviveDownload(MpGameSurviveDownload const& p1)
 {
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(((uint32_t)__unres()) + 8);
-  __nf<uint32_t>(this, 0x4) = __nf<int32_t>((void *)&p1, 0x4);
-  __nf<uint32_t>(this, 0x8) = __nf<int32_t>((void *)&p1, 0x8);
-  __unres(((uintptr_t)((uintptr_t)this) + 12),((uintptr_t)((uintptr_t)&p1 + 12)));
-  __unres(((uintptr_t)((uintptr_t)this) + 16),((uintptr_t)((uintptr_t)&p1 + 16)));
-  __unres(((uintptr_t)((uintptr_t)this) + 20),((uintptr_t)((uintptr_t)&p1 + 20)));
-  __nf<uint8_t>(this, 0x18) = __nf<uint8_t>((void *)&p1, 0x18);
-  __nf<uint32_t>(this, 0x24) = 0;
-  if (__nf<int32_t>((void *)&p1, 0x24) != 0) {
-  __nf<uint32_t>(this, 0x28) = __nf<int32_t>((void *)&p1, 0x28);
-  __nf<uint32_t>(this, 0x24) = __nf<int32_t>((void *)&p1, 0x24);
-  __unres();
+  uintptr_t src = (uintptr_t)&p1;
+  __nf<uint32_t>(this, 0x4) = __nf<uint32_t>((void *)src, 0x4);
+  __nf<uint32_t>(this, 0x8) = __nf<uint32_t>((void *)src, 0x8);
+  netrt::cow::copy_slot(
+      reinterpret_cast<netrt::cow::Slot *>(reinterpret_cast<char *>(this) + 0xc),
+      reinterpret_cast<netrt::cow::Slot *>(raw_at((void *)src, 0xc)));
+  netrt::cow::copy_slot(
+      reinterpret_cast<netrt::cow::Slot *>(reinterpret_cast<char *>(this) + 0x10),
+      reinterpret_cast<netrt::cow::Slot *>(raw_at((void *)src, 0x10)));
+  netrt::cow::copy_slot(
+      reinterpret_cast<netrt::cow::Slot *>(reinterpret_cast<char *>(this) + 0x14),
+      reinterpret_cast<netrt::cow::Slot *>(raw_at((void *)src, 0x14)));
+  __nf<uint8_t>(this, 0x18) = __nf<uint8_t>((void *)src, 0x18);
+  ::memcpy(raw_at(this, 0x1c), raw_at((void *)src, 0x1c), 0x10);
+  if (__nf<int32_t>((void *)src, 0x24) != 0) {
+    __nf<uint32_t>(this, 0x28) = __nf<uint32_t>((void *)src, 0x28);
+    __nf<uint32_t>(this, 0x24) = __nf<uint32_t>((void *)src, 0x24);
   }
-  __nf<uint8_t>(this, 0x2c) = __nf<uint8_t>((void *)&p1, 0x2c);
+  __nf<uint8_t>(this, 0x2c) = __nf<uint8_t>((void *)src, 0x2c);
   return;
 }
 
 // ---- ~MpGameSurviveDownload @ 00aa4a3c
 MpGameSurviveDownload::~MpGameSurviveDownload()
 {
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  int32_t iVar3 = 0;
-  uint8_t auStack_14[4];
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(((uint32_t)__unres()) + 8);
-  if ((uintptr_t)__nf<uint32_t>(this, 0x24) != 0) {
-  // 未还原: (*(code *)param_1[9])(param_1 + 7,param_1 + 7,3);
+  netrt::cow::Slot *s14 = reinterpret_cast<netrt::cow::Slot *>(
+      reinterpret_cast<char *>(this) + 0x14);
+  netrt::cow::Slot *s10 = reinterpret_cast<netrt::cow::Slot *>(
+      reinterpret_cast<char *>(this) + 0x10);
+  netrt::cow::Slot *s0c = reinterpret_cast<netrt::cow::Slot *>(
+      reinterpret_cast<char *>(this) + 0xc);
+  if (*s14 != 0) {
+    netrt::cow::dispose_slot(s14);
   }
-  iVar2 = ((uint32_t)__unres());
-  iVar3 = __nf<uint32_t>(this, 0x14) + -0xc;
-  if ((iVar3 != iVar2) && (iVar1 = __unres(__nf<uint32_t>(this, 0x14) + -4,0xffffffff), iVar1 < 1)) {
-  __unres(iVar3,auStack_14);
+  if (*s10 != 0) {
+    netrt::cow::dispose_slot(s10);
   }
-  iVar3 = __nf<uint32_t>(this, 0x10) + -0xc;
-  if ((iVar3 != iVar2) && (iVar1 = __unres(__nf<uint32_t>(this, 0x10) + -4,0xffffffff), iVar1 < 1)) {
-  __unres(iVar3,auStack_14);
-  }
-  iVar3 = __nf<uint32_t>(this, 0xc) + -0xc;
-  if ((iVar3 != iVar2) && (iVar2 = __unres(__nf<uint32_t>(this, 0xc) + -4,0xffffffff), iVar2 < 1)) {
-  __unres(iVar3,auStack_14);
+  if (*s0c != 0) {
+    netrt::cow::dispose_slot(s0c);
   }
   return;
 }
@@ -115,76 +118,37 @@ void MpGameSurviveDownload::OnSuccessed()
 // ---- UncompressData @ 00aa4b94
 undefined4 MpGameSurviveDownload::UncompressData()
 {
-  int32_t iVar1 = 0;
-  uint32_t uVar2 = 0;
-  int32_t iVar3 = 0;
-  uintptr_t puVar4 = 0;
-  int32_t iVar5 = 0;
-  int32_t iVar6 = 0;
-  uint8_t auStack_20[4];
-  int32_t iStack_1c = 0;
-  iVar1 = __nf<int32_t>(this, 0x14);
-  iVar3 = __unres() + 0xaa4baa;
-  if (((uint32_t)__unres()) == 0) {
-  return 1;
+  char *const source = reinterpret_cast<char *>(static_cast<uintptr_t>(__nf<uint32_t>(this, 0x10)));
+  char *const target = reinterpret_cast<char *>(static_cast<uintptr_t>(__nf<uint32_t>(this, 0x14)));
+  if (source == 0 || target == 0) {
+    return 1;
   }
-  if (((uint32_t)__unres()) == 0) {
-  return 1;
+  int32_t const sourceLen = reinterpret_cast<netrt::cow::Rep *>(source - sizeof(netrt::cow::Rep))->length;
+  int32_t const targetLen = reinterpret_cast<netrt::cow::Rep *>(target - sizeof(netrt::cow::Rep))->length;
+  if (sourceLen <= 0 || targetLen <= 0) {
+    return 1;
   }
-  if (__nf<int8_t>(this, 0x18) == '\0') {
-  puVar4 = ((uint32_t)__unres());
-  LAB_00aa4bcc:
-  iVar1 = __unres(((uint32_t)__unres()),iVar1);
-  goto joined_r0x00aa4c16;
+  Ogre::FileManager &fm = Ogre::FileManager::getSingleton();
+  if (__nf<uint8_t>(this, 0x18) != 0 && fm.isStdioDirExist(target)) {
+    int32_t cut = targetLen - 1;
+    while (cut >= 0 && target[cut] != '/' && target[cut] != '\\') {
+      --cut;
+    }
+    if (cut > 0) {
+      std::string parent(target, static_cast<size_t>(cut));
+      fm.deleteStdioDir(parent.c_str());
+    }
   }
-  puVar4 = ((uint32_t)__unres());
-  iVar1 = __unres(((uint32_t)__unres()));
-  if (iVar1 == 0) {
-  LAB_00aa4c0c:
-  uVar2 = __nf<uint32_t>(this, 0x14);
+  if (!fm.isStdioDirExist(target)) {
+    fm.makeStdioDir(target);
   }
-  else {
-  iVar1 = __nf<int32_t>(this, 0x14);
-  iVar6 = ((uintptr_t)((uintptr_t)this) + 20);
-  iVar5 = ((uint32_t)__unres()) + -1;
-  if (((uint32_t)__unres()) < 0) {
-  if (((uint32_t)__unres()) != '/') goto LAB_00aa4c60;
+  Ogre::CompressTool tool;
+  int32_t const rc = tool.uncompressZipInPkg(source, target, 0);
+  if (rc == 0) {
+    return 1;
   }
-  else {
-  __unres(iVar6);
-  iVar1 = __nf<int32_t>(this, 0x14);
-  if (((uint32_t)__unres()) != '/') {
-  iVar5 = ((uint32_t)__unres()) + -1;
-  if (-1 < ((uint32_t)__unres())) {
-  __unres(iVar6);
-  iVar1 = __nf<int32_t>(this, 0x14);
-  }
-  LAB_00aa4c60:
-  if (((uint32_t)__unres()) != '\\') {
-  __unres(((uint32_t)__unres()));
-  iVar1 = __nf<int32_t>(this, 0x14);
-  goto LAB_00aa4bcc;
-  }
-  }
-  iVar5 = ((uint32_t)__unres()) + -1;
-  }
-  __unres(&iStack_1c,iVar6,0,iVar5);
-  __unres(((uint32_t)__unres()),iStack_1c);
-  if ((iStack_1c + -0xc == ((uint32_t)__unres())) || (iVar1 = __unres(iStack_1c + -4,0xffffffff), 0 < iVar1)) goto LAB_00aa4c0c;
-  __unres(iStack_1c + -0xc,auStack_20);
-  uVar2 = __nf<uint32_t>(this, 0x14);
-  }
-  iVar1 = __unres(((uint32_t)__unres()),uVar2);
-  joined_r0x00aa4c16:
-  if (iVar1 == 0) {
-  __unres(((uint32_t)__unres()),__nf<uint32_t>(this, 0x14));
-  }
-  iVar1 = __unres(__nf<uint32_t>(this, 0x10),__nf<uint32_t>(this, 0x14),0);
-  if (iVar1 == 0) {
-  return 1;
-  }
-  __unres(__unres() + 0xaa4bec,0x66,8);
-  __unres(__unres() + 0xaa4bf8,iVar1);
+  Ogre::LogSetCurParam("gameplay/mpgameplay/MpGameSurviveDownload.cpp", 0x66, 8u);
+  Ogre::LogMessage("download file uncompress for client failed: %d", rc);
   return 0;
 }
 

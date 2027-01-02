@@ -280,11 +280,19 @@ void FileManager::makeStdioDir(const char* dir)
 // orig: 0x00ea5800
 void FileManager::deleteStdioDir()
 {
+    deleteStdioDir("");
+}
+
+void FileManager::deleteStdioDir(const char* dir)
+{
+    if (dir == 0) {
+        return;
+    }
     for (size_t i = 0; i < mPkgs.size(); ++i) {
         if (!mPkgs[i]->isStdioPkg()) {
             continue;
         }
-        mPkgs[i]->deleteStdioDir("");
+        mPkgs[i]->deleteStdioDir(dir);
         return;
     }
 }

@@ -63,6 +63,7 @@ public:
     void makeStdioDir(const char* dir);
     /* orig: 0x00ea5800 */
     void deleteStdioDir();
+    void deleteStdioDir(const char* dir);
     /* orig: 0x00ea5968 */
     void deleteStdioFile(const char* name);
     /* orig: 0x00ea5998 */

@@ -2,11 +2,11 @@
 #include "gen/net/MpGameSurviveDownloadList.h"
 #include "gen/net/netrt.h"
 #include "gen/net/MpGameSurviveDownload.h"
+#include <new>
 
 // ---- MpGameSurviveDownloadList @ 00aa4d18
 MpGameSurviveDownloadList::MpGameSurviveDownloadList()
 {
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(((uint32_t)__unres()) + 8);
   __nf<uint32_t>(this, 0x4) = 0;
   __nf<uint32_t>(this, 0x8) = 0;
   __nf<uint32_t>(this, 0xc) = 0;
@@ -120,18 +120,31 @@ void MpGameSurviveDownloadList::OnSuccessed(int n1)
 // ---- PushBackDownload @ 00aa5074
 void MpGameSurviveDownloadList::PushBackDownload(MpGameSurviveDownload const& p1)
 {
-  int32_t iVar1 = 0;
-  if (__nf<int32_t>(this, 0x8) == __nf<int32_t>(this, 0xc)) {
-  __unres(((uintptr_t)((uintptr_t)this) + 4));
+  uintptr_t begin = (uintptr_t)(uint32_t)__nf<uint32_t>(this, 0x4);
+  uintptr_t end = (uintptr_t)(uint32_t)__nf<uint32_t>(this, 0x8);
+  uintptr_t cap = (uintptr_t)(uint32_t)__nf<uint32_t>(this, 0xc);
+  if (end == cap) {
+    size_t oldCount = (cap - begin) / sizeof(MpGameSurviveDownload);
+    size_t newCap = (oldCount == 0) ? 1 : oldCount * 2;
+    uintptr_t buf = (uintptr_t)::operator new(newCap * sizeof(MpGameSurviveDownload));
+    for (size_t i = 0; i < oldCount; ++i) {
+      ::new ((void *)(buf + i * sizeof(MpGameSurviveDownload)))
+          MpGameSurviveDownload(*(MpGameSurviveDownload const *)(begin + i * sizeof(MpGameSurviveDownload)));
+    }
+    for (size_t i = 0; i < oldCount; ++i) {
+      ((MpGameSurviveDownload *)(begin + i * sizeof(MpGameSurviveDownload)))->~MpGameSurviveDownload();
+    }
+    if (begin != 0) {
+      ::operator delete((void *)begin);
+    }
+    begin = buf;
+    end = buf + oldCount * sizeof(MpGameSurviveDownload);
+    cap = buf + newCap * sizeof(MpGameSurviveDownload);
+    __nf<uint32_t>(this, 0x4) = (uint32_t)begin;
+    __nf<uint32_t>(this, 0xc) = (uint32_t)cap;
   }
-  else {
-  iVar1 = 0;
-  if (__nf<int32_t>(this, 0x8) != 0) {
-  __unres();
-  iVar1 = __nf<int32_t>(this, 0x8);
-  }
-  __nf<int32_t>(this, 0x8) = iVar1 + 0x30;
-  }
+  ::new ((void *)end) MpGameSurviveDownload(p1);
+  __nf<uint32_t>(this, 0x8) = (uint32_t)(end + sizeof(MpGameSurviveDownload));
   return;
 }
 
