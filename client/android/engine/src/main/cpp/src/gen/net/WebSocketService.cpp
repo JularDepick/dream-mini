@@ -1,10 +1,14 @@
 /* class: WebSocketService */
 #include "gen/net/WebSocketService.h"
 #include "gen/net/netrt.h"
+#include "gen/net/netrt_string_cow.h"
 #include "gen/audio/audio_rt.h"
 #include "gen/lua/ScriptRPC.h"
 #include "gen/render/Ogre_OSThread.h"
 #include "ogre/utils/OgreLockSection.h"
+#include "gen/render/Ogre_WebSocketSvr.h"
+#include "gen/lua/ScriptRPC_MiniCodeScriptRPCHandler.h"
+#include <vector>
 #include <deque>
 #include <string>
 
@@ -19,237 +23,209 @@ typedef std::deque<std::string> WsDeque;
 
 }
 
+
+namespace {
+
+struct WsSetNode {
+  uint32_t color;
+  uint32_t parent;
+  uint32_t left;
+  uint32_t right;
+  uint32_t key;
+};
+
+inline WsSetNode *wsNode(uint32_t node)
+{
+  return reinterpret_cast<WsSetNode *>(static_cast<uintptr_t>(node));
+}
+
+uint32_t wsRoot(void *self) { return __nf<uint32_t>(self, 0x14); }
+
+void wsRefreshBounds(void *self)
+{
+  uint32_t root = wsRoot(self);
+  if (root == 0) {
+    __nf<uint32_t>(self, 0x18) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(raw_at(self, 0x10)));
+    __nf<uint32_t>(self, 0x1c) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(raw_at(self, 0x10)));
+    return;
+  }
+  uint32_t min = root;
+  while (wsNode(min)->left != 0) min = wsNode(min)->left;
+  uint32_t max = root;
+  while (wsNode(max)->right != 0) max = wsNode(max)->right;
+  __nf<uint32_t>(self, 0x18) = min;
+  __nf<uint32_t>(self, 0x1c) = max;
+}
+
+uint32_t wsFindNode(void *self, uint32_t key)
+{
+  uint32_t cur = wsRoot(self);
+  while (cur != 0) {
+    WsSetNode *n = wsNode(cur);
+    if (key < n->key) cur = n->left;
+    else if (key > n->key) cur = n->right;
+    else return cur;
+  }
+  return 0;
+}
+
+void wsSetInsert(void *self, uint32_t key)
+{
+  uint32_t cur = wsRoot(self);
+  uint32_t parent = 0;
+  bool asLeft = false;
+  while (cur != 0) {
+    WsSetNode *n = wsNode(cur);
+    parent = cur;
+    if (key < n->key) { asLeft = true; cur = n->left; }
+    else if (key > n->key) { asLeft = false; cur = n->right; }
+    else return;
+  }
+  uint32_t const addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(::operator new(sizeof(WsSetNode))));
+  WsSetNode *n = wsNode(addr);
+  n->color = 1; n->parent = parent; n->left = 0; n->right = 0; n->key = key;
+  if (parent == 0) {
+    __nf<uint32_t>(self, 0x14) = addr;
+  } else if (asLeft) {
+    wsNode(parent)->left = addr;
+  } else {
+    wsNode(parent)->right = addr;
+  }
+  __nf<uint32_t>(self, 0x20) = __nf<uint32_t>(self, 0x20) + 1;
+  wsRefreshBounds(self);
+}
+
+void wsSetErase(void *self, uint32_t key)
+{
+  uint32_t x = wsFindNode(self, key);
+  if (x == 0) return;
+  WsSetNode *xn = wsNode(x);
+  uint32_t parent = xn->parent;
+  bool asLeftChild = parent != 0 && wsNode(parent)->left == x;
+  if (xn->left != 0 && xn->right != 0) {
+    uint32_t y = xn->right;
+    uint32_t yp = x;
+    while (wsNode(y)->left != 0) { yp = y; y = wsNode(y)->left; }
+    xn->key = wsNode(y)->key;
+    WsSetNode *yn = wsNode(y);
+    uint32_t child = yn->right;
+    if (yp == x) {
+      xn->right = child;
+    } else {
+      wsNode(yp)->left = child;
+    }
+    if (child != 0) wsNode(child)->parent = yp;
+    ::operator delete(reinterpret_cast<void *>(static_cast<uintptr_t>(y)));
+  } else {
+    uint32_t child = xn->left != 0 ? xn->left : xn->right;
+    if (parent == 0) {
+      __nf<uint32_t>(self, 0x14) = child;
+    } else if (asLeftChild) {
+      wsNode(parent)->left = child;
+    } else {
+      wsNode(parent)->right = child;
+    }
+    if (child != 0) wsNode(child)->parent = parent;
+    ::operator delete(reinterpret_cast<void *>(static_cast<uintptr_t>(x)));
+  }
+  __nf<uint32_t>(self, 0x20) = __nf<uint32_t>(self, 0x20) - 1;
+  wsRefreshBounds(self);
+}
+
+void wsSetDestroy(uint32_t node)
+{
+  if (node == 0) return;
+  WsSetNode *n = wsNode(node);
+  wsSetDestroy(n->left);
+  wsSetDestroy(n->right);
+  ::operator delete(reinterpret_cast<void *>(static_cast<uintptr_t>(node)));
+}
+
+void wsStringSlotDtor(void *slot)
+{
+  netrt::cow::Slot *s = reinterpret_cast<netrt::cow::Slot *>(slot);
+  if (*s != 0) {
+    netrt::cow::dispose_slot(s);
+  }
+}
+
+}
+
 // ---- WebSocketService @ 00f8bb8c
-// 反载体步长 4 (16/16 站点): 伪 C 的 param_1+N 是 int* 索引, 字节位移为 4N.
-// +8 / +0x24 是两把 Ogre::LockSection (0x00ea746c), +0x28 是 deque 的 _M_initialize_map
-// (0x00f8badc), 0x18/0x1c 指向 +0x10 的树头, 末字节 0x54 是 f0054_u8.
 WebSocketService::WebSocketService()
 {
-  // 未还原: *param_1 = *(int *)((uintptr_t)iRam00f8bc1c) + 8;
-  __unres(raw_at(this, 0x8));
+  ::new (raw_at(this, 0x8)) Ogre::LockSection();
   this->f0010_u32 = 0;
   this->f0014_u32 = 0;
   this->f0020_u32 = 0;
-  this->f0018_u32 = (uint32_t)(uintptr_t)raw_at(this, 0x10);
-  this->f001c_u32 = (uint32_t)(uintptr_t)raw_at(this, 0x10);
-  __unres(raw_at(this, 0x24));
-  this->f0028_u32 = 0;
-  this->f002c_u32 = 0;
-  this->f0030_u32 = 0;
-  this->f0034_u32 = 0;
-  this->f0038_u32 = 0;
-  this->f003c_u32 = 0;
-  this->f0040_u32 = 0;
-  this->f0044_u32 = 0;
-  this->f0048_u32 = 0;
-  this->f004c_u32 = 0;
-  audio_rt::deque_init(*(audio_rt::Deque *)raw_at(this, 0x28),4);
+  this->f0018_u32 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(raw_at(this, 0x10)));
+  this->f001c_u32 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(raw_at(this, 0x10)));
+  ::new (raw_at(this, 0x24)) Ogre::LockSection();
+  for (int off = 0x28; off <= 0x4c; off += 4) { __nf<uint32_t>(this, off) = 0; }
+  audio_rt::deque_init(*reinterpret_cast<audio_rt::Deque *>(raw_at(this, 0x28)), 4u);
   this->f0050_u32 = 0;
   this->f0054_u8 = 1;
   return;
 }
-
 // ---- ~WebSocketService @ 00f8b90c
-// 反载体步长 4 (4/4 站点, exact): 伪 C 的 param_1+N / param_1[N] 都按 int* 索引,
-// 字节位移为 4N -- 0x2->0x8 (LockSection) / 0x3->0xc (树头) / 0x9->0x24 (LockSection) /
-// 0xa->0x28 (deque) / 0x15->0x54 (f0054_u8); 0x14 与 0x50 原就是字节位移.
 WebSocketService::~WebSocketService()
 {
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  // 未还原: *param_1 = *(int *)((uintptr_t)iRam00f8b968) + 8;
   this->f0054_u8 = 0;
   if (this->f0050_u32 != 0) {
-  delete reinterpret_cast<Ogre::OSThread *>(this->f0050_u32);
-  this->f0050_u32 = 0;
+    delete reinterpret_cast<Ogre::OSThread *>(static_cast<uintptr_t>(this->f0050_u32));
+    this->f0050_u32 = 0;
   }
-  reinterpret_cast<WsDeque *>(raw_at(this, 0x28))->~WsDeque();
+  audio_rt::deque_destroy(*reinterpret_cast<audio_rt::Deque *>(raw_at(this, 0x28)), 4u, &wsStringSlotDtor);
   reinterpret_cast<Ogre::LockSection *>(raw_at(this, 0x24))->~LockSection();
-  iVar1 = (int32_t)this->f0014_u32;
-  while (iVar1 != 0) {
-  __unres(raw_at(this, 0xc), __nf<uint32_t>((void *)(uintptr_t)iVar1, 0xc));
-  iVar2 = __nf<int32_t>((void *)(uintptr_t)iVar1, 8);
-  ::operator delete((void *)(uintptr_t)iVar1);
-  iVar1 = iVar2;
-  }
+  wsSetDestroy(wsRoot(this));
   reinterpret_cast<Ogre::LockSection *>(raw_at(this, 0x8))->~LockSection();
   return;
 }
-
 // ---- newClient @ 00f8b594
 void WebSocketService::newClient(unsigned int n1)
 {
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  uint32_t uVar3 = 0;
-  int32_t iVar4 = 0;
-  bool bVar5;
-  __unres(((uintptr_t)((uintptr_t)this) + 8));
-  iVar4 = ((uintptr_t)((uintptr_t)this) + 0x10);
-  iVar2 = __nf<int32_t>(this, 0x14);
-  if (__nf<int32_t>(this, 0x14) == 0) {
-  iVar2 = iVar4;
-  LAB_00f8b5ea:
-  if (__nf<int32_t>(this, 0x18) != iVar2) {
-  iVar1 = __unres(iVar2);
-  uVar3 = ((uint32_t)__unres());
-  goto joined_r0x00f8b5d8;
-  }
-  }
-  else {
-  while( true ) {
-  uVar3 = ((uint32_t)__unres());
-  if (n1 < uVar3) {
-  iVar1 = ((uint32_t)__unres());
-  }
-  else {
-  iVar1 = ((uint32_t)__unres());
-  }
-  if (iVar1 == 0) break;
-  iVar2 = iVar1;
-  }
-  if (n1 < uVar3) goto LAB_00f8b5ea;
-  joined_r0x00f8b5d8:
-  if ((n1 <= uVar3) || (iVar2 == 0)) goto LAB_00f8b5da;
-  }
-  if (iVar4 == iVar2) {
-  bVar5 = true;
-  }
-  else {
-  bVar5 = n1 < ((uint32_t)__unres());
-  }
-  iVar1 = __unres(0x14);
-  // 未还原: *(uint *)(iVar1 + 0x10) = param_2;
-  __unres(bVar5,iVar1,iVar2,iVar4);
-  __nf<int32_t>(this, 0x20) = __nf<int32_t>(this, 0x20) + 1;
-  LAB_00f8b5da:
-  __unres(((uintptr_t)((uintptr_t)this) + 8));
+  Ogre::LockSection *lock = reinterpret_cast<Ogre::LockSection *>(raw_at(this, 0x8));
+  Ogre::lockIf(lock);
+  wsSetInsert(this, n1);
+  Ogre::unlockIf(lock);
   return;
 }
-
 // ---- message @ 00f8ba8c
 void WebSocketService::message(unsigned int n1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char& p2)
 {
-  uintptr_t x3 = 0;
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  __unres(n1,p2,p2,x3,x3);
-  __unres(((uintptr_t)((uintptr_t)this) + 0x24));
-  iVar1 = __nf<int32_t>(this, 0x40);
-  if (iVar1 == __nf<int32_t>(this, 0x48) + -4) {
-  __unres(((uintptr_t)((uintptr_t)this) + 0x28),p2);
-  }
-  else {
-  iVar2 = 0;
-  if (iVar1 != 0) {
-  __unres(iVar1,p2);
-  iVar2 = __nf<int32_t>(this, 0x40);
-  }
-  __nf<int32_t>(this, 0x40) = iVar2 + 4;
-  }
-  __unres(((uintptr_t)((uintptr_t)this) + 0x24));
+  (void)n1;
+  Ogre::LockSection *lock = reinterpret_cast<Ogre::LockSection *>(raw_at(this, 0x24));
+  Ogre::lockIf(lock);
+  audio_rt::Deque &dq = *reinterpret_cast<audio_rt::Deque *>(raw_at(this, 0x28));
+  void *slotMem = audio_rt::deque_slot_back(dq, 4u);
+  netrt::cow::Slot *dst = reinterpret_cast<netrt::cow::Slot *>(slotMem);
+  netrt::cow::init_empty_slot(dst);
+  netrt::cow::assign_slot(dst, reinterpret_cast<netrt::cow::Slot const *>(&p2));
+  Ogre::unlockIf(lock);
   return;
 }
-
 // ---- clientGone @ 00f8b820
 void WebSocketService::clientGone(unsigned int n1)
 {
-  uintptr_t piVar1 = 0;
-  int32_t iVar2 = 0;
-  int32_t iVar3 = 0;
-  int32_t iVar4 = 0;
-  int32_t iVar5 = 0;
-  int32_t iVar6 = 0;
-  int32_t iVar7 = 0;
-  int32_t iVar8 = 0;
-  __unres(((uintptr_t)((uintptr_t)this) + 8));
-  iVar7 = __nf<int32_t>(this, 0x14);
-  iVar8 = ((uintptr_t)((uintptr_t)this) + 0x10);
-  if (iVar7 != 0) {
-  iVar3 = iVar7;
-  iVar5 = iVar8;
-  LAB_00f8b852:
-  do {
-  iVar4 = iVar3;
-  if (n1 <= ((uint32_t)__unres())) {
-  if (n1 < ((uint32_t)__unres())) goto code_r0x00f8b85a;
-  piVar1 = (uintptr_t)(iVar4 + 0xc);
-  iVar3 = ((uint32_t)__unres());
-  while (iVar2 = ((uint32_t)__unres()), iVar6 = iVar4, iVar3 != 0) {
-  while (iVar6 = iVar3, n1 <= ((uint32_t)__unres())) {
-  iVar3 = ((uint32_t)__unres());
-  iVar4 = iVar6;
-  if (((uint32_t)__unres()) == 0) goto joined_r0x00f8b896;
-  }
-  iVar3 = ((uint32_t)__unres());
-  }
-  joined_r0x00f8b896:
-  while (iVar3 = iVar2, iVar3 != 0) {
-  if (n1 < ((uint32_t)__unres())) {
-  iVar2 = ((uint32_t)__unres());
-  iVar5 = iVar3;
-  }
-  else {
-  iVar2 = ((uint32_t)__unres());
-  }
-  }
-  if ((iVar5 != iVar8) || (iVar6 != __nf<int32_t>(this, 0x18))) {
-  while (iVar5 != iVar6) {
-  iVar7 = __unres(iVar6);
-  __unres(iVar6,iVar8);
-  __unres();
-  __nf<int32_t>(this, 0x20) = __nf<int32_t>(this, 0x20) + -1;
-  iVar6 = iVar7;
-  }
-  goto LAB_00f8b86c;
-  }
-  goto LAB_00f8b8b0;
-  }
-  iVar3 = ((uint32_t)__unres());
-  } while (((uint32_t)__unres()) != 0);
-  goto LAB_00f8b862;
-  }
-  if (iVar8 != __nf<int32_t>(this, 0x18)) goto LAB_00f8b86c;
-  LAB_00f8b8c8:
-  __nf<int32_t>(this, 0x18) = iVar8;
-  __nf<int32_t>(this, 0x1c) = iVar8;
-  __nf<uint32_t>(this, 0x14) = 0;
-  __nf<uint32_t>(this, 0x20) = 0;
-  LAB_00f8b86c:
-  __unres(((uintptr_t)((uintptr_t)this) + 8));
+  Ogre::LockSection *lock = reinterpret_cast<Ogre::LockSection *>(raw_at(this, 0x8));
+  Ogre::lockIf(lock);
+  wsSetErase(this, n1);
+  Ogre::unlockIf(lock);
   return;
-  code_r0x00f8b85a:
-  iVar3 = ((uint32_t)__unres());
-  iVar5 = iVar4;
-  if (((uint32_t)__unres()) == 0) goto LAB_00f8b862;
-  goto LAB_00f8b852;
-  LAB_00f8b862:
-  if ((iVar8 != iVar5) || (iVar5 != __nf<int32_t>(this, 0x18))) goto LAB_00f8b86c;
-  LAB_00f8b8b0:
-  do {
-  __unres(((uintptr_t)((uintptr_t)this) + 0xc),((uint32_t)__unres()));
-  iVar5 = ((uint32_t)__unres());
-  __unres(iVar7);
-  iVar7 = iVar5;
-  } while (iVar5 != 0);
-  goto LAB_00f8b8c8;
 }
-
 // ---- start @ 00f8b638
 void WebSocketService::start()
 {
-  uint32_t uVar1 = 0;
-  __unres();
-  uVar1 = __unres(4);
-  __unres();
-  __unres(uVar1);
-  uVar1 = __unres(0xe0);
-  __unres(uVar1,((uintptr_t)this),__unres());
-  __nf<uint32_t>(this, 0x50) = uVar1;
-  __unres(uVar1);
+  ScriptRPC::rpcInit();
+  ScriptRPC::MiniCodeScriptRPCHandler *handler = new ScriptRPC::MiniCodeScriptRPCHandler();
+  ScriptRPC::addScriptRPCHandler(handler);
+  void *mem = ::operator new(0xe0);
+  Ogre::WebSocketSvr *srv = ::new (mem) Ogre::WebSocketSvr(
+      *static_cast<Ogre::WebSocketSvr::Delegate *>(this), static_cast<unsigned short>(0x2704));
+  this->f0050_u32 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(srv));
+  srv->start();
   return;
 }
-
 // ---- stop @ 00f8b67c
 void WebSocketService::stop()
 {
@@ -262,133 +238,65 @@ void WebSocketService::stop()
 // ---- update @ 00f8bc20
 void WebSocketService::update()
 {
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  uint32_t uVar3 = 0;
-  int32_t iVar4 = 0;
-  int32_t iVar5 = 0;
-  int32_t iVar6 = 0;
-  int32_t iVar7 = 0;
-  uint32_t uVar8 = 0;
-  uint32_t uVar9 = 0;
-  int32_t iVar10 = 0;
-  uint32_t uVar11 = 0;
-  uint32_t uVar12 = 0;
-  int32_t iVar13 = 0;
-  uint32_t uVar14 = 0;
-  uint8_t auStack_80[4];
-  int32_t iStack_7c = 0;
-  uint32_t uStack_78 = 0;
-  uint32_t uStack_74 = 0;
-  int32_t iStack_70 = 0;
-  int32_t iStack_6c = 0;
-  int32_t iStack_68 = 0;
-  int32_t iStack_64 = 0;
-  int32_t iStack_60 = 0;
-  int32_t iStack_5c = 0;
-  uint32_t uStack_58 = 0;
-  int32_t iStack_54 = 0;
-  uint32_t uStack_50 = 0;
-  uint32_t uStack_4c = 0;
-  uint32_t uStack_48 = 0;
-  uint32_t uStack_44 = 0;
-  uint32_t uStack_40 = 0;
-  uint32_t uStack_3c = 0;
-  uint32_t uStack_38 = 0;
-  uint32_t uStack_34 = 0;
-  uint32_t uStack_30 = 0;
-  uint32_t uStack_2c = 0;
-  if ((__nf<int8_t>(this, 0x54) != '\0') && (__nf<int32_t>(this, 0x40) != __nf<int32_t>(this, 0x30))) {
-  uStack_78 = 0;
-  uStack_74 = 0;
-  iStack_70 = 0;
-  iStack_6c = 0;
-  iStack_68 = 0;
-  iStack_64 = 0;
-  iStack_60 = 0;
-  iStack_5c = 0;
-  uStack_58 = 0;
-  iStack_54 = 0;
-  audio_rt::deque_init(*(audio_rt::Deque *)&uStack_78,4);
-  iVar10 = ((uintptr_t)((uintptr_t)this) + 0x24);
-  __unres(iVar10);
-  iVar1 = __nf<int32_t>(this, 0x30);
-  iVar4 = __nf<int32_t>(this, 0x34);
-  iVar13 = __nf<int32_t>(this, 0x38);
-  iVar6 = __nf<int32_t>(this, 0x3c);
-  __nf<int32_t>(this, 0x38) = iStack_68;
-  __nf<int32_t>(this, 0x3c) = iStack_64;
-  __nf<int32_t>(this, 0x30) = iStack_70;
-  __nf<int32_t>(this, 0x34) = iStack_6c;
-  iVar2 = __nf<int32_t>(this, 0x40);
-  iVar5 = __nf<int32_t>(this, 0x44);
-  uVar14 = __nf<uint32_t>(this, 0x48);
-  iVar7 = __nf<int32_t>(this, 0x4c);
-  __nf<uint32_t>(this, 0x48) = uStack_58;
-  __nf<int32_t>(this, 0x4c) = iStack_54;
-  __nf<int32_t>(this, 0x44) = iStack_5c;
-  __nf<int32_t>(this, 0x40) = iStack_60;
-  uVar8 = __nf<uint32_t>(this, 0x28);
-  __nf<uint32_t>(this, 0x28) = uStack_78;
-  uVar9 = __nf<uint32_t>(this, 0x2c);
-  __nf<uint32_t>(this, 0x2c) = uStack_74;
-  uStack_78 = uVar8;
-  uStack_74 = uVar9;
-  iStack_70 = iVar1;
-  iStack_6c = iVar4;
-  iStack_68 = iVar13;
-  iStack_64 = iVar6;
-  iStack_60 = iVar2;
-  iStack_5c = iVar5;
-  uStack_58 = uVar14;
-  iStack_54 = iVar7;
-  __unres(iVar10);
-  __unres(((uintptr_t)((uintptr_t)this) + 8));
-  __unres(iVar10);
-  for (iVar1 = __nf<int32_t>(this, 0x18); iVar1 != ((uintptr_t)((uintptr_t)this) + 0x10); iVar1 = __unres(iVar1)) {
-  uStack_50 = 0;
-  uStack_4c = 0;
-  uStack_48 = 0;
-  uStack_44 = 0;
-  uStack_40 = 0;
-  uStack_3c = 0;
-  uStack_38 = 0;
-  uStack_34 = 0;
-  uStack_30 = 0;
-  uStack_2c = 0;
-  audio_rt::deque_init(*(audio_rt::Deque *)&uStack_50,4);
-  uVar12 = 0;
-  if (((iStack_54 - iStack_64 >> 2) + -1) * 0x80 + (iStack_60 - iStack_5c >> 2) + (iStack_68 - iStack_70 >> 2) != 0) {
-  do {
-  uVar11 = uVar12 + (iStack_70 - iStack_6c >> 2);
-  if (uVar11 < 0x80) {
-  iVar2 = iStack_70 + uVar12 * 4;
+  if (this->f0054_u8 == 0 || this->f0040_u32 == this->f0030_u32) {
+    return;
   }
-  else {
-  uVar3 = (int)uVar11 >> 7;
-  if ((int)uVar11 < 1) {
-  uVar3 = ~(~uVar11 >> 7);
+  audio_rt::Deque local;
+  std::memset(&local, 0, sizeof(local));
+  audio_rt::deque_init(local, 4u);
+  Ogre::LockSection *msgLock = reinterpret_cast<Ogre::LockSection *>(raw_at(this, 0x24));
+  Ogre::lockIf(msgLock);
+  audio_rt::Deque *selfDq = reinterpret_cast<audio_rt::Deque *>(raw_at(this, 0x28));
+  std::memcpy(&local, selfDq, sizeof(audio_rt::Deque));
+  std::memset(selfDq, 0, sizeof(audio_rt::Deque));
+  audio_rt::deque_init(*selfDq, 4u);
+  Ogre::unlockIf(msgLock);
+
+  std::vector<std::string> msgs;
+  while (!audio_rt::deque_empty(local)) {
+    void *slot = audio_rt::deque_slot_front(local, 4u);
+    netrt::cow::Slot *s = reinterpret_cast<netrt::cow::Slot *>(slot);
+    if (s != 0 && *s != 0) {
+      char *data = reinterpret_cast<char *>(static_cast<uintptr_t>(*s));
+      int32_t const len = reinterpret_cast<netrt::cow::Rep *>(data - sizeof(netrt::cow::Rep))->length;
+      msgs.emplace_back(data, static_cast<size_t>(len > 0 ? len : 0));
+      netrt::cow::dispose_slot(s);
+    }
   }
-  iVar2 = ((uint32_t)__unres()) + (uVar11 + uVar3 * -0x80) * 4;
+  audio_rt::deque_destroy(local, 4u, 0);
+
+  Ogre::LockSection *clientLock = reinterpret_cast<Ogre::LockSection *>(raw_at(this, 0x8));
+  Ogre::lockIf(clientLock);
+  Ogre::lockIf(msgLock);
+  std::vector<uint32_t> clients;
+  uint32_t cur = wsRoot(this);
+  while (cur != 0) {
+    WsSetNode *n = wsNode(cur);
+    if (n->left != 0) { cur = n->left; continue; }
+    break;
   }
-  __unres(&iStack_7c,iVar2);
-  __unres(((uintptr_t)this),((uint32_t)__unres()),&iStack_7c);
-  iVar2 = iStack_7c + -0xc;
-  if ((iVar2 != ((uint32_t)__unres())) && (iVar4 = __unres(iStack_7c + -4,0xffffffff), iVar4 < 1)) {
-  __unres(iVar2,auStack_80);
+  for (uint32_t node = this->f0018_u32; node != static_cast<uint32_t>(reinterpret_cast<uintptr_t>(raw_at(this, 0x10))); ) {
+    clients.push_back(wsNode(node)->key);
+    uint32_t x = node;
+    if (wsNode(x)->right != 0) {
+      x = wsNode(x)->right;
+      while (wsNode(x)->left != 0) x = wsNode(x)->left;
+      node = x;
+      continue;
+    }
+    uint32_t p = wsNode(x)->parent;
+    while (p != 0 && x == wsNode(p)->right) { x = p; p = wsNode(p)->parent; }
+    node = p != 0 ? p : static_cast<uint32_t>(reinterpret_cast<uintptr_t>(raw_at(this, 0x10)));
   }
-  uVar12 = uVar12 + 1;
-  } while (uVar12 < (uint)((iStack_68 - iStack_70 >> 2) + ((iStack_54 - iStack_64 >> 2) + -1) * 0x80 + (iStack_60 - iStack_5c >> 2)));
+  for (size_t i = 0; i < clients.size(); ++i) {
+    for (size_t j = 0; j < msgs.size(); ++j) {
+      this->send(clients[i], msgs[j]);
+    }
   }
-  __unres(&uStack_50);
-  }
-  __unres(iVar10);
-  __unres(((uintptr_t)((uintptr_t)this) + 8));
-  __unres(&uStack_78);
-  }
+  Ogre::unlockIf(msgLock);
+  Ogre::unlockIf(clientLock);
   return;
 }
-
 static_assert(sizeof(WebSocketService_layout32) == 88, "sizeof mismatch for WebSocketService");
 static_assert(offsetof(WebSocketService_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(WebSocketService_layout32, f0010_u32) == 16, "offset mismatch");

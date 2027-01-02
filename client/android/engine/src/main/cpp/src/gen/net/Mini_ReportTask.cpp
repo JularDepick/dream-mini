@@ -1,6 +1,10 @@
 /* class: Mini::ReportTask */
 #include "gen/net/Mini_ReportTask.h"
 #include "gen/net/netrt.h"
+#include "gen/net/netrt_string_cow.h"
+#include "ogre/utils/OgreLockSection.h"
+#include <cstring>
+#include <string>
 
 
 // libcurl 未随工程提供头文件 (NDK 无 curl), 按 C ABI 前置声明; 与镜像里 4 个 PLT 落点对应:
@@ -19,91 +23,41 @@ extern "C" int curl_easy_cleanup(void *h) { (void)h; return 0; }
 extern "C" int curl_easy_perform(void *h) { (void)h; return 0; }
 extern "C" void *curl_slist_append(void *l, char const *s) { (void)l; (void)s; return 0; }
 extern "C" void curl_slist_free_all(void *l) { (void)l; }
+extern "C" void *curl_easy_init(void) __attribute__((weak));
+extern "C" int curl_easy_getinfo(void *, int, ...) __attribute__((weak));
+extern "C" void *curl_easy_init(void) { return 0; }
+extern "C" int curl_easy_getinfo(void *h, int info, ...) { (void)h; (void)info; return 0; }
 
 // ---- ReportTask @ 00f9b4b8
 Mini::ReportTask::ReportTask()
 {
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  uintptr_t piVar3 = 0;
-  iVar2 = __unres();
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(((uint32_t)__unres()) + 8);
-  iVar2 = ((uint32_t)__unres());
   __nf<uint32_t>(this, 0x4) = 0;
   __nf<uint32_t>(this, 0x8) = 0;
-  iVar2 = iVar2 + 0xc;
-  __nf<uint32_t>(this, 0x10) = iVar2;
-  __nf<uint32_t>(this, 0x14) = iVar2;
-  __nf<uint32_t>(this, 0x18) = iVar2;
-  __nf<uint32_t>(this, 0x1c) = iVar2;
-  __nf<uint32_t>(this, 0x20) = iVar2;
-  __nf<uint32_t>(this, 0x24) = iVar2;
-  __unres(((uintptr_t)((uintptr_t)this) + 300));
-  __nf<uint8_t>(this, 0xc) = 0;
-  this->f000d_u8 = 0;
-  this->f000e_u8 = 0;
-  __nf<uint8_t>(this, 0x34) = 0;
-  __nf<uint8_t>(this, 0x38) = 0;
-  __nf<uint8_t>(this, 0x130) = 0;
-  piVar3 = ((uintptr_t)((uintptr_t)this) + 44);
-  __unres(piVar3,0,0x100);
-  iVar1 = __unres();
-  iVar2 = __unres();
-  __nf<uint32_t>(this, 0x28) = iVar1;
-  __unres(iVar1,__unres(),iVar2 + 0xf9b51c);
-  __unres(__nf<uint32_t>(this, 0x28),0x4e,0xf);
-  __unres(__nf<uint32_t>(this, 0x28),0xd,0x14);
-  __unres(__nf<uint32_t>(this, 0x28),99,1);
-  __unres(__nf<uint32_t>(this, 0x28),0x13,1);
-  __unres(__nf<uint32_t>(this, 0x28),0x14,8);
-  __unres(__nf<uint32_t>(this, 0x28),__unres(),piVar3);
-  __unres(__nf<uint32_t>(this, 0x28),0x34,1);
-  __unres(__nf<uint32_t>(this, 0x28),0x29,0);
-  if ((char)__nf<uint32_t>(this, 0x130) != '\0') {
-  __unres(__nf<uint32_t>(this, 0x28),0x2a,1);
-  __unres(__nf<uint32_t>(this, 0x28),0x29,1);
-  __unres(__nf<uint32_t>(this, 0x28),__unres(),__unres() + 0xf9b596);
+  for (int off = 0x10; off <= 0x24; off += 4) {
+    netrt::cow::init_empty_slot(reinterpret_cast<netrt::cow::Slot *>(raw_at(this, off)));
   }
-  __unres(piVar3,0,0x100);
+  ::new (raw_at(this, 0x12c)) Ogre::LockSection();
+  __nf<uint8_t>(this, 0xc) = 0;
+  __nf<uint8_t>(this, 0xd) = 0;
+  __nf<uint8_t>(this, 0xe) = 0;
+  __nf<uint8_t>(this, 0x130) = 0;
+  std::memset(raw_at(this, 0x2c), 0, 0x100);
+  __nf<uint32_t>(this, 0x28) = 0;
+  InitCurl();
+  std::memset(raw_at(this, 0x2c), 0, 0x100);
   return;
 }
 
 // ---- ~ReportTask @ 00f9b920
 Mini::ReportTask::~ReportTask()
 {
-  int32_t iVar1 = 0;
-  uintptr_t piVar2 = 0;
-  int32_t iVar3 = 0;
-  int32_t iVar4 = 0;
-  uint8_t auStack_14[4];
-  piVar2 = (uintptr_t)(__unres() + 0xf9b932);
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(((uint32_t)__unres()) + 8);
-  __unres();
-  __unres(((uintptr_t)((uintptr_t)this) + 300));
-  iVar3 = ((uint32_t)__unres());
-  iVar4 = __nf<uint32_t>(this, 0x24) + -0xc;
-  if ((iVar4 != iVar3) && (iVar1 = __unres(__nf<uint32_t>(this, 0x24) + -4,0xffffffff), iVar1 < 1)) {
-  __unres(iVar4,auStack_14);
-  }
-  iVar4 = __nf<uint32_t>(this, 0x20) + -0xc;
-  if ((iVar4 != iVar3) && (iVar1 = __unres(__nf<uint32_t>(this, 0x20) + -4,0xffffffff), iVar1 < 1)) {
-  __unres(iVar4,auStack_14);
-  }
-  iVar4 = __nf<uint32_t>(this, 0x1c) + -0xc;
-  if ((iVar4 != iVar3) && (iVar1 = __unres(__nf<uint32_t>(this, 0x1c) + -4,0xffffffff), iVar1 < 1)) {
-  __unres(iVar4,auStack_14);
-  }
-  iVar4 = __nf<uint32_t>(this, 0x18) + -0xc;
-  if ((iVar4 != iVar3) && (iVar1 = __unres(__nf<uint32_t>(this, 0x18) + -4,0xffffffff), iVar1 < 1)) {
-  __unres(iVar4,auStack_14);
-  }
-  iVar4 = __nf<uint32_t>(this, 0x14) + -0xc;
-  if ((iVar4 != iVar3) && (iVar1 = __unres(__nf<uint32_t>(this, 0x14) + -4,0xffffffff), iVar1 < 1)) {
-  __unres(iVar4,auStack_14);
-  }
-  iVar4 = __nf<uint32_t>(this, 0x10) + -0xc;
-  if ((iVar4 != iVar3) && (iVar3 = __unres(__nf<uint32_t>(this, 0x10) + -4,0xffffffff), iVar3 < 1)) {
-  __unres(iVar4,auStack_14);
+  clearCurl();
+  reinterpret_cast<Ogre::LockSection *>(raw_at(this, 0x12c))->~LockSection();
+  for (int off = 0x10; off <= 0x24; off += 4) {
+    netrt::cow::Slot *slot = reinterpret_cast<netrt::cow::Slot *>(raw_at(this, off));
+    if (*slot != 0) {
+      netrt::cow::dispose_slot(slot);
+    }
   }
   return;
 }
@@ -123,28 +77,27 @@ undefined4 Mini::ReportTask::OnProgressCallBack(double f1, double f2)
 // ---- InitCurl @ 00f9b6a8
 void Mini::ReportTask::InitCurl()
 {
-  int32_t iVar1 = 0;
-  uint32_t uVar2 = 0;
-  uint32_t uVar3 = 0;
-  if (__nf<int32_t>(this, 0x28) == 0) {
-  uVar3 = __unres();
-  uVar2 = __unres();
-  iVar1 = __unres();
-  __nf<uint32_t>(this, 0x28) = uVar3;
-  __unres(uVar3,uVar2,iVar1 + 0xf9b6c2);
-  __unres(__nf<uint32_t>(this, 0x28),0x4e,0xf);
-  __unres(__nf<uint32_t>(this, 0x28),0xd,0x14);
-  __unres(__nf<uint32_t>(this, 0x28),99,1);
-  __unres(__nf<uint32_t>(this, 0x28),0x13,1);
-  __unres(__nf<uint32_t>(this, 0x28),0x14,8);
-  __unres(__nf<uint32_t>(this, 0x28),__unres(),((uintptr_t)((uintptr_t)this) + 44));
-  __unres(__nf<uint32_t>(this, 0x28),0x34,1);
-  __unres(__nf<uint32_t>(this, 0x28),0x29,0);
-  if (__nf<int8_t>(this, 0x130) != '\0') {
-  __unres(__nf<uint32_t>(this, 0x28),0x2a,1);
-  __unres(__nf<uint32_t>(this, 0x28),0x29,1);
-  __unres(__nf<uint32_t>(this, 0x28),__unres(),__unres() + 0xf9b73e);
+  if (__nf<uint32_t>(this, 0x28) != 0) {
+    return;
   }
+  void *h = curl_easy_init();
+  __nf<uint32_t>(this, 0x28) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(h));
+  if (h == 0) {
+    return;
+  }
+  curl_easy_setopt(h, 0x2776, "");
+  curl_easy_setopt(h, 0x4e, 0xf);
+  curl_easy_setopt(h, 0xd, 0x14);
+  curl_easy_setopt(h, 99, 1);
+  curl_easy_setopt(h, 0x13, 1);
+  curl_easy_setopt(h, 0x14, 8);
+  curl_easy_setopt(h, 0x271a, raw_at(this, 0x2c));
+  curl_easy_setopt(h, 0x34, 1);
+  curl_easy_setopt(h, 0x29, 0);
+  if (__nf<uint8_t>(this, 0x130) != 0) {
+    curl_easy_setopt(h, 0x2a, 1);
+    curl_easy_setopt(h, 0x29, 1);
+    curl_easy_setopt(h, 0x4e7e, "");
   }
   return;
 }
@@ -190,96 +143,43 @@ void Mini::ReportTask::WriteFunction(void* p1, unsigned int n2, unsigned int n3,
 // ---- _BlockPost @ 00f9b770
 bool Mini::ReportTask::_BlockPost()
 {
-  int32_t iVar1 = 0;
-  uint32_t uVar2 = 0;
-  uint32_t uVar3 = 0;
-  uintptr_t piVar4 = 0;
-  int32_t iVar5 = 0;
-  uint32_t uVar6 = 0;
-  int32_t iVar7 = 0;
-  uintptr_t puVar8 = 0;
-  bool bVar9;
-  uint64_t uVar10 = 0;
-  int32_t iStack_24 = 0;
-  iVar7 = ((uintptr_t)((uintptr_t)this) + 300);
-  __unres();
-  if (iVar7 != 0) {
-  __unres(iVar7);
+  Ogre::LockSection *lock = reinterpret_cast<Ogre::LockSection *>(raw_at(this, 0x12c));
+  Ogre::lockIf(lock);
+  InitCurl();
+  void *h = reinterpret_cast<void *>(static_cast<uintptr_t>(__nf<uint32_t>(this, 0x28)));
+  if (h == 0) {
+    Ogre::unlockIf(lock);
+    return false;
   }
-  __unres(__nf<uint32_t>(this, 0x28),__unres(),__nf<uint32_t>(this, 0x1c));
-  iVar1 = __unres();
-  if (__nf<int8_t>(this, 0xc) == '\0') {
-  LAB_00f9b7c0:
-  iVar1 = __unres(__nf<uint32_t>(this, 0x28));
-  if ((iVar1 == 0x2a) || (iVar1 == 0)) {
-  __nf<uint32_t>(this, 0x4) = 0;
-  __unres(__nf<uint32_t>(this, 0x28),__unres(),((uintptr_t)((uintptr_t)this) + 4));
-  if (__nf<int32_t>(this, 0x4) < 300) {
-  __unres(((uintptr_t)this));
-  bVar9 = iVar1 == 0;
-  goto LAB_00f9b7d8;
+  char *const url = reinterpret_cast<char *>(static_cast<uintptr_t>(__nf<uint32_t>(this, 0x1c)));
+  curl_easy_setopt(h, 10002, url);
+  if (__nf<uint8_t>(this, 0xc) != 0) {
+    char *const body = reinterpret_cast<char *>(static_cast<uintptr_t>(__nf<uint32_t>(this, 0x18)));
+    curl_easy_setopt(h, 0x271f, body);
+    if (__nf<uint8_t>(this, 0xd) != 0 && body != 0) {
+      int32_t const len = reinterpret_cast<netrt::cow::Rep *>(body - sizeof(netrt::cow::Rep))->length;
+      curl_easy_setopt(h, 0x3c, len);
+    }
   }
+  void *const handle = h;
+  int const rc = curl_easy_perform(handle);
+  bool result = false;
+  if (rc == 0 || rc == 0x2a) {
+    __nf<uint32_t>(this, 4) = 0;
+    curl_easy_getinfo(handle, 0x200002, raw_at(this, 4));
+    if (__nf<uint32_t>(this, 4) <= 299) {
+      clearCurl();
+      result = (rc != 0);
+    } else {
+      clearCurl();
+      result = false;
+    }
+  } else {
+    clearCurl();
+    result = false;
   }
-  __unres(((uintptr_t)this));
-  }
-  else {
-  if (__nf<int8_t>(this, 0xd) == '\0') {
-  LAB_00f9b7aa:
-  __unres(__nf<uint32_t>(this, 0x28),__unres());
-  LAB_00f9b7b2:
-  __unres(__nf<uint32_t>(this, 0x28),0x3c, ((uint32_t)__unres()));
-  goto LAB_00f9b7c0;
-  }
-  iVar5 = ((uint32_t)__unres());
-  if (iVar5 == 0) goto LAB_00f9b7aa;
-  uVar6 = iVar5 + 1;
-  puVar8 = (uintptr_t)(__unres() + 0xf9b804);
-  uVar3 = ((uint32_t)__unres());
-  iStack_24 = iVar5;
-  if (uVar6 <= uVar3) {
-  iVar1 = ((uint32_t)__unres());
-  LAB_00f9b82a:
-  __unres(iVar1,0,uVar3);
-  iVar1 = __unres(iVar1,&iStack_24,__nf<uint32_t>(this, 0x18), ((uint32_t)__unres()));
-  if (iVar1 == 0) {
-  __unres(__nf<uint32_t>(this, 0x28),__unres(),__unres() + 0xf9b880);
-  uVar2 = __unres(0,__unres() + 0xf9b88a);
-  __unres(__nf<uint32_t>(this, 0x28),__unres(),uVar2);
-  __unres(__nf<uint32_t>(this, 0x28),__unres(), ((uint32_t)__unres()));
-  __unres(__nf<uint32_t>(this, 0x28),0x3c,iStack_24);
-  __unres(__nf<uint32_t>(this, 0x28),__unres(), __nf<uint32_t>(this, 0x20));
-  goto LAB_00f9b7c0;
-  }
-  __unres(__nf<uint32_t>(this, 0x28),__unres(),__nf<uint32_t>(this, 0x18)) ;
-  goto LAB_00f9b7b2;
-  }
-  // 未还原: *puVar8 = uVar6;
-  piVar4 = (uintptr_t)(iVar1 + 0xf9b810);
-  iVar5 = ((uint32_t)__unres());
-  uVar3 = uVar6;
-  if (iVar5 == 0) {
-  iVar1 = __unres(uVar6);
-  // 未还原: *piVar4 = iVar1;
-  if (iVar1 != 0) {
-  goto LAB_00f9b82a;
-  }
-  // 未还原: *puVar8 = 0;
-  }
-  else {
-  uVar10 = __unres(iVar5,uVar6);
-  iVar1 = (int)uVar10;
-  // 未还原: *piVar4 = iVar1;
-  if (iVar1 != 0) goto LAB_00f9b82a;
-  __unres(iVar5,(int)((uint64_t)uVar10 >> 0x20),uVar6);
-  // 未还原: *puVar8 = 0;
-  }
-  }
-  bVar9 = false;
-  LAB_00f9b7d8:
-  if (iVar7 != 0) {
-  __unres(iVar7);
-  }
-  return bVar9;
+  Ogre::unlockIf(lock);
+  return result;
 }
 
 // ---- clearCurl @ 00f9b758
@@ -301,7 +201,7 @@ void Mini::ReportTask::clearCurl()
 // lit[00f9bc94]=0x2751, lit[00f9bc98]=0x2727 HTTPHEADER; 立即数 0x40/0x51/0x2a/0x29/99/0x4e/0xd);
 // 名称未在镜像里出现, 只按数值还原, 不按 curl 版本猜名字.
 // 返回形态: 机器码把 curl_easy_perform 的返回值放在 r9 返回, .h 声明 void -> 已登记缺陷.
-void Mini::ReportTask::curlGetHttpsRequest(char const* p1, char const* p2, char const* p3)
+int Mini::ReportTask::curlGetHttpsRequest(char const* p1, char const* p2, char const* p3)
 {
   void *slist = 0;
   int32_t iVar1 = 0;
@@ -332,7 +232,7 @@ void Mini::ReportTask::curlGetHttpsRequest(char const* p1, char const* p2, char 
   curl_slist_free_all(slist);
   }
   clearCurl();
-  return;
+  return iVar1;
 }
 
 // ---- curlPostHttpsRequest @ 00f9ba94
@@ -341,7 +241,7 @@ void Mini::ReportTask::curlGetHttpsRequest(char const* p1, char const* p2, char 
 //   lit[00f9bba8]=0x2727 HTTPHEADER, 以及 0x2f (=47) 先置 1.
 // 结构: 原先判 p3 的两支在 dec 里合成一处 (param_3 != 0 才建 slist), 这里按 dec 的 goto
 // 折叠写成 if, 执行序与机器码一致. 返回形态同上: perform 的结果在 r9 返回, .h 是 void.
-void Mini::ReportTask::curlPostHttpsRequest(char const* p1, char const* p2, char const* p3, char const* p4)
+int Mini::ReportTask::curlPostHttpsRequest(char const* p1, char const* p2, char const* p3, char const* p4)
 {
   void *slist = 0;
   int32_t iVar1 = 0;
@@ -376,56 +276,57 @@ void Mini::ReportTask::curlPostHttpsRequest(char const* p1, char const* p2, char
   curl_slist_free_all(slist);
   }
   clearCurl();
-  return;
+  return iVar1;
 }
 
 // ---- report @ 00f9bc9c
 uint Mini::ReportTask::report(char const* p1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char const* p2, bool b3)
 {
-  int32_t iVar1 = 0;
-  uint32_t uVar2 = 0;
-if (0) {
-  __nf<uint8_t>(this, 0xc) = 1;
-  __unres(((uintptr_t)((uintptr_t)this) + 24),p2);
+  if (p2 != 0) {
+    __nf<uint8_t>(this, 0xc) = 1;
+    netrt::cow::assign_slot(
+        reinterpret_cast<netrt::cow::Slot *>(raw_at(this, 0x18)),
+        reinterpret_cast<netrt::cow::Slot const *>(p2));
   }
   if (p1 != 0) {
-  __unres(((uintptr_t)((uintptr_t)this) + 28),0,((uint32_t)__unres()),1, (int)((uint32_t)__unres()));
+    char const c = p1[0];
+    netrt::cow::assign_range(
+        reinterpret_cast<netrt::cow::Slot *>(raw_at(this, 0x1c)), &c, 1u);
   }
   if (b3 == 0) {
-  uVar2 = __unres(((uintptr_t)this));
+    return _BlockPost() ? 1u : 0u;
   }
-if (0) {
-  iVar1 = __unres(((uintptr_t)this),__nf<uint32_t>(this, 0x1c), __nf<uint32_t>(this, 0x10),__nf<uint32_t>(this, 0x14));
-  uVar2 = (uint)(iVar1 == 0);
+  char *const s1c = reinterpret_cast<char *>(static_cast<uintptr_t>(__nf<uint32_t>(this, 0x1c)));
+  char *const s10 = reinterpret_cast<char *>(static_cast<uintptr_t>(__nf<uint32_t>(this, 0x10)));
+  char *const s14 = reinterpret_cast<char *>(static_cast<uintptr_t>(__nf<uint32_t>(this, 0x14)));
+  char *const s18 = reinterpret_cast<char *>(static_cast<uintptr_t>(__nf<uint32_t>(this, 0x18)));
+  bool const hasBody = p2 != 0 &&
+      reinterpret_cast<netrt::cow::Rep *>(
+          reinterpret_cast<char *>(static_cast<uintptr_t>(__nf<uint32_t>(this, 0x10))) -
+          sizeof(netrt::cow::Rep))->length > 0;
+  int rc;
+  if (hasBody) {
+    rc = curlPostHttpsRequest(s1c, s10, s18, s14);
+  } else {
+    rc = curlGetHttpsRequest(s1c, s10, s14);
   }
-  else {
-  iVar1 = __unres(((uintptr_t)this),__nf<uint32_t>(this, 0x1c),__nf<uint32_t>(this, 0x10), __nf<uint32_t>(this, 0x18),__nf<uint32_t>(this, 0x14));
-  uVar2 = (uint)(iVar1 == 0);
-  }
-  return uVar2;
+  return rc != 0 ? 1u : 0u;
 }
 
 // ---- reset @ 00f9ba20
 void Mini::ReportTask::reset()
 {
-  uintptr_t x1 = 0;
-  uintptr_t x2 = 0;
-  uintptr_t x3 = 0;
-  int32_t iVar1 = 0;
-  __unres(((uintptr_t)((uintptr_t)this) + 44),0,0x100,x3,x3);
-  iVar1 = __unres() + 0xf9ba3a;
-  __unres(((uintptr_t)((uintptr_t)this) + 16),iVar1,0);
-  __unres(((uintptr_t)((uintptr_t)this) + 20),iVar1,0);
-  __unres(((uintptr_t)((uintptr_t)this) + 24),iVar1,0);
-  __unres(((uintptr_t)((uintptr_t)this) + 28),iVar1,0);
-  __unres(((uintptr_t)((uintptr_t)this) + 32),iVar1,0);
-  __unres(((uintptr_t)((uintptr_t)this) + 36),iVar1,0);
+  std::memset(raw_at(this, 0x2c), 0, 0x100);
+  for (int off = 0x10; off <= 0x24; off += 4) {
+    netrt::cow::assign_range(
+        reinterpret_cast<netrt::cow::Slot *>(raw_at(this, off)), "", 0u);
+  }
   __nf<uint32_t>(this, 0x4) = 0;
   __nf<uint32_t>(this, 0x8) = 0;
   __nf<uint8_t>(this, 0xe) = 0;
   __nf<uint8_t>(this, 0xc) = 0;
   __nf<uint8_t>(this, 0xd) = 0;
-  __unres(((uintptr_t)this));
+  clearCurl();
   return;
 }
 

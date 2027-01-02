@@ -25,8 +25,8 @@ public:
   void WriteFunction(void*, unsigned int, unsigned int, void*);  // 0x00f9b648
   bool _BlockPost();  // 0x00f9b770
   void clearCurl();  // 0x00f9b758
-  void curlGetHttpsRequest(char const*, char const*, char const*);  // 0x00f9bbac
-  void curlPostHttpsRequest(char const*, char const*, char const*, char const*);  // 0x00f9ba94
+  int curlGetHttpsRequest(char const*, char const*, char const*);  // 0x00f9bbac
+  int curlPostHttpsRequest(char const*, char const*, char const*, char const*);  // 0x00f9ba94
   uint report(char const*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char const*, bool);  // 0x00f9bc9c
   void reset();  // 0x00f9ba20
   // ---- fields (offset / type / confidence), from struct-extract ----

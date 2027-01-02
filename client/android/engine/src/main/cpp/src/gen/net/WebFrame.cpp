@@ -121,44 +121,14 @@ int WebFrame::GetTypeName()
 // ---- Show @ 00f4a9e8
 void WebFrame::Show()
 {
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  int32_t iVar3 = 0;
-  int32_t iVar4 = 0;
-  int32_t iVar5 = 0;
-  uint32_t uVar6 = 0;
-  uint32_t uVar7 = 0;
-  uint64_t uVar8 = 0;
-  uint64_t uVar9 = 0;
-  uint32_t uStack_38 = 0;
-  uint32_t uStack_34 = 0;
-  uint32_t uStack_30 = 0;
-  uint32_t uStack_2c = 0;
-  __unres();
-  // 未还原: LoadUrl(param_1,*(undefined4 *)(param_1 + 0x164));
-  __unres(&uStack_38,this);
-  uVar7 = ((uint32_t)__unres());
-  // 未还原: uVar8 = __aeabi_i2d(*(undefined4 *)(**(int **)((uintptr_t)iRam00f4aac8) + 0x60));
-  uVar6 = (undefined4)((ulonglong)uVar8 >> 0x20);
-  // 未还原: iVar1 = __aeabi_f2iz(uStack_38);
-  // 未还原: iVar2 = __aeabi_f2iz(uStack_30);
-  // 未还原: iVar3 = __aeabi_f2iz(uStack_34);
-  // 未还原: iVar4 = __aeabi_f2iz(uStack_2c);
-  // 未还原: iVar5 = __aeabi_dcmpeq((int)uVar8,uVar6,uRam00f4aab8,uRam00f4aabc);
-  if (iVar5 == 0) {
-  // 未还原: uVar9 = __aeabi_i2d(uVar7);
-  // 未还原: uVar8 = __aeabi_ddiv((int)uVar9,(int)((ulonglong)uVar9 >> 0x20),(int)uVar8,uVar6);
-  // 未还原: iVar5 = __aeabi_dcmpge((int)uVar8,(int)((ulonglong)uVar8 >> 0x20),uRam00f4aac0,uRam00f4aac4);
-  // 未还原: if ((iVar5 != 0) && (iVar5 = GetDeviceModelNeedRenderFixJNI(), iVar5 != 0)) {
-  // 上面那个条件依赖未还原的浮点比较(__aeabi_dcmpge)与 GetDeviceModelNeedRenderFixJNI,
-  // 这里按"条件成立"落地分支结构, 保持与参考实现相同的嵌套层级; 待浮点比较还原后替换.
-  if (true) {
-  iVar1 = iVar1 + 0x5e;
-  iVar3 = iVar3 + 0x5e;
-  }
-  }
-  Ogre::OpenMobileWebView((const char *)(uintptr_t)__nf<uint32_t>(this, 0x164), iVar1, iVar2 + -5,
-                          iVar3 - iVar1, (iVar4 + 5) - (iVar2 + -5));
+  Frame::Show();
+  LoadUrl((char const *)(uintptr_t)__nf<uint32_t>(this, 0x164));
+  int left = GetRealLeft();
+  int top = GetRealTop();
+  int right = GetRealRight();
+  int bottom = GetRealBottom();
+  Ogre::OpenMobileWebView((char const *)(uintptr_t)__nf<uint32_t>(this, 0x164),
+                          left, top - 5, right - left, (bottom + 5) - (top - 5));
   return;
 }
 

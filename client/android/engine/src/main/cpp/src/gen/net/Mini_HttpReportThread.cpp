@@ -9,14 +9,12 @@
 // ---- HttpReportThread @ 00f90af4
 Mini::HttpReportThread::HttpReportThread()
 {
-  int32_t iVar1 = 0;
-  __unres();
-  iVar1 = ((uint32_t)__unres());
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(((uint32_t)__unres()) + 8);
-  __nf<uint32_t>(this, 0x1c) = iVar1 + 0xc;
-  __nf<uint32_t>(this, 0x20) = 0x3f000000;
+  netrt::cow::init_empty_slot(
+      reinterpret_cast<netrt::cow::Slot *>(reinterpret_cast<char *>(this) + 0x1c));
+  __nf<uint32_t>(this, 0x20) = 0x3f000000u;
   __nf<uint32_t>(this, 0x24) = 0;
-  __unres(((uintptr_t)((uintptr_t)this) + 40));
+  ::new ((void *)(reinterpret_cast<char *>(this) + 0x28)) Ogre::LockSection();
+  __nf<uint32_t>(this, 0x2c) = 0;
   return;
 }
 
@@ -35,16 +33,12 @@ Mini::HttpReportThread::~HttpReportThread()
 // ---- getDefaultWaitTime @ 00f90278
 undefined4 Mini::HttpReportThread::getDefaultWaitTime()
 {
-  uintptr_t x1 = 0;
-  uintptr_t x2 = 0;
-  uintptr_t x3 = 0;
-  uint32_t uVar1 = 0;
-  uint32_t uVar2 = 0;
-  uVar1 = __unres(__nf<uint32_t>(this, 0x20),__unres(),x2,x3,x3);
-  uVar2 = __unres(__nf<int32_t>(this, 0x24) * 2000);
-  __unres(uVar1,uVar2);
-  __unres();
-// 编译降级: return;
+  uint32_t baseBits = __nf<uint32_t>(this, 0x20);
+  float baseSec = 0.0f;
+  __builtin_memcpy(&baseSec, &baseBits, sizeof(baseSec));
+  uint32_t retries = __nf<uint32_t>(this, 0x24);
+  uint32_t baseMs = (uint32_t)(baseSec * 1000.0f);
+  return baseMs + retries * 2000u;
 }
 
 // ---- _run @ 00f9a710
