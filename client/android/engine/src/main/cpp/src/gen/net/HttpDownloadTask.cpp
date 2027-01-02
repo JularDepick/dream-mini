@@ -1,121 +1,86 @@
 /* class: HttpDownloadTask */
 #include "gen/net/HttpDownloadTask.h"
 #include "gen/net/netrt.h"
+#include "gen/net/netrt_string_cow.h"
+#include "ogre/core/OgreLog.h"
+#include <ctime>
+#include <cstring>
 
 // ---- HttpDownloadTask @ 0084dd24
 HttpDownloadTask::HttpDownloadTask()
 {
-  uintptr_t x1 = 0;
-  uintptr_t x2 = 0;
-  uintptr_t x3 = 0;
-  uintptr_t x4 = 0;
-  uintptr_t x5 = 0;
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  uintptr_t piVar3 = 0;
-  piVar3 = (uintptr_t)(__unres() + 0x84dd34);
-  __unres();
-  iVar2 = ((uint32_t)__unres()) + 0xc;
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(((uint32_t)__unres()) + 8);
-  __nf<uint32_t>(this, 0x164) = iVar2;
-  iVar1 = __unres();
-  __nf<uint32_t>(this, 0x168) = iVar2;
-  __unres(iVar1 + 0x84dd60,0x17,2);
-// 编译降级: __unres(__unres() + 0x84dd6c,x3,*x1);
-  __nf<uint32_t>(this, 0x180) = 0;
+  __nf<uint32_t>(this, 0x4) = 0;
+  netrt::cow::init_empty_slot(reinterpret_cast<netrt::cow::Slot *>(raw_at(this, 0x164)));
+  netrt::cow::init_empty_slot(reinterpret_cast<netrt::cow::Slot *>(raw_at(this, 0x168)));
+  __nf<uint32_t>(this, 0x170) = 0x100000;
+  __nf<uint32_t>(this, 0x174) = 0;
   __nf<uint32_t>(this, 0x178) = 0;
   __nf<uint32_t>(this, 0x17c) = 0;
-  __nf<uint32_t>(this, 0x170) = 0x100000;
-  __nf<uint32_t>(this, 0x174) = x3;
-  __unres(((uintptr_t)((uintptr_t)this) + 356),x1);
-  __unres(((uintptr_t)((uintptr_t)this) + 360),x2);
-  __unres(((uintptr_t)((uintptr_t)this) + 24),x4);
-  this->f0185_u8 = 0;
+  __nf<uint32_t>(this, 0x180) = 0;
   __nf<uint8_t>(this, 0x184) = 0;
-  __nf<uint8_t>(this, 0x614) = 0;
-  __nf<uint32_t>(this, 0x188) = x5;
+  __nf<uint8_t>(this, 0x185) = 0;
   __nf<uint8_t>(this, 0x16c) = 0;
-  this->f016d_u8 = 0;
-  __nf<uint8_t>(this, 0x5b4) = 0;
+  __nf<uint8_t>(this, 0x16d) = 0;
+  __nf<uint32_t>(this, 0x188) = 0;
   return;
 }
 
 HttpDownloadTask::HttpDownloadTask(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const p1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const p2, int n3, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const p4, void* p5)
 {
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
+  __nf<uint32_t>(this, 0x4) = 0;
+  netrt::cow::init_empty_slot(reinterpret_cast<netrt::cow::Slot *>(raw_at(this, 0x164)));
+  netrt::cow::init_empty_slot(reinterpret_cast<netrt::cow::Slot *>(raw_at(this, 0x168)));
+  netrt::cow::assign_slot(
+      reinterpret_cast<netrt::cow::Slot *>(raw_at(this, 0x164)),
+      reinterpret_cast<netrt::cow::Slot const *>(&p1));
+  netrt::cow::assign_slot(
+      reinterpret_cast<netrt::cow::Slot *>(raw_at(this, 0x168)),
+      reinterpret_cast<netrt::cow::Slot const *>(&p2));
+  __nf<uint32_t>(this, 0x170) = 0x100000;
+  __nf<uint32_t>(this, 0x174) = static_cast<uint32_t>(n3);
+  __nf<uint32_t>(this, 0x178) = 0;
+  __nf<uint32_t>(this, 0x17c) = 0;
+  __nf<uint32_t>(this, 0x180) = 0;
+  __nf<uint8_t>(this, 0x184) = 0;
+  __nf<uint8_t>(this, 0x185) = 0;
+  __nf<uint8_t>(this, 0x16c) = 0;
+  __nf<uint8_t>(this, 0x16d) = 0;
+  __nf<uint32_t>(this, 0x188) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p5));
+  (void)p4;
+  return;
 }
 
 // ---- ~HttpDownloadTask @ 0084dba8
 HttpDownloadTask::~HttpDownloadTask()
 {
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  int32_t iVar3 = 0;
-  uint8_t auStack_14[4];
-  iVar2 = __unres();
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(((uint32_t)__unres()) + 8);
-  iVar2 = ((uint32_t)__unres());
-  iVar3 = __nf<uint32_t>(this, 0x168) + -0xc;
-  if ((iVar3 != iVar2) && (iVar1 = __unres(__nf<uint32_t>(this, 0x168) + -4,0xffffffff), iVar1 < 1)) {
-  __unres(iVar3,auStack_14);
-  }
-  iVar3 = __nf<uint32_t>(this, 0x164) + -0xc;
-  if ((iVar3 != iVar2) && (iVar2 = __unres(__nf<uint32_t>(this, 0x164) + -4,0xffffffff), iVar2 < 1)) {
-  __unres(iVar3,auStack_14);
-  }
-  __unres(((uintptr_t)this));
+  netrt::cow::Slot *f2 = reinterpret_cast<netrt::cow::Slot *>(raw_at(this, 0x168));
+  if (*f2 != 0) netrt::cow::dispose_slot(f2);
+  netrt::cow::Slot *f1 = reinterpret_cast<netrt::cow::Slot *>(raw_at(this, 0x164));
+  if (*f1 != 0) netrt::cow::dispose_slot(f1);
   return;
 }
 
 // ---- OnProgressCallBack @ 0084da38
 undefined4 HttpDownloadTask::OnProgressCallBack(double f1, double f2)
 {
-  uintptr_t x3 = 0;
-  uintptr_t x4 = 0;
-  uintptr_t x5 = 0;
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  uint32_t uVar3 = 0;
-  uint32_t uVar4 = 0;
-  uint32_t uVar5 = 0;
-  uint32_t uVar6 = 0;
-  uint64_t uVar7 = 0;
-  if ((((__nf<int8_t>(this, 0x16c) == '\0') && (iVar1 = __unres(x4,x5,__unres(),__unres()), (iVar1 != 0 & (__nf<uint8_t>(this, 0x184) ^ 1)) != 0)) && (iVar1 = __unres(f2,x3,__unres(),__unres()), iVar1 != 0)) && (__nf<int32_t>(this, 0x180) != 99)) {
-  iVar2 = __unres(f2,x3,x4,x5);
-  iVar1 = __unres();
-  if (iVar2 == 0) {
-  uVar7 = __unres(__nf<uint32_t>(this, 0x178));
-  iVar1 = __unres(x4,x5,(int)uVar7,(int)((uint64_t)uVar7 >> 0x20));
-  if (iVar1 != 0) {
-  uVar3 = __unres(0);
-  __nf<uint32_t>(this, 0x17c) = uVar3;
-  uVar3 = __unres(x4,x5);
-  __nf<uint32_t>(this, 0x178) = uVar3;
-  uVar5 = __nf<uint32_t>(this, 0x180);
-  if (uVar5 < 99) {
-  uVar7 = __unres(x4,x5,__unres(),__unres());
-  __unres((int)uVar7,(int)((uint64_t)uVar7 >> 0x20),f2,x3);
-  uVar5 = __unres();
-  if ((int)uVar5 < 100) {
-  __nf<uint32_t>(this, 0x180) = uVar5;
+  if (__nf<uint8_t>(this, 0x16c) != 0 || __nf<uint8_t>(this, 0x184) != 0 ||
+      __nf<uint32_t>(this, 0x180) == 99) {
+    return 0;
   }
-  else {
-  uVar5 = 99;
-  __nf<uint32_t>(this, 0x180) = 99;
-  }
-  }
-// 编译降级: __unres(*((uint32_t)__unres()),__nf<uint32_t>(this, 0x174),uVar5 ,__nf<uint32_t>(this, 0x188));
-  }
-  }
-  else {
-  __nf<uint32_t>(this, 0x180) = 99;
-  __unres(iVar1 + 0x84db36,0x97,2);
-  uVar6 = __nf<uint32_t>(this, 0x174);
-  uVar3 = __unres(f2,x3);
-  uVar4 = __unres(x4,x5);
-  __unres(__unres() + 0x84db62,uVar6,uVar3,uVar4);
-// 编译降级: __unres(*((uint32_t)__unres()),__nf<uint32_t>(this, 0x174), __nf<uint32_t>(this, 0x180),__nf<uint32_t>(this, 0x188));
-  }
+  if (f2 > 0.0 && f1 >= 0.0) {
+    uint32_t const now = static_cast<uint32_t>(::time(0));
+    __nf<uint32_t>(this, 0x17c) = now;
+    __nf<uint32_t>(this, 0x178) = static_cast<uint32_t>(f1);
+    int32_t pct = static_cast<int32_t>((f1 * 100.0) / f2);
+    if (pct >= 100) {
+      pct = 99;
+    }
+    if (__nf<uint32_t>(this, 0x180) < 99) {
+      __nf<uint32_t>(this, 0x180) = static_cast<uint32_t>(pct);
+    }
+  } else {
+    __nf<uint32_t>(this, 0x180) = 99;
+    __nf<uint8_t>(this, 0x185) = 1;
   }
   return 0;
 }
@@ -123,84 +88,34 @@ undefined4 HttpDownloadTask::OnProgressCallBack(double f1, double f2)
 // ---- downloading @ 0084de2c
 void HttpDownloadTask::downloading()
 {
-  uint32_t uVar1 = 0;
-  int32_t iVar2 = 0;
-  int32_t iVar3 = 0;
-  uintptr_t puVar4 = 0;
-  uint8_t auStack_30[4];
-  int32_t aiStack_2c[4];
-  iVar3 = __unres() + 0x84de46;
-  if (__nf<int8_t>(this, 0x16c) == '\0') {
-  __unres(__unres() + 0x84de60,0x39,2);
-  __unres(__unres() + 0x84de74,__nf<uint32_t>(this, 0x164), __nf<uint32_t>(this, 0x174));
-  uVar1 = __unres(0);
-  __nf<uint32_t>(this, 0x17c) = uVar1;
-  if (((uint32_t)__unres()) == 0) {
-  iVar2 = __unres(((uintptr_t)this),__nf<uint32_t>(this, 0x164),0,__nf<uint32_t>(this, 0x170) );
+  if (__nf<uint8_t>(this, 0x16c) != 0) {
+    return;
   }
-  else {
-  iVar2 = __unres();
-  if (iVar2 != 0) {
-  __unres(((uintptr_t)aiStack_2c),((uintptr_t)((uintptr_t)this) + 360),1);
-  puVar4 = (uintptr_t)(aiStack_2c[0] + -0xc);
-  if (0x1e < ((uint32_t)__unres())) {
-  iVar2 = __unres(((uintptr_t)((uintptr_t)this) + 360),aiStack_2c[0],0);
-  if (iVar2 != -1) {
-  uVar1 = __unres(0);
-  __nf<uint32_t>(this, 0x17c) = uVar1;
+  LogLocal("http download task start url=[%s] id=[%d]",
+           reinterpret_cast<char const *>(static_cast<uintptr_t>(__nf<uint32_t>(this, 0x164))),
+           __nf<int32_t>(this, 0x174));
+  __nf<uint32_t>(this, 0x17c) = static_cast<uint32_t>(::time(0));
+  char const *url = reinterpret_cast<char const *>(static_cast<uintptr_t>(__nf<uint32_t>(this, 0x164)));
+  char const *file = reinterpret_cast<char const *>(static_cast<uintptr_t>(__nf<uint32_t>(this, 0x168)));
+  this->SetFileName(file);
+  bool ok = this->_BlockDownload(url, 0, static_cast<int>(__nf<uint32_t>(this, 0x170)));
+  if (__nf<uint8_t>(this, 0x16c) != 0) {
+    return;
+  }
+  if (__nf<uint8_t>(this, 0x184) == 0) {
+    if (!ok) {
+      __nf<uint8_t>(this, 0x185) = 1;
+      __nf<uint32_t>(this, 0x180) = static_cast<uint32_t>(-3);
+      LogLocal("http download task fail url=[%s] id=[%d]", url, __nf<int32_t>(this, 0x174));
+    } else {
+      __nf<uint32_t>(this, 0x180) = 100;
+      LogLocal("http download task finish url=[%s] id=[%d]", url, __nf<int32_t>(this, 0x174));
+    }
+  } else {
+    __nf<uint8_t>(this, 0x185) = 1;
+  }
+  __nf<uint32_t>(this, 0x17c) = static_cast<uint32_t>(::time(0));
   __nf<uint8_t>(this, 0x16d) = 1;
-  if (__nf<int8_t>(this, 0x16c) == '\0') {
-  __nf<uint32_t>(this, 0x180) = 100;
-// 编译降级: __unres(*((uint32_t)__unres()),__nf<uint32_t>(this, 0x174), 100,__nf<uint32_t>(this, 0x188));
-  __unres(__unres() + 0x84e03e,0x4a,2);
-  __unres(__unres() + 0x84e04e,__nf<uint32_t>(this, 0x174));
-  }
-  if (aiStack_2c[0] + -0xc == ((uint32_t)__unres())) {
-  return;
-  }
-  iVar3 = __unres(aiStack_2c[0] + -4,0xffffffff);
-  if (iVar3 < 1) {
-  __unres(aiStack_2c[0] + -0xc,auStack_30);
-  return;
-  }
-  return;
-  }
-  puVar4 = (uintptr_t)(aiStack_2c[0] + -0xc);
-  }
-  if ((puVar4 != ((uint32_t)__unres())) && (iVar2 = __unres(aiStack_2c[0] + -4,0xffffffff), iVar2 < 1)) {
-  __unres(puVar4,auStack_30);
-  }
-  }
-  iVar2 = __unres(((uintptr_t)this),__nf<uint32_t>(this, 0x168),__nf<uint32_t>(this, 0x164));
-  __unres(((uintptr_t)this));
-  if ((iVar2 == 0) && (299 < __nf<int32_t>(this, 0x4))) {
-  __unres(__nf<uint32_t>(this, 0x168));
-  }
-  }
-  if (__nf<int8_t>(this, 0x16c) == '\0') {
-  if (__nf<int8_t>(this, 0x184) == '\0') {
-  if (iVar2 == 0) {
-  __nf<uint8_t>(this, 0x185) = 1;
-  __nf<uint32_t>(this, 0x180) = 0xfffffffd;
-// 编译降级: __unres(*((uint32_t)__unres()),__nf<uint32_t>(this, 0x174), 0xfffffffd,__nf<uint32_t>(this, 0x188));
-  __unres(__unres() + 0x84df78,0x7a,2);
-  __unres(__unres() + 0x84df8a,__nf<uint32_t>(this, 0x164), __nf<uint32_t>(this, 0x174));
-  }
-  else {
-  __nf<uint32_t>(this, 0x180) = 100;
-// 编译降级: __unres(*((uint32_t)__unres()),__nf<uint32_t>(this, 0x174),100, __nf<uint32_t>(this, 0x188));
-  __unres(__unres() + 0x84dfb4,0x7f,2);
-  __unres(__unres() + 0x84dfc6,__nf<uint32_t>(this, 0x164), __nf<uint32_t>(this, 0x174));
-  }
-  }
-  else {
-  __nf<uint8_t>(this, 0x185) = 1;
-  }
-  uVar1 = __unres(0);
-  __nf<uint32_t>(this, 0x17c) = uVar1;
-  __nf<uint8_t>(this, 0x16d) = 1;
-  }
-  }
   return;
 }
 

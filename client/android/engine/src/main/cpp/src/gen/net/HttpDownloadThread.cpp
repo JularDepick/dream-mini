@@ -12,245 +12,22 @@
 // ---- HttpDownloadThread @ 0084ab98
 HttpDownloadThread::HttpDownloadThread()
 {
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  int32_t iVar3 = 0;
-  int32_t iVar4 = 0;
-  int32_t iVar5 = 0;
-  int32_t iVar6 = 0;
-  int32_t iVar7 = 0;
-  int32_t iVar8 = 0;
-  int32_t iVar9 = 0;
-  uintptr_t puVar10 = 0;
-  int32_t iStack_50 = 0;
-  int32_t iStack_4c = 0;
-  int32_t iStack_48 = 0;
-  int32_t iStack_44 = 0;
-  int32_t iStack_40 = 0;
-  uintptr_t puStack_3c = 0;
-  int32_t iStack_38 = 0;
-  int32_t iStack_34 = 0;
-  int32_t iStack_30 = 0;
-  int32_t iStack_2c = 0;
-  __unres();
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(((uint32_t)__unres()) + 8);
-  __unres(((uintptr_t)((uintptr_t)this) + 28));
-  iStack_50 = 0;
-  iStack_4c = 0;
-  iStack_48 = 0;
-  iStack_44 = 0;
-  iStack_40 = 0;
-  puStack_3c = 0;
-  iStack_38 = 0;
-  iStack_34 = 0;
-  iStack_30 = 0;
-  iStack_2c = 0;
-  audio_rt::deque_init(*(audio_rt::Deque *)&iStack_50,4);
-  __nf<uint32_t>(this, 0x20) = 0;
-  __nf<uint32_t>(this, 0x24) = 0;
-  __nf<uint32_t>(this, 0x28) = 0;
-  __nf<uint32_t>(this, 0x2c) = 0;
-  __nf<uint32_t>(this, 0x30) = 0;
-  __nf<uint32_t>(this, 0x34) = 0;
-  __nf<uint32_t>(this, 0x38) = 0;
-  __nf<uint32_t>(this, 0x3c) = 0;
-  __nf<uint32_t>(this, 0x40) = 0;
-  __nf<uint32_t>(this, 0x44) = 0;
-  audio_rt::deque_init(*(audio_rt::Deque *)((uintptr_t)thAt<0x20>(this)),4);
-  if (iStack_50 != 0) {
-  iVar2 = __nf<uint32_t>(this, 0x28);
-  puVar10 = (uintptr_t)__nf<uint32_t>(this, 0x34);
-  iVar3 = __nf<uint32_t>(this, 0x2c);
-  iVar4 = __nf<uint32_t>(this, 0x30);
-  __nf<uint32_t>(this, 0x28) = iStack_48;
-  __nf<uint32_t>(this, 0x2c) = iStack_44;
-  __nf<uint32_t>(this, 0x30) = iStack_40;
-  __nf<uint32_t>(this, 0x34) = (uintptr_t)puStack_3c;
-  iVar5 = __nf<uint32_t>(this, 0x38);
-  iVar6 = __nf<uint32_t>(this, 0x3c);
-  iVar7 = __nf<uint32_t>(this, 0x40);
-  iVar8 = __nf<uint32_t>(this, 0x44);
-  __nf<uint32_t>(this, 0x38) = iStack_38;
-  __nf<uint32_t>(this, 0x3c) = iStack_34;
-  __nf<uint32_t>(this, 0x40) = iStack_30;
-  __nf<uint32_t>(this, 0x44) = iStack_2c;
-  iVar1 = __nf<uint32_t>(this, 0x20);
-  __nf<uint32_t>(this, 0x20) = iStack_50;
-  iVar9 = __nf<uint32_t>(this, 0x24);
-  __nf<uint32_t>(this, 0x24) = iStack_4c;
-  iStack_50 = iVar1;
-  iStack_4c = iVar9;
-  iStack_48 = iVar2;
-  iStack_44 = iVar3;
-  iStack_40 = iVar4;
-  puStack_3c = puVar10;
-  iStack_38 = iVar5;
-  iStack_34 = iVar6;
-  iStack_30 = iVar7;
-  iStack_2c = iVar8;
-  if (iVar1 != 0) {
-  for (; puVar10 < (uintptr_t)(iVar8 + 4); puVar10 = puVar10 + 1) {
-  __unres(((uint32_t)__unres()));
-  }
-  __unres(iStack_50);
-  }
-  }
-  __nf<uint32_t>(this, 0x48) = ((uint32_t)__unres()) + 0xc;
-  __unres(((uintptr_t)this));
+  audio_rt::lock_init(*reinterpret_cast<audio_rt::Lock *>(raw_at(this, 0x1c)));
+  audio_rt::deque_init(*reinterpret_cast<audio_rt::Deque *>(raw_at(this, 0x20)), 4u);
+  netrt::cow::init_empty_slot(
+      reinterpret_cast<netrt::cow::Slot *>(raw_at(this, 0x48)));
   return;
 }
 
 // ---- ~HttpDownloadThread @ 0084ade4
 HttpDownloadThread::~HttpDownloadThread()
 {
-  int32_t iVar1 = 0;
-  uint32_t uVar2 = 0;
-  int32_t iVar3 = 0;
-  int32_t iVar4 = 0;
-  int32_t iVar5 = 0;
-  int32_t iVar6 = 0;
-  uintptr_t puVar7 = 0;
-  int32_t iVar8 = 0;
-  int32_t iVar9 = 0;
-  int32_t iVar10 = 0;
-  int32_t iVar11 = 0;
-  uintptr_t piVar12 = 0;
-  int32_t iStack_78 = 0;
-  int32_t iStack_74 = 0;
-  int32_t iStack_70 = 0;
-  int32_t iStack_6c = 0;
-  int32_t iStack_68 = 0;
-  uintptr_t puStack_64 = 0;
-  int32_t iStack_60 = 0;
-  int32_t iStack_5c = 0;
-  int32_t iStack_58 = 0;
-  int32_t iStack_54 = 0;
-  int32_t iStack_50 = 0;
-  int32_t iStack_4c = 0;
-  int32_t iStack_48 = 0;
-  int32_t iStack_44 = 0;
-  int32_t iStack_40 = 0;
-  uintptr_t puStack_3c = 0;
-  int32_t iStack_38 = 0;
-  int32_t iStack_34 = 0;
-  int32_t iStack_30 = 0;
-  int32_t iStack_2c = 0;
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(((uint32_t)__unres()) + 8);
-  piVar12 = ((uintptr_t)((uintptr_t)this) + 28);
-  __unres(piVar12);
-  iStack_50 = 0;
-  iStack_4c = 0;
-  iStack_48 = 0;
-  iStack_44 = 0;
-  iStack_40 = 0;
-  puStack_3c = 0;
-  iStack_38 = 0;
-  iStack_34 = 0;
-  iStack_30 = 0;
-  iStack_2c = 0;
-  audio_rt::deque_init(*(audio_rt::Deque *)&iStack_50,4);
-  iStack_74 = 0;
-  iStack_70 = 0;
-  iStack_6c = 0;
-  iStack_68 = 0;
-  puStack_64 = 0;
-  iStack_60 = 0;
-  iStack_5c = 0;
-  iStack_58 = 0;
-  iStack_54 = 0;
-  iStack_78 = 0;
-  audio_rt::deque_init(*(audio_rt::Deque *)&iStack_78,4);
-  iVar5 = iStack_50;
-  puVar7 = puStack_64;
-  iVar4 = iStack_68;
-  iVar3 = iStack_6c;
-  iVar1 = iStack_70;
-  if (iStack_50 != 0) {
-  __unres(&iStack_70,&iStack_48,0x10);
-  iVar10 = iStack_54;
-  iVar9 = iStack_58;
-  iVar8 = iStack_5c;
-  iVar6 = iStack_60;
-  iStack_48 = iVar1;
-  iStack_44 = iVar3;
-  iStack_40 = iVar4;
-  puStack_3c = puVar7;
-  __unres(&iStack_60,&iStack_38,0x10);
-  iVar3 = iStack_4c;
-  iVar1 = iStack_74;
-  iStack_50 = iStack_78;
-  iStack_34 = iVar8;
-  iStack_38 = iVar6;
-  iStack_78 = iVar5;
-  iStack_30 = iVar9;
-  iStack_2c = iVar10;
-  iStack_74 = iStack_4c;
-  iStack_4c = iVar1;
-  if (iStack_50 != 0) {
-  iStack_74 = iVar3;
-  for (; puVar7 < (uintptr_t)(iVar10 + 4); puVar7 = puVar7 + 1) {
-  __unres(((uint32_t)__unres()));
+  netrt::cow::Slot *nameSlot = reinterpret_cast<netrt::cow::Slot *>(raw_at(this, 0x48));
+  if (*nameSlot != 0) {
+    netrt::cow::dispose_slot(nameSlot);
   }
-  __unres(iStack_50);
-  }
-  }
-  iVar3 = __nf<uint32_t>(this, 0x30);
-  iVar5 = __nf<uint32_t>(this, 0x28);
-  iVar6 = __nf<uint32_t>(this, 0x2c);
-  puVar7 = (uintptr_t)__nf<uint32_t>(this, 0x34);
-  __nf<uint32_t>(this, 0x28) = iStack_70;
-  __nf<uint32_t>(this, 0x2c) = iStack_6c;
-  __nf<uint32_t>(this, 0x30) = iStack_68;
-  __nf<uint32_t>(this, 0x34) = (uintptr_t)puStack_64;
-  iVar8 = __nf<uint32_t>(this, 0x38);
-  iVar4 = __nf<uint32_t>(this, 0x40);
-  iVar9 = __nf<uint32_t>(this, 0x3c);
-  iVar11 = __nf<uint32_t>(this, 0x44);
-  __nf<uint32_t>(this, 0x38) = iStack_60;
-  __nf<uint32_t>(this, 0x3c) = iStack_5c;
-  __nf<uint32_t>(this, 0x40) = iStack_58;
-  __nf<uint32_t>(this, 0x44) = iStack_54;
-  iVar1 = __nf<uint32_t>(this, 0x20);
-  __nf<uint32_t>(this, 0x20) = iStack_78;
-  iVar10 = __nf<uint32_t>(this, 0x24);
-  __nf<uint32_t>(this, 0x24) = iStack_74;
-  iStack_78 = iVar1;
-  iStack_74 = iVar10;
-  iStack_70 = iVar5;
-  iStack_6c = iVar6;
-  iStack_68 = iVar3;
-  puStack_64 = puVar7;
-  iStack_60 = iVar8;
-  iStack_5c = iVar9;
-  iStack_58 = iVar4;
-  iStack_54 = iVar11;
-  if (iVar1 != 0) {
-  for (; puVar7 < (uintptr_t)(iVar11 + 4); puVar7 = puVar7 + 1) {
-  __unres(((uint32_t)__unres()));
-  }
-  __unres(iStack_78);
-  }
-  __unres(piVar12);
-  iVar1 = __nf<uint32_t>(this, 0x48) + -0xc;
-  if ((iVar1 != ((uint32_t)__unres())) && (iVar3 = __unres(__nf<uint32_t>(this, 0x48) + -4,0xffffffff), iVar3 < 1)) {
-  __unres(iVar1,&iStack_50);
-  }
-  iVar1 = __nf<uint32_t>(this, 0x20);
-  puVar7 = (uintptr_t)__nf<uint32_t>(this, 0x34);
-  iVar3 = __nf<uint32_t>(this, 0x44);
-  if (iVar1 != 0) {
-  if (puVar7 < (uintptr_t)(iVar3 + 4)) {
-  do {
-  uVar2 = ((uint32_t)__unres());
-  puVar7 = puVar7 + 1;
-  __unres(uVar2);
-  } while (puVar7 < (uintptr_t)(iVar3 + 4));
-  iVar1 = __nf<uint32_t>(this, 0x20);
-  }
-  __unres(iVar1);
-  }
-  __unres(piVar12);
-  __unres(((uintptr_t)this));
+  audio_rt::deque_destroy(*reinterpret_cast<audio_rt::Deque *>(raw_at(this, 0x20)), 4u, 0);
+  audio_rt::lock_destroy(*reinterpret_cast<audio_rt::Lock *>(raw_at(this, 0x1c)));
   return;
 }
 
@@ -304,97 +81,12 @@ int HttpDownloadThread::getClassName()
 // ---- addTask @ 0084a6bc
 void HttpDownloadThread::addTask(HttpFileTask* p1)
 {
-  uintptr_t piVar1 = 0;
-  uint32_t uVar2 = 0;
-  uintptr_t puVar3 = 0;
-  int32_t iVar4 = 0;
-  int32_t iVar5 = 0;
-  int32_t iVar6 = 0;
-  int32_t iVar7 = 0;
-  uintptr_t piVar8 = 0;
-  uintptr_t piVar9 = 0;
-  iVar7 = ((uintptr_t)((uintptr_t)this) + 28);
-  if (iVar7 != 0) {
-  __unres(iVar7);
-  }
-  puVar3 = (uintptr_t)__nf<uint32_t>(this, 0x38);
-  if (puVar3 == (uintptr_t)(__nf<int32_t>(this, 0x40) + -4)) {
-  piVar8 = (uintptr_t)__nf<uint32_t>(this, 0x44);
-  uVar2 = __nf<uint32_t>(this, 0x24);
-  if (uVar2 - ((uintptr_t)piVar8 - __nf<int32_t>(this, 0x20) >> 2) < 2) {
-  piVar1 = (uintptr_t)__nf<uint32_t>(this, 0x34);
-  iVar5 = (uintptr_t)piVar8 - (uintptr_t)piVar1 >> 2;
-  iVar4 = iVar5 + 1;
-  iVar5 = iVar5 + 2;
-  if ((uint)(iVar5 * 2) < uVar2) {
-  piVar9 = (uintptr_t)(__nf<int32_t>(this, 0x20) + (uVar2 - iVar5 >> 1) * 4);
-  iVar5 = (uintptr_t)piVar8 + (4 - (uintptr_t)piVar1);
-  iVar6 = iVar5 >> 2;
-  if (piVar9 < piVar1) {
-  if (iVar6 != 0) {
-  __unres(piVar9);
-  }
-  }
-  else if (iVar6 != 0) {
-  __unres((iVar4 * 4 - iVar5) + (uintptr_t)piVar9);
-  }
-  }
-  else {
-  if (uVar2 == 0) {
-  uVar2 = 3;
-  }
-  else {
-  uVar2 = uVar2 * 2 + 2;
-  if (__unres() < uVar2) {
-  __unres();
-  // 未还原: /* WARNING: Bad instruction - Truncating control flow here */
-  __unres();
-  }
-  }
-  iVar6 = __unres(uVar2 << 2);
-  piVar9 = (uintptr_t)((uVar2 - iVar5 >> 1) * 4 + iVar6);
-  if ((__nf<int32_t>(this, 0x44) + 4) - __nf<int32_t>(this, 0x34) >> 2 != 0) {
-  __unres();
-  }
-  __unres(__nf<uint32_t>(this, 0x20));
-  __nf<uint32_t>(this, 0x24) = uVar2;
-  __nf<int32_t>(this, 0x20) = iVar6;
-  }
-  uVar2 = __unres();
-// 编译降级: (uintptr_t)__nf<uint32_t>(this, 0x34) = (uint32_t)(uintptr_t)piVar9;
-  iVar5 = ((uint32_t)__unres());
-  __nf<int32_t>(this, 0x2c) = iVar5;
-  piVar8 = piVar9 + uVar2 + iVar4;
-  __nf<int32_t>(this, 0x30) = iVar5 + 0x200;
-// 编译降级: (uintptr_t)__nf<uint32_t>(this, 0x44) = (uint32_t)(uintptr_t)piVar8;
-  iVar4 = ((uint32_t)__unres());
-  __nf<int32_t>(this, 0x3c) = iVar4;
-  __nf<int32_t>(this, 0x40) = iVar4 + 0x200;
-  }
-  iVar4 = __unres(0x200);
-  // 未还原: piVar8[1] = iVar4;
-  if ((uintptr_t)__nf<uint32_t>(this, 0x38) != 0) {
-// 编译降级: *(uintptr_t)__nf<uint32_t>(this, 0x38) = (uint32_t)(uintptr_t)p1;
-  }
-  iVar4 = __nf<int32_t>(this, 0x44);
-  __nf<int32_t>(this, 0x44) = iVar4 + 4;
-  iVar4 = ((uint32_t)__unres());
-  __nf<int32_t>(this, 0x3c) = iVar4;
-  __nf<int32_t>(this, 0x40) = iVar4 + 0x200;
-  __nf<int32_t>(this, 0x38) = iVar4;
-  }
-  else {
-  iVar4 = 0;
-  if (puVar3 != 0) {
-  // 未还原: *puVar3 = param_2;
-  iVar4 = __nf<int32_t>(this, 0x38);
-  }
-  __nf<int32_t>(this, 0x38) = iVar4 + 4;
-  }
-  if (iVar7 != 0) {
-  __unres(iVar7);
-  }
-  __unres(((uintptr_t)this));
+  audio_rt::Lock &lock = *reinterpret_cast<audio_rt::Lock *>(raw_at(this, 0x1c));
+  audio_rt::Deque &dq = *reinterpret_cast<audio_rt::Deque *>(raw_at(this, 0x20));
+  audio_rt::lock_acquire(lock);
+  void *slot = audio_rt::deque_slot_back(dq, 4u);
+  *reinterpret_cast<HttpFileTask **>(slot) = p1;
+  audio_rt::lock_release(lock);
   return;
 }
 

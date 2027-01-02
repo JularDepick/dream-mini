@@ -2,151 +2,218 @@
 #include "gen/net/HttpFileUpDownMgr.h"
 #include "gen/net/HttpFileTask.h"
 #include "gen/net/netrt.h"
+#include "gen/net/netrt_string_cow.h"
 #include "gen/gnustl_abi.h"
 #include "gen/audio/audio_rt.h"
 #include "gen/render/Ogre_OSEvent.h"
 #include "ogre/utils/OgreLockSection.h"
 #include "gen/th_abi.h"
+#include <ctime>
+#include <vector>
+
+namespace {
+
+struct UpDownRbNode {
+  uint32_t color;
+  uint32_t parent;
+  uint32_t left;
+  uint32_t right;
+  uint32_t key;
+  uint32_t value;
+};
+
+inline UpDownRbNode *updownNode(uint32_t node)
+{
+  return reinterpret_cast<UpDownRbNode *>(static_cast<uintptr_t>(node));
+}
+
+void updownTreeInsert(void *self, int32_t key, uint32_t value)
+{
+  uint32_t cur = __nf<uint32_t>(self, 0x28);
+  uint32_t parent = 0;
+  bool asLeft = false;
+  while (cur != 0) {
+    UpDownRbNode *n = updownNode(cur);
+    parent = cur;
+    if (key < static_cast<int32_t>(n->key)) {
+      asLeft = true;
+      cur = n->left;
+    } else if (key > static_cast<int32_t>(n->key)) {
+      asLeft = false;
+      cur = n->right;
+    } else {
+      n->value = value;
+      return;
+    }
+  }
+  uint32_t const node = static_cast<uint32_t>(
+      reinterpret_cast<uintptr_t>(::operator new(sizeof(UpDownRbNode))));
+  UpDownRbNode *n = updownNode(node);
+  n->color = 1;
+  n->parent = parent;
+  n->left = 0;
+  n->right = 0;
+  n->key = static_cast<uint32_t>(key);
+  n->value = value;
+  if (parent == 0) {
+    __nf<uint32_t>(self, 0x28) = node;
+    __nf<uint32_t>(self, 0x2c) = node;
+    __nf<uint32_t>(self, 0x30) = node;
+  } else {
+    UpDownRbNode *p = updownNode(parent);
+    if (asLeft) {
+      p->left = node;
+      if (key < static_cast<int32_t>(updownNode(__nf<uint32_t>(self, 0x2c))->key)) {
+        __nf<uint32_t>(self, 0x2c) = node;
+      }
+    } else {
+      p->right = node;
+      __nf<uint32_t>(self, 0x30) = node;
+    }
+  }
+  __nf<uint32_t>(self, 0x34) = __nf<uint32_t>(self, 0x34) + 1;
+}
+
+
+uint32_t updownFind(void *self, int32_t key)
+{
+  uint32_t cur = __nf<uint32_t>(self, 0x28);
+  while (cur != 0) {
+    UpDownRbNode *n = updownNode(cur);
+    if (key < static_cast<int32_t>(n->key)) cur = n->left;
+    else if (key > static_cast<int32_t>(n->key)) cur = n->right;
+    else return cur;
+  }
+  return 0;
+}
+
+void updownRefreshBounds(void *self)
+{
+  uint32_t root = __nf<uint32_t>(self, 0x28);
+  uint32_t header = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(raw_at(self, 0x24)));
+  if (root == 0) {
+    __nf<uint32_t>(self, 0x2c) = header;
+    __nf<uint32_t>(self, 0x30) = header;
+    return;
+  }
+  uint32_t min = root;
+  while (updownNode(min)->left != 0) min = updownNode(min)->left;
+  uint32_t max = root;
+  while (updownNode(max)->right != 0) max = updownNode(max)->right;
+  __nf<uint32_t>(self, 0x2c) = min;
+  __nf<uint32_t>(self, 0x30) = max;
+}
+
+void updownTreeErase(void *self, int32_t key)
+{
+  uint32_t x = updownFind(self, key);
+  if (x == 0) return;
+  UpDownRbNode *xn = updownNode(x);
+  uint32_t parent = xn->parent;
+  bool asLeftChild = parent != 0 && updownNode(parent)->left == x;
+  if (xn->left != 0 && xn->right != 0) {
+    uint32_t y = xn->right;
+    uint32_t yp = x;
+    while (updownNode(y)->left != 0) { yp = y; y = updownNode(y)->left; }
+    xn->key = updownNode(y)->key;
+    xn->value = updownNode(y)->value;
+    UpDownRbNode *yn = updownNode(y);
+    uint32_t child = yn->right;
+    if (yp == x) xn->right = child;
+    else updownNode(yp)->left = child;
+    if (child != 0) updownNode(child)->parent = yp;
+    ::operator delete(reinterpret_cast<void *>(static_cast<uintptr_t>(y)));
+  } else {
+    uint32_t child = xn->left != 0 ? xn->left : xn->right;
+    if (parent == 0) __nf<uint32_t>(self, 0x28) = child;
+    else if (asLeftChild) updownNode(parent)->left = child;
+    else updownNode(parent)->right = child;
+    if (child != 0) updownNode(child)->parent = parent;
+    ::operator delete(reinterpret_cast<void *>(static_cast<uintptr_t>(x)));
+  }
+  updownRefreshBounds(self);
+}
+
+void updownCollectStale(void *self, uint32_t node, uint32_t now, std::vector<int32_t> &keys)
+{
+  if (node == 0) return;
+  UpDownRbNode *n = updownNode(node);
+  updownCollectStale(self, n->left, now, keys);
+  if (n->value != 0) {
+    HttpFileTask *task = reinterpret_cast<HttpFileTask *>(static_cast<uintptr_t>(n->value));
+    int32_t const born = __nf<int32_t>(task, 0x24);
+    if (born > 0) {
+      int32_t const elapsed = static_cast<int32_t>(now) - born;
+      if (elapsed > 30 || (__nf<uint8_t>(task, 8) != 0 && elapsed > 5)) {
+        keys.push_back(static_cast<int32_t>(n->key));
+      }
+    }
+  }
+  updownCollectStale(self, n->right, now, keys);
+}
+
+void updownTreeDestroy(uint32_t node)
+{
+  if (node == 0) return;
+  UpDownRbNode *n = updownNode(node);
+  updownTreeDestroy(n->left);
+  updownTreeDestroy(n->right);
+  ::operator delete(reinterpret_cast<void *>(static_cast<uintptr_t>(node)));
+}
+
+int enqueueHttpTask(void *self, HTTP_TASK_TYPE type,
+                    _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const p1,
+                    _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const p2,
+                    bool bindCallback)
+{
+  int32_t const id = __nf<int32_t>(self, 0x40) + 1;
+  __nf<int32_t>(self, 0x40) = id;
+  void *mem = ::operator new(0x58);
+  HttpFileTask *task = ::new (mem) HttpFileTask(type, p1, p2, id);
+  if (bindCallback) {
+    __nf<uint32_t>(task, 0x28) = __nf<uint32_t>(self, 0x3c);
+  }
+  updownTreeInsert(self, id, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(task)));
+  audio_rt::Deque &dq = *reinterpret_cast<audio_rt::Deque *>(raw_at(self, 0x44));
+  void *slot = audio_rt::deque_slot_back(dq, 4u);
+  *reinterpret_cast<HttpFileTask **>(slot) = task;
+  return id;
+}
+
+}
 
 // ---- HttpFileUpDownMgr @ 0084d06c
 HttpFileUpDownMgr::HttpFileUpDownMgr()
 {
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  int32_t iVar3 = 0;
-  int32_t iVar4 = 0;
-  int32_t iVar5 = 0;
-  int32_t iVar6 = 0;
-  int32_t iVar7 = 0;
-  int32_t iVar8 = 0;
-  uintptr_t puVar9 = 0;
-  int32_t iVar10 = 0;
-  int32_t iStack_50 = 0;
-  int32_t iStack_4c = 0;
-  int32_t iStack_48 = 0;
-  int32_t iStack_44 = 0;
-  int32_t iStack_40 = 0;
-  uintptr_t puStack_3c = 0;
-  int32_t iStack_38 = 0;
-  int32_t iStack_34 = 0;
-  int32_t iStack_30 = 0;
-  int32_t iStack_2c = 0;
-  __unres();
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(((uint32_t)__unres()) + 8);
-  __unres(((uintptr_t)((uintptr_t)this) + 28));
-  iVar10 = __unres();
-  __nf<uint32_t>(this, 0x2c) = (int)(((uintptr_t)((uintptr_t)this) + 36));
-  iVar10 = ((uint32_t)__unres());
-  __nf<uint32_t>(this, 0x30) = (int)(((uintptr_t)((uintptr_t)this) + 36));
+  ::new (raw_at(this, 0x1c)) Ogre::LockSection();
   __nf<uint32_t>(this, 0x24) = 0;
   __nf<uint32_t>(this, 0x28) = 0;
+  __nf<uint32_t>(this, 0x2c) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(raw_at(this, 0x24)));
+  __nf<uint32_t>(this, 0x30) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(raw_at(this, 0x24)));
   __nf<uint32_t>(this, 0x34) = 0;
-  __nf<uint32_t>(this, 0x38) = iVar10 + 0xc;
-  iStack_4c = 0;
-  iStack_48 = 0;
-  iStack_44 = 0;
-  iStack_40 = 0;
-  puStack_3c = 0;
-  iStack_38 = 0;
-  iStack_34 = 0;
-  iStack_30 = 0;
-  iStack_2c = 0;
-  iStack_50 = 0;
-  audio_rt::deque_init(*(audio_rt::Deque *)&iStack_50,4);
-  __nf<uint32_t>(this, 0x44) = 0;
-  __nf<uint32_t>(this, 0x48) = 0;
-  __nf<uint32_t>(this, 0x4c) = 0;
-  __nf<uint32_t>(this, 0x50) = 0;
-  __nf<uint32_t>(this, 0x54) = 0;
-  __nf<uint32_t>(this, 0x58) = 0;
-  __nf<uint32_t>(this, 0x5c) = 0;
-  __nf<uint32_t>(this, 0x60) = 0;
-  __nf<uint32_t>(this, 0x64) = 0;
-  __nf<uint32_t>(this, 0x68) = 0;
-  audio_rt::deque_init(*(audio_rt::Deque *)((uintptr_t)thAt<0x44>(this)),4);
-  if (iStack_50 != 0) {
-  iVar1 = __nf<uint32_t>(this, 0x4c);
-  puVar9 = (uintptr_t)__nf<uint32_t>(this, 0x58);
-  iVar2 = __nf<uint32_t>(this, 0x50);
-  iVar3 = __nf<uint32_t>(this, 0x54);
-  __nf<uint32_t>(this, 0x4c) = iStack_48;
-  __nf<uint32_t>(this, 0x50) = iStack_44;
-  __nf<uint32_t>(this, 0x54) = iStack_40;
-  __nf<uint32_t>(this, 0x58) = (uintptr_t)puStack_3c;
-  iVar4 = __nf<uint32_t>(this, 0x5c);
-  iVar5 = __nf<uint32_t>(this, 0x60);
-  iVar6 = __nf<uint32_t>(this, 0x64);
-  iVar7 = __nf<uint32_t>(this, 0x68);
-  __nf<uint32_t>(this, 0x5c) = iStack_38;
-  __nf<uint32_t>(this, 0x60) = iStack_34;
-  __nf<uint32_t>(this, 0x64) = iStack_30;
-  __nf<uint32_t>(this, 0x68) = iStack_2c;
-  iVar10 = __nf<uint32_t>(this, 0x44);
-  __nf<uint32_t>(this, 0x44) = iStack_50;
-  iVar8 = __nf<uint32_t>(this, 0x48);
-  __nf<uint32_t>(this, 0x48) = iStack_4c;
-  iStack_50 = iVar10;
-  iStack_4c = iVar8;
-  iStack_48 = iVar1;
-  iStack_44 = iVar2;
-  iStack_40 = iVar3;
-  puStack_3c = puVar9;
-  iStack_38 = iVar4;
-  iStack_34 = iVar5;
-  iStack_30 = iVar6;
-  iStack_2c = iVar7;
-  if (iVar10 != 0) {
-  for (; puVar9 < (uintptr_t)(iVar7 + 4); puVar9 = puVar9 + 1) {
-  __unres(((uint32_t)__unres()));
-  }
-  __unres(iStack_50);
-  }
-  }
-  __nf<uint32_t>(this, 0x40) = __unres();
-  iVar10 = __unres();
+  netrt::cow::Slot *nameSlot = reinterpret_cast<netrt::cow::Slot *>(raw_at(this, 0x38));
+  netrt::cow::init_empty_slot(nameSlot);
+  netrt::cow::assign_range(nameSlot, "httpFileMgr", 11u);
   __nf<uint32_t>(this, 0x3c) = 0;
-  __unres(((uintptr_t)((uintptr_t)this) + 56),iVar10 + 0x84d18e,0xb);
-  __unres(((uintptr_t)this));
+  __nf<uint32_t>(this, 0x40) = 0x2710;
+  audio_rt::deque_init(*reinterpret_cast<audio_rt::Deque *>(raw_at(this, 0x44)), 4u);
+  this->start();
   return;
 }
 
 // ---- ~HttpFileUpDownMgr @ 0084cc74
 HttpFileUpDownMgr::~HttpFileUpDownMgr()
 {
-  int32_t iVar1 = 0;
-  uint32_t uVar2 = 0;
-  uintptr_t puVar3 = 0;
-  int32_t iVar4 = 0;
-  uint8_t auStack_1c[8];
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(((uint32_t)__unres()) + 8);
-  __unres();
-  iVar1 = __nf<uint32_t>(this, 0x44);
-  puVar3 = (uintptr_t)__nf<uint32_t>(this, 0x58);
-  iVar4 = __nf<uint32_t>(this, 0x68);
-  if (iVar1 != 0) {
-  if (puVar3 < (uintptr_t)(iVar4 + 4)) {
-  do {
-  uVar2 = ((uint32_t)__unres());
-  puVar3 = puVar3 + 1;
-  __unres(uVar2);
-  } while (puVar3 < (uintptr_t)(iVar4 + 4));
-  iVar1 = __nf<uint32_t>(this, 0x44);
+  audio_rt::Deque &dq = *reinterpret_cast<audio_rt::Deque *>(raw_at(this, 0x44));
+  audio_rt::deque_destroy(dq, 4u, 0);
+  netrt::cow::Slot *nameSlot = reinterpret_cast<netrt::cow::Slot *>(raw_at(this, 0x38));
+  if (*nameSlot != 0) {
+    netrt::cow::dispose_slot(nameSlot);
   }
-  __unres(iVar1);
-  }
-  iVar1 = __nf<uint32_t>(this, 0x38) + -0xc;
-  if ((iVar1 != ((uint32_t)__unres())) && (iVar4 = __unres(__nf<uint32_t>(this, 0x38) + -4,0xffffffff), iVar4 < 1)) {
-  __unres(iVar1,auStack_1c);
-  }
-  iVar1 = __nf<uint32_t>(this, 0x28);
-  while (iVar1 != 0) {
-  gnustl_abi::rb_erase_trivial((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar1, 0xc));
-  iVar4 = ((uint32_t)__unres());
-  __unres(iVar1);
-  iVar1 = iVar4;
-  }
-  __unres(((uintptr_t)((uintptr_t)this) + 28));
-  __unres(((uintptr_t)this));
+  gnustl_abi::rb_erase_trivial(
+      static_cast<uint32_t>(reinterpret_cast<uintptr_t>(raw_at(this, 0x24))),
+      __nf<uint32_t>(this, 0x28));
+  reinterpret_cast<Ogre::LockSection *>(raw_at(this, 0x1c))->~LockSection();
   return;
 }
 
@@ -200,272 +267,54 @@ int HttpFileUpDownMgr::getClassName()
 // ---- clearOldTask @ 0084d33c
 void HttpFileUpDownMgr::clearOldTask()
 {
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  uintptr_t piVar3 = 0;
-  int32_t iVar4 = 0;
-  int32_t iVar5 = 0;
-  int32_t iVar6 = 0;
-  int32_t iVar7 = 0;
-  uintptr_t puVar8 = 0;
-  int32_t iVar9 = 0;
-  int32_t iVar10 = 0;
-  int32_t iVar11 = 0;
-  int32_t iVar12 = 0;
-  uint32_t uVar13 = 0;
-  uintptr_t puStack_34 = 0;
-  uintptr_t puStack_30 = 0;
-  uintptr_t puStack_2c = 0;
-  puVar8 = (uintptr_t)__nf<uint32_t>(this, 0x14);
-  if (puVar8 == 0) {
-  __unres(__unres() + 0x84d368,0x23,2);
-  __unres(__unres() + 0x84d376,__nf<uint32_t>(this, 0x34));
-  puStack_34 = puVar8;
-  puStack_30 = puVar8;
-  puStack_2c = puVar8;
-  iVar2 = __unres(0);
-  iVar9 = __nf<int32_t>(this, 0x2c);
-  iVar12 = ((uintptr_t)((uintptr_t)this) + 36);
-  if (iVar9 != iVar12) {
-  iVar4 = __unres() + 0x84d398;
-  iVar5 = __unres() + 0x84d39e;
-  iVar6 = __unres() + 0x84d3a4;
-  do {
-  while( true ) {
-  iVar11 = ((uint32_t)__unres());
-  if (0 < ((uint32_t)__unres())) break;
-  LAB_0084d3b2:
-  iVar9 = __unres(iVar9);
-  if (iVar9 == iVar12) goto LAB_0084d40e;
+  if (__nf<int32_t>(this, 0x14) != 0) {
+    return;
   }
-  iVar7 = iVar2 - ((uint32_t)__unres());
-  if (iVar7 < 0x1f) {
-  if ((((uint32_t)__unres()) != '\0') && (5 < iVar7)) {
-  __unres(iVar4,0x31,2);
-  __unres(iVar5,2 - (uint)(((uint32_t)__unres()) != '\0'));
-  if (puStack_30 == puStack_2c) goto LAB_0084d512;
-  goto LAB_0084d3f4;
+  uint32_t const now = static_cast<uint32_t>(::time(0));
+  std::vector<int32_t> stale;
+  if (__nf<uint32_t>(this, 0x28) != 0) {
+    updownCollectStale(this, __nf<uint32_t>(this, 0x28), now, stale);
   }
-  goto LAB_0084d3b2;
-  }
-  __unres(iVar6,0x2c,2);
-  __unres(__unres() + 0x84d3e6,2 - (uint)(((uint32_t)__unres()) != '\0'));
-  if (puStack_30 == puStack_2c) {
-  LAB_0084d512:
-  __unres(&puStack_34,iVar9 + 0x10);
-  goto LAB_0084d3b2;
-  }
-  LAB_0084d3f4:
-  if (puStack_30 != 0) {
-  // 未还原: *puStack_30 = *(undefined4 *)(iVar9 + 0x10);
-  }
-  puStack_30 = puStack_30 + 1;
-  iVar9 = __unres(iVar9);
-  } while (iVar9 != iVar12);
-  }
-  LAB_0084d40e:
-  uVar13 = 0;
-  if ((uintptr_t)puStack_30 - (uintptr_t)puStack_34 >> 2 != 0) {
-  iVar2 = __unres() + 0x84d422;
-  iVar9 = __unres() + 0x84d428;
-  do {
-  while( true ) {
-  __unres(iVar2,0x39,2);
-  __unres(iVar9,((uint32_t)__unres()));
-  piVar3 = (uintptr_t)__unres(((uintptr_t)((uintptr_t)this) + 32),puStack_34 + uVar13);
-  iVar4 = ((uint32_t)__unres());
-  if (iVar4 != 0) {
-  __unres(iVar4);
-  __unres(iVar4);
-  }
-  iVar4 = __nf<int32_t>(this, 0x28);
-  if (iVar4 != 0) break;
-  if (iVar12 == __nf<int32_t>(this, 0x2c)) goto LAB_0084d534;
-  LAB_0084d498:
-  uVar13 = uVar13 + 1;
-  if ((uint)((uintptr_t)puStack_30 - (uintptr_t)puStack_34 >> 2) <= uVar13) goto LAB_0084d4aa;
-  }
-  iVar11 = ((uint32_t)__unres());
-  iVar6 = iVar4;
-  iVar5 = iVar12;
-  do {
-  if (iVar11 <= ((uint32_t)__unres())) {
-  if (iVar11 < ((uint32_t)__unres())) {
-  iVar7 = ((uint32_t)__unres());
-  iVar5 = iVar6;
-  goto joined_r0x0084d47c;
-  }
-  piVar3 = (uintptr_t)(iVar6 + 0xc);
-  iVar7 = ((uint32_t)__unres());
-  while (iVar1 = ((uint32_t)__unres()), iVar10 = iVar6, iVar7 != 0) {
-  while (iVar10 = iVar7, iVar11 <= ((uint32_t)__unres())) {
-  iVar7 = ((uint32_t)__unres());
-  iVar6 = iVar10;
-  if (((uint32_t)__unres()) == 0) goto joined_r0x0084d56e;
-  }
-  iVar7 = ((uint32_t)__unres());
-  }
-  joined_r0x0084d56e:
-  while (iVar6 = iVar1, iVar6 != 0) {
-  if (iVar11 < ((uint32_t)__unres())) {
-  iVar1 = ((uint32_t)__unres());
-  iVar5 = iVar6;
-  }
-  else {
-  iVar1 = ((uint32_t)__unres());
-  }
-  }
-  if ((iVar5 == iVar12) && (iVar10 == __nf<int32_t>(this, 0x2c))) goto LAB_0084d51e;
-  if (iVar10 != iVar5) {
-  do {
-  iVar4 = __unres(iVar10);
-  __unres(iVar10,iVar12);
-  __unres();
-  __nf<int32_t>(this, 0x34) = __nf<int32_t>(this, 0x34) + -1;
-  iVar10 = iVar4;
-  } while (iVar4 != iVar5);
-  goto LAB_0084d542;
-  }
-  goto LAB_0084d498;
-  }
-  iVar7 = ((uint32_t)__unres());
-  joined_r0x0084d47c:
-  iVar6 = iVar7;
-  } while (iVar6 != 0);
-  if ((iVar5 != __nf<int32_t>(this, 0x2c)) || (iVar5 != iVar12)) goto LAB_0084d498;
-  LAB_0084d51e:
-  do {
-  gnustl_abi::rb_erase_trivial((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar4, 0xc));
-  iVar5 = ((uint32_t)__unres());
-  __unres(iVar4);
-  iVar4 = iVar5;
-  } while (iVar5 != 0);
-  LAB_0084d534:
-  __nf<int32_t>(this, 0x2c) = iVar12;
-  __nf<int32_t>(this, 0x30) = iVar12;
-  __nf<uint32_t>(this, 0x28) = 0;
-  __nf<uint32_t>(this, 0x34) = 0;
-  LAB_0084d542:
-  uVar13 = uVar13 + 1;
-  } while (uVar13 < (uint)((uintptr_t)puStack_30 - (uintptr_t)puStack_34 >> 2));
-  }
-  LAB_0084d4aa:
-  __unres(__unres() + 0x84d4b2,0x3f,2);
-  __unres(__unres() + 0x84d4de,__nf<uint32_t>(this, 0x34), ((__nf<int32_t>(this, 0x68) - __nf<int32_t>(this, 0x58) >> 2) + -1) * 0x80 + (__nf<int32_t>(this, 0x5c) - __nf<int32_t>(this, 0x60) >> 2) + (__nf<int32_t>(this, 0x54) - __nf<int32_t>(this, 0x4c) >> 2));
-  if (puStack_34 != 0) {
-  __unres();
-  }
+  for (size_t i = 0; i < stale.size(); ++i) {
+    int32_t const key = stale[i];
+    uint32_t const node = updownFind(this, key);
+    if (node == 0) {
+      continue;
+    }
+    uint32_t const val = updownNode(node)->value;
+    if (val != 0) {
+      HttpFileTask *task = reinterpret_cast<HttpFileTask *>(static_cast<uintptr_t>(val));
+      delete task;
+    }
+    updownTreeErase(this, key);
+    __nf<uint32_t>(this, 0x34) = __nf<uint32_t>(this, 0x34) - 1;
   }
   return;
 }
-
 // ---- downloadFile @ 0084d770
 int HttpFileUpDownMgr::downloadFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const p1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const p2)
 {
-  uintptr_t piVar1 = 0;
-  int32_t iVar2 = 0;
-  int32_t iVar3 = 0;
-  uint8_t auStack_30[4];
-  int32_t iStack_2c = 0;
-  int32_t iStack_28 = 0;
-  int32_t iStack_24 = 0;
-  iVar2 = __unres() + 0x84d784;
-  iVar3 = 0;
-  if (__nf<int32_t>(this, 0x14) == 0) {
-  __unres(__unres() + 0x84d7a4,0x6c,2);
-  __unres(__unres() + 0x84d7b2,((uint32_t)__unres()),((uint32_t)__unres()));
-  __unres(&iStack_2c,__unres() + 0x84d7c4,&iStack_24);
-  if (((uint32_t)__unres()) != 0) {
-// 编译降级: __unres(*((uint32_t)__unres()),&iStack_2c);
+  if (__nf<int32_t>(this, 0x14) != 0) {
+    return 0;
   }
-  __unres(__unres() + 0x84d7dc,0x74,2);
-  __unres(__unres() + 0x84d7e8,iStack_2c);
-  iStack_28 = 0;
-  iStack_24 = 0;
-  __unres(((uintptr_t)((uintptr_t)this) + 28));
-  __unres(((uintptr_t)this));
-  iStack_28 = __nf<int32_t>(this, 0x40) + 1;
-  __nf<int32_t>(this, 0x40) = iStack_28;
-  iVar3 = __unres(0x58);
-  __unres(iVar3,1,p1,&iStack_2c,iStack_28);
-  // 未还原: *(undefined4 *)(iVar3 + 0x28) = *(undefined4 *)(param_1 + 0x3c);
-  iStack_24 = iVar3;
-  piVar1 = (uintptr_t)__unres(((uintptr_t)((uintptr_t)this) + 32),&iStack_28);
-  // 未还原: *piVar1 = iStack_24;
-  piVar1 = (uintptr_t)__nf<uint32_t>(this, 0x5c);
-  if (piVar1 == (uintptr_t)(__nf<int32_t>(this, 0x64) + -4)) {
-  __unres(((uintptr_t)((uintptr_t)this) + 68),&iStack_24);
-  }
-  else {
-  iVar3 = 0;
-  if (piVar1 != 0) {
-  // 未还原: *piVar1 = iStack_24;
-  iVar3 = __nf<int32_t>(this, 0x5c);
-  }
-  __nf<int32_t>(this, 0x5c) = iVar3 + 4;
-  }
-  __unres(((uintptr_t)((uintptr_t)this) + 28));
-  __unres(((uintptr_t)this));
-  iVar3 = iStack_28;
-  if ((iStack_2c + -0xc != ((uint32_t)__unres())) && (iVar2 = __unres(iStack_2c + -4,0xffffffff), iVar2 < 1)) {
-  __unres(iStack_2c + -0xc,auStack_30);
-  }
-  }
-  return iVar3;
+  Ogre::LockSection *lock = reinterpret_cast<Ogre::LockSection *>(raw_at(this, 0x1c));
+  Ogre::lockIf(lock);
+  int const id = enqueueHttpTask(this, static_cast<HTTP_TASK_TYPE>(1), p1, p2, true);
+  Ogre::unlockIf(lock);
+  return id;
 }
-
 // ---- downloadFileLocal @ 0084d8e8
 int HttpFileUpDownMgr::downloadFileLocal(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const p1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const p2)
 {
-  uintptr_t piVar1 = 0;
-  int32_t iVar2 = 0;
-  int32_t iVar3 = 0;
-  uint8_t auStack_28[4];
-  int32_t iStack_24 = 0;
-  int32_t iStack_20 = 0;
-  int32_t iStack_1c = 0;
-  iVar3 = 0;
-  if (__nf<int32_t>(this, 0x14) == 0) {
-  iVar3 = __unres() + 0x84d90e;
-  __unres(iVar3,0x8c,2);
-  __unres(__unres() + 0x84d920,((uint32_t)__unres()),((uint32_t)__unres()));
-  __unres(&iStack_24,p2);
-  __unres(iVar3,0x94,2);
-  __unres(__unres() + 0x84d940,iStack_24);
-  iStack_20 = 0;
-  iStack_1c = 0;
-  __unres(((uintptr_t)((uintptr_t)this) + 28));
-  __unres(((uintptr_t)this));
-  iStack_20 = __nf<int32_t>(this, 0x40) + 1;
-  __nf<int32_t>(this, 0x40) = iStack_20;
-  iVar3 = __unres(0x58);
-  __unres(iVar3,1,p1,&iStack_24,iStack_20);
-  // 未还原: *(undefined4 *)(iVar3 + 0x28) = *(undefined4 *)(param_1 + 0x3c);
-  iStack_1c = iVar3;
-  piVar1 = (uintptr_t)__unres(((uintptr_t)((uintptr_t)this) + 32),&iStack_20);
-  // 未还原: *piVar1 = iStack_1c;
-  piVar1 = (uintptr_t)__nf<uint32_t>(this, 0x5c);
-  if (piVar1 == (uintptr_t)(__nf<int32_t>(this, 0x64) + -4)) {
-  __unres(((uintptr_t)((uintptr_t)this) + 68),&iStack_1c);
+  if (__nf<int32_t>(this, 0x14) != 0) {
+    return 0;
   }
-  else {
-  iVar3 = 0;
-  if (piVar1 != 0) {
-  // 未还原: *piVar1 = iStack_1c;
-  iVar3 = __nf<int32_t>(this, 0x5c);
-  }
-  __nf<int32_t>(this, 0x5c) = iVar3 + 4;
-  }
-  __unres(((uintptr_t)((uintptr_t)this) + 28));
-  __unres(((uintptr_t)this));
-  iVar3 = iStack_20;
-  if ((iStack_24 + -0xc != ((uint32_t)__unres())) && (iVar2 = __unres(iStack_24 + -4,0xffffffff), iVar2 < 1)) {
-  __unres(iStack_24 + -0xc,auStack_28);
-  }
-  }
-  return iVar3;
+  Ogre::LockSection *lock = reinterpret_cast<Ogre::LockSection *>(raw_at(this, 0x1c));
+  Ogre::lockIf(lock);
+  int const id = enqueueHttpTask(this, static_cast<HTTP_TASK_TYPE>(1), p1, p2, false);
+  Ogre::unlockIf(lock);
+  return id;
 }
-
 // ---- getCostTime @ 0084cec8
 undefined8 HttpFileUpDownMgr::getCostTime(int n1) {
   uint32_t key = (uint32_t)n1;
@@ -615,82 +464,34 @@ undefined4 HttpFileUpDownMgr::getTaskRespString(int n1) {
 // ---- release @ 0084cae4
 void HttpFileUpDownMgr::release()
 {
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  int32_t iVar3 = 0;
-  int32_t iVar4 = 0;
-  int32_t iVar5 = 0;
-  int32_t iVar6 = 0;
-  int32_t iVar7 = 0;
-  int32_t iVar8 = 0;
-  uint8_t auStack_2c[8];
-  iVar6 = ((uintptr_t)((uintptr_t)this) + 28);
-  if (iVar6 == 0) {
-  iVar5 = __nf<int32_t>(this, 0x2c);
-  if (iVar5 == ((uintptr_t)((uintptr_t)this) + 36)) goto LAB_0084cb30;
-  LAB_0084cb10:
-  do {
-  if (((uint32_t)__unres()) != 0) {
-  __unres();
+  Ogre::LockSection *lock = reinterpret_cast<Ogre::LockSection *>(raw_at(this, 0x1c));
+  Ogre::lockIf(lock);
+  uint32_t nodeMin = __nf<uint32_t>(this, 0x2c);
+  uint32_t header = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(raw_at(this, 0x24)));
+  while (nodeMin != header && nodeMin != 0) {
+    UpDownRbNode *n = updownNode(nodeMin);
+    uint32_t next = n->right;
+    if (next != 0) {
+      while (updownNode(next)->left != 0) next = updownNode(next)->left;
+    } else {
+      uint32_t p = n->parent;
+      while (p != 0 && nodeMin == updownNode(p)->right) { nodeMin = p; p = updownNode(p)->parent; }
+      next = p;
+    }
+    if (n->value != 0) {
+      HttpFileTask *task = reinterpret_cast<HttpFileTask *>(static_cast<uintptr_t>(n->value));
+      delete task;
+    }
+    nodeMin = next != 0 ? next : header;
   }
-  iVar5 = __unres(iVar5);
-  } while (iVar5 != ((uintptr_t)((uintptr_t)this) + 36));
-  if (iVar6 == 0) goto LAB_0084cb30;
-  }
-  else {
-  __unres(iVar6);
-  iVar5 = __nf<int32_t>(this, 0x2c);
-  if (iVar5 != ((uintptr_t)((uintptr_t)this) + 36)) goto LAB_0084cb10;
-  }
-  __unres(iVar6);
-  LAB_0084cb30:
-  iVar5 = ((uintptr_t)((uintptr_t)this) + 36);
-  __unres(((uintptr_t)this));
-  iVar6 = __nf<int32_t>(this, 0x2c);
-  if (iVar6 != iVar5) {
-  iVar2 = __unres() + 0x84cb44;
-  iVar3 = __unres() + 0x84cb4a;
-  do {
-  iVar7 = ((uint32_t)__unres());
-  if (iVar7 != 0) {
-  __unres(iVar2,0x33,2);
-  __unres(iVar3);
-  iVar4 = ((uint32_t)__unres());
-  iVar8 = ((uint32_t)__unres()) + -0xc;
-  if ((iVar8 != iVar4) && (iVar1 = __unres(((uint32_t)__unres()) + -4,0xffffffff), iVar1 < 1)) {
-  __unres(iVar8,auStack_2c);
-  }
-  iVar8 = ((uint32_t)__unres()) + -0xc;
-  if ((iVar8 != iVar4) && (iVar1 = __unres(((uint32_t)__unres()) + -4,0xffffffff), iVar1 < 1)) {
-  __unres(iVar8,auStack_2c);
-  }
-  iVar8 = ((uint32_t)__unres()) + -0xc;
-  if ((iVar8 != iVar4) && (iVar1 = __unres(((uint32_t)__unres()) + -4,0xffffffff), iVar1 < 1)) {
-  __unres(iVar8,auStack_2c);
-  }
-  iVar8 = ((uint32_t)__unres()) + -0xc;
-  if ((iVar8 != iVar4) && (iVar4 = __unres(((uint32_t)__unres()) + -4,0xffffffff), iVar4 < 1)) {
-  __unres(iVar8,auStack_2c);
-  }
-  __unres(iVar7);
-  }
-  iVar6 = __unres(iVar6);
-  } while (iVar6 != iVar5);
-  }
-  iVar6 = __nf<int32_t>(this, 0x28);
-  while (iVar6 != 0) {
-  gnustl_abi::rb_erase_trivial((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar6, 0xc));
-  iVar2 = ((uint32_t)__unres());
-  __unres(iVar6);
-  iVar6 = iVar2;
-  }
-  __nf<int32_t>(this, 0x2c) = iVar5;
-  __nf<int32_t>(this, 0x30) = iVar5;
+  updownTreeDestroy(__nf<uint32_t>(this, 0x28));
   __nf<uint32_t>(this, 0x28) = 0;
+  __nf<uint32_t>(this, 0x2c) = header;
+  __nf<uint32_t>(this, 0x30) = header;
   __nf<uint32_t>(this, 0x34) = 0;
+  Ogre::unlockIf(lock);
   return;
 }
-
 // ---- setDownloadSpeed @ 0084caac
 void HttpFileUpDownMgr::setDownloadSpeed(int n1)
 {
@@ -732,58 +533,15 @@ undefined4 HttpFileUpDownMgr::stopTask(int n1) {
 // ---- uploadFile @ 0084d5fc
 int HttpFileUpDownMgr::uploadFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const p1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const p2)
 {
-  uint32_t uVar1 = 0;
-  uintptr_t puVar2 = 0;
-  int32_t iVar3 = 0;
-  int32_t iVar4 = 0;
-  uint8_t auStack_30[4];
-  int32_t iStack_2c = 0;
-  int32_t iStack_28 = 0;
-  uint32_t uStack_24 = 0;
-  iVar4 = __unres() + 0x84d610;
-  iVar3 = 0;
-  if (__nf<int32_t>(this, 0x14) == 0) {
-  __unres(__unres() + 0x84d62e,0x48,2);
-  __unres(__unres() + 0x84d640,((uint32_t)__unres()),((uint32_t)__unres()));
-  __unres(&iStack_2c,__unres() + 0x84d652,&uStack_24);
-  if (((uint32_t)__unres()) != 0) {
-// 编译降级: __unres(*((uint32_t)__unres()),&iStack_2c);
+  if (__nf<int32_t>(this, 0x14) != 0) {
+    return 0;
   }
-  __unres(__unres() + 0x84d66a,0x50,2);
-  __unres(__unres() + 0x84d676,iStack_2c);
-  iStack_28 = 0;
-  uStack_24 = 0;
-  __unres(((uintptr_t)((uintptr_t)this) + 28));
-  __unres(((uintptr_t)this));
-  iStack_28 = __nf<int32_t>(this, 0x40) + 1;
-  __nf<int32_t>(this, 0x40) = iStack_28;
-  uVar1 = __unres(0x58);
-  __unres(uVar1,0,p1,&iStack_2c,iStack_28);
-  uStack_24 = uVar1;
-  puVar2 = (uintptr_t)__unres(((uintptr_t)((uintptr_t)this) + 32),&iStack_28);
-  // 未还原: *puVar2 = uStack_24;
-  puVar2 = (uintptr_t)__nf<uint32_t>(this, 0x5c);
-  if (puVar2 == (uintptr_t)(__nf<int32_t>(this, 0x64) + -4)) {
-  __unres(((uintptr_t)((uintptr_t)this) + 68),&uStack_24);
-  }
-  else {
-  iVar3 = 0;
-  if (puVar2 != 0) {
-  // 未还原: *puVar2 = uStack_24;
-  iVar3 = __nf<int32_t>(this, 0x5c);
-  }
-  __nf<int32_t>(this, 0x5c) = iVar3 + 4;
-  }
-  __unres(((uintptr_t)((uintptr_t)this) + 28));
-  __unres(((uintptr_t)this));
-  iVar3 = iStack_28;
-  if ((iStack_2c + -0xc != ((uint32_t)__unres())) && (iVar4 = __unres(iStack_2c + -4,0xffffffff), iVar4 < 1)) {
-  __unres(iStack_2c + -0xc,auStack_30);
-  }
-  }
-  return iVar3;
+  Ogre::LockSection *lock = reinterpret_cast<Ogre::LockSection *>(raw_at(this, 0x1c));
+  Ogre::lockIf(lock);
+  int const id = enqueueHttpTask(this, static_cast<HTTP_TASK_TYPE>(0), p1, p2, false);
+  Ogre::unlockIf(lock);
+  return id;
 }
-
 static_assert(sizeof(HttpFileUpDownMgr_layout32) == 108, "sizeof mismatch for HttpFileUpDownMgr");
 static_assert(offsetof(HttpFileUpDownMgr_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(HttpFileUpDownMgr_layout32, f0014_ptr) == 20, "offset mismatch");
